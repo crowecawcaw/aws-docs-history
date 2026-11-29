@@ -55,7 +55,7 @@ When a DataBrew profile job completes, DataBrew sends an Amazon CloudWatch event
 }
 ```
 
-You can use attributes of events such as `detail-type`, `source` and nested properties of the `detail` attribute to [create event patterns](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-patterns.html#eb-create-pattern) in Amazon Eventbridge. For example an event pattern to match all failed validations from any DataBrew job would look like this:
+You can use attributes of events such as `detail-type`, `source` and nested properties of the `detail` attribute to [create event patterns](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-patterns.html#eb-create-pattern) in Amazon EventBridge. For example an event pattern to match all failed validations from any DataBrew job would look like this:
 
 ```json
 {
