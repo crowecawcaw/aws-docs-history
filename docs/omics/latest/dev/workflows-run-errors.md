@@ -26,6 +26,7 @@ Review the failure reason to help you troubleshoot why the run failed. The follo
 | INPUT\_URI\_NOT\_FOUND | The provided URI does not exist: {{uri}}. Check that the URI path exists and confirm that the role can access the object. | 
 | `INSTANCE_RESERVATION_FAILED` | There isn't enough instance capacity to complete the workflow run. Wait and try the workflow run again. To learn more about instance reservation failed error mitigations, see [Mitigating INSTANCE\_RESERVATION\_FAILED errors](#workflows-mitigate-instance-reservation-failed). | 
 | INVALID\_ECR\_IMAGE\_URI | The Amazon ECR image URI structure isn't valid. Provide a valid URI and try again. | 
+| `INVALID_RUN_PARAMETERS` | For a run that you started with `parametersUri`, HealthOmics found a problem with the parameters file after **StartRun** returned. Check the `statusMessage` field of the run, fix the file, and start a new run. For more information, see [Troubleshoot parameters file errors](workflows-run-inputs.md#run-parameters-uri-errors). | 
 | `INVALID_TASK_RESOURCE_VALUE` | The requested GPU, CPU, or memory is either too high for available compute capacity, or is less than the minimum value of 1 for task {{ID}}. | 
 | `INVALID_URI_INPUT` | The URI structure isn't a valid {{uri}}. Check the URI structure and try again. | 
 |  MODIFIED\_INPUT\_RESOURCE  | The provided URI {{uri}} was modified after the run started. Retry the run. | 
@@ -60,6 +61,10 @@ The following additional best practices can further improve your success rate wh
    To learn more, see [Task accelerators in a HealthOmics workflow definition](task-accelerators.md). For example:
    + `nvidia-t4-a10g-l4` draws from G4, G5, and G6 instance families
    + `nvidia-l4-a10g` draws from G5 and G6 instance families
+
+1. **Use expanded accelerator search**
+
+   To choose the accelerator types yourself, list several accelerator types in `acceleratorType`, separated by commas, and set a vCPU and memory range with `omicsMaxCpu` and `omicsMaxMemory`. HealthOmics searches every matching instance type at the same time. To learn more, see [Expanded accelerator search](expanded-accelerator-search.md).
 
 1. **Consider running your workflow in another AWS Region**
 
