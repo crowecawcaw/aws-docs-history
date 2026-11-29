@@ -73,20 +73,22 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Access level:** Write
 
 - **   CreateAppBlock  **
-  - **IAM action:**  [appstream:CreateAppBlock](#list_appstream-action-CreateAppBlock) 
-  - **Condition key:** 
-  - **Possible value(s):** 
-  - **Access level:** Write
+  - **IAM action:**  [appstream:CreateAppBlock](#list_appstream-action-CreateAppBlock)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [appstream:TagResource](#list_appstream-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
 
 - **   CreateAppBlockBuilder  **
   - **IAM action:**  [appstream:CreateAppBlockBuilder](#list_appstream-action-CreateAppBlockBuilder)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [appstream:TagResource](#list_appstream-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
 
-- **   CreateApplication  **
-  - **IAM action:**  [appstream:CreateApplication](#list_appstream-action-CreateApplication) 
+- **   CreateAppBlockBuilderStreamingURL  **
+  - **IAM action:**  [appstream:CreateAppBlockBuilderStreamingURL](#list_appstream-action-CreateAppBlockBuilderStreamingURL) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
+
+- **   CreateApplication  **
+  - **IAM action:**  [appstream:CreateApplication](#list_appstream-action-CreateApplication)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [appstream:TagResource](#list_appstream-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
 
 - **   CreateDirectoryConfig  **
   - **IAM action:**  [appstream:CreateDirectoryConfig](#list_appstream-action-CreateDirectoryConfig) 
@@ -133,6 +135,16 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
+
+- **   CreateThemeForStack  **
+  - **IAM action:**  [appstream:CreateThemeForStack](#list_appstream-action-CreateThemeForStack) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   CreateUpdatedImage  **
+  - **IAM action:**  [appstream:CreateUpdatedImage](#list_appstream-action-CreateUpdatedImage)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [appstream:TagResource](#list_appstream-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
 
 - **   CreateUsageReportSubscription  **
   - **IAM action:**  [appstream:CreateUsageReportSubscription](#list_appstream-action-CreateUsageReportSubscription) 
@@ -202,6 +214,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   DeleteStack  **
   - **IAM action:**  [appstream:DeleteStack](#list_appstream-action-DeleteStack) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteThemeForStack  **
+  - **IAM action:**  [appstream:DeleteThemeForStack](#list_appstream-action-DeleteThemeForStack) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
@@ -352,6 +370,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   DisassociateFleet  **
   - **IAM action:**  [appstream:DisassociateFleet](#list_appstream-action-DisassociateFleet) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DisassociateSoftwareFromImageBuilder  **
+  - **IAM action:**  [appstream:DisassociateSoftwareFromImageBuilder](#list_appstream-action-DisassociateSoftwareFromImageBuilder) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write

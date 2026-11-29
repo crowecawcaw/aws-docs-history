@@ -31,17 +31,23 @@ The following actions are defined by AWS Backup storage but are not directly inv
 | Actions | Description | Resource types (\*required) | Condition keys | Access level | 
 | --- | --- | --- | --- | --- | 
 |   [CommitBackupJob](https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-data-transfer.html)  | Grants permission to commit backup job |  |   | Write | 
+|   [DeleteChunk](https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-data-transfer.html)  | Grants permission to delete a chunk from a backup job |  |   | Write | 
+|   [DeleteObject](https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-data-transfer.html)  | Grants permission to delete an object from a backup job |  |   | Write | 
 |   [DeleteObjects](https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-data-transfer.html)  | Grants permission to delete objects |  |   | Write | 
 |   [DescribeBackupJob](https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-data-transfer.html)  | Grants permission to describe backup job |  |   | Write | 
 |   [GetBaseBackup](https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-data-transfer.html)  | Grants permission to get base backup |  |   | Write | 
 |   [GetChunk](https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-data-transfer.html)  | Grants permission to get data from a recovery point for a restore job |  |   | Write | 
+|   [GetChunks](https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-data-transfer.html)  | Grants permission to get multiple chunks of data from a recovery point for a restore job |  |   | Write | 
 |   [GetIncrementalBaseBackup](https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-data-transfer.html)  | Grants permission to get incremental base backup |  |   | Write | 
 |   [GetObjectMetadata](https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-data-transfer.html)  | Grants permission to get metadata from a recovery point for a restore job |  |   | Write | 
 |   [ListChunks](https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-data-transfer.html)  | Grants permission to list data from a recovery point for a restore job |  |   | Write | 
+|   [ListInProcessChunks](https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-data-transfer.html)  | Grants permission to list the chunks uploaded so far for an in-progress backup job |  |   | Write | 
+|   [ListInProcessObjects](https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-data-transfer.html)  | Grants permission to list the objects uploaded so far for an in-progress backup job |  |   | Write | 
 |   [ListObjects](https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-data-transfer.html)  | Grants permission to list data from a recovery point for a restore job |  |   | Write | 
 |   [MountCapsule](https://docs.aws.amazon.com/aws-backup/latest/devguide/API_CreateBackupVault.html)  | Associates a KMS key to a backup vault |  |   | Write | 
 |   [NotifyObjectComplete](https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-data-transfer.html)  | Grants permission to mark an uploaded data as completed for a backup job |  |   | Write | 
 |   [PutChunk](https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-data-transfer.html)  | Grants permission to upload data to an AWS Backup-managed recovery point for a backup job |  |   | Write | 
+|   [PutChunks](https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-data-transfer.html)  | Grants permission to upload multiple chunks of data to an AWS Backup-managed recovery point for a backup job |  |   | Write | 
 |   [PutObject](https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-data-transfer.html)  | Grants permission to put object |  |   | Write | 
 |   [StartObject](https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-data-transfer.html)  | Grants permission to upload data to an AWS Backup-managed recovery point for a backup job |  |   | Write | 
 |   [UpdateObjectComplete](https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-data-transfer.html)  | Grants permission to update object complete |  |   | Write | 

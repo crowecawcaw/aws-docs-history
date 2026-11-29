@@ -31,6 +31,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Write
 
+- **   CancelRecoveryPlanExecution  **
+  - **IAM action:**  [drs:CancelRecoveryPlanExecution](#list_drs-action-CancelRecoveryPlanExecution) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   CreateExtendedSourceServer  **
   - **IAM action:**  [drs:CreateExtendedSourceServer](#list_drs-action-CreateExtendedSourceServer)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [drs:TagResource](#list_drs-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
@@ -302,6 +308,10 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
+
+- **   StartFailbackLaunch  **
+  - **IAM action:**  [drs:StartFailbackLaunch](#list_drs-action-StartFailbackLaunch)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [drs:TagResource](#list_drs-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
 
 - **   StartRecovery  **
   - **IAM action:**  [drs:StartRecovery](#list_drs-action-StartRecovery)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write

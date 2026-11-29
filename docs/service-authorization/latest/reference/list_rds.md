@@ -1878,7 +1878,7 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [rds:AddRoleToDBCluster](#list_rds-action-AddRoleToDBCluster)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [rds:AddTagsToResource](#list_rds-action-AddTagsToResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
   - **IAM action:**  [rds:RestoreDBClusterFromS3](#list_rds-action-RestoreDBClusterFromS3)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
-  - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** rds-preview.amazonaws.com, rds.amazonaws.com / **Access level:** Write
+  - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** rds.amazonaws.com / **Access level:** Write
 
 - **   RestoreDBClusterFromSnapshot  **
   - **SDK client:** rds
@@ -3178,6 +3178,12 @@ The following actions are defined by Amazon RDS but are not directly invocable t
 
 - **   [DescribeRecommendations](https://docs.aws.amazon.com/AmazonRDS/latest/USER_Recommendations.html)  **
   - **Description:** Grants permission to return information about recommendations
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** Read
+
+- **   [DescribeSchemas](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonrds.html)  **
+  - **Description:** Grants permission to return the database schema metadata of an RDS resource that is opted in to AWS Schema Catalog schema discovery
   - **Resource types (\*required):** 
   - **Condition keys:**  
   - **Access level:** Read

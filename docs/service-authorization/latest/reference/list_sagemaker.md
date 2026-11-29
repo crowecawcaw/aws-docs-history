@@ -334,7 +334,6 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **SDK client:** sagemaker
   - **IAM action:**  [sagemaker:AddTags](#list_sagemaker-action-AddTags)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
   - **IAM action:**  [sagemaker:CreateModel](#list_sagemaker-action-CreateModel)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
-  - **IAM action:**  [sagemaker:DeployHubModel](#list_sagemaker-action-DeployHubModel)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** sagemaker.amazonaws.com / **Access level:** Write
 
 - **   CreateModelBiasJobDefinition  **

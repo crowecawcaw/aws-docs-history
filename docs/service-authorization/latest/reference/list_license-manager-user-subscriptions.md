@@ -25,8 +25,10 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 
 - **   AssociateUser  **
-  - **IAM action:**  [license-manager-user-subscriptions:AssociateUser](#list_license-manager-user-subscriptions-action-AssociateUser)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
-  - **IAM action:**  [license-manager-user-subscriptions:TagResource](#list_license-manager-user-subscriptions-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+  - **IAM action:**  [license-manager-user-subscriptions:AssociateUser](#list_license-manager-user-subscriptions-action-AssociateUser) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
 
 - **   CreateLicenseServerEndpoint  **
   - **IAM action:**  [license-manager-user-subscriptions:CreateLicenseServerEndpoint](#list_license-manager-user-subscriptions-action-CreateLicenseServerEndpoint)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write

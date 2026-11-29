@@ -59,8 +59,10 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Access level:** Write
 
 - **   CreateConfiguredAudienceModelAssociation  **
-  - **IAM action:**  [cleanrooms:CreateConfiguredAudienceModelAssociation](#list_cleanrooms-action-CreateConfiguredAudienceModelAssociation)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
-  - **IAM action:**  [cleanrooms:TagResource](#list_cleanrooms-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+  - **IAM action:**  [cleanrooms:CreateConfiguredAudienceModelAssociation](#list_cleanrooms-action-CreateConfiguredAudienceModelAssociation) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
 
 - **   CreateConfiguredTable  **
   - **IAM action:**  [cleanrooms:CreateConfiguredTable](#list_cleanrooms-action-CreateConfiguredTable)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write

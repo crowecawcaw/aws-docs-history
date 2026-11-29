@@ -25,12 +25,32 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 
 
+- **   BatchGetFinancialRecord  **
+  - **IAM action:**  [payments:BatchGetFinancialRecord](#list_payments-action-BatchGetFinancialRecord)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
+  - **IAM action:**  [payments:GetPaymentStatus](#list_payments-action-GetPaymentStatus)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
+  - **IAM action:**  [aws-portal:ViewBilling](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html#user-permissions)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
+
 - **   GetAccountBalance  **
+  - **IAM action:**  [payments:GetAccountBalance](#list_payments-action-GetAccountBalance)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
+  - **IAM action:**  [payments:GetPaymentStatus](#list_payments-action-GetPaymentStatus)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
+  - **IAM action:**  [aws-portal:ViewBilling](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html#user-permissions)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
+
+- **   GetFinancialRecord  **
+  - **IAM action:**  [payments:GetFinancialRecord](#list_payments-action-GetFinancialRecord)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
   - **IAM action:**  [payments:GetPaymentStatus](#list_payments-action-GetPaymentStatus)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
   - **IAM action:**  [aws-portal:ViewBilling](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html#user-permissions)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
 
 - **   GetPaymentInstrument  **
   - **IAM action:**  [payments:GetPaymentInstrument](#list_payments-action-GetPaymentInstrument)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
+  - **IAM action:**  [aws-portal:ViewPaymentMethods](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html#user-permissions)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
+
+- **   ListFinancialRecords  **
+  - **IAM action:**  [payments:GetPaymentStatus](#list_payments-action-GetPaymentStatus)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
+  - **IAM action:**  [payments:ListFinancialRecords](#list_payments-action-ListFinancialRecords)  / **Condition key:**  / **Possible value(s):**  / **Access level:** List
+  - **IAM action:**  [aws-portal:ViewBilling](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html#user-permissions)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
+
+- **   ListPaymentInstruments  **
+  - **IAM action:**  [payments:ListPaymentInstruments](#list_payments-action-ListPaymentInstruments)  / **Condition key:**  / **Possible value(s):**  / **Access level:** List
   - **IAM action:**  [aws-portal:ViewPaymentMethods](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html#user-permissions)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
 
 
