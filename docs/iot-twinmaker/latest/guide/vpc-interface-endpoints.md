@@ -110,6 +110,20 @@ If you enable private DNS for the endpoint, you can make API requests to AWS IoT
   api.iottwinmaker.{{region}}.amazonaws.com
   ```
 
+If you require FIPS 140-3 validated cryptographic modules, use the following FIPS endpoints instead. Access AWS IoT TwinMaker through the same interface VPC endpoints with private DNS enabled, in the AWS Regions where AWS IoT TwinMaker supports FIPS endpoints. For more information about AWS IoT TwinMaker FIPS endpoints, see [AWS IoT TwinMaker endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/iot-twinmaker.html) in the *AWS General Reference Guide*.
++ For the data plane API operations, use the following FIPS endpoint. Replace {{region}} with your AWS Region.
+
+  ```bash
+  data.iottwinmaker-fips.{{region}}.amazonaws.com
+  ```
++ For the control plane API operations, use the following FIPS endpoint. Replace {{region}} with your AWS Region.
+
+  ```bash
+  api.iottwinmaker-fips.{{region}}.amazonaws.com
+  ```
+
+To use the FIPS endpoints with the AWS CLI and AWS SDKs, specify the FIPS endpoint hostname directly, or enable the FIPS endpoint configuration option instead. For example, set the `AWS_USE_FIPS_ENDPOINT` environment variable to `true`, or use the equivalent option for your SDK. For more information about dual-stack and FIPS endpoints, see [Dual-stack and FIPS endpoints](https://docs.aws.amazon.com/sdkref/latest/guide/feature-endpoints.html) in the *AWS SDKs and Tools Reference Guide*.
+
 If you disable private DNS for the endpoint, you must do the following to access AWS IoT TwinMaker through the endpoint:
 + Specify the VPC endpoint URL in API requests.
   + For the data plane API operations, use the following endpoint URL. Replace {{vpc-endpoint-id}} and {{region}} with your VPC endpoint ID and Region.
