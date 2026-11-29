@@ -15,7 +15,7 @@ The following table shows which common AWS Glue operations support the ORC forma
 | --- | --- | --- | --- | --- | 
 | Supported | Supported | Supported | Unsupported | Supported\* | 
 
-\*Supported in AWS Glue version 1.0\+
+<sup>\*</sup>Supported in AWS Glue version 1.0\+
 
 ## Example: Read ORC files or folders from S3
 <a name="aws-glue-programming-etl-format-orc-read"></a>

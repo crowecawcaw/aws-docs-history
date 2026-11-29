@@ -9,9 +9,11 @@ You can follow an auto upgrade with the job, its job runs, the evaluation record
 
 While the job is set to `auto`, `GetJob` returns `AutoUpgradeMetadata`. It shows the source version, the target version, the evaluation status, and the analysis ID. Use the analysis ID to approve or decline an upgrade and to get the summaries.
 
+To see this metadata, run the following command:
+
 ```bash
 aws glue get-job \
-  --job-name my-etl-job \
+  --job-name {{my-etl-job}} \
   --query 'Job.AutoUpgradeMetadata'
 ```
 
@@ -20,10 +22,12 @@ aws glue get-job \
 
 `GlueVersion` in the `GetJobRun` response shows the version that a run actually used, such as `4.0`. It never shows `auto`. Use it to tell apart runs on the current version, upgraded runs, and retries.
 
+To check the version a run used, run the following command:
+
 ```bash
 aws glue get-job-run \
-  --job-name my-etl-job \
-  --run-id jr_0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef \
+  --job-name {{my-etl-job}} \
+  --run-id {{jr_0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef}} \
   --query 'JobRun.{Version:GlueVersion,State:JobRunState,Attempt:Attempt}'
 ```
 
@@ -42,35 +46,41 @@ aws glue get-job-run \
 | `FAILED` | The upgrade failed, and AWS Glue set the job back to its previous version | Previous version | 
 | `STOPPED` | You declined, the request expired, you turned off auto upgrade, or you deleted the job | Current version | 
 
-The following command gets an evaluation.
+**To get an evaluation**
++ Run the following AWS CLI command:
 
-```bash
-aws glue get-job-upgrade-analysis \
-  --job-name my-etl-job \
-  --analysis-id ja-1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d
-```
+  ```bash
+  aws glue get-job-upgrade-analysis \
+    --job-name {{my-etl-job}} \
+    --analysis-id {{ja-1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d}}
+  ```
 
-To find the evaluations for a job, run the following command.
+**To find the evaluations for a job**
++ Run the following AWS CLI command:
 
-```bash
-aws glue list-job-upgrade-analyses \
-  --job-name my-etl-job \
-  --filter '{"AnalysisType": "AUTO_UPGRADE"}'
-```
+  ```bash
+  aws glue list-job-upgrade-analyses \
+    --job-name {{my-etl-job}} \
+    --filter '{"AnalysisType": "AUTO_UPGRADE"}'
+  ```
 
 ## Downloading the summary reports
 <a name="auto-version-upgrades-downloading-the-summary-reports"></a>
 
-For what each report contains, see [Summary reports](auto-version-upgrades-how-an-auto-upgrade-evaluation-works.md#auto-version-upgrades-summary-reports). To download the reports, do one of the following:
-+ **Console** – Choose the job, and then choose the **Upgrade Analysis** tab.
-+ **AWS CLI** – Run the following command. The `AutoUpgradeEligibilitySummary` and `AutoUpgradeEvaluationSummary` fields hold download URLs. The URLs are valid for 1 hour. To get new ones, run the command again.
+For what each report contains, see [Summary reports](auto-version-upgrades-how-an-auto-upgrade-evaluation-works.md#auto-version-upgrades-summary-reports).
 
-```bash
-aws glue get-job-upgrade-analysis \
-  --job-name my-etl-job \
-  --analysis-id ja-1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d \
-  --query '{Eligibility:AutoUpgradeEligibilitySummary,Evaluation:AutoUpgradeEvaluationSummary}'
-```
+**To download the reports (console)**
++ Choose the job, and then choose the **Upgrade Analysis** tab.
+
+**To download the reports (AWS CLI)**
++ Run the following AWS CLI command. The `AutoUpgradeEligibilitySummary` and `AutoUpgradeEvaluationSummary` fields hold download URLs. The URLs are valid for 1 hour. To get new ones, run the command again.
+
+  ```bash
+  aws glue get-job-upgrade-analysis \
+    --job-name {{my-etl-job}} \
+    --analysis-id {{ja-1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d}} \
+    --query '{Eligibility:AutoUpgradeEligibilitySummary,Evaluation:AutoUpgradeEvaluationSummary}'
+  ```
 
 ## Amazon EventBridge events
 <a name="auto-version-upgrades-amazon-eventbridge-events"></a>
@@ -87,7 +97,7 @@ AWS Glue sends an event at each step of an auto upgrade. You can use these event
 | `UPGRADE_RUN_SUCCEEDED` | An upgraded run passed validation | `currentVersion`, `targetVersion`, `analysisId`, `jobRunId`, `upgradeProgress` (upgraded runs that passed, out of the number needed) | 
 | `UPGRADE_RUN_FAILED` | An upgraded run failed or failed validation | `currentVersion`, `targetVersion`, `analysisId`, `jobRunId`, `failureReason` | 
 | `UPGRADE_COMPLETED` | The upgrade succeeded | `currentVersion` (previous), `newVersion`, `analysisId`, `outcome` (`GRADUATED`) | 
-| `UPGRADE_FAILED` | The upgrade failed and the job was set back to its previous version | `currentVersion`, `attemptedVersion`, `rollbackVersion`, `analysisId`, `outcome` (`FAILED`), `failureReason` | 
+| `UPGRADE_FAILED` | The upgrade failed and AWS Glue set the job back to its previous version | `currentVersion`, `attemptedVersion`, `rollbackVersion`, `analysisId`, `outcome` (`FAILED`), `failureReason` | 
 | `UPGRADE_STOPPED` | You turned off auto upgrade or deleted the job | `currentVersion`, `targetVersion`, `analysisId`, `stoppedReason` | 
 
 The following event pattern matches approval requests. You can use it in a rule that sends them to an Amazon SNS topic.

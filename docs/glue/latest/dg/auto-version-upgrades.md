@@ -11,7 +11,7 @@ If the job requires code or configuration changes, AWS Glue doesn't upgrade the 
 ## How auto upgrade works
 <a name="auto-version-upgrades-how-auto-upgrade-works"></a>
 
-For an existing job, auto upgrade has 4 phases.
+For an existing job, auto upgrade has four phases.
 
 ![Flow of an auto upgrade: observation, compatibility check and approval, upgrade validation, and completion. If a blocking issue is found, you decline, or an upgraded run fails, the job goes back to its previous version.](https://docs.aws.amazon.com/glue/latest/dg/images/auto-version-upgrades-flow.png)
 
@@ -20,23 +20,23 @@ For an existing job, auto upgrade has 4 phases.
 | Phase | What AWS Glue does | What you do | 
 | --- | --- | --- | 
 | 1. Observation | The job runs on its current version. AWS Glue records a baseline from these runs. | No action required. | 
-| 2. Compatibility check and approval | AWS Glue checks the job for known breaking changes. If none are found, you get an eligibility summary. | Review the summary. Approve or decline within 7 days. | 
+| 2. Compatibility check and approval | AWS Glue checks the job for known breaking changes. If AWS Glue finds none, you get an eligibility summary. | Review the summary. Approve or decline within 7 days. | 
 | 3. Upgrade validation | The next job runs use the latest stable version. AWS Glue compares each run with the baseline. | Monitor the upgraded runs. | 
 | 4. Completion | The job stays on the latest stable version. If a run failed, the job is back on its previous version. | Review the auto upgrade evaluation summary. | 
 
 If you create a new job with `GlueVersion` set to `auto`, the job skips these phases. It runs on the latest stable version from the start.
 
-Auto upgrade doesn't start extra job runs. There's no extra charge for auto upgrade. Each job run is billed at the normal rate.
+Auto upgrade doesn't start extra job runs. There's no extra charge for auto upgrade. AWS bills each job run at the normal rate. For pricing details, see [AWS Glue pricing](https://aws.amazon.com/glue/pricing).
 
 ## Before you start
 <a name="auto-version-upgrades-before-you-start"></a>
 
 Auto upgrade supports jobs that meet the following requirements:
-+ The job is a Spark ETL job (`glueetl`) on AWS Glue 2.0 or later. Streaming, Python shell, and Ray jobs aren't supported.
++ The job is a Spark ETL job (`glueetl`) on AWS Glue 2.0 or later. Auto upgrade doesn't support streaming, Python shell, and Ray jobs.
 + The job's `MaxRetries` parameter is set to 1 or higher. Job run queuing is turned off. If an upgraded run fails, AWS Glue uses the retry to run it on the previous version.
 + The job is safe to retry. If a run fails partway, you have a way to make sure that the retry doesn't duplicate or corrupt the output, or to clean up any partial output. For example, the job overwrites its output on a retry.
 
-## Get started
+## Getting started
 <a name="auto-version-upgrades-get-started"></a>
 
 **To create a new job with auto upgrade**
@@ -64,13 +64,13 @@ Auto upgrade supports jobs that meet the following requirements:
 1. To assess your jobs, enter a prompt such as the following. This step is read-only.
 
    ```text
-   Assess my Glue jobs in us-west-2 for auto upgrade. Use AWS profile my-profile.
+   Assess my Glue jobs in {{us-west-2}} for auto upgrade. Use AWS profile {{my-profile}}.
    ```
 
-1. To turn on auto upgrade and set up email notifications, enter a prompt such as the following.
+1. To turn on auto upgrade and set up email notifications, enter a prompt such as the following:
 
    ```text
-   Proceed with the eligible jobs, and set up auto upgrade email notifications to data-team@example.com.
+   Proceed with the eligible jobs, and set up auto upgrade email notifications to {{mary_major@example.com}}.
    ```
 
    This step sets `GlueVersion` to `auto` and creates the email resources. Your jobs keep running on their current version.
@@ -78,12 +78,13 @@ Auto upgrade supports jobs that meet the following requirements:
 1. When you get an approval request, review it with the agent. Then approve it. For example:
 
    ```text
-   Which of my Glue jobs in us-west-2 are waiting for upgrade approval?
+   Which of my Glue jobs in {{us-west-2}} are waiting for upgrade approval?
    ```
 
    ```text
-   Approve the upgrade for my-etl-job.
+   Approve the upgrade for {{my-etl-job}}.
    ```
+
 **Important**  
 Approval is the only step that moves a job to the latest stable version. Before you approve, review the eligibility summary, and confirm that the job is safe to retry.
 
@@ -94,43 +95,45 @@ For console steps and sample AWS CLI commands, see [Turning on auto upgrade with
 ## Considerations and limitations
 <a name="auto-version-upgrades-considerations-and-limitations"></a>
 
-Auto upgrade is available in the following AWS Regions:
+Auto upgrade is available in the following AWS Regions.
 
 
-| Region code | Region name | 
+| Region name | Region code | 
 | --- | --- | 
-| us-east-1 | US East (N. Virginia) | 
-| us-east-2 | US East (Ohio) | 
-| us-west-1 | US West (N. California) | 
-| us-west-2 | US West (Oregon) | 
-| af-south-1 | Africa (Cape Town) | 
-| ap-east-1 | Asia Pacific (Hong Kong) | 
-| ap-east-2 | Asia Pacific (Taipei) | 
-| ap-northeast-1 | Asia Pacific (Tokyo) | 
-| ap-northeast-2 | Asia Pacific (Seoul) | 
-| ap-northeast-3 | Asia Pacific (Osaka) | 
-| ap-south-1 | Asia Pacific (Mumbai) | 
-| ap-south-2 | Asia Pacific (Hyderabad) | 
-| ap-southeast-1 | Asia Pacific (Singapore) | 
-| ap-southeast-2 | Asia Pacific (Sydney) | 
-| ap-southeast-3 | Asia Pacific (Jakarta) | 
-| ap-southeast-4 | Asia Pacific (Melbourne) | 
-| ap-southeast-5 | Asia Pacific (Malaysia) | 
-| ap-southeast-6 | Asia Pacific (New Zealand) | 
-| ap-southeast-7 | Asia Pacific (Thailand) | 
-| ca-central-1 | Canada (Central) | 
-| ca-west-1 | Canada West (Calgary) | 
-| eu-central-1 | Europe (Frankfurt) | 
-| eu-central-2 | Europe (Zurich) | 
-| eu-north-1 | Europe (Stockholm) | 
-| eu-south-1 | Europe (Milan) | 
-| eu-south-2 | Europe (Spain) | 
-| eu-west-1 | Europe (Ireland) | 
-| eu-west-2 | Europe (London) | 
-| eu-west-3 | Europe (Paris) | 
-| il-central-1 | Israel (Tel Aviv) | 
-| mx-central-1 | Mexico (Central) | 
-| sa-east-1 | South America (São Paulo) | 
+| US East (N. Virginia) | `us-east-1` | 
+| US East (Ohio) | `us-east-2` | 
+| US West (N. California) | `us-west-1` | 
+| US West (Oregon) | `us-west-2` | 
+| Africa (Cape Town) | `af-south-1` | 
+| Asia Pacific (Hong Kong) | `ap-east-1` | 
+| Asia Pacific (Hyderabad) | `ap-south-2` | 
+| Asia Pacific (Jakarta) | `ap-southeast-3` | 
+| Asia Pacific (Malaysia) | `ap-southeast-5` | 
+| Asia Pacific (Melbourne) | `ap-southeast-4` | 
+| Asia Pacific (Mumbai) | `ap-south-1` | 
+| Asia Pacific (New Zealand) | `ap-southeast-6` | 
+| Asia Pacific (Osaka) | `ap-northeast-3` | 
+| Asia Pacific (Seoul) | `ap-northeast-2` | 
+| Asia Pacific (Singapore) | `ap-southeast-1` | 
+| Asia Pacific (Sydney) | `ap-southeast-2` | 
+| Asia Pacific (Taipei) | `ap-east-2` | 
+| Asia Pacific (Thailand) | `ap-southeast-7` | 
+| Asia Pacific (Tokyo) | `ap-northeast-1` | 
+| Canada (Central) | `ca-central-1` | 
+| Canada West (Calgary) | `ca-west-1` | 
+| Europe (Frankfurt) | `eu-central-1` | 
+| Europe (Ireland) | `eu-west-1` | 
+| Europe (London) | `eu-west-2` | 
+| Europe (Milan) | `eu-south-1` | 
+| Europe (Paris) | `eu-west-3` | 
+| Europe (Spain) | `eu-south-2` | 
+| Europe (Stockholm) | `eu-north-1` | 
+| Europe (Zurich) | `eu-central-2` | 
+| Israel (Tel Aviv) | `il-central-1` | 
+| Mexico (Central) | `mx-central-1` | 
+| South America (São Paulo) | `sa-east-1` | 
+
+Keep the following considerations and limitations in mind:
 + **One evaluation at a time** – A job can have one evaluation at a time. A job that runs Upgrade with AI can't use auto upgrade.
 + **Jobs that run rarely** – Auto upgrade uses the job's own runs. So these jobs take longer.
 + **Changes during an evaluation** – Avoid changing the job's script or output during an evaluation. A change can make the baseline out of date, and the evaluation can then fail.

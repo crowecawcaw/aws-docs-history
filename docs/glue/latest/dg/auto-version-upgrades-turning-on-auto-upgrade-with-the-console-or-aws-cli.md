@@ -2,10 +2,12 @@
 
 # Turning on auto upgrade with the console or AWS CLI
 
-This section describes how to turn on auto upgrade for a new job or an existing job. The `GlueVersion` value is case sensitive. Use lowercase `auto`.
+This section describes how to turn on auto upgrade for a new job or an existing job. The `GlueVersion` value is case-sensitive. Use lowercase `auto`.
 
-## To create a new job with auto upgrade (console)
-<a name="auto-version-upgrades-to-create-a-new-job-with-auto-upgrade-console"></a>
+## Creating a new job with auto upgrade
+<a name="auto-version-upgrades-creating-a-new-job-with-auto-upgrade"></a>
+
+**To create a new job with auto upgrade (console)**
 
 1. Open the [AWS Glue console](https://console.aws.amazon.com/glue/).
 
@@ -19,22 +21,22 @@ This section describes how to turn on auto upgrade for a new job or an existing 
 
 1. Choose **Save**.
 
-## To create a new job with auto upgrade (AWS CLI)
-<a name="auto-version-upgrades-to-create-a-new-job-with-auto-upgrade-aws-cli"></a>
+**To create a new job with auto upgrade (AWS CLI)**
++ The following command creates a job with auto upgrade turned on:
 
-The following command creates a job with auto upgrade turned on.
+  ```bash
+  aws glue create-job \
+    --name {{my-etl-job}} \
+    --role arn:aws:iam::{{111122223333}}:role/{{MyGlueJobRole}} \
+    --command '{"Name": "glueetl", "ScriptLocation": "s3://{{amzn-s3-demo-bucket}}/scripts/{{my-etl-job}}.py"}' \
+    --glue-version auto \
+    --max-retries 1
+  ```
 
-```bash
-aws glue create-job \
-  --name my-etl-job \
-  --role arn:aws:iam::111122223333:role/MyGlueJobRole \
-  --command '{"Name": "glueetl", "ScriptLocation": "s3://amzn-s3-demo-bucket/scripts/my-etl-job.py"}' \
-  --glue-version auto \
-  --max-retries 1
-```
+## Turning on auto upgrade for an existing job
+<a name="auto-version-upgrades-turning-on-auto-upgrade-for-an-existing-job"></a>
 
-## To turn on auto upgrade for an existing job (console)
-<a name="auto-version-upgrades-to-turn-on-auto-upgrade-for-an-existing-job-console"></a>
+**To turn on auto upgrade for an existing job (console)**
 
 1. Open the [AWS Glue console](https://console.aws.amazon.com/glue/).
 
@@ -48,21 +50,19 @@ aws glue create-job \
 
 1. Choose **Save**.
 
-## To turn on auto upgrade for an existing job (AWS CLI)
-<a name="auto-version-upgrades-to-turn-on-auto-upgrade-for-an-existing-job-aws-cli"></a>
+**To turn on auto upgrade for an existing job (AWS CLI)**
++ Set `GlueVersion` to `auto` and `MaxRetries` to 1 or higher. `update-job` replaces the whole job definition, so include every setting that you want to keep.
 
-Set `GlueVersion` to `auto` and `MaxRetries` to 1 or higher. `update-job` replaces the whole job definition, so include every setting that you want to keep.
-
-```bash
-aws glue update-job \
-  --job-name my-etl-job \
-  --job-update '{
-    "Role": "arn:aws:iam::111122223333:role/MyGlueJobRole",
-    "Command": {"Name": "glueetl", "ScriptLocation": "s3://amzn-s3-demo-bucket/scripts/my-etl-job.py"},
-    "GlueVersion": "auto",
-    "MaxRetries": 1
-  }'
-```
+  ```bash
+  aws glue update-job \
+    --job-name {{my-etl-job}} \
+    --job-update '{
+      "Role": "arn:aws:iam::{{111122223333}}:role/{{MyGlueJobRole}}",
+      "Command": {"Name": "glueetl", "ScriptLocation": "s3://{{amzn-s3-demo-bucket}}/scripts/{{my-etl-job}}.py"},
+      "GlueVersion": "auto",
+      "MaxRetries": 1
+    }'
+  ```
 
 If the job doesn't meet the prerequisites, the command fails with `InvalidInputException` and a message that names the problem.
 
@@ -78,8 +78,8 @@ Alternatively, consider Upgrade with AI. For more information, see [Generative A
 
 To stop using auto upgrade on a job, set `GlueVersion` to a specific version. For more information, see [Disabling auto upgrade](auto-version-upgrades-managing-auto-upgrade.md#auto-version-upgrades-disabling-auto-upgrade).
 
-To remove a job that you created only to try auto upgrade, delete the job. For example, run the following command.
+To remove a job that you created only to try auto upgrade, delete the job. For example, run the following command:
 
 ```bash
-aws glue delete-job --job-name my-etl-job
+aws glue delete-job --job-name {{my-etl-job}}
 ```
