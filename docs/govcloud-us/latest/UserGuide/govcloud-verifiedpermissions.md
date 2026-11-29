@@ -13,7 +13,8 @@ Amazon Verified Permissions is a scalable, fine-grained permissions management a
 
 ## How Amazon Verified Permissions differs
 <a name="feature-diffs"></a>
-+ Identity sources, including Amazon Cognito user pools, are not available to Verified Permissions policy stores.
+
+There are no differences for this service.
 
 ## Documentation
 <a name="govcloud-docs-79"></a>
