@@ -6,6 +6,7 @@ The following table describes the documentation updates for Outposts racks.
 
 | Change | Description | Date | 
 | --- |--- |--- |
+| [Workload continuity](https://docs.aws.amazon.com/outposts/latest/network-userguide/workload-continuity.html) | New guidance for keeping Amazon EC2 instances on single-rack and multi-rack second-generation Outposts racks running for up to 30 days if the service link to the AWS Region is disconnected. | November 20, 2026 | 
 | [Decommissioning Outposts racks](https://docs.aws.amazon.com/outposts/latest/network-userguide/term-end-racks.html) | You can submit a decommission request for the single-rack and the multi-rack configuration from the AWS Outposts console. A request applies to the entire Outpost, so you cannot decommission an individual compute rack in a multi-rack Outpost. The preparation steps now list the Amazon S3 and local gateway resources that block a decommission request. | November 10, 2026 | 
 | [AWS Outposts supports external block volumes from Dell and HPE storage arrays](https://docs.aws.amazon.com/outposts/latest/network-userguide/outpost-third-party-block-storage.html) | You can use external block data and boot volumes backed by third-party vendors such as, Dell PowerStore and HPE Alletra Storage MP B10000. | September 30, 2025 | 
 | [Support for AWS services](https://docs.aws.amazon.com/outposts/latest/network-userguide/what-is-outposts.html#second-gen-rack-service-available) | AWS Outposts supports AWS services based on the AWS Region in which your Outpost operates. | September 18, 2025 | 
