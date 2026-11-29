@@ -6,6 +6,9 @@ Secrets Manager uses [envelope encryption](security-encryption.md) with AWS KMS 
 
 You can change the encryption key for your secret. For example, if you want to [access the secret from another account](auth-and-access_examples_cross.md), and the secret is currently encrypted using the AWS managed key `aws/secretsmanager`, you can switch to a customer managed key. 
 
+**Important**  
+If the secret is [managed by another AWS service](service-linked-secrets.md), check that service's documentation before you change the encryption key. The managing service might not have permission to use a customer managed key, which can prevent it from reading the secret. For example, AWS Site-to-Site VPN pre-shared key secrets support only the AWS managed key `aws/secretsmanager`.
+
 **Tip**  
 If you want to rotate your customer managed key, we recommend using AWS KMS automatic key rotation. For more information, see [Rotating AWS KMS keys](https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html).
 

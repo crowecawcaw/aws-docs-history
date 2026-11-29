@@ -54,9 +54,9 @@ To download a pre-built binary of the AWS Workload Credentials Provider, use the
 
 | Platform | Architecture | Download URL | Checksum (SHA-256) | 
 | --- | --- | --- | --- | 
-| Linux | x86-64 | [Download for Linux x86-64 (3.2.0)](https://artifacts.awcp.global.on.aws/3.2.0/x86_64-unknown-linux-gnu/aws-workload-credentials-provider) | bccc74d27cd6da97937c131b028e6a9deae945b4cbec77c6fe63a27d465447e3 | 
-| Linux | AArch64 | [Download for Linux AArch64 (3.2.0)](https://artifacts.awcp.global.on.aws/3.2.0/aarch64-unknown-linux-gnu/aws-workload-credentials-provider) | 3d939c48b9f1cc061027522398f744d2bc34900c862d6bdfb94fcab37aee9dc3 | 
-| Windows | x86-64 | [Download for Windows x86-64 (3.2.0)](https://artifacts.awcp.global.on.aws/3.2.0/x86_64-pc-windows-msvc/aws-workload-credentials-provider.exe) | 06e97a10dd58d88ec54d6dc57b3f1aade43fab9164e72c813373d5532daa4849 | 
+| Linux | x86-64 | [Download for Linux x86-64 (4.0.1)](https://artifacts.awcp.global.on.aws/4.0.1/x86_64-unknown-linux-gnu/aws-workload-credentials-provider) | 4376ab67524543edc366867508ae446b9c52446a48eca8f1e96e32a51d3b8607 | 
+| Linux | AArch64 | [Download for Linux AArch64 (4.0.1)](https://artifacts.awcp.global.on.aws/4.0.1/aarch64-unknown-linux-gnu/aws-workload-credentials-provider) | ba4fb35ec460cd19913fa8bb9651640fe8e962cc5b36917a389021bc6b19bc4f | 
+| Windows | x86-64 | [Download for Windows x86-64 (4.0.1)](https://artifacts.awcp.global.on.aws/4.0.1/x86_64-pc-windows-msvc/aws-workload-credentials-provider.exe) | bbcd4a99185a294d1abe35853c46890f099dc603dd662faec0731c9203394392 | 
 
 ## Build the AWS Workload Credentials Provider from source
 <a name="workload-credentials-provider-build"></a>

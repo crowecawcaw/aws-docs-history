@@ -27,6 +27,7 @@ Secret ARN : arn:aws:us-east-1:ServiceID!MySecret-a1b2c3
 + `pcs` – [How AWS Parallel Computing Service uses AWS Secrets Manager](integrating_how-services-use-secrets_pcs.md)
 + `rds` – [How Amazon RDS uses AWS Secrets Manager](integrating_how-services-use-secrets_RDS.md)
 + `redshift` – [How Amazon Redshift uses AWS Secrets Manager](integrating_how-services-use-secrets_RS.md)
++ `s2svpn` – [AWS Site-to-Site VPN pre-shared keys](https://docs.aws.amazon.com/vpn/latest/s2svpn/enhanced-security.html)
 + `sqlworkbench` – [Amazon Redshift query editor v2](integrating_how-services-use-secrets_sqlworkbench.md)
 
 To find secrets that are managed by other AWS services, see [Find managed secrets](manage_search-secret.md).
