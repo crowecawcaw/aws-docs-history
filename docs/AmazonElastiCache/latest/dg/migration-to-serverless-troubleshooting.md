@@ -26,7 +26,10 @@ Check the migration's events before you plan to start the data sync again.
 After cutover has begun, you can no longer stop the data sync. While the migration is in `cutting-over`, `StopMigration` fails with `InvalidServerlessCacheStateFault`. With automatic cutover, ElastiCache accepts a `StopMigration` call made during `syncing`. If cutover begins before the stop takes effect, the cutover continues, and the completion event reports that the stop was ignored.
 
 **To stop the data sync (console)**
-+ On the migration details page, choose **Stop**. **Stop** is available only while **Current state** is **Data sync in progress**. While the data sync stops, the **Current state** is **Stopping**.
+
+1. On the migration details page, choose **Stop**. **Stop** is available only while **Current state** is **Data sync in progress**.
+
+1. In the **Stop migration** dialog box, choose **Stop**. The dialog notes that data already synced stays on your target and that migration charges continue until you complete the migration. While the data sync stops, the **Current state** is **Stopping**.
 
 **To stop the data sync (AWS CLI)**
 
@@ -92,7 +95,10 @@ When the prepare step fails, the target cache's **Events** tab shows the reason.
 | --- | --- | 
 | "The serverless cache must have no keys before migration can begin." | Your target contains data. Run FLUSHALL on the target before you prepare the migration, or choose an empty cache. | 
 | "The serverless cache is not yet ready for migration. Please try again later." | Wait, and then prepare the migration again. | 
-| "Unable to connect to source cluster." | This reason covers several causes. Check each of the following:+  The source security group allows inbound TCP on the source port from the target cache's security group or subnets. <br />+  Each source node binds to its private IP address and reports a reachable address in its cluster topology. <br />+  The source address is a private IP address or a host name that resolves through public DNS. <br />+  Protected mode is off on a source that has no password. <br />+  The migration user has every permission in [Permissions for the migration user](migration-to-serverless-auth.md#migration-to-serverless-auth-permissions).  | 
+| "Unable to connect to source cluster." | This reason covers several causes. Check each of the following:+  The source security group allows inbound TCP on the source port from the target cache's security group or subnets. <br />+  Each source node binds to its private IP address and reports a reachable address in its cluster topology. <br />+  Protected mode is off on a source that has no password.  | 
+| "Unable to resolve source cluster hostname. Hostnames that resolve only in your VPC's private DNS are not supported. Use the node IP address or a publicly resolvable hostname." | Enter the private IP address of a source node, or a host name that resolves through public DNS. If you entered an IP address, check that each source node reports a reachable address in its cluster topology. For more information, see [Network requirements](migration-to-serverless-prerequisites.md#migration-to-serverless-network-requirements). | 
+| "The migration user is missing ACL permissions. Grant it all the permissions listed in the user guide on every source node. If you did not provide credentials, the migration user is the default user." | Grant every permission in [Permissions for the migration user](migration-to-serverless-auth.md#migration-to-serverless-auth-permissions) on every node in your source. The event does not name the missing permission or the node. | 
+| "Source cluster does not accept PSYNC replication. If you renamed or disabled PSYNC on your source, restore it before you migrate." | Check that no node in your source renames or disables PSYNC. For more information, see the replication commands requirement in [Source cache requirements](migration-to-serverless-prerequisites.md#migration-to-serverless-source-requirements). | 
 | An access denied message for the secret | The secret's resource policy grants secretsmanager:GetSecretValue to elasticache.amazonaws.com, the key policy grants kms:Decrypt, neither statement has an aws:SourceAccount or aws:SourceArn condition, and your IAM identity has secretsmanager:GetSecretValue, kms:Decrypt and ec2:DescribeSubnets. | 
 | A subnet message that names Availability Zones | Create a new target cache with a subnet in each Availability Zone that the message names, and prepare the migration again. | 
 | A failure after you provide TLS settings | Provide the PEM-encoded CA certificates with verify-ca. The event might not name the certificate authority. | 
