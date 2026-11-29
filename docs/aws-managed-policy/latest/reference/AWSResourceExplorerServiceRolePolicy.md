@@ -15,13 +15,13 @@ This policy is attached to a service-linked role that allows the service to perf
 <a name="AWSResourceExplorerServiceRolePolicy-details"></a>
 + **Type**: Service-linked role policy 
 + **Creation time**: October 25, 2022, 20:35 UTC 
-+ **Edited time:** November 19, 2026, 23:57 UTC
++ **Edited time:** November 26, 2026, 00:37 UTC
 + **ARN**: `arn:aws:iam::aws:policy/aws-service-role/AWSResourceExplorerServiceRolePolicy`
 
 ## Policy version
 <a name="AWSResourceExplorerServiceRolePolicy-version"></a>
 
-**Policy version:** v61 (default)
+**Policy version:** v62 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -3458,6 +3458,7 @@ The policy's default version is the version that defines the permissions for the
         "rds:DescribeEngineDefaultClusterParameters",
         "rds:DescribeEngineDefaultParameters",
         "rds:DescribeIntegrations",
+        "rds:DescribeSchemas",
         "rds:DescribeTenantDatabases",
         "rds:ListTagsForResource",
         "redshift-serverless:GetNamespace",

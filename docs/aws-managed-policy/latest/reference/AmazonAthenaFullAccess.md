@@ -15,13 +15,13 @@ You can attach `AmazonAthenaFullAccess` to your users, groups, and roles.
 <a name="AmazonAthenaFullAccess-details"></a>
 + **Type**: AWS managed policy 
 + **Creation time**: November 30, 2016, 16:46 UTC 
-+ **Edited time:** February 12, 2026, 18:03 UTC
++ **Edited time:** November 26, 2026, 00:07 UTC
 + **ARN**: `arn:aws:iam::aws:policy/AmazonAthenaFullAccess`
 
 ## Policy version
 <a name="AmazonAthenaFullAccess-version"></a>
 
-**Policy version:** v15 (default)
+**Policy version:** v16 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -172,6 +172,21 @@ The policy's default version is the version that defines the permissions for the
       "Resource" : [
         "*"
       ]
+    },
+    {
+      "Sid" : "AthenaServiceLinkedRolePermissions",
+      "Effect" : "Allow",
+      "Action" : [
+        "iam:CreateServiceLinkedRole"
+      ],
+      "Resource" : [
+        "arn:aws:iam::*:role/aws-service-role/ops.athena.amazonaws.com/AWSServiceRoleForAmazonAthena"
+      ],
+      "Condition" : {
+        "StringEquals" : {
+          "iam:AWSServiceName" : "ops.athena.amazonaws.com"
+        }
+      }
     }
   ]
 }

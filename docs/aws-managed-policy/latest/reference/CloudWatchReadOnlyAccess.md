@@ -15,13 +15,13 @@ You can attach `CloudWatchReadOnlyAccess` to your users, groups, and roles.
 <a name="CloudWatchReadOnlyAccess-details"></a>
 + **Type**: AWS managed policy 
 + **Creation time**: February 06, 2015, 18:40 UTC 
-+ **Edited time:** November 11, 2026, 13:47 UTC
++ **Edited time:** November 24, 2026, 23:47 UTC
 + **ARN**: `arn:aws:iam::aws:policy/CloudWatchReadOnlyAccess`
 
 ## Policy version
 <a name="CloudWatchReadOnlyAccess-version"></a>
 
-**Policy version:** v27 (default)
+**Policy version:** v29 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -49,6 +49,7 @@ The policy's default version is the version that defines the permissions for the
         "cloudwatch:List*",
         "cloudwatch:CreateOneTimeDeepLinkCode",
         "cloudwatch:DetectGroupOutliers",
+        "cloudwatch:StartMonitoringAssessment",
         "logs:Get*",
         "logs:List*",
         "logs:StartQuery",
@@ -130,6 +131,14 @@ The policy's default version is the version that defines the permissions for the
         "arn:aws:resource-explorer-2:*::view/AWSServiceViewForApplicationSignals/service-view",
         "arn:aws:resource-explorer-2:*::view/AWSServiceViewForApplicationSignalsOrgScopeProd/service-view"
       ]
+    },
+    {
+      "Sid" : "CloudWatchDevOpsAgentListPermissions",
+      "Effect" : "Allow",
+      "Action" : [
+        "aidevops:ListAgentSpaces"
+      ],
+      "Resource" : "*"
     }
   ]
 }

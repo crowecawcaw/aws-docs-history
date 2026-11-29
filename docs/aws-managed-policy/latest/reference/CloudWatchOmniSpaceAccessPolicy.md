@@ -15,13 +15,13 @@ You can attach `CloudWatchOmniSpaceAccessPolicy` to your users, groups, and role
 <a name="CloudWatchOmniSpaceAccessPolicy-details"></a>
 + **Type**: AWS managed policy 
 + **Creation time**: September 22, 2026, 01:47 UTC 
-+ **Edited time:** November 19, 2026, 23:37 UTC
++ **Edited time:** November 25, 2026, 19:47 UTC
 + **ARN**: `arn:aws:iam::aws:policy/CloudWatchOmniSpaceAccessPolicy`
 
 ## Policy version
 <a name="CloudWatchOmniSpaceAccessPolicy-version"></a>
 
-**Policy version:** v5 (default)
+**Policy version:** v6 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -60,6 +60,12 @@ The policy's default version is the version that defines the permissions for the
         "cloudwatch:UpdateAlert",
         "cloudwatch:DeleteAlert",
         "cloudwatch:ListAlerts",
+        "cloudwatch:CreateOmniSlo",
+        "cloudwatch:GetOmniSlo",
+        "cloudwatch:UpdateOmniSlo",
+        "cloudwatch:DeleteOmniSlo",
+        "cloudwatch:ListOmniSlos",
+        "cloudwatch:BatchGetOmniSloReport",
         "cloudwatch:CreateOmniDashboard",
         "cloudwatch:GetOmniDashboard",
         "cloudwatch:UpdateOmniDashboard",
@@ -76,6 +82,11 @@ The policy's default version is the version that defines the permissions for the
         "cloudwatch:UpdateView",
         "cloudwatch:DeleteView",
         "cloudwatch:ListViews",
+        "cloudwatch:CreateLookup",
+        "cloudwatch:GetLookup",
+        "cloudwatch:UpdateLookup",
+        "cloudwatch:DeleteLookup",
+        "cloudwatch:ListLookups",
         "cloudwatch:GetPreferences",
         "cloudwatch:UpdatePreferences",
         "cloudwatch:CreateOmniThread",
@@ -89,12 +100,25 @@ The policy's default version is the version that defines the permissions for the
         "cloudwatch:UpdateOmniAgentAsset",
         "cloudwatch:ListOmniAgentAssets",
         "cloudwatch:DeleteOmniAgentAsset",
+        "cloudwatch:CreateExperiment",
+        "cloudwatch:GetExperiment",
+        "cloudwatch:UpdateExperiment",
+        "cloudwatch:DeleteExperiment",
+        "cloudwatch:ListExperiments",
+        "cloudwatch:StartExperimentRun",
+        "cloudwatch:StopExperimentRun",
+        "cloudwatch:GetExperimentRun",
+        "cloudwatch:ListExperimentRuns",
+        "cloudwatch:DeleteExperimentRun",
         "cloudwatch:SubmitFeedback",
+        "cloudwatch:ListObservations",
+        "cloudwatch:ListAnomalies",
         "cloudwatch:CreateIntegration",
         "cloudwatch:UpdateIntegration",
         "cloudwatch:GetIntegration",
         "cloudwatch:DeleteIntegration",
         "cloudwatch:ListIntegrations",
+        "cloudwatch:ListIntegrationTargets",
         "cloudwatch:InvokeIntegration",
         "cloudwatch:GetIntelligenceConfiguration",
         "cloudwatch:PutIntelligenceConfiguration",
@@ -131,7 +155,10 @@ The policy's default version is the version that defines the permissions for the
         "arn:aws:cloudwatch:*:*:view/*",
         "arn:aws:cloudwatch:*:*:integration/*",
         "arn:aws:cloudwatch:*:*:dataset/*",
-        "arn:aws:cloudwatch:*:*:omni-agent-asset/*"
+        "arn:aws:cloudwatch:*:*:omni-agent-asset/*",
+        "arn:aws:cloudwatch:*:*:experiment/*",
+        "arn:aws:cloudwatch:*:*:omni-slo/*",
+        "arn:aws:cloudwatch:*:*:lookup/*"
       ]
     },
     {
@@ -234,6 +261,29 @@ The policy's default version is the version that defines the permissions for the
         },
         "StringLike" : {
           "kms:EncryptionContext:aws:cloudwatch:arn" : "arn:aws:cloudwatch:*:${aws:PrincipalAccount}:dataset/*"
+        }
+      }
+    },
+    {
+      "Sid" : "KmsCryptoOpsForLookups",
+      "Effect" : "Allow",
+      "Action" : [
+        "kms:Decrypt",
+        "kms:GenerateDataKey"
+      ],
+      "Resource" : "arn:aws:kms:*:*:key/*",
+      "Condition" : {
+        "ForAnyValue:StringEquals" : {
+          "aws:CalledVia" : [
+            "cloudwatch.amazonaws.com"
+          ]
+        },
+        "StringEquals" : {
+          "aws:ResourceAccount" : "${aws:PrincipalAccount}",
+          "aws:ResourceTag/cw-omni" : "true"
+        },
+        "StringLike" : {
+          "kms:EncryptionContext:aws:cloudwatch:arn" : "arn:aws:cloudwatch:*:${aws:PrincipalAccount}:lookup/*"
         }
       }
     },
@@ -642,11 +692,63 @@ The policy's default version is the version that defines the permissions for the
       }
     },
     {
+      "Sid" : "AgentCorePrimitiveReads",
+      "Effect" : "Allow",
+      "Action" : [
+        "bedrock-agentcore:GetMemory",
+        "bedrock-agentcore:GetGateway",
+        "bedrock-agentcore:GetBrowser",
+        "bedrock-agentcore:GetCodeInterpreter",
+        "bedrock-agentcore:GetPaymentManager",
+        "bedrock-agentcore:GetOauth2CredentialProvider",
+        "bedrock-agentcore:GetApiKeyCredentialProvider",
+        "bedrock-agentcore:GetPaymentCredentialProvider",
+        "bedrock-agentcore:ListGatewayTargets",
+        "bedrock-agentcore:GetGatewayTarget",
+        "bedrock-agentcore:GetPolicyEngine"
+      ],
+      "Resource" : [
+        "arn:aws:bedrock-agentcore:*:*:memory/*",
+        "arn:aws:bedrock-agentcore:*:*:gateway/*",
+        "arn:aws:bedrock-agentcore:*:*:browser-custom/*",
+        "arn:aws:bedrock-agentcore:*:*:code-interpreter-custom/*",
+        "arn:aws:bedrock-agentcore:*:*:payment-manager/*",
+        "arn:aws:bedrock-agentcore:*:*:token-vault/*",
+        "arn:aws:bedrock-agentcore:*:*:policy-engine/*"
+      ],
+      "Condition" : {
+        "StringEquals" : {
+          "aws:ResourceAccount" : "${aws:PrincipalAccount}"
+        }
+      }
+    },
+    {
+      "Sid" : "BedrockKnowledgeBaseReads",
+      "Effect" : "Allow",
+      "Action" : [
+        "bedrock:GetKnowledgeBase"
+      ],
+      "Resource" : "arn:aws:bedrock:*:*:knowledge-base/*",
+      "Condition" : {
+        "StringEquals" : {
+          "aws:ResourceAccount" : "${aws:PrincipalAccount}"
+        }
+      }
+    },
+    {
       "Sid" : "BedrockFoundationModelDiscovery",
       "Effect" : "Allow",
       "Action" : [
         "bedrock:ListFoundationModels",
         "bedrock:ListInferenceProfiles"
+      ],
+      "Resource" : "*"
+    },
+    {
+      "Sid" : "PriceListModelPrices",
+      "Effect" : "Allow",
+      "Action" : [
+        "pricing:GetProducts"
       ],
       "Resource" : "*"
     },
@@ -887,6 +989,90 @@ The policy's default version is the version that defines the permissions for the
       "Condition" : {
         "ForAnyValue:StringEquals" : {
           "aws:CalledVia" : "cloudwatch.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Sid" : "SnsTopicReadForIntelligenceNotifications",
+      "Effect" : "Allow",
+      "Action" : "sns:GetTopicAttributes",
+      "Resource" : "arn:aws:sns:*:*:*",
+      "Condition" : {
+        "ForAnyValue:StringEquals" : {
+          "aws:CalledVia" : [
+            "cloudwatch.amazonaws.com"
+          ]
+        }
+      }
+    },
+    {
+      "Sid" : "ObservabilityAdminTelemetryStatusReads",
+      "Effect" : "Allow",
+      "Action" : [
+        "observabilityadmin:GetTelemetryEvaluationStatus",
+        "observabilityadmin:ListTelemetryRules"
+      ],
+      "Resource" : "*"
+    },
+    {
+      "Sid" : "AwsEventsTelemetryRuleManagement",
+      "Effect" : "Allow",
+      "Action" : [
+        "observabilityadmin:GetTelemetryRule",
+        "observabilityadmin:CreateTelemetryRule",
+        "observabilityadmin:UpdateTelemetryRule",
+        "observabilityadmin:DeleteTelemetryRule"
+      ],
+      "Resource" : "arn:aws:observabilityadmin:*:*:telemetry-rule/CloudWatchOmniEvents",
+      "Condition" : {
+        "StringEquals" : {
+          "aws:ResourceAccount" : "${aws:PrincipalAccount}"
+        }
+      }
+    },
+    {
+      "Sid" : "AwsEventsTelemetryEvaluation",
+      "Effect" : "Allow",
+      "Action" : "observabilityadmin:StartTelemetryEvaluation",
+      "Resource" : "*"
+    },
+    {
+      "Sid" : "AwsEventsObservabilityAdminConfigRecorder",
+      "Effect" : "Allow",
+      "Action" : "config:PutServiceLinkedConfigurationRecorder",
+      "Resource" : "arn:aws:config:*:*:configuration-recorder/AWSConfigurationRecorderForObservabilityAdmin/*",
+      "Condition" : {
+        "ForAnyValue:StringEquals" : {
+          "aws:CalledVia" : [
+            "observabilityadmin.amazonaws.com"
+          ]
+        },
+        "StringEquals" : {
+          "aws:ResourceAccount" : "${aws:PrincipalAccount}",
+          "config:ConfigurationRecorderServicePrincipal" : "observabilityadmin.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Sid" : "AwsEventsObservabilityAdminServiceLinkedRoles",
+      "Effect" : "Allow",
+      "Action" : "iam:CreateServiceLinkedRole",
+      "Resource" : [
+        "arn:aws:iam::*:role/aws-service-role/observabilityadmin.amazonaws.com/AWSServiceRoleForObservabilityAdmin",
+        "arn:aws:iam::*:role/aws-service-role/telemetry-enablement.observabilityadmin.amazonaws.com/AWSServiceRoleForObservabilityAdmin_TelemetryEnablement"
+      ],
+      "Condition" : {
+        "ForAnyValue:StringEquals" : {
+          "aws:CalledVia" : [
+            "observabilityadmin.amazonaws.com"
+          ]
+        },
+        "StringEquals" : {
+          "aws:ResourceAccount" : "${aws:PrincipalAccount}",
+          "iam:AWSServiceName" : [
+            "observabilityadmin.amazonaws.com",
+            "telemetry-enablement.observabilityadmin.amazonaws.com"
+          ]
         }
       }
     }
