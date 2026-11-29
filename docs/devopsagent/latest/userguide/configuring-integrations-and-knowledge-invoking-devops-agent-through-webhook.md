@@ -75,7 +75,7 @@ Because the timestamp is included in the signature, HMAC also provides replay pr
 
 1. Go to the **Capabilities** tab
 
-1. In the **Webhook** section, choose **Configure**
+1. Find the webhook tables on the **Capabilities** tab. Generic webhooks are in the **Agent Space Webhook** table. Integration webhooks are in the **Capability Webhooks** table.
 
 ### Step 2: Generate webhook credentials
 <a name="step-2-generate-webhook-credentials"></a>

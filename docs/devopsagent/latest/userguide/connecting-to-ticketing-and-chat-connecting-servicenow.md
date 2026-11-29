@@ -78,6 +78,8 @@ If you only need to send new incidents to AWS DevOps Agent, set the rule to run 
 
 1. Navigate to the “Advanced” tab and add the following webhook script, inserting your webhook secret and URL where indicated, and choose Submit.
 
+The following ServiceNow Business Rule script is a reference example. It might not work for every ServiceNow configuration or incident routing scenario. You might need to change it for your use case. For example, some Business Rule triggers and filter conditions send events that do not start an investigation. AWS DevOps Agent accepts these events and returns HTTP 200, so ServiceNow shows no error.
+
 ```
 (function executeRule(current, previous /*null when async*/ ) {
 
@@ -221,7 +223,7 @@ If you registered your ServiceNow connection from the **Capability Providers** p
 ### ServiceNow ticket updates
 <a name="servicenow-ticket-updates"></a>
 
-During all triggered incident response Investigations, your DevOps Agent will provide updates of its key findings, root cause analyses, and mitigation plans into the originating ticket. The agent findings are posted to the comments of an incident, and we'll currently only post agent records of type `finding`, `cause`, `investigation_summary`, `mitigation_summary` , and investigation status updates (e.g `AWS DevOps Agent started/finished its investigation`).
+During all triggered incident response Investigations, your DevOps Agent will provide updates of its key findings, root cause analyses, and mitigation plans into the originating ticket. The agent findings are posted to the comments of an incident, and we'll currently only post agent records of type `finding`, `cause`, `investigation_summary`, `mitigation_summary` , and investigation status updates (e.g `AWS DevOps Agent started/finished its investigation`). If notifications are off for the ServiceNow integration, or its notification policy leaves the investigation out, the agent doesn't post these updates. For more information about notification policies, see [Notification policies](connecting-to-ticketing-and-chat-notification-policies.md).
 
 ## Ticket routing and orchestration examples
 <a name="ticket-routing-and-orchestration-examples"></a>

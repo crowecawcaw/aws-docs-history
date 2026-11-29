@@ -19,7 +19,7 @@ Custom agents appear in the **Custom agents** section of the **Agents** page, al
 
 **Memory stores** – Collections of memory that you attach to give the agent focused, informational context, such as your topology, past root causes, standing directives, or a store you created. A custom agent reads the memory stores you attach to it, and can write to the custom stores among them (managed stores such as `monitors` and `directives` stay read-only), so you give it the knowledge its job needs and leave the rest out. A new custom agent starts with no memory stores attached, so it has no memory access until you attach one. For more information, see [DevOps Agent Memories](about-aws-devops-agent-devops-agent-memories-index.md).
 
-**Triggers** – Events or conditions that automatically invoke a custom agent. AWS DevOps Agent currently supports schedule-based triggers, which execute the agent at defined intervals using cron or rate expressions.
+**Triggers** – Events or conditions that automatically invoke a custom agent. AWS DevOps Agent supports two types of triggers. A schedule trigger runs the agent at recurring intervals with cron or rate expressions. An event trigger runs the agent when a webhook event arrives from a connected integration. For more information, see [Configuring triggers](custom-agents-executing-custom-agents.md#configuring-triggers).
 
 **Invocation** – A single run of a custom agent. Each invocation produces a trajectory showing the agent's reasoning steps, tool calls, and outputs.
 

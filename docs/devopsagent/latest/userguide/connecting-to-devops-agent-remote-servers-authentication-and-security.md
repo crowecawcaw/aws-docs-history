@@ -142,7 +142,7 @@ You can also revoke tokens programmatically using `awscurl`. The following comma
 **Step 1: List your Agent Spaces**
 
 ```
-aws aidevops list-agent-spaces --region us-east-1
+aws devops-agent list-agent-spaces --region us-east-1
 ```
 
 **Step 2: List access tokens for an Agent Space**

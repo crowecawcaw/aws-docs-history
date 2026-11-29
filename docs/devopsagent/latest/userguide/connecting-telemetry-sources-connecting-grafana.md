@@ -137,6 +137,7 @@ When a matching alert fires, Grafana will send the formatted payload to AWS DevO
 <a name="limitations"></a>
 + **Alert labels in `data`** – The notification template copies every alert label into `data.metadata`. This field grows with the number of labels on your alert rules. The webhook accepts `data`, but doesn't include its contents in the investigation context. Only `title`, `description`, `priority`, and the incident reference reach the agent. Put anything an investigation needs in the alert's `summary` annotation, which the template maps to `description`.
 + **ClickHouse data source tools** – ClickHouse data source tools are not currently supported.
++ **OpenSearch data sources** – The Elasticsearch query tool does not support data sources of type `grafana-opensearch-datasource`. If you query such a data source, the query fails. The error says that the data source is not of type `elasticsearch`. Prometheus data sources are not affected.
 + **Proactive incident prevention** – [Proactive incident prevention](production-operations-proactive-incident-prevention.md) does not currently use Grafana tools. Support is planned for a future release.
 
 ### Amazon Managed Grafana considerations

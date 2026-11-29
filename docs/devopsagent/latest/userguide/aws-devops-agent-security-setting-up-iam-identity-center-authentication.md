@@ -48,11 +48,11 @@ In the **Connect [Agent Space] to IAM Identity Center** section:
 
 **Assign an existing role**:
 + Use an existing IAM role that you've already created
-+ The system will verify the role has the required permissions
++ The system will verify the role has the required permissions. For the managed policy, the trust policy, and the inline policy that the role needs, see [IAM role requirements for an existing or custom role](#iam-role-requirements-for-an-existing-or-custom-role).
 + Choose this option if your organization has pre-created roles for AWS DevOps Agent
 
 **Create a new DevOps Agent role using a policy template**:
-+ Use the provided policy details to create your own custom role in the IAM Console
++ Use the provided policy details to create your own custom role in the IAM Console. The same policies are listed in [IAM role requirements for an existing or custom role](#iam-role-requirements-for-an-existing-or-custom-role).
 + Choose this option if you need to customize the role permissions
 
 After choosing Connect, the system automatically:
@@ -60,6 +60,90 @@ After choosing Connect, the system automatically:
 + Sets up an IAM Identity Center application for your Agent Space
 + Establishes trust relationships between IAM Identity Center and the Agent Space web app
 + Configures OAuth 2.0 authentication flows for secure user access
+
+### IAM role requirements for an existing or custom role
+<a name="iam-role-requirements-for-an-existing-or-custom-role"></a>
+
+If you choose **Auto-create a new DevOps Agent role**, AWS DevOps Agent configures the role for you. For the other two options, configure the role as follows:
+
+1. Open the IAM console at [https://console.aws.amazon.com/iam/home\#/roles](https://console.aws.amazon.com/iam/home#/roles), and attach the `AIDevOpsOperatorAppAccessPolicy` AWS managed policy to the role.
+
+1. Set the trust policy of the role. Replace `<account-id>` with your account ID, `<region>` with your Region, and `<agentspace-id>` with your Agent Space ID. The second statement lets AWS DevOps Agent use trusted identity propagation with IAM Identity Center. It requires the `sts:SetContext` action and the `sts:RequestContextProviders` condition key. Use the following trust policy:
+
+```
+{
+    "Version": "2012-10-17",		 	 	 		 	 	 
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Principal": {
+                "Service": "aidevops.amazonaws.com"
+            },
+            "Action": ["sts:AssumeRole", "sts:TagSession"],
+            "Condition": {
+                "StringEquals": {
+                    "aws:SourceAccount": "<account-id>"
+                },
+                "ArnEquals": {
+                    "aws:SourceArn": "arn:aws:aidevops:<region>:<account-id>:agentspace/<agentspace-id>"
+                }
+            }
+        },
+        {
+            "Sid": "TrustedIdentityPropagation",
+            "Effect": "Allow",
+            "Principal": {
+                "Service": "aidevops.amazonaws.com"
+            },
+            "Action": "sts:SetContext",
+            "Condition": {
+                "StringEquals": {
+                    "aws:SourceAccount": "<account-id>"
+                },
+                "ArnEquals": {
+                    "aws:SourceArn": "arn:aws:aidevops:<region>:<account-id>:agentspace/<agentspace-id>"
+                },
+                "ForAllValues:ArnEquals": {
+                    "sts:RequestContextProviders": [
+                        "arn:aws:iam::aws:contextProvider/IdentityCenter"
+                    ]
+                },
+                "Null": {
+                    "sts:RequestContextProviders": "false"
+                }
+            }
+        }
+    ]
+}
+```
+
+1. Add an inline policy. Replace `<account-id>` with your account ID. Use the following inline policy:
+
+```
+{
+    "Version": "2012-10-17",		 	 	 		 	 	 
+    "Statement": [
+        {
+            "Sid": "AllowDevOpsAgentSSOAccess",
+            "Effect": "Allow",
+            "Action": [
+                "sso:ListInstances",
+                "sso:DescribeInstance"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Sid": "AllowDevOpsAgentIDCUserAccess",
+            "Effect": "Allow",
+            "Action": "identitystore:DescribeUser",
+            "Resource": [
+                "arn:aws:identitystore::<account-id>:identitystore/*",
+                "arn:aws:identitystore:::user/*"
+            ]
+        }
+    ]
+}
+```
 
 ### Alternative: Using admin access
 <a name="alternative-using-admin-access"></a>
@@ -160,13 +244,15 @@ IAM Identity Center sessions for the Agent Space web app have the following char
 
 To configure session duration:
 
-1. Navigate to the IAM Identity Center console
+1. Open the IAM Identity Center console.
 
-1. Go to **Settings** > **Authentication**
+1. Choose **Settings**, then choose the **Authentication** tab.
 
-1. Under **Session duration**, configure your preferred duration (from 1 hour to 12 hours)
+1. Next to **Session duration**, choose **Configure**.
 
-1. Choose **Save changes**
+1. Choose a duration for user interactive sessions. IAM Identity Center accepts a duration from 15 minutes to 90 days, and the default is 8 hours. For more information, see [User interactive sessions](https://docs.aws.amazon.com/singlesignon/latest/userguide/user-interactive-sessions.html) in the *AWS IAM Identity Center User Guide*.
+
+1. Choose **Save**.
 
 ## Disconnecting Identity Center
 <a name="disconnecting-identity-center"></a>

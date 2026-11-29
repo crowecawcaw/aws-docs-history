@@ -15,6 +15,7 @@ With **App registration**, you can also register a GitHub App that you own. AWS 
 
 Before you connect GitHub, confirm that you meet the following prerequisites:
 + You have access to the AWS DevOps Agent admin console.
++ Your AWS Identity and Access Management (IAM) identity has the permissions to register GitHub and to add repositories. If you use a least-privilege identity, include `aidevops:InitiateServiceRegistration` for the **Submit** step. Registration is an administrative task, and the [Operator policy](aws-devops-agent-security-devops-agent-iam-permissions.md#operator-policy) example does not include this action. Also include `aidevops:SearchServiceAccessibleResource` for the step that adds repositories. The Operator and Read-only policy examples include that action. For more information, see [Agent Space management actions](aws-devops-agent-security-devops-agent-iam-permissions.md#agent-space-management-actions).
 + You have a GitHub user account or organization with admin permissions.
 + For App registration, you have authorization to install GitHub Apps in your account or organization.
 + For personal access token registration, you have a personal access token with the permissions described in [Creating a personal access token](#creating-a-personal-access-token).

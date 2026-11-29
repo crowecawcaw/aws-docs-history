@@ -143,6 +143,10 @@ AWS DevOps Agent requires three policy components to access resources in a secon
 
 The AWS DevOps Agent service assumes the role in the secondary account directly through its service principal. The trust policy conditions ensure that only your Agent Space in the primary account can initiate this cross-account access.
 
+To build the role before you start the console steps, use the examples in the onboarding guides. The [CLI onboarding guide](getting-started-with-aws-devops-agent-cli-onboarding-guide.md#create-the-cross-account-role-in-the-external-account) shows the trust policy and the inline policy as JSON. The [AWS CloudFormation guide](getting-started-with-aws-devops-agent-getting-started-with-aws-devops-agent-using-aws-cloudformation.md) shows the same role as a template, in the cross-account monitoring part. Use the template to deploy the role to many accounts, for example with AWS CloudFormation StackSets. Replace the account IDs and the Agent Space ARN with your own values. In step 6, compare the inline policy that the console shows with the inline policy in your template. Add any extra permission that your Agent Space configuration needs.
+
+If the secondary account contains Amazon Elastic Kubernetes Service (Amazon EKS) clusters, create the Amazon EKS access entries for the role in the secondary account. For more information about these access entries, see [Clusters in a secondary account](configuring-integrations-and-knowledge-aws-eks-access-setup.md#clusters-in-a-secondary-account).
+
 ## Managing secondary accounts
 <a name="managing-secondary-accounts"></a>
 + **Viewing connected accounts** – In the **Capabilities** tab, the **Secondary sources** subsection lists all connected secondary accounts with their connection status.

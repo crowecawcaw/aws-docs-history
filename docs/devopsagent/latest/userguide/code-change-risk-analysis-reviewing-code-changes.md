@@ -184,7 +184,7 @@ When automated PR/MR reviews are enabled, the agent reviews every new pull reque
 
 By default, reviews trigger on all applicable events for all target branches. You can scope automated triggers to specific events (for example, only when a pull request or merge request becomes ready for review) and target branches by configuring trigger filters. For more information, see [Controlling when automated reviews trigger](#controlling-when-automated-reviews-trigger).
 
-Findings appear as inline comments on the affected lines of code, with the overall assessment posted as a PR/MR comment. You can configure whether findings block merges (required status check) or are advisory only.
+Findings appear as inline comments on the affected lines of code. DevOps Agent does not post an overall summary comment. You can configure whether findings block merges (required status check) or are advisory only.
 
 Each review posts a commit status named `aws-devops-agent/code-change-risk-analysis`. Reviews before November 17, 2026 posted `aws-devops-agent/release-readiness-review`; if you require that status check, update it to the new name. The status fails only when the recommended action is BLOCK; all other recommended actions pass. If a review fails, times out, or is canceled, the status passes and a comment asks you to review the change manually.
 
@@ -337,14 +337,14 @@ To use Code Change Risk Analysis in [AWS Transform custom](https://docs.aws.amaz
 <a name="using-code-reviews-in-github"></a>
 
 Prerequisites: GitHub repository connected to your Agent Space with automated reviews enabled. For setup instructions, see [Configuring Code Review and Automated Testing](connecting-to-cicd-pipelines-connecting-github.md).
-+ Reviews appear as inline comments on pull request diffs, with an overall status comment
++ Reviews appear as inline comments on pull request diffs
 + Configure as a required status check to block merges when blocking findings exist
 
 ## Using code reviews in GitLab
 <a name="using-code-reviews-in-gitlab"></a>
 
 Prerequisites: GitLab project connected to your Agent Space with automated reviews enabled. For setup instructions, see [Configuring Code Review and Automated Testing](connecting-to-cicd-pipelines-connecting-gitlab.md).
-+ Reviews appear as inline comments on merge request diffs, with an overall note
++ Reviews appear as inline comments on merge request diffs
 + Blocking findings set the `aws-devops-agent/code-change-risk-analysis` commit status to failed
 
 ## Using code reviews in DevOps Agent chat

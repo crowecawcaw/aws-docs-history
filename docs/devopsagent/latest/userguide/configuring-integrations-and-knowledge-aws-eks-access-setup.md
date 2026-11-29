@@ -24,6 +24,38 @@ These steps need to be completed from the [Amazon EKS console](https://console.a
 
 1. Review the changes and confirm that the correct access entry policy and IAM role were chosen, and create your access entry by choosing **"Create"**.
 
+### Clusters in a secondary account
+<a name="clusters-in-a-secondary-account"></a>
+
+An access entry gives an IAM principal access to your cluster. If the Amazon EKS cluster is in a secondary (source) account, use the IAM role of that account for the access entry. Do not use the IAM role of the primary account. In a cross-account setup, you give the agent access to the cluster through the role of the secondary account. If the access entry names the role of the primary account, authentication fails.
+
+To find the role ARN, open your Agent Space and choose **Capabilities** > **Cloud**. In the **Secondary sources** subsection, choose the account that contains the cluster. For more information about secondary accounts, see [Connecting multiple AWS Accounts](configuring-integrations-and-knowledge-connecting-multiple-aws-accounts.md).
+
+You can also use the AWS CLI. Run the following commands in the account that contains the cluster. Replace `<cluster-name>` with the name of your cluster, `<secondary-account-role-arn>` with the role ARN that you found, and `<region>` with the Region of the cluster.
+
+1. Create the access entry:
+
+```
+aws eks create-access-entry \
+  --cluster-name <cluster-name> \
+  --principal-arn <secondary-account-role-arn> \
+  --region <region>
+```
+
+1. Associate the **AmazonAIOpsAssistantPolicy** access policy with the access entry:
+
+```
+aws eks associate-access-policy \
+  --cluster-name <cluster-name> \
+  --principal-arn <secondary-account-role-arn> \
+  --policy-arn arn:aws:eks::aws:cluster-access-policy/AmazonAIOpsAssistantPolicy \
+  --access-scope type=cluster \
+  --region <region>
+```
+
+## Verifying EKS access
+<a name="verifying-eks-access"></a>
+
 To verify that the EKS access was configured correctly, navigate to the Operator App and start a new investigation, asking the agent a question about your cluster, such as "list all pods in the default namespace" or "show me recent events in my cluster".
 
 ## Troubleshooting

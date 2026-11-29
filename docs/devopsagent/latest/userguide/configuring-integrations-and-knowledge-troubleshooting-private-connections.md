@@ -76,11 +76,12 @@ The private connection reaches the **Active** state, but when you register a cap
 + `Unable to connect to the MCP server at <endpoint>. The connection was interrupted. Verify the server is running and accessible, then try again.`
 + `Unable to access tools from the MCP server at '<endpoint>' ...`
 + `Could not complete request to provider.` (may also appear as an `API error: 504`)
++ `Timed out reaching <provider> through the private connection. This is usually transient - please retry the registration shortly.` (for example, when you register GitLab)
 
 **Cause**
 
 A private connection reaching **Active** confirms that the network path to your VPC is established. It doesn't confirm that your target service is answering on the expected address and port. When you register a capability provider, AWS DevOps Agent validates that the endpoint is reachable and responding, and this is where a misconfigured target surfaces. The message tells you which layer failed:
-+ A **timed out** message means the connection never reached a listening service. Most often the connection's port ranges don't include the endpoint's port, the host address or DNS resolution is wrong, or a security group is blocking the traffic.
++ A **timed out** message means the connection never reached a listening service. A registration that runs soon after the connection reaches **Active** can time out while the data path becomes ready. The service calls this timeout transient and asks you to retry. A timeout that continues after you retry usually means that the connection's port ranges don't include the endpoint's port, that the host address or DNS resolution is wrong, or that a security group is blocking the traffic.
 + A **connection was interrupted** message means the connection was reset or dropped, typically by a TLS handshake failure or the service closing the connection.
 + An **unable to access tools** message means the endpoint responded but rejected the request. This is usually an authorization or provider-side error rather than a network problem.
 + A **Could not complete request to provider** message is a general failure to complete the request to your endpoint through the private connection. Review the resolution steps that follow.
@@ -100,6 +101,7 @@ A successful request from an Amazon EC2 instance or AWS CloudShell session in yo
 1. Confirm that the resource gateway security group allows outbound traffic on the target port and that the target security group allows the corresponding inbound traffic.
 
 **Resolution**
++ **Retry the registration before you change the connection.** A timeout soon after the connection reaches **Active** can be transient. Wait a few minutes, then register the capability provider again. Change the connection only if the registration times out again.
 + **Confirm the connection's port ranges include the endpoint's port.** A private connection only forwards traffic on the port ranges you configure when you create it. **If you didn't specify port ranges, the connection allows only port `443`.** The connection drops traffic to any other port without a descriptive error. The dropped traffic surfaces as a timeout, an `Unable to access tools` error, or a `Could not complete request to provider.` error. This commonly affects endpoints on non-standard ports (for example, `https://tools.example.com:8089/mcp`). A successful `curl` from an EC2 instance in the same VPC does **not** rule this out—that test bypasses the private connection entirely. You can't change port ranges after creation. Delete the private connection, recreate it with port ranges that include every port in your endpoint URL, and register the capability provider again.
 + **Confirm the resource gateway can reach your target at all.** This is the first thing to rule out when the target runs in a different AWS account or on premises. In service-managed mode, the resource gateway is created in the VPC and subnets you specified, in the same account as the private connection, so that VPC needs a route to your target. A connection reaching **Active** only means the gateway's network interfaces were created and are healthy; it doesn't mean they can reach your service. Check the connection's mode and the gateway's VPC, then confirm the route:
 

@@ -298,7 +298,7 @@ If you want to use CloudFormation, you can use the following:
 + [DeliveryDestination](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-logs-deliverydestination.html)
 + [DeliverySource](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-logs-deliverysource.html)
 
-The `ResourceArn` is the `AgentSpaceArn`, and `LogType` must be `APPLICATION_LOGS` as the supported log type.
+Set `ResourceArn` to the agent space ARN or to the service ARN, and set `LogType` to `APPLICATION_LOGS`. `APPLICATION_LOGS` is the only supported log type.
 
 #### Step 3: Create a delivery
 <a name="step-3-create-a-delivery"></a>

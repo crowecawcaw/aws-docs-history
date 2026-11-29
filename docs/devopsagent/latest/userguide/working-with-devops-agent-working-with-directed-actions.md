@@ -55,9 +55,13 @@ Directed actions must be enabled on the agent space before any other elevated co
 
 1. Choose your agent space.
 
-1. Navigate to the agent space settings and enable directed actions.
+1. Choose the **Configuration** tab.
+
+1. In the **Agent Actions** section, enable agent actions.
 
 1. Confirm the change.
+
+You can now use directed actions in the agent space.
 
 ### Enabling via the API
 <a name="enabling-via-the-api"></a>
