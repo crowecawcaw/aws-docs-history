@@ -2,10 +2,10 @@
 
 # IAM permissions for user-managed setup (3LO)
 
-With user-managed setup (3LO), you sign in to a third-party data source (such as SharePoint, OneDrive, or Confluence) directly from the Amazon Bedrock Knowledge Bases console, and Amazon Bedrock Managed Knowledge Base handles authentication. To complete this flow, the IAM principal that starts the sign-in must be able to request the authorization URL and exchange the resulting code for a token. The principal must also be able to create the AWS Secrets Manager secret that stores the token. This page describes the IAM permissions you must grant to that principal.
+With user-managed setup (3LO), you sign in to a third-party data source (such as SharePoint, OneDrive, Confluence, or Box) directly from the Amazon Bedrock Knowledge Bases console, and Amazon Bedrock Managed Knowledge Base handles authentication. To complete this flow, the IAM principal that starts the sign-in must be able to request the authorization URL and exchange the resulting code for a token. The principal must also be able to create the AWS Secrets Manager secret that stores the token. This page describes the IAM permissions you must grant to that principal.
 
 **Note**  
-The permissions on this page apply to the **console user** who initiates user-managed setup (3LO). They are separate from the permissions granted to the knowledge base execution role, which needs read and write access to the secret for token refresh. For the execution role permissions, see the connector-specific setup pages, such as [User-managed setup (3LO)](kb-managed-sharepoint-3lo-setup.md), [User-managed setup (3LO)](kb-managed-onedrive-3lo-setup.md), or [User-managed setup (3LO)](kb-managed-confluence-3lo-setup.md).
+The permissions on this page apply to the **console user** who initiates user-managed setup (3LO). They are separate from the permissions granted to the knowledge base execution role, which needs read and write access to the secret for token refresh. For the execution role permissions, see the connector-specific setup pages, such as [User-managed setup (3LO)](kb-managed-sharepoint-3lo-setup.md), [User-managed setup (3LO)](kb-managed-onedrive-3lo-setup.md), [User-managed setup (3LO)](kb-managed-confluence-3lo-setup.md), or [User-managed setup (3LO)](kb-managed-box-3lo-setup.md).
 
 ## Amazon Bedrock permissions for the sign-in flow
 <a name="kb-managed-3lo-setup-bedrock"></a>

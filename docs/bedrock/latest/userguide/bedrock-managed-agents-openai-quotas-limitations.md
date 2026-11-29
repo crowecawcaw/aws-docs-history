@@ -2,7 +2,7 @@
 
 # Preview availability and limitations
 
-Amazon Bedrock Managed Agents, powered by OpenAI is available in preview through regional `bedrock-mantle` endpoints in US East (N. Virginia), US West (Oregon), and US East (Ohio).
+Amazon Bedrock Managed Agents for OpenAI is available in preview through regional `bedrock-mantle` endpoints in US East (N. Virginia), US West (Oregon), and US East (Ohio).
 
 ## Supported workflows in this guide
 <a name="bedrock-managed-agents-openai-quotas-limitations-supported-workflows-in-this-guide"></a>

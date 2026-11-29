@@ -2,7 +2,7 @@
 
 # Set up permissions and prerequisites
 
-Before using Amazon Bedrock Managed Agents, powered by OpenAI, configure an AWS identity, select a supported Region and model, and prepare an execution environment.
+Before using Amazon Bedrock Managed Agents for OpenAI, configure an AWS identity, select a supported Region and model, and prepare an execution environment.
 
 ## Prerequisites
 <a name="bedrock-managed-agents-openai-prerequisites-prerequisites"></a>

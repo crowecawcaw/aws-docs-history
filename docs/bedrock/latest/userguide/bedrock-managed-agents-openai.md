@@ -1,8 +1,8 @@
 
 
-# Amazon Bedrock Managed Agents, powered by OpenAI (preview)
+# Amazon Bedrock Managed Agents for OpenAI (preview)
 
-Amazon Bedrock Managed Agents, powered by OpenAI, helps you build applications that run stateful agents with OpenAI models on Amazon Bedrock. You create a session, provide instructions and an execution environment, and submit messages. The service manages the agent's conversation and model interactions. Tools execute in the compute environment that you provide.
+Amazon Bedrock Managed Agents for OpenAI, helps you build applications that run stateful agents with OpenAI models on Amazon Bedrock. You create a session, provide instructions and an execution environment, and submit messages. The service manages the agent's conversation and model interactions. Tools execute in the compute environment that you provide.
 
 Use managed agents for tasks that require several steps, such as investigating a codebase, processing documents, or generating files. A session retains conversation context across messages. Skills provide reusable instructions, and Model Context Protocol (MCP) servers make additional tools available to the agent.
 
