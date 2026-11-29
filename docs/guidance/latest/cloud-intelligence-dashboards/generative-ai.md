@@ -25,7 +25,7 @@ The agent answers from your own dashboard data, suggests what to do next, and ca
 
 ## What you get
 <a name="what-you-get"></a>
-+  **Ready-made agents, not a blank page.** Six agents built by the CID team, each with instructions that know the CID dashboards: which tab answers which question, how to combine dashboards and what to prioritize. See the [Agent catalog](genai-agent-catalog.md).
++  **Ready-made agents, not a blank page.** Seven agents built by the CID team, each with instructions that know the CID dashboards: which tab answers which question, how to combine dashboards and what to prioritize. See the [Agent catalog](genai-agent-catalog.md).
 +  **Deployed in one command.** `cid-cmd create-agent` finds the dashboards you have deployed, creates the agent and its Space, and gives you the link. No prompt copying, no manual setup. See [Deploy agents](genai-deploy-agents.md).
 +  **Grounded in your data.** Agents answer only from the dashboards and datasets in their Space, with the same access controls as the dashboards.
 +  **Kept up to date.** As the CID team improves an agent, `cid-cmd update-agent` brings your agent to the latest version.
@@ -71,6 +71,7 @@ Amazon Quick generative AI features incur additional charges. Review [Amazon Qui
 <a name="contributors"></a>
 + Pedro Nino, ESL Technical Account Manager
 + Petro Kashlikov, Senior Solutions Architect
++ Steph Gooch, Principal Tech Advocate
 
 ## Feedback & Support
 <a name="genai-feedback-support"></a>

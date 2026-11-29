@@ -2,7 +2,7 @@
 
 # Extend agents with knowledge bases
 
-Enhance your CID Operations Advisor with Cloud Financial Management (CFM) best practices by adding the [CFM Technical Implementation Playbooks (CFM TIPs)](https://catalog.workshops.aws/awscff/en-US) as a knowledge base. This enables your chat agent and flows to provide more effective guidance grounded in proven CFM frameworks and actionable examples.
+Enhance your CID Operations Advisor with Cloud Financial Management (CFM) best practices by adding the [CFM Technical Implementation Playbooks (CFM TIPs)](https://catalog.workshops.aws/awscff/en-US) as a knowledge base. This enables your agent and flows to provide more effective guidance grounded in proven CFM frameworks and actionable examples.
 
 For full details on Web Crawler integration, see [Web Crawler integration in Amazon Quick](https://docs.aws.amazon.com/quick/latest/userguide/web-crawler-integration.html).
 

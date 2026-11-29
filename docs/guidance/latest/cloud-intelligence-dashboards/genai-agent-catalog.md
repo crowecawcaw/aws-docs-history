@@ -21,6 +21,7 @@ Pick the agent from the list, or pass its id, for example `--agent-id finops`. F
 | --- | --- | --- | --- | 
 |  ** [CID Operations Advisor](#genai-agent-operations) ** (start here) | One assistant for everything in CID | "What are the most critical risks across cost, security and resilience right now?" | Most CID dashboards | 
 |  ** [CID FinOps Advisor](#genai-agent-finops) **  | Savings, idle resources, commitments, upcoming fees | "Which three savings opportunities should we act on first, and how much will they save?" | CUDOS, CORA, Graviton Savings, Extended Support, Pricing Change Analysis | 
+|  ** [CID Tokenomics Advisor](#genai-agent-tokenomics) **  | Generative AI spend, usage, optimization and unit economics | "What drives our Amazon Bedrock spend, and what is our cost per million tokens?" | CUDOS (AI/ML tab), Kiro User Activity, BUILD | 
 |  ** [CID Security Advisor](#genai-agent-security) **  | Security findings, compliance, detection coverage | "Which accounts have the most critical findings, and where do we start?" | Trusted Advisor, AWS Config, CUDOS, Health Events, AWS Feeds | 
 |  ** [CID Resilience Advisor](#genai-agent-resilience) **  | Single points of failure, recovery targets, maintenance | "Which production workloads depend on a single Availability Zone?" | ResilienceVue, Trusted Advisor, CUDOS, Health Events, AWS Config | 
 |  ** [CID Support Cases Analyst](#genai-agent-support) **  | Support case summaries and recurring issues | "Summarize our open high-severity cases and what is blocking them." | Support Cases Radar | 
@@ -63,6 +64,23 @@ Turns cost data into a ranked list of savings with dollar amounts. It knows whic
 <a name="genai-agent-finops-demo"></a>
 
 ![CID FinOps Advisor demo](https://docs.aws.amazon.com/guidance/latest/cloud-intelligence-dashboards/images/QuickSuite_FinOps_examples.gif)
+
+
+## CID Tokenomics Advisor
+<a name="genai-agent-tokenomics"></a>
+
+ **For:** FinOps practitioners, AI platform teams and owners of generative AI applications.
+
+Shows who and what drives your AI spend, and whether it pays off. The advisor attributes Amazon Bedrock and Kiro consumption to accounts, applications and users, and calculates cost per million tokens and cost per successful request. It finds savings, such as a smaller model, prompt caching, shorter answers or idle Kiro subscriptions, and suggests internal benchmarks and budgets. For cost trends it uses billing data from CUDOS. For questions about users, errors, latency or tokens per request it uses the Kiro User Activity Dashboard and the request-level invocation logs in BUILD.
+
+ **Dashboards:** [CUDOS](cudos-cid-kpi.md#foundational-cudos-dashboard) (AI/ML tab, recommended), [Kiro User Activity](kiro-user-activity-dashboard.md), [Bedrock Unified Insights Lens Dashboard (BUILD)](bedrock-unified-insights-lens-dashboard.md) 
+
+ **Deploy:** `cid-cmd create-agent --agent-id tokenomics`. See [Deploy agents](genai-deploy-agents.md).
+
+### Click to see the demo
+<a name="genai-agent-tokenomics-demo"></a>
+
+![CID Tokenomics Advisor demo](https://docs.aws.amazon.com/guidance/latest/cloud-intelligence-dashboards/images/QuickSuite_Tokenomics_examples.gif)
 
 
 ## CID Security Advisor

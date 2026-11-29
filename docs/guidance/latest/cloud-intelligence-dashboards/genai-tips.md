@@ -25,6 +25,10 @@ The owner of the agent must be an Author Pro or Admin Pro user in Quick. Ask you
 
 This is expected for agents created through the API. You own the agent through its permissions and can edit, share and delete it.
 
+ **A user can’t see an agent that was shared with them.** 
+
+Shared agents must be installed before they appear. The user chooses **Customize**, then **Agents**, then **Browse all**, and chooses **Install** on the agent. If the agent isn’t listed there, check that it’s shared with the user or their group. See [Share an agent](genai-deploy-agents.md).
+
  **The agent says data is missing.** 
 
 Check which dashboards the agent found with `cid-cmd list-agents`. Deploy the missing dashboards, then run `cid-cmd update-agent` to add them to the Space.

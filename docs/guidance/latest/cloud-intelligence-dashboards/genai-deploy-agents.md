@@ -13,7 +13,7 @@ See how to deploy a CID agent with `cid-cmd` and then use it in Amazon Quick:
 ## Prerequisites
 <a name="prerequisites"></a>
 + At least one of the agent’s dashboards deployed. Agents never deploy dashboards: missing ones are listed with a link to their deployment guide, and the agent works with the dashboards you have. If none of them is deployed, `cid-cmd create-agent` stops and creates nothing.
-+ Amazon Quick Enterprise edition, in a Region where Amazon Quick chat agents and Spaces are available. See [Supported AWS Regions for Amazon Quick](https://docs.aws.amazon.com/quick/latest/userguide/regions.html).
++ Amazon Quick Enterprise edition, in a Region where Amazon Quick agents and Spaces are available. See [Supported AWS Regions for Amazon Quick](https://docs.aws.amazon.com/quick/latest/userguide/regions.html).
 + A Quick user with the **Author Pro** or **Admin Pro** role to own the agent and its Space.
 + IAM permissions for the Amazon Quick agent and Space APIs. Being able to create agents in the Quick console is not enough: the API needs these actions in addition to the usual permissions for deploying CID dashboards.
 
@@ -52,7 +52,7 @@ See how to deploy a CID agent with `cid-cmd` and then use it in Amazon Quick:
 ## Use an agent
 <a name="use-an-agent"></a>
 
-1. Open the agent: use the link that `cid-cmd create-agent` prints, or in the Quick console choose **Chat agents** and then **Chat** next to the agent.
+1. Open the agent: use the link that `cid-cmd create-agent` prints, or in the Quick console choose **Customize**, then **Agents**, and open the agent. You own the agents that you create with `cid-cmd`, so they appear without installing.
 
 1. Start with one of the starter prompts, or ask your own question in plain language, for example "Which three savings opportunities should we act on first?"
 
@@ -65,7 +65,15 @@ For more example questions, see the [Agent catalog](genai-agent-catalog.md). For
 ## Share an agent
 <a name="share-an-agent"></a>
 
-Share the agent and its Space with other Quick users from the Quick console: choose **Chat agents**, select the agent and choose **Share**. Users need access to the Space and to its dashboards to get answers. See [Share custom chat agents](https://docs.aws.amazon.com/quick/latest/userguide/custom-agents.html#share-custom-agents).
+Share the agent with other Quick users from the Quick console:
+
+1. Choose **Customize**, then **Agents**, select the agent and choose **Share**. Give users the **Viewer** role, or the **Owner** role to people who maintain the agent with you.
+
+1. Share the agent’s Space with the same users. Sharing an agent doesn’t share its Space, and users also need access to the dashboards and datasets in the Space to get answers.
+
+1. Ask users to install the agent: in the Quick console they choose **Customize**, then **Agents**, then **Browse all**, and choose **Install** on the agent. A shared agent doesn’t appear in a user’s agent list until they install it. A Quick administrator can instead make the agent installed by default for everyone.
+
+See [Share and manage agents](https://docs.aws.amazon.com/quick/latest/userguide/share-manage-agents.html) and [Install a shared agent](https://docs.aws.amazon.com/quick/latest/userguide/use-agents.html#install-shared-agent).
 
 ## Update an agent
 <a name="update-an-agent"></a>
@@ -120,7 +128,7 @@ You can also create an agent manually in the Quick console, for example to start
 
 1. Create a Space and add your CID dashboards. See [Creating a space](https://docs.aws.amazon.com/quick/latest/userguide/creating-spaces.html).
 
-1. Create a chat agent, link the Space and paste the instructions of a CID agent from its `persona.yaml` in the [CID GitHub repository](https://github.com/aws-solutions-library-samples/cloud-intelligence-dashboards-framework/tree/main/agentic/agents). See [Custom chat agents](https://docs.aws.amazon.com/quick/latest/userguide/custom-agents.html).
+1. Create an agent (choose **Customize**, then **Agents**, then **Create**), link the Space and paste the instructions of a CID agent from its `persona.yaml` in the [CID GitHub repository](https://github.com/aws-solutions-library-samples/cloud-intelligence-dashboards-framework/tree/main/agentic/agents). Instructions can be up to 50,000 characters. See [Custom agents](https://docs.aws.amazon.com/quick/latest/userguide/custom-agents.html).
 
 1. Launch the agent and test it with the prompts from the [Agent catalog](genai-agent-catalog.md).
 
