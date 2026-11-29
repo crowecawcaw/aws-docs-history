@@ -52,7 +52,9 @@ To keep the ability to recover to a time before switchover, don't delete the blu
 <a name="blue-green-deployments-limitations-mysql"></a>
 
 The following limitations apply to RDS for MySQL blue/green deployments:
-+ The blue DB instance can't be an external binlog replica.
++ If the blue DB instance is an external binlog replica at the time of switchover, the switchover guardrails block the operation. You must stop external binlog replication on the blue DB instance before you start a switchover.
+
+  You can create a blue/green deployment even if the blue DB instance is currently an active external binlog replica.
 + If the source database is associated with a custom option group, you can't specify a major version upgrade when you create the blue/green deployment.
 
   In this case, you can create a blue/green deployment without specifying a major version upgrade. Then, you can upgrade the database in the green environment. For more information, see [Upgrading a DB instance engine version](USER_UpgradeDBInstance.Upgrading.md).

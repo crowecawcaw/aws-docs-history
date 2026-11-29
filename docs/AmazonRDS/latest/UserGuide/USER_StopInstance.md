@@ -110,7 +110,7 @@ If you don't manually start your DB instance after it is stopped for seven conse
 
 The following are some limitations of the stopping operation: 
 + You can't stop a DB instance that has a read replica, or that is a read replica. Because these DB instances can't stop, they don't enter the recoverable `inaccessible-encryption-credentials-recoverable` state if Amazon RDS loses access to their KMS key. Instead, they go directly into the terminal `inaccessible-encryption-credentials` state. For more information, see [Overview of encrypting Amazon RDS resources](Overview.Encryption.md#Overview.Encryption.Overview).
-+ You can't modify a stopped DB instance.
++ You can't modify a stopped DB instance, except for changing the DB instance class by using the AWS CLI. To change any other setting, start the DB instance first and then modify it.
 + You can't delete an option group that is associated with a stopped DB instance.
 + You can't delete a DB parameter group that is associated with a stopped DB instance.
 + In a Multi-AZ deployment, note the following limitations:

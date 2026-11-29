@@ -97,7 +97,7 @@ RESET max_parallel_workers_per_gather;
 EXPLAIN ANALYZE <your_query>;
 ```
 
-If disabling parallelism yields better or more consistent results, consider disabling it for specific queries at the session level using SET commands. For a broader impact, you might want to disable parallelism at the instance level by adjusting the relevant parameters in your DB parameter group. For more information, see [Modifying parameters in a DB parameter group in Amazon RDS](USER_WorkingWithParamGroups.Modifying.md).
+If disabling parallelism yields better or more consistent results, disable automatic parallel query by setting `max_parallel_workers_per_gather` to 0 in your DB parameter group. Then enable parallelism only for queries that you have tested and confirmed to benefit from it. To do so, use `SET` or `SET LOCAL` in the session or transaction, or use `ALTER ROLE ... SET` for a specific user. For more information, see [Best Practices for Parallel Queries in RDS for PostgreSQL](PostgreSQL.ParallelQueries.md).
 
 ### Monitor parallel query usage
 <a name="rpg-ipc-parallel-monitor"></a>
