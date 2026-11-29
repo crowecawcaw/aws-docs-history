@@ -1,8 +1,8 @@
 
 
-# Adding customer decisions to a feed
+# Adding custom decisions to a feed
 
-To add customer decisions, add a `customQuestions` object to the `contextualMetadata` configuration of an output. You can do this in a `CreateFeed`, `UpdateFeed`, or `AssociateFeed` request. For information about the other contextual metadata settings, see [Configuring contextual metadata](create-feed-outputs.md#create-feed-console-contextual-metadata).
+To add custom decisions, add a `customQuestions` object to the `contextualMetadata` configuration of an output. You can do this in a `CreateFeed`, `UpdateFeed`, or `AssociateFeed` request. For information about the other contextual metadata settings, see [Configuring contextual metadata](create-feed-outputs.md#create-feed-console-contextual-metadata).
 
 The `customQuestions` object contains the following optional members. You must include at least one of them.
 + `shot` – The question set and version to ask about each shot.

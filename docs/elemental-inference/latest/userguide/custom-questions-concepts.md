@@ -1,6 +1,6 @@
 
 
-# Concepts for customer decisions
+# Concepts for custom decisions
 
 The following concepts describe how question sets work.
 
