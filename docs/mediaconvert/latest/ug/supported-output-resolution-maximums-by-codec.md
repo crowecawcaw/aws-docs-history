@@ -7,7 +7,7 @@ The following table shows the maximum output resolution AWS Elemental MediaConve
 
 |  Codec  |  Maximum resolution (pixels)  | 
 | --- | --- | 
-| AV1 | 4096x2160 | 
+| AV1 | 4096x2160 or 2160x4096 | 
 | AVC-Intra | 1920x1080 or 1080x1920 | 
 | AVC (H.264) | 4096x2160 or 2160x4096 | 
 | GIF | 3840x3840 | 
