@@ -128,15 +128,15 @@ Both active peer clusters and the witness must be in Regions that support Aurora
 1. Create a restore job using the CLI command `aws backup start-restore-job` with the new multi-Region orchestration metadata:  
 **Example**  
 
-   ```json
+   ```sh
    aws backup start-restore-job \
-   --recovery-point-arn "arn:aws:backup:us-east-1:123456789012:recovery-point:abcd1234" \
-   --iam-role-arn "arn:aws:iam::123456789012:role/service-role/AWSBackupDefaultServiceRole" \
+   --recovery-point-arn "arn:aws:backup:us-east-1:111122223333:recovery-point:abcd1234" \
+   --iam-role-arn "arn:aws:iam::111122223333:role/service-role/AWSBackupDefaultServiceRole" \
    --metadata '{
        "witnessRegion":"us-west-2",
        "useMultiRegionOrchestration":"true",
        "peerRegions":"[\"us-east-2\"]",
-       "regionalConfig":"[{\"region\":\"us-east-1\",\"isDeletionProtectionEnabled\":true,\"kmsKeyId\":\"arn:aws:kms:us-east-1:123456789012:key/ba4b3773-4bb8-4a7a-994c-46ede70202f5\"},{\"region\":\"us-west-2\",\"isDeletionProtectionEnabled\":true,\"kmsKeyId\":\"arn:aws:kms:us-west-2:123456789012:key/ba4b3773-4bb8-4a7a-994c-46ede70202f5\"}]"
+       "regionalConfig":"[{\"region\":\"us-east-1\",\"isDeletionProtectionEnabled\":true,\"kmsKeyId\":\"arn:aws:kms:us-east-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111\"},{\"region\":\"us-east-2\",\"isDeletionProtectionEnabled\":true,\"kmsKeyId\":\"arn:aws:kms:us-east-2:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111\"}]"
    }' \
    --copy-source-tags-to-restored-resource
    ```
