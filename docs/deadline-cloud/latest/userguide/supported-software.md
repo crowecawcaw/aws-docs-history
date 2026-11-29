@@ -19,7 +19,7 @@ The following table summarizes support for each application. Select an applicati
 
 | Software | Supported versions | Submitter | Service-managed fleet conda packages | Usage-based licensing | 
 | --- | --- | --- | --- | --- | 
-| [Adobe After Effects](adobe-after-effects.md) | 2024 - 2026 | Windows, macOS | Windows | No | 
+| [Adobe After Effects](adobe-after-effects.md) | 2024 - 2027 | Windows, macOS | Windows | No | 
 | [Autodesk 3ds Max](autodesk-3ds-max.md) | 2024 - 2027 | Windows | No | Yes | 
 | Autodesk Arnold | 7.3 - 7.4 | No | Linux | Yes | 
 | [Autodesk Arnold for Cinema 4D](maxon-cinema-4d.md) | 4.8.4.1 - 4.9.5 | Windows, macOS | Windows, Linux | Yes | 
