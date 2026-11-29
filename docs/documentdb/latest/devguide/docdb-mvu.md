@@ -27,9 +27,9 @@ The following table lists the target engine versions you can select for each sou
 | --- | --- | 
 | 3.6 | Any published 5.0 or 8.0 minor version | 
 | 4.0 | Any published 5.0 or 8.0 minor version | 
-| 5.0.0 | 8.0.0, 8.0.1, 8.0.2 | 
-| 5.0.1 | 8.0.0, 8.0.1, 8.0.2 | 
-| 5.0.2 | 8.0.2 | 
+| 5.0.0 | 8.0.0, 8.0.1, 8.0.2, 8.0.3 | 
+| 5.0.1 | 8.0.0, 8.0.1, 8.0.2, 8.0.3 | 
+| 5.0.2 | 8.0.2, 8.0.3 | 
 
 For post-upgrade considerations, see [Post-upgrade considerations for clusters upgraded from 3.6 or 4.0](#mvu-36-to-50-differences) and [What changes after upgrading to Amazon DocumentDB 8.0](#mvu-50-to-80-differences).
 
@@ -43,7 +43,7 @@ In-place MVU is not supported for global clusters or elastic clusters. To upgrad
 
 **Important**  
 **Scale up burstable instances before upgrading.** If your cluster uses burstable instance types (for example, `db.t3.medium` or `db.t4g.medium`), scale up the primary instance to at least `db.r5.large` or `db.r6g.large` before initiating the upgrade. Burstable instances may not have sufficient CPU and memory to complete the upgrade process, which can result in upgrade failures and extended cluster unavailability. You can scale back down after the upgrade completes.  
-**Scale up the serverless writer instance before upgrading.** If your cluster has a serverless writer instance, the minimum DCU in the `ServerlessV2ScalingConfiguration` must be set to 10 or higher before initiating the upgrade. Clusters with a minimum DCU below 10 cannot be upgraded because they do not have sufficient CPU or memory to complete the upgrade.  
+**Scale up the serverless writer instance before upgrading.** If your cluster has a serverless writer instance, the maximum DCU in the `ServerlessV2ScalingConfiguration` must be set to 3 or higher before initiating the upgrade. Clusters with a maximum DCU below 3 cannot be upgraded because they do not have sufficient CPU or memory to complete the upgrade.  
 **Check your partial indexes before upgrading (upgrade from Amazon DocumentDB 5.0 to 8.0).** Before starting the upgrade, review your partial indexes for a `partialFilterExpression` that uses the `$type` operator to match certain BSON types: specifically the `binData`, `bool`, `date`, `double`, `decimal`, and `array` type aliases, or a numeric type code such as `{ "$type" : 1 }`. Such partial indexes cause the upgrade to fail, even though the index works normally for reads and writes. Use `db.collection.getIndexes()` to review the `partialFilterExpression` of your partial indexes. Drop the affected partial index before starting the upgrade and recreate it after the upgrade completes. If you are unsure whether an index is affected, contact AWS support before upgrading.
 + **Instance type** — Amazon DocumentDB 4.0\+ does not support db.r4 instances. Modify any `db.r4.*` instances to `db.r5.*` instances or newer before upgrading. See [Modifying an Amazon DocumentDB instance](db-instance-modify.md) and [Supported instance classes by Region](db-instance-classes.md#db-instance-classes-by-region).
 + **OS patches** — Apply any pending OS maintenance actions on all instances before upgrading. See [Amazon DocumentDB operating system updates](db-instance-maintain.md#os-system-updates).
