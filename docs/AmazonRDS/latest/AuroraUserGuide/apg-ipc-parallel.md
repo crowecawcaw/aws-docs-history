@@ -98,7 +98,7 @@ RESET max_parallel_workers_per_gather;
 EXPLAIN ANALYZE <your_query>;
 ```
 
-If disabling parallelism yields better or more consistent results, consider disabling it for specific queries at the session level using SET commands. For a broader impact, you might want to disable parallelism at the instance level by adjusting the relevant parameters in your cluster or instance parameter group. For more information, see [Amazon Aurora PostgreSQL parameters](AuroraPostgreSQL.Reference.ParameterGroups.md).
+If disabling parallelism yields better or more consistent results, disable automatic parallel query by setting `max_parallel_workers_per_gather` to 0 in your DB parameter group. Then enable parallelism only for queries that you have tested and confirmed to benefit from it. To do so, use `SET` or `SET LOCAL` in the session or transaction, or use `ALTER ROLE ... SET` for a specific user. In Aurora PostgreSQL 18 and higher versions, the default value of `max_parallel_workers_per_gather` is 0. For more information, see [Best Practices for Parallel Queries in Aurora PostgreSQL](PostgreSQL.ParallelQueries.md).
 
 ### Monitor parallel query usage
 <a name="apg-ipc-parallel-monitor"></a>

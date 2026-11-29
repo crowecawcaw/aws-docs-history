@@ -52,7 +52,9 @@ To keep the ability to recover to a time before switchover, don't delete the blu
 
 The following limitations apply to Aurora MySQL blue/green deployments:
 + The source DB cluster can't contain any databases named `tmp`. Databases with this name will not be copied to the green environment.
-+ The blue DB cluster can't be an external binlog replica.
++ If the blue DB cluster is an external binlog replica at the time of switchover, the switchover guardrails block the operation. You must stop external binlog replication on the blue DB cluster before you start a switchover.
+
+  You can create a blue/green deployment even if the blue DB cluster is currently an active external binlog replica.
 + If the source DB cluster that has backtrack enabled, the green DB cluster is created without backtracking support. This is because backtracking doesn't work with binary log (binlog) replication, which is required for blue/green deployments. For more information, see [Backtracking an Aurora DB cluster](AuroraMySQL.Managing.Backtrack.md).
 + Blue/green deployments don't support the AWS JDBC Driver for MySQL. For more information, see [Known Limitations](https://github.com/awslabs/aws-mysql-jdbc?tab=readme-ov-file#known-limitations) on GitHub.
 

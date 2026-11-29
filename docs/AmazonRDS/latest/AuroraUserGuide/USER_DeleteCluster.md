@@ -4,6 +4,8 @@
 
 You can delete an Aurora DB cluster when you no longer need it. Deleting the cluster removes the cluster volume containing all your data. Before deleting the cluster, you can save a snapshot of your data. You can restore the snapshot later to create a new cluster containing the same data.
 
+For Aurora PostgreSQL and Aurora MySQL, you can delete a DB cluster and all of its DB instances in a single step. You can also delete the DB instances individually and then delete the DB cluster.
+
 You can also delete DB instances from a cluster while preserving the cluster itself and the data that it contains. Deleting DB instances can help you reduce your charges if the cluster isn't busy, or you don't need the computation capacity of multiple DB instances.
 
 **Topics**
@@ -17,9 +19,13 @@ You can also delete DB instances from a cluster while preserving the cluster its
 ## Deleting an Aurora DB cluster
 <a name="USER_DeleteCluster.DeleteCluster"></a>
 
-Aurora doesn't provide a single-step method to delete a DB cluster. This design choice is intended to prevent you from accidentally losing data or taking your application offline. Aurora applications are typically mission-critical and require high availability. Thus, Aurora makes it easy to scale the capacity of the cluster up and down by adding and removing DB instances. Removing the DB cluster itself requires you to make a separate deletion.
+You can delete an Aurora DB cluster in one of the following ways:
++ Delete the DB cluster and all of its DB instances in a single step (Aurora PostgreSQL and Aurora MySQL). Amazon RDS deletes every DB instance in the cluster and then deletes the cluster. For more information, see [Deleting an Aurora DB cluster and its DB instances in a single step](#USER_DeleteCluster.SingleStep).
++ Delete the DB instances individually, and then delete the DB cluster. Use this method if you want to control the order in which DB instances are removed, or if your cluster doesn't meet the requirements for a single-step delete.
 
-Use the following general procedure to remove all the DB instances from a cluster and then delete the cluster itself.
+Both methods protect you from accidentally losing data. You can't delete a DB cluster that has deletion protection turned on, and you can create a final snapshot and retain automated backups.
+
+Use the following general procedure to delete the DB instances individually and then delete the cluster itself.
 
 1. Delete any reader instances in the cluster. Use the procedure in [Deleting a DB instance from an Aurora DB cluster](#USER_DeleteInstance).
 
@@ -31,18 +37,130 @@ Use the following general procedure to remove all the DB instances from a cluste
 
 1. Delete the DB cluster.
    + **AWS Management Console** – Choose the cluster, then choose **Delete** from the **Actions** menu. You can choose the following options to preserve the data from the cluster in case you need it later:
+
+     If the cluster still contains DB instances, the console lists the DB instances that will be deleted along with the cluster.
      + Create a final snapshot of the cluster volume. The default setting is to create a final snapshot.
      + Retain automated backups. The default setting is not to retain automated backups.
 
-     Aurora also requires you to confirm that you intend to delete the cluster.
+     Aurora also requires you to confirm that you intend to delete the cluster by entering the DB cluster name.
    + **CLI and API** – Call the `delete-db-cluster` CLI command or `DeleteDBCluster` API operation. You can choose the following options to preserve the data from the cluster in case you need it later:
      + Create a final snapshot of the cluster volume.
      + Retain automated backups.
 
 **Topics**
++ [Deleting an Aurora DB cluster and its DB instances in a single step](#USER_DeleteCluster.SingleStep)
 + [Deleting an empty Aurora cluster](#USER_DeleteInstance.Empty)
 + [Deleting an Aurora cluster with a single DB instance](#USER_DeleteInstance.SingleInstance)
 + [Deleting an Aurora cluster with multiple DB instances](#USER_DeleteInstance.MultipleInstances)
+
+### Deleting an Aurora DB cluster and its DB instances in a single step
+<a name="USER_DeleteCluster.SingleStep"></a>
+
+For Aurora PostgreSQL and Aurora MySQL DB clusters, you can delete a DB cluster and all of its DB instances with a single request. Amazon RDS deletes every DB instance in the DB cluster, and then deletes the DB cluster. You don't need to delete each reader and writer DB instance first. This option is available for all Aurora PostgreSQL and Aurora MySQL engine versions, in all commercial AWS Regions. It supports provisioned, Aurora Serverless v2, Aurora I/O-Optimized, and clusters created with express configuration.
+
+When you delete a DB cluster this way, you can still create a final snapshot of the cluster volume and choose whether to retain automated backups. Aurora creates one final snapshot of the DB cluster. It doesn't create a separate snapshot for each DB instance.
+
+**Important**  
+Deleting a DB cluster and its DB instances removes all DB instances and the cluster volume containing all your data. To preserve your data, create a final snapshot.
+
+**Prerequisites**
++ **IAM permissions.** In addition to `rds:DeleteDBCluster` on the DB cluster, you must have permission for `rds:DeleteDBInstance` on every DB instance in the DB cluster. If you don't have permission to delete any one of the DB instances, the request fails and nothing is deleted.
++ **Deletion protection.** Deletion protection must be turned off for the DB cluster. For more information, see [Deletion protection for Aurora clusters](#USER_DeletionProtection).
+
+The following example IAM policy allows deleting a DB cluster and its DB instances.
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": "rds:DeleteDBCluster",
+      "Resource": "arn:aws:rds:us-east-1:123456789012:cluster:sample-cluster"
+    },
+    {
+      "Effect": "Allow",
+      "Action": "rds:DeleteDBInstance",
+      "Resource": "arn:aws:rds:us-east-1:123456789012:db:sample-cluster-instance-*"
+    }
+  ]
+}
+```
+
+**Limitations**
+
+You can't delete a DB cluster and its DB instances in a single step in the following cases:
++ The DB cluster is a member of an Aurora global database. Remove the DB cluster from the global database first. For more information, see [Removing a cluster from an Amazon Aurora global database](aurora-global-database-detaching.md).
++ The DB cluster is an Aurora PostgreSQL Limitless Database DB cluster.
++ The DB cluster is in the `stopped`, `stopping`, or `starting` state.
++ The DB cluster is an Aurora MySQL read replica of another Aurora DB cluster.
++ Any DB instance in the DB cluster is already in the `deleting` state.
++ Any DB instance in the DB cluster is switching over, or is the blue DB instance of an active blue/green deployment.
++ Any DB instance in the DB cluster has an active zero-ETL integration.
++ Any DB instance in the DB cluster is the source of an Aurora read replica DB cluster, has a read replica that is being created, or has a cross-Region read replica that is being restored.
+
+Amazon RDS checks all of these conditions, and your permissions, before it deletes anything. If any condition applies, or if any DB instance can't be deleted, the request fails and Amazon RDS doesn't delete the DB cluster or any of its DB instances. Resolve the condition and try again, or delete the DB instances individually.
+
+If the DB cluster doesn't contain any DB instances, Amazon RDS deletes the DB cluster the same way as when you don't use this option.
+
+**What happens during the deletion**
+
+After you confirm, the DB cluster and all of its DB instances change to the `deleting` state, and the request returns. Amazon RDS deletes the DB instances in parallel, and the writer DB instance doesn't fail over during the deletion.
+
+Related resources, such as RDS Proxy targets, custom endpoints, and associated IAM roles, are handled the same way as when you delete the DB instances individually and then delete the DB cluster.
+
+Amazon RDS emits the usual DB instance deleted event for each DB instance, the same as when you delete the DB instances individually.
+
+#### Console
+<a name="USER_DeleteCluster.SingleStep.CON"></a>
+
+**To delete a DB cluster and its DB instances**
+
+1. Sign in to the AWS Management Console and open the Amazon RDS console at [https://console.aws.amazon.com/rds/](https://console.aws.amazon.com/rds/).
+
+1. In the navigation pane, choose **Databases**, and then choose the DB cluster that you want to delete.
+
+1. For **Actions**, choose **Delete**.
+
+1. Review the list of DB instances that will be deleted along with the DB cluster.
+
+1. To create a final DB snapshot for the DB cluster, choose **Create final snapshot?**. This is the default setting.
+
+1. If you chose to create a final snapshot, enter the **Final snapshot name**. Aurora creates one snapshot of the DB cluster, not a snapshot for each DB instance.
+
+1. To retain automated backups, choose **Retain automated backups**. This is not the default setting.
+
+1. Enter the name of the DB cluster in the box to confirm the deletion.
+
+1. Choose **Delete**.
+
+#### AWS CLI
+<a name="USER_DeleteCluster.SingleStep.CLI"></a>
+
+To delete a DB cluster and all of its DB instances by using the AWS CLI, call the [delete-db-cluster](https://docs.aws.amazon.com/cli/latest/reference/rds/delete-db-cluster.html) command and specify the `--db-cluster-identifier` and `--delete-db-instances` options.
+
+**Example**  
+For Linux, macOS, or Unix:  
+
+```
+aws rds delete-db-cluster \
+    --db-cluster-identifier {{mydbcluster}} \
+    --delete-db-instances \
+    --final-db-snapshot-identifier {{mydbcluster-final-snapshot}}
+```
+For Windows:  
+
+```
+aws rds delete-db-cluster ^
+    --db-cluster-identifier {{mydbcluster}} ^
+    --delete-db-instances ^
+    --final-db-snapshot-identifier {{mydbcluster-final-snapshot}}
+```
+
+#### RDS API
+<a name="USER_DeleteCluster.SingleStep.API"></a>
+
+To delete a DB cluster and all of its DB instances by using the Amazon RDS API, call the [DeleteDBCluster](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DeleteDBCluster.html) operation, specify the `DBClusterIdentifier` parameter, and set `DeleteDBInstances` to `true`.
 
 ### Deleting an empty Aurora cluster
 <a name="USER_DeleteInstance.Empty"></a>
@@ -69,7 +187,7 @@ You can keep a cluster with no DB instances to preserve your data without incurr
 
 1. To retain automated backups, choose **Retain automated backups**. This is not the default setting.
 
-1. Enter **delete me** in the box.
+1. Enter the name of the DB cluster in the box.
 
 1. Choose **Delete**.
 
@@ -105,7 +223,10 @@ To delete an empty Aurora DB cluster by using the Amazon RDS API, call the [Dele
 
 You can delete the last DB instance, even if the DB cluster has deletion protection enabled. In this case, the DB cluster itself still exists and your data is preserved. You can access the data again by attaching a new DB instance to the cluster.
 
-The following example shows how the `delete-db-cluster` command doesn't work when the cluster still has any associated DB instances. This cluster has a single writer DB instance. When we examine the DB instances in the cluster, we check the `IsClusterWriter` attribute of each one. The cluster could have zero or one writer DB instance. A value of `true` signifies a writer DB instance. A value of `false` signifies a reader DB instance. The cluster could have zero, one, or many reader DB instances. In this case, we delete the writer DB instance using the `delete-db-instance` command. As soon as the DB instance goes into `deleting` state, we can delete the cluster also. For this example also, suppose that the cluster doesn't contain any data worth preserving. Therefore, we don't create a snapshot of the cluster volume or retain automated backups.
+**Tip**  
+To delete the cluster and its writer DB instance in one call, specify `--delete-db-instances`. For more information, see [Deleting an Aurora DB cluster and its DB instances in a single step](#USER_DeleteCluster.SingleStep).
+
+The following example shows how the `delete-db-cluster` command doesn't work when the cluster still has any associated DB instances and you don't specify the `--delete-db-instances` option. This cluster has a single writer DB instance. When we examine the DB instances in the cluster, we check the `IsClusterWriter` attribute of each one. The cluster could have zero or one writer DB instance. A value of `true` signifies a writer DB instance. A value of `false` signifies a reader DB instance. The cluster could have zero, one, or many reader DB instances. In this case, we delete the writer DB instance using the `delete-db-instance` command. As soon as the DB instance goes into `deleting` state, we can delete the cluster also. For this example also, suppose that the cluster doesn't contain any data worth preserving. Therefore, we don't create a snapshot of the cluster volume or retain automated backups.
 
 ```
 $ aws rds delete-db-cluster --db-cluster-identifier {{deleteme-writer-only}} --skip-final-snapshot
@@ -149,12 +270,14 @@ $ aws rds delete-db-cluster --db-cluster-identifier {{deleteme-writer-only}} \
 
 If your cluster contains multiple DB instances, typically there is a single writer instance and one or more reader instances. The reader instances help with high availability, by being on standby to take over if the writer instance encounters a problem. You can also use reader instances to scale the cluster up to handle a read-intensive workload without adding overhead to the writer instance.
 
-To delete a cluster with multiple reader DB instances, you delete the reader instances first and then the writer instance. Deleting the writer instance leaves the cluster and its data in place. You delete the cluster through a separate action.
+To delete a cluster with multiple DB instances in a single step, use the `--delete-db-instances` option. For more information, see [Deleting an Aurora DB cluster and its DB instances in a single step](#USER_DeleteCluster.SingleStep).
+
+To delete the DB instances individually, delete the reader instances first and then the writer instance. Deleting the writer instance leaves the cluster and its data in place. You delete the cluster through a separate action.
 + For the procedure to delete an Aurora DB instance, see [Deleting a DB instance from an Aurora DB cluster](#USER_DeleteInstance).
 + For the procedure to delete the writer DB instance in an Aurora cluster, see [Deleting an Aurora cluster with a single DB instance](#USER_DeleteInstance.SingleInstance).
 + For the procedure to delete an empty Aurora cluster, see [Deleting an empty Aurora cluster](#USER_DeleteInstance.Empty).
 
-This CLI example shows how to delete a cluster containing both a writer DB instance and a single reader DB instance. The `describe-db-clusters` output shows that `instance-7384` is the writer instance and `instance-1039` is the reader instance. The example deletes the reader instance first, because deleting the writer instance while a reader instance still existed would cause a failover operation. It doesn't make sense to promote the reader instance to a writer if you plan to delete that instance also. Again, suppose that these `db.t2.small` instances are only used for development and testing, and so the delete operation skips the final snapshot and doesn't retain automated backups..
+This CLI example shows how to delete a cluster containing both a writer DB instance and a single reader DB instance. The `describe-db-clusters` output shows that `instance-7384` is the writer instance and `instance-1039` is the reader instance. The example deletes the reader instance first, because deleting the writer instance while a reader instance still existed would cause a failover operation. It doesn't make sense to promote the reader instance to a writer if you plan to delete that instance also. Again, suppose that these `db.t2.small` instances are only used for development and testing, and so the delete operation skips the final snapshot and doesn't retain automated backups.
 
 ```
 $ aws rds delete-db-cluster --db-cluster-identifier {{deleteme-writer-and-reader}} --skip-final-snapshot
@@ -276,6 +399,8 @@ $ aws rds describe-db-cluster-snapshots --db-cluster-identifier {{deleteme-multi
 
 You can't delete clusters that have deletion protection enabled. You can delete DB instances within the cluster, but not the cluster itself. That way, the cluster volume containing all your data is safe from accidental deletion. Aurora enforces deletion protection for a DB cluster whether you try to delete the cluster using the console, the AWS CLI, or the RDS API.
 
+If you delete a cluster and its DB instances in a single step, deletion protection must be turned off for the DB cluster. If deletion protection is turned on, the request fails and Amazon RDS doesn't delete the DB cluster or any of its DB instances.
+
 Deletion protection is enabled by default when you create a production DB cluster using the AWS Management Console. However, deletion protection is disabled by default if you create a cluster using the AWS CLI or API. Enabling or disabling deletion protection doesn't cause an outage. To be able to delete the cluster, modify the cluster and disable deletion protection. For more information about turning deletion protection on and off, see [Modifying the DB cluster by using the console, CLI, and API](Aurora.Modifying.md#Aurora.Modifying.Cluster).
 
 **Tip**  
@@ -286,6 +411,8 @@ Even if all the DB instances are deleted, you can access the data by creating a 
 
 You can't delete a cluster if it's in the `stopped` state. In this case, start the cluster before deleting it. For more information, see [Starting an Aurora DB cluster](aurora-cluster-stop-start.md#aurora-cluster-start).
 
+This also applies when you delete a cluster and its DB instances in a single step. You can't use this option while the cluster is in the `stopped`, `stopping`, or `starting` state. Start the cluster, wait until its status is `available`, and then delete it.
+
 ## Deleting Aurora MySQL clusters that are read replicas
 <a name="USER_DeleteInstance.AuroraReplica"></a>
 
@@ -295,15 +422,19 @@ For Aurora MySQL, you can't delete a DB instance in a DB cluster if both of the 
 
 To delete a DB instance in this case, first promote the DB cluster so that it's no longer a read replica. After the promotion completes, you can delete the final DB instance in the DB cluster. For more information, see [Replicating Amazon Aurora MySQL DB clusters across AWS Regions](AuroraMySQL.Replication.CrossRegion.md).
 
+You can't delete a DB cluster and its DB instances in a single step if any DB instance in the cluster is the source of an Aurora read replica DB cluster, has a read replica that is being created, or has a cross-Region read replica that is being restored. Delete or promote the read replicas first, or wait for the read replica creation or restore to finish.
+
+You also can't delete a DB cluster and its DB instances in a single step if the DB cluster is itself an Aurora MySQL read replica of another Aurora DB cluster.
+
 ## The final snapshot when deleting a cluster
 <a name="USER_Deletion_Final_Snapshot"></a>
 
-Throughout this section, the examples show how you can choose whether to take a final snapshot when you delete an Aurora cluster. If you choose to take a final snapshot but the name you specify matches an existing snapshot, the operation stops with an error. In this case, examine the snapshot details to confirm if it represents your current detail or if it is an older snapshot. If the existing snapshot doesn't have the latest data that you want to preserve, rename the snapshot and try again, or specify a different name for the **final snapshot** parameter.
+Throughout this section, the examples show how you can choose whether to take a final snapshot when you delete an Aurora cluster, including when you delete the cluster and its DB instances in a single step. If you choose to take a final snapshot but the name you specify matches an existing snapshot, the operation stops with an error and no DB instances are deleted. In this case, examine the snapshot details to confirm if it represents your current detail or if it is an older snapshot. If the existing snapshot doesn't have the latest data that you want to preserve, rename the snapshot and try again, or specify a different name for the **final snapshot** parameter.
 
 ## Deleting a DB instance from an Aurora DB cluster
 <a name="USER_DeleteInstance"></a>
 
-You can delete a DB instance from an Aurora DB cluster as part of the process of deleting the entire cluster. If your cluster contains a certain number of DB instances, then deleting the cluster requires deleting each of those DB instances. You can also delete one or more reader instances from a cluster while leaving the cluster running. You might do so to reduce compute capacity and associated charges if your cluster isn't busy. 
+You can delete a DB instance from an Aurora DB cluster as part of the process of deleting the entire cluster. To delete the cluster and all of its DB instances together, see [Deleting an Aurora DB cluster and its DB instances in a single step](#USER_DeleteCluster.SingleStep). You can also delete one or more reader instances from a cluster while leaving the cluster running. You might do so to reduce compute capacity and associated charges if your cluster isn't busy. 
 
 To delete a DB instance, you specify the name of the instance.
 

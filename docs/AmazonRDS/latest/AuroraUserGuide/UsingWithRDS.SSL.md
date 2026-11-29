@@ -181,6 +181,8 @@ To download a certificate bundle for an AWS Region, select the link for the AWS 
 | AWS GovCloud (US-East) |  [us-gov-east-1-bundle.pem](https://truststore.pki.us-gov-west-1.rds.amazonaws.com/us-gov-east-1/us-gov-east-1-bundle.pem)  |  [us-gov-east-1-bundle.p7b](https://truststore.pki.us-gov-west-1.rds.amazonaws.com/us-gov-east-1/us-gov-east-1-bundle.p7b)  | 
 | AWS GovCloud (US-West) |  [us-gov-west-1-bundle.pem](https://truststore.pki.us-gov-west-1.rds.amazonaws.com/us-gov-west-1/us-gov-west-1-bundle.pem)  |  [us-gov-west-1-bundle.p7b](https://truststore.pki.us-gov-west-1.rds.amazonaws.com/us-gov-west-1/us-gov-west-1-bundle.p7b)  | 
 
+If you're connecting to a database in the AWS European Sovereign Cloud, see [Download certificate bundles](https://docs.aws.eu/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL.html#UsingWithRDS.SSL.CertificatesDownload) in the AWS European Sovereign Cloud User Guide.
+
 ### Viewing the contents of your CA certificate
 <a name="UsingWithRDS.SSL.CertificatesDownload.viewing"></a>
 

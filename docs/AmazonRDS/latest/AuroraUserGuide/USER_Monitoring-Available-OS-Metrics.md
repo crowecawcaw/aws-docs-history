@@ -12,6 +12,8 @@ Amazon Aurora provides metrics in real time for the operating system (OS) that y
 ## OS metrics for Aurora
 <a name="USER_Monitoring-Available-OS-Metrics-RDS"></a>
 
+For Aurora, the `diskIO` group contains two entries. The first entry reports I/O to the Aurora cluster volume, the distributed storage layer that stores your persistent data. This entry includes the `readIOsPS`, `writeIOsPS`, `readLatency`, `writeLatency`, `readThroughput`, `writeThroughput`, and `diskQueueDepth` metrics. The second entry reports I/O to the local storage of the DB instance, where `device` is `rdstemp`. This entry includes the `readIOsPS`, `writeIOsPS`, `readKb`, `readKbPS`, `writeKb`, `writeKbPS`, `avgQueueLen`, `avgReqSz`, `await`, `rrqmPS`, `wrqmPS`, `tps`, and `util` metrics. Aurora uses local storage for temporary files, such as the temporary files that Aurora PostgreSQL creates when a sort or hash operation exceeds `work_mem`. When you troubleshoot I/O performance, check both entries. Healthy cluster volume metrics don't rule out saturated local storage.
+
 <a name="cloudwatch-os-metrics"></a>
 
 - **  `General`  **
@@ -38,7 +40,8 @@ Amazon Aurora provides metrics in real time for the operating system (OS) that y
   - **Metric:**  `avgQueueLen`  / **Console name:**  **Avg Queue Size**  / **Description:** The number of requests waiting in the I/O device's queue.
   - **Metric:**  `avgReqSz`  / **Console name:**  **Ave Request Size**  / **Description:** The average request size, in kilobytes.
   - **Metric:**  `await`  / **Console name:**  **Disk I/O Await**  / **Description:** The number of milliseconds required to respond to requests, including queue time and service time.
-  - **Metric:**  `device`  / **Console name:**  Not applicable  / **Description:** The identifier of the disk device in use.
+  - **Metric:**  `device`  / **Console name:**  Not applicable  / **Description:** The identifier of the disk device in use. For Aurora local instance storage, this value is `rdstemp`. The Aurora cluster volume entry doesn't include this field.
+  - **Metric:**  `diskQueueDepth`  / **Console name:**  **Disk Queue Depth**  / **Description:** The number of outstanding read and write requests waiting to access the Aurora cluster volume.<br />This metric is only available for Amazon Aurora.
   - **Metric:**  `readIOsPS`  / **Console name:**  **Read IO/s**  / **Description:** The number of read operations per second. 
   - **Metric:**  `readKb`  / **Console name:**  **Read Total**  / **Description:** The total number of kilobytes read. 
   - **Metric:**  `readKbPS`  / **Console name:**  **Read Kb/s**  / **Description:** The number of kilobytes read per second.
