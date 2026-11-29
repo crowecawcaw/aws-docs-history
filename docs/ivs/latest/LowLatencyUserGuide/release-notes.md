@@ -4,6 +4,48 @@
 
 This document contains all Amazon IVS Low-Latency Streaming release notes, latest first, organized by date of release.
 
+## November 26, 2026
+<a name="nov26-26-player-web-ll"></a>
+
+### IVS Player SDK: Web 1.59.0
+<a name="nov26-26-player-web-ll-1590"></a>
+
+
+| Platform | Downloads and Changes | 
+| --- | --- | 
+| [Web player 1.59.0](player-web.md) & [Video.js integration](player-videojs.md) & [JW player integration](player-jwplayer.md)  | **NPM Package:** [https://www.npmjs.com/package/amazon-ivs-player](https://www.npmjs.com/package/amazon-ivs-player)<br />**Script asset: **[https://player.live-video.net/1.59.0/amazon-ivs-player.min.js](https://player.live-video.net/1.59.0/amazon-ivs-player.min.js)<br />**Video.js tech asset: **[https://player.live-video.net/1.59.0/amazon-ivs-videojs-tech.min.js](https://player.live-video.net/1.59.0/amazon-ivs-videojs-tech.min.js)<br />**Reference documentation: **[https://aws.github.io/amazon-ivs-player-docs/1.59.0/web/](https://aws.github.io/amazon-ivs-player-docs/1.59.0/web/)+  Added beta OutputGroups API to support custom channels with multiple output groups. <br />+  Bug fixes and stability improvements.  | 
+
+## November 26, 2026
+<a name="nov26-26-player-mobile-ll"></a>
+
+### IVS Player SDK: Android 1.59.0, iOS 1.59.0
+<a name="nov26-26-player-mobile-ll-1590"></a>
+
+
+| Platform | Downloads and Changes | 
+| --- | --- | 
+| [Android player 1.59.0](player-android.md) | **Reference documentation: **[https://aws.github.io/amazon-ivs-player-docs/1.59.0/android/](https://aws.github.io/amazon-ivs-player-docs/1.59.0/android/)+  Added beta OutputGroups API to support custom channels with multiple output groups. <br />+  Bug fixes and stability improvements.  | 
+| [iOS player 1.59.0](player-ios.md) | **Download: **[https://player.live-video.net/1.59.0/AmazonIVSPlayer.xcframework.zip](https://player.live-video.net/1.59.0/AmazonIVSPlayer.xcframework.zip)<br />**Reference documentation: **[https://aws.github.io/amazon-ivs-player-docs/1.59.0/ios/](https://aws.github.io/amazon-ivs-player-docs/1.59.0/ios/)+  Added beta OutputGroups API to support custom channels with multiple output groups. <br />+  Bug fixes and stability improvements.  | 
+
+#### Mobile SDK Size: Android
+<a name="player-mobile-1590-sdk-size-android"></a>
+
+
+| Architecture | Compressed Size | Uncompressed Size | 
+| --- | --- | --- | 
+| arm64-v8a | 1.663 MB | 4.279 MB | 
+| armeabi-v7a | 1.481 MB | 3.043 MB | 
+| x86\_64 | 1.666 MB | 4.368 MB | 
+| x86 | 1.733 MB | 4.380 MB | 
+
+#### Mobile SDK Size: iOS
+<a name="player-mobile-1590-sdk-size-ios"></a>
+
+
+| Architecture | Compressed Size | Uncompressed Size | 
+| --- | --- | --- | 
+| arm64 | 0.872 MB | 1.885 MB | 
+
 ## November 20, 2026
 <a name="nov20-26-broadcast-mobile-ll"></a>
 

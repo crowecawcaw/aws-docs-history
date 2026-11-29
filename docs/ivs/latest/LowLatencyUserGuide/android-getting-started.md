@@ -15,7 +15,7 @@ repositories {
 }
  
 dependencies {
-     implementation 'com.amazonaws:ivs-player:1.58.1'
+     implementation 'com.amazonaws:ivs-player:1.59.0'
 }
 ```
 
