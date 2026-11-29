@@ -42,3 +42,37 @@ grep -E "Successfully mounted.*{{efs-mount-point}}" /var/log/amazon/efs/mount.lo
 ```
 
 When you use the EFS mount helper for encryption of data in transit, it also creates a process called `amazon-efs-mount-watchdog`. This process ensures that each mount's stunnel process is running, and stops the stunnel when the EFS file system is unmounted. If for some reason a stunnel process is terminated unexpectedly, the watchdog process restarts it.
+
+## Using Amazon EFS with VPC encryption controls
+<a name="vpc-encryption-controls"></a>
+
+You can make your Amazon EFS file system compliant with VPC encryption controls with a file system policy that requires encryption in transit (TLS). The Amazon EFS exclusion remains available for backward compatibility, so making Amazon EFS compliant is optional. For more information, see [EFS encryption compliance](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-encryption-controls.html#efs-encryption-compliance) in the *Amazon VPC User Guide*.
+
+**Note**  
+After you attach the policy, clients that mounted the file system without TLS lose access. Remount these clients with TLS by using the EFS mount helper with the `tls` option, or the Amazon EFS CSI driver. For more information, see [Mounting EFS file systems using the EFS mount helper](efs-mount-helper.md).
+
+How you make Amazon EFS compliant depends on the mode of your VPC:
++ **Monitor mode** – Attach the policy, remount your clients with TLS, and then switch the VPC to enforce mode.
++ **Enforce mode with the Amazon EFS exclusion** – Attach the policy and remount your clients with TLS. After Amazon EFS is compliant, you can turn off the Amazon EFS exclusion without leaving enforce mode.
++ **New file systems in an enforced VPC** – Attach the policy before you mount the file system.
+
+The following file system policy denies all EFS access that isn't encrypted in transit. If your file system already has a policy, add this statement to it. For instructions, see [Creating file system policies](create-file-system-policy.md).
+
+```json
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Deny",
+            "Principal": "*",
+            "Action": "elasticfilesystem:*",
+            "Resource": "*",
+            "Condition": {
+                "Bool": {
+                    "aws:SecureTransport": "false"
+                }
+            }
+        }
+    ]
+}
+```

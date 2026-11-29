@@ -7,7 +7,7 @@ Encryption at rest encrypts data stored on your EFS file system. This helps you 
 **Note**  
 The AWS key management infrastructure uses Federal Information Processing Standards (FIPS) 140-3 approved cryptographic algorithms. The infrastructure is consistent with National Institute of Standards and Technology (NIST) 800-57 recommendations.
 
-When you create a file system using the Amazon EFS console, encryption at rest is enabled by default. When using the AWS CLI, API, or SDKs to create a file system, you must explicity enable encryption. 
+As of September 4, 2026, Amazon EFS encrypts all new file systems. This applies whether you use the Amazon EFS console, the AWS CLI, the API, or the SDKs.
 
 After you create an EFS file system, you cannot change its encryption setting. This means that you cannot modify an unencrypted file system to make it encrypted. Instead, [replicate the file system](efs-replication.md) to copy data from the unencrypted file system to a new encrypted file system. For more information, see [ How do I turn on encryption at rest for an existing EFS file system?](https://repost.aws/knowledge-center/efs-turn-on-encryption-at-rest)
 

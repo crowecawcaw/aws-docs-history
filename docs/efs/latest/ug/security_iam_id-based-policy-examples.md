@@ -13,7 +13,6 @@ For details about actions and resource types defined by Amazon EFS, including th
 + [Using the Amazon EFS console](#security_iam_id-based-policy-examples-console)
 + [Example: Allow users to view their own permissions](#security_iam_id-based-policy-examples-view-own-permissions)
 + [Example: Enforce the creation of encrypted file systems](#using-iam-to-enforce-encryption-at-rest)
-+ [Example: Enforce the creation of unencrypted file systems](#using-iam-to-enforce-unencrypted-file-systems)
 
 ## Policy best practices
 <a name="security_iam_service-with-iam-policy-best-practices"></a>
@@ -81,6 +80,9 @@ This example shows how you might create a policy that allows IAM users to view t
 ## Example: Enforce the creation of encrypted file systems
 <a name="using-iam-to-enforce-encryption-at-rest"></a>
 
+**Encryption enabled by default**  
+As of September 4, 2026, Amazon EFS encrypts all new file systems, so `elasticfilesystem:CreateFileSystem` requests always evaluate the `elasticfilesystem:Encrypted` condition key as `true`. Policies that require encryption are satisfied automatically.
+
 The following example illustrates an identity-based policy that authorizes principals to create only encrypted file systems.
 
 ```
@@ -100,40 +102,4 @@ The following example illustrates an identity-based policy that authorizes princ
 }
 ```
 
-If this policy is assigned to a user who tries to create an unencrypted file system, the request fails. The user sees a message similar to the following, whether they are using the AWS Management Console, the AWS CLI, or the AWS API or SDK:
-
-```
-User: arn:aws:iam::111122223333:user/{{username}} is not authorized to
-      perform: elasticfilesystem:CreateFileSystem on the specified resource.
-```
-
-## Example: Enforce the creation of unencrypted file systems
-<a name="using-iam-to-enforce-unencrypted-file-systems"></a>
-
-The following example illustrates an identity-based policy that authorizes principals to create only unencrypted file systems.
-
-```
-{
-      "Statement": [
-        {            
-            "Effect": "Allow",
-            "Action": "elasticfilesystem:CreateFileSystem",
-            "Condition": {
-                "Bool": {
-                    "elasticfilesystem:Encrypted": "false"
-                }
-            },
-            "Resource": "*"
-        }
-    ]
-}
-```
-
-If this policy is assigned to a user who tries to create an encrypted file system, the request fails. The user sees a message similar to the following, whether they are using the AWS Management Console, the AWS CLI, or the AWS API or SDK:
-
-```
-User: arn:aws:iam::111122223333:user/{{username}} is not authorized to 
-      perform: elasticfilesystem:CreateFileSystem on the specified resource.
-```
-
-You can also enforce the creation of encrypted or unencrypted EFS file systems by creating an AWS Organizations service control policy (SCP). For more information about service control policies in AWS Organizations, see [Service control policies](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html#orgs_manage_policies_scp) in the *AWS Organizations User Guide*.
+You can also enforce the creation of encrypted EFS file systems by creating an AWS Organizations service control policy (SCP). For more information about service control policies in AWS Organizations, see [Service control policies](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html#orgs_manage_policies_scp) in the *AWS Organizations User Guide*.
