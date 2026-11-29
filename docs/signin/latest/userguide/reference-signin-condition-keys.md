@@ -128,6 +128,7 @@ The following OAuth condition keys are available.
 | signin:OAuthGrantType | String | Controls which OAuth grant types are permitted. Values: authorization\_code, refresh\_token, client\_credentials, urn:ietf:params:oauth:grant-type:token-exchange, urn:ietf:params:oauth:grant-type:jwt-bearer. | signin:CreateOAuth2Token | 
 | signin:OAuthClientAuthentication | String | Controls permitted OAuth client authentication methods. | signin:CreateOAuth2Token | 
 | signin:OAuthTokenType | String | Controls operations performed on OAuth access and refresh tokens. Values: access\_token, refresh\_token. | signin:RevokeOAuth2Token, signin:IntrospectOAuth2Token | 
+| signin:MaxSigninSessionDuration | Numeric | Restricts the maximum duration, in seconds, of OAuth sign-in sessions at token issuance and renewal. | signin:CreateOAuth2Token | 
 
 ### signin:OAuthClientId
 <a name="reference-signin-condition-keys-oauth-client-id"></a>
@@ -335,6 +336,40 @@ Applicable actions
 }
 ```
 
+### signin:MaxSigninSessionDuration
+<a name="reference-signin-condition-keys-oauth-max-signin-session-duration"></a>
+
+Use `signin:MaxSigninSessionDuration` with numeric condition operators in IAM policies or AWS Organizations service control policies (SCPs) to limit the maximum duration of OAuth sign-in sessions. This key is evaluated when OAuth tokens are created or renewed through `signin:CreateOAuth2Token`.
+
+The value is expressed in seconds. For example, if an IAM role has a configured sign-in duration of 7 days and an applicable policy restricts the session duration to 5 days, the OAuth session is limited to 5 days.
+
+Applicable actions  
++ `signin:CreateOAuth2Token`
+
+**Example – Restrict OAuth sign-in sessions to 5 days (SCP):**
+
+```
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DenyOAuthSessionsOverFiveDays",
+      "Effect": "Deny",
+      "Action": "signin:CreateOAuth2Token",
+      "Resource": "*",
+      "Condition": {
+        "NumericGreaterThan": {
+          "signin:MaxSigninSessionDuration": "432000"
+        }
+      }
+    }
+  ]
+}
+```
+
+**Note**  
+When `signin:MaxSigninSessionDuration` blocks token renewal, previously issued short-lived credentials stay valid until they expire. `aws login` sessions stay active for up to 15 minutes or the remaining session duration on the IAM principal, whichever is shorter. OAuth access tokens stay active for up to 1 hour or the remaining session duration, whichever is shorter.
+
 ## Condition key availability by action
 <a name="reference-signin-condition-keys-availability"></a>
 
@@ -356,6 +391,7 @@ The following table shows which condition keys are available for each action.
 | signin:OAuthGrantType | No | No | Yes | No | No | No | 
 | signin:OAuthClientAuthentication | No | No | Yes | No | No | No | 
 | signin:OAuthTokenType | No | No | No | Yes | Yes | No | 
+| signin:MaxSigninSessionDuration | No | No | Yes | No | No | No | 
 
 **Note**  
 The `signin:CreateAccount` action is used exclusively in VPC endpoint policies for Console Private Access and is not available for resource-based policies or RCPs. No service-specific condition keys are associated with it. See [Console Private Access](https://docs.aws.amazon.com/awsconsolehelpdocs/latest/gsg/console-private-access.html).

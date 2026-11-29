@@ -35,7 +35,7 @@ The following steps configure identity and trust in IAM and data access in AWS L
 ### Step 1: Create an IAM OIDC identity provider
 <a name="configure-oauth-glue-iceberg-rest-setup-step1"></a>
 
-In the IAM console, open the Identity providers page and choose **Add provider** to create an OpenID Connect provider that trusts the integration partner's JWT issuer. The partner's issuer URL will be defined by the partner that you are integrating with.
+Open the [IAM console](https://console.aws.amazon.com/iam/). On the **Identity providers** page, choose **Add provider** to create an OpenID Connect provider that trusts the integration partner's JWT issuer. The partner that you are integrating with defines the issuer URL.
 
 
 **OIDC identity provider settings**  
@@ -53,7 +53,7 @@ For more information, see [Create an OpenID Connect (OIDC) identity provider in 
 
 Create an IAM role that the partner's federated identity assumes. Its trust policy must allow `sts:AssumeRoleWithWebIdentity`, reference the identity provider from Step 1, and validate the audience (`aud`) claim. Adding the `sts:RoleAuthorizedByIdp` condition ensures the role is assumed only when the partner's token authorizes it.
 
-To create the IAM role, you can select your newly created IdP from the **Identity providers** page and choose **Assign Role**. Then, select **Web identity** from the **Trusted entity type**. The same can be done from the **Roles** page. After the role is created, confirm that the role trust policy looks similar to the following example (replace the account ID, provider issuer, and region with your values).
+To create the IAM role, select your new IdP on the **Identity providers** page and choose **Assign Role**. For **Trusted entity type**, select **Web identity**. You can also start from the **Roles** page. After you create the role, confirm that its trust policy looks similar to the following example, with your own account ID, provider issuer, and Region:
 
 ```
 {
@@ -83,7 +83,7 @@ If the partner's issuer is classified as a shared provider, you must add additio
 ### Step 3: Grant Lake Formation permissions to the role
 <a name="configure-oauth-glue-iceberg-rest-setup-step3"></a>
 
-In AWS Lake Formation, grant the IAM role from Step 2 the permissions it needs on the databases, tables, and columns you want to expose. Lake Formation enforces fine-grained access on every query, so grant only what the partner's users should be able to read — for example, SELECT and DESCRIBE on specific tables. These grants are the primary control over which AWS data is visible to the partner.
+Open the [AWS Lake Formation console](https://console.aws.amazon.com/lakeformation/). Grant the IAM role from Step 2 the permissions it needs on the databases, tables, and columns you want to expose. Lake Formation enforces fine-grained access on every query, so grant only what the partner's users should be able to read — for example, SELECT and DESCRIBE on specific tables. These grants are the primary control over which AWS data is visible to the partner.
 
 ### Step 4: Grant AWS Sign-In permissions to the role
 <a name="configure-oauth-glue-iceberg-rest-setup-step4"></a>
@@ -103,7 +103,7 @@ Attach an identity-based policy to the IAM role from Step 2 that allows the toke
 }
 ```
 
-### Step 5 (optional): Narrow access with a managed policy
+### Step 5 (Optional): Narrow access with a managed policy
 <a name="configure-oauth-glue-iceberg-rest-setup-step5"></a>
 
 To further restrict what the connection can do, author an IAM managed policy that scopes the permitted AWS Glue actions and resources, and configure it as the `scope` on the partner connection. The effective access is the intersection of the role's permissions, this policy, and your Lake Formation grants. See [Scoping access with a session policy](#configure-oauth-glue-iceberg-rest-scoping).
@@ -111,7 +111,7 @@ To further restrict what the connection can do, author an IAM managed policy tha
 ### Step 6: Configure the partner connection
 <a name="configure-oauth-glue-iceberg-rest-setup-step6"></a>
 
-Provide the partner with the AWS Glue Iceberg REST endpoint, the AWS Sign-In token exchange endpoint, the role ARN from Step 2, and any resource scoping from Step 5. After the connection is configured, token exchange and querying happen transparently; the partner's users simply query the external tables.
+Provide the partner with the AWS Glue Iceberg REST endpoint, the AWS Sign-In token exchange endpoint, the role ARN from Step 2, and any resource scoping from Step 5. After the connection is configured, token exchange and querying happen transparently; the partner's users query the external tables.
 
 ## Authorization model
 <a name="configure-oauth-glue-iceberg-rest-authorization-model"></a>
@@ -270,8 +270,10 @@ Token exchange requests that present an invalid subject token (bad signature, wr
 }
 ```
 
-## Troubleshooting
+## Troubleshooting OAuth token exchange
 <a name="configure-oauth-glue-iceberg-rest-troubleshooting"></a>
+
+The following issues can cause the OAuth token exchange or the later table access to fail:
 
 **Invalid or expired subject token**  
 Verify that the partner's OIDC token has not expired and that its signature validates against the issuer's published keys. AWS STS validates the subject token; an invalid token causes the token exchange to fail without issuing an access token.
