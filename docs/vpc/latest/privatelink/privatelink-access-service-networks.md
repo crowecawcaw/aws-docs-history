@@ -55,7 +55,7 @@ The default DNS name for a Lattice service in the service-network has the follow
 
 If you're using the AWS Management Console, you can find the DNS name under the **Associations** tab. If you're using the AWS CLI, use the [describe-vpc-endpoint-associations](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-vpc-endpoint-associations.html) command. 
 
-You can only enable [private DNS](privatelink-access-aws-services.md#interface-endpoint-private-dns) when your service network has an ARN-type resource configuration to an Amazon RDS database service. With private DNS, you can continue to make requests to the resource using the DNS name provisioned for the resource by the AWS service, while leveraging private connectivity through the service-network VPC endpoint. For more information, see [DNS resolution](privatelink-access-resources.md#resource-endpoint-dns-resolution).
+You can enable private DNS for resource configurations that have a custom domain name, and for resource configurations of type ARN (Amazon RDS databases). With private DNS, clients can connect using the resource's custom domain name or, for Amazon RDS, the DNS name that the service provisions for the database, while their traffic goes through the service-network VPC endpoint. For more information, see [Private DNS](#sn-endpoint-private-dns).
 
 ## DNS resolution
 <a name="sn-endpoint-dns-resolution"></a>
