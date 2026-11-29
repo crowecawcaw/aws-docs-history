@@ -17,7 +17,7 @@ We strongly recommend that you never put confidential or sensitive information, 
 
 
 **Note**  
-The data protection information in this topic applies to AWS Continuum. It does not cover Continuum for Penetration testing (formerly known as Security Agent).
+The data protection information in this topic applies to AWS Continuum. It does not cover AWS Continuum for penetration testing (formerly known as Security Agent).
 
 **Note**  
 AWS Continuum automatically selects the optimal AWS Region within your geographic area to process your inference requests. This approach maximizes available compute resources and model availability. Your data remains stored only in the Region where the request originated. However, AWS Continuum might process input prompts and output results outside that Region. AWS Continuum encrypts all data in transit across the Amazon secure network.  
