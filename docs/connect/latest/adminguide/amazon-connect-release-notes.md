@@ -7,6 +7,20 @@ We recommend subscribing to the RSS feed so updates to these notes are delivered
 ## November 2026 Updates
 <a name="nov26-release-notes"></a>
 
+### Amazon Connect Customer AI agents now fill in step-by-step guides
+<a name="nov26-guides-autofill"></a>
+
+AI agents in Amazon Connect Customer can now populate fields of a step-by-step guide for contact center agents during live customer interactions. With step-by-step guides, managers can design forms and other user interfaces for common workflows, such as rebooking a trip or submitting a claim. Now, AI agents can fill in a guide when it first loads and suggest updates during live conversations, saving time and improving data accuracy.
+
+For more information, see [Automatically fill step-by-step guides using AI agents](https://docs.aws.amazon.com/connect/latest/adminguide/autofill-guides.html).
+
+### Amazon Connect Customer conversational analytics now analyzes calls in more than one language
+<a name="nov26-multi-language-analytics"></a>
+
+Amazon Connect Customer conversational analytics can now analyze a voice contact in up to five languages, including calls in which customers and agents switch languages. In the [Set recording, analytics, and processing behavior](set-recording-analytics-processing-behavior.md) flow block, choose the languages that your customers and agents speak. Conversational analytics identifies the language of each segment of the call and transcribes the segment in that language. Redaction, sentiment analysis, and contact summaries work for each language that supports them. The contact record, contact events, the DescribeContact API, and the conversational analytics output files include the languages of the contact. For more information, see [Analyze contacts in more than one language](multi-language-analytics.md).
+
+Available in all AWS Regions where Connect Customer conversational analytics is offered. For more information, see [Availability of Connect Customer features by Region](regions.md).
+
 ### Amazon Connect Customer analytics dashboards now show agent status metrics
 <a name="nov26-agent-status-metrics"></a>
 
@@ -1568,7 +1582,7 @@ The following GIF shows the **Notes** tab for the **Set disconnect flow** block.
 The flow designer includes shortcuts and buttons to help locate blocks with issues more efficiently.
 
 When publishing, if a block contains errors, you can choose the associated error message button to navigate directly to the problematic block.
-+ Additionally, use Ctrl \+ ; and Ctrl \+ ' to cycle between blocks with errors.
++ Additionally, use **Ctrl \+ ;** and **Ctrl \+ '** to cycle between blocks with errors.
 + Each block's issue is also clearly displayed in the block configuration panel
 
 The following GIF shows how to navigate to the problematic blocks.
@@ -1586,7 +1600,7 @@ The flow designer includes the following accessibility improvements: screen read
 #### Screen reader support
 <a name="screen-reader-support"></a>
 
-Changes made on the canvas are announced if the users have enabled screen reader, allowing users to better follow updates as they happen. On Windows the shortcut is Win\+Ctrl\+Enter and on Mac Cmd\+F5.
+Changes made on the canvas are announced if the users have enabled screen reader, allowing users to better follow updates as they happen. On Windows the shortcut is **Win\+Ctrl\+Enter** and on Mac **Cmd\+F5**.
 
 #### Reflow Mode
 <a name="reflow-mode"></a>
