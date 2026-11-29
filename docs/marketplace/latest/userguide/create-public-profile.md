@@ -39,7 +39,7 @@ The email address of the person who will manage the partner relationship with AW
 
 1. Complete the [registration form](https://docs.aws.amazon.com/partner-central/latest/getting-started/registration-form.html) with alliance lead information.
 
-After you complete registration, you are redirected to the AWS Partner Central page. In the left navigation pane, scroll to AWS Marketplace settings and choose **Add public profile** to [complete your public seller profile](https://docs.aws.amazon.com/marketplace/latest/userguide/create-public-profile.html#create-public-profile-steps).
+After you complete registration, you're redirected to AWS Partner Central. In the left navigation pane, scroll to **Profiles** under Settings, and choose [AWS Marketplace - Commercial](https://console.aws.amazon.com/partnercentral/manage-profiles/seller-profile/AWSMarketplace) to complete your seller profile.
 
 ## Create additional AWS Marketplace accounts
 <a name="create-additional-accounts"></a>
@@ -59,42 +59,43 @@ If you need additional AWS Marketplace accounts (for example, to manage separate
 **Note**  
 If you are an existing AWS Partner creating an additional Marketplace account, you do not need to repeat the Partner Central registration process.
 
-After you complete registration, you are redirected to the AWS Partner Central page. In the left navigation pane, scroll to AWS Marketplace settings and choose **Add public profile** to [complete your public seller profile](https://docs.aws.amazon.com/marketplace/latest/userguide/create-public-profile.html#create-public-profile-steps).
+After you complete registration, you're redirected to AWS Partner Central. In the left navigation pane, scroll to **Profiles** under Settings, and choose [AWS Marketplace - Commercial](https://console.aws.amazon.com/partnercentral/manage-profiles/seller-profile/AWSMarketplace) to complete your seller profile.
 
 ## Information required for your public profile
 <a name="public-profile-required-info"></a>
 
 To create your public AWS Marketplace seller profile, you need to provide the following information:
 
-**Display name**  
+**Company display name**  
 The name that appears to buyers on AWS Marketplace, which can be the legal company name or a doing-business-as (DBA) name.
 
-**Company website**  
+**Website URL**  
 Your company's official website URL. This helps buyers verify your company's legitimacy and learn more about your business.
 
 **Company description**  
-A brief description of your company, including your products, services, and value proposition. This information helps buyers understand what your company offers.
+A brief description of your company, including your products, services, and value proposition. This information helps buyers understand what your company offers.  
+Your description must be at least 30 words and clearly describe your company and the solutions you offer.
 
 **Contact information**  
 Contact details for customer support, including email address and phone number. This information is used by buyers who need assistance with your products.
 
 **Note**  
-You can update your public profile information at any time after registration by accessing the Marketplace settings section in the portal.
+You can update your public profile information at any time after registration. On AWS Partner Central, in the left navigation pane, scroll to **Profiles** under Settings, and choose [AWS Marketplace - Commercial](https://console.aws.amazon.com/partnercentral/manage-profiles/seller-profile/AWSMarketplace).
 
 ## Steps to create your public profile
 <a name="create-public-profile-steps"></a>
 
 After registering as a seller, create your public profile with the following steps:
 
-1. On the Marketplace Settings page, choose **Add public profile**.
+1. Open the [AWS Partner Central console](https://us-east-1.console.aws.amazon.com/partnercentral/home?region=us-east-1). In the left navigation pane, scroll to **Profiles** under Settings, and choose **AWS Marketplace - Commercial**.
 
 1. Upload a company logo by choosing **Upload** in the logo section.
 
-1. Enter your **Display name** (up to 40 characters). This can be different from your legal business name.
+1. Enter your **Company display name** (up to 40 characters). This can be different from your legal business name.
 
-1. Enter your company's **URL to website**.
+1. Enter your company's **Website URL**.
 
-1. Enter your company description in the text area (up to 600 characters).
+1. Enter your **Company description** (at least 30 words).
 
 1. Choose **Submit** to save your public profile.
 
@@ -105,12 +106,12 @@ Consider these best practices when creating your public profile:
 + Ensure your company description clearly communicates your value proposition and the types of products you offer.
 + Use a professional and active customer support email address that is monitored regularly.
 + Verify that your company website is up-to-date and includes information about your products and services.
-+ Make sure your display name is recognizable and consistent with your branding in other channels.
++ Make sure your company display name is recognizable and consistent with your branding in other channels.
 + Provide accurate contact information to ensure buyers can reach you if they have questions or issues.
 
 ## Next steps
 <a name="next-steps-after-profile"></a>
 
-After creating your public profile, you can proceed to the next step in the registration process: [Step 2: Provide tax information](provide-tax-information.md).
+After creating your public profile, you can proceed to the next step in the registration process: [Step 2: Provide tax information](provide-tax-information.md), which you complete on the **Tax and invoices** page in AWS Partner Central.
 
 If you're only planning to offer free products on AWS Marketplace, you've completed the required registration steps. However, if you plan to offer paid products, you must complete all the remaining registration steps.
