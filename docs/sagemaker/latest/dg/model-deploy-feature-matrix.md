@@ -72,8 +72,8 @@
 | d instance support | ✓ | ✓ | ✓ | ✓ | 
 | [inf1 support](neo-supported-cloud.md) | ✓ |  |  |  | 
 
- 1 Availability of the Amazon EC2 instance types depends on the AWS Region. For availability of instances specific to AWS, see [Amazon SageMaker AI Pricing](https://aws.amazon.com/sagemaker/pricing/). 
+ <sup>1</sup> Availability of the Amazon EC2 instance types depends on the AWS Region. For availability of instances specific to AWS, see [Amazon SageMaker AI Pricing](https://aws.amazon.com/sagemaker/pricing/). 
 
- 2 To use any other framework or algorithm, use the SageMaker AI Inference toolkit to build a container that supports multi-model endpoints. 
+ <sup>2</sup> To use any other framework or algorithm, use the SageMaker AI Inference toolkit to build a container that supports multi-model endpoints. 
 
- 3 With SageMaker AI, you can deploy large models (up to 500 GB) for inference. You can configure the container health check and download timeout quotas, up to 60 minutes. This will allow you to have more time to download and load your model and associated resources. For more information, see [SageMaker AI endpoint parameters for large model inference](large-model-inference-hosting.md). You can use SageMaker AI compatible [large model Inference containers](https://github.com/aws/deep-learning-containers/blob/master/available_images.md#large-model-inference-containers). You can also use third-party model parallelization libraries, such as Triton with FasterTransformer and DeepSpeed. You have to ensure that they are compatible with SageMaker AI. 
+ <sup>3</sup> With SageMaker AI, you can deploy large models (up to 500 GB) for inference. You can configure the container health check and download timeout quotas, up to 60 minutes. This will allow you to have more time to download and load your model and associated resources. For more information, see [SageMaker AI endpoint parameters for large model inference](large-model-inference-hosting.md). You can use SageMaker AI compatible [large model Inference containers](https://github.com/aws/deep-learning-containers/blob/master/available_images.md#large-model-inference-containers). You can also use third-party model parallelization libraries, such as Triton with FasterTransformer and DeepSpeed. You have to ensure that they are compatible with SageMaker AI. 

@@ -1,6 +1,6 @@
 
 
-# Troubleshooting and best practices
+# Troubleshooting and best practices for Training Sessions
 
 ## Common errors and solutions
 <a name="training-sessions-troubleshooting-errors"></a>
