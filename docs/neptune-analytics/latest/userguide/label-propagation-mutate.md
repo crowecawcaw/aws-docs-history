@@ -14,7 +14,8 @@ CALL neptune.algo.labelPropagation.mutate(
   {
     writeProperty: {{the name for the node property to which to write component IDs}}
     edgeLabels: [{{list of edge labels for filtering (optional)}}],
-    vertexLabel: {{a node label for filtering (optional)}},
+    vertexLabels: [{{a list of vertex labels for filtering (optional)}}],
+    vertexLabel: {{a node label for filtering (optional) [deprecated]}},
     vertexWeightProperty: {{a numeric node property used to weight the community ID (optional)}},
     vertexWeightType: {{numeric type of the specified vertexWeightProperty (optional)}},
     edgeWeightProperty: {{a numeric edge property used to weight the community ID (optional)}},
@@ -36,9 +37,14 @@ Inputs for `.labelPropagation.mutate` are passed in a configuration object that 
 + **edgeLabels**   *(optional)*   –   *type:* a list of edge label strings;   *example:* `["route", {{...}}]`;   *default:* no edge filtering.
 
   To filter on one more edge labels, provide a list of the ones to filter on. If no `edgeLabels` field is provided then all edge labels are processed during traversal.
++ **vertexLabels**   *(optional)*   –   *type:* a list of vertex label strings;   *example:* `["airport", {{...}}]`;   *default:* no vertex filtering.
+
+  To filter on one more vertex labels, provide a list of the ones to filter on. If no `vertexLabels` field is provided then all vertex labels are processed during traversal.
+
+  Nodes matching one of the provided labels are the only nodes that are included in the calculation, including nodes in the input list.
 + **vertexLabel** *(optional)*   –   *type:* `string`;   *default: none*.
 
-  A node label for node filtering. If a node label is provided, nodes matching the label are the only nodes that are included in the calculation, including nodes in the input list.
+  [deprecated] A node label for node filtering. Note that it is deprecated. If `vertexLabels` is provided, `vertexLabel` is ignored.
 + **vertexWeightProperty** *(optional)*   –   *type:* `string`;   *default: none*.
 
   The node weight used in Label Propagation. When `vertexWeightProperty` is not specified, each node's `communityId` is treated equally, as if the node weight were 1.0. When the `vertexWeightProperty` is specified without an `edgeWeightProperty`, the weight of the `communityId` for each node is the value of the node weight property. When both `vertexWeightProperty` and `edgeWeightProperty` are specified, the weight of the `communityId` is the product of the node property value and edge property value.
@@ -89,7 +95,7 @@ CALL neptune.algo.labelPropagation.mutate(
     writeProperty: "COMM_ID",
     edgeLabels: ["route"], 
     maxIterations: 10,
-    vertexLabel: "airport",
+    vertexLabels: ["airport"],
     vertexWeightProperty: "runways",
     vertexWeightType: "int",
     edgeWeightProperty: "dist",

@@ -17,7 +17,8 @@ CALL neptune.algo.closenessCentrality(
   {
     numSources: {{the number of BFS sources to use for computing the CC (required)}}
     edgeLabels: [{{a list of edge labels for filtering (optional)}}],
-    vertexLabel: {{a node label for filtering (optional)}},
+    vertexLabels: [{{a list of vertex labels for filtering (optional)}}],
+    vertexLabel: {{a node label for filtering (optional) [deprecated]}},
     traversalDirection: {{traversal direction (optional)}},
     normalize: {{Boolean, set to false to prevent normalization (optional)}}
     concurrency: {{number of threads to use (optional)}}
@@ -60,9 +61,14 @@ RETURN node, score
     ```
     (|V| - 1) / sum(distance from u to all other vertices in the graph)
     ```
+  + **vertexLabels**   *(optional)*   –   *type:* a list of vertex label strings;   *example:* `["airport", {{...}}]`;   *default:* no vertex filtering.
+
+    To filter on one more vertex labels, provide a list of the ones to filter on. If no `vertexLabels` field is provided then all vertex labels are processed during traversal.
+
+    Nodes matching one of the provided labels are the only nodes that are included, including nodes in the input list.
   + **vertexLabel** *(optional)*   –   *type:* `string`;   *default: none*.
 
-    A node label for node filtering. If a node label is provided, nodes matching the label are the only nodes that are included, including nodes in the input list.
+    [deprecated] A node label for node filtering. Note that it is deprecated. If `vertexLabels` is provided, `vertexLabel` is ignored.
   + **traversalDirection** *(optional)*   –   *type:* `string`;   *default:*` "outbound"`.
 
     The direction of edge to follow. Must be one of: `"inbound"`, `"outbound"`, or `"both"`.
@@ -90,7 +96,7 @@ CALL neptune.algo.closenessCentrality(
   {
     numSources: 10,
     edgeLabels: ["route"],
-    vertexLabel: "airport",
+    vertexLabels: ["airport"],
     traversalDirection: "outbound",
     normalize: true,
     concurrency: 0
@@ -109,7 +115,7 @@ CALL neptune.algo.closenessCentrality(
   {
     numSources: 10,
     edgeLabels: ["route"],
-    vertexLabel: "airport",
+    vertexLabels: ["airport"],
     traversalDirection: "outbound",
     normalize: true,
     concurrency: 0

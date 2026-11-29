@@ -18,7 +18,8 @@ CALL neptune.algo.scc(
   [{{source-node list (required)}}],
   {
     edgeLabels: [{{list of edge labels for filtering (optional)}}],
-    vertexLabel: {{a node label for filtering (optional)}},
+    vertexLabels: [{{a list of vertex labels for filtering (optional)}}],
+    vertexLabel: {{a node label for filtering (optional) [deprecated]}},
     concurrency: {{number of threads to use (optional)}}
   }
 )
@@ -35,9 +36,12 @@ RETURN node, component
   + **edgeLabels**   *(optional)*   –   *type:* a list of edge label strings;   *example:* `["route", {{...}}]`;   *default:* no edge filtering.
 
     To filter on one more edge labels, provide a list of the ones to filter on. If no `edgeLabels` field is provided then all edge labels are processed during traversal.
-  + **vertexLabel**   *(optional)*   –   *type:* `string`;   *default: none*.
+  + **vertexLabels**   *(optional)*   –   *type:* a list of vertex label strings;   *example:* `["airport", {{...}}]`;   *default:* no vertex filtering.
 
-    A node label to filter on.
+    To filter on one more vertex labels, provide a list of the ones to filter on. If no `vertexLabels` field is provided then all vertex labels are processed during traversal.
+  + **vertexLabel** *(optional)*   –   *type:* `string`;   *default: none*.
+
+    [deprecated] A node label for node filtering. Note that it is deprecated. If `vertexLabels` is provided, `vertexLabel` is ignored.
   + **concurrency**   *(optional)*   –   *type:* 0 or 1;   *default:* 0.
 
     Controls the number of concurrent threads used to run the algorithm.

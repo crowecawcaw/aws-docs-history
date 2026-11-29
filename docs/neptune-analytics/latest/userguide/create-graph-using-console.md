@@ -2,44 +2,67 @@
 
 # Creating a new Neptune Analytics graph using the AWS Management Console
 
-You can use the Neptune console to create a new Neptune Analytics graph.
+To create a graph in the Neptune console, you first choose the graph type. The graph type determines which settings appear next on the **Create graph** page.
++ **Provisioned graph**: dedicated compute that is always available. Choose a provisioned graph for steady workloads, large graphs, and predictable latency.
++ **Graph session**: Neptune Graph Sessions run compute only while the session is working and stop automatically when idle. Choose a graph session for intermittent or unpredictable usage.
 
-**Note**  
-If you are working with a large dataset (on the order of 50 GiB or larger) that you intend to load at the same time the new graph is created, be sure to [create an IAM role](bulk-import-create-from-neptune.md#iam-create-role-export-neptune-analytics) that grants permissions to load the dataset from the location where it resides.
+Both graph types use the same Neptune Analytics engine and APIs. For help choosing, see [Graph types](gettingStarted-graph-types.md). For concepts and billing, see [How Neptune Graph Sessions work](graph-sessions.md).
 
-**To use the Neptune console to create a graph**
+**To choose a graph type**
 
 1. Sign in to the AWS Management Console, and open the Amazon Neptune console at [https://console.aws.amazon.com/neptune/](https://console.aws.amazon.com/neptune/).
 
-1. In the navigation pane, select **Graphs** under **Analytics**.
+1. In the upper right corner of the console, choose the AWS Region where you want to create the graph.
 
-1. Select **Create graph**.
+1. In the navigation pane, under **Analytics**, choose **Graphs**.
 
-1. Enter a name for the new graph.
+1. Choose **Create graph**.
 
-1. The next steps depend on whether you are creating an empty graph or one preloaded with data.
-   + If you choose **Create empty graph**, choose the number of memory-optimized Neptune Capacity Units (m-NCUs) to allocate to the new Neptune Analytics graph. Each m-NCU has around one GiB of memory capacity and corresponding compute and networking. For available capacity values, see the [Neptune Analytics pricing page](https://aws.amazon.com/neptune/pricing/).
-   + If you choose **Create Graph from existing source**, Neptune Analytics will bulk-load data for you when the graph is created. Choose this option if you want to import a large dataset, on the order of 50 GiB or larger. See [Bulk import](bulk-import.md) for details.
+1. Under **Graph type**, choose **Provisioned graph** or **Graph session**.
 
-     1. Set values for the minimum and maximum m-NCUs, or just leave them at their default values (128 m-NCUs). The units are memory-optimized Neptune Capacity Units (m-NCUs), each of which is roughly equivalent to 1 GiB of memory and corresponding compute and networking. Neptune Analytics evaluates the data that you want to load and estimates the resources needed to handle it, within the range of m-NCUs that you specify.
+Next, complete the procedure for the graph type that you chose.
 
-     1. Under **Load role ARN**, select an IAM role that you have created to provide the necessary permissions for the data import. See [Create an IAM role with permissions to export from Neptune to Neptune Analytics](bulk-import-create-from-neptune.md#iam-create-role-export-neptune-analytics) for instructions about how to create the role.
+**Note**  
+To load a large dataset (about 50 GiB or larger) when you create a provisioned graph, first [create an IAM role](bulk-import-create-from-neptune.md#iam-create-role-export-neptune-analytics). The role must grant permissions to load the dataset from its location.
 
-     1. The next steps depend on what source you're loading data from:
-        +  If you choose **Create empty graph**, choose the number of memory-optimized Neptune Capacity Units (m-NCUs) to allocate to the new Neptune Analytics graph. Each m-NCU has around one GiB of memory capacity and corresponding compute and networking. For available capacity values, see the [Neptune Analytics pricing page](https://aws.amazon.com/neptune/pricing/). 
-        + If you choose **Neptune cluster snapshot** as the type of source, select one of your manual DB snapshots that you want to load from under **Neptune DB snapshot**.
-        + If you choose **S3** as the type of source, enter the URL of the Amazon S3 location where the data file(s) to be loaded are located, under **Resource URI**. The path to the folder location must end in a slash rather than specify to a particular file.
+**To create a provisioned graph**
 
-1. Under **Availability settings**, choose how many failover replicas you want to create for the new graph. The default is one, but if you select Use custom number of replicas you can choose from zero to two failover replicas.
+1. For **Graph name**, enter a name for the graph.
+
+1. Under **Data source**, choose one of the following options.
+   + Choose **Empty graph**. Then, for **Provisioned memory**, choose the number of memory-optimized Neptune Capacity Units (m-NCUs). Each m-NCU has about 1 GiB of memory with matching compute and networking. For available values, see the [Neptune Analytics pricing page](https://aws.amazon.com/neptune/pricing/).
+   + Choose **Import from an existing source** to bulk load data when the graph is created. For details, see [Bulk import](bulk-import.md).
+
+     1. For the source type, choose **Amazon S3** or **Neptune DB cluster snapshot**.
+
+     1. For Amazon S3, enter the folder URL in **Resource URI**. The path must end in a slash, not a file name. For a snapshot, select a manual DB snapshot.
+
+     1. For **Load role ARN**, select the IAM role that grants permissions for the import. For instructions, see [Create an IAM role with permissions to export from Neptune to Neptune Analytics](bulk-import-create-from-neptune.md#iam-create-role-export-neptune-analytics).
+
+     1. Enter the minimum and maximum m-NCUs, or keep the defaults (128 m-NCUs). Neptune Analytics estimates the capacity that the data needs within this range.
+
+1. Under **Availability settings**, choose the number of failover replicas. The default is one. To choose zero to two replicas, select **Use custom number of replicas**.
 **Important**  
- Additional charges equivalent to the m-NCUs selected for the graph apply for each replica. 
+Each replica adds charges equal to the m-NCUs of the graph.
 
-1. Under **Network and security**, check **Allow from public** to create a public endpoint for your new Neptune Analytics graph to make it accessible over the internet. If you want to use your own KMS key to encrypt your data, check **Customize encryption settings** a specify a KMS key of your choosing.
+1. Configure the settings that apply to both graph types. For descriptions, see [Which settings apply to both graph types?](create-graph-using-console-shared.md).
 
-1. Under **Vector search settings**, if you want to set up a vector index for the graph, choose **Use vector dimension** and then specify the number of dimensions for the vectors in the index.
+1. Choose **Create graph**.
 
-1. Under **Advanced settings**, you can make it easier to delete your new graph by selecting **Turn off deletion protection**. Deletion protection is turned on by default.
+**To create a graph session**
 
-1. Finally, under **Tags**, you can associate tags with your new Neptune Analytics graph.
+1. For **Graph name**, enter a name for the session.
 
-1. When everything is configured as you want it to be, choose **Create Graph**.
+1. For **Starting size**, choose **4 s-NCU** or **8 s-NCU**. The starting size is the minimum that you're billed for while the session runs. Memory grows above it when needed, and CPU bursts at no extra charge. The 4 s-NCU size starts at 1 vCPU and the 8 s-NCU size starts at 2 vCPU.
+**Note**  
+The starting size doesn't change automatically. If the session reaches the burst limit for its starting size, the session is throttled. To change the starting size later, modify the graph.
+
+1. Under **Data source**, choose **Empty graph**. After the session is created, load data with batch load.
+
+1. Configure the settings that apply to both graph types. For descriptions, see [Which settings apply to both graph types?](create-graph-using-console-shared.md).
+
+1. Choose **Create graph**.
+
+A graph session stops automatically after 15 minutes with no traffic. The session resumes in under 20 seconds after it receives a query, and graph data, vector indexes, and configuration are retained. Creating a session takes about 30 seconds.
+
+Graph session billing has two parts. Compute, in s-NCU-hours, is charged per second only while the session is running, for the memory used and never below the starting size. Storage, per GB-month with a 1 GB minimum, is charged while the session is running or stopped. For current prices, see the [Neptune Analytics pricing page](https://aws.amazon.com/neptune/pricing/).

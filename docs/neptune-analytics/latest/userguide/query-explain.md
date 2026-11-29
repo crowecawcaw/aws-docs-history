@@ -46,6 +46,7 @@ awscurl -X POST "https://<graph-id>.<endpoint>/queries" \
  To use the information that the openCypher explain feature provides, you need to understand some details about how the DFE query engine works (DFE being the engine that Neptune uses to process openCypher queries). 
 
  The DFE engine translates every query into a pipeline of operators. Starting from the first operator, intermediate solutions flow from one operator to the next through this operator pipeline. Each row in the explain table represents a result, up to the point of evaluation. The operators that can appear in a DFE query plan are as follows: 
++ DFEAgglomerativeCommDetAlgo – Explain operator for invocations of the Louvain and Leiden community detection algorithms (`louvain`, `louvain.mutate`, `leiden`, and `leiden.mutate`), which group nodes into communities by optimizing modularity.
 + DFEApply – Executes the function specified by functor in the arguments section, on the value stored in the specified variable
 + DFEAlgoWriteProperty – Explain operator for the property-writing portion of mutate algorithm invocations.
 + DFEBFSAlgo – Explain operator for invocations of the Breadth First Search algorithm, which searches for nodes from a starting vertex (or starting vertices, also called multi-source BFS) in a graph in breadth-first order.
@@ -55,10 +56,14 @@ awscurl -X POST "https://<graph-id>.<endpoint>/queries" \
 + DFECommonNeighborsAlgo – Explain operator for invocations of the Common Neighbors algorithm, which counts the number of common neighbors of two input nodes.
 + DFECreateConstant – Extends the given input relation with new columns containing constant values.
 + DFEDegreeAlgo – Explain operator for invocations of the Degree algorithm, which calculates the number of edges that are incident to a vertex.
++ DFEDegreeDistributionAlgo – Explain operator for invocations of the Degree Distribution algorithm (`degreeDistribution`), which calculates the frequency distribution of vertex degrees across the graph.
 + DFEDistinctColumn – Returns the distinct subset of the input values based on the variable specified.
 + DFEDistinctRelation – Returns the distinct subset of the input solutions based on the variable specified.
 + DFEDrain – Appears at the end of a subquery to act as a termination step for that subquery. The number of solutions is recorded as Units In. Units Out is always zero.
++ DFEEgoNetAlgo – Explain operator for invocations of the EgoNet algorithms (`egonet` and `egonet.edgeList`), which find the subgraph made of a vertex and its neighbors up to a given number of hops.
 + DFEForwardValue – Copies all input chunks directly as output chunks to be passed to its downstream operator.
++ DFEGraphInfoAlgo – Explain operator for invocations of the `graph.pg_info` procedure, which returns basic metrics of the graph, such as the number of vertices, edges, and labels.
++ DFEGraphSchemaAlgo – Explain operator for invocations of the `graph.pg_schema` procedure, which returns the schema of the graph: the labels, property names, and property types on vertices and edges.
 + DFEGroupByHashIndex – This is a blocking operation that organizes the rows of a relation according to a set of variables, outputting a single group identifier column that is one-to-one with the rows of the input relation. Groups here are defined by the join variables used to build the hash index (See DFEHashIndexBuild for where this hash index might be built.)
 + DFEHashIndexBuild – Builds a hash index over a set of variables as a side-effect. This hash index is typically reused in later operations. (See DFEHashIndexJoin for where this hash index might be used.)
 + DFEHashIndexJoin – Performs a join over the incoming solutions against a previously built hash index. (See DFEHashIndexBuild for where this hash index might be built.)
@@ -71,10 +76,10 @@ awscurl -X POST "https://<graph-id>.<endpoint>/queries" \
 + DFENotExists – Takes a left and right hand input relation, and retains values from the left relation that do not have a corresponding value in the right relation as defined by the given join variables. If there is no overlap in join variables, then this operator will return an empty relation.
 + DFEOptionalJoin – Performs the optional join A OPTIONAL B ≡ (A JOIN B) UNION (A MINUS\_NE B). This is a blocking operation.
 + DFEOverlapSimilarityAlgo – Explain operator for invocations of the Overlap Similarity algorithm, which measures the overlap between the neighbors of two nodes.
-+ DFEPageRankAlgo – Explain operator for invocations of the Page Rank algorithm, which calculates a score for a given node based on the number, quality, and importance of the edges pointing to that node.
 + DFEPipelineJoin – Joins the input against the tuple pattern defined by the pattern argument.
 + DFEPipelineRangeCount – Counts the number of solutions matching a given pattern, and returns a single solution containing the count value.
 + DFEPipelineScan – Scans the database for the given pattern argument, with or without a given filter on column(s).
++ DFEPowerMethodAlgo – Explain operator for invocations of the PageRank and eigenvector centrality algorithms (`pageRank`, `pageRank.mutate`, `eigenvectorCentrality`, and `eigenvectorCentrality.mutate`), which score each node based on the number and importance of the nodes connected to it. The `powerMethodType` argument shows which algorithm was called.
 + DFEProject – Takes multiple input columns and projects only the desired columns.
 + DFEReduce – Performs the specified aggregation function on specified variables.
 + DFERelationalJoin – Joins the input of the previous operator based on the specified pattern keys using a merge join. This is a blocking operation.
@@ -83,6 +88,8 @@ awscurl -X POST "https://<graph-id>.<endpoint>/queries" \
 + DFESelectRows – This operator selectively takes rows from its left input relation solutions to forward to its downstream operator. The rows selected based on the row identifiers supplied in the operator’s right input relation.
 + DFESerialize – Serializes a query’s final results into a JSON string serialization, mapping each input solution to the appropriate variable name. For node and edge results, these results are serialized into a map of entity properties and metadata.
 + DFESort – Takes an input relation and produces a sorted relation based on the provided sort key.
++ DFESourceTargetBFSAlgo – Explain operator for invocations of the source-target breadth-first search algorithm (`bfs.path`), which finds a path with the fewest hops between a source node and a target node.
++ DFESourceTargetSPAlgo – Explain operator for invocations of the source-target shortest path algorithms (`sssp.bellmanFord.path` and `sssp.deltaStepping.path`), which find a weighted shortest path between a source node and a target node.
 + DFESplitByGroup – Splits each single input chunk from one incoming edge into smaller output chunks corresponding to row groups identified by row ids from the corresponding input chunk from the other incoming edge.
 + DFESplitChunks – Splits each single input chunk into smaller output chunks (inverse of DFEMergeChunks).
 + DFESSSPAlgo – Explain operator for invocations of the single source shortest path (SSSP) algorithms (Delta-stepping and Bellman-ford).
@@ -93,7 +100,7 @@ awscurl -X POST "https://<graph-id>.<endpoint>/queries" \
 + DFESync – This operator is a synchronization operator supporting non-blocking plans. It takes solutions from two incoming edges and forwards these solutions to the appropriate downstream edges. For synchronization purposes, the inputs along one of these edges may be buffered internally.
 + DFETee – This is a branching operator that sends the same set of solutions to multiple operators.
 + DFETermResolution – Performs a localize or globalize operation on its inputs, resulting in columns of either localized or globalized identifiers respectively.
-+ DFETopKSSSPAlgo – Explain operator for invocations of the TopK hop-limited single source (weighted) shortest path algorithm algorithm, which finds the single-source weighted shortest paths from a source node to its neighbors out to the distance specified by maxDepth.
++ DFETopKSSSPAlgo – Explain operator for invocations of the TopK hop-limited single source (weighted) shortest path algorithm (`topksssp`), which finds the single-source weighted shortest paths from a source node to its neighbors out to the distance specified by maxDepth.
 + DFETotalNeighborsAlgo – Explain operator for invocations of the Total Neighbors algorithm, which counts the total number of unique neighbors of two input vertices.
 + DFEUnfold – Unfolds lists of values from an input column into the output column as individual elements.
 + DFEUnion – Takes two or more input relations and produces a union of those relations using the desired output schema.

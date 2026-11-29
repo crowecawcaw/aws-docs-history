@@ -16,7 +16,8 @@ CALL neptune.algo.topksssp(
     edgeLabels: [{{list of edge labels for filtering (optional)}}],
     edgeWeightProperty: {{a numeric edge property to weight the traversal (optional)}},
     edgeWeightType: {{numeric type of the specified edgeWeightProperty (optional)}},
-    vertexLabel: {{a node label for filtering (optional)}},
+    vertexLabels: [{{a list of vertex labels for filtering (optional)}}],
+    vertexLabel: {{a node label for filtering (optional) [deprecated]}},
     traversalDirection: {{traversal direction (optional, default: outbound)}},
     costFunction: {{determines whether the topK distances are in ascending or descending order (optional)}},
     concurrency: {{number of threads to use (optional)}}
@@ -52,9 +53,14 @@ RETURN source, node, distance
   + **edgeWeightType** *(optional)*   –   *type:* `string`;   *valid values:* `"int"`, `"long"`, `"float"`, `"double"`.
 
     The numeric data type of the values in the property specified by `edgeWeightProperty`. If the `edgeWeightProperty` is not present, `edgeWeightType` is ignored and the algorithm runs unweighted. If an edge contains a property specified by `edgeWeightProperty` that has a numeric type different from what is specified in `edgeWeightType`, the property value is typecast to the type specified by `edgeWeightType`.
+  + **vertexLabels**   *(optional)*   –   *type:* a list of vertex label strings;   *example:* `["airport", {{...}}]`;   *default:* no vertex filtering.
+
+    To filter on one more vertex labels, provide a list of the ones to filter on. If no `vertexLabels` field is provided then all vertex labels are processed during traversal.
+
+    Nodes matching one of the provided labels are the only nodes that are included, including nodes in the input list.
   + **vertexLabel** *(optional)*   –   *type:* `string`;   *default: none*.
 
-    A node label for node filtering. If a node label is provided, vertices matching the label are the only vertices that are included, including vertices in the input list.
+    [deprecated] A node label for node filtering. Note that it is deprecated. If `vertexLabels` is provided, `vertexLabel` is ignored.
   + **costFunction** *(optional)*   –   *type:* `string`;   *valid values:* `"min"`, `"max"`;   *default: `"min"`*.
 
     Specifies the ordering of the topK distances returned. A `"min"` value indicates that the topK distances between the source and target vertices should be returned in descending order, whereas a `"max"` value indicates that they should be returned in ascending order.

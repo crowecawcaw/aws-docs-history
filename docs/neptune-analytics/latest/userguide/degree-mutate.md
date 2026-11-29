@@ -15,7 +15,7 @@ CALL neptune.algo.degree.mutate(
     writeProperty: {{A name for the new node property where the degree values will be written}},
     edgeLabels: [{{a list of edge labels for filtering (optional)}}],
     vertexLabels: [{{a list of vertex labels for filtering (optional)}}],
-    vertexLabel: "{{a node label for filtering (optional) [deprecated]}}",
+    vertexLabel: {{a node label for filtering (optional) [deprecated]}},
     traversalDirection: {{traversal direction (optional)}},
     concurrency: {{number of threads to use (optional)}}
   }

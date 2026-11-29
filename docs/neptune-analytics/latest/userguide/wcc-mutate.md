@@ -12,7 +12,8 @@ CALL neptune.algo.wcc.mutate(
   {
     writeProperty: {{the name for the node property to which to write component IDs}}
     edgeLabels: [{{list of edge labels for filtering (optional)}}],
-    vertexLabel: {{a node label for filtering (optional)}},
+    vertexLabels: [{{a list of vertex labels for filtering (optional)}}],
+    vertexLabel: {{a node label for filtering (optional) [deprecated]}},
     concurrency: {{number of threads to use (optional)}}
   }
 )
@@ -30,9 +31,14 @@ Inputs for `.wcc.mutate` are passed in a configuration object that contains:
 + **edgeLabels**   *(optional)*   –   *type:* a list of edge label strings;   *example:* `["route", {{...}}]`;   *default:* no edge filtering.
 
   To filter on one more edge labels, provide a list of the ones to filter on. If no `edgeLabels` field is provided then all edge labels are processed during traversal.
-+ **`vertexLabel`**   *(optional)*   –   *type:* `string`;   *default: none*.
++ **vertexLabels**   *(optional)*   –   *type:* a list of vertex label strings;   *example:* `["airport", {{...}}]`;   *default:* no vertex filtering.
 
-  The node label to filter on for traversing. Only nodes matching this label will be traversed. For example: `"airport"`.
+  To filter on one more vertex labels, provide a list of the ones to filter on. If no `vertexLabels` field is provided then all vertex labels are processed during traversal.
+
+  Only nodes matching one of the provided labels will be traversed.
++ **vertexLabel** *(optional)*   –   *type:* `string`;   *default: none*.
+
+  [deprecated] A node label for node filtering. Note that it is deprecated. If `vertexLabels` is provided, `vertexLabel` is ignored.
 + **concurrency**   *(optional)*   –   *type:* 0 or 1;   *default:* 0.
 
   Controls the number of concurrent threads used to run the algorithm.
@@ -54,7 +60,7 @@ CALL neptune.algo.wcc.mutate(
   {
     writeProperty: "CCID", 
     edgeLabels: ["route"],
-    vertexLabel: "airport",
+    vertexLabels: ["airport"],
     concurrency: 0
   }
 )

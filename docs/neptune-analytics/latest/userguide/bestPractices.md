@@ -28,3 +28,7 @@
   + [Combine filters efficiently with `andAll` and `orAll`](best-practices-graphrag-filters.md#best-practices-graphrag-filters-combine)
   + [Avoid using `startsWith` filters when possible](best-practices-graphrag-filters.md#best-practices-graphrag-filters-startswith)
   + [Scale graph capacity for filter-heavy workloads](best-practices-graphrag-filters.md#best-practices-graphrag-filters-scaling)
++ [Best practices for Neptune Graph Sessions](best-practices-sessions.md)
+  + [Keep queries short](best-practices-sessions.md#best-practices-sessions-short-queries)
+  + [Retry manually after an idle period](best-practices-sessions.md#best-practices-sessions-retries)
+  + [Rely on automatic stop and start](best-practices-sessions.md#best-practices-sessions-auto-stop-start)

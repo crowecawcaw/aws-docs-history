@@ -8,6 +8,9 @@
 
  Neptune Analytics only allows you to stop a graph that is in the `AVAILABLE` state. This design choice helps ensure data consistency and prevents conflicts with other ongoing operations. 
 
+**Note**  
+ Neptune Graph Sessions stop automatically. We encourage you to use automatic stop and start for sessions instead of stopping them explicitly. The stopped rate in the preceding paragraph applies only to provisioned graphs. A stopped graph session has no compute charge, only storage. See [How are graph sessions billed?](graph-sessions.md#graph-sessions-billing) and [Automatic stop and start for Neptune Graph Sessions](managing-sessions-auto-stop-start.md). 
+
 ------
 #### [ AWS Console ]
 

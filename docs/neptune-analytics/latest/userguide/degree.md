@@ -17,7 +17,7 @@ CALL neptune.algo.degree(
   {
     edgeLabels: [{{a list of edge labels for filtering (optional)}}],
     vertexLabels: [{{a list of vertex labels for filtering (optional)}}], 
-    vertexLabel: [{{a node label for filtering (optional) [deprecated]}}],
+    vertexLabel: {{a node label for filtering (optional) [deprecated]}},
     traversalDirection: {{traversal direction (optional)}},
     concurrency: {{number of threads to use (optional)}}
   }

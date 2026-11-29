@@ -6,6 +6,9 @@
 
  All graph data, configurations, and identifiers are preserved during the start operation. The graph endpoint remains the same, so your applications can reconnect without configuration changes. 
 
+**Note**  
+ Neptune Graph Sessions start automatically. We encourage you to use automatic stop and start for sessions instead of starting them explicitly. See [Automatic stop and start for Neptune Graph Sessions](managing-sessions-auto-stop-start.md). 
+
 ------
 #### [ AWS Console ]
 

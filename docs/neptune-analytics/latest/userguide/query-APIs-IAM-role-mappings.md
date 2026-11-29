@@ -15,4 +15,7 @@ When you're calling Neptune Analytics API methods on a cluster, you require an I
 | GetGraphSummary | Action: GetGraphSummary | 
 | ExecuteQuery | Action: ReadDataViaQuery<br />Action: WriteDataViaQuery<br />Action: DeleteDataViaQuery | 
 
+**Note**  
+Neptune Graph Sessions start automatically when you query a stopped session. The caller executing the query also requires the `neptune-graph:StartGraph` permission for the session to start automatically. See [Automatic stop and start for Neptune Graph Sessions](managing-sessions-auto-stop-start.md).
+
 For more information, see [ Actions, resources and condition keys for Neptune Analytics](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonneptuneanalytics.html).

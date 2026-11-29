@@ -7,3 +7,5 @@ The AWS global infrastructure is built around AWS Regions and Availability Zones
 For more information about AWS Regions and Availability Zones, see [AWS Global Infrastructure](https://aws.amazon.com/about-aws/global-infrastructure/).
 
 In addition to the AWS global infrastructure, Neptune Analytics offers several features to help support your data resiliency and backup needs.
+
+For how Neptune Graph Sessions handle availability, see [Graph types](gettingStarted-graph-types.md).

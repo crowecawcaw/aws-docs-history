@@ -6,7 +6,7 @@
 
 **Time to complete:** Approximately 2 minutes
 
-**Cost:** CloudShell is available at no additional charge. Neptune Analytics graphs incur charges based on provisioned memory. For pricing details, see [Neptune Analytics pricing](https://aws.amazon.com/neptune/pricing/).
+**Cost:** CloudShell is available at no additional charge. Provisioned Neptune Analytics graphs incur charges based on provisioned memory, and Neptune Graph Sessions incur compute charges only while running, plus storage. See [Choosing a graph type: provisioned graphs and Neptune Graph Sessions](gettingStarted-graph-types.md). For pricing details, see [Neptune Analytics pricing](https://aws.amazon.com/neptune/pricing/).
 
 ## Prerequisites
 <a name="gettingStarted-cloudshell-prereqs"></a>

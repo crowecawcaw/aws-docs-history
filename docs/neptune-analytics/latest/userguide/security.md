@@ -10,6 +10,9 @@ Security is a shared responsibility between AWS and you. The [shared responsibil
 
 This documentation helps you understand how to apply the shared responsibility model when using Neptune Analytics. The following topics show you how to configure Neptune Analytics to meet your security and compliance objectives. You also learn how to use other AWS services that help you to monitor and secure your Neptune Analytics resources.
 
+**Note**  
+[Neptune Graph Sessions](gettingStarted-graph-types.md) use the same security model as provisioned graphs: the same connectivity options, IAM actions, resource ARNs, and condition keys. Each session runs in its own hardware-virtualized microVM, providing virtual-machine-level isolation between sessions, including sessions that belong to different tenants of the same application. Graph state retained while a session is stopped is encrypted at rest. For a stopped session to start automatically when a query arrives, the caller executing the query also requires the `neptune-graph:StartGraph` permission.
+
 **Topics**
 + [Data protection in Neptune Analytics](data-protection.md)
 + [Identity and access management for Neptune Analytics](security-iam.md)

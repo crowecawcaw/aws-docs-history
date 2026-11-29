@@ -17,7 +17,8 @@ CALL neptune.algo.bfs(
   [{{source-node list (required)}}],
   {
     edgeLabels: [{{list of edge labels for filtering (optional)}}],
-    vertexLabel: {{a node label for filtering (optional)}},
+    vertexLabels: [{{a list of vertex labels for filtering (optional)}}],
+    vertexLabel: {{a node label for filtering (optional) [deprecated]}},
     maxDepth: {{maximum number of hops to traverse from a source node (optional)}},
     traversalDirection: {{traversal direction (optional)}},
     concurrency: {{number of threads to use (optional)}}
@@ -41,9 +42,14 @@ RETURN {{the outputs to return}}
   + **edgeLabels**   *(optional)*   –   *type:* a list of edge label strings;   *example:* `["route", {{...}}]`;   *default:* no edge filtering.
 
     To filter on one more edge labels, provide a list of the ones to filter on. If no `edgeLabels` field is provided then all edge labels are processed during traversal.
-  + **vertexLabel**   *(optional)*   –   *type:* `string`;   *example:* `"airport"`;  *default:* no node filtering.
+  + **vertexLabels**   *(optional)*   –   *type:* a list of vertex label strings;   *example:* `["airport", {{...}}]`;   *default:* no vertex filtering.
 
-    If you provide a node label to filter on then only nodes matching that label will be traversed. This does not, however, filter out any nodes in the source node list.
+    To filter on one more vertex labels, provide a list of the ones to filter on. If no `vertexLabels` field is provided then all vertex labels are processed during traversal.
+
+    Only nodes matching one of the labels you provide are traversed. This does not, however, filter out any nodes in the source node list.
+  + **vertexLabel**   *(optional)*   –   *type:* `string`;   *default: none*.
+
+    [deprecated] A node label for node filtering. Note that it is deprecated. If `vertexLabels` is provided, `vertexLabel` is ignored.
   + **maxDepth**   *(optional)*   –   *type:* positive integer or 0 or -1;   *default:* -1.
 
     The maximum number of hops to traverse from a source node. If set at `-1` then there's no maximum depth limit. If set to `0`, only the nodes in the source node list are returned.
@@ -77,7 +83,7 @@ CALL neptune.algo.bfs(
   ["101", "102"],
   {
     edgeLabels: ["route"],
-    vertexLabel: "airport",
+    vertexLabels: ["airport"],
     maxDepth: 11,
     traversalDirection: "both",
     concurrency: 0
@@ -92,7 +98,7 @@ You can run that query using the `execute-query` operation in the AWS CLI like t
 aws neptune-graph execute-query \
   --graph-identifier ${graphIdentifier} \
   --query-string 'CALL neptune.algo.bfs(["101", "102"],
-      {edgeLabels: ["route"], vertexLabel: "airport", maxDepth: 11,
+      {edgeLabels: ["route"], vertexLabels: ["airport"], maxDepth: 11,
       traversalDirection: "both", concurrency: 0})' \
   --language open_cypher \
   /tmp/out.txt

@@ -2,6 +2,9 @@
 
 # Creating a graph snapshot
 
+**Note**  
+Snapshots aren't supported for Neptune Graph Sessions. The tasks on this page apply to provisioned graphs.
+
  Creating a graph snapshot is a crucial step in managing and maintaining your data within the Neptune graph database. This process allows you to capture a point-in-time snapshot of your graph, which can be useful for various purposes such as backup, restoration, or analysis. The provided instructions outline the steps to create a graph snapshot using either the AWS Command Line Interface (CLI) or the AWS SDK, as well as the Neptune console. By following these steps, you can easily identify the graph you want to snapshot, provide a unique name for the snapshot, and initiate the creation process. 
 
 ------

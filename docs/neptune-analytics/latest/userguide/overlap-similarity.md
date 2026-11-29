@@ -15,7 +15,8 @@ CALL neptune.algo.overlapSimilarity(
   [{{second node(s)}}],
   {
     edgeLabels: [{{a list of edge labels for filtering (optional)}}],
-    vertexLabel: {{a node label for filtering (optional)}},
+    vertexLabels: [{{a list of vertex labels for filtering (optional)}}],
+    vertexLabel: {{a node label for filtering (optional) [deprecated]}},
     traversalDirection: {{traversal direction (optional)}}
   }
 )
@@ -37,9 +38,14 @@ RETURN {{firstNodes}}, {{secondNodes}}, score
   + **edgeLabels**   *(optional)*   –   *type:* a list of edge label strings;   *example:* `["route", {{...}}]`;   *default:* no edge filtering.
 
     To filter on one more edge labels, provide a list of the ones to filter on. If no `edgeLabels` field is provided then all edge labels are processed during traversal.
+  + **vertexLabels**   *(optional)*   –   *type:* a list of vertex label strings;   *example:* `["airport", {{...}}]`;   *default:* no vertex filtering.
+
+    To filter on one more vertex labels, provide a list of the ones to filter on. If no `vertexLabels` field is provided then all vertex labels are processed during traversal.
+
+    Nodes matching one of the provided labels are the only nodes that are considered neighbors. This does not filter the nodes in the first or second node lists.
   + **vertexLabel** *(optional)*   –   *type:* `string`;   *default: none*.
 
-    A node label for node filtering. If a node label is provided, nodes matching the label are the only nodes that are considered neighbors. This does not filter the nodes in the first or second node lists.
+    [deprecated] A node label for node filtering. Note that it is deprecated. If `vertexLabels` is provided, `vertexLabel` is ignored.
   + **traversalDirection** *(optional)*   –   *type:* `string`;   *default: outbound*.
 
      The direction of edge to follow. Must be one of: "inbound", "outbound", or "both". 
@@ -73,7 +79,7 @@ CALL neptune.algo.overlapSimilarity(
   m,
   {
     edgeLabels: ["route"],
-    vertexLabel: "airport"
+    vertexLabels: ["airport"]
   }
 )
 YIELD score
@@ -98,7 +104,7 @@ aws neptune-graph execute-query \
                          m,
                          {
                            edgeLabels: ["route"],
-                           vertexLabel: "airport"
+                           vertexLabels: ["airport"]
                          }
                        )
                        YIELD score

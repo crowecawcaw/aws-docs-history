@@ -20,7 +20,8 @@ CALL neptune.algo.sssp.deltaStepping(
     edgeWeightType: {{numeric type of the edge weight property (required)}}
     delta: {{the stepping delta (optional)}}
     edgeLabels: [{{list of edge labels for filtering (optional)}}],
-    vertexLabel: {{a node label for filtering (optional)}},
+    vertexLabels: [{{a list of vertex labels for filtering (optional)}}],
+    vertexLabel: {{a node label for filtering (optional) [deprecated]}},
     traversalDirection: {{traversal direction (optional)}},
     concurrency: {{number of threads to use (optional)}}
   }
@@ -52,9 +53,14 @@ RETURN {{the outputs to return}}
   + **edgeLabels**   *(optional)*   –   *type:* a list of edge label strings;   *example:* `["route", {{...}}]`;   *default:* no edge filtering.
 
     To filter on one more edge labels, provide a list of the ones to filter on. If no `edgeLabels` field is provided then all edge labels are processed during traversal.
-  + **vertexLabel**   *(optional)*   –   *type:* `string`;   *example:* `"airport"`;  *default:* no node filtering.
+  + **vertexLabels**   *(optional)*   –   *type:* a list of vertex label strings;   *example:* `["airport", {{...}}]`;   *default:* no vertex filtering.
 
-    A node label for node filtering. If a node label is provided, vertices matching the label are the only vertices that are included, including vertices in the input list.
+    To filter on one more vertex labels, provide a list of the ones to filter on. If no `vertexLabels` field is provided then all vertex labels are processed during traversal.
+
+    Nodes matching one of the provided labels are the only nodes that are included, including nodes in the input list.
+  + **vertexLabel** *(optional)*   –   *type:* `string`;   *default: none*.
+
+    [deprecated] A node label for node filtering. Note that it is deprecated. If `vertexLabels` is provided, `vertexLabel` is ignored.
   + **traversalDirection** *(optional)*   –   *type:* `string`;   *default:*` "outbound"`.
 
     The direction of edge to follow. Must be one of: `"inbound"` or `"outbound"`.
@@ -98,7 +104,7 @@ CALL neptune.algo.sssp.deltaStepping(
     edgeLabels: ["route"],
     edgeWeightProperty: "dist",
     edgeWeightType: "int",
-    vertexLabel: "airport",
+    vertexLabels: ["airport"],
     traversalDirection: "outbound",
     concurrency: 0
   }

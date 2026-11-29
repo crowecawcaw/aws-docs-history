@@ -4,6 +4,9 @@
 
  You can delete a Neptune Analytics graph when you no longer need it. Before deleting the graph, you can save a snapshot of your data. You can then restore that snapshot at a later date to create a new graph containing the same data. For more information about creating snapshots, see [Graph snapshots](graph-snapshots.md). 
 
+**Important**  
+For a graph session, there is no final snapshot or automated backup option. Deleting a session removes its data.
+
  Neptune Analytics doesn't provide a single-step method to delete a graph and its snapshot. Also, the graph cannot be deleted if delete-protection is enabled. This design choice is intended to prevent you from accidentally losing data or taking your application offline. Neptune Analytics graph applications are typically mission critical and require high availability. 
 
 **Deleting a Neptune Analytics graph**

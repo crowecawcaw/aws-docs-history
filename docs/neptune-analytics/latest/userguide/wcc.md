@@ -18,7 +18,8 @@ CALL neptune.algo.wcc(
   [{{source-node list (required)}}],
   {
     edgeLabels: [{{list of edge labels for filtering (optional)}}],
-    vertexLabel: {{a node label for filtering (optional)}},
+    vertexLabels: [{{a list of vertex labels for filtering (optional)}}],
+    vertexLabel: {{a node label for filtering (optional) [deprecated]}},
     concurrency: {{number of threads to use (optional)}}
   }
 )
@@ -39,9 +40,14 @@ RETURN node, component
   + **edgeLabels**   *(optional)*   –   *type:* a list of edge label strings;   *example:* `["route", {{...}}]`;   *default:* no edge filtering.
 
     To filter on one more edge labels, provide a list of the ones to filter on. If no `edgeLabels` field is provided then all edge labels are processed during traversal.
+  + **vertexLabels**   *(optional)*   –   *type:* a list of vertex label strings;   *example:* `["airport", {{...}}]`;   *default:* no vertex filtering.
+
+    To filter on one more vertex labels, provide a list of the ones to filter on. If no `vertexLabels` field is provided then all vertex labels are processed during traversal.
+
+    Only nodes matching one of the provided labels are considered. This includes the nodes in the source node lists.
   + **vertexLabel** *(optional)*   –   *type:* `string`;   *default: none*.
 
-    A node label for node filtering. If a node label is provided, only nodes matching the label are considered. This includes the nodes in the source node lists.
+    [deprecated] A node label for node filtering. Note that it is deprecated. If `vertexLabels` is provided, `vertexLabel` is ignored.
   + **concurrency**   *(optional)*   –   *type:* 0 or 1;   *default:* 0.
 
     Controls the number of concurrent threads used to run the algorithm.
@@ -67,7 +73,7 @@ CALL neptune.algo.wcc(
   ["101"],
   {
     edgeLabels: ["route"],
-    vertexLabel: "airport",
+    vertexLabels: ["airport"],
     concurrency: 0
   }
 )
@@ -83,7 +89,7 @@ CALL neptune.algo.wcc(
   n, 
   {
     edgeLabels: ["route"],
-    vertexLabel: "airport"
+    vertexLabels: ["airport"]
   }
 )
 YIELD component

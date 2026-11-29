@@ -27,7 +27,7 @@
 +  [ ListGraphs ](https://docs.aws.amazon.com/neptune-analytics/latest/apiref/API_ListGraphs.html) 
 +  [ GetGraph ](https://docs.aws.amazon.com/neptune-analytics/latest/apiref/API_GetGraph.html) 
 +  [ UpdateGraph ](https://docs.aws.amazon.com/neptune-analytics/latest/apiref/API_UpdateGraph.html) 
-+  [ ResetGraph ](https://docs.aws.amazon.com/neptune-analytics/latest/apiref/API_ResetGraph.html) 
++  [ ResetGraph ](https://docs.aws.amazon.com/neptune-analytics/latest/apiref/API_ResetGraph.html) (not available for Neptune Graph Sessions) 
 +  [ DeleteGraph ](https://docs.aws.amazon.com/neptune-analytics/latest/apiref/API_DeleteGraph.html) 
 +  [ CreateGraphUsingImportTask ](https://docs.aws.amazon.com/neptune-analytics/latest/apiref/API_CreateGraphUsingImportTask.html) 
 +  [ ListImportTasks ](https://docs.aws.amazon.com/neptune-analytics/latest/apiref/API_ListImportTasks.html) 
