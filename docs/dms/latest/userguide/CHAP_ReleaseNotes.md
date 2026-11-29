@@ -49,6 +49,7 @@ AWS DMS version 3.6.0 is currently available in Asia Pacific (Sydney): ap-southe
 | SQL Server Binary(16) to PostgreSQL UUID migration | Added support for migrating SQL Server Binary(16) data types to PostgreSQL UUID format. This enables seamless conversion of binary GUID data to native UUID types, improving data type compatibility between SQL Server and PostgreSQL endpoints. | 
 | Amazon DocumentDB CDC start position | Added support for specifying a change data capture (CDC) start position for Amazon DocumentDB 3.6.0 sources. | 
 | PostgreSQL UUID primary key validation | Added support for data validation of tables that use a PostgreSQL UUID column as the primary key. | 
+| Amazon Kinesis Data Streams cross-account support via stream ARN | AWS DMS now uses the stream ARN instead of the stream name when it calls Amazon Kinesis Data Streams, which lets a task write to a stream in another AWS account. | 
 
 AWS DMS version 3.6.1 includes the following resolved issues:
 
@@ -139,6 +140,20 @@ AWS DMS version 3.6.1 includes the following resolved issues:
 | MongoDB socketTimeoutMS connection attribute issue | Fixed an issue for MongoDB sources where the socketTimeoutMS extra connection attribute was ignored when entered with the uppercase spelling shown in the MongoDB documentation, so the socket timeout stayed at the default of 300 seconds. The documented spelling is now applied. | 
 | Microsoft SQL Server CDC data handling issue | Fixed an issue for Microsoft SQL Server sources where change data capture (CDC) wrote incorrect character or binary values for certain columns, or stopped the task for tables that have no primary key or unique index. These tables now replicate correctly. | 
 | IBM Db2 source validation issue | Fixed an issue for IBM Db2 sources where data validation failed on DECIMAL primary key columns that contain values with trailing zeros. These columns now validate correctly. | 
+| Replication instance storage grew continuously on long-running tasks | Fixed an issue where long-running tasks consumed steadily increasing storage on the replication instance because an internal cleanup process stopped reclaiming space. The replication instance could run low on free storage over time. | 
+| MongoDB multi-collection transaction verification issue | Fixed an issue for MongoDB sources where multi-collection transactions incorrectly incremented the transaction counter for objects outside the task scope, which caused the task to fail with an "Expected to read N operations" transaction verification error. | 
+| MongoDB oplog transaction-verification timeout issue | Fixed an issue for MongoDB sources where the change data capture (CDC) oplog transaction-verification query was unbounded and timed out on large oplogs, which caused the task to report false 'Unable to find transaction in opLog' errors. | 
+| PostgreSQL source NUMERIC precision change issue | Fixed an issue for PostgreSQL sources where increasing NUMERIC column precision during change data capture (CDC) caused incorrect values to be written to the target. | 
+| Oracle CDC transaction completion detection issue | Fixed an issue for Oracle sources where a change data capture (CDC) task did not recognize completed transactions before the start-CDC position, which caused replication gaps after an atypical commit sequence. | 
+| Amazon Kinesis target task stop issue | Fixed an issue for Amazon Kinesis targets where the task could stop unexpectedly while sending records. | 
+| Task could stop unexpectedly when using transformation rules | Fixed a timing-dependent issue where a task that uses table or column transformation rules could stop unexpectedly while loading multiple tables at the same time. | 
+| SQL Server source wrong-column values after index rebuild or compression change | Fixed an issue where a running task could apply changes with values from the wrong columns after a clustered index was created or rebuilt, or ROW or PAGE compression was changed, on a SQL Server source table. This fix does not cover a task that stops and resumes across the operation, or two or more such operations on the same table within a single scan. | 
+| Amazon Athena validation table-name map rebuild on resume issue | Fixed an issue for Amazon Athena validation targets where the table-name map was not rebuilt after a task resume, which caused validation to fail with missing-table errors. | 
+| Data Resync schedule non-positive step validation issue | Fixed an issue where a non-positive step value in a cron schedule expression caused the scheduler to loop indefinitely. | 
+| MySQL source ALTER TABLE RENAME handling issue | Fixed an issue for MySQL sources where an ALTER TABLE statement that renames a column, index, or key was misinterpreted as an unsupported table rename during change data capture (CDC), which suspended replication for that table. Replication now continues without interruption. | 
+| Amazon S3 Parquet target TIME value issue | Fixed an issue for Amazon S3 targets that use Parquet where TIME column values were written with a constant offset. TIME values are now written as milliseconds since midnight. | 
+| SQL Server source heartbeat-table drop crash issue | Fixed an issue for Microsoft SQL Server sources where the task could stop unexpectedly when an attempt to drop a heartbeat table failed during change data capture (CDC). | 
+| SQL Server source ROW\_OVERFLOW detection issue | Fixed an issue for Microsoft SQL Server sources where ROW\_OVERFLOW pointers in PAGE or ROW compressed rows were not detected, which caused the task to read incorrect data from off-row storage. | 
 
 ## AWS Database Migration Service 3.6.0 release notes
 <a name="CHAP_ReleaseNotes.DMS360"></a>
@@ -310,6 +325,14 @@ AWS DMS version 3.5.4 includes the following resolved issues:
 | Amazon DocumentDB empty field name issue | Fixed an issue for Amazon DocumentDB targets where a migration stopped with an Empty field name error when source rows contained null or empty string values. These values are now applied correctly. | 
 | Amazon Redshift full-load crash issue | Fixed an issue for Amazon Redshift targets on DMS 3.5.4 where a full-load task stopped with a crash. Full-load tasks now complete. | 
 | Amazon Redshift Zero-ETL full-load crash issue | Fixed an issue for Amazon Redshift Zero-ETL targets on DMS 3.5.4 where a full-load task stopped with a crash when a table produced more than one data file. | 
+| Replication instance storage grew continuously on long-running tasks | Fixed an issue where long-running tasks consumed steadily increasing storage on the replication instance because an internal cleanup process stopped reclaiming space. The replication instance could run low on free storage over time. | 
+| MongoDB multi-collection transaction verification issue | Fixed an issue for MongoDB sources where multi-collection transactions incorrectly incremented the transaction counter for objects outside the task scope, which caused the task to fail with an "Expected to read N operations" transaction verification error. | 
+| MongoDB oplog transaction-verification timeout issue | Fixed an issue for MongoDB sources where the change data capture (CDC) oplog transaction-verification query was unbounded and timed out on large oplogs, which caused the task to report false 'Unable to find transaction in opLog' errors. | 
+| PostgreSQL source NUMERIC precision change issue | Fixed an issue for PostgreSQL sources where increasing NUMERIC column precision during change data capture (CDC) caused incorrect values to be written to the target. | 
+| Oracle CDC transaction completion detection issue | Fixed an issue for Oracle sources where a change data capture (CDC) task did not recognize completed transactions before the start-CDC position, which caused replication gaps after an atypical commit sequence. | 
+| Amazon Kinesis target task stop issue | Fixed an issue for Amazon Kinesis targets where the task could stop unexpectedly while sending records. | 
+| Task could stop unexpectedly when using transformation rules | Fixed a timing-dependent issue where a task that uses table or column transformation rules could stop unexpectedly while loading multiple tables at the same time. | 
+| Full-load resume reported all tables loaded but skipped some | Fixed an issue where a full-load task could skip tables after it resumed from a source disconnection, yet report that all tables had loaded. | 
 
 ## AWS Database Migration Service 3.5.3 release notes
 <a name="CHAP_ReleaseNotes.DMS353"></a>

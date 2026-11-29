@@ -77,6 +77,9 @@ The following limitations apply when using a SQL Server database as a source for
 + For partitioned tables, AWS DMS doesn't support different data compression settings for each partition.
 + When inserting a value into SQL Server spatial data types (GEOGRAPHY and GEOMETRY), you can either ignore the spatial reference system identifier (SRID) property or specify a different number. When replicating tables with spatial data types, AWS DMS replaces the SRID with the default SRID (0 for GEOMETRY and 4326 for GEOGRAPHY).
 + If your database isn't configured for MS-REPLICATION or MS-CDC, you can still capture tables that do not have a Primary Key, but only INSERT/DELETE DML events are captured. UPDATE and TRUNCATE TABLE events are ignored.
++ When a row in a SQL Server table exceeds the maximum in-row size of 8,060 bytes, SQL Server can store variable-length, non-`MAX` `VARCHAR`, `NVARCHAR`, or `VARBINARY` column values in `ROW_OVERFLOW_DATA` storage. During CDC, the transaction log record for an INSERT or UPDATE can contain a 24-byte pointer instead of the complete off-row column value. To retrieve the complete row, AWS DMS performs a lookup in the source table. This lookup requires a primary key or unique index on the source table.
+
+  If the source table doesn't have a primary key or unique index, AWS DMS writes a warning to the task log once per table, skips the entire change event, and continues replication. For a skipped INSERT, the row isn't added to the target. For a skipped UPDATE, the target row retains its previous state.
 + Columnstore indexes aren't supported.
 + Memory-optimized tables (using In-Memory OLTP) aren't supported.
 + When replicating a table with a primary key that consists of multiple columns, updating the primary key columns during full load isn't supported.

@@ -32,6 +32,8 @@ After you assess or convert source metadata models, you can generate an assessme
 
 For supported migration pairs, you can also create custom statement metadata models from SQL definitions using [StartMetadataModelCreation](https://docs.aws.amazon.com/dms/latest/APIReference/API_StartMetadataModelCreation.html). For more information, see [Create statement models](#sc-metadata-model-creation).
 
+To change the SQL definition of a metadata model in the target metadata tree, use [StartMetadataModelModification](https://docs.aws.amazon.com/dms/latest/APIReference/API_StartMetadataModelModification.html). For more information, see [Editing and saving your converted SQL code](schema-conversion-convert.md#schema-conversion-convert-editsql).
+
 ## Navigate the metadata model tree
 <a name="sc-metadata-model-navigating"></a>
 

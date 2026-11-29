@@ -243,6 +243,73 @@ In AWS DMS version 3.4.7 and higher, to connect to an Kinesis endpoint, you must
 + Configure DMS to use VPC endpoints. For information about configuring DMS to use VPC endpoints, see [Configuring VPC endpoints for AWS DMS](CHAP_VPC_Endpoints.md).
 + Configure DMS to use public routes, that is, make your replication instance public. For information about public replication instances, see [Public and private replication instances](CHAP_ReplicationInstance.PublicPrivate.md).
 
+## Writing to a Kinesis data stream in another AWS account
+<a name="CHAP_Target.Kinesis.CrossAccount"></a>
+
+In AWS DMS 3.6.1, AWS DMS calls Kinesis using the stream ARN. As a result, a task can write to a Kinesis data stream that a different AWS account owns. The data stream must be in the same AWS Region as the replication instance. Use this procedure when your target Kinesis data stream is in a different AWS account than your replication instance.
+
+In the following steps, *Account A* (ID `111122223333`) runs the AWS DMS replication instance, and *Account B* (ID `444455556666`) owns the target Kinesis data stream. Replace the account IDs, the role name (`DMSRole`), and the stream name (`my-stream`) with your own values.
+
+Before you begin, make sure that the replication instance runs AWS DMS 3.6.1, and that you can modify IAM and Kinesis resources in both accounts.
+
+**To write to a Kinesis data stream in another AWS account**
+
+1. In *Account B*, create the Kinesis data stream that AWS DMS writes to. For example, create a stream named `my-stream`.
+
+1. In *Account B*, attach a resource-based policy to the data stream that allows the AWS DMS service access role from *Account A* to write to it. For example:
+
+   ```json
+   {
+       "Version": "2012-10-17",
+       "Statement": [{
+           "Effect": "Allow",
+           "Principal": { "AWS": "arn:aws:iam::111122223333:role/DMSRole" },
+           "Action": [ "kinesis:PutRecord", "kinesis:PutRecords", "kinesis:DescribeStream" ],
+           "Resource": "arn:aws:kinesis:us-east-1:444455556666:stream/my-stream"
+       }]
+   }
+   ```
+
+1. In *Account A*, configure the AWS DMS service access role. For each action to succeed, both the stream's resource-based policy in *Account B* and the role's identity-based policy in *Account A* must allow that action. Make sure the role's identity-based policy allows writing to the data stream in *Account B*. For example:
+
+   ```json
+   {
+       "Version": "2012-10-17",
+       "Statement": [{
+           "Effect": "Allow",
+           "Action": [ "kinesis:DescribeStream", "kinesis:PutRecord", "kinesis:PutRecords" ],
+           "Resource": "arn:aws:kinesis:us-east-1:444455556666:stream/my-stream"
+       }]
+   }
+   ```
+
+   Also make sure the role's trust policy allows AWS DMS to assume it. For example:
+
+   ```json
+   {
+       "Version": "2012-10-17",
+       "Statement": [{
+           "Effect": "Allow",
+           "Principal": { "Service": "dms.amazonaws.com" },
+           "Action": "sts:AssumeRole"
+       }]
+   }
+   ```
+
+1. In *Account A*, create the Kinesis target endpoint. Set the `StreamArn` endpoint setting to the ARN of the data stream in *Account B*. For example:
+
+   ```json
+   {
+       "ServiceAccessRoleArn": "arn:aws:iam::111122223333:role/DMSRole",
+       "StreamArn": "arn:aws:kinesis:us-east-1:444455556666:stream/my-stream"
+   }
+   ```
+
+1. Create the replication instance and migration task as you normally would. For more information, see [Creating a replication instance](CHAP_ReplicationInstance.Creating.md) and [Creating a task](CHAP_Tasks.Creating.md).
+
+**Note**  
+Cross-account access uses per-account Kinesis hostnames. Make sure the replication instance can reach them by allowlisting the per-account endpoints or by setting the `KinesisEndpointOverride` endpoint setting, as described in [Limitations when using Kinesis Data Streams as a target for AWS Database Migration Service](#CHAP_Target.Kinesis.Limitations).
+
 ## Limitations when using Kinesis Data Streams as a target for AWS Database Migration Service
 <a name="CHAP_Target.Kinesis.Limitations"></a>
 
@@ -275,7 +342,7 @@ The following limitations apply when using Kinesis Data Streams as a target:
 + For information about encrypting your data at rest within Kinesis Data Streams, see [Data protection in Kinesis Data Streams](https://docs.aws.amazon.com/streams/latest/dev/server-side-encryption.html.html) in the *AWS Key Management Service Developer Guide*. 
 + The `IncludeTransactionDetails` endpoint setting is only supported when the source endpoint is Oracle, SQL Server, PostgreSQL, or MySQL. For other source endpoint types, transaction details will not be included.
 + `BatchApply` is not supported for a Kinesis endpoint. Using Batch Apply (for example, the `BatchApplyEnabled` target metadata task setting) for a Kinesis target causes task failure and data loss. Do not enable `BatchApply` when using Kinesis as a target endpoint.
-+ Kinesis targets are only supported for a Kinesis data stream in the same AWS account and the same AWS Region as the replication instance.
++ Kinesis targets are supported only for a Kinesis data stream in the same AWS Region as the replication instance. In AWS DMS 3.6.1, the data stream can be owned by a different AWS account in that AWS Region. To write to a data stream in another account, see [Writing to a Kinesis data stream in another AWS account](#CHAP_Target.Kinesis.CrossAccount).
 + When migrating from a MySQL source, the BeforeImage data doesn't include CLOB and BLOB data types. For more information, see [Using a before image to view original values of CDC rows for a Kinesis data stream as a target](#CHAP_Target.Kinesis.BeforeImage).
 + AWS DMS doesn't support migrating values of `BigInt` data type with more than 16 digits. To work around this limitation, you can use the following transformation rule to convert the `BigInt` column to a string. For more information about transformation rules, see [Transformation rules and actions](CHAP_Tasks.CustomizingTasks.TableMapping.SelectionTransformation.Transformations.md).
 
@@ -299,7 +366,7 @@ The following limitations apply when using Kinesis Data Streams as a target:
   ```
 + When multiple DML operations within a single transaction modify a Large Object (LOB) column on the source database, the target database retains only the final LOB value from the last operation in that transaction. The intermediate LOB values set by earlier operations in the same transaction are overwritten, which can result in potential data loss or inconsistencies. This behavior occurs due to how LOB data is processed during replication.
 + AWS DMS does not support source data containing embedded `'\0'` characters when using Kinesis as a target endpoint. Data containing embedded `'\0'` characters will be truncated at the first `'\0'` character.
-+ Starting with AWS DMS version 3.6.1 updates released on or after November 17, 2026, Kinesis API calls use per-account hostnames instead of the classic `kinesis.{{region}}.amazonaws.com` hostname. For example, `{{account-id}}.data-kinesis.{{region}}.amazonaws.com`, where {{account-id}} is the ID of the AWS account that owns the stream.
++ In AWS DMS 3.6.1, Kinesis API calls use per-account hostnames instead of the classic `kinesis.{{region}}.amazonaws.com` hostname. For example, `{{account-id}}.data-kinesis.{{region}}.amazonaws.com`, where {{account-id}} is the ID of the AWS account that owns the stream.
 
   If your network configuration restricts outbound traffic to specific hostnames, add `*.data-kinesis.{{region}}.amazonaws.com` and `*.control-kinesis.{{region}}.amazonaws.com` to the allowlist. Alternatively, set the `KinesisEndpointOverride` extra connection attribute to `https://kinesis.{{region}}.amazonaws.com` to use the classic hostname.
 

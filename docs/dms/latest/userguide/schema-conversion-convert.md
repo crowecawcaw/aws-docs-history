@@ -58,6 +58,14 @@ Likewise, to convert two tables and three procedures, select the check boxes for
 ## Editing and saving your converted SQL code
 <a name="schema-conversion-convert-editsql"></a>
 
+You can edit converted SQL code in the AWS Management Console or by using [StartMetadataModelModification](https://docs.aws.amazon.com/dms/latest/APIReference/API_StartMetadataModelModification.html).
+
+**Note**  
+Converting the corresponding source database object again overwrites your edits.
+
+------
+#### [ AWS Management Console ]
+
 The **Schema conversion** page allows you to edit converted SQL code in your database objects. Use the following procedure to edit your converted SQL code, apply the changes, and then save them.
 
 **To edit, apply changes to, and save your converted SQL code**
@@ -75,6 +83,66 @@ The **Schema conversion** page allows you to edit converted SQL code in your dat
 1. In the **Target data providers** pane, choose **Actions**, **Apply changes**. Confirm the action.
 
 1. DMS writes the edited procedure to the target data store.
+
+------
+#### [ AWS CLI ]
+
+Before you begin, make sure that the metadata model exists in the target metadata tree, and find its selection rules and current definition. For more information, see [Navigate the metadata model tree](sc-metadata-model.md#sc-metadata-model-navigating). The modified definition must use the SQL dialect of your target database. Except for statement metadata models, the definition should be a `CREATE` statement.
+
+**To modify a target metadata model**
+
+1. To modify the SQL definition, run [start-metadata-model-modification](https://docs.aws.amazon.com/cli/latest/reference/dms/start-metadata-model-modification.html) with one explicit selection rule that identifies the metadata model.
+
+   The following AWS CLI command replaces the definition of a function:
+
+   ```bash
+   aws dms start-metadata-model-modification \
+       --migration-project-identifier "{{my-migration-project}}" \
+       --selection-rules '{"rules":[{"rule-type":"selection","rule-id":"1",
+         "rule-name":"1","object-locator":{"server-name":"{{my-target-server}}",
+         "schema-name":"{{my_schema}}","function-name":"{{my_function}}"},
+         "rule-action":"explicit"}]}' \
+       --definition 'CREATE FUNCTION my_schema.my_function() RETURNS INTEGER AS $BODY$ BEGIN RETURN 1; END; $BODY$ LANGUAGE plpgsql;'
+   ```
+
+   Replace the following values:
+   + `{{my-migration-project}}` — The name or Amazon Resource Name (ARN) of your migration project.
+   + `{{my-target-server}}` — The server name of your target data provider.
+   + `{{my_schema}}` and `{{my_function}}` — The schema and name of the function to modify. Use the same names in the definition.
+
+   The response contains the request identifier:
+
+   ```json
+   {
+       "RequestIdentifier": "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111"
+   }
+   ```
+
+1. To check the status of the request, run [describe-metadata-model-modifications](https://docs.aws.amazon.com/cli/latest/reference/dms/describe-metadata-model-modifications.html) with the `request-id` filter and the `RequestIdentifier` value from the previous step. DMS Schema Conversion processes modification requests asynchronously. If other requests are queued for the migration project, the modification starts after they finish.
+
+   The following AWS CLI command checks the status of the request:
+
+   ```bash
+   aws dms describe-metadata-model-modifications \
+       --migration-project-identifier "{{my-migration-project}}" \
+       --filters Name=request-id,Values={{request-identifier}}
+   ```
+
+   When the status is `SUCCESS`, the target metadata model has the modified definition. When the status is `FAILED`, the `Error` field contains the reason, and the metadata model doesn't change.
+
+To cancel a modification request that hasn't finished, run [cancel-metadata-model-modification](https://docs.aws.amazon.com/cli/latest/reference/dms/cancel-metadata-model-modification.html) with the `RequestIdentifier` value of the request.
+
+The following AWS CLI command cancels the request:
+
+```bash
+aws dms cancel-metadata-model-modification \
+    --migration-project-identifier "{{my-migration-project}}" \
+    --request-identifier {{request-identifier}}
+```
+
+Modifying a metadata model doesn't change your target database. If you want to apply the modified definition to your target database, run [start-metadata-model-export-to-target](https://docs.aws.amazon.com/cli/latest/reference/dms/start-metadata-model-export-to-target.html) after the modification succeeds.
+
+------
 
 ## Reviewing converted database objects
 <a name="schema-conversion-сonvert-review"></a>
