@@ -241,6 +241,36 @@ In this example, you register a security key and retrieve the FIPS-140-3 Level 1
  }
 ```
 
+**iam:RequestSigninSessionDuration**  
+Works with [numeric operators](reference_policies_elements_condition_operators.md#Conditions_Numeric).  
+To restrict the sign-in duration, in seconds, that administrators can request when creating or updating IAM roles or IAM user login profiles, use `iam:RequestSigninSessionDuration`. You can use this key in IAM policies or AWS Organizations service control policies (SCPs) to prevent configuring durations that exceed your organization's limit.  
+The following SCP JSON policy document shows a Deny statement that blocks requests attempting to configure a sign-in duration greater than 5 days (432,000 seconds).  
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DenyConfiguredSignInDurationOverFiveDays",
+      "Effect": "Deny",
+      "Action": [
+        "iam:CreateRole",
+        "iam:UpdateRole",
+        "iam:CreateLoginProfile",
+        "iam:UpdateLoginProfile"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "NumericGreaterThan": {
+          "iam:RequestSigninSessionDuration": "432000"
+        }
+      }
+    }
+  ]
+}
+```
+This condition key controls the requested configuration value. It does not independently limit the lifetime of an active OAuth session; for runtime enforcement, use `signin:MaxSigninSessionDuration`. For more information, see [AWS Sign-In OAuth condition keys](https://docs.aws.amazon.com/signin/latest/userguide/reference-signin-condition-keys.html#reference-signin-condition-keys-oauth-max-signin-session-duration).
+
 **iam:ResourceTag/{{key-name}}**  
 Works with [string operators](reference_policies_elements_condition_operators.md#Conditions_String).  
 Checks that the tag attached to the identity resource (user or role) matches the specified key name and value.  

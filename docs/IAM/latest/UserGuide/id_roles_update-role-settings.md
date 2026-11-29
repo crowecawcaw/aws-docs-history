@@ -107,3 +107,49 @@ Anyone who assumes the role from the AWS CLI or API can use the `duration-second
    + [UpdateRole](https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateRole.html)
 
    Your changes don't take effect until the next time someone assumes this role. To learn how to revoke existing sessions for this role, see [Revoke IAM role temporary security credentials](id_roles_use_revoke-sessions.md).
+
+## Update the sign-in duration for a role
+<a name="id_roles_update-signin-duration"></a>
+
+To specify the maximum AWS sign-in duration for IAM roles that authenticate through OAuth-based flows, such as the AWS CLI (`aws login`), AWS SDKs, and Model Context Protocol (MCP) clients, modify the Sign-in duration setting. This setting can have a value from 1 hour (3,600 seconds) to 90 days (7,776,000 seconds). If you do not specify a value, the role's existing `MaxSessionDuration` setting applies. Sign-in duration is independent of `MaxSessionDuration` and does not affect AWS Management Console sessions or traditional AWS Security Token Service (AWS STS) sessions.
+
+### Updating the sign-in duration for a role (console)
+<a name="id_roles_update-signin-duration-console"></a>
+
+**To change the sign-in duration for a role (console)**
+
+1. Sign in to the AWS Management Console and open the IAM console at [https://console.aws.amazon.com/iam/](https://console.aws.amazon.com/iam/).
+
+1. In the navigation pane of the IAM console, choose **Roles**.
+
+1. Choose the name of the role to modify.
+
+1. In the **Summary** section, choose **Edit**.
+
+1. For **Sign-in duration**, choose a value. (This is separate from **Maximum session duration**.)
+
+1. Choose **Save changes**.
+
+   Your changes apply to sign-in sessions established after the change. To revoke existing sign-in sessions, see [Sign-in session management](https://docs.aws.amazon.com/signin/latest/userguide/oauth-sign-in-session-management.html) in the AWS Sign-In User Guide.
+
+### Updating the sign-in duration for a role (AWS CLI)
+<a name="id_roles_update-signin-duration-cli"></a>
+
+**To change the sign-in duration for a role (AWS CLI)**
+
+1. (Optional) To view the current sign-in duration setting for a role, run the following command:
+   + [aws iam get-role](https://docs.aws.amazon.com/cli/latest/reference/iam/get-role.html)
+
+1. To update a role's sign-in duration, run the following command with the `max-signin-session-duration` CLI parameter or the `MaxSigninSessionDuration` API parameter:
+   + [aws iam update-role](https://docs.aws.amazon.com/cli/latest/reference/iam/update-role.html)
+
+### Updating the sign-in duration for a role (AWS API)
+<a name="id_roles_update-signin-duration-api"></a>
+
+**To change the sign-in duration for a role (AWS API)**
+
+1. (Optional) To view the current sign-in duration setting for a role, call the following operation:
+   + [GetRole](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetRole.html) 
+
+1. To update a role's sign-in duration, call the following operation with the `max-signin-session-duration` CLI parameter or the `MaxSigninSessionDuration` API parameter:
+   + [UpdateRole](https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateRole.html)
