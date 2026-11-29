@@ -2,7 +2,7 @@
 
 # Configuring hardware topology in AWS PCS
 
-Slurm makes better placement decisions when it knows the internal hardware layout of a compute node: how cores group into sockets and Non-Uniform Memory Access (NUMA) domains, how L3 caches map to cores, and which cores each GPU is attached to. This topic describes how Slurm models that layout, and how AWS PCS configures it on each supported Slurm version.
+Slurm makes better placement decisions when it knows the internal hardware layout of a compute node: how cores group into sockets and Non-Uniform Memory Access (NUMA) domains, how L3 caches map to cores, and which cores each GPU is attached to. This topic describes how Slurm models that layout, and how AWS PCS configures it on each supported Slurm version. For how Slurm places the nodes of a multi-node job in the network, see [Network topology-aware scheduling in AWS PCS](network-topology.md).
 
 ## CPU topology
 <a name="hardware-topology-cpu"></a>
