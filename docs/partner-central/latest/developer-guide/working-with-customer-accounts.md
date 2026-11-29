@@ -2,25 +2,25 @@
 
 The AWS Partner Central API Reference was restructured. For more information about the supported API operations, see the [AWS Partner Central API Reference](https://docs.aws.amazon.com/partner-central/latest/APIReference/Welcome.html).
 
-# Manage customer accounts using the AWS Partner Central Selling API
+# Manage accounts using the AWS Partner Central Selling API
 
-Use Account Mapping to match the customer accounts in your customer relationship management (CRM) system to AWS customers, enrich them with AWS data, and request account planning sessions. When Account Mapping finds a match, it adds AWS enrichment data to the account, such as program eligibility, AWS Marketplace engagement score, solution score, and account planning qualification. Use the enrichment data to decide which accounts to prioritize, and request a planning session with the AWS Seller for a qualified account.
+Use Account Mapping to match the accounts in your customer relationship management (CRM) system to records in the AWS database, enrich them with AWS data, and request account planning sessions. When Account Mapping finds a match, it adds AWS enrichment data to the account, such as program eligibility, AWS Marketplace engagement score, solution score, and account planning qualification. Use the enrichment data to decide which accounts to prioritize, and request a planning session with the AWS Seller for a qualified account.
 
-Each account you submit becomes a *customer account* resource in a catalog. You can submit accounts one at a time with `CreateCustomerAccount`, or many at once from a comma-separated values (CSV) file with `StartCustomerAccountBulkJob`. Every operation requires a `Catalog`: use `AWS` for production data and `Sandbox` for testing.
+Each account you submit becomes an *account* resource in a catalog. You can submit accounts one at a time with `CreateCustomerAccount`, or many at once from a comma-separated values (CSV) file with `StartCustomerAccountBulkJob`. Every operation requires a `Catalog`: use `AWS` for production data and `Sandbox` for testing.
 
-## Customer account statuses
+## Account statuses
 <a name="customer-account-statuses"></a>
 
-Matching runs in the background, so a new customer account starts as `PENDING`. Each customer account has one of the following values in `EnrichmentStatus`:
+Matching runs in the background, so a new account starts as `PENDING`. Each account has one of the following values in `EnrichmentStatus`:
 
 `PENDING`  
 Matching hasn't finished.
 
 `ENRICHED`  
-Account Mapping matched the account to an AWS customer and added enrichment data. Only enriched accounts carry `AwsEnrichment`.
+Account Mapping matched the account to a record in the AWS database and added enrichment data. Only enriched accounts carry `AwsEnrichment`.
 
 `NO_MATCH_FOUND`  
-No AWS customer matched the account. A website URL, domain, and address improve the chance of a match.
+No record in the AWS database matched the account. A website URL, domain, and address improve the chance of a match.
 
 `ACTION_REQUIRED`  
 The account needs your attention before enrichment can complete. `GetCustomerAccount` returns the reason in `ReasonCode` and the steps to resolve it in `Message`.
@@ -28,31 +28,31 @@ The account needs your attention before enrichment can complete. `GetCustomerAcc
 An `ACTION_REQUIRED` account has one of the following values in `ReasonCode`:
 
 `DUPLICATE_CUSTOMER_MATCH`  
-Another of your customer accounts is already enriched with the same AWS customer. `ExistingCustomerAccountArn` identifies that account.
+Another of your accounts is already enriched with the same record in the AWS database. `ExistingCustomerAccountArn` identifies that account.
 
 `PROCESSING_ERROR`  
 Account Mapping couldn't process the account. Follow the steps in `Message`.
 
-## Creating a customer account
+## Creating an account
 <a name="creating-customer-accounts"></a>
 
 Use the `CreateCustomerAccount` operation to submit one account. The request contains the following:
 
 `Account`  
-The customer details from your system. `CompanyName` is required. You can also provide `WebsiteUrl`, `Domain`, `Duns`, `ParentCompanyName`, `Industry`, `OtherIndustry`, and an `Address`. The more details you provide, the better the match.
+The account details from your system. `CompanyName` is required. You can also provide `WebsiteUrl`, `Domain`, `Duns`, `ParentCompanyName`, `Industry`, `OtherIndustry`, and an `Address`. The more details you provide, the better the match.
 
 `PartnerAccountIdentifier`  
 Optional. Your own identifier for the account, such as its CRM record ID. Account Mapping returns it with the account so you can join the results back to your system.
 
 `Tags`  
-Optional. Up to 50 tags to apply to the new customer account.
+Optional. Up to 50 tags to apply to the new account.
 
 `ClientToken`  
 An identifier that makes the request idempotent. Use the same value when you retry a request.
 
-The response contains the Amazon Resource Name (ARN) of the new customer account in `Arn`, its `Id`, and its initial `Status`. To read the result of matching, call `GetCustomerAccount` after matching finishes.
+The response contains the Amazon Resource Name (ARN) of the new account in `Arn`, its `Id`, and its initial `Status`. To read the result of matching, call `GetCustomerAccount` after matching finishes.
 
-The following example request creates a customer account in the `Sandbox` catalog.
+The following example request creates an account in the `Sandbox` catalog.
 
 ```json
 {
@@ -74,22 +74,22 @@ The following example request creates a customer account in the `Sandbox` catalo
 }
 ```
 
-## Getting a customer account
+## Getting an account
 <a name="getting-customer-accounts"></a>
 
-Use the `GetCustomerAccount` operation with the `Id` or `Arn` of a customer account. The response contains the following:
+Use the `GetCustomerAccount` operation with the `Id` or `Arn` of an account. The response contains the following:
 + The account details you submitted, in `Account`, and your `PartnerAccountIdentifier`.
 + The `EnrichmentStatus`, and the `ReasonCode` and `Message` when the status is `ACTION_REQUIRED`.
-+ For an `ENRICHED` account, the enrichment data in `AwsEnrichment`. `Customer` describes the matched AWS customer, such as its industry, segment, geography, country, eligible programs, and account planning qualification. `Insights` describes its top solution: `MarketplaceEngagementScore`, `SolutionCategory`, `SolutionSubCategory`, and `SolutionScore`. Scores are levels (high, medium, or low), not numbers.
++ For an `ENRICHED` account, the enrichment data in `AwsEnrichment`. `Customer` describes the matched record in the AWS database, such as its industry, segment, geography, country, eligible programs, and account planning qualification. `Insights` describes its top solution: `MarketplaceEngagementScore`, `SolutionCategory`, `SolutionSubCategory`, and `SolutionScore`. Scores are levels (high, medium, or low), not numbers.
 + The `Tags` on the account. If the tags can't be read, the response omits `Tags` and returns the rest of the account.
 
-## Searching customer accounts
+## Searching accounts
 <a name="searching-customer-accounts"></a>
 
-Use the `SearchCustomerAccounts` operation to find customer accounts that match conditions you specify. The request can contain the following parameters:
+Use the `SearchCustomerAccounts` operation to find accounts that match conditions you specify. The request can contain the following parameters:
 
 `Filter`  
-Conditions on customer account fields. If you omit the filter, the search returns all of your customer accounts in the catalog.
+Conditions on account fields. If you omit the filter, the search returns all of your accounts in the catalog.
 
 `Sort`  
 The field to sort by, `SortBy`, and the direction, `SortOrder`, which is `ASCENDING` or `DESCENDING`. You can sort by `COMPANY_NAME`, `CREATED_DATE`, `LAST_MODIFIED_DATE`, `MARKETPLACE_ENGAGEMENT_SCORE`, or `SOLUTION_SCORE`.
@@ -123,10 +123,10 @@ The following example returns enriched accounts with a high solution score, high
 }
 ```
 
-## Getting statistics about customer accounts
+## Getting statistics about accounts
 <a name="customer-account-statistics"></a>
 
-Use the `GetCustomerAccountStatistics` operation to count your customer accounts and group the counts by field, for example to see how many accounts are enriched or how many are eligible for each program. The request can contain the following parameters:
+Use the `GetCustomerAccountStatistics` operation to count your accounts and group the counts by field, for example to see how many accounts are enriched or how many are eligible for each program. The request can contain the following parameters:
 
 `Filter`  
 The same filter that `SearchCustomerAccounts` accepts. Only matching accounts are counted.
@@ -139,17 +139,17 @@ Optional. When `true`, each aggregation also counts the accounts that have no va
 
 The response contains `TotalCount`, the number of accounts that match the filter, and one result for each aggregation. Each result lists `Buckets`, each with a value and a `Count`, and `OtherCount`, which counts the matching accounts that aren't in a listed bucket.
 
-## Updating and deleting a customer account
+## Updating and deleting an account
 <a name="updating-deleting-customer-accounts"></a>
 
-Use the `UpdateCustomerAccount` operation to replace the account details of a customer account. The request contains the complete new `Account`, not only the changed fields, and the account's current `LastModifiedDate` from `GetCustomerAccount`. If the account changed after you read it, the request fails with a `ConflictException`. Read the account again and retry with the new `LastModifiedDate`.
+Use the `UpdateCustomerAccount` operation to replace the account details of an account. The request contains the complete new `Account`, not only the changed fields, and the account's current `LastModifiedDate` from `GetCustomerAccount`. If the account changed after you read it, the request fails with a `ConflictException`. Read the account again and retry with the new `LastModifiedDate`.
 
-Use the `DeleteCustomerAccount` operation with the `Id` or `Arn` of a customer account to delete it.
+Use the `DeleteCustomerAccount` operation with the `Id` or `Arn` of an account to delete it.
 
-## Importing customer accounts in bulk
+## Importing accounts in bulk
 <a name="importing-customer-accounts"></a>
 
-To submit many accounts at once, put them in a CSV file and start a bulk job. Each row that passes validation becomes one customer account.
+To submit many accounts at once, put them in a CSV file and start a bulk job. Each row that passes validation becomes one account.
 
 ### Preparing the CSV file
 <a name="customer-account-csv-file"></a>
@@ -173,13 +173,13 @@ A bulk job runs in the background and has one of the following values in `Status
 Account Mapping received the file and processing hasn't started.
 
 `IN_PROGRESS`  
-Account Mapping is validating the rows and creating customer accounts.
+Account Mapping is validating the rows and creating accounts.
 
 `COMPLETED`  
 Account Mapping processed every row. Some rows can still have failed validation; check `FailureCount`.
 
 `FAILED`  
-Account Mapping rejected the whole file and created no customer accounts. `FailureReason` explains why.
+Account Mapping rejected the whole file and created no accounts. `FailureReason` explains why.
 
 ### Tracking a bulk job and its results
 <a name="tracking-customer-account-bulk-jobs"></a>
@@ -198,21 +198,21 @@ Lists the outcome of each row. Set `Status` to `SUCCEEDED` or `FAILED` to return
 `GetCustomerAccountBulkJobReportUrl`  
 Returns a short-lived URL to a CSV report of the failed rows. Each row in the report includes its number in your file, its error code, and an error message. The report is available after the job is `COMPLETED` or `FAILED`. Check `ReportStatus`: the URL is present only when it is `AVAILABLE`, and `ExpiresAt` tells you when the URL stops working.
 
-To find the customer accounts that a job created, call `SearchCustomerAccounts` with an `IMPORT_ID` filter set to the job's `Id`.
+To find the accounts that a job created, call `SearchCustomerAccounts` with an `IMPORT_ID` filter set to the job's `Id`.
 
-Starting a job for the same file again creates a new bulk job. It doesn't update customer accounts that an earlier job created. To fix failed rows, correct them in your file and import them again.
+Starting a job for the same file again creates a new bulk job. It doesn't update accounts that an earlier job created. To fix failed rows, correct them in your file and import them again.
 
 ## Requesting an account planning session
 <a name="requesting-account-planning"></a>
 
-For a qualified customer account, you can ask the AWS Seller who owns the matched AWS customer for an account planning session. You send the request as an engagement invitation with an `AccountPlanningInvitation` payload. The AWS Seller accepts or rejects it.
+For a qualified account, you can ask the AWS Seller who owns the matched record in the AWS database for an account planning session. You send the request as an engagement invitation with an `AccountPlanningInvitation` payload. The AWS Seller accepts or rejects it.
 
 ### Requirements
 <a name="account-planning-requirements"></a>
 
 A planning request succeeds only when all of the following are true:
 + Your organization is eligible for the APN Customer Engagements (ACE) program. Otherwise the request fails with a `ValidationException`.
-+ You own the customer account. A request for an account you don't own fails with a `ResourceNotFoundException`, the same error as for an account that doesn't exist.
++ You own the account. A request for an account you don't own fails with a `ResourceNotFoundException`, the same error as for an account that doesn't exist.
 + The account is qualified for account planning. Otherwise the request fails with a `ValidationException` with the code `ACTION_NOT_PERMITTED`. To find qualified accounts, call `SearchCustomerAccounts` with an `ACCOUNT_PLANNING_QUALIFICATION` filter equal to `QUALIFIED`.
 + You don't already have an open (`PENDING`) planning request for the same account. A second request fails with a `ConflictException`.
 + You have fewer than 50 open planning requests. Otherwise the request fails with a `ServiceQuotaExceededException`.
@@ -222,11 +222,11 @@ A planning request succeeds only when all of the following are true:
 
 A planning request takes two calls, in this order:
 
-1. Call `CreateEngagement` with a `Title`, a `Description` that says why you want to plan the account, a `ClientToken`, and one `CustomerAccount` context in `Contexts`. The context carries the customer account's identifier in `AccountIdentifier` and the customer's details in `Customer`. The response contains the engagement `Id`.
+1. Call `CreateEngagement` with a `Title`, a `Description` that says why you want to plan the account, a `ClientToken`, and one `CustomerAccount` context in `Contexts`. The context carries the account's identifier in `AccountIdentifier` and the account's details in `Customer`. The response contains the engagement `Id`.
 
 1. Call `CreateEngagementInvitation` with that engagement `Id` in `EngagementIdentifier`, a `ClientToken`, and an `Invitation`. Set the receiver to `aws`, the AWS Seller. Any other receiver is rejected. Put the request details in `Payload.AccountPlanningInvitation`:  
 `AccountIdentifier`  
-The `Id` or `Arn` of the customer account.  
+The `Id` or `Arn` of the account.  
 `Customer`  
 The customer's company name and, optionally, its industry, website URL, and country code, so that the AWS Seller can tell which account the request is about.  
 `SenderContacts`  
@@ -280,12 +280,12 @@ The AWS Seller declined the request. To read the reason, call `GetEngagementInvi
 
 You can receive fewer results than `MaxResults`, or none, on a page even when more results remain, because `PayloadType` is applied after the page is read. Keep requesting pages while the response contains a `NextToken`.
 
-## Tagging customer accounts
+## Tagging accounts
 <a name="tagging-customer-accounts"></a>
 
-You can add tags when you create a customer account, or later with the `TagResource` operation and the account's `Arn`. Use `UntagResource` to remove tags and `ListTagsForResource` to read them. A customer account can have up to 50 tags.
+You can add tags when you create an account, or later with the `TagResource` operation and the account's `Arn`. Use `UntagResource` to remove tags and `ListTagsForResource` to read them. An account can have up to 50 tags.
 
-## Permissions for customer accounts
+## Permissions for accounts
 <a name="customer-account-permissions"></a>
 
 Each operation requires the IAM action of the same name, for example `partnercentral:CreateCustomerAccount`. Planning requests also use the engagement actions `partnercentral:CreateEngagement`, `partnercentral:CreateEngagementInvitation`, `partnercentral:ListEngagementInvitations`, and `partnercentral:GetEngagementInvitation`. The `AWSPartnerCentralOpportunityManagement` and `AWSPartnerCentralFullAccess` managed policies grant all of these actions for the `AWS` and `Sandbox` catalogs.
