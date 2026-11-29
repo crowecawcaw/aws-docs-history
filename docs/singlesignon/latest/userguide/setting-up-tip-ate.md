@@ -1,6 +1,6 @@
 
 
-# Setting up trusted identity propagation with Amazon Athena workgroups
+# Setting up trusted identity propagation with Amazon Athena workgroups (legacy experience)
 
 The following procedure walks you through setting up Amazon Athena workgroups for trusted identity propagation. 
 

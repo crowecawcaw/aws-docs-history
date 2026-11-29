@@ -1,6 +1,6 @@
 
 
-# Setting up trusted identity propagation with SageMaker Studio
+# Setting up trusted identity propagation with SageMaker Studio (legacy experience)
 
 The following procedure walks you through setting up SageMaker Studio for trusted identity propagation and user background sessions.
 
