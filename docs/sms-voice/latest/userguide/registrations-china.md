@@ -3,16 +3,18 @@
 # China sender ID registration in AWS End User Messaging SMS
 
 **Mainland China business entity required**  
-To register a sender for China, the registration must be held by a company that is legally registered in mainland China. A business registered outside mainland China does not satisfy this requirement. The contact person's identity document must be a Chinese ID, because the mobile operators' systems only recognize Chinese IDs.  
+To register a sender for China, the registration must be held by a company that is legally registered in mainland China. A business registered outside mainland China does not satisfy this requirement. There is no exception for foreign entities, including government bodies. The contact person's identity document must be a mainland China Resident Identity Card, because the mobile operators' real-name registration systems only recognize this card. These systems don't accept a Hong Kong identity card.  
 If your company is not registered in mainland China, you can establish a mainland China legal entity through the local branch of the State Administration for Market Regulation (SAMR) or a local municipal administrative service center, and then register with that entity's business license.
 
 Registering a sender ID lets your company send SMS messages to recipients in China that meet local carrier requirements. Follow these directions to register your sender ID in China. Sender ID registration takes about 10 business days.
+
+When you submit your registration, we share your registration information with our messaging partner and the Chinese mobile operators. They use it to review and approve your signature and message templates.
 
 **Before you begin**
 
 Before you create the registration, have the following ready. You cannot submit the registration without them.
 + Your mainland China business license.
-+ A copy of the contact person's Chinese ID, and the contact person's name and mobile number.
++ A copy of the contact person's mainland China Resident Identity Card, and the contact person's name and mobile number.
 + Your signature: at least 2 Chinese characters that match your registered company name or trademark. You must prepend this signature, in full-width brackets (【 】), to the start of every message you send.
 + The completed [letter of undertaking](samples/China_LetterOfUndertaking.zip) and [signature registration form](samples/China_SignatureRegistrationForm.zip). Download both templates from the links in this guide, complete them, and attach them during registration.
 + If your signature differs from your registered company name, a trademark certificate or other official document that proves the relationship. A letter of authorization is not accepted.
@@ -38,7 +40,7 @@ If you already created a registration when requesting the origination identity t
 1. In the **China specific info** section, enter the following:
    + For **Signature**, enter the signature that appears at the start of your message body. Use at least 2 Chinese characters that match your registered company name or trademark. Spaces are allowed; pure numbers and special symbols are not. You must prepend this registered signature, enclosed in full-width brackets (【 】), to the body of every message you send. AWS End User Messaging SMS does not add it for you, so each message must begin with the signature exactly as you register it here.
    + For **Business license**, provide a copy of your mainland China business license. A company registered outside mainland China does not satisfy this requirement. If your company is not registered in mainland China, you can establish a mainland China legal entity through the local branch of the State Administration for Market Regulation (SAMR) or a local municipal administrative service center, and then register with that entity's business license. Valid upload file types are PDF, PNG, and JPEG with a maximum file size of 500 KB.
-   + For **Representative ID**, provide a copy of the Chinese ID of the contact person named in the signature registration form. The contact person must have a Chinese ID. Valid upload file types are PDF, PNG, and JPEG with a maximum file size of 500 KB.
+   + For **Representative ID**, provide a copy of the mainland China Resident Identity Card of the contact person named in the signature registration form. The mobile operators don't accept a Hong Kong identity card. Valid upload file types are PDF, PNG, and JPEG with a maximum file size of 500 KB.
    + For **Letter of undertaking**, you must download, complete, and attach the [letter of undertaking](samples/China_LetterOfUndertaking.zip). Valid upload file types are PDF, PNG, and JPEG with a maximum file size of 500 KB.
    + For **Signature registration form**, you must download, complete, and attach the [signature registration form](samples/China_SignatureRegistrationForm.zip), completing all required fields. Valid upload file types are PDF, PNG, and JPEG with a maximum file size of 500 KB.
    + For **Trademark certificate** (optional), provide this only if your signature differs from your registered company name. Provide a trademark certificate or other official document that proves the relationship between the signature and your company; a letter of authorization is not accepted. Valid upload file types are PDF, PNG, and JPEG with a maximum file size of 500 KB.
