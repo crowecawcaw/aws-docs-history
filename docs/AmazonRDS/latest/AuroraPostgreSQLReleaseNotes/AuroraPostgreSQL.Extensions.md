@@ -75,14 +75,14 @@ The following table shows the extension versions supported for each Aurora Postg
 | [moddatetime (contrib-spi)](https://www.postgresql.org/docs/13/contrib-spi.html) | 1.0 | 1.0 | 1.0 | 
 | [mysql\_fdw](https://github.com/EnterpriseDB/mysql_fdw) | 2.9.3 | 2.9.3 | 2.9.3 | 
 | oracle\_fdw | 2.8.0 | 2.8.0 | 2.8.0 | 
-| [orafce](https://github.com/orafce/orafce) | 4.16.3 | 4.16.3 | 4.16.3 | 
+| [orafce](https://github.com/orafce/orafce) | 4.17.1 | 4.16.3 | 4.16.3 | 
 | pg\_ad\_mapping | 1.0 | 1.0 | 1.0 | 
 | [pg\_bigm](https://github.com/pgbigm/pg_bigm) | 1.2\_20250903 | 1.2\_20250903 | 1.2\_20250903 | 
 | [pg\_buffercache](http://www.postgresql.org/docs/12/pgbuffercache.html) | 1.5 | 1.5 | 1.5 | 
 | [pg\_columnmask](https://aws.amazon.com/about-aws/whats-new/2025/11/amazon-aurora-postgresql-dynamic-data-masking/) | 1.1.0 | 1.1.0 | 1.1.0 | 
 | [pg\_cron](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/PostgreSQL_pg_cron.html) | 1.6.7 | 1.6.7 | 1.6.7 | 
 | [pg\_freespacemap](https://www.postgresql.org/docs/12/pgfreespacemap.html) | 1.2 | 1.2 | 1.2 | 
-| [pg\_hint\_plan](https://github.com/ossc-db/pg_hint_plan/) | 1.8.0 | 1.8.0 | 1.8.0 | 
+| [pg\_hint\_plan](https://github.com/ossc-db/pg_hint_plan/) | 1.8.1 | 1.8.0 | 1.8.0 | 
 | [pg\_partman](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/PostgreSQL_Partitions.html) | 5.4.3 | 5.4.3 | 5.2.4 | 
 | [pg\_prewarm](https://www.postgresql.org/docs/12/pgprewarm.html) | 1.2 | 1.2 | 1.2 | 
 | pg\_proctab | 0.0.12 | 0.0.12 | 0.0.12 | 
@@ -180,14 +180,14 @@ The following table shows the PostgreSQL extension versions that are currently s
 | [moddatetime (contrib-spi)](https://www.postgresql.org/docs/13/contrib-spi.html) | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 
 | [mysql\_fdw](https://github.com/EnterpriseDB/mysql_fdw) | 2.9.3 | 2.9.3 | 2.9.3 | 2.9.2 | 2.9.2 | 2.9.2 | 2.9.2 | 
 | oracle\_fdw | 2.8.0 | 2.8.0 | 2.8.0 | 2.8.0 | 2.8.0 | 2.7.0 | 2.7.0 | 
-| [orafce](https://github.com/orafce/orafce) | 4.16.3 | 4.16.3 | 4.16.3 | 4.14.0 | 4.14.0 | 4.14.0 | 4.14.0 | 
+| [orafce](https://github.com/orafce/orafce) | 4.17.1 | 4.16.3 | 4.16.3 | 4.14.0 | 4.14.0 | 4.14.0 | 4.14.0 | 
 | pg\_ad\_mapping | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 
 | [pg\_bigm](https://github.com/pgbigm/pg_bigm) | 1.2\_20250903 | 1.2\_20250903 | 1.2\_20250903 | 1.2 | 1.2 | 1.2 | 1.2 | 
 | [pg\_buffercache](http://www.postgresql.org/docs/12/pgbuffercache.html) | 1.5 | 1.5 | 1.5 | 1.5 | 1.5 | 1.5 | 1.5 | 
 | [pg\_columnmask](https://aws.amazon.com/about-aws/whats-new/2025/11/amazon-aurora-postgresql-dynamic-data-masking/) | 1.1.0 | 1.1.0 | 1.1.0 | 1.1.0 | 1.0.0 | – | – | 
 | [pg\_cron](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/PostgreSQL_pg_cron.html) | 1.6.7 | 1.6.7 | 1.6.7 | 1.6.5 | 1.6.5 | 1.6.5 | 1.6.5 | 
 | [pg\_freespacemap](https://www.postgresql.org/docs/12/pgfreespacemap.html) | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 
-| [pg\_hint\_plan](https://github.com/ossc-db/pg_hint_plan/) | 1.7.1 | 1.7.1 | 1.7.1 | 1.7.0 | 1.7.0 | 1.7.0 | 1.7.0 | 
+| [pg\_hint\_plan](https://github.com/ossc-db/pg_hint_plan/) | 1.7.2 | 1.7.1 | 1.7.1 | 1.7.0 | 1.7.0 | 1.7.0 | 1.7.0 | 
 | [pg\_partman](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/PostgreSQL_Partitions.html) | 5.4.3 | 5.4.3 | 5.2.4 | 5.2.4 | 5.2.4 | 5.2.4 | 5.2.4 | 
 | [pg\_prewarm](https://www.postgresql.org/docs/12/pgprewarm.html) | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 
 | pg\_proctab | 0.0.12 | 0.0.12 | 0.0.12 | 0.0.12 | 0.0.12 | 0.0.12 | 0.0.12 | 
@@ -284,14 +284,14 @@ The following table shows the PostgreSQL extension versions that are currently s
 | [moddatetime (contrib-spi)](https://www.postgresql.org/docs/13/contrib-spi.html) | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 
 | [mysql\_fdw](https://github.com/EnterpriseDB/mysql_fdw) | 2.9.3 | 2.9.3 | 2.9.3 | 2.9.2 | 2.9.2 | 2.9.2 | 2.9.2 | 2.9.2 | 2.9.2 | 2.9.1 | 2.9.1 | 2.9.1 | 
 | oracle\_fdw | 2.8.0 | 2.8.0 | 2.8.0 | 2.8.0 | 2.8.0 | 2.7.0 | 2.7.0 | 2.6.0 | 2.6.0 | 2.6.0 | 2.6.0 | 2.6.0 | 
-| [orafce](https://github.com/orafce/orafce) | 4.16.3 | 4.16.3 | 4.16.3 | 4.14.0 | 4.14.0 | 4.14.0 | 4.14.0 | 4.12.0 | 4.10.3 | 4.9.4 | 4.6.0 | 4.6.0 | 
+| [orafce](https://github.com/orafce/orafce) | 4.17.1 | 4.16.3 | 4.16.3 | 4.14.0 | 4.14.0 | 4.14.0 | 4.14.0 | 4.12.0 | 4.10.3 | 4.9.4 | 4.6.0 | 4.6.0 | 
 | pg\_ad\_mapping | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 0.1 | 0.1 | 0.1 | 
 | [pg\_bigm](https://github.com/pgbigm/pg_bigm) | 1.2\_20250903 | 1.2\_20250903 | 1.2\_20250903 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 
 | [pg\_buffercache](http://www.postgresql.org/docs/12/pgbuffercache.html) | 1.4 | 1.4 | 1.4 | 1.4 | 1.4 | 1.4 | 1.4 | 1.4 | 1.4 | 1.4 | 1.4 | 1.4 | 
 | [pg\_columnmask](https://aws.amazon.com/about-aws/whats-new/2025/11/amazon-aurora-postgresql-dynamic-data-masking/) | 1.1.0 | 1.1.0 | 1.1.0 | 1.1.0 | 1.0.0 | – | – | – | – | – | – | – | 
 | [pg\_cron](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/PostgreSQL_pg_cron.html) | 1.6.7 | 1.6.7 | 1.6.7 | 1.6.5 | 1.6.5 | 1.6.5 | 1.6.5 | 1.6.4 | 1.6.3 | 1.6.2 | 1.6.0 | 1.6.0 | 
 | [pg\_freespacemap](https://www.postgresql.org/docs/12/pgfreespacemap.html) | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 
-| [pg\_hint\_plan](https://github.com/ossc-db/pg_hint_plan/) | 1.6.2 | 1.6.2 | 1.6.2 | 1.6.1 | 1.6.1 | 1.6.1 | 1.6.1 | 1.6.1 | 1.6.0 | 1.6.0 | 1.6.0 | 1.6.0 | 
+| [pg\_hint\_plan](https://github.com/ossc-db/pg_hint_plan/) | 1.6.3 | 1.6.2 | 1.6.2 | 1.6.1 | 1.6.1 | 1.6.1 | 1.6.1 | 1.6.1 | 1.6.0 | 1.6.0 | 1.6.0 | 1.6.0 | 
 | [pg\_partman](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/PostgreSQL_Partitions.html) | 5.4.3 | 5.4.3 | 5.2.4 | 5.2.4 | 5.2.4 | 5.2.4 | 5.2.4 | 5.1.0 | 5.1.0 | 5.1.0 | 4.7.3 | 4.7.3 | 
 | [pg\_prewarm](https://www.postgresql.org/docs/12/pgprewarm.html) | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 
 | pg\_proctab | 0.0.10 | 0.0.10 | 0.0.10 | 0.0.10 | 0.0.10 | 0.0.10 | 0.0.10 | 0.0.10 | 0.0.10 | 0.0.10 | 0.0.10 | 0.0.10 | 
@@ -388,13 +388,13 @@ The following table shows the PostgreSQL extension versions that are currently s
 | [moddatetime (contrib-spi)](https://www.postgresql.org/docs/13/contrib-spi.html) | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 
 | [mysql\_fdw](https://github.com/EnterpriseDB/mysql_fdw) | 2.9.3 | 2.9.3 | 2.9.3 | 2.9.2 | 2.9.2 | 2.9.2 | 2.9.2 | 2.9.2 | 2.9.2 | 2.9.1 | 2.9.1 | 2.9.1 | 2.9.0 | N/A | N/A | 
 | oracle\_fdw | 2.8.0 | 2.8.0 | 2.8.0 | 2.8.0 | 2.8.0 | 2.7.0 | 2.7.0 | 2.6.0 | 2.6.0 | 2.6.0 | 2.6.0 | 2.6.0 | 2.5.0 | 2.5.0 | 2.5.0 | 
-| [orafce](https://github.com/orafce/orafce) | 4.16.3 | 4.16.3 | 4.16.3 | 4.14.0 | 4.14.0 | 4.14.0 | 4.14.0 | 4.12.0 | 4.10.3 | 4.9.4 | 4.6.0 | 4.6.0 | 4.3.0 | 4.0.0 | 4.0.0 | 
+| [orafce](https://github.com/orafce/orafce) | 4.17.1 | 4.16.3 | 4.16.3 | 4.14.0 | 4.14.0 | 4.14.0 | 4.14.0 | 4.12.0 | 4.10.3 | 4.9.4 | 4.6.0 | 4.6.0 | 4.3.0 | 4.0.0 | 4.0.0 | 
 | pg\_ad\_mapping | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 0.1 | 0.1 | 0.1 | N/A | N/A | N/A | 
 | [pg\_bigm](https://github.com/pgbigm/pg_bigm) | 1.2\_20250903 | 1.2\_20250903 | 1.2\_20250903 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 
 | [pg\_buffercache](http://www.postgresql.org/docs/12/pgbuffercache.html) | 1.3 | 1.3 | 1.3 | 1.3 | 1.3 | 1.3 | 1.3 | 1.3 | 1.3 | 1.3 | 1.3 | 1.3 | 1.3 | 1.3 | 1.3 | 
 | [pg\_cron](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/PostgreSQL_pg_cron.html) | 1.6.7 | 1.6.7 | 1.6.7 | 1.6.5 | 1.6.5 | 1.6.5 | 1.6.5 | 1.6.4 | 1.6.3 | 1.6.2 | 1.6.0 | 1.6.0 | 1.5 | 1.5 | 1.4.2 | 
 | [pg\_freespacemap](https://www.postgresql.org/docs/12/pgfreespacemap.html) | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 
-| [pg\_hint\_plan](https://github.com/ossc-db/pg_hint_plan/) | 1.5.3 | 1.5.3 | 1.5.3 | 1.5.2 | 1.5.2 | 1.5.2 | 1.5.2 | 1.5.2 | 1.5.1 | 1.5.1 | 1.5.1 | 1.5.1 | 1.5.0 | 1.5.0 | 1.5.0 | 
+| [pg\_hint\_plan](https://github.com/ossc-db/pg_hint_plan/) | 1.5.4 | 1.5.3 | 1.5.3 | 1.5.2 | 1.5.2 | 1.5.2 | 1.5.2 | 1.5.2 | 1.5.1 | 1.5.1 | 1.5.1 | 1.5.1 | 1.5.0 | 1.5.0 | 1.5.0 | 
 | [pg\_partman](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/PostgreSQL_Partitions.html) | 5.4.3 | 5.4.3 | 5.2.4 | 5.2.4 | 5.2.4 | 5.2.4 | 5.2.4 | 5.1.0 | 5.1.0 | 5.1.0 | 4.7.3 | 4.7.3 | 4.7.3 | 4.7.3 | 4.6.0 | 
 | [pg\_prewarm](https://www.postgresql.org/docs/12/pgprewarm.html) | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 
 | pg\_proctab | 0.0.10 | 0.0.10 | 0.0.10 | 0.0.10 | 0.0.10 | 0.0.10 | 0.0.10 | 0.0.10 | 0.0.10 | 0.0.10 | 0.0.10 | 0.0.10 | 0.0.9 | 0.0.9 | 0.0.9 | 
@@ -490,13 +490,13 @@ The following table shows the PostgreSQL extension versions that are currently s
 | [moddatetime (contrib-spi)](https://www.postgresql.org/docs/13/contrib-spi.html) | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 
 | [mysql\_fdw](https://github.com/EnterpriseDB/mysql_fdw) | 2.9.3 | 2.9.3 | 2.9.3 | 2.9.2 | 2.9.2 | 2.9.2 | 2.9.2 | 2.9.2 | 2.9.2 | 2.9.1 | 2.9.1 | 2.9.1 | 2.9.0 | N/A | N/A | N/A | N/A | N/A | N/A | 
 | oracle\_fdw | 2.8.0 | 2.8.0 | 2.8.0 | 2.8.0 | 2.8.0 | 2.7.0 | 2.7.0 | 2.6.0 | 2.6.0 | 2.6.0 | 2.6.0 | 2.6.0 | 2.5.0 | 2.5.0 | 2.5.0 | 2.4.0 | 2.4.0 | 2.4.0 | 2.4.0 | 
-| [orafce](https://github.com/orafce/orafce) | 4.16.3 | 4.16.3 | 4.16.3 | 4.14.0 | 4.14.0 | 4.14.0 | 4.14.0 | 4.12.0 | 4.10.3 | 4.9.4 | 4.6.0 | 4.6.0 | 4.3.0 | 4.0.0 | 4.0.0 | 3.2 | 3.2 | 3.2 | 3.2 | 
+| [orafce](https://github.com/orafce/orafce) | 4.17.1 | 4.16.3 | 4.16.3 | 4.14.0 | 4.14.0 | 4.14.0 | 4.14.0 | 4.12.0 | 4.10.3 | 4.9.4 | 4.6.0 | 4.6.0 | 4.3.0 | 4.0.0 | 4.0.0 | 3.2 | 3.2 | 3.2 | 3.2 | 
 | pg\_ad\_mapping | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 0.1 | 0.1 | 0.1 | N/A | N/A | N/A | N/A | N/A | N/A | N/A | 
 | [pg\_bigm](https://github.com/pgbigm/pg_bigm) | 1.2\_20250903 | 1.2\_20250903 | 1.2\_20250903 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 
 | [pg\_buffercache](http://www.postgresql.org/docs/12/pgbuffercache.html) | 1.3 | 1.3 | 1.3 | 1.3 | 1.3 | 1.3 | 1.3 | 1.3 | 1.3 | 1.3 | 1.3 | 1.3 | 1.3 | 1.3 | 1.3 | 1.3 | 1.3 | 1.3 | 1.3 | 
 | [pg\_cron](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/PostgreSQL_pg_cron.html) | 1.6.7 | 1.6.7 | 1.6.7 | 1.6.5 | 1.6.5 | 1.6.5 | 1.6.5 | 1.6.4 | 1.6.3 | 1.6.2 | 1.6.0 | 1.6.0 | 1.5 | 1.5 | 1.4.2 | 1.4 | 1.4 | 1.4 | 1.4 | 
 | [pg\_freespacemap](https://www.postgresql.org/docs/12/pgfreespacemap.html) | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 
-| [pg\_hint\_plan](https://github.com/ossc-db/pg_hint_plan/) | 1.4.4 | 1.4.4 | 1.4.4 | 1.4.3 | 1.4.3 | 1.4.3 | 1.4.3 | 1.4.3 | 1.4.2 | 1.4.2 | 1.4.1 | 1.4.1 | 1.4.1 | 1.4.1 | 1.4.1 | 1.4 | 1.4 | 1.4 | 1.4 | 
+| [pg\_hint\_plan](https://github.com/ossc-db/pg_hint_plan/) | 1.4.5 | 1.4.4 | 1.4.4 | 1.4.3 | 1.4.3 | 1.4.3 | 1.4.3 | 1.4.3 | 1.4.2 | 1.4.2 | 1.4.1 | 1.4.1 | 1.4.1 | 1.4.1 | 1.4.1 | 1.4 | 1.4 | 1.4 | 1.4 | 
 | [pg\_partman](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/PostgreSQL_Partitions.html) | 5.4.3 | 5.4.3 | 5.2.4 | 5.2.4 | 5.2.4 | 5.2.4 | 5.2.4 | 5.1.0 | 5.1.0 | 5.1.0 | 4.7.3 | 4.7.3 | 4.7.3 | 4.7.3 | 4.6.0 | 4.6.0 | 4.6.0 | 4.6.0 | 4.6.0 | 
 | [pg\_prewarm](https://www.postgresql.org/docs/12/pgprewarm.html) | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 
 | pg\_proctab | 0.0.10 | 0.0.10 | 0.0.10 | 0.0.10 | 0.0.10 | 0.0.10 | 0.0.10 | 0.0.10 | 0.0.10 | 0.0.10 | 0.0.10 | 0.0.10 | 0.0.9 | 0.0.9 | 0.0.9 | 0.0.9 | 0.0.9 | 0.0.9 | 0.0.9 | 
