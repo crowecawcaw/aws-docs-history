@@ -4,7 +4,7 @@
 
 To contribute to this user guide, choose the **Edit this page on GitHub** link that is located in the right pane of every page.
 
-# Use AWS Inferentia instances with Amazon EKS for Machine Learning
+# Use AWS Inferentia instances with Amazon EKS for machine learning
 
 ## Overview
 <a name="_overview"></a>

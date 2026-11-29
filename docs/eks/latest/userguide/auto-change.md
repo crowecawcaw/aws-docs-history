@@ -14,6 +14,15 @@ To receive notifications of all source file changes to this specific documentati
 https://github.com/awsdocs/amazon-eks-user-guide/commits/mainline/latest/ug/automode/auto-change.adoc.atom
 ```
 
+## November 23, 2026
+<a name="_november_23_2026"></a>
+
+ **Feature**: Amazon EKS Auto Mode now supports Amazon EC2 G7 instances, which have NVIDIA RTX PRO 4500 Blackwell Server Edition GPUs. G7 instances require NVIDIA driver version 595 or later. EKS Auto Mode nodes select the NVIDIA driver version for EC2 GPU instances at boot time.
+
+G7 support in EKS Auto Mode is available on all Kubernetes versions that EKS Auto Mode supports. It is available in all AWS Regions where G7 instances are available.
+
+For more information, see [EKS Auto Mode supported instance reference](automode-learn-instances.md#auto-supported-instances) and [Deploy an accelerated workload](auto-accelerated.md).
+
 ## November 9, 2026
 <a name="_november_9_2026"></a>
 
@@ -28,13 +37,14 @@ Nitro Sandboxes is available in all commercial AWS Regions.
 
 For more information, see [Sandboxing on Amazon EKS with isolated and confidential pods](sandboxing.md).
 
+## November 9, 2026
+<a name="_november_9_2026_2"></a>
+
  **Feature**: Amazon EKS Auto Mode now supports Dynamic Resource Allocation (DRA) for NVIDIA GPUs and Elastic Fabric Adapter (EFA) network devices. You define the device attributes your workloads need with `ResourceClaim` or `ResourceClaimTemplate` objects, and EKS Auto Mode dynamically scales Amazon EC2 instances to match.
 + Built-in drivers: The NVIDIA DRA driver and the EFA DRA driver (DRANET) are included in the EKS Auto Mode node runtime. You don’t install, configure, or upgrade them.
 + Attribute-based and topology-aware allocation: Select devices by model, architecture, or other attributes, and constrain a GPU and an EFA device to the same PCIe root for distributed training and inference.
-+ Device sharing: Multiple Pods can share a device by referencing the same `ResourceClaim`.
 + Automatic exclusivity: EKS Auto Mode prevents workloads that use DRA and workloads that use device plugins for the same device type from running on the same node, which mitigates the risk of silent device oversubscription during migrations. Each node is a DRA node or a device plugin node per device type for its whole lifetime.
 + Optional explicit device manager selection: Set `eks.amazonaws.com/device-manager-nvidia` or `eks.amazonaws.com/device-manager-efa` to `dra` or `device-plugin` on a `NodePool` to choose the device manager explicitly. This is required for static capacity provisioning. With dynamic capacity provisioning, EKS Auto Mode infers the device manager from your workloads, so the label is optional.
-+ Instance types for EFA: Dynamic capacity provisioning for EFA DRA claims supports instance types with NVIDIA GPUs. Support for EFA-enabled instance types without GPUs, such as `hpc7a` or `c6in`, is coming soon. For more information, see [aws/karpenter-provider-aws\#9879](https://github.com/aws/karpenter-provider-aws/pull/9879) on GitHub.
 
 GPU sharing through DRA, including time-slicing and MIG, is not available in EKS Auto Mode.
 
@@ -207,6 +217,11 @@ Specifically, ensure your policy includes:
 <a name="_april_2_2026"></a>
 
  **Chore**: NodeClass dry run validation will now use dynamically selected instance types based on linked NodePools.
+
+## February 10, 2026
+<a name="_february_10_2026"></a>
+
+ **Feature**: Added support for AWS managed component log delivery. Configure automatic log delivery from compute autoscaling, block storage, load balancing, and pod networking to Amazon CloudWatch Logs, Amazon S3, or Amazon Data Firehose. For more information, see [Access AWS-Managed Component Logs For EKS Auto](auto-managed-component-logs.md).
 
 ## February 2, 2026
 <a name="_february_2_2026"></a>

@@ -12,9 +12,6 @@ We recommend using the NVIDIA DRA driver for new deployments with Kubernetes ver
 
 EKS Auto Mode includes the NVIDIA DRA driver in the node runtime on Kubernetes version 1.36 and later. You do not install or manage the driver, and EKS Auto Mode prevents the DRA driver and the device plugin from managing GPUs on the same node. For more information, see [Using DRA with EKS Auto Mode](device-management.md#dra-auto-mode). With Karpenter, EKS managed node groups, or self-managed nodes, you install the driver as described in [Install the NVIDIA DRA driver](#eks-nvidia-dra-driver). Karpenter supports DRA with both dynamic and static capacity provisioning as of Karpenter version 1.15. Dynamic provisioning requires enabling Karpenter feature gates. For more information, see [Using DRA with Karpenter](device-management.md#dra-karpenter).
 
-**The g7e instance family is not supported with DRA**  
-The `g7e` instance family is not supported with DRA and dynamic capacity provisioning. Neither EKS Auto Mode nor Karpenter has DRA device metadata for `g7e`, so dynamic capacity provisioning does not launch `g7e` nodes for DRA claims. Use the [NVIDIA device plugin](#eks-nvidia-device-plugin) for `g7e` GPUs.
-
 If you are using GPU sharing features such as multi-instance GPUs (MIG) or time-slicing, we recommend using static configuration with the DRA driver or using the NVIDIA device plugin. Dynamic MIG and user-mediated time-slicing are in alpha state in the NVIDIA DRA driver, and are not available in EKS Auto Mode. See the [NVIDIA DRA driver releases](https://github.com/kubernetes-sigs/dra-driver-nvidia-gpu/releases) on GitHub for the latest updates.
 
 ## NVIDIA DRA driver vs. NVIDIA device plugin
@@ -37,7 +34,7 @@ If you are using GPU sharing features such as multi-instance GPUs (MIG) or time-
 
 NVIDIA GPU nodes carry a set of `nvidia.com/*` Kubernetes node labels that describe the GPU hardware and how it is configured. Different components apply different labels. A label is present only when the component that writes it runs on the node. Understanding which component applies each label helps you write reliable node selectors and interpret what a node reports.
 
-A node that runs only the NVIDIA device plugin, without GPU Feature Discovery, has no `nvidia.com/*` labels. If you are using the EKS AL2023 or Bottlerocket NVIDIA AMIs, the `nvidia.com/gpu.present` label is automatically applied.
+A node that runs only the NVIDIA device plugin, without GPU Feature Discovery, has no `nvidia.com/*` labels except `nvidia.com/gpu.present=true` on the nodes that get it automatically. EKS Auto Mode applies `nvidia.com/gpu.present=true` to every node with NVIDIA GPUs, and the EKS AL2023 and Bottlerocket NVIDIA AMIs apply it when the node starts. You can select `nvidia.com/gpu.present=true` in a Pod’s `nodeSelector` or node affinity to schedule the Pod onto nodes with NVIDIA GPUs.
 
 The labels are informational and are used for node targeting. To run a workload on a GPU, request the GPU *resource* (for example, `nvidia.com/gpu` or `nvidia.com/mig-1g.10gb`) in the Pod spec. Use the labels in a `nodeSelector` or node affinity to constrain *which* GPU nodes a workload lands on.
 

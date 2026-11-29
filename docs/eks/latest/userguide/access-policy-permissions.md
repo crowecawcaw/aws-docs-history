@@ -6,7 +6,7 @@ To contribute to this user guide, choose the **Edit this page on GitHub** link t
 
 # Review access policy permissions
 
-Access policies include `rules` that contain Kubernetes `verbs` (permissions) and `resources`. Access policies don’t include IAM permissions or resources. Similar to Kubernetes `Role` and `ClusterRole` objects, access policies only include `allow` `rules`. You can’t modify the contents of an access policy. You can’t create your own access policies. If the permissions in the access policies don’t meet your needs, then create Kubernetes RBAC objects and specify *group names* for your access entries. For more information, see [Create access entries](creating-access-entries.md). The permissions contained in access policies are similar to the permissions in the Kubernetes user-facing cluster roles. For more information, see [User-facing roles](https://kubernetes.io/docs/reference/access-authn-authz/rbac/#user-facing-roles) in the Kubernetes documentation.
+Access policies include `rules` that contain Kubernetes `verbs` (permissions) and `resources`. Access policies don’t include IAM permissions or resources. Similar to Kubernetes `Role` and `ClusterRole` objects, access policies only include `allow` `rules`. You can’t modify the contents of an access policy. You can’t create your own access policies. If the permissions in the access policies don’t meet your needs, create Kubernetes RBAC objects. Then specify *Kubernetes group names* for your access entries. A Kubernetes group name is the value you set for `name` in a `kind: Group` subject of a `RoleBinding` or `ClusterRoleBinding` object. It isn’t an IAM group or a Kubernetes API group. For instructions on creating an access entry that uses Kubernetes groups, see [Create an access entry using Kubernetes groups with the AWS CLI](create-k8s-group-access-entry.md). The permissions contained in access policies are similar to the permissions in the Kubernetes user-facing cluster roles. For more information, see [User-facing roles](https://kubernetes.io/docs/reference/access-authn-authz/rbac/#user-facing-roles) in the Kubernetes documentation.
 
 ## List all policies
 <a name="access-policies-cli-command"></a>
@@ -372,6 +372,13 @@ This policy is designed to support comprehensive load balancing management withi
 
 Amazon EKS automatically creates an access entry with this access policy for the cluster IAM role when Auto Mode is enabled, ensuring that the necessary permissions are in place for the load balancing capability to function properly.
 
+**Important**  
+This policy includes write access to `configmaps`. If you associate this policy to a non-service-linked role at cluster scope on a cluster using `API_AND_CONFIG_MAP` authentication mode, that role can overwrite the `aws-auth` ConfigMap. This enables the identity to be a cluster administrator.  
+This behavior does not apply when:  
+Your cluster uses `API`-only authentication mode (the `aws-auth` ConfigMap is never consulted for identity resolution).
+Only the EKS service-linked role is associated with this policy (the default for EKS Auto Mode clusters).
+To avoid this behavior on `API_AND_CONFIG_MAP` clusters, migrate to `API`-only authentication mode. For more information, see [Migrating existing `aws-auth ConfigMap` entries to access entries](migrating-access-entries.md).
+
 ## AmazonEKSNetworkingClusterPolicy
 <a name="_amazoneksnetworkingclusterpolicy"></a>
 
@@ -603,6 +610,7 @@ View details about updates to access policies, since they were introduced. For a
 
 | Change | Description | Date | 
 | --- | --- | --- | 
+| Safety note added | Added a safety note to [AmazonEKSLoadBalancingClusterPolicy](#_amazoneksloadbalancingclusterpolicy). The note documents that associating this policy to a non-service-linked role at cluster scope on `API_AND_CONFIG_MAP` clusters allows the associated identity to become a cluster administrator. Clusters using `API`-only authentication mode are not affected. For more information, see [Migrating existing `aws-auth ConfigMap` entries to access entries](migrating-access-entries.md). | November 23, 2026 | 
 | Update Argo CD access policy permissions | Add read access for the `argocd-notifications-cm` ConfigMap and the `argocd-notifications-secret` Secret, by name only, to `AmazonEKSArgoCDClusterPolicy`. This allows the notifications controller to read notification configuration from additional namespaces. The update applies automatically to existing Argo CD capabilities; no action is required. | November 2, 2026 | 
 | Update Argo CD access policy permissions | Move the `events`, `applications`, and `applicationsets` permissions from `AmazonEKSArgoCDPolicy` to `AmazonEKSArgoCDClusterPolicy`. The update applies automatically to existing Argo CD capabilities; no action is required. | September 24, 2026 | 
 | Add policies for EKS Capabilities | Publish `AmazonEKSACKPolicy`, `AmazonEKSArgoCDClusterPolicy`, `AmazonEKSArgoCDPolicy`, and `AmazonEKSKROPolicy` for managing EKS Capabilities | November 22, 2025 | 

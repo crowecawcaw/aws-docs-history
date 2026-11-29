@@ -27,6 +27,8 @@ For example, assume that you made a cluster and specified four subnets. In the o
   To avoid CIDR conflicts, ensure your EKS service CIDR doesn’t overlap with any connected VPC CIDRs and maintain a centralized record of all CIDR assignments. If you encounter CIDR overlaps, you can use a transit gateway with a shared services VPC. For more information, see [Isolated VPCs with shared services](https://docs.aws.amazon.com/vpc/latest/tgw/transit-gateway-isolated-shared.html) and [Amazon EKS VPC routable IP address conservation patterns in a hybrid network](https://aws.amazon.com/blogs/containers/eks-vpc-routable-ip-address-conservation). Also, refer to the Communication across VPCs section of the [VPC and Subnet Considerations](https://docs.aws.amazon.com/eks/latest/best-practices/subnets.html) page in the EKS Best Practices Guide.
 + If you want Kubernetes to assign `IPv6` addresses to Pods and services, associate an `IPv6` CIDR block with your VPC. For more information, see [Associate an IPv6 CIDR block with your VPC](https://docs.aws.amazon.com/vpc/latest/userguide/working-with-vpcs.html#vpc-associate-ipv6-cidr) in the Amazon VPC User Guide. You cannot use `IPv6` addresses with Pods and services running on hybrid nodes and you cannot use hybrid nodes with clusters configured with the `IPv6` IP address family.
 + The VPC must have `DNS` hostname and `DNS` resolution support. Otherwise, nodes can’t register to your cluster. For more information, see [DNS attributes for your VPC](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-dns.html) in the Amazon VPC User Guide.
+**Important**  
+Changing the `enableDnsHostnames` or `enableDnsSupport` attribute of the VPC, or the `domain-name` in the VPC’s DHCP options set, can change the private DNS name of EC2 instances that are already running. Existing nodes keep the name that they registered with, so after the change they can fail authorization to the Kubernetes API server and become `NotReady`. This can happen hours or days after the change. After you make one of these changes, replace all existing nodes so that each node registers with its new private DNS name.
 + The VPC might require VPC endpoints using AWS PrivateLink. For more information, see [Subnet requirements and considerations](#network-requirements-subnets).
 + If the cluster uses customer-routed control plane egress (`controlPlaneEgressMode=CUSTOMER_ROUTED`), the subnets used by the cluster must be able to route to any endpoints the control plane calls, such as admission webhook servers and OIDC providers. This requires an egress path (for example, a NAT gateway, NAT instance, firewall, or transit gateway to a centralized egress VPC) plus route table, security group, and network ACL rules that allow the traffic. For more information, see [Configuring control plane egress routing](control-plane-egress.md).
 
@@ -81,31 +83,31 @@ Functionality can differ depending on the IP family (`ipFamily`) setting of the 
 
 | Component | IPv4 addresses | IPv6 addresses | Dual stack addresses | 
 | --- | --- | --- | --- | 
-| EKS API public endpoint | Yes1,3  | Yes1,3  | Yes1,3  | 
+| EKS API public endpoint | Yes<sup>1,3</sup>  | Yes<sup>1,3</sup>  | Yes<sup>1,3</sup>  | 
 | EKS API VPC endpoint | Yes | No | No | 
-| EKS Auth API public endpoint (EKS Pod Identity) | Yes1  | Yes1  | Yes1  | 
-| EKS Auth API VPC endpoint (EKS Pod Identity) | Yes1  | Yes1  | Yes1  | 
-|  `IPv4` Kubernetes cluster public endpoint2  | Yes | No | No | 
-|  `IPv4` Kubernetes cluster private endpoint2  | Yes | No | No | 
-|  `IPv6` Kubernetes cluster public endpoint2  | Yes1,4  | Yes1,4  | Yes4  | 
-|  `IPv6` Kubernetes cluster private endpoint2  | Yes1,4  | Yes1,4  | Yes4  | 
-| Kubernetes cluster subnets | Yes2  | No | Yes2  | 
-| Node Primary IP addresses | Yes2  | No | Yes2  | 
-| Cluster CIDR range for Service IP addresses | Yes2  | Yes2  | No | 
-| Pod IP addresses from the VPC CNI | Yes2  | Yes2  | No | 
-| IRSA OIDC Issuer URLs | Yes1,3  | Yes1,3  | Yes1,3  | 
+| EKS Auth API public endpoint (EKS Pod Identity) | Yes<sup>1</sup>  | Yes<sup>1</sup>  | Yes<sup>1</sup>  | 
+| EKS Auth API VPC endpoint (EKS Pod Identity) | Yes<sup>1</sup>  | Yes<sup>1</sup>  | Yes<sup>1</sup>  | 
+|  `IPv4` Kubernetes cluster public endpoint<sup>2</sup>  | Yes | No | No | 
+|  `IPv4` Kubernetes cluster private endpoint<sup>2</sup>  | Yes | No | No | 
+|  `IPv6` Kubernetes cluster public endpoint<sup>2</sup>  | Yes<sup>1,4</sup>  | Yes<sup>1,4</sup>  | Yes<sup>4</sup>  | 
+|  `IPv6` Kubernetes cluster private endpoint<sup>2</sup>  | Yes<sup>1,4</sup>  | Yes<sup>1,4</sup>  | Yes<sup>4</sup>  | 
+| Kubernetes cluster subnets | Yes<sup>2</sup>  | No | Yes<sup>2</sup>  | 
+| Node Primary IP addresses | Yes<sup>2</sup>  | No | Yes<sup>2</sup>  | 
+| Cluster CIDR range for Service IP addresses | Yes<sup>2</sup>  | Yes<sup>2</sup>  | No | 
+| Pod IP addresses from the VPC CNI | Yes<sup>2</sup>  | Yes<sup>2</sup>  | No | 
+| IRSA OIDC Issuer URLs | Yes<sup>1,3</sup>  | Yes<sup>1,3</sup>  | Yes<sup>1,3</sup>  | 
 
 **Note**  
- 1 The endpoint is dual stack with both `IPv4` and `IPv6` addresses. Your applications outside of AWS, your nodes for the cluster, and your pods inside the cluster can reach this endpoint by either `IPv4` or `IPv6`.  
- 2 You choose between an `IPv4` cluster and `IPv6` cluster in the IP family (`ipFamily`) setting of the cluster when you create a cluster and this can’t be changed. Instead, you must choose a different setting when you create another cluster and migrate your workloads.  
- 3 The dual-stack endpoint was introduced in August 2024. To use the dual-stack endpoints with the AWS CLI, see the [Dual-stack and FIPS endpoints](https://docs.aws.amazon.com/sdkref/latest/guide/feature-endpoints.html) configuration in the * AWS SDKs and Tools Reference Guide*. The following lists the new endpoints:  
+ <sup>1</sup> The endpoint is dual stack with both `IPv4` and `IPv6` addresses. Your applications outside of AWS, your nodes for the cluster, and your pods inside the cluster can reach this endpoint by either `IPv4` or `IPv6`.  
+ <sup>2</sup> You choose between an `IPv4` cluster and `IPv6` cluster in the IP family (`ipFamily`) setting of the cluster when you create a cluster and this can’t be changed. Instead, you must choose a different setting when you create another cluster and migrate your workloads.  
+ <sup>3</sup> The dual-stack endpoint was introduced in August 2024. To use the dual-stack endpoints with the AWS CLI, see the [Dual-stack and FIPS endpoints](https://docs.aws.amazon.com/sdkref/latest/guide/feature-endpoints.html) configuration in the * AWS SDKs and Tools Reference Guide*. The following lists the new endpoints:  
 
  **EKS API public endpoint**   
  `eks.{{region}}.api.aws` 
 
  **IRSA OIDC Issuer URLs**   
  `oidc-eks.{{region}}.api.aws` 
- 4 The dual-stack cluster endpoint was introduced in October 2024. EKS creates the following endpoint for new clusters that are made after this date and that select `IPv6` in the IP family (ipFamily) setting of the cluster:  
+ <sup>4</sup> The dual-stack cluster endpoint was introduced in October 2024. EKS creates the following endpoint for new clusters that are made after this date and that select `IPv6` in the IP family (ipFamily) setting of the cluster:  
 
  **EKS cluster public/private endpoint**   
  `eks-cluster.{{region}}.api.aws` 
@@ -117,7 +119,7 @@ You can deploy nodes and Kubernetes resources to the same subnets that you speci
 + The subnets must have enough available IP addresses to deploy all of your nodes and Kubernetes resources to.
 + If you want Kubernetes to assign `IPv6` addresses to Pods and services, then you must have one `IPv6` CIDR block and one `IPv4` CIDR block that are associated with your subnet. For more information, see [Associate an IPv6 CIDR block with your subnet](https://docs.aws.amazon.com/vpc/latest/userguide/working-with-subnets.html#subnet-associate-ipv6-cidr) in the Amazon VPC User Guide. The route tables that are associated with the subnets must include routes to `IPv4` and `IPv6` addresses. For more information, see [Routes](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html#route-table-routes) in the Amazon VPC User Guide. Pods are assigned only an `IPv6` address. However the network interfaces that Amazon EKS creates for your cluster and your nodes are assigned an `IPv4` and an `IPv6` address.
 + If you need inbound access from the internet to your Pods, make sure to have at least one public subnet with enough available IP addresses to deploy load balancers and ingresses to. You can deploy load balancers to public subnets. Load balancers can load balance to Pods in private or public subnets. We recommend deploying your nodes to private subnets, if possible.
-+ If you plan to deploy nodes to a public subnet, the subnet must auto-assign `IPv4` public addresses or `IPv6` addresses. If you deploy nodes to a private subnet that has an associated `IPv6` CIDR block, the private subnet must also auto-assign `IPv6` addresses. If you used the AWS CloudFormation template provided by Amazon EKS to deploy your VPC after March 26, 2020, this setting is enabled. If you used the templates to deploy your VPC before this date or you use your own VPC, you must enable this setting manually. For the template, see [Create an Amazon VPC for your Amazon EKS cluster](creating-a-vpc.md). For more information, see [Modify the public IPv4 addressing attribute for your subnet](https://docs.aws.amazon.com/vpc/latest/userguide/working-with-subnets.html#subnet-public-ip) and [Modify the IPv6 addressing attribute for your subnet](https://docs.aws.amazon.com/vpc/latest/userguide/working-with-subnets.html#subnet-ipv6) in the [Amazon VPC User Guide](https://docs.aws.amazon.com/vpc/latest/userguide/).
++ If you plan to deploy nodes to a public subnet, the subnet must auto-assign `IPv4` public addresses or `IPv6` addresses. For `IPv4`, this is the subnet’s `MapPublicIpOnLaunch` attribute, labeled **Enable auto-assign public IPv4 address** in the Amazon VPC console. A public subnet that you use only for load balancers doesn’t need this setting. For a managed node group that uses a launch template, you can instead set `AssociatePublicIpAddress` to `true` on the launch template’s network interface. If you deploy nodes to a private subnet that has an associated `IPv6` CIDR block, the private subnet must also auto-assign `IPv6` addresses. If you used the AWS CloudFormation template provided by Amazon EKS to deploy your VPC after March 26, 2020, this setting is enabled. If you used the templates to deploy your VPC before this date or you use your own VPC, you must enable this setting manually. For the template, see [Create an Amazon VPC for your Amazon EKS cluster](creating-a-vpc.md). For more information, see [Modify the public IPv4 addressing attribute for your subnet](https://docs.aws.amazon.com/vpc/latest/userguide/working-with-subnets.html#subnet-public-ip) and [Modify the IPv6 addressing attribute for your subnet](https://docs.aws.amazon.com/vpc/latest/userguide/working-with-subnets.html#subnet-ipv6) in the [Amazon VPC User Guide](https://docs.aws.amazon.com/vpc/latest/userguide/).
 + If the subnet that you deploy a node to is a private subnet and its route table doesn’t include a route to a network address translation [(NAT) device](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat.html) (`IPv4`) or an [egress-only gateway](https://docs.aws.amazon.com/vpc/latest/userguide/egress-only-internet-gateway.html) (`IPv6`), add VPC endpoints using AWS PrivateLink to your VPC. Your nodes and Pods need VPC endpoints for all the AWS services they communicate with. Examples include Amazon ECR, Elastic Load Balancing, Amazon CloudWatch, AWS Security Token Service, and Amazon Simple Storage Service (Amazon S3). If you use IAM roles for service accounts (IRSA), you can also reach the cluster OIDC discovery/JWKS endpoint privately with the `com.amazonaws.region-code.oidc-eks` endpoint. For more information, see [Access the cluster OIDC endpoint using AWS PrivateLink](vpc-interface-endpoints.md#oidc-vpc-interface-endpoints). Not all AWS services support VPC endpoints. For more information, see [What is AWS PrivateLink?](https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html) and [AWS services that integrate with AWS PrivateLink](https://docs.aws.amazon.com/vpc/latest/privatelink/aws-services-privatelink-support.html). For a list of more Amazon EKS requirements, see [Deploy private clusters with limited internet access](private-clusters.md).
 + If you want to deploy load balancers to a subnet, the subnet must have the following tag:
   + Private subnets
