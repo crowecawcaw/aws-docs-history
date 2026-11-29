@@ -2,14 +2,30 @@
 
 # Backing up and restoring DynamoDB tables with AWS Backup: How it works
 
-You can use the on-demand backup feature to create full backups of your Amazon DynamoDB tables. This section provides an overview of what happens during the backup and restore process.
+You can use AWS Backup to create full and incremental backups of your Amazon DynamoDB tables. This section provides an overview of what happens during the backup and restore process.
 
 ## Backups
 <a name="GettingStartedBackupsAWS.backups"></a>
 
-When you create an on-demand backup with AWS Backup, a time marker of the request is cataloged. The backup is created asynchronously by applying all changes until the time of the request to the last full table snapshot.
+When you create a backup, AWS Backup catalogs a time marker of the request and creates the backup asynchronously. There is no limit to the number of backups that you can create.
 
-Each time you create an on-demand backup, the entire table data is backed up. There is no limit to the number of on-demand backups that can be taken.
+With AWS Backup, you can create the following types of backups of your DynamoDB tables:
+
+Full backups  
+Each backup contains the entire table data.
+
+Incremental backups  
+The first backup of a table is a full backup. Each subsequent backup stores only the data that changed since the previous backup.
+
+To keep restores fast, AWS Backup periodically takes a new full backup of each table that uses incremental backups. This process is called periodic rebasing, and AWS Backup manages it automatically.
+
+Incremental backups apply to backup plans with a frequency from 1 hour to 7 days. Backup plans with a frequency greater than 7 days continue to create full backups. Incremental backups don't require point-in-time recovery (PITR) to be turned on for the table. For continuous backups that you can restore to any second in the last 1 to 35 days, we recommend that you also turn on PITR. For more information, see [Point-in-time backups for DynamoDB](Point-in-time-recovery.md).
+
+Incremental backups require AWS Backup advanced features for DynamoDB. If you start using AWS Backup with DynamoDB for the first time, incremental backups are turned on by default. If you turn on advanced features, incremental backups are turned on at the same time. If you already use advanced features, turn on incremental backups to start using them.
+
+After you turn on incremental backups, your existing backups remain full backups until they expire. The next backup of each table is a full backup, and later backups are incremental. You can turn off incremental backups at any time. After you turn them off, new backups are full backups. For instructions on turning incremental backups on or off, see [Creating backups of DynamoDB tables with AWS Backup](CreateBackupAWS.md).
+
+Every backup is independently restorable. You can restore the complete table from any incremental backup, even after earlier backups of the table have expired or been deleted.
 
 **Note**  
 Unlike DynamoDB Backups, backups made with AWS Backup are not instantaneous.
@@ -31,7 +47,7 @@ To learn how to perform a backup, see [Backing up a DynamoDB table](Backup.Tutor
 ## Restores
 <a name="GettingStartedBackupsAWS-restore"></a>
 
-You restore a table without consuming any provisioned throughput on the table. You can do a full table restore from your DynamoDB backup, or you can configure the destination table settings. When you do a restore, you can change the following table settings:
+You restore a table without consuming any provisioned throughput on the table. Every restore creates a new table with the complete table data as of the backup time, whether the backup is full or incremental. If you restore an incremental backup to a different Region, you must specify an AWS Key Management Service (AWS KMS) key for the new table. You can configure the destination table settings. When you do a restore, you can change the following table settings:
 + Encryption settings
 
 **Important**  

@@ -4,7 +4,7 @@
 
 Amazon DynamoDB can help you meet regulatory compliance and business continuity requirements through enhanced backup features in AWS Backup. AWS Backup is a fully managed data protection service that makes it easy to centralize and automate backups across AWS services, in the cloud, and on premises. Using this service, you can configure backup policies and monitor activity for your AWS resources in one place. To use AWS Backup, you must affirmatively [opt-in](https://docs.aws.amazon.com/aws-backup/latest/devguide/service-opt-in.html). Opt-in choices apply to the specific account and AWS Region, so you might have to opt in to multiple Regions using the same account. For more information, see the [AWS Backup Developer Guide](https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html). 
 
-Amazon DynamoDB is natively integrated with AWS Backup. You can use AWS Backup to schedule, copy, tag and life cycle your DynamoDB on-demand backups automatically. You can continue to view and restore these backups from the DynamoDB console. You can use the DynamoDB console, API, and AWS Command Line Interface (AWS CLI) to enable automatic backups for your DynamoDB tables.
+AWS Backup natively integrates with Amazon DynamoDB. You can use AWS Backup to schedule, copy, tag, and manage the lifecycle of your DynamoDB backups automatically, and to store them as incremental backups. You can continue to view and restore these backups from the DynamoDB console. You can use the DynamoDB console, API, and AWS Command Line Interface (AWS CLI) to enable automatic backups for your DynamoDB tables.
 
 **Note**  
 Any backups made through DynamoDB will remain unchanged. You will still be able to create backups through the current DynamoDB workflow.
@@ -12,6 +12,8 @@ Any backups made through DynamoDB will remain unchanged. You will still be able 
 Enhanced backup features available through AWS Backup include:
 
 **Scheduled backups** - You can set up regularly scheduled backups of your DynamoDB tables using backup plans.
+
+**Incremental backups** - After an initial full backup, each backup stores only the data that changed since the previous backup. Copies to other Regions and accounts are also incremental. For more information about incremental backups, see [Backing up and restoring DynamoDB tables with AWS Backup: How it works](GettingStartedBackupsAWS.md).
 
 **Cross-account and cross-Region copying** - You can automatically copy your backups to another backup vault in a different AWS Region or account, which allows you to support your data protection requirements.
 
