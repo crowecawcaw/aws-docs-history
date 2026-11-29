@@ -54,5 +54,7 @@ You can create a queue in the following AWS Regions.
 | sa-east-1 | South America (São Paulo) | 
 | us-east-1 | US East (N. Virginia) | 
 | us-east-2 | US East (Ohio) | 
+| us-gov-east-1 | AWS GovCloud (US-East) | 
+| us-gov-west-1 | AWS GovCloud (US-West) | 
 | us-west-1 | US West (N. California) | 
 | us-west-2 | US West (Oregon) | 
