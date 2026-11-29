@@ -8,10 +8,11 @@ Effective June 18, 2026, Intelligent Rebalancing is available for all MSK Provis
 Steady state rebalancing is a part of the intelligent rebalancing feature, which is turned on by default for all new MSK Provisioned clusters with Express brokers. As you scale your clusters up or down, Amazon MSK automatically handles partition management by distributing partitions to new brokers and moving partitions from brokers due for removal. To ensure optimal distribution of workload across brokers, intelligent rebalancing uses Amazon MSK best practices to determine thresholds for automatically initiating rebalancing for your brokers.
 
 You can pause and resume steady state rebalancing when needed. Steady state rebalancing continuously monitors your cluster and does the following:
-+ Tracks broker resource usage (CPU, network, storage).
-+ Adjusts partition placement automatically without any impact on data availability.
++ Tracks broker resource usage (CPU and network).
++ Adjusts partition placement automatically without any impact on data availability. Internal topics aren't rebalanced after scaling out.
 + Completes rebalancing operations up to 180x faster for Express brokers as compared to Standard brokers.
 + Maintains cluster performance.
++ If the number of partitions is above the recommended limit, the cluster is marked `UnderProvisioned`. Monitor the `UnderProvisioned` metric. For more information, see [Monitoring intelligent rebalancing metrics](intelligent-rebalancing.md#intelligent-rebalancing-metrics).
 
 **Topics**
 
