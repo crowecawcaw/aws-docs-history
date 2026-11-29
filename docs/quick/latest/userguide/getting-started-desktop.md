@@ -135,3 +135,5 @@ After you sign in for the first time, Quick guides you through connecting your d
 | Local files | Folders on your computer | Any folder on your machine | 
 
 For each category, choose **Connect** to set it up, or **Dismiss** to skip it. You can connect data sources later from **Customize**, on the **Connectors** tab. For more information, see [Work with integrations in AWS Quick](working-with-integrations.md).
+
+To use voice mode or dictation, allow AWS Quick to use your microphone when prompted.

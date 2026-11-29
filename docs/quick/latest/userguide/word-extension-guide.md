@@ -2,16 +2,16 @@
 
 # AWS Quick Microsoft Word extension
 
-The AWS Quick extension for Word helps you create professional documents faster by working directly in your document to generate, edit, and review content using natural language instructions.
+The AWS Quick extension for Word helps you go from a blank page to a review-ready draft without leaving Word. Quick writes directly in your document, grounds every draft in your organization's knowledge, and learns your preferences and writing style over time.
 
 You can search for AWS Quick in the Microsoft Word app store or visit the [Quick for Word Microsoft store page](https://marketplace.microsoft.com/en-us/product/WA200010615) to add the extension.
 
 Key capabilities include:
-+ **Content generation and editing:** Generate formatted content including headings, tables, and styled text using plain language instructions. Go from a blank page to a review-ready draft without manually formatting. Quick works directly in the document itself, automatically applying proper formatting and structure.
-+ **Document review with track changes:** Ask Quick to review your document and suggest edits based on any criteria or Quick data of your choice. Suggestions appear in Word's built-in track changes and comments, so you stay in control of what gets accepted.
-+ **Style and formatting matching:** Quick automatically matches your document's existing style, structure, and formatting. Attach reference documents or templates to apply specific formatting standards.
-+ **Enterprise knowledge integration:** Include relevant information from your Quick knowledge sources directly into your document.
-+ **External actions:** Perform actions in third-party applications using your configured [connectors](https://docs.aws.amazon.com/quicksuite/latest/userguide/action-connectors.html) or apps directly from Word.
++ **Draft documents from scratch:** Describe what you need, and Quick writes it directly into your document, complete with headings, tables, and styling. Ground drafts in your spaces, knowledge bases, dashboards, connected tools, and the web.
++ **Edit and refine:** Ask Quick to rewrite, restructure, shorten, or change the tone of any section or selection. Quick matches your document's existing styles and formatting, or applies a template that you provide. Review every change that Quick makes and keep only what you want.
++ **Review and redline against your rules:** Ask Quick to review your document against your criteria, policies, or reference documents. Suggestions appear in Word's track changes and comments, so you decide what gets accepted.
++ **Connect your work across tools:** Run flows and use your [connectors](https://docs.aws.amazon.com/quicksuite/latest/userguide/action-connectors.html) to act on your document, such as filing tickets for open issues or adding redlined terms to a deal record. Pick up where you left off, such as turning an analysis from the AWS Quick desktop application into a Word document. Add your document to a space to curate your organization's knowledge for future drafts.
++ **Get personalized drafts:** Quick learns your preferences and writing style over time. For more information, see [Memory and response personalization](using-quick-chat.md#chat-memory).
 
 **Important**  
 The AWS Quick Word extension uses generative AI to create and execute code within your Word application sandbox. AI can make mistakes and perform inaccurate actions within your Word document. No document content is read when the side panel is closed, and no data is sent to AWS Quick unless you explicitly send a prompt.
@@ -32,7 +32,7 @@ As a user, you are responsible for keeping company information safe. The followi
 ### Conversation retention and accuracy
 <a name="word-conversation-retention"></a>
 
-Each conversation is stored for 30 days. You can review and manage your conversation history by choosing the conversation history button in the Word extension.
+AWS Quick keeps each conversation for 365 days. It keeps conversations that you pin or move to a folder for 750 days. You can review and manage your conversation history by choosing the conversation history button in the Word extension. For more information about retention periods, see [Usage limits](usage-limits.md).
 
 AWS Quick uses generative AI. You should review responses for accuracy.
 
@@ -48,10 +48,12 @@ To protect your organization's data, carefully evaluate usage and plan deploymen
 
 The following prompts demonstrate common ways to use Quick within Word. You can adapt these to your specific needs.
 + "Create a project proposal including an executive summary, timeline, and budget section, pulling data from my Quick space."
-+ "Review this document with Track Changes enabled and suggest edits to improve clarity and tone."
++ "Review this contract against our standard terms in [reference document] and redline any deviations with track changes."
 + "Read the comments in this document and address each piece of feedback, making the requested changes directly."
-+ "Generate a one-page executive summary of this report highlighting the key findings."
++ "Shorten the background section by half and make the tone more formal."
 + "Add a competitive comparison table to this document using data from my Quick dashboard."
++ "File a ticket for each open issue in this review."
++ "Add this document to my [space name] space."
 
 **Tip**  
 For best results, be specific in your prompts. Include names, dates, and goals. You can attach reference documents or templates to guide formatting and style.

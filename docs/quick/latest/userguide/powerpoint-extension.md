@@ -9,7 +9,7 @@ The PowerPoint extension enables users to:
 + Create and edit slides and visuals within PowerPoint using natural language and their Quick enterprise data and apps.
 + Make decks presentation ready by streamlining operations such as restructuring presentations, applying transitions, and more.
 
-The Quick PowerPoint extension is available within AWS Quick to all eligible users by default and requires no administrative setup for user access if users can access the Microsoft PowerPoint app store. Users can search for AWS Quick in the Microsoft PowerPoint app store or visit the [Quick for PowerPoint Microsoft store page](https://marketplace.microsoft.com/en-us/product/WA200010606) to add the extension.
+All users can install the AWS Quick PowerPoint extension without administrative setup if they can access the Microsoft PowerPoint app store. Users can search for AWS Quick in the Microsoft PowerPoint app store or visit the [Quick for PowerPoint Microsoft store page](https://marketplace.microsoft.com/en-us/product/WA200010606) to add the extension.
 
 **Important**  
 The AWS Quick PowerPoint extension uses generative AI to create and execute code within your PowerPoint application sandbox to help you perform tasks within PowerPoint. AI can make mistakes and perform inaccurate actions within your PowerPoint slide deck.
