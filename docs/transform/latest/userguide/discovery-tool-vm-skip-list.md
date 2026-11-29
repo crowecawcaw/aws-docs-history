@@ -51,7 +51,7 @@ You can add your own patterns below these defaults. Do not remove them unless yo
 + Patterns are anchored to the full VM name. For example, `vCLS-*` matches `vCLS-001` but does not match `my-vCLS-001`. To match anywhere in the name, use `*vCLS-*`.
 + Matching is case-sensitive by default. The skip list file ships with a `# case-sensitive: true` directive on its first line. Because the first matching directive in the file wins, edit this existing line and change `true` to `false` to enable case-insensitive matching — adding a second directive elsewhere in the file has no effect.
 
-Example skip list file (with case-sensitive matching enabled):
+The following example shows a skip list file with case-sensitive matching enabled:
 
 ```
 # case-sensitive: true

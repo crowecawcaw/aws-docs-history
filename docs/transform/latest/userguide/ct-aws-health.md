@@ -58,7 +58,7 @@ Before you start, make sure that you can use the AWS Transform console and web a
 
 1. (First time only) On the **Enable web application** page, choose **Quick start**, and then choose **Enable**. This sets up AWS Transform in US East (N. Virginia). If the console says that setup is taking longer than expected, open the link from AWS Health again in a few minutes.
 
-1. (First time only) On the **Turn on IAM access to continue** page, choose **Turn on and continue**. If the console says that AWS Transform isn't ready in this Region, check your profile on the **Settings** page, and then open the link again.
+1. (Only if your web application was set up without IAM access) On the **Turn on IAM access to continue** page, choose **Turn on and continue**. If the console says that AWS Transform isn't ready in this Region, check your profile on the **Settings** page, and then open the link again.
 
 1. On the **Get started** page of the web application, review the planned lifecycle events from AWS Health.
 
@@ -66,9 +66,10 @@ Before you start, make sure that you can use the AWS Transform console and web a
 
 1. On the **Set up continuous modernization** page, under **Connect your repositories**, choose a connected source, or connect GitHub, GitLab, or Bitbucket.
 
-1. Under **Keep them continuously modern**, for **Resolve AWS Health notices**, choose how often the analysis runs. The default is **Weekly**. Choose **Once** to run it one time.
+1. Under **Keep them continuously modern**, for **Resolve AWS Health notices**, choose how often the analysis runs. This is the same setup page as in [Step 4: Choose what keeps running, and begin](ct-getting-started.md#ct-get-started-web). The default is **Weekly**. Choose **Once** to run it one time.
 
-   The same section also sets up other analyses for your repositories, such as technical debt and modernization readiness. Review their settings, or turn them off, before you continue.
+   The same section also sets up other analyses for your repositories, such as technical debt and modernization readiness. Review their settings, or turn them off, before you continue.  
+![The Keep them continuously modern section, with Resolve AWS Health notices running the Health analysis weekly, and Your estate running Tech debt (comprehensive) weekly and Modernization readiness monthly.](https://docs.aws.amazon.com/transform/latest/userguide/images/cmod-setup-cadence.png)
 
 1. (Optional) Under **Additional settings**, for **Where it runs**, choose **AWS managed** or **Customer owned**.
 
@@ -82,13 +83,13 @@ If you're signed in to a different account or Region in the AWS Transform consol
 ## Running the analysis
 <a name="ct-aws-health-run"></a>
 
-You can also run the analysis like any other analysis type. In the web application, open the **Analyses** tab, and for **Analysis type**, choose **AWS Health readiness**. With the AWS Transform CLI, use `--type aws-health-readiness`:
+You can also run the analysis like any other analysis type. In the web application, open the **Analyses** tab, choose **Run new analysis**, and for **Analysis type**, choose **AWS Health readiness**. With the AWS Transform CLI, use `--type aws-health-readiness` (see [Running analyses with the CLI](ct-developer-tools.md#ct-cli-analyses)):
 
 ```bash
 atx ct analysis run --type aws-health-readiness --source {{name}} [--repo {{source}}::{{repo}}] [--wait]
 ```
 
-The analysis runs on every compute option, and you can schedule it. For more information, see [Remote execution](ct-working-with.md#ct-remote-execution) and [Scheduling recurring analysis](ct-working-with.md#ct-scheduling).
+The analysis runs on every compute option, and you can schedule it. For more information, see [Remote execution](ct-developer-tools.md#ct-remote-execution) and [Scheduling recurring analysis](ct-working-with.md#ct-scheduling).
 
 ## Permissions and AWS Support plan
 <a name="ct-aws-health-permissions"></a>
@@ -118,7 +119,7 @@ To read AWS Health, the analysis needs the following permissions. AWS Health act
 The analysis reads AWS Health with the credentials that run it:
 + On your local machine, it uses your AWS credentials.
 + On AWS Batch or Amazon EC2, it uses the job role of the stack. Add the permissions to the role if they're missing.
-+ On AWS Transform-managed infrastructure, it uses the execution role. For a schedule, see [Execution role for AWS Transform-managed schedules](ct-working-with.md#ct-schedule-execution-role). The web application warns you when the role can't read AWS Health.
++ On AWS Transform-managed infrastructure, it uses the execution role. For a schedule, see [Execution role for AWS managed schedules](ct-working-with.md#ct-schedule-execution-role). The web application warns you when the role can't read AWS Health.
 
 The AWS Health API requires an AWS Support plan that includes it, such as Business Support or Enterprise Support. Without one, the analysis continues without AWS Health. For more information, see [Accessing the AWS Health API](https://docs.aws.amazon.com/health/latest/ug/health-api.html) in the *AWS Health User Guide*.
 

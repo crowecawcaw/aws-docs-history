@@ -2,13 +2,18 @@
 
 # Remediating grouped findings with remediation plans
 
-In the AWS Transform web application, continuous modernization groups your findings by the problem they share. Instead of remediating findings one at a time, you review each group, choose how to fix it, and remediate several groups together in a *remediation plan*. When no AWS managed or custom transformation covers a group, AWS Transform can generate a *specialized skill* for it.
+In the AWS Transform web application, continuous modernization groups your findings by the problem they share. Instead of remediating findings one at a time, you review each group, choose how to fix it, and remediate several groups together in a *remediation plan*. When no AWS managed or custom transformation covers a group, AWS Transform provides a *specialized skill* for it.
+
+![Diagram of a remediation plan. Analyses report findings in each repository. AWS Transform groups the findings that share a problem across repositories. In a remediation plan, you approve a fix for each group: a specialized skill, or an AWS managed transformation. Remediating the plan opens one pull request for each repository, with the changes from all of its groups.](https://docs.aws.amazon.com/transform/latest/userguide/images/cmod-remediation-plan-flow.png)
+
+
+Remediation plans and specialized skill generation run on customer-owned infrastructure. See [Infrastructure](ct-working-with.md#ct-infrastructure).
 
 The workflow has three parts:
 
 1. [Reviewing grouped findings](#ct-finding-groups) – Find the groups that matter most and check how each one can be fixed.
 
-1. [Generating specialized skills](#ct-specialized-skills) – Generate a fix for a group that has none.
+1. [Generating specialized skills](#ct-specialized-skills) – Generate the skill for a group whose fix is complex.
 
 1. [Remediating groups with a remediation plan](#ct-plans) – Put groups in a plan, approve each group's fix, and remediate.
 
@@ -17,8 +22,8 @@ The workflow has three parts:
 
 AWS Transform creates and maintains groups for you; you can't create or edit a group. A group collects the findings, across your repositories, that share the same problem. Findings that aren't in a group are *standalone* findings.
 
-To view groups, open the **Findings** tab. The tab has the following views:
-+ **Recommended** – High-severity groups that have a remediation, followed by high-severity standalone findings that have a remediation. This is the default view.
+To view groups, open the **Findings** tab. A banner at the top says how many groups AWS Transform found, and how many findings it left standalone. The tab has the following views:
++ **Recommended** – High-severity groups to act on first, including groups that need a specialized skill, followed by high-severity standalone findings that have a remediation. This is the default view.
 + **Groups** – Every group that has open findings. Standalone findings are listed in **Recommended** (high severity, with a remediation) and in **All findings**.
 + **Skill generations** – Specialized skills that are being generated, or are ready for review. This view appears after you start generating a specialized skill. For more information, see [Generating specialized skills](#ct-specialized-skills).
 + **All findings** – Every finding, without grouping.
@@ -26,13 +31,16 @@ To view groups, open the **Findings** tab. The tab has the following views:
 ### Groups list
 <a name="ct-finding-groups-list"></a>
 
+![The Recommended view of the Findings tab. A banner says how many groups and standalone findings AWS Transform found. Each group row shows the Finding, Severity, Scope, and Remediation columns.](https://docs.aws.amazon.com/transform/latest/userguide/images/cmod-findings-recommended.png)
+
+
 For each group, the list shows the following:
 + **Finding** – The problem the group's findings share, and the number of findings in the group. Expand the row to see the findings.
 + **Scope** – The number of repositories that the group's findings are in.
 + **Remediation** – How the group can be fixed. For example: 
   + **Ready** – An AWS managed or custom transformation, or an approved specialized skill, fixes the group.
   + **Needs review** – A specialized skill is ready for you to review.
-  + **No matching skill yet** or **Generate specialized skill** – No transformation covers the group. You can generate a specialized skill for it.
+  + **No matching skill yet** or **Generate specialized skill** – No transformation covers the group, and its skill is complex enough that it needs to be built and tested before it's used. You can generate it. See [Generating specialized skills](#ct-specialized-skills).
   + **Generating skill** – A specialized skill is being generated for the group.
   + **View remediation plan** – A plan that hasn't started yet already holds the group.
   + **No remediation available** – AWS Transform can't remediate the group.
@@ -40,7 +48,7 @@ For each group, the list shows the following:
 
 A warning icon means that the group misses the safety bar. For more information, see [Safety bar](#ct-finding-groups-safety). The **AWS Health** tag means that the group has findings from an AWS Health readiness analysis.
 
-To narrow the list, use the search box and the **Repository**, **Remediation**, and **Analysis** filters. The **Remediation** filter has the options **Transformation ready**, **Needs a skill**, and **Generating skill**.
+To narrow the list, use the search box and the **Repository**, **Remediation**, **Analysis**, and status filters. The **Remediation** filter has the options **Transformation ready**, **Needs a skill**, and **Generating skill**.
 
 ### Group details
 <a name="ct-finding-groups-details"></a>
@@ -75,11 +83,13 @@ AWS Transform detects only build-time links between repositories, such as one re
 ## Generating specialized skills
 <a name="ct-specialized-skills"></a>
 
-When no AWS managed or custom transformation covers a group, AWS Transform can build a *specialized skill* for it. A specialized skill is a set of instructions, written to a `SKILL.md` file, that remediates the group's findings. You review the skill before AWS Transform uses it.
+A *specialized skill* is a set of instructions, written to a `SKILL.md` file, that remediates a group's findings when no AWS managed or custom transformation covers the group. You review a specialized skill before AWS Transform uses it.
+
+For most groups, AWS Transform writes the specialized skill for you, and the group shows **Review specialized skill**. Some changes are very complex, such as rewiring authentication across applications built on different frameworks. AWS Transform flags these groups as likely to take more time and agent minutes, and shows **Generate specialized skill** instead. To keep the quality high and keep you informed of the cost, AWS Transform shows you an estimate first, and generates the skill only when you start it. It then builds the skill and tests it thoroughly before any pull request is opened.
 
 ### Prerequisites
 <a name="ct-specialized-skills-prerequisites"></a>
-+ A deployed AWS Batch or Amazon EC2 stack in your AWS account, and an up-to-date dispatcher. AWS Transform generates the skill on this stack. To deploy or update them, open the **Settings** tab. For more information, see [Infrastructure modes](ct-working-with.md#ct-web-application-prerequisites).
++ A deployed AWS Batch or Amazon EC2 stack in your AWS account, and an up-to-date dispatcher. AWS Transform generates the skill on this stack. To deploy or update them, open the **Settings** tab. For more information, see [Deploying stacks from the Settings tab](ct-working-with.md#ct-web-application-prerequisites).
 + The group has open findings, and no skill is already being generated for it.
 
 ### Generate a specialized skill
@@ -89,7 +99,8 @@ When no AWS managed or custom transformation covers a group, AWS Transform can b
 
 1. Review the estimate. Generating a skill typically takes 2–4 hours and uses 300–600 agent minutes, billed at your account's agent-minute rate. This is more than running an existing transformation.
 
-1. Select the stack to run on, and then choose **Generate specialized skill**.
+1. Under **Select infrastructure**, choose the deployed stack to generate the skill on, and then choose **Generate specialized skill**.  
+![The Generate a specialized skill dialog. It explains why a specialized skill is needed, estimates 2 to 4 hours and 300 to 600 agent minutes, shows how many findings and repositories it covers, and has a Select infrastructure list.](https://docs.aws.amazon.com/transform/latest/userguide/images/cmod-generate-skill-dialog.png)
 
 The job runs in the background, so you can leave the page. To track it, open the **Skill generations** view on the **Findings** tab, or the group's page. The view shows the job's progress and the agent minutes it has used so far. If a job fails, see [If generation fails](#ct-specialized-skills-failures).
 
@@ -126,6 +137,9 @@ To try again, choose **Generate specialized skill** for the group again.
 
 A remediation plan holds groups that you remediate together. Nothing runs when you create a plan. On the plan's page, you approve each group's fix, and then you choose **Remediate**. Each repository gets one pull request, with the changes from all of its groups.
 
+![A remediation plan page with three groups, each fixed by an approved specialized skill and shown as Ready. A cross-repository dependency warning is at the top, and the Ready to start panel shows the Remediate button and the Auto-approve specialized skills toggle.](https://docs.aws.amazon.com/transform/latest/userguide/images/cmod-plan-review.png)
+
+
 Your remediation plans are listed on the **Remediations** tab, above your remediations. The list shows each plan's progress and whether it needs your attention.
 
 ### Create a remediation plan
@@ -144,22 +158,29 @@ To remediate only some of a group's repositories, expand the group and select fi
 ### Review and approve groups
 <a name="ct-plans-approve"></a>
 
-The plan's page shows how many of its groups are ready. A group is ready after you approve its fix.
+The plan's page shows how many of its groups are ready, for example **0 of 1 group ready**. A group is ready after you approve its fix. When every group is ready, the panel shows **Ready to start**.
 
 1. Choose **Review next**, or choose **Review** in a group's row.
 
-1. Review the recommended fix. To use an AWS managed or custom transformation instead of the specialized skill, choose that transformation.
+1. Review the recommended fix. Under **Transformation**, keep **Specialized skill**, or choose **Managed or custom transformation** and a transformation definition to use instead.  
+![A group under review in a remediation plan. The Transformation panel offers Specialized skill or Managed or custom transformation, with a Choose a transformation definition list and a Use this transformation button.](https://docs.aws.amazon.com/transform/latest/userguide/images/cmod-plan-needs-review.png)
 
 1. If the group misses the safety bar, review the conditions it misses, and then confirm that you have seen them.
 
 1. Choose **Approve specialized skill** or **Use this transformation**.
+
+![A remediation plan whose group is approved. The group shows Ready, and the Ready to start panel shows the Remediate button.](https://docs.aws.amazon.com/transform/latest/userguide/images/cmod-plan-ready-to-start.png)
+
 
 An approved fix becomes the group's chosen recommendation in every plan, and stays after you delete the plan. To change an approval, choose **Change** in the group's row.
 
 #### Auto-approve specialized skills
 <a name="ct-plans-auto-approve"></a>
 
-To approve every specialized skill in the plan that's ready for review without reviewing each one, turn on **Auto-approve specialized skills** on the plan's page, review the list of skills, and then choose **Approve**. Skills that are still being generated aren't included.
+To approve every specialized skill in the plan that's ready for review without reviewing each one, turn on **Auto-approve specialized skills** on the plan's page. In the **Auto-approve specialized skills** dialog, review the list of skills, and then choose **Approve {{n}} specialized skills**. Skills that are still being generated aren't included. Each approved skill becomes its group's chosen recommendation in every plan, and stays after the plan is deleted.
+
+![The Auto-approve specialized skills dialog, listing the skill it approves and an Approve 1 specialized skill button.](https://docs.aws.amazon.com/transform/latest/userguide/images/cmod-auto-approve-dialog.png)
+
 
 **Important**  
 Auto-approve also approves groups that miss safety conditions. Before you use it, check which groups miss the safety bar.
@@ -189,13 +210,18 @@ You can't change a group's repositories in the following cases:
 ### Remediate the plan
 <a name="ct-plans-remediate"></a>
 
-To remediate a plan, you need deployed infrastructure in your AWS account that is up to date. Remediating a plan uses a newer remediation command than single remediations do, so if your stack was deployed before remediation plans were available, update it on the **Settings** tab first, as you would to generate a specialized skill. For more information, see [Infrastructure modes](ct-working-with.md#ct-web-application-prerequisites).
+To remediate a plan, you need deployed infrastructure in your AWS account that is up to date. If your stack was deployed before remediation plans were available, update it on the **Settings** tab first, as you would to generate a specialized skill. For more information, see [Deploying stacks from the Settings tab](ct-working-with.md#ct-web-application-prerequisites).
 
 1. On the plan's page, choose **Remediate**.
 
-1. Review what starts. Groups that can't start now are listed under **Not started with the rest**, with the reason. For the limits on what one start takes, see [Plan limits](#ct-plans-limits).
+1. In the **Remediate {{n}} groups** dialog, review what starts. The groups start together, with one remediation for each repository. A group that needs attention starts again only where it still has open findings. Groups that can't start now are listed under **Not started with the rest**, with the reason. For the limits on what one start takes, see [Plan limits](#ct-plans-limits).  
+![The Remediate 1 group dialog. It lists the group and its specialized skill, says how many repositories it runs on, and has a Select infrastructure list and a Start 1 remediation button.](https://docs.aws.amazon.com/transform/latest/userguide/images/cmod-remediate-dialog.png)
+
+1. Under **Select infrastructure**, choose the deployed stack to run on.
 
 1. Choose **Start {{n}} remediations**.
+
+If the plan shows **Cross-repository dependency**, some of its repositories might depend on each other. Merge their pull requests in dependency order.
 
 Each repository's pull request opens when its remediation succeeds. The **Remediations** section of the plan's page shows each group's progress.
 

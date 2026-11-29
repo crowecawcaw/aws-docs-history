@@ -2,183 +2,109 @@
 
 # Working with continuous modernization
 
-## Source management
+This section describes each part of continuous modernization in the web application. For the AWS Transform CLI commands for the same tasks, see [CLI tasks](ct-developer-tools.md#ct-cli-tasks).
+
+## AWS Transform web application
+<a name="ct-web-application"></a>
+
+The continuous modernization page in the web application has six tabs. A chat pane sits on the right of every tab (see [Chat about continuous modernization](#ct-web-application-chat)).
++ **Dashboard** – An overview of your findings, analyses, and remediations. This tab opens first.
++ **Findings** – Findings, grouped by the problem they share or listed one by one. See [Reviewing grouped findings](ct-remediation-plans.md#ct-finding-groups).
++ **Remediations** – Remediation plans and remediations, with links to their pull requests.
++ **Analyses** – Analyses and schedules. Run or schedule an analysis here.
++ **Sources** – Connected sources and their repositories.
++ **Settings** – Links to deploy and update customer-owned infrastructure.
+
+If your account has no analyses yet, the page offers **Get started**, which sets up continuous analysis on one page. See [Step 4: Choose what keeps running, and begin](ct-getting-started.md#ct-get-started-web).
+
+Before you use the web application, your organization must enable your user identity to access AWS Transform. For more information about setting up AWS Transform, see [Setting up AWS Transform](https://docs.aws.amazon.com/transform/latest/userguide/transform-setup.html).
+
+### Sign in
+<a name="ct-web-application-sign-in"></a>
+
+Open the web application with its **Web application URL (with IAM)**, which is on the **Service management** page of the AWS Transform console. You can also choose **Go to web application** on the AWS Transform console page. Sign in with the IAM credentials of the AWS account where AWS Transform is set up. Continuous modernization doesn't appear when you sign in with IAM Identity Center.
+
+To check your access setting, open **Service management** and choose the **Users** tab. It shows the **Access model** and whether **IAM access** is **Enabled**.
+
+In the web application, choose **Continuous modernization** on the home page or in the left navigation.
+
+## Connecting sources
 <a name="ct-source-management"></a>
 
-Use `atx ct source` commands to connect repositories. Supported providers: GitHub, GitLab, Bitbucket, local.
+A source connects AWS Transform to the repositories in one organization, group, or workspace. To add one, open the **Sources** tab and choose **Connect new source**. You can also connect a source from **Run new analysis**, or from the **Get started** page.
 
-GitHub and GitLab sources authenticate either with a personal access token, described per provider below, or with OAuth. See [Connecting with OAuth](#ct-source-oauth).
 
-### GitHub organizations
-<a name="ct-source-github"></a>
+| Provider | Connects | Authentication | 
+| --- | --- | --- | 
+| **GitHub (OAuth)** (recommended) | An organization or user on github.com | Browser sign-in with the AWS Transform app. No token is stored. | 
+| **GitHub** | An organization or user on github.com | Personal access token (classic) with the `repo` and `workflow` scopes. Read-only access is enough for analysis. Remediation needs full repository access. | 
+| **GitLab (OAuth)** (recommended) | The projects your GitLab account is a member of, on gitlab.com only | Browser sign-in with the aws-transform-custom application. No token is stored. | 
+| **GitLab** | A group or user on gitlab.com or a self-managed instance | Personal access token with `api` scope. For a self-managed instance, also enter its **Instance URL**. | 
+| **Bitbucket** | A Bitbucket Cloud workspace or a Data Center project | Cloud: API token with the `read:repository:bitbucket`, `write:repository:bitbucket`, `read:pullrequest:bitbucket`, and `write:pullrequest:bitbucket` scopes. Data Center: HTTP access token and the **Instance URL**. | 
+| Local | A parent directory of git repositories | CLI only. See [Connecting sources with the CLI](ct-developer-tools.md#ct-cli-sources). | 
 
-Token: personal access token (classic) with `repo` scope. Read-only for analysis, full repo for remediation.
+AWS Transform stores access tokens in AWS Secrets Manager in your account. Anyone in the account who can read that secret can use the token, so use the narrowest scope you need, and revoke the token when you remove the source.
 
-```bash
-atx ct source add --name {{name}} --provider github --org {{org}} --token {{pat}}
-```
+### Connect a source
+<a name="ct-source-web"></a>
 
-**Note**  
-The `--url` flag is supported for self-hosted GitLab or Bitbucket only.
+The **Get started** page connects your first source. To connect another one:
 
-### GitLab groups and users
-<a name="ct-source-gitlab"></a>
+1. On the **Sources** tab, choose **Connect new source**. You can also choose **Connect a new source** in **Run new analysis**.
 
-Token: personal access token with `api` scope.
+1. For **Provider**, choose **GitHub (OAuth)**, **GitHub**, **GitLab (OAuth)**, **GitLab**, or **Bitbucket**. Use an OAuth entry when you can, because no token is stored.
 
-```bash
-atx ct source add --name {{name}} --provider gitlab --org {{group-or-user}} --token {{pat}}
-# Self-hosted:
-atx ct source add --name {{name}} --provider gitlab --org {{group-or-user}} --token {{pat}} --url https://{{gitlab.example.com}}
-```
+1. Enter a **Source name**.
 
-### Bitbucket workspaces and projects
-<a name="ct-source-bitbucket"></a>
+1. (Optional) For **Organization / group / workspace**, enter where to discover repositories. If you leave it blank, it defaults to the source name. For Bitbucket, enter the Cloud workspace or the Data Center project key.
 
-Bitbucket Cloud — scopes: `read:repository:bitbucket`, `write:repository:bitbucket`, `read:pullrequest:bitbucket`, `write:pullrequest:bitbucket`. Also needs `--email` and `--username`.
+1. For a token provider, paste the **Access token** with the scopes in the table above. For a self-managed GitLab host or Bitbucket Data Center, also enter the **Instance URL**. For GitHub, clear **Include public repositories** to list only private repositories.
 
-```bash
-atx ct source add --name {{name}} --provider bitbucket --org {{workspace}} --token {{api-token}} --email {{email}} --username {{username}}
-```
+1. (Optional) Set the **Branch name template**, **Commit message template**, **Git commit author name**, and **Git commit author email**. See [Repository conventions](#ct-source-conventions).
 
-Bitbucket Data Center:
+1. Choose **Connect**.
+   + For **GitHub (OAuth)**, an authorization page opens. Choose **Install on GitHub**, and then choose the organization or account.
+   + For **GitLab (OAuth)**, GitLab.com opens. Authorize the aws-transform-custom application, and GitLab sends you back.
 
-```bash
-atx ct source add --name {{name}} --provider bitbucket --org {{project-key}} --token {{http-access-token}} --url https://{{bitbucket.example.com}}
-```
-
-### Local repositories
-<a name="ct-source-local"></a>
-
-```bash
-atx ct source add --name {{name}} --provider local --path {{parent-directory}}
-```
-
-**Important**  
-`--path` must point to a parent directory containing git repos as subdirectories, not to a single repo.
-
-### Connecting with OAuth
-<a name="ct-source-oauth"></a>
-
-Instead of a personal access token, connect a GitHub or GitLab source with OAuth. You sign in through your browser with the AWS Transform app, and no token is requested or stored. AWS Transform clones and pushes through its own git endpoint, using a short-lived credential that AWS Transform mints for each request.
-
-Connect an OAuth source with the CLI, or from the AWS Transform web application. For the web application steps, see [Connecting with OAuth in the web application](#ct-web-application-oauth). Connecting an OAuth source from the CLI requires AWS Transform CLI version 3.25.0 or later.
-
-Your own permissions to add and connect a source are the ones described in [Setting up AWS Transform](https://docs.aws.amazon.com/transform/latest/userguide/transform-setup.html). Scheduled and remote analyses run under an execution role instead of your own identity, and that role needs permission to read a repository's content through the source, and to write it when a remediation opens a pull request. A role that predates OAuth support has neither, so a scheduled or remote run on an OAuth source fails to clone until the role's permissions are updated. For how to grant them, see [Setting up AWS Transform](https://docs.aws.amazon.com/transform/latest/userguide/transform-setup.html).
-
-The following AWS Transform CLI commands connect a source with OAuth in each of the supported cases. Replace {{name}}, {{org}}, and {{login}} with your own values:
-
-```bash
-# GitHub organization that already has the AWS Transform app installed
-atx ct source add --name {{name}} --provider github --auth oauth --org {{org}}
-
-# GitHub personal account that already has the app installed
-atx ct source add --name {{name}} --provider github --auth oauth --user {{login}}
-
-# GitHub, naming neither: opens the app's install page
-atx ct source add --name {{name}} --provider github --auth oauth
-
-# GitLab (gitlab.com only, and no organization or user to name)
-atx ct source add --name {{name}} --provider gitlab --auth oauth
-
-# Finish, or repeat, the connection for a source that already exists
-atx ct source connect --name {{name}}
-```
-
-`atx ct source add --auth oauth` creates the source and connects it in one step. If the connection doesn't finish, AWS Transform still creates the source, with a disconnected status, and `atx ct source connect --name {{name}}` completes it. Use the same command to reconnect a source at any time.
-
-**Important**  
-The browser must run on the same machine as the CLI. The command opens the provider's sign-in page and receives the result on a one-time listener on `127.0.0.1`, so it doesn't work over a terminal-only session unless you forward that port.
-
-When you name neither `--org` nor `--user`, the command opens the app's install page. The page always lists your personal account and every organization you have access to. Each entry shows **Configure** when that account or organization already has the app, and is empty when it doesn't.
-
-If you don't complete a new installation, the connection has nothing to return, and AWS Transform creates the source with a disconnected status. Connect it by naming the organization or account: `atx ct source connect --name {{name}} --org {{org}}`.
-
-When a connection from the CLI succeeds, the browser confirms that you can close the tab and return to the terminal, and the CLI prints the connected account and the source's status.
-
-A source belongs to one AWS account and one AWS Region. Connect the source in each AWS Region where you run continuous modernization.
-
-**Note**  
-If the AWS Transform app is uninstalled and installed again on the provider, run `atx ct source connect` for each source that uses it. Installing the app again replaces the installation the source recorded, and requests for that source fail until you reconnect.
-
-To stop AWS Transform reaching your repositories, remove the access at the provider as well as removing the source. On GitHub, uninstall the AWS Transform app from the organization or account. On GitLab, revoke the aws-transform-custom authorization in your account settings. Then remove the source with `atx ct source remove --name {{name}}`; see [Managing sources](#ct-managing-sources). Revoking access without removing the source leaves the source in place and its requests failing, in the same way the note above describes.
-
-Use OAuth with gitlab.com, where it covers the projects your GitLab account is a member of. For a self-managed GitLab host, use a personal access token with `--url` instead.
+When the source connects, its page opens with its repositories listed. To change a source's token or pull request settings later, open the source and choose **Update source**. Leave **Access token** blank to keep the stored token. To remove sources, select them on the **Sources** tab and choose **Remove**. Removing a source also deletes its repositories and findings, and can't be undone.
 
 ### Repository conventions
 <a name="ct-source-conventions"></a>
 
-Repositories can enforce rules that reject a push at the end of a remediation — a required commit message format (GitLab push rules, Bitbucket commit hooks, GitHub rulesets), a restricted branch namespace, or a known commit author. Record those conventions on the source so remediation commits and result branches are written in the shape the repositories require. Each option is available on both `atx ct source add` and `atx ct source update`.
+Repositories can enforce rules that reject a push at the end of a remediation. For example, they can require a commit message format (GitLab push rules, Bitbucket commit hooks, GitHub rulesets), a branch namespace, or a known commit author. Record those conventions on the source so remediation commits and result branches are written in the shape the repositories require. Set them when you connect a source, or later with **Update source**. In a template, `{PLACEHOLDER}` is replaced with the generated branch name or a description of the change. With the AWS Transform CLI, see [Connecting sources with the CLI](ct-developer-tools.md#ct-cli-sources).
 
-```bash
-# Commit message format ({PLACEHOLDER} is replaced with a description of each change)
-atx ct source update --name {{name}} --commit-message-template "fix: {PLACEHOLDER}"
-
-# Branch namespace ({PLACEHOLDER} is replaced with the branch name AWS Transform generates)
-atx ct source update --name {{name}} --branch-name-template "customized/{PLACEHOLDER}"
-
-# Git committer identity (both options are required together)
-atx ct source update --name {{name}} --git-committer-name "{{ATX Automation}}" --git-committer-email {{atx-automation@example.com}}
-```
-
-Pass an empty string to remove a template or to clear the committer pair. The options apply to security and transformation remediations, and to local sources whose repositories you push by hand.
-
-### Managing sources
-<a name="ct-managing-sources"></a>
-
-```bash
-atx ct source list
-atx ct source update --name {{name}} --token {{new-token}}
-atx ct source remove --name {{name}}
-```
-
-`atx ct source update` accepts any combination of `--token` and the repository convention options above; passing no options is an error. You can update a source from any machine, not just the host that ran `atx ct source add`.
-
-## Repository discovery and management
+## Choosing repositories
 <a name="ct-repository-discovery"></a>
 
-```bash
-atx ct discovery scan --source {{name}}
-atx ct discovery status --source {{name}}
-atx ct discovery scan --source {{name}} --path {{new-directory}}
-```
+AWS Transform discovers a source's repositories when you connect it. In the web application, open a source from the **Sources** tab to see its repositories, with their branch, visibility, and language. On the source's page, you can do the following:
++ To pick up repositories added since you connected the source, choose the refresh button. If repositories no longer exist at the provider, AWS Transform offers to remove them.
++ To leave repositories out of continuous modernization, select them and choose **Exclude**.
++ To analyze some repositories, select them and choose **Run analysis**.
 
-After discovery:
+Repository labels, such as a team or migration wave, can be set with the AWS Transform CLI, or by asking chat. The web application doesn't edit labels.
 
-```bash
-atx ct repository list
-atx ct repository list --source {{name}}
-atx ct repository list --labels "{{team:frontend,priority:high}}"
-atx ct repository update --source {{name}} --repo "{{source}}::{{repo}}" --labels "{{team:frontend,priority:high}}"
-atx ct repository update --source {{name}} --labels "{{migration:wave-1}}"
-```
-
-## Running analysis
+## Running analyses
 <a name="ct-running-analysis"></a>
 
-The `--type` flag specifies the kind of analysis to run:
-+ `rapid-techdebt-analysis` – Outdated dependencies and easy wins.
-+ `tech-debt-comprehensive` – Deeper AI-powered analysis covering dependency, security, pattern, performance, maintainability, architecture, code-quality, and infrastructure findings.
-+ `security` – Static application security testing (SAST) for insecure coding patterns in source code.
-+ `agentic-readiness` – Readiness of your repositories for AI agents (frameworks, APIs, documentation).
-+ `modernization-readiness` – Modernization opportunities across your infrastructure, application, data, security, and operations dimensions.
-+ `graviton-readiness` – AWS Graviton (Arm64) compatibility of your Java applications (native libraries, dependencies, architecture-specific code, Dockerfiles, build configuration, and JVM flags).
-+ `aws-health-readiness` – Lambda runtimes, Amazon EKS Kubernetes versions, and Elastic Beanstalk PHP platforms in your infrastructure code that are deprecated or reach a lifecycle date within 180 days. See [Upgrading resources in AWS Health planned lifecycle events](ct-aws-health.md).
-+ `custom` – Issues described by one of your own transformation definitions. Requires `--transformation-name`.
+To set up several analyses at once, each on its own schedule, use the **Get started** page (see [Step 4: Choose what keeps running, and begin](ct-getting-started.md#ct-get-started-web)). To run one analysis:
 
-```bash
-atx ct analysis run --type {{type}} --source {{name}} [--repo {{source}}::{{repo}}] [--wait]
-atx ct analysis get --id {{id}} --json
-atx ct analysis list --json
-atx ct analysis list --status {{pending|running|complete|cancelled|failed}} --json
-atx ct analysis list --type {{type}} --json
-atx ct analysis cancel --id {{id}}
-atx ct analysis delete --id {{id}} [--cascade-findings]
-```
+1. On the **Analyses** tab, choose **Run new analysis**.
 
-If you omit `--repo`, the command analyzes every repository under `--source`. To scope the run to specific repositories, pass `--repo` (comma-separated) — each a fully-qualified {{source}}::{{repo}}, or a bare name used with `--source`.
+1. For **Analysis type**, choose the type. For what each type finds, see [Analysis types](continuous-modernization.md#ct-analysis-types). For **Custom**, also choose the **Transformation definition**. Only transformation definitions in the `analysis` category are listed.
 
-To label a run so it's easy to find later, pass `--display-name "{{name}}"` on `atx ct analysis run` or `atx ct remote analysis`. The name is shown in `atx ct analysis list` and `atx ct analysis get`.
+1. (Optional) Enter an **Analysis name**.
+
+1. For **Connected source**, choose **Use an existing source**, or **Connect a new source**. Then choose **Next**.
+
+1. Under **Choose repositories**, select the repositories to analyze.
+
+1. For **Infrastructure**, choose **AWS managed**, or **Customer owned** and the stack to run on. A security analysis runs on customer-owned infrastructure.
+
+1. For **Schedule**, choose **Run once**, or **Recurring** to also schedule it. For the schedule options, see [Scheduling recurring analysis](#ct-scheduling).
+
+1. Choose **Run analysis**, or for a recurring analysis, **Run now and schedule**.
+
+The **Analyses** tab lists each analysis with its status, repositories, findings, and infrastructure. Open an analysis to see each repository's status, findings, agent minutes, and report, and to view its findings or logs. From the analysis's **Actions** menu, you can cancel it, rename it, run it again as a new analysis, or schedule it.
 
 ### Custom analysis
 <a name="ct-custom-analysis"></a>
@@ -189,23 +115,35 @@ A **custom analysis** runs one of your own transformation definitions against yo
 
 1. Publish it with the `analysis` category. See [Transformation definition categories](custom.md#custom-transformation-categories).
 
-1. Run it with `--type custom` and `--transformation-name`, locally, remotely (including on AWS Transform-managed infrastructure), or on a schedule.
+1. In **Run new analysis**, choose the **Custom** analysis type and your transformation definition. Run it once or on a schedule. With the AWS Transform CLI, see [Running analyses with the CLI](ct-developer-tools.md#ct-cli-analyses).
 
-```bash
-atx ct analysis run --type custom --transformation-name {{name}} --source {{source}} --repo {{source}}::{{repo}} --wait
-```
+## Scheduling recurring analysis
+<a name="ct-scheduling"></a>
 
-Configuration with `-g` flag: key-value, JSON, or file path.
+A schedule runs an analysis automatically on a recurring cadence, and each run starts a new analysis. You can schedule analyses, but not remediations.
 
-If the command fails because the transformation definition was not found, check the name with `atx custom def list`. Transformation definitions are specific to an AWS account and Region. If it fails because of the transformation definition's category, publish it again with `--category analysis`.
+In the web application, you create schedules in the following ways:
++ The **Get started** page creates a schedule for each analysis that you choose. See [Step 4: Choose what keeps running, and begin](ct-getting-started.md#ct-get-started-web).
++ When you run a new analysis, choose **Recurring**. See [Running analyses](#ct-running-analysis).
++ To schedule an analysis that already ran, choose **Schedule analysis** above the schedules list, or **Schedule recurring analysis** in the analysis's row.
 
-## Managing findings
+For a recurring analysis, enter a **Schedule name**, and choose how often it repeats (**Daily**, **Weekly**, or **Monthly**) and the day it runs. On customer-owned infrastructure, also choose the start date, start time, and time zone. On AWS managed infrastructure, choose an execution role. See [Execution role for AWS managed schedules](#ct-schedule-execution-role).
+
+An AWS managed schedule runs at about the time of day that you create it. Weekly and monthly days are UTC days, so a run can land on the day before or after in your time zone. A customer-owned schedule runs at the start date, time, and time zone that you choose.
+
+Your schedules are listed on the **Analyses** tab, below your analyses, with their frequency, infrastructure, and next run. Turn a schedule on or off with its **Status** toggle. Open a schedule to see its run history, or to enable, disable, or delete it.
+
+You can't edit a schedule. To change one, delete it and create it again.
+
+## Reviewing findings
 <a name="ct-managing-findings"></a>
 
-```bash
-atx ct findings list --json
-atx ct findings list --repo {{source}}::{{repo}} --source {{name}} --severity {{high|medium|low}} --type {{analysis-type}} --status {{open|dismissed|obsolete|change_ready}} --analysis-id {{id}} --fix-transform {{transform-name}} --json
-```
+In the web application, open the **Findings** tab. The **Recommended** and **Groups** views show findings grouped by the problem they share (see [Reviewing grouped findings](ct-remediation-plans.md#ct-finding-groups)). To work with findings one at a time, choose **All findings**, where you can do the following:
++ **Filter** – Search, or filter by status, analysis type, repository, or fix type (**Auto-fixable** or **Manual only**).
++ **View details** – Choose a finding's title to see its description, recommendation, and affected files.
++ **Dismiss** – Select findings, choose **Dismiss**, and choose a **Reason for dismissal**: **Accepted risk**, **False positive**, **Fixed externally**, **Not applicable**, **Will not fix**, or **Other**. To reopen a dismissed finding, choose the undo button in its **Status** column.
++ **Add a note** – Choose **Add note** in a finding's **Notes** column. To clear notes, delete their text.
++ **Change the transformation** – For an open finding, choose another transformation in its **Transformation** column: an AWS managed transformation, one of your transformation definitions, or **No remediation**.
 
 ### Matching findings to transformations
 <a name="ct-finding-transformations"></a>
@@ -229,307 +167,173 @@ A findings-based remediation (`atx ct remediation create --ids`) runs each findi
 
 ### Finding statuses
 <a name="ct-finding-statuses"></a>
-+ `open` — Active
-+ `dismissed` — Manually dismissed (requires reason)
-+ `obsolete` — System-set when re-analysis no longer produces the finding
-+ `change_ready` — System-set when a remediation succeeds for the finding's repository: a code change is ready to review or was already applied. You can't set this status by hand, but you can still dismiss a `change_ready` finding if you decide not to take the change.
 
-```bash
-atx ct findings update --id {{id}} --status dismissed --reason "{{reason}}"
-atx ct findings update --id {{id}} --status open
-atx ct findings batch-update --ids {{id1}},{{id2}} --status dismissed --reason "{{reason}}"
-atx ct findings get --id {{id}}
-atx ct findings delete --id {{id}}
-```
+
+| Status | Set by | Meaning | 
+| --- | --- | --- | 
+| **Open** | AWS Transform | Active. New findings start here. | 
+| **Dismissed** | You | Dismissed with a reason. Set it back to open to reopen it. | 
+| **Obsolete** | AWS Transform | A later analysis no longer reports it. Kept for audit, and can't be reopened. | 
+| **Change ready** | AWS Transform | A remediation succeeded for the finding's repository. You can still dismiss it. | 
 
 ### Finding obsolescence
 <a name="ct-finding-obsolescence"></a>
 
-Re-analysis marks resolved findings as obsolete. Cannot be re-opened. Retained for audit.
+When a later analysis of the same type no longer finds an issue, for example because you merged its fix, AWS Transform marks the finding `obsolete`. You can't reopen an obsolete finding. It's kept as a record of the issue and when it was resolved.
 
 ## Creating remediations
 <a name="ct-creating-remediations"></a>
 
-Three modes: findings-based, TD override, direct TD. With `--transformation-name`, use one of your own transformation definitions with the `remediation` category, or an AWS managed transformation (see [Transformation definition categories](custom.md#custom-transformation-categories)).
+A remediation fixes findings by running a transformation on their repositories, and opens a pull request in each repository. To remediate groups of findings together, use a remediation plan (see [Remediating groups with a remediation plan](ct-remediation-plans.md#ct-plans)).
 
-```bash
-atx ct remediation create --ids {{id1}},{{id2}} --name "{{name}}"
-atx ct remediation create --ids {{id1}},{{id2}} --transformation-name {{TD}}
-atx ct remediation create --transformation-name {{TD}} --repo {{source}}::{{repo}}
-```
+To create a remediation in the web application, you need a customer-owned stack (see [Deploying stacks from the Settings tab](#ct-web-application-prerequisites)).
 
-Output by provider: GitHub PR, GitLab MR, Bitbucket PR, Local branch.
+1. On the **Findings** tab, choose **All findings**, and select the findings to fix. Each finding is fixed with the transformation in its **Transformation** column.
+
+1. Choose **Create remediation**.
+
+1. (Optional) Enter a **Remediation name**.
+
+1. For **Select infrastructure**, choose the stack to run on, and then choose **Create**.
+
+The **Remediations** tab lists your remediations with their status and outcome. To open the pull requests, choose the count in the **Outcome** column, and then choose **Review change** for a repository. To stop a remediation, choose **Cancel**. To retry or delete a remediation, use the AWS Transform CLI.
+
+Each remediation delivers its change as a GitHub pull request, a GitLab merge request, a Bitbucket pull request, or, for a local source, a local branch. A single remediation can include up to 250 findings.
 
 **Note**  
-Token must have write access for PR/MR creation.
+To open pull requests and merge requests, the source's token or OAuth connection needs write access to the repository.
 
 **Important**  
 Remote remediations for `graviton-readiness` findings run on x86 infrastructure (Amazon EC2 or AWS Batch). The remediation makes the code changes needed for Arm64, but it can't build or test them on Arm64. Build and test the changes in your Arm64 pipeline before you merge them.
 
-Local execution with `--local` flag.
+## Chat about continuous modernization
+<a name="ct-web-application-chat"></a>
 
-```bash
-atx ct remediation create --transformation-name {{TD}} --repo {{source}}::{{repo}} -g "{{additionalPlanContext=Upgrade to Node.js 22}}"
-atx ct remediation list
-atx ct remediation status --id {{id}}
-atx ct remediation retry --id {{id}}
-atx ct remediation cancel --id {{id}}
-atx ct remediation delete --id {{id}}
-```
+Use the chat pane on the right side of the continuous modernization page to ask about your sources, repositories, analyses, findings, and remediations. In a narrow browser window, choose **Open chat** to show the chat pane. Chat is available only when you sign in with IAM credentials. For more information about signing in, see [Sign in](#ct-web-application-sign-in).
 
-## Remote execution
-<a name="ct-remote-execution"></a>
+To make a change, ask chat. Chat replies with a description of one action and a button for it, such as **Run analysis** or **Start remediation**. It can run or cancel an analysis, start or cancel a remediation, dismiss or reopen findings, set or clear notes, and create a schedule on customer-owned infrastructure.
 
-By default, analyses and remediations run on your local machine. For larger portfolios, you can offload work to remote infrastructure. You can run on AWS Transform-managed infrastructure with nothing to provision (analyses only), or on infrastructure you provision and manage in your AWS account—a persistent Amazon EC2 instance or AWS Batch (Fargate) jobs. The `atx ct remote` commands provision, run, monitor, and tear down customer-managed infrastructure. Regardless of where execution happens, you create all resources in your AWS account and your source code stays under your control.
+For an action that runs on customer-owned infrastructure, chat first uses your own permissions to check which of your continuous modernization stacks are deployed. If chat finds no deployed stack, or finds several and you didn't name one, it tells you what to do instead of proposing the action. If chat can't read your stacks, it still proposes the action, and AWS Transform checks the stack when you choose the button.
 
-With the `atx ct remote` analysis and remediation commands, you choose which repositories to process using `--sources` and `--repos` (both comma-separated). `--sources` selects every repository in the named sources. `--repos` selects specific repositories, each written as {{source}}::{{repo}}. If you provide both, the command processes the union of the two sets: every repository in the named sources, plus the named repositories. To scope a run to specific repositories, pass only `--repos`.
+Nothing changes until you choose the button. AWS Transform then makes the change with your own IAM credentials.
 
-**Note**  
-Provisioning, updating, and tearing down infrastructure creates and modifies AWS CloudFormation stacks and IAM roles, and requires administrator permissions. Pass `--ack` to acknowledge this and skip the interactive prompt. Running analyses and remediations on already-provisioned infrastructure uses least-privilege executor policies — see [Tagging and access control](#ct-tagging) and the compute options in [How AWS Transform continuous modernization works](continuous-modernization.md#ct-how-it-works) for the managed policies involved.
+After you choose the button, AWS Transform tells you if you don't have permission for the action. If the items that the action applies to changed after chat proposed it, AWS Transform makes no change, and you can ask chat for an up-to-date proposal.
 
-### Running on AWS Transform-managed infrastructure (no provisioning)
-<a name="ct-remote-aws-managed"></a>
+Use the page to connect sources, delete resources, or enable or disable schedules. Chat doesn't do these tasks.
 
-To run an analysis remotely without provisioning anything, use `--mode aws-managed`. The submission goes to AWS Transform, which runs the analysis on AWS Transform-managed infrastructure. There is no stack to provision, no networking to configure, and no credentials to store in AWS Secrets Manager. The submission is the run. Choose the AWS Region the workload runs in with `--region`.
+Chat reads and acts with your own IAM permissions. For the permissions it needs, see [Permissions for chat](#ct-chat-permissions).
 
-```bash
-# Run an analysis on AWS Transform-managed infrastructure
-atx ct remote analysis --type {{type}} --mode aws-managed --sources {{name}} [--repos {{repo1,repo2}}] [--region {{region}}]
+## Infrastructure
+<a name="ct-infrastructure"></a>
 
-# Poll the submission (there is no remote status command in this mode)
-atx ct analysis get --id {{id}} --json
-```
+AWS managed infrastructure runs analyses with nothing to deploy. Everything else needs stacks that you deploy from the **Settings** tab.
 
-This mode runs analyses only. In this mode, you can't run remediations or use local sources. Because there is no stack, the `--stack-name`, `--tags`, `--existing-instance`, and `--batch-name` options don't apply. You can include up to 5,000 repositories in a single analysis submission. To cover larger scopes, split them across multiple submissions with `--repos`. Unlike Amazon EC2 and Batch runs, you monitor progress with `atx ct analysis get` rather than `atx ct remote status`.
+### Compute options
+<a name="ct-compute-details"></a>
 
-To run a custom analysis on AWS Transform-managed infrastructure, add `--type custom` and the name of a transformation definition that you published with the `analysis` category in the same AWS account and Region. For more information about custom analyses, see [Custom analysis](#ct-custom-analysis). In the following command, replace {{transformation-name}} and {{source-name}} with your own values:
+Analyses and remediations run on one of the following compute options. Whichever you choose, the work runs for your AWS account with permissions that you grant, and your source code stays under your control.
 
-```bash
-atx ct remote analysis --type custom --transformation-name {{transformation-name}} --mode aws-managed --sources {{source-name}}
-```
-
-### Networking
-<a name="ct-remote-network"></a>
-
-Remote compute must run in private subnets. Discover existing networking or create a new VPC before you provision:
-
-```bash
-# List VPCs, private subnets, and security groups in the current account and Region
-atx ct remote network discover
-atx ct remote network discover --vpc {{vpc-id}} --json
-
-# Create a new VPC with private subnets, a NAT gateway, and a security group
-atx ct remote network create --cidr {{10.1.0.0/16}} --ack
-```
-
-`--cidr` is optional and defaults to `10.1.0.0/16`.
-
-Whether you bring your own network or use `network create`, it must meet these requirements:
-+ **Private subnets in two Availability Zones** — provisioning rejects public subnets (a subnet whose route table has a default route to an internet gateway). Provide at least two private subnets in different Availability Zones. AWS Batch spreads jobs across all of them. Amazon EC2 uses the first subnet.
-+ **Outbound internet through a NAT gateway** — jobs run in private subnets. They need outbound access to pull the container image from public Amazon ECR and to reach AWS Transform and other AWS APIs. Each private subnet's route table must send `0.0.0.0/0` to a NAT gateway in a public subnet. You can instead reach AWS APIs over interface endpoints — see [AWS Transform custom and interface endpoints (AWS PrivateLink)](vpc-interface-endpoints-transform-custom.md).
-+ **Security group with outbound access** — the security group needs only outbound (egress) rules. No inbound rules are required. AWS Batch requires you to pass `--securityGroup` at provision time. For Amazon EC2, if you omit `--securityGroup` the stack creates an egress-only security group with no inbound rules, and you reach the instance through SSM. A group that allows all outbound traffic (the default for a new security group) is sufficient.
-+ **Enough free IP addresses** — each running AWS Batch (Fargate) job uses one private IP address from a subnet. An Amazon EC2 instance uses one private IP address in total, no matter how many workers it runs. Size the subnets for the number of jobs you run in parallel. If a subnet runs low on addresses, jobs can fail with `InsufficientFreeAddressesInSubnet`. If you use `network create`, subnet size scales with the VPC CIDR. The VPC must be `/26` or larger. The default `10.1.0.0/16` produces `/24` subnets. For the arithmetic, the concurrency limit for each analysis type, and minimum subnet sizes, see [Sizing subnets and concurrency](#ct-remote-sizing).
-
-### Sizing subnets and concurrency
-<a name="ct-remote-sizing"></a>
-
-Before you provision AWS Batch infrastructure for a large repository fleet, size your private subnets for the number of jobs that run in parallel. A subnet that is too small is the most common cause of failed jobs in a large run.
-
-Each AWS Batch job runs as one Fargate task, which needs one elastic network interface and therefore **one private IPv4 address**. Public IP address assignment is disabled, so a private address is required — a job cannot start without one. AWS Batch does not queue a job it cannot place; it fails the job.
-
-**Important**  
-Free addresses do not add up across subnets. AWS Transform treats your available capacity as the **smallest** number of free addresses in any one of the subnets you pass to `--subnets`, not the total across them. Two `/28` subnets give you 11 concurrent jobs, not 22. Adding a subnet never raises capacity, and adding a small subnet lowers it. Give every subnet in the stack enough free addresses on its own.
-
-#### Checking free addresses before you provision
-<a name="ct-remote-sizing-check"></a>
-
-Provisioning does not check subnet capacity for you. Check it yourself with `--json`, which reports `availableIpCount` for each subnet. The default table output does not include this value. Compare the **smallest** count against the concurrency limit for the analysis type you plan to run.
-
-```bash
-atx ct remote network discover --vpc {{vpc-id}} --json
-```
-
-#### Concurrency limits for each analysis type
-<a name="ct-remote-sizing-limits"></a>
-
-AWS Transform limits how many remote jobs run at the same time in an AWS account and Region. The limit depends on the analysis type. These limits are shared across all users in the account and across both compute modes, and they cap the number of addresses a run can consume. To request a change, contact AWS Support.
+![Diagram of where continuous modernization runs. You work in the web application, chat, the AWS Transform CLI, or agent skills, which all use the same AWS Transform data. AWS Transform submits analyses to AWS Transform-managed infrastructure, or dispatches analyses and remediations to an AWS Batch or Amazon EC2 stack in your AWS account, which also holds AWS Security Agent, Secrets Manager source tokens, and CloudWatch Logs. Both clone your GitHub, GitLab, or Bitbucket repositories, and your stack opens pull requests. Local runs happen on your machine with the CLI.](https://docs.aws.amazon.com/transform/latest/userguide/images/cmod-compute-options.png)
 
 
-| Analysis type | Concurrent jobs | 
-| --- | --- | 
-| `security` | 5 | 
-| `tech-debt-quick`, `tech-debt-comprehensive`, `agentic-readiness`, `modernization-readiness`, `graviton-readiness`, `aws-health-readiness`, and `custom` analysis, and remediation other than security remediation | 50, shared across all of these | 
-| Security remediation | 128 | 
 
-**Note**  
-The types in the second row share a single pool of 50 jobs. Running a comprehensive tech-debt analysis and a custom remediation at the same time gives you 50 jobs in total, not 100.
+| Option | What you deploy | Analyses | Remediations | Best for | 
+| --- | --- | --- | --- | --- | 
+| AWS Transform-managed | Nothing | Yes, except `security` | No | Getting started, and scheduled analysis without infrastructure to manage. The default in the web application. | 
+| AWS Batch (Fargate) | A stack in your account | Yes | Yes | Remediation, security analysis, and large portfolios that need parallel jobs. Recommended for customer-owned infrastructure. | 
+| Amazon EC2 | A stack in your account | Yes | Yes | Networks with few free IP addresses, because the instance uses one address for up to 5 parallel workers. | 
+| Local | Nothing | Yes | Yes | Trying out the AWS Transform CLI, local repositories, and small portfolios. The default in the CLI. | 
 
-#### Minimum subnet size
-<a name="ct-remote-sizing-table"></a>
-
-Amazon VPC reserves five addresses in every subnet, so the usable count is five fewer than the subnet size — a `/28` has 11 usable addresses and a `/24` has 251. For details, see [Subnet CIDR blocks](https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html) in the *Amazon VPC User Guide*.
-
-The addresses each subnet needs are the peak concurrent jobs, plus one or more for each interface endpoint in that subnet, plus any other network interfaces that share the subnet. Peak concurrent jobs is the smaller of the number of repositories in the submission and the concurrency limit for the analysis type. Because the limit caps the total, a 5,000-repository fleet needs no more addresses than a 128-repository one.
+### Stacks
+<a name="ct-infrastructure-stacks"></a>
 
 
-| Analysis type | Peak concurrent jobs | Minimum subnet size | 
+| Stack | Type | Needed for | 
 | --- | --- | --- | 
-| `security` | 5 | `/27` | 
-| `tech-debt-quick`, `tech-debt-comprehensive`, `agentic-readiness`, `modernization-readiness`, `graviton-readiness`, `aws-health-readiness`, `custom` | 50 | `/25` | 
-| Every type running at its limit at once | 183 | `/24` | 
+| `AtxDispatcherStack` | Dispatcher (**Queue infrastructure**) | Always. Deploy it first. | 
+| `AtxInfrastructureStack` | AWS Batch (recommended) | Customer-owned analyses, remediations, and specialized skills | 
+| `atx-runner` | Amazon EC2 | The same as AWS Batch, for constrained networks | 
+| `atx-scheduler` | Scheduler | Recurring analyses on customer-owned infrastructure | 
+| `AtxSecurityAgentStack-{{region}}` | Security agent | Security analysis | 
 
-The minimums above include headroom for interface endpoints and for the addresses AWS reserves. Size up if other workloads share the subnet. A `/25` is not enough for 128 concurrent jobs: it provides 128 addresses but only 123 usable ones.
+### Deploying stacks from the Settings tab
+<a name="ct-web-application-prerequisites"></a>
 
-We recommend dedicating subnets to remote execution. AWS Transform admits jobs down to the last free address and cannot account for other workloads that claim addresses in the same subnet.
+When you run an analysis, choose where it runs:
++ **AWS managed** – Runs on infrastructure that AWS Transform manages. There's nothing to deploy. This is the default for every analysis type except security.
++ **Customer owned** – Runs on a stack that you deploy in your own AWS account. Security analyses, remediations, remediation plans, and specialized skills need customer-owned infrastructure.
 
-#### Running large fleets
-<a name="ct-remote-sizing-large-fleets"></a>
+To deploy customer-owned infrastructure, open the **Settings** tab. The **How to provision infrastructure** section explains each stack, and the **Infrastructure** table lists the stacks deployed in your account, with their status and version.
 
-You can include up to 5,000 repositories in a single analysis submission. AWS Transform rejects submissions that exceed the limit before starting any job. To cover larger fleets, split them with `--repos`, and list the repositories in a source with `atx ct repository list --source {{name}} --json`.
+1. On the **Settings** tab, choose **Deploy infrastructure**.
 
-Splitting a fleet does not reduce the addresses you need. Submissions that run at the same time draw from the same subnets, up to the concurrency limit for the analysis type.
+1. Choose each stack that you need, in this order. Each one opens an AWS CloudFormation quick-create page in a new tab.
 
-There is no option that limits how many repositories are scanned at once. The CLI submits every job in a submission, and AWS Transform releases jobs up to the concurrency limit for the analysis type and holds the rest. To pace a large fleet, size the subnets for that limit or submit in smaller groups.
+   1. **Queue infrastructure** – The dispatcher that sends jobs to your stack. Always required.
 
-The CLI bounds the number of simultaneous connections it opens to the analysis service. On a very wide submission you may see `socket usage at capacity` on stderr — that message is informational, not an error. If your shell's open-file limit is at or below the bound, the CLI warns once at startup; raise the limit (for example `ulimit -n 4096`) or lower the bound with the `ATX_MAX_SOCKETS` environment variable.
+   1. **Analysis and remediation infrastructure (Batch)** (recommended) or **Analysis and remediation infrastructure (EC2)** – The compute stack. Enter the VPC ID, subnet IDs, and security group ID, and then choose **Deploy**. For network requirements, see [Networking](ct-developer-tools.md#ct-remote-network).
 
-#### Choosing Amazon EC2 for constrained networks
-<a name="ct-remote-sizing-ec2"></a>
+   1. **Scheduling infrastructure** – Required for recurring analyses on customer-owned infrastructure.
 
-Amazon EC2 uses one private IP address in total, in the first subnet you pass, no matter how many workers the instance runs. If free addresses are scarce, Amazon EC2 avoids the problem entirely.
+   1. **Security analysis infrastructure** – Required only for security analysis.
 
-The tradeoff is concurrency: `--workers` accepts 1–5, so an Amazon EC2 instance runs at most 5 repositories in parallel. For fleets that need more, use AWS Batch. For `security` analysis the account limit is also 5, so AWS Batch offers no additional concurrency for that type.
+1. In AWS CloudFormation, create the stack. Stacks that are already deployed show **Already deployed**.
 
-Size `--workers`, `--instance-type`, and `--volume-size` when you provision. Instance memory must be at least 2 GB for each worker plus 4 GB for the operating system. `atx ct remote update` keeps these values; changing them requires tearing down and provisioning again, which replaces the instance and deletes its volume.
+When a newer version of a stack is available, its version in the **Infrastructure** table shows **Update required**. Choose **Update infrastructure** to update it. Remediation plans and specialized skills need up-to-date stacks.
 
-### Provisioning infrastructure
-<a name="ct-remote-provision"></a>
+To provision from the command line instead, see [Provisioning infrastructure](ct-developer-tools.md#ct-remote-provision).
 
-Deploy the Amazon EC2 or AWS Batch stack. Omit `--execute` to preview the template or changeset; add `--execute` to apply.
-
-Provisioning creates the compute stack for the mode you choose, plus dispatcher and scheduler stacks:
-+ **AWS Batch** — a job queue and compute environment, a job definition with the continuous modernization container image, IAM roles for job execution, and a Lambda function for job submission. AWS Batch requires a security group.
-+ **Amazon EC2** — a persistent Amazon EC2 instance with an IAM instance profile and a security group. If you omit `--securityGroup`, the stack creates a security group with no inbound rules; access is via SSM.
-+ **Dispatcher** — an `AtxDispatcherStack` stack that queues jobs and dispatches them to your compute stack. It is always required. Provisioning creates it, and `update` reconciles it to the latest template. Pass `--skip-dispatcher` on `update` to skip that reconcile. The dispatcher is not removed. For information about how `update` affects a custom image, see [Container image](#ct-remote-image).
-+ **Scheduler** — an `atx-scheduler` stack (an Amazon EventBridge Scheduler schedule group and invocation role) used by recurring analyses. Pass `--skip-scheduler` to opt out.
-
-By default, Amazon EC2 stacks are named `atx-runner` and AWS Batch stacks are named `AtxInfrastructureStack`. To run more than one stack of the same mode, give each a distinct name when you provision: use `--stack-name` (Amazon EC2 only; the name must start with `atx-runner`) or `--suffix` to append a suffix to all resource names. For `update`, `detect`, and remote analyses or remediations, pass `--stack-name` to target a custom-named stack. If you omit it, they use the default name (`atx-runner` for Amazon EC2, `AtxInfrastructureStack` for AWS Batch). `teardown` always requires `--stack-name`. On Amazon EC2, `--workers` sets the number of parallel worker containers (1-5, default 5) and sizes the instance.
-
-```bash
-# Preview, then deploy an EC2 stack
-atx ct remote provision --mode ec2 --vpc {{vpc-id}} --subnets {{subnet-a,subnet-b}}
-atx ct remote provision --mode ec2 --vpc {{vpc-id}} --subnets {{subnet-a,subnet-b}} --execute --ack
-
-# Deploy a Batch stack
-atx ct remote provision --mode batch --vpc {{vpc-id}} --subnets {{subnet-a,subnet-b}} --securityGroup {{sg-id}} --execute --ack
-
-# Update to the latest template (--stack-name optional; defaults to the standard stack name)
-atx ct remote update --mode {{ec2|batch}} [--stack-name {{stack-name}}] --execute --ack
-
-# Tear down (--stack-name required)
-atx ct remote teardown --mode {{ec2|batch}} --stack-name {{stack-name}} --execute --ack
-```
-
-### Container image
-<a name="ct-remote-image"></a>
-
-When you run remote analyses and remediations, they execute inside a container image. By default, when you provision a remote environment, it uses the public AWS Transform image, `public.ecr.aws/d9h8z6l7/aws-transform:latest`. AWS Batch sets it as the job definition image. Amazon EC2 uses it as the runner image.
-
-To run a different image—for example, a private Amazon ECR image that bundles additional languages or tools—pass `--image-uri` when you provision:
-
-```bash
-# Batch: provision with a custom image
-atx ct remote provision --mode batch --vpc {{vpc-id}} --subnets {{subnet-a,subnet-b}} --securityGroup {{sg-id}} --image-uri {{account-id}}.dkr.ecr.{{region}}.amazonaws.com/{{repo}}:{{tag}} --execute --ack
-
-# EC2: provision with a custom image
-atx ct remote provision --mode ec2 --vpc {{vpc-id}} --subnets {{subnet-a,subnet-b}} --image-uri {{account-id}}.dkr.ecr.{{region}}.amazonaws.com/{{repo}}:{{tag}} --execute --ack
-```
+### Security analysis setup
+<a name="ct-security-agent-setup"></a>
 
 **Note**  
-A later `atx ct remote update` (see [Provisioning infrastructure](#ct-remote-provision)) resets the image to the template default. To keep a custom image, re-run `provision` with `--image-uri` after you update.
+The `security` analysis isn't available in Canada (Central) (`ca-central-1`), Europe (London) (`eu-west-2`), and Asia Pacific (Seoul) (`ap-northeast-2`). The other analysis types are available there.
 
-### Storing source credentials
-<a name="ct-remote-credentials"></a>
+To run security analyses, deploy **Security analysis infrastructure** (`AtxSecurityAgentStack-{{region}}`) from the **Settings** tab. For the resources it creates and the permissions setup needs, see [Setting up the security agent with the CLI](ct-developer-tools.md#ct-cli-security-agent).
 
-Remote containers clone your repositories using tokens stored in AWS Secrets Manager. Register a token for each SCM source before running remote analysis or remediation:
+### Networking and sizing
+<a name="ct-networking-summary"></a>
 
-```bash
-atx ct remote credentials --source {{name}} --token {{token}}
-atx ct remote credentials --source {{name}} --remove
-```
+AWS Batch and Amazon EC2 stacks have the following network requirements:
++ **Subnets** – Private subnets in two Availability Zones, with outbound access through a NAT gateway or interface endpoints. Public subnets are rejected.
++ **Security group** – Outbound rules only. No inbound rules are needed.
++ **IP addresses** – Each AWS Batch job uses one private IP address. Your capacity is the smallest number of free addresses in any one subnet, not the total across them.
++ **Amazon EC2 for constrained networks** – One IP address in total, but at most 5 repositories in parallel.
 
-### Running remotely
-<a name="ct-remote-run"></a>
 
-Remote analysis runs one container for each repository; remote remediation runs one container for each finding. Use `--sources`, `--repos`, and `--labels` to control fan-out, and `--stack-name` or `--tags` to select which provisioned stack to use.
+| Job type | Concurrent jobs in each account and Region | Minimum dedicated subnet | 
+| --- | --- | --- | 
+| Security analysis | 5 | `/27` | 
+| All other analyses and non-security remediations (one shared pool) | 50 | `/25` | 
+| Security remediation | 128 | `/24` | 
+| All types at their limits | 183 | `/24` | 
 
-```bash
-# Run analysis across a source on Batch
-atx ct remote analysis --type {{type}} --mode batch --sources {{name}} [--repos {{repo1,repo2}}] [--labels "{{team:frontend}}"]
+A single submission can include up to 5,000 repositories. To change the concurrency limits, contact AWS Support. For the details, and for the CLI provisioning and network commands, see [Remote execution](ct-developer-tools.md#ct-remote-execution).
 
-# Run remediation for specific findings on EC2
-atx ct remote remediation --mode ec2 --ids {{id1,id2}}
-atx ct remote remediation --mode ec2 --sources {{name}} --min-severity high
-```
+## Access control
+<a name="ct-access-control"></a>
 
-### Monitoring and managing runs
-<a name="ct-remote-monitor"></a>
+### Sign-in requirement
+<a name="ct-access-sign-in"></a>
 
-```bash
-# Check whether infrastructure is deployed
-atx ct remote detect --mode {{ec2|batch}}
+Continuous modernization requires IAM sign-in, not IAM Identity Center. See [Sign in](#ct-web-application-sign-in).
 
-# Track a submission (Batch by batch ID, EC2 by group ID)
-atx ct remote status --batch {{batch-id}} --stack-name {{name}}
-atx ct remote status --group {{ec2-group-id}} --wait
+### Managed policies
+<a name="ct-access-policies"></a>
++ `AWSTransformCustomFullAccess` – Use continuous modernization.
++ `AWSTransformInfrastructureExecutorAccessBatch` or `AWSTransformInfrastructureExecutorAccessEC2` – Run on stacks that are already deployed.
++ `AWSTransformSecurityAgentExecutorAccess` – Run security analyses after setup.
 
-# Resume a partially-failed Batch run (re-submits only incomplete repos).
-# On resume, --batch-name takes the existing batch ID reported by "remote status --batch".
-atx ct remote analysis --type {{type}} --mode batch --sources {{name}} --resume-incomplete --batch-name {{batch-id}}
-
-# Cancel a running submission
-atx ct remote cancel --mode batch --batch {{batch-id}} --stack-name {{name}}
-atx ct remote cancel --mode ec2 --group {{ec2-group-id}}
-```
-
-## Scheduling recurring analysis
-<a name="ct-scheduling"></a>
-
-Use `atx ct schedule` to run analyses automatically on a recurring cadence. You can schedule analyses but not remediations. Job options mirror `atx ct remote analysis`. Schedules run remotely, in one of two ways:
-+ **AWS Transform-managed** (`--mode aws-managed`)—a server-side schedule that fires analyses on AWS Transform-managed infrastructure. There is no Amazon EventBridge schedule and nothing to provision. It requires an execution role (`--execution-role`) that AWS Transform assumes at each run (see [Execution role for AWS Transform-managed schedules](#ct-schedule-execution-role)).
-+ **Customer-managed** (`--mode ec2|batch`)—an Amazon EventBridge Scheduler schedule in your account dispatches each run to a persistent Amazon EC2 instance or AWS Batch stack that you provision first (see [Remote execution](#ct-remote-execution)).
-
-The `--recurrence` value accepts `daily`, `weekly:{{DAY}}` (for example, `weekly:MONDAY`), or `monthly:{{N}}` where {{N}} is a day from 1 to 28. Schedules on AWS Transform-managed infrastructure run in UTC.
-
-```bash
-# AWS Transform-managed schedule (no infrastructure; requires an execution role)
-atx ct schedule create --name {{name}} --mode aws-managed --execution-role {{role-arn}} --recurrence {{daily}} --type {{type}} --sources {{name}} [--repos {{repo1,repo2}}]
-
-# Customer-managed schedule (EventBridge Scheduler dispatching to your EC2 or Batch stack)
-atx ct schedule create --name {{name}} --mode {{ec2|batch}} --recurrence {{weekly:MONDAY}} --type {{type}} --sources {{name}} [--repos {{repo1,repo2}}]
-
-# Manage schedules of either type by their schedule ID (from schedule list)
-atx ct schedule list
-atx ct schedule get {{schedule-id}}
-atx ct schedule disable {{schedule-id}}
-atx ct schedule enable {{schedule-id}}
-atx ct schedule delete {{schedule-id}}
-```
-
-To schedule a custom analysis on AWS Transform-managed infrastructure, add `--type custom` and `--transformation-name`. Every run of the schedule uses that transformation definition. In the following command, replace {{schedule-name}}, {{role-arn}}, {{transformation-name}}, and {{source-name}} with your own values:
-
-```bash
-atx ct schedule create --name {{schedule-name}} --mode aws-managed --execution-role {{role-arn}} --recurrence daily --type custom --transformation-name {{transformation-name}} --sources {{source-name}}
-```
-
-To view the analyses a schedule has run, use `atx ct analysis list --schedule-id {{schedule-id}}`, which returns the schedule's fired runs, newest first.
-
-To remove the scheduler role and schedule group used by customer-managed schedules, run `atx ct schedule teardown --execute`.
-
-### Execution role for AWS Transform-managed schedules
+### Execution role for AWS managed schedules
 <a name="ct-schedule-execution-role"></a>
 
-A schedule created with `--mode aws-managed` requires an `--execution-role` ARN that AWS Transform assumes each time the schedule runs. Configure the role as follows:
+A schedule on AWS Transform-managed infrastructure needs an execution role that AWS Transform assumes each time the schedule runs.
+
+In the web application, under **Execution role** in **Run new analysis**, choose **Create one for me**, and then choose **Create role**. AWS Transform creates a least-privilege role from an AWS managed role template, once for each account and Region. To see what it grants, expand **View permission details**. To use a role that an administrator created, choose **Use an existing role**.
+
+The role's name starts with `AWSTransformCMod-ScheduleRole-`, and later schedules offer it as **Use AWS Transform Created Role**. To create the role, you must sign in with IAM credentials and have the `iam:AcquireRole` permission, plus `iam:CreateRole` and `iam:PutRolePolicy` for the role that it creates.
+
+With the AWS Transform CLI, pass the role's ARN with `--execution-role`. To create the role yourself, configure it as follows:
 + The identity creating the schedule must have `iam:PassRole` permission on the execution role.
 + The role's trust policy must allow the `transform-custom.amazonaws.com` service principal to assume it.
 + At a minimum, the role must have the AWS managed policy [`AWSTransformCustomFullAccess`](security-iam-awsmanpol.md#security-iam-awsmanpol-AWSTransformCustomFullAccess) attached, plus `secretsmanager:GetSecretValue` and `secretsmanager:DescribeSecret` permissions on secrets under the `atx/*` prefix so that scheduled runs can retrieve the source clone credentials.
@@ -554,110 +358,8 @@ The following inline policy grants the AWS Secrets Manager access that scheduled
 }
 ```
 
-## Tagging and access control
-<a name="ct-tagging"></a>
-
-You can apply tags (comma-separated `key=value` pairs) to sources, analyses, and remediations with the `--tags` option. Tags are also supported on remote infrastructure, stored credentials, and networking resources. With tags, you can organize resources. Combined with IAM tag conditions, tags implement attribute-based access control (ABAC) so that teams access only the resources that carry their tags.
-
-```bash
-atx ct source add --name {{name}} --provider github --org {{org}} --token {{pat}} --tags {{team=platform,env=prod}}
-atx ct analysis run --type {{type}} --source {{name}} --tags {{team=platform}}
-atx ct remediation create --ids {{id1,id2}} --tags {{team=platform}}
-```
-
-By default, resources are tagged with the tags you define in `~/.aws/atx/settings.json`. Add the tags you want applied to every resource under `applyTags`, and they become your default tags.
-
-```json
-{
-  "applyTags": [
-    { "team": "alpha" }
-  ]
-}
-```
-
-**Note**  
-Tags passed with `--tags` are merged over any configured default tags, and `--tags` wins for any key set in both places.
-
-## AWS Transform web application
-<a name="ct-web-application"></a>
-
-Use the AWS Transform web application to create and run analyses, review findings, create remediations, and track generated pull requests across your code sources.
-
-Before you use the web application, your organization must enable your user identity to access AWS Transform. For more information about setting up AWS Transform, see [Setting up AWS Transform](https://docs.aws.amazon.com/transform/latest/userguide/transform-setup.html).
-
-### Sign in
-<a name="ct-web-application-sign-in"></a>
-
-To access the AWS Transform web application, complete the following steps.
-
-1. Sign in with the IAM credentials of the AWS account where AWS Transform is enabled. Continuous modernization doesn't appear when you sign in with AWS IAM Identity Center credentials. To sign in with IAM credentials:
-
-   1. In the AWS Management Console, open AWS Transform and choose **Settings**.
-
-   1. Turn on **Access AWS Transform with IAM credentials**.
-
-   1. Copy the **Web application URL (with IAM)** and paste it into the same browser window where the console is open.
-
-1. Open the left navigation menu and choose **Continuous modernization**.
-
-### Infrastructure modes
-<a name="ct-web-application-prerequisites"></a>
-
-When you create an analysis, choose one of the following infrastructure modes:
-+ **AWS managed** – Run on infrastructure managed by AWS Transform. You don't need to provision any infrastructure.
-+ **Customer owned** – Run on a deployed stack in your own AWS account. Use this mode when you need control over compute, networking, or security configuration.
-
-**Note**  
-To run security analysis, use customer-owned infrastructure. Security analysis runs on the Security Agent deployed in your account.
-
-To use customer-owned infrastructure, open the **Settings** tab. Use the AWS CloudFormation quick-create links to deploy the following stacks in order:
-
-1. `AtxDispatcherStack` – Message dispatcher (always required).
-
-1. Compute stack – `AtxInfrastructureStack` (AWS Batch) or `atx-runner` (Amazon EC2).
-
-1. `atx-scheduler` – Required for recurring scheduled analyses.
-
-1. `AtxSecurityAgentStack-<region>` – Required only for security analysis.
-
-For CLI-based provisioning and networking configuration, see [Remote execution](#ct-remote-execution).
-
-### Getting started workflow
-<a name="ct-web-application-workflow"></a>
-
-1. **Connect sources** – Open the **Sources** tab and add repositories from GitHub, GitLab, or Bitbucket. **GitHub (OAuth)** and **GitLab (OAuth)** are separate entries in the provider list that connect without an access token. For more information, see [Connecting with OAuth in the web application](#ct-web-application-oauth).
-
-1. **Run or schedule an analysis** – Open the **Analyses** tab, select repositories, choose an analysis type, select an infrastructure mode, and choose **Run**. To run on a recurring cadence (daily, weekly, or monthly), choose **Schedule** instead.
-
-1. **Review findings** – Open the **Findings** tab to view results by severity, or grouped by the problem they share.
-
-1. **Create a remediation** – Select findings and choose **Create remediation**. To remediate groups of findings together, create a remediation plan instead. For more information, see [Remediating grouped findings with remediation plans](ct-remediation-plans.md).
-
-1. **Review pull requests** – Open the **Remediations** tab to view generated PR links per repository.
-
-### Chat about continuous modernization
-<a name="ct-web-application-chat"></a>
-
-Use the chat pane on the right side of the continuous modernization page to ask about your sources, repositories, analyses, findings, and remediations. In a narrow browser window, choose **Open chat** to show the chat pane. Chat is available only when you sign in with IAM credentials. For more information about signing in, see [Sign in](#ct-web-application-sign-in).
-
-To make a change, ask chat. Chat replies with a description of one action and a button for it, such as **Run analysis** or **Start remediation**. Chat can propose the following actions:
-+ Run an analysis.
-+ Start a remediation.
-+ Dismiss findings.
-+ Reopen findings.
-+ Set notes on findings.
-+ Clear notes on findings.
-+ Cancel an analysis.
-+ Cancel a remediation.
-+ Create a schedule that runs on customer-owned infrastructure.
-
-For an action that runs on customer-owned infrastructure, chat first uses your own permissions to check which of your continuous modernization stacks are deployed. If chat finds no deployed stack, or finds several and you didn't name one, it tells you what to do instead of proposing the action. If chat can't read your stacks, it still proposes the action, and AWS Transform checks the stack when you choose the button.
-
-Nothing changes until you choose the button. AWS Transform then makes the change with your own IAM credentials.
-
-After you choose the button, AWS Transform tells you if you don't have permission for the action. If the items that the action applies to changed after chat proposed it, AWS Transform makes no change, and you can ask chat for an up-to-date proposal.
-
-Use the page to connect sources, delete resources, or enable or disable schedules. Chat doesn't do these tasks.
+### Permissions for chat
+<a name="ct-chat-permissions"></a>
 
 Chat reads your data with your own IAM permissions, so your IAM policies apply. Lists and details in chat show only what you can view on the continuous modernization pages. To read your data, chat needs the following permissions:
 + `transform-custom:ListSources`
@@ -692,27 +394,7 @@ A remediation, a schedule, and an analysis on customer-owned infrastructure run 
 
 The AWS managed policy [AWSTransformCustomFullAccess](security-iam-awsmanpol.md#security-iam-awsmanpol-AWSTransformCustomFullAccess) includes all the `transform-custom` permissions in this section. The AWS managed policies [AWSTransformInfrastructureExecutorAccessBatch](security-iam-awsmanpol.md#security-iam-awsmanpol-AWSTransformInfrastructureExecutorAccessBatch) and [AWSTransformInfrastructureExecutorAccessEC2](security-iam-awsmanpol.md#security-iam-awsmanpol-AWSTransformInfrastructureExecutorAccessEC2) include the other permissions for your compute mode. To grant only what chat uses, create a policy with the permissions for the actions you need.
 
-### Connecting with OAuth in the web application
-<a name="ct-web-application-oauth"></a>
+### Tags
+<a name="ct-access-tags"></a>
 
-In the AWS Transform web application, the OAuth providers are their own entries in the provider list, separate from the personal access token entries. For more information about signing in, see [Sign in](#ct-web-application-sign-in).
-
-1. On the continuous modernization page, open the **Sources** tab and choose **Connect new source**.
-
-1. For **Provider**, choose **GitHub (OAuth)** or **GitLab (OAuth)**. Neither asks for an access token, and AWS Transform stores nothing in AWS Secrets Manager.
-
-1. You must enter a **Source name**.
-
-1. For **Organization / group / workspace**, enter the GitHub organization or the GitLab group or user to discover repositories from. It is optional, and defaults to the source name when you leave it blank.
-
-1. (Optional) Set the branch name, commit message, and git commit author options. You can change these later; see [Repository conventions](#ct-source-conventions).
-
-1. Choose **Connect**.
-
-What happens next depends on the provider, because only GitHub has an app to install.
-
-For **GitHub (OAuth)**, AWS Transform shows an authorization page naming the source and the organization. The page also says whether the app is already installed. Choose **Install on GitHub** to open GitHub, install or authorize the app, and select the organization or account there, the same page the CLI opens.
-
-For **GitLab (OAuth)**, there is no app to install and no organization to select. AWS Transform sends you straight to GitLab.com, which asks you to authorize the aws-transform-custom application for your account and then redirects you back.
-
-When the source connects, a notification confirms it and names the provider, and the source page opens with its repositories listed, ready to select and analyze. Unlike the CLI, the web application shows no confirmation page in the provider's tab.
+Tag sources, analyses, remediations, infrastructure, and credentials with `key=value` pairs, and use IAM tag conditions so that each team sees only its own resources. The **Analyses** list filters by tag. To apply tags, use the AWS Transform CLI. See [Tagging and access control](ct-developer-tools.md#ct-tagging).
