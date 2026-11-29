@@ -11,6 +11,7 @@ The topics in this section explain the CloudWatch Insights features, which colle
 + [CloudWatch Database Insights](Database-Insights.md)
 + [SageMaker AI Insights](SageMaker-Insights.md)
 + [Accelerated Compute Insights](Accelerated-Compute-Insights.md)
++ [EC2 Insights](EC2-Insights.md)
 + [ElastiCache Insights](ElastiCache-Insights.md)
 + [Use Contributor Insights to analyze high-cardinality data](ContributorInsights.md)
 + [Detect common application problems with CloudWatch Application Insights](cloudwatch-application-insights.md)

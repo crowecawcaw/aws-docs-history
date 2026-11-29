@@ -35,7 +35,9 @@ CloudWatch Omni provides a number of security features to consider as you develo
 
 **Control local content exposure.** Local `.omni/` files are plaintext, and the local MCP server is unauthenticated. The tooling can share local trace content with third-party AI assistants, so restrict which assistants you connect, and keep raw trace files out of source control. See [Configuration and vulnerability analysis in CloudWatch Omni](omni-configuration-and-vulnerability-analysis-in-cloudwatch.md).
 
+**Control member account setup.** Only IAM users and roles in the management account or a delegated administrator account that hold a domain admin access grant can create a member account's space. Limit these grants, review them regularly, and delete a delegated administrator's grants when you deregister it. To restrict what provisioning credentials can do in a member account, use service control policies.
+
 ## Detective controls
 <a name="omni-security-best-practices-for-cloudwatch-omni-detective-controls"></a>
 
-**Audit management activity with AWS CloudTrail.** Management operations are recorded in CloudTrail with the event source `cloudwatch.amazonaws.com`. Monitor critical operations and alarm on anomalies.
+**Audit management activity with AWS CloudTrail.** Management operations are recorded in CloudTrail with the event source `cloudwatch.amazonaws.com`. Monitor critical operations and alarm on anomalies. To track member account setup, monitor `CreateProvisioningRolesForOrganization` and `GetSpaceCredentialsForOrganization`. In member accounts, also monitor IAM `AcquireRole` events by `AWSServiceRoleForCloudWatch_Omni` and AWS STS `AssumeRole` events on `CloudWatchOmniProvisioningRole`.

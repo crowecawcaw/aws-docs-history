@@ -5,7 +5,7 @@
 The Omni agent is the AI assistant built into the CloudWatch Omni web UI. Ask about your systems in plain language, and the agent answers from the telemetry available to it: it writes and runs queries, correlates signals across telemetry, and builds views and dashboards on demand.
 
 **Note**  
-CloudWatch Omni supports AI agents on three surfaces. This page covers the agent in the Omni web UI. For AI assistance while developing an AI agent in the IDE extension, see [Develop with the IDE extension](omni-develop-with-the-ide-extension.md). To use Omni from your own coding agent, see [Use Omni skills](omni-use-omni-skills.md). The Omni agent can also delegate an investigation to the AWS DevOps Agent. See [Investigate with the AWS DevOps Agent](omni-investigate-with-the-aws-devops-agent.md).
+CloudWatch Omni supports AI agents on three surfaces. This page covers the agent in the Omni web UI. For AI assistance while developing an AI agent in the IDE extension, see [Develop with the IDE extension](omni-develop-with-the-ide-extension.md). To use Omni from your own coding agent, see [Use Omni skills](omni-use-omni-skills.md). The Omni agent can also delegate an investigation to the AWS DevOps Agent. See [Investigate with the AWS DevOps Agent](omni-investigate-with-the-aws-devops-agent.md). To teach the Omni agent how your team works, see [Customize the Omni agent with skills](omni-customize-the-omni-agent-with-skills.md).
 
 ## Where you can ask
 <a name="omni-ask-the-omni-agent-where-you-can-ask"></a>
@@ -61,7 +61,7 @@ The agent is scoped to observability. It declines unrelated work, such as genera
 
 The agent works with your permissions: it can read only the telemetry you have access to (the space's logs and traces, plus metrics queried from CloudWatch Metrics). Its permissions are the same as yours in the Omni web UI. Actions that change something, such as creating an alert, always require your confirmation in the conversation. For permission levels, see [Control access to your space](omni-control-access-to-your-space.md).
 
-## Investigations with the AWS DevOps Agent
+## Omni agent investigations
 <a name="omni-ask-the-omni-agent-investigations-with-the-devops-agent"></a>
 
-If your space is connected to the AWS DevOps Agent, the Omni agent automatically delegates root cause analysis to it, and you can track the investigation's progress from the conversation. The investigation runs with the permissions of the DevOps Agent, not yours. It can read CloudWatch Logs log groups directly, and your data scope does not filter its results. See [Investigate with the AWS DevOps Agent](omni-investigate-with-the-aws-devops-agent.md).
+When you ask the Omni agent to investigate an issue, you can investigate with a connected investigation agent, such as the AWS DevOps Agent. If more than one investigator is available, Omni asks which one to use. For more information about investigations, see [Investigations](omni-investigations.md).

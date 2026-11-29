@@ -37,10 +37,8 @@ The following table shows default values that change between Classic and OTel Co
 
 | Setting | Classic default | OTel CI default | 
 | --- | --- | --- | 
-| Collection interval | 60 seconds | 60 seconds | 
+| Collection interval | 60 seconds | 30 seconds | 
 | Enhanced Observability | Enabled | Enabled | 
-| Agent CPU request | 200m | 100m | 
-| Agent memory request | 200Mi | 128Mi | 
 
 ## Migration steps
 <a name="container-insights-eks-migrate-from-classic-steps"></a>

@@ -38,3 +38,5 @@ The following table lists the AWS Regions where the resource tags for telemetry 
 | US East (Ohio) | us-east-2 | 
 | US West (N. California) | us-west-1 | 
 | US West (Oregon) | us-west-2 | 
+| AWS GovCloud (US-East) | us-gov-east-1 | 
+| AWS GovCloud (US-West) | us-gov-west-1 | 

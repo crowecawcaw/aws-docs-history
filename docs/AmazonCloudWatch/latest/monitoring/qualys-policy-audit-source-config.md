@@ -55,13 +55,32 @@ To integrate Qualys Policy Audit with CloudWatch pipelines, complete the followi
 
 1. **Review Permissions**
 
-   Choose **Permissions** in the left navigation. The Extended Permissions options for Manage VM module, Purge host information/history, and Manage PC module grant administrative rights and are not required for API read access. Leave them unselected unless your process requires the account to manage those modules.
+   Choose **Permissions** in the left navigation. Qualys requires you to select at least one Extended Permission. Select one of **Manage VM module**, **Purge host information/history**, or **Manage PC module**. For Policy Audit, select **Manage PC module** for the Policy Compliance (PC) module.
 
 1. **Complete the remaining tabs and create the user**
 
-   Continue through the remaining Options and Security tabs, changing settings only if your organization has specific requirements such as IP-based login restrictions. Create the user. Qualys emails the new user a temporary password.
+   Continue through the remaining Options and Security tabs, changing settings only if your organization has specific requirements such as IP-based login restrictions. Create the user.
 
-   Log in once through the Qualys user interface with the temporary password and complete the required password reset. The API user credentials do not work for the connector until this first-time password reset is complete. Save the final username and password for the pipeline configuration.
+   Qualys emails the address you entered a verification link and a one-time passcode (OTP). Open the link and enter the OTP to verify the user. Qualys then displays a temporary password. Copy it, because you need it in the next step.
+
+   You must activate the user in the next step. Otherwise, Qualys can deny access to the Policy Audit API with an `ACCESS DENIED` error.
+
+1. **Activate the user**
+
+   Activate the user by calling the [Qualys Accept EULA API](https://docs.qualys.com/en/vm/qweb-all-api/mergedProjects/qapi-user/users/accept_eula.htm). Use basic authentication with the username and the temporary password, and send the request to your platform's API server.
+
+   ```bash
+   curl -X POST "https://{{qualys_api_server}}/msp/acceptEULA.php" \
+       -H "X-Requested-With: Curl" \
+       -u "{{username}}:{{temporary_password}}"
+   ```
+
+   A response with `status="SUCCESS"` and the message `TNC accepted within MSP` means that the user is activated. Save the username and password for the pipeline configuration.
+
+The **Reader** role is sufficient for the connector. The **Manager** role also works, but Reader follows the principle of least privilege. For more information, see [Policy Compliance default roles and permissions](https://docs.qualys.com/en/admin/portal/latest/default_roles_and_permissions/policy_compliance.htm).
+
+**Note**  
+If the pipeline is active but no records arrive, check the following. The Qualys API might return HTTP 200 with an empty host list. Make sure that the Qualys user has an Extended Permission, such as Manage PC module. Make sure that the asset groups assigned to the user contain hosts.
 
 ## Authenticating with Qualys Policy Audit
 <a name="qualys-policy-audit-authentication"></a>

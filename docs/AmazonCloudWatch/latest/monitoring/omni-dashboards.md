@@ -27,8 +27,51 @@ Any view you work with in the Omni web UI is a panel, and application and agent 
 
 You can create a dashboard in three ways, depending on where you start:
 + **Save the view you are in.** From any page, choose **Save** in the toolbar. An Explore query or an investigation's working view becomes a shared dashboard.
-+ **Start in the Dashboards page.** Choose **Create dashboard**, then start from an empty canvas or a starter template, and add panels.
++ **Start on the Dashboards page.** Choose **Create dashboard**, then choose **Open** on **Empty page** to start from a blank page, or on a template such as **Amazon EC2 instances** or **AWS Lambda functions**. To find a template, use **Find a template** or the **All categories** filter. The option you choose opens on a new page. Save the page to keep it as a dashboard. A dashboard you create from a template is an ordinary dashboard: you can edit, rename, or delete it like any other.
 + **Describe it.** Ask the Omni agent to build a dashboard from a plain-language description, or to turn a finished investigation into one, then refine and save the result. See [Ask the Omni agent](omni-ask-the-omni-agent.md).
+
+## Use variables to change what a dashboard shows
+<a name="omni-dashboards-variables"></a>
+
+A variable is a value on the dashboard that its panels' queries and settings read, such as a service name, an environment, a Region, or a threshold. Change the variable and every panel that uses it updates, so one dashboard can serve every service, environment, or Region without a copy for each.
+
+Applying a variable changes the page; saving makes it part of the shared dashboard.
+
+**To create a variable**
+
+1. On the dashboard, choose **More actions** (⋯) on the toolbar, **Create variable**.
+
+1. Omni suggests variables from the queries already on the page, such as a filter on a service name, and shows how many panels each one targets. To preview a suggestion on your charts, choose a value in its **Try** box. To keep it, choose **Apply**.
+
+   To define your own variable instead, choose **Configure manually**. Give the variable a name, its values (a fixed list, or a query that finds them), its default value, and the panels and query values that it replaces.
+
+1. Save the dashboard.
+
+After you apply a variable, its control appears on the page toolbar, next to the time range. To change its value, choose a value from the control. Panels that use the variable run their queries again; other panels don't change.
+
+With a list or query variable, viewers can enter a custom value that isn't in the list. A variable that accepts several values can be set to **All**. A panel can hold its own value of a variable; choose **Apply to all panels** to set every panel back to the page's value.
+
+To edit or remove variables, choose **More actions** (⋯), and then **Manage variables**. Saving a dashboard saves its variables and their default values. The values that a viewer picks don't change the shared dashboard.
+
+## Compare queries in one panel
+<a name="omni-dashboards-multi-query"></a>
+
+A panel can hold several queries and show their results together, so you can compare them on one chart: error rates for two services, latency on two axes, or percentiles side by side.
+
+**To add a query to a panel**
+
+1. Choose **Edit** on the panel. The editor opens with one block for each query, labeled A, B, and so on.
+
+1. Choose **Add query**, write the query, and then choose **Run all**.
+
+1. (Optional) From a query's **Actions for query** menu, choose **Left Y-axis** or **Right Y-axis** to plot it on its own axis, or **Hide** to keep it off the chart. You can also reorder, duplicate, or remove a query from this menu.
+
+1. Save the dashboard.
+
+You can use PromQL to read the results of another query in the same panel. For example, one query finds the busiest operations of a service. A second query then charts request, error, and duration (RED) metrics for only those operations. The query that it reads must be hidden, and a query can't read its own results.
+
+**Note**  
+An alert needs a single query, so you can't create an alert from a panel with several queries. A Profiles query runs on its own and can't be combined with other queries in a panel.
 
 ## Manage your dashboards
 <a name="omni-dashboards-manage-your-dashboards"></a>

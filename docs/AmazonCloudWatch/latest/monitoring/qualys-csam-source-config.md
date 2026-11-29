@@ -42,13 +42,21 @@ Use the following procedure to create a Qualys Reader user for the integration.
 
 1. Choose **Asset Groups** in the left navigation pane. Use **Add asset groups** to select the asset groups that the user, and therefore the connector, can access. Select all asset groups to retrieve every asset in the subscription, or select specific groups to limit the scope.
 
-1. Choose **Permissions** in the left navigation pane. The extended permissions to manage the VM module, purge host information or history, and manage the PC module are not required for API read access. Leave them cleared unless your process requires this account to manage those modules.
+1. Choose **Permissions** in the left navigation pane. Qualys requires you to select at least one Extended Permission. Select one of **Manage VM module**, **Purge host information/history**, or **Manage PC module**.
 
 1. Complete the remaining **Options** and **Security** tabs. Configure options such as IP-based login restrictions only if your organization requires them.
 
-1. Choose **Save** or **Create User**. Qualys sends the new user a temporary password.
+1. Choose **Save** or **Create User**. Qualys emails the address you entered a verification link and a one-time passcode (OTP). Open the link and enter the OTP to verify the user. Qualys then displays a temporary password. Copy it, because you need it in the next step.
 
-1. Log in to the Qualys user interface with the temporary password and complete the required password reset. The credentials do not work with the connector until this first-time password reset is complete.
+1. Activate the user by calling the [Qualys Accept EULA API](https://docs.qualys.com/en/vm/qweb-all-api/mergedProjects/qapi-user/users/accept_eula.htm). Use basic authentication with the username and the temporary password, and send the request to your platform's API server. If you do not activate the user, Qualys can deny access to the API with an `ACCESS DENIED` error.
+
+   ```bash
+   curl -X POST "https://{{qualys_api_server}}/msp/acceptEULA.php" \
+       -H "X-Requested-With: Curl" \
+       -u "{{username}}:{{temporary_password}}"
+   ```
+
+   A response with `status="SUCCESS"` and the message `TNC accepted within MSP` means that the user is activated.
 
 1. Save the final `username` and `password` for use in the AWS connector configuration.
 

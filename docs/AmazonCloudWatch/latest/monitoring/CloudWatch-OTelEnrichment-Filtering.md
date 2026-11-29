@@ -2,7 +2,7 @@
 
 # Filtering enrichment by namespace and metric
 
-CloudWatch OTel enrichment decorates your account's vended metrics with resource ARN and resource tag labels. You can then group and filter by resource attributes in PromQL and Query Studio. By default, enrichment applies to every namespace that CloudWatch supports for enrichment. You can narrow enrichment to a chosen subset of namespaces and metric names by using two optional parameters, `IncludeFilters` and `ExcludeFilters`. You can also change those filters on a running account with the `UpdateOTelEnrichment` operation. Use filtering to optimize enrichment cost when you need only some of your metrics in OTel.
+With OTel enrichment, your account's classic vended metrics carry resource ARN labels. With resource tag enrichment, they also carry resource tag labels. You can then group and filter by resource attributes in PromQL and Query Studio. By default, enrichment applies to every namespace that CloudWatch supports for enrichment. For the list, see [Supported AWS resources and metrics for OpenTelemetry enrichment](CloudWatch-OTelEnrichment-SupportedMetrics.md). You can narrow enrichment to a chosen subset of namespaces and metric names by using two optional parameters, `IncludeFilters` and `ExcludeFilters`. You can also change those filters on a running account with the `UpdateOTelEnrichment` operation. Use filtering to optimize enrichment cost when you need only some of your metrics in OTel.
 
 Before you filter enrichment, you must start enrichment for your account. For more information, see [Enabling OpenTelemetry enrichment for vended metrics](CloudWatch-OTelEnrichment.md#CloudWatch-OTelEnrichment-Enable).
 
@@ -85,7 +85,7 @@ To change filters on a running account, use `UpdateOTelEnrichment`. Do not stop 
 ## Updating filters
 <a name="CloudWatch-OTelEnrichment-Filtering-Update"></a>
 
-`UpdateOTelEnrichment` replaces filters. It does not merge them. `IncludeFilters` and `ExcludeFilters` move as a pair, so whatever the request omits is cleared. The following table shows the effect of each request shape on the stored configuration.
+`UpdateOTelEnrichment` replaces filters. It does not merge them. `IncludeFilters` and `ExcludeFilters` move as a pair, so whatever the request omits is cleared. This doesn't apply to `EnableTagEnrichment`: if you omit it, the stored enrichment level doesn't change. The following table shows the effect of each request shape on the stored configuration.
 
 
 | Request | Effect on stored configuration | 

@@ -14,6 +14,9 @@ The following processors can appear only once per pipeline:
 + `add_entries`
 + `copy_values`
 
+Maximum event size  
+A transformed event can be at most 512 KB. You can't increase this limit. If an event exceeds the limit after a processor runs, the pipeline doesn't transform the event.
+
 
 | Processor Type | CloudWatch Logs Source | S3 Source | API-based Sources | 
 | --- | --- | --- | --- | 
