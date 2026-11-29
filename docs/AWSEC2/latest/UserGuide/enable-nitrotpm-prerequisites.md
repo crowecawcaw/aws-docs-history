@@ -32,7 +32,7 @@ You must use one of the following virtualized instance types:
 + **Compute optimized**: C5, C5a, C5ad, C5d, C5n, C6a, C6g, C6gd, C6gn, C6i, C6id, C6in, C7a, C7g, C7gd, C7gn, C7i, C7i-flex, C8a, C8g, C8gb, C8gd, C8gn, C8i, C8id, C8i-flex, C8in, C8ine, C8ib, C9g, C9gd
 + **Memory optimized**: R5, R5a, R5ad, R5b, R5d, R5dn, R5n, R6a, R6g, R6gd, R6i, R6id, R6idn, R6in, R7a, R7g, R7gd, R7i, R7iz, R8a, R8g, R8gb, R8gd, R8gn, R8i, R8id, R8i-flex, R8in, R8idn, R8ib, R8idb, R9g, R9gd, U7i-6tb, U7i-8tb, U7i-12tb, U7in-16tb, U7in-24tb, U7in-32tb, X2idn, X2iedn, X2iezn, X8g, X8aedz, X8i, z1d
 + **Storage optimized**: D3, D3en, I3en, I4i, I7i, I7ie, I8g, I8ge, Im4gn
-+ **Accelerated computing**: F2, G4dn, G5, G5g, G6, G6e, G6f, Gr6, Gr6f, G7, G7e, Inf1, Inf2, P5, P5e, P5en, P6-B200, P6-B300, P6e-GB200, Trn2, Trn2u
++ **Accelerated computing**: F2, G4dn, G5, G5g, G6, G6e, G6f, Gr6, Gr6f, G7, G7e, Inf1, Inf2, P5, P5e, P5en, P6-B200, P6-B300, P6e-GB200, Trn2, Trn2u, Trn3
 + **High-performance computing**: Hpc6a, Hpc6id, Hpc8a
 
 ## Considerations

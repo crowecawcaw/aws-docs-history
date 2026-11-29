@@ -2,7 +2,9 @@
 
 # Maximum IP addresses per network interface
 
-Each instance type supports a maximum number of network interfaces, maximum number of private IPv4 addresses per network interface, and maximum number of IPv6 addresses per network interface. The limit for IPv6 addresses is separate from the limit for private IPv4 addresses per network interface. Note that all instance types support IPv6 addressing except for the following: C1, M1, M2, M3, and T1.
+Each instance type supports a maximum number of network interfaces, maximum number of private IPv4 addresses per network interface, and maximum number of IPv6 addresses per network interface. The limit for IPv6 addresses is separate from the limit for private IPv4 addresses per network interface. All instance types support IPv6 addressing except for the following: C1, M1, M2, M3, and T1.
+
+On instance types that support configurable ENA queue allocation, the number of network interfaces you can attach also depends on ENA queues. Each network interface takes ENA queues from its network card's pool, so you might need to specify a smaller ENA queue count to attach the maximum number of network interfaces. For more information, see [Network interface limits and ENA queues](ena-queues.md#ena-queues-network-interface-limits).
 
 **Available network interfaces**
 

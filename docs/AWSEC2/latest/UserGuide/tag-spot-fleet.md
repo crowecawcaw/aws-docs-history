@@ -264,7 +264,7 @@ aws ec2 describe-tags \
     --filters "Name=resource-id,Values={{sfr-11112222-3333-4444-5555-66666EXAMPLE}}"
 ```
 
-```JSON 
+```JSON
 {
     "Tags": [
         {
