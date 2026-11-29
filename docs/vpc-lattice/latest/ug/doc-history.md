@@ -6,6 +6,7 @@ The following table describes the documentation releases for VPC Lattice.
 
 | Change | Description | Date | 
 | --- |--- |--- |
+| [Private DNS for service network resource associations](doc-history.md) | Corrected how the private DNS setting of a service network resource association works with the setting of a service network endpoint or service network VPC association, including for resource configurations of type ARN, and documented the setting's default value. | November 26, 2026 | 
 | [CloudWatch metrics for VPC resources](doc-history.md) | VPC Lattice now publishes CloudWatch metrics for resource gateways, resource configurations, and resource consumers (resource VPC endpoints, service-network VPC endpoints, and service network VPC associations). | November 19, 2026 | 
 | [Update resource gateway DNS resolution](doc-history.md) | You can now change the Resource Config DNS Resolution setting of a resource gateway after creation. | November 17, 2026 | 
 | [Update private DNS settings](doc-history.md) | You can now change the private DNS preference and specified domains of resource VPC endpoints, service-network VPC endpoints, and service network VPC associations after creation. | November 17, 2026 | 

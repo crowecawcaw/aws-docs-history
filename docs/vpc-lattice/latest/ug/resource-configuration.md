@@ -100,9 +100,11 @@ We recommend that resource consumers set their private DNS preference to `VERIFI
 
 To select domains in the private DNS specified domains, resource consumers can enter a fully qualified domain name, such as `my.example.com` or use a wildcard such as `*.example.com`.
 
+Private DNS preferences and specified domains don't apply to resource configurations of type ARN. When private DNS is enabled on the resource endpoint, service network endpoint, or service network VPC association, VPC Lattice creates private hosted zones for ARN resource configurations whatever the preference is set to.
+
 The following considerations apply to consumers of resource configurations:
 + You can enable or disable private DNS after you create the endpoint or VPC association. The change applies only to resource configurations connected afterward. Before you enable private DNS, turn on the `enableDnsHostnames` and `enableDnsSupport` attributes for your VPC. VPC Lattice doesn't check these attributes when you update the endpoint or VPC association, so the update succeeds, but names don't resolve until both attributes are on. For more information, see [Update private DNS settings](#update-private-dns-settings).
-+ Private DNS should be enabled on a service network resource association for private hosted zones to be created in a VPC. For a resource configuration, the private DNS enabled status of the service network resource association overrides the private DNS enabled status of either the service network endpoint or service network VPC association.
++ For VPC Lattice to create a private hosted zone for a resource configuration in your VPC, private DNS must be enabled on both the service network resource association and the service network endpoint or service network VPC association that connects your VPC. The service network resource association can turn off private DNS for its resource configuration, but it can't turn it on. Resource configurations of type ARN are an exception: their service network resource association always has private DNS enabled, so private DNS on the service network endpoint or service network VPC association decides. For more information, see [Custom domain names for service network owners](#resource-configuration-custom-domain-name-service-network-owners).
 
 For resource configurations that are domain-name targets, a private hosted zone entry is not created if the following are true:
 + Resource gateway is in the same VPC as the service network VPC endpoint/service network VPC association.
@@ -110,7 +112,7 @@ For resource configurations that are domain-name targets, a private hosted zone 
 + The custom domain name or group domain is the same or higher-level domain of the domain-name target.
 
 For resource configurations of type ARN, VPC Lattice does not create a private hosted zone entry if the following is true:
-+ The resource gateway is in the same VPC as the service network VPC endpoint or service network VPC association.
++ The resource gateway is in the same VPC as the resource endpoint, service network endpoint, or service network VPC association.
 
 ### Update private DNS settings
 <a name="update-private-dns-settings"></a>
@@ -126,6 +128,8 @@ When you update a resource VPC endpoint or service-network VPC endpoint, DNS opt
 For a group resource configuration, specify a wildcard for the group domain as a private DNS specified domain, for example, `*.example.com`. If you specify only the child domain names, or only the group domain, VPC Lattice doesn't create private DNS records for the group. For a single resource configuration, specify its custom domain name or a wildcard that covers it. A wildcard such as `*.example.com` matches example.com and every name under it.
 
 A private hosted zone that VPC Lattice creates for a domain answers for every name under that domain in your VPC. For example, a private hosted zone for example.com stops other example.com names from resolving in that VPC. Enable private DNS only for domains whose traffic you want to route through VPC Lattice.
+
+Don't enable private DNS for a group domain that you don't own, such as us-east-1.amazonaws.com. VPC Lattice creates the private hosted zone for the whole group domain, so every other name under that domain, including other AWS service endpoints, stops resolving in your VPC. A wildcard such as \*.us-east-1.amazonaws.com has the same effect, because it also matches the group domain itself. To route traffic for an AWS service endpoint through VPC Lattice, use a single resource configuration whose custom domain name is the endpoint's name.
 
 ### Private hosted zone reuse
 <a name="private-hosted-zone-reuse"></a>
@@ -164,11 +168,13 @@ You can connect to resource configurations through a resource VPC endpoint, a se
 ## Custom domain names for service network owners
 <a name="resource-configuration-custom-domain-name-service-network-owners"></a>
 
-The private DNS enabled property of the service network resource association overrides the private DNS enabled property of the service network endpoint and the service network VPC association. 
+VPC Lattice provisions private hosted zones for a resource configuration in a VPC only when private DNS is enabled on both the service network resource association and the service network endpoint or service network VPC association that connects the VPC. The service network resource association can turn off private DNS for its resource configuration, but it can't turn it on. 
 
 If a service network owner creates a service network resource association and doesn't enable private DNS, VPC Lattice won't provision private hosted zones for that resource configuration in any VPCs that the service network is connected to, even though private DNS is enabled on the service network endpoint or service network VPC associations. 
 
-For resource configurations of type ARN, the private DNS flag is true and immutable. VPC Lattice provisions private hosted zones for ARN resource types regardless of the private DNS property setting of the service network endpoint and the service network VPC association. The exception is when the resource gateway is in the same VPC. In other words, when a VPC is both a consumer and a provider for an ARN type of resource configuration, VPC Lattice skips the creation of the private hosted zones in that VPC.
+When you create a service network resource association, private DNS is enabled by default if the resource configuration has a custom domain name, and disabled by default if it doesn't. You can't change the setting after you create the association; to change it, delete the association and create it again. To connect a resource configuration without private hosted zones, for example, to test connectivity through the VPC Lattice-generated DNS names, disable private DNS when you create the association. For example, use `--no-private-dns-enabled` on the `create-service-network-resource-association` command. This doesn't apply to resource configurations of type ARN, whose association always has private DNS enabled.
+
+For resource configurations of type ARN, the private DNS flag of the service network resource association is true and immutable. VPC Lattice provisions private hosted zones for ARN resource types when private DNS is enabled on the service network endpoint or service network VPC association, regardless of the private DNS preference and specified domains. If private DNS is disabled on the service network endpoint or service network VPC association, VPC Lattice doesn't provision private hosted zones for ARN resource types. The exception is when the resource gateway is in the same VPC. In other words, when a VPC is both a consumer and a provider for an ARN type of resource configuration, VPC Lattice skips creating the private hosted zones in that VPC.
 
 ## Resource definition
 <a name="resource-definition"></a>
