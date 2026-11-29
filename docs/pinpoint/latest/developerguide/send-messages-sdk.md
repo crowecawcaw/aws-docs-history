@@ -15,7 +15,7 @@ This example assumes that you're using a shared credentials file to specify the 
 
 This code example was tested using the AWS SDK for .NET version 3.3.29.13 and .NET Core runtime version 2.1.2.
 
-```cs 
+```cs
 using Amazon;
 using Amazon.Pinpoint;
 using Amazon.Pinpoint.Model;
