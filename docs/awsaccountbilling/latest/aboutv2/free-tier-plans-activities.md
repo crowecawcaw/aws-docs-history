@@ -4,6 +4,9 @@
 
 If you are a new AWS customer on the **Free account plan** or the **Paid account plan**, you can earn credits by completing activities. Each activity earns USD $20 in credits, and you can choose the activities that best fit your use case. The maximum you can earn from activities is USD $100. You can still complete all of the activities to explore and learn AWS services, but you don't receive credits after you reach USD $100. You can find the activities in the **Explore AWS** widget on your [AWS Console Home dashboard](https://console.aws.amazon.com/).
 
+**Note**  
+You can't earn credits from activities after you activate advanced features, join AWS Organizations, or set up an AWS Control Tower landing zone.
+
 **Topics**
 + [Launch an instance using Amazon EC2](#free-tier-plans-activities-ec2)
 + [Use a foundational model in the Amazon Bedrock playground](#free-tier-plans-activities-br)
