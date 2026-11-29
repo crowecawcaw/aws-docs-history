@@ -20,7 +20,7 @@ You can edit the following infrastructure configuration details from the Image B
 + **Troubleshooting settings**, including **Terminate instance on failure**, the **Key pair** for connecting, and an optional S3 bucket location for instance logs.
 
 **Tip**  
-Now you can create with AI. For more information, see [Create and update resources with AI](ai-assisted-resource-creation.md).
+Now you can create with AI. For more information, see [Creating and updating resources with AI](ai-assisted-resource-creation.md).
 
 To update an infrastructure configuration resource from the Image Builder console, follow these steps:
 

@@ -7,7 +7,7 @@ After you have created an Image Builder container image pipeline for your Docker
 To update a container image pipeline with a new container recipe, you must use the AWS CLI or AWS Tools for PowerShell. For more information, see [Update container image pipelines from the AWS CLI](cli-update-container-pipeline.md) in this guide.
 
 **Tip**  
-Now you can create with AI. For more information, see [Create and update resources with AI](ai-assisted-resource-creation.md).
+Now you can create with AI. For more information, see [Creating and updating resources with AI](ai-assisted-resource-creation.md).
 
 **Choose an existing Image Builder Docker image pipeline**
 
