@@ -9,7 +9,7 @@ The following table describes updates to the reference architecture diagrams in 
 | [Satellite Operator Maximum Resiliency](diagram-history.md) | Reference architecture diagram first published. | April 25, 2023 | 
 | [Satellite Operator High Resiliency](diagram-history.md) | Reference architecture diagram first published. | April 25, 2023 | 
 | [Satellite Operator Development and Test Resiliency](diagram-history.md) | Reference architecture diagram first published. | April 25, 2023 | 
-| [Video Stream from Cloud to Satellite and Internet](diagram-history.md) | Reference architecture diagram first published. | March 28, 2023 | 
+| [Video stream from cloud to satellite and internet](diagram-history.md) | Reference architecture diagram first published. | March 28, 2023 | 
 | [Aerospace Virtual Desktop Infrastructure (VDI) and High Performance Computing (HPC) on AWS](diagram-history.md) | Reference architecture diagram first published. | January 26, 2023 | 
 | [Connected Aircraft Solution Architecture](diagram-history.md) | Reference architecture diagram first published. | September 22, 2022 | 
 | [Enterprise Esri ArcGIS Platform on AWS](diagram-history.md) | Reference architecture diagram first published. | April 20, 2022 | 

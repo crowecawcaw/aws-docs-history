@@ -24,7 +24,7 @@ This architectural diagram shows the process for running computer-aided engineer
 
 1. AWS Transfer for SFTP is used to share data between on-premises and the cluster.
 
-1. Amazon EFSAmazon FSx for NetApp ONTAP is used for storing of cluster applications and for sharing data with on-premises. Amazon FSx for NetApp ONTAP stores user data which needs to be easily accessible from Windows and Linux VDIs. Amazon FSx for Lustre is used by HPC nodes during computations. 
+1. Amazon FSx for NetApp ONTAP stores cluster applications and shares data with on-premises systems. It also stores user data that Windows and Linux VDIs need to access. HPC nodes use Amazon FSx for Lustre during computations.
 
 1. Amazon EC2 is used for HPC compute nodes. The cluster’s Head node spawns and stops the compute nodes using auto scaling groups.
 

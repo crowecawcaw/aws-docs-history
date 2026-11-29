@@ -1,6 +1,6 @@
 
 
-# Video Stream from Cloud to Satellite and Internet
+# Video stream from cloud to satellite and internet
 
 Publication date: **March 28, 2023 ([Diagram history](diagram-history.md))**
 

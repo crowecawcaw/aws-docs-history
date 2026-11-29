@@ -24,7 +24,7 @@ This architecture enables you to manage and operate services required for unmann
 
 1. Processed data is encrypted and stored in data lake, and managed by [AWS Lake Formation](https://docs.aws.amazon.com/lake-formation/latest/dg/), in accordance with regulatory compliance.
 
-1. Virtualization tools to view real-time positioning, flight paths, potential conflicts, etc. can be deployed using [Quick](https://docs.aws.amazon.com/quick/latest/userguide/) and [Amazon Managed Grafana](https://docs.aws.amazon.com/grafana/latest/userguide/).
+1. You can use [Quick](https://docs.aws.amazon.com/quick/latest/userguide/) and [Amazon Managed Grafana](https://docs.aws.amazon.com/grafana/latest/userguide/) to deploy visualization tools that show real-time positioning, flight paths, and potential conflicts.
 
 1. Flight plan approvals automatically provided to UAS operators by FIMS.
 
