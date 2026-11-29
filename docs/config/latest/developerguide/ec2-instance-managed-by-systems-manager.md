@@ -10,7 +10,8 @@ Checks if your Amazon EC2 instances are managed by AWS Systems Manager Agent (SS
 **Note**  
 The rule will not return NON\_COMPLIANT if an EC2 instance is stopped and the SSM Agent is running.
 
-
+**Note**  
+This rule reports NON\_COMPLIANT for Amazon EC2 instances launched from Amazon-owned AMIs that are managed by AWS services, for example AWS Elastic Disaster Recovery Replication Server instances and AWS Storage Gateway appliance instances. AWS intentionally omits or removes the AWS Systems Manager (SSM) Agent from these instances for service isolation, and customers cannot remediate the finding.
 
 **Identifier:** EC2\_INSTANCE\_MANAGED\_BY\_SSM
 
