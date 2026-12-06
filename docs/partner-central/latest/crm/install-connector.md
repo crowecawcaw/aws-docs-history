@@ -30,9 +30,9 @@ Administrative access to your Salesforce organization.
 
 1. Choose **Get it now**.
 
-1. On the **Where do you want to install this package** page, choose **Install in sandbox**.
+1. On the **Where do you want to install this package** page, choose **Install in Production**.
 
-1. On the **Confirmation Installation Details** page, select the **I have read the terms and conditions** checkbox, then choose **Confirm and Install**.
+1. On the **Confirm Installation Details** page, select the **I have read the terms and conditions** checkbox, then choose **Confirm and Install**.
 
 1. Sign in to Salesforce.
 **Note**  
@@ -67,5 +67,5 @@ Before uninstalling the AWS Partner Customer Relationship Management (CRM) conne
 <a name="connector-limits"></a>
 
 When implementing the AWS Partner CRM Connector, be aware of Salesforce governor limits, particularly regarding SOQL query consumption. These limits can significantly impact your custom business logic and overall system performance. We recommend reviewing Salesforce's official documentation on governor limits and best practices for query optimization. For detailed guidance, refer to the following Salesforce resources:
-+ [Salesforce governor lImits overview](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_gov_limits.htm) in the *Apex Developer Guide*
++ [Salesforce governor limits overview](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_gov_limits.htm) in the *Apex Developer Guide* on the Salesforce Developers website
 + [Best Practices for SQLS and SOSL](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_gov_limits.htm?q=SOSL+SOQL+best+practices+limits)
