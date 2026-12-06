@@ -120,6 +120,8 @@ The Route 53 Hosted Zone ID column shows the Route 53 Hosted Zone IDs for API 
 | Maximum Authorizers per Portal | Each supported Region: 1 | No | The maximum number of authorizer per portal | 
 | Maximum Cached Response Size | Each supported Region: 1,048,576 Bytes | No | Maximum size of cached response in bytes | 
 | Maximum Combined Header Size | Each supported Region: 10,240 Bytes | No | Maximum combined size of all header values | 
+| Maximum Combined Header Size for HTTP APIs | Each supported Region: 10,240 Bytes | No | Maximum combined size of all header values for HTTP APIs | 
+| Maximum Combined Header Size for REST APIs | Each supported Region: 20,480 Bytes | No | Maximum combined size of all header values for REST APIs | 
 | Maximum Custom Domain Names per Portal | Each supported Region: 1 | No | The maximum number of custom domain names per portal | 
 | Maximum Documentation Size per ProductRestEndpointPage | Each supported Region: 32,768 Bytes | No | The maximum documentation size per ProductRestEndpointPage | 
 | Maximum Iterations In Mapping Template | Each supported Region: 1,000 | No | Maximum number of iterations in a \#foreach ... \#end loop in mapping templates | 

@@ -22,7 +22,7 @@ The features included with Amazon Q Pro subscriptions are subject to the usage q
 
 For more information about pricing, see the [Amazon Q Developer pricing page](https://aws.amazon.com/q/developer/pricing).
 
-### Quotas for Amazon Q Developer Pro (in IDEs and CLI)
+### Quotas for Amazon Q Developer Pro
 <a name="q-in-console-quotas"></a>
 
 

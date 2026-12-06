@@ -91,7 +91,7 @@ New AWS accounts have reduced concurrency and memory quotas. AWS raises these qu
 | Function invocation rate to initiate durable executions | us-east-1: 6,000<br />us-west-2: 6,000<br />eu-west-1: 6,000<br />Each of the other supported Regions: 3,000 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/lambda/quotas/L-A0D6E196)  | The maximum number of new durable executions that you can initiate per second. | 
 | Function layers | Each supported Region: 5 | No | The maximum number of layers that you can add to your function. | 
 | Function resource-based policy | Each supported Region: 20 Kilobytes | No | The maximum combined size of resource-based policies that are configured on a function. | 
-| Function timeout | Each supported Region: 900 | No | The maximum timeout that you can configure for a function. | 
+| Function timeout | ca-central-1: 1,800<br />Each of the other supported Regions: 900 | No | The maximum timeout that you can configure for a function. | 
 | Function versions per capacity provider | Each supported Region: 100 | No | The maximum number of function versions per capacity provider. | 
 | Kafka Event Source Mappings in default mode on Lambda Managed Instances | Each supported Region: 100 | No | The maximum number of Kafka event source mappings in default mode on Lambda Managed Instances. | 
 | Kafka Stream Event Source Mapping throughput in non-provisioned mode | Each supported Region: 5 Megabytes/Second | No | The maximum data throughput (MB/s) per Kafka Stream event source mapping in non-provisioned mode. | 
@@ -134,7 +134,12 @@ New AWS accounts have reduced concurrency and memory quotas. AWS raises these qu
 | Rate of control plane API requests (excludes invocation, GetFunction, and GetPolicy requests) | Each supported Region: 15 | No | The maximum number of API requests per second (excluding invocation, GetFunction, and GetPolicy requests). | 
 | Rate of requests per Web Function Endpoint | Each supported Region: 10,000 | No | The maximum number of requests per second allowed for a single Lambda Web Function endpoint. | 
 | Rate of requests to Web Functions | Each supported Region: 100,000 | No | The maximum number of requests per second allowed across all your Lambda Web Function endpoints in this account in the current Region. | 
+| Rate of runtime read API requests | Each supported Region: 100 | No | The maximum combined rate (requests per second) for all runtime read APIs (Get, List). | 
+| Rate of runtime write API requests | Each supported Region: 10 | No | The maximum combined rate (requests per second) for all runtime write APIs (Create, Update, Delete). | 
 | Revisions per Web Function | Each supported Region: 50 | No | The maximum number of revisions retained per Lambda Web Function. When this limit is reached, the oldest revisions not referenced by any endpoint are automatically deleted. | 
+| Runtime aliases per runtime | Each supported Region: 100 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/lambda/quotas/L-F795A0A3)  | The maximum number of runtime aliases that can be created in a single custom runtime. | 
+| Runtime versions per runtime | Each supported Region: 200 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/lambda/quotas/L-BB6FBFA0)  | The maximum number of runtime versions that can be created in a single custom runtime. | 
+| Runtimes | Each supported Region: 100 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/lambda/quotas/L-9F08B1A8)  | The maximum number of custom runtime resources that can be created in the current Region. | 
 | SQS Event Source Mapping throughput in default mode on Lambda Managed Instances | Each supported Region: 5 Megabytes/Second | No | The maximum data throughput (MB/s) per SQS event source mapping in default mode on Lambda Managed Instances. | 
 | Synchronous payload | Each supported Region: 6 Megabytes | No | The maximum size of an incoming synchronous invocation request or outgoing response. | 
 | Test events (console editor) | Each supported Region: 10 | No | The maximum amount of test events for a function through the console editor. | 

@@ -16,8 +16,8 @@ The `ecr-public` and `api.ecr-public` endpoints are used for calls to the Amazon
 
 | Region Name | Region | Endpoint | Protocol | 
 | --- | --- | --- | --- | 
-| US East (N. Virginia) | us-east-1 |  ecr-public.us-east-1.amazonaws.com <br /> ecr-public.us-east-1.api.aws <br /> api.ecr-public.us-east-1.amazonaws.com  | HTTPS<br />HTTPS<br />HTTPS | 
-| US West (Oregon) | us-west-2 |  ecr-public.us-west-2.amazonaws.com <br /> api.ecr-public.us-west-2.amazonaws.com  | HTTPS<br />HTTPS | 
+| US East (N. Virginia) | us-east-1 |  ecr-public.us-east-1.amazonaws.com <br /> ecr-premium.aws.com <br /> public.ecr.aws <br /> ecr-public.us-east-1.api.aws <br /> api.ecr-public.us-east-1.amazonaws.com <br /> ecr-public.aws.com <br /> gallery.ecr.aws  | HTTPS<br />HTTPS<br />HTTPS<br />HTTPS<br />HTTPS<br />HTTPS<br />HTTPS | 
+| US West (Oregon) | us-west-2 |  ecr-public.us-west-2.amazonaws.com  | HTTPS | 
 
 ## Service quotas
 <a name="ecr-public-quotas"></a>

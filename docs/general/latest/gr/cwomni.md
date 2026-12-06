@@ -42,6 +42,7 @@ The following are the service endpoints and service quotas for this service.
 | Omni dashboards per space | Each supported Region: 200 | No | The maximum number of Omni dashboards per space | 
 | Omni threads per principal per space | Each supported Region: 200 | No | The maximum number of Omni threads per principal per space | 
 | Org-wide domain grants per domain | Each supported Region: 100 | No | The maximum number of org-wide (domain) grants per domain | 
+| Rate of BatchGetOmniSloReport requests | Each supported Region: 10 | No | Retrieves the error budget report for up to 50 SLOs. | 
 | Rate of CreateAccessGrant requests | Each supported Region: 5 | No | Creates a new rich AccessGrant with optional field filters. | 
 | Rate of CreateAccessProfile requests | Each supported Region: 5 | No | Creates a new Access Profile within a space. | 
 | Rate of CreateAlert requests | Each supported Region: 5 | No | Creates a new alert within a space. | 
@@ -49,6 +50,7 @@ The following are the service endpoints and service quotas for this service.
 | Rate of CreateDomainAccessGrantForOrganization requests | Each supported Region: 5 | No | Creates an org-scoped ADMIN grant for a principal on the organization domain. | 
 | Rate of CreateIntegration requests | Each supported Region: 10 | No | Creates an integration with a third-party provider. Returns the integration | 
 | Rate of CreateOmniDashboard requests | Each supported Region: 5 | No | Creates a new dashboard within a space. | 
+| Rate of CreateOmniSlo requests | Each supported Region: 5 | No | Creates a new SLO within a space. | 
 | Rate of CreateOneTimeDeepLinkCode requests | Each supported Region: 50 | No | Generates a one-time code for deep link authentication. | 
 | Rate of CreateSpace requests | Each supported Region: 5 | No | Creates a new Space within a domain. | 
 | Rate of CreateView requests | Each supported Region: 10 | No | Creates a new SQL view. | 
@@ -60,6 +62,7 @@ The following are the service endpoints and service quotas for this service.
 | Rate of DeleteDomainForOrganization requests | Each supported Region: 5 | No | Deletes an organization-scoped domain. All Spaces must be deleted first. | 
 | Rate of DeleteIntegration requests | Each supported Region: 10 | No | Deletes an integration. Returns the resulting status. | 
 | Rate of DeleteOmniDashboard requests | Each supported Region: 5 | No | Removes a dashboard from a space. | 
+| Rate of DeleteOmniSlo requests | Each supported Region: 5 | No | Deletes an SLO by its identifier. | 
 | Rate of DeleteSpace requests | Each supported Region: 5 | No | Removes a Space and all associated resources. | 
 | Rate of DeleteView requests | Each supported Region: 10 | No | Deletes the specified view. | 
 | Rate of GetAccessGrant requests | Each supported Region: 5 | No | Retrieves the full detail of a single AccessGrant by ID. | 
@@ -72,8 +75,10 @@ The following are the service endpoints and service quotas for this service.
 | Rate of GetIntegration requests | Each supported Region: 10 | No | Returns the details of a single integration, identified by its identifier. | 
 | Rate of GetIntelligenceConfiguration requests | Each supported Region: 10 | No | Retrieves the intelligence configuration for the calling account. | 
 | Rate of GetOmniDashboard requests | Each supported Region: 5 | No | Retrieves a dashboard by ID within a space. | 
+| Rate of GetOmniSlo requests | Each supported Region: 25 | No | Retrieves a single SLO by its identifier. | 
 | Rate of GetSpace requests | Each supported Region: 5 | No | Retrieves details of a specific Space. | 
 | Rate of GetSpaceCredentialsForOrganization requests | Each supported Region: 5 | No | Vends space-scoped credentials for MA/DA in a member account. IAM\_DIRECT only. | 
+| Rate of GetSpaceDataAccess requests | Each supported Region: 50 | No | Returns temporary credentials for a space, scoped to the requested actions. | 
 | Rate of GetTelemetryQueryResults requests | Each supported Region: 20 | No | Returns the results for the specified query. | 
 | Rate of GetView requests | Each supported Region: 10 | No | Returns the definition and metadata of the specified view. | 
 | Rate of ListAccessGrants requests | Each supported Region: 5 | No | Returns AccessGrants within a space with optional filtering. | 
@@ -83,6 +88,7 @@ The following are the service endpoints and service quotas for this service.
 | Rate of ListDomains requests | Each supported Region: 5 | No | Returns all Domains visible to the caller. | 
 | Rate of ListIntegrations requests | Each supported Region: 10 | No | Lists the integrations in the account, optionally filtered by type, status. | 
 | Rate of ListOmniDashboards requests | Each supported Region: 5 | No | Returns dashboards within a space. | 
+| Rate of ListOmniSlos requests | Each supported Region: 25 | No | Lists SLOs within a space, optionally filtered by name, name prefix or identifier. | 
 | Rate of ListSpaces requests | Each supported Region: 5 | No | Returns all Spaces in the account. | 
 | Rate of ListSpacesForOrganization requests | Each supported Region: 5 | No | Lists all Spaces across all member accounts in the organization domain. | 
 | Rate of ListTelemetryFields requests | Each supported Region: 10 | No | Lists fields available for telemetry queries. | 
@@ -100,7 +106,9 @@ The following are the service endpoints and service quotas for this service.
 | Rate of UpdateDomainForOrganization requests | Each supported Region: 5 | No | Updates an organization-scoped domain. Must target the domains home region. | 
 | Rate of UpdateIntegration requests | Each supported Region: 10 | No | Updates an existing integration, identified by its id, ARN, or name. | 
 | Rate of UpdateOmniDashboard requests | Each supported Region: 5 | No | Updates an existing dashboard within a space. | 
+| Rate of UpdateOmniSlo requests | Each supported Region: 5 | No | Updates an existing SLO. | 
 | Rate of UpdateSpace requests | Each supported Region: 5 | No | Updates an existing Space within a domain. | 
 | Rate of UpdateView requests | Each supported Region: 10 | No | Updates an existing views definition and/or description. | 
+| SLOs per space | Each supported Region: 50 | No | The maximum number of SLOs per space | 
 
 For more information, see [CloudWatch Quotas](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_limits.html) in the *Amazon CloudWatch User Guide*.

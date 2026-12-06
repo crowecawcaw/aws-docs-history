@@ -25,7 +25,7 @@ The following are the service endpoints and service quotas for this service.
 | Asia Pacific (Malaysia) | ap-southeast-5 |  oam.ap-southeast-5.amazonaws.com <br /> oam.ap-southeast-5.api.aws  | HTTPS<br />HTTPS | 
 | Asia Pacific (Melbourne) | ap-southeast-4 |  oam.ap-southeast-4.amazonaws.com <br /> oam.ap-southeast-4.api.aws  | HTTPS<br />HTTPS | 
 | Asia Pacific (Mumbai) | ap-south-1 |  oam.ap-south-1.amazonaws.com <br /> oam.ap-south-1.api.aws  | HTTPS<br />HTTPS | 
-| Asia Pacific (New Zealand) | ap-southeast-6 |  oam.ap-southeast-6.amazonaws.com  | HTTPS | 
+| Asia Pacific (New Zealand) | ap-southeast-6 |  oam.ap-southeast-6.amazonaws.com <br /> oam.ap-southeast-6.api.aws  | HTTPS<br />HTTPS | 
 | Asia Pacific (Osaka) | ap-northeast-3 |  oam.ap-northeast-3.amazonaws.com <br /> oam.ap-northeast-3.api.aws  | HTTPS<br />HTTPS | 
 | Asia Pacific (Seoul) | ap-northeast-2 |  oam.ap-northeast-2.amazonaws.com <br /> oam.ap-northeast-2.api.aws  | HTTPS<br />HTTPS | 
 | Asia Pacific (Singapore) | ap-southeast-1 |  oam.ap-southeast-1.amazonaws.com <br /> oam.ap-southeast-1.api.aws  | HTTPS<br />HTTPS | 

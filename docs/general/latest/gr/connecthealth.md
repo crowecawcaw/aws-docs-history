@@ -11,7 +11,12 @@ The following are the service endpoints and service quotas for this service.
 ## Service endpoints
 <a name="connecthealth_region"></a>
 
-For information about Amazon Connect Health endpoints, see [Supported Regions](https://docs.aws.amazon.com/connecthealth/latest/userguide/what-is-service.html#supported-regions) in the *Amazon Connect Health User Guide*.
+
+| Region Name | Region | Endpoint | Protocol | 
+| --- | --- | --- | --- | 
+| US East (N. Virginia) | us-east-1 |  health-agent.us-east-1.api.aws  | HTTPS | 
+| US West (Oregon) | us-west-2 |  health-agent.us-west-2.api.aws  | HTTPS | 
+| Europe (London) | eu-west-2 |  health-agent.eu-west-2.api.aws  | HTTPS | 
 
 ## Service quotas
 <a name="connecthealth_quotas"></a>
