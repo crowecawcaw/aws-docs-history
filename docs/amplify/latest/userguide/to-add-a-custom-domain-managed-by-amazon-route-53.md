@@ -1,39 +1,66 @@
 
 
-# Adding a custom domain managed by Amazon Route 53
+# Use a Route 53 domain
 
-Amazon Route 53 is a highly available and scalable DNS service. For more information, see [Amazon Route 53](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html) in the *Amazon Route 53 Developer Guide*. If you already have a Route 53 domain, use the following instructions to connect your custom domain to your Amplify app.
+**Welcome to the new AWS Amplify**  
+Amplify now puts hosting, a Postgres database, and sign-in in one AWS account. Deploy from your terminal or from Git, check every change in a preview first, and roll back in one step if something breaks.  
+Looking for Amplify Hosting? See the [Amplify Hosting User Guide](https://docs.aws.amazon.com/amplify/hosting/userguide/welcome.html).
 
-**To add a custom domain managed by Route 53**
+If your domain’s DNS is in an Amazon Route 53 hosted zone in the same AWS account as your app, AWS Amplify manages the domain’s DNS records for you. You don’t add any records yourself.
 
-1. Sign in to the AWS Management Console and open the [Amplify console](https://console.aws.amazon.com/amplify/).
+The hosted zone can be for the domain itself or for a domain above it. For example, a hosted zone for `example.com` also covers `www.example.com` and `staging.example.com`.
 
-1. Choose your app that you want to connect to a custom domain.
+Amplify writes the records that the domain needs into the hosted zone: the records for AWS Certificate Manager (ACM) certificate validation and the records that route the domain’s traffic to your app.
 
-1. In the navigation pane, choose **Hosting**, **Custom domains**.
+For the other DNS modes, see [Use a custom domain](custom-domains.md).
 
-1. On the **Custom domains** page, choose **Add domain**.
+## Add a Route 53 domain in the console
+<a name="route-53-domain-console"></a>
 
-1. Enter the name of your root domain. For example, if the name of your domain is **https://example.com**, enter **example.com**.
+1. Sign in to the Amplify console.
 
-   As you start typing, any root domains that you already manage in Route 53 appear in the list. You can choose the domain you want to use from the list. If you don't already own the domain and it is available, you can purchase the domain in [Amazon Route 53](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/domain-register.html). 
+1. Choose an app.
 
-1. After you enter your domain name, choose **Configure domain**.
+1. In the left navigation pane, choose **Domains**.
 
-1. By default, Amplify automatically creates two subdomain entries for your domain. For example, if your domain name is **example.com**, you will see the subdomains **https://www.example.com** and **https://example.com** with a redirect set up from the root domain to the **www** subdomain.
+1. Choose **Add custom domain**.
 
-   (Optional) You can modify the default configuration if you want to add subdomains only. To change the default configuration, choose **Rewrites and redirects** from the navigation pane, then configure your domain.
+1. For **Domain name**, choose your domain from the list of your Route 53 domains, or enter a subdomain of one of them. Then choose **Select domain**.
 
-1. Choose the SSL/TLS certificate to use. You can either use the default managed certificate that Amplify provisions for you, or a custom third-party certificate that you have imported into AWS Certificate Manager.
-   + Use the default Amplify managed certificate.
+   Because the domain is in a Route 53 hosted zone in your account, the console doesn’t ask how to manage DNS.
 
-     1. Choose **Amplify managed certificate**.
-   + Use a custom third-party certificate.
-
-     1. Choose **Custom SSL certificate**.
-
-     1. Select the certificate to use from the list.
+1. For **Target**, do one of the following:
+   + Choose **Connect to an environment**, and then choose the environment. Only environments that have a successful deployment are listed. For an apex domain, such as `example.com`, you can also select **Also create www. subdomain**.
+   + Choose **Redirect to another domain**, and then choose the redirect type and the target domain.
 
 1. Choose **Add domain**.
-**Note**  
-It can take up to 24 hours for the DNS to propagate and to issue the certificate. For help with resolving errors that occur, see [Troubleshooting custom domains](custom-domain-troubleshoot-guide.md).
+
+The domain’s details open, and show the activation progress.
+
+## Add a Route 53 domain using the CLI
+<a name="route-53-domain-cli"></a>
+
+The following AWS CLI command adds `www.example.com` to the `production` environment.
+
+```bash
+aws amplifygen3 domain add www.example.com --env production
+```
+
+When you omit `--dns-type`, the CLI checks whether the domain, or a domain above it, has a public Route 53 hosted zone in your account. If it does, the CLI uses Route 53, with the most specific hosted zone. The CLI ignores private hosted zones, and if the lookup fails, it uses external DNS. To choose Route 53 explicitly, pass `--dns-type route53`.
+
+To wait until the domain is active, run the following command:
+
+```bash
+aws amplifygen3 domain verify www.example.com --watch
+```
+
+For more information, see [Check verification status](customize-your-app-custom-domains-verify.md).
+
+## Remove a Route 53 domain
+<a name="route-53-domain-remove"></a>
+
+When you remove a Route 53 domain, Amplify removes the DNS records that it created in your hosted zone.
+
+```bash
+aws amplifygen3 domain remove www.example.com
+```

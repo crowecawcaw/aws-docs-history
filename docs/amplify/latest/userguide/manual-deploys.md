@@ -1,77 +1,76 @@
 
 
-# Deploying an application to Amplify without a Git repository
+# Deploy without Git
 
-Manual deployments enable you to publish your web app with Amplify Hosting without connecting a Git provider. You can drag and drop a zipped folder from your desktop and host your site in seconds. Alternatively, you can reference assets in an Amazon S3 bucket or specify a public URL to the location where your files are stored.
+**Welcome to the new AWS Amplify**  
+Amplify now puts hosting, a Postgres database, and sign-in in one AWS account. Deploy from your terminal or from Git, check every change in a preview first, and roll back in one step if something breaks.  
+Looking for Amplify Hosting? See the [Amplify Hosting User Guide](https://docs.aws.amazon.com/amplify/hosting/userguide/welcome.html).
 
-**Note**  
-Manual deployments have a maximum .zip file size limit of 5GB due to Amazon S3 copy operation constraints. If any of your build artifacts exceed this size, consider breaking them into smaller archives or using an alternative deployment method.
+You can deploy an app without connecting a Git repository. You can upload a .zip file of your source code, or upload a prebuilt app. You can do this in the AWS Amplify console or with the CLI.
 
-For Amazon S3, you can also set up AWS Lambda triggers to update your site each time new assets are uploaded. See the [Deploy files stored on Amazon S3, Dropbox, or your Desktop to the AWS Amplify console](https://aws.amazon.com/blogs/mobile/deploy-files-s3-dropbox-amplify-console/) blog post for more details about setting up this scenario.
+By default, Amplify runs your install and build commands to create the deployment. This is a source-code deploy. Even on a source-code deploy, Amplify optimizes artifacts for performance. Amplify counts this optimization as build minutes.
 
-Amplify Hosting does not support manual deploys for server-side rendered (SSR) apps. For more information, see [Deploying server-side rendered applications with Amplify Hosting](server-side-rendering-amplify.md).
+To skip the build and upload your files as is, deploy a prebuilt app. When you deploy a prebuilt app, Amplify runs no install or build commands. Amplify always leaves out `.git`. A `.gitignore` or `.amplifyignore` file inside the directory still applies, except to `node_modules`, which is always uploaded, so a server bundle ships with the dependencies it needs at runtime. A `.zip` file is uploaded as is. Include everything your app needs at runtime.
 
-## Drag and drop manual deployments
-<a name="drag-and-drop"></a>
+## Package your code into a .zip file
+<a name="_package_your_code_into_a_zip_file"></a>
 
-**To manually deploy an app using drag and drop**
+After you’ve prepared your code, package it into a .zip file.
 
-1. Sign in to the AWS Management Console and open the [Amplify console](https://console.aws.amazon.com/amplify/).
+To package your code into a .zip file, do the following:
 
-1. In the upper right corner, choose **Create new app**.
+macOS or Linux (terminal)  
 
-1. On the **Start building with Amplify** page, choose **Deploy without Git**. Then, choose **Next**.
+```bash
+zip -r my-app my-app/
+```
 
-1. On the **Start a manual deployment** page, for **App name**, enter the name of your app.
+macOS or Windows Explorer desktop  
+When you create a `.zip` file using the desktop, make sure you zip the files and subfolders themselves, rather than zipping the parent folder. The desktop view does not display files and folders with names that begin with a period (.). If your app code has a hidden folder, such as `./build`, use the command line to create a .zip file.
 
-1. For **Branch name**, enter a meaningful name, such as **development** or **production**.
+## Upload your code using the console
+<a name="_upload_your_code_using_the_console"></a>
 
-1. For **Method**, choose **Drag and drop**.
+After you create a .zip file, you can upload your code to Amplify.
 
-1. Either drag and drop a folder from your desktop onto the drop zone or use **Choose .zip folder** to select the file from your computer. The file that you drag and drop or select must be a a zipped folder that contains the contents of your build output.
+To upload your code:
 
-1. Choose **Save and deploy**.
+1. Sign in to the Amplify console.
 
-## Amazon S3 or URL manual deployment
-<a name="amazon-s3-or-any-url"></a>
+1. For create app, choose **Upload code**.
 
-**Note**  
-If you are deploying a static website from S3, the following procedure requires that you upload a zipped folder with the contents of your build output to your S3 bucket. We recommend that you deploy a static website directly from S3 using the bucket name and prefix. For more information about this simplified process, see [Deploying a static website to Amplify from an Amazon S3 bucket](deploy-website-from-s3.md).
+1. For **Upload file**, either drag and drop your .zip file from your desktop to the drop zone, or use **Choose file** to select the file from your computer.
 
-**To manually deploy an app from Amazon S3 or a public URL**
+1. For **App name**, enter a name for your app.
 
-1. Sign in to the AWS Management Console and open the [Amplify console](https://console.aws.amazon.com/amplify/).
+1. For **Root directory**, enter the root directory. Keep the directory as `./` unless you have a reason to change it.
 
-1. In the upper right corner, choose **Create new app**.
+1. (Optional) If you want to configure optional settings, use the dropdown buttons to configure the optional settings.
+   + To add environment variables, enter them in this section.
+   + To configure advanced settings, you can set a specific IAM role to have access to AWS resources during build and runtime. We recommend keeping the default value and letting Amplify create a new role for your app. This role always has the correct permissions to access the necessary AWS resources during build and runtime.
 
-1. On the **Start building with Amplify** page, choose **Deploy without Git**. Then, choose **Next**.
+1. Choose **Create and Deploy**.
 
-1. On the **Start a manual deployment** page, for **App name**, enter the name of your app.
+## Deploy a prebuilt app using the CLI
+<a name="_deploy_a_prebuilt_app_using_the_cli"></a>
 
-1. For **Branch name**, enter a meaningful name, such as **development** or **production**.
+You can deploy a prebuilt app without connecting a Git repository. First, create an app, then build your app locally and deploy your prebuilt app.
 
-1. For **Method**, choose either **Amazon S3** or **Any URL**.
+The following AWS CLI command creates an app:
 
-1. The procedure for uploading your files depends on the upload method.
-   + Amazon S3
+```bash
+aws amplifygen3 create --name my-app
+```
 
-     1. For **S3 location of objects to host**, choose **Browse S3**. Then, select the name of the Amazon S3 bucket from the list. Access control lists (ACLs) must be enabled for the bucket you select. For more information, see [Troubleshooting Amazon S3 bucket access for manual deployments](#troubleshooting-s3-bucket-access).
+After you build your app locally, deploy your prebuilt app with the `--prebuilt` option. Amplify uploads your files as is and runs no install or build commands, so include everything your app needs at runtime, such as `node_modules`.
 
-     1. Select the name of the .zip file to deploy.
+```bash
+aws amplifygen3 deploy --prebuilt --env production
+```
 
-     1. Choose **Choose prefix**.
-   + Any URL
+For the full command syntax, see [CLI reference](aws-cli-support-chapter.md).
 
-     1. For **Resource URL**, enter the URL to the .zip file to deploy.
+## Update an app you deployed without Git
+<a name="_update_an_app_you_deployed_without_git"></a>
 
-1. Choose **Save and deploy**.
-
-**Note**  
-When you create the zipped folder, make sure you zip the contents of your build output and not the top level folder. For example, if your build output generates a folder named “build” or “public”, first navigate into that folder, select all of the contents, and zip it from there. If you do not do this, you will see an “Access Denied” error because the site's root directory will not be initialized properly.
-
-### Troubleshooting Amazon S3 bucket access for manual deployments
-<a name="troubleshooting-s3-bucket-access"></a>
-
-When you create an Amazon S3 bucket, you use its Amazon S3 Object Ownership setting to control whether access control lists (ACLs) are enabled or disabled for the bucket. To manually deploy an app to Amplify from an Amazon S3 bucket, ACLs must be enabled on the bucket.
-
-If you get an `AccessControlList` error when you deploy from an Amazon S3 bucket, the bucket was created with ACLs disabled and you must enable them in the Amazon S3 console. For instructions, see [Setting Object Ownership on an existing bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-ownership-existing-bucket.html?icmpid=docs_s3_hp-edit-object-ownership-page) in the *Amazon Simple Storage Service User Guide*.
+To update an app that you deployed without Git, create a new deployment the same way you created the first one. Upload a new .zip file in the console, or run the deploy command again. For more information, see [Create a new deployment](deploy-your-app-deployments.md).

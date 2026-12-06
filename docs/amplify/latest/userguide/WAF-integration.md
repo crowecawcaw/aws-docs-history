@@ -1,23 +1,44 @@
 
 
-# Firewall support for Amplify hosted sites
+# Firewall
 
-Firewall support for Amplify hosted sites enables you to protect your web applications with a direct integration with AWS WAF. AWS WAF allows you to configure a set of rules, called a web access control list (web ACL), that allow, block, or monitor (count) web requests based on customizable web security rules and conditions that you define. When you integrate your Amplify app with AWS WAF, you gain more control and visibility into the HTTP traffic accepted by your app. To learn more about AWS WAF, see [How AWS WAF Works](https://docs.aws.amazon.com/waf/latest/developerguide/how-aws-waf-works.html) in the *AWS WAF Developer Guide*. 
+**Welcome to the new AWS Amplify**  
+Amplify now puts hosting, a Postgres database, and sign-in in one AWS account. Deploy from your terminal or from Git, check every change in a preview first, and roll back in one step if something breaks.  
+Looking for Amplify Hosting? See the [Amplify Hosting User Guide](https://docs.aws.amazon.com/amplify/hosting/userguide/welcome.html).
 
-Firewall support is available in all AWS Regions in which Amplify Hosting operates. This integration falls under an AWS WAF global resource, similar to CloudFront. Web ACLs can be attached to multiple Amplify Hosting apps, but they must reside in the same Region.
+The Amplify managed firewall protects every Amplify app. It uses AWS WAF (AWS Web Application Firewall), a managed cloud web application firewall service, with a set of AWS recommended protections that do the following:
++ Block IP addresses of potential threats, based on Amazon internal threat intelligence.
++ Protect against the most common vulnerabilities in web applications, as described in the [OWASP Top 10](https://owasp.org/www-project-top-ten/).
++ Defend against malicious actors who try to discover application vulnerabilities.
 
-You can use AWS WAF to protect your Amplify app from common web exploits, such as SQL injection and cross-site scripting. These could affect your app's availability and performance, compromise security, or consume excessive resources. For example, you can create rules to allow or block requests from specified IP address ranges, requests from CIDR blocks, requests that originate from a specific country or region, or requests that contain unexpected SQL code or scripting.
+Every app also has built-in distributed denial of service (DDoS) protection. Both are included at no additional cost, and you do not need to configure anything. Use the default rules unless you need rules that the Amplify managed firewall does not provide.
 
-You can also create rules that match a specified string or a regular expression pattern in HTTP headers, method, query string, URI, and the request body (limited to the first 8 KB). Additionally, you can create rules to block events from specific user agents, bots, and content scrapers. For example, you can use rate-based rules to specify the number of web requests that are allowed by each client IP in a trailing, continuously updated, 5-minute period.
+## Amplify managed firewall
+<a name="customize-your-app-firewall-sbd"></a>
 
-To learn more about the types of rules that are supported and additional AWS WAF features, see the [AWS WAF Developer Guide](https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html) and the [AWS WAF API Reference](https://docs.aws.amazon.com/waf/latest/APIReference/API_Types_AWS_WAFV2.html).
+By default, the Amplify managed firewall protects your app. Requests that do not match a blocking rule reach your app. You do not need to do anything. Amplify applies these rules automatically when you create an app. The Amplify managed firewall includes the following rules.
 
-**Important**  
-Security is a shared responsibility between AWS and you. AWS WAF isn't the solution to all internet security issues and you must configure it to meet your security and compliance objectives. To help you understand how to apply the shared responsibility model when using AWS WAF, see [Security in your use of the AWS WAF service](https://docs.aws.amazon.com/waf/latest/developerguide/security.html).
 
-**Topics**
-+ [Enabling AWS WAF for an Amplify application in the AWS Management Console](getting-started-using-waf.md)
-+ [Disassociate a web ACL from an Amplify application](disassociate-web-acl.md)
-+ [Enabling AWS WAF for an Amplify application using the AWS CDK](amplify-waf-CDK.md)
-+ [How Amplify integrates with AWS WAF](amplify-waf-configuration.md)
-+ [Firewall pricing for Amplify applications](waf-pricing.md)
+| Rule | Description | 
+| --- | --- | 
+| Known bad inputs | Blocks request patterns associated with exploitation or discovery of vulnerabilities, using the AWS Managed Rules group `AWSManagedRulesKnownBadInputsRuleSet`. See [Known bad inputs managed rule group](https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-baseline.html#aws-managed-rule-groups-baseline-known-bad-inputs) in the *AWS WAF Developer Guide*. | 
+| Amazon IP reputation list | Blocks requests from IP addresses that Amazon threat intelligence identifies as malicious, using the AWS Managed Rules group `AWSManagedRulesAmazonIpReputationList`. See [Amazon IP reputation list managed rule group](https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-ip-rep.html#aws-managed-rule-groups-ip-rep-amazon) in the *AWS WAF Developer Guide*. | 
+| Core rule set (CRS) | Blocks common web exploits, such as cross-site scripting and file inclusion, using the AWS Managed Rules group `AWSManagedRulesCommonRuleSet`. See [Core rule set (CRS) managed rule group](https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-baseline.html#aws-managed-rule-groups-baseline-crs) in the *AWS WAF Developer Guide*. | 
+
+Many tools send requests without a `User-Agent` header by default. If you call your app from a script or a server, set a `User-Agent` header.
+
+The same firewall protects your frontend and your backend.
+
+To keep credentials private, the Amplify managed firewall hashes the `authorization`, `cookie`, `x-api-key`, `apikey`, and `x-amplifygen3-session` request headers in firewall logs and sampled requests. It also replaces the query string, which can contain tokens and signed URL signatures. The raw values never appear. Your app still receives the original request.
+
+### Request body inspection
+<a name="customize-your-app-firewall-body"></a>
+
+At no additional cost, the Amplify managed firewall inspects the request headers and the request body. For the body, it uses the AWS WAF default inspection limit for CloudFront, 16 KB, which covers typical form submissions and API calls. For more information about this limit and how AWS WAF handles larger request bodies, see [Oversize web request components in AWS WAF](https://docs.aws.amazon.com/waf/latest/developerguide/waf-oversize-request-components.html) in the *AWS WAF Developer Guide*.
+
+For large uploads, such as images, videos, and documents, upload files directly to Amazon S3 with a presigned URL instead of sending them through your app. Your app creates the presigned URL, and the client uploads the file to Amazon S3. For instructions on creating presigned URLs, see [Uploading objects with presigned URLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/PresignedUrlUploadObject.html) in the *Amazon S3 User Guide*.
+
+## DDoS protection
+<a name="_ddos_protection"></a>
+
+AWS Shield Standard is automatically enabled at no extra charge for your AWS Amplify app, guarding against common volumetric and protocol attacks (such as UDP reflection and TCP SYN floods) at the network and transport layers (layer 3 and 4). This protection is always on and requires no configuration. All incoming packets to your app are inspected by a fully inline DDoS mitigation system, and traffic is never rerouted to a scrub center or external proxy network to be evaluated. As a result, AWS Shield adds no observable latency to your app’s traffic.

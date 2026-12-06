@@ -1,38 +1,246 @@
 
 
-# Restricting access to an Amplify app's branches
+# Access control
 
-If you are working on unreleased features, you can password protect feature branches to restrict access to specific users. When access control is set on a branch, users are prompted for a user name and password when they attempt to access the URL for the branch.
+**Welcome to the new AWS Amplify**  
+Amplify now puts hosting, a Postgres database, and sign-in in one AWS account. Deploy from your terminal or from Git, check every change in a preview first, and roll back in one step if something breaks.  
+Looking for Amplify Hosting? See the [Amplify Hosting User Guide](https://docs.aws.amazon.com/amplify/hosting/userguide/welcome.html).
 
-You can set a password that applies to an individual branch or globally to all connected branches. When access control is enabled at both the branch and global level, the branch level password takes precedence over a global (application) level password.
+Access control decides who can open the deployments of an environment. When you turn it on, Amplify sends visitors who are not signed in to your identity provider. Only people that the provider admits can see the site.
 
-Amplify throttles failed requests that are attempting to access password protected resources. This behavior protects applications against dictionary attacks or other attempts to read data behind access controls.
+Access control replaces the shared branch password of classic Amplify Hosting. Visitors sign in with their own identity from AWS IAM Identity Center or an OpenID Connect (OIDC) provider. Amplify has no sign-up form and no user list for access control.
 
-Use the following procedure to set a password to restrict access to an Amplify app's branches.
+You manage access control with the `aws amplifygen3 access-control` command. You can also use the alias `aws amplifygen3 ac`. Access control has two levels.
++ The app has one identity provider. It sets how visitors sign in. It applies to every environment.
++ Each environment has its own switch, scope, and access rule. These set what the sign-in protects.
 
-**To set passwords on feature branches**
+There is no app-wide switch. You turn access control on or off for each environment.
 
-1. Sign in to the AWS Management Console and open the [Amplify console](https://console.aws.amazon.com/amplify/).
+**Warning**  
+The `access-control disable` command does not ask for confirmation. It makes every deployment in the environment public. Confirm that you want this before you run the command.
 
-1. Choose the app you want to set feature branch passwords on.
+## What access control does not cover
+<a name="access-control-limits"></a>
 
-1. In the navigation pane, choose **Hosting**, and then choose **Access control**.
+Access control protects the website of your app. It does not protect the app’s backend.
 
-1. In the **Access control settings** section, choose **Manage access**.
+The backend answers any request that carries your publishable key at `AMPLIFY_BACKEND_URL`, in every environment. That URL is on its own host. Access control never covers it. Do not use access control to keep backend data private. Grants and row level security (RLS) policies decide what a request can read and change. For more information, see [Secure your data](backend-rls.md).
 
-1. On the **Manage access control** page, do one of the following.
-   + To set a username and password that applies to all connected branches
+Access control is also separate from the sign-in of your app’s own users. For more information, see [Authentication](backend-auth.md). An app can use both. Signing in at the gate does not sign the visitor in to the backend.
 
-     1. Turn on **Manage access for all branches**. For example, if you have **main**, **dev**, and **feature** branches connected, you can apply the same username and password for all branches.
-   + To set a a username and password that applies to an individual branch
+## Choose an identity source
+<a name="access-control-identity"></a>
 
-     1. Turn off **Manage access for all branches**.
+Each app has exactly one identity provider. You set it once, and every environment with access control uses it. You can choose one of two types.
 
-     1. Locate the branch that you want to manage. For **Access settings** choose **Restricted-password required**.
 
-     1. For **Username**, enter a username.
+| Type | Description | 
+| --- | --- | 
+|  `team`  | AWS IAM Identity Center. This is the default type. It needs no client secret and no callback URL. It admits any authenticated user. It does not support access rules that use claims. | 
+|  `oidc`  | Your own OpenID Connect provider, such as Amazon Cognito, Okta, Auth0, Microsoft Entra ID, or Clerk. You supply an issuer URL, a client ID, and a client secret. | 
 
-     1. For **Password**, enter a password.
-   + Choose **Save**.
+You must set the identity provider before you can turn on access control for an environment. The `enable` command does not set up a provider.
 
-1. If you are managing access control for a server-side rendered (SSR) app, redeploy the app by performing a new build from your Git repository. This step is required to enable Amplify to apply your access control settings.
+### Use IAM Identity Center
+<a name="access-control-identity-team"></a>
+
+The following command sets IAM Identity Center as the provider. It uses the Identity Center instance of your account. If your account has no instance, the command fails. Set up Identity Center first, or use an OIDC provider.
+
+```bash
+aws amplifygen3 access-control edit --type team
+```
+
+### Use an OIDC provider
+<a name="access-control-identity-oidc"></a>
+
+Before you start, get these values from your provider.
++ The issuer URL, for example `https://login.example.com`.
++ The client ID.
++ The client secret.
+
+Add the following callback URL to the allowed callback URLs (or the equivalent setting) of your provider client. The URL is the same for every app and environment.
+
+```text
+https://auth.amplify.app/callback
+```
+
+The following command sets the provider. The `--client-secret` flag prompts you for the secret and hides what you type, so the secret never appears on the command line or in your shell history. Amplify stores the secret in AWS Secrets Manager.
+
+```bash
+aws amplifygen3 access-control edit \
+  --type oidc \
+  --issuer https://login.example.com \
+  --client-id 0oaabc123 \
+  --client-secret
+```
+
+An `oidc` provider needs `--issuer`, `--client-id`, and either `--client-secret` or `--client-secret-arn`. Use `--client-secret-arn` to read the secret from a Secrets Manager secret that you manage. The CLI reads the secret value once, so run the command again after you rotate the secret. The identity provider must answer a request to its `.well-known/openid-configuration` address within 3 seconds. The issuer endpoints must be public HTTPS addresses.
+
+Most providers work with the default settings. Use the following options only when your provider needs different settings.
+
+
+| Option | Default | Use it when | 
+| --- | --- | --- | 
+|  `--token-type <id\|access>`  |  `id`  | Your provider puts claims in the access token, not the ID token. | 
+|  `--authorization-endpoint <url>`  | Found by discovery | The authorization endpoint in the provider’s discovery document is wrong. | 
+|  `--token-endpoint <url>`  | Found by discovery | The token endpoint in the provider’s discovery document is wrong. | 
+|  `--grant-type <code\|code-with-pkce>`  |  `code-with-pkce`  | Your provider does not support PKCE. | 
+|  `--refresh-token-strategy <offline-access-scope\|no-scope>`  |  `no-scope`  | Your provider issues refresh tokens only for the `offline_access` scope. With the default, visitors sign in again each time their token expires. | 
+|  `--authorize-request-param <key=value>`  | None | You must add a query parameter to the authorization request, for example `prompt=select_account`. You can repeat the option. | 
+|  `--token-request-param <key=value>`  | None | You must add a form parameter to the token request. You can repeat the option. | 
+|  `--token-validation <aud>`  | None | You want to check the `aud` value of the token. You can repeat the option up to 10 times. | 
+
+### Replace or remove the identity provider
+<a name="access-control-identity-change"></a>
+
+To replace an OIDC provider, run the `edit` command again with the new values. You must supply the client secret each time. The old provider keeps serving visitors until the new one is active. Add `--watch --timeout 10m` to wait for the change. If the change fails, the status is `ROLLED_BACK` and the old provider keeps serving.
+
+Amplify does not replace an existing provider in place with an IAM Identity Center provider. To move to Identity Center, or to change the Identity Center provider, do these steps.
+
+1. Note the scope of each environment. Run `aws amplifygen3 access-control get --env <environment>` for each one. Disabling access control clears the scope, rule, and conditions.
+
+1. Confirm that you accept the loss of protection. Each environment is public until you turn access control on again.
+
+1. Disable access control on each environment, and wait until `aws amplifygen3 access-control list` shows none enabled.
+
+1. Remove the provider with `aws amplifygen3 access-control edit --clear`.
+
+1. Set the new provider with `aws amplifygen3 access-control edit --type team`.
+
+1. Turn access control on again for each environment.
+
+The `--clear` command fails if any environment still has access control on. Disabling does not clear the provider by itself.
+
+## Turn access control on or off for an environment
+<a name="access-control-enable"></a>
+
+To turn on access control, run the `enable` command with the environment name. The following command requires sign-in for every deployment in the `preview` environment.
+
+```bash
+aws amplifygen3 access-control enable --env preview
+```
+
+The command waits about 3 seconds for the result. To wait until the environment is ready, add `--watch`. In an agent or CI session, `--watch` stops after 60 seconds unless you also set `--timeout`. Repeat `--env` to change more than one environment.
+
+```bash
+aws amplifygen3 access-control enable --env preview --env staging --watch --timeout 10m
+```
+
+Each environment finishes on its own. A failure in one environment does not stop the others. The command exits with code `0` when every environment is done. It exits with `10` when none failed and at least one is still turning on. This is not a failure. Check the state with `aws amplifygen3 access-control get --env <environment>` until the status is `ENABLED`. Do not run `enable` again to wait, because the command is refused while the environment is turning on.
+
+The `enable` command fails if the environment already has access control on. In that case, use `edit` with `--env`.
+
+To turn access control off, run the `disable` command.
+
+**Warning**  
+The `disable` command runs at once and does not ask for confirmation. Every deployment in the environment becomes public. The command clears the scope, rule, and conditions of the environment, so you must set them again when you turn access control on. The app’s identity provider stays in place.
+
+```bash
+aws amplifygen3 access-control disable --env preview
+```
+
+By default, the removal finishes in the background. Add `--watch --timeout 10m` to wait until the environment reaches the `DISABLED` state. If the environment has no access control, the command succeeds.
+
+## Choose which deployments require sign-in
+<a name="access-control-scope"></a>
+
+The `--scope` option sets which deployments of an environment require sign-in. The default is `all`.
+
+
+| Scope | What requires sign-in | Use it for | 
+| --- | --- | --- | 
+|  `all`  | Every deployment, including the active deployment. | Private internal apps and preview environments. | 
+|  `non-active`  | Only the non-active deployment URLs. The active deployment stays public. | A production environment that serves the public and keeps old deployment URLs private. | 
+
+The following command keeps the active deployment of `production` public.
+
+```bash
+aws amplifygen3 access-control enable --env production --scope non-active
+```
+
+To change the scope of an environment that already has access control on, use `edit` with `--env`. The following commands lock down production during an incident, and then restore the normal scope.
+
+```bash
+aws amplifygen3 access-control edit --env production --scope all
+aws amplifygen3 access-control edit --env production --scope non-active
+```
+
+A gated deployment has no password, path exemption, or bypass token. Every request is sent to sign-in, including requests to your API routes and requests that have an `Authorization` header. A CI job or an end-to-end test cannot reach a gated URL. Run such tests against a deployment that the scope leaves public, or against an environment without access control.
+
+An old deployment URL keeps serving its deployment until the deployment expires. The `non-active` scope keeps these URLs private.
+
+## Limit access with rules
+<a name="access-control-rules"></a>
+
+An access rule decides which signed-in users can open a gated deployment. Set it with `--rule` when you turn access control on, or change it later with `edit --env`.
+
+
+| Rule | Description | 
+| --- | --- | 
+|  `any-authenticated-user`  | Anyone who signs in can open the site. This is the default. | 
+|  `user-claims`  | Only users whose token has a claim that matches a condition can open the site. You must also set `--rule-conditions`. | 
+
+The `user-claims` rule needs an `oidc` provider. With the `team` provider, the command fails with the error `USER_CLAIMS rules are not supported with IDC identity providers. Only ANY_AUTHENTICATED_USER is supported.` If you set a condition on a standard OIDC claim that the provider does not list in `claims_supported` in its discovery document, the command also fails.
+
+A condition has three fields. All three are required.
+
+
+| Field | Description | 
+| --- | --- | 
+|  `key`  | The name of the claim. | 
+|  `operator`  | One of `equals`, `contains`, `begins-with`, or `ends-with`. The `equals` operator is case-sensitive. | 
+|  `value`  | The text to match. The text is literal. The `*` character is not a wildcard. | 
+
+A rule takes 1 to 25 conditions. A user is admitted when the user matches any one of them. Conditions are combined with OR, not AND, so each new condition widens access.
+
+The following command admits users whose `email` claim ends with `@example.com`.
+
+```bash
+aws amplifygen3 access-control enable --env staging \
+  --rule user-claims \
+  --rule-conditions '[{"key":"email","operator":"ends-with","value":"@example.com"}]'
+```
+
+To admit an email domain, use `ends-with` with the value `@domain`. Do not use `contains`. The value `@example.com` with `contains` also matches `attacker@example.com.evil.net`.
+
+Each update replaces the whole list of conditions. To add or remove a condition, pass the complete list that you want. The following command admits an email domain and one extra address.
+
+```bash
+aws amplifygen3 access-control edit --env staging \
+  --rule user-claims \
+  --rule-conditions '[{"key":"email","operator":"ends-with","value":"@example.com"},{"key":"email","operator":"equals","value":"contractor@example.net"}]'
+```
+
+## View and verify access control
+<a name="access-control-view"></a>
+
+The following command shows the identity provider and every environment that has access control on, with the scope, rule, and status of each. It never shows the client secret.
+
+```bash
+aws amplifygen3 access-control get
+```
+
+The following command shows the scope, rule, rule conditions, status, and times for one environment. It fails if the environment never had access control. You can pass the conditions that it prints back to `edit` or `enable`.
+
+```bash
+aws amplifygen3 access-control get --env preview
+```
+
+The following command lists the environments that have access control. Read the `STATUS` column. An environment that you turned off shows `DISABLED` until Amplify cleans up its record.
+
+```bash
+aws amplifygen3 access-control list
+```
+
+After `enable` prints a success line, a content delivery network (CDN) can serve a page that it cached before, without sign-in, for a short time. In a test, this took about 30 seconds. To confirm that anonymous access is denied, request the site without credentials and look for a `302` response that points to sign-in.
+
+```bash
+curl -sI https://<environment-host>/
+```
+
+Pages behind access control are not cached. Amplify sends each allowed response with `Cache-Control: private, no-store`.
+
+## Limits
+<a name="access-control-quotas"></a>
+
+A site with access control supports up to 200 transactions per second (TPS) of authorization checks. Amplify caches the decision for a signed-in visitor for up to 5 seconds, so the limit counts new checks and not page requests. Above this rate, a request that needs a new check can fail with HTTP 500. Plan for this limit before you turn on access control for a production environment, and in particular before you lock down production, when all page traffic goes through the gate.

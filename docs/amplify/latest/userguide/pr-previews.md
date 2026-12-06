@@ -1,60 +1,60 @@
 
 
-# Web previews for pull requests
+# Pull requests for your Amplify app
 
-Web previews offer development and quality assurance (QA) teams a way to preview changes from pull requests (PRs) before merging code to a production or integration branch. Pull requests let you tell others about changes you’ve pushed to a branch in a repository. After a pull request is opened, you can discuss and review the potential changes with collaborators and add follow-up commits before your changes are merged into the base branch.
+**Welcome to the new AWS Amplify**  
+Amplify now puts hosting, a Postgres database, and sign-in in one AWS account. Deploy from your terminal or from Git, check every change in a preview first, and roll back in one step if something breaks.  
+Looking for Amplify Hosting? See the [Amplify Hosting User Guide](https://docs.aws.amazon.com/amplify/hosting/userguide/welcome.html).
 
-A web preview deploys every pull request made to your repository to a unique preview URL which is completely different from the URL your main site uses. For apps with backend environments provisioned using the Amplify CLI or Amplify Studio, every pull request (**private Git repositories only**) creates a temporary backend that is deleted when the PR is closed.
+## Pull request previews
+<a name="_pull_request_previews"></a>
 
-When web previews are turned on for your app, each PR counts toward the Amplify quota of 50 branches per app. To avoid exceeding this quota, make sure to close your PRs. For more information about quotas, see [Amplify Hosting service quotas](quotas-chapter.md).
+If your app code is stored in GitHub or GitLab, Amplify supports advanced pull request settings. If someone opens a pull request on your repository, Amplify will automatically trigger a deployment to the preview environment. Amplify will then post a comment on the pull request with the deployment details and a link to the Amplify console. As the deployment status changes, Amplify will update that comment.
 
-**Note**  
-Currently, the `AWS_PULL_REQUEST_ID` environment variable is not available when using AWS CodeCommit as your repository provider.
+Finally, when the deployment completes, Amplify adds the pull request’s own preview URL to the pull request. You can also see the deployment status described as "GitHub Checks". If the pull request is updated with new commits, the process will repeat.
 
-**Web preview security**
+An environment deploys a pull request from your repository when it tracks the pull request’s source branch and has `--deploy-on-pull-request` enabled. When you connect a repository, the `preview` environment has both. For the settings, see [Choose the events that start a deployment](continuous-deployment.md#continuous-deployment-triggers).
 
-For security purposes, you can enable web previews on all apps with private repositories, but not on all apps with public repositories. If your Git repository is public, you can set up previews only for apps that don't require an IAM service role. For example, apps with backends and apps that are deployed to the `WEB_COMPUTE` hosting platform require an IAM service role. Therefore, you can't enable web previews for these types of apps if their repository is public. Amplify enforces this restriction to prevent third parties from submitting arbitrary code that would run using your app's IAM role permissions.
+## Fork pull-request deployments
+<a name="_fork_pull_request_deployments"></a>
 
-When web previews are enabled for an application in a public repository, with an SSR Compute role, you need to carefully manage which branches can access the role. We recommend that you don't use an app-level role. Instead, you should attach a Compute role at the branch-level. This allows you to grant permissions only to the branches that require access to specific resources. For more information, see [Adding an SSR Compute role to allow access to AWS resources](amplify-SSR-compute-role.md) .
+To control unauthorized deployments, Amplify doesn’t build and deploy pull requests from a fork repository automatically. A fork can carry untrusted code. You can deploy a pull request from a fork to an environment only when you enable both `--deploy-on-pull-request` and `--deploy-on-fork-pull-request` on that environment. When you connect a repository, Amplify enables both on the `preview` environment of an app without a backend. An app with a backend never deploys pull requests from forks. To turn fork pull-request deployments on for another environment, run the following command. Replace `staging` with the name of your environment.
 
-## Enable web previews for pull requests
-<a name="enable-web-previews"></a>
+```bash
+aws amplifygen3 env edit --env staging --deploy-on-pull-request enable --deploy-on-fork-pull-request enable
+```
 
-For apps stored in a GitHub repo, web previews use the Amplify GitHub App for repo access. If you are enabling web previews on an existing Amplify app that you previously deployed from a GitHub repo using OAuth for access, you must first migrate the app to use the Amplify GitHub App. For migration instructions, see [Migrating an existing OAuth app to the Amplify GitHub App](setting-up-GitHub-access.md#migrating-to-github-app-auth).
+Even then, a fork pull request stays pending until you authorize the exact commit. Authorization applies per commit, so when new commits are pushed to the pull request, you must authorize each new commit again. Before you authorize a commit, review its changes. For the risks, see [Set up continuous deployment from Git](continuous-deployment.md).
 
-**To enable web previews for pull requests**
+You can complete the authorization in the Amplify console, or authorize a specific commit using the following CLI command. Pass the full 40-character hash of the pull request’s latest commit. The command defaults to the `preview` environment. Use `--env` to target a different environment.
 
-1. Choose **Hosting**, then **Previews**. 
-**Note**  
-**Previews** is visible in the **App settings** menu only when an app is set up for continuous deployment and connected to a git repository. For instructions on this type of deployment, see [Getting started with existing code](getting-started.md).
+```bash
+aws amplifygen3 deployment authorize <commit-hash> --env preview
+```
 
-1. For GitHub repositories only, do the following to install and authorize the Amplify GitHub App in your account:
+The output looks like the following:
 
-   1. In the **Install GitHub App to enable previews** window, choose **Install GitHub app**.
+```console
+✓ Authorized commit 3f2a9c1 for deployment to environment 'preview'. The preview build starts now.
+  Track it:  aws amplifygen3 deployment list -e preview
+  Note:      This covers this commit only. A new push to the pull request needs authorizing again.
+```
 
-   1. Select the GitHub account where you want to configure the Amplify GitHub App.
+You can safely authorize the same commit again. Doing so doesn’t start a new deployment. A pull request that waits for authorization doesn’t appear in `aws amplifygen3 deployment list` until you authorize it.
 
-   1. A page opens on Github.com to configure repository permissions for your account.
+## Remove a preview URL
+<a name="_remove_a_preview_url"></a>
 
-   1. Do one of the following:
-      + To apply the installation to all repositories, choose **All repositories**.
-      + To limit the installation to the specific repositories that you select, choose **Only select repositories**. Make sure to include the repo for the app that you are enabling web previews for in the repositories that you select.
+When a pull request is closed or merged, its preview URL stops serving. To remove the branch and pull request preview URLs of a deployment yourself, run the following command:
 
-   1. Choose **Save**
+```bash
+aws amplifygen3 deployment disable --id <deployment-id> --env preview
+```
 
-1. After you enable previews for your repo, return to the Amplify console to enable previews for specific branches. On the **Previews** page, select a branch from the list and choose **Edit settings**. 
+The output looks like the following:
 
-1. On the **Manage preview settings** page, turn on **Pull request previews**. Then choose **Confirm**.
+```console
+✓ Removed the preview URLs of deployment 'a1b2c3d4e5' in environment 'preview'. The deployment remains in history, and its own URL is not affected.
+```
 
-1. For fullstack applications do one of the following:
-   + Choose, **Create new backend environment for every Pull Request**. This option enables you to test changes without impacting production.
-   + Choose **Point all Pull Requests for this branch to an existing environment**.
-
-1. Choose **Confirm**.
-
-The next time you submit a pull request for the branch, Amplify builds and deploys your PR to a preview URL. After the pull request is closed, the preview URL is deleted, and any temporary backend environment linked to the pull request is deleted. For GitHub repositories only, you can access a preview of your URL directly from the pull request in your GitHub account.
-
-## Web preview access with subdomains
-<a name="web-preview-access-on-subdomains"></a>
-
-Web previews for pull requests are accessible with subdomains for an Amplify app that is connected to a custom domain managed by Amazon Route 53. When the pull request is closed, branches and subdomains associated with the pull request are automatically deleted. This is the default behavior for web previews after you set up pattern-based feature branch deployments for your app. For instructions on setting up automatic subdomains, see [Setting up automatic subdomains for an Amazon Route 53 custom domain](to-set-up-automatic-subdomains-for-a-Route-53-custom-domain.md).
+The output then lists each URL that it removed. The command doesn’t delete the deployment, and the deployment’s own URL keeps working. You can’t disable the deployment that serves the environment URL. To move the environment to another deployment first, use `aws amplifygen3 deployment promote` or `aws amplifygen3 rollback`.

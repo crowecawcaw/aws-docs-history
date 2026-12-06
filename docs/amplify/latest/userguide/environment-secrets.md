@@ -1,56 +1,104 @@
 
 
-# Managing environment secrets
+# Manage secrets
 
-With the release of Amplify Gen 2, the workflow for environment secrets is streamlined to centralize the management of secrets and environment variables in the Amplify console. For instructions on setting and accessing secrets for an Amplify Gen 2 app, see [Secrets and environment vars](https://docs.amplify.aws/react/deploy-and-host/fullstack-branching/secrets-and-vars/) in the *Amplify Documentation*.
+**Welcome to the new AWS Amplify**  
+Amplify now puts hosting, a Postgres database, and sign-in in one AWS account. Deploy from your terminal or from Git, check every change in a preview first, and roll back in one step if something breaks.  
+Looking for Amplify Hosting? See the [Amplify Hosting User Guide](https://docs.aws.amazon.com/amplify/hosting/userguide/welcome.html).
 
-Environment secrets for a Gen 1 app are similar to environment variables, but they are AWS Systems Manager Parameter Store key value pairs that can be encrypted. Some values must be encrypted, such as the Sign in with Apple private key for Amplify.
+A *secret* is an environment variable whose value can’t be read back after you set it. Use secrets for API keys, database passwords, tokens, and any other value that must not be exposed.
 
-## Using AWS Systems Manager to set environment secrets for an Amplify Gen 1 application
-<a name="set-environment-secrets"></a>
+Your app reads a secret through `process.env`, the same way that it reads a plain variable. For more information, see [Use variables in your code](environment-variables.md#customize-your-app-env-vars-access).
 
-Use the following instructions to set an environment secret for a Gen 1 Amplify app using the AWS Systems Manager console.
+ AWS Amplify encrypts all of an environment’s variables, plain variables and secrets alike, with AWS Key Management Service (AWS KMS). A secret also differs from a plain variable in the following ways:
++ The console, the AWS Command Line Interface (AWS CLI), and the API never return a secret’s value. `aws amplifygen3 var list` and `aws amplifygen3 var get` mask it.
++  `aws amplifygen3 var download` writes a secret with an empty value.
++ The CLI, with `--secret`, reads the value from a hidden prompt or from standard input in a script. This keeps the value out of your shell history.
 
-**To set an environment secret**
+A secret follows the same naming rules and size limit as any other variable. For more information, see [Names and limits](environment-variables.md#env-vars-limits).
 
-1. Sign in to the AWS Management Console and open the [AWS Systems Manager console](https://console.aws.amazon.com/systems-manager/).
+## Create a secret
+<a name="environment-secrets-create"></a>
 
-1. In the navigation pane, choose **Application Management**, then choose **Parameter Store**.
+After you create a secret, deploy the environment again for the secret to take effect.
 
-1. On the **AWS Systems Manager Parameter Store** page, choose **Create parameter**.
+### Create a secret in the console
+<a name="environment-secrets-create-console"></a>
 
-1. On the **Create parameter** page, in the **Parameter details** section, do the following:
+To create a secret in the console, do the following:
 
-   1. For **Name**, enter a parameter in the format **/amplify/{your\_app\_id}/{your\_backend\_environment\_name}/{your\_parameter\_name}**.
+1. Sign in to the Amplify console.
 
-   1. For **Type**, choose **SecureString**.
+1. Choose an app.
 
-   1. For **KMS key source**, choose **My current account** to use the default key for your account.
+1. In the left navigation pane, choose **Environment variables**.
 
-   1. For **Value**, enter your secret value to encrypt.
+1. Choose **Add**.
 
-1. Choose, **Create parameter**.
+1. Choose **Manual**.
 
-**Note**  
-Amplify only has access to the keys under the `/amplify/{your_app_id}/{your_backend_environment_name}` for the specific environment build. You must specify the default AWS KMS key to allow Amplify to decrypt the value.
+1. For **Key**, enter the secret’s name.
 
-## Accessing environment secrets for a Gen 1 application
-<a name="access-environment-secrets"></a>
+1. For **Value**, enter the secret’s value.
 
-Environment secrets for a Gen 1 application are stored in `process.env.secrets` as a JSON string.
+1. Select **Secret**.
 
-## Amplify environment secrets reference
-<a name="amplify-environment-secrets"></a>
+1. For the environments, keep the ones that should get the secret.
 
-Specify an Systems Manager parameter in the format `/amplify/{your_app_id}/{your_backend_environment_name}/AMPLIFY_SIWA_CLIENT_ID`.
+1. Choose **Save**.
 
-You can use the following environment secrets that are accessible by default within the Amplify console.
+1. To deploy the change now, choose **Redeploy** in the message that appears, and then choose the environment to deploy.
 
+### Create a secret using the CLI
+<a name="environment-secrets-create-cli"></a>
 
+The following AWS CLI command creates the secret `STRIPE_SECRET_KEY` in the `preview` environment. The CLI asks for the value and hides what you type:
 
-| Variable name | Description | Example value | 
-| --- | --- | --- | 
-| AMPLIFY\_SIWA\_CLIENT\_ID | The Sign in with Apple client ID | `com.yourapp.auth` | 
-| AMPLIFY\_SIWA\_TEAM\_ID | The Sign in with Apple team ID | `ABCD123` | 
-| AMPLIFY\_SIWA\_KEY\_ID | The Sign in with Apple key ID | `ABCD123` | 
-| AMPLIFY\_SIWA\_PRIVATE\_KEY | The Sign in with Apple private key | -----BEGIN PRIVATE KEY-----<br />\*\*\*\*......<br />-----END PRIVATE KEY----- | 
+```bash
+aws amplifygen3 var set STRIPE_SECRET_KEY --secret
+```
+
+The following AWS CLI command creates the secret in the `production` environment:
+
+```bash
+aws amplifygen3 var set STRIPE_SECRET_KEY --secret --env production
+```
+
+Don’t put the value on the command line. In a script or a continuous integration (CI) pipeline, pass the value through standard input instead:
+
+```bash
+echo "$STRIPE_SECRET_KEY" | aws amplifygen3 var set STRIPE_SECRET_KEY --secret --env production
+```
+
+To upload several secrets from a `.env` file, name them with `--secrets`. The other variables in the file are stored as plain variables:
+
+```bash
+aws amplifygen3 var upload .env.production --env production --secrets STRIPE_SECRET_KEY,DATABASE_PASSWORD
+```
+
+## Change or rotate a secret
+<a name="environment-secrets-change"></a>
+
+You can’t edit a secret in the console. To give a secret a new value in the console, delete it and add it again. With the CLI, set it again with `--secret`. Then deploy the environment again, so that your app uses the new value:
+
+```bash
+aws amplifygen3 var set STRIPE_SECRET_KEY --secret --env production
+```
+
+If you set a secret’s name again without `--secret`, the variable becomes a plain variable. Its value can then be read. To keep it a secret, always include `--secret`.
+
+## Delete a secret
+<a name="environment-secrets-delete"></a>
+
+In the console, choose **Environment variables**, choose the actions menu next to the secret, and then choose **Delete**. With the CLI, the following command deletes the secret from the `production` environment. Deploy again for the change to take effect:
+
+```bash
+aws amplifygen3 var unset STRIPE_SECRET_KEY --env production
+```
+
+## Best practices for secrets
+<a name="environment-secrets-best-practices"></a>
++ Use a different secret value in each environment. Don’t use a live credential in `preview`.
++ Don’t pass a secret to code that runs in the browser, for example through a `NEXT_PUBLIC_` variable in Next.js.
++ Don’t log the values that your app reads from `process.env`.
++ Rotate a secret by setting a new value and deploying, then revoke the old value with its provider.

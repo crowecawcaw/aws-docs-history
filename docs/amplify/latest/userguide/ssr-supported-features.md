@@ -2,304 +2,201 @@
 
 # SSR supported features
 
-This section provides information about Amplify's support for SSR features.
+**Welcome to the new AWS Amplify**  
+Amplify now puts hosting, a Postgres database, and sign-in in one AWS account. Deploy from your terminal or from Git, check every change in a preview first, and roll back in one step if something breaks.  
+Looking for Amplify Hosting? See the [Amplify Hosting User Guide](https://docs.aws.amazon.com/amplify/hosting/userguide/welcome.html).
 
-Amplify provides Node.js version support to match the version of Node.js that was used to build your app.
+With AWS Amplify, you can deploy server-side rendered (SSR) Next.js, Nuxt, Astro, and SvelteKit apps without managing servers. A framework adapter converts your app’s build output into a deployment. Amplify serves static files and prerendered pages from the edge, and runs server-rendered routes in a compute function. Before you deploy, use this page to check that the framework features your app uses work on Amplify.
 
-Amplify provides a built-in image optimization feature that supports all SSR apps. If you don't want to use the default image optimization feature, you can implement a custom image optimization loader.
+To set up the adapter for your framework, see [Frameworks](server-side-rendering-amplify.md). For compute limits such as memory, timeout, and package size, see [Quotas](quotas-chapter.md).
 
-**Topics**
-+ [Node.js version support for Next.js apps](#node-version-support-ssr)
-+ [Image optimization for SSR apps](#image-optimization)
-+ [Amazon CloudWatch Logs for SSR apps](#ssr-CloudWatch-logs)
-+ [Amplify Next.js 11 SSR support](#ssr-nextjs11-support)
+## Supported framework versions
+<a name="ssr-supported-features-versions"></a>
 
-## Node.js version support for Next.js apps
-<a name="node-version-support-ssr"></a>
+The following table lists the framework versions that each adapter supports.
 
-When Amplify builds and deploys a Next.js compute app, it uses the Node.js runtime version that matches the major version of Node.js that was used to build the app.
 
-**Note**  
-Amplify Hosting no longer supports Node.js 14, Node.js 16, and Node.js 18 runtimes. Supported runtimes include Node.js 20, Node.js 22, and Node.js 24.
+| Framework | Supported versions | Notes | 
+| --- | --- | --- | 
+| Next.js | 15.5.15 and later | Next.js 16.2 and later is the recommended version. Next.js 16.0 and 16.1 build with a warning, and on these versions middleware must use the edge runtime (see [Middleware](#ssr-supported-features-middleware)). The adapter fails the build on versions earlier than 15.5.15. | 
+| Nuxt | Nuxt 4 | The adapter is a Nitro preset. | 
+| Astro | 5.0 and later | ISR and on-demand revalidation require Astro 7 or later. | 
+| SvelteKit | 2 and 3 | None | 
 
-You can specify the Node.js version to use in the **Live package override** feature in the Amplify console. For more information about configuring live package updates, see [Using specific package and dependency versions in the build image](custom-build-image.md#setup-live-updates). You can also specify the Node.js version using other mechanisms, such as nvm commands. If you don't specify a version, Amplify defaults to use the current version used by the Amplify build container. 
+## Feature support by framework
+<a name="ssr-supported-features-matrix"></a>
 
-## Image optimization for SSR apps
-<a name="image-optimization"></a>
+The following table shows which features Amplify supports for each framework. **Yes** means the feature works on Amplify. **No** means the feature isn’t supported. **Not applicable** means the framework doesn’t provide the feature. For more information about a feature, see the notes after the table.
 
-Amplify Hosting provides a built-in image optimization feature that supports all SSR apps. With Amplify's image optimization, you can deliver high-quality images in the right format, dimension, and resolution for the device that is accessing them, while maintaining the smallest possible file size.
 
-Currently, you can either use the Next.js Image component to optimize images on-demand or you can implement a custom image loader. If you are using Next.js 13 or later, you don't need to take any further action to use Amplify's image optimization feature. If you are implementing a custom loader, see the following *Using a custom image loader* topic.
+| Feature | Next.js | Nuxt | Astro | SvelteKit | 
+| --- | --- | --- | --- | --- | 
+| Server-side rendering (SSR) | Yes | Yes | Yes | Yes | 
+| Response streaming | Yes | Yes | Yes | Yes | 
+| Prerendering and static site generation (SSG) | Yes | Yes | Yes | Yes | 
+| Static assets cached at the edge | Yes | Yes | Yes | Yes | 
+| Incremental static regeneration (ISR) | Yes | Yes | Yes, Astro 7 and later | No | 
+| On-demand revalidation | Yes | Not applicable | Yes, Astro 7 and later | No | 
+| Middleware | Yes | Yes, in the app server | Yes | Not applicable | 
+| Image optimization | Yes | Yes | Yes | No | 
+| Redirects from framework configuration | Yes | Yes | Yes | No | 
+| Rewrites from framework configuration | Yes | Yes, in the app server | Yes | No | 
+| Custom response headers from framework configuration | Yes | Yes | No | No | 
+| Internationalization (i18n) and locale routing | Yes | Yes | Yes | No | 
+| Trailing slash handling | Yes | Yes, in the app server | Yes | No | 
+| Base path | Yes | Yes | Yes | No | 
+| Edge runtime for routes | No | No | No | No | 
 
-### Using a custom image loader
-<a name="use-custom-image-loader"></a>
+## Feature notes
+<a name="ssr-supported-features-notes"></a>
 
-If you use a custom image loader, Amplify detects the loader in your application's `next.config.js` file and doesn't utilize the built-in image optimization feature. For more information about the custom loaders that Next.js supports, see the [Next.js images](https://nextjs.org/docs/pages/api-reference/next-config-js/images) documentation.
+The following sections describe how each feature in the table works for each framework.
 
-## Amazon CloudWatch Logs for SSR apps
-<a name="ssr-CloudWatch-logs"></a>
+### ISR and on-demand revalidation
+<a name="ssr-supported-features-isr"></a>
 
-Amplify sends information about your SSR runtime to Amazon CloudWatch Logs in your AWS account. When you deploy an SSR app, the app requires an IAM service role that Amplify assumes when calling other services on your behalf. You can either allow Amplify Hosting compute to automatically create a service role for you or you can specify a role that you have created.
+ **Next.js**   
++ Amplify supports time-based revalidation (`revalidate`) and on-demand revalidation by tag and by path (`revalidateTag` and `revalidatePath`).
++ On Next.js 16.2 and later, you can revalidate in the background, serving the cached page while it regenerates, or expire the cached page immediately. On earlier versions, on-demand revalidation expires the cached page immediately.
 
-If you choose to allow Amplify to create an IAM role for you, the role will already have the permissions to create CloudWatch Logs. If you create your own IAM role, you will need to add the following permissions to your policy to allow Amplify to access Amazon CloudWatch Logs.
+ **Nuxt**   
+Amplify supports time-based ISR through the `isr` and `swr` route rules in `nuxt.config`. The adapter converts `swr` rules to ISR. Nuxt and Nitro don’t provide a cache-tag invalidation API, so on-demand revalidation isn’t available for Nuxt apps.
 
-```
-logs:CreateLogStream
-logs:CreateLogGroup
-logs:DescribeLogGroups
-logs:PutLogEvents
-```
+ **Astro**   
+ISR and on-demand revalidation use the Astro cache provider API, which requires Astro 7 or later. On Astro 5 and 6, your app deploys and server-renders normally, but Amplify doesn’t cache pages with ISR and you can’t revalidate them on demand. If you configure your own cache provider, Amplify uses yours instead.
 
-For more information about service roles, see [Adding a service role with permissions to deploy backend resources](amplify-service-role.md).
+ **SvelteKit**   
+ISR and on-demand revalidation aren’t supported. Server-rendered routes run on every request. To cache a response, set a `Cache-Control` header in your route.
 
-## Amplify Next.js 11 SSR support
-<a name="ssr-nextjs11-support"></a>
+For more information about caching, see [Caching](caching.md).
 
-If you deployed a Next.js app to Amplify prior to the release of Amplify Hosting compute on November 17, 2022, your app is using Amplify's previous SSR provider, Classic (Next.js 11 only). The documentation in this section applies only to apps deployed using the Classic (Next.js 11 only) SSR provider.
+### Middleware
+<a name="ssr-supported-features-middleware"></a>
 
-**Note**  
-We strongly recommend that you migrate your Next.js 11 apps to the Amplify Hosting compute managed SSR provider. For more information, see [Migrating a Next.js 11 SSR app to Amplify Hosting compute](update-app-nextjs-version.md).
+Before you write middleware, check where it runs for your framework. Where it runs determines which requests it can act on. Middleware in a separate compute function runs before the cache serves a response, so it can act on prerendered pages and static files. Middleware that runs inside your app’s server runs only on requests that reach the server.
 
-The following list describes the specific features that the Amplify Classic (Next.js 11 only) SSR provider supports.
+The following table summarizes where middleware runs for each framework.
 
-**Supported features**
-+ Server-side rendered pages (SSR)
-+ Static pages
-+ API routes
-+ Dynamic routes
-+ Catch all routes
-+ SSG (Static generation)
-+ Incremental Static Regeneration (ISR)
-+ Internationalized (i18n) sub-path routing
-+ Environment variables
 
-**Unsupported features**
-+ Image optimization
-+ *On-Demand* Incremental Static Regeneration (ISR)
-+ Internationalized (i18n) domain routing
-+ Internationalized (i18n) automatic locale detection
-+ Middleware
-+ Edge Middleware
-+ Edge API Routes
+| Framework | Where middleware runs | How you configure it | 
+| --- | --- | --- | 
+| Next.js | Separate compute function | The `matcher` setting in your middleware’s `config` export | 
+| Astro | Your app’s server (default), or a separate compute function | The `middlewareMode` and `middlewareMatch` adapter options | 
+| Nuxt | Your app’s server | Not configurable | 
+| SvelteKit | Not applicable | Not applicable | 
 
-### Pricing for Next.js 11 SSR apps
-<a name="Nextjs11-ssr-pricing"></a>
+ **Next.js**   
+Your middleware always runs in a separate compute function. `proxy.ts` needs Next.js 16.2 or later. On an earlier version, Node.js-runtime middleware fails the build, so use a `middleware.ts` file that runs on the edge runtime. Use the `matcher` configuration to choose which requests it runs for. These can include requests for prerendered pages and static files.
 
-When deploying your Next.js 11 SSR app, Amplify creates additional backend resources in your AWS account, including:
-+ An Amazon Simple Storage Service (Amazon S3) bucket that stores the resources for your app's static assets. For information about Amazon S3 charges, see [Amazon S3 Pricing](https://aws.amazon.com/s3/pricing/).
-+ An Amazon CloudFront distribution to serve the app. For information about CloudFront charges, see [Amazon CloudFront Pricing](https://aws.amazon.com/cloudfront/pricing/).
-+ Four [Lambda@Edge functions](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/lambda-at-the-edge.html) to customize the content that CloudFront delivers.
-
-### AWS Identity and Access Management permissions for Next.js 11 SSR apps
-<a name="ssr-IAM-permissions"></a>
-
-Amplify requires AWS Identity and Access Management (IAM) permissions to deploy an SSR app. For SSR apps, Amplify deploys resources such as an Amazon S3 bucket, a CloudFront distribution, Lambda@Edge functions, an Amazon SQS queue (if using ISR) and IAM roles. Without the required minimum permissions, you will get an `Access Denied` error when you try to deploy your SSR app. To provide Amplify with the required permissions, you must specify a service role.
-
-To create an IAM service role that Amplify assumes when calling other services on your behalf, see [Adding a service role with permissions to deploy backend resources](amplify-service-role.md). These instructions demonstrate how to create a role that attaches the `AdministratorAccess-Amplify` managed policy.
-
-The `AdministratorAccess-Amplify` managed policy provides access to multiple AWS services, including IAM actions. and should be considered as powerful as the `AdministratorAccess` policy. This policy provides more permissions than required to deploy your SSR app.
-
-It is recommended that you follow the best practice of granting least privilege and reduce the permissions granted to the service role. Instead of granting administrator access permissions to your service role, you can create your own customer managed IAM policy that grants only the permissions required to deploy your SSR app. See, [Creating IAM policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_create-console.html) in the *IAM User Guide* for instructions on creating a customer managed policy.
-
-If you create your own policy, refer to the following list of the minimum permissions required to deploy an SSR app.
-
-```
-acm:DescribeCertificate
-acm:DescribeCertificate
-acm:ListCertificates
-acm:RequestCertificate
-cloudfront:CreateCloudFrontOriginAccessIdentity
-cloudfront:CreateDistribution
-cloudfront:CreateInvalidation
-cloudfront:GetDistribution
-cloudfront:GetDistributionConfig
-cloudfront:ListCloudFrontOriginAccessIdentities
-cloudfront:ListDistributions
-cloudfront:ListDistributionsByLambdaFunction
-cloudfront:ListDistributionsByWebACLId
-cloudfront:ListFieldLevelEncryptionConfigs
-cloudfront:ListFieldLevelEncryptionProfiles
-cloudfront:ListInvalidations
-cloudfront:ListPublicKeys
-cloudfront:ListStreamingDistributions
-cloudfront:UpdateDistribution
-cloudfront:TagResource
-cloudfront:UntagResource
-cloudfront:ListTagsForResource
-iam:AttachRolePolicy
-iam:CreateRole
-iam:CreateServiceLinkedRole
-iam:GetRole
-iam:PutRolePolicy
-iam:PassRole
-lambda:CreateFunction
-lambda:EnableReplication
-lambda:DeleteFunction
-lambda:GetFunction
-lambda:GetFunctionConfiguration
-lambda:PublishVersion
-lambda:UpdateFunctionCode
-lambda:UpdateFunctionConfiguration
-lambda:ListTags
-lambda:TagResource
-lambda:UntagResource
-route53:ChangeResourceRecordSets
-route53:ListHostedZonesByName
-route53:ListResourceRecordSets
-s3:CreateBucket
-s3:GetAccelerateConfiguration
-s3:GetObject
-s3:ListBucket
-s3:PutAccelerateConfiguration
-s3:PutBucketPolicy
-s3:PutObject
-s3:PutBucketTagging
-s3:GetBucketTagging
-lambda:ListEventSourceMappings
-lambda:CreateEventSourceMapping
-iam:UpdateAssumeRolePolicy
-iam:DeleteRolePolicy
-sqs:CreateQueue           // SQS only needed if using ISR feature
-sqs:DeleteQueue
-sqs:GetQueueAttributes
-sqs:SetQueueAttributes
-amplify:GetApp
-amplify:GetBranch
-amplify:UpdateApp
-amplify:UpdateBranch
-```
-
-### Troubleshooting Next.js 11 SSR deployments
-<a name="troubleshooting-Nextjs11-ssr-deployment"></a>
-
-If you experience unexpected issues when deploying a Classic (Next.js 11 only) SSR app with Amplify, review the following troubleshooting topics.
-
-**Topics**
-+ [My application's output directory is overridden](#output-directory-overridden)
-+ [I get a 404 error after deploying my SSR site](#404-error)
-+ [My application is missing the rewrite rule for CloudFront SSR distributions](#cloudfront-rewrite-rule-missing)
-+ [My application is too large to deploy](#app-too-large-to-deploy)
-+ [My build fails with an out of memory error](#out-of-memory)
-+ [My application has both SSR and SSG branches](#ssr-and-ssg-branches)
-+ [My application stores static files in a folder with a reserved path](#amplify-reserved-path)
-+ [My application has reached a CloudFront limit](#cloudfront-distribution-limit)
-+ [Lambda@Edge functions are created in the US East (N. Virginia) Region](#nextjs-version-lambda-edge-functions)
-+ [My Next.js application uses unsupported features](#nextjs-version-support)
-+ [Images in my Next.js application aren't loading](#image-size-limit)
-+ [Unsupported Regions](#amplify-region-support)
-
-#### My application's output directory is overridden
-<a name="output-directory-overridden"></a>
-
-The output directory for a Next.js app deployed with Amplify must be set to `.next`. If your app's output directory is being overridden, check the `next.config.js` file. To have the build output directory default to `.next`, remove the following line from the file:
+ **Astro**   
+Use the `middlewareMode` option of the adapter in `astro.config` to control where your middleware runs. Choose one of the following values:  
++  `classic` (default) – Your middleware runs inside your app’s server, for server-rendered routes only. For prerendered pages, it runs once at build time instead of on each request.
++  `edge` – Your middleware runs in a separate compute function before every request, including requests for prerendered pages.
+With `edge`, use the `middlewareMatch` option to control which requests reach your middleware. Choose one of the following values:  
++  `all` (default) – All requests reach your middleware, including requests for static files and optimized images. Use `all` when your middleware should run for every request.
++  `routes` – Only requests for your app’s routes and for paths that don’t match a file reach your middleware. Requests for build assets, such as files in `/_astro/`, skip your middleware.
+The following example sets both options in `astro.config.mjs`:  
 
 ```js
-distDir: 'build'
+import { defineConfig } from "astro/config"
+import amplify from "@aws-amplifygen3/adapter-astro"
+
+export default defineConfig({
+  output: "server",
+  adapter: amplify({
+    middlewareMode: "edge",
+    middlewareMatch: "all",
+  }),
+})
 ```
+The example uses the following settings:  
++  `middlewareMode: "edge"` runs your middleware in a separate compute function.
++  `middlewareMatch: "all"` sends every request to your middleware, including requests for static files and optimized images.
 
-Verify that the output directory is set to `.next` in your build settings. For information about viewing your app's build settings, see [Configuring the build settings for an Amplify application](build-settings.md). 
+ **Nuxt**   
+Route middleware and Nitro server middleware run inside your app’s server, on requests that reach the server. They don’t run for prerendered pages or static files, which the edge serves directly.
 
-The following is an example of the build settings for an app where `baseDirectory` is set to `.next`.
+ **SvelteKit**   
+SvelteKit has no middleware. Use the `handle` hook in `src/hooks.server.js`, which runs inside your app’s server for server-rendered routes.
 
-```yaml
-version: 1
-frontend:
-  phases:
-    preBuild:
-      commands:
-        - npm ci
-    build:
-      commands:
-        - npm run build
-  artifacts:
-    baseDirectory: .next
-    files:
-      - '**/*'
-  cache:
-    paths:
-      - node_modules/**/*
-```
+Middleware that runs in a separate compute function has a shorter timeout than server-rendered routes. For the limit, see [Quotas](quotas-chapter.md).
 
-#### I get a 404 error after deploying my SSR site
-<a name="404-error"></a>
+#### Keep authorization out of middleware
+<a name="ssr-supported-features-middleware-auth"></a>
 
-If you get a 404 error after deploying your site, the issue could be caused by your output directory being overridden. To check your `next.config.js` file and verify the correct build output directory in your app's build spec, follow the steps in the previous topic, [My application's output directory is overridden](#output-directory-overridden).
+Don’t use middleware as your only check for who can see your app or its data. Middleware only sees the requests that reach it, so it doesn’t run for any route that your matcher misses.
 
-#### My application is missing the rewrite rule for CloudFront SSR distributions
-<a name="cloudfront-rewrite-rule-missing"></a>
+Check the user in the server code that touches the data, such as route handlers, server actions, and server components. For how to read the user there, see [Server-side rendering](backend-auth-server-side.md).
 
-When you deploy an SSR app, Amplify creates a rewrite rule for your CloudFront SSR distributions. If you can't access your app in a web browser, verify that the CloudFront rewrite rule exists for your app in the Amplify console. If it's missing, you can either add it manually or redeploy your app.
+### Redirects, rewrites, and headers
+<a name="ssr-supported-features-routing"></a>
 
-To view or edit an app's rewrite and redirect rules in the Amplify console, in the navigation pane, choose **App settings**, then **Rewrites and redirects**. The following screenshot shows an example of the rewrite rules that Amplify creates for you when you deploy an SSR app. Notice that in this example, a CloudFront rewrite rule exists.
+Amplify reads the redirects, rewrites, and headers that you define in your framework’s configuration file and applies them at the edge, before the request reaches your app.
 
-![The Rewrites and redirects page for an SSR app.](https://docs.aws.amazon.com/amplify/latest/userguide/images/amplify-ssr-troubleshooting1.png)
+ **Next.js**   
+Amplify reads `redirects()`, `rewrites()`, and `headers()` in `next.config`. Header rules apply to static files and prerendered pages as well as server-rendered responses. If a `headers()` rule uses an invalid header name or a `has` or `missing` condition that Amplify can’t apply, the build fails.
 
+ **Nuxt**   
+Amplify applies `redirect` and `headers` route rules in `nuxt.config` at the edge. `proxy` route rules run inside your app’s server instead of at the edge, and the build prints a warning for each one.
 
-#### My application is too large to deploy
-<a name="app-too-large-to-deploy"></a>
+ **Astro**   
+Amplify reads `redirects` and rewrites in `astro.config`. To set custom response headers, set them in middleware or in your page’s response.
 
-Amplify limits the size of an SSR deployment to 50 MB. If you try to deploy a Next.js SSR app to Amplify and get a `RequestEntityTooLargeException` error, your app is too large to deploy. You can attempt to work around this issue by adding cache cleanup code to your `next.config.js` file.
+ **SvelteKit**   
+Amplify doesn’t read redirects or headers from SvelteKit configuration. Set them in a `handle` hook or in your route. These apply to server-rendered responses only.
 
-The following is an example of code in the `next.config.js` file that performs cache cleanup.
+You can also define redirects in `amplify.jsonc`. For more information, see [Redirects and rewrites](redirects.md) and [Response headers](custom-headers.md).
 
-```json
-module.exports = {
-    webpack: (config, { buildId, dev, isServer, defaultLoaders, webpack }) => {
-        config.optimization.splitChunks.cacheGroups = { }
-        config.optimization.minimize = true;
-        return config
-      },
-}
-```
+### Image optimization
+<a name="ssr-supported-features-images"></a>
 
-#### My build fails with an out of memory error
-<a name="out-of-memory"></a>
+ **Next.js**   
+Amplify optimizes images from the `next/image` component.
 
-Next.js enables you to cache build artifacts to improve performance on subsequent builds. In addition, Amplify's AWS CodeBuild container compresses and uploads this cache to Amazon S3, on your behalf, to improve subsequent build performance. This could cause your build to fail with an out of memory error.
+ **Nuxt**   
+Amplify optimizes images from `@nuxt/image` when you add the adapter’s module to `nuxt.config`: `modules: ['@aws-amplifygen3/adapter-nuxt/module']`. The Nitro preset alone doesn’t set it up.
 
-Perform the following actions to prevent your app from exceeding the memory limit during the build phase. First, remove `.next/cache/**/*` from the cache.paths section of your build settings. Next, remove the `NODE_OPTIONS` environment variable from your build settings file. Instead, set the `NODE_OPTIONS` environment variable in the Amplify console to define the Node maximum memory limit. For more information about setting environment variables using the Amplify console, see [Setting environment variables](setting-env-vars.md).
+ **Astro**   
+Amplify optimizes images from `astro:assets`.
 
-After making these changes, try your build again. If it succeeds, add `.next/cache/**/*` back to the cache.paths section of your build settings file.
+ **SvelteKit**   
+Amplify doesn’t optimize images for SvelteKit apps. Serve images that are already optimized, or optimize them at build time.
 
-For more information about Next.js cache configuration to improve build performance, see [AWS CodeBuild](https://nextjs.org/docs/app/guides/ci-build-caching#aws-codebuild) on the Next.js website.
+### Internationalization
+<a name="ssr-supported-features-i18n"></a>
 
-#### My application has both SSR and SSG branches
-<a name="ssr-and-ssg-branches"></a>
+ **Next.js**   
+Next.js handles locale detection and locale redirects. Prerendered locale pages, such as `/en`, take priority over dynamic locale routes, such as `/[locale]`.
 
-You can't deploy an app that has both SSR and SSG branches. If you need to deploy both SSR and SSG branches, you must deploy one app that uses only SSR branches and another app that uses only SSG branches.
+ **Nuxt**   
+Your app’s server serves the locale routes that `@nuxtjs/i18n` generates, and Amplify serves prerendered locale pages from the edge.
 
-#### My application stores static files in a folder with a reserved path
-<a name="amplify-reserved-path"></a>
+ **Astro**   
+Amplify supports `i18n` routing in `astro.config`, including `fallback` locales. You can use `Astro.currentLocale` and `Astro.preferredLocale` in middleware.
 
-Next.js can serve static files from a folder named `public` that's stored in the project's root directory. When you deploy and host a Next.js app with Amplify, your project can't include folders with the path `public/static`. Amplify reserves the `public/static` path for use when distributing the app. If your app includes this path, you must rename the `static` folder before deploying with Amplify.
+ **SvelteKit**   
+Amplify doesn’t provide locale routing for SvelteKit. Implement locale handling in your app.
 
-#### My application has reached a CloudFront limit
-<a name="cloudfront-distribution-limit"></a>
+## Runtime and compute
+<a name="ssr-supported-features-runtime"></a>
 
-[CloudFront service quotas](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cloudfront-limits.html) limit your AWS account to 25 distributions with attached Lambda@Edge functions. If you exceed this quota, you can either delete any unused CloudFront distributions from your account or request a quota increase. For more information, see [Requesting a quota increase](https://docs.aws.amazon.com/servicequotas/latest/userguide/request-quota-increase.html) in the *Service Quotas User Guide*. 
+All server-side code runs on Node.js 24, in the same AWS Region where you deploy your app. The following apply to every framework:
++ Your app’s server-rendered pages, API routes, and server actions run in one compute function. Amplify doesn’t split routes across multiple functions.
++ You can’t select a runtime for each route. The edge runtime isn’t supported for routes. For Next.js, middleware runs separately from your app’s server. For Astro, middleware runs separately only when `middlewareMode` is `edge`. For Nuxt, middleware runs inside your app’s server.
++ To prevent a deployment that can’t run, Amplify checks the size of your compute bundle and static files during the build. If a bundle or file is larger than the limit, the build fails. For the limits, see [Quotas](quotas-chapter.md).
 
-#### Lambda@Edge functions are created in the US East (N. Virginia) Region
-<a name="nextjs-version-lambda-edge-functions"></a>
+To diagnose a failed build, see [View your build logs](deploy-your-app-build-logs.md).
 
-When you deploy a Next.js app, Amplify creates Lambda@Edge functions to customize the content that CloudFront delivers. Lambda@Edge functions are created in the US East (N. Virginia) Region, not the Region where your app is deployed. This is a Lambda@Edge restriction. For more information about Lambda@Edge functions, see [Restrictions on edge functions](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/edge-functions-restrictions.html) in the *Amazon CloudFront Developer Guide.* 
+## Supported Regions
+<a name="ssr-supported-features-regions"></a>
 
-#### My Next.js application uses unsupported features
-<a name="nextjs-version-support"></a>
-
-Apps deployed with Amplify support the Next.js major versions up through version 11. For a detailed list of the Next.js features that are supported and unsupported by Amplify, see [supported features](#supportedfeatures).
-
-When you deploy a new Next.js app, Amplify uses the most recent supported version of Next.js by default. If you have an existing Next.js app that you deployed to Amplify with an older version of Next.js, you can migrate the app to the Amplify Hosting compute SSR provider. For instructions, see [Migrating a Next.js 11 SSR app to Amplify Hosting compute](update-app-nextjs-version.md).
-
-
-
-#### Images in my Next.js application aren't loading
-<a name="image-size-limit"></a>
-
-When you add images to your Next.js app using the `next/image` component, the size of the image can't exceed 1 MB. When you deploy the app to Amplify, images that are larger than 1 MB will return a 503 error. This is caused by a Lambda@Edge limit that restricts the size of a response that is generated by a Lambda function, including headers and body, to 1 MB.
-
-The 1 MB limit applies to other artifacts in your app, such as PDF and document files.
-
-#### Unsupported Regions
-<a name="amplify-region-support"></a>
-
-Amplify doesn't support Classic (Next.js 11 only) SSR app deployment in every AWS region where Amplify is available. Classic (Next.js 11 only) SSR isn't supported in the following Regions: Europe (Milan) eu-south-1, Middle East (Bahrain) me-south-1, and Asia Pacific (Hong Kong) ap-east-1.
+Server-side rendering is available in the following AWS Regions:
++ US East (N. Virginia)
++ US East (Ohio)
++ US West (Oregon)
++ Asia Pacific (Mumbai)
++ Asia Pacific (Sydney)
++ Asia Pacific (Tokyo)
++ Europe (Ireland)
++ Europe (London)
++ Europe (Stockholm)

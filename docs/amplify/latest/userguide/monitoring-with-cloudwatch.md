@@ -1,131 +1,241 @@
 
 
-# Monitoring an Amplify application with Amazon CloudWatch
+# CloudWatch metrics
 
-AWS Amplify is integrated with Amazon CloudWatch, enabling you to monitor metrics for your Amplify applications in near real-time, and create alarms that send notifications when a metric exceeds a threshold you set. For more information about how the CloudWatch service works, see the [Amazon CloudWatch User Guide](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html).
+**Welcome to the new AWS Amplify**  
+Amplify now puts hosting, a Postgres database, and sign-in in one AWS account. Deploy from your terminal or from Git, check every change in a preview first, and roll back in one step if something breaks.  
+Looking for Amplify Hosting? See the [Amplify Hosting User Guide](https://docs.aws.amazon.com/amplify/hosting/userguide/welcome.html).
 
-## Supported CloudWatch metrics
-<a name="metrics"></a>
+You can monitor your app with the metrics that Amplify publishes to Amazon CloudWatch (CloudWatch). This topic describes these metrics, how to view them in the CloudWatch console, and how to create alarms from them. For instructions on viewing your metrics in the Amplify console, see [View your metrics](monitoring-view-metrics.md).
 
-Amplify supports seven CloudWatch metrics in the `AWS/AmplifyHosting` namespace for monitoring traffic, errors, data transfer, latency, and request tokens for your apps. These metrics are aggregated at one minute intervals. CloudWatch monitoring metrics are free of charge and don't count against the [CloudWatch service quotas](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_limits.html).
+## Metrics for your app
+<a name="_metrics_for_your_app"></a>
 
-The following table describes each supported metric and lists the most relevant statistics. Not all available statistics are applicable for every metric.
+You can view your Amplify app metrics in CloudWatch in the `AWS/AmplifyGen3` namespace. The metrics are in the AWS Region of your app. Traffic metrics are available for all apps. Runtime metrics are available only for apps with a server component, such as apps that use server-side rendering (SSR). If your app uses the Amplify managed firewall, Amplify also publishes firewall metrics, such as `WafAllowedRequests` and `WafTotalRequests`, in the same namespace. For more information, see [Firewall metrics](#monitoring-metrics-firewall).
+
+Web (traffic) metric names start with `Web`, such as `WebLatency`, and most backend metric names start with `Backend`, such as `BackendLatency`.
+
+The following tables list each metric’s name and its CloudWatch metric name.
+
+### Traffic metrics
+<a name="_traffic_metrics"></a>
+
+Traffic metrics are available for all environments of your Amplify app. For example, you can monitor the 4xx errors metric to measure client-side errors, or the latency metric to measure the overall responsiveness of your app.
+
+The following table lists the traffic metrics.
+
+
+| Name | CloudWatch metric name | Unit | Description | 
+| --- | --- | --- | --- | 
+| Requests |  `WebRequests`  | Count | The number of requests to your Amplify endpoint in a given period. | 
+| 4xx errors |  `Web4xxErrors`  | Count | The number of client-side errors captured in a given period. The Amplify console shows this metric as an error rate (a percentage). | 
+| 5xx errors |  `Web5xxErrors`  | Count | The number of server-side errors captured in a given period. The Amplify console shows this metric as an error rate (a percentage). | 
+| Bandwidth |  `WebDataTransferOut`  | Bytes | The total number of bytes that your app transferred out to clients. | 
+| Latency (TTFB) |  `WebLatency`  | Milliseconds | The time to first byte (TTFB). TTFB starts when a browser requests your app’s endpoint. It ends when the browser receives the first byte from Amplify. The console graphs the p50 and p99 percentiles. | 
+| Cache hit rate |  `WebCacheHitRate`  | Percent | The percentage of requests served from the cache. For example, if there were 50 requests and 40 were cache hits, the cache hit rate is 80%. | 
+
+### Runtime metrics
+<a name="_runtime_metrics"></a>
+
+Runtime metrics are available only for apps with a server component, such as SSR apps. For example, if you built a client-side React app, these metrics aren’t available. If your app has a server component, runtime metrics are available for all environments of your app.
+
+The following table lists the runtime metrics.
+
+
+| Name | CloudWatch metric name | Unit | Description | 
+| --- | --- | --- | --- | 
+| Execution duration |  `ComputeDuration`  | Milliseconds | The time that your server code’s instances were active. This value is not the time of a single request. | 
+| Memory usage |  `ComputeMaxMemoryUsed`  | Megabytes | The maximum memory used by your server code. | 
+| CPU time |  `ComputeCpuTime`  | Milliseconds | The total amount of time that your server code spends processing a request. | 
+| Invocations |  `ComputeInvocations`  | Count | The number of times that your server code is invoked. This number includes successful invocations and invocations that result in a function error. The `ComputeType` dimension reports SSR and middleware invocations separately. | 
+
+### Dimensions
+<a name="_dimensions"></a>
+
+You can filter metrics by dimension. A dimension set is the combination of dimensions that Amplify publishes a metric with. To read a metric or create an alarm on it, you must specify all the dimensions of one of its sets. The `EnvironmentName` value is the name of the environment, such as `production` or `preview`.
+
+The following table lists the dimension sets for each type of metric.
+
+
+| Metric type | Dimension set | Description | 
+| --- | --- | --- | 
+| Traffic metrics |  `AppName`, `EnvironmentName`  | Filters metrics by app name and environment. For example, you can filter metrics for the `production` environment of the app `my-app`. Amplify doesn’t publish traffic metrics with `AppName` alone. | 
+| Traffic metrics |  `AppName`, `EnvironmentName`, `RoutingTarget`  | Filters metrics by the portion of traffic that a gradual rollout routes to each target, such as `current` or `new`. During a gradual rollout, Amplify publishes every traffic metric except `WebCacheHitRate` with this dimension set. For more information, see [Gradual deployments](deploy-your-app-gradual-deployments.md). | 
+| Runtime metrics |  `AppName`  | Filters metrics by app name. | 
+| Runtime metrics |  `AppName`, `EnvironmentName`  | Filters metrics by app name and environment. | 
+| Runtime metrics |  `AppName`, `EnvironmentName`, `ComputeType`  | Filters metrics by app name, environment, and compute type. The `ComputeType` dimension has the values `SSR` and `Middleware`. | 
+
+### Backend metrics
+<a name="monitoring-metrics-backend"></a>
+
+If your app has a backend, you also get metrics for the requests to your backend. They can take a few minutes to appear. A request metric appears after the first request that it counts.
+
+The following backend metrics are supported:
 
 
 | Metric | Description | 
 | --- | --- | 
-| Requests | The total number of viewer requests received by your app.<br />The most relevant statistic is `Sum`. Use the `Sum` statistic to get the total number of requests. | 
-| BytesDownloaded | The total amount of data transferred out of your app (downloaded) in bytes by viewers for `GET`, `HEAD`, and `OPTIONS` requests. <br />The most relevant statistic is `Sum`. | 
-| BytesUploaded | The total amount of data transferred into your app (uploaded) in bytes for any request, including headers.<br />Amplify doesn't charge you for data uploaded in your applications.<br />The most relevant statistic is `Sum`. | 
-| 4xxErrors | The number of requests that returned an error in the HTTP status code 400-499 range.<br />The most relevant statistic is `Sum`. Use the `Sum` statistic to get the total occurrences of these errors. | 
-| 5xxErrors | The number of requests that returned an error in the HTTP status code 500-599 range.<br />The most relevant statistic is `Sum`. Use the `Sum` statistic to get the total occurrences of these errors. | 
-| Latency | The time to first byte in seconds. This is the total time between when Amplify Hosting receives a request and when it returns a response to the network. This doesn't include the network latency encountered for a response to reach the viewer's device.<br />The most relevant statistics are `Average`, `Maximum`, `Minimum`, `p10`, `p50`, `p90`, `p95`, and `p100`.<br />Use the `Average` statistic to evaluate expected latencies. | 
-| TokensConsumed | The request tokens consumed by your app. <br />The `Sum` statistic represents total request token consumption. You can compare this statistic to your current `Request tokens per second` service quota to determine whether you need to request a quota increase to avoid potential throttling during a future high traffic event.<br />The `Average` statistic represents request token consumption across normal and peak times. Higher token consumption typically leads to longer time to first byte (TTFB). Therefore, you can use this statistic when evaluating your application's latency. If your latency is poor, you can improve your downstream APIs to reduce your token consumption and avoid the throttling that can occur when token consumption exceeds your application's `Request tokens per second` service quota.<br />For more information about the `Request tokens per second` service quota, see [Amplify Hosting service quotas](quotas-chapter.md). | 
+| BackendRequests | The number of requests to your backend in a given period.<br />Unit: Count | 
+| Backend4xxErrors | The number of backend requests that returned a 4xx status code, such as a request that a row-level security rule or a missing `grant` denied.<br />Unit: Count | 
+| Backend5xxErrors | The number of backend requests that returned a 5xx status code.<br />Unit: Count | 
+| BackendLatency | The time your backend took to respond to a request.<br />Unit: Milliseconds | 
+| BackendRowsReturned | The number of rows that a request to the Data API returned. This metric is published as a statistic set, with the sum, count, minimum, and maximum for each period. Use the `Sum`, `Average`, `Minimum`, or `Maximum` statistic.<br />Unit: Count | 
+| BackendDataTransferOut | The number of bytes your backend sent in its responses. Use the `Sum` statistic.<br />Unit: Bytes | 
+| AuthSuccessCount | The number of backend requests that your backend didn’t refuse for authentication.<br />Unit: Count | 
+| BackendThrottledCount | The number of backend requests that a rate limit or a capacity limit held back with a 429 status code.<br />Unit: Count | 
+| AuthFailureCount | The number of backend requests that your backend refused for authentication, such as a request with a missing or invalid publishable key or an expired user token.<br />Unit: Count | 
+| DatabaseConnections | The number of connections open on your backend’s database at each sample. Some of these connections serve your backend itself, such as for Data API requests. So the count can be higher than the number of connections your app opens. This metric has one data point every 5 minutes. Each data point’s timestamp is the start of its 5-minute window. Use a period of 300 seconds or more, with the `Average` or `Maximum` statistic.<br />Unit: Count | 
+| DatabaseStorageBytes | The storage that your backend’s database uses at each sample. This metric has one data point every 5 minutes. Each data point’s timestamp is the start of its 5-minute window. Use a period of 300 seconds or more, with the `Average` or `Maximum` statistic.<br />Unit: Bytes | 
 
-Amplify provides the following CloudWatch metric dimensions.
+#### Dimensions for backend metrics
+<a name="monitoring-metrics-backend-dimensions"></a>
+
+The following table lists the dimensions of backend metrics.
 
 
 | Dimension | Description | 
 | --- | --- | 
-| App | Metric data is provided by app. | 
-| AWS account | Metric data is provided across all apps in the AWS account. | 
+|  `AppName`  | The name of your app. | 
+|  `EnvironmentName`  | The name of the environment, such as `production` or `preview`. | 
+|  `Branch`  | The backend branch, which is the last part of the branch ARN. | 
 
-## Accessing CloudWatch metrics
-<a name="access-cloudwatch-metrics"></a>
+To find the `Branch` value, run the following AWS Command Line Interface (AWS CLI) command and read the `NAME` column. Replace ` environment-name ` with the name of the environment:
 
-You can access CloudWatch metrics directly from the Amplify console using the following procedure.
-
-**Note**  
-You can also access CloudWatch metrics in the AWS Management Console at [https://console.aws.amazon.com/cloudwatch/](https://console.aws.amazon.com/cloudwatch/). 
-
-**To access metrics in the Amplify console**
-
-1. Sign in to the AWS Management Console and open the [Amplify console](https://console.aws.amazon.com/amplify/).
-
-1. Choose the app that you want to view metrics for.
-
-1. In the navigation pane, choose **Monitoring**, then choose **Metrics**.
-
-## Creating CloudWatch alarms
-<a name="alarms"></a>
-
-You can create CloudWatch alarms in the Amplify console that send notifications when specific criteria are met. An alarm watches a single CloudWatch metric and sends an Amazon Simple Notification Service notification when the metric breaches the threshold for a specified number of evaluation periods.
-
-You can create more advanced alarms that use metric math expressions in the CloudWatch console or using the CloudWatch APIs. For example, you can create an alarm that notifies you when the percentage of 4xxErrors exceeds 15% for three consecutive periods. For more information, see [Creating a CloudWatch Alarm Based on a Metric Math Expression](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Create-alarm-on-metric-math-expression.html) in the *Amazon CloudWatch User Guide*. 
-
-Standard CloudWatch pricing applies to alarms. For more information, see [Amazon CloudWatch pricing](https://aws.amazon.com/cloudwatch/pricing/).
-
-Use the following procedure to create an alarm in the Amplify console.
-
-**To create a CloudWatch alarm for an Amplify metric**
-
-1. Sign in to the AWS Management Console and open the [Amplify console](https://console.aws.amazon.com/amplify/).
-
-1. Choose the app that you want to set an alarm on.
-
-1. In the navigation pane, choose **Monitoring**, then choose **Alarms**.
-
-1. On the **Alarms** page, choose **Create alarm**.
-
-1. In the **Create alarm** window, configure your alarm as follows:
-
-   1. For **Metric**, choose the name of the metric to monitor from the list. 
-
-   1. For **Name of alarm**, enter a meaningful name for the alarm. For example, if you are monitoring *Requests*, you could name the alarm **HighTraffic**. The name must contain only ASCII characters.
-
-   1. For **Set up notifications**, do one of the following:
-      + 
-
-        1. Choose **New** to set up a new Amazon SNS topic.
-
-        1. For **Email address**, enter the email address for the recipient of the notifications.
-
-        1. Choose **Add new email address** to add additional recipients.
-      + 
-
-        1. Choose **Existing** to reuse an Amazon SNS topic.
-
-        1. For **SNS topic**, select the name of an existing Amazon SNS topic from the list.
-
-   1. For **Whenever the *Statistic* of *Metric***, set the conditions for your alarm as follows:
-
-      1. Specify whether the metric must be greater than, less than, or equal to the threshold value.
-
-      1. Specify the threshold value.
-
-      1. Specify the number of consecutive evaluation periods that must be in the alarm state to invoke the alarm.
-
-      1. Specify the length of time of the evaluation period.
-
-   1. Choose **Confirm**.
-
-**Note**  
-Each Amazon SNS recipient that you specify receives a confirmation email from AWS Notifications. The email contains a link that the recipient must follow to confirm their subscription and receive notifications.
-
-## Accessing CloudWatch Logs for SSR apps
-<a name="ssr-logs"></a>
-
-Amplify sends information about your SSR runtime to Amazon CloudWatch Logs in your AWS account. When you deploy an SSR app to Amplify Hosting compute, the app requires an IAM service role that Amplify assumes when calling other services on your behalf. You can either allow Amplify Hosting compute to automatically create a service role for you or you can specify a role that you have created.
-
-If you choose to allow Amplify to create an IAM role for you, the role will already have the permissions to create CloudWatch Logs. If you create your own IAM role, you will need to add the following permissions to your policy to allow Amplify to access Amazon CloudWatch Logs.
-
-```
-logs:CreateLogStream
-logs:CreateLogGroup
-logs:DescribeLogGroups
-logs:PutLogEvents
+```bash
+aws amplifygen3 branch list -e environment-name
 ```
 
-For more information about adding a service role, see [Adding a service role with permissions to deploy backend resources](amplify-service-role.md). For more information about deploying server-side rendered apps, see [Deploying server-side rendered applications with Amplify Hosting](server-side-rendering-amplify.md).
+### Firewall metrics
+<a name="monitoring-metrics-firewall"></a>
 
-You can view the Amplify Hosting compute logs for an SSR application in the CloudWatch console or in the Amplify console. Use the following instructions to view the logs in the Amplify console. 
+Your firewall metrics depend on which firewall your app uses. The Amplify managed firewall and a custom firewall publish different metrics, in different namespaces and Regions. The following table shows the differences.
 
-**To view CloudWatch logs for an SSR application in the Amplify console**
 
-1. Sign in to the AWS Management Console and open the [Amplify console](https://console.aws.amazon.com/amplify/).
+|  | Amplify managed firewall | Custom firewall | 
+| --- | --- | --- | 
+| Namespace |  `AWS/AmplifyGen3`  |  `AWS/WAFV2`  | 
+| Region | The AWS Region of your app | US East (N. Virginia) (`us-east-1`) | 
+| Metric names |  `WafAllowedRequests`, `WafBlockedRequests`, `WafTotalRequests`  | The AWS WAF metrics, such as `AllowedRequests` and `BlockedRequests`  | 
+| Filter by app and environment | Yes, with `AppName` and `EnvironmentName`  | No. The metrics cover all environments of the app. Filter by the protection pack name, with the `WebACL` dimension. | 
+| Split web and backend requests | Yes, with the `Surface` dimension | No | 
 
-1. Choose the SSR app to view the CloudWatch logs for.
+#### Metrics for the Amplify managed firewall
+<a name="monitoring-metrics-firewall-managed"></a>
 
-1. In the navigation pane, choose **Monitoring**, then choose **Hosting compute logs**.
+If your app uses the Amplify managed firewall, Amplify publishes firewall metrics in the `AWS/AmplifyGen3` namespace. These metrics appear after your app is deployed and starts to receive HTTP requests. Until your app receives traffic, there are no metrics to show.
 
-1. On the **Hosting compute logs** page, search and select a CloudWatch log group for a specific branch.
+The following table lists the firewall metrics.
+
+
+| Metric | Description | 
+| --- | --- | 
+| WafAllowedRequests | Requests that the firewall allowed<br />Unit: Count | 
+| WafBlockedRequests | Requests that the firewall blocked<br />Unit: Count | 
+| WafTotalRequests | All requests that the firewall evaluated<br />Unit: Count | 
+
+The following table lists the dimensions that you can use to filter firewall metrics.
+
+
+| Dimension set | Description | 
+| --- | --- | 
+|  `AppName`  | Filters metrics by app name. | 
+|  `AppName`, `EnvironmentName`  | Filters metrics by app name and environment. For example, you can filter metrics for the `production` environment of the app `my-app`. | 
+|  `AppName`, `EnvironmentName`, `Rule`  | Filters metrics by app name, environment, and AWS Managed Rules group. For example, you can filter metrics for the `production` environment of the app `my-app` by the known bad inputs rule group. | 
+|  `AppName`, `EnvironmentName`, `Country`  | Filters metrics by app name, environment, and country of origin. For example, you can filter metrics for the `production` environment of the app `my-app` for requests from the United States. | 
+|  `AppName`, `EnvironmentName`, `Surface`  | Filters metrics by app name, environment, and whether the request was to the web part of your app (`web`) or to its backend (`backend`). | 
+
+Firewall metrics don’t have a branch dimension. The `Rule`, `Country`, and `Surface` dimensions exist only for the Amplify managed firewall.
+
+#### Metrics for a custom firewall
+<a name="monitoring-metrics-firewall-custom"></a>
+
+If your app uses a custom firewall, AWS WAF publishes the metrics for your protection pack in the `AWS/WAFV2` namespace, in the US East (N. Virginia) Region (`us-east-1`), with the protection pack name as the `WebACL` dimension. The `AWS/AmplifyGen3` firewall metrics do not include traffic that a custom firewall evaluates.
+
+A custom firewall’s metrics cover all environments of your app, web and backend together. AWS WAF counts requests for the whole protection pack, and no `AWS/WAFV2` dimension separates environments or web and backend requests. To tell them apart, view sampled requests, and check the host of each request. For more information, see [AWS WAF metrics](https://docs.aws.amazon.com/waf/latest/developerguide/waf-metrics.html) in the *AWS WAF Developer Guide*.
+
+### Which dimensions does each metric use?
+<a name="monitoring-metrics-dimension-sets"></a>
+
+The following table lists the dimension sets for each type of metric.
+
+
+| Metrics | Dimension sets | 
+| --- | --- | 
+| Traffic (web) metrics |  `AppName`, `EnvironmentName` <br />During a gradual rollout, every traffic metric except `WebCacheHitRate` also has `AppName`, `EnvironmentName`, `RoutingTarget`. | 
+| Runtime metrics |  `AppName` <br /> `AppName`, `EnvironmentName` <br /> `AppName`, `EnvironmentName`, `ComputeType`  | 
+| Backend metrics |  `AppName`, `EnvironmentName`, `Branch`  | 
+| Firewall metrics (Amplify managed firewall) |  `AppName` <br /> `AppName`, `EnvironmentName` <br /> `AppName`, `EnvironmentName`, `Country` <br /> `AppName`, `EnvironmentName`, `Rule` <br /> `AppName`, `EnvironmentName`, `Surface` (`web` or `backend`) | 
+
+Firewall metrics don’t have a branch dimension.
+
+## View metrics in the CloudWatch console
+<a name="_view_metrics_in_the_cloudwatch_console"></a>
+
+You can also view your app metrics in the CloudWatch console in the `AWS/AmplifyGen3` namespace.
+
+1. Open the CloudWatch console at https://console.aws.amazon.com/cloudwatch/.
+
+1. In the navigation bar, choose the AWS Region of your app.
+
+1. In the navigation pane, choose **Metrics**, and then choose **All metrics**.
+
+1. Choose the **AWS/AmplifyGen3** namespace.
+
+1. Choose a dimension set, such as **AppName, EnvironmentName**.
+
+1. Select the checkbox next to each metric that you want to graph.
+
+## Create alarms from your metrics
+<a name="_create_alarms_from_your_metrics"></a>
+
+You can create CloudWatch alarms on the app metrics in the `AWS/AmplifyGen3` namespace. For example, you can create the following alarms:
++ An alarm on `ComputeInvocations` when invocations cross a threshold. You can use this alarm to prepare the dependencies behind your app, such as a headless CMS or other backend services, for additional load.
++ An alarm on `WebLatency` when latency increases. You can use this alarm to know when to investigate your most recent deployment.
++ An alarm on `Backend5xxErrors` when it’s above 0 for 5 minutes in production.
++ An alarm on `BackendThrottledCount`, to know when backend requests are throttled.
++ An alarm on a spike in `AuthFailureCount`, to know when many backend requests fail authentication.
+
+The following AWS CLI command creates an alarm for the production backend of `my-notes`. The alarm goes into the `ALARM` state when the backend returns 5xx errors for 5 minutes in a row. Replace ` branch ` with your `Branch` value:
+
+```bash
+aws cloudwatch put-metric-alarm --alarm-name my-notes-backend-5xx --namespace AWS/AmplifyGen3 --metric-name Backend5xxErrors --dimensions Name=AppName,Value=my-notes Name=EnvironmentName,Value=production Name=Branch,Value=branch --statistic Sum --period 60 --evaluation-periods 5 --threshold 0 --comparison-operator GreaterThanThreshold --treat-missing-data notBreaching
+```
+
+The `production` environment’s branch is named `production`.
+
+A minute with no 5xx errors has no data point. The `--treat-missing-data notBreaching` option keeps the alarm out of the `ALARM` state when there’s no traffic or no errors.
+
+For more information, see [What error\_reason means](using-access-logs.md#using-access-logs-error-reasons).
+
+For more information, see [Using Amazon CloudWatch alarms](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html) in the *Amazon CloudWatch User Guide*.
+
+## Find when a backend problem started
+<a name="monitoring-metrics-backend-start"></a>
+
+Each backend branch has its own series, under the `AppName`, `EnvironmentName`, `Branch` dimension set. To find the minute when a problem started, graph the branch’s metrics by the minute.
+
+1. Open the CloudWatch console at https://console.aws.amazon.com/cloudwatch/.
+
+1. In the navigation bar, choose the AWS Region of your app.
+
+1. In the navigation pane, choose **Metrics**, and then choose **All metrics**.
+
+1. Choose the **AWS/AmplifyGen3** namespace, and then choose the **AppName, EnvironmentName, Branch** dimension set.
+
+1. For the branch, select `BackendRequests` and `Backend5xxErrors`, or the metric that shows the problem.
+
+1. Set the period to 1 minute.
+
+1. Find the first minute where the value changes.
+
+A minute with no data point counted nothing for that metric. The latest minute can take up to 3 minutes to be complete. Compare errors with requests, not only the error count.
+
+To graph an error rate, use the metric math expression `100 * FILL(errors, 0) / requests`, with both metrics at `Sum`.
+
+To compare that minute with your deployment times, run the following AWS CLI command. Replace ` environment-name ` with the name of the environment:
+
+```bash
+aws amplifygen3 deployment list -e environment-name
+```
+
+Then read the logs of that branch for that minute. For more information, see [Find the database lines for a backend call](using-access-logs.md#using-access-logs-database-lines) and [What error\_reason means](using-access-logs.md#using-access-logs-error-reasons).

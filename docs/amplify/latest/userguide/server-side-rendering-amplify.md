@@ -1,81 +1,49 @@
 
 
-# Deploying server-side rendered applications with Amplify Hosting
+# Frameworks
 
-You can use AWS Amplify to deploy and host web apps that use server-side rendering (SSR). Amplify Hosting automatically detects applications created using the Next.js framework and you don't have to perform any manual configuration in the AWS Management Console. 
+**Welcome to the new AWS Amplify**  
+Amplify now puts hosting, a Postgres database, and sign-in in one AWS account. Deploy from your terminal or from Git, check every change in a preview first, and roll back in one step if something breaks.  
+Looking for Amplify Hosting? See the [Amplify Hosting User Guide](https://docs.aws.amazon.com/amplify/hosting/userguide/welcome.html).
 
-Amplify also supports any Javascript based SSR framework with an open source build adapter that transforms an application's build output into the directory structure that Amplify Hosting expects. For example, you can deploy app's created with the Nuxt, Astro, and SvelteKit frameworks by installing the available adapters. 
+Amplify supports multiple web frameworks. For example, you can host a single-page app that you build with React and Vite, Vue, or Angular. You can also host a server-rendered app that you build with Next.js, Nuxt, Astro, or SvelteKit. Amplify detects your framework, so you get the correct build settings when you create an app. This applies in the Amplify console. It also applies in the Amplify CLI when you run `aws amplifygen3 create` or `aws amplifygen3 local init`. If you have an `amplify.jsonc` file, your configuration file settings always take priority. For more information about the `amplify.jsonc` configuration file, see [Configuration reference](yml-specification-syntax.md).
 
-Advanced users can use the deployment specification to create a build adapter or configure a post-build script.
+To create and deploy your first app, see [Get started with Amplify](getting-started.md).
 
-You can deploy the following frameworks to Amplify Hosting with minimal configuration.
+The following frameworks have Amplify adapters. An adapter is required only to run a framework’s server-side rendering (SSR) code. A framework’s static output deploys without an adapter.
++  [Astro](astro-support.md) 
++  [Next.js](ssr-amplify-support.md) 
++  [Nuxt](nuxt-support.md) 
++  [SvelteKit](sveltekit-support.md) 
 
-**Next.js**  
-+ Amplify supports Next.js 15 applications without the need for an adapter. To get started, see [Amplify support for Next.js](ssr-amplify-support.md).
-
-**Nuxt.js**  
-+ Amplify supports Nuxt.js application deployments with a preset adapter. To get started, see [Amplify support for Nuxt.js](nuxt-support.md).
-
-**Astro.js**  
-+ Amplify supports Astro.js application deployments with a community adapter. To get started, see [Amplify support for Astro.js](astro-support.md).
-
-**SvelteKit**  
-+ Amplify supports SvelteKit application deployments with a community adapter. To get started, see [Amplify support for SvelteKit](sveltekit-support.md).
-
-**Open source adapters**  
-+ **Use an open source adapter - **For instructions on using any adapter that isn't in the preceding list, see [Using open source adapters for any SSR framework](using-framework-adapter.md) .
-+  **Build a framework adapter - **Framework authors that want to integrate features that a framework provides, can use the Amplify Hosting deployment specification to configure your build output to conform to the structure that Amplify expects. For more information, see [Using the Amplify Hosting deployment specification to configure build output](ssr-deployment-specification.md).
-+ **Configure a post-build script - **You can use the Amplify Hosting deployment specification to manipulate your build output as needed for specific scenarios. For more information, see [Using the Amplify Hosting deployment specification to configure build output](ssr-deployment-specification.md). For an example, see [Deploying an Express server using the deployment manifest](deploy-express-server.md). 
+The following frameworks are automatically detected in your source code. When you create an app that uses one of these frameworks, Amplify fills in the install, build, and output build settings for you.
++ Next.js
++ Nuxt
++ React Router
++ Remix
++ SvelteKit
++ Redwood
++ Astro
++ Gatsby
++ SolidStart
++ Vite
++ VuePress
++ VitePress
++ Docusaurus
++ Eleventy
++ Angular
++ Vue
++ Webpack
++ Meteor
++ Hydrogen (Shopify)
++ TanStack Start
++ Analog
++ Create React App
++ Svelte
 
 **Topics**
-+ [Amplify support for Next.js](ssr-amplify-support.md)
-+ [Amplify support for Nuxt.js](nuxt-support.md)
-+ [Amplify support for Astro.js](astro-support.md)
-+ [Amplify support for SvelteKit](sveltekit-support.md)
-+ [Deploying an SSR app to Amplify](#deploy-ssr-framework-app)
++ [Next.js](ssr-amplify-support.md)
++ [Nuxt](nuxt-support.md)
++ [Astro](astro-support.md)
++ [SvelteKit](sveltekit-support.md)
 + [SSR supported features](ssr-supported-features.md)
-+ [Troubleshooting SSR deployments](troubleshooting-ssr-deployment.md)
-+ [Advanced: Open source adapters](advanced-open-source-adapters.md)
-
-## Deploying an SSR app to Amplify
-<a name="deploy-ssr-framework-app"></a>
-
-You can use these instructions to deploy an app created with any framework with a deployment bundle that conforms to the build output that Amplify expects. If you're deploying a Next.js application, no adapter is needed.
-
-If you're deploying an SSR app that uses a framework adapter, you must first install and configure the adapter. For instructions, see [Using open source adapters for any SSR framework](using-framework-adapter.md).
-
-**To deploy an SSR app to Amplify Hosting**
-
-1. Sign in to the AWS Management Console and open the [Amplify console](https://console.aws.amazon.com/amplify/).
-
-1. On the **All apps** page, choose **Create new app**.
-
-1. On the **Start building with Amplify** page, choose your Git repository provider, then choose **Next**.
-
-1. On the **Add repository branch** page do the following:
-
-   1. Select the name of the repository to connect.
-
-   1. Select the name of the repository branch to connect.
-
-   1. Choose **Next**.
-
-1. On the **App settings** page, Amplify automatically detects Next.js SSR apps.
-
-   If you are deploying an SSR app that uses an adapter for another framework, you must explicitly enable Amazon CloudWatch Logs. Open the **Advanced settings** section, then choose **Enable SSR app logs** in the ** Server-Side Rendering (SSR) deployment** section.
-
-1. The app requires an IAM service role that Amplify assumes to deliver logs to your AWS account.
-
-   The procedure for adding a service role varies depending on whether you want to create a new role or use an existing one.
-   + To create a new role:
-
-     1. Choose **Create and use a new service role**.
-   + To use an existing role:
-
-     1. Choose **Use an existing role**.
-
-     1. In the service role list, select the role to use.
-
-1. Choose **Next**.
-
-1. On the **Review** page, choose **Save and deploy**.

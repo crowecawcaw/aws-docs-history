@@ -1,174 +1,181 @@
 
 
-# How Amplify works with IAM
+# How AWS Amplify works with IAM
 
-Before you use IAM to manage access to Amplify, learn what IAM features are available to use with Amplify.
-
-
+Before you use IAM to manage access to AWS Amplify, learn what IAM features are available to use with AWS Amplify.
 
 
-
-
-**IAM features that you can use with Amplify**  
-
-| IAM feature | Amplify support | 
+| IAM feature |  AWS Amplify support | 
 | --- | --- | 
-| [Identity-based policies](#security_iam_service-with-iam-id-based-policies) |  Yes | 
-| [Resource-based policies](#security_iam_service-with-iam-resource-based-policies) |  No  | 
-| [Policy actions](#security_iam_service-with-iam-id-based-policies-actions) |  Yes | 
-| [Policy resources](#security_iam_service-with-iam-id-based-policies-resources) |  Yes | 
-| [Policy condition keys](#security_iam_service-with-iam-id-based-policies-conditionkeys) |  Yes | 
-| [ACLs](#security_iam_service-with-iam-acls) |  No  | 
-| [ABAC (tags in policies)](#security_iam_service-with-iam-tags) |  Partial | 
-| [Temporary credentials](#security_iam_service-with-iam-roles-tempcreds) |  Yes | 
-| [Forward access sessions (FAS)](#security_iam_service-with-iam-principal-permissions) |  Yes | 
-| [Service roles](#security_iam_service-with-iam-roles-service) |  Yes | 
-| [Service-linked roles](#security_iam_service-with-iam-roles-service-linked) |  No  | 
+| Identity-based policies | Yes | 
+| Resource-based policies | No | 
+| Policy actions | Yes | 
+| Policy resources | Yes | 
+| Policy condition keys | Yes | 
+| ACLs | No | 
+| ABAC (tags in policies) | Partial | 
+| Temporary credentials | Yes | 
+| Forward access sessions (FAS) | Yes | 
+| Service roles | Yes | 
+| Service-linked roles | No | 
 
-To get a high-level view of how Amplify and other AWS services work with most IAM features, see [AWS services that work with IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-services-that-work-with-iam.html) in the *IAM User Guide*.
+To get a high-level view of how AWS Amplify and other AWS services work with IAM, see [AWS services that work with IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-services-that-work-with-iam.html) in the *IAM User Guide*.
 
-## Identity-based policies for Amplify
-<a name="security_iam_service-with-iam-id-based-policies"></a>
+**Topics**
++ [AWS Amplify Identity-based policies](#security-iam-service-with-iam-id-based-policies)
++ [AWS Amplify resource-based policies](#security-iam-service-with-iam-resource-based-policies)
++ [Access control lists (ACLs)](#security-iam-service-with-iam-acls)
++ [Attribute-based access control (ABAC) with AWS Amplify](#security-iam-service-with-iam-tags)
++ [AWS Amplify IAM roles](#security-iam-service-with-iam-roles)
 
-**Supports identity-based policies:** Yes
+## AWS Amplify Identity-based policies
+<a name="security-iam-service-with-iam-id-based-policies"></a>
 
-Identity-based policies are JSON permissions policy documents that you can attach to an identity, such as an IAM user, group of users, or role. These policies control what actions users and roles can perform, on which resources, and under what conditions. To learn how to create an identity-based policy, see [Define custom IAM permissions with customer managed policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_create.html) in the *IAM User Guide*.
+ **Supports identity-based policies:** Yes
 
-With IAM identity-based policies, you can specify allowed or denied actions and resources as well as the conditions under which actions are allowed or denied. To learn about all of the elements that you can use in a JSON policy, see [IAM JSON policy elements reference](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements.html) in the *IAM User Guide*.
+With IAM identity-based policies, you can specify allowed or denied actions and resources as well as the conditions under which actions are allowed or denied. You can’t specify the principal in an identity-based policy because it applies to the user or role to which it is attached. To learn about all of the elements that you use in a JSON policy, see [IAM JSON policy elements reference](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements.html) in the *IAM User Guide*.
 
-### Identity-based policy examples for Amplify
-<a name="security_iam_service-with-iam-id-based-policies-examples"></a>
+### Actions
+<a name="security-iam-service-with-iam-id-based-policies-actions"></a>
 
+ **Supports policy actions:** Yes
 
+The `Action` element of an IAM identity-based policy describes the specific action or actions that will be allowed or denied by the policy. Policy actions usually have the same name as the associated AWS API operation. The action is used in a policy to grant permissions to perform the associated operation.
 
-To view examples of Amplify identity-based policies, see [Identity-based policy examples for Amplify](security_iam_id-based-policy-examples.md).
+Policy actions in AWS Amplify use the following prefix before the action: `amplifygen3`. Policy statements must include either an `Action` or `NotAction` element. AWS Amplify defines its own set of actions that describe tasks that you can perform with this service.
 
-## Resource-based policies within Amplify
-<a name="security_iam_service-with-iam-resource-based-policies"></a>
-
-**Supports resource-based policies:** No 
-
-Resource-based policies are JSON policy documents that you attach to a resource. Examples of resource-based policies are IAM *role trust policies* and Amazon S3 *bucket policies*. In services that support resource-based policies, service administrators can use them to control access to a specific resource. For the resource where the policy is attached, the policy defines what actions a specified principal can perform on that resource and under what conditions. You must [specify a principal](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_principal.html) in a resource-based policy. Principals can include accounts, users, roles, federated users, or AWS services.
-
-To enable cross-account access, you can specify an entire account or IAM entities in another account as the principal in a resource-based policy. For more information, see [Cross account resource access in IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies-cross-account-resource-access.html) in the *IAM User Guide*.
-
-## Policy actions for Amplify
-<a name="security_iam_service-with-iam-id-based-policies-actions"></a>
-
-**Supports policy actions:** Yes
-
-Administrators can use AWS JSON policies to specify who has access to what. That is, which **principal** can perform **actions** on what **resources**, and under what **conditions**.
-
-The `Action` element of a JSON policy describes the actions that you can use to allow or deny access in a policy. Include actions in a policy to grant permissions to perform the associated operation.
-
-
-
-For a list of Amplify actions, see [Actions defined by AWS Amplify](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsamplify.html#awsamplify-actions-as-permissions) in the *Service Authorization Reference*.
-
-Policy actions in Amplify use the following prefix before the action:
-
-```
-amplify
-```
-
-To specify multiple actions in a single statement, separate them with commas.
+To specify multiple actions in a single statement, separate them with commas as follows:
 
 ```
 "Action": [
-      "amplify:{{action1}}",
-      "amplify:{{action2}}"
-         ]
+      "amplifygen3:action1",
+      "amplifygen3:action2"
 ```
 
+To see a list of AWS Amplify actions, see [Actions defined by AWS Amplify](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amplifygen3.html#amplifygen3-actions-as-permissions) in the *Service Authorization Reference*.
 
+### Resources
+<a name="security-iam-service-with-iam-id-based-policies-resources"></a>
 
+ **Supports policy resources:** Yes
 
+Administrators can use AWS JSON policies to specify who has access to what. That is, which principal can perform actions on what resources, and under what conditions.
 
-To view examples of Amplify identity-based policies, see [Identity-based policy examples for Amplify](security_iam_id-based-policy-examples.md).
+The Resource JSON policy element specifies the object or objects to which the action applies. As a best practice, specify a resource using its Amazon Resource Name (ARN). For actions that don’t support resource-level permissions, use a wildcard (\*) to indicate that the statement applies to all resources.
 
-## Policy resources for Amplify
-<a name="security_iam_service-with-iam-id-based-policies-resources"></a>
+The `Resource` element specifies the object or objects to which the action applies. Statements must include either a `Resource` or a `NotResource` element. You specify a resource using an ARN or using the wildcard (\*) to indicate that the statement applies to all resources.
 
-**Supports policy resources:** Yes
+```
+"Resource" : "*"
+```
 
-Administrators can use AWS JSON policies to specify who has access to what. That is, which **principal** can perform **actions** on what **resources**, and under what **conditions**.
+The Amplify resources have following ARN:
 
-The `Resource` JSON policy element specifies the object or objects to which the action applies. As a best practice, specify a resource using its [Amazon Resource Name (ARN)](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns.html). For actions that don't support resource-level permissions, use a wildcard (\*) to indicate that the statement applies to all resources.
+```
+arn:${Partition}:amplifygen3:${Region}:${Account}:resource-path-specifier
+```
+
+For more information about the format of ARNs, see [Amazon Resource Names (ARNs) and AWS service Namespaces](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html).
+
+For example, to specify the app `my-new-app` in your statement, use the following ARN:
+
+```
+"Resource": "arn:aws:amplifygen3:us-east-1:123456789012:app/my-new-app"
+```
+
+Some AWS Amplify actions, such as those for creating resources, cannot be performed on a specific resource. In those cases, you must use the wildcard (\*).
 
 ```
 "Resource": "*"
 ```
 
-For a list of Amplify resource types and their ARNs, see [Resource types defined by AWS Amplify](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsamplify.html#awsamplify-resources-for-iam-policies) in the *Service Authorization Reference*. To learn with which actions you can specify the ARN of each resource, see [Actions defined by AWS Amplify](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsamplify.html#awsamplify-actions-as-permissions).
+Many Amazon EC2 API actions involve multiple resources. For example, `AttachVolume` attaches an Amazon EBS volume to an instance, so an IAM user must have permissions to use the volume and the instance. To specify multiple resources in a single statement, separate the ARNs with commas.
 
+```
+"Resource": [
+      "resource1",
+      "resource2"
+```
 
+To see a list of AWS Amplify resource types and their ARNs, see [Resource types defined by AWS Amplify](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amplifygen3.html#amplifygen3-resources-for-iam-policies) in the *Service Authorization Reference*. To learn with which actions you can specify the ARN of each resource, see [Actions defined by AWS Amplify](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amplifygen3.html#amplifygen3-actions-as-permissions).
 
+### Condition keys
+<a name="security-iam-service-with-iam-id-based-policies-conditionkeys"></a>
 
+ **Supports service-specific policy condition keys:** Yes
 
-To view examples of Amplify identity-based policies, see [Identity-based policy examples for Amplify](security_iam_id-based-policy-examples.md).
+Administrators can use AWS JSON policies to specify who has access to what. That is, which principal can perform actions on what resources, and under what conditions.
 
-## Policy condition keys for Amplify
-<a name="security_iam_service-with-iam-id-based-policies-conditionkeys"></a>
+The Condition element specifies when statements execute based on defined criteria. You can create conditional expressions that use condition operators, such as equals or less than, to match the condition in the policy with values in the request. To see all AWS global condition keys, see AWS global condition context keys in the IAM User Guide.
 
-**Supports service-specific policy condition keys:** Yes
+Amplify defines its own set of condition keys and also supports using some global condition keys. For a list of Amplify condition keys, see [Condition keys for AWS Amplify](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amplifygen3.html#amplifygen3-policy-keys) in the *Service Authorization Reference*.
 
-Administrators can use AWS JSON policies to specify who has access to what. That is, which **principal** can perform **actions** on what **resources**, and under what **conditions**.
+To learn with which actions and resources you can use a condition key, see [Actions defined by AWS Amplify](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amplifygen3.html#amplifygen3-actions-as-permissions).
 
-The `Condition` element specifies when statements execute based on defined criteria. You can create conditional expressions that use [condition operators](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html), such as equals or less than, to match the condition in the policy with values in the request. To see all AWS global condition keys, see [AWS global condition context keys](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html) in the *IAM User Guide*.
+### Examples
+<a name="security-iam-service-with-iam-id-based-policies-examples"></a>
 
-For a list of Amplify condition keys, see [Condition keys for AWS Amplify](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsamplify.html#awsamplify-policy-keys) in the *Service Authorization Reference*. To learn with which actions and resources you can use a condition key, see [Actions defined by AWS Amplify](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsamplify.html#awsamplify-actions-as-permissions).
+To view examples of AWS Amplify identity-based policies, see [AWS Amplify identity-based policy examples](security_iam_id-based-policy-examples.md).
 
-To view examples of Amplify identity-based policies, see [Identity-based policy examples for Amplify](security_iam_id-based-policy-examples.md).
+## AWS Amplify resource-based policies
+<a name="security-iam-service-with-iam-resource-based-policies"></a>
 
-## Access control lists (ACLs) in Amplify
-<a name="security_iam_service-with-iam-acls"></a>
+ **Supports resource-based policies:** No
 
-**Supports ACLs:** No 
+Resource-based policies are JSON policy documents that you attach to a resource. Examples of resource-based policies are IAM role trust policies and Amazon S3 bucket policies. In services that support resource-based policies, service administrators can use them to control access to a specific resource. For the resource where the policy is attached, the policy defines what actions a specified principal can perform on that resource and under what conditions. You must specify a principal in a resource-based policy. Principals can include accounts, users, roles, federated users, or AWS services.
+
+## Access control lists (ACLs)
+<a name="security-iam-service-with-iam-acls"></a>
+
+ **Supports ACLs:** No
 
 Access control lists (ACLs) control which principals (account members, users, or roles) have permissions to access a resource. ACLs are similar to resource-based policies, although they do not use the JSON policy document format.
 
-## Attribute-based access control (ABAC) with Amplify
-<a name="security_iam_service-with-iam-tags"></a>
+## Attribute-based access control (ABAC) with AWS Amplify
+<a name="security-iam-service-with-iam-tags"></a>
 
-**Supports ABAC (tags in policies):** Partial
+ **Supports ABAC (tags in policies):** Partial
 
-Attribute-based access control (ABAC) is an authorization strategy that defines permissions based on attributes called tags. You can attach tags to IAM entities and AWS resources, then design ABAC policies to allow operations when the principal's tag matches the tag on the resource.
+Attribute-based access control (ABAC) is an authorization strategy that defines permissions based on attributes called tags. You can attach tags to IAM entities and AWS resources, then design ABAC policies to allow operations when the principal’s tag matches the tag on the resource.
 
-To control access based on tags, you provide tag information in the [condition element](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition.html) of a policy using the `aws:ResourceTag/{{key-name}}`, `aws:RequestTag/{{key-name}}`, or `aws:TagKeys` condition keys.
+To control access based on tags, you provide tag information in the [condition element](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition.html) of a policy using the `aws:ResourceTag/{{key-name}} `, `aws:RequestTag/{{key-name}} `, or `aws:TagKeys` condition keys.
 
 If a service supports all three condition keys for every resource type, then the value is **Yes** for the service. If a service supports all three condition keys for only some resource types, then the value is **Partial**.
 
-For more information about ABAC, see [Define permissions with ABAC authorization](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_attribute-based-access-control.html) in the *IAM User Guide*. To view a tutorial with steps for setting up ABAC, see [Use attribute-based access control (ABAC)](https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_attribute-based-access-control.html) in the *IAM User Guide*.
+## AWS Amplify IAM roles
+<a name="security-iam-service-with-iam-roles"></a>
 
-## Using temporary credentials with Amplify
-<a name="security_iam_service-with-iam-roles-tempcreds"></a>
+An [IAM role](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html) is an entity within your AWS account that has specific permissions.
 
-**Supports temporary credentials:** Yes
+### Using temporary credentials with AWS Amplify
+<a name="security-iam-service-with-iam-roles-tempcreds"></a>
 
-Temporary credentials provide short-term access to AWS resources and are automatically created when you use federation or switch roles. AWS recommends that you dynamically generate temporary credentials instead of using long-term access keys. For more information, see [Temporary security credentials in IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html) and [AWS services that work with IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-services-that-work-with-iam.html) in the *IAM User Guide*.
+ **Supports temporary credentials:** Yes
 
-## Forward access sessions for Amplify
-<a name="security_iam_service-with-iam-principal-permissions"></a>
+You can use temporary credentials to sign in with federation, assume an IAM role, or to assume a cross-account role. You obtain temporary security credentials by calling AWS STS API operations such as [AssumeRole](https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html) or [GetFederationToken](https://docs.aws.amazon.com/STS/latest/APIReference/API_GetFederationToken.html).
 
-**Supports forward access sessions (FAS):** Yes
+ AWS Amplify supports using temporary credentials.
 
- Forward access sessions (FAS) use the permissions of the principal calling an AWS service, combined with the requesting AWS service to make requests to downstream services. For policy details when making FAS requests, see [Forward access sessions](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_forward_access_sessions.html). 
+### Forward access sessions for AWS Amplify
+<a name="security-iam-service-with-iam-principal-permissions"></a>
 
-## Service roles for Amplify
-<a name="security_iam_service-with-iam-roles-service"></a>
+ **Supports forward access sessions (FAS):** Yes
 
-**Supports service roles:** Yes
+When you use an IAM user or role to perform actions in AWS, you are considered a principal. When you use some services, you might perform an action that then initiates another action in a different service. Forward access sessions (FAS) use the permissions of the principal calling an AWS service, combined with the requesting AWS service, to make requests to downstream services. FAS requests are only made when a service receives a request that requires interactions with other AWS services or resources to complete. In this case, you must have permissions to perform both actions.
 
- A service role is an [IAM role](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html) that a service assumes to perform actions on your behalf. An IAM administrator can create, modify, and delete a service role from within IAM. For more information, see [Create a role to delegate permissions to an AWS service](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-service.html) in the *IAM User Guide*. 
+### Service roles
+<a name="security-iam-service-with-iam-roles-service"></a>
+
+ **Supports service roles:** Yes
+
+A service role is an [IAM role](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_terms-and-concepts.html#iam-term-service-role) that a service assumes to perform actions on your behalf. An IAM administrator can create, modify, and delete a service role from within IAM. For more information, see [Create a role to delegate permissions to an AWS service](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-service.html) in the *IAM User Guide*.
 
 **Warning**  
-Changing the permissions for a service role might break Amplify functionality. Edit service roles only when Amplify provides guidance to do so.
+Changing the permissions for a service role might break AWS Amplify functionality. Edit service roles only when AWS Amplify provides guidance to do so.
 
-## Service-linked roles for Amplify
-<a name="security_iam_service-with-iam-roles-service-linked"></a>
+### Service-linked roles
+<a name="security-iam-service-with-iam-roles-service-linked"></a>
 
-**Supports service-linked roles:** No 
+ **Supports service-linked roles:** No
 
- A service-linked role is a type of service role that is linked to an AWS service. The service can assume the role to perform an action on your behalf. Service-linked roles appear in your AWS account and are owned by the service. An IAM administrator can view, but not edit the permissions for service-linked roles. 
-
-For details about creating or managing service-linked roles, see [AWS services that work with IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-services-that-work-with-iam.html) in the *IAM User Guide*. Find a service in the table that includes a `Yes` in the **Service-linked role** column. Choose the **Yes** link to view the service-linked roles documentation for that service.
+A service-linked role is a type of service role that is linked to an AWS service. The service can assume the role to perform an action on your behalf. Service-linked roles appear in your AWS account and are owned by the service. An IAM administrator can view, but not edit, the permissions for service-linked roles.

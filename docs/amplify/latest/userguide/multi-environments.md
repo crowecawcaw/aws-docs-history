@@ -1,29 +1,145 @@
 
 
-# Feature branch deployments and team workflows
+# Use environments for your apps
 
-Amplify Hosting is designed to work with feature branch and GitFlow workflows. Amplify uses Git branches to create a new deployment each time you connect a new branch in your repository. After you connect your first branch, you create additional feature branches.
+**Welcome to the new AWS Amplify**  
+Amplify now puts hosting, a Postgres database, and sign-in in one AWS account. Deploy from your terminal or from Git, check every change in a preview first, and roll back in one step if something breaks.  
+Looking for Amplify Hosting? See the [Amplify Hosting User Guide](https://docs.aws.amazon.com/amplify/hosting/userguide/welcome.html).
 
-**To add a branch to an app**
+Learn what environments are and how to use preview, production, and custom pre-production environments.
 
-1. Choose the app you want to add a branch to.
+## What is an environment?
+<a name="_what_is_an_environment"></a>
 
-1. Choose **App settings**, then **Branch settings**.
+Environments are isolated deployment locations. Use environments to safely test your changes in a preview environment before releasing your app to a production environment that you share with others. Amplify supports *production* and *preview* environments by default, and you can create additional pre-production environments for your workflows. These environments have their own AWS resources, configuration, and app URL.
 
-1. On the **Branch settings** page, choose **Add branch**.
+An environment has its own:
++ AWS permissions and service access
++ Environment variables, secrets, and settings
++ Domains and subdomains
++ AWS resources integrated with your app
++ Deployment tracking
++ Deployment history
++ Backend data, in branches that each have their own database and sign-in users, if your app has a backend
 
-1. Select a branch from your repository.
+## Preview environment
+<a name="_preview_environment"></a>
 
-1. Choose **Add branch.**
+The preview environment is for development and testing. If you upload your app using GitHub or GitLab, by default, every time you push a change to a non-main branch, Amplify automatically builds and deploys to the preview environment and gives you a live URL to test your changes.
 
-1. Redeploy your app.
+Each environment has a stable URL, and each deployment has its own URL. Both are on `amplify.app`, and Amplify assigns the label in front of the app name. The preview environment’s URL looks like the following:
 
-After you add a branch, your app has two deployments available at the Amplify default domains, such as *https://main.appid.amplifyapp.com* and *https://dev.appid.amplifyapp.com*. This may vary from team-to-team, but typically the **main branch** tracks release code and is your production branch. The **develop branch** is used as an integration branch to test new features. This enables beta testers to test unreleased features on the develop branch deployment, without affecting any of the production end users on the main branch deployment.
+ `https://preview-ab12--<app-name>.amplify.app` 
 
-**Topics**
-+ [Team workflows with fullstack Amplify Gen 2 apps](team-workflows-gen2.md)
-+ [Team workflows with fullstack Amplify Gen 1 apps](team-workflows-with-amplify-cli-backend-environments.md)
-+ [Pattern-based feature branch deployments](pattern-based-feature-branch-deployments.md)
-+ [Automatic build-time generation of Amplify config (Gen 1 apps only)](amplify-config-autogeneration.md)
-+ [Conditional backend builds (Gen 1 apps only)](conditional-backends.md)
-+ [Use Amplify backends across apps (Gen 1 apps only)](reuse-backends.md)
+To find the URL of an environment, read it from the output of `aws amplifygen3 deploy` or `aws amplifygen3 env get`.
+
+You can use Amazon Route 53 to use your own domain name for the preview URL. For more information, see [Custom domains](custom-domains.md).
+
+## Production environment
+<a name="_production_environment"></a>
+
+The production environment is where you deploy your live app. End users access your production environment to experience your app. If you upload your app using GitHub or GitLab, by default, Amplify only builds and deploys when you push a change to the `main` branch.
+
+The Git source is `main`, but you can change this value. The URL for your production environment never changes, it’s always the following:
+
+ `https://<app-name>.amplify.app` 
+
+You can use Amazon Route 53 to use your own domain name for the production URL. For more information, see [Custom domains](custom-domains.md).
+
+## Custom environments
+<a name="_custom_environments"></a>
+
+In addition to the production and preview environments, you can create your own pre-production environments. The production and preview environments are created automatically and can’t be removed, but custom environments let you add stages like staging or QA to your workflow.
+
+When you create a custom environment, you choose a name and can optionally turn on branch tracking. When branch tracking is enabled, any merge or update to the tracked branch automatically generates a deployment to that environment.
+
+## Backend data in environments
+<a name="multi-environments-backend-data"></a>
+
+If your app has a backend, each environment keeps its backend data in branches. A branch is its own database, with its own sign-in users, publishable key, and backend URL, so a user who signs up in one branch can’t sign in to another. Each deployment gives your app its branch’s URL as `AMPLIFY_BACKEND_URL`, so deployments that use different branches call different databases.
+
+### Which branch a deployment uses
+<a name="multi-environments-backend-which-branch"></a>
+
+
+| Deployment | Branch it uses | 
+| --- | --- | 
+| Any deployment to `production`  |  `production`  | 
+| An `aws amplifygen3 deploy` from the CLI to another environment |  `source-upload`, which every CLI deployment to that environment shares | 
+| A deployment from a push to a Git branch, in another environment | A branch named after the Git branch | 
+| A pull request’s deployment, in another environment | The branch of the pull request’s source Git branch, which pushes to that Git branch also use | 
+
+An app with a backend never deploys a pull request from a fork.
+
+A deployment creates its branch the first time it needs one, and the new branch starts empty. That first deployment applies your migrations and the sign-in settings in `amplify.jsonc`. No rows or users come from another branch or environment, so put the reference data that every branch needs in a migration. For migrations, see [Tables and migrations](backend-data.md), and for sample data, see [Seed your database](backend-seed.md).
+
+No command creates a branch for your deployments to use. Without Git, every CLI deployment to an environment other than `production` uses `source-upload`, so the migrations of two developers meet in one database. To give each developer a database of their own, create an environment for each one. The following commands create an environment named `dev-alex` and deploy to it:
+
+```bash
+aws amplifygen3 env create --name dev-alex
+aws amplifygen3 deploy --env dev-alex
+```
+
+On the free plan, an app that has `preview` and `production` already has as many environments as the plan allows. There, `aws amplifygen3 env create` refuses another one with `You’ve reached the maximum number of environments for this app.` Upgrade your plan first.
+
+### List, inspect, and delete branches
+<a name="multi-environments-backend-branches"></a>
+
+```bash
+aws amplifygen3 branch list --env preview
+aws amplifygen3 branch get --name source-upload --env preview
+```
+
+ `aws amplifygen3 branch get` shows the branch’s ARN, Git branch, backend URL, and status, which is `READY` when the branch serves requests. It also shows the branch’s backend capacity unit hours (BCU-hours) this month, its storage, and its connections. A branch with a long ID and `-` in place of a Git branch can hold the environment’s earlier data, although no deployment uses it.
+
+A branch keeps running until you delete it or the backend is paused, and each branch counts against your account’s branch limit. `aws amplifygen3 branch list --all` lists every branch in the account with its app and environment. For the limit, see [Quotas](quotas-chapter.md). For when Amplify pauses a backend, see [Capacity](backend-capacity.md).
+
+**Deleting a branch is permanent**  
+ `aws amplifygen3 branch delete` deletes the branch and its data for good. Check what a branch holds before you delete it.
+
+```bash
+aws amplifygen3 branch delete --name feature-login --env preview
+```
+
+The command refuses `production`. For another branch it asks you to confirm, and then it refuses the branch that the environment’s live deployment uses unless you add `--allow-deployed-branch`. `--yes` skips the prompt, not that check. If the command can’t read which deployment is live, it warns and deletes the branch. If a later deployment needs the deleted branch, such as a CLI deployment for `source-upload` or a push for a Git branch’s branch, it creates the branch again with an empty database. Closing or merging a pull request, or deleting a Git branch, leaves the backend branch and its data in place. `aws amplifygen3 env delete` deletes an environment’s branches with it. To delete every branch, see [Add or remove a backend](backend-add-remove.md).
+
+### Deploy against another branch
+<a name="multi-environments-backend-branch-arn"></a>
+
+To run one CLI deployment against another branch of the same environment, such as the branch that a Git branch’s pushes use, add `--branch-arn` with the ARN that `aws amplifygen3 branch get` shows:
+
+```bash
+aws amplifygen3 deploy --env preview --branch-arn <branch-arn>
+```
+
+The branch must already exist. A deployment with this flag never creates one, and it stops before it uploads anything when the branch is missing. The next deployment without the flag goes back to `source-upload`. In `production`, the flag accepts only the `production` branch, and you can’t combine it with `--allow-destroy`. `aws amplifygen3 deployment get --id <deployment-id>` shows the branch that a deployment ran against.
+
+### Backend settings for each environment
+<a name="multi-environments-backend-settings"></a>
+
+Each deployment applies the backend settings of its environment:
+
+
+| Setting | In `amplify.jsonc`  | With the CLI | For more information | 
+| --- | --- | --- | --- | 
+| Capacity ceiling, from 1 to 256 BCUs |  `backend.database.maxBackendCapacityUnits`  |  `aws amplifygen3 env edit --max-backend-capacity-units`  |  [Capacity](backend-capacity.md)  | 
+| Backup retention, from 1 to 35 days |  `backend.database.backupRetentionDays`  |  `aws amplifygen3 env edit --backup-retention-days`  |  [Backups and restore](backend-backups.md)  | 
+| Sign-in settings |  `backend.auth`  |  `aws amplifygen3 env edit --auth-config`  |  [Auth configuration](backend-auth-config.md)  | 
+
+In `amplify.jsonc`, the root `backend` block applies to every environment, and an `env.<env>.backend` block applies to one. For each database setting, a deployment uses the environment’s own block first, then the root block, then the value that `aws amplifygen3 env edit` stored. Your plan can allow less than these ranges. A deployment uses sign-in settings stored with `--auth-config` only when `amplify.jsonc` has no `backend.auth`.
+
+ `aws amplifygen3 env create` takes the same database flags. To see the values that an environment has applied and the values it has stored, run `aws amplifygen3 env get --env production`.
+
+## Environment permissions
+<a name="_environment_permissions"></a>
+
+Each environment uses an IAM role to access the AWS resources it needs at build and runtime. When you create an environment, Amplify can create this role for you, or you can choose an existing role of your own.
+
+By default, Amplify creates a role that uses the minimum permissions that your connected integrations require. You can modify the role to allow full permissions, or choose a different role, at any time. We recommend that you don’t allow full permissions.
+
+## Next steps
+<a name="_next_steps"></a>
++  [Create a custom environment](deploy-your-app-create-environment.md) 
++  [Determine which environment is serving traffic](deploy-your-app-serving-traffic.md) 
++ Learn about [Custom domains](custom-domains.md) 
++ Explore [Environment variables](environment-variables.md) 

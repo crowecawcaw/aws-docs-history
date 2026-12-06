@@ -1,52 +1,131 @@
 
 
-# Setting environment variables
+# Set environment variables
 
-Use the following instructions to set environment variables for an application in the Amplify console.
+**Welcome to the new AWS Amplify**  
+Amplify now puts hosting, a Postgres database, and sign-in in one AWS account. Deploy from your terminal or from Git, check every change in a preview first, and roll back in one step if something breaks.  
+Looking for Amplify Hosting? See the [Amplify Hosting User Guide](https://docs.aws.amazon.com/amplify/hosting/userguide/welcome.html).
 
-**Note**  
-**Environment variables** is visible in the Amplify console’s **App settings** menu only when an app is set up for continuous deployment and connected to a git repository. For instructions on this type of deployment, see [Getting started with existing code](getting-started.md).
+With environment variables, you can configure your AWS Amplify app differently in each environment, without changing your source code. You can add one variable at a time, or upload many variables from a `.env` file. Each variable belongs to one environment. In the console, you can add a variable to several environments at once. When you don’t name an environment, the CLI uses the `preview` environment.
 
-**To set environment variables**
+New variables take effect on the next deployment of each environment that you add them to. For more information, see [Create a new deployment](deploy-your-app-deployments.md).
 
-1. Sign in to the AWS Management Console and open the [Amplify console](https://console.aws.amazon.com/amplify/).
+For the rules that names and values must follow, see [Names and limits](environment-variables.md#env-vars-limits). To store a sensitive value, such as an API key, see [Manage secrets](environment-secrets.md).
 
-1. In the Amplify console, choose **Hosting**, and then choose **Environment variables**.
+## Add a variable in the console
+<a name="env-vars-create-console"></a>
 
-1. On the **Environment variables** page, choose **Manage variables**.
+To add a variable in the console, do the following:
 
-1. For **Variable**, enter your key. For **Value**, enter your value. By default, Amplify applies the environment variables across all branches, so you don’t have to re-enter variables when you connect a new branch.
+1. Sign in to the Amplify console.
 
-1. (Optional) To customize an environment variable specifically for a branch, add a branch override as follows: 
+1. Choose an app.
 
-   1. Choose **Actions** and then choose **Add variable override**.
+1. In the left navigation pane, choose **Environment variables**.
 
-   1. You now have a set of environment variables specific to your branch.
+1. Choose **Add**.
+
+1. Choose **Manual**.
+
+1. For **Key**, enter the variable name.
+
+1. For **Value**, enter the variable value.
+
+1. (Optional) To store the value as a secret, select **Secret**.
+
+1. For the environments, keep the ones that should get the variable. The console selects all of the app’s environments at first.
+
+1. Choose **Save**, or choose **Save and add another** to add the next variable.
+
+1. To deploy the change now, choose **Redeploy** in the message that appears, and then choose the environment to deploy.
+
+You can’t add a variable that already exists in an environment. To change it, edit it. For more information, see [Edit a variable](environment-variables.md#customize-your-app-env-vars-edit).
+
+## Add a variable using the CLI
+<a name="env-vars-create-cli"></a>
+
+The following AWS CLI command adds a variable to the `preview` environment:
+
+```bash
+aws amplifygen3 var set LOG_LEVEL debug
+```
+
+The following AWS CLI command adds the variable to the `production` environment:
+
+```bash
+aws amplifygen3 var set LOG_LEVEL info --env production
+```
+
+To describe what a variable is for, add a comment. Amplify stores the comment with the variable:
+
+```bash
+aws amplifygen3 var set LOG_LEVEL info --env production --comment "Log level for production"
+```
+
+If a variable with the same name already exists in the environment, `var set` replaces its value.
+
+## Upload variables from a .env file
+<a name="customize-your-app-env-vars-upload"></a>
+
+You can add many variables at once from a `.env` file. Each line holds one variable:
+
+```
+KEY1=VALUE1
+KEY2=VALUE2
+```
+
+### Upload variables in the console
+<a name="env-vars-upload-console"></a>
+
+To upload variables in the console, do the following:
+
+1. Sign in to the Amplify console.
+
+1. Choose an app.
+
+1. In the left navigation pane, choose **Environment variables**.
+
+1. Choose **Add**.
+
+1. To paste the contents of a `.env` file, do the following:
+
+   1. Choose **Bulk input**.
+
+   1. Paste the contents of your `.env` file.
+
+   1. Choose **Parse variables**.
+
+1. To upload a `.env` file, do the following:
+
+   1. Choose **Upload .env**.
+
+   1. Drag and drop your `.env` file, or choose it.
+
+1. In the list of variables, check the variables and mark the ones that are secrets.
+
+1. For the environments, keep the ones that should get the variables.
 
 1. Choose **Save**.
 
-## Create a new backend environment with authentication parameters for social sign-in
-<a name="creating-a-new-backend-environment-with-authentication-parameters"></a>
+1. To deploy the change now, choose **Redeploy** in the message that appears, and then choose the environment to deploy.
 
-**To connect a branch to an app**
+### Upload variables using the CLI
+<a name="env-vars-upload-cli"></a>
 
-1. Sign in to the AWS Management Console and open the [Amplify console](https://console.aws.amazon.com/amplify/).
+The following AWS CLI command uploads the variables in `.env` to the `preview` environment. The CLI asks which of the variables are secrets:
 
-1. The procedure for connecting a branch to an app varies depending on whether you are connecting a branch to a new app or an existing app.
-   + **Connecting a branch to a new app**
+```bash
+aws amplifygen3 var upload
+```
 
-     1. On the **Build settings** page, locate the **Select a backend environment to use with this branch** section. For **Environment**, choose **Create new environment**, and enter the name of your backend environment. The following screenshot shows the **Select a backend environment to use with this branch** section of the **Build settings** page with **backend** entered for the backend environment name.  
-![The Select a backend environment to use with this branch section of the Build settings page.](https://docs.aws.amazon.com/amplify/latest/userguide/images/amplify-newenvironment-1.png)
+The following AWS CLI command uploads the variables in `.env.production` to the `production` environment:
 
-     1. Expand the **Advanced settings** section on the **Build settings** page and add environment variables for social sign-in keys. For example, **AMPLIFY\_FACEBOOK\_CLIENT\_SECRET** is a valid environment variable. For the list of Amplify system environment variables that are available by default, see the table in [Amplify environment variable reference](environment-variables.md#amplify-console-environment-variables).
-   + **Connecting a branch to an existing app**
+```bash
+aws amplifygen3 var upload .env.production --env production
+```
 
-     1. If you are connecting a new branch to an existing app, set the social sign-in environment variables before connecting the branch. In the navigation pane, choose **App Settings**, **Environment variables**.
+In a script or a CI pipeline, the CLI can’t ask which variables are secrets. List them with `--secrets`, separated by commas. Pass `--secrets ""` to store all of them as plain variables:
 
-     1. In the **Environment variables** section, choose **Manage variables**.
-
-     1. In the **Manage variables** section, choose **Add variable**.
-
-     1. For **Variable** (key), enter your client ID. For **Value**, enter your client secret.
-
-     1. Choose, **Save**.
+```bash
+aws amplifygen3 var upload .env --secrets API_KEY,STRIPE_SECRET_KEY
+```

@@ -1,64 +1,149 @@
 
 
-# Setting up redirects and rewrites for an Amplify application
+# Redirects and rewrites
 
-Redirects enable a web server to reroute navigation from one URL to another. Common reasons for using redirects include to customize the appearance of a URL, to avoid broken links, to move the hosting location of an app or site without changing its address, and to change a requested URL to the form needed by a web app.
+**Welcome to the new AWS Amplify**  
+Amplify now puts hosting, a Postgres database, and sign-in in one AWS account. Deploy from your terminal or from Git, check every change in a preview first, and roll back in one step if something breaks.  
+Looking for Amplify Hosting? See the [Amplify Hosting User Guide](https://docs.aws.amazon.com/amplify/hosting/userguide/welcome.html).
 
-## Understanding the redirects that Amplify supports
-<a name="types-of-redirects"></a>
+A redirect sends the browser to a different URL. A rewrite serves the content of a different path, and the browser keeps the URL that it requested.
 
-Amplify supports the following redirect types in the console.
+You can set up redirects and rewrites in the following places:
++  **Routes in `amplify.jsonc` ** – AWS Amplify applies these rules before your app handles the request. This page describes them.
++  **Your framework’s configuration** – For example, use `redirects()` in `next.config.js` for Next.js. For Astro, use `redirects` in the Astro configuration or a `_redirects` file. Amplify applies your framework’s redirects as part of the deployment.
++  **A domain redirect** – To redirect a whole domain to another domain, such as `example.com` to `www.example.com`, configure the domain itself. For more information about custom domains, see [Use a custom domain](custom-domains.md).
 
- **Permanent redirect (301)** 
+## Add routes to amplify.jsonc
+<a name="redirects-routes"></a>
 
-301 redirects are intended for lasting changes to the destination of a web address. Search engine ranking history of the original address applies to the new destination address. Redirection occurs on the client-side, so a browser navigation bar shows the destination address after redirection.
+The following `amplify.jsonc` configuration example adds a `routes` object. Each key is a path pattern, and each value sets the destination in `to` and, for a redirect, the status code in `status`. Replace the paths in the example with your own paths:
 
-Common reasons to use 301 redirects include:
-+ To avoid a broken link when the address of a page changes.
-+ To avoid a broken link when a user makes a predictable typo in an address.
+```jsonc
+{
+  "name": "my-app",
+  "routes": {
+    "/old-page": { "status": 301, "to": "/new-page" },
+    "/docs": { "status": 302, "to": "https://docs.example.com/" },
+    "/user/:id": { "to": "/user.html" }
+  }
+}
+```
++ Set `to`. It can’t be empty. It’s a path in your app or, for a redirect, a full URL.
++ For a redirect, set `status` to `301`, `302`, `307`, or `308`. For a rewrite, omit `status` or set it to `200`.
++ Amplify deploys your routes with each deployment. To apply a change, deploy again.
 
- **Temporary redirect (302)** 
-
-302 redirects are intended for temporary changes to the destination of a web address. Search engine ranking history of the original address doesn’t apply to the new destination address. Redirection occurs on the client-side, so a browser navigation bar shows the destination address after redirection.
-
-Common reasons to use 302 redirects include:
-+ To provide a detour destination while repairs are made to an original address.
-+ To provide test pages for A/B comparison of a user interface.
-**Note**  
-If your app is returning an unexpected 302 response, the error is likely caused by changes you've made to your app’s redirect and custom header configuration. To resolve this issue, verify that your custom headers are valid, and then re-enable the default 404 rewrite rule for your app.
-
- **Rewrite (200)** 
-
-200 redirects (rewrites) are intended to show content from the destination address as if it were served from the original address. Search engine ranking history continues to apply to the original address. Redirection occurs on the server-side, so a browser navigation bar shows the original address after redirection. Common reasons to use 200 redirects include:
-+ To redirect an entire site to a new hosting location without changing the address of the site.
-+ To redirect all traffic to a single page web app (SPA) to its index.html page for handling by a client-side router function.
-
- **Not Found (404)** 
-
-404 redirects occur when a request points to an address that doesn’t exist. The destination page of a 404 is displayed instead of the requested one. Common reasons a 404 redirect occurs include:
-+ To avoid a broken link message when a user enters a bad URL.
-+ To point requests to nonexistent pages of a web app to its index.html page for handling by a client-side router function.
-
-## Understanding the order of redirects
-<a name="order-of-redirects"></a>
-
-Redirects are applied from the top of the list down. Make sure that your ordering has the effect you intend. For example, the following order of redirects causes all requests for a given path under */docs/* to redirect to the same path under */documents/*, except */docs/specific-filename.html* which redirects to */documents/different-filename.html*:
+If Amplify can’t apply a route, the deployment fails, and its status reason names the route. For example, a route with a `status` but no `to` fails with the following status reason:
 
 ```
-/docs/specific-filename.html /documents/different-filename.html 301
-/docs/<*> /documents/<*>
+routes./gone: "to" is required; a status-only route is not supported
 ```
 
-The following order of redirects ignores the redirection of *specific-filename.html* to *different-filename.html*:
+If you use a status code other than the ones listed, the deployment fails with a reason such as `routes./see: "status" 303 is not supported; use 200, 301, 302, 307, or 308`.
 
+### Path patterns
+<a name="redirects-patterns"></a>
+
+A pattern matches the whole request path. In a pattern:
++  ` ` matches any characters, including `/`. For example, `/blog/` matches `/blog/2026/post`.
++  `:name`, where `name` is any identifier, matches exactly one path segment. For example, `/user/:id` matches `/user/42`, but not `/user/42/settings`.
++ Every other character matches itself.
+
+Because a pattern matches the whole path, `/old-page` doesn’t match `/old-page/`, and `/blog/*` doesn’t match `/blog`. To cover both, add a route for each.
+
+Amplify uses `to` as written. It doesn’t add the part of the path that `*` or `:name` matched. A redirect also doesn’t include the request’s query string in the destination URL. To build the destination from the requested path, use your framework’s redirects or middleware.
+
+### Route order
+<a name="redirects-order"></a>
+
+Amplify checks your routes in the order that you write them. It uses the first route that matches. Your routes come before your framework’s own routes, so a route in `amplify.jsonc` takes precedence over a page with the same path. Keep patterns narrow, because a broad pattern such as `/*` also matches your JavaScript, CSS, and image files.
+
+### Use different routes in an environment
+<a name="redirects-env"></a>
+
+To use different routes in one environment, add `routes` under that environment in `env`. They replace the top-level routes for that environment. Amplify doesn’t merge them with the top-level routes.
+
+```jsonc
+{
+  "name": "my-app",
+  "routes": {
+    "/old-page": { "status": 301, "to": "/new-page" }
+  },
+  "env": {
+    "preview": {
+      "routes": {
+        "/old-page": { "status": 302, "to": "/new-page" },
+        "/debug": { "to": "/debug.html" }
+      }
+    }
+  }
+}
 ```
-/docs/<*> /documents/<*>
-/docs/specific-filename.html /documents/different-filename.html 301
+
+An environment with an empty `routes` object, `"routes": {}`, uses no routes at all.
+
+## Examples
+<a name="examples"></a>
+
+The following examples show common route configurations.
+
+### Example – Redirect a page that moved
+<a name="redirects-example-move"></a>
+
+The following route redirects a page that moved:
+
+```jsonc
+"routes": {
+  "/about-us": { "status": 301, "to": "/about" }
+}
 ```
 
-## Understanding how Amplify forwards query parameters
-<a name="query-parameters"></a>
+### Example – Redirect everything in a section to one page
+<a name="redirects-example-section"></a>
 
-You can use query parameters for more control over your URL matches. Amplify forwards all query parameters to the destination path for 301 and 302 redirects, with the following exceptions:
-+ If the original address includes a query string set to a specific value, Amplify doesn't forward query parameters. In this case, the redirect only applies to requests to the destination URL with the specified query value. 
-+ If the destination address for the matching rule has query parameters, query parameters aren't forwarded. For example, if the destination address for the redirect is `https://example-target.com?q=someParam`, query parameters aren't passed through.
+The following route redirects everything in a section to one page:
+
+```jsonc
+"routes": {
+  "/blog/*": { "status": 301, "to": "/articles" }
+}
+```
+
+### Example – Redirect to another site
+<a name="redirects-example-external"></a>
+
+The following route redirects to another site:
+
+```jsonc
+"routes": {
+  "/status": { "status": 302, "to": "https://status.example.com/" }
+}
+```
+
+### Example – Keep the request method on a redirect
+<a name="redirects-example-method"></a>
+
+With a `301` or `302` redirect, the browser can change a `POST` request to a `GET` request. To keep the method and body, use `308` for a permanent redirect or `307` for a temporary one.
+
+```jsonc
+"routes": {
+  "/api/v1/orders": { "status": 308, "to": "/api/v2/orders" }
+}
+```
+
+### Example – Serve a single-page app for its client-side routes
+<a name="redirects-example-spa"></a>
+
+A single-page app that routes in the browser, with React Router or Vue Router for example, needs every client-side route to serve `index.html`, so that a deep link such as `/settings` works when a visitor opens or reloads it. Set `spa_fallback` at the top level of `amplify.jsonc`:
+
+```jsonc
+"spa_fallback": "/index.html"
+```
+
+Amplify serves the fallback for a request that matches no built file and no rule in `routes`. A request for a missing file with an extension, such as `/assets/old.js`, still returns 404. For more information, see [`spa_fallback`](yml-specification-syntax.md#config-ref-spa-fallback).
+
+Don’t use a `"/*"` rewrite instead. It also rewrites your JavaScript, CSS, and image files to `index.html`. A server-rendered app on Next.js, Nuxt, Astro, or SvelteKit doesn’t need a fallback, because the framework handles every route.
+
+## Coming from Amplify Hosting
+<a name="redirects-classic"></a>
+
+Amplify has no console rule editor. Move each Amplify Hosting rule to `routes` in `amplify.jsonc`, to your framework, or to a domain redirect. For more information about mapping Amplify Hosting rules, see [Migrate from Amplify Hosting](migrate-from-amplify-hosting.md).

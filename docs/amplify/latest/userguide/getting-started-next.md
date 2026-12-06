@@ -1,109 +1,145 @@
 
 
-# Deploy a Next.js app to Amplify Hosting
+# Tutorial: Deploy a Next.js app
 
-This tutorial walks you through building and deploying a Next.js application from a Git repository.
+**Welcome to the new AWS Amplify**  
+Amplify now puts hosting, a Postgres database, and sign-in in one AWS account. Deploy from your terminal or from Git, check every change in a preview first, and roll back in one step if something breaks.  
+Looking for Amplify Hosting? See the [Amplify Hosting User Guide](https://docs.aws.amazon.com/amplify/hosting/userguide/welcome.html).
 
-Before you begin this tutorial, complete the following prerequisites.
+This tutorial takes a few minutes, including setup. You deploy a Next.js app to the `preview` environment, connect a Git repository for continuous deploys, get pull request previews, and then deploy to `production`.
 
-**Create an application**  
-Create a basic Next.js application to use for this tutorial, using the [create-next-app](https://nextjs.org/docs/app/api-reference/create-next-app) instructions in the *Next.js documentation*.
+Amplify supports current Next.js versions. For the supported range, see [Next.js](ssr-amplify-support.md).
 
-**Create a Git repository**  
-Amplify supports GitHub, Bitbucket, GitLab, and AWS CodeCommit. Push your `create-next-app` application to your Git repository.
+**Avoid charges**  
+The app can incur charges while it exists. For the plans and their prices, see [Pricing and spend limits](pricing.md). To avoid charges, delete the app when you finish. For instructions, see [Clean up](#getting-started-next-clean-up).
 
-## Step 1: Connect a Git repository
-<a name="step-1-connect-repository"></a>
+## Prerequisites
+<a name="getting-started-next-prerequisites"></a>
 
-In this step, you connect your Next.js application in a Git repository to Amplify Hosting.
+You need the following:
++ AWS credentials for your AWS account, and permissions for Amplify. To check your credentials, run `aws sts get-caller-identity`. If the command fails, sign in with `aws sso login` or `aws configure`. For the permissions, see [Give your account permissions](security_iam_id-based-policy-examples.md#setup-permissions).
++ The latest version of the AWS Command Line Interface (AWS CLI) v2, which includes the `aws amplifygen3` subcommand. To check, run `aws amplifygen3 help`. If the command isn’t found, install or update the AWS CLI by following [Installing or updating to the latest version of the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) in the *AWS CLI User Guide*.
++ Node.js 22.12 or later, and npm 10 or later. To check, run `node --version` and `npm --version`.
++ A repository on GitHub (github.com) or GitLab (gitlab.com), to connect your app to Git.
 
-**To connect an app in a Git repository**
+## Step 1: Set up your app
+<a name="getting-started-next-create-app"></a>
 
-1. Open the [Amplify console](https://console.aws.amazon.com/amplify/).
+Create a Next.js app, and then initialize Amplify in it:
 
-1. If you are deploying your first app in the current Region, by default you will start from the **AWS Amplify** service page.
+```bash
+npx create-next-app@latest my-app
+cd my-app
+aws amplifygen3 local init
+```
 
-   Choose **Deploy an app** at the top of the page.
+If you already have a Next.js app that builds successfully, use it instead, and run only `aws amplifygen3 local init` in its folder.
 
-1. On the **Start building with Amplify** page, choose your Git repository provider, then choose **Next**.
+The `local init` command only creates files on your machine. Amplify doesn’t create anything in AWS until you deploy. The command names the app after the folder. To choose another name, add `--app` followed by the name.
 
-   For GitHub repositories, Amplify uses the GitHub Apps feature to authorize Amplify access. For more information about installing and authorizing the GitHub App, see [Setting up Amplify access to GitHub repositories](setting-up-GitHub-access.md).
-**Note**  
-After you authorize the Amplify console with Bitbucket, GitLab, or AWS CodeCommit, Amplify fetches an access token from the repository provider, but it *doesn’t store the token* on the AWS servers. Amplify accesses your repository using deploy keys installed in a specific repository only.
+You should see a new `amplify.jsonc` file in your app folder. In its `deploy` section, `install` is the command that installs your dependencies, `build` runs the Next.js adapter (`npx @aws-amplifygen3/adapter-nextjs`), and `output_directory` is the folder that Amplify deploys (`.amplify`). The adapter is the build command, so you don’t install an adapter package or change your `next.config` file. For more information, see [Configuration file](build-settings-configuration.md).
 
-1. On the **Add repository branch** page do the following:
-
-   1. Select the name of the repository to connect.
-
-   1. Select the name of the repository branch to connect.
-
-   1. Choose **Next**.
-
-## Step 2: Confirm the build settings
-<a name="step-2a-confirm-build-settings-for-the-front-end"></a>
-
-Amplify automatically detects the sequence of build commands to run for the branch you are deploying. In this step you review and confirm your build settings.
-
-**To confirm the build settings for an app**
-
-1. On the **App settings** page, locate the **Build settings** section.
-
-   Verify that the **Frontend build command** and **Build output directory** are correct. For this Next.js example app, the **Build output directory** is set to `.next`.
-
-1. The procedure for adding a service role varies depending on whether you want to create a new role or use an existing one.
-   + To create a new role:
-
-     1. Choose **Create and use a new service role**.
-   + To use an existing role:
-
-     1. Choose **Use an existing role**.
-
-     1. In the service role list, select the role to use.
-
-1. Choose **Next**.
-
-## Step 3: Deploy the application
-<a name="step-3-save-and-deploy"></a>
-
-In this step you deploy your app to the AWS global content delivery network (CDN).
-
-**To save and deploy an app**
-
-1. On the **Review** page, confirm that your repository details and app settings are correct.
-
-1. Choose **Save and deploy**. Your front end build typically takes 1 to 2 minutes, but can vary based on the size of the app.
-
-1. When the deployment is complete, you can view your app using the link to the `amplifyapp.com` default domain.
+Commit `amplify.jsonc` to your repository. The `local init` command adds `/.amplify/` to your `.gitignore` file, because that folder holds build output.
 
 **Note**  
-To augment the security of your Amplify applications, the *amplifyapp.com* domain is registered in the [Public Suffix List (PSL)](https://publicsuffix.org/). For further security, we recommend that you use cookies with a `__Host-` prefix if you ever need to set sensitive cookies in the default domain name for your Amplify applications. This practice will help to defend your domain against cross-site request forgery attempts (CSRF). For more information see the [Set-Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie#cookie_prefixes) page in the Mozilla Developer Network.
+This tutorial uses the `aws amplifygen3` commands. The `npm create amplify` and `npx ampx sandbox` commands are for Amplify Gen 2, not for AWS Amplify.
 
-## Step 4: (Optional) clean up resources
-<a name="step-4-clean-up"></a>
+**Next.js 16.4 Partial Prerendering**  
+Current versions of `create-next-app` turn on Partial Prerendering with the `cacheComponents` and `partialPrefetching` options. Your app still deploys and works. Static pages stay static, but Partial Prerender pages render on the server for each request instead of serving a prerendered shell. To avoid this, scaffold with `--no-cache-components`, or remove those two options from your config if no code uses `use cache`.
 
-If you no longer need the app you deployed for the tutorial, you can delete it. This step helps ensure that you aren't charged for resources that you aren't using.
+## Step 2: Deploy to preview
+<a name="getting-started-next-deploy-preview"></a>
 
-**To delete an app**
+Run the following command:
 
-1. From the **App settings** menu in the navigation pane, choose **General settings**.
+```bash
+aws amplifygen3 deploy
+```
 
-1. On the **General settings** page, choose **Delete app**.
+The first deploy creates the app in your AWS account. The build runs in the cloud, from the `deploy` section of `amplify.jsonc`, so you don’t build the app locally. Amplify doesn’t upload your local `node_modules` folder. When the deploy finishes, open the preview URL to see your website.
 
-1. In the confirmation window, enter **delete**. Then choose **Delete app**.
+On the first deploy to an environment, `Visit` shows `URL Pending` until the deployment finishes, and then the URL. The output looks like the following:
 
-## Add features to your app
-<a name="next-steps"></a>
+```text
+$ aws amplifygen3 deploy
+Deploying to App "my-app"
+→ Uploading files
+✓ Files uploaded in 2.4s
 
-Now that you have an app deployed to Amplify, you can explore some of the following features that are available to your hosted application.
+DeploymentID lq30ykfxm1 created in Environment preview!
+  Visit:    URL Pending
+  Monitor:  <console URL>
+  → Queued...
+  → In progress...
+  ✓ Built in 41s
+  ✓ Deployed in 12s
+  ✓ Deployment succeeded! (58s)
 
-**Environment variables**  
-Applications often need configuration information at runtime. These configurations can be database connection details, API keys, or parameters. Environment variables provide a way to expose these configurations at build time. For more information, see [Environment variables](environment-variables.md).
+  Visit:    https://preview-ab12--my-app-a1b2c3.amplify.app/
+  Monitor:  <console URL>
+```
 
-**Custom domains**  
-In this tutorial, Amplify hosts your app for you on the default `amplifyapp.com` domain with a URL such as `https://branch-name.d1m7bkiki6tdw1.amplifyapp.com`. When you connect your app to a custom domain, users see that your app is hosted on a custom URL, such as `https://www.example.com`. For more information, see [Setting up custom domains](custom-domains.md).
+If another app already has the name `my-app`, Amplify adds a random suffix, such as `-a1b2c3`, to the URL. Use the URL that the deploy prints.
 
-**Pull request previews**  
-Web pull request previews offer teams a way to preview changes from pull requests (PRs) before merging code to a production or integration branch. For more information, see [Web previews for pull requests](pr-previews.md).
+## Step 3: Connect a Git repository
+<a name="getting-started-next-connect-git"></a>
 
-**Manage multiple environments**  
-To learn how Amplify works with feature branches and GitFlow workflows to support multiple deployments, see [Feature branch deployments and team workflows](multi-environments.md).
+In this step, you connect a Git repository so that Amplify deploys your app automatically when you push.
+
+Amplify connects repositories on github.com and gitlab.com only. It can’t connect a repository on another host, such as Bitbucket, AWS CodeCommit, GitHub Enterprise Server, or a self-managed GitLab. For such a repository, deploy your app with `aws amplifygen3 deploy` instead.
+
+To connect your repository, push your app to a GitHub or GitLab repository first. Then run the following command. Replace {{https://github.com/my-org/my-app}} with the HTTPS URL of your repository.
+
+```bash
+aws amplifygen3 app edit --git https://github.com/my-org/my-app --git-branch main
+```
+
+After you connect the repository, the `production` environment tracks the `main` branch, and the `preview` environment tracks every other branch.
+
+## Step 4: Use pull request previews
+<a name="getting-started-next-pull-request-previews"></a>
+
+When you connect a repository, the `preview` environment already builds a preview for each pull request. Amplify builds a preview for a pull request when the `preview` environment tracks the pull request’s source branch. After Step 3, `preview` tracks every branch except `main`, so a pull request from a feature branch into `main` gets a preview.
+
+Because `preview` also deploys every push to the branches it tracks, each commit on an open pull request deploys twice: once for the push and once for the pull request. To build each commit once, turn off push deploys for `preview`:
+
+```bash
+aws amplifygen3 env edit --deploy-on-push disable --env preview
+```
+
+By default, `preview` tracks every branch that `production` doesn’t track. To track specific branches instead, add `--git-branch` followed by a branch name or pattern.
+
+## Step 5: Deploy to production
+<a name="getting-started-next-deploy-production"></a>
+
+To deploy your app to production, run the following command. If you want to check your changes first, open your preview URL.
+
+```bash
+aws amplifygen3 deploy --env production
+```
+
+You should see your production URL, `https://my-app.amplify.app`. After you change your code, run `aws amplifygen3 deploy` again. The `deploy` command uses `preview` unless you add `--env production`. Because you connected a Git repository, a push to `main` also deploys to `production`.
+
+## Clean up
+<a name="getting-started-next-clean-up"></a>
+
+Your app and both of its environments stay in your AWS account until you delete them.
+
+**Deleting the app is permanent**  
+The following command deletes the app and both of its environments. You can’t undo this action.
+
+Run the following command. Replace `my-app` with the name of your app.
+
+```bash
+aws amplifygen3 app delete --app my-app --yes
+```
+
+## Next steps
+<a name="getting-started-next-next-steps"></a>
+
+After you deploy your Next.js app, you can do the following:
++ Learn how Amplify runs Next.js, including a backend, integrations, and caching. See [Next.js](ssr-amplify-support.md).
++ Use a different framework, such as Nuxt, Astro, or SvelteKit. See [Frameworks](server-side-rendering-amplify.md).
++ Create a [custom domain name](custom-domains.md).
++ Add [AWS service integrations](integrations.md) to your app.
++  [Monitor your app](monitoring-overview.md).
