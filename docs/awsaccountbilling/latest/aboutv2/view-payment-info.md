@@ -43,11 +43,11 @@ You can search and filter the **Payments due**, **Unapplied funds**, and **Trans
 
 1. Choose the **Unapplied funds** tab to view the **Unapplied funds** table. 
 
-   The **Unapplied funds** table lists all unapplied credit memos. The table shows your total invoice amount and remaining balance. 
+   The **Unapplied funds** table lists your unapplied credit memos and unapplied cash (payments that haven't been applied to an invoice). The table shows the original amount, remaining balance, and payment method for each record. 
 
-   If the status is **Unapplied**, there are available credit memos to be applied to an invoice. 
+   If the status is **Unapplied**, the full amount is available to be applied to an invoice. 
 
-   If the status is **Partially applied**, there are credit memos where some amounts have been applied to a previous invoice.<a name="view-payment-history-procedure"></a>
+   If the status is **Partially applied**, some of the amount has been applied to a previous invoice.<a name="view-payment-history-procedure"></a>
 
 **To view payment history**
 

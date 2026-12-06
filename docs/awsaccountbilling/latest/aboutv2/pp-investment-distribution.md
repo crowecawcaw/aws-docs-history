@@ -36,9 +36,9 @@ If the percentages do not sum to 100%, you cannot submit the attestation. The fo
 ## Example
 <a name="pp-distribution-example"></a>
 
-The following example shows a contract with three investment accounts and a USD $30,000 investment disbursement:
-+ Investment Account A: 50% = USD $15,000
-+ Investment Account B: 30% = USD $9,000
-+ Investment Account C: 20% = USD $6,000
+The following example shows a contract with three investment accounts:
++ Investment Account A: 50%
++ Investment Account B: 30%
++ Investment Account C: 20%
 
-The three percentages (50% \+ 30% \+ 20%) sum to 100%, so the full USD $30,000 investment is distributed across the accounts.
+The three percentages (50% \+ 30% \+ 20%) sum to 100%, so the full investment is distributed across the accounts.

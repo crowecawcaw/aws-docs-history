@@ -8,6 +8,7 @@ If you are a new AWS customer on the **Free account plan** or the **Paid account
 You can't earn credits from activities after you activate advanced features, join AWS Organizations, or set up an AWS Control Tower landing zone.
 
 **Topics**
++ [Deploy a full-stack web app with AWS Amplify](#free-tier-plans-activities-amplify)
 + [Launch an instance using Amazon EC2](#free-tier-plans-activities-ec2)
 + [Use a foundational model in the Amazon Bedrock playground](#free-tier-plans-activities-br)
 + [Set up a cost budget using AWS Budgets](#free-tier-plans-activities-budgets)
@@ -15,10 +16,20 @@ You can't earn credits from activities after you activate advanced features, joi
 + [Create an Amazon RDS database](#free-tier-plans-activities-rds)
 + [Create a table using Amazon DynamoDB](#free-tier-plans-activities-ddb)
 
+## Deploy a full-stack web app with AWS Amplify
+<a name="free-tier-plans-activities-amplify"></a>
+
+Use AWS Amplify to launch a React, Next.js, Astro, or Nuxt app in minutes. In this activity, you create a managed database and user sign-in for your app. Amplify builds and hosts your code, so your app goes live with no servers to set up or manage. You can deploy from Git, from a zip file, or with your AI agent.
+
+To learn more about AWS Amplify, see [AWS Amplify Documentation](https://docs.aws.amazon.com/amplify/).
+
+**Note**  
+This activity might incur AWS service charges that are deducted from your AWS Free Tier credits. To see your potential costs, see the service pricing page on [AWS Amplify pricing](https://aws.amazon.com/amplify/pricing/).
+
 ## Launch an instance using Amazon EC2
 <a name="free-tier-plans-activities-ec2"></a>
 
-Use Amazon Elastic Compute Cloud (Amazon EC2) to create virtual machines, or instances, that run on the AWS cloud. In this activity, you will learn how to quickly get started by launching an instance in a server. You also learn how to clean up your instances.
+Use Amazon Elastic Compute Cloud (Amazon EC2) to create virtual machines, or instances, that run on the AWS cloud. In this activity, you launch an instance and then terminate (delete) it to receive credits.
 
 To learn more about Amazon EC2, see the [Amazon Elastic Compute Cloud Documentation](https://docs.aws.amazon.com/ec2/).
 

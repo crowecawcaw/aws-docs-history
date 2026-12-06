@@ -8,10 +8,10 @@ When the transfer begins, the bill transfer account:
 **Note**  
 If setting up the transfer relationship through API, you will need to send another API call [CreateBillingGroup](https://docs.aws.amazon.com/billingconductor/latest/APIReference/API_CreateBillingGroup.html) to use Billing Conductor.
 + Gains access to two billing transfer views for each bill source account:
+  + My view – Shows the billing data that the bill transfer account is financially responsible for.
+  + Showback/chargeback view – Shows billing data that the bill transfer account configures in AWS Billing Conductor for showback or chargeback purposes.
 
-  - My view: Shows the billing data that the bill transfer account is financially responsible for.
-
-  - Showback/chargeback view: Shows billing data configured through Billing Conductor for showback or chargeback purposes using Billing Conductor.
+  The two views might show different totals for the same account. For more information about how AWS Billing Conductor sets the rates in each view, including two-level transfers, see [Pricing plans](https://docs.aws.amazon.com/billingconductor/latest/userguide/abc-pricingplan.html) in the *AWS Billing Conductor User Guide*.
 
 The bill transfer account can access these billing views in Cost Explorer, AWS Cost and Usage Report, Budgets, and Bills page.
 

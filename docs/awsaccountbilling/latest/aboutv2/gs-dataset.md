@@ -8,7 +8,7 @@ You can create a dataset on the Data Hub page at any time, whether or not an age
 
 1. Choose **Create dataset**.
 
-1. For **Name**, enter a name of 1 to 64 characters, using lowercase letters, digits, and underscores and starting with a letter or a digit. AWS FinOps Agent reads the name when it lists datasets.
+1. For **Name**, enter a name of 1 to 64 characters, using lowercase letters, digits, and underscores and starting with a letter or a digit. AWS Ops Agent for FinOps reads the name when it lists datasets.
 
 1. For **Schema name**, choose `cost_usage`.
 

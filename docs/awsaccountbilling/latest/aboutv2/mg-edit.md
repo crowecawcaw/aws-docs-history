@@ -2,7 +2,7 @@
 
 # Tag a dataset
 
-A tag is a label that you assign to an AWS resource. Each tag has a key and an optional value. Tags on a dataset are ordinary AWS tags with your own keys, and an IAM condition matches on them, so tagging is how you scope access to a particular dataset without naming its ARN.
+A tag is a label that you assign to an AWS resource. Each tag has a key and an optional value. Tags on a dataset are ordinary AWS tags with your own keys, and the `aws:ResourceTag`, `aws:RequestTag`, and `aws:TagKeys` condition keys in an IAM policy match on them, so tagging is how you scope access to a particular dataset without naming its ARN.
 
 1. On the **Data Hub** page, choose the dataset name.
 

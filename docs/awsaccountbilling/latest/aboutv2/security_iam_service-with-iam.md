@@ -95,7 +95,7 @@ To view examples of Billing identity-based policies, see [Identity-based policy 
 
 **Supports policy resources:** Partial
 
-Policy resources are only supported for monitors, subscriptions, and cost categories.
+Policy resources are only supported for monitors, subscriptions, cost categories, and Data Hub datasets. A Data Hub dataset ARN has the format `arn:aws:bcm-data-hub:us-east-1:{{account-id}}:dataset/{{dataset-id}}`.
 
 Administrators can use AWS JSON policies to specify who has access to what. That is, which **principal** can perform **actions** on what **resources**, and under what **conditions**.
 
@@ -122,6 +122,8 @@ Administrators can use AWS JSON policies to specify who has access to what. That
 
 The `Condition` element specifies when statements execute based on defined criteria. You can create conditional expressions that use [condition operators](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html), such as equals or less than, to match the condition in the policy with values in the request. To see all AWS global condition keys, see [AWS global condition context keys](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html) in the *IAM User Guide*.
 
+Data Hub has no service-specific condition keys. It supports the global tag condition keys listed under attribute-based access control.
+
 To see a list of Billing condition keys, actions, and resources, see [Condition keys for AWS Billing](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsbilling.html) in the *Service Authorization Reference*.
 
 To view examples of Billing identity-based policies, see [Identity-based policy with AWS Billing](security_iam_id-based-policy-examples.md).
@@ -138,7 +140,7 @@ Access control lists (ACLs) control which principals (account members, users, or
 
 **Supports ABAC (tags in policies):** Partial
 
-ABAC (tags in policies) are only supported for monitors, subscriptions, and cost categories.
+ABAC (tags in policies) are only supported for monitors, subscriptions, cost categories, and Data Hub datasets. Data Hub supports the `aws:ResourceTag/{{key-name}}`, `aws:RequestTag/{{key-name}}`, and `aws:TagKeys` condition keys.
 
 Attribute-based access control (ABAC) is an authorization strategy that defines permissions based on attributes called tags. You can attach tags to IAM entities and AWS resources, then design ABAC policies to allow operations when the principal's tag matches the tag on the resource.
 

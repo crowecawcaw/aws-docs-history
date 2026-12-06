@@ -151,7 +151,7 @@ See the following quotas and restrictions for Data Hub.
 | The type and number of characters allowed in a dataset name. |  +  The name must be between 1–64 characters <br />+  Lowercase letters: `a-z` <br />+  Numbers: `0-9` <br />+  The following symbol: underscore (`_`) <br />+  The name must start with a letter or a number   | 
 | The number of tags allowed for a dataset. | 50 | 
 | The number of characters allowed in a tag key and value. |  +  Key: 1–128 characters <br />+  Value: up to 256 characters   | 
-| The number of rows returned for a query result. | 10,000. When a result reaches the limit, AWS FinOps Agent tells you the list stops at 10,000 rows. | 
+| The number of rows returned for a query result. | 10,000. When a result reaches the limit, AWS Ops Agent for FinOps tells you the list stops at 10,000 rows. | 
 | The number of concurrent queries for each account. | 15 | 
 | How long a query result is retained. | 24 hours after the query finishes. Asking the question again runs a new query. | 
 | The time taken to provision a new dataset. | Up to 24 hours | 

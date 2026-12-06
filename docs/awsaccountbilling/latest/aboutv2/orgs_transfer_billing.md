@@ -144,7 +144,7 @@ When the transfer begins, the bill source account:
 + No longer has access to billed cost data (priced by AWS).
 + The bill source account and its member accounts are added to a billing group, where they can view only their costs as priced by the bill transfer account (either gross of non-public discounts rates or custom rates) through Billing Conductor. The bill transfer account can view the consumption and billing metadata (such as cost categories and cost allocation tags) of bill source accounts in Cost Explorer and AWS Cost and Usage Report.
 
-For more information about which Billing and Cost Management services will be available to the bill source accounts see [AWS services for accounts in billing groups](https://docs.aws.amazon.com/billingconductor/latest/userguide/service-integrations-support-proforma.html). For more information about billing groups see [Billing groups](https://docs.aws.amazon.com/billingconductor/latest/userguide/service-integrations-support-proforma.html).
+For more information about which Billing and Cost Management services are available to the bill source accounts, see [AWS services for accounts in billing groups](https://docs.aws.amazon.com/billingconductor/latest/userguide/service-integrations-support-proforma.html). For more information about billing groups, see [Billing groups](https://docs.aws.amazon.com/billingconductor/latest/userguide/creating-abc.html).
 
 Either account *(bill-source account* or *bill-transfer account)* can withdraw the billing transfer at any time.
 

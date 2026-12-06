@@ -73,6 +73,6 @@ After you submit an attestation, the following happens:
 + The attestation enters a pending state and appears in the attestation history with a status of **Processing** or **Pending C-level confirmation**.
 + AWS starts a validation process that sends a click-to-accept email to your C-level executive and verifies the attestation inputs and outcome completion.
 + AWS then either disburses the investments into your investment accounts or rejects the attestation.
-+ You receive an email notification at your account's billing contact email address for each status change. For more information about managing billing contact email addresses, see [Adding additional billing contact email addresses](manage-payment-method.md#manage-billing-contact-emails). For questions about a rejected attestation, contact your AWS account manager or Support.
++ You receive an email notification at the root email address of the investment account for each status change. For questions about a rejected attestation, contact your AWS account manager or Support.
 
 For more information about tracking status, see [Tracking attestation status](pp-tracking-status.md).

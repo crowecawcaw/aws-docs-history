@@ -199,12 +199,12 @@ This section shows a full list of the CloudTrail events for the **Private Pricin
 
 Data Hub calls appear in CloudTrail under the event source `bcm-data-hub.amazonaws.com` as management events, at no additional charge. Submitting and cancelling a query are write events, so a trail that excludes read-only events still records every query. Each event records the identity, the time, and the source address. Events for creating, reading, listing, updating, and tagging datasets carry the dataset ARN, and `DeleteDataset` events record only the resource type. `StartQueryExecution` and `CancelQueryExecution` events name the query execution. Other query events name no resource. The SQL is redacted from the event, and the agent states the SQL alongside the answer. A dataset name and its tags do appear in events, so keep confidential information out of both.
 
-Agents share a role, so AWS FinOps Agent stamps the asking user's IAM unique identifier onto the session as `sourceIdentity`. To find every action one user initiated, filter on `userIdentity.sessionContext.sourceIdentity`. A single-account agent's events land in its own account. An organization-wide agent's events land in the management account, even when the agent runs in a delegated administrator account, because the agent reads through `AWSServiceRoleForFinOpsAgent`. To keep events beyond the CloudTrail event history period, or to deliver them to Amazon S3, create a trail.
+Agents share a role, so AWS Ops Agent for FinOps stamps the asking user's IAM unique identifier onto the session as `sourceIdentity`. To find every action one user initiated, filter on `userIdentity.sessionContext.sourceIdentity`. A single-account agent's events land in its own account. An organization-wide agent's events land in the management account, even when the agent runs in a delegated administrator account, because the agent reads through `AWSServiceRoleForFinOpsAgent`. To keep events beyond the CloudTrail event history period, or to deliver them to Amazon S3, create a trail.
 
 #### Data Hub CloudTrail events
 <a name="mon-cloudtrail-events"></a>
 
-This section shows a full list of the CloudTrail events for the Data Hub feature, from the AWS Billing console and from AWS FinOps Agent. These CloudTrail events use `bcm-data-hub.amazonaws.com`.
+This section shows a full list of the CloudTrail events for the Data Hub feature, from the AWS Billing console and from AWS Ops Agent for FinOps. These CloudTrail events use `bcm-data-hub.amazonaws.com`.
 
 
 

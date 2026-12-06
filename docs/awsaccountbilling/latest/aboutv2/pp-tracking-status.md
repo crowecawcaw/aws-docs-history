@@ -70,7 +70,7 @@ An attestation can be rejected for one or more of the following reasons:
 ## Email notifications
 <a name="pp-email-notifications"></a>
 
-AWS sends email notifications to your account's billing contact email address on every attestation status change:
+AWS sends email notifications to the root email address of the investment account on every attestation status change:
 + Attestation received (**Processing**)
 + Attestation approved and investment disbursed (**Disbursed**)
 + Attestation rejected (**Rejected**)
