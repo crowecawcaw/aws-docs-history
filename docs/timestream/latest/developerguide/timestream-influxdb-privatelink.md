@@ -10,10 +10,10 @@ Instances in your VPC don't need public IP addresses to communicate with Amazon 
 + For more information about VPC endpoints, see [Interface VPC endpoints (AWS PrivateLink)](https://docs.aws.amazon.com/vpc/latest/userguide/vpce-interface.html) in the *Amazon VPC User Guide*.
 + For more information about Timestream for InfluxDB API operations, see [Timestream for InfluxDB API operations](https://docs.aws.amazon.com/ts-influxdb/latest/ts-influxdb-api/Welcome.html). 
 
-After you create an interface VPC endpoint, if you enable [private DNS](https://docs.aws.amazon.com/vpc/latest/userguide/vpce-interface.html#vpce-private-dns) hostnames for the endpoint, the default Timestream for InfluxDB endpoint (https://timestream-influxb.{{Region}}.amazonaws.com) resolves to your VPC endpoint. If you do not enable private DNS hostnames, Amazon VPC provides a DNS endpoint name that you can use in the following format:
+After you create an interface VPC endpoint, if you enable [private DNS](https://docs.aws.amazon.com/vpc/latest/userguide/vpce-interface.html#vpce-private-dns) hostnames for the endpoint, the default Timestream for InfluxDB endpoint (`https://timestream-influxdb.{{Region}}.amazonaws.com`) resolves to your VPC endpoint. If you do not enable private DNS hostnames, Amazon VPC provides a DNS endpoint name that you can use in the following format:
 
 ```
-VPC_Endpoint_ID.timestream-influxb.Region.vpce.amazonaws.com
+VPC_Endpoint_ID.timestream-influxdb.Region.vpce.amazonaws.com
 ```
 
 For more information, see [Interface VPC Endpoints (AWS PrivateLink)](https://docs.aws.amazon.com/vpc/latest/userguide/vpce-interface.html) in the *Amazon VPC User Guide*. Timestream for InfluxDB supports making calls to all of its [API Actions](https://docs.aws.amazon.com/ts-influxdb/latest/ts-influxdb-api/Welcome.html) inside your VPC. 
@@ -22,19 +22,19 @@ For more information, see [Interface VPC Endpoints (AWS PrivateLink)](https://do
 Private DNS hostnames can be enabled for only one VPC endpoint in the VPC. If you want to create an additional VPC endpoint then private DNS hostname should be disabled for it.
 
 ## Considerations for VPC endpoints
-<a name="timestream-influxb-privatelink-considerations"></a>
+<a name="timestream-influxdb-privatelink-considerations"></a>
 
 Before you set up an interface VPC endpoint for Amazon Timestream for InfluxDB API endpoints, ensure that you review [Interface endpoint properties and limitations](https://docs.aws.amazon.com/vpc/latest/privatelink/endpoint-services-overview.html) in the *Amazon VPC User Guide*. All Timestream for InfluxDB API operations that are relevant to managing Amazon Timestream for InfluxDB resources are available from your VPC using AWS PrivateLink. VPC endpoint policies are supported for Timestream for InfluxDB API endpoints. By default, full access to Timestream for InfluxDB API operations is allowed through the endpoint. For more information, see [Controlling access to services with VPC endpoints](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-endpoints-access.html) in the *Amazon VPC User Guide*. 
 
 ### Creating an interface VPC endpoint for the Timestream for InfluxDB API
-<a name="timestream-influxb-privatelink-create-vpc-endpoint"></a>
+<a name="timestream-influxdb-privatelink-create-vpc-endpoint"></a>
 
 You can create a VPC endpoint for the Amazon Timestream for InfluxDB API using either the Amazon VPC console or the AWS CLI. For more information, see [Creating an interface endpoint](https://docs.aws.amazon.com/vpc/latest/privatelink/create-endpoint-service.html) in the *Amazon VPC User Guide*.
 
- After you create an interface VPC endpoint, you can enable private DNS host names for the endpoint. When you do, the default Amazon Timestream for InfluxDB endpoint (https://timestream-influxb.{{Region}}.amazonaws.com) resolves to your VPC endpoint. For more information, see [Accessing a service through an interface endpoint](https://docs.aws.amazon.com/vpc/latest/userguide/vpce-interface.html#access-service-though-endpoint) in the *Amazon VPC User Guide*. 
+ After you create an interface VPC endpoint, you can enable private DNS host names for the endpoint. When you do, the default Amazon Timestream for InfluxDB endpoint (`https://timestream-influxdb.{{Region}}.amazonaws.com`) resolves to your VPC endpoint. For more information, see [Accessing a service through an interface endpoint](https://docs.aws.amazon.com/vpc/latest/userguide/vpce-interface.html#access-service-though-endpoint) in the *Amazon VPC User Guide*. 
 
 ### Creating a VPC endpoint policy for the Amazon Timestream for InfluxDB API
-<a name="timestream-influxb-privatelink-policy"></a>
+<a name="timestream-influxdb-privatelink-policy"></a>
 
 You can attach an endpoint policy to your VPC endpoint that controls access to the Timestream for InfluxDB API. The policy specifies the following:
 + The principal that can perform actions.
@@ -52,8 +52,8 @@ The following is an example of an endpoint policy for the Timestream for InfluxD
 		"Principal": "*",
 		"Effect": "Allow",
 		"Action": [
-			"timestream-influxb:CreateDbInstance",
-			"timestream-influxb:UpdateDbInstance"		
+			"timestream-influxdb:CreateDbInstance",
+			"timestream-influxdb:UpdateDbInstance"		
 		],
 		"Resource": "*"
 	}]

@@ -22,7 +22,7 @@ LIMIT 100
 ```
 
 **How does authentication work for queries?**  
-InfluxDB 3 uses token-based authentication. When you first set up your cluster, you create a master user account and password. In the Enterprise edition, you can create multiple tokens with different access levels:  
+InfluxDB 3 uses token-based authentication. When you first set up your cluster, you create an admin user account and password. In the Enterprise edition, you can create multiple tokens with different access levels:  
 + **Admin tokens** – Grant full access to all server actions, including CLI commands and API endpoints. The first admin token created is the operator token, which has full administrative privileges.
 + **Resource tokens** – Grant granular permissions on specific resources such as individual databases and tables. You can assign read-only, write-only, or read-write access per database, enabling fine-grained access control for different applications and users.
 Tokens work with the v3 HTTP query API, the `influxdb3` CLI, and the v1/v2 compatibility APIs. For more details, see the [InfluxDB 3 Enterprise token management documentation](https://docs.influxdata.com/influxdb3/enterprise/admin/tokens/).

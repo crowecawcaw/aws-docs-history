@@ -34,6 +34,7 @@ aws timestream-influxdb create-db-instance \
   --name "my-influxdb" \
   --db-instance-type db.influx.medium \
   --allocated-storage 50 \
+  --password "<password>" \
   --vpc-subnet-ids subnet-12345abc subnet-67890def \
   --vpc-security-group-ids sg-12345abc \
   --maintenance-schedule '{

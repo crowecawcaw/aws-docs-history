@@ -38,24 +38,25 @@ To view InfluxDB logs generated from the Instance you have created through Times
 
   ```bash
   aws timestream-influxdb create-db-instance \
-      --name myinfluxDbinstance \
+      --name {{my-influxdb-instance}} \
       --allocated-storage 400 \
       --db-instance-type db.influx.4xlarge \
-      --vpc-subnet-ids subnetid1 subnetid2
-      --vpc-security-group-ids mysecuritygroup \    
-      --username masterawsuser \
-      --password \
-      --db-storage-type InfluxIOIncludedT2
+      --vpc-subnet-ids {{subnet-id-1}} {{subnet-id-2}} \
+      --vpc-security-group-ids {{security-group-id}} \
+      --username {{admin-user}} \
+      --password {{password}} \
+      --db-storage-type InfluxIOIncludedT2 \
+      --log-delivery-configuration '{"s3Configuration": {"bucketName": "amzn-s3-demo-bucket", "enabled": true}}'
   ```
 
   Here is the format of this parameter.
 
   ```json
-  -- log-delivery-configuration
+  --log-delivery-configuration
   {
-      "S3Configuration": {
-        "BucketName": "string",
-        "Enabled": true|false
+      "s3Configuration": {
+        "bucketName": "string",
+        "enabled": true|false
       }
   }
   ```

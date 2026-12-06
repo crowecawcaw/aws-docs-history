@@ -192,14 +192,14 @@ aws timestream-influxdb update-db-cluster \
 | DAILY | Creates a DbBackup every day at midnight in the timezone of the Region | 
 | WEEKLY | Creates a DbBackup every week on Sunday at midnight in the timezone of the Region | 
 | MONTHLY | Creates a DbBackup every month on the 1st at midnight in the timezone of the Region | 
-| CUSTOM | Use an AWS Cron Expression for a custom frequency. Must be at a daily frequency or less. | 
+| CUSTOM\_SCHEDULE | Use an AWS Cron Expression for a custom frequency. Must be at a daily frequency or less. | 
 
-**Example CUSTOM type:**
+**Example CUSTOM\_SCHEDULE type:**
 
 ```bash
 --db-backup-configurations '[{
      "enabled": true,
-     "type": "CUSTOM",
+     "type": "CUSTOM_SCHEDULE",
      "retentionDays": 7,
      "customSchedule": "cron(00 18 * * * *)"
     }]'

@@ -13,8 +13,8 @@ AWS Identity and Access Management (IAM) is an AWS service that helps an adminis
 **Topics**
 + [Authenticating with identities](#security_iam_authentication)
 + [Managing access using policies](#security_iam_access-manage)
-+ [How Amazon Timestream for InfluxDB works with IAM](security_iam_service-with-iam-influxb.md)
-+ [Identity-based policy examples for Amazon Timestream for InfluxDB](security_iam_id-based-policy-examples-influxb.md)
++ [How Amazon Timestream for InfluxDB works with IAM](security_iam_service-with-iam-influxdb.md)
++ [Identity-based policy examples for Amazon Timestream for InfluxDB](security_iam_id-based-policy-examples-influxdb.md)
 + [Troubleshooting Amazon Timestream for InfluxDB identity and access](security_iam_troubleshoot-influxdb.md)
 + [Controlling access to a DB instance in a VPC](timestream-for-influxdb-controlling-access.md)
 + [Using service-linked roles for Amazon Timestream for InfluxDB](using-service-linked-roles.md)

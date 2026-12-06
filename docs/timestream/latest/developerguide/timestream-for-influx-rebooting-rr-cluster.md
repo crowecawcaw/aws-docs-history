@@ -30,7 +30,7 @@ To reboot a DB instance using the AWS Command Line Interface, use the `reboot-db
 ```
 aws timestream-influxdb reboot-db-cluster \
       --region {{region}} \
-      --db-cluster-id {{db-cluster-id}} \
+      --db-cluster-id {{db-cluster-id}}
 ```
 
 ------

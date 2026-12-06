@@ -130,7 +130,7 @@ aws timestream-influxdb create-db-cluster \
   --region us-west-2
 ```
 
-Customer managed with UTC (default timezone):
+Customer managed with UTC:
 
 ```sh
 aws timestream-influxdb create-db-cluster \
@@ -139,6 +139,7 @@ aws timestream-influxdb create-db-cluster \
   --vpc-subnet-ids subnet-12345abc subnet-67890def \
   --vpc-security-group-ids sg-12345abc \
   --maintenance-schedule '{
+    "timezone": "UTC",
     "preferredMaintenanceWindow": "Sun:02:00-Sun:04:00"
   }' \
   --region us-west-2
@@ -181,7 +182,7 @@ Set a custom maintenance window on an existing resource:
 
 ```sh
 aws timestream-influxdb update-db-cluster \
-  --identifier "my-influxdb3-cluster" \
+  --db-cluster-id "<db-cluster-id>" \
   --maintenance-schedule '{
     "timezone": "Asia/Tokyo",
     "preferredMaintenanceWindow": "Wed:03:00-Wed:06:00"
@@ -193,7 +194,7 @@ Revert to service managed:
 
 ```sh
 aws timestream-influxdb update-db-cluster \
-  --identifier "my-influxdb3-cluster" \
+  --db-cluster-id "<db-cluster-id>" \
   --maintenance-schedule '{
     "timezone": "UTC",
     "preferredMaintenanceWindow": ""

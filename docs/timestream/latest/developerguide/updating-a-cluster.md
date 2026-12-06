@@ -38,9 +38,8 @@ Update instance type:
 ```sh
 aws timestream-influxdb update-db-cluster \
   --region us-east-1 \
-  --identifier "my-influxdb3-cluster" \
-  --db-instance-type db.influx.2xlarge \
-  --apply-immediately
+  --db-cluster-id "<db-cluster-id>" \
+  --db-instance-type db.influx.2xlarge
 ```
 
 Update parameter group (including cluster scaling):
@@ -56,17 +55,15 @@ aws timestream-influxdb create-db-parameter-group \
       "ingestQueryInstances": 4,
       "queryOnlyInstances": 10,
       "dedicatedCompactor": true,
-      "dataFusionNumThreads": 8,
-      "bufferMemLimitMb": 32768
+      "dataFusionNumThreads": 8
     }
   }'
 
 # Step 2: Apply the new parameter group to your cluster using the parameter group identifier
 aws timestream-influxdb update-db-cluster \
   --region us-east-1 \
-  --identifier "my-influxdb3-cluster" \
-  --db-parameter-group-identifier "<parameter-group-identifier>" \
-  --apply-immediately
+  --db-cluster-id "<db-cluster-id>" \
+  --db-parameter-group-identifier "<parameter-group-identifier>"
 ```
 
 ## Scaling your cluster (Enterprise edition)
@@ -138,7 +135,7 @@ Alternatively, use a deployment configuration to size each cluster function (ing
 
    ```sh
    aws timestream-influxdb get-db-cluster \
-     --identifier "my-influxdb3-cluster"
+     --db-cluster-id "<db-cluster-id>"
    ```
 
    The possible status for a cluster are:

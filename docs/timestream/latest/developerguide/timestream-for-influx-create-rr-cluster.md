@@ -102,11 +102,11 @@ aws timestream-influxdb create-db-cluster \
       --db-instance-type db.influx.large \
       --db-storage-type InfluxIOIncludedT2 \
       --allocated-storage 400 \
-      --password {{password}} \ 
+      --password {{password}} \
       --name {{cluster-name}} \
       --deployment-type MULTI_NODE_READ_REPLICAS \
       --publicly-accessible
-      //--failover-mode is optional and defaults to AUTOMATIC.
+      # --failover-mode is optional and defaults to AUTOMATIC.
 ```
 
 ------

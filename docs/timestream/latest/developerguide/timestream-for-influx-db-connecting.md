@@ -25,7 +25,7 @@ As part of the DB instance response object, you will receive a `influxAuthParame
 
 The endpoint is unique for each DB instance, and the values of the port and user can vary. To connect to a DB instance, you can use the influx CLI, InfluxDB API, or any client compatible with InfluxDB. 
 
-To find the connection information for a DB instance, use the AWS Management Console. You can also use the AWS Command Line Interface (AWS CLI) `describe-db-instances` command or the Timestream for InfluxDB API `GetDBInstance` operation.
+To find the connection information for a DB instance, use the AWS Management Console. You can also use the AWS Command Line Interface (AWS CLI) `get-db-instance` command or the Timestream for InfluxDB API `GetDbInstance` operation.
 
 **Using the AWS Management Console**
 
@@ -362,22 +362,22 @@ DB instances use DB parameter groups. The following sections describe configurin
 + To create a DB parameter group by using the AWS CLI, call the `create-db-parameter-group` command with the following parameters:
 
   ```bash
-  --db-parameter-group-name <value>
+  --name <value>
   --description <value>
-  --endpoint_url <value>
+  --endpoint-url <value>
   --region <value>
-  --parameters (list) (string)
+  --parameters <value>
   ```  
 **Example**  
 
   For information about each setting, see [Settings for DB instances](timestream-for-influx-configuring.md#timestream-for-influx-configuring-create-db-settings). This example uses default engine configs. 
 
   ```bash
-  aws timestream-influxdb create-db-parameter-group 
-      --db-parameter-group-name YOUR_PARAM_GROUP_NAME \
+  aws timestream-influxdb create-db-parameter-group \
+      --name YOUR_PARAM_GROUP_NAME \
       --endpoint-url YOUR_ENDPOINT \
       --region YOUR_REGION \
-      --parameters "InfluxDBv2={logLevel=debug,queryConcurrency=10,metricsDisabled=true}" \" \
+      --parameters "InfluxDBv2={logLevel=debug,queryConcurrency=10,metricsDisabled=true}" \
       --debug
   ```
 
@@ -412,7 +412,7 @@ When you associate a new DB parameter group with a DB instance, the modified sta
 For Linux, macOS, or Unix:
 
 ```bash
-aws timestream-influxdb update-db-instance 
+aws timestream-influxdb update-db-instance \
 --identifier YOUR_DB_INSTANCE_ID \
 --region YOUR_REGION \
 --db-parameter-group-identifier YOUR_PARAM_GROUP_ID \
@@ -422,7 +422,7 @@ aws timestream-influxdb update-db-instance
 For Windows:
 
 ```bash
-aws timestream-influxdb update-db-instance 
+aws timestream-influxdb update-db-instance ^
 --identifier YOUR_DB_INSTANCE_ID ^
 --region YOUR_REGION ^
 --db-parameter-group-identifier YOUR_PARAM_GROUP_ID ^
@@ -473,16 +473,12 @@ You can get a list of all parameters in a DB parameter group and their values.
 
 **Using the AWS Command Line Interface**
 
-To view the parameter values for a DB parameter group, use the AWS Command Line Interface `get-db-parameter-group` command. Replace {{parameter-group-identifier}} with your own information.
+To view the parameter values for a DB parameter group, use the AWS Command Line Interface `get-db-parameter-group` command. Replace {{parameter-group-identifier}} with the ID of the parameter group.
 
 ```bash
-get-db-parameter-group --identifier {{parameter-group-identifier}}
+aws timestream-influxdb get-db-parameter-group --identifier {{parameter-group-identifier}}
 ```
 
 **Using the API**
 
-To view the parameter values for a DB parameter group, use the Timestream API `GetDbParameterGroup` command. Replace {{parameter-group-identifier}} with your own information.
-
-```
-GetDbParameterGroup {{parameter-group-identifier}}
-```
+To view the parameter values for a DB parameter group, call the [GetDbParameterGroup](https://docs.aws.amazon.com/ts-influxdb/latest/ts-influxdb-api/API_GetDbParameterGroup.html) operation and set `identifier` to the ID of the parameter group.

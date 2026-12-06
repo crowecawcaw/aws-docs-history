@@ -85,6 +85,5 @@ If you no longer require read replicas, you can explicitly delete the cluster by
 ```
 aws timestream-influxdb delete-db-cluster \
             --region {{region}} \
-            --endpoint {{endpoint}} \
             --db-cluster-id {{cluster-id}}
 ```

@@ -191,7 +191,7 @@ aws timestream-influxdb update-db-cluster \
 
  Before deployment configurations, you expressed cluster topology as parameters on a DB parameter group: `ingestQueryInstances`, `queryOnlyInstances`, and `dedicatedCompactor`. A deployment configuration replaces those fields. The two mechanisms can coexist while you migrate, and Timestream resolves the overlap deterministically: 
 +  **The deployment configuration wins.** If the parameter group attached to your request still carries `ingestQueryInstances`, `queryOnlyInstances`, or `dedicatedCompactor`, and you also pass `--deployment-configuration`, those three parameter-group fields are ignored rather than rejected. The deployment configuration is the single source of truth for cluster shape. 
-+  **Every other parameter still applies.** Engine tuning parameters such as `bufferMemLimitMb`, `dataFusionNumThreads`, and the compaction parameters continue to take effect from the parameter group as usual. Only the three topology fields are superseded. 
++  **Every other parameter still applies.** Engine tuning parameters such as `dataFusionNumThreads`, `execMemPoolBytes`, and the compaction parameters continue to take effect from the parameter group as usual. Only the three topology fields are superseded. 
 +  **You must supply one or the other.** A `create-db-cluster` request that provides neither a parameter group topology nor a deployment configuration is rejected. 
 +  **Existing clusters are unaffected.** A cluster created with parameter-group topology keeps working, and read APIs continue to return its legacy `clusterConfiguration` values. 
 

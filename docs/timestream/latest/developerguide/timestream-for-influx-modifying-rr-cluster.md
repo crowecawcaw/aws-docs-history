@@ -43,10 +43,10 @@ To modify a DB instance using the AWS Command Line Interface, use the `update-db
 ```
 aws timestream-influxdb update-db-cluster \
       --region {{region}} \
-      --db-cluster-id {{db-cluster-id}} \                      
+      --db-cluster-id {{db-cluster-id}} \
       --db-instance-type db.influx.4xlarge \
       --port 10000 \
-      --failover mode NO_FAILOVER
+      --failover-mode NO_FAILOVER
 ```
 
 ------

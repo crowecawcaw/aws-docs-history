@@ -36,7 +36,7 @@ For similar capabilities to Amazon Timestream for LiveAnalytics, consider Amazon
 
  Timestream for InfluxDB allocates a DNS endpoint for your cluster. The service-generated identifier forms part of the DNS endpoint of the cluster. For example, if the cluster's service-generated identifier is `xghozx1v79`, then the DNS endpoint is `xghozx1v79-3ksj4dla5nfjhi.timestream-influxdb3.us-east-1.on.aws`.
 
- Amazon Timestream for InfluxDB 3 allows you to create a master user account and password for your DB cluster as part of the creation process. This master user has permissions to create datababses, tables, and to perform read, write, delete and upsert operations on your data. 
+ Amazon Timestream for InfluxDB 3 allows you to create an admin user account and password for your DB cluster as part of the creation process. This admin user has permissions to create datababses, tables, and to perform read, write, delete and upsert operations on your data. 
 
  To access a visual, web-based user interface, you can use the InfluxDB Explore, which can be downloaded from [InfluxData](https://docs.influxdata.com/influxdb3/explorer/) and run on your own instances.
 

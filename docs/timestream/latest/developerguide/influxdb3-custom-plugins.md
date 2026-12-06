@@ -119,7 +119,7 @@ aws secretsmanager create-secret \
 ## Step 2: Apply the parameter group to your cluster
 <a name="influxdb3-custom-plugins-apply-parameter-group"></a>
 
- Associate the parameter group with a cluster, either when you create the cluster or by updating an existing cluster. Applying a parameter group runs a cluster maintenance action, so plan for a maintenance window. 
+ Associate the parameter group with a cluster, either when you create the cluster or by updating an existing cluster. Applying a parameter group runs a cluster maintenance action, so plan for a maintenance window. Pass the `id` that `create-db-parameter-group` returns, not the parameter group name. 
 
 New cluster:
 
@@ -127,7 +127,7 @@ New cluster:
 aws timestream-influxdb create-db-cluster \
   --name my-cluster \
   --db-instance-type db.influx.large \
-  --db-parameter-group-identifier my-plugin-parameter-group \
+  --db-parameter-group-identifier <parameter-group-id> \
   --vpc-subnet-ids subnet-0123456789abcdef0 subnet-0abcdef1234567890 \
   --vpc-security-group-ids sg-0123456789abcdef0 \
   --region us-west-2
@@ -138,7 +138,7 @@ Existing cluster:
 ```bash
 aws timestream-influxdb update-db-cluster \
   --db-cluster-id my-cluster-id \
-  --db-parameter-group-identifier my-plugin-parameter-group \
+  --db-parameter-group-identifier <parameter-group-id> \
   --region us-west-2
 ```
 

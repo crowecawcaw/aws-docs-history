@@ -11,15 +11,15 @@ To learn how to create an IAM identity-based policy by using these example JSON 
 For details about actions and resource types defined by Timestream for InfluxDB, including the format of the ARNs for each of the resource types, see [Actions, resources, and condition Keys for Amazon Timestream for InfluxDB](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazontimestreaminfluxdb.html) in the *Service Authorization Reference*.
 
 **Topics**
-+ [Policy best practices](#security_iam_service-with-iam-policy-best-practices-influxb)
-+ [Using the Timestream for InfluxDB console](#security_iam_id-based-policy-examples-console-influxb)
-+ [Allow users to view their own permissions](#security_iam_id-based-policy-examples-view-own-permissions-influxb)
++ [Policy best practices](#security_iam_service-with-iam-policy-best-practices-influxdb)
++ [Using the Timestream for InfluxDB console](#security_iam_id-based-policy-examples-console-influxdb)
++ [Allow users to view their own permissions](#security_iam_id-based-policy-examples-view-own-permissions-influxdb)
 + [Accessing one Amazon S3 bucket](#security_iam_id-based-policy-examples-access-one-bucket)
 + [Allowing all operations](#security_iam_id-based-policy-examples-common-operations.all-influxdb)
 + [Create, describe, delete and update a DB instance](#security_iam_id-based-policy-examples-common-operations.cddd-influxdb)
 
 ## Policy best practices
-<a name="security_iam_service-with-iam-policy-best-practices-influxb"></a>
+<a name="security_iam_service-with-iam-policy-best-practices-influxdb"></a>
 
 Identity-based policies determine whether someone can create, access, or delete Timestream for InfluxDB resources in your account. These actions can incur costs for your AWS account. When you create or edit identity-based policies, follow these guidelines and recommendations:
 + **Get started with AWS managed policies and move toward least-privilege permissions** – To get started granting permissions to your users and workloads, use the *AWS managed policies* that grant permissions for many common use cases. They are available in your AWS account. We recommend that you reduce permissions further by defining AWS customer managed policies that are specific to your use cases. For more information, see [AWS managed policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html#aws-managed-policies) or [AWS managed policies for job functions](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_job-functions.html) in the *IAM User Guide*.
@@ -31,7 +31,7 @@ Identity-based policies determine whether someone can create, access, or delete 
 For more information about best practices in IAM, see [Security best practices in IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html) in the *IAM User Guide*.
 
 ## Using the Timestream for InfluxDB console
-<a name="security_iam_id-based-policy-examples-console-influxb"></a>
+<a name="security_iam_id-based-policy-examples-console-influxdb"></a>
 
 To access the Amazon Timestream for InfluxDB console, you must have a minimum set of permissions. These permissions must allow you to list and view details about the Timestream for InfluxDB resources in your AWS account. If you create an identity-based policy that is more restrictive than the minimum required permissions, the console won't function as intended for entities (users or roles) with that policy.
 
@@ -40,7 +40,7 @@ You don't need to allow minimum console permissions for users that are making ca
 To ensure that users and roles can still use the Timestream for InfluxDB console, also attach the Timestream for InfluxDB `ConsoleAccess` or `ReadOnly` AWS managed policy to the entities. For more information, see [Adding permissions to a user](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_change-permissions.html#users_change_permissions-add-console) in the *IAM User Guide*.
 
 ## Allow users to view their own permissions
-<a name="security_iam_id-based-policy-examples-view-own-permissions-influxb"></a>
+<a name="security_iam_id-based-policy-examples-view-own-permissions-influxdb"></a>
 
 This example shows how you might create a policy that allows IAM users to view the inline and managed policies that are attached to their user identity. This policy includes permissions to complete this action on the console or programmatically using the AWS CLI or AWS API.
 

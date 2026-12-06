@@ -141,7 +141,7 @@ To view the AWS KMS key used by a DB instance or cluster, use the `GetDbInstance
 
 ```bash
 aws timestream-influxdb get-db-instance \
-    --db-instance-identifier {{my-influxdb-instance}}
+    --identifier {{db-instance-id}}
 ```
 
 If no customer managed key was specified, the `kmsKeyId` field is not present in the response, indicating that the database uses the default AWS owned key.

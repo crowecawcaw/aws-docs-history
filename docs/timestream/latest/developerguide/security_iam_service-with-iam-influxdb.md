@@ -14,21 +14,21 @@ For similar capabilities to Amazon Timestream for LiveAnalytics, consider Amazon
 | IAM feature | Timestream for InfluxDB support | 
 | --- | --- | 
 | [Identity-based policies](security_iam_service-with-iam.md#security_iam_service-with-iam-id-based-policies) |  Yes | 
-| [Resource-based policies](#security_iam_service-with-iam-resource-based-policies-influxb) | No | 
-| [Policy actions](#security_iam_service-with-iam-id-based-policies-actions-influxb) |  Yes | 
-| [Policy resources](#security_iam_service-with-iam-id-based-policies-resources-influxb) |  Yes | 
-| [Policy condition keys](#security_iam_service-with-iam-id-based-policies-conditionkeys-influxb) | No | 
-| [ACLs](#security_iam_service-with-iam-acls-influxb) | No | 
-| [ABAC (tags in policies)](#security_iam_service-with-iam-tags-influxb) |  Yes | 
-| [Temporary credentials](#security_iam_service-with-iam-roles-tempcreds-influxb) |  Yes | 
-| [Principal permissions](#security_iam_service-with-iam-principal-permissions-influxb) |  Yes | 
-| [Service roles](#security_iam_service-with-iam-roles-service-influxb) | No | 
-| [Service-linked roles](#security_iam_service-with-iam-roles-service-linked-influxb) | Yes | 
+| [Resource-based policies](#security_iam_service-with-iam-resource-based-policies-influxdb) | No | 
+| [Policy actions](#security_iam_service-with-iam-id-based-policies-actions-influxdb) |  Yes | 
+| [Policy resources](#security_iam_service-with-iam-id-based-policies-resources-influxdb) |  Yes | 
+| [Policy condition keys](#security_iam_service-with-iam-id-based-policies-conditionkeys-influxdb) | No | 
+| [ACLs](#security_iam_service-with-iam-acls-influxdb) | No | 
+| [ABAC (tags in policies)](#security_iam_service-with-iam-tags-influxdb) |  Yes | 
+| [Temporary credentials](#security_iam_service-with-iam-roles-tempcreds-influxdb) |  Yes | 
+| [Principal permissions](#security_iam_service-with-iam-principal-permissions-influxdb) |  Yes | 
+| [Service roles](#security_iam_service-with-iam-roles-service-influxdb) | No | 
+| [Service-linked roles](#security_iam_service-with-iam-roles-service-linked-influxdb) | Yes | 
 
 To get a high-level view of how Timestream for InfluxDB and other AWS services work with most IAM features, see [AWS services that work with IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-services-that-work-with-iam.html) in the *IAM User Guide*.
 
 ## Identity-based policies for Timestream for InfluxDB
-<a name="security_iam_service-with-iam-id-based-policies-influxb"></a>
+<a name="security_iam_service-with-iam-id-based-policies-influxdb"></a>
 
 **Supports identity-based policies:** Yes
 
@@ -37,14 +37,14 @@ Identity-based policies are JSON permissions policy documents that you can attac
 With IAM identity-based policies, you can specify allowed or denied actions and resources as well as the conditions under which actions are allowed or denied. To learn about all of the elements that you can use in a JSON policy, see [IAM JSON policy elements reference](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements.html) in the *IAM User Guide*.
 
 ### Identity-based policy examples for Timestream for InfluxDB
-<a name="security_iam_service-with-iam-id-based-policies-examples-influxb"></a>
+<a name="security_iam_service-with-iam-id-based-policies-examples-influxdb"></a>
 
 
 
-To view examples of Timestream for InfluxDB identity-based policies, see [Identity-based policy examples for Amazon Timestream for InfluxDB](security_iam_id-based-policy-examples-influxb.md).
+To view examples of Timestream for InfluxDB identity-based policies, see [Identity-based policy examples for Amazon Timestream for InfluxDB](security_iam_id-based-policy-examples-influxdb.md).
 
 ## Resource-based policies within Timestream for InfluxDB
-<a name="security_iam_service-with-iam-resource-based-policies-influxb"></a>
+<a name="security_iam_service-with-iam-resource-based-policies-influxdb"></a>
 
 **Supports resource-based policies:** No 
 
@@ -53,7 +53,7 @@ Resource-based policies are JSON policy documents that you attach to a resource.
 To enable cross-account access, you can specify an entire account or IAM entities in another account as the principal in a resource-based policy. For more information, see [Cross account resource access in IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies-cross-account-resource-access.html) in the *IAM User Guide*.
 
 ## Policy actions for Timestream for InfluxDB
-<a name="security_iam_service-with-iam-id-based-policies-actions-influxb"></a>
+<a name="security_iam_service-with-iam-id-based-policies-actions-influxdb"></a>
 
 **Supports policy actions:** Yes
 
@@ -91,7 +91,7 @@ You can specify multiple actions using wildcards (\*). For example, to specify a
 ```
 
 ## Policy resources for Timestream for InfluxDB
-<a name="security_iam_service-with-iam-id-based-policies-resources-influxb"></a>
+<a name="security_iam_service-with-iam-id-based-policies-resources-influxdb"></a>
 
 **Supports policy resources:** Yes
 
@@ -110,7 +110,7 @@ To see a list of Timestream for InfluxDB resource types and their ARNs, see [Res
 
 
 ## Policy condition keys for Timestream for InfluxDB
-<a name="security_iam_service-with-iam-id-based-policies-conditionkeys-influxb"></a>
+<a name="security_iam_service-with-iam-id-based-policies-conditionkeys-influxdb"></a>
 
 **Supports service-specific policy condition keys:** No 
 
@@ -119,14 +119,14 @@ Administrators can use AWS JSON policies to specify who has access to what. That
 The `Condition` element specifies when statements execute based on defined criteria. You can create conditional expressions that use [condition operators](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html), such as equals or less than, to match the condition in the policy with values in the request. To see all AWS global condition keys, see [AWS global condition context keys](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html) in the *IAM User Guide*.
 
 ## Access control lists (ACLs) in Timestream for InfluxDB
-<a name="security_iam_service-with-iam-acls-influxb"></a>
+<a name="security_iam_service-with-iam-acls-influxdb"></a>
 
 **Supports ACLs:** No 
 
 Access control lists (ACLs) control which principals (account members, users, or roles) have permissions to access a resource. ACLs are similar to resource-based policies, although they do not use the JSON policy document format.
 
 ## Attribute-based access control (ABAC) with Timestream for InfluxDB
-<a name="security_iam_service-with-iam-tags-influxb"></a>
+<a name="security_iam_service-with-iam-tags-influxdb"></a>
 
 **Supports ABAC (tags in policies):** Yes
 
@@ -139,21 +139,21 @@ If a service supports all three condition keys for every resource type, then the
 For more information about ABAC, see [Define permissions with ABAC authorization](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_attribute-based-access-control.html) in the *IAM User Guide*. To view a tutorial with steps for setting up ABAC, see [Use attribute-based access control (ABAC)](https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_attribute-based-access-control.html) in the *IAM User Guide*.
 
 ## Using Temporary credentials with Timestream for InfluxDB
-<a name="security_iam_service-with-iam-roles-tempcreds-influxb"></a>
+<a name="security_iam_service-with-iam-roles-tempcreds-influxdb"></a>
 
 **Supports temporary credentials:** Yes
 
 Temporary credentials provide short-term access to AWS resources and are automatically created when you use federation or switch roles. AWS recommends that you dynamically generate temporary credentials instead of using long-term access keys. For more information, see [Temporary security credentials in IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html) and [AWS services that work with IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-services-that-work-with-iam.html) in the *IAM User Guide*.
 
 ## Cross-service principal permissions for Timestream for InfluxDB
-<a name="security_iam_service-with-iam-principal-permissions-influxb"></a>
+<a name="security_iam_service-with-iam-principal-permissions-influxdb"></a>
 
 **Supports forward access sessions (FAS):** Yes
 
  Forward access sessions (FAS) use the permissions of the principal calling an AWS service, combined with the requesting AWS service to make requests to downstream services. For policy details when making FAS requests, see [Forward access sessions](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_forward_access_sessions.html). 
 
 ## Service roles for Timestream for InfluxDB
-<a name="security_iam_service-with-iam-roles-service-influxb"></a>
+<a name="security_iam_service-with-iam-roles-service-influxdb"></a>
 
 **Supports service roles:** No 
 
@@ -163,7 +163,7 @@ Temporary credentials provide short-term access to AWS resources and are automat
 Changing the permissions for a service role might break Timestream for InfluxDB functionality. Edit service roles only when Timestream for InfluxDB provides guidance to do so.
 
 ## Service-linked roles for Timestream for InfluxDB
-<a name="security_iam_service-with-iam-roles-service-linked-influxb"></a>
+<a name="security_iam_service-with-iam-roles-service-linked-influxdb"></a>
 
 **Supports service-linked roles:** Yes
 

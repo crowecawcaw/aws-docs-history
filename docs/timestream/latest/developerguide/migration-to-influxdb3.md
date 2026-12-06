@@ -30,12 +30,15 @@ Amazon Timestream for InfluxDB 3 Enterprise is the recommended migration target 
 
 | Instance | vCPUs | Memory | 
 | --- | --- | --- | 
-| db.influx.large | 2 | 8 GB | 
-| db.influx.xlarge | 4 | 16 GB | 
-| db.influx.2xlarge | 8 | 32 GB | 
-| db.influx.4xlarge | 16 | 64 GB | 
-| db.influx.8xlarge | 32 | 128 GB | 
-| db.influx.12xlarge | 48 | 192 GB | 
+| db.influx.medium | 1 | 8 GiB | 
+| db.influx.large | 2 | 16 GiB | 
+| db.influx.xlarge | 4 | 32 GiB | 
+| db.influx.2xlarge | 8 | 64 GiB | 
+| db.influx.4xlarge | 16 | 128 GiB | 
+| db.influx.8xlarge | 32 | 256 GiB | 
+| db.influx.12xlarge | 48 | 384 GiB | 
+| db.influx.16xlarge | 64 | 512 GiB | 
+| db.influx.24xlarge | 96 | 768 GiB | 
 
 ## Editions
 <a name="influxdb3-migration-editions"></a>
@@ -44,7 +47,7 @@ InfluxDB 3 Core
 Single-node, open-source engine, no license fee. Good for development, testing, and smaller workloads.
 
 InfluxDB 3 Enterprise  
-Multi-node clusters (up to 15 nodes), InfluxData Marketplace license required. Recommended for production workloads at scale. Supports configurable node modes (INGEST, QUERY, COMPACT, PROCESS, or ALL).
+Multi-node clusters (up to 15 nodes), InfluxData Marketplace license required. Recommended for production workloads at scale. Supports configurable node modes (INGEST, QUERY, COMPACT, and PROCESS).
 
 ## Feature mapping
 <a name="influxdb3-migration-feature-mapping"></a>

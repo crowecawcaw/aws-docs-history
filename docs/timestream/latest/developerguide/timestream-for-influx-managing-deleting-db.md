@@ -38,8 +38,8 @@ aws timestream-influxdb list-db-instances \
 To delete a DB instance by using the AWS CLI, call the `delete-db-instance` command with the following options:
 
 ```bash
-aws timestream-influxdb list-db-instances \
---identifier YOUR_DB_INSTANCE \
+aws timestream-influxdb delete-db-instance \
+--identifier YOUR_DB_INSTANCE
 ```
 
 **Example**  

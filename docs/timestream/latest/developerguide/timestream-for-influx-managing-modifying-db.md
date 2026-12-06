@@ -41,7 +41,7 @@ These modifications require a reboot of the Influx DB instance and can cause an 
 To update a DB instance by using the AWS Command Line Interface, call the `update-db-instance` command. Specify the DB instance identifier and the values for the options that you want to modify. For information about each option, see [Settings for DB instances](timestream-for-influx-configuring.md#timestream-for-influx-configuring-create-db-settings).
 
 **Example**  
- The following code modifies {{my-db-instance}} by setting a different `db-parameter-group-name`. Replace each {{user input placeholder}} with your own information. The changes are applied immediately.  
+ The following code modifies {{my-db-instance}} by setting a different `db-parameter-group-identifier`. Replace each {{user input placeholder}} with your own information. The changes are applied immediately.  
 For Linux, macOS, or Unix:  
 
 ```bash
@@ -51,7 +51,7 @@ aws timestream-influxdb update-db-instance \
     --allocated-storage {{desired-allocated-storage}} \
     --db-instance-type {{desired-instance-type}} \
     --deployment-type {{desired-deployment-type}} \
-    --db-parameter-group-name {{new-param-group}} \
+    --db-parameter-group-identifier {{new-param-group-id}} \
     --port {{8086}}
 ```
 For Windows:  
@@ -63,6 +63,6 @@ aws timestream-influxdb update-db-instance ^
     --allocated-storage {{desired-allocated-storage}} ^
     --db-instance-type {{desired-instance-type}} ^
     --deployment-type {{desired-deployment-type}} ^
-    --db-parameter-group-name {{new-param-group}}
+    --db-parameter-group-identifier {{new-param-group-id}} ^
     --port {{8086}}
 ```

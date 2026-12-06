@@ -121,7 +121,7 @@ To view the AWS KMS key used by a cluster, use the `GetDbCluster` API. The respo
 
 ```bash
 aws timestream-influxdb get-db-cluster \
-    --db-cluster-identifier {{my-influxdb3-cluster}}
+    --db-cluster-id {{db-cluster-id}}
 ```
 
 If no customer managed key was specified, the `kmsKeyId` field is not present in the response, indicating that the cluster uses the default AWS owned key.

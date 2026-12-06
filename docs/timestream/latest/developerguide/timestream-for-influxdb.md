@@ -31,7 +31,7 @@ Each DB instance supports only one Timestream for InfluxDB database engine.
 
 When creating a DB instance, InfluxDB requires that an organization name be specified. A DB instance can host multiple organizations and multiple buckets associated to each organization. 
 
-Amazon Timestream for InfluxDB allows you to create a master user account and password for your DB instance as part of the creation process. This master user has permissions to create organizations, buckets, and to perform read, write, delete and upsert operations on your data. You will also be able to access the InfluxUI and retrieve you operator token on. your first log in. From there you will be able to manage all your access tokens as well. You must set the master user password when you create a DB instance, but you can change it at any time using the Influx API, Influx CLI, or the InfluxUI. 
+Amazon Timestream for InfluxDB allows you to create an admin user account and password for your DB instance as part of the creation process. This admin user has permissions to create organizations, buckets, and to perform read, write, delete and upsert operations on your data. You will also be able to access the InfluxUI and retrieve you operator token on. your first log in. From there you will be able to manage all your access tokens as well. You must set the admin user password when you create a DB instance, but you can change it at any time using the Influx API, Influx CLI, or the InfluxUI. 
 
 ## DB instance classes
 <a name="timestream-for-influx-dbi-classes"></a>

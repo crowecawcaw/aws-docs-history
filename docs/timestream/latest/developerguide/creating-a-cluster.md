@@ -121,13 +121,11 @@ aws timestream-influxdb create-db-cluster \
 # First, create a custom parameter group
 aws timestream-influxdb create-db-parameter-group \
   --name "custom-enterprise-pg" \
-  --engine-type "InfluxDBv3Enterprise" \
   --parameters '{
     "InfluxDBv3Enterprise": {
       "ingestQueryInstances": 2,
       "queryOnlyInstances": 0,
       "dedicatedCompactor": true,
-      "bufferMemLimitMb": 32768,
       "dataFusionNumThreads": 8
     }
   }'
@@ -151,13 +149,11 @@ Create a multi-node cluster (up to 15 nodes) with a custom parameter group:
 # First, create a custom parameter group with your desired node configuration
 aws timestream-influxdb create-db-parameter-group \
   --name "custom-multinode-pg" \
-  --engine-type "InfluxDBv3Enterprise" \
   --parameters '{
     "InfluxDBv3Enterprise": {
       "ingestQueryInstances": 4,
       "queryOnlyInstances": 10,
       "dedicatedCompactor": true,
-      "bufferMemLimitMb": 32768,
       "dataFusionNumThreads": 8
     }
   }'
@@ -181,7 +177,7 @@ aws timestream-influxdb create-db-cluster \
 
    ```sh
    aws timestream-influxdb get-db-cluster \
-     --identifier "my-influxdb3-cluster-id"
+     --db-cluster-id "<db-cluster-id>"
    ```
 
    For multi-node clusters, you will receive:

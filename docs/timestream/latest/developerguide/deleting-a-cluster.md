@@ -34,7 +34,7 @@ To delete a cluster using the AWS CLI:
 ```sh
 aws timestream-influxdb delete-db-cluster \
   --region us-east-1 \
-  --identifier "my-influxdb3-cluster"
+  --db-cluster-id "<db-cluster-id>"
 ```
 
 ## Considerations when deleting a cluster
@@ -74,21 +74,21 @@ What is retained:
      --token AUTH_TOKEN \
      --database DATABASE_NAME \
      --format json \
-     "SELECT * FROM home WHERE time >= '2025-06-26T08:00:00Z' LIMIT 5
+     "SELECT * FROM home WHERE time >= '2025-06-26T08:00:00Z' LIMIT 5"
    ```
 
 1.  **Document cluster configuration:** 
 
    ```sh
-   aws timestream-influxdb describe-db-cluster \
-     --identifier "my-influxdb3-cluster" > cluster-config-backup.json
+   aws timestream-influxdb get-db-cluster \
+     --db-cluster-id "<db-cluster-id>" > cluster-config-backup.json
    ```
 
 1.  **Save parameter group configuration:** 
 
    ```sh
-   aws timestream-influxdb describe-db-parameter-group \
-     --identifier "your-parameter-group-id" > parameter-group-backup.json
+   aws timestream-influxdb get-db-parameter-group \
+     --identifier "<parameter-group-identifier>" > parameter-group-backup.json
    ```
 
 1.  **Check for active connections** 

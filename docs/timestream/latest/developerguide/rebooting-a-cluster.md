@@ -29,5 +29,5 @@ To reboot a cluster using the AWS CLI:
 ```sh
 aws timestream-influxdb reboot-db-cluster \
   --region us-east-1 \
-  --identifier "my-influxdb3-cluster"
+  --db-cluster-id "<db-cluster-id>"
 ```

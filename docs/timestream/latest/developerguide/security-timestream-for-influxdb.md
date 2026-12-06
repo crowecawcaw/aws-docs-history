@@ -24,5 +24,5 @@ This documentation will help you understand how to apply the shared responsibili
 + [Infrastructure security in Amazon Timestream for InfluxDB](infrastructure-security-influxdb.md)
 + [Configuration and vulnerability analysis in Timestream for InfluxDB](ConfigAndVulnerability-timestream-for-influxdb.md)
 + [Incident response in Timestream for InfluxDB](IncidentResponse-timestream-for-influxdb.md)
-+ [Amazon Timestream for InfluxDB API and interface VPC endpoints (AWS PrivateLink)](timestream-influxb-privatelink.md)
++ [Amazon Timestream for InfluxDB API and interface VPC endpoints (AWS PrivateLink)](timestream-influxdb-privatelink.md)
 + [Security best practices for Timestream for InfluxDB](security-best-practices.md)
