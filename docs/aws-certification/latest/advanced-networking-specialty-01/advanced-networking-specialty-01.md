@@ -17,6 +17,7 @@ The AWS Certified Advanced Networking - Specialty (ANS-C01) exam is intended for
 + [In-Scope AWS Services](ans-01-in-scope-services.md)
 + [Out-of-Scope AWS Services](ans-01-out-of-scope-services.md)
 + [Survey](#advanced-networking-specialty-01-survey)
++ [Revisions](ans-01-revisions.md)
 
 ## Introduction
 <a name="advanced-networking-specialty-01-intro"></a>
@@ -43,15 +44,17 @@ The target candidate should have the following AWS knowledge:
 + AWS security best practices
 + AWS compute and storage options and their underlying consistency models
 
+Refer to the Appendix for a list of technologies and concepts that might appear on the exam, a list of in-scope AWS services and features, and a list of out-of-scope AWS services and features.
+
 ## Exam Content
 <a name="advanced-networking-specialty-01-exam-content"></a>
 
-### Question Types
+### Response Types
 <a name="advanced-networking-specialty-01-question-types"></a>
 
-The exam contains the following question types:
-+ **Multiple response:** Has two or more correct responses out of five or more response options. You must select all the correct responses to receive credit for the question.
-+ **Matching:** Has a list of responses to match with a list of 3–7 prompts. You must match all the pairs correctly to receive credit for the question.
+There are two types of questions on the exam:
++ **Multiple choice:** Has one correct response and three incorrect responses (distractors)
++ **Multiple response:** Has two or more correct responses out of five or more response options
 
 Select one or more responses that best complete the statement or answer the question. Distractors, or incorrect answers, are response options that a candidate with incomplete knowledge or skill might choose. Distractors are generally plausible responses that match the content area.
 
@@ -65,7 +68,7 @@ The exam includes 15 unscored questions that do not affect your score. AWS colle
 ### Exam Results
 <a name="advanced-networking-specialty-01-exam-results"></a>
 
-This AWS certification exam has a pass or fail designation. The exam is scored against a minimum standard established by AWS professionals who follow certification industry best practices and guidelines.
+The AWS Certified Advanced Networking - Specialty (ANS-C01) exam has a pass or fail designation. The exam is scored against a minimum standard established by AWS professionals who follow certification industry best practices and guidelines.
 
 Your results for the exam are reported as a scaled score of 100–1,000. The minimum passing score is 750. Your score shows how you performed on the exam as a whole and whether you passed. Scaled scoring models help equate scores across multiple exam forms that might have slightly different difficulty levels.
 

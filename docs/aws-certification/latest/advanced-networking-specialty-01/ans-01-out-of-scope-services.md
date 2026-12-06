@@ -6,17 +6,13 @@ The following list contains AWS services and features that are out of scope for 
 
 **Topics**
 + [Analytics](#ans-01-out-of-scope-analytics)
-+ [AR and VR](#ans-01-out-of-scope-ar-vr)
 + [Blockchain](#ans-01-out-of-scope-blockchain)
 + [Developer Tools](#ans-01-out-of-scope-developer-tools)
-+ [Robotics](#ans-01-out-of-scope-robotics)
 + [Satellite](#ans-01-out-of-scope-satellite)
 
 ## Analytics
 <a name="ans-01-out-of-scope-analytics"></a>
-+ Amazon CloudSearch
 + AWS Data Exchange
-+ AWS Data Pipeline
 + Amazon EMR
 + AWS Glue
 + AWS Lake Formation
@@ -25,23 +21,14 @@ The following list contains AWS services and features that are out of scope for 
 + Amazon QuickSight
 + Amazon Redshift
 
-## AR and VR
-<a name="ans-01-out-of-scope-ar-vr"></a>
-+ Amazon Sumerian
-
 ## Blockchain
 <a name="ans-01-out-of-scope-blockchain"></a>
 + Amazon Managed Blockchain
-+ Amazon Quantum Ledger Database (Amazon QLDB)
 
 ## Developer Tools
 <a name="ans-01-out-of-scope-developer-tools"></a>
 + AWS Device Farm
 + AWS X-Ray
-
-## Robotics
-<a name="ans-01-out-of-scope-robotics"></a>
-+ AWS RoboMaker
 
 ## Satellite
 <a name="ans-01-out-of-scope-satellite"></a>
