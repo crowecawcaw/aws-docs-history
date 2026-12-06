@@ -23,6 +23,7 @@ Demand Center provides help panels in the console. To open the help panel for a 
 + [Creating a campaign in Demand Center](demand-center-create-campaign.md)
 + [Drafting campaign content with AI](demand-center-draft-with-ai.md)
 + [Setting up delivery and launching a campaign](demand-center-launch-campaign.md)
++ [Authenticating your campaign sender email](demand-center-authenticate-email-domain.md)
 + [Managing campaigns in Demand Center](demand-center-manage-campaigns.md)
 + [Connecting social media accounts to Demand Center](demand-center-social-connections.md)
 + [Tracking marketing activities in the Marketing Plan](demand-center-marketing-plan.md)

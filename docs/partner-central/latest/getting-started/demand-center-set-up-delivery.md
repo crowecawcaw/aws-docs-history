@@ -23,4 +23,6 @@ Your lead list must meet the following requirements:
 
 1. Choose **Save and next**.
 
+For more information about authenticating your campaign sender email, see [Authenticating your campaign sender email](demand-center-authenticate-email-domain.md).
+
 For more information about connecting a social media account, see [Connecting social media accounts to Demand Center](demand-center-social-connections.md).
