@@ -79,3 +79,7 @@ The following API actions are available for AWS Transit Gateway. For more inform
 + [ModifyTransitGatewayPrefixListReference](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ModifyTransitGatewayPrefixListReference.html)
 + [ReplaceTransitGatewayRoute](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ReplaceTransitGatewayRoute.html)
 + [SearchTransitGatewayRoutes](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_SearchTransitGatewayRoutes.html)
+
+**Transit Gateway SSE Connect Attachments**
++ [AcceptTransitGatewaySseConnectAttachment](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_AcceptTransitGatewaySseConnectAttachment.html)
++ [RejectTransitGatewaySseConnectAttachment](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RejectTransitGatewaySseConnectAttachment.html)

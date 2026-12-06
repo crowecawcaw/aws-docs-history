@@ -35,7 +35,7 @@ New-EC2VpnConnectionRoute -VpnConnectionId vpn-12345678 -DestinationCidrBlock 11
 **Example 1: This example creates the specified static route for the specified VPN connection.**  
 
 ```powershell
-New-EC2VpnConnectionRoute -VpnConnectionId vpn-12345678 -DestinationCidrBlock 11.12.0.0/16
+New-EC2VpnConnectionRoute -VpnConnectionId vpn-12345678 -DestinationCidrBlock 10.12.0.0/16
 ```
 +  For API details, see [CreateVpnConnectionRoute](https://docs.aws.amazon.com/powershell/v5/reference) in *AWS Tools for PowerShell Cmdlet Reference (V5)*. 
 

@@ -862,11 +862,11 @@ $ug.UserId = "123456789012"
 
 Grant-EC2SecurityGroupIngress -GroupId sg-12345678 -IpPermission @( @{ IpProtocol="tcp"; FromPort="8081"; ToPort="8081"; UserIdGroupPairs=$ug } )
 ```
-**Example 6: This example adds the CIDR 5.5.5.5/32 to the Ingress rules of security Group sg-1234abcd for TCP port 22 traffic with a description.**  
+**Example 6: This example adds the CIDR 203.0.113.5/32 to the Ingress rules of security Group sg-1234abcd for TCP port 22 traffic with a description.**  
 
 ```powershell
 $IpRange = New-Object -TypeName Amazon.EC2.Model.IpRange
-$IpRange.CidrIp = "5.5.5.5/32"
+$IpRange.CidrIp = "203.0.113.5/32"
 $IpRange.Description = "SSH from Office"
 $IpPermission = New-Object Amazon.EC2.Model.IpPermission
 $IpPermission.IpProtocol = "tcp"
