@@ -16,6 +16,7 @@ Amazon MWAA Serverless also supports user-level access control for each workflow
 + [Identity-based policy examples for Amazon MWAA Serverless](security_iam_id-based-policy-examples.md)
 + [Using service-linked roles for Amazon MWAA Serverless](using-service-linked-roles.md)
 + [AWS managed policy](mwaa-serverless-aws-managed-policy.md)
++ [Trusted identity propagation with Amazon MWAA Serverless](security-iam-trusted-identity-propagation.md)
 + [Troubleshooting Amazon MWAA Serverless identity and access](security_iam_troubleshoot.md)
 
 ## Audience
