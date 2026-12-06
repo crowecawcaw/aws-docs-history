@@ -20,6 +20,7 @@ A single exposure finding contains issues identified in multiple remediation top
   + [Amazon S3 bucket is not encrypted at rest with AWS KMS keys](#sse-kms-not-used)
   + [Multi-factor authentication (MFA) delete is disabled on a versioned Amazon S3 bucket](#mfa-delete-disabled)
   + [The Amazon S3 bucket allows principals from other AWS accounts to modify bucket permissions](#external-aws-access-allowed)
+  + [The Amazon S3 bucket feeds a knowledge base that an action-capable agent reads web content from](#action-capable-agent-web-data-source)
 + [Reachability traits for Amazon S3 buckets](#s3-bucket-reachability)
   + [The Amazon S3 bucket has public read access](#public-read-allowed)
   + [The Amazon S3 bucket has public write access](#public-write-allowed)
@@ -93,6 +94,14 @@ Take one or more of the following actions to address this exposure:
 +  If cross-account access is required, replace broad permissions `(s3:*)` with specific actions that do not include bucket permission management. 
 
  For information about modifying a bucket policy, see [Adding a bucket policy by using the Amazon S3 console](https://docs.aws.amazon.com/AmazonS3/latest/userguide/add-bucket-policy.html) in the *Amazon S3 User Guide*. 
+
+### The Amazon S3 bucket feeds a knowledge base that an action-capable agent reads web content from
+<a name="action-capable-agent-web-data-source"></a>
+
+ The Amazon S3 bucket is a data source of an Amazon Bedrock knowledge base that also has a web crawler data source, and an Amazon Bedrock agent that has action groups retrieves from that knowledge base. Anyone who can publish or change a crawled web page can plant instructions in it that steer the agent's actions, and those actions can reach the data that the knowledge base ingests from this bucket. The condition is on the knowledge base and its agents, not on the bucket. Following security best practices, we recommend that you remediate the knowledge base. 
+
+**Remediation: Remediate the knowledge base**  
+ In the exposure finding, identify the knowledge base that the bucket feeds. Then either delete the knowledge base's web crawler data sources or delete the action groups of every agent that uses the knowledge base. You don't need to change the bucket. For instructions, see [The Amazon Bedrock knowledge base has a web data source used by an action-capable agent](https://docs.aws.amazon.com/securityhub/latest/userguide/exposure-bedrock-knowledge-base.html#action-capable-agent-web-data-source). 
 
 ## Reachability traits for Amazon S3 buckets
 <a name="s3-bucket-reachability"></a>

@@ -20,11 +20,11 @@ You can create a VPC endpoint for the Security Hub CSPM service using either the
 
 Create a VPC endpoint for Security Hub CSPM using the following service name:
 
-`com.amazonaws.{{region}}.securityhub` 
+`com.amazonaws.{{region}}.securityhub`
 
 Where {{region}} is the Region code for the applicable AWS Region.
 
-If you enable private DNS for the endpoint, you can make API requests to Security Hub CSPM using its default DNS name for the Region, for example, `securityhub.us-east-1.amazonaws.com` for the US East (N. Virginia) Region. 
+If you enable private DNS for the endpoint, you can make API requests to Security Hub CSPM using its default DNS name for the Region, for example, `securityhub.us-east-1.amazonaws.com` for the US East (N. Virginia) Region.
 
 ## Creating a VPC endpoint policy for Security Hub CSPM
 <a name="vpc-endpoint-policy"></a>

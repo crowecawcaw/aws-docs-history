@@ -1442,8 +1442,8 @@ To configure the backup retention period for an RDS DB cluster, modify the clust
 **Schedule type:** Change triggered
 
 **Parameters:**
-+ `minSupportedEngineVersion`: `8.0.mysql_aurora.3.08.0` (not customizable)
-+ `longTermSupportVersion`: `8.0.mysql_aurora.3.04.0, 8.0.mysql_aurora.3.04.1, 8.0.mysql_aurora.3.04.2, 8.0.mysql_aurora.3.04.3` (not customizable)
++ `minSupportedEngineVersion`: `8.0.mysql_aurora.3.12.0` (not customizable)
++ `longTermSupportVersion`: `8.0.mysql_aurora.3.10.0, 8.0.mysql_aurora.3.10.1, 8.0.mysql_aurora.3.10.2, 8.0.mysql_aurora.3.10.3, 8.0.mysql_aurora.3.10.4, 8.0.mysql_aurora.3.10.5, 8.0.mysql_aurora.3.10.6` (not customizable)
 
 This control checks whether an Amazon Aurora MySQL global cluster is running on a minimum supported engine version. The control fails if the Aurora MySQL global cluster engine version is below the specified minimum supported version and is not listed in the long-term support version parameter.
 

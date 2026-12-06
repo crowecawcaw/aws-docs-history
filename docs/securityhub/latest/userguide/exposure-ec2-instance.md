@@ -210,8 +210,17 @@ Distribution packages can include the fix under an older version number, so chec
 
  Malicious files contain harmful code designed to compromise the confidentiality, integrity, and availability of your systems and data. Malicious files pose an active and critical threat to your instance, as attackers can execute malicious code automatically without exploiting a vulnerability. Following security best practices, remove malicious files to protect your instance from potential attacks. 
 
-**Remediation: Remove malicious files**  
- To identify the specific Amazon Elastic Block Store (Amazon EBS) volume that has malicious files, review the **Resources** section of the trait's finding details. After you have identified the volume with the malicious file, create a snapshot of the volume before making changes, then remove the identified malicious files. After removing the malicious files, consider performing a scan to ensure that all files that may have been installed by the malicious file have been removed. For more information, see [Starting On-demand malware scan in GuardDuty](https://docs.aws.amazon.com/guardduty/latest/ug/malware-protection-getting-started-on-demand-scan.html) in the **. 
+ The finding details of the trait show the source that detected the malicious files. If the source is a partner integration, see [Third-party product integrations with Security Hub CSPM](securityhub-partner-providers.md) to identify the integration. 
+
+**Remediation: Remove malicious files**
+
+1.  Identify the malicious files from the trait's finding details. For a GuardDuty finding, the **Resources** section shows the Amazon Elastic Block Store (Amazon EBS) volume that has the malicious files. 
+
+1.  Before you make changes, create a snapshot of the affected volumes. 
+
+1.  Remove the identified malicious files. If the finding is from a partner integration and you have access to the partner's console, look there for additional guidance. 
+
+1.  Scan the instance to make sure that the malicious files did not install other files. For more information about running an on-demand malware scan, see [Starting On-demand malware scan in GuardDuty](https://docs.aws.amazon.com/guardduty/latest/ug/malware-protection-getting-started-on-demand-scan.html) in the **. 
 
 ## Impact traits for EC2 instances
 <a name="ec2-impact"></a>

@@ -220,7 +220,7 @@ To add tags to an Amazon SageMaker AI image, you can use the [AddTags](https://d
 **Schedule type:** Periodic
 
 **Parameters:**
-+ `supportedPlatformIdentifierVersions`: `notebook-al2023-v1` (not customizable)
++ `supportedPlatformIdentifierVersions`: `notebook-al2023-v1`, `notebook-al2023-v2` (not customizable)
 
 This control checks whether an Amazon SageMaker AI notebook instance is configured to run on a supported platform, based on the platform identifier specified for the notebook instance. The control fails if the notebook instance is configured to run on a platform that's no longer supported.
 

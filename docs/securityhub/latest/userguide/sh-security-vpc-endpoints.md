@@ -20,11 +20,11 @@ You can create a VPC endpoint for the Security Hub service using either the Amaz
 
 Create a VPC endpoint for Security Hub using the following service name:
 
-`com.amazonaws.{{region}}.securityhub` 
+`com.amazonaws.{{region}}.securityhub`
 
 Where {{region}} is the Region code for the applicable AWS Region.
 
-If you enable private DNS for the endpoint, you can make API requests to Security Hub using its default DNS name for the Region, for example, `securityhub.us-east-1.amazonaws.com` for the US East (N. Virginia) Region. 
+If you enable private DNS for the endpoint, you can make API requests to Security Hub using its default DNS name for the Region, for example, `securityhub.us-east-1.amazonaws.com` for the US East (N. Virginia) Region.
 
 ## Creating a VPC endpoint policy for Security Hub
 <a name="sh-vpc-endpoint-policy"></a>

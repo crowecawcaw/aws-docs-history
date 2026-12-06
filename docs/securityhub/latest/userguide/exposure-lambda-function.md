@@ -19,6 +19,7 @@ A single exposure finding contains issues identified in multiple remediation top
   + [The Lambda function is accessible through API Gateway without authorization](#api-gateway-no-authorization)
   + [The Lambda function is exposed through an Amazon Bedrock AgentCore gateway with no authorizer configured](#agentcore-gateway-no-authorizer)
   + [The Lambda function is exposed through an Amazon Bedrock AgentCore gateway that allows unauthenticated public access](#agentcore-gateway-permissive-resource-policy)
+  + [The Lambda function feeds a knowledge base that an action-capable agent reads web content from](#action-capable-agent-web-data-source)
 + [Reachability traits for Lambda functions](#lambda-function-reachability)
   + [The Lambda function can be publicly invoked](#publicly-invocable)
 + [Vulnerability traits for Lambda functions](#lambda-function-vulnerability)
@@ -90,6 +91,14 @@ Here are misconfiguration traits for Lambda functions and suggested remediation 
  Open the gateway identified in the **Resources** section of the exposure finding and review its resource-based policy. Remove statements that allow "\*" as the principal. Grant access only to the specific AWS account IDs or IAM principals that need to invoke the gateway. 
 
  For more information about restricting access to Amazon Bedrock AgentCore gateways, see [Fine-grained access control for Amazon Bedrock AgentCore Gateway](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-fine-grained-access-control.html) in the *Amazon Bedrock AgentCore Developer Guide*. 
+
+### The Lambda function feeds a knowledge base that an action-capable agent reads web content from
+<a name="action-capable-agent-web-data-source"></a>
+
+ The Lambda function is a custom transformation function of a data source of an Amazon Bedrock knowledge base that also has a web crawler data source, and an Amazon Bedrock agent that has action groups retrieves from that knowledge base. Anyone who can publish or change a crawled web page can plant instructions in it that steer the agent's actions. The condition is on the knowledge base and its agents, not on the function. Following security best practices, we recommend that you remediate the knowledge base. 
+
+**Remediation: Remediate the knowledge base**  
+ In the exposure finding, identify the knowledge base that the function feeds. Then either delete the knowledge base's web crawler data sources or delete the action groups of every agent that uses the knowledge base. You don't need to change the function. For instructions, see [The Amazon Bedrock knowledge base has a web data source used by an action-capable agent](https://docs.aws.amazon.com/securityhub/latest/userguide/exposure-bedrock-knowledge-base.html#action-capable-agent-web-data-source). 
 
 ## Reachability traits for Lambda functions
 <a name="lambda-function-reachability"></a>
