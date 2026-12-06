@@ -28,7 +28,7 @@ Your VPC must meet the following requirements for RTB Fabric:
   + **For requesters**: HTTPS (TCP port 443) inbound from your VPC Classless Inter-Domain Routing (CIDR) range or compute instance IP.
   + **For responders**: HTTPS (TCP port 443) inbound to your VPC CIDR range or fleet endpoint IP.
 + **Network access controls** – Configure network ACLs, security groups, and routes to prevent unauthorized access within your AWS account.
-+ **DNS configuration** – For requesters, set your DNS TTL (time to live) value to 30 seconds for clients sending requests to the service.
++ **DNS configuration** – For requesters, configure clients that send requests to the service to honor the DNS TTL (time to live) of RTB Fabric records, and to re-resolve gateway hostnames at least every 30 seconds. Enable EDNS(0) and TCP fallback on resolvers that serve server-to-server traffic. For more information about DNS configuration, see [DNS best practices for requesters](best-practices-dns.md).
 
 When selecting or configuring your VPC for RTB Fabric, ensure you have the following information ready:
 + **VPC ID** – The VPC where your RTB application runs.

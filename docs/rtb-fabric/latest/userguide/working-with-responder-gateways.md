@@ -47,7 +47,7 @@ You are responsible for the data you process through RTB Fabric, including ensur
 
      1. For **Domain name**, enter a fully qualified domain name (FQDN) where you want your gateway to be accessed. Valid characters are a-z, A-Z, 0-9, periods (.), and hyphens (-). Maximum length is 253 characters.
 
-     1. For **Port number**, enter the network port number where your gateway will listen for incoming traffic. Enter an integer from 1 to 65535. Common ports are 80 and 443.
+     1. For **Port number**, enter the port that your targets listen on. RTB Fabric connects to your targets on this port. Enter an integer from 1 to 65535. Common ports are 80 and 443.
 
      1. For **Protocol**, select either **HTTP** or **HTTPS**.
 
@@ -262,7 +262,7 @@ $ aws rtbfabric create-responder-gateway \
 **Important**  
 When using `--protocol HTTPS` with `--managed-endpoint-configuration`, the `--domain-name` parameter is required. The domain name must be allowlisted by the RTB Fabric team for your account before you can create your gateway. Contact AWS Support to request domain name allowlisting. The role used for managed endpoint must have **RTBFabricManagedEndpoint=true** tag.
 + `--protocol` — `HTTP` or `HTTPS`. Choose based on whether you want TLS termination at the gateway.
-+ `--port` — The port the gateway listens on (for example, `80` for HTTP or `443` for HTTPS).
++ `--port` — The port that your targets listen on, which RTB Fabric connects to (for example, `80` for HTTP or `443` for HTTPS).
 
 Record the gateway endpoint hostname (for example, `rtb-gw-abc123.123456789012.gateway.rtbfabric.us-east-1.amazonaws.com`). You need this value when updating DNS records to route traffic through your custom domain.
 

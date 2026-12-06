@@ -139,6 +139,8 @@ Restore the TTL to your standard value (for example, 300 seconds).
 ## Rollback procedures
 <a name="rollback-procedures"></a>
 
+To keep a standing bypass path with health-check-based failover after cutover, see [Creating a fallback path that bypasses RTB Fabric](best-practices-fallback-path.md).
+
 Rollback at any stage consists of redirecting DNS back to the legacy origin.
 
 ### During weighted routing (partial cutover)

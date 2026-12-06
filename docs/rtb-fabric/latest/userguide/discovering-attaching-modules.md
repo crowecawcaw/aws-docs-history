@@ -2,7 +2,7 @@
 
 # Discovering and attaching modules
 
-Modules let you filter, enrich, or rate-limit the bid requests on a link before RTB Fabric forwards them. You can attach built-in modules and AWS Marketplace modules. This topic shows how to find modules and subscribe to them in AWS Marketplace, attach them to a link as a *flow*, and track each change.
+Modules let you filter, enrich, or rate-limit the bid requests on a link before RTB Fabric forwards them. You can attach built-in modules and AWS Marketplace vendor modules. This topic shows how to find modules and subscribe to them in AWS Marketplace, attach them to a link as a *flow*, and track each change.
 
 **Topics**
 + [Finding modules that you can attach](#finding-modules)
@@ -141,11 +141,28 @@ The built-in modules also have these rules:
 
 1. Select the module, and choose **Attach to link**.
 
-1. For **Gateway type**, keep **Responder gateway**. Choose the gateway and the link, and choose **Configure flows**. Only active links are shown.
+1. In the **Choose target link** dialog box, for **Gateway type**, keep **Responder gateway**. For **Gateway**, choose the gateway, and then choose the link. Only active links are shown. Choose **Choose link**.
 
-1. On the **Configure flow** page, in **Modules you can add**, choose the module's version, and choose **Copy snippet**.
+1. On the **Configure flow** page, in the **Modules you can add** panel, check that **Module** shows the module that you chose. For **Version**, choose a version. Under **Module snippet**, choose **Copy snippet**.
 
-1. Paste the snippet into the flow's modules list in **Flow configuration (JSON)**. Adjust its settings as the vendor's usage instructions describe, and choose **Submit**.
+1. In **Flow configuration (JSON)**, paste the snippet into the modules list of the flow in **Flows**. If the link doesn't have a flow yet, **Flows** is empty. Enter a flow like the following, and replace the placeholder with the snippet.
+
+   ```
+   [
+       {
+           "name": "main",
+           "pipeline": {
+               "sequential": {
+                   "modules": [
+                       {{paste-snippet-here}}
+                   ]
+               }
+           }
+       }
+   ]
+   ```
+
+1. Adjust the module's settings as its **Usage instructions** describe, and choose **Submit**.
 
 Submitting replaces the link's whole flow, so make all your changes before you submit. The update can take up to 30 minutes, and longer in some cases. Until then, the link serves its previous flow. To change a link's flow later, open the link, and on the **Flow** tab, choose **Configure flow**.
 

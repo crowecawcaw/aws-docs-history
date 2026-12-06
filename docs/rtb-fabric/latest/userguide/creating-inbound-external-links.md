@@ -57,4 +57,4 @@ The following example shows the response from creating an inbound external link 
 
 To find the external inbound endpoint that external partners should use to send traffic to your external responder gateway, see the `externalInboundEndpoint` in the response of `CreateResponderGateway` API.
 
-RTB Fabric sets a DNS TTL (time to live) of 60 seconds for provided domain names. External partners should configure their DNS clients to respect this TTL value to ensure proper failover and load balancing behavior.
+RTB Fabric sets a short DNS TTL (time to live) for provided domain names. External partners should configure their DNS clients to respect this TTL value to ensure proper failover and load balancing behavior. For more information about configuring DNS clients, see [DNS best practices for requesters](best-practices-dns.md).

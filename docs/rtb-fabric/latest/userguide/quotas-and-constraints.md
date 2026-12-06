@@ -65,4 +65,4 @@ Inbound external links with custom domains operate within the following regional
 
 Inbound external links with custom domains add minimal overhead to request processing. Rule evaluation and certificate resolution are designed to operate within the latency constraints of real-time bidding workloads.
 
-For information about end-to-end bid-request latency, QPS capacity limits, and connection pooling characteristics, contact your RTB Fabric account team. For information about health check behavior, see [Health checks for Managed Endpoints](health-checks-for-managed-endpoints.md).
+For more information about connection reuse, connection lifetime, and pool sizing, see [Connection management best practices](best-practices-connections.md). For information about end-to-end bid-request latency and QPS capacity limits, contact your RTB Fabric account team. For information about health check behavior, see [Health checks for Managed Endpoints](health-checks-for-managed-endpoints.md).

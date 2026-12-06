@@ -21,7 +21,7 @@ We strongly recommend that you never put confidential or sensitive information, 
 
 RTB Fabric supports encrypting data in transit using TLS 1.2 or higher when you configure TLS for RTB communications between applications. All API calls to RTB Fabric are encrypted using HTTPS endpoints.
 
-RTB Fabric supports HTTP/1.1 with gzip compression for all RTB traffic to optimize bandwidth usage and improve performance. Compression is automatically applied when supported by both endpoints, reducing the size of bid requests and responses during transmission.
+RTB Fabric supports HTTP/1.1 with gzip compression for all RTB traffic. To reduce the size of bid requests and responses, compress them with gzip in your application. RTB Fabric preserves the sender's compression, and it doesn't compress payloads itself. For more information about compression, see [Payloads and compression](best-practices-gateway-network.md#best-practices-gateway-network-payload).
 
 ### Encryption in transit
 <a name="encryption-in-transit"></a>

@@ -60,7 +60,7 @@ The `listenerConfig` contains a `protocols` list that specifies one or two proto
 + `["HTTP"]` — The gateway accepts HTTP traffic only.
 + `["HTTP", "HTTPS"]` — The gateway accepts both HTTP and HTTPS traffic.
 
-Multi-protocol support is useful when you need to support partners that send traffic over HTTP while also serving HTTPS traffic with TLS termination. When both protocols are enabled, the gateway provisions listeners for each protocol on the public ingress cluster.
+Multi-protocol support is useful when you need to support partners that send traffic over HTTP while also serving HTTPS traffic with TLS termination. When both protocols are enabled, the gateway provisions listeners for each protocol.
 
 **Note**  
 If you enable both HTTP and HTTPS, TLS certificate association and SNI-based certificate resolution apply only to HTTPS connections. HTTP connections bypass TLS termination entirely.
