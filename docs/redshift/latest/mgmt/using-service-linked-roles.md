@@ -278,6 +278,86 @@ Add the following policy statement to the permissions for that IAM entity:
 
 Alternatively, you can use an AWS managed policy to [provide full access](https://console.aws.amazon.com/iam/home#policies/arn:aws:iam::aws:policy/AmazonRedshiftFullAccess) to Amazon Redshift.
 
+### Actions for trusted identity propagation for IAM
+<a name="service-linked-role-actions-trusted-identity-propagation"></a>
+
+When a cluster or Serverless namespace uses the **Federate users and groups** identity federation mode, or a database user is set to `FEDERATION WITH GROUPS`, Redshift resolves the signed-in IdP user's AWS IAM Identity Center group memberships through the service-linked role. It uses `sso:ListInstances` to find the account's AWS IAM Identity Center instance, `identitystore:GetUserId` to find the IdP user, `identitystore:ListGroupMembershipsForMember` to list their groups, and `identitystore:DescribeGroup` to read each group's name, which is matched to an Redshift role of the same name. Two statements grant these actions: one for an instance in the same AWS account, and one for an instance owned by another account in the same AWS Organizations organization.
+
+```json
+[
+  {
+    "Sid": "AllowIdentityCenterSameAccount",
+    "Effect": "Allow",
+    "Action": [
+      "identitystore:GetUserId",
+      "identitystore:ListGroupMembershipsForMember",
+      "identitystore:DescribeGroup",
+      "sso:ListInstances"
+    ],
+    "Resource": "*",
+    "Condition": {
+      "StringEquals": {
+        "aws:ResourceAccount": "${aws:PrincipalAccount}"
+      }
+    }
+  },
+  {
+    "Sid": "AllowIdentityCenterSameOrg",
+    "Effect": "Allow",
+    "Action": [
+      "identitystore:GetUserId",
+      "identitystore:ListGroupMembershipsForMember",
+      "identitystore:DescribeGroup",
+      "sso:ListInstances"
+    ],
+    "Resource": "*",
+    "Condition": {
+      "StringEquals": {
+        "aws:ResourceOrgID": "${aws:PrincipalOrgID}"
+      }
+    }
+  }
+]
+```
+
+If the AWS IAM Identity Center instance encrypts its data with a customer managed KMS key, the service-linked role also needs to decrypt through AWS IAM Identity Center and the identity store.
+
+```json
+[
+  {
+    "Sid": "AllowKmsAccessViaIdentityCenter",
+    "Effect": "Allow",
+    "Action": [ "kms:Decrypt" ],
+    "Resource": "*",
+    "Condition": {
+      "ArnLike": {
+        "kms:EncryptionContext:aws:sso:instance-arn": "arn:*:sso:::instance/*"
+      },
+      "StringLike": {
+        "kms:ViaService": "sso.*.amazonaws.com"
+      }
+    }
+  },
+  {
+    "Sid": "AllowKmsAccessViaIdentityStore",
+    "Effect": "Allow",
+    "Action": [ "kms:Decrypt" ],
+    "Resource": "*",
+    "Condition": {
+      "ArnLike": {
+        "kms:EncryptionContext:aws:identitystore:identitystore-arn":
+          "arn:*:identitystore::*:identitystore/*"
+      },
+      "StringLike": {
+        "kms:ViaService": "identitystore.*.amazonaws.com"
+      }
+    }
+  }
+]
+```
+
+These calls are made from the Redshift service network. If the cluster uses enhanced VPC routing, see [Using trusted identity propagation for IAM with enhanced VPC routing](redshift-iam-access-control-tip-evr.md) for the endpoints the VPC must reach.
+
 ## Creating a service-linked role for Amazon Redshift
 <a name="create-service-linked-role"></a>
 

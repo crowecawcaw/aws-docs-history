@@ -48,7 +48,7 @@ The **Identity provider integration** section doesn't appear if you don't have I
 1. To create a new Amazon Redshift IdC application with S3 integration enabled, do the following:
 
    ```
-   aws redshift create-redshift-idc-application <other parameters> 
+   aws redshift create-redshift-idc-application <other parameters>
      --service-integrations '[ {"S3AccessGrants": [{"ReadWriteAccess": {"Authorization": "Enabled"}}]} ]'
    ```
 
@@ -74,6 +74,6 @@ After you configure S3 Access Grants integration, queries that access S3 data (s
 The following example shows queries that run with S3 Access Grants integration: 
 
 ```
-COPY table FROM 's3://mybucket/data';  // -- Redshift uses IdC identity 
+COPY table FROM 's3://mybucket/data';  // -- Redshift uses IdC identity
 UNLOAD ('SELECT * FROM table') TO 's3://mybucket/unloaded/'    // -- Redshift uses IdC identity
 ```

@@ -6,6 +6,8 @@
 
 You can use driver configuration options to control the behavior of the Amazon Redshift ODBC driver. Driver options are not case sensitive.
 
+Trusted identity propagation for IAM doesn't require a driver change. Pass the service-generated `IAMTIP:` user name through unchanged. The prefix is used only to transport the identity and isn't part of the database user name. The `groupFederation` option doesn't select the identity federation mode. For more information, see [Workforce identity with Trusted Identity Propagation for IAM](redshift-iam-access-control-tip.md).
+
 In Microsoft Windows, you typically set driver options when you configure a data source name (DSN). You can also set driver options in the connection string when you connect programmatically, or by adding or changing registry keys in `HKEY_LOCAL_MACHINE\SOFTWARE\ODBC\ODBC.INI\{{your_DSN}}`.
 
 In Linux, you set driver configuration options in your `odbc.ini` and `amazon.redshiftodbc.ini` files. Configuration options set in an `amazon.redshiftodbc.ini` file apply to all connections. In contrast, configuration options set in an `odbc.ini` file are specific to a connection. Configuration options set in `odbc.ini` take precedence over configuration options set in `amazon.redshiftodbc.ini`.

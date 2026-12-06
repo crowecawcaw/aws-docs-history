@@ -10,6 +10,9 @@ For a list of AWS Regions where the Amazon Redshift Serverless is available, see
 
 Amazon Redshift Serverless connects to the serverless environment in your AWS account in the current AWS Region. Amazon Redshift Serverless runs in a VPC within the port ranges 5431-5455 and 8191-8215. The default is 5439. Currently, you can only change ports with the API operation `UpdateWorkgroup` and the AWS CLI operation `update-workgroup`.
 
+**Note**  
+Amazon Redshift Serverless with express configuration uses a different, service-managed regional endpoint (`express-default.express.{{region}}.redshift-serverless.amazonaws.com`) and IAM authentication only. For how to connect to the express configuration with the query editor v2, the Data API, or JDBC, ODBC, and other SQL clients, see [Running queries](serverless-express-connecting.md).
+
 ## Connecting to Amazon Redshift Serverless
 <a name="serverless-connecting-endpoint"></a>
 

@@ -12,6 +12,9 @@ With the Data API, you can programmatically access Amazon Redshift data with web
 
 To learn more about the Data API, see [Get started with the Amazon Redshift Data API](https://aws.amazon.com/blogs/big-data/get-started-with-the-amazon-redshift-data-api/) in the *AWS Big Data Blog*.
 
+**Note**  
+If you pass neither `--workgroup-name` nor `--cluster-identifier`, the Data API uses Amazon Redshift Serverless with express configuration. You can also pass `--workgroup-name express-default` explicitly. The express configuration supports IAM authentication only, so don't pass a secret ARN or a database user. For more information, see [Running queries](serverless-express-connecting.md).
+
 ## Working with the Amazon Redshift Data API
 <a name="data-api-workflow"></a>
 

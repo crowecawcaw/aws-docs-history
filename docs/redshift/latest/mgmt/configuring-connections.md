@@ -19,4 +19,6 @@ Amazon Redshift offers JDBC, Python, and ODBC drivers for download. These driver
 
  For more information about how to download the JDBC and ODBC drivers and configure connections to your cluster, see [Configuring a connection for JDBC driver version 2.x for Amazon Redshift](jdbc20-install.md), [Amazon Redshift Python connector](python-redshift-driver.md), and [Configuring a connection for ODBC driver version 2.x for Amazon Redshift](odbc20-install.md). 
 
+To run Redshift SQL from a DuckDB session and work with the results there, see [Redshift extension for DuckDB](duckdb-redshift-extension.md).
+
 For more information about managing IAM identities, including best practices for IAM roles, see [Identity and access management in Amazon Redshift](redshift-iam-authentication-access-control.md).

@@ -6,6 +6,9 @@
 
 To list metadata about SQL statements, use the `aws redshift-data list-statements` AWS CLI command. Authorization to run this command is based on the caller's IAM permissions.
 
+**Note**  
+Authorization is by IAM permissions, so IdP users who share an IAM role can list and describe each other's statements, including statements run through trusted identity propagation for IAM. Set `--no-role-level` to return only statements created in the current IAM session. This filter helps narrow the list but isn't an authorization boundary. An IdP user using the same role and Data API permissions can still access another statement by its identifier. Use separate IAM roles when IdP users must be isolated. A distinct `RoleSessionName` helps identify activity but doesn't prevent access. You can also use `--cluster-identifier` or `--workgroup-name` to narrow the list to one resource. Pass the service-generated `DbUser` value through unchanged. For details, see [Using Data API with trusted identity propagation](data-api-trusted-identity-propagation.md).
+
 The following AWS CLI command lists SQL statements that ran.
 
 ```

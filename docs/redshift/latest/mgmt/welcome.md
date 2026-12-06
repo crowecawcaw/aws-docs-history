@@ -13,6 +13,7 @@ Regardless of the size of the dataset, Amazon Redshift offers fast query perform
 
  If you are a first-time user of Amazon Redshift, we recommend that you begin by reading the following sections: 
 + [Service Highlights and Pricing](https://aws.amazon.com/redshift/redshift-serverless) – This product detail page provides the Amazon Redshift value proposition, service highlights, and pricing.
++ [Amazon Redshift Serverless with express configuration](serverless-express-configuration.md) – The fastest way to start querying. The express configuration makes Redshift available to run SQL in about 2 seconds<sup>1</sup> on data registered in the AWS Glue Data Catalog, with no compute or networking setup. To run a first query right away, see [Get started with Amazon Redshift Serverless with express configuration](https://docs.aws.amazon.com/redshift/latest/gsg/new-user-express.html).
 + [Get started with Amazon Redshift Serverless data warehouses](https://docs.aws.amazon.com/redshift/latest/gsg/new-user-serverless.html) – This topic walks you through the process of setting up a serverless data warehouse, creating resources, and querying sample data. 
 + [Amazon Redshift Database Developer Guide](https://docs.aws.amazon.com/redshift/latest/dg/) – If you are a database developer, this guide explains how to design, build, query, and maintain the databases that make up your data warehouse.
 
@@ -26,3 +27,5 @@ As an application developer, you can use the Amazon Redshift API or the AWS Soft
 + [Amazon Redshift Data API API Reference](https://docs.aws.amazon.com/redshift-data/latest/APIReference/Welcome.html)
 + [AWS CLI Command Reference](https://docs.aws.amazon.com/cli/latest/reference/)
 + SDK References in [Tools for Amazon Web Services](https://aws.amazon.com/tools/).
+
+<sup>1</sup> Median time from first request to query-ready, measured across 2,727 new express configuration instances in 32 AWS Regions in production, November 2026. Medians ranged from 1.35 to 2.13 seconds by Region.

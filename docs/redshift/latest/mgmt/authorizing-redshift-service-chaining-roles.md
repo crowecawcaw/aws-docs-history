@@ -133,3 +133,12 @@ volatile
 lambda 'exampleLambdaFunction'
 iam_role 'arn:aws:iam::123456789012:role/RoleA,arn:aws:iam::210987654321:role/RoleB';
 ```
+
+## Chaining roles with trusted identity propagation for IAM
+<a name="authorizing-redshift-service-chaining-roles-tip"></a>
+
+When a session carries a person's identity from trusted identity propagation for IAM, the identity is carried through the role chain. Redshift attaches the person's identity when it assumes the first role in the chain, and AWS STS carries the identity into each later role session. For example, when Alice runs the earlier UNLOAD command that chains `RoleA` and `RoleB`, the `RoleB` session that writes to the Company B bucket also carries Alice's identity.
+
+If Redshift can't attach the person's identity to the first role, the command fails instead of running without the identity.
+
+For more information about using a federated identity with `IAM_ROLE 'SESSION'` instead of an IAM role, and about how the person's identity reaches AWS Glue, AWS Lake Formation, and Amazon S3, see [Using a federated identity to manage Amazon Redshift access to local resources and Amazon Redshift Spectrum external tables](authorization-fas-spectrum.md).

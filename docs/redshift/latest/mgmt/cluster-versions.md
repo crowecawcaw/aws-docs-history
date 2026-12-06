@@ -62,11 +62,15 @@ Critical updates that affect Amazon Redshift behavior are introduced as Amazon R
 
 Cluster versions in this patch:
 + 1.0.567997 – **CURRENT Track** Amazon Redshift provisioned cluster version and Amazon Redshift Serverless workgroup version – Released November 17, 2026
++ 1.0.567987 – **CURRENT Track** Amazon Redshift provisioned cluster version and Amazon Redshift Serverless workgroup version – Released November 17, 2026
 + 1.0.539508 – **CURRENT Track** Amazon Redshift provisioned cluster version and Amazon Redshift Serverless workgroup version – Released November 10, 2026
 + 1.0.539507 – **CURRENT Track** Amazon Redshift provisioned cluster version and Amazon Redshift Serverless workgroup version – Released November 6, 2026
 
 ### New features and improvements in this patch
 <a name="cluster-version-2026-11-06-features"></a>
++ Added support for Amazon Redshift Serverless with express configuration, which makes Redshift available to run SQL in about 2 seconds on data registered in the AWS Glue Data Catalog, with no compute or networking setup. For more information, see [Amazon Redshift Serverless with express configuration](serverless-express-configuration.md).
++ Added trusted identity propagation for IAM for Amazon Redshift provisioned clusters and Amazon Redshift Serverless, and added support for the IAM Identity Center simplified experience. IAM role sessions that carry a user's identity can connect as an individual database user, apply that user's database permissions, and record the user in audit logs. You can configure identity federation behavior at the account, cluster, namespace, or individual-user level, including mapping IAM Identity Center groups to existing Amazon Redshift roles.
++ Added support for Metadata Discovery. Amazon Redshift publishes metadata about the databases, schemas, tables, and views in your provisioned clusters and serverless namespaces to the AWS Glue Data Catalog, after you turn on auto-discovery there. You can then search and browse that metadata in one place, without connecting to each provisioned cluster or serverless namespace. For more information, see [Metadata Discovery](metadata-discovery.md).
 + Added a `result_cache_query_uuid` column to `SYS_QUERY_HISTORY` that records the `query_uuid` of the query whose cached result was reused.
 + Added an `external_user_id` column to `SYS_USERLOG` that records the IAM or IAM Identity Center identity that ran the user management statement.
 + Added support for time travel queries on Apache Iceberg tables. You can now query an Iceberg table as it was at an earlier point in time by adding an `AS OF TIMESTAMP` clause after the table name. For more information, see [Time travel queries on Iceberg tables in Amazon Redshift](https://docs.aws.amazon.com/redshift/latest/dg/iceberg-time-travel.html) in the *Amazon Redshift Database Developer Guide*.

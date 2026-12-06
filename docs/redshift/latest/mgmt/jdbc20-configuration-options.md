@@ -6,6 +6,8 @@
 
 Following, you can find descriptions for the options that you can specify for version 2.x of the Amazon Redshift JDBC driver. Configuration options are not case sensitive.
 
+Trusted identity propagation for IAM doesn't require a driver change. The driver passes the service-generated `IAMTIP:` user name through unchanged. The prefix is used only to transport the identity and isn't part of the database user name. The `groupFederation` option doesn't select the identity federation mode. For more information, see [Workforce identity with Trusted Identity Propagation for IAM](redshift-iam-access-control-tip.md).
+
 You can set configuration properties using the connection URL. For more information, see [Building the connection URL](jdbc20-build-connection-url.md).
 
 **Topics**

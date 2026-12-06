@@ -42,6 +42,8 @@ For Amazon Redshift Serverless, [SYS\_CONNECTION\_LOG](https://docs.aws.amazon.c
 
 Logs authentication attempts, and connections and disconnections. The following table describes the information in the connection log. For more information about these fields, see [STL\_CONNECTION\_LOG](https://docs.aws.amazon.com/redshift/latest/dg/r_STL_CONNECTION_LOG.html) in the *Amazon Redshift Database Developer Guide*. For more information about the collected connection log data for Amazon Redshift Serverless, see [SYS\_CONNECTION\_LOG](https://docs.aws.amazon.com/redshift/latest/dg/SYS_CONNECTION_LOG.html).
 
+For a federated connection, the connection log records an audit-only associated identity in `associated_identity`. For a trusted identity propagation sign-in, this value is the IAM principal that carried the credential. For information about auditing these connections, see [Auditing federated connections](redshift-iam-access-control-tip-audit.md).
+
 
 | Column name  | Description  | 
 | --- | --- | 

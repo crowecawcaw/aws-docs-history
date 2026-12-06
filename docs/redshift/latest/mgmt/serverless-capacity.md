@@ -6,6 +6,9 @@
 
 With Amazon Redshift Serverless compute capacity scales automatically up and down to match your workload requirements. Compute capacity refers to the processing power and memory allocated to your Amazon Redshift Serverless workloads. Common use cases include handling peak traffic periods, running complex analytics, or processing large volumes of data efficiently. The following terms provide details on how Amazon Redshift manages compute capacity.
 
+**Note**  
+The base capacity described on this page applies to Amazon Redshift Serverless workgroups. The express configuration doesn't use a configurable base capacity. It runs on a fixed base of 64 Redshift Processing Units (RPUs) that the service sets and manages, with an optional maximum capacity of 64 to 1024 RPUs. For more information, see [Capacity and billing](serverless-express-capacity-billing.md).
+
 **RPUs**
 
 Amazon Redshift Serverless measures data warehouse capacity in Redshift Processing Units (RPUs). RPUs are resources used to handle workloads. One RPU provides 16 GB of memory.

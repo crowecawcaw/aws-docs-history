@@ -6,6 +6,8 @@
 
 For general information on how to use identity provider plugins, see [Options for providing IAM credentials](options-for-providing-iam-credentials.md). For more information about managing IAM identities, including best practices for IAM roles, see [Identity and access management in Amazon Redshift](redshift-iam-authentication-access-control.md).
 
+Trusted identity propagation for IAM doesn't require a connector change. The connector passes the service-generated `IAMTIP:` user name through unchanged. The prefix is used only to transport the identity and isn't part of the database user name. The `groupFederation` option doesn't select the identity federation mode. For more information, see [Workforce identity with Trusted Identity Propagation for IAM](redshift-iam-access-control-tip.md).
+
 ## Authentication using the ADFS identity provider plugin
 <a name="python-connect-identity-provider-active-dir"></a>
 

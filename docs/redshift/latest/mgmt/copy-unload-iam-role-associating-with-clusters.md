@@ -121,7 +121,7 @@ aws redshift modify-cluster-iam-roles \
 ```
 
 ### Listing IAM role associations for a cluster using the AWS CLI
-<a name="w2aac37c30c30c35c31b7b9c29"></a>
+<a name="w2aac40c30c25c12c35c31b7b9c29"></a>
 
 To list all of the IAM roles that are associated with an Amazon Redshift cluster, and the status of the IAM role association, call the `describe-clusters` command. The ARN for each IAM role associated with the cluster is returned in the `IamRoles` list as shown in the following example output.
 

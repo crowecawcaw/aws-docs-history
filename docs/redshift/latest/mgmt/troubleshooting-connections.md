@@ -8,6 +8,8 @@
 
 For information about behavior changes in Amazon Redshift functionality that may affect your application, see [Behavior changes in Amazon Redshift](behavior-changes.md).
 
+For help with connections that use trusted identity propagation for IAM, see [Troubleshooting trusted identity propagation for IAM](redshift-iam-access-control-tip-troubleshooting.md).
+
 **Important**  
 Amazon Redshift has changed the way that SSL certificates are managed. If you have trouble connecting using SSL, you might need to update your current trust root CA certificates. For more information, see [Transitioning to ACM certificates for SSL connections](connecting-transitioning-to-acm-certs.md).
 

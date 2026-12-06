@@ -6,6 +6,11 @@
 
 To list the sessions that you created in the last 24 hours, use the `aws redshift-data list-sessions` AWS CLI command. By default, the command returns only sessions with a status of `AVAILABLE` or `BUSY`. You can filter the results by session status, compute target (cluster or serverless workgroup), or database. Your IAM permissions determine whether you can run this command. For more information about sessions, see [Running SQL statements with session reuse when calling the Amazon Redshift Data API](data-api.md#data-api-calling-considerations-session-reuse).
 
+**Note**  
+If IdP users share an IAM role and sign in through trusted identity propagation for IAM, `list-sessions` returns every session created with that role by default.  
+To return only sessions from the current IAM session, set `--no-role-level`. This option filters the results but doesn't restrict access. An IdP user with the same IAM role can still access another session by its ID and run statements in it. Those statements run as the Amazon Redshift user of the IdP user who opened the session.  
+To isolate IdP users from each other, give them separate IAM roles. For more information, see [Using Data API with trusted identity propagation](data-api-trusted-identity-propagation.md).
+
 The following AWS CLI command lists the sessions that ran on a cluster:
 
 ```

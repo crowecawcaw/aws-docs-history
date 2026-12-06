@@ -8,6 +8,8 @@ Managing identities and permissions for Amazon Redshift is made easier with nati
 
 To configure Amazon Redshift so it can authenticate identities from the third-party identity provider, you register the identity provider with Amazon Redshift. Doing this enables Redshift to authenticate users and roles defined by the identity provider. Thus you can avoid having to perform granular identity management in both your third-party identity provider and in Amazon Redshift, because identity information is shared.
 
+For other workforce authentication options, see [Workforce identity with Trusted Identity Propagation for IAM](redshift-iam-access-control-tip.md) and [Single sign-on with AWS IAM Identity Center](redshift-iam-access-control-idp-connect.md).
+
 For information about using session roles that are transferred from identity provider (IdP) groups, see [PG\_GET\_SESSION\_ROLES](https://docs.aws.amazon.com/redshift/latest/dg/PG_GET_SESSION_ROLES.html) in the *Amazon Redshift Database Developer Guide*. 
 
 ## Native identity provider (IdP) federation

@@ -29,16 +29,16 @@ Use the `CREATE IDENTITY PROVIDER` and `ALTER IDENTITY PROVIDER` commands to ena
 ```
 -- Create a new IdP with auto role creation enabled
 CREATE IDENTITY PROVIDER <{{idp_name}}> TYPE azure
-  NAMESPACE '<{{namespace}}>' 
+  NAMESPACE '<{{namespace}}>'
   APPLICATION_ARN '{{app_arn}}'
   IAM_ROLE '{{role_arn}}'
-  AUTO_CREATE_ROLES TRUE; 
+  AUTO_CREATE_ROLES TRUE;
 
--- Enable on existing IdP 
+-- Enable on existing IdP
 ALTER IDENTITY PROVIDER <{{idp_name}}>
   AUTO_CREATE_ROLES TRUE;
 
--- Disable  
+-- Disable
 ALTER IDENTITY PROVIDER <{{idp_name}}>
   AUTO_CREATE_ROLES FALSE;
 ```
@@ -49,20 +49,20 @@ ALTER IDENTITY PROVIDER <{{idp_name}}>
 You can optionally filter which IdP groups are mapped to Redshift roles using `INCLUDE` and `EXCLUDE` patterns. When patterns conflict, `EXCLUDE` takes precedence over `INCLUDE`.
 
 ```
--- Only create roles for groups with 'dev' 
+-- Only create roles for groups with 'dev'
 CREATE IDENTITY PROVIDER <{{idp_name}}> TYPE azure
   ...
   AUTO_CREATE_ROLES TRUE
   INCLUDE GROUPS LIKE '%dev%';
-    
+
 -- Exclude 'test' groups
-ALTER IDENTITY PROVIDER <{{idp_name}}> 
+ALTER IDENTITY PROVIDER <{{idp_name}}>
   AUTO_CREATE_ROLES TRUE
   EXCLUDE GROUPS LIKE '%test%';
 ```
 
 ## Examples
-<a name="sso-autocreate-filtering"></a>
+<a name="sso-autocreate-examples"></a>
 
 The following example shows how to turn on auto-create roles with no filtering.
 

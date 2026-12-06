@@ -6,6 +6,9 @@
 
 A backup in Amazon Redshift Serverless is a point-in-time representation of the objects and data in your namespace. There are two types of backups: snapshots that are manually created and recovery points that Amazon Redshift Serverless automatically creates for you. 
 
+**Note**  
+Snapshots and recovery points apply to Amazon Redshift Serverless workgroups and namespaces. They don't apply to the express configuration. For more information, see [How the express configuration differs](serverless-express-differences.md).
+
 Amazon Redshift Serverless automatically creates recovery points every 30 minutes or after every 5 GB of data changes per node, whichever happens first. For larger datasets (more than 5 GB × number of nodes), the minimal interval between recovery points is 15 minutes. All recovery points are kept for 24 hours. 
 
 **Note**  

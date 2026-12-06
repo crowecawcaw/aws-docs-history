@@ -6,6 +6,8 @@
 
 Amazon Redshift provides multiple ways to discover metadata. For applications and tools, including those built with AI agents, we recommend that you use the driver metadata API or `SHOW` commands for consistent, reliable, and performant metadata discovery.
 
+To search the metadata of all the provisioned clusters and serverless namespaces in your AWS account and AWS Region without connecting to each one, see [Metadata Discovery](metadata-discovery.md).
+
 **Topics**
 + [Use the Amazon Redshift driver metadata API for applications and tools](discovering-metadata-driver-api.md)
 + [Use SHOW commands](discovering-metadata-show-commands.md)

@@ -7,7 +7,7 @@
 This topic provides examples of identity-based policies in which an account administrator can attach permissions policies to IAM identities (that is, users, groups, and roles). 
 
 **Important**  
-We recommend that you first review the introductory topics that explain the basic concepts and options available for you to manage access to your Amazon Redshift resources. For more information, see [Overview of managing access permissions to your Amazon Redshift resources](redshift-iam-access-control-overview.md).
+We recommend that you first review the introductory topics that explain the basic concepts and options available for you to manage access to your Amazon Redshift resources. For more information, see [Overview of managing access permissions to your Amazon Redshift resources](redshift-iam-authentication-access-control.md#redshift-iam-access-control-overview).
 
 The following shows an example of a permissions policy. The policy allows a user to create, delete, modify, and reboot all clusters, and then denies permission to delete or modify any clusters where the cluster identifier starts with `production` in AWS Region `us-west-2` and AWS account `123456789012`.
 
@@ -51,7 +51,7 @@ The following shows an example of a permissions policy. The policy allows a user
 ------
 
 The policy has two statements: 
-+ The first statement grants permissions for a user to a user to create, delete, modify, and reboot clusters. The statement specifies a wildcard character (\*) as the `Resource` value so that the policy applies to all Amazon Redshift resources owned by the root AWS account. 
++ The first statement grants permissions for a user to create, delete, modify, and reboot clusters. The statement specifies a wildcard character (\*) as the `Resource` value so that the policy applies to all Amazon Redshift resources owned by the root AWS account. 
 + The second statement denies permission to delete or modify a cluster. The statement specifies a cluster Amazon Resource Name (ARN) for the `Resource` value that includes a wildcard character (\*). As a result, this statement applies to all Amazon Redshift clusters owned by the root AWS account where the cluster identifier begins with `production`.
 
 ## AWS managed policies for Amazon Redshift
@@ -75,6 +75,7 @@ View details about updates to AWS managed policies for Amazon Redshift since thi
 
 | Change | Description | Date | 
 | --- | --- | --- | 
+| [AmazonRedshiftServiceLinkedRolePolicy](#redshift-policy-managed-policies-service-linked-role-policy) – Update to an existing policy | Permissions for `identitystore:GetUserId`, `identitystore:ListGroupMembershipsForMember`, `identitystore:DescribeGroup`, and `sso:ListInstances` are added, limited to IAM Identity Center instances in the same account or the same organization. The update also adds `kms:Decrypt` through IAM Identity Center and the identity store. These permissions let Amazon Redshift resolve an IdP user's group memberships for trusted identity propagation for IAM. | November 6, 2026 | 
 | [AmazonRedshiftFederatedAuthorization](#redshift-policy-managed-policies-federated-authorization) – New policy |  Amazon Redshift added a new ease-of-use policy policy for running queries with Amazon Redshift Federated Authorization.  | November 21, 2025 | 
 | [AmazonRedshiftServiceLinkedRolePolicy](#redshift-policy-managed-policies-service-linked-role-policy) – Update to an existing policy |  Permission for the action `lakeformation:GetDataAccess` is added to the managed policy. Adding it grants permission to get federated catalog information from AWS Lake Formation. <br />Additional conditions for the actions `glue:GetCatalog` and `glue:GetCatalogs` are added to the managed policy.  | March 13, 2025 | 
 | [AmazonRedshiftServiceLinkedRolePolicy](#redshift-policy-managed-policies-service-linked-role-policy) – Update to an existing policy |  Permission for the actions `glue:GetCatalog` and `glue:GetCatalogs` are added to the managed policy. Adding them grants permission to get catalog information from AWS Glue. | December 3, 2024 | 
@@ -1071,6 +1072,13 @@ Following is an IAM policy that prevents an entity from calling `AuthorizeDataSh
 
 `DataShareARN` restricts the access based on both the datashare name and the globally unique ID (GUID) for the owning cluster's namespace. It does this by specifying the name as an asterisk.
 
+## Permissions required to use trusted identity propagation for IAM
+<a name="redshift-iam-access-control-tip-permissions"></a>
+
+To change how Amazon Redshift resolves an IdP user's identity propagated through IAM, a user needs `redshift:ModifyAccountAttributes` to set the account's identity federation mode and system roles federation, and `redshift:DescribeAccountAttributes` to read them. The account setting applies to every cluster and Amazon Redshift Serverless namespace in the AWS Region that doesn't set its own override. There are no separate actions for the per-resource override: `redshift:CreateCluster`, `redshift:ModifyCluster`, and `redshift:RestoreFromClusterSnapshot` set it on a cluster, and `redshift-serverless:CreateNamespace` and `redshift-serverless:UpdateNamespace` set it on a namespace. A user who can modify a cluster or namespace can change its identity federation mode and system roles federation.
+
+An IdP user needs only `redshift:GetClusterCredentialsWithIAM` or `redshift-serverless:GetCredentials` to connect. The IdP user's identity is carried by the IAM role session. No additional Amazon Redshift action is required. For more information, see [Setting up trusted identity propagation for IAM](redshift-iam-access-control-tip-setup.md).
+
 ## Resource policies for GetClusterCredentials
 <a name="redshift-policy-resources.getclustercredentials-resources"></a>
 
@@ -1087,7 +1095,7 @@ If you call `GetClusterCredentials` with the optional parameters `Autocreate`, `
 | `DbGroups` | redshift:JoinGroup | `dbgroup` | 
 | `DbName` | NA | dbname | 
 
-For more information about resources, see [Amazon Redshift resources and operations](redshift-iam-access-control-overview.md#redshift-iam-accesscontrol.actions-and-resources).
+For more information about resources, see [Amazon Redshift resources and operations](redshift-iam-authentication-access-control.md#redshift-iam-accesscontrol.actions-and-resources).
 
 You can also include the following conditions in your policy:
 + `redshift:DurationSeconds`
@@ -1095,7 +1103,7 @@ You can also include the following conditions in your policy:
 + `redshift:DbUser`
 
 **Important**  
-For SAML SSO integrations, you may be required to specify an IAM Policy using the `${redshift:DbUser}` variable. In those cases, we strongly recommend the use of a condition statement that ensures a caller cannot obtain credentials for a user which does not match their AWS userid. E.g. `"StringEquals": {"aws:userid":"AIDIODR4TAW7CSEXAMPLE:${redshift:DbUser}"}"`. See [Example 8: IAM policy for using GetClusterCredentials](#redshift-policy-examples-getclustercredentials). For more information about conditions, see [Specifying conditions in a policy](redshift-iam-access-control-overview.md#redshift-policy-resources.specifying-conditions) 
+For SAML SSO integrations, you may be required to specify an IAM Policy using the `${redshift:DbUser}` variable. In those cases, we strongly recommend the use of a condition statement that ensures a caller cannot obtain credentials for a user which does not match their AWS userid. E.g. `"StringEquals": {"aws:userid":"AIDIODR4TAW7CSEXAMPLE:${redshift:DbUser}"}"`. See [Example 8: IAM policy for using GetClusterCredentials](#redshift-policy-examples-getclustercredentials). For more information about conditions, see [Specifying conditions in a policy](redshift-iam-authentication-access-control.md#redshift-policy-resources.specifying-conditions) 
 
 ## Customer managed policy examples
 <a name="redshift-iam-accesscontrol.examples"></a>
@@ -1577,3 +1585,43 @@ The statement in the following example specifies a wildcard character (\*) as th
 ------
 
 For more information, see [Amazon Redshift ARN syntax](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html#arn-syntax-redshift).
+
+## Example 9: Allow a user to manage a cluster but not the account's identity federation setting
+<a name="redshift-policy-example-manage-clusters-not-account-identity"></a>
+
+The following policy allows a user to create and manage the `examplecluster` cluster and to read the account's identity configuration, and denies changing it.
+
+```JSON
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowSpecifiedClusterManagement",
+      "Effect": "Allow",
+      "Action": [
+        "redshift:CreateCluster",
+        "redshift:ModifyCluster",
+        "redshift:RebootCluster"
+      ],
+      "Resource": "arn:aws:redshift:us-east-1:555555555555:cluster:examplecluster"
+    },
+    {
+      "Sid": "AllowReadAccountIdentitySetting",
+      "Effect": "Allow",
+      "Action": "redshift:DescribeAccountAttributes",
+      "Resource": "*"
+    },
+    {
+      "Sid": "DenyAccountIdentitySettingChanges",
+      "Effect": "Deny",
+      "Action": "redshift:ModifyAccountAttributes",
+      "Resource": "*"
+    }
+  ]
+}
+```
+
+The policy has three statements:
++ The first statement grants permission to create, modify, and reboot only the `examplecluster` cluster.
++ The second statement grants permission to read the account's identity configuration. `redshift:DescribeAccountAttributes` doesn't support resource-level permissions, so this statement uses `"Resource": "*"`.
++ The third statement denies `redshift:ModifyAccountAttributes`, so the user can't change the account-level identity federation mode or system roles federation. The deny applies at the account level and doesn't prevent the user from changing the identity settings for `examplecluster` through `redshift:ModifyCluster`.

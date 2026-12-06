@@ -14,6 +14,8 @@ The benefits of using federated credentials are the following:
 + You don't have to manage cluster-attached IAM roles for Redshift Spectrum.
 + Cluster administrators can create an external schema that's accessible by consumers with different IAM contexts. This is useful, for example, to perform column filtering on a table, where different consumers query the same external schema and get varying fields in returned records.
 + You can query Amazon Redshift using a user with IAM permissions, rather than only with a role.
++ With trusted identity propagation for IAM, the credentials also carry the identity of the person who signed in through your identity provider. AWS Lake Formation and other AWS services can then authorize that person, not only the IAM role.
++ With trusted identity propagation for IAM, AWS CloudTrail records the person's identity for requests that Redshift makes to supported AWS services, such as Amazon S3. You can then audit access per person, not only per IAM role.
 
 ## Preparing an identity to log in with federated identity
 <a name="authorization-fas-spectrum-getting-started-iam"></a>
@@ -50,6 +52,8 @@ Before logging in with federated identity, you must perform several preliminary 
      Example: `jdbc:redshift:iam://default.123456789012.us-east-1.redshift-serverless.amazonaws.com:5439/dev`
 
    After you connect to the database for the first time, using an IAM identity, Amazon Redshift automatically creates an Amazon Redshift identity with the same name, prefixed with `IAM:` for a user or `IAMR:` for an IAM role. The remaining steps in this topic show examples for a user.
+
+   If you sign in through your identity provider with trusted identity propagation for IAM, Redshift can run your session as your own database user, for example `alice@example.com`, instead of as the shared IAM role user `IAMR:{{role-name}}`. This depends on the identity federation mode. For more information, see [How trusted identity propagation for IAM works](redshift-iam-access-control-tip-how-it-works.md).
 
    If a Redshift user isn't automatically created, you can create one by running a `CREATE USER` statement, using an admin account, specifying the user name in the format `IAM:<user name>`.
 
@@ -114,7 +118,11 @@ To pass a federated identity to query external tables, you set `SESSION` as the 
 
 1. If you already have an external schema that uses a cluster-attached IAM role, pointing to your external database or schema, you can either replace the existing schema and use a federated identity as detailed in these steps, or create a new one.
 
-`SESSION` indicates that federated identity credentials are used to query the external schema. When you use the `SESSION` query parameter, make sure you set the `catalog_id`. It's required because it points to the data catalog used for the schema. Previously, `catalog_id` was retrieved from the value assigned to `iam_role`. When you set up identity and authorization propagation this way, for instance, to Redshift Spectrum, by using federated credentials to query an external schema, authorization by means of an IAM role isn’t required. 
+`SESSION` indicates that federated identity credentials are used to query the external schema. When you use the `SESSION` query parameter, make sure you set the `catalog_id`. It's required because it points to the data catalog used for the schema. Previously, `catalog_id` was retrieved from the value assigned to `iam_role`. When you set up identity and authorization propagation this way, for instance, to Redshift Spectrum, by using federated credentials to query an external schema, authorization by means of an IAM role isn't required. 
+
+If the session's credentials carry an IdP user's identity from trusted identity propagation for IAM, the requests that Redshift makes to AWS Glue, AWS Lake Formation, and Amazon S3 for the external schema carry that identity. AWS Lake Formation can then authorize the IdP user, for example with permissions granted to the IdP user's IAM Identity Center user or groups. Each request carries the identity of the IdP user who runs the query. This applies in every identity federation mode, including when the session runs as the shared IAM role user `IAMR:{{role-name}}`.
+
+The same applies to downstream commands, such as COPY and UNLOAD, that use `IAM_ROLE 'SESSION'`. If an external schema or a command uses an IAM role ARN instead, Redshift attaches the IdP user's identity when it assumes the role. If Redshift can't attach the IdP user's identity, the statement fails instead of running without it. For more information, see [Authorizing COPY, UNLOAD, CREATE EXTERNAL FUNCTION, and CREATE EXTERNAL SCHEMA operations using IAM roles](copy-unload-iam-role.md).
 
 ### Usage notes
 <a name="authorization-fas-access-usage-notes"></a>
@@ -127,3 +135,4 @@ A common connection error is the following: *IAM error retrieving temp credentia
 These links provide additional information for managing access to external data.
 + You can still access Redshift Spectrum data using an IAM role. For more information, see [Authorizing Amazon Redshift to access AWS services on your behalf](authorizing-redshift-service.md).
 + When you manage access to external tables with AWS Lake Formation, you can query them using Redshift Spectrum with federated IAM identities. You no longer have to manage cluster-attached IAM roles for Redshift Spectrum to query data registered with AWS Lake Formation. For more information, see [Using AWS Lake Formation with Amazon Redshift Spectrum](https://docs.aws.amazon.com/lake-formation/latest/dg/RSPC-lf.html).
++ Redshift can identify the person behind each IAM role session and pass that person's identity to other AWS services. For more information, see [Workforce identity with Trusted Identity Propagation for IAM](redshift-iam-access-control-tip.md).

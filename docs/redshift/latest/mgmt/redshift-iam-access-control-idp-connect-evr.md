@@ -6,6 +6,8 @@
 
 When [enhanced VPC routing](https://docs.aws.amazon.com/redshift/latest/mgmt/enhanced-vpc-routing.html) is turned on, Redshift routes traffic through your virtual private cloud (VPC) instead of over the internet. This includes the calls that Redshift makes to authenticate an AWS IAM Identity Center user. This applies whether the user signs in interactively or connects with an AWS IAM Identity Center token obtained through trusted identity propagation. For these connections to succeed, Redshift must be able to reach AWS IAM Identity Center from your VPC. Interface VPC endpoints are the recommended way to provide this connectivity. They let your provisioned cluster or Amazon Redshift Serverless workgroup reach AWS IAM Identity Center over the AWS network.
 
+For enhanced VPC routing requirements for trusted identity propagation through an IAM identity provider, see [Using trusted identity propagation for IAM with enhanced VPC routing](redshift-iam-access-control-tip-evr.md).
+
 **Important**  
 These requirements apply to any connection authenticated through AWS IAM Identity Center. IAM users and local database users authenticate through different mechanisms and aren't affected. If enhanced VPC routing is turned off, these endpoints aren't required.
 

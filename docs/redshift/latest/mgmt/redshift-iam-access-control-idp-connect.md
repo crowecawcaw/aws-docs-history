@@ -2,7 +2,11 @@
 
  Amazon Redshift will no longer support the use of Python UDFs after June 30, 2026. We will start enforcing it in phases. For more information on the details of Python end of life and migration options, see the [ blog post ](https://aws.amazon.com/blogs/big-data/amazon-redshift-python-user-defined-functions-will-reach-end-of-support-after-june-30-2026/) that was published on June 30, 2025. 
 
-# Connect Redshift with AWS IAM Identity Center for a single sign-on experience
+# Single sign-on with AWS IAM Identity Center
+
+The simplified experience for trusted identity propagation doesn't require a registered Redshift AWS IAM Identity Center application when another application or service is the front door and connects by using `GetClusterCredentialsWithIAM`, or `GetCredentials` for Amazon Redshift Serverless. Existing clusters and workgroups with a registered application keep their current integration. For more information, see [Simplified experience for trusted identity propagation](https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.html) in the *AWS IAM Identity Center User Guide*.
+
+Before an existing AWS IAM Identity Center instance moves to the simplified experience, choose a subject format that matches the user names used in Redshift, such as email address or user name. Otherwise, an automatic transition can use the user ID, which might not match existing users and grants. For more information, see [Moving from the legacy experience to the simplified experience](https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-migration.html).
 
 You can manage user and group access to Amazon Redshift data warehouses through trusted-identity propagation.
 

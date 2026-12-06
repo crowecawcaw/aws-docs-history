@@ -6,6 +6,8 @@
 
 Amazon Redshift Serverless automatically provisions data warehouse capacity and intelligently scales the underlying resources. Amazon Redshift Serverless adjusts capacity in seconds to deliver consistently high performance and simplified operations for even the most demanding and volatile workloads. 
 
+To start querying without setting up compute or networking, you can use Amazon Redshift Serverless with express configuration. For more information, see [Amazon Redshift Serverless with express configuration](serverless-express-configuration.md).
+
 With Amazon Redshift Serverless, you can benefit from the following features:
 + Access and analyze data without the need to set up, tune, and manage Amazon Redshift provisioned clusters.
 + Use the superior Amazon Redshift SQL capabilities, industry-leading performance, and data-lake integration to seamlessly query across a data warehouse, a data lake, and operational data sources.

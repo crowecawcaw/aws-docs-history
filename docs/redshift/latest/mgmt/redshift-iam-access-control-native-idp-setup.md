@@ -32,13 +32,13 @@ Complete the following steps in Amazon Redshift:
    Instead of using a shared client secret, you can set parameters to specify a certificate, a private key, and a private key password when you create the identity provider.
 
    ```
-   CREATE IDENTITY PROVIDER example_idp TYPE azure 
-   NAMESPACE 'example_aad' 
-   PARAMETERS '{"issuer":"https://sts.windows.net/2sdfdsf-d475-420d-b5ac-667adad7c702/", 
-   "client_id":"<client_id>", 
-   "audience":["https://analysis.windows.net/powerbi/connector/AmazonRedshift"], 
-   "client_x5t":"<certificate thumbprint>", 
-   "client_pk_base64":"<private key in base64 encoding>", 
+   CREATE IDENTITY PROVIDER example_idp TYPE azure
+   NAMESPACE 'example_aad'
+   PARAMETERS '{"issuer":"https://sts.windows.net/2sdfdsf-d475-420d-b5ac-667adad7c702/",
+   "client_id":"<client_id>",
+   "audience":["https://analysis.windows.net/powerbi/connector/AmazonRedshift"],
+   "client_x5t":"<certificate thumbprint>",
+   "client_pk_base64":"<private key in base64 encoding>",
    "client_pk_password":"test_password"}';
    ```
 
