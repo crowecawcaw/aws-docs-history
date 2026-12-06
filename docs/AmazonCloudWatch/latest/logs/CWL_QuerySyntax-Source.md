@@ -17,7 +17,7 @@ To use `SOURCE` to specify the log groups to query, you can use the following ke
 
 Because you can specify large numbers of log groups to query this way, we recommend that you use `SOURCE` only in queries that use field indexes that you have created. For more information about indexing fields in log groups, see [Create field indexes to improve query performance and reduce scan volume](CloudWatchLogs-Field-Indexing.md)
 
-The following example selects all log groups in the account. If this is a monitoring account then the log groups across monitoring and all the source accounts will be selected. If the total number of log groups exceed 10,000 then you will see an error prompting you to reduce the number of log groups by using a different log group selection method.
+The following example selects all log groups in the account. If this is a monitoring account then the log groups across monitoring and all the source accounts will be selected. If the total number of log groups exceeds 15,000, the query runs on the first 15,000 log groups that it finds. This is available in all commercial AWS Regions. For more information, see [Log group selection options when creating a query](Field-Indexing-Selection.md).
 
 ```
 SOURCE logGroups()

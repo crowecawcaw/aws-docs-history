@@ -243,14 +243,14 @@ Use the following procedure to create a centralization rule that replicates log 
 CloudWatch centralization rules will fail to deliver logs from the source account to the destination log groups if the KMS Key provided in the Centralization rule doesn't permit CloudWatch Logs to use it. If you are using customer managed KMS key in your destination log groups, add the tag LogsManaged = true to the kms key. For more information, see [Step 2: Set permissions on the KMS key](CloudWatchLogs-Insights-Query-Encrypt.md#cmk-permissions).
 
       Choose one of the following options:
-      + ** Centralize source log groups encrypted with customer managed KMS keys using a destination specific customer managed KMS key **: Centralize log events from source log groups encrypted with customer managed KMS keys into destination log groups encrypted with a customer managed KMS key in the destination account.
+      + **Centralize log groups encrypted with AWS KMS key in destination account with AWS KMS key**: Centralize encrypted log groups from source accounts to the destination using the provided destination KMS key ARN. Destination log group encryption settings remain unchanged for existing log groups.
 
          When this setting is selected, you must also set the following:
         + **Destination encryption key ARN**: ARN of the customer managed KMS key in the destination account and primary destination region, to be associated with newly created destination log groups. 
         + **Backup destination encryption key ARN** (if backup region is selected): ARN of the customer managed KMS key in the destination account and backup destination region, to be associated with newly created destination log groups. 
         + **Skip centralizing to unencrypted destination log groups** (optional): If a log group already exists without a customer managed KMS key, CloudWatch cannot update its encryption. Choose this option to skip centralization of log events from source log groups encrypted with customer managed KMS keys into destination log groups that are not associated with a customer managed KMS key.
-      + **Centralize log groups encrypted with customer managed KMS keys in destination account with AWS owned KMS key**: Centralize log events from source log groups encrypted with customer managed KMS keys into newly created destination log groups encrypted using an AWS owned KMS key.
-      + **Do not centralize log groups encrypted with customer managed KMS keys**: Skip centralization of log events from source log groups encrypted with customer managed KMS keys.
+      + **Centralize log groups encrypted with AWS KMS key in destination account without AWS KMS key**: Centralize KMS-encrypted log groups in source accounts without encryption in the destination account. CloudWatch always stores your data encrypted.
+      + **Do not centralize log groups encrypted with AWS KMS key**: Log groups with AWS KMS encryption in source accounts will not be centralized.
 
 1. Review the centralization rule, optionally make any last-minute edits, and choose **Create Centralization policy**.
 

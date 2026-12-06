@@ -17,7 +17,9 @@ This section explains the various ways that you can select log groups to include
    + Use the **Log group criteria** section. In this section, you can choose log groups based on the prefix of the log group names. You can include as many as five prefixes in one query. Log groups having these prefixes in their names will be selected. Alternatively, the **All log groups** option selects all the log groups from the account. 
    + If this is a monitoring account in CloudWatch cross-account observability, you can select **All accounts** in the account dropdown menu to select the log groups from all linked accounts. Alternatively, you can individually select which accounts should be included for this query.
 
-   If your choices match more than 10,000 log groups, you'll see an error that prompts you to narrow your selection.
+   In all commercial AWS Regions, a single query can include up to 15,000 log groups. If your choices match more than 15,000 log groups, the query doesn't fail. Instead, CloudWatch Logs runs the query on the first 15,000 log groups that it finds and doesn't query the remaining log groups.
+
+   To see the log groups that a query included, use [ListLogGroupsForQuery](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_ListLogGroupsForQuery.html).
 
 1. The default log class for a query is **Standard**. You can use **Log class** to change it to **Infrequent access**.
 

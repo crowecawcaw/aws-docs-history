@@ -15,6 +15,10 @@ For more information, see [AWS::Logs::AccountPolicy](https://docs.aws.amazon.com
 **Important**  
 Sensitive data is detected and masked when it is ingested into the log group. When you set a data protection policy, log events ingested to the log group before that time are not masked.
 
+**Note**  
+An account-level data protection policy always applies to all log groups in the account, in the AWS Region where you create the policy. Unlike account-level subscription filter, field index, and transformer policies, a data protection policy doesn't support the `selectionCriteria` parameter. You can't use a log group name prefix, resource tags, or any other include or exclude mechanism to apply an account-level data protection policy to only some of your log groups; its only valid `scope` value is `ALL`.  
+To mask sensitive data in only specific log groups, create a log-group-level data protection policy on each of those log groups instead, as described in [Create a data protection policy for a single log group](mask-sensitive-log-data-start.md). If a log group has both its own data protection policy and an account-level data protection policy, the two policies are cumulative: any sensitive term specified in either policy is masked.
+
 **Topics**
 + [Console](#mask-sensitive-log-data-accountlevel-console)
 + [AWS CLI](#mask-sensitive-log-data-accountlevel-cli)
