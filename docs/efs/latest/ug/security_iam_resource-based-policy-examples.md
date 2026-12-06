@@ -10,12 +10,13 @@ If you grant permission to an individual IAM user or role in a file system polic
 For information about how to create a file system policy, see [Creating file system policies](create-file-system-policy.md).
 
 **Topics**
-+ [Example: Grant read and write access to a specific AWS role](#file-sys-policy-readonly)
++ [Example: Grant read and write access to a specific AWS role](#file-sys-policy-readwrite)
 + [Example: Grant read-only access](#file-sys-policy-readonly)
 + [Example: Grant access to an EFS access point](#file-sys-policy-accessprofile-efs)
++ [Example: Allow access only through mount targets](#file-sys-policy-mount-target-only)
 
 ## Example: Grant read and write access to a specific AWS role
-<a name="file-sys-policy-readonly"></a>
+<a name="file-sys-policy-readwrite"></a>
 
 In this example, the EFS file system policy has the following characteristics:
 + The effect is `Allow`.
@@ -95,6 +96,26 @@ For more information about using EFS access points, see [Working with access poi
                 "StringEquals": {
                     "elasticfilesystem:AccessPointArn":"arn:aws:elasticfilesystem:us-east-2:555555555555:access-point/fsap-12345678" } 
             }            
+        }
+    ]
+}
+```
+
+## Example: Allow access only through mount targets
+<a name="file-sys-policy-mount-target-only"></a>
+
+The following file system policy denies every action in the `elasticfilesystem-endpoint` IAM name, so clients can connect only through mount targets. The deny applies even if an identity policy grants access through EFS Endpoints. For more examples, see [Policy examples for network access](efs-networking-policy-examples.md).
+
+```json
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "DenyEndpointAccess",
+            "Effect": "Deny",
+            "Principal": "*",
+            "Action": "elasticfilesystem-endpoint:*",
+            "Resource": "arn:aws:elasticfilesystem:us-east-2:111122223333:file-system/fs-12345678"
         }
     ]
 }

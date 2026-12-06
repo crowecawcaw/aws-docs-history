@@ -20,7 +20,7 @@ Amazon EFS uses the service-linked role named `AWSServiceRoleForAmazonElasticFil
 
 You can attach the `AmazonElasticFileSystemFullAccess` policy to your IAM identities.
 
-This policy grants administrative permissions that allow full access to Amazon EFS and access to related AWS services via the AWS Management Console.
+This policy grants administrative permissions that allow full access to Amazon EFS and access to related AWS services via the AWS Management Console. This policy doesn't grant client access to file systems, including access from outside a VPC through EFS Endpoints, which uses the separate `elasticfilesystem-endpoint` IAM name.
 
 **Permissions details**
 
@@ -60,7 +60,7 @@ To view the permissions for this policy, see [AmazonElasticFileSystemReadOnlyAcc
 
 You can attach the `AmazonElasticFileSystemClientFullAccess` policy to an IAM entity.
 
-This policy grants read and write client access to EFS file systems. This policy allows NFS clients to mount, read and write to EFS file systems.
+This policy grants full client access to EFS file systems. This policy allows NFS clients to mount, read, write, and access files as the root user on EFS file systems. This policy grants access through mount targets only. To also grant access from outside a VPC through EFS Endpoints, use `AmazonElasticFileSystemEndpointClientFullAccess`.
 
 To view the permissions for this policy, see [AmazonElasticFileSystemClientFullAccess](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AmazonElasticFileSystemClientFullAccess.html) in the *AWS Managed Policy Reference Guide*. 
 
@@ -69,9 +69,36 @@ To view the permissions for this policy, see [AmazonElasticFileSystemClientFullA
 
 You can attach the `AmazonElasticFileSystemClientReadWriteAccess` policy to an IAM entity.
 
-This policy grants read and write client access to EFS file systems. This policy allows NFS clients to mount, read and write to EFS file systems.
+This policy grants read and write client access to EFS file systems. This policy allows NFS clients to mount, read and write to EFS file systems. This policy grants access through mount targets only. To also grant access from outside a VPC through EFS Endpoints, use `AmazonElasticFileSystemEndpointClientReadWriteAccess`.
 
 To view the permissions for this policy, see [AmazonElasticFileSystemClientReadWriteAccess](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AmazonElasticFileSystemClientReadWriteAccess.html) in the *AWS Managed Policy Reference Guide*. 
+
+## AWS managed policy: AmazonElasticFileSystemEndpointClientFullAccess
+<a name="security-iam-awsmanpol-AmazonElasticFileSystemEndpointClientFullAccess"></a>
+
+You can attach the `AmazonElasticFileSystemEndpointClientFullAccess` policy to an IAM entity.
+
+This policy grants full client access to EFS file systems through both mount targets and EFS Endpoints. It includes the `elasticfilesystem:ClientMount`, `elasticfilesystem:ClientWrite`, and `elasticfilesystem:ClientRootAccess` actions, the matching actions in the `elasticfilesystem-endpoint` IAM name, and the `elasticfilesystem:DescribeMountTargets` and `elasticfilesystem:CreateMountSession` actions that the mount helper uses. You don't need to attach `AmazonElasticFileSystemClientFullAccess` in addition to this policy.
+
+To view the permissions for this policy, see [AmazonElasticFileSystemEndpointClientFullAccess](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AmazonElasticFileSystemEndpointClientFullAccess.html) in the *AWS Managed Policy Reference Guide*. 
+
+## AWS managed policy: AmazonElasticFileSystemEndpointClientReadWriteAccess
+<a name="security-iam-awsmanpol-AmazonElasticFileSystemEndpointClientReadWriteAccess"></a>
+
+You can attach the `AmazonElasticFileSystemEndpointClientReadWriteAccess` policy to an IAM entity.
+
+This policy grants read and write client access to EFS file systems through both mount targets and EFS Endpoints. It includes the `elasticfilesystem:ClientMount` and `elasticfilesystem:ClientWrite` actions, the matching actions in the `elasticfilesystem-endpoint` IAM name, and the `elasticfilesystem:DescribeMountTargets` and `elasticfilesystem:CreateMountSession` actions that the mount helper uses. This policy does not grant root access. You don't need to attach `AmazonElasticFileSystemClientReadWriteAccess` in addition to this policy.
+
+To view the permissions for this policy, see [AmazonElasticFileSystemEndpointClientReadWriteAccess](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AmazonElasticFileSystemEndpointClientReadWriteAccess.html) in the *AWS Managed Policy Reference Guide*. 
+
+## AWS managed policy: AmazonElasticFileSystemEndpointClientReadOnlyAccess
+<a name="security-iam-awsmanpol-AmazonElasticFileSystemEndpointClientReadOnlyAccess"></a>
+
+You can attach the `AmazonElasticFileSystemEndpointClientReadOnlyAccess` policy to an IAM entity.
+
+This policy grants read-only client access to EFS file systems through both mount targets and EFS Endpoints. It includes the `elasticfilesystem:ClientMount` and `elasticfilesystem-endpoint:ClientMount` actions, and the `elasticfilesystem:DescribeMountTargets` and `elasticfilesystem:CreateMountSession` actions that the mount helper uses. You don't need to attach `AmazonElasticFileSystemClientReadOnlyAccess` in addition to this policy.
+
+To view the permissions for this policy, see [AmazonElasticFileSystemEndpointClientReadOnlyAccess](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AmazonElasticFileSystemEndpointClientReadOnlyAccess.html) in the *AWS Managed Policy Reference Guide*. 
 
 ## Amazon EFS updates to AWS managed policies
 <a name="security-iam-awsmanpol-updates"></a>
@@ -81,6 +108,9 @@ View details about updates to AWS managed policies for Amazon EFS since this ser
 
 | Change | Description | Date | 
 | --- | --- | --- | 
+| New policy | Policy: [AmazonElasticFileSystemEndpointClientReadOnlyAccess](#security-iam-awsmanpol-AmazonElasticFileSystemEndpointClientReadOnlyAccess)<br />New managed policy that grants read-only client access to EFS file systems through mount targets and EFS Endpoints. | November 29, 2026 | 
+| New policy | Policy: [AmazonElasticFileSystemEndpointClientReadWriteAccess](#security-iam-awsmanpol-AmazonElasticFileSystemEndpointClientReadWriteAccess)<br />New managed policy that grants read and write client access to EFS file systems through mount targets and EFS Endpoints. | November 29, 2026 | 
+| New policy | Policy: [AmazonElasticFileSystemEndpointClientFullAccess](#security-iam-awsmanpol-AmazonElasticFileSystemEndpointClientFullAccess)<br />New managed policy that grants full client access to EFS file systems, including root access, through mount targets and EFS Endpoints. | November 29, 2026 | 
 | Update to an existing policy | Policy: [AmazonElasticFileSystemFullAccess](#security-iam-awsmanpol-AmazonElasticFileSystemFullAccess)<br />Amazon EFS added the following:+  `ReplicationRead` and `ReplicationWrite` to give permission to read and write file system data for replication.  <br />+  `iam:PassRole` to give permission for Amazon EFS to create replication configurations.  | November 7, 2024 | 
 | Update to an existing policy | Policy: [AmazonElasticFileSystemServiceRolePolicy](using-service-linked-roles.md#slr-permissions)<br />Amazon EFS added `ReplicationRead` and `ReplicationWrite` to give permission to read and write file system data for replication. | November 7, 2024 | 
 | Update to an existing policy | Policy: [AmazonElasticFileSystemReadOnlyAccess](#security-iam-awsmanpol-AmazonElasticFileSystemReadOnlyAccess)Amazon EFS added the `ReplicationRead` action to give permission to read file system data for replication. | November 7, 2024 | 

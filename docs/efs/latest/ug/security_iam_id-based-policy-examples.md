@@ -81,7 +81,7 @@ This example shows how you might create a policy that allows IAM users to view t
 <a name="using-iam-to-enforce-encryption-at-rest"></a>
 
 **Encryption enabled by default**  
-As of September 4, 2026, Amazon EFS encrypts all new file systems, so `elasticfilesystem:CreateFileSystem` requests always evaluate the `elasticfilesystem:Encrypted` condition key as `true`. Policies that require encryption are satisfied automatically.
+Starting in December 2026, Amazon EFS encrypts all new file systems, so `elasticfilesystem:CreateFileSystem` requests always evaluate the `elasticfilesystem:Encrypted` condition key as `true`. Policies that require encryption are satisfied automatically.
 
 The following example illustrates an identity-based policy that authorizes principals to create only encrypted file systems.
 

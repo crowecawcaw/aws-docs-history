@@ -1,10 +1,12 @@
 
 
-# Tutorial: Mount a file system from a different VPC
+# Tutorial: Mount a file system from a different VPC using VPC peering or a transit gateway
 
 In this tutorial, you set up an EC2 instance to mount an EFS file system that is in a different virtual private cloud (VPC). You do this using the EFS mount helper. The mount helper is part of the `amazon-efs-utils` set of tools. For more information about `amazon-efs-utils`, see [Installing the Amazon EFS client](using-amazon-efs-utils.md).
 
 The client's VPC and your EFS file system's VPC must be connected using either a VPC peering connection or a VPC transit gateway. When you use a VPC peering connection or transit gateway to connect VPCs, EC2 instances that are in one VPC can access EFS file systems in another VPC, even if the VPCs belong to different accounts.
+
+To mount a file system from a VPC in the same AWS Region without a VPC peering connection or transit gateway, use EFS Endpoints instead. For more information, see [Tutorial: Mount a file system from outside its VPC using EFS Endpoints](efs-endpoints-tutorial.md).
 
 **Note**  
 Using Amazon EFS with Microsoft Windows–based clients isn't supported.
