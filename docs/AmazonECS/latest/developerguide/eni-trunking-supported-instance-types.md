@@ -1023,6 +1023,7 @@ The `c5n`, `d3`, `d3en`, `g3`, `g3s`, `g4dn`, `i3`, `i3en`, `inf1`, `m5dn`, `m5n
 | u7in-24tb.224xlarge | 15 | 120 | 
 | u7in-32tb.224xlarge | 15 | 120 | 
 | u7inh-32tb.480xlarge | 15 | 120 | 
+| u8inh-48tb.516xlarge | 23 | 120 | 
 | x2gd.medium | 1 | 10 | 
 | x2gd.large | 2 | 10 | 
 | x2gd.xlarge | 3 | 20 | 
@@ -1084,6 +1085,24 @@ The `c5n`, `d3`, `d3en`, `g3`, `g3s`, `g4dn`, `i3`, `i3en`, `inf1`, `m5dn`, `m5n
 | x8i.96xlarge | 23 | 120 | 
 | x8i.metal-48xl | 23 | 120 | 
 | x8i.metal-96xl | 23 | 120 | 
+| x9g.medium | 1 | 4 | 
+| x9g.large | 2 | 10 | 
+| x9g.xlarge | 3 | 20 | 
+| x9g.2xlarge | 3 | 40 | 
+| x9g.4xlarge | 7 | 60 | 
+| x9g.12xlarge | 11 | 60 | 
+| x9g.24xlarge | 23 | 120 | 
+| x9g.48xlarge | 23 | 120 | 
+| x9g.metal-48xl | 23 | 120 | 
+| x9gd.medium | 1 | 4 | 
+| x9gd.large | 2 | 10 | 
+| x9gd.xlarge | 3 | 20 | 
+| x9gd.2xlarge | 3 | 40 | 
+| x9gd.4xlarge | 7 | 60 | 
+| x9gd.12xlarge | 11 | 60 | 
+| x9gd.24xlarge | 23 | 120 | 
+| x9gd.48xlarge | 23 | 120 | 
+| x9gd.metal-48xl | 23 | 120 | 
 
 ## Storage optimized
 <a name="eni-branch-so"></a>
@@ -1150,6 +1169,26 @@ The `c5n`, `d3`, `d3en`, `g3`, `g3s`, `g4dn`, `i3`, `i3en`, `inf1`, `m5dn`, `m5n
 | i8ge.48xlarge | 23 | 120 | 
 | i8ge.metal-24xl | 15 | 120 | 
 | i8ge.metal-48xl | 23 | 120 | 
+| i9g.large | 2 | 20 | 
+| i9g.xlarge | 3 | 29 | 
+| i9g.2xlarge | 3 | 29 | 
+| i9g.4xlarge | 7 | 60 | 
+| i9g.8xlarge | 7 | 60 | 
+| i9g.12xlarge | 11 | 60 | 
+| i9g.16xlarge | 14 | 120 | 
+| i9g.24xlarge | 14 | 120 | 
+| i9g.48xlarge | 23 | 120 | 
+| i9g.metal-48xl | 23 | 120 | 
+| i9ge.large | 2 | 20 | 
+| i9ge.xlarge | 3 | 29 | 
+| i9ge.2xlarge | 3 | 29 | 
+| i9ge.3xlarge | 5 | 29 | 
+| i9ge.6xlarge | 9 | 60 | 
+| i9ge.12xlarge | 11 | 60 | 
+| i9ge.18xlarge | 15 | 120 | 
+| i9ge.24xlarge | 15 | 120 | 
+| i9ge.48xlarge | 23 | 120 | 
+| i9ge.metal-48xl | 23 | 120 | 
 | im4gn.large | 2 | 10 | 
 | im4gn.xlarge | 3 | 20 | 
 | im4gn.2xlarge | 3 | 40 | 
@@ -1241,6 +1280,9 @@ The `c5n`, `d3`, `d3en`, `g3`, `g3s`, `g4dn`, `i3`, `i3en`, `inf1`, `m5dn`, `m5n
 | p6-b200.48xlarge | 31 | 242 | 
 | p6-b300.48xlarge | 67 | 242 | 
 | p6e-gb200.36xlarge | 38 | 120 | 
+| p7-rubin.48xlarge | 31 | 242 | 
+| p7-verarubin.88xlarge | 15 | 120 | 
+| p7n-verarubin.88xlarge | 15 | 120 | 
 | trn1.2xlarge | 3 | 19 | 
 | trn1.32xlarge | 39 | 120 | 
 | trn1n.32xlarge | 79 | 242 | 
