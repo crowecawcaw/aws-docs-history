@@ -33,7 +33,6 @@ Wickr provides configuration guidance for the following OIDC-compliant identity 
 + Microsoft Entra ID (formerly Azure AD)
 + Okta
 + Amazon Cognito
-+ AWS Identity and Access Management Identity Center
 
 Any OIDC-compliant identity provider can be used with Wickr. For providers not listed above, use the general OIDC configuration parameters in the [ Configure SSO](https://docs.aws.amazon.com/wickr/latest/adminguide/configure-sso.html) documentation.
 

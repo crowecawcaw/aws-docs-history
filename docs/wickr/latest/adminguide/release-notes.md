@@ -6,6 +6,11 @@ This guide documents the new AWS Wickr administration console, released on March
 
 To help you keep track of the ongoing updates and improvements to Wickr, we publish release notices that describe recent changes.
 
+## November 2026
+<a name="november-2026-updates"></a>
++ **Client enhancements** – This release includes enhancements to the Wickr desktop and mobile clients, including storage management for downloaded files on iOS and Android. For more information, see [Release notes](https://docs.aws.amazon.com/wickr/latest/userguide/release-notes.html) in the *Wickr User Guide*.
++ **Attribute-based access control** – You can now use tags on your Wickr networks to control access with IAM policies. Use the `aws:ResourceTag`, `aws:RequestTag`, and `aws:TagKeys` condition keys to allow or deny actions based on a network's tags. For more information, see [ABAC with Wickr](security_iam_service-with-iam-tags.md).
+
 ## October 2026
 <a name="october-2026-updates"></a>
 + **Client enhancements** – This release includes enhancements to the Wickr desktop and mobile clients. For more information, see [Release notes](https://docs.aws.amazon.com/wickr/latest/userguide/release-notes.html) in the *Wickr User Guide*.
