@@ -36,7 +36,7 @@ The following findings classifications apply to EBS volumes.
 
 | Classification | Description | 
 | --- | --- | 
-| Not optimized | An EBS volume is considered not optimized when Compute Optimizer has identified a volume type, volume size, or IOPS specification that can provide better performance or cost for your workload. | 
+| Not optimized | An EBS volume is considered not optimized when Compute Optimizer has identified a volume type, volume size, or IOPS specification that can provide better performance or cost for your workload. If the top recommendation for a volume is `gp3a` or `io2a`, the finding for the volume is **Not optimized**. | 
 | Optimized | An EBS volume is considered optimized when Compute Optimizer determines that the volume is correctly provisioned to run your workload, based on the chosen volume type, volume size, and IOPS specification. For optimized resources, Compute Optimizer might sometimes recommend a new generation volume type. | 
 
 ## Estimated monthly savings and savings opportunity
@@ -91,5 +91,6 @@ The following utilization graphs are displayed on the details page:
 | Burst balance (percent) | The percentage of I/O credits remaining in the burst bucket for the current EBS volume.<br />This metric is displayed only for General Purpose SSD (`gp2`) volumes in the Compute Optimizer console. | 
 | IOPS exceeded check | Reports whether an application consistently attempted to drive IOPS that exceeds the volume's provisioned IOPS performance within the last minute. This metric can be either 0 (provisioned IOPS not exceeded) or 1 (provisioned IOPS exceeded). | 
 | Throughput exceeded check | Reports whether an application consistently attempted to drive throughput that exceeds the volume's provisioned throughput performance within the last minute. This metric can be either 0 (provisioned throughput not exceeded) or 1 (provisioned throughput exceeded). | 
+| Consumed storage (GiB) | The peak storage consumed on the current EBS volume within each hour. This graph is displayed for all EBS volume types. It uses the `VolumeConsumedBytes` metric in Amazon CloudWatch, so it shows data only for the period when the metric is available for the volume. | 
 
 The **IOPS exceeded check** and **Throughput exceeded check** metrics work for all volume types except magnetic (standard). The volume must be attached to a Nitro instance. These metrics don't work with Multi-Attach volumes. They aren't published for volumes attached to Amazon ECS and Fargate tasks.

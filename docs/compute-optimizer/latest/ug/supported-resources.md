@@ -134,8 +134,8 @@ Compute Optimizer supports idle recommendations for EC2 Auto Scaling groups that
 
 Compute Optimizer generates recommendations for the following EBS volume types that are attached to an instance:
 + HDD `st1` and `sc1`
-+ General Purpose SSD `gp2` and `gp3`
-+ Provisioned IOPS SSD `io1`, `io2`, and `io2 Block Express`
++ General Purpose SSD `gp2`, `gp3`, and `gp3a`
++ Provisioned IOPS SSD `io1`, `io2`, `io2 Block Express`, and `io2a`
 
 Compute Optimizer also generates recommendations to move your data out from previous generation HDD Magnetic volumes. For more information, see [ Amazon EBS previous generation volumes](https://aws.amazon.com/ebs/previous-generation/).
 
