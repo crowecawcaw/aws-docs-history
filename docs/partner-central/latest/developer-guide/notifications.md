@@ -11,3 +11,4 @@ The following sections provide information about notifications.
 + [Notifications for the AWS Partner Central Selling API](selling-api-events.md)
 + [Notifications for the AWS Partner Central Benefits API](benefits-api-events.md)
 + [Notifications for the AWS Partner Central Channel API](channel-api-events.md)
++ [Notifications for the AWS Partner Central Marketing API](marketing-api-events.md)

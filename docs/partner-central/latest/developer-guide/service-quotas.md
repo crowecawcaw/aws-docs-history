@@ -12,3 +12,4 @@ The following sections provide information about service quotas.
 + [Quotas for the AWS Partner Central Benefits API](benefits-quotas.md)
 + [Quotas for the AWS Partner Central Channel API](channel-quotas.md)
 + [Quotas for the AWS Partner Central Revenue Measurement API](prm-quotas.md)
++ [Quotas for the AWS Partner Central Marketing API](marketing-quotas.md)

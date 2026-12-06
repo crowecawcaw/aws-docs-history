@@ -12,3 +12,4 @@ The following sections provide information about supported AWS Regions.
 + [Supported AWS regions for the AWS Partner Central Benefits API](benefits-regions.md)
 + [Supported AWS regions for the AWS Partner Central Channel API](channel-regions.md)
 + [Supported AWS regions for the AWS Partner Central Revenue Measurement API](revenue-measurement-regions.md)
++ [Supported AWS regions for the AWS Partner Central Marketing API](marketing-regions.md)

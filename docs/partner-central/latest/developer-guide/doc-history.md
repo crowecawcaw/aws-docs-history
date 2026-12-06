@@ -8,6 +8,8 @@ The following is a list of documentation releases for this API reference.
 
 | Change | Description | Date | 
 | --- |--- |--- |
+| [Added the Using the Marketing API topic](https://docs.aws.amazon.com/partner-central/latest/developer-guide/using-the-marketing-api.html) | Added the Using the Marketing API developer guide topic, which describes how to create and manage campaigns, campaign assets, activation and export tasks, social connections, and tags with the AWS Partner Central Marketing API. | December 2, 2026 | 
+| [Added Marketing API topics](https://docs.aws.amazon.com/partner-central/latest/developer-guide/permissions-marketing-api.html) | Added topics for the AWS Partner Central Marketing API, which powers Demand Center: supported Regions, access and permissions, quotas, logging with AWS CloudTrail, notifications with Amazon EventBridge, and testing in the sandbox. | November 19, 2026 | 
 | [Added documentation for Partner Revenue Measurement APIs](https://docs.aws.amazon.com/partner-central/latest/developer-guide/using-the-prm-api.html) | AWS Partner central added new APIs for Partner Revenue Measurement (PRM). | June 30, 2026 | 
 | [Updated documentation for ACE Resonate](https://docs.aws.amazon.com/partner-central/latest/APIReference/API_GetAwsOpportunitySummary.html) | AWS Partner central updated API response for GetAwsOpportunitySummary action to support Cosell Motion. | June 16, 2026 | 
 | [Added documentation for Partner Central MCP Server](https://docs.aws.amazon.com/partner-central/latest/APIReference/partner-central-mcp-server.html) | AWS Partner central agents MCP server provides partner central tools through the Model Context Protocol (MCP). | March 16, 2026 | 

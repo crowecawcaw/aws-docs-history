@@ -77,3 +77,4 @@ If you migrated from PC2.0 to PC3.0, you might already have a `Sandbox` partner 
 + [Testing in a sandbox for the AWS Partner Central Benefits API](testing-sandbox-benefits.md)
 + [Testing in a sandbox for the AWS Partner Central Channel API](testing-sandbox-channel.md)
 + [Testing in a sandbox for the AWS Partner Central Revenue Measurement API](testing-sandbox-prm.md)
++ [Testing in a sandbox for the AWS Partner Central Marketing API](testing-sandbox-marketing.md)

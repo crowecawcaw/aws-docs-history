@@ -12,3 +12,4 @@ The following sections provide information about using the AWS Partner Central A
 + [Using the AWS Partner Central Benefits API](using-the-benefits-api.md)
 + [Using the AWS Partner Central Channel API](working-with-channel-management.md)
 + [Using the Revenue Measurement API](using-the-prm-api.md)
++ [Using the Marketing API](using-the-marketing-api.md)

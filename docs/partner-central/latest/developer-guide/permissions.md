@@ -12,3 +12,4 @@ The following sections provide information about permissions.
 + [Access for the Benefits API](benefits-access-control.md)
 + [Access for the Channel API](channel-access-control.md)
 + [Access for the Revenue Measurement API](prm-access-control.md)
++ [Access for the Marketing API](permissions-marketing-api.md)
