@@ -23,7 +23,12 @@ The code samples in this topic are **not complete**. The presence of ellipsis (`
 ```yaml
 AWSTemplateFormatVersion: '2010-09-09'
 Transform: AWS::Serverless-2016-10-31
-Description: AWS Parallel Computing Service "getting started" cluster
+Description: AWS PCS "Getting Started" cluster. 
+  This template deploys a small HPC cluster with 1 login node and up to 4 compute nodes. Optionally, Slurm accounting can be enabled.
+  It includes an EFS file system for shared storage and an FSx for Lustre file system for high-speed temporary storage.  
+  The cluster is deployed in a new VPC with both public and private subnets.  
+  It can be accessed via the browser using AWS Systems Manager Session Manager or over the internet via SSH.  
+  To access the cluster, check the Outputs tab of this stack for relevant links.
 ```
 
 `AWSTemplateFormatVersion` identifies the template format version that the template conforms to. For more information, see [CloudFormation template format version syntax](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/format-version-structure.html) in the *AWS CloudFormation User Guide*.
@@ -77,11 +82,13 @@ Parameters:
 
   SlurmVersion:
     Type: String
-    Default: 25.11
-    Description: Version of Slurm to use
+    Default: 26.05
+    Description: >
+      Version of Slurm to use. The sample AMI includes 25.11 and 26.05, so
+      either works with the same AMI.
     AllowedValues:
-         - 25.05
          - 25.11
+         - 26.05
 
   ManagedAccounting:
     Type: String
@@ -89,7 +96,7 @@ Parameters:
     AllowedValues:
       - 'enabled'
       - 'disabled'
-    Description: Monitor cluster usage, manage access control, and enforce resource limits with Slurm accounting.
+    Description: Monitor cluster usage, manage access control, and enforce resource limits with Slurm accounting. Requires Slurm 24.11 or newer.
 
   AccountingPolicyEnforcement:
     Description: Specify which Slurm accounting policies to enforce
@@ -100,7 +107,7 @@ Parameters:
       - 'associations,limits,safe'
 
   KeyName:
-    Description: SSH keypair to log in to the head node
+    Description: SSH keypair to connect to the login node (s)
     Type: AWS::EC2::KeyPair::KeyName
     AllowedPattern: ".+"  # Required
 
@@ -137,12 +144,30 @@ Mappings:
     AmiArchParameter:
       Graviton: arm64
       x86: x86_64
+    # Default instance types per architecture. Used in every region that
+    # offers the family. Regions where the family is not offered are
+    # overridden in InstanceRegionOverrides below.
     LoginNodeInstances:
       Graviton: c7g.xlarge
-      x86: c6i.xlarge
+      x86: c7i.xlarge
     ComputeNodeInstances:
       Graviton: c7g.xlarge
+      x86: c7i.xlarge
+
+  # Region-specific fallbacks where the default family is not offered.
+  # Only list regions/architectures that need an override. Everything else
+  # uses the Architecture mapping above via FindInMap DefaultValue.
+  #
+  # Source: scripts/audit_pcs_instance_availability.py, which cross-checks
+  # the EC2 instance families listed on the AWS public documentation page
+  # at docs.aws.amazon.com/ec2/latest/instancetypes/ec2-instance-regions.html.
+  InstanceRegionOverrides:
+    eu-south-1:
+      # c7i not offered in Milan; fall back to Intel gen-6.
       x86: c6i.xlarge
+    ap-southeast-4:
+      # c7g not offered in Melbourne; fall back to Graviton2.
+      Graviton: c6g.xlarge
 ```
 
 ## Resources
@@ -200,9 +225,20 @@ The template provisions the sample cluster infrastructure in layers. It starts w
           - !GetAtt [ Networking, Outputs.DefaultPrivateSubnet ]
         SecurityGroupIds:
           - !GetAtt [ PCSSecurityGroup, Outputs.ClusterSecurityGroupId ]
+      SlurmConfiguration: !If
+        - IsAccountingEnabled
+        - Accounting:
+            Mode: STANDARD
+            DefaultPurgeTimeInDays: 30
+          SlurmCustomSettings: !If 
+            - SetAccountingPolicy
+            - - ParameterName: AccountingStorageEnforce
+                ParameterValue: !Ref AccountingPolicyEnforcement
+            - []
+        - !Ref AWS::NoValue
 ```
 
-For compute resources, the template creates two node groups: `PCSNodeGroupLogin` for a single login node and `PCSNodeGroupCompute` for up to four compute nodes. These node groups are supported by `PCSInstanceProfile` for permissions and `PCSLaunchTemplate` for instance configurations. 
+For compute resources, the template creates two node groups: `PCSNodeGroupLogin` for a single login node and `PCSNodeGroupCompute` for up to four compute nodes. These node groups use `PCSInstanceProfile` for permissions. They set their AMI, security groups, and SSH key pair directly (`LaunchTemplateMode: MANAGED`), so they don't need a custom launch template. 
 
 ```yaml
   # Compute Node groups
@@ -213,19 +249,10 @@ For compute resources, the template creates two node groups: `PCSNodeGroupLogin`
         # We have to regionalize this in case CX use the template in more than one region. Otherwise,
         # the create action will fail since instance-role-${AWS::StackName} already exists!
         RoleName: !Sub '${AWS::StackName}-${AWS::Region}'
+        # Grant CloudWatch Logs permissions (via CloudWatchAgentServerPolicy) so the
+        # configure-cloudwatch-logs node lifecycle action can forward node logs.
+        EnableCloudwatchAgent: "True"
       TemplateURL: !Sub 'https://${HpcRecipesS3Bucket}.s3.amazonaws.com/${HpcRecipesBranch}/recipes/pcs/getting_started/assets/pcs-iip-minimal.yaml'
-
-  PCSLaunchTemplate:
-    Type: AWS::CloudFormation::Stack
-    Properties:
-      Parameters:
-        VpcDefaultSecurityGroupId: !GetAtt [ Networking, Outputs.SecurityGroup ]
-        ClusterSecurityGroupId: !GetAtt [ PCSSecurityGroup, Outputs.ClusterSecurityGroupId ]
-        SshSecurityGroupId: !GetAtt [ PCSSecurityGroup, Outputs.InboundSshSecurityGroupId ]
-        EfsFilesystemSecurityGroupId: !GetAtt [ EfsStorage, Outputs.SecurityGroupId ]
-        FSxLustreFilesystemSecurityGroupId: !GetAtt [ FSxLStorage, Outputs.FSxLustreSecurityGroupId ]
-        SshKeyName: !Ref KeyName
-      TemplateURL: !Sub 'https://${HpcRecipesS3Bucket}.s3.amazonaws.com/${HpcRecipesBranch}/recipes/pcs/getting_started/assets/cfn-pcs-lt-efs-fsxl.yaml'
 
   # Compute Node groups - Login Nodes
   PCSNodeGroupLogin:
@@ -237,14 +264,28 @@ For compute resources, the template creates two node groups: `PCSNodeGroupLogin`
         MinInstanceCount: 1
         MaxInstanceCount: 1
       IamInstanceProfileArn: !GetAtt [ PCSInstanceProfile, Outputs.InstanceProfileArn ]
-      CustomLaunchTemplate:
-        TemplateId: !GetAtt [ PCSLaunchTemplate, Outputs.LoginLaunchTemplateId ]
-        Version: 1
+      # Instance settings: AWS PCS launches these nodes with the AMI, security groups,
+      # and SSH key pair set here, so this node group needs no custom EC2 launch
+      # template (LaunchTemplateMode: MANAGED). Nodes use IMDSv2.
+      # Login nodes also get the inbound SSH security group.
+      LaunchTemplateMode: MANAGED
+      SecurityGroupIds:
+        - !GetAtt [ Networking, Outputs.SecurityGroup ]
+        - !GetAtt [ PCSSecurityGroup, Outputs.ClusterSecurityGroupId ]
+        - !GetAtt [ PCSSecurityGroup, Outputs.InboundSshSecurityGroupId ]
+        - !GetAtt [ EfsStorage, Outputs.SecurityGroupId ]
+        - !GetAtt [ FSxLStorage, Outputs.FSxLustreSecurityGroupId ]
+      SshKeyName: !Ref KeyName
       SubnetIds:
         - !GetAtt [ Networking, Outputs.DefaultPublicSubnet ]
       AmiId: !GetAtt [PcsSampleAmi, AmiId]
       InstanceConfigs:
-        - InstanceType: !FindInMap [ Architecture, LoginNodeInstances, !Ref NodeArchitecture ]
+        - InstanceType: !FindInMap
+            - InstanceRegionOverrides
+            - !Ref AWS::Region
+            - !Ref NodeArchitecture
+            - DefaultValue: !FindInMap [ Architecture, LoginNodeInstances, !Ref NodeArchitecture ]
+      [...]
 
   # Compute Node groups - Compute Nodes
   PCSNodeGroupCompute:
@@ -256,19 +297,36 @@ For compute resources, the template creates two node groups: `PCSNodeGroupLogin`
         MinInstanceCount: 0
         MaxInstanceCount: 4
       IamInstanceProfileArn: !GetAtt [ PCSInstanceProfile, Outputs.InstanceProfileArn ]
-      CustomLaunchTemplate:
-        TemplateId: !GetAtt [ PCSLaunchTemplate, Outputs.ComputeLaunchTemplateId ]
-        Version: 1
+      # Instance settings: AWS PCS launches these nodes with the AMI, security groups,
+      # and SSH key pair set here, so this node group needs no custom EC2 launch
+      # template (LaunchTemplateMode: MANAGED). Nodes use IMDSv2.
+      LaunchTemplateMode: MANAGED
+      SecurityGroupIds:
+        - !GetAtt [ Networking, Outputs.SecurityGroup ]
+        - !GetAtt [ PCSSecurityGroup, Outputs.ClusterSecurityGroupId ]
+        - !GetAtt [ EfsStorage, Outputs.SecurityGroupId ]
+        - !GetAtt [ FSxLStorage, Outputs.FSxLustreSecurityGroupId ]
+      SshKeyName: !Ref KeyName
       SubnetIds:
         - !GetAtt [ Networking, Outputs.DefaultPrivateSubnet ]
       AmiId: !GetAtt [PcsSampleAmi, AmiId]
       InstanceConfigs:
-        - InstanceType: !FindInMap [ Architecture, ComputeNodeInstances, !Ref NodeArchitecture ]
+        - InstanceType: !FindInMap
+            - InstanceRegionOverrides
+            - !Ref AWS::Region
+            - !Ref NodeArchitecture
+            - DefaultValue: !FindInMap [ Architecture, ComputeNodeInstances, !Ref NodeArchitecture ]
+      [...]
 ```
 
 Both node groups include a `NodeLifecycleActions` block that mounts shared storage and forwards node logs to Amazon CloudWatch Logs at the `nodeBootstrapped` stage. This replaces the older approach of mounting file systems through launch-template user data. Amazon EFS is mounted at `/home` for user home directories, and FSx for Lustre is mounted at `/shared` for high-performance scratch storage. A fourth action forwards node lifecycle action logs to Amazon CloudWatch Logs. The mount and directory actions use `EVERY_BOOT` so that they run on every reboot and keep storage available, while `configure-cloudwatch-logs` uses `FIRST_BOOT_ONLY` because the CloudWatch agent configuration persists across reboots and does not need to be reapplied. For more information about node lifecycle actions, see [Node lifecycle actions](cng-node-lifecycle-actions.md). For details on the scripts that AWS maintains, see [AWS-maintained scripts](cng-node-lifecycle-actions-vetted-scripts.md).
 
 ```yaml
+      # Mount shared storage and forward node logs using AWS-maintained node
+      # lifecycle action scripts, run at the nodeBootstrapped stage (before slurmd
+      # starts). All actions use OnError: CONTINUE so a node still starts if an
+      # optional step cannot complete. Action order matters: set-shared-dir-mode
+      # must run after mount-fsx-lustre.
       NodeLifecycleActions:
         ScriptCachingPolicy: CACHE_ONCE
         Stages:
@@ -278,6 +336,8 @@ Both node groups include a `NodeLifecycleActions` block that mounts shared stora
             - Name: configure-cloudwatch-logs
               ScriptSource:
                 ScriptLocation: !Sub 's3://aws-pcs-repo-${AWS::Region}/aws-pcs-node-lifecycle-scripts/configure-cloudwatch-logs-v1-latest.sh'
+              # No arguments: --log-group-name defaults to /aws/pcs/${PCS_CLUSTER_ID}/lifecycle,
+              # which the script derives from the PCS_CLUSTER_ID env var PCS sets on every node.
               OnError: CONTINUE
               ExecutionPolicy: FIRST_BOOT_ONLY
             # Mount EFS as the home-directory base at /home and create home dirs on first login.
@@ -296,6 +356,8 @@ Both node groups include a `NodeLifecycleActions` block that mounts shared stora
             # Mount FSx for Lustre at /shared for high-performance shared scratch storage.
             - Name: mount-fsx-lustre
               ScriptSource:
+                # AWS-maintained script; pinned to the v1 line via the -v1-latest tag so it
+                # picks up backward-compatible updates without a template change.
                 ScriptLocation: !Sub 's3://aws-pcs-repo-${AWS::Region}/aws-pcs-node-lifecycle-scripts/mount-fsx-lustre-v1-latest.sh'
               Arguments:
                 - '--fsx-dns-name'
@@ -310,7 +372,10 @@ Both node groups include a `NodeLifecycleActions` block that mounts shared stora
             # so it applies to the mounted file system, not an empty directory.
             - Name: set-shared-dir-mode
               ScriptSource:
-                ScriptLocation: !Sub 'https://${HpcRecipesS3Bucket}.s3.us-east-1.amazonaws.com/${HpcRecipesBranch}/recipes/pcs-scripts/open_shared_dir/assets/set-shared-dir-mode-v1.0.0.sh'
+                # Fetched by S3 URI, so the download stays on the AWS network and needs
+                # only s3:GetObject on the object. The HPC Recipes bucket is in us-east-1;
+                # nodes in any Region can read from it.
+                ScriptLocation: !Sub 's3://${HpcRecipesS3Bucket}/${HpcRecipesBranch}/recipes/pcs-scripts/open_shared_dir/assets/set-shared-dir-mode-v1.0.0.sh'
               Arguments:
                 - '--path'
                 - '/shared'
@@ -356,9 +421,7 @@ AMI selection happens automatically through the PcsAMILookupFn Lambda function a
     Type: Custom::AMILookup
     Properties:
       ServiceToken: !GetAtt PcsAMILookupFn.Arn
-      OperatingSystem: 'amzn2'
       Architecture: !FindInMap [ Architecture, AmiArchParameter, !Ref NodeArchitecture ]
-      SlurmVersion: !Ref SlurmVersion
 ```
 
 ## Outputs
@@ -371,7 +434,6 @@ Outputs:
   ClusterId:
     Description: The Id of the PCS cluster
     Value: !GetAtt [ PCSCluster, Id ]
-    
   PcsConsoleUrl:
     Description: URL to access the cluster in the PCS console
     Value: !Sub
@@ -381,7 +443,6 @@ Outputs:
         }
     Export:
       Name: !Sub ${AWS::StackName}-PcsConsoleUrl
-      
   Ec2ConsoleUrl:
     Description: URL to access instance(s) in the login node group via Session Manager
     Value: !Sub

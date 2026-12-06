@@ -2,216 +2,29 @@
 
 # Release notes for AWS PCS sample AMIs
 
-AMIs for the latest supported major versions of the scheduler receive security updates and critical bug fixes. These incremental security patches aren't included in official release notes.
+Each AWS PCS sample AMI includes every Slurm version that AWS PCS supports, so there is one sample AMI for each architecture. For the supported Slurm versions, see [Supported Slurm versions in AWS PCS](slurm-versions.md#slurm-versions_releases). The AMI description lists the Slurm versions that the AMI includes.
+
+The sample AMIs receive security updates and critical bug fixes. These incremental updates aren't included in these release notes.
 
 **Important**  
-Sample AMIs related to old scheduler versions aren't supported and don't receive updates.
+Sample AMIs that include the Slurm version in the AMI name aren't released anymore and don't receive updates.
 
 **Important**  
 Sample AMIs are for demonstration purposes and are not recommended for production workloads.
 
-**Contents**
-+ [Sample AMIs for x86\_64](#ami-release-notes_x86)
-+ [Sample AMIs for Arm64](#ami-release-notes_arm64)
+The following table shows the contents of the current AWS PCS sample AMIs. Component versions are current as of December 1, 2026. Later sample AMIs can include newer versions.
 
-## AWS PCS sample AMIs for x86\_64
-<a name="ami-release-notes_x86"></a>
 
-### Slurm 25.11
-<a name="ami-release-notes_x86_slurm-25.11"></a>
+| Item | x86\_64 | Arm64 | 
+| --- | --- | --- | 
+| AMI name | aws-pcs-sample\_ami-al2023-x86\_64 | aws-pcs-sample\_ami-al2023-arm64 | 
+| Supported EC2 instances | All instances with a 64-bit x86 processor (Architectures=x86\_64) | All instances with a 64-bit Arm processor (Architectures=arm64) | 
+| Slurm | Every supported Slurm version. For the list, see [Supported Slurm versions in AWS PCS](slurm-versions.md#slurm-versions_releases). | Every supported Slurm version. For the list, see [Supported Slurm versions in AWS PCS](slurm-versions.md#slurm-versions_releases). | 
+| Operating system | Amazon Linux 2023 | Amazon Linux 2023 | 
+| EBS volume type | gp3 | gp3 | 
+| EFA installer | 1.49.0 | 1.49.0 | 
+| GDRCopy | 2.6 | 2.6 | 
+| NVIDIA driver | 595.58.03 | 595.58.03 | 
+| NVIDIA CUDA | 13.2.1 | 13.2.1 | 
 
-**AMI name**
-+  `aws-pcs-sample_ami-al2023-x86_64-slurm-25.11` 
-
-**Supported EC2 instances**
-+ All instances with an 64-bit x86 processor. To find compatible instances, navigate to the Amazon EC2 console. Choose Instance Types, then search for Architectures=x86\_64.
-
-**AMI contents**
-+ Supported AWS Service: AWS PCS
-+ Operating System: Amazon Linux 2023
-+ Compute Architecture: x86\_64
-+ EBS volume type: gp2
-+ EFA Installer: 1.47.0
-+ GDRCopy: 2.5.1
-+ NVIDIA Driver: 590.48.01
-+ NVIDIA CUDA: 13.1\_590.48.01
-
-### Slurm 25.05
-<a name="ami-release-notes_x86_slurm-25.05"></a>
-
-**AMI name**
-+  `aws-pcs-sample_ami-amzn2-x86_64-slurm-25.05` 
-
-**Supported EC2 instances**
-+ All instances with an 64-bit x86 processor. To find compatible instances, navigate to the Amazon EC2 console. Choose Instance Types, then search for Architectures=x86\_64.
-
-**AMI contents**
-+ Supported AWS Service: AWS PCS
-+ Operating System: Amazon Linux 2
-+ Compute Architecture: x86\_64
-+ EBS volume type: gp2
-+ EFA Installer: 1.43.1
-+ GDRCopy: 2.5.1
-+ NVIDIA Driver: 550.127.08
-+ NVIDIA CUDA: 12.4.1\_550.54.15
-
-### Slurm 24.11
-<a name="ami-release-notes_x86_slurm-24.11"></a>
-
-**Note**  
-AWS PCS supports accounting for Slurm 24.11 and later. For more information, see [Slurm accounting in AWS PCS](slurm-accounting.md). 
-
-**AMI name**
-+  `aws-pcs-sample_ami-amzn2-x86_64-slurm-24.11` 
-
-**Supported EC2 instances**
-+  All instances with an 64-bit x86 processor. To find compatible instances, navigate to the [Amazon EC2 console](https://console.aws.amazon.com/ec2). Choose **Instance Types**, then search for `Architectures=x86_64`.
-
-**AMI contents**
-+ Supported AWS Service: AWS PCS
-+  Operating System: Amazon Linux 2
-+  Compute Architecture: x86\_64
-+  EBS volume type: gp2
-+  EFA Installer: 1.33.0
-+  GDRCopy: 2.4
-+  NVIDIA Driver: 550.127.08
-+  NVIDIA CUDA: 12.4.1\_550.54.15
-
-### Slurm 24.05
-<a name="ami-release-notes_x86_slurm-24.05"></a>
-
-**AMI name**
-+  `aws-pcs-sample_ami-amzn2-x86_64-slurm-24.05` 
-
-**Supported EC2 instances**
-+  All instances with an 64-bit x86 processor. To find compatible instances, navigate to the [Amazon EC2 console](https://console.aws.amazon.com/ec2). Choose **Instance Types**, then search for `Architectures=x86_64`.
-
-**AMI contents**
-+ Supported AWS Service: AWS PCS
-+  Operating System: Amazon Linux 2
-+  Compute Architecture: x86\_64
-+  EBS volume type: gp2
-+  EFA Installer: 1.33.0
-+  GDRCopy: 2.4
-+  NVIDIA Driver: 550.127.08
-+  NVIDIA CUDA: 12.4.1\_550.54.15
-
-### Slurm 23.11
-<a name="ami-release-notes_x86_slurm-23.11"></a>
-
-**AMI name**
-+  `aws-pcs-sample_ami-amzn2-x86_64-slurm-23.11` 
-
-**Supported EC2 instances**
-+  All instances with an 64-bit x86 processor. To find compatible instances, navigate to the [Amazon EC2 console](https://console.aws.amazon.com/ec2). Choose **Instance Types**, then search for `Architectures=x86_64`.
-
-**AMI contents**
-+ Supported AWS Service: AWS PCS
-+  Operating System: Amazon Linux 2
-+  Compute Architecture: x86\_64
-+  EBS volume type: gp2
-+  EFA Installer: 1.33.0
-+  GDRCopy: 2.4
-+  NVIDIA Driver: 550.127.08
-+  NVIDIA CUDA: 12.4.1\_550.54.15
-
-## AWS PCS sample AMIs for Arm64
-<a name="ami-release-notes_arm64"></a>
-
-### Slurm 25.11
-<a name="ami-release-notes_arm64_slurm-25.11"></a>
-
-**AMI name**
-+  `aws-pcs-sample_ami-al2023-arm64-slurm-25.11` 
-
-**Supported EC2 instances**
-+ All instances with a 64-bit Arm processor. To find compatible instances, navigate to the Amazon EC2 console. Choose Instance Types, then search for Architectures=arm64.
-
-**AMI contents**
-+ Supported AWS Service: AWS PCS
-+ Operating System: Amazon Linux 2023
-+ Compute Architecture: arm64
-+ EBS volume type: gp2
-+ EFA Installer: 1.47.0
-+ GDRCopy: 2.5.1
-+ NVIDIA Driver: 590.48.01
-+ NVIDIA CUDA: 13.1\_590.48.01
-
-### Slurm 25.05
-<a name="ami-release-notes_arm64_slurm-25.05"></a>
-
-**AMI name**
-+  `aws-pcs-sample_ami-amzn2-arm64-slurm-25.05` 
-
-**Supported EC2 instances**
-+ All instances with an 64-bit Arm processor. To find compatible instances, navigate to the Amazon EC2 console. Choose Instance Types, then search for Architectures=arm64.
-
-**AMI contents**
-+ Supported AWS Service: AWS PCS
-+ Operating System: Amazon Linux 2
-+ Compute Architecture: arm64
-+ EBS volume type: gp2
-+ EFA Installer: 1.43.1
-+ GDRCopy: 2.5.1
-+ NVIDIA Driver: 550.127.08
-+ NVIDIA CUDA: 12.4.1\_550.54.15
-
-### Slurm 24.11
-<a name="ami-release-notes_arm64_slurm-24.11"></a>
-
-**Note**  
-AWS PCS supports accounting for Slurm 24.11 and later. For more information, see [Slurm accounting in AWS PCS](slurm-accounting.md). 
-
-**AMI name**
-+  `aws-pcs-sample_ami-amzn2-arm64-slurm-24.11` 
-
-**Supported EC2 instances**
-+  All instances with an 64-bit Arm processor. To find compatible instances, navigate to the [Amazon EC2 console](https://console.aws.amazon.com/ec2). Choose **Instance Types**, then search for `Architectures=arm64`.
-
-**AMI contents**
-+ Supported AWS Service: AWS PCS
-+  Operating System: Amazon Linux 2
-+  Compute Architecture: arm64
-+  EBS volume type: gp2
-+  EFA Installer: 1.33.0
-+  GDRCopy: 2.4
-+  NVIDIA Driver: 550.127.08
-+  NVIDIA CUDA: 12.4.1\_550.54.15
-
-### Slurm 24.05
-<a name="ami-release-notes_arm64_slurm-24.05"></a>
-
-**AMI name**
-+  `aws-pcs-sample_ami-amzn2-arm64-slurm-24.05` 
-
-**Supported EC2 instances**
-+  All instances with an 64-bit Arm processor. To find compatible instances, navigate to the [Amazon EC2 console](https://console.aws.amazon.com/ec2). Choose **Instance Types**, then search for `Architectures=arm64`.
-
-**AMI contents**
-+ Supported AWS Service: AWS PCS
-+  Operating System: Amazon Linux 2
-+  Compute Architecture: arm64
-+  EBS volume type: gp2
-+  EFA Installer: 1.33.0
-+  GDRCopy: 2.4
-+  NVIDIA Driver: 550.127.08
-+  NVIDIA CUDA: 12.4.1\_550.54.15
-
-### Slurm 23.11
-<a name="ami-release-notes_arm64_slurm-23.11"></a>
-
-**AMI name**
-+  `aws-pcs-sample_ami-amzn2-arm64-slurm-23.11` 
-
-**Supported EC2 instances**
-+  All instances with an 64-bit Arm processor. To find compatible instances, navigate to the [Amazon EC2 console](https://console.aws.amazon.com/ec2). Choose **Instance Types**, then search for `Architectures=arm64`.
-
-**AMI contents**
-+ Supported AWS Service: AWS PCS
-+  Operating System: Amazon Linux 2
-+  Compute Architecture: arm64
-+  EBS volume type: gp2
-+  EFA Installer: 1.33.0
-+  GDRCopy: 2.4
-+  NVIDIA Driver: 550.127.08
-+  NVIDIA CUDA: 12.4.1\_550.54.15
+To find compatible instance types, open the Amazon EC2 console, choose **Instance Types**, and filter by **Architectures**. For more information about finding the current sample AMIs, see [Using sample Amazon Machine Images (AMIs) with AWS PCS](working-with_ami_samples.md).

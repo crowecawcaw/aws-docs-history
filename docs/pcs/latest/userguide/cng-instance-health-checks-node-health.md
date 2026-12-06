@@ -60,7 +60,7 @@ The `Comment` has a `health` value and one entry for each type of hardware that 
 | `healthy` | The agent found no faults. | 
 | `degraded` | The agent found only `Warning` faults, or it can't read part of the hardware's status, for example while the DCGM host engine is down. No repair action runs. | 
 | `faulted` | The agent found at least one `Fatal` fault. The repair action runs. | 
-| `not-monitoring` | The instance has no NVIDIA GPUs, Neuron devices, or EFA devices. | 
+| `not-monitoring` | The instance has no NVIDIA GPUs, Neuron devices, or EFA devices. A deep health check also reports this value when its tests couldn't run or stopped early. | 
 | `cannot-tell` | The health monitoring result is missing or out of date, for example because `pcs-hma` isn't running. No repair action runs. | 
 
 The `Comment` has no timestamp. Before you rely on it, check that the agents are running on the instance:

@@ -63,7 +63,7 @@ There can only be 1 cluster in a `Creating` state per AWS Region per AWS account
    +  Replace {{my-cluster}} with a name for your cluster. The name can contain only alphanumeric characters (case-sensitive) and hyphens. It must start with an alphabetic character and can't be longer than 40 characters. The name must be unique within the AWS Region and AWS account where you're creating the cluster. 
    +  Replace {{25.11}} with any supported version of Slurm. 
 **Note**  
-AWS PCS currently supports Slurm 25.11 and 25.05.
+AWS PCS currently supports Slurm 26.05 and 25.11.
    +  Replace {{SMALL}} with any supported cluster size. This determines how many concurrent jobs and compute nodes can be managed by the AWS PCS cluster. It can only be set when the cluster is created. For more information on sizing, see [Cluster size in AWS PCS](working-with_clusters_size.md). 
    + Replace the value for `subnetIds` with your own. We recommend you select a private subnet to avoid exposing your scheduler endpoints to the public internet.
    + Specify the `securityGroupIds` that you want AWS PCS to associate with the network interfaces it creates for your cluster. The security groups must be in the same VPC as the cluster. You must select at least one security group that allows communication between your cluster and its compute nodes. For more information, see [Security group requirements and considerations](working-with_networking_sg.md#working-with_networking_sg-requirements). 

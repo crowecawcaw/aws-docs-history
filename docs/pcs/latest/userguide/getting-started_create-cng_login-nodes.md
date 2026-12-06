@@ -21,11 +21,9 @@
 + Under **Additional settings**, specify the following:
   + **AMI ID** – Select an AMI you want to use, that has a name in the following format:
 
+    ```txt
+    aws-pcs-sample_ami-al2023-{{architecture}}
     ```
-    aws-pcs-sample_ami-al2023-{{platform}}-slurm-{{version}}
-    ```
-**Note**  
-Sample AMIs for Slurm 25.05 and previous versions use Amazon Linux 2 (`amzn2`) instead of Amazon Linux 2023 (`al2023`).
 
     For more information about the sample AMIs, see [Using sample Amazon Machine Images (AMIs) with AWS PCS](working-with_ami_samples.md).
 + In the **Node lifecycle actions** section, add scripts that mount shared storage and forward node logs. Choose **Add script** for each of the following actions. Scripts run from top to bottom within a stage, so add them in the order shown. For more information about the scripts that AWS maintains, see [AWS-maintained scripts](cng-node-lifecycle-actions-vetted-scripts.md).

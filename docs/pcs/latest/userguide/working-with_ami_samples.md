@@ -26,11 +26,10 @@ aws-pcs-sample_ami-{{OS}}-{{architecture}}
 +  {{OS}} – `al2023` 
 +  {{architecture}} – `x86_64` or `arm64` 
 
-A sample AMI supports every Slurm version that is not EOL. The AMI name doesn't identify a Slurm version. Instead, the AMI description lists the versions the AMI supports, for example `Slurm: 25.05, 25.11, 26.05.`
+A sample AMI supports every Slurm version that is not EOL. The AMI name doesn't identify a Slurm version. Instead, the AMI description lists the versions the AMI supports, for example `Slurm: 25.11, 26.05.`
 
 **Note**  
-Sample AMIs released before the Slurm 26.05 release support a single Slurm version and include the scheduler and its major version in the name, for example `aws-pcs-sample_ami-al2023-arm64-slurm-25.11`. Those AMIs remain available for Slurm 25.11 and earlier.  
-The single-version sample AMIs for Slurm 25.05 use Amazon Linux 2 (`amzn2`) instead of Amazon Linux 2023 (`al2023`).
+Sample AMIs released before the Slurm 26.05 release support a single Slurm version and include the scheduler and its major version in the name, for example `aws-pcs-sample_ami-al2023-arm64-slurm-25.11`. Those AMIs aren't released anymore and don't receive updates.
 
 **To find AWS PCS sample AMIs**
 
@@ -90,7 +89,7 @@ Use the AMI ID when you create or update a compute node group.
 ## Learn more about AWS PCS sample AMIs
 <a name="working-with_ami_samples_learn"></a>
 
-To view the contents, configuration details for current and previous releases of the AWS PCS sample AMIs, see [Release notes for AWS PCS sample AMIs](ami-release-notes.md).
+For more information about the contents of the current AWS PCS sample AMIs, see [Release notes for AWS PCS sample AMIs](ami-release-notes.md).
 
 ## Build your own AMIs compatible with AWS PCS
 <a name="working-with_ami_samples_build"></a>
