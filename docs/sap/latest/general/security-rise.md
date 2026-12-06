@@ -13,3 +13,4 @@ SAP manages the security in AWS account managed by SAP. You can implement additi
 + [Integrating SAP Data Custodian KMS with AWS KMS](aws-kms.md)
 + [How AWS Nitro helps secure RISE with SAP?](aws-nitro.md)
 + [Amazon WorkSpaces as remote access solution](rise-workspaces.md)
++ [Deploy Zscaler Private Access (ZPA) App Connectors for SAP](zpa-app-connectors.md)
