@@ -8,7 +8,7 @@ After the connector shows **Connected**, import Amazon Business products into th
 <a name="connector-amazon-business-products-import"></a>
 
 **United States catalog only**  
-Product import supports the United States Amazon Business marketplace only. The import resolves ASINs against the US catalog. An ASIN that isn't available in the US catalog returns an error, even if it's available in another Amazon Business marketplace.
+Product import works with the United States Amazon Business marketplace only. The import resolves Amazon Standard Identification Numbers (ASINs) against the US catalog. If an ASIN isn't in the US catalog, the import returns an error, even if another Amazon Business marketplace has it.
 
 **To import Amazon Business products**
 
@@ -16,7 +16,7 @@ Product import supports the United States Amazon Business marketplace only. The 
 
 1. If prompted, choose the connected Amazon Business source.
 
-1. In **Import from source**, drag a CSV file into the upload area, or choose the area to select a file. The CSV uses the following columns:
+1. In **Import from source**, drag a CSV file into the upload area, or choose the area to select a file. The CSV file uses the columns in the following table.
 
 
 <table>
@@ -26,20 +26,20 @@ Product import supports the United States Amazon Business marketplace only. The 
 <tbody>
   <tr><td> <code>asin</code> </td><td>Required. The Amazon product identifier (ASIN), one product per row.</td></tr>
   <tr><td> <code>selected</code> </td><td> <code>true</code> for products that you want visible on the storefront. <code>false</code> imports a product without selecting it.</td></tr>
-  <tr><td> <code>group</code> </td><td>Optional. Product group. It must match a group that already exists in the storefront. If it doesn't, the product goes to the default group.</td></tr>
+  <tr><td> <code>group</code> </td><td>Optional. The product group. It must match a group that already exists in the storefront. If it doesn't, the product goes to the default group.</td></tr>
   <tr><td> <code>tags</code> </td><td>Optional. Comma-separated tags. Enclose a field that contains commas in quotation marks.</td></tr>
 </tbody>
 </table>
 
 
-   For example:
+   The following example shows a CSV file with one product.
 
-   ```
+   ```text
    asin,selected,group,tags
    B0EXAMPLE01,true,Networking,"switch,office"
    ```
 
-1. Review the number of unique ASINs that are ready to import, and then choose **Import**. Resolve any reported import issues. When the import finishes, a confirmation message shows the number of imported listings.
+1. Review the number of unique ASINs that are ready to import, and then choose **Import**. Fix any import issues that the console reports. When the import finishes, a confirmation message shows the number of imported listings.
 
 1. Review the imported products. For any product that isn't already selected, choose **Use this product**.
 
@@ -65,7 +65,7 @@ Storefront Pro supports Amazon Business price comparisons, quantity tiers, and o
 
 1. Open **Checkout & Deployment** for the storefront that you bound to the Amazon Business connector.
 
-1. Configure the following:
+1. Set the values in the following table.
 
 
 <table>
@@ -79,7 +79,7 @@ Storefront Pro supports Amazon Business price comparisons, quantity tiers, and o
 </table>
 
 
-1. Check **Notification receivers**. Publishing requires at least one receiver. If none exists, choose **Add new notification receiver**, and then enter the following:
+1. Check **Notification receivers**. Publishing requires at least one receiver. If none exists, choose **Add new notification receiver**, and then enter the values in the following table.
 
 
 <table>
@@ -108,5 +108,6 @@ Your storefront is online at the displayed address, the selected products appear
 <a name="connector-amazon-business-products-related"></a>
 +  [Bulk catalog import](storefronts-product-catalog.md#bulk-catalog-import) 
 +  [Design and layout](storefronts-design-layout.md) 
-+  [Deployment](storefronts-creating-deploying.md#deployment) 
++  [Checkout and deployment](storefronts-creating-deploying.md#deployment) 
 +  [Verifying and troubleshooting the Amazon Business connector](connector-amazon-business-verify.md) 
++ [Setting up Amazon Business checkout in the storefront](connector-amazon-business-checkout.md)

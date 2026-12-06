@@ -1,10 +1,10 @@
 
 
-# Setting up single sign-on for a storefront
+# Setting up SSO for a storefront
 
-You can enable single sign-on (SSO) so that buyers sign in to a storefront with your identity provider. AWS Marketplace Storefront supports Okta and Microsoft Entra ID through OpenID Connect (OIDC). It also supports any SAML 2.0 identity provider, such as Okta.
+You can enable single sign-on (SSO) so that buyers sign in to a storefront with your identity provider. AWS Marketplace Storefront supports Okta and Microsoft Entra ID through OpenID Connect (OIDC). It also supports any Security Assertion Markup Language 2.0 (SAML 2.0) identity provider, such as Okta.
 
-For Amazon Business Buy button sign-in with SSO, use SAML 2.0 with the same identity provider that you use for Amazon Business. For more information, see [Amazon Business connector](connector-amazon-business.md).
+For Amazon Business Buy button sign-in with SSO, use SAML 2.0 with the same identity provider that you use for Amazon Business. For more information about Amazon Business sign-in, see [Amazon Business connector](connector-amazon-business.md).
 
 ## Configuring OIDC sign-in with Okta or Microsoft Entra ID
 <a name="sso-storefront-oidc"></a>
@@ -28,7 +28,7 @@ For Amazon Business Buy button sign-in with SSO, use SAML 2.0 with the same iden
 ## Configuring SAML 2.0 sign-in
 <a name="sso-storefront-saml"></a>
 
-Use the following procedures to set up storefront buyer sign-in with a SAML 2.0 application in your identity provider (IdP). You can use any IdP that supports SAML 2.0 applications. These procedures use Okta as the example. In another IdP, menu and setting names differ, so use the equivalent settings.
+Use the following procedures to set up storefront buyer sign-in with a SAML 2.0 application in your identity provider (IdP). You can use any IdP that supports SAML 2.0 applications. These procedures use Okta as the example. In another IdP, menu and setting names differ. Use the equivalent settings.
 
 If your storefront already has working SAML sign-in through the intended IdP, confirm the user assignments and run the sign-in test at the end.
 
@@ -156,8 +156,29 @@ Copy the entire **ACS URL**, including its `connection` query parameter, and the
 
 A saved connection alone isn't a successful sign-in test. Both the connection test and the buyer's hosted storefront sign-in must succeed.
 
+## How SSO buyers are placed into groups
+<a name="sso-storefront-groups"></a>
+
+The group that your single sign-on (SSO) buyers land in decides which products they see:
++ When the identity provider sends group information with the sign-in, AWS Marketplace Storefront places the buyer in the matching storefront group. If the group doesn't exist yet, AWS Marketplace Storefront creates it.
++ When no group information comes with the sign-in, AWS Marketplace Storefront places the buyer in a group named **SSO**. It creates that group the first time that it's needed.
+
+Groups that AWS Marketplace Storefront creates start with pricing hidden. Their **Admin Email** is the default no-reply address. Review them on the Governance **Groups** tab to assign products, show pricing, and set a real **Admin Email**. For more information about groups, see [Storefront groups and auto-approval](storefronts-governance.md#groups-and-auto-approval).
+
+## To change, turn off, or delete the configuration
+<a name="sso-storefront-change-turn-off-delete"></a>
+
+You manage the setup on the storefront's **SSO Configuration** tab:
++ To edit, choose the pencil icon, update the fields, and choose **Save**. The console never shows saved secrets again. The **Client ID**, **Client Secret**, and IdP signing certificate fields show placeholder characters, so enter those values again when you edit. Test the connection after saving.
++ To turn SSO off, choose the pencil icon, and then turn off the **Enable SSO** switch. The message "SSO disabled" confirms it.
+
+**Warning**  
+Deleting the SSO configuration permanently removes the SSO connection. You can't undo this.
+
+To delete the setup, choose the delete icon. In the **Delete SSO configuration** dialog ("This will permanently delete the SSO connection"), type **delete** and confirm. The message "SSO configuration deleted" confirms that it's gone.
+
 ## Related topics
 <a name="sso-storefront-related"></a>
-+  [Deployment](storefronts-creating-deploying.md#deployment) 
-+  [Setting up single sign-on for your organization](setting-up-sso.md) 
++  [Checkout and deployment](storefronts-creating-deploying.md#deployment) 
++  [Setting up SSO for your organization](setting-up-sso.md) 
 +  [Amazon Business connector](connector-amazon-business.md) 

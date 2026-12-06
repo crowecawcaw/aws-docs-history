@@ -6,7 +6,7 @@ Complete this page only if you want the Buy button to sign buyers in to Amazon B
 
 If buyers sign in to Amazon Business themselves, skip to [Getting Amazon Business API credentials](connector-amazon-business-credentials.md).
 
-Create a SAML application in your identity provider (IdP) that signs buyers in to Amazon Business. Then exchange metadata with Amazon Business to complete the SSO trust. Your IdP administrator and Amazon Business administrator complete these procedures together. Use the same IdP that you use for storefront sign-in.
+Create a Security Assertion Markup Language (SAML) application in your identity provider (IdP) that signs buyers in to Amazon Business. Then exchange metadata with Amazon Business to complete the SSO trust. Your IdP administrator and Amazon Business administrator complete these procedures together. Use the same IdP that you use for storefront sign-in.
 
 **Identity providers for SSO**  
 You can use any IdP that supports SAML 2.0 applications. This page uses Okta as the example. In another IdP, menu and setting names differ, so use the equivalent settings.
@@ -85,7 +85,7 @@ You can use any IdP that supports SAML 2.0 applications. This page uses Okta as 
 <tbody>
   <tr><td> <b>Identity provider</b> </td><td>Your IdP. In this example, choose <b>Okta</b>.</td></tr>
   <tr><td> <b>Default Group</b> </td><td>Your intended group for newly provisioned SSO buyers. Search for it under <b>Select a default group</b>.</td></tr>
-  <tr><td> <b>Default Buying Role</b> </td><td> <b>Buyer</b> (some setup versions call this <i>Requisitioner</i>). Don't choose <b>Punchout user</b>; it's a different purchasing flow.</td></tr>
+  <tr><td> <b>Default Buying Role</b> </td><td> <b>Buyer</b> (some setup versions call this <i>Requisitioner</i>). Don't choose <b>Punchout user</b>. It's a different purchasing flow.</td></tr>
 </tbody>
 </table>
 
@@ -117,7 +117,7 @@ You can use any IdP that supports SAML 2.0 applications. This page uses Okta as 
 
 1. Set **Assertion Encryption** to **Encrypted**, and upload Amazon's SP encryption certificate as the **Encryption Certificate**. This certificate is different from the IdP signing certificate that Amazon received. Choose **Next**, and then choose **Finish**.
 
-1. Recheck the three saved attribute statements. To confirm the buyer's email NameID and the populated `email`, `firstName`, and `lastName` attributes, choose **Preview the SAML Assertion**.
+1. Recheck the 3 saved attribute statements. To confirm the buyer's email NameID and the populated `email`, `firstName`, and `lastName` attributes, choose **Preview the SAML Assertion**.
 
 1. Return to Amazon Business. Select **I confirm that Amazon's metadata has been configured on my IDP**, and then choose **Continue**. Review **SSO Connection Details** and the **Testing** status.
 
@@ -140,7 +140,7 @@ You can use any IdP that supports SAML 2.0 applications. This page uses Okta as 
 **Activate only when you're ready**  
 Activation is account-wide and is your final SSO go-live step. To turn SSO off after activation, you must contact Amazon Business support. Don't use activation as a troubleshooting step.
 
-You can finish the connector and storefront setup while Amazon Business SSO remains in **Testing**.
+You can finish the connector and storefront setup while Amazon Business SSO is still in **Testing** status.
 
 **To activate Amazon Business SSO**
 
@@ -148,9 +148,9 @@ You can finish the connector and storefront setup while Amazon Business SSO rema
 
 1. On the Amazon Business SSO page, choose **Activate**, and then complete Amazon's confirmation.
 
-1. Revisit the SSO page and copy its current sign-in link. You need this link when you configure the connector.
+1. Open the SSO page again, and copy its current sign-in link. You need it when you set up the connector.
 
-After activation, Amazon Business reports SSO as active. A **Testing** status alone doesn't establish that the test or activation succeeded.
+After activation, Amazon Business reports SSO as active. A **Testing** status alone doesn't show that the test or activation succeeded.
 
 ## Related topics
 <a name="connector-amazon-business-sso-related"></a>

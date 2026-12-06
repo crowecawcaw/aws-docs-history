@@ -1,37 +1,53 @@
 
 
-# Prerequisites
+# Getting started
 
-Before you begin using AWS Marketplace Storefront, ensure you meet the following requirements.
+Before you begin using AWS Marketplace Storefront, make sure that you meet these requirements.
+
+**Topics**
++ [AWS requirements](#getting-started-storefront-aws-requirements)
++ [Storefront requirements](#getting-started-storefront-storefront-requirements)
++ [Browser requirements](#getting-started-storefront-browser-requirements)
++ [Network requirements](#getting-started-storefront-network-requirements)
++ [Next steps](#getting-started-storefront-next-steps)
++ [Setting up a storefront to sell](getting-started-journey.md)
++ [Setting up a storefront for your organization's buyers](getting-started-buyers.md)
+
+**Feature availability**  
+Some features depend on your AWS Marketplace Storefront subscription. To learn more, see the [AWS Marketplace Storefront product listing](https://aws.amazon.com/marketplace/pp/prodview-x7mdp3gstc6xa) in AWS Marketplace.
 
 ## AWS requirements
-<a name="gs-aws-requirements"></a>
-+ An active AWS account
-+ (Optional) AWS Marketplace seller registration. A seller account is not required to create and deploy a storefront. However, connecting a seller account enables you to import your own listings (including limited-visibility products) and link your storefront to your AWS Marketplace account for offer management. For more information, see [Getting started as a seller](https://docs.aws.amazon.com/marketplace/latest/userguide/seller-registration-process.html) in the AWS Marketplace Seller Guide.
+<a name="getting-started-storefront-aws-requirements"></a>
+
+You need the following:
++ An active AWS account.
++ (Optional) An AWS Marketplace seller account. You don't need one to create and deploy a storefront. With a seller account, you can add your own products, even ones with limited visibility. You can also make offers from your storefront. For more information about becoming a seller, see [Getting started as an AWS Marketplace seller](https://docs.aws.amazon.com/marketplace/latest/userguide/user-guide-for-sellers.html) in the AWS Marketplace Seller Guide, and [Account setup](marketplace-account-setup.md) in this guide.
++ (Optional, for organizations that buy) An AWS account to connect as a buyer account. Use it to review and accept private offers in AWS Marketplace Storefront. For more information about buyer accounts, see [To connect a buyer account](connecting-your-account.md#connecting-your-account-connect-buyer-account).
 
 ## Storefront requirements
-<a name="gs-storefront-requirements"></a>
-+ A valid business email address for account registration
-+ Organization administrator access (to create and configure storefronts)
+<a name="getting-started-storefront-storefront-requirements"></a>
+
+To create storefronts, you need the following:
++ A work email address to sign up with.
++ The Owner or Admin organization role. For more information about roles, see [Organization roles and permissions](managing-team-members.md).
 
 ## Browser requirements
-<a name="gs-browser-requirements"></a>
+<a name="getting-started-storefront-browser-requirements"></a>
 
-AWS Marketplace Storefront supports the following browsers:
-+ Google Chrome (latest two versions)
-+ Mozilla Firefox (latest two versions)
-+ Microsoft Edge (latest two versions)
-+ Safari (latest two versions)
+AWS Marketplace Storefront supports the latest 2 versions of these browsers:
++ Google Chrome
++ Mozilla Firefox
++ Microsoft Edge
++ Safari
 
 ## Network requirements
-<a name="gs-network-requirements"></a>
-+ HTTPS (port 443) access to the Storefront management console
-+ No VPN or firewall restrictions blocking `*.your-storefront-domain.com` domains (for storefront preview and deployment)
+<a name="getting-started-storefront-network-requirements"></a>
+
+Your network must allow the following:
++ HTTPS (port 443) access to the AWS Marketplace Storefront console.
++ No virtual private network (VPN) or firewall rule that blocks `*.storefront.marketplace.aws.com`. This domain serves storefront previews and live storefronts.
 
 ## Next steps
-<a name="gs-next-steps"></a>
-+ Creating your account
+<a name="getting-started-storefront-next-steps"></a>
 
-## Related topics
-<a name="gs-related-topics"></a>
-+ [AWS Marketplace Seller Guide](https://docs.aws.amazon.com/marketplace/latest/userguide/)
+Follow the end-to-end path in [Setting up a storefront to sell](getting-started-journey.md). It takes you from signing up to a live storefront that buyers can visit. If your organization uses a storefront to buy, follow [Setting up a storefront for your organization's buyers](getting-started-buyers.md) instead.

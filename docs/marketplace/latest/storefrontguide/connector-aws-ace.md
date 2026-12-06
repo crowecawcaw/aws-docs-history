@@ -2,23 +2,18 @@
 
 # AWS ACE connector
 
-Use the AWS ACE connector to synchronize co-selling opportunities with the AWS Partner Network.
+The AWS Partner Customer Engagement (ACE) connector syncs co-selling opportunities between AWS Marketplace Storefront and the co-selling program of the AWS Partner Network (APN).
 
-## AWS ACE connector
-<a name="aws-ace"></a>
-
-The AWS ACE (AWS Customer Engagements) connector synchronizes co-selling opportunities between AWS Marketplace Storefront and the AWS Partner Network co-selling program.
-
-### Prerequisites
+## Prerequisites
 <a name="aws-ace-prerequisites"></a>
-+ An active AWS Partner Network (APN) membership
-+ ACE program enrollment
-+ Owner or Admin role at the organization level
++ An active AWS Partner Network (APN) membership.
++ Enrollment in the ACE program.
++ The Owner or Admin role at the organization level.
 
-### To connect AWS ACE
+## To connect AWS ACE
 <a name="aws-ace-to-connect-aws-ace"></a>
 
-The AWS Partner Central ACE Integration wizard has three steps: Connect, Generate keys, and Configure. Each step shows a status of Pending, Successful, or Failed.
+The AWS Partner Central ACE Integration wizard has 3 steps: **Connect**, **Generate keys**, and **Configure**. Each step shows a status: **Pending** (not run yet), **Successful** (it worked), or **Failed** (it didn't work).
 
 1. In the top-right corner, choose your profile avatar, choose **Organization Settings**, then choose the **Connectors** tab.
 
@@ -28,20 +23,20 @@ The AWS Partner Central ACE Integration wizard has three steps: Connect, Generat
 
 1. Choose **Save**.
 
-### Configuration
+## Configuration
 <a name="aws-ace-configuration"></a>
 
-After connecting, the wizard advances to the Generate keys step.
+After you connect, the wizard moves to the **Generate keys** step.
 
-#### Generate keys
+### Generate keys
 <a name="aws-ace-generate-keys"></a>
 
-On the Generate keys step, the connector issues an API key and a uuid. After you generate the keys, the Generate Keys button is disabled because keys are issued only once.
+On the **Generate keys** step, the connector issues an API key and a universally unique identifier (UUID). The connector issues keys only once. So after you generate them, the **Generate Keys** button is unavailable.
 
-#### Configure
+### Configure
 <a name="aws-ace-configure-step"></a>
 
-On the Configure step, set the sync behavior:
+On the **Configure** step, set the sync behavior. The following table describes the settings.
 
 
 | Setting | Description | 
@@ -52,7 +47,7 @@ On the Configure step, set the sync behavior:
 | Opportunity stage mapping | Map your pipeline stages to ACE stages | 
 | Auto-accept referrals | Automatically accept inbound opportunities from AWS | 
 
-### What syncs
+## What syncs
 <a name="aws-ace-what-syncs"></a>
 
 
@@ -61,19 +56,19 @@ On the Configure step, set the sync behavior:
 | Storefront → ACE | New opportunities, stage updates, revenue changes, close dates | 
 | ACE → Storefront | Inbound referrals, AWS feedback, opportunity status changes | 
 
-### To view sync logs
+## To view sync logs
 <a name="aws-ace-to-view-sync-logs"></a>
 
 1. In the ACE connector settings, choose **Logs**.
 
-1. View the sync history including:
+1. Review the sync history. It includes the following:
    + Timestamp
-   + Direction (inbound/outbound)
+   + Direction (inbound or outbound)
    + Record count
-   + Status (success/error)
+   + Status (success or error)
    + Error details (if applicable)
 
-### Troubleshooting
+## Troubleshooting
 <a name="aws-ace-troubleshooting"></a>
 
 
@@ -83,8 +78,7 @@ On the Configure step, set the sync behavior:
 | Opportunities not syncing | Check sync frequency setting and connector status | 
 | Duplicate opportunities | Verify field mapping for opportunity ID matching | 
 
-### Related topics
+## Related topics
 <a name="aws-ace-related-topics"></a>
-+ Creating co-selling opportunities
-+ Co-selling automation
-+ Connector overview
++ [Managing co-selling opportunities](marketplace-coselling-partners.md#managing-co-selling-opportunities)
++ [Connector overview](connectors-overview.md)

@@ -2,7 +2,7 @@
 
 # Verifying and troubleshooting the Amazon Business connector
 
-Test the buyer journey after you publish the storefront. If you use single sign-on (SSO), first configure storefront SAML sign-in, activate Amazon Business SSO, and enter the SSO login URL in the connector. For SSO, use a buyer account that's assigned in your identity provider (IdP).
+Test the buyer journey after you publish the storefront. If you use single sign-on (SSO), first set up storefront Security Assertion Markup Language (SAML) sign-in. Then activate Amazon Business SSO, and enter the SSO login URL in the connector. For SSO, use a buyer account that's assigned in your identity provider (IdP).
 
 ## Verifying the buyer experience
 <a name="connector-amazon-business-verify-buyer"></a>
@@ -11,7 +11,7 @@ Test the buyer journey after you publish the storefront. If you use single sign-
 
 1. Sign in to the hosted storefront as the test buyer.
 
-1. Open an imported product, and check the details that Amazon Business supplies:
+1. Open an imported product, and check the details that Amazon Business supplies. The following table lists them.
 
 
 <table>
@@ -27,9 +27,9 @@ Test the buyer journey after you publish the storefront. If you use single sign-
 </table>
 
 
-1. Choose **Buy on Amazon Business**, or your custom label. Amazon opens in a new tab. With SSO, Amazon starts SSO, with the product as the return destination.
+1. Choose **Buy on Amazon Business**, or your custom label. Amazon opens in a new tab. With SSO, Amazon starts SSO and returns you to the product.
 
-1. Confirm that you reach the intended Amazon Business account and product. Without SSO, sign in with the buyer's Amazon Business credentials. With SSO and an active session in the same IdP, an assigned buyer can continue without entering credentials again. Otherwise, complete sign-in or multi-factor authentication (MFA) as prompted.
+1. Confirm that you reach the intended Amazon Business account and product. Without SSO, sign in with the buyer's Amazon Business credentials. With SSO and an active session in the same IdP, an assigned buyer can continue without signing in again. Otherwise, complete sign-in or multi-factor authentication (MFA) as prompted.
 
 1. To confirm the expected sign-in prompts and account access, repeat these steps in a new private window. You don't need to place an order to verify the handoff.
 
@@ -53,7 +53,7 @@ Use the following table to resolve common issues.
 | Okta rejects `user.email` with *Invalid property email*  | Use **Sign On** > **Show legacy configuration** > **Profile attribute statements** > **Edit**, not **Add expression**. Use the correct attributes for each application. | 
 | Certificate rejected | Use the complete PEM certificate, including the `BEGIN` and `END` lines. Your IdP's signing certificate goes to the service provider. Amazon's encryption certificate goes into the Amazon Business application in your IdP. | 
 | Connector **Test connection** fails or **Save** is unavailable | Re-enter the matching Login with Amazon (LWA) client ID, client secret, and refresh token. Confirm authorization for the intended business. Choose **Test connection** before you save. | 
-| The Buy button opens the consumer Amazon site | Without SSO, have the buyer sign in with their Amazon Business credentials. With SSO, confirm that Amazon Business SSO is active and that the connector uses the current `/sso/action/start?domain_hint=...` link. Also confirm that you assigned the buyer in the same IdP that you use for storefront sign-in. A product URL alone doesn't start business SSO. | 
+| The Buy button opens the consumer Amazon site | Without SSO, have the buyer sign in with their Amazon Business credentials. With SSO, confirm that Amazon Business SSO is active. Also confirm that the connector uses the current `/sso/action/start?domain_hint=...` link. Also confirm that you assigned the buyer in the same IdP that you use for storefront sign-in. A product URL alone doesn't start business SSO. | 
 | Publishing fails or the Buy setting is unavailable | Add a notification receiver, and confirm that you bound a **Connected** Amazon Business connector to this storefront. | 
 
 If the issue continues, contact [awsmp-storefront-support@amazon.com](mailto:awsmp-storefront-support@amazon.com). Don't include credentials or certificates in your message.

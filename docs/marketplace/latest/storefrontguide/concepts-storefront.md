@@ -2,154 +2,63 @@
 
 # Concepts
 
+These concepts explain how automated offers and storefront governance work.
+
 ## Automated offers
 <a name="automated-offers"></a>
 
-Automated offers allow you to define rules that create private offers automatically based on triggers such as Buyer requests, CRM events, or governance approvals. This reduces manual effort for high-volume operations and ensures consistent offer creation.
+When a buyer orders on your storefront, an automated offer creates an AWS Marketplace private offer for that buyer. Each automated offer is a matching rule. It links storefront products to pairs of an offer template and a buyer group.
 
 ### How automated offers work
-<a name="automated-offers-how-automated-offers-work"></a>
+<a name="automated-offers-automated-offers-work"></a>
 
-1. **A trigger occurs** - A Buyer submits a BWA request, a CRM deal reaches a specific stage, or a governance rule approves a request.
+1. A buyer in a linked buyer group orders a linked product. The buyer gives their AWS account ID.
 
-1. **The automation rule evaluates** - The system checks whether the event matches the rule's conditions (product, amount threshold, Buyer segment).
-
-1. **An offer is created** - If conditions are met, a private offer is generated using a predefined offer template with auto-populated fields from the trigger data.
-
-1. **Post-creation actions fire** - Notifications, CRM updates, or Slack messages are sent as configured.
+1. AWS Marketplace Storefront creates the private offer for that buyer's account from the offer template. No one has to do it by hand.
 
 ### Key concepts
-<a name="automated-offers-key-concepts"></a>
+<a name="automated-offers-key-concepts-2"></a>
 
-#### Offer templates
-<a name="automated-offers-offer-templates"></a>
-
-Automated offers are based on saved offer templates. The template defines:
-+ Product and pricing structure
-+ Contract duration
-+ Payment terms
-+ EULA
-
-Trigger data (Buyer account ID, amount, product selection) is merged into the template at creation time.
-
-#### Automation modes
-<a name="automated-offers-automation-modes"></a>
+The following table defines the key concepts in AWS Marketplace Storefront.
 
 
-| Mode | Behavior | 
+| Concept | Description | 
 | --- | --- | 
-| Draft | Offer is created but held for manual review before sending to the Buyer | 
-| Auto-send | Offer is created and sent to the Buyer immediately | 
+| Offer template | Sets the product, pricing, end user license agreement (EULA), and expiry of the offers that are created. For more information about templates, see [Private offer templates](private-offer-templates.md). | 
+| Buyer group | Decides which buyers get which template. For more information about buyer groups, see [Storefront groups and auto-approval](storefronts-governance.md#groups-and-auto-approval). | 
+| Matching rule | Links products to template and group pairs. The rule itself has no discount, minimum spend, or expiry of its own. | 
 
-Use Draft mode during initial setup to validate that offers are being created correctly.
-
-#### Conditions and filters
-<a name="automated-offers-conditions-and-filters"></a>
-
-Rules can include conditions that limit when they fire:
-+ **Amount threshold** - Only trigger for deals above a minimum value
-+ **Product filter** - Only trigger for specific products
-+ **Buyer segment** - Only trigger for Buyers in specific governance groups
-
-### Benefits
-<a name="automated-offers-benefits"></a>
-+ **Speed** - Offers are created within seconds of trigger events
-+ **Consistency** - Every offer follows the same template and pricing structure
-+ **Scale** - Handle high-volume BWA requests without manual bottlenecks
-+ **Auditability** - Full execution log of every automated action
-
-### Limitations
-<a name="automated-offers-limitations"></a>
-+ Automated offers cannot override governance policies. If governance requires approval, the automation waits.
-+ Template changes do not retroactively affect previously created offers.
-+ Auto-send mode should only be used with validated templates to avoid incorrect offers reaching Buyers.
-
-### Related topics
-<a name="automated-offers-related-topics"></a>
-+ Private offer automation
-+ Creating offers
-+ Governance: Policies
+For more information about creating an automated offer, see [Setting up automated offers](storefronts-governance.md#configuring-automated-offers).
 
 ## Governance and approval workflows
 <a name="governance-and-approval-workflows"></a>
 
-Governance in AWS Marketplace Storefront provides a framework for controlling how procurement requests are evaluated, approved, and processed. It allows you to define rules that balance Buyer autonomy with organizational spending controls.
+Governance controls who can buy on a storefront and which products they see. It also controls how their orders are approved. Each storefront has its own governance settings.
 
 ### Governance components
-<a name="governance-and-approval-workflows-governance-components"></a>
+<a name="governance-and-approval-workflows-governance-components-2"></a>
+
+The following table describes the parts of storefront governance.
 
 
 | Component | Purpose | 
 | --- | --- | 
-| Groups | Organize Buyers into sets with shared procurement rules | 
-| Policies | Define approval thresholds and routing logic | 
-| Segments | Control which products are visible to which Buyer groups | 
-| Users | Manage individual Buyer access and group membership | 
+| Users | The buyers who can sign in to the storefront, their group, and whether their orders need approval. For more information about storefront users, see [Managing storefront users](storefronts-governance.md#user-management). | 
+| Groups | Collections of buyers that decide which products they see, whether they see prices, and where approval requests go. For more information about groups, see [Storefront groups and auto-approval](storefronts-governance.md#groups-and-auto-approval). | 
+| Segments | Named lists of users, groups, products, or vendors that policies use. For more information about segments, see [Segments](storefronts-governance.md#segments). | 
+| Policies | Rules that approve matching orders or hold them for approval. They're checked in order. For more information about policies, see [Approval policies](storefronts-governance.md#policies). | 
+| Approvers and approval chains | The approvers and approval chains that a Require Approval policy routes to. For more information about approval chains, see [Setting up the approval workflow](approval-workflow.md). | 
+| Approval history | The record of every approval request and its status. For more information about approval history, see [Setting up the approval workflow](approval-workflow.md). | 
 
-### How the approval workflow operates
-<a name="governance-and-approval-workflows-how-the-approval-workflow-operates"></a>
+### How orders are approved
+<a name="governance-and-approval-workflows-orders-approved"></a>
 
-```
-Buyer submits BWA request
-        |
-        v
-System identifies Buyer's group
-        |
-        v
-System retrieves group's policy
-        |
-        v
-Request amount vs. policy threshold?
-        |
-   +---------+---------+
-   |                   |
-Below threshold    Above threshold
-   |                   |
-   v                   v
-Auto-approve      Route to approver
-   |                   |
-   v                   v
-Offer created      Approver reviews
-                       |
-                  +----+----+
-                  |         |
-               Approve   Decline
-                  |         |
-                  v         v
-            Offer created  Buyer notified
-```
+1. A signed-in buyer submits an order.
 
-### Configuration levels
-<a name="governance-and-approval-workflows-configuration-levels"></a>
+1. AWS Marketplace Storefront checks the enabled policies from priority 1 down. The first policy whose segments match the order decides what happens.
 
-Governance operates at the **storefront level**. Each storefront has its own governance configuration, allowing different storefronts to serve different Buyer communities with different rules.
+1. An **Auto Approve** policy approves the order right away.
 
-#### Default behavior (no governance configured)
-<a name="governance-and-approval-workflows-default-behavior"></a>
+1. A **Require Approval** policy routes the order to an approval chain or to ServiceNow.
 
-When no groups or policies are configured:
-+ All BWA requests are sent directly to the Seller team for manual processing
-+ No auto-approval
-+ All products visible to all Buyers
-
-#### With governance configured
-<a name="governance-and-approval-workflows-with-governance-configured"></a>
-+ Buyers are assigned to groups
-+ Groups have assigned policies with thresholds
-+ Requests are auto-approved or routed based on policy rules
-+ Products can be segmented by group
-
-### Best practices
-<a name="governance-and-approval-workflows-best-practices"></a>
-+ **Start simple** - Create one default policy with a single threshold before adding complexity.
-+ **Use draft mode for automation** - When combining governance with automated offers, use draft mode until you validate the workflow.
-+ **Monitor approval times** - If manual approvals take too long, consider raising auto-approval thresholds.
-+ **Communicate with Buyers** - Inform Buyers about approval requirements and expected timelines.
-
-### Related topics
-<a name="governance-and-approval-workflows-related-topics"></a>
-+ Groups and auto-approval
-+ Policies
-+ Segments
-+ [Automated offers](#automated-offers)
-+ Configuring Buy With AWS
+1. If no policy matches, the order follows the storefront's usual approval flow.
