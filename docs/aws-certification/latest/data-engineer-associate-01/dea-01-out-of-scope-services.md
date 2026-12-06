@@ -25,10 +25,8 @@ The following list contains AWS services and features that are out of scope for 
 ## Business Applications
 <a name="dea-01-out-of-scope-business-applications"></a>
 + Alexa for Business
-+ Amazon Chime
 + Amazon Connect
 + AWS IQ
-+ Amazon WorkMail
 
 ## Compute
 <a name="dea-01-out-of-scope-compute"></a>
@@ -59,10 +57,8 @@ The following list contains AWS services and features that are out of scope for 
 ## Internet of Things (IoT)
 <a name="dea-01-out-of-scope-iot"></a>
 + FreeRTOS
-+ AWS IoT 1-Click
 + AWS IoT Device Defender
 + AWS IoT Device Management
-+ AWS IoT Events
 + AWS IoT FleetWise
 + AWS IoT RoboRunner
 + AWS IoT SiteWise
@@ -79,7 +75,6 @@ The following list contains AWS services and features that are out of scope for 
 
 ## Media Services
 <a name="dea-01-out-of-scope-media"></a>
-+ Amazon Elastic Transcoder
 + AWS Elemental Appliances and Software
 + AWS Elemental MediaConnect
 + AWS Elemental MediaConvert
@@ -88,7 +83,6 @@ The following list contains AWS services and features that are out of scope for 
 + AWS Elemental MediaStore
 + AWS Elemental MediaTailor
 + Amazon Interactive Video Service (Amazon IVS)
-+ Amazon Nimble Studio
 
 ## Migration and Transfer
 <a name="dea-01-out-of-scope-migration-transfer"></a>

@@ -3,12 +3,12 @@
 # Content Domain 3: Data Operations and Support
 
 **Topics**
-+ [Task 3.1: Automate data processing by using AWS services](#data-engineer-associate-01-domain3-task1)
-+ [Task 3.2: Analyze data by using AWS services](#data-engineer-associate-01-domain3-task2)
-+ [Task 3.3: Maintain and monitor data pipelines](#data-engineer-associate-01-domain3-task3)
-+ [Task 3.4: Ensure data quality](#data-engineer-associate-01-domain3-task4)
++ [Task 3.1: Automate data processing by using AWS services.](#data-engineer-associate-01-domain3-task1)
++ [Task 3.2: Analyze data by using AWS services.](#data-engineer-associate-01-domain3-task2)
++ [Task 3.3: Maintain and monitor data pipelines.](#data-engineer-associate-01-domain3-task3)
++ [Task 3.4: Ensure data quality.](#data-engineer-associate-01-domain3-task4)
 
-## Task 3.1: Automate data processing by using AWS services
+## Task 3.1: Automate data processing by using AWS services.
 <a name="data-engineer-associate-01-domain3-task1"></a>
 + Skill 3.1.1: Orchestrate data pipelines (for example, Amazon Managed Workflows for Apache Airflow [Amazon MWAA], AWS Step Functions).
 + Skill 3.1.2: Troubleshoot Amazon managed workflows.
@@ -20,7 +20,7 @@
 + Skill 3.1.8: Use AWS Lambda to automate data processing.
 + Skill 3.1.9: Manage events and schedulers (for example, Amazon EventBridge).
 
-## Task 3.2: Analyze data by using AWS services
+## Task 3.2: Analyze data by using AWS services.
 <a name="data-engineer-associate-01-domain3-task2"></a>
 + Skill 3.2.1: Visualize data by using AWS services and tools (for example, DataBrew, Amazon QuickSight).
 + Skill 3.2.2: Verify and clean data (for example, Lambda, Athena, QuickSight, Jupyter Notebooks, Amazon SageMaker Data Wrangler).
@@ -29,7 +29,7 @@
 + Skill 3.2.5: Describe tradeoffs between provisioned services and serverless services.
 + Skill 3.2.6: Define data aggregation, rolling average, grouping, and pivoting.
 
-## Task 3.3: Maintain and monitor data pipelines
+## Task 3.3: Maintain and monitor data pipelines.
 <a name="data-engineer-associate-01-domain3-task3"></a>
 + Skill 3.3.1: Extract logs for audits.
 + Skill 3.3.2: Deploy logging and monitoring solutions to facilitate auditing and traceability.
@@ -40,7 +40,7 @@
 + Skill 3.3.7: Use Amazon CloudWatch Logs to log application data (with a focus on configuration and automation).
 + Skill 3.3.8: Analyze logs with AWS services (for example, Athena, Amazon EMR, Amazon OpenSearch Service, CloudWatch Logs Insights, big data application logs).
 
-## Task 3.4: Ensure data quality
+## Task 3.4: Ensure data quality.
 <a name="data-engineer-associate-01-domain3-task4"></a>
 + Skill 3.4.1: Run data quality checks while processing the data (for example, checking for empty fields).
 + Skill 3.4.2: Define data quality rules (for example, DataBrew).

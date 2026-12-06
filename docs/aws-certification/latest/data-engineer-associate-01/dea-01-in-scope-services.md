@@ -137,4 +137,3 @@ The following list contains AWS services and features that are in scope for the 
 + Amazon S3
 + Amazon S3 Tables
 + Amazon S3 Glacier
-+ Amazon S3 Tables

@@ -3,12 +3,12 @@
 # Content Domain 1: Data Ingestion and Transformation
 
 **Topics**
-+ [Task 1.1: Perform data ingestion](#data-engineer-associate-01-domain1-task1)
-+ [Task 1.2: Transform and process data](#data-engineer-associate-01-domain1-task2)
-+ [Task 1.3: Orchestrate data pipelines](#data-engineer-associate-01-domain1-task3)
-+ [Task 1.4: Apply programming concepts](#data-engineer-associate-01-domain1-task4)
++ [Task 1.1: Perform data ingestion.](#data-engineer-associate-01-domain1-task1)
++ [Task 1.2: Transform and process data.](#data-engineer-associate-01-domain1-task2)
++ [Task 1.3: Orchestrate data pipelines.](#data-engineer-associate-01-domain1-task3)
++ [Task 1.4: Apply programming concepts.](#data-engineer-associate-01-domain1-task4)
 
-## Task 1.1: Perform data ingestion
+## Task 1.1: Perform data ingestion.
 <a name="data-engineer-associate-01-domain1-task1"></a>
 + Skill 1.1.1: Read data from streaming sources (for example, Amazon Kinesis, Amazon Managed Streaming for Apache Kafka [Amazon MSK], Amazon DynamoDB Streams, AWS DMS, AWS Glue, Amazon Redshift).
 + Skill 1.1.2: Read data from batch sources (for example, Amazon S3, AWS Glue, Amazon EMR, AWS DMS, Amazon Redshift, AWS Lambda, Amazon AppFlow).
@@ -23,7 +23,7 @@
 + Skill 1.1.11: Describe replayability of data ingestion pipelines.
 + Skill 1.1.12: Define stateful and stateless data transactions.
 
-## Task 1.2: Transform and process data
+## Task 1.2: Transform and process data.
 <a name="data-engineer-associate-01-domain1-task2"></a>
 + Skill 1.2.1: Optimize container usage for performance needs (for example, Amazon EKS, Amazon ECS).
 + Skill 1.2.2: Connect to different data sources (for example, Java Database Connectivity [JDBC], Open Database Connectivity [ODBC]).
@@ -36,14 +36,14 @@
 + Skill 1.2.9: Define volume, velocity, and variety of data (for example, structured data, unstructured data).
 + Skill 1.2.10: Integrate large language models (LLMs) for data processing.
 
-## Task 1.3: Orchestrate data pipelines
+## Task 1.3: Orchestrate data pipelines.
 <a name="data-engineer-associate-01-domain1-task3"></a>
 + Skill 1.3.1: Use orchestration services to build workflows for data ETL pipelines (for example, Lambda, EventBridge, Amazon Managed Workflows for Apache Airflow [Amazon MWAA], AWS Step Functions, AWS Glue workflows).
 + Skill 1.3.2: Build data pipelines for performance, availability, scalability, resiliency, and fault tolerance.
 + Skill 1.3.3: Implement and maintain serverless workflows.
 + Skill 1.3.4: Use notification services to send alerts (for example, Amazon SNS, Amazon SQS).
 
-## Task 1.4: Apply programming concepts
+## Task 1.4: Apply programming concepts.
 <a name="data-engineer-associate-01-domain1-task4"></a>
 + Skill 1.4.1: Optimize code to reduce runtime for data ingestion and transformation.
 + Skill 1.4.2: Configure Lambda functions to meet concurrency and performance needs.

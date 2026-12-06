@@ -66,6 +66,8 @@ The following list contains job tasks that the target candidate is not expected 
 + Demonstrate knowledge of programming language-specific syntax.
 + Draw business conclusions based on data.
 
+This exam guide also includes a list of technologies and concepts that might appear on the exam, a list of in-scope AWS services and features, and a list of out-of-scope AWS services and features.
+
 ## Exam content
 <a name="data-engineer-associate-01-exam-content"></a>
 
