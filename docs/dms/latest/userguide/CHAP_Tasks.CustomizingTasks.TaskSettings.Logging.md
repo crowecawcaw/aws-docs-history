@@ -44,6 +44,9 @@ The following logging components generate a large amount of logs when using the 
 
 Logging levels other than `DEFAULT` are rarely needed for these components during troubleshooting. We do not recommend changing the logging level from `DEFAULT` for these components unless specifically requested by AWS Support.
 
+**Warning**  
+Detailed debug logging reduces replication task performance. Under high log volume, it can also cause log data loss. When storage on the replication instance reaches thresholds, AWS DMS cleans up task log files to maintain replication. However, detailed debug log data might be deleted before AWS DMS sends it to CloudWatch Logs. Enable detailed debug logging only during targeted troubleshooting windows and only for the components that you need to investigate. Disable it when troubleshooting is complete. Don't use detailed debug logging as a steady-state setting.
+
 After you specify one of the preceding, you can then specify the amount of information that is logged, as shown in the following list. 
 
 The levels of severity are in order from lowest to highest level of information. The higher levels always include information from the lower levels. 

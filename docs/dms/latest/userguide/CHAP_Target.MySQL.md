@@ -27,6 +27,7 @@ For additional details on working with a MySQL-compatible database as a target f
 **Topics**
 + [Using any MySQL-compatible database as a target for AWS Database Migration Service](#CHAP_Target.MySQL.Prerequisites)
 + [Considerations for Aurora MySQL 8.4 targets](#CHAP_Target.MySQL.AuroraMySQL84)
++ [Using Aurora MySQL with enhanced binlog as a target](#CHAP_Target.MySQL.EnhancedBinlog)
 + [Limitations on using a MySQL-compatible database as a target for AWS Database Migration Service](#CHAP_Target.MySQL.Limitations)
 + [Endpoint settings when using a MySQL-compatible database as a target for AWS DMS](#CHAP_Target.MySQL.ConnectionAttrib)
 + [Target data types for MySQL](#CHAP_Target.MySQL.DataTypes)
@@ -58,6 +59,9 @@ Before you begin to work with a MySQL-compatible database as a target for AWS DM
   grant select on mysql.role_edges to <dms_user>  #only for MySQL version 8.0.11 and higher
   ```
 
+**Important**  
+Don't use the `root` user or the master user of your Amazon RDS DB instance or Aurora DB cluster as the AWS DMS user account. Instead, create a dedicated AWS DMS user account with only the privileges listed in this section. Make sure that only users you trust can create or change views, functions, and other objects in the target schemas.
+
 ## Considerations for Aurora MySQL 8.4 targets
 <a name="CHAP_Target.MySQL.AuroraMySQL84"></a>
 
@@ -86,6 +90,11 @@ If your AWS DMS target endpoint uses the master user account, verify connectivit
 + Create a dedicated AWS DMS endpoint user with an explicitly specified authentication plugin (recommended). For example: `CREATE USER 'dms_user'@'%' IDENTIFIED WITH mysql_native_password BY 'password';`
 
 For more information about Aurora MySQL 8.4 security changes, see [Security with Amazon Aurora MySQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraMySQL.Security.html) and [Password management with Amazon Aurora and Secrets Manager](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/rds-secrets-manager.html) in the *Amazon Aurora User Guide*. For information about authentication plugin known issues, see [Authentication plugin](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.KnownIssuesAndLimitations.html#MySQL.Concepts.KnownIssuesAndLimitations.authentication-plugin) in the *Amazon RDS User Guide*.
+
+## Using Aurora MySQL with enhanced binlog as a target
+<a name="CHAP_Target.MySQL.EnhancedBinlog"></a>
+
+With AWS DMS version 3.6.1 and higher, you can use Aurora MySQL version 3.11.1 and higher clusters that have enhanced binlog turned on as targets, without changing any AWS DMS settings. For more information about enhanced binlog, see [Setting up enhanced binlog for Aurora MySQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraMySQL.Enhanced.binlog.html) in the *Amazon Aurora User Guide*.
 
 ## Limitations on using a MySQL-compatible database as a target for AWS Database Migration Service
 <a name="CHAP_Target.MySQL.Limitations"></a>

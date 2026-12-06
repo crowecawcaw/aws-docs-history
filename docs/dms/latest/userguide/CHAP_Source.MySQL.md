@@ -18,6 +18,7 @@ For additional details on working with MySQL-compatible databases and AWS DMS, s
 + [Using a self-managed MySQL-compatible database as a source for AWS DMS](#CHAP_Source.MySQL.CustomerManaged)
 + [Using an AWS-managed MySQL-compatible database as a source for AWS DMS](#CHAP_Source.MySQL.AmazonManaged)
 + [Considerations for Aurora MySQL 8.4 sources](#CHAP_Source.MySQL.AuroraMySQL84)
++ [Using Aurora MySQL with enhanced binlog as a source](#CHAP_Source.MySQL.EnhancedBinlog)
 + [Limitations on using a MySQL database as a source for AWS DMS](#CHAP_Source.MySQL.Limitations)
 + [Support for XA transactions](#CHAP_Source.MySQL.XA)
 + [Endpoint settings when using MySQL as a source for AWS DMS](#CHAP_Source.MySQL.ConnectionAttrib)
@@ -165,6 +166,39 @@ If your AWS DMS source endpoint uses the master user account, verify connectivit
 + Set `authentication_policy` to `*:mysql_native_password` in your cluster parameter group before resetting the password, or
 + Create a dedicated AWS DMS endpoint user with an explicitly specified authentication plugin (recommended). For example: `CREATE USER 'dms_user'@'%' IDENTIFIED WITH mysql_native_password BY 'password';`
 
+## Using Aurora MySQL with enhanced binlog as a source
+<a name="CHAP_Source.MySQL.EnhancedBinlog"></a>
+
+AWS DMS version 3.5.4 and higher, including AWS DMS Serverless, supports full load and CDC from Aurora MySQL version 3.10.3 and higher clusters that have enhanced binlog turned on (`aurora_enhanced_binlog` set to `1`, and `binlog_backup` and `binlog_replication_globaldb` set to `0`). With enhanced binlog turned on, you can use the same cluster as a source for both AWS DMS and Aurora zero-ETL integrations. For more information about enhanced binlog, see [Setting up enhanced binlog for Aurora MySQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraMySQL.Enhanced.binlog.html) in the *Amazon Aurora User Guide*.
+
+The CDC prerequisites for AWS-managed MySQL-compatible sources also apply, including `binlog_format`, `binlog_row_image`, and binlog retention. For more information about CDC prerequisites, see [Using an AWS-managed MySQL-compatible database as a source for AWS DMS](#CHAP_Source.MySQL.AmazonManaged).
+
+To check whether enhanced binlog is turned on, run the following SQL query:
+
+```sql
+SHOW STATUS LIKE 'aurora_enhanced_binlog';
+```
+
+The `Value` column shows `ACTIVE` when enhanced binlog is on and `DISABLED` when it is off.
+
+The following example output shows the result when enhanced binlog is on:
+
+```
++------------------------+--------+
+| Variable_name          | Value  |
++------------------------+--------+
+| Aurora_enhanced_binlog | ACTIVE |
++------------------------+--------+
+```
+
+If your cluster fails over to a reader instance in the same cluster, your task continues from its saved position.
+
+The following limitations apply when the source cluster uses enhanced binlog:
++ Aurora doesn't copy enhanced binlog files to cloned clusters, to clusters restored from a snapshot or to a point in time, or to Aurora global database secondary clusters. This also applies to a secondary cluster after a cross-Region failover or switchover promotes it. The new cluster starts a new binary log sequence, so a CDC task can't resume from its saved position on that cluster.
+
+  For example, a task that you point at a cloned cluster fails with MySQL error 1236. To continue replication, reload the tables or create a new task with full load and CDC. The original cluster isn't affected, and a new task can use the cloned or restored cluster as its source.
++ When many CDC tasks read from the same cluster, source commit latency can be higher than on a cluster that uses community MySQL binlog (enhanced binlog turned off). In AWS testing with 20 tasks, median and p99 commit latency were about 2 to 3 times higher. Increasing the `EventsPollInterval` endpoint setting to as much as 60 seconds can lower median commit latency, but it didn't lower peak latency in testing, and it can delay change capture when the source is idle. Monitor commit latency on the source. For more information, see [Endpoint settings when using MySQL as a source for AWS DMS](#CHAP_Source.MySQL.ConnectionAttrib).
+
 ## Limitations on using a MySQL database as a source for AWS DMS
 <a name="CHAP_Source.MySQL.Limitations"></a>
 
@@ -192,7 +226,6 @@ When using a MySQL database as a source, consider the following:
 + AWS DMS does not support DDL changes for partitioned tables for MySQL. To skip table suspension for partition DDL changes during CDC, set `skipTableSuspensionForPartitionDdl` to `true`.
 + AWS DMS only supports XA transactions in version 3.5.0 and higher. Previous versions do not support XA transactions. AWS DMS does not support XA transactions in MariaDB version 10.6 or higher For more information, see [Support for XA transactions](#CHAP_Source.MySQL.XA) following.
 + AWS DMS does not use GTIDs for replication, even if the source data contains them. 
-+ AWS DMS does not support Aurora MySQL enhanced binary log.
 + AWS DMS does not support binary log transaction compression.
 + AWS DMS does not propagate ON DELETE CASCADE and ON UPDATE CASCADE events for MySQL databases using the InnoDB storage engine. For these events, MySQL does not generate binlog events to reflect the cascaded operations on the child tables. Consequently, AWS DMS can't replicate the corresponding changes to the child tables. For more information, see [Indexes, Foreign Keys, or Cascade Updates or Deletes Not Migrated](CHAP_Troubleshooting.md#CHAP_Troubleshooting.MySQL.FKsAndIndexes).
 + AWS DMS does not capture changes to computed (`VIRTUAL` and `GENERATED ALWAYS`) columns. To work around this limitation, do the following:

@@ -26,6 +26,9 @@ GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER, CREATE VIEW, C
 
 In the preceding example, replace each {{user input placeholder}} with your own information.
 
+**Important**  
+Don't use the master user of your Amazon RDS DB instance or Aurora DB cluster as the database user for homogeneous data migrations. Instead, use the database user that you create with one of the preceding scripts. Make sure that only users you trust can create or change views, functions, and other objects in the target schemas.
+
 **Note**  
 In Amazon RDS, when you turn on automated backup for a MySQL/Maria database instance, you also turn on binary logging. When these settings are enabled, your data migration task may fail with the following error while creating secondary objects such as functions, procedures, and triggers on the target database. If your target database has binary logging enabled, then set `log_bin_trust_function_creators` to `true` in the database parameter group before starting the task.  
 
