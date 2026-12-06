@@ -107,7 +107,7 @@ To enable heap summary data collection by code, add `.withHeapSummary(true)` to 
 To enable heap summary data collection from the command line, refer to the following example.
 
 ```
--javaagent:/path/to/codeguru-profiler-java-agent-standalone-1.2.6.jar="profilingGroupName:myProfilingGroup,heapSummaryEnabled:true"
+-javaagent:/path/to/codeguru-profiler-java-agent-standalone-1.2.7.jar="profilingGroupName:myProfilingGroup,heapSummaryEnabled:true"
 ```
 
 To enable heap summary data collection using environment variables, set `AWS_CODEGURU_PROFILER_HEAP_SUMMARY_ENABLED` to `true`.

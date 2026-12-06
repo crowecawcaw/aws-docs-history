@@ -117,7 +117,7 @@ Follow these steps to run one of the sample applications. You select which sampl
 1. Run the demo.
 
    ```
-   java -javaagent:codeguru-profiler-java-agent-standalone-1.2.6.jar \
+   java -javaagent:codeguru-profiler-java-agent-standalone-1.2.7.jar \
      -jar target/DemoApplication-1.0-jar-with-dependencies.jar with-issues
    ```
 

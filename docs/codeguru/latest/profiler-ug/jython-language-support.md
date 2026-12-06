@@ -6,7 +6,7 @@ You can add support for the CodeGuru Profiler agent into your Jython application
 
 ```
 import sys
-sys.path.append("/path/to/codeguru-profiler-java-agent-1.2.6.jar")
+sys.path.append("/path/to/codeguru-profiler-java-agent-1.2.7.jar")
 from software.amazon.codeguruprofilerjavaagent import Profiler
 
 Profiler.builder()

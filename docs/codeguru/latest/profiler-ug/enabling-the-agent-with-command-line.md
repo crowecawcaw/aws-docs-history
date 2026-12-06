@@ -7,7 +7,7 @@ The command line option for integrating the CodeGuru Profiler agent is the easie
 ## Installation
 <a name="command-line-installation"></a>
 
-Download the [Amazon CodeGuru Profiler agent .jar file](https://d1osg35nybn3tt.cloudfront.net/com/amazonaws/codeguru-profiler-java-agent-standalone/1.2.6/codeguru-profiler-java-agent-standalone-1.2.6.jar).
+Download the [Amazon CodeGuru Profiler agent .jar file](https://d1osg35nybn3tt.cloudfront.net/com/amazonaws/codeguru-profiler-java-agent-standalone/1.2.7/codeguru-profiler-java-agent-standalone-1.2.7.jar).
 
 Save this to a location that is accessible from your JVM-based application.
 
@@ -23,7 +23,7 @@ The CodeGuru Profiler heap summary shows your application's heap usage over time
 Opt in to heap summary data collection by adding `heapSummaryEnabled:true`. The following example shows how to enable heap summary collection.
 
 ```
--javaagent:/path/to/codeguru-profiler-java-agent-standalone-1.2.6.jar="profilingGroupName:myProfilingGroup,heapSummaryEnabled:true"
+-javaagent:/path/to/codeguru-profiler-java-agent-standalone-1.2.7.jar="profilingGroupName:myProfilingGroup,heapSummaryEnabled:true"
 ```
 
 You can specify these options as an environment variable or as a command line option.
@@ -44,13 +44,13 @@ Your startup script using environment variables might look like the following.
 export AWS_CODEGURU_PROFILER_GROUP_NAME=MyProfilingGroup
 export AWS_CODEGURU_PROFILER_TARGET_REGION=us-west-2
 
-java -javaagent:/path/to/codeguru-profiler-java-agent-standalone-1.2.6.jar -jar MyApplication.jar
+java -javaagent:/path/to/codeguru-profiler-java-agent-standalone-1.2.7.jar -jar MyApplication.jar
 ```
 
 Alternatively, you can specify the configuration options by using the command line directly, as follows.
 
 ```
-java -javaagent:/path/to/codeguru-profiler-java-agent-standalone-1.2.6.jar=profilingGroupName:MyProfilingGroup,region:us-west-2 -jar MyApplication.jar
+java -javaagent:/path/to/codeguru-profiler-java-agent-standalone-1.2.7.jar=profilingGroupName:MyProfilingGroup,region:us-west-2 -jar MyApplication.jar
 ```
 
 The argument string can contain multiple parameters. Separate parameters with a comma (`,`). Each parameter is a key-value pair.
@@ -90,7 +90,7 @@ All the examples assume that you have set the profiling group name with an envir
 If you start your application using the `java` command, you can enable the CodeGuru Profiler agent in your application by adding the following `-javaagent` command line option. 
 
 ```
-java -javaagent:/path/to/codeguru-profiler-java-agent-standalone-1.2.6.jar -jar MyApplication.jar
+java -javaagent:/path/to/codeguru-profiler-java-agent-standalone-1.2.7.jar -jar MyApplication.jar
 ```
 
 ### Scala
@@ -99,7 +99,7 @@ java -javaagent:/path/to/codeguru-profiler-java-agent-standalone-1.2.6.jar -jar 
 If you start your application using the `scala` command, you can enable the CodeGuru Profiler agent in your application by adding the following `-J-javaagent` command line option. 
 
 ```
-scala -J-javaagent:/path/to/codeguru-profiler-java-agent-standalone-1.2.6.jar -jar MyScalaApplication.jar
+scala -J-javaagent:/path/to/codeguru-profiler-java-agent-standalone-1.2.7.jar -jar MyScalaApplication.jar
 ```
 
 ### Jython
@@ -108,7 +108,7 @@ scala -J-javaagent:/path/to/codeguru-profiler-java-agent-standalone-1.2.6.jar -j
 If you start your application using the `Jython` command, you can enable the CodeGuru Profiler agent in your application by adding the following `-J-javaagent` command line option. 
 
 ```
-jython -J-javaagent:/path/to/codeguru-profiler-java-agent-standalone-1.2.6.jar -jar MyJythonApplication.jar
+jython -J-javaagent:/path/to/codeguru-profiler-java-agent-standalone-1.2.7.jar -jar MyJythonApplication.jar
 ```
 
 ### ColdFusion
@@ -125,7 +125,7 @@ Enable profiling for ColdFusion applications by adding the `-javaagent` option t
 1. In the **JVM Arguments** field, add the following `-javaagent` argument. 
 
    ```
-   -javaagent:/path/to/codeguru-profiler-java-agent-standalone-1.2.6.jar
+   -javaagent:/path/to/codeguru-profiler-java-agent-standalone-1.2.7.jar
    ```
 
 1. Choose **Submit changes**, then restart your ColdFusion server.
@@ -136,7 +136,7 @@ Enable profiling for ColdFusion applications by adding the `-javaagent` option t
 Add the CodeGuru Profiler agent to the Geronimo startup options by adding the `-javaagent` command line option to the `JAVA_OPTS` environment variable before starting your Geronimo instance. 
 
 ```
-export JAVA_OPTS="$JAVA_OPTS -javaagent:/path/to/codeguru-profiler-java-agent-standalone-1.2.6.jar"
+export JAVA_OPTS="$JAVA_OPTS -javaagent:/path/to/codeguru-profiler-java-agent-standalone-1.2.7.jar"
 geronimo run
 ```
 
@@ -146,7 +146,7 @@ geronimo run
 Add the `-javaagent` command line option to the `SOLR_OPTS` variable in your SOLR startup configuration script, `/path/to/solr/bin/solr.in.sh`, by appending the following lines to it and adjusting them to your environment.
 
 ```
-SOLR_OPTS="$SOLR_OPTS -javaagent:/path/to/codeguru-profiler-java-agent-standalone-1.2.6.jar"
+SOLR_OPTS="$SOLR_OPTS -javaagent:/path/to/codeguru-profiler-java-agent-standalone-1.2.7.jar"
 ```
 
 ### Tomcat
@@ -155,13 +155,13 @@ SOLR_OPTS="$SOLR_OPTS -javaagent:/path/to/codeguru-profiler-java-agent-standalon
 Add the `-javaagent` command line option to the `JAVA_HOME` environment variable in Tomcat’s startup script, `/path/to/tomcat/bin/catalina.sh`.
 
 ```
-JAVA_OPTS="$JAVA_OPTS -javaagent:/path/to/codeguru-profiler-java-agent-standalone-1.2.6.jar"
+JAVA_OPTS="$JAVA_OPTS -javaagent:/path/to/codeguru-profiler-java-agent-standalone-1.2.7.jar"
 ```
 
 ### Glassfish
 <a name="javaagent-glassfish"></a>
 
-1. Add `<jvm-options>-javaagent:~/codeguru-profiler-java-agent-standalone-1.2.6.jar</jvm-options>` below the `java-config` tag.
+1. Add `<jvm-options>-javaagent:~/codeguru-profiler-java-agent-standalone-1.2.7.jar</jvm-options>` below the `java-config` tag.
 
 1. Start your domain, `./bin/asadmin start-domain domain1`.
 
@@ -178,21 +178,21 @@ sun.security.ssl.Handshaker.receiveChangeCipherSpec()
 1. Add the following to `/appName/build.groovy`.
 
    ```
-   tasks.withType(JavaExec) { jvmArgs "-javaagent:/path/to/codeguru-profiler-java-agent-standalone-1.2.6.jar" }
+   tasks.withType(JavaExec) { jvmArgs "-javaagent:/path/to/codeguru-profiler-java-agent-standalone-1.2.7.jar" }
    ```
 
 1. Start the **grails run-app** application.
 
 ### Jetty
 <a name="javaagent-jetty"></a>
-+ Append `-javaagent:~/codeguru-profiler-java-agent-standalone-1.2.6.jar` to the startup script.
++ Append `-javaagent:~/codeguru-profiler-java-agent-standalone-1.2.7.jar` to the startup script.
 
 ### Play
 <a name="javaagent-play"></a>
 + Append the following to your startup script, and then run the following.
 
   ```
-  ./sbt -J-javaagent:~/codeguru-profiler-java-agent-standalone-1.2.6.jar "run 8080"
+  ./sbt -J-javaagent:~/codeguru-profiler-java-agent-standalone-1.2.7.jar "run 8080"
   ```
 
 ### Resin
@@ -200,7 +200,7 @@ sun.security.ssl.Handshaker.receiveChangeCipherSpec()
 + Add the following to your configuration file.
 
   ```
-  <server-default><jvm-arg>-javaagent:~/codeguru-profiler-java-agent-standalone-1.2.6.jar</jvm-arg>
+  <server-default><jvm-arg>-javaagent:~/codeguru-profiler-java-agent-standalone-1.2.7.jar</jvm-arg>
   ```
 
 ### Spring Boot
@@ -208,7 +208,7 @@ sun.security.ssl.Handshaker.receiveChangeCipherSpec()
 + Run the server with the `javaagent`.
 
   ```
-  java -javaagent:~/codeguru-profiler-java-agent-standalone-1.2.6.jar -jar demo-0.0.1-SNAPSHOT.jar
+  java -javaagent:~/codeguru-profiler-java-agent-standalone-1.2.7.jar -jar demo-0.0.1-SNAPSHOT.jar
   ```
 
 ### Tanuki Wrapper
@@ -216,7 +216,7 @@ sun.security.ssl.Handshaker.receiveChangeCipherSpec()
 + Add the following code to `wrapper.conf`.
 
   ```
-  <NON_DUPLICATE_NUMBER_IN_ADDITIONAL_PARAM_LIST>=-javaagent:~/codeguru-profiler-java-agent-standalone-1.2.6.jar
+  <NON_DUPLICATE_NUMBER_IN_ADDITIONAL_PARAM_LIST>=-javaagent:~/codeguru-profiler-java-agent-standalone-1.2.7.jar
   ```
 
 ### Websphere Liberty Profile
@@ -224,7 +224,7 @@ sun.security.ssl.Handshaker.receiveChangeCipherSpec()
 + Append the following path to `jvm.options`.
 
   ```
-  -javaagent:~/codeguru-profiler-java-agent-standalone-1.2.6.jar
+  -javaagent:~/codeguru-profiler-java-agent-standalone-1.2.7.jar
   ```
 
 ### Spark

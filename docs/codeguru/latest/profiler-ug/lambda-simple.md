@@ -15,13 +15,13 @@ For information about setting environment variables in the AWS Lambda console, s
 Add a layer to your Lambda function using the following layer ARN. For more information on Lambda layers, see [AWS Lambda Layers](https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html#configuration-layers-using).
 
 ```
-arn:aws:lambda:{{LAMBDA-FUNCTION-REGION-CODE}}:157417159150:layer:AWSCodeGuruProfilerJavaAgentLayer:12
+arn:aws:lambda:{{LAMBDA-FUNCTION-REGION-CODE}}:157417159150:layer:AWSCodeGuruProfilerJavaAgentLayer:13
 ```
 
 For example, if your Lambda function is in Region `us-east-1`, then the ARN would be the following.
 
 ```
-arn:aws:lambda:us-east-1:157417159150:layer:AWSCodeGuruProfilerJavaAgentLayer:12
+arn:aws:lambda:us-east-1:157417159150:layer:AWSCodeGuruProfilerJavaAgentLayer:13
 ```
 
 The CodeGuru Profiler heap summary is an optional feature that shows your application's heap usage over time. For more information on the heap summary, see [Understanding the heap summary](working-with-visualizations-heap-summary.md).
