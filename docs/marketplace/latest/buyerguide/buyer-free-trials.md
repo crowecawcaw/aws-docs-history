@@ -44,13 +44,13 @@ If you bought with AWS Marketplace Express Checkout, see [Free trials with Expre
 ## Free trials for products integrated with AWS Services
 <a name="free-trials-for-new-product-types"></a>
 
-Some RTB Fabric module products on AWS Marketplace offer free trials. A product that offers a free trial shows a free trial badge on its product detail page. The seller sets the length of the trial and any quantity that's included.
+Some RTB Fabric module, ECR Public, and SSE Connect products on AWS Marketplace offer free trials. A product that offers a free trial shows a free trial badge on its product detail page. The seller sets the length of the trial and any quantity that's included.
 
 To start a free trial, choose **Try for free** on the product detail page.
 
-A free trial of a contract product is a separate offer from the paid contract.
+A free trial of a contract product is a separate offer from the paid contract. For SSE Connect products, a free quantity can also be included as part of the public pay-as-you-go offer.
 
-When the trial ends, it expires and doesn't convert to a paid agreement. To keep access, subscribe to a paid offer or accept a private offer before the trial ends.
+When a contract free trial ends, it expires and doesn't convert to a paid agreement. To keep access, subscribe to a paid offer or accept a private offer before the trial ends. For SSE Connect products, a pay-as-you-go (usage-based) free trial converts automatically to a paid subscription when the trial ends, and your access continues.
 
 You can have one free trial per AWS account for each product. You're responsible for any AWS infrastructure charges that you incur during the trial.
 

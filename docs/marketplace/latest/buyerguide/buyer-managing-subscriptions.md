@@ -101,6 +101,6 @@ For more information about auto-renewal, see [Auto-renewal for private offers](b
 ## Ending a free trial
 <a name="ending-a-free-trial"></a>
 
-For RTB Fabric module and SaaS products that include a contract free trial, your access ends when the trial ends, because a contract free trial doesn't convert to a paid agreement. For SaaS products, a pay-as-you-go free trial converts automatically to a paid subscription when the trial ends.
+For RTB Fabric module, ECR Public, SSE Connect, and SaaS products that include a contract free trial, your access ends when the trial ends, because a contract free trial doesn't convert to a paid agreement. For SSE Connect and SaaS products, a pay-as-you-go free trial converts automatically to a paid subscription when the trial ends.
 
 For a contract agreement, whether from a public or a private offer, you can't cancel the agreement yourself. To cancel, contact the seller. The seller cancels the agreement, including public-offer agreements, and issues any refund from AWS Partner Central, and you approve the request in the AWS Marketplace console. You can also contact AWS Support.

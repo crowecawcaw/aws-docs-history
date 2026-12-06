@@ -11,4 +11,4 @@ If you're unable to access an instance type or AWS Region, it may not have been 
 
 For AWS Marketplace products with complex topologies, the **Custom Launch** view provides a **Launch with CloudFormation Console** option that loads the product in the CloudFormation console with the appropriate CloudFormation template. You can then follow the steps in the CloudFormation console wizard to create the cluster of AMIs and associated AWS resources for that product. 
 
-RTB Fabric module products aren't launched from AWS Marketplace. For what to do after you subscribe, see the RTB Fabric module product page under [Product types available in AWS Marketplace](buyer-product-types.md).
+RTB Fabric module, ECR Public, and SSE Connect products aren't launched from AWS Marketplace. For what to do after you subscribe, see each product type's page under [Product types available in AWS Marketplace](buyer-product-types.md).

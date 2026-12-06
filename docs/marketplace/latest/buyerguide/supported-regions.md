@@ -47,4 +47,6 @@ For software products, the seller chooses which AWS Regions to make their softwa
   + Israel (Tel Aviv)
   + Middle East (UAE)
 
+Data as a Service (DaaS) products are available in all AWS Regions where AWS Marketplace is available, except the AWS GovCloud (US) Regions and other special Regions.
+
 For more information about supported Regions for data products, see [AWS Data Exchange endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/dataexchange.html) in the *AWS General Reference*. 

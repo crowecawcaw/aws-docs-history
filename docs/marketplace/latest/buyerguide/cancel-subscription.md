@@ -10,7 +10,7 @@ How you cancel an AWS Marketplace subscription depends on the type of agreement:
 **Note**  
 Canceling stops future charges from being generated. It doesn't automatically refund charges on invoices that have already been issued, and refunds aren't automatic — you have to request them. If you canceled a public contract within 48 hours of purchase, contact AWS Customer Service to request a full refund. For pay-as-you-go (usage-based) subscriptions, you remain responsible for usage you already incurred. In all other cases, including private offers and cancellations more than 48 hours after purchase, contact the seller of record to request a refund. For more information, see [Refunds and cancellations in AWS Marketplace](buyer-refunds.md).
 
-The following sections explain how to cancel Amazon Machine Image (AMI), Container product, Machine Learning, Software as a Service (SaaS), and RTB Fabric module subscriptions directly from the AWS Marketplace console. For AWS Marketplace Express Checkout purchases, you use [My Account](https://expresscheckout.marketplace.aws.com/subscriptions) on the AWS Marketplace Express Checkout catalog.
+The following sections explain how to cancel Amazon Machine Image (AMI), Container product, Machine Learning, Software as a Service (SaaS), RTB Fabric module, ECR Public, and SSE Connect subscriptions directly from the AWS Marketplace console. For AWS Marketplace Express Checkout purchases, you use [My Account](https://expresscheckout.marketplace.aws.com/subscriptions) on the AWS Marketplace Express Checkout catalog.
 
 To cancel a Data as a Service (DaaS) subscription, see [Canceling a DaaS subscription](buyer-daas-products.md#buyer-daas-cancel).
 
@@ -19,7 +19,8 @@ To cancel a Data as a Service (DaaS) subscription, see [Canceling a DaaS subscri
 + [Canceling a container subscription](#cancel-container-subscription)
 + [Canceling your machine learning subscription](#cancel-machine-learning-subscription)
 + [Canceling your SaaS subscription](#cancel-saas-subscription)
-+ [Canceling an RTB Fabric module subscription](#cancel-new-product-types-subscription)
++ [Managing Amazon Bedrock model access](#cancel-bedrock-model-access)
++ [Canceling an RTB Fabric module, ECR Public, or SSE Connect subscription](#cancel-new-product-types-subscription)
 + [Canceling an Express Checkout subscription](#cancel-express-checkout-subscription)
 
 ## Canceling your AMI subscription
@@ -134,10 +135,16 @@ The process for canceling your SaaS subscription varies depending on the type of
 
 1. Choose the **Modify renewal** tab, then choose **Cancel renewal**.
 
-## Canceling an RTB Fabric module subscription
+## Managing Amazon Bedrock model access
+<a name="cancel-bedrock-model-access"></a>
+
+For information about canceling or blocking access to third-party foundation models in Amazon Bedrock, see [Request access to models](https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html) in the *Amazon Bedrock User Guide*.
+
+## Canceling an RTB Fabric module, ECR Public, or SSE Connect subscription
 <a name="cancel-new-product-types-subscription"></a>
 
 How you cancel depends on the pricing of your subscription:
++ For SSE Connect subscriptions with pay-as-you-go pricing, you can cancel directly from the AWS Marketplace console at any time.
 + For a contract agreement, whether from a public or a private offer, you can't cancel the agreement yourself. To cancel, contact the seller. The seller cancels the agreement, including public-offer agreements, and issues any refund from AWS Partner Central, and you approve the request in the AWS Marketplace console. You can also contact AWS Support.
 + If your subscription is a free trial, see [Ending a free trial](buyer-managing-subscriptions.md#ending-a-free-trial).
 
@@ -157,7 +164,10 @@ Canceling stops future charges. To request a refund, see [Refunds and cancellati
 
 1. In the **Cancel subscription** dialog box, enter **confirm**, then choose **Yes, cancel subscription**.
 
-After you cancel, the RTB Fabric module stops serving traffic.
+After you cancel, what happens depends on the product type:
++ **RTB Fabric module** – The module stops serving traffic.
++ **ECR Public** – New image pulls are refused. Images that you already pulled remain available.
++ **SSE Connect** – The connection isn't deleted. To remove it, use the AWS VPC SSE Connect console.
 
 ## Canceling an Express Checkout subscription
 <a name="cancel-express-checkout-subscription"></a>

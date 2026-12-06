@@ -49,6 +49,8 @@ The following links take you to the [AWS Managed Policy Reference](https://docs.
 + [AWSPrivateMarketplaceAdminFullAccess](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSPrivateMarketplaceAdminFullAccess.html)
 + [AWSMarketplaceFullAccess](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSMarketplaceFullAccess.html)
 
+For Data as a Service (DaaS) products, buyers also need the `aws-marketplace:GetDeploymentConfiguration` permission. The `AWSMarketplaceManageSubscriptions` and `AWSMarketplaceFullAccess` managed policies include it.
+
 AWS Marketplace also provides specialized managed policies for specific scenarios. For a full list of AWS managed policies for AWS Marketplace buyers, as well as descriptions of what permissions they provide, see [AWS managed policies for AWS Marketplace buyers](buyer-security-iam-awsmanpol.md) in this section.
 
 ## Permissions for working with License Manager

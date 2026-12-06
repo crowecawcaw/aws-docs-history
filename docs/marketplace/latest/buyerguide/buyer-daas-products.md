@@ -35,7 +35,7 @@ After you subscribe, you set up your account with the seller to get access to th
 ## Accessing your data after you subscribe
 <a name="buyer-daas-access"></a>
 
-After you subscribe, you finish setup on the seller's website, where you create an account or sign in. You don't need any additional permissions to do this.
+After you subscribe, you finish setup on the seller's website, where you create an account or sign in. To open the **Set up your account** page, your IAM identity needs the `aws-marketplace:GetDeploymentConfiguration` permission. The `AWSMarketplaceManageSubscriptions` and `AWSMarketplaceFullAccess` managed policies include it.
 
 **To access a DaaS product that you subscribed to**
 
@@ -46,6 +46,8 @@ After you subscribe, you finish setup on the seller's website, where you create 
 1. Choose **Set up your account**. AWS Marketplace opens the seller's website, where you create an account or sign in.
 
 To return to the **Set up your account** page later, open the product's procurement page, or find the product in your subscriptions in the AWS Marketplace console.
+
+If the **Set up your account** page shows an **Access denied** message, your IAM identity is missing a permission that the page needs. The message names the permission, for example `aws-marketplace:GetDeploymentConfiguration`. Copy the error text from the message and send it to your AWS administrator. For more information, see [Controlling access to AWS Marketplace subscriptions](buyer-iam-users-groups-policies.md).
 
 ## DaaS free trials
 <a name="buyer-daas-free-trials"></a>

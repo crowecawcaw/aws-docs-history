@@ -41,12 +41,15 @@ The following table summarizes the key differences between the AWS Marketplace a
 
 The following product types are available for purchase in AWS Marketplace in the AWS ESC:
 + **SaaS products**: All SaaS pricing models: Free, subscription, contract, and contract with consumption.
-+ **AMI-based products**: Amazon Machine Images with various pricing options: Free, Paid hourly or hourly annual.
++ **AMI-based products**: Amazon Machine Images (AMIs) with free, hourly, hourly annual, contract, usage-based (custom metering), or Bring Your Own License (BYOL) pricing. AMIs with an AWS CloudFormation template have free, hourly, or hourly annual pricing.
++ **Container products**: Container images that you deploy on Amazon ECS or Amazon EKS, with free, hourly, hourly annual, usage-based (custom metering), monthly, Bring Your Own License (BYOL), or contract pricing.
 
 ### Private offers
 <a name="private-offers-esc-buyer"></a>
 
  Sellers can extend private offers to your ESC account with custom pricing and terms. To receive a private offer, provide the seller with your ESC partition AWS account ID. Private offers for ESC products are denominated in EUR by default, though sellers may also extend USD private offers. Your account must be in the ESC partition ( `aws-eusc` ) to accept an ESC private offer. 
+
+A private offer can include an installment plan, which splits the contract total into up to 86 scheduled payments. Installment plans can be in EUR or USD.
 
 ### Billing and Invoicing
 <a name="billing-invoicing-esc-buyer"></a>

@@ -2,7 +2,7 @@
 
 # Product types available in AWS Marketplace
 
-AWS Marketplace includes popular open source and commercial software, as well as free and paid data products. These products are available in different ways: as individual Amazon Machine Images (AMIs), as a cluster of AMIs deployed through an AWS CloudFormation template, as software as a service (SaaS), as Data as a Service (DaaS), as professional services, as modules for AWS RTB Fabric, and as AWS Data Exchange data products.
+AWS Marketplace includes popular open source and commercial software, as well as free and paid data products. These products are available in different ways: as individual Amazon Machine Images (AMIs), as a cluster of AMIs deployed through an AWS CloudFormation template, as software as a service (SaaS), as Data as a Service (DaaS), as professional services, as modules for AWS RTB Fabric, as premium container images in Amazon ECR Public, as security service edges for Amazon VPC SSE Connect, and as AWS Data Exchange data products.
 
 For more details about these product types, see the following topics:
 + [AMI-based products](buyer-server-products.md) (including AMI and private image products)

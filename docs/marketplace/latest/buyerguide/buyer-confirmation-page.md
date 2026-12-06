@@ -14,4 +14,4 @@ From the confirmation page, you can:
 + Set up your account on the seller's website (for SaaS products).
 + Launch the software or continue to configuration (for AMI and container products).
 + View your subscription in the AWS Marketplace console.
-+ Follow the usage instructions for the product (for RTB Fabric module products): deploy the module in the RTB Fabric console.
++ Follow the usage instructions for the product (for RTB Fabric module, ECR Public, and SSE Connect products): deploy the module in the RTB Fabric console, authenticate to Amazon ECR Public and pull the images, or activate the connection in the AWS VPC SSE Connect console.
