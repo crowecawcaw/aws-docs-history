@@ -18,6 +18,7 @@ Before installing the AWS Replication Agent on your source servers, ensure that 
   + [Supported Windows operating systems.](Supported-Operating-Systems-Windows.md)
   + [Supported Linux operating systems.](Supported-Operating-Systems-Linux.md)
 + Ensure that your setup meets all replication networking requirements. [Learn more about network requirements.](preparing-environments.md)
++ If your Amazon EC2 instance uses Amazon EBS Multi-AZ volumes, see the additional requirements in [Requirements for Amazon EBS Multi-AZ volumes](ebs-multi-az-requirements.md).
 + Ensure MAC address stability – ensure that the MAC addresses of the source servers do not change upon a reboot or any other common changes in your network environment. AWS Elastic Disaster Recovery calculates the unique ID of the source server from the MAC address. When a MAC address changes, AWS Elastic Disaster Recovery is no longer able to correctly identify the source server. Consequently, replication stops. If this happens, you need to reinstall the AWS Replication Agent and start replication from the beginning. 
 
   

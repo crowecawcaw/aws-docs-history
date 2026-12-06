@@ -220,6 +220,8 @@ You can now perform Elastic Disaster Recovery operations for the source servers,
 You will not be able to edit the replication settings and disks for individual extended source servers from the target account. You must edit these from the staging account. 
 **Note**  
 The AWS Replication Agent will stop replicating automatically after failing back from a recovery instance of an extended source server to the original server. 
+**Note**  
+You can't use reversed replication for some extended source servers whose original server is in a different AWS Region. See [Performing a cross-account failback](failback-failover-cross-account.md). 
 
 ## Removing an extended source server
 <a name="remove-extended"></a>

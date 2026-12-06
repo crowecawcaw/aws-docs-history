@@ -16,6 +16,7 @@ This topic covers errors that you might encounter during or after installing the
 + [DRS-INST-022: Failed to create system user](#error-user-creation-failed)
 + [DRS-INST-025: Permission denied when loading kernel driver](#error-selinux-secure-boot)
 + [DRS-INST-027: Driver update environment file could not be prepared](#error-driver-update-env-prepare)
++ [DRS-INST-028: Could not remove files left by an earlier installation](#error-legacy-files-cleanup)
 + [DRS-INST-914: Invalid driver state location](#error-driver-state-location)
 + [DRS-INST-915: Invalid disk path format](#error-disk-path-format)
 + [DRS-INST-916: Multipath disk detection failure](#error-multipath)
@@ -404,6 +405,35 @@ The installer prints the following text before the error code:
    ```
 
 1. Run the AWS Replication Agent installer again.
+
+## DRS-INST-028: Could not remove files left by an earlier installation
+<a name="error-legacy-files-cleanup"></a>
+
+**Error message:** `Error code: DRS-INST-028 - Could not remove files left by an earlier installation`
+
+**Cause:** An earlier installation of the agent left runtime files in `/var/lib/aws-replication-agent`, and another user, usually `root`, owns them. The installer removes these files before it continues so that the agent can create them again. The installer cannot remove one of them, for example because the file system is read-only or the file has the immutable attribute.
+
+**Resolution:** To let the installation continue, remove the files as root and run the installer again. The agent creates the files again when it starts.
+
+1. Remove the runtime files:
+
+   ```bash
+   $ sudo rm -f /var/lib/aws-replication-agent/shutdown_pipe \
+       /var/lib/aws-replication-agent/aws-replication-prepare.env \
+       /var/lib/aws-replication-agent/aws-replication-prepare.env.tmp
+   ```
+
+1. If the command fails, check whether the file system is mounted read-only or the files have the immutable attribute:
+
+   ```bash
+   $ findmnt -T /var/lib/aws-replication-agent
+   $ lsattr /var/lib/aws-replication-agent/shutdown_pipe \
+       /var/lib/aws-replication-agent/aws-replication-prepare.env
+   ```
+
+   If the `OPTIONS` column includes `ro`, remount the file system with write permissions. If the `lsattr` output includes `i`, remove the attribute with `sudo chattr -i`. Then run the `rm` command again.
+
+1. Run the agent installer again.
 
 ## DRS-INST-914: Invalid driver state location
 <a name="error-driver-state-location"></a>

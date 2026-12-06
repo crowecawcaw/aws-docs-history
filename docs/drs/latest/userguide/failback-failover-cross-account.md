@@ -16,6 +16,14 @@
 
  Starting reversed replication involves copying the data from the EC2 recovered instances (B3) to the original account and region, an operation that takes time and possibly incurs cross-Region data transfer costs if the source region differs from the recovery region. 
 
+**Note**  
+You can't use reversed replication for a recovery instance when all of the following are true:  
+You launched the recovery instance from an [extended source server](multi-account.md#multi-account-target).
+Your staging account is different from your recovery account.
+Your original server is in a different AWS Region from your staging and recovery Region.
+If you start reversed replication for such a recovery instance, the request fails.  
+To return your workload to the original account and Region, see [Installing the AWS Replication Agent](agent-installation.md). If the agent targets the original account and Region, the recovery instance becomes a new source server in that account. You can then launch a recovery instance from that source server in the original account. The result is the same as a failback, but you don't reverse replication to the original source server.
+
  Once replication has reached a healthy state, failing back to the source account (after starting reversed replication) is possible using the DRS console on the source account and region, assuming DRS has been initialized in the source account and region. 
 
 **Important**  

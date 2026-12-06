@@ -21,6 +21,16 @@ This topic covers platform-agnostic installation errors related to AWS credentia
 + [DRS-INST-912: Operating system is not supported](#error-unsupported-os)
 + [DRS-INST-913: Invalid endpoint](#error-invalid-endpoint)
 + [DRS-INST-918: Operating system has reached its end of life](#error-end-of-life-os)
++ [DRS-INST-923: Agent volume is not an Amazon EBS volume](#error-maz-agent-disk-not-ebs)
++ [DRS-INST-924: Multi-AZ requires an Amazon EC2 instance](#error-maz-agent-disk-not-ec2)
++ [DRS-INST-925: Installer could not read the agent volume ID](#error-maz-agent-disk-unresolved)
++ [DRS-INST-926: Agent volume layout not supported](#error-maz-agent-disk-mount)
++ [DRS-INST-927: Instance is not a Nitro-based instance](#error-maz-agent-disk-not-nitro)
++ [DRS-INST-928: Agent volume not replicated](#error-maz-agent-disk-not-reported)
++ [DRS-INST-929: Multi-AZ not confirmed by the service](#error-maz-not-confirmed)
++ [Registration refused because of Amazon EBS Multi-AZ volumes](#error-maz-registration-refused)
++ [Could not verify the Amazon EBS Multi-AZ status of the attached volumes](#error-maz-volumes-not-verified)
++ [AWS Elastic Disaster Recovery could not use its service-linked role](#error-maz-service-linked-role)
 + [Account setup errors](#common-account-setup-errors)
 
 ## DRS-INST-007: Reboot required after uninstallation
@@ -284,6 +294,138 @@ On Windows, open a Command Prompt or PowerShell window with **Run as administrat
 **Cause:** The operating system of the source server has passed the end-of-life date published by its vendor. AWS Elastic Disaster Recovery does not accept new source servers on an operating system that the vendor no longer supports. Unsupported operating systems can no longer receive security or compatibility fixes.
 
 **Resolution:** Upgrade the source server to an operating system version that its vendor still supports. Then run the installer again. Source servers that were already registered before the end-of-life date continue to replicate, and can be recovered while they have an approved exception.
+
+## DRS-INST-923: Agent volume is not an Amazon EBS volume
+<a name="error-maz-agent-disk-not-ebs"></a>
+
+**Error message**  
+The installer shows the following error: `Error code: DRS-INST-923 - Agent state disk is not an EBS volume`
+
+**Cause**  
+You used `--multi-az-enabled-volumes`, but a volume that holds agent files is not an Amazon EBS volume. For example, it is an instance store volume. You cannot use instance store volumes as Multi-AZ volumes. For more information about the volumes that hold agent files, see [Requirements for Amazon EBS Multi-AZ volumes](ebs-multi-az-requirements.md).
+
+**Resolution**  
+Make sure that the volumes that hold agent files are Amazon EBS Multi-AZ volumes. Otherwise, install without `--multi-az-enabled-volumes`.
+
+## DRS-INST-924: Multi-AZ requires an Amazon EC2 instance
+<a name="error-maz-agent-disk-not-ec2"></a>
+
+**Error message**  
+The installer shows the following error: `Error code: DRS-INST-924 - Multi-AZ requires an EC2 instance`
+
+**Cause**  
+You used `--multi-az-enabled-volumes` on a machine that is not an Amazon EC2 instance. Multi-AZ is a feature of Amazon EBS volumes that are attached to Amazon EC2 instances.
+
+**Resolution**  
+Run the installer again without `--multi-az-enabled-volumes`.
+
+## DRS-INST-925: Installer could not read the agent volume ID
+<a name="error-maz-agent-disk-unresolved"></a>
+
+**Error message**  
+The installer shows the following error: `Error code: DRS-INST-925 - Agent state disk volume ID could not be read`
+
+**Cause**  
+The installer could not read the Amazon EBS volume ID of a volume that holds agent files. This error might be temporary. It also occurs when the installer does not run with root permission on Linux or Administrator permission on Windows. For more information about the volumes that hold agent files, see [Requirements for Amazon EBS Multi-AZ volumes](ebs-multi-az-requirements.md).
+
+**Resolution**  
+To resolve this error, complete the following steps:
+
+1. Verify that you run the installer with root permission on Linux or Administrator permission on Windows.
+
+1. Run the installer again. Because this error might be temporary, running the installer again might also resolve it.
+
+## DRS-INST-926: Agent volume layout not supported
+<a name="error-maz-agent-disk-mount"></a>
+
+**Error message**  
+The installer shows the following error: `Error code: DRS-INST-926 - Agent state volume layout not supported`
+
+**Cause**  
+A volume that holds agent files has a layout that the installer cannot match to its Amazon EBS volumes. On Windows, the volume is mounted into a folder and has no drive letter. On Linux, the volume is a multipath device that does not map to a single Amazon EBS volume.
+
+**Resolution**  
+On Windows, install the agent on a volume that has a drive letter. On Linux, keep the agent files off multipath devices that do not map to a single Amazon EBS volume.
+
+## DRS-INST-927: Instance is not a Nitro-based instance
+<a name="error-maz-agent-disk-not-nitro"></a>
+
+**Error message**  
+The installer shows the following error: `Error code: DRS-INST-927 - Agent state disk has no NVMe identity`
+
+**Cause**  
+The instance is not a Nitro-based instance. You can use Amazon EBS Multi-AZ volumes only with Nitro-based instances.
+
+**Resolution**  
+Run the installer on a Nitro-based instance, or install without `--multi-az-enabled-volumes`.
+
+## DRS-INST-928: Agent volume not replicated
+<a name="error-maz-agent-disk-not-reported"></a>
+
+**Error message**  
+The installer shows the following error: `Error code: DRS-INST-928 - Agent state disk not reported`
+
+**Cause**  
+A volume that holds agent files is not in the list of volumes to replicate. This error occurs when you use `--force-volumes` and `--devices` does not include that volume. For more information about the volumes that hold agent files, see [Requirements for Amazon EBS Multi-AZ volumes](ebs-multi-az-requirements.md).
+
+**Resolution**  
+Add the volume to `--devices`, or run the installer without `--force-volumes`.
+
+## DRS-INST-929: Multi-AZ not confirmed by the service
+<a name="error-maz-not-confirmed"></a>
+
+**Error message**  
+The installer shows the following error: `Error code: DRS-INST-929 - Multi-AZ not confirmed by the service`
+
+**Cause**  
+You used `--multi-az-enabled-volumes`, but AWS Elastic Disaster Recovery does not support Amazon EBS Multi-AZ volumes in this AWS Region. AWS Elastic Disaster Recovery registered the source server without Multi-AZ support.
+
+**Resolution**  
+Run the installer again without `--multi-az-enabled-volumes`, or contact AWS Support.
+
+## Registration refused because of Amazon EBS Multi-AZ volumes
+<a name="error-maz-registration-refused"></a>
+
+**Error message**  
+The installer shows the following error: `The source server registration was refused because of this server's EBS Multi-AZ volumes.` The next line of the message names the reason.
+
+**Cause**  
+You used `--multi-az-enabled-volumes`, and AWS Elastic Disaster Recovery could not register the source server with Multi-AZ support. The reason in the message names the cause. The following are examples of causes:
++ The root volume is not an Amazon EBS Multi-AZ volume.
++ A volume that holds agent files is not an Amazon EBS Multi-AZ volume.
++ The root volume or a volume that holds agent files is excluded from replication.
++ A volume that holds agent files has a different standby Availability Zone than the root volume.
++ An Amazon EBS Multi-AZ volume has Multi-Attach turned on.
++ You installed the agent with access keys instead of the credentials of the instance profile.
+
+AWS Elastic Disaster Recovery also refuses the registration when it cannot check the volumes.
+
+**Resolution**  
+If the message says that the error is usually temporary, run the installer again. Otherwise, fix the cause that the message names, and run the installer again. For more information about the requirements, see [Requirements for Amazon EBS Multi-AZ volumes](ebs-multi-az-requirements.md).
+
+## Could not verify the Amazon EBS Multi-AZ status of the attached volumes
+<a name="error-maz-volumes-not-verified"></a>
+
+**Error message**  
+The installer shows an error that includes the following message: `Could not verify the EBS Multi-AZ status of the attached volumes. Retry the operation.`
+
+**Cause**  
+AWS Elastic Disaster Recovery could not read the volumes of the Amazon EC2 instance when it registered the source server. This can happen even if you do not use Amazon EBS Multi-AZ volumes.
+
+**Resolution**  
+Run the installer again.
+
+## AWS Elastic Disaster Recovery could not use its service-linked role
+<a name="error-maz-service-linked-role"></a>
+
+**Error message**  
+The installer shows an error that includes the following message: `DRS could not use its service-linked role (AWSServiceRoleForElasticDisasterRecovery) to read the instance's volumes. If the role was deleted, initialize DRS in this Region again (InitializeService, or the DRS console) to recreate it, then retry.`
+
+**Cause**  
+The `AWSServiceRoleForElasticDisasterRecovery` service-linked role was deleted or cannot be used. AWS Elastic Disaster Recovery uses this role to read the volumes of the Amazon EC2 instance when it registers the source server. This can happen even if you do not use Amazon EBS Multi-AZ volumes.
+
+**Resolution**  
+Initialize AWS Elastic Disaster Recovery again in this AWS Region to recreate the role. Then run the installer again.
 
 ## Account setup errors
 <a name="common-account-setup-errors"></a>

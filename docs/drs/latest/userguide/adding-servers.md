@@ -14,3 +14,4 @@ Add source servers to AWS Elastic Disaster Recovery by installing the AWS Replic
 + [AWS DRS supported Linux operating systems](Supported-Operating-Systems-Linux.md)
 + [Installing the AWS Replication Agent](agent-installation.md)
 + [Adding instances from the Amazon EC2 Console](adding-servers-from-aws-instances.md)
++ [Continuing replication after an Amazon EBS Multi-AZ volume failover](ebs-multi-az.md)

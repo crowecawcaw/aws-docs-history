@@ -28,6 +28,9 @@ Specify exactly which disks to replicate.
 **--force-volumes**  
 This parameter must be used with the *--no-prompt* parameter. This parameter cancels the automatic detection of physical disks to replicate. You need to specify the exact disks to replicate using the *--devices* parameter (including the root disk, failure to specify the root disk causes replication to fail). This parameter should only be used as a troubleshooting tool if the *--devices* parameter fails to identify the disks correctly.
 
+**--multi-az-enabled-volumes**  
+Use this parameter when you install the agent on an Amazon EC2 instance that uses Amazon EBS Multi-AZ volumes. This parameter takes no value. If you use this parameter and AWS Elastic Disaster Recovery cannot register the source server with Multi-AZ support, the installation stops with an error. For more information about the requirements, see [Continuing replication after an Amazon EBS Multi-AZ volume failover](ebs-multi-az.md).
+
 **--tags**  
  Use this parameter to add resource tags to the source server. Use a space to separate each tag.   
 

@@ -89,6 +89,11 @@ Causes of rescans include:
 + The AWS Replication Agent installer replaces the replication driver that is running on the source server. The installer shows a message before the rescan starts.
 + AWS Elastic Disaster Recovery starts a rescan, such as when it does not give the agent a point to resume replication from or asks the agent to rescan.
 
+## Does replication continue after an Amazon EBS Multi-AZ volume failover?
+<a name="faq-ebs-multi-az"></a>
+
+Yes, if the source server meets the requirements. The Amazon EBS Multi-AZ volumes of an Amazon EC2 source server can fail over to a standby instance. AWS Elastic Disaster Recovery then continues replicating the same source server from the standby instance. For more information about the requirements and the procedure, see [Continuing replication after an Amazon EBS Multi-AZ volume failover](ebs-multi-az.md).
+
 ## How does AWS Elastic Disaster Recovery ensure that replication servers are patched and follow security best practices?
 <a name="How-Replication-Server-Patched"></a>
 

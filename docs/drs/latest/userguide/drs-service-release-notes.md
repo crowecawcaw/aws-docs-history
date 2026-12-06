@@ -2,6 +2,11 @@
 
 # AWS Elastic Disaster Recovery Service Release Notes
 
+## November 2026
+<a name="release-notes-november-2026"></a>
++ AWS Elastic Disaster Recovery continues replicating an Amazon EC2 source server after its Amazon EBS Multi-AZ volumes fail over to a standby instance in another Availability Zone. For more information, see [Continuing replication after an Amazon EBS Multi-AZ volume failover](ebs-multi-az.md).
++ [AWS managed policy update](security-iam-awsmanpol.md) – We updated the AWSElasticDisasterRecoveryEc2InstancePolicy policy with the `drs:RebindSourceServer` permission.
+
 ## October 2026
 <a name="release-notes-october-2026"></a>
 + Added support for Ubuntu 26.04 as a source server operating system. Ubuntu 26.04 requires AWS Elastic Disaster Recovery Agent version 6.42.26 or later. See [Supported Linux operating systems](Supported-Operating-Systems-Linux.md).

@@ -9,3 +9,6 @@ When installing the AWS Replication Agent on an Amazon EC2 instance (when the so
 
   If none exists, click **Create new IAM role**, attach the policy and return to the EC2 console window.
 + Select your new role from the drop-down list and click **Update**.
+
+**Note**  
+If the instance uses Amazon EBS Multi-AZ volumes, also attach the instance profile to the standby instance, because the instance profile does not move with a volume failover. For more information, see [Continuing replication after an Amazon EBS Multi-AZ volume failover](ebs-multi-az.md).

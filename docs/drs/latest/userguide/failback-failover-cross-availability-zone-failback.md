@@ -4,6 +4,9 @@
 
 You can use DRS to replicate and recover EC2 instances across Availability Zones.
 
+**Note**  
+You can fail over the Amazon EBS Multi-AZ volumes of your instance to a standby instance. Your own instance then continues to run in another Availability Zone, and AWS Elastic Disaster Recovery continues to replicate it. For more information, see [Continuing replication after an Amazon EBS Multi-AZ volume failover](ebs-multi-az.md).
+
 ## Cross Availability Zone (AZ) setup
 <a name="failback-cross-az-setup"></a>
 
