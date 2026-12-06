@@ -2,19 +2,20 @@
 
 # AWS Private Certificate Authority in AWS GovCloud (US)
 
-## Region availability
-<a name="_region_availability"></a>
-
-This service is available in the following AWS GovCloud (US) Regions:
-+  AWS GovCloud (US-West) 
-+  AWS GovCloud (US-East) 
-
  AWS Private Certificate Authority (AWS Private CA) is a managed private CA service with which you can easily and securely manage your CA infrastructure and your private certificates.
 
-## How AWS Private CA differs
-<a name="govcloud-acmpca-diffs"></a>
+## Region availability
+<a name="region-availability"></a>
 
-The following differences apply to AWS Private CA:
+ AWS Private Certificate Authority is available in the following AWS GovCloud (US) Regions:
++  AWS GovCloud (US-East) 
++  AWS GovCloud (US-West) 
+
+## How AWS Private Certificate Authority differs
+<a name="feature-diffs"></a>
+
+The following differences apply to AWS Private Certificate Authority:
++ Private CA Connector for SCEP is not available.
 + To connect to AWS Private CA by using the command line or API, use the following [endpoints](https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/using-govcloud-endpoints.html):
   +  `https://acm-pca.us-gov-west-1.amazonaws.com` 
   +  `https://acm-pca.us-gov-east-1.amazonaws.com` 

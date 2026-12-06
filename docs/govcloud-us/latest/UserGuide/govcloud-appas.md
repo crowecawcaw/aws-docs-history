@@ -5,26 +5,24 @@
 Application Auto Scaling is a web service for developers and system administrators who need a solution for automatically scaling their scalable resources for individual AWS services beyond Amazon EC2.
 
 ## Region availability
-<a name="_region_availability"></a>
+<a name="region-availability"></a>
 
-This service is available in the following AWS GovCloud (US) Regions:
-+  AWS GovCloud (US-West) 
+ Application Auto Scaling is available in the following AWS GovCloud (US) Regions:
 +  AWS GovCloud (US-East) 
++  AWS GovCloud (US-West) 
 
 ## How Application Auto Scaling differs
-<a name="govcloud-appas-diffs"></a>
+<a name="feature-diffs"></a>
 
 The following differences apply to Application Auto Scaling:
++ Amazon Neptune clusters Auto Scaling is not available.
++ Comprehend Auto Scaling is not available in AWS GovCloud (US-East).
++ Spot Fleet requests Auto Scaling is not available.
 + Application Auto Scaling notifications are not currently supported in the AWS Health Dashboard.
 + The following resources are not currently supported for Application Auto Scaling in the AWS GovCloud (US-West) Region:
-  +  Amazon Neptune clusters
-  + Spot Fleet requests
   + Custom resources
 + The following resources are not currently supported for Application Auto Scaling in the AWS GovCloud (US-East) Region:
-  +  Amazon Comprehend document classification and entity recognizer endpoints
-  +  Amazon Neptune clusters
   +  SageMaker AI endpoint variants
-  + Spot Fleet requests
   + Custom resources
 
 ## Documentation

@@ -5,16 +5,17 @@
  AWS Network Firewall is a stateful, managed, network firewall and intrusion detection and prevention service for your virtual private cloud (VPC) that you created in Amazon Virtual Private Cloud (Amazon VPC).
 
 ## Region availability
-<a name="_region_availability"></a>
+<a name="region-availability"></a>
 
-This service is available in the following AWS GovCloud (US) Regions:
-+  AWS GovCloud (US-West) 
+ AWS Network Firewall is available in the following AWS GovCloud (US) Regions:
 +  AWS GovCloud (US-East) 
++  AWS GovCloud (US-West) 
 
 ## How AWS Network Firewall differs
-<a name="govcloud-diffs-18"></a>
+<a name="feature-diffs"></a>
 
-There are no differences for this service.
+The following differences apply to AWS Network Firewall:
++ OpenSearch dashboard for AWS Network Firewall is not available.
 
 ## Documentation
 <a name="govcloud-docs-56"></a>

@@ -5,16 +5,18 @@
 AWS Certificate Manager (ACM) makes it easy to provision, manage, and deploy SSL/TLS certificates on AWS managed resources.
 
 ## Region availability
-<a name="_region_availability"></a>
+<a name="region-availability"></a>
 
-This service is available in the following AWS GovCloud (US) Regions:
-+  AWS GovCloud (US-West) 
+ AWS Certificate Manager is available in the following AWS GovCloud (US) Regions:
 +  AWS GovCloud (US-East) 
++  AWS GovCloud (US-West) 
 
 ## How AWS Certificate Manager differs
-<a name="govcloud-acm-diffs"></a>
+<a name="feature-diffs"></a>
 
-There are no differences for this service.
+The following differences apply to AWS Certificate Manager:
++ ACM plans is not available.
++ HTTP Validation is not available.
 
 ## Documentation
 <a name="govcloud-acm-docs"></a>

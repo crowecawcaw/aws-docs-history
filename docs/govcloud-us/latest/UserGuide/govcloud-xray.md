@@ -5,16 +5,14 @@
 AWS X-Ray is a service that collects data about requests that your application serves, and provides tools you can use to view, filter, and gain insights into that data to identify issues and opportunities for optimization. For any traced request to your application, you can see detailed information not only about the request and response, but also about calls that your application makes to downstream AWS resources, microservices, databases and HTTP web APIs.
 
 ## Region availability
-<a name="_region_availability"></a>
+<a name="region-availability"></a>
 
-This service is available in the following AWS GovCloud (US) Regions:
-+  AWS GovCloud (US-West) 
+ AWS X-Ray is available in the following AWS GovCloud (US) Regions:
 +  AWS GovCloud (US-East) 
++  AWS GovCloud (US-West) 
 
 ## How AWS X-Ray differs
-<a name="govcloud-xray-diffs"></a>
-
-The following differences apply to AWS X-Ray:
+<a name="feature-diffs"></a>
 + Versions 3.1.0 or above of AWS X-Ray Daemon should be used.
 
 ## Documentation

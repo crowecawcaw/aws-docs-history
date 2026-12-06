@@ -6,6 +6,8 @@ The following table describes important changes to the documentation since the l
 
 | Change | Description | Date | 
 | --- |--- |--- |
+| [AWS DevOps Agent](govcloud-devops-agent.md) | Added a note that connecting Microsoft Azure, Azure DevOps, Slack, and Microsoft Teams to an Agent Space is not available in AWS GovCloud (US). | December 3, 2026 | 
+| [AWS DevOps Agent](govcloud-devops-agent.md) | Added notes that Agent Space Constellations, the Networking specialist (preview), the FinOps specialist (preview), and the Well-Architected optimization specialist are not available in AWS GovCloud (US). | December 2, 2026 | 
 | [AWS Organizations](govcloud-organizations.md) | Clarified that the seven-day age requirement for the organization does not apply in AWS GovCloud (US). | November 19, 2026 | 
 | [AWS DevOps Agent](govcloud-devops-agent.md) |  AWS DevOps Agent is now available in AWS GovCloud (US-West). Added the AWS DevOps Agent page for AWS GovCloud (US). | November 13, 2026 | 
 | [Amazon EC2 Image Builder](govcloud-ec2ib.md) |  Image Builder doesn’t support the console AI features (Create with AI and Troubleshoot with AI), which are powered by AWS DevOps Agent. | November 11, 2026 | 
