@@ -6,6 +6,16 @@ This guide provides documentation for AWS Wickr. For Wickr Enterprise, which is 
 
 To help you keep track of the ongoing updates and improvements to Wickr, we publish release notices that describe recent changes.
 
+## November 2026
+<a name="november-2026-updates"></a>
++ Enhancements
+  + **Manage Storage** – On iOS and Android, **Settings**, **Manage Storage** shows how much space files that you downloaded in conversations use on your device. You can remove them now, or turn on automatic cleanup to remove them after a set period. Removing downloaded files frees up space without deleting them from your conversations. Automatic cleanup is off by default.
+  + **Updated message layout** – On desktop, messages now display without chat bubbles for a cleaner, easier-to-scan layout. You can switch back to a bubble layout in your settings.
+  + **Top bar with search** – On desktop, a new top bar puts search within reach from anywhere in the app.
+  + **Members panel** – On desktop, room members now appear in a searchable side panel. On all platforms, bots are listed above members in room details.
+  + **Accessibility improvements** – On desktop, this release improves color contrast, keyboard focus, and keyboard shortcuts across the app.
+  + **Performance and bug fixes** – This release includes performance improvements and bug fixes.
+
 ## October 2026
 <a name="october-2026-updates"></a>
 + Enhancements
