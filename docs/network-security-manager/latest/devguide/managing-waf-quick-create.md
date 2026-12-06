@@ -76,8 +76,10 @@ This step applies to multi-account mode only. In multi-account mode, use the **A
 To protect **CloudFront Distribution** resources, use the US East (N. Virginia) Region (`us-east-1`).
 **Global and regional resource types**  
 You can select the global resource type (**CloudFront Distribution**) or the regional resource types (**Application Load Balancer** and **Amazon API Gateway REST API**), but not both. After you select a resource type, you can't switch between **CloudFront Distribution** and the regional resource types when you update the configuration.
-**Unmanaged CloudFront resources**  
-AWS Network Security Manager doesn't manage CloudFront distributions that use the CloudFront flat-rate pricing plan or CloudFront staging distributions. These resources appear out of synchronization.
+**CloudFront continuous deployment**  
+AWS Network Security Manager can't associate a web ACL with a CloudFront distribution that has continuous deployment enabled, because CloudFront doesn't allow the web ACL to be changed. These distributions show the remediation issue `CF_CONTINUOUS_DEPLOYMENT_ENABLED`. To protect them, remove the continuous deployment policy.
+**CloudFront flat-rate pricing plan**  
+AWS Network Security Manager doesn't manage CloudFront distributions that use the flat-rate pricing plan. These resources appear out of synchronization.
 
 1. For each selected resource type, choose one of the following mutually exclusive options:
    + **Include all resources**

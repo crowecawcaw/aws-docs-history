@@ -14,7 +14,7 @@ The following concepts are specific to using AWS Network Security Manager with A
 
 For AWS WAF, a rule is one of two types:
 + **INSPECTION** – Contains a rule group definition using `PreProcessFirewallManagerRuleGroups` (rules that run before customer-defined rules) or `PostProcessFirewallManagerRuleGroups` (rules that run after).
-+ **CONFIGURATION** – Contains a single web ACL configuration setting. The configuration JSON must contain exactly one top-level key matching a supported setting (for example, `Description`, `DefaultAction`, `VisibilityConfig`, `LoggingConfiguration`, `CaptchaConfig`, `ChallengeConfig`, `CustomResponseBodies`, `DataProtectionConfig`, `AssociationConfig`, `OnSourceDDoSProtectionConfig`, `TokenDomains`, or `MonetizationConfig`).
++ **CONFIGURATION** – Contains a single web ACL configuration setting. The configuration JSON must contain exactly one top-level key matching a supported setting (for example, `Description`, `DefaultAction`, `VisibilityConfig`, `LoggingConfiguration`, `CaptchaConfig`, `ChallengeConfig`, `CustomResponseBodies`, `DataProtectionConfig`, `AssociationConfig`, `OnSourceDDoSProtectionConfig`, `TokenDomains`, `MonetizationConfig`, or `AnalyticsConfig`).
 
 Most web ACL configuration settings correspond to parameters of the AWS WAF `CreateWebACL` operation. For more information about these settings and their definitions, see [CreateWebACL](https://docs.aws.amazon.com/waf/latest/APIReference/API_CreateWebACL.html) in the *AWS WAF API Reference*.
 
@@ -26,7 +26,7 @@ The exception is `LoggingConfiguration`, which you configure separately. For mor
 For AWS WAF, each configuration setting uses one of the following merge strategies:
 
 SingleValue  
-Settings that can have only one value. The highest-priority policy wins. Priority values are unique, so two policies cannot define different values at the same priority. For more information about how AWS Network Security Manager resolves priority, see [Priority-based policy merging](concepts.md#concepts-priority). The following settings use SingleValue: `DefaultAction`, `VisibilityConfig`, `CaptchaConfig`, `ChallengeConfig`, `OnSourceDDoSProtectionConfig`, `LoggingConfiguration`, `MonetizationConfig`, and `Description`.
+Settings that can have only one value. The highest-priority policy wins. Priority values are unique, so two policies cannot define different values at the same priority. For more information about how AWS Network Security Manager resolves priority, see [Priority-based policy merging](concepts.md#concepts-priority). The following settings use SingleValue: `DefaultAction`, `VisibilityConfig`, `CaptchaConfig`, `ChallengeConfig`, `OnSourceDDoSProtectionConfig`, `LoggingConfiguration`, `MonetizationConfig`, `Description`, and `AnalyticsConfig`.
 
 Append (and AppendAndSort)  
 Entries from all policies append to the list in priority order. `TokenDomains` and `DataProtectionConfig.DataProtections` use Append. `PreProcessFirewallManagerRuleGroups` and `PostProcessFirewallManagerRuleGroups` use AppendAndSort, which appends rule groups from all policies and sorts them by priority. Order matters because AWS WAF evaluates rule groups sequentially.

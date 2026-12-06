@@ -26,6 +26,19 @@ To set up automated internet firewall, you create the following resources in ord
 
 Creating the deployment provisions the firewall. AWS Network Security Manager then creates an automated internet firewall for each VPC in scope. Provisioning can take several minutes. Until the firewall is in place, the VPC shows as Out of sync in synchronization status. A deployment status of Active doesn't mean that provisioning is finished.
 
+AWS provides the AWS managed template named `AWSManagedTemplateIGWFirewallBaseline`. This template provides baseline protection for the automated internet firewall. You must enable additional rules beyond this template to complete an operational policy.
+
+The `AWSManagedTemplateIGWFirewallBaseline` template consists of the following AWS managed rule groups for the Network Firewall intrusion prevention system (IPS), in order.
+
+
+| Order | Rule group name | 
+| --- | --- | 
+| 1 | AttackInfrastructure | 
+| 2 | MalwareDomains | 
+| 3 | AbusedLegitMalwareDomains | 
+| 4 | BotNetCommandAndControlDomains | 
+| 5 | AbusedLegitBotNetCommandAndControlDomains | 
+
 ## Where you manage Automated Internet Firewall
 <a name="managing-igw-firewall-where"></a>
 
@@ -47,6 +60,8 @@ The following table shows where you perform each task when setting up and workin
 | Change or delete the firewall | Yes (through the deployment, policy, or scope) | No | 
 
 Use AWS Network Security Manager to change or remove an automated internet firewall or alter associated policy, scope, and deployment objects. If you try to change or delete the firewall in Network Firewall, the request fails.
+
+Not all features in AWS Network Security Manager work for all firewalls in all Regions. The **Insert with AI** function of the rule editor is not currently available for use with automated internet firewall.
 
 ## Next steps
 <a name="managing-igw-firewall-next-steps"></a>
