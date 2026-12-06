@@ -4,6 +4,8 @@
 
 SageMaker HyperPod offers always up-and-running compute clusters, which are highly customizable as you can write lifecycle scripts to tell SageMaker HyperPod how to set up the cluster resources. The following topics are best practices for preparing lifecycle scripts to set up SageMaker HyperPod clusters with open source workload manager tools.
 
+For Slurm clusters, lifecycle scripts are optional. With AMI-based configuration, HyperPod configures instances with Slurm and essential packages automatically, with no required scripts or Amazon S3 bucket, and you can add an extension script for more capabilities. Use the steps in this topic when you want your scripts to control the entire provisioning sequence. For the console steps, see [Getting started with SageMaker HyperPod using the SageMaker AI console](smcluster-getting-started-slurm-console.md).
+
 The following topics discuss in-depth best practices for preparing lifecycle scripts to set up Slurm configurations on SageMaker HyperPod.
 
 **Note**  
@@ -81,7 +83,7 @@ The `provisioning_parameters.json` file is not required when using API-driven co
    + Option 1: If you use the AWS CLI, write a cluster creation request in JSON format (`create_cluster.json`) following the instructions at [Create a new cluster](sagemaker-hyperpod-operate-slurm-cli-command.md#sagemaker-hyperpod-operate-slurm-cli-command-create-cluster).
    + Option 2: If you use the SageMaker AI console UI, fill the **Create a cluster** request form in the HyperPod console UI following the instructions at [Create a SageMaker HyperPod cluster](sagemaker-hyperpod-operate-slurm-console-ui.md#sagemaker-hyperpod-operate-slurm-console-ui-create-cluster).
 
-   At this stage, make sure that you create instance groups in the same structure that you planned in Step 1 and 2. Also, make sure that you specify the S3 bucket from Step 5 in the request forms.
+   At this stage, make sure that you create instance groups in the same structure that you planned in Step 1 and 2. Also, make sure that you specify the S3 bucket from Step 5 in the request forms. With **Custom setup**, choose **Custom lifecycle scripts** under **Lifecycle configuration**, and enter the Amazon S3 URI of your entrypoint script (for example, `on_create.sh`).
 
 1. Submit the cluster creation request. HyperPod provisions a cluster based on the request, and then creates a `resource_config.json` file in the HyperPod cluster instances, and sets up Slurm on the cluster running the lifecycle scripts.
 

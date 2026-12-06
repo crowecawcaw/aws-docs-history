@@ -1,17 +1,17 @@
 
 
-# Model governance to manage permissions and track model performance
+# AI governance to manage permissions and track model performance
 
-Model governance is a framework that gives systematic visibility into machine learning (ML) model development, validation, and usage. Amazon SageMaker AI provides purpose-built ML governance tools for managing control access, activity tracking, and reporting across the ML lifecycle.
+AI governance is a framework that gives systematic visibility into machine learning (ML) model development, validation, and usage. Amazon SageMaker AI provides purpose-built AI governance tools for managing control access, activity tracking, and reporting across the AI lifecycle.
 
-Manage least-privilege permissions for ML practitioners using Amazon SageMaker Role Manager, create detailed model documentation using Amazon SageMaker Model Cards, and gain visibility into your models with centralized dashboards using Amazon SageMaker Model Dashboard.
+Create detailed model documentation using Amazon SageMaker Model Cards, and gain visibility into your models with centralized dashboards using Amazon SageMaker Model Dashboard.
 
-## Amazon SageMaker Role Manager
-<a name="governance-role-manager"></a>
+## Catalog your AI and data assets
+<a name="governance-catalog-assets"></a>
 
-With Amazon SageMaker Role Manager, administrators can define user permissions with least-privilege permissions for common machine learning activities. Use Amazon SageMaker Role Manager to build and manage persona-based IAM roles specific to your business needs.
+Use AWS Glue Data Catalog with Amazon SageMaker AI to discover, govern, and reuse the AI assets that your organization builds alongside the data assets that it already manages. After an administrator turns on cataloging, Amazon SageMaker AI automatically registers your AI assets, so you can find a model and the data that trained it in one place.
 
-For more information, see [Amazon SageMaker Role Manager](role-manager.md).
+For more information, see [Catalog your AI and data assets](catalog-assets.md).
 
 ## Amazon SageMaker Model Cards
 <a name="governance-model-cards"></a>

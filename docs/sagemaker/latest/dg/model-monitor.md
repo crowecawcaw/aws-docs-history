@@ -5,6 +5,8 @@
 **Note**  
 Amazon SageMaker Model Monitor is no longer open to new customers. Existing customers can continue to use the service as normal. AWS continues to invest in security and availability improvements for Model Monitor, but we do not plan to introduce new features. For more information, see [Amazon SageMaker Model Monitor availability change](model-monitor-availability-change.md). 
 
+To monitor the response quality of generative AI models on SageMaker AI real-time endpoints against evaluation criteria, see [Generative AI model monitoring](genai-model-monitoring.md).
+
 Amazon SageMaker Model Monitor monitors the quality of Amazon SageMaker AI machine learning models in production. With Model Monitor, you can set up:
 + Continuous monitoring with a real-time endpoint.
 + Continuous monitoring with a batch transform job that runs regularly.
@@ -19,6 +21,7 @@ Model Monitor provides the following types of monitoring:
 + [Feature attribution drift for models in production](clarify-model-monitor-feature-attribution-drift.md) - Monitor drift in feature attribution.
 
 **Topics**
++ [Generative AI model monitoring](genai-model-monitoring.md)
 + [Amazon SageMaker Model Monitor availability change](model-monitor-availability-change.md)
 + [Monitoring a Model in Production](how-it-works-model-monitor.md)
 + [How Amazon SageMaker Model Monitor works](#model-monitor-how-it-works)

@@ -2,7 +2,7 @@
 
 # Preparing Data with SageMaker AI Data Preparation
 
-Customizing or evaluating a model starts with data that fits the task. That data is often missing, too small, unlabeled, or of unknown quality. SageMaker AI Data Preparation is a set of data preparation capabilities that close those gaps. Synthetic data generation, data quality evaluation, data transformation, and auto-labeling run as jobs that SageMaker AI manages. Jobs that produce data register it as a dataset in your account, ready for the next step or for model training. Human-in-the-loop annotation runs in a labeling space where people review and correct labels.
+Customizing or evaluating a model starts with data that fits the task. That data is often missing, too small, unlabeled, or of unknown quality. SageMaker AI Data Preparation is a set of data preparation capabilities that close those gaps. Synthetic data generation, data quality evaluation, data transformation, auto-labeling, and the gap analysis job run as jobs that SageMaker AI manages. Jobs that produce data register it as a dataset in your account, ready for the next step or for model training. Human-in-the-loop annotation runs in a labeling space where people review and correct labels. Data improvement combines the gap analysis job with recommendations from your coding assistant.
 
 ## The data preparation journey
 <a name="ai-data-preparation-journey"></a>
@@ -13,16 +13,17 @@ The capabilities are stages on one path from no data, or raw data, to a dataset 
 + [Data transformation](ai-data-preparation-dt.md) – Remove duplicates, filter or redact records, split or merge datasets, and convert formats.
 + [Auto-labeling](ai-data-preparation-autolabel.md) – Label records with models, and flag the labels that need human review.
 + [Human-in-the-loop annotation](ai-data-preparation-hil.md) – Have people review and correct labels, in chat or in a Label Studio labeling space.
++ [Data improvement](ai-data-preparation-data-improvement.md) – After you evaluate a model, base or customized, find the records and failure categories behind the part of its underperformance that data can address, and get recommendations for the data to generate or change.
 
 ## Ways to use data preparation capabilities
 <a name="ai-data-preparation-ways-to-use"></a>
 
-You can run synthetic data generation, data quality evaluation, data transformation, and auto-labeling in two ways. Both submit the same jobs and produce the same datasets, so you can switch between them, or use both in one project. Human-in-the-loop annotation runs through a coding assistant.
+You can run synthetic data generation, data quality evaluation, data transformation, auto-labeling, and the gap analysis job in two ways. Both submit the same jobs and produce the same outputs, so you can switch between them, or use both in one project. Human-in-the-loop annotation and data improvement recommendations run through a coding assistant.
 
 ### Amazon SageMaker Python SDK
 <a name="ai-data-preparation-ways-sdk"></a>
 
-Use the SDK when you want to script jobs, run them from a notebook or a pipeline, or control each configuration field. The `DataPreparer` class runs the jobs: `generate()` for synthetic data generation and auto-labeling, `evaluate()` for data quality evaluation, and `transform()` for data transformation. You need version 3.30.0 or later. To install it and configure your environment, see [Get started with SageMaker AI Data Preparation](ai-data-preparation-getting-started.md).
+Use the SDK when you want to script jobs, run them from a notebook or a pipeline, or control each configuration field. The `DataPreparer` class runs the jobs: `generate()` for synthetic data generation and auto-labeling, `evaluate()` for data quality evaluation, `transform()` for data transformation, and `analyze()` for the gap analysis job. You need version 3.30.0 or later. To install it and configure your environment, see [Get started with SageMaker AI Data Preparation](ai-data-preparation-getting-started.md).
 
 ### Coding assistant with the AI and ML skill
 <a name="ai-data-preparation-ways-skills"></a>
@@ -43,7 +44,7 @@ A job's output is a **dataset**. SageMaker AI writes the records to Amazon S3 an
 arn:aws:sagemaker:{{region}}:{{account-id}}:hub-content/{{hub-name}}/DataSet/{{dataset-name}}/{{version}}
 ```
 
-Jobs that start from an existing dataset take its ARN as input. Data transformation publishes its output in the same hub as the input, usually as a new version of the input dataset. Data quality evaluation scores the dataset that you give it and writes the results to Amazon S3, rather than registering a new dataset. To use data that you already have, upload it to Amazon S3 and register it as a dataset with `DataSet.create()`. If you name a format other than `Custom` in `dataset_file_format`, also pass `validation_role_arn`, the IAM role that SageMaker AI uses to validate the records against that format. `Custom` skips format validation and needs no role. For the properties that SageMaker AI records for a dataset, see [DataSet properties](hub-content-document-dataset-properties.md). For more information about registering data, see [Inputs](ai-data-preparation-dt.md#ai-data-preparation-dt-inputs) in [Data transformation](ai-data-preparation-dt.md).
+Jobs that start from an existing dataset take its ARN as input. Data transformation publishes its output in the same hub as the input, usually as a new version of the input dataset. Data quality evaluation scores the dataset that you give it and writes the results to Amazon S3, rather than registering a new dataset. A gap analysis job starts from completed evaluation jobs rather than a dataset, and also writes its report to Amazon S3. To use data that you already have, upload it to Amazon S3 and register it as a dataset with `DataSet.create()`. If you name a format other than `Custom` in `dataset_file_format`, also pass `validation_role_arn`, the IAM role that SageMaker AI uses to validate the records against that format. `Custom` skips format validation and needs no role. For the properties that SageMaker AI records for a dataset, see [DataSet properties](hub-content-document-dataset-properties.md). For more information about registering data, see [Inputs](ai-data-preparation-dt.md#ai-data-preparation-dt-inputs) in [Data transformation](ai-data-preparation-dt.md).
 
 ### Job configuration and schema discovery
 <a name="ai-data-preparation-concepts-jobconfig"></a>

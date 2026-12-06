@@ -14,7 +14,7 @@ In this guide, you:
 Download the complete evaluation framework: [JumpStart Model Evaluation Package](samples/sagemaker-text-classification-evaluation-2.zip). **The package includes pre-run results with sample outputs** so you can preview the evaluation process and metrics before deploying models yourself.
 
 ## Prerequisites
-<a name="w2aac37c15c11"></a>
+<a name="w2aac41c17c11"></a>
 
 Before you begin, make sure that you have the following:
 + [AWS account with SageMaker AI permissions](https://docs.aws.amazon.com/sagemaker/latest/dg/gs-set-up.html).
@@ -27,7 +27,7 @@ Time and cost: 45 minutes total time. Costs vary based on instance types and usa
 This tutorial includes step-by-step cleanup instructions to help you remove all resources and avoid ongoing charges.
 
 **Topics**
-+ [Prerequisites](#w2aac37c15c11)
++ [Prerequisites](#w2aac41c17c11)
 + [Set up your evaluation environment](jumpstart-text-classification-setup.md)
 + [Select and deploy text classification models](jumpstart-text-classification-deploy.md)
 + [Evaluate and compare model performance](jumpstart-text-classification-evaluate.md)

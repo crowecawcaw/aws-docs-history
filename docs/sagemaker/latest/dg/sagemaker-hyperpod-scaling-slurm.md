@@ -94,7 +94,7 @@ Billing does not start for instances that fail to launch. If an instance launch 
 <a name="sagemaker-hyperpod-scaling-slurm-create"></a>
 
 **Note**  
-Prepare a lifecycle configuration script and upload it to an Amazon S3 bucket that your execution role can access. For more information, see [SageMaker HyperPod Slurm cluster operations](sagemaker-hyperpod-operate-slurm.md).
+If you use AMI-based configuration, you don't need a lifecycle script. Omit `LifeCycleConfig` from the instance groups. If you use your own lifecycle scripts, prepare a lifecycle configuration script and upload it to an Amazon S3 bucket that your execution role can access. For more information, see [SageMaker HyperPod Slurm cluster operations](sagemaker-hyperpod-operate-slurm.md).
 
 Prepare a `CreateCluster` API request file in JSON format. Set `NodeProvisioningMode` to `Continuous` and provide Slurm topology information in each instance group's `SlurmConfig` field.
 

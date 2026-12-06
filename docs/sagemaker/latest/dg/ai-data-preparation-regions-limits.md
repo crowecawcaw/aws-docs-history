@@ -36,6 +36,7 @@ Each capability that runs jobs has its own quota for the number of jobs that can
 | Maximum number of concurrent synthetic data generation jobs | [Synthetic data generation](ai-data-preparation-sdg.md#ai-data-preparation-sdg-limits) jobs, including [auto-labeling](ai-data-preparation-autolabel.md#ai-data-preparation-autolabel-limits) jobs | 3 | Yes | 
 | Maximum number of concurrent data quality evaluation jobs | [Data quality evaluation](ai-data-preparation-dq.md#ai-data-preparation-dq-limits) jobs | 3 | Yes | 
 | Maximum number of concurrent data transformation jobs | [Data transformation](ai-data-preparation-dt.md#ai-data-preparation-dt-limits) jobs | 3 | Yes | 
+| Maximum number of concurrent gap analysis jobs | [Gap analysis](ai-data-preparation-gap-analysis.md#ai-data-preparation-gap-analysis-limits) jobs | 3 | Yes | 
 
 Human-in-the-loop annotation has no SageMaker AI Data Preparation quotas. Its labeling space runs in Studio, so Studio quotas apply. For more information about sizing its Label Studio application, see [Limits and quotas](ai-data-preparation-hil.md#ai-data-preparation-hil-limits) in [Human-in-the-loop annotation](ai-data-preparation-hil.md).
 
@@ -50,3 +51,4 @@ For limits that apply to a single capability, see the limits section of its page
 + [Data transformation](ai-data-preparation-dt.md#ai-data-preparation-dt-limits)
 + [Auto-labeling](ai-data-preparation-autolabel.md#ai-data-preparation-autolabel-limits)
 + [Human-in-the-loop annotation](ai-data-preparation-hil.md#ai-data-preparation-hil-limits)
++ [Gap analysis](ai-data-preparation-gap-analysis.md#ai-data-preparation-gap-analysis-limits)

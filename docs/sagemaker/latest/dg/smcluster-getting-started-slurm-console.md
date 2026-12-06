@@ -75,7 +75,7 @@ Ensure that you choose an instance type with sufficient quotas and enough unassi
 This section lists all the default settings for your cluster creation, including all the new AWS resources that will be created during the cluster creation process. Review the default settings.
 
 **Note**  
-Quick setup uses default lifecycle scripts automatically. The new AMI-based configuration option (no lifecycle scripts) is available only through Custom setup. If you want to create a cluster without lifecycle scripts, choose Custom setup and choose **None** under **Lifecycle scripts**.
+Quick setup uses AMI-based configuration. HyperPod automatically configures instances with Slurm and essential packages using an AMI-based configuration with no required scripts or Amazon S3 bucket. Quick setup doesn't let you override the lifecycle configuration for an individual instance group. To override it for an instance group, to add an extension script, or to use your own lifecycle scripts, choose Custom setup and see [Lifecycle configuration - optional](#smcluster-getting-started-slurm-console-create-cluster-custom-lifecycle). After the cluster is created, you can change the lifecycle configuration of an instance group when you edit the cluster.
 
 ## Custom setup
 <a name="smcluster-getting-started-slurm-console-create-cluster-custom"></a>
@@ -130,19 +130,20 @@ Ensure that you choose an instance type with sufficient quotas and enough unassi
 
 1. For **Slurm partition name** (Compute groups only), enter the Slurm partition name for this compute instance group. Partitions act as logical queues that organize how jobs are scheduled across different sets of nodes.
 
+1. (Optional) To use a different lifecycle configuration for this instance group, turn on **Override lifecycle configuration**, and choose **AMI-based configuration** or **Custom lifecycle scripts**. Instance groups that don't override use the lifecycle configuration that you chose for the cluster.
+
 1. Choose **Add instance group**.
 
 ### Lifecycle configuration - optional
 <a name="smcluster-getting-started-slurm-console-create-cluster-custom-lifecycle"></a>
 
-Configure how nodes in your cluster are provisioned. Your choice affects Amazon S3 bucket requirements, internet access needs, and provisioning complexity. HyperPod supports three node lifecycle configuration options, each offering a different level of control over the provisioning process.
+Configure how nodes in your cluster are provisioned. Your choice affects Amazon S3 bucket requirements, internet access needs, and provisioning complexity. HyperPod supports two node lifecycle configuration options, each offering a different level of control over the provisioning process.
 
-1. For **Lifecycle scripts**, choose one of the following options to control how nodes are provisioned in your cluster:
-   + **None** — HyperPod configures nodes automatically using AMI-based configuration. Slurm daemons, Docker, Enroot, Pyxis, Slurm accounting with MariaDB, SSH key generation and propagation, log rotation, and home directory setup are all configured without any scripts or Amazon S3 bucket. All software is pre-packaged in the AMI, so no internet access is required during provisioning. This is the simplest path for new clusters.
-   + **Use default lifecycle scripts** — Default lifecycle scripts are uploaded to the chosen Amazon S3 bucket and used to provision nodes. This option uses the scripts from the [Awsome Distributed Training repository](https://github.com/awslabs/awsome-distributed-training/tree/main/1.architectures/5.sagemaker-hyperpod/LifecycleScripts/base-config) (ADTR).
-   + **Use custom lifecycle scripts** — Choose lifecycle scripts from an Amazon S3 bucket. This corresponds to the `OnCreate` path in the API, where your scripts own the entire provisioning sequence, including when Slurm starts. HyperPod does not run AMI-based configuration when this option is selected.
+1. For **Lifecycle configuration**, choose one of the following options to control how nodes are provisioned in your cluster:
+   + **AMI-based configuration** — HyperPod configures nodes automatically using AMI-based configuration. Slurm daemons, Docker, Enroot, Pyxis, Slurm accounting with MariaDB, SSH key generation and propagation, log rotation, and home directory setup are all configured without any scripts or Amazon S3 bucket. All software is pre-packaged in the AMI, so no internet access is required during provisioning. This is the simplest path for new clusters. You can add an optional extension script. This is the default.
+   + **Custom lifecycle scripts** — Your scripts control the entire instance provisioning sequence, including when Slurm starts. This corresponds to the `OnCreate` path in the API. HyperPod does not run AMI-based configuration when this option is selected. You provide the entrypoint script. For the sample scripts, see [Base lifecycle scripts provided by HyperPod](sagemaker-hyperpod-lifecycle-best-practices-slurm-slurm-base-config.md).
 
-   The following table summarizes the three options:
+   The following table summarizes the two options:
 
 
 <table>
@@ -151,7 +152,7 @@ Configure how nodes in your cluster are provisioned. Your choice affects Amazon 
 </table>
 
 
-1. For **Extension script file in S3 - *optional*** (appears when you choose **None** under **Lifecycle scripts**), enter the Amazon S3 URI of your extension script. The extension script allows you to provision additional optional capabilities, such as Amazon S3 bucket mounting, on top of default configurations without managing the entire set of lifecycle scripts. To set up observability and user management, use [Cluster extensions for SageMaker HyperPod Slurm clusters](sagemaker-hyperpod-slurm-extensions.md) instead.
+1. For **Extension script file in S3 - *optional*** (appears when you choose **AMI-based configuration** under **Lifecycle configuration**), enter the Amazon S3 URI of your extension script. The extension script allows you to provision additional optional capabilities, such as Amazon S3 bucket mounting, on top of default configurations without managing the entire set of lifecycle scripts. To set up observability and user management, use [Cluster extensions for SageMaker HyperPod Slurm clusters](sagemaker-hyperpod-slurm-extensions.md) instead.
 
    Enter the full Amazon S3 URI to the entry point script, for example:
 
@@ -165,13 +166,13 @@ In the API, this corresponds to specifying `OnInitComplete` in `LifeCycleConfig`
 **Tip**  
 For ready-to-use extension scripts, see the [Extensions folder](https://github.com/awslabs/awsome-distributed-training/tree/main/1.architectures/5.sagemaker-hyperpod/Extensions) in the Awsome Distributed Training repository. The `run_extensions.sh` script orchestrates multiple capabilities with simple boolean toggles to enable or disable each one.
 
-1. For **S3 bucket for lifecycle scripts** (appears when you choose **Use default lifecycle scripts** or **Use custom lifecycle scripts**), choose to create a new bucket or use an existing bucket to store the lifecycle scripts.
+1. For **Entrypoint script file in S3** (appears when you choose **Custom lifecycle scripts**), enter the Amazon S3 URI of your entrypoint script, for example `s3://DOC-EXAMPLE-BUCKET/lifecycle-scripts/on_create.sh`.
 
 **Note**  
 Optional node lifecycle configuration is supported only for Slurm-orchestrated clusters. Amazon EKS-orchestrated clusters continue to require lifecycle scripts on every instance group.
 
 **Note**  
-The **None** option with an extension script and the **Use custom lifecycle scripts** option are mutually exclusive. You cannot combine AMI-based configuration with extension script and custom lifecycle scripts on the same instance group. In the API, this means `OnCreate` and `OnInitComplete` cannot be specified together.
+The **AMI-based configuration** option with an extension script and the **Custom lifecycle scripts** option are mutually exclusive. You cannot combine AMI-based configuration with extension script and custom lifecycle scripts on the same instance group. In the API, this means `OnCreate` and `OnInitComplete` cannot be specified together.
 
 ### Permissions
 <a name="smcluster-getting-started-slurm-console-create-cluster-custom-permissions"></a>
@@ -194,7 +195,7 @@ Configure the FSx for Lustre file system to be provisioned on the HyperPod clust
 1. For **Lustre version**, view the value that's recommended for the new file systems.
 
 **Note**  
-When using AMI-based configuration (choosing **None** under **Lifecycle scripts**) or an extension script, HyperPod handles FSx for Lustre mounting automatically. When using custom lifecycle scripts, your scripts are responsible for mounting the filesystem.
+When using AMI-based configuration (choosing **AMI-based configuration** under **Lifecycle configuration**) or an extension script, HyperPod handles FSx for Lustre mounting automatically. When using custom lifecycle scripts, your scripts are responsible for mounting the filesystem.
 
 ### Tags - optional
 <a name="smcluster-getting-started-slurm-console-create-cluster-tags"></a>
@@ -215,10 +216,12 @@ After you have successfully tested creating a SageMaker HyperPod cluster, it con
 
 However, if you have created a cluster with reserved compute capacity, the status of the clusters does not affect service billing.
 
-If you used **Use default lifecycle scripts** or **Use custom lifecycle scripts**, go to the Amazon S3 bucket you used during cluster creation and remove the lifecycle script files.
+If you used **Custom lifecycle scripts**, go to the Amazon S3 bucket you used during cluster creation and remove the lifecycle script files.
 
-If you used **None** (AMI-based configuration only) without an extension script, no Amazon S3 cleanup is needed for lifecycle scripts.
+If you used **AMI-based configuration** without an extension script, no Amazon S3 cleanup is needed for lifecycle scripts.
 
-If you used **None** with an extension script, clean up the extension script files from the Amazon S3 bucket you specified.
+If you used **AMI-based configuration** with an extension script, clean up the extension script files from the Amazon S3 bucket you specified.
+
+With AMI-based configuration (and with Quick setup), the console still creates an Amazon S3 bucket that holds the cluster's CloudFormation template, even though you provide no scripts. The bucket is deleted with the CloudFormation stack, so you don't need to clean it up. If you provide your own bucket (for an extension script or custom lifecycle scripts), the console writes the template to your bucket instead and removes it when the stack is deleted.
 
 If you have tested running any workloads on the cluster, make sure if you have uploaded any data or if your job saved any artifacts to different S3 buckets or file system services such as Amazon FSx for Lustre and Amazon Elastic File System. To prevent any incurring charges, delete all artifacts and data from the storage or file system.

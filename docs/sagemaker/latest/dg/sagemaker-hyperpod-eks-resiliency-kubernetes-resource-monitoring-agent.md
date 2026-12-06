@@ -2,7 +2,7 @@
 
 # Kubernetes Resource Monitoring Agent
 
-The Amazon SageMaker HyperPod Kubernetes Resource Monitoring Agent helps you keep large training clusters healthy. One agent in the cluster continuously watches all nodes, pods, DaemonSets, and distributed training jobs. It reports problems as Kubernetes events, structured Amazon CloudWatch logs, and HyperPod cluster events that you can receive in Amazon EventBridge. With this agent, you and HyperPod get real-time visibility into cluster-level issues that can disrupt large-scale training, such as degraded nodes, crash-looping infrastructure pods, missing device plugins, failed training jobs, and stalled GPU collective communication.
+With the Amazon SageMaker HyperPod Kubernetes Resource Monitoring Agent, you can keep large training clusters healthy. One agent in the cluster continuously watches all nodes, pods, DaemonSets, and distributed training jobs. It reports problems as Kubernetes events and structured Amazon CloudWatch logs. You get real-time visibility into cluster-level issues that can disrupt large-scale training. You can act before one degraded node or stalled collective communication stalls a multi-node training job. Examples include degraded nodes, crash-looping infrastructure pods, missing device plugins, failed training jobs, and stalled GPU collective communication.
 
 This agent works alongside the HyperPod health monitoring and recovery functions. It complements the on-host Health Monitoring Agent and the HyperPod training operator. For more information about these components, see [Health Monitoring System](sagemaker-hyperpod-eks-resiliency-health-monitoring-agent.md) and [Using the HyperPod training operator](sagemaker-eks-operator.md).
 
@@ -48,7 +48,7 @@ At startup, the agent does the following:
 
 1. Becomes ready after its first healthy monitoring cycle. The readiness probe (`/readyz`) then returns `200`.
 
-When the agent detects a problem, it records a Kubernetes event on the affected object and writes a structured log entry. It also keeps a current health report for HyperPod components and instances, which HyperPod uses to send you cluster events. For more information, see [How the agent reports issues](#sagemaker-hyperpod-eks-resiliency-kubernetes-resource-monitoring-agent-reporting).
+When the agent detects a problem, it records a Kubernetes event on the affected object and writes a structured log entry. It also keeps a current health report for HyperPod components and instances. For more information, see [How the agent reports issues](#sagemaker-hyperpod-eks-resiliency-kubernetes-resource-monitoring-agent-reporting).
 
 ## Health checks performed by the Kubernetes Resource Monitoring Agent
 <a name="sagemaker-hyperpod-eks-resiliency-kubernetes-resource-monitoring-agent-checks"></a>
@@ -154,7 +154,7 @@ NCCL RAS monitoring of a job starts automatically when you create the training j
 ## How the agent reports issues
 <a name="sagemaker-hyperpod-eks-resiliency-kubernetes-resource-monitoring-agent-reporting"></a>
 
-The agent reports issues in three ways: Kubernetes events, structured Amazon CloudWatch logs, and HyperPod cluster events.
+The agent reports issues as Kubernetes events and structured Amazon CloudWatch logs, so you can find a problem with `kubectl` or in Amazon CloudWatch. It also keeps a health report in the cluster that shows the current state of HyperPod components and instances.
 
 ### Kubernetes events
 <a name="sagemaker-hyperpod-eks-resiliency-kubernetes-resource-monitoring-agent-reporting-k8s-events"></a>
@@ -213,43 +213,10 @@ kubectl get events -A --field-selector source=hyperpod-kubernetes-resource-monit
 
 The agent writes JSON log entries that include the affected node, pods, and jobs, along with the change that triggered the report. For more information, see [Logs](#sagemaker-hyperpod-eks-resiliency-kubernetes-resource-monitoring-agent-logs).
 
-### HyperPod cluster events (Amazon EventBridge)
-<a name="sagemaker-hyperpod-eks-resiliency-kubernetes-resource-monitoring-agent-reporting-cluster-events"></a>
+### Health report
+<a name="sagemaker-hyperpod-eks-resiliency-kubernetes-resource-monitoring-agent-reporting-health-report"></a>
 
-The agent keeps a current health report for HyperPod components and instances in the status of the cluster-scoped `HyperPodKRMAConfig` object named `default`. HyperPod reads this report and turns changes into cluster events. You can list them with the `ListClusterEvents` and `DescribeClusterEvent` APIs. They are also delivered to the default event bus in Amazon EventBridge in your account, with source `aws.sagemaker` and detail type `SageMaker HyperPod Cluster Event`. For more information, see [SageMaker HyperPod cluster events reference](sagemaker-hyperpod-cluster-events-reference.md).
-
-Cluster events are available for clusters with `NodeProvisioningMode` set to `Continuous`.
-
-HyperPod sends an event for the following:
-+ **HyperPod Health Monitoring Agent** (cluster event): The agent is not deployed, an update of the agent is not progressing, or the agent is not running, failing to start, or restarting on some instances. While the agent cannot run, HyperPod cannot detect instance faults or start automatic recovery on the affected instances.
-+ **Instance signals that the Health Monitoring Agent does not cover** (instance events): An instance reports fewer GPUs than expected, fewer EFA network devices than expected, or no longer reports its GPU capabilities.
-
-The following table shows when HyperPod sends an event.
-
-
-| Change | Event | Level | 
-| --- | --- | --- | 
-| Healthy to unhealthy | Fault event | Warn | 
-| Still unhealthy after 6 hours | Repeated fault event, every 6 hours | Warn | 
-| Unhealthy to healthy | Recovery event | Info | 
-| Healthy when monitoring starts | No event | — | 
-
-The following AWS CLI command lists cluster events. Replace {{cluster-name}} with the name of your cluster and {{region}} with your AWS Region:
-
-```bash
-aws sagemaker list-cluster-events --cluster-name {{cluster-name}} --region {{region}}
-```
-
-To receive the events in EventBridge, create a rule on the default event bus with the following event pattern, and choose a target such as an Amazon SNS topic:
-
-```json
-{
-  "source": ["aws.sagemaker"],
-  "detail-type": ["SageMaker HyperPod Cluster Event"]
-}
-```
-
-The following kubectl command shows the health report in the cluster:
+The agent keeps a current health report for HyperPod components and instances in the status of the cluster-scoped `HyperPodKRMAConfig` object named `default`. The following kubectl command shows the report:
 
 ```bash
 kubectl get hyperpodkrmaconfigs default -o yaml
@@ -350,7 +317,7 @@ You configure the agent with Helm chart values, which map to environment variabl
 | region | — | "" | AWS Region of the HyperPod Amazon ECR repository to pull the image from. When empty, the AWS Region is read from the nodes' topology.kubernetes.io/region label, then defaults to us-east-1. | 
 | image.repository | — | "" | Full image repository, without the tag. Overrides the HyperPod Amazon ECR repository. | 
 | image.tag | — | Agent release | Image tag. | 
-| healthStatusReport.enabled | ENABLE\_HEALTH\_STATUS\_REPORT | true | Writes the health report that HyperPod cluster events are based on. | 
+| healthStatusReport.enabled | ENABLE\_HEALTH\_STATUS\_REPORT | true | Specifies whether the agent writes the health report to the status of the HyperPodKRMAConfig object named default. | 
 | leaderElection.enabled | ENABLE\_LEADER\_ELECTION | false | Uses a Kubernetes Lease so that only one replica reports at a time. Required before you run more than one replica. | 
 | monitoring.monitoredNamespaces | MONITORED\_NAMESPACES | aws-hyperpod, kube-system, default, kubeflow | Namespaces that the pod monitor watches. | 
 
@@ -373,7 +340,7 @@ A monitor for a custom resource turns itself off if the cluster doesn't have the
 ### Required DaemonSets
 <a name="sagemaker-hyperpod-eks-resiliency-kubernetes-resource-monitoring-agent-configuration-daemonsets"></a>
 
-Use `monitoring.necessaryDaemonsets` to declare the DaemonSets that must exist in the cluster. Every 5 minutes, the agent checks each one. If a DaemonSet is missing or has no available pods, the agent emits a `NecessaryDaemonSetMissing` Kubernetes event. Only the Health Monitoring Agent also produces HyperPod cluster events.
+Use `monitoring.necessaryDaemonsets` to declare the DaemonSets that must exist in the cluster. Every 5 minutes, the agent checks each one. If a DaemonSet is missing or has no available pods, the agent emits a `NecessaryDaemonSetMissing` Kubernetes event.
 
 The following example shows the default list, which contains only the HyperPod Health Monitoring Agent:
 
@@ -498,23 +465,6 @@ Run the following kubectl commands, and make sure that the service account, Clus
 kubectl get serviceaccount -n aws-hyperpod
 kubectl get clusterrole,clusterrolebinding | grep -i hyperpod
 ```
-
-### No HyperPod cluster events
-<a name="sagemaker-hyperpod-eks-resiliency-kubernetes-resource-monitoring-agent-troubleshooting-no-events"></a>
-
-HyperPod creates cluster events from the health report that the agent writes. Without the report, or on a cluster that does not use continuous provisioning, you get no events.
-
-1. Make sure that the cluster has `NodeProvisioningMode` set to `Continuous`.
-
-1. Make sure that `healthStatusReport.enabled` is `true`.
-
-1. Make sure that the health report exists and is updated. Run the following command:
-
-   ```bash
-   kubectl get hyperpodkrmaconfigs default -o yaml
-   ```
-
-1. If the `HyperPodKRMAConfig` CRD is missing, apply it from the subchart's `crds/` directory, and then restart the agent.
 
 ### Training job monitor reports nothing
 <a name="sagemaker-hyperpod-eks-resiliency-kubernetes-resource-monitoring-agent-troubleshooting-job-monitor"></a>

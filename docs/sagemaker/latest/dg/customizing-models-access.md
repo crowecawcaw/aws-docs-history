@@ -12,7 +12,6 @@ Amazon SageMaker AI provides multiple interfaces for model customization. The fo
 | Python SDK (ModelTrainer) | [SageMaker AI Training Jobs](customizing-models-training-jobs.md) | Custom instances, advanced configs | Full — choose instance type, count, image | 
 | Recipes | [Training Jobs](customizing-models-training-jobs.md) \+ [HyperPod](customizing-models-hyperpod.md) | Pre-configured best practices | Recipe-driven — modify YAML config | 
 | HP-CLI | [HyperPod](customizing-models-hyperpod.md) (EKS) | Kubernetes-native teams | Full — Kubernetes job submission | 
-| Agent (Model customization skills) | [Serverless](customize-model.md) | Natural language workflow, guided experience | Conversational — describe what you need | 
 | Python SDK (ServiceClient) | Serverless ([Training session APIs](customizing-models-training-sessions.md)) | Custom training loops, multi-turn reinforcement learning (RL), multi-stage pipelines | Operation-level — orchestrate forward\_backward(), sample(), optim\_step() as API calls | 
 
 ## Studio UI
@@ -38,9 +37,6 @@ Monitor progress in real time with live metrics and logs.
 
 **JumpStart model hub**  
 Browse and discover foundation models available for customization. Filter by provider, task, or model size. From a model detail card, you can launch customization directly.
-
-**Agent-Guided experience**  
-Use Amazon SageMaker AI Skills for a conversational approach to model customization. Describe what you want to achieve in natural language, and the agent guides you through model selection, dataset preparation, and job configuration. For more information, see [Model customization agent skills](https://docs.aws.amazon.com/sagemaker/latest/dg/model-customize-agent-skills.html).
 
 ## Python SDK V3
 <a name="access-python-sdk"></a>

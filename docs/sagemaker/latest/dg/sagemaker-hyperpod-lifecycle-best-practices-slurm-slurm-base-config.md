@@ -8,6 +8,8 @@ This section walks you through every component of the basic flow of setting up S
 git clone https://github.com/aws-samples/awsome-distributed-training/
 ```
 
+The SageMaker AI console doesn't upload these scripts for you. To use them, clone the repository, adjust the scripts to your needs, upload them to an Amazon S3 bucket that you own, and choose **Custom lifecycle scripts** when you create the cluster. To create a cluster without scripts, choose **AMI-based configuration**.
+
 The base lifecycle scripts for setting up a Slurm cluster on SageMaker HyperPod are available at [`1.architectures/5.sagemaker_hyperpods/LifecycleScripts/base-config`](https://github.com/aws-samples/awsome-distributed-training/tree/main/1.architectures/5.sagemaker-hyperpod/LifecycleScripts/base-config).
 
 ```

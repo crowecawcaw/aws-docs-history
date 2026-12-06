@@ -227,6 +227,19 @@ The following events are emitted for all HyperPod clusters regardless of orchest
 | FSx update failed | Failed to update FSx for IG <instance-group-name> in Cluster <cluster-name> | 
 | FSx update completed | FSx update successfully completed for IG <instance-group-name> in Cluster <cluster-name> | 
 
+### FSx for Lustre EFA events
+<a name="sagemaker-hyperpod-cluster-events-fsx-efa"></a>
+
+These events have the level `Warn`. They are emitted when the EFA setup for FSx for Lustre fails on an instance or node. The instance or node still joins the cluster. For more information, see [EFA for Amazon FSx for Lustre](sagemaker-hyperpod-lifecycle-best-practices-slurm-slurm-setup-with-fsx.md#efa-for-fsx-lustre) and [Using EFA with Amazon FSx for Lustre](sagemaker-hyperpod-eks-setup-storage.md#efa-for-fsx-lustre-eks).
+
+The following table lists the FSx for Lustre EFA events that are emitted for both Slurm and Amazon EKS clusters, with their descriptions.
+
+
+| Event | Description | 
+| --- | --- | 
+| FSx Lustre EFA setup failed | Failed to configure EFA for FSx Lustre on this instance, mounting over TCP | 
+| FSx Lustre EFA client package missing | The EFA client package is missing from this image, mounting FSx Lustre over TCP | 
+
 ### Patching (common steps)
 <a name="sagemaker-hyperpod-cluster-events-common-patching"></a>
 
@@ -341,6 +354,27 @@ The following events are emitted only for HyperPod clusters orchestrated with Sl
 | Slurm drift detected | Slurm configuration drift detected: <drift-details> | 
 | Slurm cluster rollback completed | Cluster creation failed: controller and login nodes did not become ready within the expected time | 
 | Slurm reconfiguration succeeded | Slurm was reconfigured successfully. Slurm config updated to match desired state | 
+
+### FSx for Lustre EFA events
+<a name="sagemaker-hyperpod-cluster-events-slurm-fsx-efa"></a>
+
+These events have the level `Warn`. HyperPod mounts the file system over TCP when it emits them.
+
+The following table lists the FSx for Lustre EFA events that are emitted only for Slurm clusters, with their descriptions. The events *FSx Lustre EFA setup failed* and *FSx Lustre EFA client package missing* are also emitted for Slurm clusters. For these two events, see [FSx for Lustre EFA events](#sagemaker-hyperpod-cluster-events-fsx-efa).
+
+
+| Event | Description | 
+| --- | --- | 
+| FSx Lustre EFA could not be verified | Could not determine whether FSx Lustre can use EFA from this instance, mounting over TCP | 
+| FSx Lustre in a different Availability Zone | FSx Lustre is EFA enabled but in a different AZ than this instance, mounting over TCP | 
+| FSx Lustre not using EFA | EFA is configured but FSx Lustre traffic is not using it, so the file system is on TCP. Check that the file system and cluster security groups allow EFA traffic and that both are in the same Availability Zone | 
+
+What to do:
++ **FSx Lustre EFA could not be verified:** Allow `fsx:DescribeFileSystems` in the execution role. HyperPod checks again when the instance is replaced or when you update the instance group's file system configuration.
++ **FSx Lustre in a different Availability Zone:** Use an instance group in the file system's Availability Zone.
++ **FSx Lustre not using EFA:** Check the security groups and the Availability Zone as the message says.
++ **FSx Lustre EFA setup failed:** Check that the instance type and operating system support EFA for FSx for Lustre. If the problem persists, contact AWS Support.
++ **FSx Lustre EFA client package missing:** Use a HyperPod AMI released after November 1, 2026. If you use a custom AMI, build it from a current HyperPod AMI.
 
 ## EventBridge integration
 <a name="sagemaker-hyperpod-cluster-events-eventbridge"></a>

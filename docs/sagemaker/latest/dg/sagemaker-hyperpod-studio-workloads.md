@@ -30,3 +30,4 @@ For Amazon EKS clusters, you can also submit and manage training jobs and model 
 + [Submitting training jobs in Studio](sagemaker-hyperpod-studio-training.md)
 + [Deploying models in Studio](sagemaker-hyperpod-studio-inference.md)
 + [Resource ownership](sagemaker-hyperpod-studio-resource-ownership.md)
++ [Viewing workload metrics](sagemaker-hyperpod-studio-observability.md)

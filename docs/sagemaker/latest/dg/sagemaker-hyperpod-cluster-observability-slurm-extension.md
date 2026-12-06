@@ -5,8 +5,9 @@
 The SageMaker HyperPod observability extension, `sagemaker-observability`, installs metrics exporters and collectors on the instances of your Slurm cluster. The extension gives you visibility into cluster health, job performance, and GPU utilization.
 
 The extension supports the following features:
-+ Metrics in Amazon CloudWatch. Amazon CloudWatch is the default metric store. With Amazon CloudWatch, you don't create an Amazon Managed Service for Prometheus workspace or give the execution roles access to it.
++ Metrics in Amazon CloudWatch. Amazon CloudWatch is the default metric store. With Amazon CloudWatch, you don't create an Amazon Managed Service for Prometheus workspace or give the execution roles access to it. When you turn on host profiling, the metrics and host profiles are in the same service.
 + Metrics in Amazon Managed Service for Prometheus, when you specify the remote write URL of an Amazon Managed Service for Prometheus workspace.
++ Host profiling on worker nodes. The extension sends the profiles to Amazon CloudWatch.
 
 The extension sends metrics to one metric store. It can't send metrics to both Amazon CloudWatch and Amazon Managed Service for Prometheus at the same time.
 
@@ -82,7 +83,7 @@ The exporters listen only on the node's loopback interface, except the OpenTelem
 
 1. On the **Amazon SageMaker HyperPod observability** card, choose **Actions**, and then choose **Install**.
 
-1. On the **Install HyperPod observability** page, under **Observability metrics**, configure which metrics the extension collects from your cluster instances.
+1. On the **Install HyperPod observability** page, under **Observability metrics**, configure which metrics the extension collects from your cluster instances. To also collect host profiles, under **Host profiling**, select **Enable host profiling**.
 
 1. Under **Metric store**, choose **Amazon CloudWatch** or **Amazon Managed Service for Prometheus**. **Amazon CloudWatch** is the default, unless the setup stack of the cluster sends metrics to Amazon Managed Service for Prometheus. If you choose Amazon Managed Service for Prometheus, under **Prometheus workspace**, choose **Create a new workspace** or **Choose an existing workspace**.
 
@@ -101,14 +102,14 @@ When you create a cluster with **Quick setup**, the console installs the observa
 
 To install the extension, use the `CreateClusterExtension` API operation. To change the configuration of an installed extension, use the `UpdateClusterExtension` API operation. Pass the configuration of the extension as a JSON string in `ConfigurationValues`.
 
-The following example is a `CreateClusterExtension` request that installs the extension with Amazon CloudWatch as the metric store.
+The following example is a `CreateClusterExtension` request that installs the extension with Amazon CloudWatch as the metric store and with host profiling turned on.
 
 ```json
 {
     "ClusterArn": "{{arn:aws:sagemaker:us-west-2:111122223333:cluster/abcde1234567}}",
     "ExtensionName": "sagemaker-observability",
     "ExtensionVersion": "1.0.0",
-    "ConfigurationValues": "{}"
+    "ConfigurationValues": "{\"profilesProvider\":{\"hostProfiling\":{\"enabled\":true}}}"
 }
 ```
 
@@ -119,12 +120,19 @@ aws sagemaker create-cluster-extension \
     --cluster-arn {{arn:aws:sagemaker:us-west-2:111122223333:cluster/abcde1234567}} \
     --extension-name sagemaker-observability \
     --extension-version 1.0.0 \
-    --configuration-values '{}'
+    --configuration-values '{"profilesProvider":{"hostProfiling":{"enabled":true}}}'
 ```
 
-To change the configuration, use the `aws sagemaker update-cluster-extension` command.
+To change the configuration, run the following command. Replace {{extension-arn}} with the ARN of the installed extension. To get the ARN, use the `ListClusterExtensions` API operation.
 
-`UpdateClusterExtension` applies `ConfigurationValues` to the stored configuration as a JSON merge patch (RFC 7396). Keys that you don't specify keep their stored values. A key with the value `null` is deleted. SageMaker HyperPod then validates the merged configuration against the schema of the extension. For example, to send metrics to Amazon CloudWatch instead of Amazon Managed Service for Prometheus, delete the `prometheus` key with the following command. Replace {{extension-arn}} with the ARN of the installed extension. To get the ARN, use the `ListClusterExtensions` API operation.
+```
+aws sagemaker update-cluster-extension \
+    --cluster-arn {{arn:aws:sagemaker:us-west-2:111122223333:cluster/abcde1234567}} \
+    --extension-arn {{extension-arn}} \
+    --configuration-values '{"profilesProvider":{"hostProfiling":{"enabled":false}}}'
+```
+
+`UpdateClusterExtension` applies `ConfigurationValues` to the stored configuration as a JSON merge patch (RFC 7396). Keys that you don't specify keep their stored values. A key with the value `null` is deleted. SageMaker HyperPod then validates the merged configuration against the schema of the extension. For example, to send metrics to Amazon CloudWatch instead of Amazon Managed Service for Prometheus, delete the `prometheus` key with the following command.
 
 ```
 aws sagemaker update-cluster-extension \
@@ -151,6 +159,7 @@ The extension accepts the following configuration values.
 | prometheus.remoteWriteUrl | The remote write URL of your Amazon Managed Service for Prometheus workspace, for example `https://aps-workspaces.{{us-west-2}}.amazonaws.com/workspaces/{{ws-11111111-2222-3333-4444-555555555555}}/api/v1/remote_write`. The workspace must be in the same AWS Region as the cluster.<br />If you don't specify `prometheus` when you install the extension, the extension sends metrics to Amazon CloudWatch. To change an installed extension to Amazon CloudWatch, set `prometheus` to `null`. | 
 | metricsProvider.{{type}}.level | The collection level for a metric type:+  `nodeMetrics` and `acceleratedComputeMetrics`—`BASIC` (default), `ADVANCED`, or `DISABLED`. <br />+  `clusterMetrics`, `networkMetrics`, and `jobMetrics`—`ENABLED` (default) or `DISABLED`. <br />+  `ncclMetrics`—`ENABLED` or `DISABLED` (default). When `ncclMetrics` is `ENABLED`, `nodeMetrics` can't be `DISABLED`.  | 
 | metricsProvider.{{type}}.collectionIntervalSeconds | The collection interval for a metric type, from 30 to 300 seconds. The default is 30. | 
+| profilesProvider.hostProfiling.enabled | Set to `true` to turn on host profiling. The default is `false`. | 
 
 The following configuration values install the extension with Amazon CloudWatch as the metric store.
 
@@ -188,16 +197,48 @@ To change back to Amazon Managed Service for Prometheus, specify `prometheus.rem
 
 To move to a later version, add `--extension-version`.
 
+## Host profiling with the observability extension
+<a name="sagemaker-hyperpod-cluster-observability-slurm-extension-host-profiling"></a>
+
+With host profiling, the extension samples the CPU stack traces of the processes on each worker node and sends the profiles to Amazon CloudWatch. Host profiling samples only code that runs on the CPU. It doesn't profile code that runs on the GPU. Host profiling is available in extension version `1.0.0` and later.
+
+When you turn on host profiling, the extension does the following:
++ Profiles only the nodes in worker instance groups. The extension doesn't profile the controller nodes, the login nodes, or the nodes in restricted instance groups.
++ Runs an extended Berkeley Packet Filter (eBPF) profiler as the systemd service `hyperpod-host-profiler`. The profiler samples the processes 20 times each second and sends the profiles every 60 seconds to a separate collector service, `hyperpod-profile-collector`.
++ Runs the profiler as the user `hyperpod-profiler` with the Linux capabilities `CAP_PERFMON`, `CAP_BPF`, `CAP_SYS_PTRACE`, `CAP_SYSLOG`, `CAP_DAC_READ_SEARCH`, and `CAP_CHECKPOINT_RESTORE`. The profiler needs Linux kernel version 5.9 or later.
++ Limits the memory of the profiler to 512 MiB and the memory of the collector service to 384 MiB.
+
+Each profile has the following attributes, which you can use to find the profiles of a job:
++ `service.name` – The Slurm job name (`SLURM_JOB_NAME`) of the process. For a process that isn't in a Slurm job, the value is `host-system`.
++ `host.id` – The Amazon EC2 instance ID of the node.
++ `slurm.node.name` – The Slurm name of the node.
++ `aws.sagemaker.hyperpod.cluster.name` and `aws.sagemaker.hyperpod.instance_group.name` – The cluster and the instance group.
+
+On each worker node, the profiler typically uses a few hundredths of a CPU core.
+
+Each worker node sends its profiles to Amazon CloudWatch every 60 seconds, so your CloudWatch quotas limit how many nodes you can profile in each AWS account and AWS Region. For more information, see [CloudWatch service quotas](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_limits.html) in the *Amazon CloudWatch User Guide*.
+
+To turn host profiling on or off for an installed extension on the console, edit the extension and select or clear **Enable host profiling**. For more information, see [Installing the observability extension with the console](#sagemaker-hyperpod-cluster-observability-slurm-extension-console). To turn it off with the API, set `profilesProvider.hostProfiling.enabled` to `false` with `UpdateClusterExtension`. For an example, see [Installing the observability extension with the API](#sagemaker-hyperpod-cluster-observability-slurm-extension-api).
+
+You can also turn on host profiling from SageMaker HyperPod Insights on the Amazon CloudWatch console. On the **Workload** tab of your cluster, select a job, choose **Profile CPU (eBPF)**, and then choose **Start profiling**. This turns on host profiling for the whole cluster, not only for that job, and host profiling stays on until you turn it off. To use it, the cluster needs extension version `1.0.0` or later, and your console role needs the `sagemaker:ListClusterExtensions`, `sagemaker:DescribeClusterExtension`, and `sagemaker:UpdateClusterExtension` actions.
+
+To view the profiles, open the Amazon CloudWatch console and choose **Profiles** in the navigation pane. Then choose the service that has the name of your Slurm job, or `host-system`.
+
+You might incur CloudWatch charges for the host profiles that the extension sends. For more information, see [Amazon CloudWatch Pricing](https://aws.amazon.com/cloudwatch/pricing/).
+
+Host profiling is available in the AWS Regions where both the observability extension and CloudWatch Profiles are available.
+
 ## Permissions for the observability extension
 <a name="sagemaker-hyperpod-cluster-observability-slurm-extension-iam"></a>
 
 The extension runs with the execution role of each instance group. The role needs the following actions for the features that you use:
-+ Metrics in Amazon CloudWatch—`cloudwatch:PutMetricData`
-+ Metrics in Amazon Managed Service for Prometheus—`aps:RemoteWrite` on the workspace
++ Metrics in Amazon CloudWatch – `cloudwatch:PutMetricData`
++ Host profiling – `cloudwatch:PutProfileRecords`
++ Metrics in Amazon Managed Service for Prometheus – `aps:RemoteWrite` on the workspace
 
-When the console creates the execution role, the role allows `cloudwatch:PutMetricData`.
+When the console creates the execution role, the role allows `cloudwatch:PutMetricData` and `cloudwatch:PutProfileRecords`.
 
-The AWS managed policy [AmazonSageMakerClusterInstanceRolePolicy](security-iam-awsmanpol-AmazonSageMakerClusterInstanceRolePolicy.md) allows `cloudwatch:PutMetricData`. If your execution role has this policy, the role needs no other permissions for Amazon CloudWatch metrics. The policy doesn't allow `aps:RemoteWrite`. To send metrics to Amazon Managed Service for Prometheus, add a statement like the following to the execution role.
+The AWS managed policy [AmazonSageMakerClusterInstanceRolePolicy](security-iam-awsmanpol-AmazonSageMakerClusterInstanceRolePolicy.md) allows `cloudwatch:PutMetricData` and `cloudwatch:PutProfileRecords`. If your execution role has this policy, the role needs no other permissions for Amazon CloudWatch metrics or for host profiling. The policy doesn't allow `aps:RemoteWrite`. To send metrics to Amazon Managed Service for Prometheus, add a statement like the following to the execution role.
 
 ```json
 {

@@ -171,7 +171,7 @@ With API-driven configuration, you can configure FSx filesystems per instance gr
 ##### FsxLustreConfig
 <a name="sagemaker-hyperpod-ref-slurm-fsx-lustre"></a>
 
-Configure FSx for Lustre filesystem mounting for an instance group.
+Configure FSx for Lustre filesystem mounting for an instance group. When the file system is EFA enabled and in the instance group's Availability Zone, HyperPod mounts it over EFA. No additional parameters are required. For more information, see [EFA for Amazon FSx for Lustre](sagemaker-hyperpod-lifecycle-best-practices-slurm-slurm-setup-with-fsx.md#efa-for-fsx-lustre).
 
 ```json
 "InstanceStorageConfigs": [

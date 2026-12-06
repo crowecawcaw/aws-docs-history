@@ -46,6 +46,8 @@ The removal process cannot be undone.
 **Note**  
 Deleting an instance group will terminate all compute resources associated with that group.
 
+      When you add or edit an instance group in a Slurm cluster, choose **AMI-based configuration** (with an optional extension script) or **Custom lifecycle scripts** (with a required entrypoint script) under **Lifecycle configuration**.
+
    1. In the **Tags** section, you can update tags for the cluster.
 
 ## Delete a SageMaker HyperPod cluster

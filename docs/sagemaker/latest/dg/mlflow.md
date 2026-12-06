@@ -325,6 +325,7 @@ For more information about EventBridge, see the *[Amazon EventBridge User Guide]
 + [Supported AWS Regions](#mlflow-regions)
 + [How it works](#mlflow-create-tracking-server-how-it-works)
 + [MLflow App Setup](mlflow-app-setup.md)
++ [Manage fine-grained access control for MLflow Apps](mlflow-fine-grained-access-control.md)
 + [MLflow Tracking Servers](mlflow-create-tracking-server.md)
 + [Launch the MLflow UI using a presigned URL](mlflow-launch-ui.md)
 + [Use AWS KMS permissions for MLflow Apps](mlflow-kms.md)

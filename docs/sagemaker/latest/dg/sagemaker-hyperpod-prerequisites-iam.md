@@ -827,6 +827,18 @@ The following list breaks down which permissions are needed to enable SageMaker 
   }
   ```
 
+**(Optional) Additional permissions for using EFA with Amazon FSx for Lustre**
+
+If your instance groups mount an Amazon FSx for Lustre file system with EFA enabled, add the following permission to the IAM role for SageMaker HyperPod. HyperPod uses it to check whether the file system is EFA enabled. Without it, HyperPod mounts the file system over TCP and reports a warning. For more information, see [EFA for Amazon FSx for Lustre](sagemaker-hyperpod-lifecycle-best-practices-slurm-slurm-setup-with-fsx.md#efa-for-fsx-lustre).
+
+```json
+{
+    "Effect": "Allow",
+    "Action": "fsx:DescribeFileSystems",
+    "Resource": "*"
+}
+```
+
 ------
 #### [ Amazon EKS ]
 

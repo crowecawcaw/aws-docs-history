@@ -61,7 +61,7 @@ For more information about setting up IAM roles for MLflow Apps, see [Set up IAM
 ### Prepare a model for registration
 <a name="mlflow-track-experiments-model-registration-prepare"></a>
 
-Before registering a model, you log it during a training run. You can optionally attach an inference specification and evaluation metrics, which are carried forward to the SageMaker AI Model Package upon registration.
+Before registering a model, you log it during a training run. You can optionally attach an inference specification, evaluation metrics, and lineage inputs, which are carried forward to the SageMaker AI Model Package upon registration.
 
 #### Log a model
 <a name="mlflow-track-experiments-model-registration-log-model"></a>
@@ -152,6 +152,73 @@ After logging, the evaluation group is stored as an artifact alongside your mode
 
 ![Evaluation group artifact in the MLflow UI.](https://docs.aws.amazon.com/sagemaker/latest/dg/images/mlflow/mlflow-ui-eval-group.png)
 
+
+#### Log lineage inputs (optional)
+<a name="mlflow-track-experiments-model-registration-lineage-inputs"></a>
+
+When you register a model, the Model Package links to the MLflow run that produced it. You can also add the data that the model trained on to that lineage. You declare feature groups from SageMaker AI Feature Store or a SageMaker AI hub dataset as data inputs for a logged model.
+
+The `log_lineage_inputs()` operation doesn't call any AWS services. It saves your declaration as an artifact on the logged model. SageMaker AI resolves the declaration when you register the model.
+
+The following table lists the supported lineage input types and their fields. Each entry in the list has a `Type` and the fields for that type.
+
+
+| Type | Required field | Optional field | 
+| --- | --- | --- | 
+| FeatureGroup | Arn: the ARN of the SageMaker AI Feature Store feature group. | SnapshotId: the Apache Iceberg snapshot ID of the offline store data that you used. Omit it if the offline store doesn't use the Iceberg table format. Also omit it if the feature group has only an online store. | 
+| HubDataSet | Arn: the ARN of a specific version of the SageMaker AI hub dataset, in the format arn:aws:sagemaker:{{region}}:{{account-id}}:hub-content/{{hub-name}}/DataSet/{{dataset-name}}/{{version}}. The version identifies the exact data, so you don't need a snapshot ID. | QueryString: the Amazon Athena query that built the dataset. | 
+
+To log lineage inputs, do the following:
+
+1. Log the model during a training run, as described in [Log a model](#mlflow-track-experiments-model-registration-log-model).
+
+1. Call `sagemaker_mlflow.log_lineage_inputs()` with the logged model ID and a list of inputs.
+
+1. Register the model.
+
+The following Python example declares a feature group that the model trained on. Replace the feature group ARN and snapshot ID with your own values:
+
+```python
+import mlflow
+import sagemaker_mlflow
+
+# model_info is the value that mlflow.sklearn.log_model() returns
+sagemaker_mlflow.log_lineage_inputs(
+    model_info.model_id,
+    lineage_inputs=[
+        {
+            "Type": "FeatureGroup",
+            "Arn": "arn:aws:sagemaker:{{region}}:{{account-id}}:feature-group/{{my-feature-group}}",
+            "SnapshotId": "{{my-iceberg-snapshot-id}}",
+        },
+    ],
+)
+
+mv = mlflow.register_model(model_info.model_uri, "MyRegisteredModel")
+```
+
+The following Python example declares a hub dataset and the query that built it. Replace {{region}}, {{account-id}}, {{my-hub-name}}, {{my-dataset-name}}, {{my-version}}, and the query with your own values:
+
+```python
+import mlflow
+import sagemaker_mlflow
+
+# model_info is the value that mlflow.sklearn.log_model() returns
+sagemaker_mlflow.log_lineage_inputs(
+    model_info.model_id,
+    lineage_inputs=[
+        {
+            "Type": "HubDataSet",
+            "Arn": "arn:aws:sagemaker:{{region}}:{{account-id}}:hub-content/{{my-hub-name}}/DataSet/{{my-dataset-name}}/{{my-version}}",
+            "QueryString": 'SELECT * FROM "{{my-feature-group-a}}" JOIN "{{my-feature-group-b}}" USING ({{my-id-column}})',
+        },
+    ],
+)
+
+mv = mlflow.register_model(model_info.model_uri, "MyRegisteredModel")
+```
+
+After you register the model, the declared inputs appear in the lineage of the Model Package.
 
 ### Register models using the SDK
 <a name="mlflow-track-experiments-model-registration-sdk"></a>

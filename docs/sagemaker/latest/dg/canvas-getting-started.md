@@ -125,6 +125,22 @@ When the initial setup is complete, you can access SageMaker Canvas with any of 
 
 When you log into SageMaker Canvas for the first time, SageMaker AI creates the application and a SageMaker AI *space* for you. The Canvas application’s data is stored in the space. To learn more about spaces, see [Collaboration with shared spaces](domain-space.md). The space consists of your user profile’s applications and a shared directory for all of your applications’ data. If you don’t want to use the default space created by SageMaker AI and would prefer to create your own space for storing application data, see the page [Store SageMaker Canvas application data in your own SageMaker AI space](canvas-spaces-setup.md).
 
+### Choose a Canvas version
+<a name="canvas-getting-started-versions"></a>
+
+When you launch the Canvas application from Studio, choose a Canvas version from the version dropdown menu. Use the latest version whenever possible. Canvas versions follow these update rules:
+
+Bug fixes and security updates  
+Canvas applies these updates to the existing minor version. They don't add a new version to the dropdown menu.
+
+New features  
+Canvas releases new features as a new minor version (for example, 1.1 to 1.2) and adds that version to the dropdown menu.
+
+Major upgrades  
+Canvas releases upgrades that aren't backward compatible, such as upgrades to core machine learning libraries, as a new major version (for example, 1.x to 2.0).
+
+When you move to a new major version, you might need to retrain some of your existing models before you can use them to make predictions in the new version.
+
 ## Step 2: Use SageMaker Canvas to get predictions
 <a name="canvas-getting-started-step2"></a>
 

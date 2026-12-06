@@ -98,7 +98,7 @@ If metrics don't appear in your Amazon Managed Grafana dashboards, perform the f
 
 ------
 
-   If you send metrics to Amazon CloudWatch, the role also needs the permissions in [Permissions for the observability add-on role](hyperpod-observability-addon-setup.md#hyperpod-observability-addon-setup-permissions).
+   If you send metrics to Amazon CloudWatch or use host profiling, the role also needs the permissions in [Permissions for the observability add-on role](hyperpod-observability-addon-setup.md#hyperpod-observability-addon-setup-permissions).
 
 1. Ensure that the IAM role that is attached to this association has the following trust policy. Verify that the source ARN and source account are correct.
 
@@ -239,13 +239,14 @@ If you see that there are pods that are stuck in the `pending` status, make sure
 
 1. If there are no available pods, then you need a larger instance type.
 
-## Troubleshooting CloudWatch metrics
+## Troubleshooting CloudWatch metrics and host profiling
 <a name="troubleshooting-addon-cloudwatch-metrics"></a>
 
-Use the following checks if the add-on rejects your configuration values, or if metrics don't reach Amazon CloudWatch.
-+ **The add-on rejects `metricsDestination`**—Versions earlier than `v1.5.0-eksbuild.1` don't accept `metricsDestination`. Specify a version that supports the key with the `--addon-version` option.
+Use the following checks if the add-on rejects your configuration values, or if metrics or profiles don't reach Amazon CloudWatch.
++ **The add-on rejects `metricsDestination` or `profilesProvider`**—Versions earlier than `v1.5.0-eksbuild.1` don't accept `metricsDestination`. Versions earlier than `v1.4.0-eksbuild.1` don't accept `profilesProvider`. Specify a version that supports the key with the `--addon-version` option.
 + **The add-on rejects `ampWorkspace`**—When `metricsDestination` is `cloudwatch`, remove `ampWorkspace`. When `metricsDestination` is `amp`, specify `ampWorkspace.prometheusEndpoint`.
 + **Metrics don't appear in CloudWatch**—Make sure that the add-on role allows `cloudwatch:PutMetricData`. For more information, see [Verify Pod Identity association](#verify-pod-identity-association).
++ **Host profiles don't appear**—Make sure that you use add-on version `v1.4.0-eksbuild.1` or later, that host profiling is on, and that the add-on role allows `cloudwatch:PutProfileRecords`.
 
 For urgent issues, contact AWS Support.
 

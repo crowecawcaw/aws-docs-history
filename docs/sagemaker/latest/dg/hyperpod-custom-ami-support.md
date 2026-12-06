@@ -10,7 +10,7 @@ You can build upon the SageMaker HyperPod performance-tuned base images by addin
 
 The custom AMI experience integrates seamlessly with established enterprise security workflows. Security teams build hardened images using SageMaker HyperPod's public AMIs as a base, and AI platform teams can specify these custom AMIs when creating or updating clusters through the SageMaker HyperPod APIs. The APIs validate image compatibility, handle necessary permissions, and maintain backwards compatibility so existing workflows continue functioning. Organizations with stringent security protocols can eliminate the error-prone alternative of installing security agents at runtime through lifecycle scripts. By aligning with enterprise security practices rather than forcing organizations to adapt their protocols to SageMaker HyperPod's limitations, custom AMIs remove a common barrier to adoption for security-conscious organizations running critical AI workloads.
 
-For release notes on updates to the public AMIs, see [Public AMI releases](sagemaker-hyperpod-release-public-ami.md). To learn how to get started with building a custom AMI and using it in your HyperPod clusters, see the following topics.
+For release notes on updates to the public AMIs, see [Public AMI releases for Amazon EKS](sagemaker-hyperpod-release-public-ami.md) and [Public AMI releases for Slurm](sagemaker-hyperpod-release-public-ami-slurm.md). To learn how to get started with building a custom AMI and using it in your HyperPod clusters, see the following topics.
 
 **Topics**
 + [Build a custom AMI](hyperpod-custom-ami-how-to.md)

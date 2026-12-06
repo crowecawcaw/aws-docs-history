@@ -139,11 +139,13 @@ After you ensure that you have met the above prerequisites, you can install the 
 
 1. Specify whether you want to enable Amazon CloudWatch Logs.
 
+1. (Optional) To collect host profiles, under **Host profiling**, select **Enable host profiling**. For more information, see [Host profiling with the SageMaker HyperPod observability add-on](hyperpod-observability-addon-host-profiling.md).
+
 1. Under **Metric store**, choose where the add-on sends metrics:
    + **Amazon CloudWatch**—The add-on sends metrics to Amazon CloudWatch. This is the default for a new installation.
    + **Amazon Managed Service for Prometheus**—The add-on sends metrics to an Amazon Managed Service for Prometheus workspace. Specify whether you want the service to create a new Amazon Managed Service for Prometheus workspace.
 
-   The console shows the metric store option when the newest add-on version for your cluster supports it, and it installs that version.
+   The console shows the metric store and host profiling options when the newest add-on version for your cluster supports them, and it installs that version.
 
 1. To be able to view the metrics in Amazon Managed Grafana dashboards, check the box labeled **Use an Amazon Managed Grafana workspace**. You can specify your own workspace or let the service create a new one for you. 
 **Note**  
@@ -151,29 +153,41 @@ Amazon Managed Grafana isn't available in all AWS Regions in which Amazon Manage
 
 1. Under **Permissions and access**, for **HyperPod observability IAM role**, choose **Create and use new service role** or **Use existing service role**.
 
-   For the permissions that the role needs, see [Permissions for the observability add-on role](#hyperpod-observability-addon-setup-permissions).
+   If you turn on host profiling and the existing role doesn't allow the `cloudwatch:PutProfileRecords` action, the console shows the warning **This role can't send host profiles**. Choose **Use new role**, or add the permission to the role in IAM. For the permissions that the role needs, see [Permissions for the observability add-on role](#hyperpod-observability-addon-setup-permissions).
 
 ## Configuring the observability add-on with the AWS CLI
 <a name="hyperpod-observability-addon-setup-cli"></a>
 
-To choose the metric store from the AWS CLI, pass configuration values to the `aws eks create-addon` or `aws eks update-addon` command. The add-on accepts the following configuration values for the metric store.
+To choose the metric store and to turn on host profiling from the AWS CLI, pass configuration values to the `aws eks create-addon` or `aws eks update-addon` command. The add-on accepts the following configuration values for these features.
 
-
-**Configuration values for the metric store**  
 
 | Key | Description | Add-on version | 
 | --- | --- | --- | 
 | metricsDestination | The metric store. Valid values are `cloudwatch` and `amp`.<br />If you don't specify this key, the add-on sends metrics to Amazon Managed Service for Prometheus when you specify `ampWorkspace`, and to Amazon CloudWatch when you don't. | v1.5.0-eksbuild.1 and later | 
 | ampWorkspace.prometheusEndpoint | The endpoint of your Amazon Managed Service for Prometheus workspace, for example `https://aps-workspaces.{{us-west-2}}.amazonaws.com/workspaces/{{ws-11111111-2222-3333-4444-555555555555}}/`. Specify the workspace endpoint, not the remote write URL. This key is required when you specify `ampWorkspace`.<br />When `metricsDestination` is `cloudwatch`, don't specify `ampWorkspace`. When `metricsDestination` is `amp`, `ampWorkspace` is required. | All | 
 | ampWorkspace.arn | The Amazon Resource Name (ARN) of your Amazon Managed Service for Prometheus workspace. | All | 
+| profilesProvider.hostProfiling.enabled | Set to `true` to turn on host profiling. The default is `false`. | v1.4.0-eksbuild.1 and later | 
 
-Versions earlier than `v1.5.0-eksbuild.1` reject `metricsDestination`.
+Versions earlier than `v1.5.0-eksbuild.1` reject `metricsDestination`. Versions earlier than `v1.4.0-eksbuild.1` reject `profilesProvider`.
 
 The following configuration values send metrics to Amazon CloudWatch. Use add-on version `v1.5.0-eksbuild.1` or later.
 
 ```json
 {
     "metricsDestination": "cloudwatch"
+}
+```
+
+The following configuration values send metrics to Amazon CloudWatch and turn on host profiling. Use add-on version `v1.5.0-eksbuild.1` or later.
+
+```json
+{
+    "metricsDestination": "cloudwatch",
+    "profilesProvider": {
+        "hostProfiling": {
+            "enabled": true
+        }
+    }
 }
 ```
 
@@ -188,14 +202,14 @@ The following configuration values send metrics to an Amazon Managed Service for
 }
 ```
 
-To install the add-on with Amazon CloudWatch as the metric store, run the following AWS CLI command. Replace {{my-eks-cluster}} with the name of your Amazon EKS cluster and {{role-arn}} with the ARN of the IAM role for the add-on. For the permissions that the role needs, see [Permissions for the observability add-on role](#hyperpod-observability-addon-setup-permissions).
+To install the add-on with Amazon CloudWatch as the metric store and with host profiling turned on, run the following AWS CLI command. Replace {{my-eks-cluster}} with the name of your Amazon EKS cluster and {{role-arn}} with the ARN of the IAM role for the add-on. For the permissions that the role needs, see [Permissions for the observability add-on role](#hyperpod-observability-addon-setup-permissions).
 
 ```
 aws eks create-addon \
     --cluster-name {{my-eks-cluster}} \
     --addon-name amazon-sagemaker-hyperpod-observability \
     --addon-version v1.5.0-eksbuild.1 \
-    --configuration-values '{"metricsDestination":"cloudwatch"}' \
+    --configuration-values '{"metricsDestination":"cloudwatch","profilesProvider":{"hostProfiling":{"enabled":true}}}' \
     --pod-identity-associations serviceAccount=hyperpod-observability-operator-otel-collector,roleArn={{role-arn}}
 ```
 
@@ -215,7 +229,7 @@ When you run `aws eks update-addon`, pass the full configuration that you want i
 
 1. Edit `config.json`. Keep the keys that you don't change.
 
-1. Send the complete file to the add-on. Replace {{v1.5.0-eksbuild.1}} with the version of the installed add-on or a later version.
+1. Send the complete file to the add-on. Replace {{v1.5.0-eksbuild.1}} with the version of the installed add-on or a later version. To turn on host profiling, use version `v1.4.0-eksbuild.1` or later.
 
    ```
    aws eks update-addon \
@@ -225,7 +239,7 @@ When you run `aws eks update-addon`, pass the full configuration that you want i
        --configuration-values file://config.json
    ```
 
-For example, an add-on that sends metrics to Amazon Managed Service for Prometheus can have the following configuration values:
+For example, to turn on host profiling for an add-on that sends metrics to Amazon Managed Service for Prometheus, keep `ampWorkspace` and the other keys, and add `profilesProvider`:
 
 ```json
 {
@@ -240,11 +254,16 @@ For example, an add-on that sends metrics to Amazon Managed Service for Promethe
         "logging": {
             "enabled": true
         }
+    },
+    "profilesProvider": {
+        "hostProfiling": {
+            "enabled": true
+        }
     }
 }
 ```
 
-To change the metric store of the same add-on from Amazon Managed Service for Prometheus to Amazon CloudWatch, remove `ampWorkspace`, and set `metricsDestination` to `cloudwatch`. Make sure that the add-on role allows `cloudwatch:PutMetricData`.
+To change the metric store of the same add-on from Amazon Managed Service for Prometheus to Amazon CloudWatch, remove `ampWorkspace`, and set `metricsDestination` to `cloudwatch`. Make sure that the add-on role allows `cloudwatch:PutMetricData` and, with host profiling on, `cloudwatch:PutProfileRecords`.
 
 ```json
 {
@@ -254,6 +273,11 @@ To change the metric store of the same add-on from Amazon Managed Service for Pr
             "level": "ADVANCED"
         },
         "logging": {
+            "enabled": true
+        }
+    },
+    "profilesProvider": {
+        "hostProfiling": {
             "enabled": true
         }
     }
@@ -277,13 +301,14 @@ The observability add-on gets credentials through Amazon EKS Pod Identity. The P
 | Feature | Action | 
 | --- | --- | 
 | Metrics in Amazon CloudWatch | cloudwatch:PutMetricData | 
+| Host profiling | cloudwatch:PutProfileRecords | 
 | Metrics in Amazon Managed Service for Prometheus | aps:RemoteWrite | 
 
-The add-on recommends the AWS managed policies [CloudWatchAgentServerPolicy](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/CloudWatchAgentServerPolicy.html) and [AmazonPrometheusRemoteWriteAccess](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AmazonPrometheusRemoteWriteAccess.html) for this role. `CloudWatchAgentServerPolicy` allows `cloudwatch:PutMetricData`. `AmazonPrometheusRemoteWriteAccess` allows `aps:RemoteWrite`.
+The add-on recommends the AWS managed policies [CloudWatchAgentServerPolicy](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/CloudWatchAgentServerPolicy.html) and [AmazonPrometheusRemoteWriteAccess](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AmazonPrometheusRemoteWriteAccess.html) for this role. `CloudWatchAgentServerPolicy` allows both `cloudwatch:PutMetricData` and `cloudwatch:PutProfileRecords`. `AmazonPrometheusRemoteWriteAccess` allows `aps:RemoteWrite`.
 
-When you choose **Create and use new service role** in the console, the console creates a role that allows `cloudwatch:PutMetricData`.
+When you choose **Create and use new service role** in the console, the console creates a role that allows `cloudwatch:PutMetricData` and `cloudwatch:PutProfileRecords`.
 
-If you use your own policy instead, add a statement like the following. Replace {{111122223333}} with your account ID.
+If you use your own policy instead, add statements like the following. In the first statement, replace {{111122223333}} with your account ID. The second statement needs no change.
 
 ```json
 {
@@ -297,6 +322,21 @@ If you use your own policy instead, add a statement like the following. Replace 
             "Condition": {
                 "StringEquals": {
                     "aws:ResourceAccount": "{{111122223333}}"
+                }
+            }
+        },
+        {
+            "Sid": "CloudwatchPutProfileRecordsAccess",
+            "Effect": "Allow",
+            "Action": [
+                "cloudwatch:PutProfileRecords"
+            ],
+            "Resource": [
+                "arn:aws:cloudwatch:*:*:dataset/*"
+            ],
+            "Condition": {
+                "StringEquals": {
+                    "aws:ResourceAccount": "${aws:PrincipalAccount}"
                 }
             }
         }

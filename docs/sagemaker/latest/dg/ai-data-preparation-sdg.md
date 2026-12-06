@@ -605,6 +605,7 @@ The job's output is a dataset that you pass by ARN to the next step:
 + [Data quality evaluation](ai-data-preparation-dq.md) – Check that the records meet your quality criteria. The evaluation can reuse the specification stored with the dataset.
 + [Data transformation](ai-data-preparation-dt.md) – Deduplicate, filter, split into training and test sets, or convert the dataset to another format.
 + [Model customization](customizing-models.md) – Fine-tune a model with the dataset as training data.
++ [Data improvement](ai-data-preparation-data-improvement.md) – After you customize and evaluate a model trained on this dataset, find which records and categories still fail and what to generate next.
 
 ## Related information
 <a name="ai-data-preparation-sdg-related"></a>

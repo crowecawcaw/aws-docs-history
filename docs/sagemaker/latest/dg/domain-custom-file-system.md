@@ -20,7 +20,7 @@ You can add a custom file system by using the Amazon SageMaker API, the AWS SDKs
 
 Before you can add a custom file system to a domain, you must meet the following requirements:
 + You have a domain in SageMaker AI. Before you can add a file system, you need the domain ID. You can look up the ID by using the SageMaker AI console. You can also run the [`list-domains`](https://docs.aws.amazon.com/cli/latest/reference/sagemaker/list-domains.html) command with the AWS CLI.
-+ You have an Amazon EFS or FSx for Lustre file system in your AWS account. 
++ You have an Amazon EFS or FSx for Lustre file system in your AWS account, or an Amazon S3 bucket that the execution role used by your Studio application can access.
 
 ------
 #### [ For Amazon EFS ]
@@ -63,6 +63,17 @@ Before you can add a custom file system to a domain, you must meet the following
        1. Choose **Add security group**.
 
 ------
+#### [ For your Amazon S3 locations ]
+
+  Before you attach an Amazon S3 location, check the following requirements:
+  + Make sure that the execution role used by your Studio application can list and read the selected bucket or prefix, and write or delete objects when required. For instructions on adding Amazon S3 permissions to an execution role, including an example policy, see [Add Additional Amazon S3 Permissions to a SageMaker AI Execution Role](sagemaker-roles.md#sagemaker-roles-get-execution-role-s3).
+  + If your objects use server-side encryption with an AWS Key Management Service (AWS KMS) key, make sure that the execution role has the required key permissions. For instructions on using server-side encryption with AWS KMS keys, see [Using server-side encryption with AWS KMS keys (SSE-KMS)](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html).
+  + For `VpcOnly` domains, configure access to Amazon S3 through an appropriate VPC endpoint or NAT gateway. For more information about connecting Studio in a VPC to external resources, see [Connect Amazon SageMaker Studio in a VPC to External Resources](https://docs.aws.amazon.com/sagemaker/latest/dg/studio-updated-and-internet-access.html).
+
+**Amazon S3 charges**  
+Amazon S3 storage, requests, and data transfer might incur charges. For pricing details, see [Amazon S3 pricing](https://aws.amazon.com/s3/pricing/).
+
+------
 
 ## Adding a custom file system to a domain with the AWS CLI
 <a name="domain-custom-file-system-cli"></a>
@@ -72,6 +83,19 @@ To add a custom file system to a domain or user profile with the AWS CLI, you pa
 + [`update-domain`](https://docs.aws.amazon.com/cli/latest/reference/sagemaker/update-domain.html)
 + [`create-user-profile`](https://docs.aws.amazon.com/cli/latest/reference/sagemaker/create-user-profile.html)
 + [`update-user-profile`](https://docs.aws.amazon.com/cli/latest/reference/sagemaker/update-user-profile.html)
+
+**Control access to Amazon S3 data**
+
+**Note**  
+You are responsible for configuring access permissions for your Amazon S3 data. Creating private spaces, separate S3 prefixes, or different `MountPath` values does not automatically provide per-user S3 data isolation.
+
+To isolate private-space backup data, use a separate S3 prefix for each user profile. Make sure that you configure execution-role permissions and applicable S3 bucket policies so that each profile can access its own backup data without access to other profiles' backups.
+
+For more information, see [Understanding domain space permissions and execution roles](https://docs.aws.amazon.com/sagemaker/latest/dg/execution-roles-and-spaces.html) and [Identity-based policy examples for Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-policies-s3.html).
+
+**Note**  
+Overly permissive policies can allow other users to read private-space backup data.  
+Shared spaces in a domain use the same shared-space execution role. If that role permits access, another shared space can access sensitive data stored for one shared space, even when the spaces use different S3 prefixes.
 
 The following examples show how to add a file system to an existing domain or user profile.
 
@@ -156,6 +180,29 @@ Settings for custom Amazon EFS file systems.
 The ID of your Amazon EFS file system.  
 `FileSystemPath`  
 The path to the file system directory that is accessible to the domain users in their spaces in Studio. Permitted users can access only this directory and below. The default path is the file system root: `/`.
+Save the following example as `file-system-settings.json`. It declares an S3 location that you can attach to a space. Replace the bucket name, S3 prefix, and local mount folder name placeholders with your own values.  
+
+```json
+{
+    "CustomFileSystemConfigs": [
+        {
+            "S3FileSystemConfig": {
+                "S3Uri": "{{s3://amzn-s3-demo-bucket/team-data/}}",
+                "MountPath": "{{team-files}}"
+            }
+        }
+    ]
+}
+```
+The example uses the following fields:    
+`CustomFileSystemConfigs`  
+The storage locations that you make available for attaching to spaces.  
+`S3FileSystemConfig`  
+The configuration for an S3 storage location.  
+`S3Uri`  
+The S3 bucket and optional prefix that you make available to spaces. A space can attach this location or a child prefix within it.  
+`MountPath`  
+An optional local mount folder name. In this example, the name is `team-files`. This name is separate from the S3 prefix.
 When you assign a file system to the default space settings for a domain, you must also include the execution role in the settings:  
 
 ```
@@ -206,7 +253,7 @@ After you add a custom file system to a domain, the domain users can attach the 
   --space-settings file://space-settings.json
   ```
 
-  In this example, the file `space-settings.json` has the following settings, which include the `CustomFileSystems` configuration with the `FileSystemId` key.
+  The `space-settings.json` file contains the space configuration, including its custom file system references. Use `FileSystemId` for Amazon EFS or FSx for Lustre, or `S3Uri` for Amazon S3.
 
 ------
 #### [ For your FSx for Lustre file systems ]
@@ -259,5 +306,54 @@ After you add a custom file system to a domain, the domain users can attach the 
   ```
 
 ------
+#### [ For your Amazon S3 locations ]
 
-  SageMaker AI creates a symbolic link at the following path: `/home/sagemaker-user/custom-file-systems/{{file-system-type}}/{{file-system-id}}`. With this, the domain users can navigate to the custom file system from within their home directory, `/home/sagemaker-user`.
+  Save the following example as `space-settings.json`. It attaches an S3 location to a JupyterLab space. Replace the example S3 URI with the URI from your `S3FileSystemConfig` declaration or a child prefix within that location.
+
+  ```json
+  {
+      "AppType": "JupyterLab",
+      "CustomFileSystems": [
+          {
+              "S3FileSystem": {
+                  "S3Uri": "{{s3://amzn-s3-demo-bucket/team-data/}}"
+              }
+          }
+      ]
+  }
+  ```
+
+  If your declaration specifies `s3://amzn-s3-demo-bucket/team-data/`, you can also attach a child prefix, such as `s3://amzn-s3-demo-bucket/team-data/project-a/`. Save the following example as `space-settings.json`, replacing the bucket name and child prefix placeholders with your own values:
+
+  ```json
+  {
+      "AppType": "JupyterLab",
+      "CustomFileSystems": [
+          {
+              "S3FileSystem": {
+                  "S3Uri": "{{s3://amzn-s3-demo-bucket/team-data/project-a/}}"
+              }
+          }
+      ]
+  }
+  ```
+
+  The examples use the following fields:
+
+`AppType`  
+The application type for the space. This example uses JupyterLab.
+
+`CustomFileSystems`  
+The declared storage locations to attach to the space.
+
+`S3FileSystem`  
+A reference to a declared S3 storage location.
+
+`S3Uri`  
+The S3 bucket and optional prefix to attach. Specify a declared location or a child prefix within that location.
+
+------
+
+  For Amazon EFS and Amazon FSx for Lustre, SageMaker AI creates a symbolic link at `/home/sagemaker-user/custom-file-systems/{{file-system-type}}/{{file-system-id}}`. To access the custom file system, open the symbolic link from your home directory, `/home/sagemaker-user`.
+
+  For Amazon S3, after you attach the location to a space and start JupyterLab, the location appears in the file browser as a folder with the name specified by `MountPath` in the `S3FileSystemConfig` declaration. For example, if `MountPath` is `team-files`, you see a folder named `team-files`.

@@ -72,7 +72,7 @@ For more information, see [Kubernetes v1.33](https://kubernetes.io/blog/2025/04/
 ## SageMaker HyperPod release notes: August 4, 2025
 <a name="sagemaker-hyperpod-release-notes-20250804"></a>
 
-SageMaker HyperPod releases new public AMIs for EKS orchestration. Public AMIs can be used by themselves, or they can be used to create custom AMIs. For more information about the public AMIs, see [Public AMI releases](sagemaker-hyperpod-release-public-ami.md). For more information about creating a custom AMI, see [Custom Amazon Machine Images (AMIs) for SageMaker HyperPod clusters](hyperpod-custom-ami-support.md). 
+SageMaker HyperPod releases new public AMIs for EKS orchestration. Public AMIs can be used by themselves, or they can be used to create custom AMIs. For more information about the public AMIs, see [Public AMI releases for Amazon EKS](sagemaker-hyperpod-release-public-ami.md). For more information about creating a custom AMI, see [Custom Amazon Machine Images (AMIs) for SageMaker HyperPod clusters](hyperpod-custom-ami-support.md). 
 
 ## SageMaker HyperPod release notes: July 31, 2025
 <a name="sagemaker-hyperpod-release-notes-20250731"></a>

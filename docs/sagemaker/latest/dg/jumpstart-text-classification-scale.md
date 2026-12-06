@@ -5,7 +5,7 @@
 Set up auto-scaling and CloudWatch monitoring for your SageMaker AI endpoint to make it production-ready.
 
 ## Why production monitoring matters for text classification
-<a name="w2aac37c15c27b5"></a>
+<a name="w2aac41c17c27b5"></a>
 
 Text classification workloads require monitoring because they:
 + Experience variable traffic patterns with processing bursts.
@@ -13,7 +13,7 @@ Text classification workloads require monitoring because they:
 + Need cost optimization through auto-scaling.
 
 ## Prerequisites
-<a name="w2aac37c15c27b7"></a>
+<a name="w2aac41c17c27b7"></a>
 
 Before you begin, make sure that you have:
 + Your SageMaker AI endpoint deployed from the previous section.
@@ -23,7 +23,7 @@ Before you begin, make sure that you have:
 For endpoint creation or troubleshooting, see [Real-time inference](https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints.html).
 
 ## Set up production monitoring
-<a name="w2aac37c15c27b9"></a>
+<a name="w2aac41c17c27b9"></a>
 
 Configure CloudWatch monitoring to track your model's performance in production.
 
@@ -37,7 +37,7 @@ Configure CloudWatch monitoring to track your model's performance in production.
    + Metrics dashboard for visual monitoring.
 
 ## Verify your setup
-<a name="w2aac37c15c27c11"></a>
+<a name="w2aac41c17c27c11"></a>
 
 After you complete the notebook steps, verify that you have:
 + **Endpoint Status**: `InService`.
@@ -49,7 +49,7 @@ After you complete the notebook steps, verify that you have:
 Alarms may show `INSUFFICIENT_DATA` initially - this is normal and will change to `OK` with usage.
 
 ## Monitor your endpoint
-<a name="w2aac37c15c27c13"></a>
+<a name="w2aac41c17c27c13"></a>
 
 Access visual monitoring through the AWS Management Console:
 + [CloudWatch Metrics](https://console.aws.amazon.com/cloudwatch/home#metricsV2:graph=~();query=AWS/SageMaker)
@@ -58,7 +58,7 @@ Access visual monitoring through the AWS Management Console:
 For more information, see [Monitor SageMaker AI](https://docs.aws.amazon.com/sagemaker/latest/dg/monitoring-overview.html).
 
 ## Manage cost and clean up resources
-<a name="w2aac37c15c27c15"></a>
+<a name="w2aac41c17c27c15"></a>
 
 Your monitoring setup provides valuable production insights, but it also incurs ongoing AWS charges through CloudWatch metrics, alarms, and auto-scaling policies. Understanding how to manage these costs is essential for cost-effective operations. Clean up resources when they're no longer needed.
 

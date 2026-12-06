@@ -26,3 +26,8 @@ Custom dataset evaluation
 Evaluate on your own dataset using custom metrics or preset reward functions (`prime_math`, `prime_code`).
 
 For evaluation recipes and configuration, see [SageMaker AI Recipes documentation](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-recipes.html).
+
+## Compare evaluation results
+<a name="evaluation-compare"></a>
+
+To compare the results of your evaluations, use a leaderboard. A leaderboard ranks candidates by the metrics that their evaluations produced. Candidates can include a base model and your customized models. For more information about leaderboards, see [Customer Model Leaderboard](sagemaker-customer-leaderboard.md).

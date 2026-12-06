@@ -1,10 +1,290 @@
 
 
-# Public AMI releases
+# Public AMI releases for Amazon EKS
 
-The following release notes track the latest updates for Amazon SageMaker HyperPod public AMI releases for Amazon EKS orchestration. Each release note includes a summarized list of packages pre-installed or pre-configured in the SageMaker HyperPod DLAMIs for Amazon EKS support. Each DLAMI is built on AL2023 and supports a specific Kubernetes version. For information about Amazon SageMaker HyperPod feature releases, see [Amazon SageMaker HyperPod release notes](sagemaker-hyperpod-release-notes.md).
+The following release notes track the latest updates for Amazon SageMaker HyperPod public AMI releases for Amazon EKS orchestration. You can use these public AMIs as a base to build custom AMIs. Each release note includes a summarized list of packages pre-installed or pre-configured in the SageMaker HyperPod DLAMIs for Amazon EKS support. Each DLAMI supports a specific Kubernetes version and is built on the Amazon Linux version shown in its AMI name. For public AMI releases for Slurm orchestration, see [Public AMI releases for Slurm](sagemaker-hyperpod-release-public-ami-slurm.md). For information about Amazon SageMaker HyperPod feature releases, see [Amazon SageMaker HyperPod release notes](sagemaker-hyperpod-release-notes.md).
 
-This page is regularly updated to provide comprehensive AMI lifecycle management information including security vulnerabilities, deprecation announcements, and patching recommendations. As part of a commitment to maintaining secure and up-to-date infrastructure, SageMaker AI continuously monitors all HyperPod public AMIs for critical vulnerabilities using automated scanning workflows. When critical security issues are identified, AMIs are systematically deprecated with appropriate migration guidance. Regular updates include Common Vulnerabilites and Exposures (CVE) remediation status, compliance findings, and recommended actions to ensure that you can maintain secure HyperPod environments while minimizing operational disruption during AMI transitions.
+This page is regularly updated to provide comprehensive AMI lifecycle management information including security vulnerabilities, deprecation announcements, and patching recommendations. As part of a commitment to maintaining secure and up-to-date infrastructure, SageMaker AI continuously monitors all HyperPod public AMIs for critical vulnerabilities using automated scanning workflows. When critical security issues are identified, AMIs are systematically deprecated with appropriate migration guidance. Regular updates include Common Vulnerabilities and Exposures (CVE) remediation status, compliance findings, and recommended actions to ensure that you can maintain secure HyperPod environments while minimizing operational disruption during AMI transitions.
+
+## SageMaker HyperPod public AMI releases: November 17, 2026
+<a name="sagemaker-hyperpod-release-public-ami-2026-11-17"></a>
+
+Amazon SageMaker HyperPod has released updated public AMIs for Amazon EKS clusters. The AMIs include the following:
+
+------
+#### [ K8s v1.31 ]
+
+AMI Name: HyperPod EKS 1.31 x86\_64 AMI Amazon Linux 2023 202611172104
++ **Amazon EKS Components**
+  + Kubernetes Version: 1.31.13-eks-ecaa3a6
+  + Containerd Version: 2.3.7\+unknown
+  + Runc Version: 1.4.3
++ **Linux Kernel:** 6.12.115-140.210.amzn2023.x86\_64
++ **Glibc:** 2.34
++ **OpenSSL:** 3.5.8
++ **FSx Lustre Client:** 2.15.6
++ **Amazon SSM Agent:** 3.3.5828.0
++ **aws-neuronx-dkms:** 2.31.8.0
++ **NVIDIA Driver:** 595.112.07
++ **NVIDIA CUDA toolkit:** 13.2
++ **EFA Installer:** 1.51.0
++ **ENA Driver:** 2.17.5g
++ **Python:** 3.9.25
++ **nvme-cli:** 2.13 1.13
++ **stress:** 1.0.7
++ **collectd:** 5.12.0.
++ **acl:** 2.4.0
++ **lustre-client:** 2.15.6
++ **nvidia-imex:** 595.112.07
++ **systemd:** 252
++ **openssh:** 9.9
++ **sudo:** 1.9.15
++ **gcc:** 11.5.0
++ **cmake:** 3.22.2
++ **git:** 2.50.1
++ **make:** 4.3
++ **cloudwatch-agent:** 1.300073.2
++ **nfs-utils:** 2.5.4
++ **lvm2:** 2.03.16
++ **ec2-instance-connect:** 1.1
++ **aws-cfn-bootstrap:** 2.0
++ **rdma-core:** 65.0
+
+------
+#### [ K8s v1.32 ]
+
+AMI Name: HyperPod EKS 1.32 x86\_64 AMI Amazon Linux 2023 202611172104
++ **Amazon EKS Components**
+  + Kubernetes Version: 1.32.9-eks-ecaa3a6
+  + Containerd Version: 2.3.7\+unknown
+  + Runc Version: 1.4.3
++ **Linux Kernel:** 6.12.115-140.210.amzn2023.x86\_64
++ **Glibc:** 2.34
++ **OpenSSL:** 3.5.8
++ **FSx Lustre Client:** 2.15.6
++ **Amazon SSM Agent:** 3.3.5828.0
++ **aws-neuronx-dkms:** 2.31.8.0
++ **NVIDIA Driver:** 595.112.07
++ **NVIDIA CUDA toolkit:** 13.2
++ **EFA Installer:** 1.51.0
++ **ENA Driver:** 2.17.5g
++ **Python:** 3.9.25
++ **nvme-cli:** 2.13 1.13
++ **stress:** 1.0.7
++ **collectd:** 5.12.0.
++ **acl:** 2.4.0
++ **lustre-client:** 2.15.6
++ **nvidia-imex:** 595.112.07
++ **systemd:** 252
++ **openssh:** 9.9
++ **sudo:** 1.9.15
++ **gcc:** 11.5.0
++ **cmake:** 3.22.2
++ **git:** 2.50.1
++ **make:** 4.3
++ **cloudwatch-agent:** 1.300073.2
++ **nfs-utils:** 2.5.4
++ **lvm2:** 2.03.16
++ **ec2-instance-connect:** 1.1
++ **aws-cfn-bootstrap:** 2.0
++ **rdma-core:** 65.0
+
+------
+#### [ K8s v1.33 ]
+
+AMI Name: HyperPod EKS 1.33 x86\_64 AMI Amazon Linux 2023 202611172104
++ **Amazon EKS Components**
+  + Kubernetes Version: 1.33.5-eks-ecaa3a6
+  + Containerd Version: 2.3.7\+unknown
+  + Runc Version: 1.4.3
++ **Linux Kernel:** 6.12.115-140.210.amzn2023.x86\_64
++ **Glibc:** 2.34
++ **OpenSSL:** 3.5.8
++ **FSx Lustre Client:** 2.15.6
++ **Amazon SSM Agent:** 3.3.5828.0
++ **aws-neuronx-dkms:** 2.31.8.0
++ **NVIDIA Driver:** 595.112.07
++ **NVIDIA CUDA toolkit:** 13.2
++ **EFA Installer:** 1.51.0
++ **ENA Driver:** 2.17.5g
++ **Python:** 3.9.25
++ **nvme-cli:** 2.13 1.13
++ **stress:** 1.0.7
++ **collectd:** 5.12.0.
++ **acl:** 2.4.0
++ **lustre-client:** 2.15.6
++ **nvidia-imex:** 595.112.07
++ **systemd:** 252
++ **openssh:** 9.9
++ **sudo:** 1.9.15
++ **gcc:** 11.5.0
++ **cmake:** 3.22.2
++ **git:** 2.50.1
++ **make:** 4.3
++ **cloudwatch-agent:** 1.300073.2
++ **nfs-utils:** 2.5.4
++ **lvm2:** 2.03.16
++ **ec2-instance-connect:** 1.1
++ **aws-cfn-bootstrap:** 2.0
++ **rdma-core:** 65.0
+
+------
+#### [ K8s v1.34 ]
+
+AMI Name: HyperPod EKS 1.34 x86\_64 AMI Amazon Linux 2023 202611172104
++ **Amazon EKS Components**
+  + Kubernetes Version: 1.34.2-eks-ecaa3a6
+  + Containerd Version: 2.3.7\+unknown
+  + Runc Version: 1.4.3
++ **Linux Kernel:** 6.12.115-140.210.amzn2023.x86\_64
++ **Glibc:** 2.34
++ **OpenSSL:** 3.5.8
++ **FSx Lustre Client:** 2.15.6
++ **Amazon SSM Agent:** 3.3.5828.0
++ **aws-neuronx-dkms:** 2.31.8.0
++ **NVIDIA Driver:** 595.112.07
++ **NVIDIA CUDA toolkit:** 13.2
++ **EFA Installer:** 1.51.0
++ **ENA Driver:** 2.17.5g
++ **Python:** 3.9.25
++ **nvme-cli:** 2.13 1.13
++ **stress:** 1.0.7
++ **collectd:** 5.12.0.
++ **acl:** 2.4.0
++ **lustre-client:** 2.15.6
++ **nvidia-imex:** 595.112.07
++ **systemd:** 252
++ **openssh:** 9.9
++ **sudo:** 1.9.15
++ **gcc:** 11.5.0
++ **cmake:** 3.22.2
++ **git:** 2.50.1
++ **make:** 4.3
++ **cloudwatch-agent:** 1.300073.2
++ **nfs-utils:** 2.5.4
++ **lvm2:** 2.03.16
++ **ec2-instance-connect:** 1.1
++ **aws-cfn-bootstrap:** 2.0
++ **rdma-core:** 65.0
+
+------
+#### [ K8s v1.35 ]
+
+AMI Name: HyperPod EKS 1.35 x86\_64 AMI Amazon Linux 2023 202611172104
++ **Amazon EKS Components**
+  + Kubernetes Version: 1.35.2-eks-f69f56f
+  + Containerd Version: 2.3.7\+unknown
+  + Runc Version: 1.4.3
++ **Linux Kernel:** 6.12.115-140.210.amzn2023.x86\_64
++ **Glibc:** 2.34
++ **OpenSSL:** 3.5.8
++ **FSx Lustre Client:** 2.15.6
++ **Amazon SSM Agent:** 3.3.5828.0
++ **aws-neuronx-dkms:** 2.31.8.0
++ **NVIDIA Driver:** 595.112.07
++ **NVIDIA CUDA toolkit:** 13.2
++ **EFA Installer:** 1.51.0
++ **ENA Driver:** 2.17.5g
++ **Python:** 3.9.25
++ **nvme-cli:** 2.13 1.13
++ **stress:** 1.0.7
++ **collectd:** 5.12.0.
++ **acl:** 2.4.0
++ **lustre-client:** 2.15.6
++ **nvidia-imex:** 595.112.07
++ **systemd:** 252
++ **openssh:** 9.9
++ **sudo:** 1.9.15
++ **gcc:** 11.5.0
++ **cmake:** 3.22.2
++ **git:** 2.50.1
++ **make:** 4.3
++ **cloudwatch-agent:** 1.300073.2
++ **nfs-utils:** 2.5.4
++ **lvm2:** 2.03.16
++ **ec2-instance-connect:** 1.1
++ **aws-cfn-bootstrap:** 2.0
++ **rdma-core:** 65.0
+
+------
+#### [ K8s v1.36 ]
+
+AMI Name: HyperPod EKS 1.36 x86\_64 AMI Amazon Linux 2023 202611172104
++ **Amazon EKS Components**
+  + Kubernetes Version: 1.36.2-eks-7d6f6ec
+  + Containerd Version: 2.3.7\+unknown
+  + Runc Version: 1.4.3
++ **Linux Kernel:** 6.12.115-140.210.amzn2023.x86\_64
++ **Glibc:** 2.34
++ **OpenSSL:** 3.5.8
++ **FSx Lustre Client:** 2.15.6
++ **Amazon SSM Agent:** 3.3.5828.0
++ **aws-neuronx-dkms:** 2.31.8.0
++ **NVIDIA Driver:** 595.112.07
++ **NVIDIA CUDA toolkit:** 13.2
++ **EFA Installer:** 1.51.0
++ **ENA Driver:** 2.17.5g
++ **Python:** 3.9.25
++ **nvme-cli:** 2.13 1.13
++ **stress:** 1.0.7
++ **collectd:** 5.12.0.
++ **acl:** 2.4.0
++ **lustre-client:** 2.15.6
++ **nvidia-imex:** 595.112.07
++ **systemd:** 252
++ **openssh:** 9.9
++ **sudo:** 1.9.15
++ **gcc:** 11.5.0
++ **cmake:** 3.22.2
++ **git:** 2.50.1
++ **make:** 4.3
++ **cloudwatch-agent:** 1.300073.2
++ **nfs-utils:** 2.5.4
++ **lvm2:** 2.03.16
++ **ec2-instance-connect:** 1.1
++ **aws-cfn-bootstrap:** 2.0
++ **rdma-core:** 65.0
+
+------
+#### [ K8s v1.37 ]
+
+AMI Name: HyperPod EKS Universal x86\_64 AMI Amazon Linux 2023 202611172104
++ **Amazon EKS Components**
+  + Containerd Version: 2.3.7\+unknown
+  + Runc Version: 1.4.3
++ **Linux Kernel:** 6.12.115-140.210.amzn2023.x86\_64
++ **Glibc:** 2.34
++ **OpenSSL:** 3.5.8
++ **FSx Lustre Client:** 2.15.6
++ **Amazon SSM Agent:** 3.3.5828.0
++ **aws-neuronx-dkms:** 2.31.8.0
++ **NVIDIA Driver:** 595.112.07
++ **Maximum supported CUDA:** 13.2
++ **NVIDIA CUDA toolkit:** 13.2
++ **EFA Installer:** 1.51.0
++ **ENA Driver:** 2.17.5g
++ **Python:** 3.9.25
++ **nvme-cli:** 2.13 1.13
++ **stress:** 1.0.7
++ **collectd:** 5.12.0.
++ **acl:** 2.4.0
++ **lustre-client:** 2.15.6
++ **nvidia-imex:** 595.112.07
++ **systemd:** 252
++ **openssh:** 9.9
++ **sudo:** 1.9.15
++ **gcc:** 11.5.0
++ **cmake:** 3.22.2
++ **git:** 2.50.1
++ **make:** 4.3
++ **cloudwatch-agent:** 1.300073.2
++ **nfs-utils:** 2.5.4
++ **lvm2:** 2.03.16
++ **ec2-instance-connect:** 1.1
++ **aws-cfn-bootstrap:** 2.0
++ **rdma-core:** 65.0
+
+------
 
 ## SageMaker HyperPod public AMI releases: August 04, 2025
 <a name="sagemaker-hyperpod-release-public-ami-2025-08-04"></a>

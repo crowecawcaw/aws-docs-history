@@ -44,3 +44,4 @@ Creating a Amazon DataZone domain streamlines creating a domain that allows your
 + [Generative AI in SageMaker notebook environments](jupyterai.md)
 + [Amazon Q Developer](studio-updated-amazon-q.md)
 + [Amazon SageMaker Partner AI Apps overview](partner-apps.md)
++ [SageMaker AI optimizer](sagemaker-ai-optimizer.md)
