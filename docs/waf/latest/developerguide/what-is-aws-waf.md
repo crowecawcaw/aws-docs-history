@@ -26,7 +26,8 @@ AWS WAF is a web application firewall that lets you monitor the HTTP and HTTPS r
 + AWS App Runner service
 + Amazon Bedrock AgentCore Gateway
 + AWS Verified Access instance
-+ AWS Amplify
++ AWS Amplify Hosting app
++ AWS Amplify Gen 3 app
 
 AWS WAF lets you control access to your content. Based on conditions that you specify, such as the IP addresses that requests originate from or the values of query strings, your protected resource responds to requests either with the requested content, with an HTTP 403 status code (Forbidden), or with a custom response. 
 

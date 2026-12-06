@@ -219,6 +219,32 @@ Requires permission to call the `elasticloadbalancing:CreateProxyWafAssociation`
 }
 ```
 
+**AWS Amplify Gen 3 application**  
+Requires permission to call the `amplifygen3:AssociateWebACL` action on the application and to call AWS WAF `AssociateWebACL`, `GetPermissionPolicy`, and `PutPermissionPolicy` on a protection pack (web ACL) in the Global CloudFront Region (US East (N. Virginia)). AWS Amplify Gen 3 uses your credentials to add the application to the protection pack (web ACL) permission policy. The following policy statements grant these permissions. Replace {{region}} with the AWS Region of the application and {{account-id}} with your account ID.
+
+```json
+{
+    "Sid": "AssociateWebACL1",
+    "Effect": "Allow",
+    "Action": [
+        "wafv2:AssociateWebACL",
+        "wafv2:GetPermissionPolicy",
+        "wafv2:PutPermissionPolicy"
+    ],
+    "Resource": [
+        "arn:aws:wafv2:us-east-1:{{account-id}}:global/webacl/*/*"
+    ]
+},
+{
+    "Sid": "AssociateWebACL2",
+    "Effect": "Allow",
+    "Action": [
+        "amplifygen3:AssociateWebACL"
+    ],
+    "Resource": "arn:aws:amplifygen3:{{region}}:{{account-id}}:app/*"
+}
+```
+
 **AWS AppSync GraphQL API**  
  **Old Permission Setting**
 
@@ -467,6 +493,32 @@ Requires permission to call the `elasticloadbalancing:DeleteProxyWafAssociation`
 }
 ```
 
+**AWS Amplify Gen 3 application**  
+Requires permission to call the `amplifygen3:DisassociateWebACL` action on the application and to call AWS WAF `DisassociateWebACL`, `GetPermissionPolicy`, and `PutPermissionPolicy` on a protection pack (web ACL) in the Global CloudFront Region (US East (N. Virginia)). AWS Amplify Gen 3 uses your credentials to remove the application from the protection pack (web ACL) permission policy. The following policy statements grant these permissions. Replace {{region}} with the AWS Region of the application and {{account-id}} with your account ID.
+
+```json
+{
+    "Sid": "DisassociateWebACL1",
+    "Effect": "Allow",
+    "Action": [
+        "wafv2:DisassociateWebACL",
+        "wafv2:GetPermissionPolicy",
+        "wafv2:PutPermissionPolicy"
+    ],
+    "Resource": [
+        "arn:aws:wafv2:us-east-1:{{account-id}}:global/webacl/*/*"
+    ]
+},
+{
+    "Sid": "DisassociateWebACL2",
+    "Effect": "Allow",
+    "Action": [
+        "amplifygen3:DisassociateWebACL"
+    ],
+    "Resource": "arn:aws:amplifygen3:{{region}}:{{account-id}}:app/*"
+}
+```
+
 **AWS AppSync GraphQL API**  
 **Old Permission Setting**
 
@@ -694,6 +746,31 @@ Requires permission to call the `elasticloadbalancing:GetProxyWafAssociation` ac
         "elasticloadbalancing:GetProxyWafAssociation"
     ],
     "Resource": "*"
+}
+```
+
+**AWS Amplify Gen 3 application**  
+Requires permission to call the `amplifygen3:GetWebACLForResource` action on the application and to call AWS WAF `GetWebACLForResource` and `GetWebACL` on a protection pack (web ACL) in the Global CloudFront Region (US East (N. Virginia)). The following policy statements grant these permissions. Replace {{region}} with the AWS Region of the application and {{account-id}} with your account ID.
+
+```json
+{
+    "Sid": "GetWebACLForResource1",
+    "Effect": "Allow",
+    "Action": [
+        "wafv2:GetWebACLForResource",
+        "wafv2:GetWebACL"
+    ],
+    "Resource": [
+        "arn:aws:wafv2:us-east-1:{{account-id}}:global/webacl/*/*"
+    ]
+},
+{
+    "Sid": "GetWebACLForResource2",
+    "Effect": "Allow",
+    "Action": [
+        "amplifygen3:GetWebACLForResource"
+    ],
+    "Resource": "arn:aws:amplifygen3:{{region}}:{{account-id}}:app/*"
 }
 ```
 
@@ -937,6 +1014,31 @@ Requires permission to call the `elasticloadbalancing:ListProxyWafAssociations` 
     "Effect": "Allow",
     "Action": [
         "elasticloadbalancing:ListProxyWafAssociations"
+    ],
+    "Resource": "*"
+}
+```
+
+**AWS Amplify Gen 3 application**  
+Requires permission to call the `amplifygen3:ListResourcesForWebACL` action on the application and to call AWS WAF `ListResourcesForWebACL` and `GetWebACL` on a protection pack (web ACL) in the Global CloudFront Region (US East (N. Virginia)). The following policy statements grant these permissions. Replace {{region}} with the AWS Region of the application and {{account-id}} with your account ID. The `amplifygen3:ListResourcesForWebACL` action doesn't support resource-level permissions, so its statement uses `"Resource": "*"`.
+
+```json
+{
+    "Sid": "ListResourcesForWebACL1",
+    "Effect": "Allow",
+    "Action": [
+        "wafv2:ListResourcesForWebACL",
+        "wafv2:GetWebACL"
+    ],
+    "Resource": [
+        "arn:aws:wafv2:us-east-1:{{account-id}}:global/webacl/*/*"
+    ]
+},
+{
+    "Sid": "ListResourcesForWebACL2",
+    "Effect": "Allow",
+    "Action": [
+        "amplifygen3:ListResourcesForWebACL"
     ],
     "Resource": "*"
 }

@@ -25,11 +25,12 @@ You can use AWS WAF to protect the following regional resource types:
 + AWS App Runner service
 + Amazon Bedrock AgentCore Gateway
 + AWS Verified Access instance
-+ AWS Amplify
++ AWS Amplify Hosting app
++ AWS Amplify Gen 3 app
 
 You can only associate a protection pack (web ACL) to an Application Load Balancer that's within AWS Regions. For example, you cannot associate a protection pack (web ACL) to an Application Load Balancer that's on AWS Outposts.
 
-You must create any protection pack (web ACL) that you want to associate with an Amplify app in the Global CloudFront Region. You might already have a Regional protection pack (web ACL) in your AWS account, but they are not compatible with Amplify.
+You must create any protection pack (web ACL) that you want to associate with an Amplify Hosting app or an AWS Amplify Gen 3 app in the Global CloudFront Region. You might already have a Regional protection pack (web ACL) in your AWS account, but it isn't compatible with either.
 
 The protection pack (web ACL) and any other AWS WAF resources that it uses must be located in the same Region as the protected resources. When monitoring and managing web requests for a protected regional resource, AWS WAF keeps all data in the same Region as the protected resource. 
 

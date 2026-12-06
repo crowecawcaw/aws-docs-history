@@ -16,7 +16,8 @@ You can use AWS WAF to create the following associations between protection pack
   + AWS App Runner service
   + Amazon Bedrock AgentCore Gateway
   + AWS Verified Access instance
-  + AWS Amplify
+  + AWS Amplify Hosting app
+  + AWS Amplify Gen 3 app
 + Associate a global protection pack (web ACL) with a Amazon CloudFront distribution. The global protection pack (web ACL) will have a hard-coded Region of US East (N. Virginia) Region.
 
 You can also associate a protection pack (web ACL) with a CloudFront distribution when you create or update the distribution itself. For information, see [Using AWS WAF to Control Access to Your Content](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-web-awswaf.html) in the *Amazon CloudFront Developer Guide*.
