@@ -18,7 +18,7 @@ Amazon GameLift Servers SDKs and plugins are open source. See [Get Amazon GameLi
 
 | Service release | AWS SDK for C\+\+ | Server SDK for C\# | Server SDK for Unity (C\#) | Server SDK for C\+\+ | Server SDK for Unreal (C\+\+) | Server SDK for Go | Plugin for Unreal | Plugin for Unity | Client SDK for C\+\+ | Client SDK for Unreal (C\+\+) | Client SDK for C\# | Client SDK for Unity (C\#) | Realtime client SDK | 
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | 
-| [November 10, 2026 release notes](#release-notes-11102026) | [1.11.926](https://github.com/aws/aws-sdk-cpp/releases/tag/1.11.926) or later on GitHub | 5.5.2 | 5.5.2 | 5.6.1 | 5.6.1 | 5.6.0 | 3.4.1 | 3.3.2 | 1.0.1 | 1.0.1 | 1.0.0 | 1.0.0 | 1.2.0 | 
+| 2026-12-04 | [1.11.926](https://github.com/aws/aws-sdk-cpp/releases/tag/1.11.926) or later on GitHub | 5.5.3 | 5.5.3 | 5.6.2 | 5.6.2 | 5.6.1 | 3.4.2 | 3.3.3 | 1.0.1 | 1.0.1 | 1.0.0 | 1.0.0 | 1.2.0 | 
 
 ### Previous versions
 <a name="release-notes-earlier"></a>
@@ -28,6 +28,7 @@ Amazon GameLift Servers SDKs and plugins are open source. See [Get Amazon GameLi
 
 | Service release | AWS SDK for C\+\+ | Server SDK for C\# | Server SDK for Unity (C\#) | Server SDK for C\+\+ | Server SDK for Unreal (C\+\+) | Server SDK for Go | Plugin for Unreal | Plugin for Unity | Client SDK for C\+\+ | Client SDK for Unreal (C\+\+) | Client SDK for C\# | Client SDK for Unity (C\#) | Realtime client SDK | 
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | 
+| [November 10, 2026 release notes](#release-notes-11102026) | [1.11.926](https://github.com/aws/aws-sdk-cpp/releases/tag/1.11.926) or later on GitHub | 5.5.2 | 5.5.2 | 5.6.1 | 5.6.1 | 5.6.0 | 3.4.1 | 3.3.2 | 1.0.1 | 1.0.1 | 1.0.0 | 1.0.0 | 1.2.0 | 
 | [October 22, 2026 release notes](#release-notes-10222026) | [1.11.762](https://github.com/aws/aws-sdk-cpp/releases/tag/1.11.762) or later on GitHub | 5.5.2 | 5.5.2 | 5.6.1 | 5.6.1 | 5.6.0 | 3.4.1 | 3.3.2 | 1.0.1 | 1.0.1 | 1.0.0 | 1.0.0 | 1.2.0 | 
 | [August 4, 2026 release notes](#release-notes-08042026) | [1.11.762](https://github.com/aws/aws-sdk-cpp/releases/tag/1.11.762) or later on GitHub | 5.5.1 | 5.5.1 | 5.6.0 | 5.6.0 | 5.6.0 | 3.4.0 | 3.3.1 | 1.0.1 | 1.0.1 | 1.0.0 | 1.0.0 | 1.2.0 | 
 | [June 30, 2026 release notes](#release-notes-06302026) | [1.11.762](https://github.com/aws/aws-sdk-cpp/releases/tag/1.11.762) or later on GitHub | 5.5.0 | 5.5.0 | 5.5.0 | 5.5.0 | 5.5.0 | 3.3.0 | 3.3.0 | 1.0.1 | 1.0.0 | 1.0.0 | 1.0.0 | 1.2.0 | 
