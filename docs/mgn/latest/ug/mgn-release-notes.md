@@ -4,6 +4,7 @@
 
 ## November 2026
 <a name="release-notes-nov-2026"></a>
++ Added support for Amazon EBS Adaptive Volumes for test and cutover instances. You can select the General Purpose SSD Adaptive (gp3a) and Provisioned IOPS SSD Adaptive (io2a) volume types in the launch template. For more information, see [Launch template](launch-template.md#default-ec2-launch-template).
 + MGN now supports source disks up to 64 TiB, up from 16 TiB. A disk larger than 16 TiB must use a General Purpose SSD (gp3) or Provisioned IOPS SSD (io2) staging disk. For more information, see [Disk size by staging disk type](ebs-storage.md#staging-disk-size) and [Replicating large disks](ebs-storage.md#large-disks).
 + Added support for the following operating systems:
   + Ubuntu 26.04 LTS
