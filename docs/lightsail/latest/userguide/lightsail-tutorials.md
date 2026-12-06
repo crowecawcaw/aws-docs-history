@@ -13,6 +13,7 @@ This section covers the following topics related to Amazon Lightsail:
 + [Quickly deploy applications with Lightsail blueprints](quick-start-chapter.md)
 + [Work with Bitnami applications and stacks on Lightsail](bitnami-tutorials.md)
 + [Configure IPv6 networking for Lightsail instances](network-tutorials.md)
++ [Use Lightsail AMIs from AWS Marketplace](aws-marketplace-tutorials.md)
 + [Set up and configure the AWS CLI for Lightsail operations](lightsail-how-to-set-up-and-configure-aws-cli.md)
 + [Manage Lightsail resources with AWS CloudShell](amazon-lightsail-cloudshell.md)
 + [Launch and configure a Windows Server 2016 instance on Lightsail](amazon-lightsail-tutorial-launching-and-configuring-windows-server-2016.md)

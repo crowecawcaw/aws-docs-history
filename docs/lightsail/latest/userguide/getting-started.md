@@ -14,6 +14,7 @@ The instance that you create in this tutorial will incur usage fees from the tim
 + [Step 5: Create a snapshot](#getting-started-step5)
 + [Step 6: Clean up](#getting-started-cleanup)
 + [Next steps](#getting-started-next-steps)
++ [Common use cases for Amazon Lightsail](amazon-lightsail-common-use-cases.md)
 + [Using Amazon Lightsail with the AWS CLI](getstarted-awscli.md)
 
 ## Step 1: Complete the prerequisites

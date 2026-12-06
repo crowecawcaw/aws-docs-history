@@ -11,7 +11,7 @@ Storing website media in a Lightsail bucket takes the load off your instance fro
 
 **Contents**
 + [Step 1: Complete the prerequisites](#cdn-bucket-prerequisites)
-+ [Step 2: Modify your bucket permissions](#cdn-bucket-modify-bucket-permissions)
++ [Step 2: Attach your WordPress instance to your bucket](#cdn-bucket-modify-bucket-permissions)
 + [Step 3: Create a distribution with a bucket as the origin](#cdn-bucket-create-distribution)
 + [Step 4: Enable a custom subdomain for your distribution](#cdn-bucket-enable-custom-subdomain)
 + [Step 5: Install the WP Offload Media Lite plugin on your WordPress website](#cdn-bucket-install-wp-offload-media)
@@ -21,13 +21,13 @@ Storing website media in a Lightsail bucket takes the load off your instance fro
 <a name="cdn-bucket-prerequisites"></a>
 
 Complete the following prerequisites if you haven't already:
-+ Create and configure a WordPress instance in Lightsail, and get the password to sign in to the administration dashboard. For more information, see [Launch and configure a WordPress instance in Amazon Lightsail](amazon-lightsail-launch-and-configure-wordpress.md).
++ Create and configure a WordPress instance in Lightsail, and get the password to sign in to the administration dashboard. This tutorial uses the WordPress blueprint packaged by Lightsail. For more information, see [Launch and configure a WordPress instance in Amazon Lightsail](amazon-lightsail-launch-and-configure-wordpress.md).
 + Create a bucket in the Lightsail object storage service. For more information, see [Creating buckets in Lightsail](amazon-lightsail-creating-buckets.md).
 
-## Step 2: Modify your bucket permissions
+## Step 2: Attach your WordPress instance to your bucket
 <a name="cdn-bucket-modify-bucket-permissions"></a>
 
-Complete the following procedure to give your WordPress instance and the WP Offload Media Lite plugin access to your bucket. The permissions of your bucket must be set to **Individual objects can be made public (read only)**. You must also attach your WordPress instance to your bucket. For more information about bucket permissions, see [Bucket permissions](amazon-lightsail-understanding-bucket-permissions.md).
+Complete the following procedure to give your WordPress instance and the WP Offload Media Lite plugin access to your bucket. For more information about bucket permissions, see [Bucket permissions](amazon-lightsail-understanding-bucket-permissions.md).
 
 1. Sign in to the [Lightsail console](https://lightsail.aws.amazon.com/).
 
@@ -36,21 +36,6 @@ Complete the following procedure to give your WordPress instance and the WP Offl
 1. Choose the name of the bucket that you want to use with your WordPress website.  
 ![The Lightsail bucket.](https://docs.aws.amazon.com/lightsail/latest/userguide/images/amazon-lightsail-bucket-name-storage-tab.png)
 
-1. Choose the **Permissions** tab on the **Bucket management** page.
-
-1. Choose **Change permissions** under the **Bucket access permissions** section of the page.  
-![The Change permissions button.](https://docs.aws.amazon.com/lightsail/latest/userguide/images/amazon-lightsail-bucket-access-permissions.png)
-
-1. Choose **Individual objects can be made public and read only**.  
-![The Individual objects can be made public and read only option.](https://docs.aws.amazon.com/lightsail/latest/userguide/images/amazon-lightsail-bucket-access-permissions-options.png)
-
-1. Choose **Save**.
-
-1. Choose **Yes, save** in the confirmation prompt that appears.  
-![The Yes, save button.](https://docs.aws.amazon.com/lightsail/latest/userguide/images/amazon-lightsail-bucket-access-permissions-confirmation.png)
-
-   After a few moments, your bucket will be configured to allow for individual object access. This ensures that objects uploaded to your bucket from your WordPress website using the Offload Media Lite plugin are readable to your customers.
-
 1. Scroll to the **Resource access** section of the page, and choose **Attach instance**.  
 ![The Attach instance option.](https://docs.aws.amazon.com/lightsail/latest/userguide/images/amazon-lightsail-bucket-resource-access.png)
 
@@ -58,6 +43,9 @@ Complete the following procedure to give your WordPress instance and the WP Offl
 ![The Attach option.](https://docs.aws.amazon.com/lightsail/latest/userguide/images/amazon-lightsail-bucket-attach-resource-access.png)
 
    After a few moments, your WordPress instance is attached to your bucket. This gives your WordPress instance access to manage your bucket and its objects.
+
+**Note**  
+Keep your bucket private (the default). You don't need to make any objects public. In the next step you enable private origin access on the distribution, which securely grants the distribution read access to your private bucket.
 
 ## Step 3: Create a distribution with a bucket as the origin
 <a name="cdn-bucket-create-distribution"></a>
@@ -79,7 +67,12 @@ Complete the following procedure to create a Lightsail distribution and choose y
 1. Choose your bucket as the origin.  
 ![The bucket dropdown list in the Choose your origin pane.](https://docs.aws.amazon.com/lightsail/latest/userguide/images/amazon-lightsail-cdn-bucket-choose-origin.png)
 **Note**  
-The permissions of your bucket must be set to **Individual objects can be made public (read only)**. Only individual objects that are public will be cached and served by the distribution. When you choose a bucket as the origin of a distribution, the options to specify the origin protocol policy, caching behavior, default behavior, and directory and file overrides become unavailable and cannot be edited. The origin protocol policy defaults to **HTTP only** for buckets, and the caching behavior defaults to **Cache everything**. You can change the advanced cache settings of the distribution after it's created.
+When you choose a bucket as the origin, you can't edit the origin protocol policy, caching behavior, default behavior, or directory and file overrides. The distribution connects to the bucket over HTTPS, and the caching behavior defaults to **Cache everything**. You can change the advanced cache settings after the distribution is created.
+
+1. Turn on **Enable private origin access**. With private origin access enabled, your distribution has secure read access to your private bucket, so you don't need to make any objects public.
+
+   The following image shows the **Enable private origin access** toggle turned on.  
+![The Enable private origin access toggle switched to the on position in the distribution's origin settings.](https://docs.aws.amazon.com/lightsail/latest/userguide/images/amazon-lightsail-static-site-private-origin-access.png)
 
 1. Choose your distribution plan.
 
@@ -120,7 +113,7 @@ Complete the following procedure to install the WP Offload Media Lite plugin on 
 
 1. Sign in to the dashboard of your WordPress website as an administrator.
 
-   For more information, see [Getting the application user name and password for your Bitnami instance in Amazon Lightsail](log-in-to-your-bitnami-application-running-on-amazon-lightsail.md).
+   For more information, see [Get the admin password for your WordPress website](amazon-lightsail-launch-and-configure-wordpress.md#launch-configure-wp-get-password).
 
 1. Pause on **Plugins** in the left navigation menu, and choose **Add New**.  
 ![Add new plugin menu item in the WordPress dashboard.](https://docs.aws.amazon.com/lightsail/latest/userguide/images/amazon-lightsail-cdn-bucket-plugin-add-new.png)
@@ -172,6 +165,9 @@ Complete the following procedure to install the WP Offload Media Lite plugin on 
 To return to the **Offload Media Lite Settings** page later, pause on **Settings** in the left navigation menu, and choose **Offload Media**.
 
    Your WordPress website is now configured to use the Media Lite Plugin. The next time you upload a media file through WordPress, that file is automatically uploaded to your Lightsail bucket, and is served by the distribution. To test the configuration, continue to the next section of this tutorial.
+
+**Note**  
+On a Lightsail bucket, WP Offload Media might show a warning that it can't verify or change the bucket's public-access or object-ownership settings. This is expected: Lightsail manages those settings, and the distribution's private origin access already grants the distribution access. You can continue.
 
 ## Step 6: Test the connection between your WordPress website and your Lightsail bucket and distribution
 <a name="cdn-bucket-test-connection"></a>

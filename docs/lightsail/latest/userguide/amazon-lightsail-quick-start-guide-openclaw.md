@@ -330,6 +330,35 @@ Note: The gateway access token will remain the same, but you will need to re-pai
 
 Let's Encrypt certificates issued for your OpenClaw instance are valid for 7 days. The certificate management daemon automatically renews your certificate 2 days before it expires, so your instance stays secured without any interruption or manual intervention.
 
+**Which user does OpenClaw run as on my instance?**
+
+Newer OpenClaw blueprint versions run the gateway, its configuration, and the agent sandbox as their own user, `openclaw`. Other instances run them as your login user, `ubuntu`. To check whether your instance runs OpenClaw as its own user, connect to it and run the following command:
+
+```
+id openclaw
+```
+
+If your instance runs OpenClaw as its own user, the command prints the user details. The numbers can differ on your instance:
+
+```
+uid=1001(openclaw) gid=1001(openclaw) groups=1001(openclaw)
+```
+
+If the gateway runs as `ubuntu`, the command reports that there is no such user:
+
+```
+id: 'openclaw': no such user
+```
+
+The `openclaw` user has no password, no SSH access, and no `sudo` privileges, so anything that runs inside the gateway or an agent cannot gain administrator access to your instance. You keep administrator access through `ubuntu`, which retains `sudo`.
+
+With the `openclaw` user:
++ The `openclaw` command always runs as the `openclaw` user, wherever you run it from, so commands such as `openclaw gateway restart`, `openclaw config set`, and `openclaw channels update` run without `sudo`.
++ The OpenClaw configuration, credentials, and workspace are stored in `/home/openclaw/.openclaw/`, and the AWS configuration is stored in `/home/openclaw/.aws/config`. These locations are not readable by `ubuntu`. To read a file, run the command with `sudo`, for example `sudo cat /home/openclaw/.openclaw/openclaw.json`.
++ The agent sandbox is a rootless container with no `sudo` privileges. It runs on a rootless Docker daemon owned by the `openclaw` user, so even the root user inside the sandbox has only the `openclaw` user's permissions on your instance. The system-wide Docker daemon is disabled, and `ubuntu` is not a member of the `docker` group.
+
+When the gateway runs as `ubuntu`, the OpenClaw configuration is stored in `~/.openclaw/`.
+
 **Can I install plugins on OpenClaw?**
 
 Yes. OpenClaw supports plugin installation, and some plugins or configuration changes may require you to manually restart the OpenClaw gateway service for the changes to take effect.
@@ -384,7 +413,7 @@ If you don't want the token to be rotated, you can disable it in the MOTD by cha
 
 If a messaging platform token or credential stored on your OpenClaw instance is compromised — for example, your Telegram bot token, WhatsApp session credentials, or Slack token — you should rotate it immediately to prevent unauthorized access to your messaging channels.
 
-Credentials for connected channels are stored in `~/.openclaw/credentials/` on your instance. To rotate a credential:
+Credentials for connected channels are stored in `/home/openclaw/.openclaw/credentials/` on your instance. If the gateway runs as `ubuntu`, they are stored in `~/.openclaw/credentials/`. To rotate a credential:
 + Revoke the compromised token at the source:
   + Telegram: Open Telegram, message `@BotFather`, and use `/revoke` to invalidate your existing bot token and generate a new one.
   + WhatsApp: Log out the linked device session from WhatsApp on your phone (`Settings` → `Linked Devices` → select your OpenClaw session → `Log out`). Then re-link using the QR code pairing flow.
@@ -413,6 +442,12 @@ It creates an IAM role that permits only your OpenClaw instance to use foundatio
   TOKEN=`curl -s -X PUT "http://169.254.169.254/latest/api/token" -H "X-aws-ec2-metadata-token-ttl-seconds: 21600"` && curl -w "\n" -s -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/instance-id
   ```
 + Run the following command to get the IAM role associated with the instance: 
+
+  ```
+  sudo grep 'role_arn' /home/openclaw/.aws/config | head -1 | awk '{print $3}'
+  ```
+
+  If the gateway runs as `ubuntu`, the file is `/home/ubuntu/.aws/config`, and the command does not need `sudo`:
 
   ```
   grep 'role_arn' /home/ubuntu/.aws/config | head -1 | awk '{print $3}'
@@ -495,7 +530,7 @@ What these settings do:
 + `tools.exec.ask off` - Disables permission prompts before tool execution, allowing tools to run automatically without manual approval
 + `tools.exec.security full` - Sets the security level for tool execution
 
-**Security consideration: **These settings significantly reduce the isolation between tools and your system. Only configure these settings if you trust the tools you're using. Running tools with less restrictive sandbox settings may expose your instance to security risks if a tool is compromised or malicious.
+**Security consideration: **These settings significantly reduce the isolation between tools and your system. Only configure these settings if you trust the tools you're using. Running tools with less restrictive sandbox settings may expose your instance to security risks if a tool is compromised or malicious. On instances where the gateway runs as the `openclaw` user, tools that run on the gateway host have that user's permissions, which do not include `sudo`.
 
 **What are the differences between MOTD versions?**
 
