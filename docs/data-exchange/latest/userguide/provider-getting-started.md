@@ -53,7 +53,7 @@ To provide data products on AWS Data Exchange, you must be a permanent resident 
 
 ³ Providers based in Japan have an obligation to self-account for the Japan Consumption Tax (JCT) on the listing fee charges.
 
-For more information about VAT, invoicing, and your tax obligations as a provider, see [AWS Marketplace Sellers](https://aws.amazon.com/tax-help/marketplace/) on [Amazon Web Service Tax Help](https://aws.amazon.com/tax-help/).
+For more information about VAT, invoicing, and your tax obligations as a provider, see [AWS Marketplace Sellers](https://aws.amazon.com/tax-help/marketplace/) on [Amazon Web Services Tax Help](https://aws.amazon.com/tax-help/).
 
 ## Step 2: Register to be a provider
 <a name="provider-registration"></a>

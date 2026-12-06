@@ -99,16 +99,11 @@ Cross account KMS keys are also permitted if the `kms:CreateGrant` permission on
 
   1. Set the Amazon S3 buckets hosting the data to trust AWS Data Exchange owned access points. You must update these Amazon S3 bucket policies to give AWS Data Exchange permissions to create Amazon S3 access points and grant or remove subscribers' access on your behalf. If the policy statement is missing, you must edit the bucket policy to add the Amazon S3 locations to your data set.
 
-     An example policy is shown below. Replace `<Bucket ARN>` with the appropriate value.
-
-------
-#### [ JSON ]
-
-****  
+     An example policy is shown below. Replace `amzn-s3-demo-bucket` with the name of your bucket.
 
      ```json
      {
-         "Version":"2012-10-17",		 	 	 
+         "Version": "2012-10-17",
          "Statement": [
              {
                  "Effect": "Allow",
@@ -120,8 +115,8 @@ Cross account KMS keys are also permitted if the `kms:CreateGrant` permission on
                      "s3:ListBucket"
                  ],
                  "Resource": [
-                     "arn:aws:s3:::{{BucketName}}",
-                     "arn:aws:s3:::/*"
+                     "arn:aws:s3:::amzn-s3-demo-bucket",
+                     "arn:aws:s3:::amzn-s3-demo-bucket/*"
                  ],
                  "Condition": {
                      "StringEquals": {
@@ -144,8 +139,6 @@ Cross account KMS keys are also permitted if the `kms:CreateGrant` permission on
          ]
      }
      ```
-
-------
 
 You can delegate data sharing through AWS Data Exchange to an entire Amazon S3 bucket. However, you can scope delegation to the specific prefixes and objects of the bucket that you want to share in the data set. Following is an example of a scoped policy. Replace `<Bucket ARN>` and `"mybucket/folder1/*"` with your own information.
 
