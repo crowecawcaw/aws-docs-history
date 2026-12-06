@@ -7,6 +7,20 @@ We recommend subscribing to the RSS feed so updates to these notes are delivered
 ## November 2026 Updates
 <a name="nov26-release-notes"></a>
 
+### Amazon Connect Customer now supports embedding step-by-step guides on customer-facing websites
+<a name="nov26-embed-guides-customer-website"></a>
+
+Amazon Connect Customer now lets you embed step-by-step guides on your website, so your customers can complete the same guided workflows as human agents and business users in your contact center. Step-by-step guides walk users through common workflows, such as claims submissions and loan applications, with customizable user interfaces that show them what to do at each step. Now, your customers can complete these workflows on their own from a page on your public website.
+
+To learn more and get started, see [step-by-step guides](embed-guides-customer-website.md) in the Amazon Connect Customer administrator guide.
+
+### Amazon Connect Customer now offers an AI-driven layout for the agent workspace
+<a name="nov26-agentic-layout"></a>
+
+Amazon Connect Customer now provides an AI-driven experience in the agent workspace, where AI agents organize what your human agents see around each customer problem as voice and chat conversations unfold. When a conversation covers several customer problems, contact center agents need to know where to look and what to do next, so the workspace lists each problem as it comes up, with the guidance, application, case, or customer profile the agent needs at each step.
+
+For more information, see [Set up the agentic layout](set-up-agentic-layout.md).
+
 ### Amazon Connect Customer AI agents now fill in step-by-step guides
 <a name="nov26-guides-autofill"></a>
 
@@ -938,7 +952,7 @@ For more information, see [Flows in Connect Customer](connect-contact-flows.md).
 
 Connect Customer now gives business users greater control over daily contact center operations without requiring technical resources. With new capabilities to adjust queues, routing behavior, and customer experience settings in real time, business users can respond to changing conditions immediately while maintaining enterprise-grade governance and security. Contact center administrators can start by defining key business configurations such as queue assignments, operating hours, skill mappings, and escalation rules, in data tables that directly drive contact flows. Guides can then be configured to surface role-specific actions for each business user within persona based workspaces. Together, these updates enable a business-led operating model that keeps contact center operations fast, consistent, and secure, all without relying on IT.
 
-For more information, see [Set up workspaces for your business users](amazon-connect-workspaces.md).
+For more information, see [Set up workspaces](amazon-connect-workspaces.md).
 
 ### Dashboards now support filtering metrics based on custom business dimensions
 <a name="dashboards-custom-business-dimensions"></a>
@@ -1130,7 +1144,7 @@ For more information, see [Dashboards in Connect Customer for getting contact ce
 
 Connect Customer now gives business users greater control over daily contact center operations without requiring technical resources. With new capabilities to create customer UIs that adjust queues, routing behavior, and customer experience settings in real time, business users can respond to changing conditions immediately while maintaining enterprise-grade governance and security. For example, during a weather disruption, an airline contact center operations manager can shift agents to rebooking queues, update after-hours routing, and activate a pre-approved protocol that refreshes IVR prompts and triggers customer notifications, all in minutes and without technical team intervention. This reduces wait times, increases agent productivity, and improves the customer experience at moments of peak demand.Contact center administrators can start by defining key business configurations such as queue assignments, operating hours, skill mappings, and escalation rules, in data tables that directly drive contact flows. Guides can then be configured to surface role-specific actions for each business user within persona based workspaces. Together, these updates enable a business-led operating model that keeps contact center operations fast, consistent, and secure, all without relying on IT.
 
-For more information, see [Set up workspaces for your business users](amazon-connect-workspaces.md).
+For more information, see [Set up workspaces](amazon-connect-workspaces.md).
 
 ### Lex now supports LLMs as the primary option for natural language understanding
 <a name="lex-now-supports-llms-as-the-primary-option-for-natural-language-understanding-nov25"></a>
@@ -1879,7 +1893,7 @@ You can create dynamic evaluation forms that automatically show or hide question
 
 You can consolidate evaluation forms that are applicable to different interaction scenarios into a single dynamic evaluation form which automatically hides irrelevant questions. This reduces manager effort in selecting the relevant evaluation form and determining which evaluation questions are applicable to the interaction, helping managers perform evaluations faster and more accurately. 
 
-For more information, see [Step 4: Conditionally enable questions](create-evaluation-forms.md#step-conditionally-enable-questions) in [Create an evaluation form](create-evaluation-forms.md).
+For more information, see [Step 4: Conditionally enable questions and sections](create-evaluation-forms.md#step-conditionally-enable-questions) in [Create an evaluation form](create-evaluation-forms.md).
 
 ## February 2025 Updates
 <a name="feb25-release-notes"></a>

@@ -22,5 +22,6 @@ Connect agentic assistance is available in the agent workspace and via API for i
 + [Integrate agent assist with step-by-step guides](integrate-guides-with-ai-agents.md)
 + [Recommend third-party applications in agent assist](agent-assist-recommend-3p-apps.md)
 + [Use generative AI-powered case summarization](use-generative-ai-case-summarization.md)
++ [Automatically fill case fields](cases-ai-auto-field-population.md)
 + [Use AI-generated note taking](ai-generated-note-taking.md)
 + [Use generative AI-powered email conversation overviews and suggested responses](use-generative-ai-email.md)

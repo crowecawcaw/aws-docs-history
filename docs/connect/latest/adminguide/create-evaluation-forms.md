@@ -18,7 +18,7 @@ This topic explains how to create a form and configure automation using the Conn
   + [Import an evaluation form from another instance](#import-form-json)
 + [Step 2: Add sections and questions](#step-sections)
 + [Step 3: Add answers](#step-answers)
-+ [Step 4: Conditionally enable questions](#step-conditionally-enable-questions)
++ [Step 4: Conditionally enable questions and sections](#step-conditionally-enable-questions)
 + [Step 5: Assign scores and ranges to answers](#step-assignscores)
   + [Step 5.1: Percentage-based scoring](#step-assignscores-percentage)
   + [Step 5.2: Point-based scoring](#step-assignscores-pointbased)
@@ -166,36 +166,35 @@ The form is created including questions, instructions, answers, scoring, and aut
 1. You can also mark a question as optional. This enables managers to skip the question (or mark it as **Not applicable**) while performing an evaluation.   
 ![The option to mark a question "not applicable".](https://docs.aws.amazon.com/connect/latest/adminguide/images/evaluationforms-questionscoring-not-applicable.png)
 
-## Step 4: Conditionally enable questions
+## Step 4: Conditionally enable questions and sections
 <a name="step-conditionally-enable-questions"></a>
 
-Evaluation forms can have questions that are conditionally enabled or disabled, based on answers to other questions. For example, you can configure a follow-up question to appear in the form only if it is needed.
+Evaluation form questions and sections can be enabled or disabled based on conditions - answers to previous questions, contact details such as channel, initiation method or custom attributes, conversational analytics insights and AI agent metrics. For example, you can configure a follow-up question to appear only if it's needed, or a section to appear only for chat contacts.
 
-1. Choose a question that needs a follow-up question. The question type must be **Single selection** or **Multiple selection**, and it must not be an optional question (do not select the ** Optional question** checkbox).
+1. Choose the question, choose the **Conditionally enable question** tab, and then turn on **Conditional question**. For a section, expand **Section conditions** and turn on **Conditional section**.
 
-   For example, in the following image, question 1.1 is *What was the reason for the call?* and the **Optional question** checkbox is not selected.   
-![The Question type is Single selection and the Optional question checkbox is not selected.](https://docs.aws.amazon.com/connect/latest/adminguide/images/conditionalquestions1.png)
+1. Choose **Enable this question** or **Disable this question**. For a section, choose **Enable this section** or **Disable this section**.
 
-1. Add a follow-up question and now select the **Optional question** checkbox.
+Add one or more conditions, and choose whether **All** or **Any** of them must be met.
 
-   In the following image, the follow-up question is question 1.2 *Did the agent check if the customer attempted new account registration online?* and the **Optional question** checkbox is selected.   
-![A follow up question, and the Optional question checkbox is selected.](https://docs.aws.amazon.com/connect/latest/adminguide/images/conditionalquestions2.png)
+**Example 1: Enable a follow-up question based on an answer**  
+Configure the follow-up question *Did the agent check if the customer attempted new account registration online?* to be enabled only if the answer to *What was the reason for the call?* is **New account registration**. The following image shows this condition.
 
-1. Choose the **Conditionally enable question** tab and then turn on **Conditional question**. The toggle is shown in the following image.   
-![The Conditionally enable question tab, the Conditional question toggle.](https://docs.aws.amazon.com/connect/latest/adminguide/images/conditionalquestions3.png)
+![The Conditionally enable question tab, with the question enabled when the answer to What was the reason for the call? is one of New account registration.](https://docs.aws.amazon.com/connect/latest/adminguide/images/conditionalquestions-enable-tab.png)
 
-1. Configure the follow-up question to be enabled only if answer to question 1.1. *What was the reason for the call?* is **New account registration**. These options are shown in the following image.  
-![The Conditional question is one of Other.](https://docs.aws.amazon.com/connect/latest/adminguide/images/conditionalquestions4.png)
 
-   With this configuration, the follow-up question *Did the agent check if the customer attempted new account registration online?* is dynamically added to the form only if the answer to *What was the reason for the call?* is **New account registration**. In all other cases this question is not present in the form and does not need to be answered.
+**Example 2: Disable a question for pre-authenticated customers**  
+Configure a question on *agent correctly following authentication procedures* to be disabled if the customer was pre-authenticated in IVR. Custom contact attributes can be used to capture this information (requires setup in Flows).
 
-1. To verify that this configuration works as expected, use the **Preview** action. 
+![The Conditionally enable question tab, with the question disabled when the contact attribute AuthenticatedCustomer is one of True.](https://docs.aws.amazon.com/connect/latest/adminguide/images/conditionalquestions-contact-attribute.png)
 
-Following are a few things to keep in mind when creating conditional questions:
-+ When a question is conditionally enabled, it is by default disabled.
-+ When a question is conditionally disabled, it is by default enabled.
-+ You can only use **Single selection** or ** Multiple selection** questions to conditionally enable or disable other questions. The question cannot be optional.
-+  You can choose one or more answer options to trigger the condition of a conditional question. 
+
+Following are a few things to keep in mind when creating conditional questions and sections:
++ When a question is conditionally enabled, it is by default disabled. When a question is conditionally disabled, it is by default enabled.
++ Conditions can only use questions that appear earlier in the form.
++ When a section is disabled, all of its questions are disabled.
++ Conditions on conversational analytics, such as contact categories, and on AI agent metrics are applied once that data is available after the contact. Until then, the question or section keeps its default state.
++ You can chain conditional questions: one question conditionally enables another, which can then trigger a third.
 
 **Note**  
 If generative AI-powered automation is enabled on a question that is conditionally enabled, then the use of generative AI on that question counts towards the usage limit of questions that can be evaluated on a contact using generative AI. It counts even if the question was conditionally disabled.  
@@ -304,8 +303,9 @@ With Connect Customer, you can automatically answer questions within evaluation 
 
 The ways of automation vary by whether you are evaluating the agent interaction or automated interaction (for example, self-service while interacting with a Lex bot or AI agent). You can choose between agent and automated interaction by choosing the **Additional settings**, under **Contact interaction type**.
 
-Both for assisting evaluators, and for automated submission of evaluations, you need to first set up automation on individual questions within an evaluation form. Connect Customer provides three ways of automating evaluations:
-+ **Contact categories**: *Single selection* questions (for example, did the agent properly greet the customer (Yes/ No)?), and *Multiple selection* questions (for example, what parts of the greeting script did the agent state correctly?) can be automatically answered using contact categories defined with rules. For more information, see [Create conversational analytics rules using the Connect Customer admin website](build-rules-for-contact-lens.md).
+Both for assisting evaluators, and for automated submission of evaluations, you need to first set up automation on individual questions within an evaluation form. Connect Customer provides the following ways of automating evaluations:
++ **Conditional answers**: *Single selection* questions can be automatically answered based on contact categories, contact details, AI agent metrics, or answers to other questions.
++ **Contact categories**: *Multiple selection* questions can be automatically answered using contact categories defined with rules. For more information, see [Create conversational analytics rules using the Connect Customer admin website](build-rules-for-contact-lens.md).
 + **Generative AI**: Both *Single selection* and *Text field* questions can be automatically answered using generative AI.
 
   For information about automating evaluations of self-service (automated) interactions, see [Performance evaluations of self-service interactions in Connect Customer](performance-evaluations-automated-interactions.md).
@@ -313,19 +313,11 @@ Both for assisting evaluators, and for automated submission of evaluations, you 
 
 Following are examples of each type of automation for each type of question.
 
-**Example automation for a Single selection question using conversational analytics categories**
-+ The following image shows that the answer to the evaluation question is yes when conversational analytics has categorized the contact with a label **ProperGreeting**. To label contacts as **ProperGreeting**, you must first set up a rule that detects the words or phrases expected as part of a proper greeting, for example, the agent mentioned "Thank you for calling" in the first 30 seconds of the interaction. For more information, see [Automatically categorize contacts](rules.md).  
-![A question section, the automation tab with conversational analytics categories.](https://docs.aws.amazon.com/connect/latest/adminguide/images/evaluationforms-automation1.png)
-
-  For information about setting up contact categories, see [Automatically categorize contacts](rules.md).
-
-**Example automation for an *optional* Single selection question using contact categories**
-+ The following image shows example automation of an optional Single selection question. The first check is whether the question is applicable or not. A rule is created to check whether the contact is about opening a new account. If so, the contact is categorized as **CallReasonNewAccountOpening**. If the call is not about opening a new account, the question is marked as **Not Applicable**.
-
-  The subsequent conditions run only if the question is applicable. The answer is marked as **Yes** or **No** based on the contact category **NewAccountDisclosures**. This category checks whether the agent provided the customer with disclosures about opening a new account.  
-![A question section, the automation tab.](https://docs.aws.amazon.com/connect/latest/adminguide/images/evaluationforms-automation1a.png)
-
-  For information about setting up contact categories, see [Automatically categorize contacts](rules.md).
+**Examples of automation for a Single selection question using conditional answers**
++ The following image shows that the answer to the evaluation question is **Yes** when conversational analytics has categorized the contact with **ProperGreeting** and the **Overall customer sentiment score** is greater than 0. Otherwise, the default answer **No** is used. Conditional answers are checked in order, and the first one that matches sets the answer. For an optional question, you can also use **Not Applicable** as an answer.  
+![The Automation tab with Option 2: Conditional answers selected, a conditional answer that sets Yes when Categories includes any of ProperGreeting and Overall customer sentiment score is greater than 0, and the default answer No.](https://docs.aws.amazon.com/connect/latest/adminguide/images/evaluationforms-automation-conditional-answers.png)
++ The following image shows that the answer to the evaluation question is **Yes** when the custom contact segment attribute **CompletedSale** is **True**. Information about completed sales in the customer conversation is fetched from the business' internal applications and stored as a custom contact attribute.  
+![The Automation tab with Option 2: Conditional answers selected and a conditional answer that checks the CompletedSale segment attribute, with the default answer No.](https://docs.aws.amazon.com/connect/latest/adminguide/images/evaluationforms-automation-conditional-answers-attribute.png)
 
 **Example automation for an *optional* Single selection question using Generative AI**
 + The following image show example automation using Generative AI. Generative AI will automatically answer the evaluation question by interpreting the question title and evaluation criteria specified in the instructions of the evaluation question, and using it to analyze the conversation transcript. Using complete sentences to phrase the evaluation question and clearly specifying the evaluation criteria within the instructions improves accuracy of generative AI. For information, see [Evaluate agent performance in Connect Customer using generative AI](generative-ai-performance-evaluations.md).  

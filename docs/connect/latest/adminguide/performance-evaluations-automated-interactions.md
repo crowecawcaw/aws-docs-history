@@ -22,8 +22,26 @@ You can define custom criteria to evaluate self-service interactions. These crit
 **How to set the contact interaction type**  
 When creating or editing an evaluation form, choose **Additional settings**, then under **Contact interaction type**, select **Automated interaction**. If you do not set this, the form defaults to agent interaction and cannot be used to evaluate automated (self-service) contacts.
 
-![Additional settings tab showing Form language dropdown and Contact interaction type with Automated interaction selected.](https://docs.aws.amazon.com/connect/latest/adminguide/images/self-service-eval-form-configuration.png)
+![Additional settings tab showing Form language dropdown and Contact interaction type with Automated interaction selected.](https://docs.aws.amazon.com/connect/latest/adminguide/images/self-service-eval-form-configuration_1.png)
 
+
+**How to set the automated participant**  
+After you select **Automated interaction**, choose the **Automated participant** that the form evaluates.
+
+Overall  
+Evaluates the entire self-service interaction, regardless of which participant handled it (Lex bots, Connect Customer AI agents, or custom bots). This is the default and matches the existing behavior of automated-interaction forms, so forms created before **Automated participant** was available continue to work unchanged.
+
+AI agent  
+Scopes the form to a Connect Customer AI agent participant, and makes AI agent-specific metrics available in your questions. When you evaluate a contact with this form, you must specify the ARN of the AI agent to evaluate.
+
+Lex bot  
+Scopes the form to a Lex bot participant, and makes Lex bot-specific metrics available in your questions. When you evaluate a contact with this form, you must specify the ARN of the Lex bot to evaluate.
+
+**Important**  
+A self-service interaction can involve more than one automated participant, for example a Lex bot and a Connect Customer AI agent in the same session. When a form's automated participant is **AI agent** or **Lex bot**, the evaluation scores that one participant rather than the session as a whole, so you must identify which participant to evaluate by passing its ARN when you start the evaluation. Forms with the **Overall** participant evaluate the session as a whole and do not require a participant ARN.
+
+**Note**  
+Participant-specific metrics are only available when the form targets the matching automated participant. For example, an AI agent metric can be used only on a form whose automated participant is **AI agent**. Metrics that apply to the overall interaction (such as session- and tool-level AI metrics) can be used with any automated participant, including **Overall**.
 
 An example evaluation form is as follows:
 
@@ -40,6 +58,28 @@ Section 3: AI agent behaviors
 + **3.2** Was the AI agent rude or aggressive towards the customer at any point? (Single selection)
 
 For additional details, see [Create an evaluation form in Connect Customer](create-evaluation-forms.md).
+
+## How participant scoping works
+<a name="self-service-eval-participant-scope"></a>
+
+When a form's **Automated participant** is **AI agent** or **Lex bot**, the evaluation is scoped to the part of the self-service interaction that the selected participant was responsible for, rather than the whole session. Connect Customer builds the transcript that the evaluation sees from the turns attributed to that participant, together with the customer turns in that exchange, so both sides of the conversation are present. Turns that belong to other automated participants are left out. Forms with the **Overall** participant are not scoped and see the entire self-service interaction.
+
+AI agent  
+The evaluation includes the turns the selected AI agent produced, along with the customer turns directed to it. When more than one AI agent is active on the same contact, each turn is attributed to a single owning agent, so evaluating one AI agent does not pull in another agent's turns.
+
+Lex bot  
+The evaluation includes every turn that occurred under the selected Lex bot, including turns produced by a Connect Customer AI agent that the Lex bot invoked. When a Lex bot calls an AI agent to handle part of the conversation, that AI agent's turns count as part of the Lex bot's interaction, so evaluating the Lex bot covers the full self-service portion handled under that bot.
+
+Connect Customer AI agents can work together on a single contact in two ways, and Connect Customer attributes the turns as follows:
+
+Delegation  
+An AI agent can call another AI agent to help produce a response while keeping control of the conversation. These turns are attributed to the controlling (delegating) AI agent, because from the customer's perspective the response is still that agent's. The delegated agent is not treated as the owner of the turn, so scoping a form to a delegated agent returns none of its turns.
+
+Handoff  
+An AI agent can transfer control of the conversation to another AI agent. Turns after the transfer are attributed to the agent that took over, while the turn that performs the transfer stays with the agent that handed off. Scoping a form to each agent therefore evaluates only that agent's own portion of the conversation.
+
+**Note**  
+Because an **AI agent**-scoped evaluation sees only that agent's own turns, it is best suited to questions about that agent's behavior. Questions about the outcome of the whole session (for example, whether the customer resolved every need without transferring to a human agent) are best evaluated with the **Overall** participant, which sees the entire interaction.
 
 ## Step 2: Set up automation
 <a name="step-setup-automation-self-service"></a>
@@ -118,6 +158,8 @@ For additional details, see [Step 6: Enable automated evaluations](create-evalua
 ## Step 3: Set up a rule to automatically submit evaluations of self-service interactions
 <a name="step-setup-rule-self-service"></a>
 
+For self-service interactions handled by an Connect Customer AI agent, create this rule under **Conversational analytics** and, under **When**, choose the **AI agent log is available** event source. This event source runs after a self-service AI agent interaction completes and supports the **Submit automated evaluation** action. For more information about this event source and the conditions it supports, see [Create rules that act on self-service AI agent interactions in Connect Customer](ai-agent-log-rules.md).
+
 You can use the following conditions to identify specific self-service interactions.
 
 AI Agent  
@@ -137,5 +179,8 @@ After you have defined conditions:
 1. On the **Define actions** page, provide a category name to identify the rule.
 
 1. Choose **Add action**, select **Submit automated evaluation**, and select the form that you want to use for automatically submitting an evaluation. (This action is already selected on the page if you created the rule when you activate the form.)
+
+**Note**  
+For a rule that uses the **AI agent log is available** event source, you must also select the AI agent or Amazon Lex bot participant that the evaluation applies to.
 
 For more information, see [Create a rule in conversational analytics that submits an automated evaluation](contact-lens-rules-submit-automated-evaluation.md).

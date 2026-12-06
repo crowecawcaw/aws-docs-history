@@ -220,7 +220,7 @@ The following block is configured to associate the profile with **Profile ID** s
 **Important**  
 To use this action, your Connect Customer instance must have permission for the following API: `GetProfileRecommendations` in either of the following Policies: **AmazonConnectServiceLinkedRolePolicy** or **AmazonConnectServiceCustomerProfileAccess**.
 
-For more details on how to set up and use the** Get profile recommendations** block, please refer to [Step 4: Using Predictive Insights across customer engagement channels](predictive-insights-get-started.md#use-across-customer-engagement-channels).
+For more details on how to set up and use the** Get profile recommendations** block, please refer to [Step 4: Using recommendations across customer engagement channels](recommendations-get-started.md#use-across-customer-engagement-channels).
 
 ## How to persist fields throughout the flow
 <a name="customer-profiles-block-persist-fields"></a>

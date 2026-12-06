@@ -16,3 +16,4 @@ A rule is an action that Connect Customer automatically performs, based on condi
 + [Notify supervisors and agents about performance evaluations](create-evaluation-rules.md)
 + [Create alerts on real-time metrics in Connect Customer](rule-real-time-metrics.md)
 + [Create rules that generate tasks for third-party integrations in Connect Customer](add-rules-task-creation.md)
++ [Create rules that act on self-service AI agent interactions in Connect Customer](ai-agent-log-rules.md)

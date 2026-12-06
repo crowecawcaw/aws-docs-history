@@ -28,6 +28,7 @@ Examples:
 + Namespace = External or LambdaInvocation, Key = `orderStatus` – Checks a value returned by the most recent completed Lambda invocation
 + Namespace = Lex, Key = `IntentName` – Checks the intent resolved by the most recent completed Amazon Lex interaction
 + Namespace = Agentic CX, Key = `ContextVariables.customerIntent` – Checks a context variable produced by the most recent completed Agentic CX interaction
++ Namespace = Simulation, AI agent tool, Result data, Key = `reservation.status` – Checks a value returned by the most recently completed AI agent tool call
 
 ![Check block configured to validate that the Agentic CX Context Variables isAuthenticated value equals yes.](https://docs.aws.amazon.com/connect/latest/adminguide/images/test-check-flow-action-completed-agentic-cx.png)
 
@@ -49,6 +50,39 @@ Choose how you want to compare the actual value against your expected value:
 <a name="testing-simulation-check-condition-value"></a>
 
 Enter the value you expect to find. This is what the actual value will be compared against using your chosen operator.
+
+### Validate the result an AI agent tool returns
+<a name="testing-simulation-check-ai-agent-tool-result"></a>
+
+To validate what a tool returned, observe the tool on the Flow action completed event, then add a Check block in the same interaction group. The **Simulation** namespace gives you access to the tool's result data.
+
+**How result data is read:** If the tool returns valid JSON, result data is the parsed JSON, and you reference values in it with a key such as `reservation.status`. If the tool returns anything else, result data is the raw text.
+
+Configuration options:
+
+Namespace  
+Select **Simulation**, then **AI agent tool**, then **Result data**.
+
+Key  
+Enter the path to the value in the tool's result, using dot notation such as `reservation.status`.
+
+Choose an option  
+Choose how to compare the value, such as **Equals**.
+
+Enter a value  
+Choose **Set manually** and enter the value you expect.
+
+**Important**  
+Reference a single value, not a whole object or list. A key such as `flights` or `reservation` resolves to an empty string, so a check against it fails. Use a key that ends at one value, such as `flights[0].status`.
+
+Example:
+
+Observe: Action completed, AI agent tool `getFlightStatus`; Check: Namespace **Simulation**, **AI agent tool**, **Result data**, Key `flights.status`, Equals `delayed`.
+
+This checks that the flight status tool returned the expected flight status before the agent reads it to the customer.
+
+![The Check block configured with Namespace Simulation, AI agent tool, Result data, a Key, and an Equals condition.](https://docs.aws.amazon.com/connect/latest/adminguide/images/test-check-ai-agent-tool-result.png)
+
 
 ## Practical examples
 <a name="testing-simulation-check-examples"></a>

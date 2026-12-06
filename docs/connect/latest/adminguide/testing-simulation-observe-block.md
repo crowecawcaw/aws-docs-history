@@ -65,9 +65,13 @@ Example Actions: Specify any final validation or logging actions to perform.
 ### Message received event
 <a name="testing-simulation-observe-message-received"></a>
 
-This event detects when the system plays a prompt or sends any voice response to the simulated customer.
+This event detects when the system plays a prompt or sends any voice response to the simulated customer. For voice test cases, the system transcribes the prompts it hears in the languages you choose in the **Language** field on the **Settings** tab. You can choose up to five languages. If you don't choose a language, prompts are transcribed in American English (en-US). For chat test cases, messages are matched in any language. Enter the expected message in the language your experience plays or sends it, such as "Wie kann ich Ihnen helfen?" for a German prompt. The Message Received event offers flexible matching options to identify the right message:
 
-The Message Received event offers flexible matching options to identify the right message:
+**Note**  
+(Voice) When you choose more than one language, the system identifies the language of each prompt automatically from the languages you chose. Choose only the languages your experience actually plays. Extra languages can reduce identification accuracy.
+
+![The Language field on the Settings tab of a voice test case, with up to five languages selected.](https://docs.aws.amazon.com/connect/latest/adminguide/images/test-settings-languages.png)
+
 
 Configuration options:
 + **Event Type** – Select "Message Received" from the dropdown
@@ -96,8 +100,54 @@ Configuration options:
   + **Hours of Operation** – Monitors hours of operation checks (select from the dropdown or specify the hours of operation ARN)
   + **Queue** – Observes queue transfer actions (select from the dropdown or specify queue ARN)
   + **Lex Bot** – Detects Lex bot connections (select from the dropdown or specify the bot ARN and alias)
+  + **AI agent tool** – Detects when an AI agent in your flow calls a tool (select the AI agent, AI agent version, and AI agent tool from the dropdowns)
 
 ![Observe block configuration showing Action Triggered event type with resource type options.](https://docs.aws.amazon.com/connect/latest/adminguide/images/test-observe-flow-action-started.png)
+
+
+#### Validate the input an AI agent passes to a tool
+<a name="testing-simulation-observe-ai-agent-tool-input"></a>
+
+When you observe an AI agent tool on the Flow action started event, you can validate the input the agent passes to the tool. Use this to confirm that the agent didn't just say the right thing, it actually did the right thing, such as looking up the reservation with the booking reference the customer gave.
+
+Configuration options:
+
+Event  
+Select "Action triggered".
+
+Resource type  
+AI agent tool.
+
+AI agent  
+Select the AI agent that calls the tool.
+
+AI agent version  
+Select the version of the AI agent, such as `$LATEST`.
+
+AI agent tool  
+Select the tool to observe.
+
+Input parameters  
+Select one or more of the tool's input parameters to validate. Each parameter you select gets its own section, and you can remove it with the delete icon.
+
+Matching criteria  
+You can choose one of the options (Equals, Is less than, Is less or equal, Is greater than, Is greater or equal, Starts with, Ends with, or Contains) to perform a match against the expected value.
+
+Expected value  
+Enter the value you expect the AI agent to pass for that parameter.
+
+Use cases:
++ Confirming the agent looks up the reservation using the booking reference the customer provided
++ Confirming the agent passes the correct amount to a payment tool
++ Confirming the agent calls the refund tool with the order number the customer gave
+
+Example:
+
+AI agent tool: `lookupReservation`; Input parameter: `bookingReference`, Matching criteria Equals, Expected value `ABC123`.
+
+This checks that the agent extracted the booking reference from the conversation and passed it to the lookup tool.
+
+![The Observe block configured for Action triggered with the AI agent tool resource type and selected input parameters.](https://docs.aws.amazon.com/connect/latest/adminguide/images/test-observe-ai-agent-tool-input.png)
 
 
 ### Flow Action Completed Event
@@ -117,6 +167,13 @@ Configuration options:
   + **Lambda Function** – Detects when a Lambda function invocation completes successfully (select from the dropdown or specify the function ARN).
   + **Lex Bot** – Detects when a Lex bot interaction completes successfully (select from the dropdown or specify the bot ARN and alias).
   + **Agentic CX** – Detects when an Agentic CX interaction completes successfully (select the Agentic CX workspace, application, and alias from the dropdown).
+  + **AI agent tool** – Detects when a tool that an AI agent in your flow calls completes successfully (select the AI agent, AI agent version, and AI agent tool from the dropdowns). **Operation** is set to **Invoke AI agent tool** automatically. The tool's result data then becomes available to validate in a Check block using the **Simulation** namespace. For more information, see [Check block](testing-simulation-check-block.md).
+
+**Note**  
+The Action completed event matches only when the tool completes successfully. If the tool returns an error, the event doesn't match, and the interaction group doesn't run its checks or actions.
+
+![The Observe block configured for Action completed with the AI agent tool resource type and Operation set to Invoke AI agent tool.](https://docs.aws.amazon.com/connect/latest/adminguide/images/test-observe-ai-agent-tool-completed.png)
+
 
 **Important**  
 The results of an action only become available for reference after a Flow Action Completed observation for that action matches during test execution. If you reference `$.LambdaInvocation.ResultData.*`, `$.Lex.*`, or `$.AgenticCX.*` values without first observing the corresponding action's completion, those references resolve to an empty value and your assertion will fail. Always place a Flow Action Completed observation for an action before any Check or Log data step that references that action's results.

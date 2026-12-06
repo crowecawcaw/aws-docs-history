@@ -33,5 +33,5 @@ When the manager assist widget loads, it generates a message and surfaces key in
 1. Type a question, or choose one of the suggested prompts. For example, **How is my contact center performing over the last week?**  
 ![A question in the chat, and a processing indicator that is displayed while the response is generated.](https://docs.aws.amazon.com/connect/latest/adminguide/images/manager-assistant-processing.png)
 
-1. Review the response, and then ask a follow-up question to drill into your data or to view historical trends. You can also choose from the suggested follow-up prompts. For more information about the types of questions that you can ask, see [Capabilities overview](manager-assist-capabilities.md).  
+1. Review the response, and then ask a follow-up question to drill into your data or to view historical trends. You can also choose from the suggested follow-up prompts. For more information about the types of questions that you can ask, see [Ask about metrics](manager-assist-metrics.md).  
 ![A response that includes recommended actions, followed by three suggested follow-up prompts.](https://docs.aws.amazon.com/connect/latest/adminguide/images/manager-assistant-follow-up-prompts.png)

@@ -9,6 +9,7 @@ Following are a few use cases for how you can customize AI agents:
 + Make responses more empathetic because of the line of business that it's in.
 + Create a new tool, such as a self-service password reset for customers.
 + Summarize a conversation and pass it to an agent.
++ Provide an orchestration AI agent with authorized business context, such as a case, customer profile, email, or task, before each turn or once per session. For more information, see [Configure business context](configure-business-context-orchestration-ai-agents.md).
 
  You customize AI agents by creating or editing their AI prompts, AI guardrails, and adding tools.
 

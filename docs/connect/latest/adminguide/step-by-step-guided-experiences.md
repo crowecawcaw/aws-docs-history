@@ -6,6 +6,8 @@ Step-by-step guides walk users through custom user interfaces (UIs) that show th
 
 To learn more about the possible UI configurations, see the interactive [UI component reference](https://d3irlmavjxd3d8.cloudfront.net/?path=/story/overview--page).
 
+To show agents data from your business systems in real time in a guide, such as records from Salesforce Service Cloud, see [Real-time data integration](real-time-data-integration.md).
+
 **Topics**
 + [How step-by-step guides work](#step-by-step-guided-experiences-overview)
 + [Enable step-by-step guides in Connect Customer](enable-guided-experiences-sg.md)

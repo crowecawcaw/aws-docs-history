@@ -18,6 +18,7 @@ This topic lists the AWS Regions where Connect Customer features are available.
 + [Customer authentication availability by Region](#customerauthentication_region)
 + [Customer Profiles availability by Region](#customerprofiles_region)
 + [Customer Profiles calculated attributes API availability by Region](#customerprofiles_calculatedattributesregion)
++ [Predictive Insights (Recommendations and Predictive Intents) API availability by Region](#customerprofiles_predictiveinsightsregion)
 + [External Tool](#externaltool_region)
 + [Forecasting & agent scheduling](#optimization_region)
 + [Amazon Connect agentic voice](#gv_region)
@@ -245,6 +246,19 @@ The calculated attributes API is available in the following AWS Regions:
 + Canada (Central)
 + Europe (Frankfurt)
 + Europe (London)
+
+## Predictive Insights (Recommendations and Predictive Intents) API availability by Region
+<a name="customerprofiles_predictiveinsightsregion"></a>
+
+The Predictive Insights APIs are available in the following AWS Regions:
++ US East (N. Virginia)
++ US West (Oregon)
++ Asia Pacific (Seoul)
++ Asia Pacific (Singapore)
++ Asia Pacific (Sydney)
++ Asia Pacific (Tokyo)
++ Canada (Central)
++ Europe (Frankfurt)
 
 ## External Tool
 <a name="externaltool_region"></a>

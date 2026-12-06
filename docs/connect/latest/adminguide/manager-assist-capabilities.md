@@ -2,148 +2,50 @@
 
 # Capabilities overview for manager assist
 
-More than 150 Connect Customer metrics are supported across all capability categories. You can ask about current performance, investigate historical trends, compare metrics across dimensions, and optimize self-service operations.
+Manager assist answers questions about your contact center in plain language. You can ask about performance metrics, look up specific contacts, investigate why a metric changed, and get guidance on setting up Connect Customer. Manager assist follows your security profile for every question, so it returns only data that you already have permission to view.
+
+When you open the assistant, the welcome screen shows prompt cards that summarize current performance.
+
+![The Connect Customer assistant welcome screen, with three prompt cards that summarize current contact center performance.](https://docs.aws.amazon.com/connect/latest/adminguide/images/manager-assistant-capabilities-welcome.png)
+
 
 ## How it works
 <a name="manager-assist-how-it-works"></a>
 
-When you submit a question, it is processed in the following steps:
+Each question goes through the following steps:
 
 1. **Ask** – you type a question in plain language.
 
-1. **Interpret** – the metrics, entities (such as queues and agents), and time range in your question are identified.
+1. **Interpret** – manager assist works out what you're asking about: metrics, contacts, customers, resources, and the time range. If you open manager assist from a dashboard or report, it uses what's on that page. For example, you can ask **What's driving the drop in this chart?** or **Add abandonment rate to this dashboard.**
 
-1. **Retrieve** – the data that you have permission to view is retrieved and structured into a response.
+1. **Retrieve** – manager assist gets the data that you have permission to view. Depending on the question, it uses metrics, your contact records and the links between them (such as contacts, evaluations, and cases), the configuration of your resources, or Connect Customer guidance.
 
-1. **Act** – you review the response and, optionally, ask a follow-up question.
+1. **Respond** – manager assist returns an answer, with a chart or table when it helps.
 
-## Supported question types
-<a name="manager-assist-query-types"></a>
+1. **Follow up** – you ask a follow-up question or choose a suggested next step.
+
+## What you can do
+<a name="manager-assist-what-you-can-do"></a>
 
 
-| Question type | Description | Example | 
+| Capability | What you can do | Example question | 
 | --- | --- | --- | 
-| Metric lookup | Retrieve a specific metric value. | What is the average handle time for the Sales queue today? | 
-| Trend analysis | View metric changes over time. | Show me abandonment rate for the past 7 days. | 
-| Comparison | Compare metrics across queues, agents, or time periods. | Compare service level between Sales and Support this week. | 
-| Leaderboard | Rank agents or queues by a metric. | Who are the top 5 agents by contacts handled? | 
-| Drill-down | Investigate a specific contact or time period. | What happened during the 2 PM hour today? | 
-| Compound question | Ask a multi-part question in one message. | What is our busiest queue, and what is its current service level? | 
-| Self-service analysis | Evaluate containment and deflection performance. | What percentage of contacts were resolved without reaching a live representative? | 
-| Metric definition | Explain how a metric is calculated. | How is occupancy calculated? | 
-
-## Capability categories
-<a name="manager-assist-capability-categories"></a>
-
-
-| Category | Description | 
-| --- | --- | 
-| Agent performance | Handle time, satisfaction, contacts handled, occupancy, after-contact work. | 
-| Queue metrics | Service level, speed of answer, wait times, queue depth. | 
-| Contact volume and trends | Total contacts, hourly breakdown, channel splits, historical patterns. | 
-| Real-time insights | Current agent states, active queue depths, longest wait. | 
-| Self-service optimization | Containment rate, deflection rate, bot performance, IVR completion, repeat contacts. | 
-| Custom analysis | Questions that use the custom metrics defined in your instance. | 
-| Leaderboards | Ranked views of agents or queues by selected metrics. | 
-| Historical trends | Multi-day or multi-week metric patterns and comparisons. | 
-| Per-contact drill-down | Investigation of an individual contact. | 
-| Metric definitions | Explanations of metric calculations. | 
-| Abandonment analysis | Abandonment patterns, rates by time, contributing factors. | 
-| Service level analysis | Service level tracking and target comparisons. | 
-| Channel analysis | Performance by voice, chat, email, and task. | 
-| Transfer and escalation patterns | Transfer rates and escalation flows. | 
-| Evaluations and quality | Evaluation scores, completion rates, quality trends. | 
-
-## Supported metric categories
-<a name="manager-assist-metric-categories"></a>
-
-
-| Category | Examples | 
-| --- | --- | 
-| Contact handling | Average handle time, after-contact work time, hold time, interaction time | 
-| Queue performance | Service level, speed of answer, queue wait time, contacts in queue | 
-| Agent activity | Occupancy, availability, idle time, contacts handled | 
-| Contact volume | Contacts queued, contacts handled, contacts abandoned, contacts transferred | 
-| AI agents | Self-service resolution rate, containment rate, escalation rate, intent recognition confidence, average AI agent interaction duration | 
-| Flow performance | Flow completion rate, flow abandonment rate, average time in flow, flow error rate, transfer-out rate | 
-| Bots | Bot resolution rate, intent match rate, fallback intent rate, average bot conversation duration, slot fill rate | 
-| Cases | Cases created, cases resolved, average resolution time, cases reopened, first-contact resolution rate | 
-| Outbound campaigns | Contacts attempted, contacts reached, connection rate, right-party contact rate, campaign completion rate | 
-| Customer experience | Abandonment rate, callback metrics | 
-| Evaluations | Evaluation scores, evaluation completion rates | 
-| Custom metrics | Any custom metrics defined in your instance | 
-
-## Self-service optimization questions
-<a name="manager-assist-self-service-questions"></a>
-
-You can evaluate and optimize your self-service strategy. The following table provides example questions.
-
-
-| Category | Example question | 
-| --- | --- | 
-| Self-service resolution | What is our self-service resolution rate this week compared to last week? | 
-| Transfer out | What percentage of callers opted out of self-service and transferred to a queue? | 
-| Flow performance | Which self-service flows have the highest abandonment rate? | 
-| Bot effectiveness | Which intents have the lowest resolution rate in our chat bot? | 
-| Channel shift | What percentage of our contacts are coming through chat compared to voice this month? | 
-| Repeat contacts | What is the repeat contact rate for customers who used self-service first? | 
-| Automation opportunity | Which 10 contact reasons could potentially be automated? | 
-
-## Manage your chats
-<a name="manager-assist-manage-chats"></a>
-
-Each chat is saved, so you can return to a chat later, start a new chat for an unrelated question, or continue where you left off.
-
-### Start a new chat
-<a name="manager-assist-new-chat"></a>
-
-Start a new chat when you want to ask about a different topic. Your previous chat is saved automatically and remains available in **History**.
-
-**To start a new chat**
-
-1. In the assistant panel, choose **New chat**.
-
-1. Type your first question.
-
-Starting a new chat clears the conversation from the panel but does not delete it. You can open it again from **History**.
-
-![The assistant panel header, with the New chat icon.](https://docs.aws.amazon.com/connect/latest/adminguide/images/manager-assistant-new-chat.png)
-
-
-### View your chat history
-<a name="manager-assist-chat-history"></a>
-
-Your chats from the last 60 days are kept, so you can revisit an earlier response or continue an unfinished chat.
-
-**To view your chat history**
-
-1. In the assistant panel, choose **History**.
-
-1. Your past chats appear grouped by date, for example **Today** or **Yesterday**, with the newest chat first within each group. Each row shows the first question that you asked in that chat.
-
-1. To see older chats, choose **View more** at the bottom of the panel.
-
-**Note**  
-**History** shows only the chats that you started, and only those that you still have permission to view.
-
-![The History panel, listing chats from the last 60 days grouped by date, with the first question of each chat.](https://docs.aws.amazon.com/connect/latest/adminguide/images/manager-assistant-chat-history.png)
-
-
-### Resume a chat
-<a name="manager-assist-resume-chat"></a>
-
-Resume a chat when you want to continue an earlier conversation. The full chat is reloaded, so responses to your follow-up questions reflect the earlier turns.
-
-**To resume a chat**
-
-1. Choose **History**.
-
-1. Choose the chat that you want to resume. The chat reloads in the panel.
-
-1. After the messages finish loading, type your next question.
-
-**Tip**  
-Resume a chat when your new question builds on an earlier one, for example when you drill into the same metric or time range. Start a new chat when your question is unrelated.
+| [Ask about metrics](manager-assist-metrics.md) | Look up, trend, compare, and rank more than 150 standard metrics and your custom metrics, with up to three months of data. Ask what's on a dashboard. | **How did service level for the Billing queue this month compare to last month?** | 
+| [Query your data](manager-assist-query-data.md) | Find specific contacts, evaluations, and other records, and patterns that standard metrics don't cover. | **Which contacts were transferred more than twice yesterday?** | 
+| [Get Connect Customer guidance](manager-assist-guidance.md) | Learn how features work, and check your resources against recommended practices. | **How should I configure my Billing queue to handle more contacts?** | 
+| [Investigations and recommendations](manager-assist-investigations.md) | Find out why a metric changed, and get the likely causes and recommendations. | **Why did average handle time go up yesterday?** | 
+| [Visualizations](manager-assist-visualizations.md) | Show results as charts and tables, and change how they're shown. | **Show that as a line chart.** | 
 
 **Important**  
-Because a resumed chat carries the full earlier conversation, responses might reference details from previous turns. To get a response that is based only on your new question, start a new chat.
+Responses might contain inaccuracies. Before you make business decisions, validate important insights against your Connect Customer dashboards and reports.
+
+## Give feedback
+<a name="manager-assist-feedback"></a>
+
+During your conversation, manager assist asks for feedback from time to time, with a question such as *How useful was the data I provided?* Choose **Helpful**, **Somewhat helpful**, or **Not helpful**. If something didn't work well, choose what went wrong, such as an inaccurate or incomplete answer, a misunderstood question, an issue with sources, or a slow response. Add details in the text box, and then choose **Submit**. To skip it, choose **Cancel** or close the prompt.
+
+We use your feedback to continuously improve manager assist, including the accuracy and completeness of its answers, how well it understands questions, and how quickly it responds. The more specific your details, the more useful your feedback is.
+
+The following image shows the feedback form with a rating selected and details entered.
+
+![The feedback form with Somewhat helpful selected, Incomplete answer chosen under What didn't work well?, details typed in the text box, and the Cancel and Submit buttons.](https://docs.aws.amazon.com/connect/latest/adminguide/images/manager-assistant-feedback-panel.png)

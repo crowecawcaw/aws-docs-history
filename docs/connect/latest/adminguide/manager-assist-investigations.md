@@ -1,92 +1,105 @@
 
 
-# Investigations and recommendations in manager assist
+# Investigations and recommendations with manager assist
 
-When you ask a question that starts with **why**, or when you request an investigation into a metric change, an investigation runs. An investigation is a multi-step analysis that goes beyond returning a single metric value: it examines multiple related data points across your contact center to identify which factors contributed to the change, and what you can do about it.
+When a metric moves in a way you didn't expect, ask manager assist why. It compares the change with an earlier period, finds what drove it, and recommends what to do next. Every number in the answer comes from your data.
 
 **Important**  
 Responses generated during investigations might contain inaccuracies. Investigations identify correlations in your data, and cannot confirm definitive root causes. Always validate investigation findings before you make operational decisions.
 
-## How investigations work
+## Start an investigation
+<a name="manager-assist-investigations-start"></a>
+
+You can start an investigation in either of the following ways:
++ **Ask why, or how to improve** – for example, **Why did average handle time go up yesterday?** or **How can I reduce abandonment on the Billing queue?**
++ **Choose an Investigate follow-up** – when an answer shows a clear anomaly in your data, such as a spike or a sudden drop, manager assist offers a follow-up prompt that starts with **Investigate**, for example **Investigate June 5 spike**. Choose it to investigate that anomaly. Manager assist passes the details of the anomaly for you.
+
+Manager assist offers an Investigate follow-up only when the data shows a clear anomaly.
+
+While manager assist investigates, the panel shows what it's doing, for example *Comparing against the prior two days*.
+
+![The investigation request Investigate dip in contacts handled Nov 23–24, with the status Comparing against the prior two days.](https://docs.aws.amazon.com/connect/latest/adminguide/images/manager-assistant-investigation-start.png)
+
+
+## How manager assist investigates
 <a name="manager-assist-investigations-how"></a>
 
-When you ask an investigative question, the following steps are performed:
+When you ask an investigative question, manager assist does the following:
 
-1. **Identify** – determines the metric or condition that you want explained.
+1. **Confirms the change** – manager assist compares the period that you asked about with the period of the same length just before it. If the change is small or within normal variation, it tells you so.
 
-1. **Investigate** – examines related metrics across multiple dimensions, including agent activity, contact patterns, and historical trends.
+1. **Breaks the metric into parts** – for a metric made of components, it finds the component that moved. For example, handle time is made of talk time, hold time, and after-contact work time.
 
-1. **Correlate** – identifies patterns and contributing factors across your contact center data.
+1. **Finds where the change is concentrated** – it breaks the change down by queue, agent, channel, routing profile, or hour. If a few queues or agents drive most of the change, it names them. If the change is spread across many, it points to a wider cause, such as a process, configuration, or contact mix change, instead of individual agents.
 
-1. **Recommend** – returns the findings with recommended actions.
+1. **Checks with a second signal** – it confirms a finding with an independent measure. For example, it checks evaluation scores before it attributes a change to agent performance, and transfers before it attributes a change to routing.
 
-## Example investigation
-<a name="manager-assist-investigations-example"></a>
+1. **Concludes** – it states the main cause and the evidence, and what it ruled out. If the data is incomplete or conflicting, it says what's unknown instead of guessing, and can point you to example contacts to review.
 
-The following example shows an investigation of a service level drop, starting with this question: **Our service level is impacted in the last hour but volume looks normal. Investigate what happened.**
+## What the answer includes
+<a name="manager-assist-investigations-answer"></a>
 
-When a potential issue is identified, investigation prompts are also suggested. Choosing a prompt starts the multi-step analysis.
+![The start of an investigation answer: a summary of the dip compared with the prior two days, followed by Major Contributors ranked by impact.](https://docs.aws.amazon.com/connect/latest/adminguide/images/manager-assistant-investigation-contributors.png)
 
-![A response that reports a service level of 40.6 percent against an 80 percent target, followed by suggested prompts to investigate the low service level, break it down by queue, and show the trend by day.](https://docs.aws.amazon.com/connect/latest/adminguide/images/manager-assistant-investigation-prompts.png)
++ **Major contributors** – what drove the result, ranked by impact, each with how much it contributed.
++ **Gaps** – what the investigation couldn't check, such as a breakdown that wasn't available, so you know what's still unconfirmed.
++ **Recommended actions** – up to three actions, each tied to a specific finding, such as a queue or a group of agents. Manager assist matches the action to the cause. For example, it suggests callbacks or overflow routing for a spike in volume, and targeted coaching only when the change is concentrated in a few agents and confirmed by their evaluation scores. When an action depends on a setting, manager assist checks the resource's current configuration or tells you which setting to check. It also says what to watch after you make the change.
++ **The period analyzed** – the start and end of the period, and whether the data is daily or hourly.
 
+If nothing in the data is actionable, manager assist doesn't recommend an action. It names the next step to investigate instead.
 
-During the investigation, a processing state is displayed while multiple data dimensions are examined. Investigations require more processing time than standard metric lookups, so expect responses to take longer than they do for a simple question.
-
-![An investigation prompt in the chat, with a processing indicator displayed while the analysis runs.](https://docs.aws.amazon.com/connect/latest/adminguide/images/manager-assistant-investigation-progress.png)
-
-
-When the investigation is complete, a structured analysis is returned. The format varies with the complexity of the issue, and typically includes the major contributing factors, the factors that were eliminated, and recommended actions.
-
-![Investigation results that list a staffing shortage as the primary driver, abandonment as an amplifying factor, and contact volume and handle time as factors that did not contribute.](https://docs.aws.amazon.com/connect/latest/adminguide/images/manager-assistant-investigation-results.png)
+![The end of an investigation answer: Gaps that the investigation couldn't check, a recommended action with where, risk, and why, what to check first, what to watch, and follow-up prompts.](https://docs.aws.amazon.com/connect/latest/adminguide/images/manager-assistant-investigation-actions.png)
 
 
-Following the analysis of the major contributing factors, prioritized recommended actions are provided. Each recommendation includes the reasoning for why it addresses the identified issue, and might include a confidence indicator that reflects how directly the action addresses that issue. The following table shows example recommended actions for this investigation.
+## Defaults
+<a name="manager-assist-investigations-defaults"></a>
+
+If your question doesn't say, manager assist uses the following:
 
 
-| Priority | Action | Confidence | 
-| --- | --- | --- | 
-| Immediate | Escalate to workforce management to restore staffing for the remainder of today. Identify why agents are absent: unscheduled absences, status misuse, or a scheduling gap. With volume down 28 percent, even a partial staffing restoration should recover service level quickly. | High | 
-| Now | Enable queue callbacks to deflect the 59 percent of contacts that are currently abandoning. Each callback converts an abandonment into a recoverable contact, and reduces the wait for other customers. | Medium | 
-| Avoid | Do not increase agent concurrency as a substitute for headcount. Handle time is already low (about 122 seconds), so the bottleneck is the number of agents online, not how quickly they handle contacts. Adding concurrency to an understaffed queue does not resolve the issue, and risks quality degradation. | Not applicable | 
-| Strategic | Investigate the Friday baseline. Last Friday's service level of 48.7 percent was also well below target, which suggests that this is not a one-time event. A structural review of Friday staffing is warranted. | High | 
+| Setting | Default | 
+| --- | --- | 
+| Period | The last 14 days | 
+| Comparison period | The 14 days before that | 
+| Granularity | Daily for more than one day, hourly for a single day | 
+| Scope | All queues, agents, and channels, unless you name some | 
 
-## Characteristics of investigation responses
-<a name="manager-assist-investigations-characteristics"></a>
-+ **Baseline comparison** – each finding is compared against the same day of the week in the prior period, rather than against an arbitrary threshold.
-+ **Primary and secondary attribution** – investigations distinguish contributing factors from symptoms. For example, because abandoned contacts are excluded from average speed of answer, that metric can appear healthy while customers are abandoning.
-+ **Explicit elimination** – when a factor did not contribute, such as contact volume in the preceding example, the response states that with supporting data.
-+ **Reasoning in recommendations** – each recommended action explains why it addresses the issue.
-+ **Signal strength** – when the available data is insufficient to support a conclusion, such as a low number of evaluations, the response reports the absence of a signal instead of drawing an unsupported conclusion.
+## What you can investigate
+<a name="manager-assist-investigations-areas"></a>
 
-## Tips for effective investigation questions
+
+| Area | Examples | 
+| --- | --- | 
+| Handle time | Talk time, hold time, after-contact work time | 
+| Queue wait and abandonment | Speed of answer, wait time, service level, abandonment | 
+| Capacity | Contact volume, staffing, occupancy, concurrency | 
+| Agent performance | Agents who stand out from their peers | 
+| Transfers and repeat contacts | Transfer rates, repeat contacts, first-contact resolution | 
+| Evaluations | Evaluation scores, as the result you're investigating or as supporting evidence | 
+| Flows and bots | Flow drop-off, IVR, bot intents | 
+| AI agents | Goal success, handoffs to agents, automation opportunities | 
+| Cases | Cases metrics | 
+| Outbound campaigns | Outbound campaign metrics | 
+
+## Tips
 <a name="manager-assist-investigations-tips"></a>
++ Name the metric and the period, for example **Why did service level drop on the Support queue last Tuesday?** If you've just asked about a metric, you can ask **Why?** as a follow-up.
++ Name a queue, agent, or channel to keep the investigation focused on it.
++ Investigations use only data that you have permission to view.
+
+## Example questions
+<a name="manager-assist-investigations-examples"></a>
 
 
-| Instead of this | Try this | 
+| Goal | Example question | 
 | --- | --- | 
-| Why are things bad? | Our service level dropped to 40 percent in the last hour but volume looks normal. What happened? | 
-| What is wrong? | Why is average handle time higher today compared to last Tuesday? | 
-| Fix the queue. | What caused the abandonment spike in the Support queue between 2 PM and 3 PM? | 
-
-## Supported investigations
-<a name="manager-assist-investigations-supported"></a>
-
-You can start an investigation by asking why questions such as the following.
-
-
-| Investigation type | Example question | 
-| --- | --- | 
-| Service level drop | Our service level dropped to 40.6 percent but volume looks normal. What happened? | 
-| Handle time increase | Why is handle time 2 minutes higher today than last Tuesday? | 
-| Abandonment spike | What caused the abandonment spike in the last hour? | 
-| Volume anomaly | Why did volume spike 50 percent today? | 
-| Occupancy change | Why is occupancy at 30 percent when we are fully staffed? | 
-| Adherence gap | Why is adherence low today across the billing team? | 
-| Agent performance variance | Why are 3 agents handling twice the average handle time of the rest of the team? | 
+| Explain a change | **Why did average handle time go up yesterday?** | 
+| Explain a trend | **What caused abandonment to rise over the last two weeks?** | 
+| Improve a metric | **How can I reduce wait time on the Billing queue?** | 
+| Look into a resource | **Dig into the Support queue's service level this week.** | 
+| Investigate AI agents | **Why are more contacts being handed off from our AI agent to agents?** | 
 
 ## Important considerations
 <a name="manager-assist-investigations-considerations"></a>
 + Investigations are read-only. They cannot make changes to your contact center configuration.
-+ Findings identify correlations and relationships in your data. They are not guaranteed root causes.
 + When the available data is insufficient to support a conclusion, the response states that explicitly instead of speculating.
-+ Investigations examine the same data that is available in your Connect Customer dashboards and reports.

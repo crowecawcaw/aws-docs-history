@@ -24,6 +24,7 @@ The role permissions policy named [CustomerProfilesServiceLinkedRolePolicy](secu
 + Action: Amazon Connect Customer Profiles `profile:GetRecommender` to retrieve recommenders necessary for triggering a campaign.
 + Action: Amazon Connect Customer Profiles `profile:GetCalculatedAttributeForProfile` to retrieve calculated attributes necessary for triggering a campaign.
 + Action: Amazon Connect Customer Profiles `profile:GetProfileRecommendations` to retrieve profile recommendations necessary for triggering a campaign.
++ Action: Connect Customer Customer Profiles `profile:BatchGetIntentForProfile` to retrieve the predicted intents of a profile, necessary for evaluating the intent filter of an event trigger before triggering a campaign.
 
 You must configure permissions to allow an IAM entity (such as a user, group, or role) to create, edit, or delete a service-linked role. For more information, see [Service-linked role permissions](https://docs.aws.amazon.com/IAM/latest/UserGuide/using-service-linked-roles.html#service-linked-role-permissions) in the *IAM User Guide*.
 

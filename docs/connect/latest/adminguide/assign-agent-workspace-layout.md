@@ -26,7 +26,7 @@ Your security profile needs permissions to view, edit, create, delete, assign, a
 
 1. For **Page**, choose **Agent Workspace**.
 
-1. For **Page layout**, choose **Agent Workspace - Classic** or **Agent Workspace - Modern**.
+1. For **Page layout**, choose **Agent Workspace - Classic**, **Agent Workspace - Modern**, or **Agent Workspace - Agentic**. If you choose **Agent Workspace - Agentic**, review the checklist that appears and fix each **Recommended** row before you assign the workspace. For more information, see [Set up the agentic layout for the agent workspace](set-up-agentic-layout.md).
 
 1. For **View version**, choose **LATEST**.
 

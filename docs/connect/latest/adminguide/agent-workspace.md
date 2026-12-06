@@ -32,3 +32,4 @@ The following image shows the parts of the agent workspace:
 + [Access the Worklist app in the agent workspace](worklist-app.md)
 + [Preview attachments in the agent workspace](preview-attachments.md)
 + [Integrate third-party applications in the agent workspace](3p-apps.md)
++ [Real-time data integration](real-time-data-integration.md)

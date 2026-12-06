@@ -68,6 +68,7 @@ The following features are only available in Connect Customer. They are not incl
 + Automatic form population in step-by-step guides
   + [Using AI agents](autofill-guides.md)
   + [Using conversational analytics](integrate-views-conversational-analytics.md)
++ [Agentic layout for the agent workspace](agent-workspace-layouts.md#agent-workspace-layouts-agentic)
 
 ## Updating an existing instance to Connect Customer
 <a name="how-to-enable-ac"></a>

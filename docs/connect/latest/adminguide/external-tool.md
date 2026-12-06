@@ -7,6 +7,8 @@ This topic defines the flow block for invoking a tool from an external applicati
 **Note**  
 The **External Tool** block is only available in [Amazon Connect Customer](https://docs.aws.amazon.com/connect/latest/adminguide/enable-nextgeneration-amazonconnect.html) instances, and only in certain Regions. For the list of Regions, see [External Tool](regions.md#externaltool_region).
 
+For guides and AI agents that read and write data in your business systems through this block, see [Real-time data integration](real-time-data-integration.md).
+
 ## Description
 <a name="external-tool-description"></a>
 + Use this block to invoke a tool from an external application integrated with your Connect Customer instance through an Amazon Bedrock AgentCore gateway. Your flow can send data to and read data from third-party applications, resolving customer issues with fewer steps instead of relying on custom Lambda functions.

@@ -19,6 +19,7 @@ You can customize AI agents to meet your business needs. For example, you can:
 + Write [custom](customize-connect-ai-agents.md) AI prompts, add AI guardrails, and integrate LLM tools.
 + [Integrate AI agents with step-by-step guides](integrate-guides-with-ai-agents.md) to help agents arrive at solutions faster.
 + Integrate AI agents with knowledge bases.
++ Provide orchestration AI agents with authorized business context before model reasoning. For more information, see [Configure business context](configure-business-context-orchestration-ai-agents.md).
 
 AI agents can be configured both in the Connect Customer UI as well as via API. For more information, see the [AI agents API Reference Guide](https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_AI_Agents.html). 
 

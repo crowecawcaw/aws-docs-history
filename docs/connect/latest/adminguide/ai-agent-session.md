@@ -4,6 +4,8 @@
 
 Connect Customer supports adding custom data to an AI agent session so that it can be used to drive the generative AI driven solutions. Custom data can be used by first adding it to a session using the [UpdateSessionData](https://docs.aws.amazon.com/connect/latest/APIReference/API_amazon-q-connect_UpdateSessionData.html) API, and then using the data added to customize AI prompts..
 
+Custom session data is data that you set on a session. `SessionContext` is business context that the Connect Customer AI agent retrieves from configured sources, such as Cases, before each turn or once per session. Reference one entry with `{{$.SessionContext.<key>}}`, or all configured entries with `{{$.SessionContext}}`. For more information, see [Configure business context](configure-business-context-orchestration-ai-agents.md).
+
 ## Add and update data on a session
 <a name="adding-updating-data-ai-agent-session"></a>
 

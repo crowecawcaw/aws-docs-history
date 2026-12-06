@@ -143,3 +143,65 @@ Configuration options:
 + **Response** – Choose either "Queue at capacity" or "Error"
 
 ![Action block configuration showing Queue override with mock response options.](https://docs.aws.amazon.com/connect/latest/adminguide/images/test-action-override-queue.png)
+
+
+### AI agent tool override
+<a name="testing-simulation-action-override-ai-agent-tool"></a>
+
+Controls how AI agent tools behave when an AI agent in your flow calls them during a test. A mock response returns predefined data instead of calling your live backend. Use it to isolate your experience from systems you don't control, avoid changing real data, and test outcomes that are hard to reproduce on demand, such as "reservation not found" or a payment failure.
+
+To mock an AI agent tool, add an interaction group that observes the tool call completing, then add an Action block that mocks the response.
+
+**Observe block configuration:**
+
+Event  
+Action completed.
+
+Resource type  
+AI agent tool.
+
+AI agent  
+Select the AI agent that calls the tool.
+
+AI agent version  
+Select the version, such as `$LATEST`.
+
+AI agent tool  
+Select the tool you want to mock.
+
+![An interaction group with an Observe block for Action completed connected to an Action block that mocks resource behavior.](https://docs.aws.amazon.com/connect/latest/adminguide/images/test-action-override-ai-agent-tool-group.png)
+
+
+**Action block configuration:**
+
+Action  
+Mock resource behavior.
+
+Resource type  
+AI agent tool.
+
+AI agent, AI agent version, AI agent tool  
+Select the same values as the Observe block.
+
+Option  
+Mock response. **Substitute resource** isn't available for AI agent tools.
+
+Response  
+Choose **Success** to return the data you enter in **Raw JSON**, or **Error** to simulate a failed tool call. When you choose **Error**, the AI agent receives the text "Error" instead of the tool output.
+
+Raw JSON (optional)  
+Enter the data the tool should return to the AI agent, in JSON format. If you leave it empty, the AI agent receives an empty output.
+
+![The Action block configured to mock an AI agent tool, with Option Mock response and Response Success.](https://docs.aws.amazon.com/connect/latest/adminguide/images/test-action-override-ai-agent-tool-config.png)
+
+
+**Note**  
+Although you configure the mock on the tool's Action completed event, the live tool isn't called. The AI agent receives the mocked response instead.
+
+Use cases:
++ Returning a "no flights available" response to validate how the agent offers alternatives
++ Returning an error to validate that the agent recovers or escalates
++ Returning a fixed account record so every run validates against the same data
+
+**Important**  
+When you use a synthetic customer, make the mocked data consistent with its known inputs. If the synthetic customer shares booking reference `ABC123`, the mocked `lookupReservation` response should return a reservation for `ABC123`. Otherwise, the agent receives data that contradicts what the customer said, and the test fails for a reason unrelated to your experience.

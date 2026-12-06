@@ -12,6 +12,13 @@
    Event sources are based on integrations in your Customer Profiles domain. details on setting up your external application, see [Integrate with external applications](integrate-external-apps-customer-profiles.md#setup-integrations-title-menu). You can also integrate with [Kinesis](customer-profiles-kinesis-integration.md) or [S3](customer-profiles-object-type-mappings.md).  
 ![Event source selection panel showing integration options and attribute condition configuration.](https://docs.aws.amazon.com/connect/latest/adminguide/images/how-to-create-campaigns-using-event-triggers-2.png)
 
+1. (Optional) Choose **Add intent**. For each filter, choose the Intent Type to evaluate, how to compare the prediction, and the value to compare against. Only intents enabled for the domain appear, and Web session summary isn't available for filtering. Use **Filter condition** to choose whether all, any, or none of the filters must match.
+
+   In the following example, the two intent filters are "Price sensitivity is High" and "Upgrade/upsell propensity is High".  
+![Interface screenshot showing intent filter configuration with two conditions: "Price sensitivity is High" and "Upgrade/upsell propensity is High". Includes dropdown menus for filter condition, Intent Type, operator, and values, plus an "Add Intent" button.](https://docs.aws.amazon.com/connect/latest/adminguide/images/how-to-create-campaigns-intent-filters.png)
+
+   For supported Intent Types, operators, and behavior, see [Use Predictive Insights with Outbound Campaigns](predictive-insights-outbound-campaigns.md).
+
 1. Select the **Delivery mode** and additional communication settings.  
 ![Delivery mode selection and additional communication settings for event-triggered campaigns.](https://docs.aws.amazon.com/connect/latest/adminguide/images/how-to-create-campaigns-using-event-triggers-3.png)
 **Important**  
@@ -44,14 +51,14 @@ Examples:
    Configure the following settings:
    + **Recommender name** – Select the name of the recommender you want to use to generate recommendations for the profiles associated with the campaign. You can only use recommenders that are active to generate recommendations.
 
-     Predictive Insights offers several types of recommendations. For more information, see [Step 3: Creating Predictive Insights](predictive-insights-get-started.md#create-predictive-insights).
+     Predictive Insights offers several types of recommendations. For more information, see [Step 3: Creating recommenders](recommendations-get-started.md#create-predictive-insights).
    + **Calculated Attribute for recommender** – This setting is only required when using a *Similar items* or *Frequently paired items* recommender type. This context helps the recommendation engine understand which product to base suggestions on, enabling more relevant and targeted recommendations for your customers.
 
      For example, you might use a calculated attribute like `_last_interacted_item_id` that captures the purchased item ID.
    + **Number of recommendations** – The maximum number of recommendations to generate for a profile. This can range between 1 to 3 recommendations.
    + **Recommendation attributes** – Define which attributes of the recommendations response are used in your message template.
 
-   For more information about Predictive Insights, see [Get started with Predictive Insights](predictive-insights-get-started.md).
+   For more information about Predictive Insights, see [Predictive Insights in Customer Profiles](customer-profiles-predictive-insights.md).
 
 1. Verify your configurations and choose **Publish**.  
 ![Final review screen for event-triggered campaign configuration with Publish button.](https://docs.aws.amazon.com/connect/latest/adminguide/images/how-to-create-campaigns-using-event-triggers-4.png)
@@ -99,11 +106,31 @@ Examples:
     },
     "ObjectTypeName": "string",
     "SegmentFilter": "string",
+    "IntentFilterDefinition": {
+        "Groups": [
+            {
+                "Conditions": [
+                    {
+                        "Intent": {
+                            "IntentDomain": "string",
+                            "Type": "string"
+                        },
+                        "ComparisonOperator": "string",
+                        "Values": [ "string" ]
+                    }
+                ],
+                "LogicalOperator": "string"
+            }
+        ],
+        "LogicalOperator": "string"
+    },
     "Tags": {
         "string" : "string"
     }
 }
 ```
+
+`UpdateEventTrigger` with `IntentFilterDefinition` replaces the whole filter. Omit it to keep the existing filter.
 
 **The `ComparisonOperator` supports the following values:**
 

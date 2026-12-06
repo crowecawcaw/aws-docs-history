@@ -121,7 +121,7 @@ The following tables list:
 | Agent status - Edit | AgentStates.Edit | Edit a custom agent status. | 
 | Agent status - Enable/Disable | AgentStates.EnableAndDisable | View and edit custom agent states. | 
 | Agent status - View | AgentStates.View | [View an agent's status in the real-time metrics report](rtm-change-agent-activity-state.md) and historical metrics report. For example, if they are **Available**, **Offline**, or in a custom state. View their status in the [Agent activity report](agent-activity-audit-report.md). | 
-| Workspaces - Create | Workspaces.Create | [Set up workspaces for your business users](amazon-connect-workspaces.md). | 
+| Workspaces - Create | Workspaces.Create | [Set up workspaces](amazon-connect-workspaces.md). | 
 | Workspaces - Delete | Workspaces.Delete | Delete workspaces. | 
 | Workspaces - Edit | Workspaces.Edit | Edit workspaces. | 
 | Workspaces - View | Workspaces.View | View workspaces. | 
@@ -293,10 +293,10 @@ The following table lists legacy permissions. You can not access these permissio
 | Profile explorer - Create | CustomerProfiles.ProfileExplorer.Create | [Create a Domain layout](https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-customer-profiles_CreateDomainLayout.html) | 
 | Profile explorer - Edit | CustomerProfiles.ProfileExplorer.Edit | [Edit a Domain layout](https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-customer-profiles_UpdateDomainLayout.html) | 
 | Profile explorer - Delete | CustomerProfiles.ProfileExplorer.Delete | [Delete a Domain layout](https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-customer-profiles_DeleteDomainLayout.html) | 
-| Predictive Insights - View | CustomerProfiles.PredictiveInsights.View | View [Predictive Insights](customer-profiles-predictive-insights.md). | 
-| Predictive Insights - Create | CustomerProfiles.PredictiveInsights.Create | Create Predictive Insights. | 
-| Predictive Insights - Edit | CustomerProfiles.PredictiveInsights.Edit | Edit Predictive Insights. | 
-| Predictive Insights - Delete | CustomerProfiles.PredictiveInsights.Delete | Delete Predictive Insights. | 
+| Predictive Insights - View | CustomerProfiles.PredictiveInsights.View | View [Predictive Insights](customer-profiles-predictive-insights.md): recommenders, recommender filters and schemas, the Predictive Intents configuration for a domain. | 
+| Predictive Insights - Create | CustomerProfiles.PredictiveInsights.Create | Create recommenders, recommender filters and schemas. | 
+| Predictive Insights - Edit | CustomerProfiles.PredictiveInsights.Edit | Edit recommenders. Turn Predictive Intents types on or off: web session summary, price sensitivity, upgrade or upsell propensity, and last search intent. | 
+| Predictive Insights - Delete | CustomerProfiles.PredictiveInsights.Delete | Delete recommenders, recommender filters and schemas. | 
 
 ## Scheduling
 <a name="scheduling-permissions-list"></a>

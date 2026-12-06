@@ -11,6 +11,11 @@ Security Profiles in Connect Customer control what users can access and what act
 + Which users can configure AI Agents and Prompts
 + Whether an employee is authorized to have an AI agent take a particular action on their behalf
 
+## Context sources and tool permissions
+<a name="context-source-permissions"></a>
+
+Business context configured on an orchestration AI agent is retrieved before model reasoning. It is not a tool call, and tool permissions do not authorize it. Context retrieval uses the permissions of the current contact and session identity for the underlying data. Granting access to a tool does not grant access to a context source, and configuring a context source does not grant access to its data. Make sure the identity running the AI agent has permission to view each configured source. For more information, see [Configure business context](configure-business-context-orchestration-ai-agents.md).
+
 ## Security Profile Permissions for AI Agents
 <a name="security-profile-permissions-for-ai-agents"></a>
 

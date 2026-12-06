@@ -1,14 +1,49 @@
 
 
-# Get started with Predictive Insights
+# Get started with Recommendations
 
-To start using Predictive Insights, follow these steps: 
+To start using recommendations, follow these steps: 
 
 **Topics**
++ [How recommendations work](#predictive-insights-how-it-works)
++ [Prerequisites](#predictive-insights-prereqs)
++ [Benefits of using recommendations](#predictive-insights-benefits)
 + [Step 1: Adding Interaction data into Customer Profiles](#add-interaction-data)
 + [Step 2: Adding Item Catalog data](#add-item-catalog-data)
-+ [Step 3: Creating Predictive Insights](#create-predictive-insights)
-+ [Step 4: Using Predictive Insights across customer engagement channels](#use-across-customer-engagement-channels)
++ [Step 3: Creating recommenders](#create-predictive-insights)
++ [Step 4: Using recommendations across customer engagement channels](#use-across-customer-engagement-channels)
++ [Data Considerations](#data-considerations)
+
+## How recommendations work
+<a name="predictive-insights-how-it-works"></a>
+
+Recommendations use AI models to analyze customer behavior patterns and generate real-time recommendations. The service processes your customer interaction data, such as purchase history and browsing activity, to identify patterns and preferences.
++ **Step 1: **Add interaction data to profiles using existing data connectors to train AI models with your customer interaction data 
++ **Step 2:** Add item catalog to S3 to allow Customer Profiles to access your item data through the AWS Management Console
++ **Step 3:** Create recommendations by defining recommendation types (similar items, frequently paired items, popular items) 
++ **Step 4:** Apply recommendations across Connect Customer ecosystem including agent workspace, Flows, and Connect AI agents 
+
+## Prerequisites
+<a name="predictive-insights-prereqs"></a>
++ **Enable Data Store in Customer Profiles**
+
+  To train AI models using your Customer Profiles, you need to enable data store. See details under Customer Profile Data Store to learn more.
++ **KMS**
+
+  You have configured Customer Profiles to encrypt your data under a AWS KMS key.
++ **Security Profiles**
+
+  You have configured Security Profiles to support View (list and view predictive insights), Create (create recommendations), Delete (delete recommendations), and Edit (update recommendations) permissions with Predictive insights enabled.
+
+## Benefits of using recommendations
+<a name="predictive-insights-benefits"></a>
+
+Using recommendations provides several key benefits: 
++ Improve customer experience with personalized recommendations
++ Increase sales opportunities through relevant product suggestions
++ Save agent time by automatically surfacing relevant recommendations
++ Deliver consistent recommendations across all customer touchpoints
++ Update suggestions in real time as customer behavior changes
 
 ## Step 1: Adding Interaction data into Customer Profiles
 <a name="add-interaction-data"></a>
@@ -24,10 +59,10 @@ You can represent individual products in your catalog within the domain using St
 
 For more information, see [Object type mapping for Item Catalog](standard-loyalty-promotion-object-mapping-item-catalog.md).
 
-## Step 3: Creating Predictive Insights
+## Step 3: Creating recommenders
 <a name="create-predictive-insights"></a>
 
-With Connect Customer, you can build and deploy specialized AI models tailored to your specific product recommendation needs. These models can be configured through either the Connect Web UI or programmatically through APIs to match your unique business scenarios. Predictive Insights offers several types of recommendations:
+With Connect Customer, you can build and deploy specialized AI models tailored to your specific product recommendation needs. These models can be configured through either the Connect Web UI or programmatically through APIs to match your unique business scenarios. You can create several types of recommendations:
 
 1. **Recommended for you** - provides personalized recommendations tailored to a specific user. Recommendations are based on the user’s past behavior such as clickstream events, purchase events, consumed content, and so on.
 
@@ -39,9 +74,6 @@ With Connect Customer, you can build and deploy specialized AI models tailored t
 
 1. **Trending now** - recommends items with the largest increase in velocity of engagement over a recent time period. It is designed to surface items that are experiencing virality in user interactions.
 
-**Note**  
-Enabling AI models with Predictive Insights is available under preview. Additional pricing might apply in future.
-
 **Item Limits by Recommendation Type**
 
 The following table describes the maximum number of items considered for recommendation generation, depending on the recommendation type used.
@@ -49,9 +81,9 @@ The following table describes the maximum number of items considered for recomme
 
 | **Recommendation Type** | **Description** | **Limit** | 
 | --- | --- | --- | 
-| Recommended for you | Maximum number of items considered for predictive insights | 40 million | 
-| Similar items | Maximum number of items considered for predictive insights | 10 million | 
-| All other business scenarios | Maximum number of items considered for predictive insights | 750,000 | 
+| Recommended for you | Maximum number of items considered for recommendations | 40 million | 
+| Similar items | Maximum number of items considered for recommendations | 10 million | 
+| All other business scenarios | Maximum number of items considered for recommendations | 750,000 | 
 
 ### Diversity controls
 <a name="predictive-insights-diversity-controls"></a>
@@ -86,7 +118,7 @@ You define diversity caps on the recommender, then enable diversity on each requ
 
 1. When you retrieve recommendations for a profile, include a `DiversityConfig` that enables diversity for the request and supplies a value for each placeholder cap that you defined on the recommender. For more information about parameters, see [get-profile-recommendations](https://docs.aws.amazon.com/cli/latest/reference/customer-profiles/get-profile-recommendations.html) in the *AWS CLI Command Reference*.
 
-## Step 4: Using Predictive Insights across customer engagement channels
+## Step 4: Using recommendations across customer engagement channels
 <a name="use-across-customer-engagement-channels"></a>
 
 ### Using Customer Profile Recommendations in Connect Flows
@@ -188,23 +220,14 @@ def flatten(recommendation, index):
 
 After you have set up your flow with the **Get profile recommendations** block, you can start using it to generate recommendations for your customers during their contacts.
 
-### Using Customer Profile Recommendations in Outbound Campaigns
-<a name="using-in-outbound-campaigns"></a>
-
-You can integrate Predictive Insights with Connect Customer outbound campaigns to deliver personalized recommendations through email and SMS channels. When you create an event-triggered campaign, you can configure the Recommendations section to automatically generate AI-powered recommendations for customer profiles associated with the campaign.
-
-This integration uses Web Analytics object mapping as the event category to capture customer interaction data, which enables the recommendation engine to provide relevant and targeted suggestions based on customer behavior.
-
-For step-by-step instructions on configuring recommendations in event-triggered campaigns, see [Create an outbound campaign using event triggers](how-to-create-campaigns-using-event-triggers.md).
-
 ### Setting Up Connect AI Agents for Sales Recommendations
 <a name="setting-up-agents-for-sales"></a>
 
-Amazon Q in Connect enhances agent capabilities through its new "Orchestration" Agent type. This functionality is particularly valuable for creating a Sales AI Agent that can provide item recommendations, especially useful in upsell and cross-sell scenarios. 
+Connect AI Agents enhances agent capabilities through its new "Orchestration" Agent type. This functionality is particularly valuable for creating a Sales AI Agent that can provide item recommendations, especially useful in upsell and cross-sell scenarios. 
 
 **Getting Started** 
 
-To begin implementation, access the AWS Management Console and navigate to Connect Customer. After logging into your Connect instance through the Access URL, locate Amazon Q from the left navigation pane and select AI agents. You'll find a pre-configured AI Agent of Type Orchestration (SalesAgent) in draft status on the QiC page under AI Agents. This template comes equipped with all necessary configurations for 1P tools and example prompts for recommendations. 
+To begin implementation, access the AWS Management Console and navigate to Connect Customer. After logging into your Connect instance through the Access URL, locate AI agent designer from the left navigation pane and select AI agents. You'll find a pre-configured AI Agent of Type Orchestration (SalesAgent) in draft status on the AI agent designer page under AI Agents. This template comes equipped with all necessary configurations for 1P tools and example prompts for recommendations. 
 
 **Creating Your Custom Agent** 
 
@@ -218,12 +241,12 @@ When it comes to updating the agent's prompt, administrators have two primary op
 
 After finalizing the agent configuration and publishing it, the next step involves creating a Amazon Lex bot under Flows. The inbound flow needs to be updated to include the GetCustomerInput block with the created Lex bot. The new SalesAgent should be selected in additional options. You will need to add both the Customer Profile flow block for profile ID retrieval and the Set-Contact Attributes flow block, setting CustomerId as the key for the profile ID and value as $Customer.ProfileId. 
 
-The implementation supports both chat contacts and voice calls, with customer input seamlessly passing to the QIC agent on the Lex bot. This comprehensive setup enables AI-driven sales recommendations and upsell opportunities within your Connect Customer environment. The system's flexibility allows for customization based on specific industry needs while maintaining the core functionality of intelligent sales assistance. This solution provides a framework for enhancing customer interactions with AI-powered recommendations, ultimately supporting more effective sales and customer service operations. Administrators can further refine the implementation by adding domain-specific instructions and customizing recommendation types to match their business requirements. 
+The implementation supports both chat contacts and voice calls, with customer input seamlessly passing to the Connect AI Agent on the Lex bot. This comprehensive setup enables AI-driven sales recommendations and upsell opportunities within your Connect Customer environment. The system's flexibility allows for customization based on specific industry needs while maintaining the core functionality of intelligent sales assistance. This solution provides a framework for enhancing customer interactions with AI-powered recommendations, ultimately supporting more effective sales and customer service operations. Administrators can further refine the implementation by adding domain-specific instructions and customizing recommendation types to match their business requirements. 
 
 ### Configuring SalesAgent to be used for Agent Assistance
 <a name="configure-salesagent"></a>
 
-You can configure the SalesAgent to be used within the Q in connect chat widget in the agent workspace. To do so you need to modify 2 main things. 
+You can configure the SalesAgent to be used within the Connect assistant chat widget in the agent workspace. To do so you need to modify 2 main things. 
 
 1. Update the AIAgent prompt with instructions to access the contact transcript. 
 
@@ -256,4 +279,37 @@ It is recommended to have 2 different Sales AIAGent for Self Service and Agent A
 
    1. Fill in the flow block config with the AIAssistant ARN and select the appropriate AIAGent.
 
-Now you can use this flow as your regular inbound and the Q in connect chat widget should be able to provide recommendations to help with user’s request.
+Now you can use this flow as your regular inbound and the Connect assistant chat widget should be able to provide recommendations to help with user’s request.
+
+## Data Considerations
+<a name="data-considerations"></a>
+
+The following sections provide guidance on how to match use-cases and assess data readiness for recommendations.
+
+### Have you matched your use cases to recommendations?
+<a name="data-consideration-1"></a>
+
+Recommendation personalization types can address the following use cases:
++ Generating personalized recommendations for a user
++ Recommending similar or related items
++ Recommending trending or popular items
++ Re-ordering items by relevance
+
+### Do you have enough item interaction data?
+<a name="data-consideration-2"></a>
+
+For all use cases and personalization types, you must have at minimum 1,000 item interactions for 25 unique users with at least two interactions each. For quality recommendations, we recommend that you have at minimum 50,000 item interactions from at least 1,000 users with two or more item interactions each.
+
+### Do you have a real-time event streaming architecture in place?
+<a name="data-consideration-3"></a>
+
+If you have the ability to stream real-time events to Connect Customer Profiles, you will be able to take advantage of real-time personalization. With some personalization types, recommendations can learn from your user's most recent activity and update recommendations as they use your application.
+
+### Is your data optimized for recommendations?
+<a name="data-consideration-4"></a>
+
+We recommend you check for the following in your data:
++ Check for missing values. We recommend that a minimum of 70% of your records have data for every attribute. We recommend columns that allow null values be at least 70% complete.
++ Fix any inaccuracies or issues in your data, such as inconsistent naming conventions, duplicate categories for an item, mismatched IDs across datasets, or duplicate IDs. These issues can negatively impact recommendations or lead to unexpected behavior. For example, you might have both “N/A” and “Not Applicable” in your data, but filter out recommendations based on only “N/A”. Items marked "Not Applicable" would not be removed by the filter.
++ If an item, user, or action can have multiple categories, such as a movie with multiple genres, combine the categorical values into one attribute and separate each value with the \| operator. For example, a movie's GENRES data might be Action \| Adventure \| Thriller.
++ Avoid having more than 1000 possible categories for a column (unless the column contains data for only filtering purposes).

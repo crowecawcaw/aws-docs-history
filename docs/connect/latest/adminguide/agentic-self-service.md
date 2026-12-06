@@ -25,6 +25,7 @@ Agentic self-service provides the following capabilities:
 + **Autonomous multi-step reasoning** – The AI agent can chain multiple tool calls and reasoning steps within a single conversation turn to resolve complex requests.
 + **MCP tool integration** – Connect to backend systems through Model Context Protocol (MCP) tools to take actions such as looking up order status, processing refunds, and updating records. For more information, see [AI agent MCP tools](ai-agent-mcp-tools.md).
 + **Security profiles** – AI agents use the same security profile framework as human agents, controlling which tools the AI agent can access. For more information, see [Assign security profile permissions to AI agents](ai-agent-security-profile-permissions.md).
++ **Business context** – Provide a self-service AI agent with authorized business context before each turn or once per session. For more information, see [Configure business context](configure-business-context-orchestration-ai-agents.md).
 
 ## Tools for orchestrator AI agents
 <a name="agentic-self-service-default-tools"></a>

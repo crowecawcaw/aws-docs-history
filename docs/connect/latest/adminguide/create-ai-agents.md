@@ -62,6 +62,8 @@ Here's how customized AI agents work:
 **Note**  
 If you don't specifically override a default AI prompt with a customized one, the default continues to be used.
 
+1. (Optional) For an orchestration AI agent, configure business context by adding context sources, destination keys, fetch timing, and size limits. Reference the context in your AI prompt. For more information, see [Configure business context](configure-business-context-orchestration-ai-agents.md).
+
 1. Choose **Save**. You can continue updating and saving the AI agent until you're satisfied it is complete.
 
 1. To make the new AI agent version available as a potential default, choose **Publish**.

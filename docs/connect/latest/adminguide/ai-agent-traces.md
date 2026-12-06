@@ -15,9 +15,9 @@ Currently, Connect Customer doesn't support S3 buckets with [Object Lock](https:
 
 1. Open the Connect Customer console at `https://console.aws.amazon.com/connect/`.
 
-1. Verify that your automated interaction logs are saved to the S3 bucket you configured for call recordings. If call recordings are not yet enabled for your instance, enable them now:
-
-   1. In the navigation pane, choose **Data storage**, **Call recordings**, **Edit**, **Enable call recording**, and then create or select your S3 bucket.
+1. Automated interaction logs need storage enabled for each channel you use. If it isn't enabled for your instance yet, enable it now:
+   + **Voice**: Logs are saved to the Amazon S3 bucket you configured for call recordings. In the navigation pane, choose **Data storage**, **Call recordings**, **Edit**, **Enable call recording**, and then create or select your Amazon S3 bucket.
+   + **Chat**: Chat transcripts must be enabled. In the navigation pane, choose **Data storage**, **Chat transcripts**, **Edit**, specify your Amazon S3 bucket and AWS KMS key, and then choose **Save**.
 
 1. In the navigation pane, choose **Flows**.
 
@@ -32,7 +32,9 @@ If you previously enabled **Bot Analytics, Transcripts, and AI Agent Traces in A
 
 To keep customer data secure, you need to set up permissions for granular control over who can access automated interaction logs. Access is gated by the following security profile permissions:
 + **Flows** and **Flow modules – View** permissions: These permissions are required to see flow and module specific data on the automated interaction logs.
-+ **Analytics and Optimization** - **Automated interaction voice (IVR) transcripts (unredacted)** permissions: These permissions are required to access logs of the IVR interaction such as keypad inputs in response to IVR prompts, transcripts of Lex interactions, AI agent traces and more.
++ Under **Recordings and Transcripts**, one of the following permissions is required to view unredacted automated interaction logs, such as interactive voice response (IVR) keypad inputs, Lex transcripts, AI agent traces, and more:
+  + **Automated Interaction Logs and Transcripts (Unredacted)**: All channels, including voice.
+  + **Automated interaction voice (IVR) transcripts (unredacted)**: Voice channel only.
 
 ## Navigate to AI agent trace details
 <a name="navigate-ai-agent-traces"></a>
@@ -71,9 +73,6 @@ This set of metrics becomes available after 24 hours and is included as part of 
 
 ## AI agent trace details
 <a name="ai-agent-trace-details-section"></a>
-
-**Note**  
-AI agent trace details are currently available for the voice channel.
 
 ### Flows
 <a name="ai-agent-traces-flows"></a>

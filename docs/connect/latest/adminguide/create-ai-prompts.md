@@ -426,6 +426,8 @@ The following table lists the variables you can use in your AI prompts, and how 
 | System variable  |  {{$.contentExcerpt}}  | Inserts relevant document excerpts found within the knowledge base so the excerpts can be included in the instructions that are sent to the LLM.  | 
 | System variable  |  {{$.locale}}  |  Defines the locale to be used for the inputs to the LLM and its outputs in response. | 
 | System variable  |  {{$.query}}  |  Inserts the query constructed by an AI agent to find document excerpts within the knowledge base so the query can be included in the instructions that are sent to the LLM. | 
+| Session context variable | {{$.SessionContext.<KEY>}} | Inserts configured business context for one destination key. For example, {{$.SessionContext.caseContext}}. Use each destination-key variable only once in a prompt. | 
+| Session context variable | {{$.SessionContext}} | Inserts all configured business context entries combined, within the merged character limit. For more information, see [Configure business context](configure-business-context-orchestration-ai-agents.md). | 
 |  Customer provided variable  |  {{$.Custom.<VARIABLE\_NAME>}}  |  Inserts any customer provided value that is added to a Connect Customer session so that value can be included in the instructions that are sent to the LLM. | 
 
 ## Optimize your AI prompts

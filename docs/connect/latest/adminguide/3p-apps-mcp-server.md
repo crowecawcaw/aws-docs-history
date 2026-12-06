@@ -7,6 +7,8 @@ To use an MCP server with Connect Customer, you need an Amazon Bedrock AgentCore
 **Note**  
 Each gateway supports one MCP server and one instance. The instance must use the gateway's Discovery URL. For information about setting up the gateway, see [Create a gateway in Bedrock AgentCore](#3p-apps-mcp-server-create-gateway).
 
+To show agents data from your business systems in real time through a gateway, in step-by-step guides and AI agents, see [Real-time data integration](real-time-data-integration.md).
+
 ## How to integrate an MCP server
 <a name="3p-apps-mcp-server-how-to-integrate"></a>
 

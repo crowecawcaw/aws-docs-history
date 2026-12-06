@@ -65,7 +65,7 @@ Setup is split across two areas of the admin console.
 ## Personalization options
 <a name="web-notification-personalization"></a>
 
-You can personalize notifications with profile data from Customer Profiles: visitor name and identity attributes, browsing history, AI-powered product recommendations, and any custom attributes you store in the profile. For recommendations, see [Predictive Insights (Preview)](customer-profiles-predictive-insights.md).
+You can personalize notifications with profile data from Customer Profiles: visitor name and identity attributes, browsing history, AI-powered product recommendations, and any custom attributes you store in the profile. For recommendations, see [Predictive Insights in Customer Profiles](customer-profiles-predictive-insights.md).
 
 ## Performance impact
 <a name="web-tracker-performance-impact"></a>
@@ -82,6 +82,6 @@ Track delivery rate, engagement rate, chat conversions, and dismissals in the Co
 + Web notification requires an active WebSocket connection. The browser tab must be open and the widget must be loaded; closing the tab or putting the device to sleep ends the connection.
 + Concurrent active connections are subject to per-customer service quotas. Contact AWS Support to request a limit increase.
 + For single-page applications (SPAs), embed the widget snippet once at the application root. For multi-page applications (MPAs), include the snippet on every page where you want tracking or notifications.
-+ Recommendation-based notifications require product catalog data to be ingested into Customer Profiles before the campaign runs. For more information, see [Predictive Insights (Preview)](customer-profiles-predictive-insights.md).
++ Recommendation-based notifications require product catalog data to be ingested into Customer Profiles before the campaign runs. For more information, see [Predictive Insights in Customer Profiles](customer-profiles-predictive-insights.md).
 + Each event trigger can be linked to at most one campaign.
 + Supported browsers: Google Chrome, Mozilla Firefox, and Safari.

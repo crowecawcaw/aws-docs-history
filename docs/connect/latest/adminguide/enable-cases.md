@@ -107,4 +107,6 @@ Make sure that you have the `cases:CreateRelatedItem ` permission for your IAM e
 
 1. Optionally, set up a [AI agents domain](ai-agent-initial-setup.md) and [Configure your flow](ai-agent-initial-setup.md#enable-ai-agents-step4) to generate AI-powered Case Summaries in the agent workspace
 
+1. Optionally, set up a [AI agents domain](ai-agent-initial-setup.md) and [Configure your flow](ai-agent-initial-setup.md#enable-ai-agents-step4) so that Amazon Connect Customer can populate case fields in the agent workspace
+
 1. Optionally, [set up tag-based access controls for cases](cases-tag-based-access-control.md).

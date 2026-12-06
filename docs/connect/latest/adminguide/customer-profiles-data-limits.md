@@ -94,3 +94,33 @@ You can set a limit for a data object in the Connect Customer admin website, as 
 
 1. Enter *confirm* to clear the limit value of the selected data object.  
 ![A pop-up box that asks you to confirm that you would like to clear the data object limit value.](https://docs.aws.amazon.com/connect/latest/adminguide/images/customer-profiles-data-limits-clear-2.png)
+
+## Service quotas and limits
+<a name="predictive-insights-service-quotas"></a>
+
+### Recommendations
+<a name="predictive-insights-quotas-recommendations"></a>
+
+
+| Resource | Default Limit | Adjustable | 
+| --- | --- | --- | 
+| Maximum number of items considered by recommendation type 'Recommended for you' | 40,000,000 | No | 
+| Maximum number of items considered by recommendation type 'Similar items' | 10,000,000 | No | 
+| Maximum number of items considered by other recommendation types | 750,000 | No | 
+| Maximum number of Diversity columns per Recommendations | 2 | No | 
+| Maximum number of Recommenders per domain | 10 | Yes | 
+| Maximum transaction rate/sec for GetProfileRecommendations requests | 100 | Yes | 
+
+### Predictive Intents
+<a name="predictive-insights-quotas-predictive-intent"></a>
+
+
+| Item | Default Limit | Adjustable | 
+| --- | --- | --- | 
+| Maximum transaction rate/sec for BatchGetIntentForProfile requests | 5 in US West (Oregon) and US East (N. Virginia). 1 in other Regions | Yes | 
+| Conditions per intent filter group | 5 | No | 
+
+### Throttling
+<a name="predictive-insights-quotas-throttling"></a>
+
+Handle throttling and transient errors with retries and exponential backoff. Event triggers that exceed the Intent Model request rate send the event to the dead-letter queue (see [Monitoring and troubleshooting](predictive-insights-outbound-campaigns.md#predictive-insights-outbound-monitoring)).

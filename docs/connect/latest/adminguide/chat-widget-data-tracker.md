@@ -88,7 +88,7 @@ The `eventPayload` supports the following objects. Use any combination of fields
 \* Required field
 
 **Note**  
-`form_inputs` is a JSON-serialized string of the form input field names and values, for example `JSON.stringify({ origin: "Seattle", destination: "New York" })`. Include this value to help improve the model performance of Predictive Insights. For more information about Predictive Insights, see [Predictive Insights (Preview)](customer-profiles-predictive-insights.md).
+`form_inputs` is a JSON-serialized string of the form input field names and values, for example `JSON.stringify({ origin: "Seattle", destination: "New York" })`. Include this value to help improve the model performance of Predictive Insights. For more information about Predictive Insights, see [Predictive Insights in Customer Profiles](customer-profiles-predictive-insights.md).
 
 ### Integration Steps and Usage Examples
 <a name="chat-widget-track-business-events-examples"></a>

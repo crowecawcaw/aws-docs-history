@@ -1,84 +1,81 @@
 
 
-# Set up workspaces for your business users
+# Set up workspaces
 
 ## What are workspaces?
 <a name="what-are-workspaces"></a>
 
 A workspace is a collection of user interface (UI) configurations that include:
-+ Customized page layouts, created with the UI builder
++ Page layouts that you customize with the UI builder
 + Custom pages
 + Custom visual themes
 
 ## Create a workspace
 <a name="create-a-workspace"></a>
 
-**Note**  
-Prerequisite: Security profile permission is required. From a Security profile, go to **Users and Permissions** to give access to the workspace resource.
+Before you begin, make sure that your security profile has the **Users and permissions** - **Workspaces - Create** permission. For more information, see [List of security profile permissions in Connect Customer](security-profile-list.md).
 
-To create a new workspace:
+**To create a workspace**
 
-1. Open the Connect Customer admin website.
+1. Log in to the Connect Customer admin website at https://{{instance name}}.my.connect.aws/.
 
-1. Navigate to **UI Management** > **Workspaces**.
+1. On the navigation menu, choose **UI Management**, **Workspaces**.
 
-1. Choose **Add new workspace**.
+1. Choose **Create workspace**.
 
-1. Provide a name and description for your workspace.
+1. For **Who is this workspace for?**, choose one of the following options. You can't change this setting after you create the workspace.
+   + **Users in your contact center**: For agents, administrators, and other business users.
+   + **Customers**: For your customers and other users outside your contact center. For instructions, see [Embed a workspace](embed-workspaces-customer-website.md).
 
-1. Identify the pages included in this workspace.
+1. For **Name**, enter a name for the workspace.
 
-   1. Use existing Connect page – Choose from the list of eligible Connect pages, which will grow as more UIs are powered by views.
-**Note**  
-Connect Customer provides a default home page, which displays to all users who do not have a workspace with an alternative.
+1. (Optional) For **Description** and **Title**, enter a description and a display title.
 
-   1. Set page with custom page slug – Identify a page name for the menu, a unique, user-friendly identifier (slug) for the URL, and the view that contains the desired page contents.
-**Note**  
-You can set up to 17 custom pages for each instance.
+1. (Optional) If you chose **Users in your contact center**, for **Slug**, enter a unique identifier for the workspace URL. The slug must contain at least 3 characters and can't be in UUID format.
 
-1. Assign the workspace to the desired audience.
+1. Choose **Save**. The workspace details page opens.
 
-   1. Visible to all users – Provide organization-wide access.
+To add pages, assignments, a theme, and tags, see [Customize a workspace](#customize-a-workspace).
 
-   1. Visible to assigned users – Restrict to one or more users or routing profiles.
+## Customize a workspace
+<a name="customize-a-workspace"></a>
 
-   1. Visible to no users – Hide the workspace for testing, preparation, or retirement.
+After you create a workspace for users in your contact center, customize it on the workspace details page. To open the page, choose **UI Management**, **Workspaces**, and then choose the name of the workspace.
 
-1. (Optional) Customize theme and branding elements.
+To customize a workspace, your security profile needs the **Workspaces - Edit** permission. To add assignments, it also needs **Workspaces - Assign**. To change who sees the workspace, it also needs **Workspaces - Edit visibility**.
++ **Pages**: Choose **Add page** to add pages to the workspace. You can add the following types of pages:
+  + Existing Connect Customer page: Choose from the list of Connect Customer pages that are powered by views.
+  + Custom page: Enter a page name for the menu, a unique, user-friendly identifier (slug) for the URL, and the view that contains the page contents. You can add up to 17 custom pages to each workspace. For more information, see [Use views to create custom workspace pages](use-views-to-create-persona-based-workspace-pages.md).
++ **Assignments**: Choose who sees the workspace:
+  + **Visible to all users**: Show the workspace to all users in the instance.
+  + **Visible to assigned users**: Show the workspace only to specific users or routing profiles. To add users or routing profiles, choose **Add assignments**.
+  + **Visible to no users**: Hide the workspace for testing, preparation, or retirement.
++ **Theme**: (Optional) Update the logo, font, and color scheme to match your branding. For more information, see [Customize the theme of a workspace](custom-theme.md).
++ **Tags**: (Optional) Choose **Edit** to add tags to the workspace.
 
-   1. Update the logo, font, and color scheme to match your branding.
+After you save changes to a workspace, refresh your browser to see them.
 
 ## How workspaces relate to other assignments
 <a name="how-workspaces-relate-to-other-assignments"></a>
 
-Workspaces can result in changes to the left navigation menu and the contents that render on certain pages.
+Workspaces change which pages appear in the navigation menu and what content some pages show.
 
-The settings that cause pages and contents to differ from user to user are:
-+ **Workspace assignment** – This determines whether pages powered by views appear in the left navigation menu. Custom UIs and the home page are not listed in Security profiles, and therefore are not shown or hidden based on those settings.
-**Note**  
-Views might contain components, such as third-party applications, that require Security profile permission. If a view opens but individual components do not render, check their configuration.
-+ **Security profile assignment** – This is the traditional way to determine which Connect Customer managed pages appear in the left navigation menu. This applies to user interfaces that are not powered by views.
-**Note**  
-To determine if a page is powered by views or not, open a workspace and initiate the addition of a page. The list of eligible pages only includes those powered by views.
+Two settings determine which pages each user sees:
++ Workspace assignment: Determines which pages powered by views appear in the navigation menu. Security profiles don't list custom pages or the home page, so security profile settings don't show or hide them. Some views contain components, such as third-party applications, that need their own security profile permissions. If a view opens but a component doesn't render, check that the user's security profile grants access to that component.
++ Security profile assignment: Determines which Connect Customer-managed pages that aren't powered by views appear in the navigation menu. To see which pages are powered by views, open a workspace and choose **Add page**. The list shows only pages powered by views.
 
-Other considerations to keep in mind:
-+ **Page contents** can vary if the page is powered by views. For example, the home page can show different contents to Sales than it does to IT.
-**Note**  
-All Connect Customer pages do not support multiple Views. Connect Customer managed pages have the same layout and components, with only slight variations based on user permissions, for example, an **Add** button that appears only to entitled users.
-+ **Granular access control** – You can apply this to workspaces using tag-based access control (TBAC). This is useful if access needs to be restricted to certain records but not others, for example, the workspace used by the Security team should not be visible to any other team member.
+Two other factors affect what users see:
++ Page content: Pages powered by views can show different content to different users. For example, the home page can show different content to Sales than it does to IT. Pages that aren't powered by views show the same layout and components to every user. Only permission-based elements differ, such as an **Add** button that appears only to users who have permission to add.
++ Granular access control: Use tag-based access control (TBAC) to limit who can view or edit individual workspaces. For example, you can hide the Security team's workspace from everyone outside that team.
 
-## Employ best practices
+## Best practices for workspaces
 <a name="employ-best-practices"></a>
 
-Always preview changes in a limited-access workspace before deploying to large groups of users.
+Test changes in a workspace that's visible only to assigned test users before you make it visible to more users.
 
-**Note**  
-After saving a workspace, refresh to see the changes.
-
-**Note**  
-To minimize disruption to users, you can delete a workspace only if it is not assigned to any user.
+You can delete a workspace only when it isn't assigned to any users. The rule keeps users from losing a workspace they're using.
 
 ## Access a workspace
 <a name="access-a-workspace"></a>
 
-After you assign a workspace to a user, it is visible in their header. If a user has only one workspace assigned, it opens automatically. If no custom workspace has been created or assigned, users see the default Connect Customer experience. Users **assigned to more than one** workspace can switch between assigned workspaces from the header control. Their last-used workspace opens by default in the next session.
+Users see their assigned workspaces in the Connect Customer header. A user with one workspace sees it automatically. A user with more than one workspace can switch between them from the header, and the last-used workspace opens in the next session. Users without an assigned workspace see the default Connect Customer experience, including the default home page.

@@ -8,6 +8,7 @@ This topic defines the flow block for Connect assistant.
 <a name="connect-assistant-block-description"></a>
 + Associates an Connect assistant domain to a contact to enable real-time recommendations.
 + For more information about enabling AI agents, see [Use AI agents for real-time assistance](connect-ai-agent.md). 
++ **Business context for agent assistance** – The orchestration AI agent selected in this block can receive configured business context during agent assistance. Configure context sources on the AI agent, and associate the source resource with the current contact before the context is needed. For more information, see [Configure business context](configure-business-context-orchestration-ai-agents.md).
 
 **Tip**  
 If you choose to [customize](customize-connect-ai-agents.md) your AI agents, instead of adding this block to your flows, you need to create a Lambda and then use the [AWS Lambda function](invoke-lambda-function-block.md) block to add it to your flows.

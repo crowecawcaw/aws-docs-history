@@ -2,6 +2,8 @@
 
 # Embed the Connect Customer Contact Control Panel (CCP) into Salesforce
 
+To have agents handle contacts in the Connect Customer agent workspace while your accounts, cases and Salesforce automation stay in Salesforce, see [Move from the CTI Adapter for Salesforce](real-time-data-integration-plan.md).
+
 The core functionality of the Connect Customer CTI Adapter provides a WebRTC browser-based Contact Control Panel (CCP) within Salesforce. The Connect Customer CTI integration consists of two components: 
 + [A managed Salesforce package](https://appexchange.salesforce.com/appxListingDetail?listingId=a0N3A00000EJH4yUAH)
 + [An AWS Serverless application deployed to your AWS environment](https://serverlessrepo.aws.amazon.com/applications/arn:aws:serverlessrepo:us-west-2:821825267871:applications~AmazonConnectSalesforceLambda) 

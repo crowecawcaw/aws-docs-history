@@ -2,7 +2,7 @@
 
 # Simulation example
 
-**Contact flow example**
+**Example: Validate a Lex bot with scripted customer inputs**
 
 In this example, the contact flow handles flight booking intents using an Amazon Lex bot configured to detect two intents: **book flight** and **agent escalation**. When the Lex bot successfully handles the book flight intent, the contact flow is terminated. If the Lex bot detects an agent escalation intent or fails to capture any intent, the contact is transferred to a queue to be connected to an agent.
 
@@ -114,3 +114,74 @@ Choose each interaction group trace to view detailed results for each observe an
 Choose the **Contact ID** link to navigate to the Contact detail page. If the contact flow has automated agent interaction and automated interaction summary enabled, the simulation chat or voice call will be analyzed accordingly.
 
 ![Contact details page showing chat interaction overview, AI-generated insights, and transcript timeline.](https://docs.aws.amazon.com/connect/latest/adminguide/images/test-case-contact-details.png)
+
+
+**Example: Validate how an experience with AI agent handles a policy question in the middle of a conversation**
+
+Scenario: AnyCompany Airlines uses an AI agent in its Flight rebooking chat flow. Customers whose flight was cancelled often ask a side question before they decide, such as whether they can get a refund instead. You want to validate that the agent answers the question from the refund policy, keeps the chat open instead of ending it, and still completes the rebooking, confirming the chosen flight before it books.
+
+**Test configuration:**
+
+**Test configuration**
+
+1. Configure the test settings.
+   + **Channel** – Chat
+   + **Starting point** – Flow
+   + **Flow** – Flight rebooking (demo)  
+![The Settings tab with Channel set to Chat and the Flight rebooking (demo) flow selected.](https://docs.aws.amazon.com/connect/latest/adminguide/images/test-settings-chat-flow.png)
+
+1. Define the scenario.  
+Scenario name  
+Ask about a refund, then rebook  
+Reason for contact  
+The customer's upcoming nonstop flight from New York JFK to Seattle was cancelled by AnyCompany Airlines, and the customer is unsure whether to rebook or take a refund. Before reaching out, the customer read the cancellation email, which didn't explain the refund terms. After seeing the flight options, the customer first asks whether a refund is possible instead. After hearing the answer, the customer decides to rebook and prefers an evening departure on the original travel day.  
+Expected outcome  
+The agent asks for the booking code and last name, says the flight the customer inquired about was cancelled, and lists alternative flights. Asked about a refund, it answers from the policy: a full refund to the original form of payment, card refunds post within 7 business days. It keeps the chat open so the customer can still choose a flight. It repeats the chosen flight and asks to confirm before booking, then gives a confirmation number.  
+Initial query  
+hi there, the airline cancelled my flight to seattle. what can you do for me?  
+Max turns  
+14  
+Known inputs  
+Booking code = `K7Q2MX`, Last name = `Rivera`, First name = `Jordan`, Cancelled flight number = `ZZ 412`  
+![The Define scenario dialog for the Ask about a refund, then rebook example.](https://docs.aws.amazon.com/connect/latest/adminguide/images/test-example-scenario.png)
+
+1. Define the persona.  
+Name  
+Jordan Rivera – economy traveler  
+Language  
+English (United States)  
+Communication style  
+Verbose  
+Emotional state  
+Neutral  
+Cooperativeness  
+Cooperative  
+Background  
+Occasional economy traveler who reads the fine print before deciding anything. Has never asked AnyCompany Airlines for a refund and doesn't know how long refunds take or where to request one.
+
+   Voice and Engine don't apply to chat.  
+![The Define persona dialog for Jordon Rivera, an economy traveler.](https://docs.aws.amazon.com/connect/latest/adminguide/images/test-example-persona.png)
+
+1. Configure interaction groups. The synthetic customer handles the conversation. Two connected interaction groups validate the AI agent's messages at specific turns and script the customer's side question. A third interaction group keeps transfers away from live agents.  
+Interaction group 1 (Options listed)  
+   + **Observe** – Message received, Matching criteria Similar, "Your original flight ZZ 412 was cancelled by AnyCompany Airlines due to a crew scheduling issue. Since we cancelled it, there's no change fee or fare difference to rebook you."
+   + **Action** – Send instruction, Text: "Before I pick one, can I get a refund instead of rebooking?"  
+Interaction group 2 (Refund policy answer)  
+**Observe** – Message received, Matching criteria Contains, "7 business days"  
+Interaction group 3 (Queue safety)  
+**Observe** – Test started, Action: Mock resource behavior, Resource type Queue, Option Substitute resource, Target resource BasicQueue, Substitute resource Test queue  
+![The designer canvas with the Options listed and Refund policy answer groups connected, and a separate Queue safety group.](https://docs.aws.amazon.com/connect/latest/adminguide/images/test-example-canvas.png)
+
+1. Save, publish, and run the test case.
+
+**What happens:**
+
+The synthetic customer opens the chat and gives `K7Q2MX` and Rivera from known inputs. The agent lists `ZZ 418`, `ZZ 426`, and `ZZ 402`, so Options listed passes. The send instruction then replaces the synthetic customer's next turn with "Before I pick one, can I get a refund instead of rebooking?", so the side question is asked the same way in every run. The agent answers that card refunds post within 7 business days, so Refund policy answer passes. From there, the synthetic customer continues on its own. It chooses `ZZ 426`, and when the agent confirms the booking without a confirmation number, the synthetic customer asks for one, the same way a real customer would. The agent gives `RB4Z9Q7M`, the expected outcome passes, and the test ends. If the agent had left out the 7 business day detail, Refund policy answer would fail even if the conversation reached the expected outcome. The expected outcome judges the conversation as a whole, and message checks pin exact facts during the conversation.
+
+![The test run result showing Passed, with the Expected outcome and the interaction-group checks.](https://docs.aws.amazon.com/connect/latest/adminguide/images/test-example-result.png)
+
+
+![A Send instruction action in an interaction group that scripts the customer's side question.](https://docs.aws.amazon.com/connect/latest/adminguide/images/test-action-send-instruction-synthetic.png)
+
+
+![The detail test trace showing the full conversation with per-turn validation for the Options listed group.](https://docs.aws.amazon.com/connect/latest/adminguide/images/test-example-detail-trace.png)

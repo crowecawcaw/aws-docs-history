@@ -68,6 +68,13 @@ Some Connect Customer features might be unavailable when accessing cross-region 
 
   The following image shows the filters available to search Voice ID: **Authentication result**, **Fraud detection result**, **Speaker actions**.  
 ![The filter dropdown menu, filters for Voice ID.](https://docs.aws.amazon.com/connect/latest/adminguide/images/voiceid-search-filters.png)
++ Filter contacts by the Connect Customer AI agents that handled them. The **AI agent** filter includes the following options:
+  + **Name**: Select up to 10 AI agents. When you select one AI agent, you can also filter by up to 10 of its versions.
+  + **Escalated**: Find contacts where the AI agent did or did not escalate to a human agent.
+  + **Use case**: Filter by **Agent assistance** or **Self-service**.
++ Filter contacts by the Amazon Lex bots they interacted with. Use the **Lex bot** filter to select up to 10 bots in **Bot name**. When you select one bot, you can also filter by **Bot alias**.
+
+  To use the **Lex bot** filter, you must first enable automated interaction logs for your instance. For more information, see [Enable automated interaction logs](monitor-automated-interaction-logs.md#enable-automated-interaction-logs).
 
 ## Manage who can search for contacts and access detailed information
 <a name="required-permissions-search-contacts"></a>

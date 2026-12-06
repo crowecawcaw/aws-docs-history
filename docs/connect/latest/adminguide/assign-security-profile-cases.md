@@ -101,3 +101,16 @@ To generate an AI-powered case summary, agents need View permissions on Cases an
 
 
 ![Agent Applications permissions.](https://docs.aws.amazon.com/connect/latest/adminguide/images/agent-applications-permissions.png)
+
+
+## Required Cases and Agent Applications permissions to populate case fields with AI
+<a name="required-cases-agent-app-ai-auto-field-population-permissions"></a>
+
+To let Amazon Connect Customer populate case fields, grant your agents these permissions:
++ **View** and **Edit** on Cases.
++ **View** on Audit History.
++ **View** on Connect Assistant, under Agent Applications.
+
+Agents need **Edit** whether they create a case or edit one. Amazon Connect Customer reads a case with the permissions of the agent using it. With **Audit History**, it can use the case's history. Connect Customer manages the AI agent's own permissions.
+
+For more information, see [Automatically fill case fields](cases-ai-auto-field-population.md).
