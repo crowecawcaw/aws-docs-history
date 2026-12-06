@@ -4,6 +4,11 @@
 
 When you call the [GetWebIdentityToken](https://docs.aws.amazon.com/STS/latest/APIReference/API_GetWebIdentityToken.html) API, AWS Security Token Service (AWS STS) returns a signed JSON Web Token (JWT) that contains claims about the calling IAM principal and, when applicable, the requesting session. Understanding these claims helps you implement secure authentication flows, configure claim validation in external services, and use claims for fine-grained access control.
 
+**Preview release**  
+Agent and workload identity is in preview release for AWS Identity and Access Management (IAM) and is subject to change.
+
+This page describes the token that GetWebIdentityToken returns when `TokenType` is `AWSIdentity`, the default. When `TokenType` is `JWT_SVID`, AWS STS returns a different token for a role session that carries an agent or workload identity: a JSON Web Token SPIFFE Verifiable Identity Document (JWT-SVID). Its `sub` claim is the workload's identifier, and its `iss` claim is the OIDC issuer URL of the workload identity provider, not the provider ARN in `aws:OriginIdentity/Issuer`. A JWT-SVID contains only the `sub`, `aud`, `iss`, `iat`, `exp`, and `jti` claims. It has none of the claims under the `https://sts.amazonaws.com/` namespace, such as `origin_identity` or `transaction_context`. For more information, see [Authenticate to services outside AWS](workload-identity-authenticate-external.md).
+
 The JWT includes standard OpenID Connect (OIDC) claims such as subject (`sub`), audience (`aud`), and issuer (`iss`). AWS STS also includes AWS identity and session-context claims when they apply to the request. These claims appear under the `https://sts.amazonaws.com/` namespace, as shown in the following sample. If the request includes tags, AWS STS places them in the `request_tags` object under the same namespace.
 
 When credentials that contain [trusted identity propagation (TIP)](id_roles_providers_tip.md) context call `GetWebIdentityToken`, AWS STS includes each applicable `origin_identity` and `transaction_context` claim from that context in the resulting JWT, regardless of `SubjectMode`. `SubjectMode` controls which identity AWS STS places in `sub`; it does not suppress TIP claims. If the request includes an accepted `Scope` value, AWS STS adds it as the top-level `scope` claim.

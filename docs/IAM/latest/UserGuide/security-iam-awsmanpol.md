@@ -423,6 +423,20 @@ This policy allows account access manager to retrieve information about your Org
 
 To view the JSON policy, see [AccountAccessManagerServiceRolePolicy](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AccountAccessManagerServiceRolePolicy.html) in the *AWS Managed Policy Reference Guide*.
 
+## IAMCredentialBrokerFullAccess
+<a name="security-iam-awsmanpol-IAMCredentialBrokerFullAccess"></a>
+
+Use the `IAMCredentialBrokerFullAccess` AWS managed policy to allow full access to manage [IAM Credential Broker](credential-broker.md) resources and retrieve credentials, including permissions for the AWS services that are used on your behalf.
+
+### Permissions groupings
+<a name="IAMCredentialBrokerFullAccess-permissions"></a>
++ **IAM Credential Broker** – Allows all IAM Credential Broker actions on all resources.
++ **AWS Secrets Manager** – Allows managing and retrieving secrets that IAM Credential Broker created for you.
++ **AWS KMS** – Allows IAM Credential Broker to use customer managed AWS KMS keys to encrypt, decrypt, and re-encrypt the credentials that are securely stored within IAM Credential Broker.
++ **IAM Identity Center** – Allows IAM Credential Broker, when it acts on your behalf, to manage the IAM Identity Center application if you choose IAM Identity Center as the subject token source for the on-behalf-of flow.
+
+To view the JSON policy, see [IAMCredentialBrokerFullAccess](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/IAMCredentialBrokerFullAccess.html) in the *AWS Managed Policy Reference Guide*.
+
 ## IAM, IAM Access Analyzer and account access manager updates to AWS managed policies
 <a name="security-iam-awsmanpol-updates"></a>
 
@@ -435,6 +449,7 @@ View details about updates to IAM and AWS managed policies since the service beg
 
 | Change | Description | Date | 
 | --- | --- | --- | 
+| [IAMCredentialBrokerFullAccess](https://console.aws.amazon.com/iam/home#policies/IAMCredentialBrokerFullAccess) – Added managed policy | IAM Credential Broker added a managed policy that provides full access to manage resources and retrieve credentials. | November 29, 2026 | 
 | AccountAccessManagerServiceRolePolicy – Added managed policy | Account access manager added a service-linked role policy that allows the service to retrieve information about your Organizations accounts. | July 31, 2026 | 
 | [IAMUserChangePassword](https://console.aws.amazon.com/iam/home#policies/IAMUserChangePassword) – Added permissions | IAM added permissions to IAMUserChangePassword to allow users specified within a path. | May 28, 2025 | 
 | [AccessAnalyzerServiceRolePolicy](https://console.aws.amazon.com/iam/home#policies/AccessAnalyzerServiceRolePolicy) – Added permissions | IAM Access Analyzer added iam:GetAccountAuthorizationDetails to the service-level permissions of AccessAnalyzerServiceRolePolicy. | May 12, 2025 | 

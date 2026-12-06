@@ -192,6 +192,7 @@ You can use `iam:PassedToService` to restrict your users so that they can pass r
 By using this condition key, you can make sure that users create service roles only for the services that you specify. For example, if a user with the preceding policy attempts to create a service role for Amazon EC2, the operation will fail. The failure occurs because the user does not have permission to pass the role to Amazon EC2.   
 Sometimes you pass a role to a service that then passes the role to a different service. `iam:PassedToService` includes only the final service that assumes the role, not the intermediate service that passes the role.  
 Some services do not support this condition key.
+This key is also available on `iam:PassWorkloadIdentityTemplate`, where its value is the service principal of the service that stores the template on its resource, such as `pods.eks.amazonaws.com` or `bedrock-agentcore.amazonaws.com`.
 
 **iam:PermissionsBoundary**  
 Works with [ARN operators](reference_policies_elements_condition_operators.md#Conditions_ARN).  
@@ -1727,6 +1728,32 @@ Use this key to compare the session context key-value pairs that are embedded in
 This context key is formatted as `"sts:RequestContext/context-key":"context-value"` where `context-key` and `context-value` are a context key-value pair. When multiple context keys are embedded in the signed context assertion passed in the request, there is one context key for each key-value pair. You must grant permission for the `sts:SetContext` action in the role trust policy to allow a principal to set context keys within the resulting session token. To learn more about the supported IAM Identity Center context keys that can be used with this key, see [AWS STS condition keys for IAM Identity Center](https://docs.aws.amazon.com/singlesignon/latest/userguide/condition-context-keys-sts-idc.html) in the *AWS IAM Identity Center User Guide*.  
 You can use this key in a role trust policy to enforce fine-grained access control based on the user or their attributes when they assume a role. After the role is assumed, activity appears in the AWS CloudTrail logs within the `AdditionalEventData` attribute, containing the session context key-value pairs that were set by the context provider in the assume role request. This makes it easier for administrators to differentiate between role sessions when a role is used by different principals. The key-value pairs are set by the specified context provider, not by AWS CloudTrail or AWS STS. This gives the context provider control over what context is included in the CloudTrail logs and session information.
 
+**iam:CertificateAuthorityAccount**  
+**Preview release**  
+Agent and workload identity is in preview release for AWS Identity and Access Management (IAM) and is subject to change.
+Works with [string operators](reference_policies_elements_condition_operators.md#Conditions_String).  
+The account that owns the signer's AWS Private Certificate Authority (AWS Private CA). Available on `CreateWorkloadIdentityProviderOutboundSigner`, `UpdateWorkloadIdentityProviderOutboundSigner`, and `DeleteWorkloadIdentityProviderOutboundSigner`. For more information, see [Condition keys for agent and workload identity](workload-identity-condition-keys.md).
+
+**iam:WorkloadIdentityPathPrefix**  
+Works with [string operators](reference_policies_elements_condition_operators.md#Conditions_String).  
+The template's path prefix, without leading or trailing slashes. Available on workload identity template actions except `ListWorkloadIdentityTemplates`. On `CreateWorkloadIdentityTemplate`, this is the path prefix in the request. For more information, see [Condition keys for agent and workload identity](workload-identity-condition-keys.md).
+
+**iam:WorkloadIdentityPathPattern**  
+Works with [string operators](reference_policies_elements_condition_operators.md#Conditions_String).  
+The template's path pattern. Available on `CreateWorkloadIdentityTemplate`, `AssociateWorkloadIdentityTemplate`, and `DisassociateWorkloadIdentityTemplate`.
+
+**iam:WorkloadIdentityProviderScope**  
+Works with [string operators](reference_policies_elements_condition_operators.md#Conditions_String).  
+The scope of the workload identity provider, either `ACCOUNT` or `ORGANIZATION`. Available on workload identity provider actions, including `ListWorkloadIdentityProviders`.
+
+**iam:WorkloadIdentityProviderDomain**  
+Works with [string operators](reference_policies_elements_condition_operators.md#Conditions_String).  
+The provider's trust domain. Available on workload identity provider actions, including resource policy, tag, and outbound signer actions, but not on `ListWorkloadIdentityProviders` or `GetWorkloadIdentityProviderDeletionStatus`. On `CreateWorkloadIdentityProvider`, this is the domain in the request.
+
+**iam:WorkloadIdentityResourceScope**  
+Works with [string operators](reference_policies_elements_condition_operators.md#Conditions_String).  
+The resource scope of a workload identity template action, either `ACCOUNT` or `ORGANIZATION`. Available on workload identity template actions. Present even when the request omits it.
+
 **sts:RequestContextProviders**  
 Works with [ARN operators](reference_policies_elements_condition_operators.md#Conditions_ARN).  
 Use this key to compare the context provider ARN in the request with the context provider ARN specified in the role trust policy.  
@@ -1754,6 +1781,29 @@ The following example condition checks that the context provider ARN passed in t
   }
 }
 ```
+When AWS STS attaches an agent or workload identity to a role session, this key contains the ARN of the workload identity provider. Because the key can also carry the providers of trusted identity propagation contexts, use string condition operators, such as `ForAllValues:StringEquals`, with a Null check. For details, see [Condition keys for agent and workload identity](workload-identity-condition-keys.md).
+
+**sts:RequestContext/WorkloadIdentifier**  
+**Preview release**  
+Agent and workload identity is in preview release for AWS Identity and Access Management (IAM) and is subject to change.
+Works with [string operators](reference_policies_elements_condition_operators.md#Conditions_String).  
+The identifier in the context being attached. Available in role trust policies. For more information, see [Condition keys for agent and workload identity](workload-identity-condition-keys.md).
+
+**sts:RequestContext/SubjectType**  
+Works with [string operators](reference_policies_elements_condition_operators.md#Conditions_String).  
+The subject type in the context being attached, either `workload` or `user`. Available in role trust policies.
+
+**sts:RequestContext/WorkloadIdentityTemplateArn**  
+Works with [ARN operators](reference_policies_elements_condition_operators.md#Conditions_ARN).  
+The template in the context being attached. Available in role trust policies.
+
+**sts:SubjectMode**  
+Works with [string operators](reference_policies_elements_condition_operators.md#Conditions_String).  
+The requested subject mode on `GetWebIdentityToken`, either `AWSIdentity` or `OriginIdentity`. Not present when the token type is `JWT_SVID`, because a JWT-SVID request can't set a subject mode.
+
+**sts:TokenType**  
+Works with [string operators](reference_policies_elements_condition_operators.md#Conditions_String).  
+The requested token type on `GetWebIdentityToken`, either `AWSIdentity` or `JWT_SVID`. Use it to allow or deny JWT-SVID requests. For more information, see [Condition keys for agent and workload identity](workload-identity-condition-keys.md).
 
 **sts:RoleAuthorizedByIdp**  
 Works with [Boolean operators](reference_policies_elements_condition_operators.md#Conditions_Boolean).  
@@ -1794,6 +1844,7 @@ The following role trust policy allows `AssumeRoleWithWebIdentity` only when the
     ]
 }
 ```
+**Region availability** – This condition key is available in the AWS Regions (`aws`), the China Regions (`aws-cn`), the AWS GovCloud (US) Regions (`aws-us-gov`), and the AWS European Sovereign Cloud (`aws-eusc`).
 
 **sts:RoleSessionName**  
 Works with [string operators](reference_policies_elements_condition_operators.md#Conditions_String).  

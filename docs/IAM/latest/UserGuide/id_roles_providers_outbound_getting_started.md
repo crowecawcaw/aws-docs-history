@@ -17,6 +17,12 @@ If you plan to set `SubjectMode` to `OriginIdentity`, you also need:
 
 AWS STS rejects a request that sets `SubjectMode` to `OriginIdentity` when the session or Subject does not meet these requirements.
 
+**Preview release**  
+Agent and workload identity is in preview release for AWS Identity and Access Management (IAM) and is subject to change.
+
+**Agent and workload identity sessions can't use OriginIdentity**  
+A role session that carries an agent or workload identity can't set `SubjectMode` to `OriginIdentity`, even though it has a Subject and an Issuer. AWS STS rejects the request with a `ValidationException`. To get a token whose subject is the workload, set `TokenType` to `JWT_SVID` and pass exactly one audience. A JWT-SVID request doesn't support tags, SubjectMode, or Scope, and you don't need to turn on outbound identity federation to get one. For more information, see [Authenticate to services outside AWS](workload-identity-authenticate-external.md).
+
 If you plan to request Scope, define the accepted Scope values and their authorization meaning in the external service before requesting tokens.
 
 **Note**  

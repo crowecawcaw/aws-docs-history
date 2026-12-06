@@ -4,6 +4,11 @@
 
 Trusted identity propagation (TIP) for IAM federation attaches identity context to role sessions created through SAML or OpenID Connect (OIDC) federation. The context identifies the end user, which can be a human user or workload, and the authenticating external identity provider. It can also include selected claims for the current federation session. AWS represents each value with a context key, such as `aws:OriginIdentity/Subject`. This page defines these keys and their value sources. It also explains which values are required or optional, how AWS preserves the context through supported workflows, and where customers can use or inspect the context.
 
+**Preview release**  
+Agent and workload identity is in preview release for AWS Identity and Access Management (IAM) and is subject to change.
+
+Role sessions that carry an agent or workload identity also have `aws:OriginIdentity/*` keys. Agent and workload identity is a separate feature from IAM federation: AWS Security Token Service (AWS STS) attaches the identity after an AWS service, such as Amazon Elastic Kubernetes Service (Amazon EKS), attests the workload. On these sessions, `aws:OriginIdentity/Issuer` is the ARN of the workload identity provider, not an OIDC issuer or a SAML signing-key hash, and `aws:OriginIdentity/SubjectType` is always `workload`. The session carries `aws:OriginIdentity/WorkloadIdentityTemplateArn` instead of `aws:OriginIdentity/FederatedProviderArn`. For these keys, see [Condition keys for agent and workload identity](workload-identity-condition-keys.md).
+
 For the shared TIP model and other ways to establish TIP context, see [Trusted identity propagation with IAM](id_roles_providers_tip.md). For IAM federation configuration procedures, see [Configure TIP for an IAM identity provider](id_roles_providers_tip_federation_configure.md). For Region and partition availability, see [Regional availability for TIP for IAM federation](id_roles_providers_tip_federation.md#id_roles_providers_tip_federation_regional_availability).
 
 ## Understand the context established through IAM federation
@@ -24,6 +29,11 @@ Values enter TIP context in three ways:
 + **AWS-derived values:** AWS derives Issuer and the identity provider account from the configured IAM identity provider used for federation. When that account belongs to an AWS organization, AWS derives the identity provider organization ID. AWS derives the identity store ARN from the associated IAM Identity Center instance.
 
 Every IAM federation session with TIP context contains Subject, Issuer, the federated provider ARN, and the identity provider account. Subject type and runtime claims are optional. The identity provider organization ID is present only when the identity provider account belongs to an AWS organization. Directory context is included only when group-based access is configured.
+
+**Preview release**  
+Agent and workload identity is in preview release for AWS Identity and Access Management (IAM) and is subject to change.
+
+An agent or workload identity session also contains Subject and Issuer, and for an account-level template, the identity provider account. It contains WorkloadIdentityTemplateArn instead of FederatedProviderArn.
 
 ## Identify the originator and identity provider
 <a name="id_roles_providers_tip_federation_context_keys_identify_the_originator_and_identity_provider"></a>
@@ -86,7 +96,7 @@ Runtime claims are optional and do not replace the required Subject. Each `Sourc
 ## Meet source-value requirements
 <a name="id_roles_providers_tip_federation_context_keys_meet_source_value_requirements"></a>
 
-The Subject, a mapped Subject type, and each mapped runtime claim must contain one value of no more than 128 characters. AWS STS accepts strings, numbers, and Boolean values and represents accepted numbers and Boolean values as strings. Values can contain letters, numbers, spaces, and the characters `_ . : / = + - @`.
+The Subject, a mapped Subject type, and each mapped runtime claim must contain a single value of 128 or fewer characters. AWS STS accepts strings, numbers, and Boolean values and represents accepted numbers and Boolean values as strings. Values can contain letters from any script, numbers, spaces, and the characters `_`, `.`, `:`, `/`, `=`, `+`, `-`, and `@`. Values cannot contain separate accent characters or vowel signs, including signs used in Devanagari and Tamil, but single-character accented letters such as `é` are accepted.
 
 For an OIDC token, AWS STS flattens an object claim nested one level into `<claim>/<member>` sources. For example, you can map `org/team` from `"org": {"team": "payments"}`. The object claim itself is not a mappable value and is treated as absent. AWS STS rejects a mapped object nested more than one level deep. It also rejects a flattened key that collides with another claim of the same name, even when neither claim is mapped.
 

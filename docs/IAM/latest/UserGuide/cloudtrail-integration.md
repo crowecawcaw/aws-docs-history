@@ -9,6 +9,7 @@ To learn more about CloudTrail, see the [AWS CloudTrail User Guide](https://docs
 **Topics**
 + [IAM and AWS STS information in CloudTrail](#iam-info-in-cloudtrail)
 + [Logging IAM and AWS STS API requests](#cloudtrail-integration_apis)
++ [Agent and workload identity events](#cloudtrail-integration_agent-workload-identity)
 + [Logging API requests to other AWS services](#cloudtrail-integration_api-other-services)
 + [Logging user sign-in events](#cloudtrail-integration_signin-users)
 + [Logging sign-in events for temporary credentials](#cloudtrail-integration_signin-tempcreds)
@@ -42,6 +43,23 @@ AWS CloudTrail logs will contain MFA information when the IAM user sign in with 
 For example, calls to the IAM `CreateUser`, `DeleteRole`, `ListGroups`, and other API operations are all logged by CloudTrail. 
 
 Examples for this type of log entry are presented later in this topic. 
+
+## Agent and workload identity events
+<a name="cloudtrail-integration_agent-workload-identity"></a>
+
+**Preview release**  
+Agent and workload identity is in preview release for AWS Identity and Access Management (IAM) and is subject to change.
+
+CloudTrail logs agent and workload identity control plane actions as IAM events, and workload attestation and credential requests as AWS STS events:
++ IAM events for creating, deleting, and changing workload identity providers, templates, their policies, and outbound signers.
++ AWS STS events `IssueWorkloadIdentityContext`, `GetWebIdentityToken` with TokenType `JWT_SVID`, and `GetCertificate`.
++ AssumeRole events that attach an agent or workload identity to a role session.
+
+When an organization-level provider or template is created, changed, or deleted from a member account, for example by a delegated administrator, CloudTrail records the event in both the calling account and the organization's management account.
+
+For IssueWorkloadIdentityContext, CloudTrail records the attestation document without redaction, and redacts the signed context assertion. Calls that a workload makes to other AWS services are recorded with the role session that carries its agent and workload identity.
+
+For details and example queries, see [Logging and monitoring agent and workload identity](workload-identity-logging-monitoring.md).
 
 ## Logging API requests to other AWS services
 <a name="cloudtrail-integration_api-other-services"></a>

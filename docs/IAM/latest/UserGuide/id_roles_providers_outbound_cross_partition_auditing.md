@@ -2,18 +2,19 @@
 
 # Auditing cross-partition identity federation
 
-The `GetWebIdentityToken` CloudTrail event captures the token request in the source account. The `AssumeRoleWithWebIdentity` CloudTrail event captures the role assumption request in the destination account. Match `webIdentityTokenId` values to connect the source and destination events, and use `sourcePrincipalArn` and `sourceRegion` to identify who requested the token and where it was issued.
+The `GetWebIdentityToken` CloudTrail event captures the token request in the source account. The `AssumeRoleWithWebIdentity` CloudTrail event captures the role assumption request in the destination account. Match `webIdentityTokenId` values to connect the source and destination events, and use `sourcePrincipalArn` and `sourceRegion` to identify who requested the token and where AWS STS issued it.
 
 For cross-partition identity federation, the events include the following information:
 + `webIdentityTokenId` appears under `responseElements` in the source event and under `requestParameters` in the destination event.
 + `additionalEventData.crossPartitionData.sourcePrincipalArn` in the destination event identifies the ARN of the source IAM principal that requested the token.
 + `additionalEventData.crossPartitionData.sourceRegion` in the destination event identifies the source AWS Region where AWS STS issued the token.
 
-Use these fields together to trace a destination role assumption back to the source token request. Matching `webIdentityTokenId` values connect the `AssumeRoleWithWebIdentity` event to the corresponding `GetWebIdentityToken` event. The `sourcePrincipalArn` and `sourceRegion` fields identify who requested the token and where it was issued.
+Use these fields together to trace a destination role assumption back to the source token request. Matching `webIdentityTokenId` values connect the `AssumeRoleWithWebIdentity` event to the corresponding `GetWebIdentityToken` event. The `sourcePrincipalArn` and `sourceRegion` fields identify who requested the token and where AWS STS issued it.
 
-**Example: Token request in the source account**
+## Example – Token request in the source account
+<a name="cross-partition-example-source-token-request"></a>
 
-The following example shows a `GetWebIdentityToken` event in the source account.
+The following JSON example shows a `GetWebIdentityToken` event in the source account:
 
 ```json
 {
@@ -21,15 +22,15 @@ The following example shows a `GetWebIdentityToken` event in the source account.
   "userIdentity": {
       "type": "AssumedRole",
       "principalId": "AROA123456789EXAMPLE:workload-session",
-      "arn": "arn:aws:sts::123456789012:assumed-role/SourceWorkloadRole/workload-session",
-      "accountId": "123456789012",
+      "arn": "arn:aws:sts::444455556666:assumed-role/SourceWorkloadRole/workload-session",
+      "accountId": "444455556666",
       "accessKeyId": "ASIAIOSFODNN7EXAMPLE",
       "sessionContext": {
           "sessionIssuer": {
               "type": "Role",
               "principalId": "AROA123456789EXAMPLE",
-              "arn": "arn:aws:iam::123456789012:role/SourceWorkloadRole",
-              "accountId": "123456789012",
+              "arn": "arn:aws:iam::444455556666:role/SourceWorkloadRole",
+              "accountId": "444455556666",
               "userName": "SourceWorkloadRole"
           },
           "attributes": {
@@ -66,7 +67,7 @@ The following example shows a `GetWebIdentityToken` event in the source account.
   "readOnly": false,
   "eventType": "AwsApiCall",
   "managementEvent": true,
-  "recipientAccountId": "123456789012",
+  "recipientAccountId": "444455556666",
   "eventCategory": "Management",
   "tlsDetails": {
       "tlsVersion": "TLSv1.3",
@@ -76,17 +77,18 @@ The following example shows a `GetWebIdentityToken` event in the source account.
 }
 ```
 
-**Example: Role assumption in the destination account**
+## Example – Role assumption in the destination account
+<a name="cross-partition-example-destination-role-assumption"></a>
 
-The following example shows the corresponding `AssumeRoleWithWebIdentity` event. Its `requestParameters.webIdentityTokenId` value matches the token identifier in the source event.
+The following JSON example shows the corresponding `AssumeRoleWithWebIdentity` event. Its `requestParameters.webIdentityTokenId` value matches the token identifier in the source event.
 
 ```json
 {
   "eventVersion": "1.11",
   "userIdentity": {
       "type": "WebIdentityUser",
-      "principalId": "arn:aws-cn:iam::111122223333:oidc-provider/a1d2b0fd-1177-4468-9351-2fEXAMPLE723.tokens.sts.global.api.aws:your-audience:arn:aws:iam::123456789012:role/SourceWorkloadRole",
-      "userName": "arn:aws:iam::123456789012:role/SourceWorkloadRole",
+      "principalId": "arn:aws-cn:iam::111122223333:oidc-provider/a1d2b0fd-1177-4468-9351-2fEXAMPLE723.tokens.sts.global.api.aws:your-audience:arn:aws:iam::444455556666:role/SourceWorkloadRole",
+      "userName": "arn:aws:iam::444455556666:role/SourceWorkloadRole",
       "identityProvider": "arn:aws-cn:iam::111122223333:oidc-provider/a1d2b0fd-1177-4468-9351-2fEXAMPLE723.tokens.sts.global.api.aws"
   },
   "eventTime": "2026-10-02T01:05:06Z",
@@ -106,7 +108,7 @@ The following example shows the corresponding `AssumeRoleWithWebIdentity` event.
           "sessionToken": "{{<encoded session token blob>}}",
           "expiration": "2026-10-02T02:05:06Z"
       },
-      "subjectFromWebIdentityToken": "arn:aws:iam::123456789012:role/SourceWorkloadRole",
+      "subjectFromWebIdentityToken": "arn:aws:iam::444455556666:role/SourceWorkloadRole",
       "assumedRoleUser": {
           "assumedRoleId": "AROA987654321EXAMPLE:cross-partition-session",
           "arn": "arn:aws-cn:sts::111122223333:assumed-role/DestinationWorkloadRole/cross-partition-session"
@@ -123,7 +125,7 @@ The following example shows the corresponding `AssumeRoleWithWebIdentity` event.
           "awsServingRegion": "cn-north-1"
       },
       "crossPartitionData": {
-          "sourcePrincipalArn": "arn:aws:iam::123456789012:role/SourceWorkloadRole",
+          "sourcePrincipalArn": "arn:aws:iam::444455556666:role/SourceWorkloadRole",
           "sourceRegion": "us-east-1"
       },
       "identityProviderConnectionVerificationMethod": "IAMTrustStore"

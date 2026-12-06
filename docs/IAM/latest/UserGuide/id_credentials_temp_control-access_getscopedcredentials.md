@@ -25,6 +25,8 @@ The resulting credentials can never have more permissions than the calling sessi
 
 1. When you scope down permissions by re-assuming a role with a session policy, role chaining caps the resulting session duration to a maximum of one hour. `GetScopedCredentials` does not impose this cap. When you do not specify a duration, the scoped down credentials keep the calling session's remaining duration. You can also request a shorter session duration, but it cannot exceed the remaining duration of the calling session.
 
+You can add up to three scope down policy layers to a session. This number is an upper bound, not a guarantee that every session can accept three policies. If adding another policy would cause the resulting session token to exceed its maximum allowed size, `GetScopedCredentials` returns `PackedPolicyTooLarge`. Monitor `SessionTokenUtilization` in successful responses as you add layers.
+
 ## Calling GetScopedCredentials requires explicit permission
 <a name="id_credentials_temp_control-access_getscopedcredentials_permission"></a>
 
@@ -89,6 +91,8 @@ You can use the `sts:DurationSeconds` condition key to restrict the lifetime of 
 + Session tags cannot be added or modified.
 + Source identity cannot be set or changed.
 
+Scope down policies apply to the scoped down credentials, but they are not carried into a new role session. If the scoped down credentials allow `sts:AssumeRole`, they can be used to create a role session that does not inherit the scope down policies. The new role session's permissions are determined by the policies that apply to the target role and the new session. That role session might allow actions or resources that the scope down policies do not allow. Review which roles the scoped down credentials can assume if you broker credentials or orchestrate agents. Do not allow role-assumption actions in a scope down policy unless they are required.
+
 ## Revoking scoped credentials
 <a name="id_credentials_temp_control-access_getscopedcredentials_revoking"></a>
 
@@ -143,6 +147,15 @@ The `creationDate` field in your CloudTrail events is mapped from this context k
     ...
 }
 ```
+
+## Auditing scoped credential activity
+<a name="id_credentials_temp_control-access_getscopedcredentials_auditing"></a>
+
+Because `GetScopedCredentials` preserves the calling session's identity, downstream CloudTrail events contain the parent session's principal ARN, principal ID, session issuer, creation date, and source identity when present. These identity fields do not distinguish activity performed with the parent credentials from activity performed with scoped down credentials.
+
+To correlate activity, match the `accessKeyId` in `responseElements.credentials` of the `GetScopedCredentials` issuance event to `userIdentity.accessKeyId` in downstream events. The `userIdentity.accessKeyId` in the issuance event identifies the parent credentials. For recursively scoped credentials, repeat this join for each issuance event to follow the credential chain.
+
+The `scopedSessionId` identifies the calling session and can have the same value for multiple sets of scoped down credentials created from that session. Do not use it as a unique identifier for an individual set of credentials. To attribute activity to a specific agent, workload, or task, provide a non-sensitive `ScopedSessionDescription` value when you request the credentials, and retain the issuance events or a mapping between each issued access key ID and the agent, workload, or task that received it.
 
 ## Using scope down policies with encrypted resources
 <a name="id_credentials_temp_control-access_getscopedcredentials_kms-cache"></a>
@@ -201,4 +214,5 @@ This policy has the same effect as an `Allow` statement for all actions combined
 <a name="id_credentials_temp_control-access_getscopedcredentials_same-account-rbp"></a>
 
 **Note**  
-When using temporary security credentials vended by `AssumeRole`, access to a resource in the same account can be granted by either a resource-based policy or the identity-based policy. However, for credentials vended by `GetScopedCredentials`, both the identity-based policy and scope down policy must explicitly allow access to the action, regardless of what the resource policy grants. This difference only applies when the resource policy trusts `Principal "*"` or names the session principal directly (for example, `arn:aws:sts::123456789012:assumed-role/MyRole/my-session`).
+For scoped down credentials, the normal policy evaluation and every scope down policy must allow the request. A same-account resource-based policy that uses a wildcard principal, such as `"Principal": "*"`, or names the session principal directly can supply the permission during the normal policy evaluation even when no identity-based policy allows the action. However, the resource-based policy cannot satisfy or bypass a scope down policy. Every scope down policy must explicitly allow the requested action and resource.  
+This differs from an `AssumeRole` session policy. Permissions granted by a same-account resource-based policy directly to the session principal are not limited by the session policy. For more information, see [Session policies vs Scope down policies](access_policies.md#policies_scope-down_vs-session).

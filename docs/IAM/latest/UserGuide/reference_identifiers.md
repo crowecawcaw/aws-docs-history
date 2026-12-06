@@ -9,6 +9,7 @@ IAM uses a few different identifiers for users, IAM groups, roles, policies, and
 + [IAM ARNs](#identifiers-arns)
 + [Unique identifiers](#identifiers-unique-ids)
 + [Understanding unique ID prefixes](#identifiers-prefixes)
++ [Workload identifiers](#identifiers-workload)
 + [Getting the unique identifier](#identifiers-get-unique-id)
 
 ## Friendly names and paths
@@ -19,6 +20,21 @@ When you create a user, a role, a user group, or a policy, or when you upload a 
 If you use the IAM API or AWS Command Line Interface (AWS CLI) to create IAM resources, you can add an optional path. You can use a single path, or nest multiple paths as a folder structure. For example, you could use the nested path `/division_abc/subdivision_xyz/product_1234/engineering/` to match your company organizational structure. You could then create a policy to allow all users in that path to access the policy simulator API. To view this policy, see [IAM: Access the policy simulator API based on user path](reference_policies_examples_iam_policy-sim-path.md). For information about how a friendly name can be specified, see [the User API documentation](https://docs.aws.amazon.com/IAM/latest/APIReference/API_User.html). For additional examples of how you might use paths, see [IAM ARNs](#identifiers-arns).
 
 When you use CloudFormation to create resources, you can specify a path for users, IAM groups, and roles, and customer managed policies.
+
+**Preview release**  
+Agent and workload identity is in preview release for AWS Identity and Access Management (IAM) and is subject to change.
+
+Workload identity providers and workload identity templates also have friendly names, such as corp-example-prod or eks-payments. The name is the last part of the resource's ARN, and it isn't editable after you create the resource. To use a different name, create a new resource.
+
+
+| Resource | Name rules | Unique within | 
+| --- | --- | --- | 
+| Workload identity provider | 1–128 letters, digits, periods, underscores, and hyphens | The account, or the organization for an organization-level provider | 
+| Workload identity template | 1–128 letters, digits, underscores, and hyphens | The account. Templates in different member accounts can have the same name under one provider, because each has its own ARN. | 
+
+After you delete one of these resources, you can use its name again.
+
+These resources don't have IAM paths. A template has a path prefix, but the path prefix is part of the workload identifier that the workload carries, not part of the resource's ARN. For more information, see [Workload identifiers](#identifiers-workload).
 
 If you have a user and user group in the same path, IAM doesn't automatically put the user in that user group. For example, you might create a Developers user group and specify the path as `/division_abc/subdivision_xyz/product_1234/engineering/`. If you create a user named Bob and add the same path to him, this doesn't automatically put Bob in the Developers user group. IAM doesn't enforce any boundaries between users or IAM groups based on their paths. Users with different paths can use the same resources if they've been granted permission to those resources. The number and size of IAM resources in an AWS account are limited. For more information, see [IAM and AWS STS quotas](reference_iam-quotas.md).
 
@@ -58,6 +74,11 @@ arn:aws:iam::{{account}}:server-certificate/{{certificate-name-with-path}}
 arn:aws:iam::{{account}}:saml-provider/{{provider-name}}
 arn:aws:iam::{{account}}:oidc-provider/{{provider-name}}
 arn:aws:iam::aws:contextProvider/{{context-provider-name}}
+arn:aws:iam::{{account}}:workload-identity-provider/{{provider-name}}
+arn:aws:iam::{{organization-id}}:workload-identity-provider/{{provider-name}}
+arn:aws:iam::{{account}}:workload-identity-template/{{template-name}}
+arn:aws:iam::{{organization-id}}:workload-identity-template/{{template-name}}
+arn:aws:iam::aws:workload-identity-template-definition/{{service-principal}}/{{definition-path}}:{{major-version}}
 ```
 
 Many of the following examples include paths in the resource part of the ARN. Paths cannot be created or manipulated in the AWS Management Console. To use paths, you must work with the resource by using the AWS API, the AWS CLI, or the Tools for Windows PowerShell.
@@ -89,6 +110,11 @@ arn:aws:iam::123456789012:oidc-provider/GoogleProvider
 arn:aws:iam::123456789012:oidc-provider/oidc.eks.us-west-2.amazonaws.com/id/a1b2c3d4567890abcdefEXAMPLE11111
 arn:aws:iam::123456789012:oidc-provider/server.example.org
 arn:aws:iam::aws:contextProvider/IdentityCenter
+arn:aws:iam::123456789012:workload-identity-provider/payments-prod
+arn:aws:iam::o-a1b2c3d4e5:workload-identity-provider/corp-example-prod
+arn:aws:iam::123456789012:workload-identity-template/eks-prod-1
+arn:aws:iam::o-a1b2c3d4e5:workload-identity-template/eks-payments
+arn:aws:iam::aws:workload-identity-template-definition/eks.amazonaws.com/account-provider-default:1
 ```
 
 The following examples provide more detail to help you understand the ARN format for different types of IAM and AWS STS resources.
@@ -186,6 +212,31 @@ Each IAM user name is unique. The user name is case-insensitive for the user, su
   ```json
   arn:aws:iam::aws:contextProvider/IdentityCenter
   ```
++ Agent and workload identity resources (preview):
+**Preview release**  
+Agent and workload identity is in preview release for AWS Identity and Access Management (IAM) and is subject to change.
+  + A workload identity provider in an account:
+
+    ```json
+    arn:aws:iam::123456789012:workload-identity-provider/payments-prod
+    ```
+  + A workload identity provider for an organization. An organization-level resource has the organization ID in place of the account ID:
+
+    ```json
+    arn:aws:iam::o-a1b2c3d4e5:workload-identity-provider/corp-example-prod
+    ```
+  + A workload identity template. A template that a member account creates under an organization-level provider has the member account's ID, because it's stored in that account:
+
+    ```json
+    arn:aws:iam::123456789012:workload-identity-template/eks-prod-1
+    ```
+  + An AWS-owned template definition. Like an AWS managed policy, it has AWS in place of the account ID. The resource name starts with the service principal that owns the definition, then the definition's path, such as account-provider-default or runtime/account-provider-default, and ends with its major version:
+
+    ```json
+    arn:aws:iam::aws:workload-identity-template-definition/eks.amazonaws.com/account-provider-default:1
+    ```
+
+  When an AWS service attaches an agent or workload identity to a role session, the ProviderArn in the ProvidedContexts parameter of AssumeRole is the workload identity provider's ARN, not a contextProvider ARN.
 
 Another important ARN is the root user ARN. Although this is not an IAM resource, you should be familiar with the format of this ARN. It is often used in the [`Principal` element](reference_policies_elements_principal.md) of a resource-based policy.
 + The AWS account displays the following:
@@ -251,6 +302,23 @@ arn:aws:iam::123456789012:user/*
 arn:aws:iam::123456789012:group/*
 arn:aws:iam::123456789012:policy/*
 ```
+
+**Preview release**  
+Agent and workload identity is in preview release for AWS Identity and Access Management (IAM) and is subject to change.
+
+You can use wildcards in the name part of workload identity provider and template ARNs. For example, to specify every template in account 123456789012 whose name starts with team-a-:
+
+```json
+arn:aws:iam::123456789012:workload-identity-template/team-a-*
+```
+
+An ARN with an account ID doesn't match organization-level resources, because their ARNs contain the organization ID. To allow access to an organization's workload identity provider, specify the organization ID:
+
+```json
+arn:aws:iam::o-a1b2c3d4e5:workload-identity-provider/*
+```
+
+To match both account-level and organization-level resources, use a wildcard for the account, for example `arn:aws:iam::*:workload-identity-template/team-a-*`.
 
 If you specify the following ARN for a user `arn:aws:iam::111122223333:user/*` it matches both of the following examples.
 
@@ -364,6 +432,35 @@ IAM uses the following prefixes to indicate what type of resource each unique ID
 | AROA | Role | 
 | ASCA | Certificate | 
 | ASIA | [Temporary (AWS STS) access key IDs](https://docs.aws.amazon.com/STS/latest/APIReference/API_Credentials.html) use this prefix, but are unique only in combination with the secret access key and the session token. | 
+| AWPA | Workload identity provider (account-level) | 
+| AWPO | Workload identity provider (organization-level) | 
+
+**Preview release**  
+Agent and workload identity is in preview release for AWS Identity and Access Management (IAM) and is subject to change.
+
+A workload identity provider has a unique ID that starts with AWPA for an account-level provider or AWPO for an organization-level provider, such as AWPA3EXAMPLE7F3A91C2. If you delete a provider and create a new one with the same name, the new provider has a new ID and new trust bundle endpoints, but the same ARN. Policies match a provider by its ARN, through `aws:OriginIdentity/Issuer` and `sts:RequestContextProviders`. Before you re-create a provider with a deleted provider's name, review the policies that name that ARN. Services outside AWS that trusted the old provider's endpoints don't trust the new provider until you reconfigure them.
+
+To get a provider's unique ID, use `aws iam get-workload-identity-provider` or `aws iam list-workload-identity-providers`, or the GetWorkloadIdentityProvider and ListWorkloadIdentityProviders API operations. Both return `ProviderId`.
+
+## Workload identifiers
+<a name="identifiers-workload"></a>
+
+**Preview release**  
+Agent and workload identity is in preview release for AWS Identity and Access Management (IAM) and is subject to change.
+
+A workload identifier is the name that a workload carries in its role session and in its JSON Web Token and X.509 credentials, for example:
+
+```
+spiffe://corp.example.com/retail-payments/eks/prod-cluster-1/ns/payments/sa/checkout
+```
+
+A workload identifier isn't an ARN. It has three parts: the provider's naming root, the path prefix, and the template's path pattern, filled from attested facts.
++ It's unique only within its provider. Two providers can issue the same identifier. In a policy, match the identifier with `aws:OriginIdentity/Subject` and its provider ARN with `aws:OriginIdentity/Issuer`.
++ It's case-sensitive. Prod and prod are different workloads, in policies and in AWS CloudTrail.
++ It can be up to 256 characters.
++ It isn't reserved after a delete. A workload with the same attested facts receives the same identifier again, even after its template is deleted and re-created.
+
+For naming rules, see [Define agent and workload identities](workload-identity-define.md).
 
 ## Getting the unique identifier
 <a name="identifiers-get-unique-id"></a>

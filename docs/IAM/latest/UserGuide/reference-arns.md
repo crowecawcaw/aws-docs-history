@@ -29,7 +29,10 @@ The service namespace that identifies the AWS product.
 The Region code. For example, `us-east-2` for US East (Ohio). For the list of Region codes, see [Regional endpoints](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints) in the *AWS General Reference*.
 
 {{account-id}}  
-The ID of the AWS account that owns the resource, without the hyphens. For example, `123456789012`.
+The ID of the AWS account that owns the resource, without the hyphens. For example, `123456789012`.  
+**Preview release**  
+Agent and workload identity is in preview release for AWS Identity and Access Management (IAM) and is subject to change.
+For organization-level workload identity providers and templates, this field contains the organization ID instead of an account ID, for example `arn:aws:iam::o-a1b2c3d4e5:workload-identity-provider/corp-example-prod`. An ARN that specifies an account ID doesn't match these resources.
 
 {{resource-type}}  
 The resource type. For example, `vpc` for a virtual private cloud (VPC).
@@ -51,10 +54,20 @@ arn:aws:ec2:{{us-east-1}}:{{123456789012}}:vpc/{{vpc-0e9801d129EXAMPLE}}
 
 The exact format of an ARN depends on the service and resource type. Some resource ARNs can include a path, a variable, or a wildcard. To look up the ARN format for a specific AWS resource, open the [Service Authorization Reference](https://docs.aws.amazon.com/service-authorization/latest/reference/), open the page for the service, and navigate to the resource types table.
 
+**Preview release**  
+Agent and workload identity is in preview release for AWS Identity and Access Management (IAM) and is subject to change.
+
+For the ARN formats of workload identity providers, workload identity templates, and template definitions, see [IAM ARNs](reference_identifiers.md#identifiers-arns) in [IAM identifiers](reference_identifiers.md).
+
 ## Paths in ARNs
 <a name="arns-paths"></a>
 
 Resource ARNs can include a path. For example, in Amazon S3, the resource identifier is an object name that can include forward slashes (`/`) to form a path. Similarly, IAM user names and group names can include paths. Only alphanumeric characters and the following characters are allowed in IAM paths: forward slash (`/`), plus (`+`), equals (`=`), comma (`,`), period (`.`), at (`@`), underscore (`_`), and hyphen (`-`).
+
+**Preview release**  
+Agent and workload identity is in preview release for AWS Identity and Access Management (IAM) and is subject to change.
+
+Workload identity templates have a path prefix, but it isn't an ARN path. The path prefix is part of the workload identifier that a workload carries, such as `spiffe://corp.example.com/retail-payments/eks/prod-cluster-1/ns/payments/sa/checkout`, and the ARN contains only the resource name. Path prefixes follow different character rules from IAM paths. For more information, see [Define agent and workload identities](workload-identity-define.md).
 
 ### Using wildcards in paths
 <a name="arns-paths-wildcards"></a>

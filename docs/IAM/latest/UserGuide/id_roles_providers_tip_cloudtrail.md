@@ -29,6 +29,11 @@ CloudTrail records TIP identity context in sections within the `userIdentity` el
 | [Core origin identity](id_roles_providers_tip_federation_context_keys.md#id_roles_providers_tip_federation_context_keys_identify_the_originator_and_identity_provider) | `userIdentity.onBehalfOf` | The human user or workload represented by the TIP session and the external identity provider used for federation. | 
 | [Identity provider runtime context](id_roles_providers_tip_federation_context_keys.md#id_roles_providers_tip_federation_context_keys_map_identity_provider_runtime_claims) | `userIdentity.transactionContext.IdentityProvider` | For IAM federation only, the applicable runtime claims that the customer configured and that were attached to the TIP session, such as department, team, or cost center. This section is absent when no applicable runtime claims are attached. | 
 
+**Preview release**  
+Agent and workload identity is in preview release for AWS Identity and Access Management (IAM) and is subject to change.
+
+For a role session that carries an agent or workload identity, `userIdentity.onBehalfOf` contains `subject`, `subjectType`, `issuer` (the ARN of the workload identity provider), `workloadIdentityTemplateArn`, and, for an organization-level template, `issuedFor`. It doesn't contain `federatedProviderArn`, `identityProviderAccount`, or `identityProviderOrgID`. For more information, see [Logging and monitoring agent and workload identity](workload-identity-logging-monitoring.md).
+
 ### Identify when AWS STS drops TIP context
 <a name="id_roles_providers_tip_cloudtrail-identify-when-aws-sts-drops-tip-context"></a>
 

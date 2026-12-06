@@ -137,6 +137,11 @@ To control IAM Identity Center associations, use `iam:RequestIdentityCenterInsta
 
 `sts:SetContext` is a permission-only action that AWS STS evaluates when it attaches TIP context during initial federation, copies TIP context during direct role chaining, or reattaches context when a supported AWS service assumes an IAM service role. It is not a separate API operation. Within the [TIP propagation boundary](id_roles_providers_tip.md#id_roles_providers_tip_propagation), AWS STS supplies an implicit `Allow` for `sts:SetContext` to the applicable trust and identity policy layers. Customers generally do not add an explicit `Allow` for `sts:SetContext` to those layers. Other restrictive policy layers must allow the action separately, and an applicable explicit `Deny` causes the complete request to fail. Outside the boundary, AWS STS drops TIP context and does not evaluate `sts:SetContext` for the dropped context. The primary role assumption can still succeed if it is otherwise authorized. The following table describes the authorization requirements when TIP context is within the boundary.
 
+**Preview release**  
+Agent and workload identity is in preview release for AWS Identity and Access Management (IAM) and is subject to change.
+
+The same `sts:SetContext` rules and TIP propagation boundary apply when AWS STS attaches an agent or workload identity. For more information, see [Role trust policies](workload-identity-control-access.md#wi-ca-role-trust).
+
 
 | Request path | Primary AWS STS authorization | Policy layers receiving the AWS STS-supplied `sts:SetContext` Allow | Other restrictive layers for `sts:SetContext` | 
 | --- | --- | --- | --- | 
@@ -261,6 +266,11 @@ The following identity-based policy allows a role session to read reports only w
 ```
 
 For OIDC federation, `aws:OriginIdentity/Issuer` is the OIDC token's `iss` claim without the `https://` prefix. AWS preserves the host, path, and any trailing slash. For example, an `iss` claim of `https://idp.example.com` produces an Issuer value of `idp.example.com`. For SAML federation, `aws:OriginIdentity/Issuer` is the lowercase hexadecimal SHA-384 hash of the DER-encoded public key that AWS used to verify the SAML assertion's signature. It identifies the signing key, not the assertion's `<Issuer>` entity ID.
+
+**Preview release**  
+Agent and workload identity is in preview release for AWS Identity and Access Management (IAM) and is subject to change.
+
+Role sessions that carry an agent or workload identity also have `aws:OriginIdentity/Subject` and `aws:OriginIdentity/Issuer`. On these sessions, Issuer is the ARN of the workload identity provider, so a condition that lists only OIDC issuers or SAML signing-key hashes doesn't match them. To limit a statement to IAM federation sessions, also test `aws:OriginIdentity/FederatedProviderArn`. To limit it to agent and workload identity sessions, test `aws:OriginIdentity/WorkloadIdentityTemplateArn`. For more information, see [Control access with agent and workload identity](workload-identity-control-access.md).
 
 #### Retrieve SAML Issuer values
 <a name="id_roles_providers_tip_federation_policies_retrieve_saml_issuer_values"></a>
@@ -424,6 +434,11 @@ A customer-managed RCP must identify at least one AWS service in its `Action` el
   ]
 }
 ```
+
+**Preview release**  
+Agent and workload identity is in preview release for AWS Identity and Access Management (IAM) and is subject to change.
+
+Role sessions that carry an agent or workload identity also have `aws:OriginIdentity/Issuer`, set to the ARN of the workload identity provider, so this RCP also denies their Amazon S3 requests. To allow them, add your workload identity provider ARNs to the approved list, such as `arn:aws:iam::111122223333:workload-identity-provider/payments-prod`. Or exclude them from the Deny by adding `"aws:OriginIdentity/WorkloadIdentityTemplateArn": "true"` to the Null condition.
 
 The resource-owning organization controls this guardrail. AWS evaluates the RCP for requests to Amazon S3 resources in member accounts, including same-account and cross-account requests. When the conditions match, the RCP denies the Amazon S3 request. RCPs do not affect resources in the organization management account.
 

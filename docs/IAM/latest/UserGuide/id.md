@@ -36,3 +36,8 @@ An *IAM user group* is an identity that specifies a collection of IAM users. For
 <a name="id_iam-roles"></a>
 
 An *IAM role* is an identity within your AWS account that has specific permissions. It's similar to an IAM user, but isn't associated with a specific person. For more information, see [IAM roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html).
+
+**Preview release**  
+Agent and workload identity is in preview release for AWS Identity and Access Management (IAM) and is subject to change.
+
+You can give each of your AI agents and other workloads, such as containers and microservices, its own verifiable identity with IAM. The AWS service that runs the workload reports facts about it to AWS Security Token Service (AWS STS). AWS STS checks them against your attestation policy and adds the identity to the workload's IAM role session. The role still determines what the workload can do. The agent or workload identity says which workload is doing it, so AWS CloudTrail and your policies can tell workloads apart even when they share a role. You refer to an agent or workload identity in the Condition element of a policy, with condition keys such as `aws:OriginIdentity/Subject`, and the IAM role carries its permissions. For more information, see [Agent and workload identity (Preview)](agent-workload-identity.md).

@@ -62,7 +62,7 @@ or call the GetRequestAuthorizationDetails API with the following authorization 
        --authorization-id a0b1c2d3e4f5g6h7i8j9k0l1m
    ```
 
-1.  Review each evaluation whose `evaluatedEffect` is `EXPLICIT_DENY` or `IMPLICIT_DENY`. Within the evaluation, find each denied check. Use `relevantPolicyTypes` to identify the policy types to review. For an explicit deny, use the check's `matchedPolicies` to find the policy and statement that denied the action. The evaluation-level `matchedPolicies` field is deprecated. Use `checks` instead. For an implicit deny, add an `Allow` to a relevant policy type. For an explicit deny, remove or narrow the `Deny`. For more information, see [How checks work](#access-troubleshooter-policy-checks). 
+1.  Review each evaluation whose `evaluatedEffect` is `EXPLICIT_DENY` or `IMPLICIT_DENY`. Within the evaluation, find each denied check. Use `relevantPolicyTypes` to identify the policy types to review. For an explicit deny, use the check's `matchedPolicies` to find the policy and statement that denied the action. The evaluation-level `matchedPolicies` field is deprecated. Use `checks` instead. For an implicit deny, add an `Allow` to a relevant policy type. For an explicit deny, remove or narrow the `Deny`, and check whether the same check also needs a matching `Allow`. For more information, see [How checks work](#access-troubleshooter-policy-checks). 
 
 1.  To inspect a policy document at the time of the denial, call `GetRequestAuthorizationPolicy`. See [Retrieve a policy evaluated for the denied request](#access-troubleshooter-retrieve-policy). 
 
@@ -120,6 +120,8 @@ aws iam-toolbox get-request-authorization-policy \
 + **Implicit deny** – No policy in the check allowed the action.
 + **Explicit deny** – A policy in the check explicitly denied the action.
 + **No impact** – The check neither allowed nor denied the action. None of its deny statements matched, and it didn't need to allow the action because access was granted elsewhere.
+
+ An explicit deny can hide a missing allow in the same check. When you remove or narrow the matching `Deny`, use `matchedPolicies` to look for a matching `Allow`, and review the relevant policy types if none appears. If the check requires an allow, make sure that an applicable policy allows the action. Otherwise, the request will still be implicitly denied. 
 
  In the response, checks are returned in this order: resource control policies (RCPs) from the root to the account, SCPs from the root to the account, VPC endpoint, resource, principal, permissions boundary, and session. 
 

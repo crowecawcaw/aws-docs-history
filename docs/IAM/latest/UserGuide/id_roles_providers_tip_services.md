@@ -4,6 +4,11 @@
 
 The following AWS services have confirmed support for recording trusted identity propagation (TIP) context in AWS CloudTrail.
 
+**Preview release**  
+Agent and workload identity is in preview release for AWS Identity and Access Management (IAM) and is subject to change.
+
+This list covers services that record TIP context from IAM federation. For the AWS services that attest agents and workloads and deliver agent and workload identities, see [Use agent and workload identity with AWS services](workload-identity-use-aws-services.md).
+
 For CloudTrail event fields, request paths, recipient accounts, safeguards, and logging examples, see [Logging TIP activity with AWS CloudTrail](id_roles_providers_tip_cloudtrail.md).
 
 

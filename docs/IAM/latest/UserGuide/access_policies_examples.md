@@ -76,6 +76,16 @@ If you would like to submit a policy to be included in this reference guide, use
 + Limits managed policies that can be applied to an IAM user, group, or role ([View this policy](reference_policies_examples_iam_limit-managed.md).)
 + Allows access to IAM policies only in your account ([View this policy](resource_examples_iam_policies_resource_account.md).)
 
+## Example policies: agent and workload identity
+<a name="policy_library_agent_workload_identity"></a>
+
+**Preview release**  
+Agent and workload identity is in preview release for AWS Identity and Access Management (IAM) and is subject to change.
++ Allows an identity administrator to create and manage workload identity providers and templates. ([View this policy](reference_policies_examples_agent-workload-manage.md).)
++ Allows turning on agent and workload identity from the Amazon EKS and AgentCore consoles. ([View this policy](reference_policies_examples_agent-workload-enable-console.md).)
++ Allows creating templates in a member account under an organization-level provider. ([View this policy](reference_policies_examples_agent-workload-member-templates.md).)
++ Allows an agent or workload to get a JWT-SVID or X.509 certificate. ([View this policy](reference_policies_examples_agent-workload-credentials.md).)
+
 ## Example policies: AWS Lambda
 <a name="policy_library_Lambda"></a>
 + Allows an AWS Lambda function to access an Amazon DynamoDB table ([View this policy](reference_policies_examples_lambda-access-dynamodb.md).)
