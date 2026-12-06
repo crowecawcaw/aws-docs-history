@@ -13,6 +13,10 @@ If your AWS account has reached the maximum number of OpsItems allowed when you 
 
 These quotas apply to OpsItems created from any source, including OpsItems created by AWS Security Hub CSPM findings. If your account reaches either quota, you can't create new OpsItems from any source, including Security Hub CSPM findings, until your account is below the quota.
 
+If you turned on OpsCenter integration with Security Hub CSPM, reaching a quota has two more effects:
++ Systems Manager stops creating and updating OpsData for Security Hub CSPM findings of every severity in that Region. New and changed findings don't appear in Explorer, in `GetOpsSummary` results, or in resource data syncs. They remain available in the Security Hub CSPM console. Existing OpsData isn't deleted.
++ Findings that arrive or change while your account is at a quota aren't added later. After your account is below the quota, Systems Manager processes them when they're next updated in Security Hub CSPM. For the total quota, this can take several hours after you delete OpsItems or receive a quota increase.
+
 OpsItems that are auto-generated when an Incident Manager incident is opened don't count against your OpsItem quotas, but you are charged for each OpsItem.
 
 If you receive an `OpsItemLimitExceededException`, you can manually delete OpsItems until you are below the quota preventing you from creating a new OpsItem. Deleting OpsItems created for Incident Manager incidents won't reduce your total number of OpsItems enforced by the quotas. You must delete OpsItems from other sources. For information about how to delete an OpsItem, see [Delete OpsItems](OpsCenter-delete-OpsItems.md).
@@ -28,6 +32,8 @@ If you configured integration with AWS Security Hub CSPM, OpsCenter creates OpsI
   If you are logged into a member account when you configure integration, the system only creates OpsItems for findings in that individual account. For more information about the Security Hub CSPM administrator account, member accounts, and their relation to the EventBridge event feed for findings, see [Types of Security Hub CSPM integration with EventBridge](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-cwe-integration-types.html) in the *AWS Security Hub User Guide*.
 + For each finding that creates an OpsItem, you are charged the regular price for creating the OpsItem. You are also charged if you edit the OpsItem or if the corresponding finding is updated in Security Hub CSPM (which triggers an OpsItem update).
 + OpsItems that are created by an integration with AWS Security Hub CSPM count toward the OpsItem quotas of 500,000 total OpsItems and 10,000 OpsItems per month for each account in a Region. If your account reaches either quota, you can't create new OpsItems from any source, including Security Hub CSPM findings, until your account is below the quota. For more information, see [You receive the OpsItemLimitExceededException](#OpsCenter-troubleshooting-OpsItemLimitExceededException).
+
+  When your account reaches either quota, Systems Manager also stops creating and updating OpsData for Security Hub CSPM findings of every severity in that Region, until your account is below the quota. Findings that arrive or change while your account is at a quota aren't added later. Systems Manager processes them again when they're next updated in Security Hub CSPM.
 
   For high-production environments, we recommend limiting the scope of Security Hub CSPM findings to high severity issues only.
 

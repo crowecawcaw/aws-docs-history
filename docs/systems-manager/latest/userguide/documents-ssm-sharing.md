@@ -6,6 +6,9 @@ You can share AWS Systems Manager (SSM) documents with other accounts in the sam
 
 You can also share a document by using account permissions, the original sharing mechanism. With account permissions, you modify the document permissions directly to share a document privately with specific AWS account IDs, or publicly with everyone. Account-permission sharing remains supported. For more information, see [Share an SSM document using account permissions](#ssm-how-to-share).
 
+**Note**  
+In the Systems Manager console, the **Permissions** section of a document that isn't currently shared offers sharing through AWS Resource Access Manager (AWS RAM) only. To share such a document by using account permissions, create the first share from the command line. After a document has an account-permission share, you can manage it in the console.
+
 If you already share documents by using account permissions, you can migrate those shares to AWS RAM. For more information, see [Migrate an existing shared document to AWS RAM](#migrate-shared-document-to-ram).
 
 You can't share a document publicly and privately at the same time. You also can't use AWS RAM sharing and account-permission (`ModifyDocumentPermission`) sharing on the same document at the same time.
@@ -281,7 +284,7 @@ For the full list of parameters, the IAM permissions required for the `Automatio
 ## Share an SSM document using account permissions
 <a name="ssm-how-to-share"></a>
 
-You can share AWS Systems Manager (SSM) documents by modifying the document permissions to grant access to specific AWS account IDs (private sharing) or to everyone (public sharing). You can share documents from the Systems Manager console, or programmatically by calling the `ModifyDocumentPermission` API operation using the AWS Command Line Interface (AWS CLI), AWS Tools for Windows PowerShell, or the AWS SDK. When you share documents from the console, you can share only the default version of the document. Before you share a document, get the AWS account IDs of the accounts that you want to share with. Specify these account IDs when you share the document.
+You can share AWS Systems Manager (SSM) documents by modifying the document permissions to grant access to specific AWS account IDs (private sharing) or to everyone (public sharing). To share a document that isn't currently shared, call the `ModifyDocumentPermission` API operation by using the AWS Command Line Interface (AWS CLI), AWS Tools for Windows PowerShell, or the AWS SDK. After a document has an account-permission share, you can also add or remove accounts, or change the document between public and private, from the Systems Manager console. When you share documents from the console, you can share only the default version of the document. Before you share a document, get the AWS account IDs of the accounts that you want to share with. Specify these account IDs when you share the document.
 
 **Note**  
 For new document sharing, we recommend using AWS Resource Access Manager (AWS RAM) instead. With AWS RAM, you can share with an entire organization or OU and manage all of your shares in one place. For more information, see [Share an SSM document using AWS RAM](#ssm-share-using-ram).
@@ -297,15 +300,15 @@ For more information about Systems Manager service quotas, see [AWS Systems Mana
 ### Share a document (console)
 <a name="share-using-console"></a>
 
+Use this procedure to change the account permissions of a document that already has at least one account-permission share. If a document isn't currently shared, its **Permissions** section shows only the **Create resource share** option for AWS RAM. To use account permissions, first share the document with at least one AWS account ID, or publicly, from the command line. The console then shows the account-permission options for the document. For instructions on sharing a document from the command line, see [Share a document (command line)](#share-using-cli).
+
 1. Open the AWS Systems Manager console at [https://console.aws.amazon.com/systems-manager/](https://console.aws.amazon.com/systems-manager/).
 
 1. In the navigation pane, choose **Documents**.
 
 1. In the documents list, choose the document you want to share, and then choose **View details**. On the **Permissions** tab, verify that you're the document owner. Only a document owner can share a document.
 
-1. Choose **Edit**.
-
-1. To share the command publicly, choose **Public** and then choose **Save**. To share the command privately, choose **Private**, enter the AWS account ID, choose **Add permission**, and then choose **Save**. 
+1. To share the document publicly, choose **Public**, select the check box to confirm that you want to make the document publicly available, and then choose **Save**. To share the document privately, choose **Private**, enter the AWS account ID, choose **Add**, and then choose **Save**.
 
 ### Share a document (command line)
 <a name="share-using-cli"></a>
@@ -468,11 +471,12 @@ This section applies to documents that you shared by using account permissions. 
 
 1. In the navigation pane, choose **Documents**.
 
-1. In the documents list, choose the document you want to stop sharing, and then choose the **Details**. In the **Permissions** section, verify that you're the document owner. Only a document owner can stop sharing a document.
+1. In the documents list, choose the document you want to stop sharing, and then choose the **Details** tab. In the **Permissions** section, verify that you're the document owner. Only a document owner can stop sharing a document.
 
-1. Choose **Edit**.
+1. Choose **X** to delete the AWS account ID that should no longer have access to the document, and then choose **Save**.
 
-1. Choose **X** to delete the AWS account ID that should no longer have access to the command, and then choose **Save**. 
+**Note**  
+After you remove the last AWS account ID, the **Permissions** section shows only the **Create resource share** option for AWS RAM. To share the document again by using account permissions, use the command line.
 
 #### Stop sharing a document (command line)
 <a name="unshare-using-cli"></a>

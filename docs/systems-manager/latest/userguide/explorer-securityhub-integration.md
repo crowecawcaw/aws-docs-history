@@ -17,7 +17,13 @@ If you create a resource data sync in Explorer while logged into the administrat
 
 Explorer receives [all findings](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-cwe-integration-types.html#securityhub-cwe-integration-types-all-findings) from Security Hub CSPM. You can see all findings based on severity in the Explorer widget when you turn on the Security Hub CSPM default settings. By default, Explorer creates OpsItems for Critical severity findings. You can manually configure Explorer to create OpsItems for other severity levels (High, Medium, and Low).
 
-Though Explorer doesn't create OpsItems for informational findings, you can view informational operations data (OpsData) in the Security Hub CSPM findings summary widget. Explorer creates OpsData for all findings regardless of severity. For more information about Security Hub CSPM severity levels, see [Severity](https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_Severity.html) in the *AWS Security Hub API Reference*.
+Though Explorer doesn't create OpsItems for informational findings, you can view informational operations data (OpsData) in the Security Hub CSPM findings summary widget. Explorer creates OpsData for all findings regardless of severity, unless your account has reached an OpsItem quota in that AWS Region. For more information about Security Hub CSPM severity levels, see [Severity](https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_Severity.html) in the *AWS Security Hub API Reference*.
+
+**Note**  
+If your account reaches the total or monthly OpsItem quota in an AWS Region, Systems Manager stops creating and updating OpsData for Security Hub CSPM findings of every severity in that Region. Existing OpsData isn't deleted, but it isn't updated while your account is at the quota.  
+Systems Manager resumes when your account is below the quota: at the start of the next month for the monthly quota, or within several hours after you delete OpsItems or receive a quota increase for the total quota. Findings that arrive or change while your account is at the quota aren't added later. Systems Manager processes them the next time Security Hub CSPM updates them.  
+If you turned on the integration in your Security Hub CSPM administrator account, your OpsItems and OpsData are created in that account, so its quotas apply to findings from all your member accounts.  
+While your account is at a quota, the **AWS Security Hub CSPM findings summary** widget, `GetOpsSummary` results, and resource data syncs don't reflect new or changed findings. For a complete view of your findings, use the Security Hub CSPM console. For information about the quotas, see [You receive the OpsItemLimitExceededException](OpsCenter-troubleshooting.md#OpsCenter-troubleshooting-OpsItemLimitExceededException).
 
 ## Enabling integration
 <a name="explorer-securityhub-integration-receive-enable"></a>
