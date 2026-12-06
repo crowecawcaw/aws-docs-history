@@ -52,14 +52,14 @@ You can explicitly allow-list specific actions instead of using wildcards. The f
 }
 ```
 
-For AWS DevOps Agent permissions required by your IAM identity, attach the following AWS managed policies:
-+ `AIDevOpsAgentFullAccess`. Provides full access to DevOps Agent management actions.
+For AWS Ops Agent permissions required by your IAM identity, attach the following AWS managed policies:
++ `AIDevOpsAgentFullAccess`. Provides full access to Ops Agent management actions.
 + `AIDevOpsAgentAccessPolicy`. Required to create the agent space.
 + `AIDevOpsOperatorAppAccessPolicy`. Required to enable Operator App access.
 
-For the full list of actions, see [DevOps Agent IAM permissions](https://docs.aws.amazon.com/devopsagent/latest/userguide/aws-devops-agent-security-devops-agent-iam-permissions.html) in the *AWS DevOps Agent User Guide*.
+For the full list of actions, see [Ops Agent IAM permissions](https://docs.aws.amazon.com/devopsagent/latest/userguide/aws-devops-agent-security-devops-agent-iam-permissions.html) in the *AWS Ops Agent User Guide*.
 
-Your IAM identity needs `iam:PassRole` on the `DevOpsAgentRole-AgentSpace` and `DevOpsAgentRole-WebappAdmin` roles so that the Support Center Console can pass these roles to DevOps Agent when creating them on your behalf during first-time setup. For investigations on Amazon Elastic Kubernetes Service clusters, your IAM identity also needs `eks:DescribeAccessEntry`, `eks:CreateAccessEntry`, and `eks:AssociateAccessPolicy` so that the Support Center Console can create the read-only access entry on the target cluster. For more information about access entries, see [Grant IAM users access to Kubernetes with Amazon EKS access entries](https://docs.aws.amazon.com/eks/latest/userguide/access-entries.html) in the *Amazon Elastic Kubernetes Service User Guide*.
+Your IAM identity needs `iam:PassRole` on the `DevOpsAgentRole-AgentSpace` and `DevOpsAgentRole-WebappAdmin` roles so that the Support Center Console can pass these roles to Ops Agent when creating them on your behalf during first-time setup. For investigations on Amazon Elastic Kubernetes Service clusters, your IAM identity also needs `eks:DescribeAccessEntry`, `eks:CreateAccessEntry`, and `eks:AssociateAccessPolicy` so that the Support Center Console can create the read-only access entry on the target cluster. For more information about access entries, see [Grant IAM users access to Kubernetes with Amazon EKS access entries](https://docs.aws.amazon.com/eks/latest/userguide/access-entries.html) in the *Amazon Elastic Kubernetes Service User Guide*.
 
 **Note**  
 Using a custom policy requires ongoing maintenance as AWS Support releases new features. For more information about the Support Center Console API operations, see [Adding IAM policies for the Support Center Console API operations](support-console-access-control.md). For more information about each of the Support API operations, see [Manage access to AWS Support Center](accessing-support.md).

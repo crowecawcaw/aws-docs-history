@@ -1,5 +1,5 @@
 
 
-# Getting help with AWS DevOps Agent activated from AWS Support
+# Getting help with AWS Ops Agent activated from AWS Support
 
-For questions about your Support plan, your AWS DevOps Agent usage credits, or to report issues with activation or removal that you cannot resolve through the AWS DevOps Agent User Guide, [contact AWS Support](https://aws.amazon.com/contact-us/).
+For questions about your Support plan, your AWS Ops Agent usage credits, or to report issues with activation or removal that you cannot resolve through the AWS Ops Agent User Guide, [contact AWS Support](https://aws.amazon.com/contact-us/).
