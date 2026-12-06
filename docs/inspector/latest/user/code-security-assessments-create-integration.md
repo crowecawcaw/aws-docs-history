@@ -1,6 +1,6 @@
 
 
-# Creating an integration between Amazon Inspector your code repository
+# Creating an integration between Amazon Inspector and your code repository
 
  This section includes topics that describe how to create an integration between Amazon Inspector and your code repository. When you create an integration, all code repositories are listed as projects in the Amazon Inspector console on the **Code Security** page. Other topics in this section describe how to access your integrations and projects. 
 
@@ -14,3 +14,6 @@
 
 **Important**  
  Third-party integrations might be temporarily or permanently disabled without prior notice for any reason, such as to address security concerns. 
+
+**Multi-session support**  
+ Turn off multi-session support in the AWS Management Console before you authorize the connection to your code repository provider. If multi-session support is turned on, authorization doesn't complete, and the integration stays in the **Pending** state. To finish a pending integration, turn off multi-session support, or use a browser where it's turned off, and then authorize the integration again. For more information about multi-session support, see [Signing in to multiple accounts](https://docs.aws.amazon.com/awsconsolehelpdocs/latest/gsg/multisession.html). 

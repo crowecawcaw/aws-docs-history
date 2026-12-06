@@ -13,8 +13,8 @@
 **Note**  
  Amazon Inspector only scans and monitors your default branch. If you create a new default branch, Amazon Inspector scans and updates the new default branch. 
 
-**Important**  
- Before you finish creating the integration, you're directed to authorize the connection between Amazon Inspector and GitHub. You must complete this step to finish the procedure. If you close the pop-up, you will not be able to proceed. 
+**Authorization required**  
+ Before you finish creating the integration, you're directed to authorize the connection between Amazon Inspector and GitHub. You must complete this step to finish the procedure. If you close the pop-up, you will not be able to proceed. Turn off multi-session support in the AWS Management Console before you authorize, or authorization doesn't complete. For more information, see [Creating an integration between Amazon Inspector and your code repository](code-security-assessments-create-integration.md). 
 
 **To create an integration between Amazon Inspector and GitHub**
 

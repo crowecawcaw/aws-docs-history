@@ -10,7 +10,7 @@
  For GitHub Enterprise Server, you can choose between public internet connectivity or secure private network connections using AWS CodeConnections. 
 
 ## Private network connectivity for GitHub Enterprise Server
-<a name="w2aac17c12c17b9"></a>
+<a name="w2aac17c12c21b9"></a>
 
  For organizations that host GitHub Enterprise Server in private networks, Amazon Inspector supports secure connections through VPC configurations or AWS CodeConnections. This approach allows you to scan your repositories without opening your firewalls to the entire AWS IP address range. 
 
@@ -54,8 +54,8 @@
 **Note**  
  Amazon Inspector only scans and monitors your default branch. If you create a new default branch, Amazon Inspector scans and updates the new default branch. 
 
-**Important**  
- Before you finish creating the integration, you're directed to authorize the connection between Amazon Inspector and GitHub Enterprise Server. You must complete this step to finish the procedure. If you close the pop-up, you will not be able to proceed. 
+**Authorization required**  
+ Before you finish creating the integration, you're directed to authorize the connection between Amazon Inspector and GitHub Enterprise Server. You must complete this step to finish the procedure. If you close the pop-up, you will not be able to proceed. Turn off multi-session support in the AWS Management Console before you authorize, or authorization doesn't complete. For more information, see [Creating an integration between Amazon Inspector and your code repository](code-security-assessments-create-integration.md). 
 
  After you create the integration, Amazon Inspector might be unable to refresh the access token. This can occur if the integration host is unavailable or Amazon Inspector experiences other communication issues. To remediate the issue, you can re-authenticate the connection from the **Integrations** tab on the **Code Security** page. Under the **Status** column, the integration shows as **Inactive**, and Amazon Inspector provides the option to re-authenticate. Choose **Re-authenticate**. You're redirected to the integration workflow where you can complete the connection setup. 
 
