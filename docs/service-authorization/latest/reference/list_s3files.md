@@ -5,7 +5,7 @@
 Amazon S3 Files (service prefix: `s3files`) provides the following service-specific operations, resources, actions, and condition keys for use in IAM permission policies.
 
 References:
-+ Learn how to [configure this service](https://docs.aws.amazon.com/AmazonS3/latest/API/).
++ Learn how to [configure this service](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files.html).
 + View a list of the [API operations available for this service](https://docs.aws.amazon.com/AmazonS3/latest/API/API_Operations_Amazon_S3_Files.html).
 + Learn how to secure this service and its resources by [using IAM](https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-iam.html) permission policies.
 + View the [programmatic service authorization reference](https://servicereference.us-east-1.amazonaws.com/v1/s3files/s3files.json) for this service.
@@ -33,6 +33,10 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [s3files:CreateFileSystem](#list_s3files-action-CreateFileSystem)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [s3files:TagResource](#list_s3files-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** elasticfilesystem.amazonaws.com / **Access level:** Write
+
+- **   CreateMountSession  **
+  - **IAM action:**  [s3files:ClientMount](#list_s3files-action-ClientMount)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
+  - **IAM action:**  [s3files:CreateMountSession](#list_s3files-action-CreateMountSession)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
 
 - **   CreateMountTarget  **
   - **IAM action:**  [s3files:CreateMountTarget](#list_s3files-action-CreateMountTarget) 
@@ -170,6 +174,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:RequestTag/${TagKey}](#list_s3files-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_s3files-aws_TagKeys)
   - **Access level:** Write
 
+- **   [CreateMountSession](https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3Files_CreateMountSession.html)  **
+  - **Description:** Grants permission to create a mount session to mount a file system using an endpoint
+  - **Resource types (\*required):** [file-system\*](#list_s3files-resource-file-system)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_s3files-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
+
 - **   [CreateMountTarget](https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3Files_CreateMountTarget.html)  **
   - **Description:** Grants permission to create a mount target for a file system
   - **Resource types (\*required):** [file-system\*](#list_s3files-resource-file-system)
@@ -294,22 +304,22 @@ The following actions are defined by Amazon S3 Files but are not directly invoca
 
 
 
-- **   [ClientMount](https://docs.aws.amazon.com/AmazonS3/latest/API/s3files-client-authorization.html)  **
+- **   [ClientMount](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-security-iam.html)  **
   - **Description:** Grants permission to allow an NFS client read-access to a file system
   - **Resource types (\*required):** [file-system\*](#list_s3files-resource-file-system)
-  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_s3files-aws_ResourceTag___TagKey_)<br />[s3files:AccessPointArn](#list_s3files-s3files_AccessPointArn)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_s3files-aws_ResourceTag___TagKey_)<br />[s3files:AccessedViaMountTarget](#list_s3files-s3files_AccessedViaMountTarget)<br />[s3files:AccessedViaRegionalEndpoint](#list_s3files-s3files_AccessedViaRegionalEndpoint)<br />[s3files:AccessPointArn](#list_s3files-s3files_AccessPointArn)
   - **Access level:** Read
 
-- **   [ClientRootAccess](https://docs.aws.amazon.com/AmazonS3/latest/API/s3files-client-authorization.html)  **
+- **   [ClientRootAccess](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-security-iam.html)  **
   - **Description:** Grants permission to allow an NFS client root-access to a file system
   - **Resource types (\*required):** [file-system\*](#list_s3files-resource-file-system)
-  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_s3files-aws_ResourceTag___TagKey_)<br />[s3files:AccessPointArn](#list_s3files-s3files_AccessPointArn)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_s3files-aws_ResourceTag___TagKey_)<br />[s3files:AccessedViaMountTarget](#list_s3files-s3files_AccessedViaMountTarget)<br />[s3files:AccessedViaRegionalEndpoint](#list_s3files-s3files_AccessedViaRegionalEndpoint)<br />[s3files:AccessPointArn](#list_s3files-s3files_AccessPointArn)
   - **Access level:** Write
 
-- **   [ClientWrite](https://docs.aws.amazon.com/AmazonS3/latest/API/s3files-client-authorization.html)  **
+- **   [ClientWrite](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-security-iam.html)  **
   - **Description:** Grants permission to allow an NFS client write-access to a file system
   - **Resource types (\*required):** [file-system\*](#list_s3files-resource-file-system)
-  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_s3files-aws_ResourceTag___TagKey_)<br />[s3files:AccessPointArn](#list_s3files-s3files_AccessPointArn)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_s3files-aws_ResourceTag___TagKey_)<br />[s3files:AccessedViaMountTarget](#list_s3files-s3files_AccessedViaMountTarget)<br />[s3files:AccessedViaRegionalEndpoint](#list_s3files-s3files_AccessedViaRegionalEndpoint)<br />[s3files:AccessPointArn](#list_s3files-s3files_AccessPointArn)
   - **Access level:** Write
 
 
@@ -323,8 +333,8 @@ The following resource types are defined by this service and can be used in the 
 
 | Resource types | ARN | Condition keys | 
 | --- | --- | --- | 
-|  [access-point](https://docs.aws.amazon.com/AmazonS3/latest/API/s3files-access-points.html)  | arn:${Partition}:s3files:${Region}:${Account}:file-system/${FileSystemId}/access-point/${AccessPointId} | [aws:ResourceTag/${TagKey}](#list_s3files-aws_ResourceTag___TagKey_) | 
-|  [file-system](https://docs.aws.amazon.com/AmazonS3/latest/API/creating-using-create-fs.html)  | arn:${Partition}:s3files:${Region}:${Account}:file-system/${FileSystemId} | [aws:ResourceTag/${TagKey}](#list_s3files-aws_ResourceTag___TagKey_) | 
+|  [access-point](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-access-points-creating.html)  | arn:${Partition}:s3files:${Region}:${Account}:file-system/${FileSystemId}/access-point/${AccessPointId} | [aws:ResourceTag/${TagKey}](#list_s3files-aws_ResourceTag___TagKey_) | 
+|  [file-system](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-file-systems-creating.html)  | arn:${Partition}:s3files:${Region}:${Account}:file-system/${FileSystemId} | [aws:ResourceTag/${TagKey}](#list_s3files-aws_ResourceTag___TagKey_) | 
 
 ## Condition keys for Amazon S3 Files
 <a name="list_s3files-policy-keys"></a>
@@ -338,5 +348,7 @@ Amazon S3 Files defines the following condition keys that can be used in the `Co
 |   [aws:RequestTag/${TagKey}](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-requesttag)  | Filters access by the tags that are passed in the request | String | 
 |   [aws:ResourceTag/${TagKey}](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-resourcetag)  | Filters access by the tags associated with the resource | String | 
 |   [aws:TagKeys](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-tagkeys)  | Filters access by the tag keys that are passed in the request | ArrayOfString | 
-|   [s3files:AccessPointArn](https://docs.aws.amazon.com/AmazonS3/latest/API/s3files-access-points.html)  | Filters access by the ARN of the access point used to mount the file system | ARN | 
-|   [s3files:CreateAction](https://docs.aws.amazon.com/AmazonS3/latest/API/using-tags-s3files.html)  | Filters access by the name of a resource-creating API action | String | 
+|   [s3files:AccessPointArn](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-security-iam.html#s3-files-security-iam-condition-keys)  | Filters access by the ARN of the access point used to mount the file system | ARN | 
+|   [s3files:AccessedViaMountTarget](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-security-iam.html#s3-files-security-iam-condition-keys)  | Filters access by whether the file system is accessed via mount targets | Bool | 
+|   [s3files:AccessedViaRegionalEndpoint](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-security-iam.html#s3-files-security-iam-condition-keys)  | Filters access by whether the file system is accessed via an endpoint | Bool | 
+|   [s3files:CreateAction](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-tagging.html)  | Filters access by the name of a resource-creating API action | String | 

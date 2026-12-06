@@ -1,8 +1,8 @@
 
 
-# Actions, resources, and condition keys for AWS FinOps Agent
+# Actions, resources, and condition keys for AWS Ops Agent for FinOps
 
-AWS FinOps Agent (service prefix: `finops-agent`) provides the following service-specific operations, resources, actions, and condition keys for use in IAM permission policies.
+AWS Ops Agent for FinOps (service prefix: `finops-agent`) provides the following service-specific operations, resources, actions, and condition keys for use in IAM permission policies.
 
 References:
 + Learn how to [configure this service](https://docs.aws.amazon.com/finops-agent/latest/userguide/).
@@ -11,20 +11,20 @@ References:
 + View the [programmatic service authorization reference](https://servicereference.us-east-1.amazonaws.com/v1/finops-agent/finops-agent.json) for this service.
 
 **Topics**
-+ [Actions defined by AWS FinOps Agent](#list_finops-agent-actions-as-permissions)
-+ [Permission-only actions for AWS FinOps Agent](#list_finops-agent-permission-only-actions)
-+ [Resource types defined by AWS FinOps Agent](#list_finops-agent-resources-for-iam-policies)
-+ [Condition keys for AWS FinOps Agent](#list_finops-agent-policy-keys)
++ [Actions defined by AWS Ops Agent for FinOps](#list_finops-agent-actions-as-permissions)
++ [Permission-only actions for AWS Ops Agent for FinOps](#list_finops-agent-permission-only-actions)
++ [Resource types defined by AWS Ops Agent for FinOps](#list_finops-agent-resources-for-iam-policies)
++ [Condition keys for AWS Ops Agent for FinOps](#list_finops-agent-policy-keys)
 
-## Actions defined by AWS FinOps Agent
+## Actions defined by AWS Ops Agent for FinOps
 <a name="list_finops-agent-actions-as-permissions"></a>
 
-AWS FinOps Agent has no API operations that can be used in the `Actions` element of an IAM policy statement.
+AWS Ops Agent for FinOps has no API operations that can be used in the `Actions` element of an IAM policy statement.
 
-## Permission-only actions for AWS FinOps Agent
+## Permission-only actions for AWS Ops Agent for FinOps
 <a name="list_finops-agent-permission-only-actions"></a>
 
-The following actions are defined by AWS FinOps Agent but are not directly invocable through any API operation. They can only be used in IAM policy statements to grant or deny permissions.
+The following actions are defined by AWS Ops Agent for FinOps but are not directly invocable through any API operation. They can only be used in IAM policy statements to grant or deny permissions.
 
 
 
@@ -48,7 +48,7 @@ The following actions are defined by AWS FinOps Agent but are not directly invoc
   - **Access level:** Write
 
 - **   [CreateAgentSpace](https://docs.aws.amazon.com/finops-agent/)  **
-  - **Description:** Grants permission to create a new FinOps Agent workspace
+  - **Description:** Grants permission to create a new Ops Agent for FinOps workspace
   - **Resource types (\*required):** 
   - **Condition keys:**  
   - **Access level:** Write
@@ -66,7 +66,7 @@ The following actions are defined by AWS FinOps Agent but are not directly invoc
   - **Access level:** Write
 
 - **   [CreateConversation](https://docs.aws.amazon.com/finops-agent/)  **
-  - **Description:** Grants permission to create a new conversation with the FinOps Agent
+  - **Description:** Grants permission to create a new conversation with the agent
   - **Resource types (\*required):** [agentspace\*](#list_finops-agent-resource-agentspace)
   - **Condition keys:**  
   - **Access level:** Write
@@ -84,7 +84,7 @@ The following actions are defined by AWS FinOps Agent but are not directly invoc
   - **Access level:** Write
 
 - **   [CreateOneTimeLoginSession](https://docs.aws.amazon.com/finops-agent/)  **
-  - **Description:** Grants permission to create a one-time login session for the FinOps Agent web application
+  - **Description:** Grants permission to create a one-time login session for the Ops Agent for FinOps web application
   - **Resource types (\*required):** [agentspace\*](#list_finops-agent-resource-agentspace)
   - **Condition keys:**  
   - **Access level:** Write
@@ -102,7 +102,7 @@ The following actions are defined by AWS FinOps Agent but are not directly invoc
   - **Access level:** Write
 
 - **   [DeleteAgentSpace](https://docs.aws.amazon.com/finops-agent/)  **
-  - **Description:** Grants permission to delete a FinOps Agent workspace
+  - **Description:** Grants permission to delete an Ops Agent for FinOps workspace
   - **Resource types (\*required):** [agentspace\*](#list_finops-agent-resource-agentspace)
   - **Condition keys:**  
   - **Access level:** Write
@@ -144,7 +144,7 @@ The following actions are defined by AWS FinOps Agent but are not directly invoc
   - **Access level:** Read
 
 - **   [GetAgentSpace](https://docs.aws.amazon.com/finops-agent/)  **
-  - **Description:** Grants permission to view details of a FinOps Agent workspace
+  - **Description:** Grants permission to view details of an Ops Agent for FinOps workspace
   - **Resource types (\*required):** [agentspace\*](#list_finops-agent-resource-agentspace)
   - **Condition keys:**  
   - **Access level:** Read
@@ -192,7 +192,7 @@ The following actions are defined by AWS FinOps Agent but are not directly invoc
   - **Access level:** Read
 
 - **   [GetOrganizationAccess](https://docs.aws.amazon.com/finops-agent/)  **
-  - **Description:** Grants permission to view the organization-wide access setting for FinOps Agent
+  - **Description:** Grants permission to view the organization-wide access setting in AWS Ops Agent for FinOps
   - **Resource types (\*required):** 
   - **Condition keys:**  
   - **Access level:** Read
@@ -210,7 +210,7 @@ The following actions are defined by AWS FinOps Agent but are not directly invoc
   - **Access level:** Read
 
 - **   [ListAgentSpaces](https://docs.aws.amazon.com/finops-agent/)  **
-  - **Description:** Grants permission to list all FinOps Agent workspaces in the account
+  - **Description:** Grants permission to list all Ops Agent for FinOps workspaces in the account
   - **Resource types (\*required):** 
   - **Condition keys:**  
   - **Access level:** List
@@ -288,7 +288,7 @@ The following actions are defined by AWS FinOps Agent but are not directly invoc
   - **Access level:** Write
 
 - **   [UpdateAgentSpace](https://docs.aws.amazon.com/finops-agent/)  **
-  - **Description:** Grants permission to update a FinOps Agent workspace configuration
+  - **Description:** Grants permission to update an Ops Agent for FinOps workspace configuration
   - **Resource types (\*required):** [agentspace\*](#list_finops-agent-resource-agentspace)
   - **Condition keys:**  
   - **Access level:** Write
@@ -312,14 +312,14 @@ The following actions are defined by AWS FinOps Agent but are not directly invoc
   - **Access level:** Write
 
 - **   [UpdateOrganizationAccess](https://docs.aws.amazon.com/finops-agent/)  **
-  - **Description:** Grants permission to enable or disable organization-wide access for FinOps Agent
+  - **Description:** Grants permission to enable or disable organization-wide access in AWS Ops Agent for FinOps
   - **Resource types (\*required):** 
   - **Condition keys:**  
   - **Access level:** Write
 
 
 
-## Resource types defined by AWS FinOps Agent
+## Resource types defined by AWS Ops Agent for FinOps
 <a name="list_finops-agent-resources-for-iam-policies"></a>
 
 The following resource types are defined by this service and can be used in the `Resource` element of IAM permission policy statements.
@@ -334,7 +334,7 @@ The following resource types are defined by this service and can be used in the 
 |  [document](https://docs.aws.amazon.com/finops-agent/)  | arn:${Partition}:finops-agent:${Region}:${Account}:agentspace/${AgentSpaceId}/document/${DocumentId} |   | 
 |  [integration](https://docs.aws.amazon.com/finops-agent/)  | arn:${Partition}:finops-agent:${Region}:${Account}:integration/${IntegrationId} |   | 
 
-## Condition keys for AWS FinOps Agent
+## Condition keys for AWS Ops Agent for FinOps
 <a name="list_finops-agent-policy-keys"></a>
 
-AWS FinOps Agent has no service-specific condition keys that can be used in the `Condition` element of policy statements.
+AWS Ops Agent for FinOps has no service-specific condition keys that can be used in the `Condition` element of policy statements.

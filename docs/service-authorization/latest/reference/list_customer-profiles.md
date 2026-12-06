@@ -43,6 +43,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Read
 
+- **   BatchGetIntentForProfile  **
+  - **IAM action:**  [profile:BatchGetIntentForProfile](#list_customer-profiles-action-BatchGetIntentForProfile) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
 - **   BatchGetProfile  **
   - **IAM action:**  [profile:BatchGetProfile](#list_customer-profiles-action-BatchGetProfile) 
   - **Condition key:** 
@@ -60,6 +66,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   CreateDomainLayout  **
   - **IAM action:**  [profile:CreateDomainLayout](#list_customer-profiles-action-CreateDomainLayout)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [profile:TagResource](#list_customer-profiles-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+
+- **   CreateDomainReplicaDefinition  **
+  - **IAM action:**  [profile:CreateDomainReplicaDefinition](#list_customer-profiles-action-CreateDomainReplicaDefinition) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
 
 - **   CreateEventStream  **
   - **IAM action:**  [profile:CreateEventStream](#list_customer-profiles-action-CreateEventStream)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
@@ -149,6 +161,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   DeleteIntegration  **
   - **IAM action:**  [profile:DeleteIntegration](#list_customer-profiles-action-DeleteIntegration) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteIntentDefinition  **
+  - **IAM action:**  [profile:DeleteIntentDefinition](#list_customer-profiles-action-DeleteIntentDefinition) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
@@ -261,6 +279,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Read
 
+- **   GetDomainReplicaDefinition  **
+  - **IAM action:**  [profile:GetDomainReplicaDefinition](#list_customer-profiles-action-GetDomainReplicaDefinition) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
 - **   GetEventStream  **
   - **IAM action:**  [profile:GetEventStream](#list_customer-profiles-action-GetEventStream) 
   - **Condition key:** 
@@ -281,6 +305,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   GetIntegration  **
   - **IAM action:**  [profile:GetIntegration](#list_customer-profiles-action-GetIntegration) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetIntentDefinition  **
+  - **IAM action:**  [profile:GetIntentDefinition](#list_customer-profiles-action-GetIntentDefinition) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Read
@@ -435,6 +465,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** List
 
+- **   ListDomainReplicaDefinitions  **
+  - **IAM action:**  [profile:ListDomainReplicaDefinitions](#list_customer-profiles-action-ListDomainReplicaDefinitions) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
 - **   ListDomains  **
   - **IAM action:**  [profile:ListDomains](#list_customer-profiles-action-ListDomains) 
   - **Condition key:** 
@@ -461,6 +497,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   ListIntegrations  **
   - **IAM action:**  [profile:ListIntegrations](#list_customer-profiles-action-ListIntegrations) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListIntentTypes  **
+  - **IAM action:**  [profile:ListIntentTypes](#list_customer-profiles-action-ListIntentTypes) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** List
@@ -581,6 +623,10 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [profile:PutIntegration](#list_customer-profiles-action-PutIntegration)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [profile:TagResource](#list_customer-profiles-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
 
+- **   PutIntentDefinition  **
+  - **IAM action:**  [profile:PutIntentDefinition](#list_customer-profiles-action-PutIntentDefinition)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [profile:TagResource](#list_customer-profiles-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+
 - **   PutProfileObject  **
   - **IAM action:**  [profile:PutProfileObject](#list_customer-profiles-action-PutProfileObject) 
   - **Condition key:** 
@@ -657,6 +703,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Write
 
+- **   UpdateDomainReplicaDefinition  **
+  - **IAM action:**  [profile:UpdateDomainReplicaDefinition](#list_customer-profiles-action-UpdateDomainReplicaDefinition) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   UpdateEventTrigger  **
   - **IAM action:**  [profile:UpdateEventTrigger](#list_customer-profiles-action-UpdateEventTrigger) 
   - **Condition key:** 
@@ -703,6 +755,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_customer-profiles-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
+- **   [BatchGetIntentForProfile](https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_BatchGetIntentForProfile.html)  **
+  - **Description:** Grants permission to get predicted intents for a profile in a domain
+  - **Resource types (\*required):** [intents\*](#list_customer-profiles-resource-intents)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_customer-profiles-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
+
 - **   [BatchGetProfile](https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_BatchGetProfile.html)  **
   - **Description:** Grants permission to get profiles in the domain
   - **Resource types (\*required):** [domains\*](#list_customer-profiles-resource-domains)
@@ -725,6 +783,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to create a layout in the domain
   - **Resource types (\*required):** [layouts\*](#list_customer-profiles-resource-layouts)
   - **Condition keys:** [aws:RequestTag/${TagKey}](#list_customer-profiles-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_customer-profiles-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_customer-profiles-aws_TagKeys)
+  - **Access level:** Write
+
+- **   [CreateDomainReplicaDefinition](https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_CreateDomainReplicaDefinition.html)  **
+  - **Description:** Grants permission to create a domain replica definition for cross-region replication
+  - **Resource types (\*required):** [domains\*](#list_customer-profiles-resource-domains)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_customer-profiles-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [CreateEventStream](https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_CreateEventStream.html)  **
@@ -832,6 +896,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [DeleteIntegration](https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_DeleteIntegration.html)  **
   - **Description:** Grants permission to delete a integration in a domain
   - **Resource types (\*required):** [integrations\*](#list_customer-profiles-resource-integrations)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_customer-profiles-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [DeleteIntentDefinition](https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_DeleteIntentDefinition.html)  **
+  - **Description:** Grants permission to delete the intent definition for a domain
+  - **Resource types (\*required):** [intents\*](#list_customer-profiles-resource-intents)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_customer-profiles-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
@@ -943,6 +1013,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_customer-profiles-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
+- **   [GetDomainReplicaDefinition](https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_GetDomainReplicaDefinition.html)  **
+  - **Description:** Grants permission to get a domain replica definition
+  - **Resource types (\*required):** [domains\*](#list_customer-profiles-resource-domains)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_customer-profiles-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
+
 - **   [GetEventStream](https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_GetEventStream.html)  **
   - **Description:** Grants permission to get a specific event stream in a domain
   - **Resource types (\*required):** [event-streams\*](#list_customer-profiles-resource-event-streams)
@@ -964,6 +1040,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [GetIntegration](https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_GetIntegration.html)  **
   - **Description:** Grants permission to get a specific integrations in a domain
   - **Resource types (\*required):** [integrations\*](#list_customer-profiles-resource-integrations)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_customer-profiles-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
+
+- **   [GetIntentDefinition](https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_GetIntentDefinition.html)  **
+  - **Description:** Grants permission to get the intent definition for a domain
+  - **Resource types (\*required):** [intents\*](#list_customer-profiles-resource-intents)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_customer-profiles-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
@@ -1129,6 +1211,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_customer-profiles-aws_ResourceTag___TagKey_)
   - **Access level:** List
 
+- **   [ListDomainReplicaDefinitions](https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_ListDomainReplicaDefinitions.html)  **
+  - **Description:** Grants permission to list the domain replica definitions in a domain
+  - **Resource types (\*required):** [domains\*](#list_customer-profiles-resource-domains)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_customer-profiles-aws_ResourceTag___TagKey_)
+  - **Access level:** List
+
 - **   [ListDomains](https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_ListDomains.html)  **
   - **Description:** Grants permission to list all the domains in an account
   - **Resource types (\*required):** 
@@ -1157,6 +1245,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to list all the integrations in a specific domain
   - **Resource types (\*required):** [domains\*](#list_customer-profiles-resource-domains)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_customer-profiles-aws_ResourceTag___TagKey_)
+  - **Access level:** List
+
+- **   [ListIntentTypes](https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_ListIntentTypes.html)  **
+  - **Description:** Grants permission to list the intent types available in Customer Profiles
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
   - **Access level:** List
 
 - **   [ListObjectTypeAttributeValues](https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_ListObjectTypeAttributeValues.html)  **
@@ -1251,6 +1345,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [event-streams](#list_customer-profiles-resource-event-streams) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_customer-profiles-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [event-triggers](#list_customer-profiles-resource-event-triggers) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_customer-profiles-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [integrations](#list_customer-profiles-resource-integrations) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_customer-profiles-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [intents](#list_customer-profiles-resource-intents) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_customer-profiles-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [layouts](#list_customer-profiles-resource-layouts) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_customer-profiles-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [object-types](#list_customer-profiles-resource-object-types) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_customer-profiles-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [recommender-filters](#list_customer-profiles-resource-recommender-filters) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_customer-profiles-aws_ResourceTag___TagKey_)
@@ -1286,6 +1381,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [PutIntegration](https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_PutIntegration.html)  **
   - **Description:** Grants permission to put a integration in a domain
   - **Resource types (\*required):** [integrations\*](#list_customer-profiles-resource-integrations)
+  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_customer-profiles-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_customer-profiles-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_customer-profiles-aws_TagKeys)
+  - **Access level:** Write
+
+- **   [PutIntentDefinition](https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_PutIntentDefinition.html)  **
+  - **Description:** Grants permission to create or update the intent definition for a domain
+  - **Resource types (\*required):** [intents\*](#list_customer-profiles-resource-intents)
   - **Condition keys:** [aws:RequestTag/${TagKey}](#list_customer-profiles-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_customer-profiles-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_customer-profiles-aws_TagKeys)
   - **Access level:** Write
 
@@ -1345,6 +1446,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [event-streams](#list_customer-profiles-resource-event-streams) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_customer-profiles-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_customer-profiles-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_customer-profiles-aws_TagKeys)
   - **Resource types (\*required):** [event-triggers](#list_customer-profiles-resource-event-triggers) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_customer-profiles-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_customer-profiles-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_customer-profiles-aws_TagKeys)
   - **Resource types (\*required):** [integrations](#list_customer-profiles-resource-integrations) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_customer-profiles-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_customer-profiles-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_customer-profiles-aws_TagKeys)
+  - **Resource types (\*required):** [intents](#list_customer-profiles-resource-intents) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_customer-profiles-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_customer-profiles-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_customer-profiles-aws_TagKeys)
   - **Resource types (\*required):** [layouts](#list_customer-profiles-resource-layouts) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_customer-profiles-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_customer-profiles-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_customer-profiles-aws_TagKeys)
   - **Resource types (\*required):** [object-types](#list_customer-profiles-resource-object-types) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_customer-profiles-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_customer-profiles-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_customer-profiles-aws_TagKeys)
   - **Resource types (\*required):** [recommender-filters](#list_customer-profiles-resource-recommender-filters) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_customer-profiles-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_customer-profiles-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_customer-profiles-aws_TagKeys)
@@ -1361,6 +1463,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [event-streams](#list_customer-profiles-resource-event-streams) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_customer-profiles-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_customer-profiles-aws_TagKeys)
   - **Resource types (\*required):** [event-triggers](#list_customer-profiles-resource-event-triggers) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_customer-profiles-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_customer-profiles-aws_TagKeys)
   - **Resource types (\*required):** [integrations](#list_customer-profiles-resource-integrations) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_customer-profiles-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_customer-profiles-aws_TagKeys)
+  - **Resource types (\*required):** [intents](#list_customer-profiles-resource-intents) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_customer-profiles-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_customer-profiles-aws_TagKeys)
   - **Resource types (\*required):** [layouts](#list_customer-profiles-resource-layouts) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_customer-profiles-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_customer-profiles-aws_TagKeys)
   - **Resource types (\*required):** [object-types](#list_customer-profiles-resource-object-types) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_customer-profiles-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_customer-profiles-aws_TagKeys)
   - **Resource types (\*required):** [recommender-filters](#list_customer-profiles-resource-recommender-filters) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_customer-profiles-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_customer-profiles-aws_TagKeys)
@@ -1384,6 +1487,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [UpdateDomainLayout](https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_UpdateDomainLayout.html)  **
   - **Description:** Grants permission to update a layout in the domain
   - **Resource types (\*required):** [layouts\*](#list_customer-profiles-resource-layouts)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_customer-profiles-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [UpdateDomainReplicaDefinition](https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_UpdateDomainReplicaDefinition.html)  **
+  - **Description:** Grants permission to update a domain replica definition
+  - **Resource types (\*required):** [domains\*](#list_customer-profiles-resource-domains)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_customer-profiles-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
@@ -1444,6 +1553,7 @@ The following resource types are defined by this service and can be used in the 
 |  [event-streams](https://docs.aws.amazon.com/customerprofiles/latest/APIReference/)  | arn:${Partition}:profile:${Region}:${Account}:domains/${DomainName}/event-streams/${EventStreamName} | [aws:ResourceTag/${TagKey}](#list_customer-profiles-aws_ResourceTag___TagKey_) | 
 |  [event-triggers](https://docs.aws.amazon.com/customerprofiles/latest/APIReference/)  | arn:${Partition}:profile:${Region}:${Account}:domains/${DomainName}/event-triggers/${EventTriggerName} | [aws:ResourceTag/${TagKey}](#list_customer-profiles-aws_ResourceTag___TagKey_) | 
 |  [integrations](https://docs.aws.amazon.com/customerprofiles/latest/APIReference/)  | arn:${Partition}:profile:${Region}:${Account}:domains/${DomainName}/integrations/${Uri} | [aws:ResourceTag/${TagKey}](#list_customer-profiles-aws_ResourceTag___TagKey_) | 
+|  [intents](https://docs.aws.amazon.com/customerprofiles/latest/APIReference/)  | arn:${Partition}:profile:${Region}:${Account}:domains/${DomainName}/intents/${IntentDomain} | [aws:ResourceTag/${TagKey}](#list_customer-profiles-aws_ResourceTag___TagKey_) | 
 |  [layouts](https://docs.aws.amazon.com/customerprofiles/latest/APIReference/)  | arn:${Partition}:profile:${Region}:${Account}:domains/${DomainName}/layouts/${LayoutDefinitionName} | [aws:ResourceTag/${TagKey}](#list_customer-profiles-aws_ResourceTag___TagKey_) | 
 |  [object-types](https://docs.aws.amazon.com/customerprofiles/latest/APIReference/)  | arn:${Partition}:profile:${Region}:${Account}:domains/${DomainName}/object-types/${ObjectTypeName} | [aws:ResourceTag/${TagKey}](#list_customer-profiles-aws_ResourceTag___TagKey_) | 
 |  [recommender-filters](https://docs.aws.amazon.com/customerprofiles/latest/APIReference/)  | arn:${Partition}:profile:${Region}:${Account}:domains/${DomainName}/recommender-filters/${RecommenderFilterName} | [aws:ResourceTag/${TagKey}](#list_customer-profiles-aws_ResourceTag___TagKey_) | 

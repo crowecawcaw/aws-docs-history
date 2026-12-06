@@ -395,6 +395,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Write
 
+- **   GetConfiguration  **
+  - **SDK client:** appconfigcloudextension
+  - **IAM action:**  [appconfig:GetConfiguration](#list_appconfig-action-GetConfiguration) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
 - **   GetLatestConfiguration  **
   - **SDK client:** appconfigdata
   - **IAM action:**  [appconfig:GetLatestConfiguration](#list_appconfig-action-GetLatestConfiguration) 

@@ -55,6 +55,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Read
 
+- **   GetCertificate  **
+  - **IAM action:**  [sts:GetCertificate](#list_sts-action-GetCertificate) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   GetDelegatedAccessToken  **
   - **IAM action:**  [sts:GetDelegatedAccessToken](#list_sts-action-GetDelegatedAccessToken) 
   - **Condition key:** 
@@ -77,10 +83,22 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Read
 
+- **   GetTrustBundles  **
+  - **IAM action:**  [sts:GetTrustBundles](#list_sts-action-GetTrustBundles) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
 - **   GetWebIdentityToken  **
   - **IAM action:**  [sts:GetWebIdentityToken](#list_sts-action-GetWebIdentityToken)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [sts:SetWebIdentityTokenScope](#list_sts-action-SetWebIdentityTokenScope)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [sts:TagGetWebIdentityToken](#list_sts-action-TagGetWebIdentityToken)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+
+- **   IssueWorkloadIdentityContext  **
+  - **IAM action:**  [sts:IssueWorkloadIdentityContext](#list_sts-action-IssueWorkloadIdentityContext) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
 
 
 
@@ -134,6 +152,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:**  
   - **Access level:** Read
 
+- **   [GetCertificate](https://docs.aws.amazon.com/STS/latest/APIReference/API_GetCertificate.html)  **
+  - **Description:** Grants permission to obtain an X.509 SPIFFE Verifiable Identity Document (X.509-SVID) for the agent or workload identity that the calling session carries
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** Write
+
 - **   [GetDelegatedAccessToken](https://docs.aws.amazon.com/STS/latest/APIReference/API_GetDelegatedAccessToken.html)  **
   - **Description:** Returns temporary security credentials for accessing an AWS account after temporary delegation request approval. This API requires the tradeInToken provided upon request delegation approval and is intended to be used only by Amazon or AWS Partners
   - **Resource types (\*required):** 
@@ -158,10 +182,22 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:**  
   - **Access level:** Read
 
+- **   [GetTrustBundles](https://docs.aws.amazon.com/STS/latest/APIReference/API_GetTrustBundles.html)  **
+  - **Description:** Grants permission to retrieve the trust bundles of a workload identity provider
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** Read
+
 - **   [GetWebIdentityToken](https://docs.aws.amazon.com/STS/latest/APIReference/API_GetWebIdentityToken.html)  **
   - **Description:** Grants permission to obtain a short-lived, publicly verifiable JSON Web Token (JWT) that represents the calling IAM principal's identity
   - **Resource types (\*required):** 
-  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_sts-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_sts-aws_TagKeys)<br />[sts:DurationSeconds](#list_sts-sts_DurationSeconds)<br />[sts:IdentityTokenAudience](#list_sts-sts_IdentityTokenAudience)<br />[sts:IdentityTokenScope](#list_sts-sts_IdentityTokenScope)<br />[sts:SigningAlgorithm](#list_sts-sts_SigningAlgorithm)<br />[sts:SubjectMode](#list_sts-sts_SubjectMode)
+  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_sts-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_sts-aws_TagKeys)<br />[sts:DurationSeconds](#list_sts-sts_DurationSeconds)<br />[sts:IdentityTokenAudience](#list_sts-sts_IdentityTokenAudience)<br />[sts:IdentityTokenScope](#list_sts-sts_IdentityTokenScope)<br />[sts:SigningAlgorithm](#list_sts-sts_SigningAlgorithm)<br />[sts:SubjectMode](#list_sts-sts_SubjectMode)<br />[sts:TokenType](#list_sts-sts_TokenType)
+  - **Access level:** Write
+
+- **   [IssueWorkloadIdentityContext](https://docs.aws.amazon.com/STS/latest/APIReference/API_IssueWorkloadIdentityContext.html)  **
+  - **Description:** Grants permission to issue a context that attaches an agent or workload identity to a role session
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
   - **Access level:** Write
 
 
@@ -336,6 +372,7 @@ AWS Security Token Service defines the following condition keys that can be used
 |   [sts:SourceIdentity](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_sourceidentity)  | Filters access by the source identity that is passed in the request | String | 
 |   [sts:SubjectMode](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_subjectmode)  | Filters access by the subject mode that is passed in the request | String | 
 |   [sts:TaskPolicyArn](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#condition-keys-sts)  | Filters access by TaskPolicyARN | ARN | 
+|   [sts:TokenType](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_tokentype)  | Filters access by the token type that is passed in the request | String | 
 |   [sts:TransitiveTagKeys](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_TransitiveTagKeys)  | Filters access by the transitive tag keys that are passed in the request | ArrayOfString | 
 |   [token.actions.${Domain}.ghe.com:actor](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#condition-keys-wif)  | Filters access by the personal account that initiated the workflow run | String | 
 |   [token.actions.${Domain}.ghe.com:actor\_id](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#condition-keys-wif)  | Filters access by the ID of the personal account that initiated the workflow run | String | 

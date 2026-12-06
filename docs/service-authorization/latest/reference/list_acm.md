@@ -210,6 +210,18 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [acm:CertificateKeyPairOrigin](#list_acm-acm_CertificateKeyPairOrigin)<br />[aws:ResourceTag/${TagKey}](#list_acm-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
+- **   [DeleteMemberCertificate](https://docs.aws.amazon.com/acm/latest/APIReference/API_DeleteMemberCertificate.html)  **
+  - **Description:** Grants permission to delete a certificate in a member account
+  - **Resource types (\*required):** 
+  - **Condition keys:** [acm:MemberAccountId](#list_acm-acm_MemberAccountId)<br />[acm:MemberRegion](#list_acm-acm_MemberRegion)<br />[acm:MemberResourceArn](#list_acm-acm_MemberResourceArn)
+  - **Access level:** Write
+
+- **   [DeleteMemberCertificateAuthority](https://docs.aws.amazon.com/acm/latest/APIReference/API_DeleteMemberCertificateAuthority.html)  **
+  - **Description:** Grants permission to delete a certificate authority in a member account
+  - **Resource types (\*required):** 
+  - **Condition keys:** [acm:MemberAccountId](#list_acm-acm_MemberAccountId)<br />[acm:MemberRegion](#list_acm-acm_MemberRegion)<br />[acm:MemberResourceArn](#list_acm-acm_MemberResourceArn)
+  - **Access level:** Write
+
 - **   [DescribeAcmeAccount](https://docs.aws.amazon.com/acm/latest/APIReference/API_DescribeAcmeAccount.html)  **
   - **Description:** Grants permission to retrieve details of an ACME account
   - **Resource types (\*required):** [acme-endpoint\*](#list_acm-resource-acme-endpoint)
@@ -264,6 +276,18 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_acm-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
+- **   [GetInventoryConfiguration](https://docs.aws.amazon.com/acm/latest/APIReference/API_GetInventoryConfiguration.html)  **
+  - **Description:** Grants permission to retrieve the certificate inventory configuration for the organization
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** Read
+
+- **   [GetInventoryInsights](https://docs.aws.amazon.com/acm/latest/APIReference/API_GetInventoryInsights.html)  **
+  - **Description:** Grants permission to retrieve certificate inventory insights for the organization
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** Read
+
 - **   [ImportCertificate](https://docs.aws.amazon.com/acm/latest/APIReference/API_ImportCertificate.html)  **
   - **Description:** Grants permission to import a 3rd party certificate into AWS Certificate Manager (ACM)
   - **Resource types (\*required):** [certificate\*](#list_acm-resource-certificate)
@@ -306,6 +330,24 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:**  
   - **Access level:** List
 
+- **   [ListInventoryFindings](https://docs.aws.amazon.com/acm/latest/APIReference/API_ListInventoryFindings.html)  **
+  - **Description:** Grants permission to retrieve certificate inventory health findings for the organization
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** Read
+
+- **   [ListInventoryRelatedResources](https://docs.aws.amazon.com/acm/latest/APIReference/API_ListInventoryRelatedResources.html)  **
+  - **Description:** Grants permission to list related resources for a certificate in the organization inventory
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** List
+
+- **   [ListInventoryUsages](https://docs.aws.amazon.com/acm/latest/APIReference/API_ListInventoryUsages.html)  **
+  - **Description:** Grants permission to list certificate usages in the organization inventory
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** List
+
 - **   [ListTagsForCertificate](https://docs.aws.amazon.com/acm/latest/APIReference/API_ListTagsForCertificate.html)  **
   - **Description:** Grants permission to lists the tags that have been associated with a certificate
   - **Resource types (\*required):** [certificate\*](#list_acm-resource-certificate)
@@ -325,6 +367,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:**  
   - **Access level:** Write
 
+- **   [PutInventoryConfiguration](https://docs.aws.amazon.com/acm/latest/APIReference/API_PutInventoryConfiguration.html)  **
+  - **Description:** Grants permission to update the certificate inventory configuration for the organization
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** Write
+
 - **   [RemoveTagsFromCertificate](https://docs.aws.amazon.com/acm/latest/APIReference/API_RemoveTagsFromCertificate.html)  **
   - **Description:** Grants permission to remove one or more tags from a certificate
   - **Resource types (\*required):** [certificate\*](#list_acm-resource-certificate)
@@ -337,6 +385,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_acm-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
+- **   [RenewMemberCertificate](https://docs.aws.amazon.com/acm/latest/APIReference/API_RenewMemberCertificate.html)  **
+  - **Description:** Grants permission to renew a certificate in a member account
+  - **Resource types (\*required):** 
+  - **Condition keys:** [acm:MemberAccountId](#list_acm-acm_MemberAccountId)<br />[acm:MemberRegion](#list_acm-acm_MemberRegion)<br />[acm:MemberResourceArn](#list_acm-acm_MemberResourceArn)
+  - **Access level:** Write
+
 - **   [RequestCertificate](https://docs.aws.amazon.com/acm/latest/APIReference/API_RequestCertificate.html)  **
   - **Description:** Grants permission to requests a public or private certificate
   - **Resource types (\*required):** 
@@ -347,6 +401,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to resend an email to request domain ownership validation
   - **Resource types (\*required):** [certificate\*](#list_acm-resource-certificate)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_acm-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [RestoreMemberCertificateAuthority](https://docs.aws.amazon.com/acm/latest/APIReference/API_RestoreMemberCertificateAuthority.html)  **
+  - **Description:** Grants permission to restore a certificate authority in a member account
+  - **Resource types (\*required):** 
+  - **Condition keys:** [acm:MemberAccountId](#list_acm-acm_MemberAccountId)<br />[acm:MemberRegion](#list_acm-acm_MemberRegion)<br />[acm:MemberResourceArn](#list_acm-acm_MemberResourceArn)
   - **Access level:** Write
 
 - **   [RevokeAcmeAccount](https://docs.aws.amazon.com/acm/latest/APIReference/API_RevokeAcmeAccount.html)  **
@@ -367,8 +427,26 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [acm:CertificateKeyPairOrigin](#list_acm-acm_CertificateKeyPairOrigin)<br />[acm:DomainNames](#list_acm-acm_DomainNames)<br />[aws:ResourceTag/${TagKey}](#list_acm-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
+- **   [RevokeMemberCertificate](https://docs.aws.amazon.com/acm/latest/APIReference/API_RevokeMemberCertificate.html)  **
+  - **Description:** Grants permission to revoke a certificate in a member account
+  - **Resource types (\*required):** 
+  - **Condition keys:** [acm:MemberAccountId](#list_acm-acm_MemberAccountId)<br />[acm:MemberRegion](#list_acm-acm_MemberRegion)<br />[acm:MemberResourceArn](#list_acm-acm_MemberResourceArn)
+  - **Access level:** Write
+
+- **   [RevokeMemberIssuedCertificate](https://docs.aws.amazon.com/acm/latest/APIReference/API_RevokeMemberIssuedCertificate.html)  **
+  - **Description:** Grants permission to revoke a certificate issued by a certificate authority in a member account
+  - **Resource types (\*required):** 
+  - **Condition keys:** [acm:MemberAccountId](#list_acm-acm_MemberAccountId)<br />[acm:MemberRegion](#list_acm-acm_MemberRegion)<br />[acm:MemberResourceArn](#list_acm-acm_MemberResourceArn)
+  - **Access level:** Write
+
 - **   [SearchCertificates](https://docs.aws.amazon.com/acm/latest/APIReference/API_SearchCertificates.html)  **
   - **Description:** Grants permission to retrieve a list of certificates matching search criteria
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** List
+
+- **   [SearchInventory](https://docs.aws.amazon.com/acm/latest/APIReference/API_SearchInventory.html)  **
+  - **Description:** Grants permission to search certificate inventory across the organization
   - **Resource types (\*required):** 
   - **Condition keys:**  
   - **Access level:** List
@@ -411,6 +489,18 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [acm:ValidationMethod](#list_acm-acm_ValidationMethod)<br />[aws:ResourceTag/${TagKey}](#list_acm-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
+- **   [UpdateMemberCertificateAuthority](https://docs.aws.amazon.com/acm/latest/APIReference/API_UpdateMemberCertificateAuthority.html)  **
+  - **Description:** Grants permission to update a certificate authority in a member account
+  - **Resource types (\*required):** 
+  - **Condition keys:** [acm:MemberAccountId](#list_acm-acm_MemberAccountId)<br />[acm:MemberRegion](#list_acm-acm_MemberRegion)<br />[acm:MemberResourceArn](#list_acm-acm_MemberResourceArn)
+  - **Access level:** Write
+
+- **   [UpdateMemberCertificateOptions](https://docs.aws.amazon.com/acm/latest/APIReference/API_UpdateMemberCertificateOptions.html)  **
+  - **Description:** Grants permission to update certificate options in a member account
+  - **Resource types (\*required):** 
+  - **Condition keys:** [acm:MemberAccountId](#list_acm-acm_MemberAccountId)<br />[acm:MemberRegion](#list_acm-acm_MemberRegion)<br />[acm:MemberResourceArn](#list_acm-acm_MemberResourceArn)
+  - **Access level:** Write
+
 
 
 ## Resource types defined by AWS Certificate Manager
@@ -442,6 +532,9 @@ AWS Certificate Manager defines the following condition keys that can be used in
 |   [acm:DomainNames](https://docs.aws.amazon.com/acm/latest/userguide/security-iam.html)  | Filters access by domainNames in the request. This key can be used to restrict which domains can be in certificate requests | ArrayOfString | 
 |   [acm:Export](https://docs.aws.amazon.com/acm/latest/userguide/security-iam.html)  | Filters access by the export option in the request. Can be used to restrict creation of certificates that can be exported | String | 
 |   [acm:KeyAlgorithm](https://docs.aws.amazon.com/acm/latest/userguide/security-iam.html)  | Filters access by keyAlgorithm in the request | String | 
+|   [acm:MemberAccountId](https://docs.aws.amazon.com/acm/latest/userguide/security-iam.html)  | Filters access by the account ID of the member account that owns the resource | String | 
+|   [acm:MemberRegion](https://docs.aws.amazon.com/acm/latest/userguide/security-iam.html)  | Filters access by the AWS Region of the resource in the member account | String | 
+|   [acm:MemberResourceArn](https://docs.aws.amazon.com/acm/latest/userguide/security-iam.html)  | Filters access by the ARN of the resource in the member account | ARN | 
 |   [acm:ValidationMethod](https://docs.aws.amazon.com/acm/latest/userguide/security-iam.html)  | Filters access by validationMethod in the request. Default 'EMAIL' if no key is present in the request | String | 
 |   [aws:RequestTag/${TagKey}](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-requesttag)  | Filters access by the presence of tag key-value pairs in the request | String | 
 |   [aws:ResourceTag/${TagKey}](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-resourcetag)  | Filters access by tag key-value pairs attached to the resource | String | 

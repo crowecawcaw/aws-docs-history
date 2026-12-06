@@ -220,6 +220,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Read
 
+- **   ListTagsForResource  **
+  - **IAM action:**  [wickr:ListTagsForResource](#list_wickr-action-ListTagsForResource) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
 - **   ListUsers  **
   - **IAM action:**  [wickr:ListUsers](#list_wickr-action-ListUsers) 
   - **Condition key:** 
@@ -243,6 +249,18 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
+
+- **   TagResource  **
+  - **IAM action:**  [wickr:TagResource](#list_wickr-action-TagResource) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Tagging, Write
+
+- **   UntagResource  **
+  - **IAM action:**  [wickr:UntagResource](#list_wickr-action-UntagResource) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Tagging, Write
 
 - **   UpdateBot  **
   - **IAM action:**  [wickr:UpdateBot](#list_wickr-action-UpdateBot) 

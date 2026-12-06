@@ -37,10 +37,6 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [kinesisanalytics:AddApplicationOutput](#list_kinesisanalytics-action-AddApplicationOutput)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** kinesisanalytics.amazonaws.com / **Access level:** Write
 
-- **   AddApplicationReferenceDataSource  **
-  - **IAM action:**  [kinesisanalytics:AddApplicationReferenceDataSource](#list_kinesisanalytics-action-AddApplicationReferenceDataSource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
-  - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** kinesisanalytics.amazonaws.com / **Access level:** Write
-
 - **   CreateApplication  **
   - **IAM action:**  [kinesisanalytics:CreateApplication](#list_kinesisanalytics-action-CreateApplication)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [kinesisanalytics:TagResource](#list_kinesisanalytics-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write

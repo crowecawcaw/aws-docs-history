@@ -24,6 +24,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 
 
+- **   AnalyzeAccess  **
+  - **IAM action:**  [lakeformation:AnalyzeAccess](#list_lakeformation-action-AnalyzeAccess) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
 - **   AttachRLSPolicy  **
   - **IAM action:**  [lakeformation:AttachRLSPolicy](#list_lakeformation-action-AttachRLSPolicy) 
   - **Condition key:** 
@@ -175,10 +181,8 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Access level:** Write
 
 - **   GetTemporaryGlueFunctionCredentials  **
-  - **IAM action:**  [lakeformation:GetDataAccess](#list_lakeformation-action-GetDataAccess) 
-  - **Condition key:** 
-  - **Possible value(s):** 
-  - **Access level:** Write
+  - **IAM action:**  [lakeformation:GetDataAccess](#list_lakeformation-action-GetDataAccess)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [lakeformation:GetTemporaryGlueFunctionCredentials](#list_lakeformation-action-GetTemporaryGlueFunctionCredentials)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
 
 - **   GetWorkUnitResults  **
   - **IAM action:**  [lakeformation:GetWorkUnitResults](#list_lakeformation-action-GetWorkUnitResults) 
@@ -276,6 +280,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
 | Actions | Description | Resource types (\*required) | Condition keys | Access level | 
 | --- | --- | --- | --- | --- | 
 |   [AddLFTagsToResource](https://docs.aws.amazon.com/lake-formation/latest/APIReference/API_AddLFTagsToResource.html)  | Grants permission to attach Lake Formation tags to catalog resources |  |   | Tagging, Write | 
+|   [AnalyzeAccess](https://docs.aws.amazon.com/lake-formation/latest/APIReference/API_AnalyzeAccess.html)  | Grants permission to analyze a principal's effective Lake Formation permissions on a resource |  |   | Read | 
 |   [AttachRLSPolicy](https://docs.aws.amazon.com/lake-formation/latest/APIReference/API_AttachRLSPolicy.html)  | Grants permission to attach a Lake Formation row-level security policy to a resource for one or more principals |  |   | Permissions management, Write | 
 |   [BatchGrantPermissions](https://docs.aws.amazon.com/lake-formation/latest/APIReference/API_BatchGrantPermissions.html)  | Grants permission to data lake permissions to one or more principals in a batch |  |   | Permissions management, Write | 
 |   [BatchRevokePermissions](https://docs.aws.amazon.com/lake-formation/latest/APIReference/API_BatchRevokePermissions.html)  | Grants permission to revoke data lake permissions from one or more principals in a batch |  |   | Permissions management, Write | 
@@ -312,6 +317,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
 |   [GetRLSPolicy](https://docs.aws.amazon.com/lake-formation/latest/APIReference/API_GetRLSPolicy.html)  | Grants permission to retrieve a Lake Formation row-level security policy |  |   | Read | 
 |   [GetResourceLFTags](https://docs.aws.amazon.com/lake-formation/latest/APIReference/API_GetResourceLFTags.html)  | Grants permission to retrieve lakeformation tags on a catalog resource |  |   | Read | 
 |   [GetTableObjects](https://docs.aws.amazon.com/lake-formation/latest/APIReference/API_GetTableObjects.html)  | Grants permission to retrieve objects from a table |  |   | Read | 
+|   [GetTemporaryGlueFunctionCredentials](https://docs.aws.amazon.com/lake-formation/latest/APIReference/API_GetTemporaryGlueFunctionCredentials.html)  | Grants permission to get temporary credentials to download the artifacts of a Glue user-defined function through Lake Formation |  |   | Read | 
 |   [GetTemporaryGluePartitionCredentials](https://docs.aws.amazon.com/lake-formation/latest/APIReference/API_GetTemporaryGluePartitionCredentials.html)  | Grants permission to get temporary credentials to access Glue partition data through Lake Formation |  |   | Read | 
 |   [GetTemporaryGlueTableCredentials](https://docs.aws.amazon.com/lake-formation/latest/APIReference/API_GetTemporaryGlueTableCredentials.html)  | Grants permission to get temporary credentials to access Glue table data through Lake Formation |  |   | Read | 
 |   [GetWorkUnitResults](https://docs.aws.amazon.com/lake-formation/latest/APIReference/API_GetWorkUnitResults.html)  | Grants permission to retrieve the results for the given work units |  |   | Read | 

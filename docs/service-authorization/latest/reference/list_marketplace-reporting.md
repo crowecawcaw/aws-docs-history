@@ -24,11 +24,51 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 
 
+- **   CreateDataSubscription  **
+  - **IAM action:**  [aws-marketplace:CreateDataSubscription](https://docs.aws.amazon.com/marketplace/latest/userguide/data-subscriptions.html) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteDataSubscription  **
+  - **IAM action:**  [aws-marketplace:DeleteDataSubscription](https://docs.aws.amazon.com/marketplace/latest/userguide/data-subscriptions.html) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   GetBuyerDashboard  **
   - **IAM action:**  [aws-marketplace:GetBuyerDashboard](#list_marketplace-reporting-action-GetBuyerDashboard) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Read
+
+- **   GetDataSubscription  **
+  - **IAM action:**  [aws-marketplace:GetDataSubscription](https://docs.aws.amazon.com/marketplace/latest/userguide/data-subscriptions.html)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
+  - **IAM action:**  [aws-marketplace:GetSellerReportingData](https://docs.aws.amazon.com/marketplace/latest/userguide/reports-and-data-feed.html)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
+
+- **   ListDataSubscriptions  **
+  - **IAM action:**  [aws-marketplace:ListDataSubscriptions](https://docs.aws.amazon.com/marketplace/latest/userguide/data-subscriptions.html) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListTagsForResource  **
+  - **IAM action:**  [aws-marketplace:ListTagsForResource](https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/API_ListTagsForResource.html) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   TagResource  **
+  - **IAM action:**  [aws-marketplace:TagResource](https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/API_TagResource.html) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Tagging, Write
+
+- **   UntagResource  **
+  - **IAM action:**  [aws-marketplace:UntagResource](https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/API_UntagResource.html) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Tagging, Write
 
 
 

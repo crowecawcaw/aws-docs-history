@@ -11,10 +11,500 @@ References:
 + View the [programmatic service authorization reference](https://servicereference.us-east-1.amazonaws.com/v1/amplifygen3/amplifygen3.json) for this service.
 
 **Topics**
++ [API operations defined by AWS Amplify Gen 3](#list_amplifygen3-operations)
 + [Actions defined by AWS Amplify Gen 3](#list_amplifygen3-actions-as-permissions)
 + [Permission-only actions for AWS Amplify Gen 3](#list_amplifygen3-permission-only-actions)
 + [Resource types defined by AWS Amplify Gen 3](#list_amplifygen3-resources-for-iam-policies)
 + [Condition keys for AWS Amplify Gen 3](#list_amplifygen3-policy-keys)
+
+## API operations defined by AWS Amplify Gen 3
+<a name="list_amplifygen3-operations"></a>
+
+The following table maps API operations to the IAM actions they authorize. Only condition keys that have static values for the given API and action are listed; for the full set of condition keys supported by each action, see the [Actions table](#list_amplifygen3-actions-as-permissions).
+
+
+
+
+- **   AcceptForkPullRequestDeployment  **
+  - **IAM action:**  [amplifygen3:AcceptForkPullRequestDeployment](#list_amplifygen3-action-AcceptForkPullRequestDeployment) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   CreateApp  **
+  - **IAM action:**  [amplifygen3:CreateApp](#list_amplifygen3-action-CreateApp)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [amplifygen3:TagResource](#list_amplifygen3-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+  - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** amplifygen3.amazonaws.com / **Access level:** Write
+
+- **   CreateDeployment  **
+  - **IAM action:**  [amplifygen3:CreateDeployment](#list_amplifygen3-action-CreateDeployment)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [amplifygen3:TagResource](#list_amplifygen3-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+
+- **   CreateDomainAssociation  **
+  - **IAM action:**  [amplifygen3:CreateDomainAssociation](#list_amplifygen3-action-CreateDomainAssociation)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [amplifygen3:TagResource](#list_amplifygen3-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+
+- **   CreateEnvironment  **
+  - **IAM action:**  [amplifygen3:CreateEnvironment](#list_amplifygen3-action-CreateEnvironment)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [amplifygen3:TagResource](#list_amplifygen3-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+  - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** amplifygen3.amazonaws.com / **Access level:** Write
+
+- **   CreateIntegrationConfiguration  **
+  - **IAM action:**  [amplifygen3:CreateIntegrationConfiguration](#list_amplifygen3-action-CreateIntegrationConfiguration)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [amplifygen3:TagResource](#list_amplifygen3-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+
+- **   CreateIntegrationConnection  **
+  - **IAM action:**  [amplifygen3:CreateIntegrationConnection](#list_amplifygen3-action-CreateIntegrationConnection) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   CreateNetworkConnector  **
+  - **IAM action:**  [amplifygen3:CreateNetworkConnector](#list_amplifygen3-action-CreateNetworkConnector)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [amplifygen3:TagResource](#list_amplifygen3-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+  - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** amplifygen3.amazonaws.com / **Access level:** Write
+
+- **   CreateSourceUpload  **
+  - **IAM action:**  [amplifygen3:CreateSourceUpload](#list_amplifygen3-action-CreateSourceUpload) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteAlias  **
+  - **IAM action:**  [amplifygen3:DeleteAlias](#list_amplifygen3-action-DeleteAlias) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteApp  **
+  - **IAM action:**  [amplifygen3:DeleteApp](#list_amplifygen3-action-DeleteApp) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteBackendFromApp  **
+  - **IAM action:**  [amplifygen3:DeleteBackendFromApp](#list_amplifygen3-action-DeleteBackendFromApp) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteBranch  **
+  - **IAM action:**  [amplifygen3:DeleteBranch](#list_amplifygen3-action-DeleteBranch) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteDeployment  **
+  - **IAM action:**  [amplifygen3:DeleteDeployment](#list_amplifygen3-action-DeleteDeployment) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteDomainAssociation  **
+  - **IAM action:**  [amplifygen3:DeleteDomainAssociation](#list_amplifygen3-action-DeleteDomainAssociation) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteEnvironment  **
+  - **IAM action:**  [amplifygen3:DeleteEnvironment](#list_amplifygen3-action-DeleteEnvironment) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteEnvironmentVariables  **
+  - **IAM action:**  [amplifygen3:DeleteEnvironmentVariables](#list_amplifygen3-action-DeleteEnvironmentVariables) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteGitConnection  **
+  - **IAM action:**  [amplifygen3:DeleteGitConnection](#list_amplifygen3-action-DeleteGitConnection) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteIdentityProviderConfig  **
+  - **IAM action:**  [amplifygen3:DeleteIdentityProviderConfig](#list_amplifygen3-action-DeleteIdentityProviderConfig) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteIntegrationConfiguration  **
+  - **IAM action:**  [amplifygen3:DeleteIntegrationConfiguration](#list_amplifygen3-action-DeleteIntegrationConfiguration) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteIntegrationConnection  **
+  - **IAM action:**  [amplifygen3:DeleteIntegrationConnection](#list_amplifygen3-action-DeleteIntegrationConnection) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteNetworkConnector  **
+  - **IAM action:**  [amplifygen3:DeleteNetworkConnector](#list_amplifygen3-action-DeleteNetworkConnector) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteSourceUpload  **
+  - **IAM action:**  [amplifygen3:DeleteSourceUpload](#list_amplifygen3-action-DeleteSourceUpload) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DisableAccessControl  **
+  - **IAM action:**  [amplifygen3:DisableAccessControl](#list_amplifygen3-action-DisableAccessControl) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   EnableAccessControl  **
+  - **IAM action:**  [amplifygen3:EnableAccessControl](#list_amplifygen3-action-EnableAccessControl) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   GetAccessControl  **
+  - **IAM action:**  [amplifygen3:GetAccessControl](#list_amplifygen3-action-GetAccessControl) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetAlias  **
+  - **IAM action:**  [amplifygen3:GetAlias](#list_amplifygen3-action-GetAlias) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetApiKey  **
+  - **IAM action:**  [amplifygen3:GetApiKey](#list_amplifygen3-action-GetApiKey) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetApp  **
+  - **IAM action:**  [amplifygen3:GetApp](#list_amplifygen3-action-GetApp) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetBranch  **
+  - **IAM action:**  [amplifygen3:GetBranch](#list_amplifygen3-action-GetBranch) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetDeployment  **
+  - **IAM action:**  [amplifygen3:GetDeployment](#list_amplifygen3-action-GetDeployment) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetDomainAssociation  **
+  - **IAM action:**  [amplifygen3:GetDomainAssociation](#list_amplifygen3-action-GetDomainAssociation) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetDomainConnectUrl  **
+  - **IAM action:**  [amplifygen3:GetDomainConnectUrl](#list_amplifygen3-action-GetDomainConnectUrl) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetEnvironment  **
+  - **IAM action:**  [amplifygen3:GetEnvironment](#list_amplifygen3-action-GetEnvironment) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetEnvironmentsForNetworkConnector  **
+  - **IAM action:**  [amplifygen3:GetEnvironmentsForNetworkConnector](#list_amplifygen3-action-GetEnvironmentsForNetworkConnector) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   GetFile  **
+  - **IAM action:**  [amplifygen3:GetFile](#list_amplifygen3-action-GetFile) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetFolder  **
+  - **IAM action:**  [amplifygen3:GetFolder](#list_amplifygen3-action-GetFolder) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetIdentityProviderConfig  **
+  - **IAM action:**  [amplifygen3:GetIdentityProviderConfig](#list_amplifygen3-action-GetIdentityProviderConfig) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetIntegrationConfiguration  **
+  - **IAM action:**  [amplifygen3:GetIntegrationConfiguration](#list_amplifygen3-action-GetIntegrationConfiguration) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetIntegrationConnection  **
+  - **IAM action:**  [amplifygen3:GetIntegrationConnection](#list_amplifygen3-action-GetIntegrationConnection) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetNetworkConnector  **
+  - **IAM action:**  [amplifygen3:GetNetworkConnector](#list_amplifygen3-action-GetNetworkConnector) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetRestoreWindow  **
+  - **IAM action:**  [amplifygen3:GetRestoreWindow](#list_amplifygen3-action-GetRestoreWindow) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetSourceUpload  **
+  - **IAM action:**  [amplifygen3:GetSourceUpload](#list_amplifygen3-action-GetSourceUpload) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   ListAccessControls  **
+  - **IAM action:**  [amplifygen3:ListAccessControls](#list_amplifygen3-action-ListAccessControls) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListAliases  **
+  - **IAM action:**  [amplifygen3:ListAliases](#list_amplifygen3-action-ListAliases) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListApiKeys  **
+  - **IAM action:**  [amplifygen3:ListApiKeys](#list_amplifygen3-action-ListApiKeys) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListApps  **
+  - **IAM action:**  [amplifygen3:ListApps](#list_amplifygen3-action-ListApps) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListBranches  **
+  - **IAM action:**  [amplifygen3:ListBranches](#list_amplifygen3-action-ListBranches) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListDeploymentsForApp  **
+  - **IAM action:**  [amplifygen3:ListDeploymentsForApp](#list_amplifygen3-action-ListDeploymentsForApp) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListDeploymentsForEnvironment  **
+  - **IAM action:**  [amplifygen3:ListDeploymentsForEnvironment](#list_amplifygen3-action-ListDeploymentsForEnvironment) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListDomainAssociationsForAccount  **
+  - **IAM action:**  [amplifygen3:ListDomainAssociationsForAccount](#list_amplifygen3-action-ListDomainAssociationsForAccount) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListDomainAssociationsForApp  **
+  - **IAM action:**  [amplifygen3:ListDomainAssociationsForApp](#list_amplifygen3-action-ListDomainAssociationsForApp) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListEnvironmentVariables  **
+  - **IAM action:**  [amplifygen3:ListEnvironmentVariables](#list_amplifygen3-action-ListEnvironmentVariables) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   ListEnvironments  **
+  - **IAM action:**  [amplifygen3:ListEnvironments](#list_amplifygen3-action-ListEnvironments) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListGitBranches  **
+  - **IAM action:**  [amplifygen3:ListGitBranches](#list_amplifygen3-action-ListGitBranches) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListGitConnections  **
+  - **IAM action:**  [amplifygen3:ListGitConnections](#list_amplifygen3-action-ListGitConnections) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListIntegrationConfigurations  **
+  - **IAM action:**  [amplifygen3:ListIntegrationConfigurations](#list_amplifygen3-action-ListIntegrationConfigurations) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListIntegrationConnections  **
+  - **IAM action:**  [amplifygen3:ListIntegrationConnections](#list_amplifygen3-action-ListIntegrationConnections) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListIntegrationTypes  **
+  - **IAM action:**  [amplifygen3:ListIntegrationTypes](#list_amplifygen3-action-ListIntegrationTypes) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListNetworkConnectors  **
+  - **IAM action:**  [amplifygen3:ListNetworkConnectors](#list_amplifygen3-action-ListNetworkConnectors) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListPlanViolations  **
+  - **IAM action:**  [amplifygen3:ListPlanViolations](#list_amplifygen3-action-ListPlanViolations) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   ListRepositories  **
+  - **IAM action:**  [amplifygen3:ListRepositories](#list_amplifygen3-action-ListRepositories) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListSourceUploads  **
+  - **IAM action:**  [amplifygen3:ListSourceUploads](#list_amplifygen3-action-ListSourceUploads) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListTagsForResource  **
+  - **IAM action:**  [amplifygen3:ListTagsForResource](#list_amplifygen3-action-ListTagsForResource) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   PutEnvironmentVariables  **
+  - **IAM action:**  [amplifygen3:PutEnvironmentVariables](#list_amplifygen3-action-PutEnvironmentVariables) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   PutIdentityProviderConfig  **
+  - **IAM action:**  [amplifygen3:PutIdentityProviderConfig](#list_amplifygen3-action-PutIdentityProviderConfig) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   ResetCache  **
+  - **IAM action:**  [amplifygen3:ResetCache](#list_amplifygen3-action-ResetCache) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   RestoreBranch  **
+  - **IAM action:**  [amplifygen3:RestoreBranch](#list_amplifygen3-action-RestoreBranch) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   ResumeBackend  **
+  - **IAM action:**  [amplifygen3:ResumeBackend](#list_amplifygen3-action-ResumeBackend) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   RevokeApiKey  **
+  - **IAM action:**  [amplifygen3:RevokeApiKey](#list_amplifygen3-action-RevokeApiKey) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   RotateIdentityProviderSecret  **
+  - **IAM action:**  [amplifygen3:RotateIdentityProviderSecret](#list_amplifygen3-action-RotateIdentityProviderSecret) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   StartAuthorizationFlow  **
+  - **IAM action:**  [amplifygen3:StartAuthorizationFlow](#list_amplifygen3-action-StartAuthorizationFlow) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   StartCacheRevalidation  **
+  - **IAM action:**  [amplifygen3:StartCacheRevalidation](#list_amplifygen3-action-StartCacheRevalidation) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   TagResource  **
+  - **IAM action:**  [amplifygen3:TagResource](#list_amplifygen3-action-TagResource) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Tagging, Write
+
+- **   UntagResource  **
+  - **IAM action:**  [amplifygen3:UntagResource](#list_amplifygen3-action-UntagResource) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Tagging, Write
+
+- **   UpdateAccessControl  **
+  - **IAM action:**  [amplifygen3:UpdateAccessControl](#list_amplifygen3-action-UpdateAccessControl) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   UpdateAliasRouting  **
+  - **IAM action:**  [amplifygen3:UpdateAliasRouting](#list_amplifygen3-action-UpdateAliasRouting) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   UpdateApp  **
+  - **IAM action:**  [amplifygen3:UpdateApp](#list_amplifygen3-action-UpdateApp) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   UpdateDomainAssociation  **
+  - **IAM action:**  [amplifygen3:UpdateDomainAssociation](#list_amplifygen3-action-UpdateDomainAssociation) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   UpdateEnvironment  **
+  - **IAM action:**  [amplifygen3:UpdateEnvironment](#list_amplifygen3-action-UpdateEnvironment)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** amplifygen3.amazonaws.com / **Access level:** Write
+
+- **   UpdateIntegrationConfiguration  **
+  - **IAM action:**  [amplifygen3:UpdateIntegrationConfiguration](#list_amplifygen3-action-UpdateIntegrationConfiguration) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   UpdateNetworkConnector  **
+  - **IAM action:**  [amplifygen3:UpdateNetworkConnector](#list_amplifygen3-action-UpdateNetworkConnector)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** amplifygen3.amazonaws.com / **Access level:** Write
+
+
 
 ## Actions defined by AWS Amplify Gen 3
 <a name="list_amplifygen3-actions-as-permissions"></a>

@@ -98,6 +98,7 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [eks:CreatePodIdentityAssociation](#list_eks-action-CreatePodIdentityAssociation)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [eks:TagResource](#list_eks-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** pods.eks.amazonaws.com / **Access level:** Write
+  - **IAM action:**  [iam:PassWorkloadIdentityTemplate](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_workload-identities.html#pass-workload-identity-template)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
 
 - **   DeleteAccessEntry  **
   - **IAM action:**  [eks:DeleteAccessEntry](#list_eks-action-DeleteAccessEntry) 
@@ -426,6 +427,7 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   UpdatePodIdentityAssociation  **
   - **IAM action:**  [eks:UpdatePodIdentityAssociation](#list_eks-action-UpdatePodIdentityAssociation)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** pods.eks.amazonaws.com / **Access level:** Write
+  - **IAM action:**  [iam:PassWorkloadIdentityTemplate](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_workload-identities.html#pass-workload-identity-template)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
 
 
 

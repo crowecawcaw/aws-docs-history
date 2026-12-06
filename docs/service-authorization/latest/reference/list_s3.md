@@ -1706,6 +1706,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [bucket](#list_s3-resource-bucket) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_s3-aws_ResourceTag___TagKey_)<br />[s3:authType](#list_s3-s3_authType)<br />[s3:BucketTag/${TagKey}](#list_s3-s3_BucketTag___TagKey_)<br />[s3:ResourceAccount](#list_s3-s3_ResourceAccount)<br />[s3:signatureAge](#list_s3-s3_signatureAge)<br />[s3:signatureversion](#list_s3-s3_signatureversion)<br />[s3:TlsVersion](#list_s3-s3_TlsVersion)<br />[s3:x-amz-content-sha256](#list_s3-s3_x-amz-content-sha256)
   - **Access level:** Read
 
+- **   [GetBucketDefaultStorageClass](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketDefaultStorageClass.html)  **
+  - **Description:** Grants permission to return the default storage class configuration of an Amazon S3 bucket
+  - **Resource types (\*required):** [bucket\*](#list_s3-resource-bucket)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_s3-aws_ResourceTag___TagKey_)<br />[s3:authType](#list_s3-s3_authType)<br />[s3:BucketTag/${TagKey}](#list_s3-s3_BucketTag___TagKey_)<br />[s3:ResourceAccount](#list_s3-s3_ResourceAccount)<br />[s3:signatureAge](#list_s3-s3_signatureAge)<br />[s3:signatureversion](#list_s3-s3_signatureversion)<br />[s3:TlsVersion](#list_s3-s3_TlsVersion)<br />[s3:x-amz-content-sha256](#list_s3-s3_x-amz-content-sha256)
+  - **Access level:** Read
+
 - **   [GetBucketLocation](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketLocation.html)  **
   - **Description:** Grants permission to return the Region that an Amazon S3 bucket resides in
   - **Resource types (\*required):** [accesspoint](#list_s3-resource-accesspoint) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_s3-aws_ResourceTag___TagKey_)<br />[s3:AccessPointNetworkOrigin](#list_s3-s3_AccessPointNetworkOrigin)<br />[s3:AccessPointTag/${TagKey}](#list_s3-s3_AccessPointTag___TagKey_)<br />[s3:authType](#list_s3-s3_authType)<br />[s3:DataAccessPointAccount](#list_s3-s3_DataAccessPointAccount)<br />[s3:DataAccessPointArn](#list_s3-s3_DataAccessPointArn)<br />[s3:ResourceAccount](#list_s3-s3_ResourceAccount)<br />[s3:signatureAge](#list_s3-s3_signatureAge)<br />[s3:signatureversion](#list_s3-s3_signatureversion)<br />[s3:TlsVersion](#list_s3-s3_TlsVersion)<br />[s3:x-amz-content-sha256](#list_s3-s3_x-amz-content-sha256)
@@ -1794,6 +1800,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to return the default encryption configuration an Amazon S3 bucket
   - **Resource types (\*required):** [bucket\*](#list_s3-resource-bucket)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_s3-aws_ResourceTag___TagKey_)<br />[s3:authType](#list_s3-s3_authType)<br />[s3:BucketTag/${TagKey}](#list_s3-s3_BucketTag___TagKey_)<br />[s3:ResourceAccount](#list_s3-s3_ResourceAccount)<br />[s3:signatureAge](#list_s3-s3_signatureAge)<br />[s3:signatureversion](#list_s3-s3_signatureversion)<br />[s3:TlsVersion](#list_s3-s3_TlsVersion)<br />[s3:x-amz-content-sha256](#list_s3-s3_x-amz-content-sha256)
+  - **Access level:** Read
+
+- **   [GetIncompleteUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetPart.html)  **
+  - **Description:** Grants permission to retrieve uncommitted data from an in-progress multipart upload
+  - **Resource types (\*required):** [object](#list_s3-resource-object)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_s3-aws_ResourceTag___TagKey_)<br />[s3:authType](#list_s3-s3_authType)<br />[s3:BucketTag/${TagKey}](#list_s3-s3_BucketTag___TagKey_)<br />[s3:ExistingObjectTag/<key>](#list_s3-s3_ExistingObjectTag_key)<br />[s3:ResourceAccount](#list_s3-s3_ResourceAccount)<br />[s3:signatureAge](#list_s3-s3_signatureAge)<br />[s3:signatureversion](#list_s3-s3_signatureversion)<br />[s3:TlsVersion](#list_s3-s3_TlsVersion)<br />[s3:x-amz-content-sha256](#list_s3-s3_x-amz-content-sha256)
   - **Access level:** Read
 
 - **   [GetIntelligentTieringConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketIntelligentTieringConfiguration.html)  **
@@ -2156,6 +2168,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [PutBucketCORS](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketCors.html)  **
   - **Description:** Grants permission to set the CORS configuration for an Amazon S3 bucket
+  - **Resource types (\*required):** [bucket\*](#list_s3-resource-bucket)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_s3-aws_ResourceTag___TagKey_)<br />[s3:authType](#list_s3-s3_authType)<br />[s3:BucketTag/${TagKey}](#list_s3-s3_BucketTag___TagKey_)<br />[s3:ResourceAccount](#list_s3-s3_ResourceAccount)<br />[s3:signatureAge](#list_s3-s3_signatureAge)<br />[s3:signatureversion](#list_s3-s3_signatureversion)<br />[s3:TlsVersion](#list_s3-s3_TlsVersion)<br />[s3:x-amz-content-sha256](#list_s3-s3_x-amz-content-sha256)
+  - **Access level:** Write
+
+- **   [PutBucketDefaultStorageClass](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketDefaultStorageClass.html)  **
+  - **Description:** Grants permission to set the default storage class for an existing Amazon S3 bucket
   - **Resource types (\*required):** [bucket\*](#list_s3-resource-bucket)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_s3-aws_ResourceTag___TagKey_)<br />[s3:authType](#list_s3-s3_authType)<br />[s3:BucketTag/${TagKey}](#list_s3-s3_BucketTag___TagKey_)<br />[s3:ResourceAccount](#list_s3-s3_ResourceAccount)<br />[s3:signatureAge](#list_s3-s3_signatureAge)<br />[s3:signatureversion](#list_s3-s3_signatureversion)<br />[s3:TlsVersion](#list_s3-s3_TlsVersion)<br />[s3:x-amz-content-sha256](#list_s3-s3_x-amz-content-sha256)
   - **Access level:** Write

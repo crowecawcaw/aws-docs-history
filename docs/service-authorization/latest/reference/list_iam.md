@@ -185,6 +185,25 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [iam:CreateVirtualMFADevice](#list_iam-action-CreateVirtualMFADevice)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [iam:TagMFADevice](#list_iam-action-TagMFADevice)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
 
+- **   CreateWorkloadIdentityProvider  **
+  - **SDK client:** iam
+  - **IAM action:**  [iam:CreateWorkloadIdentityProvider](#list_iam-action-CreateWorkloadIdentityProvider)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [iam:TagWorkloadIdentityProvider](#list_iam-action-TagWorkloadIdentityProvider)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+
+- **   CreateWorkloadIdentityProviderOutboundSigner  **
+  - **SDK client:** iam
+  - **IAM action:**  [iam:CreateWorkloadIdentityProviderOutboundSigner](#list_iam-action-CreateWorkloadIdentityProviderOutboundSigner) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   CreateWorkloadIdentityTemplate  **
+  - **SDK client:** iam
+  - **IAM action:**  [iam:AssociateWorkloadIdentityTemplate](#list_iam-action-AssociateWorkloadIdentityTemplate)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [iam:CreateWorkloadIdentityTemplate](#list_iam-action-CreateWorkloadIdentityTemplate)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [iam:PutWorkloadIdentityTemplateAttestationPolicy](#list_iam-action-PutWorkloadIdentityTemplateAttestationPolicy)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Permissions management, Write
+  - **IAM action:**  [iam:TagWorkloadIdentityTemplate](#list_iam-action-TagWorkloadIdentityTemplate)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+
 - **   DeactivateMFADevice  **
   - **SDK client:** iam
   - **IAM action:**  [iam:DeactivateMFADevice](#list_iam-action-DeactivateMFADevice) 
@@ -353,6 +372,39 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Write
 
+- **   DeleteWorkloadIdentityProvider  **
+  - **SDK client:** iam
+  - **IAM action:**  [iam:DeleteWorkloadIdentityProvider](#list_iam-action-DeleteWorkloadIdentityProvider) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteWorkloadIdentityProviderOutboundSigner  **
+  - **SDK client:** iam
+  - **IAM action:**  [iam:DeleteWorkloadIdentityProviderOutboundSigner](#list_iam-action-DeleteWorkloadIdentityProviderOutboundSigner) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteWorkloadIdentityProviderResourcePolicy  **
+  - **SDK client:** iam
+  - **IAM action:**  [iam:DeleteWorkloadIdentityProviderResourcePolicy](#list_iam-action-DeleteWorkloadIdentityProviderResourcePolicy) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Permissions management, Write
+
+- **   DeleteWorkloadIdentityTemplate  **
+  - **SDK client:** iam
+  - **IAM action:**  [iam:DeleteWorkloadIdentityTemplate](#list_iam-action-DeleteWorkloadIdentityTemplate)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [iam:DisassociateWorkloadIdentityTemplate](#list_iam-action-DisassociateWorkloadIdentityTemplate)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+
+- **   DeleteWorkloadIdentityTemplateAttestationPolicy  **
+  - **SDK client:** iam
+  - **IAM action:**  [iam:DeleteWorkloadIdentityTemplateAttestationPolicy](#list_iam-action-DeleteWorkloadIdentityTemplateAttestationPolicy) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Permissions management, Write
+
 - **   DetachGroupPolicy  **
   - **SDK client:** iam
   - **IAM action:**  [iam:DetachGroupPolicy](#list_iam-action-DetachGroupPolicy) 
@@ -374,9 +426,23 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Permissions management, Write
 
+- **   DisableOrganizationLevelResources  **
+  - **SDK client:** iam
+  - **IAM action:**  [iam:DisableOrganizationLevelResources](#list_iam-action-DisableOrganizationLevelResources) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   DisableOutboundWebIdentityFederation  **
   - **SDK client:** iam
   - **IAM action:**  [iam:DisableOutboundWebIdentityFederation](#list_iam-action-DisableOutboundWebIdentityFederation) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DisableWorkloadIdentityProviderOutboundSigner  **
+  - **SDK client:** iam
+  - **IAM action:**  [iam:DisableWorkloadIdentityProviderOutboundSigner](#list_iam-action-DisableWorkloadIdentityProviderOutboundSigner) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
@@ -388,9 +454,23 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Write
 
+- **   EnableOrganizationLevelResources  **
+  - **SDK client:** iam
+  - **IAM action:**  [iam:EnableOrganizationLevelResources](#list_iam-action-EnableOrganizationLevelResources) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   EnableOutboundWebIdentityFederation  **
   - **SDK client:** iam
   - **IAM action:**  [iam:EnableOutboundWebIdentityFederation](#list_iam-action-EnableOutboundWebIdentityFederation) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   EnableWorkloadIdentityProviderOutboundSigner  **
+  - **SDK client:** iam
+  - **IAM action:**  [iam:EnableWorkloadIdentityProviderOutboundSigner](#list_iam-action-EnableWorkloadIdentityProviderOutboundSigner) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
@@ -629,6 +709,41 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   GetUserPolicy  **
   - **SDK client:** iam
   - **IAM action:**  [iam:GetUserPolicy](#list_iam-action-GetUserPolicy) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetWorkloadIdentityProvider  **
+  - **SDK client:** iam
+  - **IAM action:**  [iam:GetWorkloadIdentityProvider](#list_iam-action-GetWorkloadIdentityProvider) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetWorkloadIdentityProviderDeletionStatus  **
+  - **SDK client:** iam
+  - **IAM action:**  [iam:GetWorkloadIdentityProviderDeletionStatus](#list_iam-action-GetWorkloadIdentityProviderDeletionStatus) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetWorkloadIdentityProviderResourcePolicy  **
+  - **SDK client:** iam
+  - **IAM action:**  [iam:GetWorkloadIdentityProviderResourcePolicy](#list_iam-action-GetWorkloadIdentityProviderResourcePolicy) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetWorkloadIdentityTemplate  **
+  - **SDK client:** iam
+  - **IAM action:**  [iam:GetWorkloadIdentityTemplate](#list_iam-action-GetWorkloadIdentityTemplate) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetWorkloadIdentityTemplateAttestationPolicy  **
+  - **SDK client:** iam
+  - **IAM action:**  [iam:GetWorkloadIdentityTemplateAttestationPolicy](#list_iam-action-GetWorkloadIdentityTemplateAttestationPolicy) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Read
@@ -878,6 +993,41 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** List
 
+- **   ListWorkloadIdentityProviderOutboundSigners  **
+  - **SDK client:** iam
+  - **IAM action:**  [iam:ListWorkloadIdentityProviderOutboundSigners](#list_iam-action-ListWorkloadIdentityProviderOutboundSigners) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListWorkloadIdentityProviderTags  **
+  - **SDK client:** iam
+  - **IAM action:**  [iam:ListWorkloadIdentityProviderTags](#list_iam-action-ListWorkloadIdentityProviderTags) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListWorkloadIdentityProviders  **
+  - **SDK client:** iam
+  - **IAM action:**  [iam:ListWorkloadIdentityProviders](#list_iam-action-ListWorkloadIdentityProviders) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListWorkloadIdentityTemplateTags  **
+  - **SDK client:** iam
+  - **IAM action:**  [iam:ListWorkloadIdentityTemplateTags](#list_iam-action-ListWorkloadIdentityTemplateTags) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListWorkloadIdentityTemplates  **
+  - **SDK client:** iam
+  - **IAM action:**  [iam:ListWorkloadIdentityTemplates](#list_iam-action-ListWorkloadIdentityTemplates) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
 - **   PutAccountProperties  **
   - **SDK client:** iam
   - **IAM action:**  [iam:CreateServiceLinkedRole](#list_iam-action-CreateServiceLinkedRole)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
@@ -914,6 +1064,20 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   PutUserPolicy  **
   - **SDK client:** iam
   - **IAM action:**  [iam:PutUserPolicy](#list_iam-action-PutUserPolicy) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Permissions management, Write
+
+- **   PutWorkloadIdentityProviderResourcePolicy  **
+  - **SDK client:** iam
+  - **IAM action:**  [iam:PutWorkloadIdentityProviderResourcePolicy](#list_iam-action-PutWorkloadIdentityProviderResourcePolicy) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Permissions management, Write
+
+- **   PutWorkloadIdentityTemplateAttestationPolicy  **
+  - **SDK client:** iam
+  - **IAM action:**  [iam:PutWorkloadIdentityTemplateAttestationPolicy](#list_iam-action-PutWorkloadIdentityTemplateAttestationPolicy) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Permissions management, Write
@@ -1051,6 +1215,20 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Tagging, Write
 
+- **   TagWorkloadIdentityProvider  **
+  - **SDK client:** iam
+  - **IAM action:**  [iam:TagWorkloadIdentityProvider](#list_iam-action-TagWorkloadIdentityProvider) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Tagging, Write
+
+- **   TagWorkloadIdentityTemplate  **
+  - **SDK client:** iam
+  - **IAM action:**  [iam:TagWorkloadIdentityTemplate](#list_iam-action-TagWorkloadIdentityTemplate) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Tagging, Write
+
 - **   UntagInstanceProfile  **
   - **SDK client:** iam
   - **IAM action:**  [iam:UntagInstanceProfile](#list_iam-action-UntagInstanceProfile) 
@@ -1103,6 +1281,20 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   UntagUser  **
   - **SDK client:** iam
   - **IAM action:**  [iam:UntagUser](#list_iam-action-UntagUser) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Tagging, Write
+
+- **   UntagWorkloadIdentityProvider  **
+  - **SDK client:** iam
+  - **IAM action:**  [iam:UntagWorkloadIdentityProvider](#list_iam-action-UntagWorkloadIdentityProvider) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Tagging, Write
+
+- **   UntagWorkloadIdentityTemplate  **
+  - **SDK client:** iam
+  - **IAM action:**  [iam:UntagWorkloadIdentityTemplate](#list_iam-action-UntagWorkloadIdentityTemplate) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Tagging, Write
@@ -1208,6 +1400,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   UpdateUser  **
   - **SDK client:** iam
   - **IAM action:**  [iam:UpdateUser](#list_iam-action-UpdateUser) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   UpdateWorkloadIdentityProviderOutboundSigner  **
+  - **SDK client:** iam
+  - **IAM action:**  [iam:UpdateWorkloadIdentityProviderOutboundSigner](#list_iam-action-UpdateWorkloadIdentityProviderOutboundSigner) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
@@ -1342,7 +1541,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [CreateLoginProfile](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateLoginProfile.html)  **
   - **Description:** Grants permission to create a password for the specified IAM user
   - **Resource types (\*required):** [user\*](#list_iam-resource-user)
-  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[iam:ResourceTag/${TagKey}](#list_iam-iam_ResourceTag___TagKey_)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[iam:RequestSigninSessionDuration](#list_iam-iam_RequestSigninSessionDuration)<br />[iam:ResourceTag/${TagKey}](#list_iam-iam_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [CreateOpenIDConnectProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateOpenIDConnectProvider.html)  **
@@ -1366,7 +1565,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [CreateRole](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateRole.html)  **
   - **Description:** Grants permission to create a new role
   - **Resource types (\*required):** [role\*](#list_iam-resource-role)
-  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_iam-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_iam-aws_TagKeys)<br />[iam:PermissionsBoundary](#list_iam-iam_PermissionsBoundary)<br />[iam:ResourceTag/${TagKey}](#list_iam-iam_ResourceTag___TagKey_)<br />[iam:RoleTemplateARN](#list_iam-iam_RoleTemplateARN)
+  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_iam-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_iam-aws_TagKeys)<br />[iam:PermissionsBoundary](#list_iam-iam_PermissionsBoundary)<br />[iam:RequestSigninSessionDuration](#list_iam-iam_RequestSigninSessionDuration)<br />[iam:ResourceTag/${TagKey}](#list_iam-iam_ResourceTag___TagKey_)<br />[iam:RoleTemplateARN](#list_iam-iam_RoleTemplateARN)
   - **Access level:** Write
 
 - **   [CreateSAMLProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateSAMLProvider.html)  **
@@ -1397,6 +1596,24 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to create a new virtual MFA device
   - **Resource types (\*required):** [mfa\*](#list_iam-resource-mfa)
   - **Condition keys:** [aws:RequestTag/${TagKey}](#list_iam-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_iam-aws_TagKeys)
+  - **Access level:** Write
+
+- **   [CreateWorkloadIdentityProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityProvider.html)  **
+  - **Description:** Grants permission to create a workload identity provider
+  - **Resource types (\*required):** [workload-identity-provider\*](#list_iam-resource-workload-identity-provider)
+  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_iam-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_iam-aws_TagKeys)<br />[iam:WorkloadIdentityProviderDomain](#list_iam-iam_WorkloadIdentityProviderDomain)<br />[iam:WorkloadIdentityProviderScope](#list_iam-iam_WorkloadIdentityProviderScope)
+  - **Access level:** Write
+
+- **   [CreateWorkloadIdentityProviderOutboundSigner](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityProviderOutboundSigner.html)  **
+  - **Description:** Grants permission to create an outbound signer for a workload identity provider
+  - **Resource types (\*required):** [workload-identity-provider\*](#list_iam-resource-workload-identity-provider)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[iam:CertificateAuthorityAccount](#list_iam-iam_CertificateAuthorityAccount)<br />[iam:WorkloadIdentityProviderDomain](#list_iam-iam_WorkloadIdentityProviderDomain)<br />[iam:WorkloadIdentityProviderScope](#list_iam-iam_WorkloadIdentityProviderScope)
+  - **Access level:** Write
+
+- **   [CreateWorkloadIdentityTemplate](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityTemplate.html)  **
+  - **Description:** Grants permission to create a workload identity template
+  - **Resource types (\*required):** [workload-identity-template\*](#list_iam-resource-workload-identity-template)
+  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_iam-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_iam-aws_TagKeys)<br />[iam:WorkloadIdentityPathPattern](#list_iam-iam_WorkloadIdentityPathPattern)<br />[iam:WorkloadIdentityPathPrefix](#list_iam-iam_WorkloadIdentityPathPrefix)<br />[iam:WorkloadIdentityResourceScope](#list_iam-iam_WorkloadIdentityResourceScope)
   - **Access level:** Write
 
 - **   [DeactivateMFADevice](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeactivateMFADevice.html)  **
@@ -1549,6 +1766,36 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [sms-mfa](#list_iam-resource-sms-mfa) / **Condition keys:**  
   - **Access level:** Write
 
+- **   [DeleteWorkloadIdentityProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProvider.html)  **
+  - **Description:** Grants permission to delete a workload identity provider
+  - **Resource types (\*required):** [workload-identity-provider\*](#list_iam-resource-workload-identity-provider)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[iam:WorkloadIdentityProviderDomain](#list_iam-iam_WorkloadIdentityProviderDomain)<br />[iam:WorkloadIdentityProviderScope](#list_iam-iam_WorkloadIdentityProviderScope)
+  - **Access level:** Write
+
+- **   [DeleteWorkloadIdentityProviderOutboundSigner](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProviderOutboundSigner.html)  **
+  - **Description:** Grants permission to delete an outbound signer from a workload identity provider
+  - **Resource types (\*required):** [workload-identity-provider\*](#list_iam-resource-workload-identity-provider)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[iam:CertificateAuthorityAccount](#list_iam-iam_CertificateAuthorityAccount)<br />[iam:WorkloadIdentityProviderDomain](#list_iam-iam_WorkloadIdentityProviderDomain)<br />[iam:WorkloadIdentityProviderScope](#list_iam-iam_WorkloadIdentityProviderScope)
+  - **Access level:** Write
+
+- **   [DeleteWorkloadIdentityProviderResourcePolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProviderResourcePolicy.html)  **
+  - **Description:** Grants permission to delete the resource policy of an organization-scoped workload identity provider
+  - **Resource types (\*required):** [workload-identity-provider\*](#list_iam-resource-workload-identity-provider)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[iam:WorkloadIdentityProviderDomain](#list_iam-iam_WorkloadIdentityProviderDomain)<br />[iam:WorkloadIdentityProviderScope](#list_iam-iam_WorkloadIdentityProviderScope)
+  - **Access level:** Permissions management, Write
+
+- **   [DeleteWorkloadIdentityTemplate](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityTemplate.html)  **
+  - **Description:** Grants permission to delete a workload identity template
+  - **Resource types (\*required):** [workload-identity-template\*](#list_iam-resource-workload-identity-template)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[iam:WorkloadIdentityPathPrefix](#list_iam-iam_WorkloadIdentityPathPrefix)<br />[iam:WorkloadIdentityResourceScope](#list_iam-iam_WorkloadIdentityResourceScope)
+  - **Access level:** Write
+
+- **   [DeleteWorkloadIdentityTemplateAttestationPolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityTemplateAttestationPolicy.html)  **
+  - **Description:** Grants permission to delete the attestation policy of a workload identity template
+  - **Resource types (\*required):** [workload-identity-template\*](#list_iam-resource-workload-identity-template)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[iam:WorkloadIdentityPathPrefix](#list_iam-iam_WorkloadIdentityPathPrefix)<br />[iam:WorkloadIdentityResourceScope](#list_iam-iam_WorkloadIdentityResourceScope)
+  - **Access level:** Permissions management, Write
+
 - **   [DetachGroupPolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DetachGroupPolicy.html)  **
   - **Description:** Grants permission to detach a managed policy from the specified IAM group
   - **Resource types (\*required):** [group\*](#list_iam-resource-group)
@@ -1566,6 +1813,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [user\*](#list_iam-resource-user)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[iam:PermissionsBoundary](#list_iam-iam_PermissionsBoundary)<br />[iam:PolicyARN](#list_iam-iam_PolicyARN)<br />[iam:ResourceTag/${TagKey}](#list_iam-iam_ResourceTag___TagKey_)
   - **Access level:** Permissions management, Write
+
+- **   [DisableOrganizationLevelResources](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DisableOrganizationLevelResources.html)  **
+  - **Description:** Grants permission to disable organization-level workload identity resources
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** Write
 
 - **   [DisableOrganizationsRootCredentialsManagement](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DisableOrganizationsRootCredentialsManagement.html)  **
   - **Description:** Grants permission to disable the management of member account root user credentials for an organization managed under the current account
@@ -1585,10 +1838,22 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:**  
   - **Access level:** Write
 
+- **   [DisableWorkloadIdentityProviderOutboundSigner](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DisableWorkloadIdentityProviderOutboundSigner.html)  **
+  - **Description:** Grants permission to disable an outbound signer for a workload identity provider
+  - **Resource types (\*required):** [workload-identity-provider\*](#list_iam-resource-workload-identity-provider)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[iam:WorkloadIdentityProviderDomain](#list_iam-iam_WorkloadIdentityProviderDomain)<br />[iam:WorkloadIdentityProviderScope](#list_iam-iam_WorkloadIdentityProviderScope)
+  - **Access level:** Write
+
 - **   [EnableMFADevice](https://docs.aws.amazon.com/IAM/latest/APIReference/API_EnableMFADevice.html)  **
   - **Description:** Grants permission to enable an MFA device and associate it with the specified IAM user
   - **Resource types (\*required):** [user\*](#list_iam-resource-user)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[iam:FIDO-certification](#list_iam-iam_FIDO-certification)<br />[iam:FIDO-FIPS-140-2-certification](#list_iam-iam_FIDO-FIPS-140-2-certification)<br />[iam:FIDO-FIPS-140-3-certification](#list_iam-iam_FIDO-FIPS-140-3-certification)<br />[iam:RegisterSecurityKey](#list_iam-iam_RegisterSecurityKey)<br />[iam:ResourceTag/${TagKey}](#list_iam-iam_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [EnableOrganizationLevelResources](https://docs.aws.amazon.com/IAM/latest/APIReference/API_EnableOrganizationLevelResources.html)  **
+  - **Description:** Grants permission to enable organization-level workload identity resources
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
   - **Access level:** Write
 
 - **   [EnableOrganizationsRootCredentialsManagement](https://docs.aws.amazon.com/IAM/latest/APIReference/API_EnableOrganizationsRootCredentialsManagement.html)  **
@@ -1607,6 +1872,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Enables the outbound identity federation feature for the callers account
   - **Resource types (\*required):** 
   - **Condition keys:**  
+  - **Access level:** Write
+
+- **   [EnableWorkloadIdentityProviderOutboundSigner](https://docs.aws.amazon.com/IAM/latest/APIReference/API_EnableWorkloadIdentityProviderOutboundSigner.html)  **
+  - **Description:** Grants permission to enable an outbound signer for a workload identity provider
+  - **Resource types (\*required):** [workload-identity-provider\*](#list_iam-resource-workload-identity-provider)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[iam:WorkloadIdentityProviderDomain](#list_iam-iam_WorkloadIdentityProviderDomain)<br />[iam:WorkloadIdentityProviderScope](#list_iam-iam_WorkloadIdentityProviderScope)
   - **Access level:** Write
 
 - **   [GenerateCredentialReport](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GenerateCredentialReport.html)  **
@@ -1846,6 +2117,36 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[iam:ResourceTag/${TagKey}](#list_iam-iam_ResourceTag___TagKey_)
   - **Access level:** Read
 
+- **   [GetWorkloadIdentityProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProvider.html)  **
+  - **Description:** Grants permission to retrieve a workload identity provider
+  - **Resource types (\*required):** [workload-identity-provider\*](#list_iam-resource-workload-identity-provider)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[iam:WorkloadIdentityProviderDomain](#list_iam-iam_WorkloadIdentityProviderDomain)<br />[iam:WorkloadIdentityProviderScope](#list_iam-iam_WorkloadIdentityProviderScope)
+  - **Access level:** Read
+
+- **   [GetWorkloadIdentityProviderDeletionStatus](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProviderDeletionStatus.html)  **
+  - **Description:** Grants permission to retrieve the deletion status of a workload identity provider
+  - **Resource types (\*required):** [workload-identity-provider\*](#list_iam-resource-workload-identity-provider)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[iam:WorkloadIdentityProviderScope](#list_iam-iam_WorkloadIdentityProviderScope)
+  - **Access level:** Read
+
+- **   [GetWorkloadIdentityProviderResourcePolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProviderResourcePolicy.html)  **
+  - **Description:** Grants permission to retrieve the resource policy of an organization-scoped workload identity provider
+  - **Resource types (\*required):** [workload-identity-provider\*](#list_iam-resource-workload-identity-provider)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[iam:WorkloadIdentityProviderDomain](#list_iam-iam_WorkloadIdentityProviderDomain)<br />[iam:WorkloadIdentityProviderScope](#list_iam-iam_WorkloadIdentityProviderScope)
+  - **Access level:** Read
+
+- **   [GetWorkloadIdentityTemplate](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityTemplate.html)  **
+  - **Description:** Grants permission to retrieve a workload identity template
+  - **Resource types (\*required):** [workload-identity-template\*](#list_iam-resource-workload-identity-template)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[iam:WorkloadIdentityPathPrefix](#list_iam-iam_WorkloadIdentityPathPrefix)<br />[iam:WorkloadIdentityResourceScope](#list_iam-iam_WorkloadIdentityResourceScope)
+  - **Access level:** Read
+
+- **   [GetWorkloadIdentityTemplateAttestationPolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityTemplateAttestationPolicy.html)  **
+  - **Description:** Grants permission to retrieve the attestation policy of a workload identity template
+  - **Resource types (\*required):** [workload-identity-template\*](#list_iam-resource-workload-identity-template)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[iam:WorkloadIdentityPathPrefix](#list_iam-iam_WorkloadIdentityPathPrefix)<br />[iam:WorkloadIdentityResourceScope](#list_iam-iam_WorkloadIdentityResourceScope)
+  - **Access level:** Read
+
 - **   [ListAccessKeys](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListAccessKeys.html)  **
   - **Description:** Grants permission to list information about the access key IDs that are associated with the specified IAM user
   - **Resource types (\*required):** [user\*](#list_iam-resource-user)
@@ -2075,6 +2376,36 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:**  
   - **Access level:** List
 
+- **   [ListWorkloadIdentityProviderOutboundSigners](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListWorkloadIdentityProviderOutboundSigners.html)  **
+  - **Description:** Grants permission to list the outbound signers of a workload identity provider
+  - **Resource types (\*required):** [workload-identity-provider\*](#list_iam-resource-workload-identity-provider)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[iam:WorkloadIdentityProviderDomain](#list_iam-iam_WorkloadIdentityProviderDomain)<br />[iam:WorkloadIdentityProviderScope](#list_iam-iam_WorkloadIdentityProviderScope)
+  - **Access level:** List
+
+- **   [ListWorkloadIdentityProviderTags](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListWorkloadIdentityProviderTags.html)  **
+  - **Description:** Grants permission to list the tags attached to a workload identity provider
+  - **Resource types (\*required):** [workload-identity-provider\*](#list_iam-resource-workload-identity-provider)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[iam:WorkloadIdentityProviderDomain](#list_iam-iam_WorkloadIdentityProviderDomain)<br />[iam:WorkloadIdentityProviderScope](#list_iam-iam_WorkloadIdentityProviderScope)
+  - **Access level:** List
+
+- **   [ListWorkloadIdentityProviders](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListWorkloadIdentityProviders.html)  **
+  - **Description:** Grants permission to list workload identity providers
+  - **Resource types (\*required):** 
+  - **Condition keys:** [iam:WorkloadIdentityProviderScope](#list_iam-iam_WorkloadIdentityProviderScope)
+  - **Access level:** List
+
+- **   [ListWorkloadIdentityTemplateTags](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListWorkloadIdentityTemplateTags.html)  **
+  - **Description:** Grants permission to list the tags attached to a workload identity template
+  - **Resource types (\*required):** [workload-identity-template\*](#list_iam-resource-workload-identity-template)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[iam:WorkloadIdentityPathPrefix](#list_iam-iam_WorkloadIdentityPathPrefix)<br />[iam:WorkloadIdentityResourceScope](#list_iam-iam_WorkloadIdentityResourceScope)
+  - **Access level:** List
+
+- **   [ListWorkloadIdentityTemplates](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListWorkloadIdentityTemplates.html)  **
+  - **Description:** Grants permission to list the workload identity templates of a workload identity provider
+  - **Resource types (\*required):** [workload-identity-provider\*](#list_iam-resource-workload-identity-provider)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[iam:WorkloadIdentityProviderScope](#list_iam-iam_WorkloadIdentityProviderScope)<br />[iam:WorkloadIdentityResourceScope](#list_iam-iam_WorkloadIdentityResourceScope)
+  - **Access level:** List
+
 - **   [PutAccountProperties](https://docs.aws.amazon.com/IAM/latest/APIReference/API_PutAccountProperties.html)  **
   - **Description:** Grants permission to set account-level properties for IAM features
   - **Resource types (\*required):** 
@@ -2109,6 +2440,18 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to create or update an inline policy document that is embedded in the specified IAM user
   - **Resource types (\*required):** [user\*](#list_iam-resource-user)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[iam:PermissionsBoundary](#list_iam-iam_PermissionsBoundary)<br />[iam:ResourceTag/${TagKey}](#list_iam-iam_ResourceTag___TagKey_)
+  - **Access level:** Permissions management, Write
+
+- **   [PutWorkloadIdentityProviderResourcePolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_PutWorkloadIdentityProviderResourcePolicy.html)  **
+  - **Description:** Grants permission to create or update the resource policy of an organization-scoped workload identity provider
+  - **Resource types (\*required):** [workload-identity-provider\*](#list_iam-resource-workload-identity-provider)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[iam:WorkloadIdentityProviderDomain](#list_iam-iam_WorkloadIdentityProviderDomain)<br />[iam:WorkloadIdentityProviderScope](#list_iam-iam_WorkloadIdentityProviderScope)
+  - **Access level:** Permissions management, Write
+
+- **   [PutWorkloadIdentityTemplateAttestationPolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_PutWorkloadIdentityTemplateAttestationPolicy.html)  **
+  - **Description:** Grants permission to create or update the attestation policy of a workload identity template
+  - **Resource types (\*required):** [workload-identity-template\*](#list_iam-resource-workload-identity-template)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[iam:WorkloadIdentityPathPrefix](#list_iam-iam_WorkloadIdentityPathPrefix)<br />[iam:WorkloadIdentityResourceScope](#list_iam-iam_WorkloadIdentityResourceScope)
   - **Access level:** Permissions management, Write
 
 - **   [RejectDelegationRequest](https://docs.aws.amazon.com/IAM/latest/APIReference/API_RejectDelegationRequest.html)  **
@@ -2232,6 +2575,18 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:RequestTag/${TagKey}](#list_iam-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_iam-aws_TagKeys)<br />[iam:ResourceTag/${TagKey}](#list_iam-iam_ResourceTag___TagKey_)
   - **Access level:** Tagging, Write
 
+- **   [TagWorkloadIdentityProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_TagWorkloadIdentityProvider.html)  **
+  - **Description:** Grants permission to add tags to a workload identity provider
+  - **Resource types (\*required):** [workload-identity-provider\*](#list_iam-resource-workload-identity-provider)
+  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_iam-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_iam-aws_TagKeys)<br />[iam:WorkloadIdentityProviderDomain](#list_iam-iam_WorkloadIdentityProviderDomain)<br />[iam:WorkloadIdentityProviderScope](#list_iam-iam_WorkloadIdentityProviderScope)
+  - **Access level:** Tagging, Write
+
+- **   [TagWorkloadIdentityTemplate](https://docs.aws.amazon.com/IAM/latest/APIReference/API_TagWorkloadIdentityTemplate.html)  **
+  - **Description:** Grants permission to add tags to a workload identity template
+  - **Resource types (\*required):** [workload-identity-template\*](#list_iam-resource-workload-identity-template)
+  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_iam-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_iam-aws_TagKeys)<br />[iam:WorkloadIdentityPathPrefix](#list_iam-iam_WorkloadIdentityPathPrefix)<br />[iam:WorkloadIdentityResourceScope](#list_iam-iam_WorkloadIdentityResourceScope)
+  - **Access level:** Tagging, Write
+
 - **   [UntagInstanceProfile](https://docs.aws.amazon.com/IAM/latest/APIReference/API_UntagInstanceProfile.html)  **
   - **Description:** Grants permission to remove the specified tags from the instance profile
   - **Resource types (\*required):** [instance-profile\*](#list_iam-resource-instance-profile)
@@ -2280,6 +2635,18 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_iam-aws_TagKeys)<br />[iam:ResourceTag/${TagKey}](#list_iam-iam_ResourceTag___TagKey_)
   - **Access level:** Tagging, Write
 
+- **   [UntagWorkloadIdentityProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_UntagWorkloadIdentityProvider.html)  **
+  - **Description:** Grants permission to remove tags from a workload identity provider
+  - **Resource types (\*required):** [workload-identity-provider\*](#list_iam-resource-workload-identity-provider)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_iam-aws_TagKeys)<br />[iam:WorkloadIdentityProviderDomain](#list_iam-iam_WorkloadIdentityProviderDomain)<br />[iam:WorkloadIdentityProviderScope](#list_iam-iam_WorkloadIdentityProviderScope)
+  - **Access level:** Tagging, Write
+
+- **   [UntagWorkloadIdentityTemplate](https://docs.aws.amazon.com/IAM/latest/APIReference/API_UntagWorkloadIdentityTemplate.html)  **
+  - **Description:** Grants permission to remove tags from a workload identity template
+  - **Resource types (\*required):** [workload-identity-template\*](#list_iam-resource-workload-identity-template)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_iam-aws_TagKeys)<br />[iam:WorkloadIdentityPathPrefix](#list_iam-iam_WorkloadIdentityPathPrefix)<br />[iam:WorkloadIdentityResourceScope](#list_iam-iam_WorkloadIdentityResourceScope)
+  - **Access level:** Tagging, Write
+
 - **   [UpdateAccessKey](https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateAccessKey.html)  **
   - **Description:** Grants permission to update the status of the specified access key as Active or Inactive
   - **Resource types (\*required):** [user\*](#list_iam-resource-user)
@@ -2325,7 +2692,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [UpdateLoginProfile](https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateLoginProfile.html)  **
   - **Description:** Grants permission to change the password for the specified IAM user
   - **Resource types (\*required):** [user\*](#list_iam-resource-user)
-  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[iam:ResourceTag/${TagKey}](#list_iam-iam_ResourceTag___TagKey_)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[iam:RequestSigninSessionDuration](#list_iam-iam_RequestSigninSessionDuration)<br />[iam:ResourceTag/${TagKey}](#list_iam-iam_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [UpdateOpenIDConnectProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateOpenIDConnectProvider.html)  **
@@ -2343,7 +2710,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [UpdateRole](https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateRole.html)  **
   - **Description:** Grants permission to update the description or maximum session duration setting of a role
   - **Resource types (\*required):** [role\*](#list_iam-resource-role)
-  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[iam:PermissionsBoundary](#list_iam-iam_PermissionsBoundary)<br />[iam:ResourceTag/${TagKey}](#list_iam-iam_ResourceTag___TagKey_)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[iam:PermissionsBoundary](#list_iam-iam_PermissionsBoundary)<br />[iam:RequestSigninSessionDuration](#list_iam-iam_RequestSigninSessionDuration)<br />[iam:ResourceTag/${TagKey}](#list_iam-iam_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [UpdateRoleDescription](https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateRoleDescription.html)  **
@@ -2388,6 +2755,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[iam:ResourceTag/${TagKey}](#list_iam-iam_ResourceTag___TagKey_)
   - **Access level:** Write
 
+- **   [UpdateWorkloadIdentityProviderOutboundSigner](https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateWorkloadIdentityProviderOutboundSigner.html)  **
+  - **Description:** Grants permission to update an outbound signer for a workload identity provider
+  - **Resource types (\*required):** [workload-identity-provider\*](#list_iam-resource-workload-identity-provider)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[iam:CertificateAuthorityAccount](#list_iam-iam_CertificateAuthorityAccount)<br />[iam:WorkloadIdentityProviderDomain](#list_iam-iam_WorkloadIdentityProviderDomain)<br />[iam:WorkloadIdentityProviderScope](#list_iam-iam_WorkloadIdentityProviderScope)
+  - **Access level:** Write
+
 - **   [UploadCloudFrontPublicKey](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-trusted-signers.html)  **
   - **Description:** Grants permission to upload a CloudFront public key
   - **Resource types (\*required):** 
@@ -2422,10 +2795,28 @@ The following actions are defined by AWS Identity and Access Management (IAM) bu
 
 
 
+- **   [AssociateWorkloadIdentityTemplate](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_workload-identities.html#associate-workload-identity-template)  **
+  - **Description:** Grants permission to associate a workload identity template with an organization-scoped workload identity provider
+  - **Resource types (\*required):** [workload-identity-provider\*](#list_iam-resource-workload-identity-provider)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[iam:WorkloadIdentityPathPattern](#list_iam-iam_WorkloadIdentityPathPattern)<br />[iam:WorkloadIdentityPathPrefix](#list_iam-iam_WorkloadIdentityPathPrefix)<br />[iam:WorkloadIdentityProviderScope](#list_iam-iam_WorkloadIdentityProviderScope)<br />[iam:WorkloadIdentityResourceScope](#list_iam-iam_WorkloadIdentityResourceScope)
+  - **Access level:** Write
+
+- **   [DisassociateWorkloadIdentityTemplate](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_workload-identities.html#disassociate-workload-identity-template)  **
+  - **Description:** Grants permission to disassociate a workload identity template from an organization-scoped workload identity provider
+  - **Resource types (\*required):** [workload-identity-provider\*](#list_iam-resource-workload-identity-provider)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[iam:WorkloadIdentityPathPattern](#list_iam-iam_WorkloadIdentityPathPattern)<br />[iam:WorkloadIdentityPathPrefix](#list_iam-iam_WorkloadIdentityPathPrefix)<br />[iam:WorkloadIdentityProviderScope](#list_iam-iam_WorkloadIdentityProviderScope)<br />[iam:WorkloadIdentityResourceScope](#list_iam-iam_WorkloadIdentityResourceScope)
+  - **Access level:** Write
+
 - **   [PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  **
   - **Description:** Grants permission to pass a role to a service
   - **Resource types (\*required):** [role\*](#list_iam-resource-role)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[iam:AssociatedResourceArn](#list_iam-iam_AssociatedResourceArn)<br />[iam:PassedToService](#list_iam-iam_PassedToService)<br />[iam:ResourceTag/${TagKey}](#list_iam-iam_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [PassWorkloadIdentityTemplate](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_workload-identities.html#pass-workload-identity-template)  **
+  - **Description:** Grants permission to pass a workload identity template to a service
+  - **Resource types (\*required):** [workload-identity-template\*](#list_iam-resource-workload-identity-template)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[iam:PassedToService](#list_iam-iam_PassedToService)
   - **Access level:** Write
 
 
@@ -2454,6 +2845,8 @@ The following resource types are defined by this service and can be used in the 
 |  [server-certificate](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_server-certs.html)  | arn:${Partition}:iam::${Account}:server-certificate/${CertificateNameWithPath} | [aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_) | 
 |  [sms-mfa](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html)  | arn:${Partition}:iam::${Account}:sms-mfa/${MfaTokenIdWithPath} |   | 
 |  [user](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users.html)  | arn:${Partition}:iam::${Account}:user/${UserNameWithPath} | [aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[iam:ResourceTag/${TagKey}](#list_iam-iam_ResourceTag___TagKey_) | 
+|  [workload-identity-provider](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_workload-identities.html#workload-identity-provider)  | arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-provider/${WorkloadIdentityProviderName} | [aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_) | 
+|  [workload-identity-template](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_workload-identities.html#workload-identity-template)  | arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-template/${WorkloadIdentityTemplateName} | [aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_) | 
 
 ## Condition keys for AWS Identity and Access Management (IAM)
 <a name="list_iam-policy-keys"></a>
@@ -2470,6 +2863,7 @@ AWS Identity and Access Management (IAM) defines the following condition keys th
 |   [iam:AWSServiceName](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_AWSServiceName)  | Filters access by the AWS service to which this role is attached | String | 
 |   [iam:AccountPropertyNamespaces](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_AccountPropertyNamespaces)  | Filters access by the account property namespaces being read or modified | ArrayOfString | 
 |   [iam:AssociatedResourceArn](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_AssociatedResourceArn)  | Filters access by the resource that the role will be used on behalf of | ARN | 
+|   [iam:CertificateAuthorityAccount](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_CertificateAuthorityAccount)  | Filters access by the account that owns the certificate authority for the outbound signer | String | 
 |   [iam:DelegationDuration](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_DelegationDuration)  | Filters access based on the requested delegation duration | String | 
 |   [iam:DelegationRequestOwner](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_DelegationRequestOwner)  | Filters access based on the delegation request owner | ARN | 
 |   [iam:EnableIdentityCenterAssociation](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_EnableIdentityCenterAssociation)  | Filters access by whether the request associates an IAM Identity Center instance with an IAM identity provider (true) or removes the association (false) | Bool | 
@@ -2485,6 +2879,7 @@ AWS Identity and Access Management (IAM) defines the following condition keys th
 |   [iam:RegisterSecurityKey](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_RegisterSecurityKey)  | Filters access by the current state of MFA device enablement | String | 
 |   [iam:RequestIdentityCenterInstanceArn](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_RequestIdentityCenterInstanceArn)  | Filters access by the ARN of the IAM Identity Center instance in the request | ARN | 
 |   [iam:RequestIdentityProviderIssuers](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_RequestIdentityProviderIssuers)  | Filters access by the issuer values in the request: the issuer URL without the https:// prefix for OIDC providers, or a lowercase hex SHA-384 hash of each signing certificate's DER SubjectPublicKeyInfo for SAML providers | ArrayOfString | 
+|   [iam:RequestSigninSessionDuration](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_RequestSigninSessionDuration)  | Filters access by the maximum sign-in session duration, in seconds, that the request sets on a role or login profile | Numeric | 
 |   [iam:ResourceIdentityCenterInstanceArn](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_ResourceIdentityCenterInstanceArn)  | Filters access by the ARN of the IAM Identity Center instance associated with the existing IAM identity provider in the request | ARN | 
 |   [iam:ResourceIdentityProviderIssuers](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_ResourceIdentityProviderIssuers)  | Filters access by the issuer values of the existing IAM identity provider in the request: the issuer URL without the https:// prefix for OIDC providers, or a lowercase hex SHA-384 hash of each signing certificate's DER SubjectPublicKeyInfo for SAML providers | ArrayOfString | 
 |   [iam:ResourceTag/${TagKey}](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_ResourceTag)  | Filters access by the tags attached to an IAM entity (user or role) | String | 
@@ -2492,3 +2887,8 @@ AWS Identity and Access Management (IAM) defines the following condition keys th
 |   [iam:ServiceSpecificCredentialAgeDays](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_ServiceSpecificCredentialAgeDays)  | Filters access by the duration until the credential's expiration | Numeric | 
 |   [iam:ServiceSpecificCredentialServiceName](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_ServiceSpecificCredentialServiceName)  | Filters access by the service associated with the credential | String | 
 |   [iam:TemplateArn](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_TemplateArn)  | Filters access based on the requested template ARN | ARN | 
+|   [iam:WorkloadIdentityPathPattern](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_WorkloadIdentityPathPattern)  | Filters access by the path pattern of the workload identity template | String | 
+|   [iam:WorkloadIdentityPathPrefix](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_WorkloadIdentityPathPrefix)  | Filters access by the path prefix of the workload identity resource | String | 
+|   [iam:WorkloadIdentityProviderDomain](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_WorkloadIdentityProviderDomain)  | Filters access by the domain of the workload identity provider | String | 
+|   [iam:WorkloadIdentityProviderScope](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_WorkloadIdentityProviderScope)  | Filters access by whether the workload identity provider is scoped to an account or organization | String | 
+|   [iam:WorkloadIdentityResourceScope](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_WorkloadIdentityResourceScope)  | Filters access by whether the workload identity resource is scoped to an account or organization | String | 

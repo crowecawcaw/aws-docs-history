@@ -79,6 +79,7 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   CreateAppBlockBuilder  **
   - **IAM action:**  [appstream:CreateAppBlockBuilder](#list_appstream-action-CreateAppBlockBuilder)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [appstream:TagResource](#list_appstream-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+  - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** appstream.amazonaws.com / **Access level:** Write
 
 - **   CreateAppBlockBuilderStreamingURL  **
   - **IAM action:**  [appstream:CreateAppBlockBuilderStreamingURL](#list_appstream-action-CreateAppBlockBuilderStreamingURL) 
@@ -524,6 +525,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   UpdateStack  **
   - **IAM action:**  [appstream:UpdateStack](#list_appstream-action-UpdateStack) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   UpdateThemeForStack  **
+  - **IAM action:**  [appstream:UpdateThemeForStack](#list_appstream-action-UpdateThemeForStack) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write

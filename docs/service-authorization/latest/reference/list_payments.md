@@ -133,6 +133,18 @@ The following actions are defined by AWS Payments but are not directly invocable
   - **Condition keys:** [aws:RequestTag/${TagKey}](#list_payments-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_payments-aws_TagKeys)
   - **Access level:** Write
 
+- **   [CreatePaymentsManagerIntegration](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html)  **
+  - **Description:** Grants permission to create an AWS Payments Manager integration
+  - **Resource types (\*required):** 
+  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_payments-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_payments-aws_TagKeys)
+  - **Access level:** Write
+
+- **   [CreatePaymentsManagerIntegrationUser](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html)  **
+  - **Description:** Grants permission to add a user to an AWS Payments Manager integration
+  - **Resource types (\*required):** [payments-manager-integration\*](#list_payments-resource-payments-manager-integration)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_payments-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
 - **   [DeleteConnectedAccount](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html)  **
   - **Description:** Grants permission to delete a connected account
   - **Resource types (\*required):** [connectedaccount\*](#list_payments-resource-connectedaccount)
@@ -143,6 +155,18 @@ The following actions are defined by AWS Payments but are not directly invocable
   - **Description:** Grants permission to delete a payment instrument
   - **Resource types (\*required):** 
   - **Condition keys:**  
+  - **Access level:** Write
+
+- **   [DeletePaymentsManagerIntegration](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html)  **
+  - **Description:** Grants permission to delete an AWS Payments Manager integration
+  - **Resource types (\*required):** [payments-manager-integration\*](#list_payments-resource-payments-manager-integration)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_payments-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [DeletePaymentsManagerIntegrationUser](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html)  **
+  - **Description:** Grants permission to remove a user from an AWS Payments Manager integration
+  - **Resource types (\*required):** [payments-manager-integration\*](#list_payments-resource-payments-manager-integration)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_payments-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [GetConnectedAccount](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html)  **
@@ -179,6 +203,12 @@ The following actions are defined by AWS Payments but are not directly invocable
   - **Description:** Grants permission to view payment information, such as payment status, payment history, payments due, financing details, financial records and account balances, including through the GetFinancialRecord, BatchGetFinancialRecord, ListFinancialRecords, and GetAccountBalance APIs
   - **Resource types (\*required):** 
   - **Condition keys:**  
+  - **Access level:** Read
+
+- **   [GetPaymentsManagerIntegration](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html)  **
+  - **Description:** Grants permission to get information about an AWS Payments Manager integration
+  - **Resource types (\*required):** [payments-manager-integration\*](#list_payments-resource-payments-manager-integration)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_payments-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
 - **   [ListConnectedAccounts](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html)  **
@@ -223,10 +253,23 @@ The following actions are defined by AWS Payments but are not directly invocable
   - **Condition keys:**  
   - **Access level:** List
 
+- **   [ListPaymentsManagerIntegrationUsers](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html)  **
+  - **Description:** Grants permission to list users of an AWS Payments Manager integration
+  - **Resource types (\*required):** [payments-manager-integration\*](#list_payments-resource-payments-manager-integration)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_payments-aws_ResourceTag___TagKey_)
+  - **Access level:** List
+
+- **   [ListPaymentsManagerIntegrations](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html)  **
+  - **Description:** Grants permission to list AWS Payments Manager integrations
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** List
+
 - **   [ListTagsForResource](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html)  **
   - **Description:** Grants permission to list tags on a payment resource
   - **Resource types (\*required):** [connectedaccount](#list_payments-resource-connectedaccount) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_payments-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [payment-instrument](#list_payments-resource-payment-instrument) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_payments-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [payments-manager-integration](#list_payments-resource-payments-manager-integration) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_payments-aws_ResourceTag___TagKey_)
   - **Access level:** List
 
 - **   [MakePayment](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html)  **
@@ -239,12 +282,14 @@ The following actions are defined by AWS Payments but are not directly invocable
   - **Description:** Grants permission to tag a payment resource
   - **Resource types (\*required):** [connectedaccount](#list_payments-resource-connectedaccount) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_payments-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_payments-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_payments-aws_TagKeys)
   - **Resource types (\*required):** [payment-instrument](#list_payments-resource-payment-instrument) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_payments-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_payments-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_payments-aws_TagKeys)
+  - **Resource types (\*required):** [payments-manager-integration](#list_payments-resource-payments-manager-integration) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_payments-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_payments-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_payments-aws_TagKeys)
   - **Access level:** Tagging, Write
 
 - **   [UntagResource](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html)  **
   - **Description:** Grants permission to untag a payment resource
   - **Resource types (\*required):** [connectedaccount](#list_payments-resource-connectedaccount) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_payments-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_payments-aws_TagKeys)
   - **Resource types (\*required):** [payment-instrument](#list_payments-resource-payment-instrument) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_payments-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_payments-aws_TagKeys)
+  - **Resource types (\*required):** [payments-manager-integration](#list_payments-resource-payments-manager-integration) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_payments-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_payments-aws_TagKeys)
   - **Access level:** Tagging, Write
 
 - **   [UpdateFinancingApplication](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/security_iam_id-based-policy-examples.html#billing-permissions-ref)  **
@@ -265,6 +310,12 @@ The following actions are defined by AWS Payments but are not directly invocable
   - **Condition keys:**  
   - **Access level:** Write
 
+- **   [UpdatePaymentsManagerIntegration](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html)  **
+  - **Description:** Grants permission to update an AWS Payments Manager integration
+  - **Resource types (\*required):** [payments-manager-integration\*](#list_payments-resource-payments-manager-integration)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_payments-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
 
 
 ## Resource types defined by AWS Payments
@@ -278,6 +329,7 @@ The following resource types are defined by this service and can be used in the 
 | --- | --- | --- | 
 |  [connectedaccount](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html#user-permissions)  | arn:${Partition}:payments::${Account}:connectedaccount/${ResourceId} | [aws:ResourceTag/${TagKey}](#list_payments-aws_ResourceTag___TagKey_) | 
 |  [payment-instrument](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html#user-permissions)  | arn:${Partition}:payments::${Account}:payment-instrument:${ResourceId} | [aws:ResourceTag/${TagKey}](#list_payments-aws_ResourceTag___TagKey_) | 
+|  [payments-manager-integration](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html#user-permissions)  | arn:${Partition}:payments::${Account}:payments-manager-integration/${IntegrationId} | [aws:ResourceTag/${TagKey}](#list_payments-aws_ResourceTag___TagKey_) | 
 
 ## Condition keys for AWS Payments
 <a name="list_payments-policy-keys"></a>

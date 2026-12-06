@@ -87,6 +87,16 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [budgets:ViewBudget](#list_budgets-action-ViewBudget)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
   - **IAM action:**  [aws-portal:ViewBilling](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html#user-permissions)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
 
+- **   DescribeBudgetSpend  **
+  - **IAM action:**  [aws-portal:ViewBilling](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html#user-permissions) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   DescribeBudgetSpendForPrincipal  **
+  - **IAM action:**  [budgets:ViewBudget](#list_budgets-action-ViewBudget)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
+  - **IAM action:**  [aws-portal:ViewBilling](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html#user-permissions)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
+
 - **   DescribeBudgets  **
   - **IAM action:**  [budgets:ViewBudget](#list_budgets-action-ViewBudget)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
   - **IAM action:**  [aws-portal:ViewBilling](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html#user-permissions)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read

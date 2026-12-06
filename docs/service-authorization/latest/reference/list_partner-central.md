@@ -261,6 +261,55 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Write
 
+- **   CreateDataSubscription  **
+  - **SDK client:** partnercentral-analytics
+  - **IAM action:**  [partnercentral:CreateDataSubscription](#list_partner-central-action-CreateDataSubscription) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteDataSubscription  **
+  - **SDK client:** partnercentral-analytics
+  - **IAM action:**  [partnercentral:DeleteDataSubscription](#list_partner-central-action-DeleteDataSubscription) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   GetDataSubscription  **
+  - **SDK client:** partnercentral-analytics
+  - **IAM action:**  [partnercentral:GetDataSubscription](#list_partner-central-action-GetDataSubscription) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   ListDataSubscriptions  **
+  - **SDK client:** partnercentral-analytics
+  - **IAM action:**  [partnercentral:ListDataSubscriptions](#list_partner-central-action-ListDataSubscriptions) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListTagsForResource  **
+  - **SDK client:** partnercentral-analytics
+  - **IAM action:**  [partnercentral:ListTagsForResource](#list_partner-central-action-ListTagsForResource) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   TagResource  **
+  - **SDK client:** partnercentral-analytics
+  - **IAM action:**  [partnercentral:TagResource](#list_partner-central-action-TagResource) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Tagging, Write
+
+- **   UntagResource  **
+  - **SDK client:** partnercentral-analytics
+  - **IAM action:**  [partnercentral:UntagResource](#list_partner-central-action-UntagResource) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Tagging, Write
+
 - **   AmendBenefitApplication  **
   - **SDK client:** partnercentral-benefits
   - **IAM action:**  [partnercentral:AmendBenefitApplication](#list_partner-central-action-AmendBenefitApplication) 
@@ -381,6 +430,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   AcceptChannelHandshake  **
   - **SDK client:** partnercentral-channel
   - **IAM action:**  [partnercentral:AcceptChannelHandshake](#list_partner-central-action-AcceptChannelHandshake) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   CancelChannelContract  **
+  - **SDK client:** partnercentral-channel
+  - **IAM action:**  [partnercentral:CancelChannelContract](#list_partner-central-action-CancelChannelContract) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write

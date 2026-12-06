@@ -56,6 +56,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Write
 
+- **   DeleteStorageLensConfiguration  **
+  - **IAM action:**  [s3tables:DeleteStorageLensConfiguration](#list_s3tables-action-DeleteStorageLensConfiguration) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   DeleteTable  **
   - **IAM action:**  [s3tables:DeleteTable](#list_s3tables-action-DeleteTable) 
   - **Condition key:** 
@@ -112,6 +118,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   GetNamespace  **
   - **IAM action:**  [s3tables:GetNamespace](#list_s3tables-action-GetNamespace) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetStorageLensConfiguration  **
+  - **IAM action:**  [s3tables:GetStorageLensConfiguration](#list_s3tables-action-GetStorageLensConfiguration) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Read
@@ -242,6 +254,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** List
 
+- **   ListStorageLensConfigurations  **
+  - **IAM action:**  [s3tables:ListStorageLensConfigurations](#list_s3tables-action-ListStorageLensConfigurations) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
 - **   ListTableBuckets  **
   - **IAM action:**  [s3tables:ListTableBuckets](#list_s3tables-action-ListTableBuckets) 
   - **Condition key:** 
@@ -265,6 +283,11 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** List
+
+- **   PutStorageLensConfiguration  **
+  - **IAM action:**  [s3tables:PutStorageLensConfiguration](#list_s3tables-action-PutStorageLensConfiguration)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [s3tables:TagResource](#list_s3tables-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+  - **IAM action:**  [s3tables:UntagResource](#list_s3tables-action-UntagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
 
 - **   PutTableBucketEncryption  **
   - **IAM action:**  [s3tables:PutTableBucketEncryption](#list_s3tables-action-PutTableBucketEncryption) 
@@ -406,6 +429,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_s3tables-aws_ResourceTag___TagKey_)<br />[s3tables:namespace](#list_s3tables-s3tables_namespace)<br />[s3tables:TableBucketTag/${TagKey}](#list_s3tables-s3tables_TableBucketTag___TagKey_)
   - **Access level:** Write
 
+- **   [DeleteStorageLensConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3Buckets_DeleteStorageLensConfiguration.html)  **
+  - **Description:** Grants permission to delete an Amazon S3 Storage Lens for Tables configuration
+  - **Resource types (\*required):** [StorageLens\*](#list_s3tables-resource-StorageLens)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_s3tables-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
 - **   [DeleteTable](https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3Buckets_DeleteTable.html)  **
   - **Description:** Grants permission to delete a table
   - **Resource types (\*required):** [Table\*](#list_s3tables-resource-Table)
@@ -460,10 +489,22 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_s3tables-aws_ResourceTag___TagKey_)<br />[s3tables:namespace](#list_s3tables-s3tables_namespace)<br />[s3tables:TableBucketTag/${TagKey}](#list_s3tables-s3tables_TableBucketTag___TagKey_)<br />[s3tables:tableName](#list_s3tables-s3tables_tableName)
   - **Access level:** Write
 
+- **   [GetChannel](https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3Buckets_GetChannel.html)  **
+  - **Description:** Grants permission to get the current state of a table's channel
+  - **Resource types (\*required):** [Table\*](#list_s3tables-resource-Table)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_s3tables-aws_ResourceTag___TagKey_)<br />[s3tables:namespace](#list_s3tables-s3tables_namespace)<br />[s3tables:TableBucketTag/${TagKey}](#list_s3tables-s3tables_TableBucketTag___TagKey_)<br />[s3tables:tableName](#list_s3tables-s3tables_tableName)
+  - **Access level:** Read
+
 - **   [GetNamespace](https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3Buckets_GetNamespace.html)  **
   - **Description:** Grants permission to get a namespace
   - **Resource types (\*required):** [TableBucket\*](#list_s3tables-resource-TableBucket)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_s3tables-aws_ResourceTag___TagKey_)<br />[s3tables:namespace](#list_s3tables-s3tables_namespace)<br />[s3tables:TableBucketTag/${TagKey}](#list_s3tables-s3tables_TableBucketTag___TagKey_)
+  - **Access level:** Read
+
+- **   [GetStorageLensConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3Buckets_GetStorageLensConfiguration.html)  **
+  - **Description:** Grants permission to get an Amazon S3 Storage Lens for Tables configuration
+  - **Resource types (\*required):** [StorageLens\*](#list_s3tables-resource-StorageLens)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_s3tables-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
 - **   [GetTable](https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3Buckets_GetTable.html)  **
@@ -592,6 +633,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_s3tables-aws_ResourceTag___TagKey_)<br />[s3tables:TableBucketTag/${TagKey}](#list_s3tables-s3tables_TableBucketTag___TagKey_)
   - **Access level:** List
 
+- **   [ListStorageLensConfigurations](https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3Buckets_ListStorageLensConfigurations.html)  **
+  - **Description:** Grants permission to list Amazon S3 Storage Lens for Tables configurations
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** List
+
 - **   [ListTableBuckets](https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3Buckets_ListTableBuckets.html)  **
   - **Description:** Grants permission to list table buckets
   - **Resource types (\*required):** 
@@ -612,9 +659,16 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [ListTagsForResource](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-tables-tagging.html)  **
   - **Description:** Grants permission to list the tags for an S3 Tables resource
+  - **Resource types (\*required):** [StorageLens](#list_s3tables-resource-StorageLens) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_s3tables-aws_ResourceTag___TagKey_)<br />[s3tables:TableBucketTag/${TagKey}](#list_s3tables-s3tables_TableBucketTag___TagKey_)
   - **Resource types (\*required):** [Table](#list_s3tables-resource-Table) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_s3tables-aws_ResourceTag___TagKey_)<br />[s3tables:namespace](#list_s3tables-s3tables_namespace)<br />[s3tables:TableBucketTag/${TagKey}](#list_s3tables-s3tables_TableBucketTag___TagKey_)<br />[s3tables:tableName](#list_s3tables-s3tables_tableName)
   - **Resource types (\*required):** [TableBucket](#list_s3tables-resource-TableBucket) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_s3tables-aws_ResourceTag___TagKey_)<br />[s3tables:TableBucketTag/${TagKey}](#list_s3tables-s3tables_TableBucketTag___TagKey_)
   - **Access level:** List
+
+- **   [PutStorageLensConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3Buckets_PutStorageLensConfiguration.html)  **
+  - **Description:** Grants permission to create or update an Amazon S3 Storage Lens for Tables configuration
+  - **Resource types (\*required):** [StorageLens\*](#list_s3tables-resource-StorageLens)
+  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_s3tables-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_s3tables-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_s3tables-aws_TagKeys)
+  - **Access level:** Write
 
 - **   [PutTableBucketEncryption](https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3Buckets_PutTableBucketEncryption.html)  **
   - **Description:** Grants permission to put or overwrite encryption configuration on a table bucket
@@ -682,12 +736,6 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_s3tables-aws_ResourceTag___TagKey_)<br />[s3tables:namespace](#list_s3tables-s3tables_namespace)<br />[s3tables:TableBucketTag/${TagKey}](#list_s3tables-s3tables_TableBucketTag___TagKey_)<br />[s3tables:tableName](#list_s3tables-s3tables_tableName)
   - **Access level:** Write
 
-- **   [PutTableStorageClass](https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3Buckets_PutTableStorageClass.html)  **
-  - **Description:** Grants permission to set or update the storage class configuration for a table
-  - **Resource types (\*required):** [Table\*](#list_s3tables-resource-Table)
-  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_s3tables-aws_ResourceTag___TagKey_)<br />[s3tables:namespace](#list_s3tables-s3tables_namespace)<br />[s3tables:StorageClass](#list_s3tables-s3tables_StorageClass)<br />[s3tables:TableBucketTag/${TagKey}](#list_s3tables-s3tables_TableBucketTag___TagKey_)<br />[s3tables:tableName](#list_s3tables-s3tables_tableName)
-  - **Access level:** Write
-
 - **   [RenameTable](https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3Buckets_RenameTable.html)  **
   - **Description:** Grants permission to rename a table or move a table across namespaces
   - **Resource types (\*required):** [Table\*](#list_s3tables-resource-Table)
@@ -708,12 +756,14 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [TagResource](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-tables-tagging.html)  **
   - **Description:** Grants permission to tag a S3 Tables resource
+  - **Resource types (\*required):** [StorageLens](#list_s3tables-resource-StorageLens) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_s3tables-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_s3tables-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_s3tables-aws_TagKeys)<br />[s3tables:TableBucketTag/${TagKey}](#list_s3tables-s3tables_TableBucketTag___TagKey_)
   - **Resource types (\*required):** [Table](#list_s3tables-resource-Table) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_s3tables-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_s3tables-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_s3tables-aws_TagKeys)<br />[s3tables:namespace](#list_s3tables-s3tables_namespace)<br />[s3tables:TableBucketTag/${TagKey}](#list_s3tables-s3tables_TableBucketTag___TagKey_)<br />[s3tables:tableName](#list_s3tables-s3tables_tableName)
   - **Resource types (\*required):** [TableBucket](#list_s3tables-resource-TableBucket) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_s3tables-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_s3tables-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_s3tables-aws_TagKeys)<br />[s3tables:TableBucketTag/${TagKey}](#list_s3tables-s3tables_TableBucketTag___TagKey_)
   - **Access level:** Tagging, Write
 
 - **   [UntagResource](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-tables-tagging.html)  **
   - **Description:** Grants permission to untag a S3 Tables resource
+  - **Resource types (\*required):** [StorageLens](#list_s3tables-resource-StorageLens) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_s3tables-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_s3tables-aws_TagKeys)<br />[s3tables:TableBucketTag/${TagKey}](#list_s3tables-s3tables_TableBucketTag___TagKey_)
   - **Resource types (\*required):** [Table](#list_s3tables-resource-Table) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_s3tables-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_s3tables-aws_TagKeys)<br />[s3tables:namespace](#list_s3tables-s3tables_namespace)<br />[s3tables:TableBucketTag/${TagKey}](#list_s3tables-s3tables_TableBucketTag___TagKey_)<br />[s3tables:tableName](#list_s3tables-s3tables_tableName)
   - **Resource types (\*required):** [TableBucket](#list_s3tables-resource-TableBucket) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_s3tables-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_s3tables-aws_TagKeys)<br />[s3tables:TableBucketTag/${TagKey}](#list_s3tables-s3tables_TableBucketTag___TagKey_)
   - **Access level:** Tagging, Write
@@ -740,6 +790,12 @@ The following actions are defined by Amazon S3 Tables but are not directly invoc
 
 
 
+- **   [GetStorageLensDashboard](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.html)  **
+  - **Description:** Grants permission to get an Amazon S3 Storage Lens for Tables dashboard
+  - **Resource types (\*required):** [StorageLens\*](#list_s3tables-resource-StorageLens)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_s3tables-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
+
 - **   [GetTableData](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-setting-up.html#s3-tables-actions)  **
   - **Description:** Grants permission to read metadata and data objects from a table storage endpoint using S3 APIs
   - **Resource types (\*required):** [Table\*](#list_s3tables-resource-Table)
@@ -758,6 +814,12 @@ The following actions are defined by Amazon S3 Tables but are not directly invoc
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_s3tables-aws_ResourceTag___TagKey_)<br />[s3tables:KMSKeyArn](#list_s3tables-s3tables_KMSKeyArn)<br />[s3tables:namespace](#list_s3tables-s3tables_namespace)<br />[s3tables:SSEAlgorithm](#list_s3tables-s3tables_SSEAlgorithm)<br />[s3tables:TableBucketTag/${TagKey}](#list_s3tables-s3tables_TableBucketTag___TagKey_)<br />[s3tables:tableName](#list_s3tables-s3tables_tableName)
   - **Access level:** Write
 
+- **   [PutTableStorageClass](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-setting-up.html#s3-tables-actions)  **
+  - **Description:** Grants permission to set or update the storage class configuration for a table
+  - **Resource types (\*required):** [Table\*](#list_s3tables-resource-Table)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_s3tables-aws_ResourceTag___TagKey_)<br />[s3tables:namespace](#list_s3tables-s3tables_namespace)<br />[s3tables:StorageClass](#list_s3tables-s3tables_StorageClass)<br />[s3tables:TableBucketTag/${TagKey}](#list_s3tables-s3tables_TableBucketTag___TagKey_)<br />[s3tables:tableName](#list_s3tables-s3tables_tableName)
+  - **Access level:** Write
+
 
 
 ## Resource types defined by Amazon S3 Tables
@@ -769,6 +831,7 @@ The following resource types are defined by this service and can be used in the 
 
 | Resource types | ARN | Condition keys | 
 | --- | --- | --- | 
+|  [StorageLens](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens.html)  | arn:${Partition}:s3tables:${Region}:${Account}:storage-lens/${StorageLensId} | [aws:ResourceTag/${TagKey}](#list_s3tables-aws_ResourceTag___TagKey_) | 
 |  [Table](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-tables.html)  | arn:${Partition}:s3tables:${Region}:${Account}:bucket/${TableBucketName}/table/${TableID} | [aws:ResourceTag/${TagKey}](#list_s3tables-aws_ResourceTag___TagKey_)<br />[s3tables:TableBucketTag/${TagKey}](#list_s3tables-s3tables_TableBucketTag___TagKey_)<br />[s3tables:namespace](#list_s3tables-s3tables_namespace)<br />[s3tables:tableName](#list_s3tables-s3tables_tableName) | 
 |  [TableBucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-buckets.html)  | arn:${Partition}:s3tables:${Region}:${Account}:bucket/${TableBucketName} | [aws:ResourceTag/${TagKey}](#list_s3tables-aws_ResourceTag___TagKey_)<br />[s3tables:TableBucketTag/${TagKey}](#list_s3tables-s3tables_TableBucketTag___TagKey_) | 
 

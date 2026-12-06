@@ -13,6 +13,7 @@ References:
 **Topics**
 + [API operations defined by AWS Network Manager](#list_networkmanager-operations)
 + [Actions defined by AWS Network Manager](#list_networkmanager-actions-as-permissions)
++ [Permission-only actions for AWS Network Manager](#list_networkmanager-permission-only-actions)
 + [Resource types defined by AWS Network Manager](#list_networkmanager-resources-for-iam-policies)
 + [Condition keys for AWS Network Manager](#list_networkmanager-policy-keys)
 
@@ -50,6 +51,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   AssociateLink  **
   - **IAM action:**  [networkmanager:AssociateLink](#list_networkmanager-action-AssociateLink) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   AssociateNetworkScopePrincipal  **
+  - **IAM action:**  [networkmanager:AssociateNetworkScopePrincipal](#list_networkmanager-action-AssociateNetworkScopePrincipal) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
@@ -106,6 +113,10 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [networkmanager:CreateLink](#list_networkmanager-action-CreateLink)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [networkmanager:TagResource](#list_networkmanager-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
 
+- **   CreateNetworkScope  **
+  - **IAM action:**  [networkmanager:CreateNetworkScope](#list_networkmanager-action-CreateNetworkScope)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [networkmanager:TagResource](#list_networkmanager-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+
 - **   CreateSite  **
   - **IAM action:**  [networkmanager:CreateSite](#list_networkmanager-action-CreateSite)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [networkmanager:TagResource](#list_networkmanager-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
@@ -115,6 +126,14 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [networkmanager:PutAttachmentRoutingPolicyLabel](#list_networkmanager-action-PutAttachmentRoutingPolicyLabel)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [networkmanager:TagResource](#list_networkmanager-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
   - **IAM action:**  [networkmanager:UpdateAttachmentNatConfiguration](#list_networkmanager-action-UpdateAttachmentNatConfiguration)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+
+- **   CreateSseConnect  **
+  - **IAM action:**  [networkmanager:CreateSseConnect](#list_networkmanager-action-CreateSseConnect)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [networkmanager:TagResource](#list_networkmanager-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+
+- **   CreateSseConnectTransitGatewayAttachment  **
+  - **IAM action:**  [networkmanager:CreateSseConnectTransitGatewayAttachment](#list_networkmanager-action-CreateSseConnectTransitGatewayAttachment)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [networkmanager:TagResource](#list_networkmanager-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
 
 - **   CreateTransitGatewayPeering  **
   - **IAM action:**  [networkmanager:CreateTransitGatewayPeering](#list_networkmanager-action-CreateTransitGatewayPeering)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
@@ -191,6 +210,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Write
 
+- **   DeleteNetworkScope  **
+  - **IAM action:**  [networkmanager:DeleteNetworkScope](#list_networkmanager-action-DeleteNetworkScope) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   DeletePeering  **
   - **IAM action:**  [networkmanager:DeletePeering](#list_networkmanager-action-DeletePeering) 
   - **Condition key:** 
@@ -205,6 +230,18 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   DeleteSite  **
   - **IAM action:**  [networkmanager:DeleteSite](#list_networkmanager-action-DeleteSite) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteSseConnect  **
+  - **IAM action:**  [networkmanager:DeleteSseConnect](#list_networkmanager-action-DeleteSseConnect) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteSseConnectTransitGatewayAttachment  **
+  - **IAM action:**  [networkmanager:DeleteSseConnectTransitGatewayAttachment](#list_networkmanager-action-DeleteSseConnectTransitGatewayAttachment) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
@@ -241,6 +278,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   DisassociateLink  **
   - **IAM action:**  [networkmanager:DisassociateLink](#list_networkmanager-action-DisassociateLink) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DisassociateNetworkScopePrincipal  **
+  - **IAM action:**  [networkmanager:DisassociateNetworkScopePrincipal](#list_networkmanager-action-DisassociateNetworkScopePrincipal) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
@@ -377,6 +420,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Read
 
+- **   GetNetworkScope  **
+  - **IAM action:**  [networkmanager:GetNetworkScope](#list_networkmanager-action-GetNetworkScope) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
 - **   GetNetworkTelemetry  **
   - **IAM action:**  [networkmanager:GetNetworkTelemetry](#list_networkmanager-action-GetNetworkTelemetry) 
   - **Condition key:** 
@@ -406,6 +455,26 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** List
+
+- **   GetSseConnect  **
+  - **IAM action:**  [networkmanager:GetSseConnect](#list_networkmanager-action-GetSseConnect)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
+  - **IAM action:**  [networkmanager:ListTagsForResource](#list_networkmanager-action-ListTagsForResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
+
+- **   GetSseConnectAttachment  **
+  - **IAM action:**  [networkmanager:GetSseConnectAttachment](#list_networkmanager-action-GetSseConnectAttachment) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetSseConnectRoutes  **
+  - **IAM action:**  [networkmanager:GetSseConnectRoutes](#list_networkmanager-action-GetSseConnectRoutes) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetSseConnectTransitGatewayAttachment  **
+  - **IAM action:**  [networkmanager:GetSseConnectTransitGatewayAttachment](#list_networkmanager-action-GetSseConnectTransitGatewayAttachment)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
+  - **IAM action:**  [networkmanager:ListTagsForResource](#list_networkmanager-action-ListTagsForResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
 
 - **   GetTransitGatewayConnectPeerAssociations  **
   - **IAM action:**  [networkmanager:GetTransitGatewayConnectPeerAssociations](#list_networkmanager-action-GetTransitGatewayConnectPeerAssociations) 
@@ -485,6 +554,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Read
 
+- **   ListCoreNetworkDryRunRoutes  **
+  - **IAM action:**  [networkmanager:ListCoreNetworkDryRunRoutes](#list_networkmanager-action-ListCoreNetworkDryRunRoutes) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
 - **   ListCoreNetworkPolicyVersions  **
   - **IAM action:**  [networkmanager:ListCoreNetworkPolicyVersions](#list_networkmanager-action-ListCoreNetworkPolicyVersions) 
   - **Condition key:** 
@@ -509,6 +584,18 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** List
 
+- **   ListNetworkScopePrincipals  **
+  - **IAM action:**  [networkmanager:ListNetworkScopePrincipals](#list_networkmanager-action-ListNetworkScopePrincipals) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListNetworkScopes  **
+  - **IAM action:**  [networkmanager:ListNetworkScopes](#list_networkmanager-action-ListNetworkScopes) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
 - **   ListOrganizationServiceAccessStatus  **
   - **IAM action:**  [networkmanager:ListOrganizationServiceAccessStatus](#list_networkmanager-action-ListOrganizationServiceAccessStatus) 
   - **Condition key:** 
@@ -520,6 +607,20 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** List
+
+- **   ListSSERegions  **
+  - **IAM action:**  [networkmanager:ListSSERegions](#list_networkmanager-action-ListSSERegions) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListSseConnectTransitGatewayAttachments  **
+  - **IAM action:**  [networkmanager:ListSseConnectTransitGatewayAttachments](#list_networkmanager-action-ListSseConnectTransitGatewayAttachments)  / **Condition key:**  / **Possible value(s):**  / **Access level:** List
+  - **IAM action:**  [networkmanager:ListTagsForResource](#list_networkmanager-action-ListTagsForResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
+
+- **   ListSseConnects  **
+  - **IAM action:**  [networkmanager:ListSseConnects](#list_networkmanager-action-ListSseConnects)  / **Condition key:**  / **Possible value(s):**  / **Access level:** List
+  - **IAM action:**  [networkmanager:ListTagsForResource](#list_networkmanager-action-ListTagsForResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
 
 - **   ListTagsForResource  **
   - **IAM action:**  [networkmanager:ListTagsForResource](#list_networkmanager-action-ListTagsForResource) 
@@ -565,6 +666,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   RestoreCoreNetworkPolicyVersion  **
   - **IAM action:**  [networkmanager:RestoreCoreNetworkPolicyVersion](#list_networkmanager-action-RestoreCoreNetworkPolicyVersion) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   StartCoreNetworkPolicyDryRun  **
+  - **IAM action:**  [networkmanager:StartCoreNetworkPolicyDryRun](#list_networkmanager-action-StartCoreNetworkPolicyDryRun) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
@@ -647,11 +754,21 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Write
 
+- **   UpdateNetworkScope  **
+  - **IAM action:**  [networkmanager:UpdateNetworkScope](#list_networkmanager-action-UpdateNetworkScope) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   UpdateSite  **
   - **IAM action:**  [networkmanager:UpdateSite](#list_networkmanager-action-UpdateSite) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
+
+- **   UpdateSseConnect  **
+  - **IAM action:**  [networkmanager:ListTagsForResource](#list_networkmanager-action-ListTagsForResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
+  - **IAM action:**  [networkmanager:UpdateSseConnect](#list_networkmanager-action-UpdateSseConnect)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
 
 - **   UpdateVpcAttachment  **
   - **IAM action:**  [networkmanager:UpdateVpcAttachment](#list_networkmanager-action-UpdateVpcAttachment) 
@@ -699,6 +816,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [device\*](#list_networkmanager-resource-device) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [global-network\*](#list_networkmanager-resource-global-network) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [link\*](#list_networkmanager-resource-link) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [AssociateNetworkScopePrincipal](https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_AssociateNetworkScopePrincipal.html)  **
+  - **Description:** Grants permission to associate a principal with a network scope
+  - **Resource types (\*required):** [network-scope\*](#list_networkmanager-resource-network-scope)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)<br />[networkmanager:ManagedBy](#list_networkmanager-networkmanager_ManagedBy)
   - **Access level:** Write
 
 - **   [AssociateTransitGatewayConnectPeer](https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_AssociateTransitGatewayConnectPeer.html)  **
@@ -768,6 +891,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [site](#list_networkmanager-resource-site) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_networkmanager-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_networkmanager-aws_TagKeys)
   - **Access level:** Write
 
+- **   [CreateNetworkScope](https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_CreateNetworkScope.html)  **
+  - **Description:** Grants permission to create a network scope
+  - **Resource types (\*required):** 
+  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_networkmanager-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_networkmanager-aws_TagKeys)
+  - **Access level:** Write
+
 - **   [CreateSite](https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_CreateSite.html)  **
   - **Description:** Grants permission to create a new site
   - **Resource types (\*required):** [global-network\*](#list_networkmanager-resource-global-network)
@@ -778,6 +907,24 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to create a site-to-site VPN attachment
   - **Resource types (\*required):** [core-network\*](#list_networkmanager-resource-core-network)
   - **Condition keys:** [aws:RequestTag/${TagKey}](#list_networkmanager-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_networkmanager-aws_TagKeys)<br />[networkmanager:vpnConnectionArn](#list_networkmanager-networkmanager_vpnConnectionArn)
+  - **Access level:** Write
+
+- **   [CreateSseConnect](https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_CreateSseConnect.html)  **
+  - **Description:** Grants permission to create an SSE Connect
+  - **Resource types (\*required):** 
+  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_networkmanager-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_networkmanager-aws_TagKeys)
+  - **Access level:** Write
+
+- **   [CreateSseConnectAttachment](https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_CreateSseConnectAttachment.html)  **
+  - **Description:** Grants permission to create an SSE Connect attachment
+  - **Resource types (\*required):** [core-network\*](#list_networkmanager-resource-core-network) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_networkmanager-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_networkmanager-aws_TagKeys)
+  - **Resource types (\*required):** [sse-connect\*](#list_networkmanager-resource-sse-connect) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_networkmanager-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_networkmanager-aws_TagKeys)
+  - **Access level:** Write
+
+- **   [CreateSseConnectTransitGatewayAttachment](https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_CreateSseConnectTransitGatewayAttachment.html)  **
+  - **Description:** Grants permission to create an SSE Connect transit gateway attachment
+  - **Resource types (\*required):** [sse-connect\*](#list_networkmanager-resource-sse-connect)
+  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_networkmanager-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_networkmanager-aws_TagKeys)<br />[networkmanager:tgwArn](#list_networkmanager-networkmanager_tgwArn)
   - **Access level:** Write
 
 - **   [CreateTransitGatewayPeering](https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_CreateTransitGatewayPeering.html)  **
@@ -858,6 +1005,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [link\*](#list_networkmanager-resource-link) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
+- **   [DeleteNetworkScope](https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_DeleteNetworkScope.html)  **
+  - **Description:** Grants permission to delete a network scope
+  - **Resource types (\*required):** [network-scope\*](#list_networkmanager-resource-network-scope)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)<br />[networkmanager:ManagedBy](#list_networkmanager-networkmanager_ManagedBy)
+  - **Access level:** Write
+
 - **   [DeletePeering](https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_DeletePeering.html)  **
   - **Description:** Grants permission to delete a peering
   - **Resource types (\*required):** [peering\*](#list_networkmanager-resource-peering)
@@ -874,6 +1027,18 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to delete a site
   - **Resource types (\*required):** [global-network\*](#list_networkmanager-resource-global-network) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [site\*](#list_networkmanager-resource-site) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [DeleteSseConnect](https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_DeleteSseConnect.html)  **
+  - **Description:** Grants permission to delete an SSE Connect
+  - **Resource types (\*required):** [sse-connect\*](#list_networkmanager-resource-sse-connect)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [DeleteSseConnectTransitGatewayAttachment](https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_DeleteSseConnectTransitGatewayAttachment.html)  **
+  - **Description:** Grants permission to delete an SSE Connect transit gateway attachment
+  - **Resource types (\*required):** [sse-connect-tgw-attachment\*](#list_networkmanager-resource-sse-connect-tgw-attachment)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [DeregisterTransitGateway](https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_DeregisterTransitGateway.html)  **
@@ -911,6 +1076,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [device\*](#list_networkmanager-resource-device) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [global-network\*](#list_networkmanager-resource-global-network) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [link\*](#list_networkmanager-resource-link) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [DisassociateNetworkScopePrincipal](https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_DisassociateNetworkScopePrincipal.html)  **
+  - **Description:** Grants permission to disassociate a principal from a network scope
+  - **Resource types (\*required):** [network-scope\*](#list_networkmanager-resource-network-scope)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)<br />[networkmanager:ManagedBy](#list_networkmanager-networkmanager_ManagedBy)
   - **Access level:** Write
 
 - **   [DisassociateTransitGatewayConnectPeer](https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_DisassociateTransitGatewayConnectPeer.html)  **
@@ -1046,6 +1217,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
+- **   [GetNetworkScope](https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_GetNetworkScope.html)  **
+  - **Description:** Grants permission to retrieve a network scope
+  - **Resource types (\*required):** [network-scope\*](#list_networkmanager-resource-network-scope)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)<br />[networkmanager:ManagedBy](#list_networkmanager-networkmanager_ManagedBy)
+  - **Access level:** Read
+
 - **   [GetNetworkTelemetry](https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_GetNetworkTelemetry.html)  **
   - **Description:** Grants permission to retrieve network telemetry objects for the global network
   - **Resource types (\*required):** [global-network\*](#list_networkmanager-resource-global-network)
@@ -1075,6 +1252,30 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [global-network\*](#list_networkmanager-resource-global-network) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [site](#list_networkmanager-resource-site) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)
   - **Access level:** List
+
+- **   [GetSseConnect](https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_GetSseConnect.html)  **
+  - **Description:** Grants permission to retrieve an SSE Connect
+  - **Resource types (\*required):** [sse-connect\*](#list_networkmanager-resource-sse-connect)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
+
+- **   [GetSseConnectAttachment](https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_GetSseConnectAttachment.html)  **
+  - **Description:** Grants permission to retrieve an SSE Connect attachment
+  - **Resource types (\*required):** [attachment\*](#list_networkmanager-resource-attachment)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
+
+- **   [GetSseConnectRoutes](https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_GetSseConnectRoutes.html)  **
+  - **Description:** Grants permission to retrieve routes for an SSE Connect in an SSE Region
+  - **Resource types (\*required):** [sse-connect\*](#list_networkmanager-resource-sse-connect)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
+
+- **   [GetSseConnectTransitGatewayAttachment](https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_GetSseConnectTransitGatewayAttachment.html)  **
+  - **Description:** Grants permission to retrieve an SSE Connect transit gateway attachment
+  - **Resource types (\*required):** [sse-connect-tgw-attachment\*](#list_networkmanager-resource-sse-connect-tgw-attachment)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
 
 - **   [GetTransitGatewayConnectPeerAssociations](https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_GetTransitGatewayConnectPeerAssociations.html)  **
   - **Description:** Grants permission to describe transit gateway connect peer associations
@@ -1154,6 +1355,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
+- **   [ListCoreNetworkDryRunRoutes](https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_ListCoreNetworkDryRunRoutes.html)  **
+  - **Description:** Grants permission to list core network dry run routes
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** List
+
 - **   [ListCoreNetworkPolicyVersions](https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_ListCoreNetworkPolicyVersions.html)  **
   - **Description:** Grants permission to list core network policy versions
   - **Resource types (\*required):** [core-network\*](#list_networkmanager-resource-core-network)
@@ -1178,6 +1385,18 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:**  
   - **Access level:** List
 
+- **   [ListNetworkScopePrincipals](https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_ListNetworkScopePrincipals.html)  **
+  - **Description:** Grants permission to list the principals associated with a network scope
+  - **Resource types (\*required):** [network-scope\*](#list_networkmanager-resource-network-scope)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)<br />[networkmanager:ManagedBy](#list_networkmanager-networkmanager_ManagedBy)
+  - **Access level:** List
+
+- **   [ListNetworkScopes](https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_ListNetworkScopes.html)  **
+  - **Description:** Grants permission to list network scopes
+  - **Resource types (\*required):** [network-scope\*](#list_networkmanager-resource-network-scope)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)<br />[networkmanager:ManagedBy](#list_networkmanager-networkmanager_ManagedBy)
+  - **Access level:** List
+
 - **   [ListOrganizationServiceAccessStatus](https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_ListOrganizationServiceAccessStatus.html)  **
   - **Description:** Grants permission to list organization service access status
   - **Resource types (\*required):** 
@@ -1186,6 +1405,24 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [ListPeerings](https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_ListPeerings.html)  **
   - **Description:** Grants permission to describe peerings
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** List
+
+- **   [ListSSERegions](https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_ListSSERegions.html)  **
+  - **Description:** Grants permission to list the Regions available for an SSE vendor
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** List
+
+- **   [ListSseConnectTransitGatewayAttachments](https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_ListSseConnectTransitGatewayAttachments.html)  **
+  - **Description:** Grants permission to list SSE Connect transit gateway attachments
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** List
+
+- **   [ListSseConnects](https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_ListSseConnects.html)  **
+  - **Description:** Grants permission to list SSE Connects
   - **Resource types (\*required):** 
   - **Condition keys:**  
   - **Access level:** List
@@ -1247,6 +1484,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
+- **   [StartCoreNetworkPolicyDryRun](https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_StartCoreNetworkPolicyDryRun.html)  **
+  - **Description:** Grants permission to start a core network dry run
+  - **Resource types (\*required):** [core-network\*](#list_networkmanager-resource-core-network)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
 - **   [StartOrganizationServiceAccessUpdate](https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_StartOrganizationServiceAccessUpdate.html)  **
   - **Description:** Grants permission to start organization service access update
   - **Resource types (\*required):** 
@@ -1272,6 +1515,8 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [network-scope](#list_networkmanager-resource-network-scope) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_networkmanager-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_networkmanager-aws_TagKeys)<br />[networkmanager:ManagedBy](#list_networkmanager-networkmanager_ManagedBy)
   - **Resource types (\*required):** [peering](#list_networkmanager-resource-peering) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_networkmanager-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_networkmanager-aws_TagKeys)
   - **Resource types (\*required):** [site](#list_networkmanager-resource-site) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_networkmanager-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_networkmanager-aws_TagKeys)
+  - **Resource types (\*required):** [sse-connect](#list_networkmanager-resource-sse-connect) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_networkmanager-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_networkmanager-aws_TagKeys)
+  - **Resource types (\*required):** [sse-connect-tgw-attachment](#list_networkmanager-resource-sse-connect-tgw-attachment) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_networkmanager-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_networkmanager-aws_TagKeys)
   - **Access level:** Tagging, Write
 
 - **   [UntagResource](https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_UntagResource.html)  **
@@ -1287,6 +1532,8 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [network-scope](#list_networkmanager-resource-network-scope) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_networkmanager-aws_TagKeys)<br />[networkmanager:ManagedBy](#list_networkmanager-networkmanager_ManagedBy)
   - **Resource types (\*required):** [peering](#list_networkmanager-resource-peering) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_networkmanager-aws_TagKeys)
   - **Resource types (\*required):** [site](#list_networkmanager-resource-site) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_networkmanager-aws_TagKeys)
+  - **Resource types (\*required):** [sse-connect](#list_networkmanager-resource-sse-connect) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_networkmanager-aws_TagKeys)
+  - **Resource types (\*required):** [sse-connect-tgw-attachment](#list_networkmanager-resource-sse-connect-tgw-attachment) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_networkmanager-aws_TagKeys)
   - **Access level:** Tagging, Write
 
 - **   [UpdateAttachmentNatConfiguration](https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_UpdateAttachmentNatConfiguration.html)  **
@@ -1343,10 +1590,22 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
+- **   [UpdateNetworkScope](https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_UpdateNetworkScope.html)  **
+  - **Description:** Grants permission to update a network scope
+  - **Resource types (\*required):** [network-scope\*](#list_networkmanager-resource-network-scope)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)<br />[networkmanager:ManagedBy](#list_networkmanager-networkmanager_ManagedBy)
+  - **Access level:** Write
+
 - **   [UpdateSite](https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_UpdateSite.html)  **
   - **Description:** Grants permission to update a site
   - **Resource types (\*required):** [global-network\*](#list_networkmanager-resource-global-network) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [site\*](#list_networkmanager-resource-site) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [UpdateSseConnect](https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_UpdateSseConnect.html)  **
+  - **Description:** Grants permission to update an SSE Connect
+  - **Resource types (\*required):** [sse-connect\*](#list_networkmanager-resource-sse-connect)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [UpdateVpcAttachment](https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_UpdateVpcAttachment.html)  **
@@ -1354,6 +1613,28 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [attachment\*](#list_networkmanager-resource-attachment)
   - **Condition keys:** [aws:RequestTag/${TagKey}](#list_networkmanager-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_networkmanager-aws_TagKeys)<br />[networkmanager:subnetArns](#list_networkmanager-networkmanager_subnetArns)
   - **Access level:** Write
+
+
+
+## Permission-only actions for AWS Network Manager
+<a name="list_networkmanager-permission-only-actions"></a>
+
+The following actions are defined by AWS Network Manager but are not directly invocable through any API operation. They can only be used in IAM policy statements to grant or deny permissions.
+
+
+
+
+- **   [ListFindings](https://docs.aws.amazon.com/network-manager/latest/ops-agent-networking/ops-agent-networking-security.html#ops-agent-networking-security-roles)  **
+  - **Description:** Grants permission to list the findings for a network scope
+  - **Resource types (\*required):** [network-scope\*](#list_networkmanager-resource-network-scope)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)<br />[networkmanager:ManagedBy](#list_networkmanager-networkmanager_ManagedBy)
+  - **Access level:** List
+
+- **   [QueryTopology](https://docs.aws.amazon.com/network-manager/latest/ops-agent-networking/ops-agent-networking-security.html#ops-agent-networking-security-roles)  **
+  - **Description:** Grants permission to query the network topology of a network scope
+  - **Resource types (\*required):** [network-scope\*](#list_networkmanager-resource-network-scope)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)<br />[networkmanager:ManagedBy](#list_networkmanager-networkmanager_ManagedBy)
+  - **Access level:** Read
 
 
 
@@ -1374,9 +1655,11 @@ The following resource types are defined by this service and can be used in the 
 |  [device](https://docs.aws.amazon.com/vpc/latest/tgw/what-is-network-manager.html)  | arn:${Partition}:networkmanager::${Account}:device/${GlobalNetworkId}/${ResourceId} | [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_) | 
 |  [global-network](https://docs.aws.amazon.com/vpc/latest/tgw/what-is-network-manager.html)  | arn:${Partition}:networkmanager::${Account}:global-network/${ResourceId} | [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_) | 
 |  [link](https://docs.aws.amazon.com/vpc/latest/tgw/what-is-network-manager.html)  | arn:${Partition}:networkmanager::${Account}:link/${GlobalNetworkId}/${ResourceId} | [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_) | 
-|  [network-scope](https://docs.aws.amazon.com/vpc/latest/tgw/what-is-network-manager.html)  | arn:${Partition}:networkmanager:${Region}:${Account}:network-scope/${ResourceId} | [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)<br />[networkmanager:ManagedBy](#list_networkmanager-networkmanager_ManagedBy) | 
+|  [network-scope](https://docs.aws.amazon.com/network-manager/latest/ops-agent-networking/ops-agent-networking-network-scopes.html#ops-agent-networking-network-scopes-concepts)  | arn:${Partition}:networkmanager:${Region}:${Account}:network-scope/${ResourceId} | [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_)<br />[networkmanager:ManagedBy](#list_networkmanager-networkmanager_ManagedBy) | 
 |  [peering](https://docs.aws.amazon.com/vpc/latest/tgw/what-is-network-manager.html)  | arn:${Partition}:networkmanager::${Account}:peering/${ResourceId} | [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_) | 
 |  [site](https://docs.aws.amazon.com/vpc/latest/tgw/what-is-network-manager.html)  | arn:${Partition}:networkmanager::${Account}:site/${GlobalNetworkId}/${ResourceId} | [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_) | 
+|  [sse-connect](https://docs.aws.amazon.com/vpc/latest/tgw/what-is-network-manager.html)  | arn:${Partition}:networkmanager::${Account}:sse-connect/${ResourceId} | [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_) | 
+|  [sse-connect-tgw-attachment](https://docs.aws.amazon.com/vpc/latest/tgw/what-is-network-manager.html)  | arn:${Partition}:networkmanager::${Account}:sse-connect-tgw-attachment/${ResourceId} | [aws:ResourceTag/${TagKey}](#list_networkmanager-aws_ResourceTag___TagKey_) | 
 
 ## Condition keys for AWS Network Manager
 <a name="list_networkmanager-policy-keys"></a>
@@ -1390,7 +1673,7 @@ AWS Network Manager defines the following condition keys that can be used in the
 |   [aws:RequestTag/${TagKey}](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-requesttag)  | Filters access by the tags that are passed in the request | String | 
 |   [aws:ResourceTag/${TagKey}](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-resourcetag)  | Filters access by the tags associated with the resource | String | 
 |   [aws:TagKeys](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-tagkeys)  | Filters access by the tag keys that are passed in the request | ArrayOfString | 
-|   [networkmanager:ManagedBy](https://docs.aws.amazon.com/vpc/latest/tgw/nm-security-iam.html)  | Filters access by the service that manages the network scope | String | 
+|   [networkmanager:ManagedBy](https://docs.aws.amazon.com/network-manager/latest/ops-agent-networking/ops-agent-networking-security.html#ops-agent-networking-security-iam)  | Filters access by the service that manages the network scope | String | 
 |   [networkmanager:cgwArn](https://docs.aws.amazon.com/vpc/latest/tgw/nm-security-iam.html)  | Filters access by which customer gateways can be associated or disassociated | ARN | 
 |   [networkmanager:directConnectGatewayArn](https://docs.aws.amazon.com/vpc/latest/tgw/nm-security-iam.html)  | Filters access by which Direct Connect gateway can be used to a create/update attachment | ARN | 
 |   [networkmanager:edgeLocations](https://docs.aws.amazon.com/vpc/latest/tgw/nm-security-iam.html)  | Filters access by which edge locations can be added or removed from a Direct Connect gateway attachment | ArrayOfString | 

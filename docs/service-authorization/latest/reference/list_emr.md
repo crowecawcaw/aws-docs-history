@@ -197,6 +197,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Read
 
+- **   GetSystemTablesConfiguration  **
+  - **IAM action:**  [elasticmapreduce:GetSystemTablesConfiguration](#list_emr-action-GetSystemTablesConfiguration) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
 - **   ListBootstrapActions  **
   - **IAM action:**  [elasticmapreduce:ListBootstrapActions](#list_emr-action-ListBootstrapActions) 
   - **Condition key:** 
@@ -313,6 +319,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   PutManagedScalingPolicy  **
   - **IAM action:**  [elasticmapreduce:PutManagedScalingPolicy](#list_emr-action-PutManagedScalingPolicy) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   PutSystemTablesConfiguration  **
+  - **IAM action:**  [elasticmapreduce:PutSystemTablesConfiguration](#list_emr-action-PutSystemTablesConfiguration) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
@@ -607,6 +619,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_emr-aws_ResourceTag___TagKey_)<br />[elasticmapreduce:ResourceTag/${TagKey}](#list_emr-elasticmapreduce_ResourceTag___TagKey_)
   - **Access level:** Read
 
+- **   [GetSystemTablesConfiguration](https://docs.aws.amazon.com/emr/latest/APIReference/API_GetSystemTablesConfiguration.html)  **
+  - **Description:** Grants permission to retrieve the Amazon EMR system tables configuration for the AWS account in the Region
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** Read
+
 - **   [ListBootstrapActions](https://docs.aws.amazon.com/emr/latest/APIReference/API_ListBootstrapActions.html)  **
   - **Description:** Grants permission to get details about the bootstrap actions associated with a cluster
   - **Resource types (\*required):** [cluster\*](#list_emr-resource-cluster)
@@ -725,6 +743,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to create or update the managed scaling policy associated with a cluster
   - **Resource types (\*required):** [cluster\*](#list_emr-resource-cluster)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_emr-aws_ResourceTag___TagKey_)<br />[elasticmapreduce:ResourceTag/${TagKey}](#list_emr-elasticmapreduce_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [PutSystemTablesConfiguration](https://docs.aws.amazon.com/emr/latest/APIReference/API_PutSystemTablesConfiguration.html)  **
+  - **Description:** Grants permission to enable or disable Amazon EMR system tables for the AWS account in the Region
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
   - **Access level:** Write
 
 - **   [RemoveAutoScalingPolicy](https://docs.aws.amazon.com/emr/latest/APIReference/API_RemoveAutoScalingPolicy.html)  **

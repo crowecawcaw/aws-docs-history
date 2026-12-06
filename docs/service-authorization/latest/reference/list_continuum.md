@@ -50,7 +50,16 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   CreateIntegration  **
   - **IAM action:**  [continuum:CreateIntegration](#list_continuum-action-CreateIntegration)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [continuum:TagResource](#list_continuum-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** continuum.amazonaws.com / **Access level:** Write
+
+- **   CreateSupplyChainPolicy  **
+  - **IAM action:**  [continuum:CreateSupplyChainPolicy](#list_continuum-action-CreateSupplyChainPolicy)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [continuum:TagResource](#list_continuum-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+
+- **   CreateSupplyChainPolicyException  **
+  - **IAM action:**  [continuum:CreateSupplyChainPolicyException](#list_continuum-action-CreateSupplyChainPolicyException)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [continuum:TagResource](#list_continuum-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
 
 - **   DeleteCollector  **
   - **IAM action:**  [continuum:DeleteCollector](#list_continuum-action-DeleteCollector) 
@@ -66,6 +75,18 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   DeleteIntegration  **
   - **IAM action:**  [continuum:DeleteIntegration](#list_continuum-action-DeleteIntegration) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteSupplyChainPolicy  **
+  - **IAM action:**  [continuum:DeleteSupplyChainPolicy](#list_continuum-action-DeleteSupplyChainPolicy) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteSupplyChainPolicyException  **
+  - **IAM action:**  [continuum:DeleteSupplyChainPolicyException](#list_continuum-action-DeleteSupplyChainPolicyException) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
@@ -130,6 +151,24 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Read
 
+- **   GetSupplyChainManagedPolicy  **
+  - **IAM action:**  [continuum:GetSupplyChainManagedPolicy](#list_continuum-action-GetSupplyChainManagedPolicy) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetSupplyChainPolicy  **
+  - **IAM action:**  [continuum:GetSupplyChainPolicy](#list_continuum-action-GetSupplyChainPolicy) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetSupplyChainPolicyException  **
+  - **IAM action:**  [continuum:GetSupplyChainPolicyException](#list_continuum-action-GetSupplyChainPolicyException) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
 - **   ListAssociatedCollectors  **
   - **IAM action:**  [continuum:ListAssociatedCollectors](#list_continuum-action-ListAssociatedCollectors) 
   - **Condition key:** 
@@ -184,6 +223,24 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** List
 
+- **   ListSupplyChainPolicies  **
+  - **IAM action:**  [continuum:ListSupplyChainPolicies](#list_continuum-action-ListSupplyChainPolicies) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListSupplyChainPolicyExceptions  **
+  - **IAM action:**  [continuum:ListSupplyChainPolicyExceptions](#list_continuum-action-ListSupplyChainPolicyExceptions) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListTagsForResource  **
+  - **IAM action:**  [continuum:ListTagsForResource](#list_continuum-action-ListTagsForResource) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
 - **   PutResourcePolicy  **
   - **IAM action:**  [continuum:PutResourcePolicy](#list_continuum-action-PutResourcePolicy) 
   - **Condition key:** 
@@ -196,6 +253,18 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Write
 
+- **   TagResource  **
+  - **IAM action:**  [continuum:TagResource](#list_continuum-action-TagResource) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Tagging, Write
+
+- **   UntagResource  **
+  - **IAM action:**  [continuum:UntagResource](#list_continuum-action-UntagResource) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Tagging, Write
+
 - **   UpdateCollector  **
   - **IAM action:**  [continuum:UpdateCollector](#list_continuum-action-UpdateCollector)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** collector.continuum.amazonaws.com / **Access level:** Write
@@ -207,6 +276,18 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   UpdateIntegration  **
   - **IAM action:**  [continuum:UpdateIntegration](#list_continuum-action-UpdateIntegration)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** continuum.amazonaws.com / **Access level:** Write
+
+- **   UpdateSupplyChainPolicy  **
+  - **IAM action:**  [continuum:UpdateSupplyChainPolicy](#list_continuum-action-UpdateSupplyChainPolicy) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   UpdateSupplyChainPolicyException  **
+  - **IAM action:**  [continuum:UpdateSupplyChainPolicyException](#list_continuum-action-UpdateSupplyChainPolicyException) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
 
 
 
@@ -254,6 +335,24 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [continuum:S3BucketName](#list_continuum-continuum_S3BucketName)
   - **Access level:** Write
 
+- **   [CreatePackageDecision](https://docs.aws.amazon.com/continuum/latest/APIReference/API_CreatePackageDecision.html)  **
+  - **Description:** Grants permission to create a Supply Chain package decision
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** Write
+
+- **   [CreateSupplyChainPolicy](https://docs.aws.amazon.com/continuum/latest/APIReference/API_CreateSupplyChainPolicy.html)  **
+  - **Description:** Grants permission to create a Supply Chain policy
+  - **Resource types (\*required):** [supply-chain-policy\*](#list_continuum-resource-supply-chain-policy)
+  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_continuum-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_continuum-aws_TagKeys)
+  - **Access level:** Write
+
+- **   [CreateSupplyChainPolicyException](https://docs.aws.amazon.com/continuum/latest/APIReference/API_CreateSupplyChainPolicyException.html)  **
+  - **Description:** Grants permission to create a Supply Chain policy exception
+  - **Resource types (\*required):** [supply-chain-policy-exception\*](#list_continuum-resource-supply-chain-policy-exception)
+  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_continuum-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_continuum-aws_TagKeys)
+  - **Access level:** Write
+
 - **   [DeleteCollector](https://docs.aws.amazon.com/continuum/latest/APIReference/API_DeleteCollector.html)  **
   - **Description:** Grants permission to delete a collector
   - **Resource types (\*required):** [collectors\*](#list_continuum-resource-collectors)
@@ -270,6 +369,18 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to delete an integration
   - **Resource types (\*required):** [integrations\*](#list_continuum-resource-integrations)
   - **Condition keys:**  
+  - **Access level:** Write
+
+- **   [DeleteSupplyChainPolicy](https://docs.aws.amazon.com/continuum/latest/APIReference/API_DeleteSupplyChainPolicy.html)  **
+  - **Description:** Grants permission to delete a Supply Chain policy
+  - **Resource types (\*required):** [supply-chain-policy\*](#list_continuum-resource-supply-chain-policy)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [DeleteSupplyChainPolicyException](https://docs.aws.amazon.com/continuum/latest/APIReference/API_DeleteSupplyChainPolicyException.html)  **
+  - **Description:** Grants permission to delete a Supply Chain policy exception
+  - **Resource types (\*required):** [supply-chain-policy-exception\*](#list_continuum-resource-supply-chain-policy-exception)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [DisassociateCollector](https://docs.aws.amazon.com/continuum/latest/APIReference/API_DisassociateCollector.html)  **
@@ -326,9 +437,39 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:**  
   - **Access level:** Read
 
+- **   [GetPackageDecision](https://docs.aws.amazon.com/continuum/latest/APIReference/API_GetPackageDecision.html)  **
+  - **Description:** Grants permission to retrieve a Supply Chain package decision
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** Read
+
 - **   [GetResourcePolicy](https://docs.aws.amazon.com/continuum/latest/APIReference/API_GetResourcePolicy.html)  **
   - **Description:** Grants permission to get the resource policy attached to a resource
   - **Resource types (\*required):** [collectors\*](#list_continuum-resource-collectors)
+  - **Condition keys:**  
+  - **Access level:** Read
+
+- **   [GetSupplyChainManagedPolicy](https://docs.aws.amazon.com/continuum/latest/APIReference/API_GetSupplyChainManagedPolicy.html)  **
+  - **Description:** Grants permission to retrieve a service-managed Supply Chain policy
+  - **Resource types (\*required):** [supply-chain-managed-policy\*](#list_continuum-resource-supply-chain-managed-policy)
+  - **Condition keys:**  
+  - **Access level:** Read
+
+- **   [GetSupplyChainPolicy](https://docs.aws.amazon.com/continuum/latest/APIReference/API_GetSupplyChainPolicy.html)  **
+  - **Description:** Grants permission to retrieve a Supply Chain policy
+  - **Resource types (\*required):** [supply-chain-policy\*](#list_continuum-resource-supply-chain-policy)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
+
+- **   [GetSupplyChainPolicyException](https://docs.aws.amazon.com/continuum/latest/APIReference/API_GetSupplyChainPolicyException.html)  **
+  - **Description:** Grants permission to retrieve a Supply Chain policy exception
+  - **Resource types (\*required):** [supply-chain-policy-exception\*](#list_continuum-resource-supply-chain-policy-exception)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
+
+- **   [GetVulnerability](https://docs.aws.amazon.com/continuum/latest/APIReference/API_GetVulnerability.html)  **
+  - **Description:** Grants permission to retrieve Supply Chain vulnerability metadata
+  - **Resource types (\*required):** 
   - **Condition keys:**  
   - **Access level:** Read
 
@@ -374,6 +515,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:**  
   - **Access level:** List
 
+- **   [ListDecisionEvidence](https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListDecisionEvidence.html)  **
+  - **Description:** Grants permission to list the evidence recorded for a Supply Chain package decision
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** Read
+
 - **   [ListEnvironments](https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListEnvironments.html)  **
   - **Description:** Grants permission to list environments
   - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments)
@@ -386,6 +533,30 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:**  
   - **Access level:** List
 
+- **   [ListPackageDecisions](https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListPackageDecisions.html)  **
+  - **Description:** Grants permission to list Supply Chain package decisions
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** Read
+
+- **   [ListSupplyChainPolicies](https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListSupplyChainPolicies.html)  **
+  - **Description:** Grants permission to list Supply Chain policies
+  - **Resource types (\*required):** [supply-chain-policy\*](#list_continuum-resource-supply-chain-policy)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
+  - **Access level:** List
+
+- **   [ListSupplyChainPolicyExceptions](https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListSupplyChainPolicyExceptions.html)  **
+  - **Description:** Grants permission to list Supply Chain policy exceptions
+  - **Resource types (\*required):** [supply-chain-policy-exception\*](#list_continuum-resource-supply-chain-policy-exception)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
+  - **Access level:** List
+
+- **   [ListTagsForResource](https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListTagsForResource.html)  **
+  - **Description:** Grants permission to list tags for a Continuum resource
+  - **Resource types (\*required):** [supply-chain-policy](#list_continuum-resource-supply-chain-policy) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [supply-chain-policy-exception](#list_continuum-resource-supply-chain-policy-exception) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
+
 - **   [PutResourcePolicy](https://docs.aws.amazon.com/continuum/latest/APIReference/API_PutResourcePolicy.html)  **
   - **Description:** Grants permission to attach a resource policy to a resource
   - **Resource types (\*required):** [collectors\*](#list_continuum-resource-collectors)
@@ -397,6 +568,18 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** 
   - **Condition keys:**  
   - **Access level:** Write
+
+- **   [TagResource](https://docs.aws.amazon.com/continuum/latest/APIReference/API_TagResource.html)  **
+  - **Description:** Grants permission to add tags to a Continuum resource
+  - **Resource types (\*required):** [supply-chain-policy](#list_continuum-resource-supply-chain-policy) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_continuum-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_continuum-aws_TagKeys)
+  - **Resource types (\*required):** [supply-chain-policy-exception](#list_continuum-resource-supply-chain-policy-exception) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_continuum-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_continuum-aws_TagKeys)
+  - **Access level:** Tagging, Write
+
+- **   [UntagResource](https://docs.aws.amazon.com/continuum/latest/APIReference/API_UntagResource.html)  **
+  - **Description:** Grants permission to remove tags from a Continuum resource
+  - **Resource types (\*required):** [supply-chain-policy](#list_continuum-resource-supply-chain-policy) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_continuum-aws_TagKeys)
+  - **Resource types (\*required):** [supply-chain-policy-exception](#list_continuum-resource-supply-chain-policy-exception) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_continuum-aws_TagKeys)
+  - **Access level:** Tagging, Write
 
 - **   [UpdateCollector](https://docs.aws.amazon.com/continuum/latest/APIReference/API_UpdateCollector.html)  **
   - **Description:** Grants permission to update a collector
@@ -416,6 +599,18 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:**  
   - **Access level:** Write
 
+- **   [UpdateSupplyChainPolicy](https://docs.aws.amazon.com/continuum/latest/APIReference/API_UpdateSupplyChainPolicy.html)  **
+  - **Description:** Grants permission to update a Supply Chain policy
+  - **Resource types (\*required):** [supply-chain-policy\*](#list_continuum-resource-supply-chain-policy)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [UpdateSupplyChainPolicyException](https://docs.aws.amazon.com/continuum/latest/APIReference/API_UpdateSupplyChainPolicyException.html)  **
+  - **Description:** Grants permission to update a Supply Chain policy exception
+  - **Resource types (\*required):** [supply-chain-policy-exception\*](#list_continuum-resource-supply-chain-policy-exception)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
 
 
 ## Resource types defined by AWS Continuum
@@ -433,6 +628,9 @@ The following resource types are defined by this service and can be used in the 
 |  [collectors](https://docs.aws.amazon.com/continuum/latest/APIReference/collectors.html)  | arn:${Partition}:continuum:${Region}:${Account}:collectors/${CollectorId} |   | 
 |  [environments](https://docs.aws.amazon.com/continuum/latest/APIReference/environments.html)  | arn:${Partition}:continuum:${Region}:${Account}:environments/${EnvironmentId} |   | 
 |  [integrations](https://docs.aws.amazon.com/continuum/latest/APIReference/integrations.html)  | arn:${Partition}:continuum:${Region}:${Account}:integrations/${IntegrationId} |   | 
+|  [supply-chain-managed-policy](https://docs.aws.amazon.com/continuum/latest/APIReference/API_GetSupplyChainManagedPolicy.html)  | arn:${Partition}:continuum:${Region}:${Account}:supply-chain-managed-policy/${ManagedPolicyId} |   | 
+|  [supply-chain-policy](https://docs.aws.amazon.com/continuum/latest/APIReference/API_GetSupplyChainPolicy.html)  | arn:${Partition}:continuum:${Region}:${Account}:supply-chain-policy/${PolicyId} | [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_) | 
+|  [supply-chain-policy-exception](https://docs.aws.amazon.com/continuum/latest/APIReference/API_GetSupplyChainPolicyException.html)  | arn:${Partition}:continuum:${Region}:${Account}:supply-chain-policy-exception/${PolicyExceptionId} | [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_) | 
 
 ## Condition keys for AWS Continuum
 <a name="list_continuum-policy-keys"></a>
@@ -443,6 +641,9 @@ AWS Continuum defines the following condition keys that can be used in the `Cond
 
 | Condition keys | Description | Type | 
 | --- | --- | --- | 
+|   [aws:RequestTag/${TagKey}](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-requesttag)  | Filters access by a tag's key and value in a request | String | 
+|   [aws:ResourceTag/${TagKey}](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-resourcetag)  | Filters actions based on the presence of tag key-value pairs in the request | String | 
+|   [aws:TagKeys](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-tagkeys)  | Filters access by the tag keys in a request | ArrayOfString | 
 |   [continuum:CollectorArn](https://docs.aws.amazon.com/continuum/latest/userguide/security-iam.html#condition-keys-CollectorArn)  | Filters access by the ARNs of the collectors in an AssociateCollector or DisassociateCollector request | ArrayOfARN | 
 |   [continuum:EnvironmentArn](https://docs.aws.amazon.com/continuum/latest/userguide/security-iam.html#condition-keys-EnvironmentArn)  | Filters access by the ARN of the environment that requests access to the data of a collector | ARN | 
 |   [continuum:RepositoryName](https://docs.aws.amazon.com/continuum/latest/userguide/security-iam.html#condition-keys-RepositoryName)  | Filters access by the repositories, as lowercase owner/repo values, that a CreateEnvironment or UpdateEnvironment request selects as sources | ArrayOfString | 

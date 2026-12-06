@@ -1392,6 +1392,7 @@ The following actions are defined by AWS Well-Architected Tool but are not direc
 | Actions | Description | Resource types (\*required) | Condition keys | Access level | 
 | --- | --- | --- | --- | --- | 
 |   [ConfigureIntegration](https://docs.aws.amazon.com/wellarchitected/latest/userguide/setting-up-jira.html)  | Grants permission to configure the integration |  |   | Write | 
+|   [ListAgentContextSuggestions](https://docs.aws.amazon.com/wellarchitected/latest/userguide/security-iam-agent.html)  | Grants permission to list application context suggestions for the calling account in the AWS Well-Architected Agent console |  |   | List | 
 
 ## Resource types defined by AWS Well-Architected Tool
 <a name="list_wellarchitected-resources-for-iam-policies"></a>

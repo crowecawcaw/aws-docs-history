@@ -695,6 +695,18 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [ec2:CreateSecondaryNetwork](#list_ec2-action-CreateSecondaryNetwork)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [ec2:CreateTags](#list_ec2-action-CreateTags)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
 
+- **   CreateSecondaryNetworkAcl  **
+  - **IAM action:**  [ec2:CreateTags](#list_ec2-action-CreateTags) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Tagging, Write
+
+- **   CreateSecondaryNetworkAclAssociation  **
+  - **IAM action:**  [ec2:CreateTags](#list_ec2-action-CreateTags) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Tagging, Write
+
 - **   CreateSecondarySubnet  **
   - **IAM action:**  [ec2:CreateSecondarySubnet](#list_ec2-action-CreateSecondarySubnet)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [ec2:CreateTags](#list_ec2-action-CreateTags)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
@@ -838,6 +850,30 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   CreateVerifiedAccessTrustProvider  **
   - **IAM action:**  [ec2:CreateTags](#list_ec2-action-CreateTags)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
   - **IAM action:**  [ec2:CreateVerifiedAccessTrustProvider](#list_ec2-action-CreateVerifiedAccessTrustProvider)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+
+- **   CreateVirtualEdgeNetworkGateway  **
+  - **IAM action:**  [ec2:CreateTags](#list_ec2-action-CreateTags) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Tagging, Write
+
+- **   CreateVirtualEdgeNetworkGatewayRouteTable  **
+  - **IAM action:**  [ec2:CreateTags](#list_ec2-action-CreateTags) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Tagging, Write
+
+- **   CreateVirtualEdgeNetworkGatewayRouteTableAssociation  **
+  - **IAM action:**  [ec2:CreateTags](#list_ec2-action-CreateTags) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Tagging, Write
+
+- **   CreateVirtualEdgeNetworkRouteServerPeer  **
+  - **IAM action:**  [ec2:CreateTags](#list_ec2-action-CreateTags) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Tagging, Write
 
 - **   CreateVolume  **
   - **IAM action:**  [ec2:CreateTags](#list_ec2-action-CreateTags)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write

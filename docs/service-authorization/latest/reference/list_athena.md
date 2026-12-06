@@ -203,6 +203,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Read
 
+- **   GetQueryResultStream  **
+  - **IAM action:**  [athena:GetQueryResultStream](#list_athena-action-GetQueryResultStream) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
 - **   GetQueryResults  **
   - **IAM action:**  [athena:GetQueryResults](#list_athena-action-GetQueryResults) 
   - **Condition key:** 
@@ -701,6 +707,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to get query executions. Deprecated. Applies only to AWS services and principals that use Athena JDBC driver earlier than 1.1.0. Use ListQueryExecutions otherwise
   - **Resource types (\*required):** 
   - **Condition keys:**  
+  - **Access level:** Read
+
+- **   [GetQueryResultStream](https://docs.aws.amazon.com/athena/latest/APIReference/API_GetQueryResultStream.html)  **
+  - **Description:** Grants permission to get the query results stream
+  - **Resource types (\*required):** [workgroup\*](#list_athena-resource-workgroup)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_athena-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
 - **   [GetQueryResults](https://docs.aws.amazon.com/athena/latest/APIReference/API_GetQueryResults.html)  **

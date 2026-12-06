@@ -736,6 +736,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:RequestTag/${TagKey}](#list_backup-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_backup-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_backup-aws_TagKeys)
   - **Access level:** Write
 
+- **   [CreateLocalBackupVault](https://docs.aws.amazon.com/aws-backup/latest/devguide/API_CreateLocalBackupVault.html)  **
+  - **Description:** Grants permission to create a new local backup vault for a backup appliance
+  - **Resource types (\*required):** [backupVault\*](#list_backup-resource-backupVault)
+  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_backup-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_backup-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_backup-aws_TagKeys)
+  - **Access level:** Write
+
 - **   [CreateLogicallyAirGappedBackupVault](https://docs.aws.amazon.com/aws-backup/latest/devguide/API_CreateLogicallyAirGappedBackupVault.html)  **
   - **Description:** Grants permission to create a new logically air-gapped backup vault, a logical container where backups are stored
   - **Resource types (\*required):** [backupVault\*](#list_backup-resource-backupVault)

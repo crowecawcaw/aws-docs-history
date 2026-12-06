@@ -67,10 +67,8 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   CreateAutomatedReasoningPolicyTestCase  **
   - **SDK client:** bedrock
-  - **IAM action:**  [bedrock:CreateAutomatedReasoningPolicyTestCase](#list_bedrock-action-CreateAutomatedReasoningPolicyTestCase) 
-  - **Condition key:** 
-  - **Possible value(s):** 
-  - **Access level:** Write
+  - **IAM action:**  [bedrock:CallWithBearerToken](#list_bedrock-action-CallWithBearerToken)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
+  - **IAM action:**  [bedrock:CreateAutomatedReasoningPolicyTestCase](#list_bedrock-action-CreateAutomatedReasoningPolicyTestCase)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
 
 - **   CreateAutomatedReasoningPolicyVersion  **
   - **SDK client:** bedrock
@@ -595,8 +593,10 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   ListModelInvocationJobs  **
   - **SDK client:** bedrock
-  - **IAM action:**  [bedrock:CallWithBearerToken](#list_bedrock-action-CallWithBearerToken)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
-  - **IAM action:**  [bedrock:ListModelInvocationJobs](#list_bedrock-action-ListModelInvocationJobs)  / **Condition key:**  / **Possible value(s):**  / **Access level:** List
+  - **IAM action:**  [bedrock:ListModelInvocationJobs](#list_bedrock-action-ListModelInvocationJobs) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
 
 - **   ListProjects  **
   - **SDK client:** bedrock
@@ -718,10 +718,8 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   StartTrustedAccessProgramAccountApplication  **
   - **SDK client:** bedrock
-  - **IAM action:**  [bedrock:StartTrustedAccessProgramAccountApplication](#list_bedrock-action-StartTrustedAccessProgramAccountApplication) 
-  - **Condition key:** 
-  - **Possible value(s):** 
-  - **Access level:** Write
+  - **IAM action:**  [bedrock:CallWithBearerToken](#list_bedrock-action-CallWithBearerToken)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
+  - **IAM action:**  [bedrock:StartTrustedAccessProgramAccountApplication](#list_bedrock-action-StartTrustedAccessProgramAccountApplication)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
 
 - **   StartTrustedAccessProgramOrganizationApplication  **
   - **SDK client:** bedrock
@@ -805,6 +803,11 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [bedrock:CallWithBearerToken](#list_bedrock-action-CallWithBearerToken)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
   - **IAM action:**  [bedrock:UpdateMarketplaceModelEndpoint](#list_bedrock-action-UpdateMarketplaceModelEndpoint)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** bedrock.amazonaws.com / **Access level:** Write
+
+- **   UpdateProject  **
+  - **SDK client:** bedrock
+  - **IAM action:**  [bedrock:CallWithBearerToken](#list_bedrock-action-CallWithBearerToken)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
+  - **IAM action:**  [bedrock:UpdateProject](#list_bedrock-action-UpdateProject)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
 
 - **   UpdateProvisionedModelThroughput  **
   - **SDK client:** bedrock
@@ -1881,6 +1884,30 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [guardrail-profile](#list_bedrock-resource-guardrail-profile) / **Condition keys:**  
   - **Access level:** Read
 
+- **   [ArchiveAnthropicAgent](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  **
+  - **Description:** Grants permission to archive an Anthropic managed agent
+  - **Resource types (\*required):** [anthropic-agent\*](#list_bedrock-resource-anthropic-agent)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [ArchiveAnthropicMemoryStore](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  **
+  - **Description:** Grants permission to archive a memory store
+  - **Resource types (\*required):** [anthropic-memory-store\*](#list_bedrock-resource-anthropic-memory-store)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [ArchiveAnthropicSession](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  **
+  - **Description:** Grants permission to archive an Anthropic managed agent session
+  - **Resource types (\*required):** [anthropic-session\*](#list_bedrock-resource-anthropic-session)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[bedrock:AnthropicAgentsCreatorRoleArn](#list_bedrock-bedrock_AnthropicAgentsCreatorRoleArn)
+  - **Access level:** Write
+
+- **   [ArchiveAnthropicSessionThread](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  **
+  - **Description:** Grants permission to archive a thread of an Anthropic managed agent session
+  - **Resource types (\*required):** [anthropic-session\*](#list_bedrock-resource-anthropic-session)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[bedrock:AnthropicAgentsCreatorRoleArn](#list_bedrock-bedrock_AnthropicAgentsCreatorRoleArn)
+  - **Access level:** Write
+
 - **   [ArchiveProject](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_ArchiveProject.html)  **
   - **Description:** Grants permission to archive a Bedrock project
   - **Resource types (\*required):** [project\*](#list_bedrock-resource-project)
@@ -1970,6 +1997,50 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to create a new alias for an agent
   - **Resource types (\*required):** [agent\*](#list_bedrock-resource-agent)
   - **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)
+  - **Access level:** Write
+
+- **   [CreateAnthropicAgent](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  **
+  - **Description:** Grants permission to create an Anthropic managed agent
+  - **Resource types (\*required):** [agentcore-gateway](#list_bedrock-resource-agentcore-gateway) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)
+  - **Resource types (\*required):** [anthropic-agent\*](#list_bedrock-resource-anthropic-agent) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)
+  - **Resource types (\*required):** [inference-profile\*](#list_bedrock-resource-inference-profile) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)
+  - **Resource types (\*required):** [s3-object](#list_bedrock-resource-s3-object) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)
+  - **Access level:** Write
+
+- **   [CreateAnthropicMemory](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  **
+  - **Description:** Grants permission to create a memory in a memory store
+  - **Resource types (\*required):** [anthropic-memory-store\*](#list_bedrock-resource-anthropic-memory-store)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [CreateAnthropicMemoryStore](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  **
+  - **Description:** Grants permission to create a memory store in a project
+  - **Resource types (\*required):** [anthropic-memory-store\*](#list_bedrock-resource-anthropic-memory-store)
+  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)
+  - **Access level:** Write
+
+- **   [CreateAnthropicSession](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  **
+  - **Description:** Grants permission to create an Anthropic managed agent session from an agent, with its environment, memory stores and overrides
+  - **Resource types (\*required):** [agentcore-gateway](#list_bedrock-resource-agentcore-gateway) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)
+  - **Resource types (\*required):** [agentcore-runtime\*](#list_bedrock-resource-agentcore-runtime) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)
+  - **Resource types (\*required):** [anthropic-agent\*](#list_bedrock-resource-anthropic-agent) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)<br />[bedrock:AnthropicAgentsOverrideMcpServers](#list_bedrock-bedrock_AnthropicAgentsOverrideMcpServers)<br />[bedrock:AnthropicAgentsOverrideModel](#list_bedrock-bedrock_AnthropicAgentsOverrideModel)<br />[bedrock:AnthropicAgentsOverrideSkills](#list_bedrock-bedrock_AnthropicAgentsOverrideSkills)<br />[bedrock:AnthropicAgentsOverrideSystem](#list_bedrock-bedrock_AnthropicAgentsOverrideSystem)<br />[bedrock:AnthropicAgentsOverrideTools](#list_bedrock-bedrock_AnthropicAgentsOverrideTools)
+  - **Resource types (\*required):** [anthropic-memory-store](#list_bedrock-resource-anthropic-memory-store) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)<br />[bedrock:AnthropicMemoryStoreAccess](#list_bedrock-bedrock_AnthropicMemoryStoreAccess)
+  - **Resource types (\*required):** [anthropic-self-hosted\*](#list_bedrock-resource-anthropic-self-hosted) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)
+  - **Resource types (\*required):** [anthropic-session\*](#list_bedrock-resource-anthropic-session) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)<br />[bedrock:AnthropicAgentsCreatorRoleArn](#list_bedrock-bedrock_AnthropicAgentsCreatorRoleArn)
+  - **Resource types (\*required):** [inference-profile](#list_bedrock-resource-inference-profile) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)
+  - **Resource types (\*required):** [s3-object](#list_bedrock-resource-s3-object) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)
+  - **Access level:** Write
+
+- **   [CreateAnthropicSessionAttachment](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  **
+  - **Description:** Grants permission to attach a self-hosted tool runner to an Anthropic managed agent session and get the activation it starts with
+  - **Resource types (\*required):** [anthropic-session\*](#list_bedrock-resource-anthropic-session)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[bedrock:AnthropicAgentsCreatorRoleArn](#list_bedrock-bedrock_AnthropicAgentsCreatorRoleArn)
+  - **Access level:** Write
+
+- **   [CreateAnthropicSessionConnection](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  **
+  - **Description:** Grants permission to connect a tool runner to an Anthropic managed agent session, to run the session's tool calls
+  - **Resource types (\*required):** [anthropic-session\*](#list_bedrock-resource-anthropic-session)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[bedrock:AnthropicAgentsCreatorRoleArn](#list_bedrock-bedrock_AnthropicAgentsCreatorRoleArn)
   - **Access level:** Write
 
 - **   [CreateAutomatedReasoningPolicy](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  **
@@ -2188,6 +2259,14 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)
   - **Access level:** Write
 
+- **   [CreateSmartRouter](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_CreateSmartRouter.html)  **
+  - **Description:** Grants permission to create a Bedrock smart router
+  - **Resource types (\*required):** [application-inference-profile\*](#list_bedrock-resource-application-inference-profile) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)
+  - **Resource types (\*required):** [foundation-model\*](#list_bedrock-resource-foundation-model) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)
+  - **Resource types (\*required):** [inference-profile\*](#list_bedrock-resource-inference-profile) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)
+  - **Resource types (\*required):** [smart-router\*](#list_bedrock-resource-smart-router) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)
+  - **Access level:** Write
+
 - **   [DeleteAccountDataRetentionStorage](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_DeleteAccountDataRetentionStorage.html)  **
   - **Description:** Grants permission to delete the data retention storage configuration for an account
   - **Resource types (\*required):** 
@@ -2222,6 +2301,24 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to delete an Agent Version that you created earlier
   - **Resource types (\*required):** [agent\*](#list_bedrock-resource-agent)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [DeleteAnthropicMemory](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  **
+  - **Description:** Grants permission to delete a memory in a memory store
+  - **Resource types (\*required):** [anthropic-memory-store\*](#list_bedrock-resource-anthropic-memory-store)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [DeleteAnthropicMemoryStore](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  **
+  - **Description:** Grants permission to delete a memory store
+  - **Resource types (\*required):** [anthropic-memory-store\*](#list_bedrock-resource-anthropic-memory-store)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [DeleteAnthropicSession](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  **
+  - **Description:** Grants permission to delete an Anthropic managed agent session
+  - **Resource types (\*required):** [anthropic-session\*](#list_bedrock-resource-anthropic-session)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[bedrock:AnthropicAgentsCreatorRoleArn](#list_bedrock-bedrock_AnthropicAgentsCreatorRoleArn)
   - **Access level:** Write
 
 - **   [DeleteAutomatedReasoningPolicy](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  **
@@ -2404,6 +2501,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
+- **   [DeleteSmartRouter](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_DeleteSmartRouter.html)  **
+  - **Description:** Grants permission to delete a Bedrock smart router
+  - **Resource types (\*required):** [smart-router\*](#list_bedrock-resource-smart-router)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
 - **   [DeregisterMarketplaceModelEndpoint](API_DeregisterMarketplaceModelEndpoint)  **
   - **Description:** Grants permission to deregister a marketplace model endpoint to make it unusable in Bedrock Marketplace
   - **Resource types (\*required):** [bedrock-marketplace-model-endpoint\*](#list_bedrock-resource-bedrock-marketplace-model-endpoint)
@@ -2504,6 +2607,90 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to retrieve an existing version of an agent
   - **Resource types (\*required):** [agent\*](#list_bedrock-resource-agent)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
+
+- **   [GetAnthropicAgent](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  **
+  - **Description:** Grants permission to get an Anthropic managed agent
+  - **Resource types (\*required):** [anthropic-agent\*](#list_bedrock-resource-anthropic-agent)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
+
+- **   [GetAnthropicEncryptionConfiguration](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  **
+  - **Description:** Grants permission to get the encryption configuration of a project for Anthropic managed agents: its customer managed KMS key and key role
+  - **Resource types (\*required):** [anthropic-encryption-configuration\*](#list_bedrock-resource-anthropic-encryption-configuration)
+  - **Condition keys:**  
+  - **Access level:** Read
+
+- **   [GetAnthropicMemories](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  **
+  - **Description:** Grants permission to read the memories in a memory store
+  - **Resource types (\*required):** [anthropic-memory-store\*](#list_bedrock-resource-anthropic-memory-store)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
+
+- **   [GetAnthropicMemory](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  **
+  - **Description:** Grants permission to get a memory in a memory store
+  - **Resource types (\*required):** [anthropic-memory-store\*](#list_bedrock-resource-anthropic-memory-store)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
+
+- **   [GetAnthropicMemoryStore](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  **
+  - **Description:** Grants permission to get a memory store
+  - **Resource types (\*required):** [anthropic-memory-store\*](#list_bedrock-resource-anthropic-memory-store)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
+
+- **   [GetAnthropicMemoryVersion](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  **
+  - **Description:** Grants permission to get a memory version in a memory store
+  - **Resource types (\*required):** [anthropic-memory-store\*](#list_bedrock-resource-anthropic-memory-store)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
+
+- **   [GetAnthropicMemoryVersions](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  **
+  - **Description:** Grants permission to read the memory versions in a memory store
+  - **Resource types (\*required):** [anthropic-memory-store\*](#list_bedrock-resource-anthropic-memory-store)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
+
+- **   [GetAnthropicSession](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  **
+  - **Description:** Grants permission to get an Anthropic managed agent session
+  - **Resource types (\*required):** [anthropic-session\*](#list_bedrock-resource-anthropic-session)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[bedrock:AnthropicAgentsCreatorRoleArn](#list_bedrock-bedrock_AnthropicAgentsCreatorRoleArn)
+  - **Access level:** Read
+
+- **   [GetAnthropicSessionEvents](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  **
+  - **Description:** Grants permission to read the events of an Anthropic managed agent session
+  - **Resource types (\*required):** [anthropic-session\*](#list_bedrock-resource-anthropic-session)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[bedrock:AnthropicAgentsCreatorRoleArn](#list_bedrock-bedrock_AnthropicAgentsCreatorRoleArn)
+  - **Access level:** Read
+
+- **   [GetAnthropicSessionEventsWithResponseStream](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  **
+  - **Description:** Grants permission to stream the events of an Anthropic managed agent session
+  - **Resource types (\*required):** [anthropic-session\*](#list_bedrock-resource-anthropic-session)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[bedrock:AnthropicAgentsCreatorRoleArn](#list_bedrock-bedrock_AnthropicAgentsCreatorRoleArn)
+  - **Access level:** Read
+
+- **   [GetAnthropicSessionThread](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  **
+  - **Description:** Grants permission to get a thread of an Anthropic managed agent session
+  - **Resource types (\*required):** [anthropic-session\*](#list_bedrock-resource-anthropic-session)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[bedrock:AnthropicAgentsCreatorRoleArn](#list_bedrock-bedrock_AnthropicAgentsCreatorRoleArn)
+  - **Access level:** Read
+
+- **   [GetAnthropicSessionThreadEvents](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  **
+  - **Description:** Grants permission to read the events of a thread of an Anthropic managed agent session
+  - **Resource types (\*required):** [anthropic-session\*](#list_bedrock-resource-anthropic-session)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[bedrock:AnthropicAgentsCreatorRoleArn](#list_bedrock-bedrock_AnthropicAgentsCreatorRoleArn)
+  - **Access level:** Read
+
+- **   [GetAnthropicSessionThreadEventsWithResponseStream](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  **
+  - **Description:** Grants permission to stream the events of a thread of an Anthropic managed agent session
+  - **Resource types (\*required):** [anthropic-session\*](#list_bedrock-resource-anthropic-session)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[bedrock:AnthropicAgentsCreatorRoleArn](#list_bedrock-bedrock_AnthropicAgentsCreatorRoleArn)
+  - **Access level:** Read
+
+- **   [GetAnthropicSessionThreads](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  **
+  - **Description:** Grants permission to read the threads of an Anthropic managed agent session
+  - **Resource types (\*required):** [anthropic-session\*](#list_bedrock-resource-anthropic-session)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[bedrock:AnthropicAgentsCreatorRoleArn](#list_bedrock-bedrock_AnthropicAgentsCreatorRoleArn)
   - **Access level:** Read
 
 - **   [GetAsyncInvoke](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetAsyncInvoke.html)  **
@@ -2820,6 +3007,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
+- **   [GetSmartRouter](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetSmartRouter.html)  **
+  - **Description:** Grants permission to get the properties associated with a Bedrock smart router
+  - **Resource types (\*required):** [smart-router\*](#list_bedrock-resource-smart-router)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
+
 - **   [GetTrustedAccessProgram](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetTrustedAccessProgram.html)  **
   - **Description:** Grants permission to get a trusted access program
   - **Resource types (\*required):** [project](#list_bedrock-resource-project) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[bedrock:Provider](#list_bedrock-bedrock_Provider)
@@ -2908,33 +3101,35 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [InvokeModel](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_InvokeModel.html)  **
   - **Description:** Grants permission to invoke the specified Bedrock model to run inference using the input provided in the request body
-  - **Resource types (\*required):** [application-inference-profile\*](#list_bedrock-resource-application-inference-profile) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)<br />[bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)
-  - **Resource types (\*required):** [async-invoke\*](#list_bedrock-resource-async-invoke) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)<br />[bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)
-  - **Resource types (\*required):** [bedrock-marketplace-model-endpoint\*](#list_bedrock-resource-bedrock-marketplace-model-endpoint) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)<br />[bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)
-  - **Resource types (\*required):** [custom-model-deployment\*](#list_bedrock-resource-custom-model-deployment) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)<br />[bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)
-  - **Resource types (\*required):** [default-prompt-router\*](#list_bedrock-resource-default-prompt-router) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)<br />[bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)
-  - **Resource types (\*required):** [foundation-model\*](#list_bedrock-resource-foundation-model) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)<br />[bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)
-  - **Resource types (\*required):** [imported-model\*](#list_bedrock-resource-imported-model) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)<br />[bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)
-  - **Resource types (\*required):** [inference-profile\*](#list_bedrock-resource-inference-profile) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)<br />[bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)
-  - **Resource types (\*required):** [project](#list_bedrock-resource-project) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)<br />[bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)
-  - **Resource types (\*required):** [prompt-router\*](#list_bedrock-resource-prompt-router) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)<br />[bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)
-  - **Resource types (\*required):** [provisioned-model\*](#list_bedrock-resource-provisioned-model) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)<br />[bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)
-  - **Resource types (\*required):** [system-tool\*](#list_bedrock-resource-system-tool) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)<br />[bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)
+  - **Resource types (\*required):** [application-inference-profile\*](#list_bedrock-resource-application-inference-profile) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)<br />[bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)<br />[bedrock:SmartRouterArn](#list_bedrock-bedrock_SmartRouterArn)
+  - **Resource types (\*required):** [async-invoke\*](#list_bedrock-resource-async-invoke) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)<br />[bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)<br />[bedrock:SmartRouterArn](#list_bedrock-bedrock_SmartRouterArn)
+  - **Resource types (\*required):** [bedrock-marketplace-model-endpoint\*](#list_bedrock-resource-bedrock-marketplace-model-endpoint) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)<br />[bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)<br />[bedrock:SmartRouterArn](#list_bedrock-bedrock_SmartRouterArn)
+  - **Resource types (\*required):** [custom-model-deployment\*](#list_bedrock-resource-custom-model-deployment) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)<br />[bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)<br />[bedrock:SmartRouterArn](#list_bedrock-bedrock_SmartRouterArn)
+  - **Resource types (\*required):** [default-prompt-router\*](#list_bedrock-resource-default-prompt-router) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)<br />[bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)<br />[bedrock:SmartRouterArn](#list_bedrock-bedrock_SmartRouterArn)
+  - **Resource types (\*required):** [foundation-model\*](#list_bedrock-resource-foundation-model) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)<br />[bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)<br />[bedrock:SmartRouterArn](#list_bedrock-bedrock_SmartRouterArn)
+  - **Resource types (\*required):** [imported-model\*](#list_bedrock-resource-imported-model) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)<br />[bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)<br />[bedrock:SmartRouterArn](#list_bedrock-bedrock_SmartRouterArn)
+  - **Resource types (\*required):** [inference-profile\*](#list_bedrock-resource-inference-profile) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)<br />[bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)<br />[bedrock:SmartRouterArn](#list_bedrock-bedrock_SmartRouterArn)
+  - **Resource types (\*required):** [project](#list_bedrock-resource-project) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)<br />[bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)<br />[bedrock:SmartRouterArn](#list_bedrock-bedrock_SmartRouterArn)
+  - **Resource types (\*required):** [prompt-router\*](#list_bedrock-resource-prompt-router) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)<br />[bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)<br />[bedrock:SmartRouterArn](#list_bedrock-bedrock_SmartRouterArn)
+  - **Resource types (\*required):** [provisioned-model\*](#list_bedrock-resource-provisioned-model) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)<br />[bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)<br />[bedrock:SmartRouterArn](#list_bedrock-bedrock_SmartRouterArn)
+  - **Resource types (\*required):** [smart-router\*](#list_bedrock-resource-smart-router) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)<br />[bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)<br />[bedrock:SmartRouterArn](#list_bedrock-bedrock_SmartRouterArn)
+  - **Resource types (\*required):** [system-tool\*](#list_bedrock-resource-system-tool) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)<br />[bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)<br />[bedrock:SmartRouterArn](#list_bedrock-bedrock_SmartRouterArn)
   - **Access level:** Read
 
 - **   [InvokeModelWithResponseStream](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_InvokeModelWithResponseStream.html)  **
   - **Description:** Grants permission to invoke the specified Bedrock model to run inference using the input provided in the request body with streaming response
-  - **Resource types (\*required):** [application-inference-profile\*](#list_bedrock-resource-application-inference-profile) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)
-  - **Resource types (\*required):** [bedrock-marketplace-model-endpoint\*](#list_bedrock-resource-bedrock-marketplace-model-endpoint) / **Condition keys:** [bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)
-  - **Resource types (\*required):** [custom-model-deployment\*](#list_bedrock-resource-custom-model-deployment) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)
-  - **Resource types (\*required):** [default-prompt-router\*](#list_bedrock-resource-default-prompt-router) / **Condition keys:** [bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)
-  - **Resource types (\*required):** [foundation-model\*](#list_bedrock-resource-foundation-model) / **Condition keys:** [bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)
-  - **Resource types (\*required):** [imported-model\*](#list_bedrock-resource-imported-model) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)
-  - **Resource types (\*required):** [inference-profile\*](#list_bedrock-resource-inference-profile) / **Condition keys:** [bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)
-  - **Resource types (\*required):** [project](#list_bedrock-resource-project) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)
-  - **Resource types (\*required):** [prompt-router\*](#list_bedrock-resource-prompt-router) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)
-  - **Resource types (\*required):** [provisioned-model\*](#list_bedrock-resource-provisioned-model) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)
-  - **Resource types (\*required):** [system-tool\*](#list_bedrock-resource-system-tool) / **Condition keys:** [bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)
+  - **Resource types (\*required):** [application-inference-profile\*](#list_bedrock-resource-application-inference-profile) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)<br />[bedrock:SmartRouterArn](#list_bedrock-bedrock_SmartRouterArn)
+  - **Resource types (\*required):** [bedrock-marketplace-model-endpoint\*](#list_bedrock-resource-bedrock-marketplace-model-endpoint) / **Condition keys:** [bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)<br />[bedrock:SmartRouterArn](#list_bedrock-bedrock_SmartRouterArn)
+  - **Resource types (\*required):** [custom-model-deployment\*](#list_bedrock-resource-custom-model-deployment) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)<br />[bedrock:SmartRouterArn](#list_bedrock-bedrock_SmartRouterArn)
+  - **Resource types (\*required):** [default-prompt-router\*](#list_bedrock-resource-default-prompt-router) / **Condition keys:** [bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)<br />[bedrock:SmartRouterArn](#list_bedrock-bedrock_SmartRouterArn)
+  - **Resource types (\*required):** [foundation-model\*](#list_bedrock-resource-foundation-model) / **Condition keys:** [bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)<br />[bedrock:SmartRouterArn](#list_bedrock-bedrock_SmartRouterArn)
+  - **Resource types (\*required):** [imported-model\*](#list_bedrock-resource-imported-model) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)<br />[bedrock:SmartRouterArn](#list_bedrock-bedrock_SmartRouterArn)
+  - **Resource types (\*required):** [inference-profile\*](#list_bedrock-resource-inference-profile) / **Condition keys:** [bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)<br />[bedrock:SmartRouterArn](#list_bedrock-bedrock_SmartRouterArn)
+  - **Resource types (\*required):** [project](#list_bedrock-resource-project) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)<br />[bedrock:SmartRouterArn](#list_bedrock-bedrock_SmartRouterArn)
+  - **Resource types (\*required):** [prompt-router\*](#list_bedrock-resource-prompt-router) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)<br />[bedrock:SmartRouterArn](#list_bedrock-bedrock_SmartRouterArn)
+  - **Resource types (\*required):** [provisioned-model\*](#list_bedrock-resource-provisioned-model) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)<br />[bedrock:SmartRouterArn](#list_bedrock-bedrock_SmartRouterArn)
+  - **Resource types (\*required):** [smart-router\*](#list_bedrock-resource-smart-router) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)<br />[bedrock:SmartRouterArn](#list_bedrock-bedrock_SmartRouterArn)
+  - **Resource types (\*required):** [system-tool\*](#list_bedrock-resource-system-tool) / **Condition keys:** [bedrock:GuardrailIdentifier](#list_bedrock-bedrock_GuardrailIdentifier)<br />[bedrock:InferenceProfileArn](#list_bedrock-bedrock_InferenceProfileArn)<br />[bedrock:ModelArn](#list_bedrock-bedrock_ModelArn)<br />[bedrock:ProjectArn](#list_bedrock-bedrock_ProjectArn)<br />[bedrock:PromptRouterArn](#list_bedrock-bedrock_PromptRouterArn)<br />[bedrock:ServiceTier](#list_bedrock-bedrock_ServiceTier)<br />[bedrock:SmartRouterArn](#list_bedrock-bedrock_SmartRouterArn)
   - **Access level:** Read
 
 - **   [InvokeTool](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_InvokeTool.html)  **
@@ -2983,6 +3178,30 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to list existing agents
   - **Resource types (\*required):** 
   - **Condition keys:**  
+  - **Access level:** List
+
+- **   [ListAnthropicAgentVersions](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  **
+  - **Description:** Grants permission to list the versions of an Anthropic managed agent
+  - **Resource types (\*required):** [anthropic-agent\*](#list_bedrock-resource-anthropic-agent)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)
+  - **Access level:** List
+
+- **   [ListAnthropicAgents](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  **
+  - **Description:** Grants permission to list the Anthropic managed agents in a project
+  - **Resource types (\*required):** [project\*](#list_bedrock-resource-project)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)
+  - **Access level:** List
+
+- **   [ListAnthropicMemoryStores](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  **
+  - **Description:** Grants permission to list the memory stores in a project
+  - **Resource types (\*required):** [project\*](#list_bedrock-resource-project)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)
+  - **Access level:** List
+
+- **   [ListAnthropicSessions](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  **
+  - **Description:** Grants permission to list the Anthropic managed agent sessions in a project
+  - **Resource types (\*required):** [project\*](#list_bedrock-resource-project)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)
   - **Access level:** List
 
 - **   [ListAsyncInvokes](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_ListAsyncInvokes.html)  **
@@ -3244,11 +3463,20 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:**  
   - **Access level:** List
 
+- **   [ListSmartRouters](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_ListSmartRouters.html)  **
+  - **Description:** Grants permission to list Bedrock smart routers that you can use
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** List
+
 - **   [ListTagsForResource](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_ListTagsForResource.html)  **
   - **Description:** Grants permission to list tags for a Bedrock resource
   - **Resource types (\*required):** [advanced-prompt-optimization-job\*](#list_bedrock-resource-advanced-prompt-optimization-job) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [agent\*](#list_bedrock-resource-agent) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [agent-alias\*](#list_bedrock-resource-agent-alias) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [anthropic-agent\*](#list_bedrock-resource-anthropic-agent) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [anthropic-memory-store\*](#list_bedrock-resource-anthropic-memory-store) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [anthropic-session\*](#list_bedrock-resource-anthropic-session) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[bedrock:AnthropicAgentsCreatorRoleArn](#list_bedrock-bedrock_AnthropicAgentsCreatorRoleArn)
   - **Resource types (\*required):** [application-inference-profile\*](#list_bedrock-resource-application-inference-profile) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [async-invoke\*](#list_bedrock-resource-async-invoke) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [automated-reasoning-policy\*](#list_bedrock-resource-automated-reasoning-policy) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)
@@ -3279,6 +3507,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [provisioned-model\*](#list_bedrock-resource-provisioned-model) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [retrieval-instruction\*](#list_bedrock-resource-retrieval-instruction) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [session\*](#list_bedrock-resource-session) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [smart-router\*](#list_bedrock-resource-smart-router) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
 - **   [ListTrustedAccessPrograms](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_ListTrustedAccessPrograms.html)  **
@@ -3314,6 +3543,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [PutAccountDataRetentionStorage](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_PutAccountDataRetentionStorage.html)  **
   - **Description:** Grants permission to set the data retention storage configuration for an account
   - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** Write
+
+- **   [PutAnthropicEncryptionConfiguration](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  **
+  - **Description:** Grants permission to set or switch the customer managed KMS key and key role of a project for Anthropic managed agents
+  - **Resource types (\*required):** [anthropic-encryption-configuration\*](#list_bedrock-resource-anthropic-encryption-configuration)
   - **Condition keys:**  
   - **Access level:** Write
 
@@ -3377,6 +3612,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:**  
   - **Access level:** Write
 
+- **   [RedactAnthropicMemoryVersion](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  **
+  - **Description:** Grants permission to redact a memory version in a memory store
+  - **Resource types (\*required):** [anthropic-memory-store\*](#list_bedrock-resource-anthropic-memory-store)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
 - **   [RegisterMarketplaceModelEndpoint](API_RegisterMarketplaceModelEndpoint)  **
   - **Description:** Grants permission to register a sagemaker endpoint as a marketplace model endpoint
   - **Resource types (\*required):** [bedrock-marketplace-model-endpoint\*](#list_bedrock-resource-bedrock-marketplace-model-endpoint)
@@ -3399,6 +3640,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to send user input to perform retrieval and generation
   - **Resource types (\*required):** 
   - **Condition keys:**  
+  - **Access level:** Write
+
+- **   [SendAnthropicSessionEvents](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  **
+  - **Description:** Grants permission to send events, such as a message or a tool result, to an Anthropic managed agent session
+  - **Resource types (\*required):** [anthropic-session\*](#list_bedrock-resource-anthropic-session)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[bedrock:AnthropicAgentsCreatorRoleArn](#list_bedrock-bedrock_AnthropicAgentsCreatorRoleArn)
   - **Access level:** Write
 
 - **   [StartAutomatedReasoningPolicyBuildWorkflow](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  **
@@ -3485,6 +3732,9 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [advanced-prompt-optimization-job](#list_bedrock-resource-advanced-prompt-optimization-job) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)
   - **Resource types (\*required):** [agent](#list_bedrock-resource-agent) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)
   - **Resource types (\*required):** [agent-alias](#list_bedrock-resource-agent-alias) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)
+  - **Resource types (\*required):** [anthropic-agent](#list_bedrock-resource-anthropic-agent) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)
+  - **Resource types (\*required):** [anthropic-memory-store](#list_bedrock-resource-anthropic-memory-store) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)
+  - **Resource types (\*required):** [anthropic-session](#list_bedrock-resource-anthropic-session) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)<br />[bedrock:AnthropicAgentsCreatorRoleArn](#list_bedrock-bedrock_AnthropicAgentsCreatorRoleArn)
   - **Resource types (\*required):** [application-inference-profile](#list_bedrock-resource-application-inference-profile) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)
   - **Resource types (\*required):** [async-invoke](#list_bedrock-resource-async-invoke) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)
   - **Resource types (\*required):** [automated-reasoning-policy](#list_bedrock-resource-automated-reasoning-policy) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)
@@ -3515,6 +3765,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [provisioned-model](#list_bedrock-resource-provisioned-model) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)
   - **Resource types (\*required):** [retrieval-instruction](#list_bedrock-resource-retrieval-instruction) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)
   - **Resource types (\*required):** [session](#list_bedrock-resource-session) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)
+  - **Resource types (\*required):** [smart-router](#list_bedrock-resource-smart-router) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)
   - **Access level:** Tagging, Write
 
 - **   [UntagResource](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_UntagResource.html)  **
@@ -3522,6 +3773,9 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [advanced-prompt-optimization-job](#list_bedrock-resource-advanced-prompt-optimization-job) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)
   - **Resource types (\*required):** [agent](#list_bedrock-resource-agent) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)
   - **Resource types (\*required):** [agent-alias](#list_bedrock-resource-agent-alias) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)
+  - **Resource types (\*required):** [anthropic-agent](#list_bedrock-resource-anthropic-agent) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)
+  - **Resource types (\*required):** [anthropic-memory-store](#list_bedrock-resource-anthropic-memory-store) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)
+  - **Resource types (\*required):** [anthropic-session](#list_bedrock-resource-anthropic-session) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)<br />[bedrock:AnthropicAgentsCreatorRoleArn](#list_bedrock-bedrock_AnthropicAgentsCreatorRoleArn)
   - **Resource types (\*required):** [application-inference-profile](#list_bedrock-resource-application-inference-profile) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)
   - **Resource types (\*required):** [async-invoke](#list_bedrock-resource-async-invoke) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)
   - **Resource types (\*required):** [automated-reasoning-policy](#list_bedrock-resource-automated-reasoning-policy) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)
@@ -3552,6 +3806,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [provisioned-model](#list_bedrock-resource-provisioned-model) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)
   - **Resource types (\*required):** [retrieval-instruction](#list_bedrock-resource-retrieval-instruction) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)
   - **Resource types (\*required):** [session](#list_bedrock-resource-session) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)
+  - **Resource types (\*required):** [smart-router](#list_bedrock-resource-smart-router) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-aws_TagKeys)
   - **Access level:** Tagging, Write
 
 - **   [UpdateAgent](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_UpdateAgent.html)  **
@@ -3582,6 +3837,33 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to update a knowledge base associated with an agent
   - **Resource types (\*required):** [agent\*](#list_bedrock-resource-agent) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [knowledge-base\*](#list_bedrock-resource-knowledge-base) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [UpdateAnthropicAgent](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  **
+  - **Description:** Grants permission to update an Anthropic managed agent
+  - **Resource types (\*required):** [agentcore-gateway](#list_bedrock-resource-agentcore-gateway) / **Condition keys:**  
+  - **Resource types (\*required):** [anthropic-agent\*](#list_bedrock-resource-anthropic-agent) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [inference-profile](#list_bedrock-resource-inference-profile) / **Condition keys:**  
+  - **Resource types (\*required):** [s3-object](#list_bedrock-resource-s3-object) / **Condition keys:**  
+  - **Access level:** Write
+
+- **   [UpdateAnthropicMemory](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  **
+  - **Description:** Grants permission to update or rename a memory in a memory store
+  - **Resource types (\*required):** [anthropic-memory-store\*](#list_bedrock-resource-anthropic-memory-store)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [UpdateAnthropicMemoryStore](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  **
+  - **Description:** Grants permission to update a memory store
+  - **Resource types (\*required):** [anthropic-memory-store\*](#list_bedrock-resource-anthropic-memory-store)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [UpdateAnthropicSession](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  **
+  - **Description:** Grants permission to update an Anthropic managed agent session
+  - **Resource types (\*required):** [agentcore-gateway](#list_bedrock-resource-agentcore-gateway) / **Condition keys:**  
+  - **Resource types (\*required):** [anthropic-agent\*](#list_bedrock-resource-anthropic-agent) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[bedrock:AnthropicAgentsOverrideMcpServers](#list_bedrock-bedrock_AnthropicAgentsOverrideMcpServers)<br />[bedrock:AnthropicAgentsOverrideSkills](#list_bedrock-bedrock_AnthropicAgentsOverrideSkills)<br />[bedrock:AnthropicAgentsOverrideTools](#list_bedrock-bedrock_AnthropicAgentsOverrideTools)
+  - **Resource types (\*required):** [anthropic-session\*](#list_bedrock-resource-anthropic-session) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[bedrock:AnthropicAgentsCreatorRoleArn](#list_bedrock-bedrock_AnthropicAgentsCreatorRoleArn)
   - **Access level:** Write
 
 - **   [UpdateAutomatedReasoningPolicy](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  **
@@ -3696,6 +3978,14 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
+- **   [UpdateSmartRouter](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_UpdateSmartRouter.html)  **
+  - **Description:** Grants permission to update a Bedrock smart router
+  - **Resource types (\*required):** [application-inference-profile\*](#list_bedrock-resource-application-inference-profile) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [foundation-model\*](#list_bedrock-resource-foundation-model) / **Condition keys:**  
+  - **Resource types (\*required):** [inference-profile\*](#list_bedrock-resource-inference-profile) / **Condition keys:**  
+  - **Resource types (\*required):** [smart-router\*](#list_bedrock-resource-smart-router) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
 - **   [ValidateFlowDefinition](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_ValidateFlowDefinition.html)  **
   - **Description:** Grants permission to validate prompt flow definitions
   - **Resource types (\*required):** 
@@ -3778,6 +4068,18 @@ The following actions are defined by Amazon Bedrock but are not directly invocab
   - **Resource types (\*required):** [prompt-version\*](#list_bedrock-resource-prompt-version) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
+- **   [SelectModel](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  **
+  - **Description:** Grants permission to select a foundation model for a request using the specified Bedrock smart router
+  - **Resource types (\*required):** [smart-router\*](#list_bedrock-resource-smart-router)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
+
+- **   [SendKnowledgeBaseEntities](https://docs.aws.amazon.com/bedrock/latest/userguide/integrate-managed-kb-context.html)  **
+  - **Description:** Grants permission to send entities from a knowledge base to AWS services like Context
+  - **Resource types (\*required):** [knowledge-base\*](#list_bedrock-resource-knowledge-base)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
 
 
 ## Resource types defined by Amazon Bedrock
@@ -3792,6 +4094,13 @@ The following resource types are defined by this service and can be used in the 
 |  [advanced-prompt-optimization-job](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  | arn:${Partition}:bedrock:${Region}:${Account}:advanced-prompt-optimization-job/${ResourceId} | [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_) | 
 |  [agent](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  | arn:${Partition}:bedrock:${Region}:${Account}:agent/${AgentId} | [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_) | 
 |  [agent-alias](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  | arn:${Partition}:bedrock:${Region}:${Account}:agent-alias/${AgentId}/${AgentAliasId} | [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_) | 
+|  [agentcore-gateway](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonbedrockagentcore.html#amazonbedrockagentcore-resources-for-iam-policies)  | arn:${Partition}:bedrock-agentcore:${Region}:${Account}:gateway/${GatewayId} |   | 
+|  [agentcore-runtime](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonbedrockagentcore.html#amazonbedrockagentcore-resources-for-iam-policies)  | arn:${Partition}:bedrock-agentcore:${Region}:${Account}:runtime/${RuntimeId} |   | 
+|  [anthropic-agent](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  | arn:${Partition}:bedrock:${Region}:${Account}:project/${ProjectId}/anthropic-agent/${AgentId} | [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_) | 
+|  [anthropic-encryption-configuration](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  | arn:${Partition}:bedrock:${Region}:${Account}:project/${ProjectId}/anthropic-encryption-configuration/default |   | 
+|  [anthropic-memory-store](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  | arn:${Partition}:bedrock:${Region}:${Account}:project/${ProjectId}/anthropic-memory-store/${MemoryStoreId} | [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_) | 
+|  [anthropic-self-hosted](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  | arn:${Partition}:bedrock:${Region}:${Account}:project/${ProjectId}/anthropic-self-hosted |   | 
+|  [anthropic-session](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  | arn:${Partition}:bedrock:${Region}:${Account}:project/${ProjectId}/anthropic-session/${SessionId} | [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_)<br />[bedrock:AnthropicAgentsCreatorRoleArn](#list_bedrock-bedrock_AnthropicAgentsCreatorRoleArn) | 
 |  [application-inference-profile](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  | arn:${Partition}:bedrock:${Region}:${Account}:application-inference-profile/${ResourceId} | [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_) | 
 |  [async-invoke](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  | arn:${Partition}:bedrock:${Region}:${Account}:async-invoke/${ResourceId} | [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_) | 
 |  [automated-reasoning-policy](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  | arn:${Partition}:bedrock:${Region}:${Account}:automated-reasoning-policy/${AutomatedReasoningPolicyId} | [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_) | 
@@ -3828,7 +4137,9 @@ The following resource types are defined by this service and can be used in the 
 |  [prompt-version](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_PromptSummary.html)  | arn:${Partition}:bedrock:${Region}:${Account}:prompt/${PromptId}:${PromptVersion} | [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_) | 
 |  [provisioned-model](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  | arn:${Partition}:bedrock:${Region}:${Account}:provisioned-model/${ResourceId} | [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_) | 
 |  [retrieval-instruction](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  | arn:${Partition}:bedrock:${Region}:${Account}:retrieval-instruction/${RetrievalInstructionId} | [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_) | 
+|  [s3-object](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazons3.html#amazons3-resources-for-iam-policies)  | arn:${Partition}:s3:::${BucketName}/${ObjectName} |   | 
 |  [session](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  | arn:${Partition}:bedrock:${Region}:${Account}:session/${SessionId} | [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_) | 
+|  [smart-router](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  | arn:${Partition}:bedrock:${Region}:${Account}:smart-router/${ResourceId} | [aws:ResourceTag/${TagKey}](#list_bedrock-aws_ResourceTag___TagKey_) | 
 |  [system-tool](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  | arn:${Partition}:bedrock::${Account}:system-tool/${ResourceId} |   | 
 |  [trusted-access-program](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html)  | arn:${Partition}:bedrock::aws:trusted-access-program/${ProgramId} |   | 
 
@@ -3844,6 +4155,13 @@ Amazon Bedrock defines the following condition keys that can be used in the `Con
 |   [aws:RequestTag/${TagKey}](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-globally-available)  | Filters access by creating requests based on the allowed set of values for each of the mandatory tags | String | 
 |   [aws:ResourceTag/${TagKey}](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-globally-available)  | Filters access by having actions based on the tag value associated with the resource | String | 
 |   [aws:TagKeys](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-globally-available)  | Filters access by creating requests based on the presence of mandatory tags in the request | ArrayOfString | 
+|   [bedrock:AnthropicAgentsCreatorRoleArn](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonbedrock.html#amazonbedrock-policy-keys)  | Filters access by the ARN of the IAM role that created the session, as aws:PrincipalArn names a role | ARN | 
+|   [bedrock:AnthropicAgentsOverrideMcpServers](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonbedrock.html#amazonbedrock-policy-keys)  | Filters access by whether a session request includes MCP servers for its agent, even null or an empty list | Bool | 
+|   [bedrock:AnthropicAgentsOverrideModel](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonbedrock.html#amazonbedrock-policy-keys)  | Filters access by whether a session create includes a model for its agent; the model itself is authorized as an inference-profile resource | Bool | 
+|   [bedrock:AnthropicAgentsOverrideSkills](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonbedrock.html#amazonbedrock-policy-keys)  | Filters access by whether a session request includes skills for its agent, even null or an empty list; always false on UpdateAnthropicSession, which cannot change skills | Bool | 
+|   [bedrock:AnthropicAgentsOverrideSystem](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonbedrock.html#amazonbedrock-policy-keys)  | Filters access by whether a session create includes a system prompt for its agent, even null or an empty prompt | Bool | 
+|   [bedrock:AnthropicAgentsOverrideTools](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonbedrock.html#amazonbedrock-policy-keys)  | Filters access by whether a session request includes tools for its agent, even null or an empty list | Bool | 
+|   [bedrock:AnthropicMemoryStoreAccess](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonbedrock.html#amazonbedrock-policy-keys)  | Filters access by the requested memory store attachment mode for CreateSession, ReadOnly or ReadWrite, evaluated separately for each store | String | 
 |   [bedrock:BearerTokenType](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonbedrock.html#amazonbedrock-policy-keys)  | Filters access by the Short-term or Long-term bearer tokens | String | 
 |   [bedrock:DataRetentionMode](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonbedrock.html#amazonbedrock-policy-keys)  | Filters access by the specified Data Retention Mode | String | 
 |   [bedrock:GuardrailIdentifier](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonbedrock.html#amazonbedrock-policy-keys)  | Filters access by the GuardrailIdentifier containing the GuardrailArn or the GuardrailArn:NumericVersion | ARN | 
@@ -3854,5 +4172,6 @@ Amazon Bedrock defines the following condition keys that can be used in the `Con
 |   [bedrock:PromptRouterArn](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-globally-available)  | Filters access by the specified prompt router | ARN | 
 |   [bedrock:Provider](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonbedrock.html#amazonbedrock-policy-keys)  | Filters access by the provider of a trusted access program | String | 
 |   [bedrock:ServiceTier](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonbedrock.html#amazonbedrock-policy-keys)  | Filters access by the specified ServiceTier | String | 
+|   [bedrock:SmartRouterArn](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonbedrock.html#amazonbedrock-policy-keys)  | Filters access by the specified smart router | ARN | 
 |   [bedrock:ThirdPartyKnowledgeBaseCredentialsSecretArn](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-globally-available)  | Filters access by the secretArn containing the credentials of the third party platform | ARN | 
 |   [bedrock:TrustedAccessProgramOptIn](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonbedrock.html#amazonbedrock-policy-keys)  | Filters access by the requested trusted access program opt-in preference | String | 

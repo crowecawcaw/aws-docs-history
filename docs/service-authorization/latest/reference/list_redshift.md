@@ -640,6 +640,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [redshift:ListRecommendations](#list_redshift-action-ListRecommendations)  / **Condition key:**  / **Possible value(s):**  / **Access level:** List
   - **IAM action:**  [redshift:ViewQueriesInConsole](#list_redshift-action-ViewQueriesInConsole)  / **Condition key:**  / **Possible value(s):**  / **Access level:** List
 
+- **   ModifyAccountAttributes  **
+  - **IAM action:**  [redshift:ModifyAccountAttributes](#list_redshift-action-ModifyAccountAttributes) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Permissions management, Write
+
 - **   ModifyAquaConfiguration  **
   - **IAM action:**  [redshift:ModifyAquaConfiguration](#list_redshift-action-ModifyAquaConfiguration) 
   - **Condition key:** 

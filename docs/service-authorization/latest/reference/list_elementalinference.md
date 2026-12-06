@@ -40,16 +40,18 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** elemental-inference.amazonaws.com / **Access level:** Write
 
 - **   CreateFunction  **
-  - **IAM action:**  [elemental-inference:TagResource](#list_elementalinference-action-TagResource) 
-  - **Condition key:** 
-  - **Possible value(s):** 
-  - **Access level:** Tagging, Write
+  - **IAM action:**  [elemental-inference:CreateFunction](#list_elementalinference-action-CreateFunction)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [elemental-inference:TagResource](#list_elementalinference-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
 
 - **   CreateQuestionSet  **
-  - **IAM action:**  [elemental-inference:TagResource](#list_elementalinference-action-TagResource) 
+  - **IAM action:**  [elemental-inference:CreateQuestionSet](#list_elementalinference-action-CreateQuestionSet)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [elemental-inference:TagResource](#list_elementalinference-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+
+- **   CreateQuestionSetVersion  **
+  - **IAM action:**  [elemental-inference:CreateQuestionSetVersion](#list_elementalinference-action-CreateQuestionSetVersion) 
   - **Condition key:** 
   - **Possible value(s):** 
-  - **Access level:** Tagging, Write
+  - **Access level:** Write
 
 - **   CreateScheduleAction  **
   - **IAM action:**  [elemental-inference:CreateScheduleAction](#list_elementalinference-action-CreateScheduleAction) 
@@ -71,6 +73,24 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   DeleteFeedPolicy  **
   - **IAM action:**  [elemental-inference:DeleteFeedPolicy](#list_elementalinference-action-DeleteFeedPolicy) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteFunction  **
+  - **IAM action:**  [elemental-inference:DeleteFunction](#list_elementalinference-action-DeleteFunction) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteQuestionSet  **
+  - **IAM action:**  [elemental-inference:DeleteQuestionSet](#list_elementalinference-action-DeleteQuestionSet) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteQuestionSetVersion  **
+  - **IAM action:**  [elemental-inference:DeleteQuestionSetVersion](#list_elementalinference-action-DeleteQuestionSetVersion) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
@@ -111,6 +131,18 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Read
 
+- **   GetFunction  **
+  - **IAM action:**  [elemental-inference:GetFunction](#list_elementalinference-action-GetFunction) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetQuestionSet  **
+  - **IAM action:**  [elemental-inference:GetQuestionSet](#list_elementalinference-action-GetQuestionSet) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
 - **   ListDictionaries  **
   - **IAM action:**  [elemental-inference:ListDictionaries](#list_elementalinference-action-ListDictionaries) 
   - **Condition key:** 
@@ -119,6 +151,24 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   ListFeeds  **
   - **IAM action:**  [elemental-inference:ListFeeds](#list_elementalinference-action-ListFeeds) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListFunctions  **
+  - **IAM action:**  [elemental-inference:ListFunctions](#list_elementalinference-action-ListFunctions) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListQuestionSetVersions  **
+  - **IAM action:**  [elemental-inference:ListQuestionSetVersions](#list_elementalinference-action-ListQuestionSetVersions) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   ListQuestionSets  **
+  - **IAM action:**  [elemental-inference:ListQuestionSets](#list_elementalinference-action-ListQuestionSets) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** List
@@ -163,6 +213,18 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [elemental-inference:UpdateFeed](#list_elementalinference-action-UpdateFeed)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** elemental-inference.amazonaws.com / **Access level:** Write
 
+- **   UpdateFunction  **
+  - **IAM action:**  [elemental-inference:UpdateFunction](#list_elementalinference-action-UpdateFunction) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   UpdateQuestionSet  **
+  - **IAM action:**  [elemental-inference:UpdateQuestionSet](#list_elementalinference-action-UpdateQuestionSet) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 
 
 ## Actions defined by AWS Elemental Inference
@@ -191,6 +253,24 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:RequestTag/${TagKey}](#list_elementalinference-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_elementalinference-aws_TagKeys)
   - **Access level:** Write
 
+- **   [CreateFunction](https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_CreateFunction.html)  **
+  - **Description:** Grants permission to create a new inference function
+  - **Resource types (\*required):** 
+  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_elementalinference-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_elementalinference-aws_TagKeys)
+  - **Access level:** Write
+
+- **   [CreateQuestionSet](https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_CreateQuestionSet.html)  **
+  - **Description:** Grants permission to create a new question set
+  - **Resource types (\*required):** 
+  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_elementalinference-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_elementalinference-aws_TagKeys)
+  - **Access level:** Write
+
+- **   [CreateQuestionSetVersion](https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_CreateQuestionSetVersion.html)  **
+  - **Description:** Grants permission to create a version of a question set
+  - **Resource types (\*required):** [question-set\*](#list_elementalinference-resource-question-set)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_elementalinference-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
 - **   [CreateScheduleAction](https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_CreateScheduleAction.html)  **
   - **Description:** Grants permission to create a schedule action for a feed
   - **Resource types (\*required):** [feed\*](#list_elementalinference-resource-feed)
@@ -212,6 +292,24 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [DeleteFeedPolicy](https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_DeleteFeedPolicy.html)  **
   - **Description:** Grants permission to delete the resource-based policy of a feed
   - **Resource types (\*required):** [feed\*](#list_elementalinference-resource-feed)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_elementalinference-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [DeleteFunction](https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_DeleteFunction.html)  **
+  - **Description:** Grants permission to delete an inference function
+  - **Resource types (\*required):** [function\*](#list_elementalinference-resource-function)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_elementalinference-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [DeleteQuestionSet](https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_DeleteQuestionSet.html)  **
+  - **Description:** Grants permission to delete a question set
+  - **Resource types (\*required):** [question-set\*](#list_elementalinference-resource-question-set)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_elementalinference-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [DeleteQuestionSetVersion](https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_DeleteQuestionSetVersion.html)  **
+  - **Description:** Grants permission to delete a version of a question set
+  - **Resource types (\*required):** [question-set\*](#list_elementalinference-resource-question-set)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_elementalinference-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
@@ -251,9 +349,21 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_elementalinference-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
+- **   [GetFunction](https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_GetFunction.html)  **
+  - **Description:** Grants permission to get inference function details
+  - **Resource types (\*required):** [function\*](#list_elementalinference-resource-function)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_elementalinference-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
+
 - **   [GetMetadata](https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_GetMetadata.html)  **
   - **Description:** Grants permission to retrieve metadata for a specific feed output
   - **Resource types (\*required):** [feed\*](#list_elementalinference-resource-feed)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_elementalinference-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
+
+- **   [GetQuestionSet](https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_GetQuestionSet.html)  **
+  - **Description:** Grants permission to get question set details
+  - **Resource types (\*required):** [question-set\*](#list_elementalinference-resource-question-set)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_elementalinference-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
@@ -265,6 +375,24 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [ListFeeds](https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_ListFeeds.html)  **
   - **Description:** Grants permission to list feeds in the account
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** List
+
+- **   [ListFunctions](https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_ListFunctions.html)  **
+  - **Description:** Grants permission to list inference functions in the account
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** List
+
+- **   [ListQuestionSetVersions](https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_ListQuestionSetVersions.html)  **
+  - **Description:** Grants permission to list the versions of a question set
+  - **Resource types (\*required):** [question-set\*](#list_elementalinference-resource-question-set)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_elementalinference-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
+
+- **   [ListQuestionSets](https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_ListQuestionSets.html)  **
+  - **Description:** Grants permission to list question sets in the account
   - **Resource types (\*required):** 
   - **Condition keys:**  
   - **Access level:** List
@@ -297,14 +425,16 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to add tags to a resource
   - **Resource types (\*required):** [dictionary](#list_elementalinference-resource-dictionary) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_elementalinference-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_elementalinference-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_elementalinference-aws_TagKeys)
   - **Resource types (\*required):** [feed](#list_elementalinference-resource-feed) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_elementalinference-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_elementalinference-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_elementalinference-aws_TagKeys)
-  - **Resource types (\*required):** question-set / **Condition keys:** [aws:RequestTag/${TagKey}](#list_elementalinference-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_elementalinference-aws_TagKeys)
+  - **Resource types (\*required):** [function](#list_elementalinference-resource-function) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_elementalinference-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_elementalinference-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_elementalinference-aws_TagKeys)
+  - **Resource types (\*required):** [question-set](#list_elementalinference-resource-question-set) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_elementalinference-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_elementalinference-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_elementalinference-aws_TagKeys)
   - **Access level:** Tagging, Write
 
 - **   [UntagResource](https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_UntagResource.html)  **
   - **Description:** Grants permission to remove tags from a resource
   - **Resource types (\*required):** [dictionary](#list_elementalinference-resource-dictionary) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_elementalinference-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_elementalinference-aws_TagKeys)
   - **Resource types (\*required):** [feed](#list_elementalinference-resource-feed) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_elementalinference-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_elementalinference-aws_TagKeys)
-  - **Resource types (\*required):** question-set / **Condition keys:** [aws:TagKeys](#list_elementalinference-aws_TagKeys)
+  - **Resource types (\*required):** [function](#list_elementalinference-resource-function) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_elementalinference-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_elementalinference-aws_TagKeys)
+  - **Resource types (\*required):** [question-set](#list_elementalinference-resource-question-set) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_elementalinference-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_elementalinference-aws_TagKeys)
   - **Access level:** Tagging, Write
 
 - **   [UpdateDictionary](https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_UpdateDictionary.html)  **
@@ -316,6 +446,18 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [UpdateFeed](https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_UpdateFeed.html)  **
   - **Description:** Grants permission to update feed configuration
   - **Resource types (\*required):** [feed\*](#list_elementalinference-resource-feed)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_elementalinference-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [UpdateFunction](https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_UpdateFunction.html)  **
+  - **Description:** Grants permission to update inference function configuration
+  - **Resource types (\*required):** [function\*](#list_elementalinference-resource-function)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_elementalinference-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [UpdateQuestionSet](https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_UpdateQuestionSet.html)  **
+  - **Description:** Grants permission to update a question set
+  - **Resource types (\*required):** [question-set\*](#list_elementalinference-resource-question-set)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_elementalinference-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
@@ -332,6 +474,8 @@ The following resource types are defined by this service and can be used in the 
 | --- | --- | --- | 
 |  [dictionary](https://docs.aws.amazon.com/elemental-inference/latest/userguide/elemental-inference-configuration.html)  | arn:${Partition}:elemental-inference:${Region}:${Account}:dictionary/${Id} | [aws:ResourceTag/${TagKey}](#list_elementalinference-aws_ResourceTag___TagKey_) | 
 |  [feed](https://docs.aws.amazon.com/elemental-inference/latest/userguide/elemental-inference-configuration.html)  | arn:${Partition}:elemental-inference:${Region}:${Account}:feed/${Id} | [aws:ResourceTag/${TagKey}](#list_elementalinference-aws_ResourceTag___TagKey_) | 
+|  [function](https://docs.aws.amazon.com/elemental-inference/latest/userguide/elemental-inference-configuration.html)  | arn:${Partition}:elemental-inference:${Region}:${Account}:function/${Id} | [aws:ResourceTag/${TagKey}](#list_elementalinference-aws_ResourceTag___TagKey_) | 
+|  [question-set](https://docs.aws.amazon.com/elemental-inference/latest/userguide/elemental-inference-configuration.html)  | arn:${Partition}:elemental-inference:${Region}:${Account}:question-set/${Id} | [aws:ResourceTag/${TagKey}](#list_elementalinference-aws_ResourceTag___TagKey_) | 
 
 ## Condition keys for AWS Elemental Inference
 <a name="list_elementalinference-policy-keys"></a>

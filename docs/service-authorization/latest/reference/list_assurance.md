@@ -11,10 +11,562 @@ References:
 + View the [programmatic service authorization reference](https://servicereference.us-east-1.amazonaws.com/v1/assurance/assurance.json) for this service.
 
 **Topics**
++ [API operations defined by AWS Assurance](#list_assurance-operations)
 + [Actions defined by AWS Assurance](#list_assurance-actions-as-permissions)
 + [Permission-only actions for AWS Assurance](#list_assurance-permission-only-actions)
 + [Resource types defined by AWS Assurance](#list_assurance-resources-for-iam-policies)
 + [Condition keys for AWS Assurance](#list_assurance-policy-keys)
+
+## API operations defined by AWS Assurance
+<a name="list_assurance-operations"></a>
+
+The following table maps API operations to the IAM actions they authorize. Only condition keys that have static values for the given API and action are listed; for the full set of condition keys supported by each action, see the [Actions table](#list_assurance-actions-as-permissions).
+
+
+
+
+- **   AcceptInvitation  **
+  - **IAM action:**  [assurance:AcceptInvitation](#list_assurance-action-AcceptInvitation)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** assurance.amazonaws.com / **Access level:** Write
+
+- **   AssignPermissionSet  **
+  - **IAM action:**  [assurance:AssignPermissionSet](#list_assurance-action-AssignPermissionSet) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   BatchGetComment  **
+  - **IAM action:**  [assurance:BatchGetComment](#list_assurance-action-BatchGetComment) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   BatchGetControl  **
+  - **IAM action:**  [assurance:BatchGetControl](#list_assurance-action-BatchGetControl) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   BatchGetTask  **
+  - **IAM action:**  [assurance:BatchGetTask](#list_assurance-action-BatchGetTask) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   Chat  **
+  - **IAM action:**  [assurance:Chat](#list_assurance-action-Chat) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   CreateComment  **
+  - **IAM action:**  [assurance:CreateComment](#list_assurance-action-CreateComment) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   CreateControl  **
+  - **IAM action:**  [assurance:CreateControl](#list_assurance-action-CreateControl) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   CreateControlGroup  **
+  - **IAM action:**  [assurance:CreateControlGroup](#list_assurance-action-CreateControlGroup) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   CreateEnvironment  **
+  - **IAM action:**  [assurance:CreateEnvironment](#list_assurance-action-CreateEnvironment)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [assurance:TagResource](#list_assurance-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+  - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** assurance.amazonaws.com / **Access level:** Write
+
+- **   CreateEnvironmentConnection  **
+  - **IAM action:**  [assurance:CreateEnvironmentConnection](#list_assurance-action-CreateEnvironmentConnection) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   CreateFramework  **
+  - **IAM action:**  [assurance:CreateFramework](#list_assurance-action-CreateFramework) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   CreateInvitation  **
+  - **IAM action:**  [assurance:CreateInvitation](#list_assurance-action-CreateInvitation) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   CreatePermissionSet  **
+  - **IAM action:**  [assurance:CreatePermissionSet](#list_assurance-action-CreatePermissionSet) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   CreateProject  **
+  - **IAM action:**  [assurance:CreateProject](#list_assurance-action-CreateProject) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteComment  **
+  - **IAM action:**  [assurance:DeleteComment](#list_assurance-action-DeleteComment) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteControl  **
+  - **IAM action:**  [assurance:DeleteControl](#list_assurance-action-DeleteControl) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteControlGroup  **
+  - **IAM action:**  [assurance:DeleteControlGroup](#list_assurance-action-DeleteControlGroup) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteEnvironment  **
+  - **IAM action:**  [assurance:DeleteEnvironment](#list_assurance-action-DeleteEnvironment) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteEnvironmentConnection  **
+  - **IAM action:**  [assurance:DeleteEnvironmentConnection](#list_assurance-action-DeleteEnvironmentConnection) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteEvidence  **
+  - **IAM action:**  [assurance:DeleteEvidence](#list_assurance-action-DeleteEvidence) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteFramework  **
+  - **IAM action:**  [assurance:DeleteFramework](#list_assurance-action-DeleteFramework) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteInvitation  **
+  - **IAM action:**  [assurance:DeleteInvitation](#list_assurance-action-DeleteInvitation) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeletePermissionSet  **
+  - **IAM action:**  [assurance:DeletePermissionSet](#list_assurance-action-DeletePermissionSet) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteProject  **
+  - **IAM action:**  [assurance:DeleteProject](#list_assurance-action-DeleteProject) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeregisterOrganizationDelegatedAdmin  **
+  - **IAM action:**  [assurance:DeregisterOrganizationDelegatedAdmin](#list_assurance-action-DeregisterOrganizationDelegatedAdmin) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DisableFramework  **
+  - **IAM action:**  [assurance:DisableFramework](#list_assurance-action-DisableFramework) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   EnableFramework  **
+  - **IAM action:**  [assurance:EnableFramework](#list_assurance-action-EnableFramework) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   GetAnnotation  **
+  - **IAM action:**  [assurance:GetAnnotation](#list_assurance-action-GetAnnotation) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetAssessment  **
+  - **IAM action:**  [assurance:GetAssessment](#list_assurance-action-GetAssessment) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetAssessmentReportContent  **
+  - **IAM action:**  [assurance:GetAssessmentReportContent](#list_assurance-action-GetAssessmentReportContent) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetAssessmentReportExport  **
+  - **IAM action:**  [assurance:GetAssessmentReportExport](#list_assurance-action-GetAssessmentReportExport) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetChatMessages  **
+  - **IAM action:**  [assurance:GetChatMessages](#list_assurance-action-GetChatMessages) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetComment  **
+  - **IAM action:**  [assurance:GetComment](#list_assurance-action-GetComment) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetControl  **
+  - **IAM action:**  [assurance:GetControl](#list_assurance-action-GetControl) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetControlGroup  **
+  - **IAM action:**  [assurance:GetControlGroup](#list_assurance-action-GetControlGroup) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetControlStatus  **
+  - **IAM action:**  [assurance:GetControlStatus](#list_assurance-action-GetControlStatus) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetEnvironment  **
+  - **IAM action:**  [assurance:GetEnvironment](#list_assurance-action-GetEnvironment) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetEvidence  **
+  - **IAM action:**  [assurance:GetEvidence](#list_assurance-action-GetEvidence) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetEvidenceContent  **
+  - **IAM action:**  [assurance:GetEvidenceContent](#list_assurance-action-GetEvidenceContent) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetFramework  **
+  - **IAM action:**  [assurance:GetFramework](#list_assurance-action-GetFramework) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetInvitation  **
+  - **IAM action:**  [assurance:GetInvitation](#list_assurance-action-GetInvitation) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetPermissionSet  **
+  - **IAM action:**  [assurance:GetPermissionSet](#list_assurance-action-GetPermissionSet) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetProject  **
+  - **IAM action:**  [assurance:GetProject](#list_assurance-action-GetProject) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetResourceActivitiesQueryResults  **
+  - **IAM action:**  [assurance:GetResourceActivitiesQueryResults](#list_assurance-action-GetResourceActivitiesQueryResults) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetTask  **
+  - **IAM action:**  [assurance:GetTask](#list_assurance-action-GetTask) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   ListAssessmentAnnotations  **
+  - **IAM action:**  [assurance:ListAssessmentAnnotations](#list_assurance-action-ListAssessmentAnnotations) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   ListAssessmentJournalRecords  **
+  - **IAM action:**  [assurance:ListAssessmentJournalRecords](#list_assurance-action-ListAssessmentJournalRecords) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   ListAssessmentOutcomes  **
+  - **IAM action:**  [assurance:ListAssessmentOutcomes](#list_assurance-action-ListAssessmentOutcomes) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   ListAssessments  **
+  - **IAM action:**  [assurance:ListAssessments](#list_assurance-action-ListAssessments) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   ListChatSessions  **
+  - **IAM action:**  [assurance:ListChatSessions](#list_assurance-action-ListChatSessions) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   ListComments  **
+  - **IAM action:**  [assurance:ListComments](#list_assurance-action-ListComments) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   ListConnectionItems  **
+  - **IAM action:**  [assurance:ListConnectionItems](#list_assurance-action-ListConnectionItems) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   ListControlGroups  **
+  - **IAM action:**  [assurance:ListControlGroups](#list_assurance-action-ListControlGroups) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   ListControlResources  **
+  - **IAM action:**  [assurance:ListControlResources](#list_assurance-action-ListControlResources) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   ListControls  **
+  - **IAM action:**  [assurance:ListControls](#list_assurance-action-ListControls) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   ListDiscoveredResources  **
+  - **IAM action:**  [assurance:ListDiscoveredResources](#list_assurance-action-ListDiscoveredResources) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   ListEnabledFrameworks  **
+  - **IAM action:**  [assurance:ListEnabledFrameworks](#list_assurance-action-ListEnabledFrameworks) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   ListEnvironmentConnections  **
+  - **IAM action:**  [assurance:ListEnvironmentConnections](#list_assurance-action-ListEnvironmentConnections) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   ListEnvironments  **
+  - **IAM action:**  [assurance:ListEnvironments](#list_assurance-action-ListEnvironments) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   ListEvidence  **
+  - **IAM action:**  [assurance:ListEvidence](#list_assurance-action-ListEvidence) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   ListEvidenceAnnotations  **
+  - **IAM action:**  [assurance:ListEvidenceAnnotations](#list_assurance-action-ListEvidenceAnnotations) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   ListFrameworks  **
+  - **IAM action:**  [assurance:ListFrameworks](#list_assurance-action-ListFrameworks) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   ListInboundInvitations  **
+  - **IAM action:**  [assurance:ListInboundInvitations](#list_assurance-action-ListInboundInvitations) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   ListOutboundInvitations  **
+  - **IAM action:**  [assurance:ListOutboundInvitations](#list_assurance-action-ListOutboundInvitations) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   ListPermissionSetAssignments  **
+  - **IAM action:**  [assurance:ListPermissionSetAssignments](#list_assurance-action-ListPermissionSetAssignments) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   ListPermissionSets  **
+  - **IAM action:**  [assurance:ListPermissionSets](#list_assurance-action-ListPermissionSets) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   ListProjects  **
+  - **IAM action:**  [assurance:ListProjects](#list_assurance-action-ListProjects) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   ListTagsForResource  **
+  - **IAM action:**  [assurance:ListTagsForResource](#list_assurance-action-ListTagsForResource) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   ListTaskHistory  **
+  - **IAM action:**  [assurance:ListTaskHistory](#list_assurance-action-ListTaskHistory) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   ListTasks  **
+  - **IAM action:**  [assurance:ListTasks](#list_assurance-action-ListTasks) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   PublishFramework  **
+  - **IAM action:**  [assurance:PublishFramework](#list_assurance-action-PublishFramework) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   PutControlStatusOverride  **
+  - **IAM action:**  [assurance:PutControlStatusOverride](#list_assurance-action-PutControlStatusOverride) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   PutEvidence  **
+  - **IAM action:**  [assurance:PutEvidence](#list_assurance-action-PutEvidence) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   RegisterOrganizationDelegatedAdmin  **
+  - **IAM action:**  [assurance:RegisterOrganizationDelegatedAdmin](#list_assurance-action-RegisterOrganizationDelegatedAdmin) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   RejectInvitation  **
+  - **IAM action:**  [assurance:RejectInvitation](#list_assurance-action-RejectInvitation) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   RevokePermissionSet  **
+  - **IAM action:**  [assurance:RevokePermissionSet](#list_assurance-action-RevokePermissionSet) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   StartAssessment  **
+  - **IAM action:**  [assurance:StartAssessment](#list_assurance-action-StartAssessment) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   StartAssessmentReportExport  **
+  - **IAM action:**  [assurance:StartAssessmentReportExport](#list_assurance-action-StartAssessmentReportExport) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   StartResourceActivitiesQuery  **
+  - **IAM action:**  [assurance:StartResourceActivitiesQuery](#list_assurance-action-StartResourceActivitiesQuery) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   TagResource  **
+  - **IAM action:**  [assurance:TagResource](#list_assurance-action-TagResource) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Tagging, Write
+
+- **   UntagResource  **
+  - **IAM action:**  [assurance:UntagResource](#list_assurance-action-UntagResource) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Tagging, Write
+
+- **   UpdateComment  **
+  - **IAM action:**  [assurance:UpdateComment](#list_assurance-action-UpdateComment) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   UpdateControl  **
+  - **IAM action:**  [assurance:UpdateControl](#list_assurance-action-UpdateControl) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   UpdateControlGroup  **
+  - **IAM action:**  [assurance:UpdateControlGroup](#list_assurance-action-UpdateControlGroup) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   UpdateEnvironment  **
+  - **IAM action:**  [assurance:UpdateEnvironment](#list_assurance-action-UpdateEnvironment)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** assurance.amazonaws.com / **Access level:** Write
+
+- **   UpdateEvidence  **
+  - **IAM action:**  [assurance:UpdateEvidence](#list_assurance-action-UpdateEvidence) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   UpdateFramework  **
+  - **IAM action:**  [assurance:UpdateFramework](#list_assurance-action-UpdateFramework) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   UpdatePermissionSet  **
+  - **IAM action:**  [assurance:UpdatePermissionSet](#list_assurance-action-UpdatePermissionSet) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   UpdateProject  **
+  - **IAM action:**  [assurance:UpdateProject](#list_assurance-action-UpdateProject) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   UpdateTask  **
+  - **IAM action:**  [assurance:UpdateTask](#list_assurance-action-UpdateTask) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+
 
 ## Actions defined by AWS Assurance
 <a name="list_assurance-actions-as-permissions"></a>

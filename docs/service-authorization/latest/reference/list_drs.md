@@ -1023,6 +1023,12 @@ The following actions are defined by AWS Elastic Disaster Recovery but are not d
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_drs-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
+- **   [RebindSourceServer](https://docs.aws.amazon.com/drs/latest/userguide/drs-apis.html)  **
+  - **Description:** Grants permission to rebind a source server to a new instance after an availability zone failover
+  - **Resource types (\*required):** [SourceServerResource\*](#list_drs-resource-SourceServerResource)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_drs-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
 - **   [SendAgentLogsForDrs](https://docs.aws.amazon.com/drs/latest/userguide/drs-apis.html)  **
   - **Description:** Grants permission to send agent logs
   - **Resource types (\*required):** [RecoveryInstanceResource\*](#list_drs-resource-RecoveryInstanceResource) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_drs-aws_ResourceTag___TagKey_)<br />[drs:EC2InstanceARN](#list_drs-drs_EC2InstanceARN)

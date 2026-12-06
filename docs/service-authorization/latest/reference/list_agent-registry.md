@@ -61,6 +61,7 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   CreateRegistry  **
   - **SDK client:** agent-registry-control
   - **IAM action:**  [agent-registry:CreateRegistry](#list_agent-registry-action-CreateRegistry)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [agent-registry:PutRecordVisibilityConfiguration](#list_agent-registry-action-PutRecordVisibilityConfiguration)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Permissions management, Write
   - **IAM action:**  [agent-registry:TagResource](#list_agent-registry-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
 
 - **   CreateRegistryRecord  **
@@ -155,6 +156,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** List
 
+- **   QuarantineRegisteredWorkload  **
+  - **SDK client:** agent-registry-control
+  - **IAM action:**  [agent-registry:QuarantineRegisteredWorkload](#list_agent-registry-action-QuarantineRegisteredWorkload) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   SubmitRegistryRecordForApproval  **
   - **SDK client:** agent-registry-control
   - **IAM action:**  [agent-registry:SubmitRegistryRecordForApproval](#list_agent-registry-action-SubmitRegistryRecordForApproval) 
@@ -168,6 +176,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Tagging, Write
+
+- **   UnquarantineRegisteredWorkload  **
+  - **SDK client:** agent-registry-control
+  - **IAM action:**  [agent-registry:UnquarantineRegisteredWorkload](#list_agent-registry-action-UnquarantineRegisteredWorkload) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
 
 - **   UntagResource  **
   - **SDK client:** agent-registry-control
@@ -185,10 +200,8 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   UpdateRegistry  **
   - **SDK client:** agent-registry-control
-  - **IAM action:**  [agent-registry:UpdateRegistry](#list_agent-registry-action-UpdateRegistry) 
-  - **Condition key:** 
-  - **Possible value(s):** 
-  - **Access level:** Write
+  - **IAM action:**  [agent-registry:PutRecordVisibilityConfiguration](#list_agent-registry-action-PutRecordVisibilityConfiguration)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Permissions management, Write
+  - **IAM action:**  [agent-registry:UpdateRegistry](#list_agent-registry-action-UpdateRegistry)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
 
 - **   UpdateRegistryRecord  **
   - **SDK client:** agent-registry-control
@@ -342,6 +355,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [registry-record](#list_agent-registry-resource-registry-record) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_agent-registry-aws_ResourceTag___TagKey_)
   - **Access level:** List
 
+- **   [QuarantineRegisteredWorkload](https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/API_QuarantineRegisteredWorkload.html)  **
+  - **Description:** Grants permission to quarantine the workload that a registry record describes, denying its invocation until the quarantine is lifted
+  - **Resource types (\*required):** [registry-record\*](#list_agent-registry-resource-registry-record)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_agent-registry-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
 - **   [SearchDiscoverableRegistryRecords](https://docs.aws.amazon.com/agent-registry/latest/APIReference/API_SearchDiscoverableRegistryRecords.html)  **
   - **Description:** Grants permission to search for registry records
   - **Resource types (\*required):** [registry\*](#list_agent-registry-resource-registry)
@@ -360,6 +379,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [registry](#list_agent-registry-resource-registry) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_agent-registry-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_agent-registry-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_agent-registry-aws_TagKeys)
   - **Resource types (\*required):** [registry-record](#list_agent-registry-resource-registry-record) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_agent-registry-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_agent-registry-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_agent-registry-aws_TagKeys)
   - **Access level:** Tagging, Write
+
+- **   [UnquarantineRegisteredWorkload](https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/API_UnquarantineRegisteredWorkload.html)  **
+  - **Description:** Grants permission to lift the quarantine on the workload that a registry record describes, restoring its invocation
+  - **Resource types (\*required):** [registry-record\*](#list_agent-registry-resource-registry-record)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_agent-registry-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
 
 - **   [UntagResource](https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/API_UntagResource.html)  **
   - **Description:** Grants permission to untag an Agent Registry resource
@@ -419,6 +444,12 @@ The following actions are defined by AWS Agent Registry but are not directly inv
   - **Resource types (\*required):** [publisher](#list_agent-registry-resource-publisher) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_agent-registry-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [registry](#list_agent-registry-resource-registry) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_agent-registry-aws_ResourceTag___TagKey_)
   - **Access level:** Read
+
+- **   [PutRecordVisibilityConfiguration](https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/API_UpdateRegistry.html)  **
+  - **Description:** Grants permission to set, replace, or remove a registry's record visibility configuration through CreateRegistry or UpdateRegistry
+  - **Resource types (\*required):** [registry\*](#list_agent-registry-resource-registry)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_agent-registry-aws_ResourceTag___TagKey_)
+  - **Access level:** Permissions management, Write
 
 - **   [PutResourcePolicy](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-cross-account-sharing.html)  **
   - **Description:** Grants permission to set a resource-based policy for a specified resource

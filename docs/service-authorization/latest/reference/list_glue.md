@@ -25,6 +25,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 
 
+- **   AssociateGlossaryTerms  **
+  - **IAM action:**  [glue:AssociateGlossaryTerms](#list_glue-action-AssociateGlossaryTerms) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   BatchDeleteConnection  **
   - **IAM action:**  [glue:BatchDeleteConnection](#list_glue-action-BatchDeleteConnection)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [glue:DeleteConnection](#list_glue-action-DeleteConnection)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
@@ -68,6 +74,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   BatchGetDevEndpoints  **
   - **IAM action:**  [glue:BatchGetDevEndpoints](#list_glue-action-BatchGetDevEndpoints)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
   - **IAM action:**  [glue:GetDevEndpoint](#list_glue-action-GetDevEndpoint)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
+
+- **   BatchGetIterableForms  **
+  - **IAM action:**  [glue:BatchGetIterableForms](#list_glue-action-BatchGetIterableForms) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
 
 - **   BatchGetJobs  **
   - **IAM action:**  [glue:BatchGetJobs](#list_glue-action-BatchGetJobs)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
@@ -183,6 +195,18 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [glue:TagResource](#list_glue-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** glue.amazonaws.com / **Access level:** Write
 
+- **   CreateGlossary  **
+  - **IAM action:**  [glue:CreateGlossary](#list_glue-action-CreateGlossary) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   CreateGlossaryTerm  **
+  - **IAM action:**  [glue:CreateGlossaryTerm](#list_glue-action-CreateGlossaryTerm) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   CreateGlueIdentityCenterConfiguration  **
   - **IAM action:**  [glue:CreateGlueIdentityCenterConfiguration](#list_glue-action-CreateGlueIdentityCenterConfiguration) 
   - **Condition key:** 
@@ -281,6 +305,18 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [glue:CreateWorkflow](#list_glue-action-CreateWorkflow)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [glue:TagResource](#list_glue-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
 
+- **   DeleteAsset  **
+  - **IAM action:**  [glue:DeleteAsset](#list_glue-action-DeleteAsset) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteAttachment  **
+  - **IAM action:**  [glue:DeleteAttachment](#list_glue-action-DeleteAttachment) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   DeleteBlueprint  **
   - **IAM action:**  [glue:DeleteBlueprint](#list_glue-action-DeleteBlueprint) 
   - **Condition key:** 
@@ -361,6 +397,24 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   DeleteDevEndpoint  **
   - **IAM action:**  [glue:DeleteDevEndpoint](#list_glue-action-DeleteDevEndpoint) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteFormType  **
+  - **IAM action:**  [glue:DeleteFormType](#list_glue-action-DeleteFormType) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteGlossary  **
+  - **IAM action:**  [glue:DeleteGlossary](#list_glue-action-DeleteGlossary) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteGlossaryTerm  **
+  - **IAM action:**  [glue:DeleteGlossaryTerm](#list_glue-action-DeleteGlossaryTerm) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
@@ -509,6 +563,24 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** List
 
+- **   DisassociateGlossaryTerms  **
+  - **IAM action:**  [glue:DisassociateGlossaryTerms](#list_glue-action-DisassociateGlossaryTerms) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   GetAsset  **
+  - **IAM action:**  [glue:GetAsset](#list_glue-action-GetAsset) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetAssetType  **
+  - **IAM action:**  [glue:GetAssetType](#list_glue-action-GetAssetType) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
 - **   GetBlueprint  **
   - **IAM action:**  [glue:GetBlueprint](#list_glue-action-GetBlueprint) 
   - **Condition key:** 
@@ -529,6 +601,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   GetCatalog  **
   - **IAM action:**  [glue:GetCatalog](#list_glue-action-GetCatalog) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetCatalogDiscovery  **
+  - **IAM action:**  [aws-catalog:GetCatalogDiscovery](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-GetCatalogDiscovery) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Read
@@ -633,6 +711,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Read
 
+- **   GetDataCatalogExportConfiguration  **
+  - **IAM action:**  [glue:GetDataCatalogExportConfiguration](#list_glue-action-GetDataCatalogExportConfiguration) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
 - **   GetDataQualityEvaluationConfig  **
   - **IAM action:**  [glue:GetDataQualityEvaluationConfig](#list_glue-action-GetDataQualityEvaluationConfig) 
   - **Condition key:** 
@@ -717,6 +801,24 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Read
 
+- **   GetFormType  **
+  - **IAM action:**  [glue:GetFormType](#list_glue-action-GetFormType) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetGlossary  **
+  - **IAM action:**  [glue:GetGlossary](#list_glue-action-GetGlossary) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetGlossaryTerm  **
+  - **IAM action:**  [glue:GetGlossaryTerm](#list_glue-action-GetGlossaryTerm) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
 - **   GetGlueIdentityCenterConfiguration  **
   - **IAM action:**  [glue:GetGlueIdentityCenterConfiguration](#list_glue-action-GetGlueIdentityCenterConfiguration) 
   - **Condition key:** 
@@ -767,6 +869,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [glue:GetJobs](#list_glue-action-GetJobs)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** glue.amazonaws.com / **Access level:** Write
 
+- **   GetLineageNode  **
+  - **IAM action:**  [glue:GetLineageNode](#list_glue-action-GetLineageNode) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
 - **   GetMLTaskRun  **
   - **IAM action:**  [glue:GetMLTaskRun](#list_glue-action-GetMLTaskRun) 
   - **Condition key:** 
@@ -793,6 +901,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   GetMapping  **
   - **IAM action:**  [glue:GetMapping](#list_glue-action-GetMapping) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetMaterializedViewRefreshTaskRun  **
+  - **IAM action:**  [glue:GetMaterializedViewRefreshTaskRun](#list_glue-action-GetMaterializedViewRefreshTaskRun) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Read
@@ -885,6 +999,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [glue:GetSystemLogsForSession](#list_glue-action-GetSystemLogsForSession)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
   - **IAM action:**  [glue:SearchTables](#list_glue-action-SearchTables)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
 
+- **   GetSystemTable  **
+  - **IAM action:**  [glue:GetSystemTable](#list_glue-action-GetSystemTable) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
 - **   GetTable  **
   - **IAM action:**  [glue:GetTable](#list_glue-action-GetTable)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
   - **IAM action:**  [athena:GetTable](https://docs.aws.amazon.com/athena/latest/ug/connect-with-previous-jdbc.html#jdbc-prev-version-policies)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
@@ -976,6 +1096,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
+
+- **   ListAssetTypes  **
+  - **IAM action:**  [glue:ListAssetTypes](#list_glue-action-ListAssetTypes) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
 
 - **   ListBlueprints  **
   - **IAM action:**  [glue:ListBlueprints](#list_glue-action-ListBlueprints) 
@@ -1073,6 +1199,24 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Permissions management, Write
 
+- **   ListFormTypes  **
+  - **IAM action:**  [glue:ListFormTypes](#list_glue-action-ListFormTypes) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListGlossaries  **
+  - **IAM action:**  [glue:ListGlossaries](#list_glue-action-ListGlossaries) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListGlossaryTerms  **
+  - **IAM action:**  [glue:ListGlossaryTerms](#list_glue-action-ListGlossaryTerms) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
 - **   ListIntegrationResourceProperties  **
   - **IAM action:**  [glue:ListIntegrationResourceProperties](#list_glue-action-ListIntegrationResourceProperties) 
   - **Condition key:** 
@@ -1085,6 +1229,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** List
 
+- **   ListIterableForms  **
+  - **IAM action:**  [glue:ListIterableForms](#list_glue-action-ListIterableForms) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
 - **   ListJobs  **
   - **IAM action:**  [glue:ListJobs](#list_glue-action-ListJobs) 
   - **Condition key:** 
@@ -1093,6 +1243,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   ListMLTransforms  **
   - **IAM action:**  [glue:ListMLTransforms](#list_glue-action-ListMLTransforms) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListMaterializedViewRefreshTaskRuns  **
+  - **IAM action:**  [glue:ListMaterializedViewRefreshTaskRuns](#list_glue-action-ListMaterializedViewRefreshTaskRuns) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** List
@@ -1157,8 +1313,32 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Write
 
+- **   PostLineageEvent  **
+  - **IAM action:**  [glue:PostLineageEvent](#list_glue-action-PostLineageEvent) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   PublishDataQualityResultV2  **
   - **IAM action:**  [glue:PublishDataQuality](#list_glue-action-PublishDataQuality) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   PutAsset  **
+  - **IAM action:**  [glue:PutAsset](#list_glue-action-PutAsset) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   PutAttachment  **
+  - **IAM action:**  [glue:PutAttachment](#list_glue-action-PutAttachment) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   PutCatalogDiscovery  **
+  - **IAM action:**  [aws-catalog:PutCatalogDiscovery](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-PutCatalogDiscovery) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
@@ -1167,8 +1347,20 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [glue:PutDataCatalogEncryptionSettings](#list_glue-action-PutDataCatalogEncryptionSettings)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** glue.amazonaws.com / **Access level:** Write
 
+- **   PutDataCatalogExportConfiguration  **
+  - **IAM action:**  [glue:PutDataCatalogExportConfiguration](#list_glue-action-PutDataCatalogExportConfiguration) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   PutDataQualityProfileAnnotation  **
   - **IAM action:**  [glue:PutDataQualityProfileAnnotation](#list_glue-action-PutDataQualityProfileAnnotation) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   PutFormType  **
+  - **IAM action:**  [glue:PutFormType](#list_glue-action-PutFormType) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
@@ -1224,6 +1416,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
+
+- **   SearchAssets  **
+  - **IAM action:**  [glue:SearchAssets](#list_glue-action-SearchAssets) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
 
 - **   SearchTables  **
   - **IAM action:**  [glue:SearchTables](#list_glue-action-SearchTables) 
@@ -1299,6 +1497,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Write
 
+- **   StartMaterializedViewRefreshTaskRun  **
+  - **IAM action:**  [glue:StartMaterializedViewRefreshTaskRun](#list_glue-action-StartMaterializedViewRefreshTaskRun) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   StartTrigger  **
   - **IAM action:**  [glue:StartTrigger](#list_glue-action-StartTrigger) 
   - **Condition key:** 
@@ -1341,6 +1545,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Write
 
+- **   StopMaterializedViewRefreshTaskRun  **
+  - **IAM action:**  [glue:StopMaterializedViewRefreshTaskRun](#list_glue-action-StopMaterializedViewRefreshTaskRun) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   StopSession  **
   - **IAM action:**  [glue:StopSession](#list_glue-action-StopSession) 
   - **Condition key:** 
@@ -1374,6 +1584,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Tagging, Write
+
+- **   UpdateAsset  **
+  - **IAM action:**  [glue:UpdateAsset](#list_glue-action-UpdateAsset) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
 
 - **   UpdateBlueprint  **
   - **IAM action:**  [glue:UpdateBlueprint](#list_glue-action-UpdateBlueprint) 
@@ -1444,6 +1660,18 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Write
 
+- **   UpdateGlossary  **
+  - **IAM action:**  [glue:UpdateGlossary](#list_glue-action-UpdateGlossary) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   UpdateGlossaryTerm  **
+  - **IAM action:**  [glue:UpdateGlossaryTerm](#list_glue-action-UpdateGlossaryTerm) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   UpdateGlueIdentityCenterConfiguration  **
   - **IAM action:**  [glue:UpdateGlueIdentityCenterConfiguration](#list_glue-action-UpdateGlueIdentityCenterConfiguration) 
   - **Condition key:** 
@@ -1499,6 +1727,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Write
 
+- **   UpdateSystemTable  **
+  - **IAM action:**  [glue:UpdateSystemTable](#list_glue-action-UpdateSystemTable) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   UpdateTable  **
   - **IAM action:**  [glue:PassConnection](#list_glue-action-PassConnection)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [glue:UpdateTable](#list_glue-action-UpdateTable)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
@@ -1542,6 +1776,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 
 
+
+- **   [AssociateGlossaryTerms](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-AssociateGlossaryTerms)  **
+  - **Description:** Grants permission to associate glossary terms with an asset
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** Write
 
 - **   [BatchCreatePartition](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-partitions.html#aws-glue-api-catalog-partitions-BatchCreatePartition)  **
   - **Description:** Grants permission to create one or more partitions
@@ -1603,6 +1843,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to retrieve one or more development endpoints
   - **Resource types (\*required):** [devendpoint\*](#list_glue-resource-devendpoint)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_glue-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
+
+- **   [BatchGetIterableForms](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-BatchGetIterableForms)  **
+  - **Description:** Grants permission to retrieve one or more items of an iterable form on an asset
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
   - **Access level:** Read
 
 - **   [BatchGetJobs](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-jobs-job.html#aws-glue-api-jobs-job-BatchGetJobs)  **
@@ -1756,6 +2002,18 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:RequestTag/${TagKey}](#list_glue-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_glue-aws_TagKeys)
   - **Access level:** Write
 
+- **   [CreateGlossary](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-CreateGlossary)  **
+  - **Description:** Grants permission to create a glossary
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** Write
+
+- **   [CreateGlossaryTerm](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-CreateGlossaryTerm)  **
+  - **Description:** Grants permission to create a glossary term
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** Write
+
 - **   [CreateGlueIdentityCenterConfiguration](https://docs.aws.amazon.com/glue/latest/dg/security-trusted-identity-propagation-getting-started.html#security-trusted-identity-propagation-connecting)  **
   - **Description:** Grants permission to connect Glue with Identity Center
   - **Resource types (\*required):** 
@@ -1883,6 +2141,18 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:RequestTag/${TagKey}](#list_glue-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_glue-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_glue-aws_TagKeys)
   - **Access level:** Write
 
+- **   [DeleteAsset](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-DeleteAsset)  **
+  - **Description:** Grants permission to delete an asset
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** Write
+
+- **   [DeleteAttachment](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-DeleteAttachment)  **
+  - **Description:** Grants permission to delete a business metadata form attached to an asset
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** Write
+
 - **   [DeleteBlueprint](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-workflow.html#aws-glue-api-workflow-DeleteBlueprint)  **
   - **Description:** Grants permission to delete a blueprint
   - **Resource types (\*required):** [blueprint\*](#list_glue-resource-blueprint)
@@ -1973,6 +2243,24 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to delete a development endpoint
   - **Resource types (\*required):** [devendpoint\*](#list_glue-resource-devendpoint)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_glue-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [DeleteFormType](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-DeleteFormType)  **
+  - **Description:** Grants permission to delete a form type
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** Write
+
+- **   [DeleteGlossary](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-DeleteGlossary)  **
+  - **Description:** Grants permission to delete a glossary
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** Write
+
+- **   [DeleteGlossaryTerm](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-DeleteGlossaryTerm)  **
+  - **Description:** Grants permission to delete a glossary term
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
   - **Access level:** Write
 
 - **   [DeleteGlueIdentityCenterConfiguration](https://docs.aws.amazon.com/glue/latest/dg/security-trusted-identity-propagation-getting-started.html#security-trusted-identity-propagation-connecting)  **
@@ -2148,11 +2436,29 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_glue-aws_ResourceTag___TagKey_)
   - **Access level:** List
 
+- **   [DisassociateGlossaryTerms](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-DisassociateGlossaryTerms)  **
+  - **Description:** Grants permission to disassociate glossary terms from an asset
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** Write
+
 - **   [FederateAuthorization](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog.html)  **
   - **Description:** Grants permission to read and write redshift federated resources
   - **Resource types (\*required):** [catalog](#list_glue-resource-catalog) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_glue-aws_ResourceTag___TagKey_)<br />[glue:EnabledForRedshiftAutoDiscovery](#list_glue-glue_EnabledForRedshiftAutoDiscovery)<br />[glue:FederatedAuthorizationSource](#list_glue-glue_FederatedAuthorizationSource)
   - **Resource types (\*required):** [rootcatalog\*](#list_glue-resource-rootcatalog) / **Condition keys:** [glue:EnabledForRedshiftAutoDiscovery](#list_glue-glue_EnabledForRedshiftAutoDiscovery)<br />[glue:FederatedAuthorizationSource](#list_glue-glue_FederatedAuthorizationSource)
   - **Access level:** Write
+
+- **   [GetAsset](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-GetAsset)  **
+  - **Description:** Grants permission to retrieve an asset
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** Read
+
+- **   [GetAssetType](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-GetAssetType)  **
+  - **Description:** Grants permission to retrieve an asset type
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** Read
 
 - **   [GetBlueprint](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-workflow.html#aws-glue-api-workflow-GetBlueprint)  **
   - **Description:** Grants permission to retrieve a blueprint
@@ -2290,6 +2596,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:**  
   - **Access level:** Read
 
+- **   [GetDataCatalogExportConfiguration](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-GetDataCatalogExportConfiguration)  **
+  - **Description:** Grants permission to retrieve the Data Catalog export configuration
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** Read
+
 - **   [GetDataPreviewStatement](https://docs.aws.amazon.com/glue/latest/ug/notebook-getting-started.html#create-notebook-permissions-operations)  **
   - **Description:** Grants permission to get Data Preview Statement
   - **Resource types (\*required):** 
@@ -2395,8 +2707,26 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:**  
   - **Access level:** Permissions management, Write
 
+- **   [GetFormType](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-GetFormType)  **
+  - **Description:** Grants permission to retrieve a form type
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** Read
+
 - **   [GetGeneratedCode](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-etl-script-generation.html#aws-glue-api-etl-script-generation-GetGeneratedCode)  **
   - **Description:** Transforms a directed acyclic graph (DAG) into code
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** Read
+
+- **   [GetGlossary](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-GetGlossary)  **
+  - **Description:** Grants permission to retrieve a glossary
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** Read
+
+- **   [GetGlossaryTerm](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-GetGlossaryTerm)  **
+  - **Description:** Grants permission to retrieve a glossary term
   - **Resource types (\*required):** 
   - **Condition keys:**  
   - **Access level:** Read
@@ -2458,6 +2788,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:**  
   - **Access level:** Read
 
+- **   [GetLineageNode](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-GetLineageNode)  **
+  - **Description:** Grants permission to retrieve a lineage node
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** Read
+
 - **   [GetLogParsingStatus](https://docs.aws.amazon.com/glue/latest/dg/monitor-spark-ui.html)  **
   - **Description:** Grants permission to get log parsing status for SparkUI
   - **Resource types (\*required):** 
@@ -2490,6 +2826,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [GetMapping](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-etl-script-generation.html#aws-glue-api-etl-script-generation-GetMapping)  **
   - **Description:** Grants permission to create a mapping
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** Read
+
+- **   [GetMaterializedViewRefreshTaskRun](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-materialized-views.html#aws-glue-api-catalog-materialized-views-GetMaterializedViewRefreshTaskRun)  **
+  - **Description:** Grants permission to retrieve information about a materialized view refresh task run
   - **Resource types (\*required):** 
   - **Condition keys:**  
   - **Access level:** Read
@@ -2682,6 +3024,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_glue-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
+- **   [GetSystemTable](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-system-tables.html#aws-glue-api-system-tables-GetSystemTable)  **
+  - **Description:** Grants permission to retrieve the provisioning state and configuration of a system table
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** Read
+
 - **   [GetTable](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-tables.html#aws-glue-api-catalog-tables-GetTable)  **
   - **Description:** Grants permission to retrieve a table
   - **Resource types (\*required):** [catalog](#list_glue-resource-catalog) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_glue-aws_ResourceTag___TagKey_)<br />[glue:FederatedAuthorizationSource](#list_glue-glue_FederatedAuthorizationSource)<br />[glue:LakeFormationPermissions](#list_glue-glue_LakeFormationPermissions)
@@ -2814,6 +3162,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [glue:LakeFormationPermissions](#list_glue-glue_LakeFormationPermissions)
   - **Access level:** Write
 
+- **   [ListAssetTypes](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-ListAssetTypes)  **
+  - **Description:** Grants permission to list asset types
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** List
+
 - **   [ListBlueprints](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-workflow.html#aws-glue-api-workflow-ListBlueprints)  **
   - **Description:** Grants permission to retrieve all blueprints
   - **Resource types (\*required):** 
@@ -2893,6 +3247,24 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [rootcatalog\*](#list_glue-resource-rootcatalog) / **Condition keys:**  
   - **Access level:** Permissions management, Write
 
+- **   [ListFormTypes](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-ListFormTypes)  **
+  - **Description:** Grants permission to list form types
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** List
+
+- **   [ListGlossaries](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-ListGlossaries)  **
+  - **Description:** Grants permission to list glossaries
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** List
+
+- **   [ListGlossaryTerms](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-ListGlossaryTerms)  **
+  - **Description:** Grants permission to list glossary terms
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** List
+
 - **   [ListIntegrationResourceProperties](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-integrations.html#aws-glue-api-integrations-ListIntegrationResourceProperties)  **
   - **Description:** Grants permission to list zero-ETL integration resource properties
   - **Resource types (\*required):** [catalog\*](#list_glue-resource-catalog) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_glue-aws_ResourceTag___TagKey_)
@@ -2903,6 +3275,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [ListIntegrationTableProperties](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-integrations.html#aws-glue-api-integrations-ListIntegrationTableProperties)  **
   - **Description:** Grants permission to list zero-ETL integration table properties
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** List
+
+- **   [ListIterableForms](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-ListIterableForms)  **
+  - **Description:** Grants permission to list the items of an iterable form on an asset
   - **Resource types (\*required):** 
   - **Condition keys:**  
   - **Access level:** List
@@ -2923,6 +3301,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to retrieve all ML Transforms
   - **Resource types (\*required):** [mlTransform\*](#list_glue-resource-mlTransform)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_glue-aws_ResourceTag___TagKey_)
+  - **Access level:** List
+
+- **   [ListMaterializedViewRefreshTaskRuns](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-materialized-views.html#aws-glue-api-catalog-materialized-views-ListMaterializedViewRefreshTaskRuns)  **
+  - **Description:** Grants permission to list materialized view refresh task runs for the account
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
   - **Access level:** List
 
 - **   [ListRegistries](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-schema-registry-api.html#aws-glue-api-schema-registry-api-ListRegistries)  **
@@ -2998,9 +3382,33 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_glue-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
+- **   [PostLineageEvent](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-PostLineageEvent)  **
+  - **Description:** Grants permission to post a lineage event
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** Write
+
+- **   [PutAsset](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-PutAsset)  **
+  - **Description:** Grants permission to create or replace an asset
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** Write
+
+- **   [PutAttachment](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-PutAttachment)  **
+  - **Description:** Grants permission to attach a business metadata form to an asset
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** Write
+
 - **   [PutDataCatalogEncryptionSettings](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-jobs-security.html#aws-glue-api-jobs-security-PutDataCatalogEncryptionSettings)  **
   - **Description:** Grants permission to update catalog encryption settings
   - **Resource types (\*required):** [rootcatalog\*](#list_glue-resource-rootcatalog)
+  - **Condition keys:**  
+  - **Access level:** Write
+
+- **   [PutDataCatalogExportConfiguration](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-PutDataCatalogExportConfiguration)  **
+  - **Description:** Grants permission to create or update the Data Catalog export configuration
+  - **Resource types (\*required):** 
   - **Condition keys:**  
   - **Access level:** Write
 
@@ -3014,6 +3422,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to annotate datapoints over time for a specific data quality statistic
   - **Resource types (\*required):** [dataQualityRuleset\*](#list_glue-resource-dataQualityRuleset) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_glue-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [job\*](#list_glue-resource-job) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_glue-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [PutFormType](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-PutFormType)  **
+  - **Description:** Grants permission to create or update a form type
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
   - **Access level:** Write
 
 - **   [PutResourcePolicy](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-jobs-security.html#aws-glue-api-jobs-security-PutResourcePolicy)  **
@@ -3104,6 +3518,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [session\*](#list_glue-resource-session)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_glue-aws_ResourceTag___TagKey_)
   - **Access level:** Write
+
+- **   [SearchAssets](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-SearchAssets)  **
+  - **Description:** Grants permission to search assets
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** Read
 
 - **   [SearchTables](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-tables.html#aws-glue-api-catalog-tables-SearchTables)  **
   - **Description:** Grants permission to retrieve the tables in the catalog
@@ -3211,6 +3631,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_glue-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
+- **   [StartMaterializedViewRefreshTaskRun](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-materialized-views.html#aws-glue-api-catalog-materialized-views-StartMaterializedViewRefreshTaskRun)  **
+  - **Description:** Grants permission to start a materialized view refresh task run for a specified materialized view
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** Write
+
 - **   [StartNotebook](https://docs.aws.amazon.com/glue/latest/ug/notebook-getting-started.html#create-notebook-permissions-operations)  **
   - **Description:** Grants permission to start Glue Studio Notebooks
   - **Resource types (\*required):** 
@@ -3259,6 +3685,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to stop an on-going upgrade analysis for a job
   - **Resource types (\*required):** [job\*](#list_glue-resource-job)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_glue-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [StopMaterializedViewRefreshTaskRun](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-materialized-views.html#aws-glue-api-catalog-materialized-views-StopMaterializedViewRefreshTaskRun)  **
+  - **Description:** Grants permission to stop a materialized view refresh task run for a specified materialized view
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
   - **Access level:** Write
 
 - **   [StopSession](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-interactive-sessions.html#aws-glue-interactive-sessions-StopSession)  **
@@ -3338,6 +3770,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [usageProfile](#list_glue-resource-usageProfile) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_glue-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_glue-aws_TagKeys)<br />[glue:LakeFormationPermissions](#list_glue-glue_LakeFormationPermissions)
   - **Resource types (\*required):** [workflow](#list_glue-resource-workflow) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_glue-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_glue-aws_TagKeys)<br />[glue:LakeFormationPermissions](#list_glue-glue_LakeFormationPermissions)
   - **Access level:** Tagging, Write
+
+- **   [UpdateAsset](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html)  **
+  - **Description:** Grants permission to update an asset
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** Write
 
 - **   [UpdateBlueprint](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-workflow.html#aws-glue-api-workflow-UpdateBlueprint)  **
   - **Description:** Grants permission to update a blueprint
@@ -3424,6 +3862,18 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_glue-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
+- **   [UpdateGlossary](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-UpdateGlossary)  **
+  - **Description:** Grants permission to update a glossary
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** Write
+
+- **   [UpdateGlossaryTerm](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-UpdateGlossaryTerm)  **
+  - **Description:** Grants permission to update a glossary term
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** Write
+
 - **   [UpdateGlueIdentityCenterConfiguration](https://docs.aws.amazon.com/glue/latest/dg/security-trusted-identity-propagation-getting-started.html#security-trusted-identity-propagation-connecting)  **
   - **Description:** Grants permission to update the managed Idc application
   - **Resource types (\*required):** 
@@ -3487,6 +3937,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to update source control provider from a job
   - **Resource types (\*required):** [job\*](#list_glue-resource-job)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_glue-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [UpdateSystemTable](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-system-tables.html#aws-glue-api-system-tables-UpdateSystemTable)  **
+  - **Description:** Grants permission to enable or disable a system table
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
   - **Access level:** Write
 
 - **   [UpdateTable](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-tables.html#aws-glue-api-catalog-tables-UpdateTable)  **

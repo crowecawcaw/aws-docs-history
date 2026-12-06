@@ -328,7 +328,7 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   UpdateDatasetIntegration  **
   - **IAM action:**  [observabilityadmin:UpdateDatasetIntegration](#list_observabilityadmin-action-UpdateDatasetIntegration)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
-  - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** logs.amazonaws.com, test.logs.amazonaws.com / **Access level:** Write
+  - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** logs.amazonaws.com / **Access level:** Write
 
 - **   UpdateTelemetryPipeline  **
   - **IAM action:**  [observabilityadmin:UpdateTelemetryPipeline](#list_observabilityadmin-action-UpdateTelemetryPipeline)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write

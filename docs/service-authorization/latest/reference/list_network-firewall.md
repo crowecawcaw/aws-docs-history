@@ -423,10 +423,8 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Access level:** Write
 
 - **   UpdateRuleGroup  **
-  - **IAM action:**  [network-firewall:UpdateRuleGroup](#list_network-firewall-action-UpdateRuleGroup) 
-  - **Condition key:** 
-  - **Possible value(s):** 
-  - **Access level:** Write
+  - **IAM action:**  [network-firewall:ListContainerAssociations](#list_network-firewall-action-ListContainerAssociations)  / **Condition key:**  / **Possible value(s):**  / **Access level:** List
+  - **IAM action:**  [network-firewall:UpdateRuleGroup](#list_network-firewall-action-UpdateRuleGroup)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
 
 - **   UpdateSubnetChangeProtection  **
   - **IAM action:**  [network-firewall:UpdateSubnetChangeProtection](#list_network-firewall-action-UpdateSubnetChangeProtection) 

@@ -6,8 +6,8 @@ AWS Workload Telemetry Service (service prefix: `workload-telemetry`) provides t
 
 References:
 + Learn how to [configure this service](https://docs.aws.amazon.com/acm/latest/userguide/).
-+ View a list of the [API operations available for this service](https://docs.aws.amazon.com/acm/latest/userguide/acm-certificate-automation.html).
-+ Learn how to secure this service and its resources by [using IAM](https://docs.aws.amazon.com/acm/latest/userguide/acm-certificate-automation.html) permission policies.
++ View a list of the [API operations available for this service](https://docs.aws.amazon.com/acm/latest/userguide/acm-cert-automation-telemetry.html).
++ Learn how to secure this service and its resources by [using IAM](https://docs.aws.amazon.com/acm/latest/userguide/acm-cert-automation-telemetry.html) permission policies.
 + View the [programmatic service authorization reference](https://servicereference.us-east-1.amazonaws.com/v1/workload-telemetry/workload-telemetry.json) for this service.
 
 **Topics**
@@ -30,7 +30,7 @@ The following actions are defined by AWS Workload Telemetry Service but are not 
 
 | Actions | Description | Resource types (\*required) | Condition keys | Access level | 
 | --- | --- | --- | --- | --- | 
-|   [PutCertificateTelemetry](https://docs.aws.amazon.com/acm/latest/userguide/acm-certificate-automation.html)  | Grants permission to put certificate discovery and automation telemetry from the AWS Workload Credentials Provider agent |  |   | Write | 
+|   [PutCertificateTelemetry](https://docs.aws.amazon.com/acm/latest/userguide/acm-cert-automation-telemetry.html)  | Grants permission to put certificate discovery and automation telemetry from the AWS Workload Credentials Provider agent |  |   | Write | 
 
 ## Resource types defined by AWS Workload Telemetry Service
 <a name="list_workload-telemetry-resources-for-iam-policies"></a>

@@ -78,7 +78,6 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   CreateRepository  **
   - **IAM action:**  [proton:CreateRepository](#list_proton-action-CreateRepository)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
-  - **IAM action:**  [proton:TagResource](#list_proton-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
   - **IAM action:**  [codestar-connections:PassConnection](https://docs.aws.amazon.com/dtconsole/latest/userguide/security-iam.html#permissions-reference-connections-passconnection)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
 
 - **   CreateService  **
@@ -509,12 +508,6 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   UpdateServiceTemplateVersion  **
   - **IAM action:**  [proton:UpdateServiceTemplateVersion](#list_proton-action-UpdateServiceTemplateVersion) 
-  - **Condition key:** 
-  - **Possible value(s):** 
-  - **Access level:** Write
-
-- **   UpdateTemplateSyncConfig  **
-  - **IAM action:**  [proton:UpdateTemplateSyncConfig](#list_proton-action-UpdateTemplateSyncConfig) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write

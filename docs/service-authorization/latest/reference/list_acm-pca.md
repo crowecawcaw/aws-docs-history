@@ -24,12 +24,30 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 
 
+- **   BatchCreateCertificateAuthorityReplica  **
+  - **IAM action:**  [acm-pca:CreateCertificateAuthorityReplica](#list_acm-pca-action-CreateCertificateAuthorityReplica) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   CreateCertificateAuthority  **
   - **IAM action:**  [acm-pca:CreateCertificateAuthority](#list_acm-pca-action-CreateCertificateAuthority)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [acm-pca:TagCertificateAuthority](#list_acm-pca-action-TagCertificateAuthority)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
 
+- **   CreateCertificateAuthorityAssociation  **
+  - **IAM action:**  [acm-pca:CreateCertificateAuthorityAssociation](#list_acm-pca-action-CreateCertificateAuthorityAssociation) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   CreateCertificateAuthorityAuditReport  **
   - **IAM action:**  [acm-pca:CreateCertificateAuthorityAuditReport](#list_acm-pca-action-CreateCertificateAuthorityAuditReport) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   CreateCertificateAuthorityReplica  **
+  - **IAM action:**  [acm-pca:CreateCertificateAuthorityReplica](#list_acm-pca-action-CreateCertificateAuthorityReplica) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
@@ -42,6 +60,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   DeleteCertificateAuthority  **
   - **IAM action:**  [acm-pca:DeleteCertificateAuthority](#list_acm-pca-action-DeleteCertificateAuthority) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteCertificateAuthorityAssociation  **
+  - **IAM action:**  [acm-pca:DeleteCertificateAuthorityAssociation](#list_acm-pca-action-DeleteCertificateAuthorityAssociation) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
@@ -110,6 +134,18 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** List
 
+- **   ListCertificateAuthorityAssociations  **
+  - **IAM action:**  [acm-pca:ListCertificateAuthorityAssociations](#list_acm-pca-action-ListCertificateAuthorityAssociations) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListCertificateAuthorityReplicas  **
+  - **IAM action:**  [acm-pca:ListCertificateAuthorityReplicas](#list_acm-pca-action-ListCertificateAuthorityReplicas) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
 - **   ListPermissions  **
   - **IAM action:**  [acm-pca:ListPermissions](#list_acm-pca-action-ListPermissions) 
   - **Condition key:** 
@@ -174,10 +210,22 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:RequestTag/${TagKey}](#list_acm-pca-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_acm-pca-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_acm-pca-aws_TagKeys)
   - **Access level:** Write
 
+- **   [CreateCertificateAuthorityAssociation](https://docs.aws.amazon.com/privateca/latest/APIReference/API_CreateCertificateAuthorityAssociation.html)  **
+  - **Description:** Grants permission to associate a service-affiliated AWS Private CA with a resource of the affiliated service
+  - **Resource types (\*required):** [certificate-authority\*](#list_acm-pca-resource-certificate-authority)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_acm-pca-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
 - **   [CreateCertificateAuthorityAuditReport](https://docs.aws.amazon.com/privateca/latest/APIReference/API_CreateCertificateAuthorityAuditReport.html)  **
   - **Description:** Grants permission to create an audit report for an AWS Private CA
   - **Resource types (\*required):** [certificate-authority\*](#list_acm-pca-resource-certificate-authority)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_acm-pca-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [CreateCertificateAuthorityReplica](https://docs.aws.amazon.com/privateca/latest/APIReference/API_CreateCertificateAuthorityReplica.html)  **
+  - **Description:** Grants permission to create a replica of a multi-Region AWS Private CA in another Region, including each replica that BatchCreateCertificateAuthorityReplica creates
+  - **Resource types (\*required):** [certificate-authority\*](#list_acm-pca-resource-certificate-authority)
+  - **Condition keys:** [acm-pca:ReplicaRegion](#list_acm-pca-acm-pca_ReplicaRegion)<br />[aws:ResourceTag/${TagKey}](#list_acm-pca-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [CreatePermission](https://docs.aws.amazon.com/privateca/latest/APIReference/API_CreatePermission.html)  **
@@ -188,6 +236,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [DeleteCertificateAuthority](https://docs.aws.amazon.com/privateca/latest/APIReference/API_DeleteCertificateAuthority.html)  **
   - **Description:** Grants permission to delete an AWS Private CA and its associated private key and configuration
+  - **Resource types (\*required):** [certificate-authority\*](#list_acm-pca-resource-certificate-authority)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_acm-pca-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [DeleteCertificateAuthorityAssociation](https://docs.aws.amazon.com/privateca/latest/APIReference/API_DeleteCertificateAuthorityAssociation.html)  **
+  - **Description:** Grants permission to delete an association between a service-affiliated AWS Private CA and a resource of the affiliated service
   - **Resource types (\*required):** [certificate-authority\*](#list_acm-pca-resource-certificate-authority)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_acm-pca-aws_ResourceTag___TagKey_)
   - **Access level:** Write
@@ -249,13 +303,25 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [IssueCertificate](https://docs.aws.amazon.com/privateca/latest/APIReference/API_IssueCertificate.html)  **
   - **Description:** Grants permission to issue an AWS Private CA certificate
   - **Resource types (\*required):** [certificate-authority\*](#list_acm-pca-resource-certificate-authority)
-  - **Condition keys:** [acm-pca:TemplateArn](#list_acm-pca-acm-pca_TemplateArn)<br />[aws:ResourceTag/${TagKey}](#list_acm-pca-aws_ResourceTag___TagKey_)
+  - **Condition keys:** [acm-pca:TemplateArn](#list_acm-pca-acm-pca_TemplateArn)<br />[acm-pca:x509Ext/BasicConstraints/CA](#list_acm-pca-acm-pca_x509Ext_BasicConstraints_CA)<br />[acm-pca:x509Ext/BasicConstraints/critical](#list_acm-pca-acm-pca_x509Ext_BasicConstraints_critical)<br />[acm-pca:x509Ext/BasicConstraints/pathLen](#list_acm-pca-acm-pca_x509Ext_BasicConstraints_pathLen)<br />[acm-pca:x509Ext/BasicConstraints/present](#list_acm-pca-acm-pca_x509Ext_BasicConstraints_present)<br />[acm-pca:x509Ext/ExtendedKeyUsage](#list_acm-pca-acm-pca_x509Ext_ExtendedKeyUsage)<br />[acm-pca:x509Ext/ExtendedKeyUsage/count](#list_acm-pca-acm-pca_x509Ext_ExtendedKeyUsage_count)<br />[acm-pca:x509Ext/ExtendedKeyUsage/critical](#list_acm-pca-acm-pca_x509Ext_ExtendedKeyUsage_critical)<br />[acm-pca:x509Ext/ExtendedKeyUsage/present](#list_acm-pca-acm-pca_x509Ext_ExtendedKeyUsage_present)<br />[acm-pca:x509Ext/KeyUsage](#list_acm-pca-acm-pca_x509Ext_KeyUsage)<br />[acm-pca:x509Ext/KeyUsage/critical](#list_acm-pca-acm-pca_x509Ext_KeyUsage_critical)<br />[acm-pca:x509Ext/KeyUsage/present](#list_acm-pca-acm-pca_x509Ext_KeyUsage_present)<br />[acm-pca:x509Key/algorithm](#list_acm-pca-acm-pca_x509Key_algorithm)<br />[acm-pca:x509Key/curve](#list_acm-pca-acm-pca_x509Key_curve)<br />[acm-pca:x509Key/namedCurve](#list_acm-pca-acm-pca_x509Key_namedCurve)<br />[acm-pca:x509Key/size](#list_acm-pca-acm-pca_x509Key_size)<br />[acm-pca:x509SAN/count](#list_acm-pca-acm-pca_x509SAN_count)<br />[acm-pca:x509SAN/critical](#list_acm-pca-acm-pca_x509SAN_critical)<br />[acm-pca:x509SAN/DNS](#list_acm-pca-acm-pca_x509SAN_DNS)<br />[acm-pca:x509SAN/IP](#list_acm-pca-acm-pca_x509SAN_IP)<br />[acm-pca:x509SAN/Name/CN](#list_acm-pca-acm-pca_x509SAN_Name_CN)<br />[acm-pca:x509SAN/OtherName/${OID}](#list_acm-pca-acm-pca_x509SAN_OtherName___OID_)<br />[acm-pca:x509SAN/present](#list_acm-pca-acm-pca_x509SAN_present)<br />[acm-pca:x509SAN/RFC822](#list_acm-pca-acm-pca_x509SAN_RFC822)<br />[acm-pca:x509SAN/URI](#list_acm-pca-acm-pca_x509SAN_URI)<br />[acm-pca:x509Signature/algorithm](#list_acm-pca-acm-pca_x509Signature_algorithm)<br />[acm-pca:x509Subject/C](#list_acm-pca-acm-pca_x509Subject_C)<br />[acm-pca:x509Subject/CN](#list_acm-pca-acm-pca_x509Subject_CN)<br />[acm-pca:x509Subject/empty](#list_acm-pca-acm-pca_x509Subject_empty)<br />[acm-pca:x509Subject/O](#list_acm-pca-acm-pca_x509Subject_O)<br />[acm-pca:x509Subject/OU](#list_acm-pca-acm-pca_x509Subject_OU)<br />[acm-pca:x509Validity/durationDays](#list_acm-pca-acm-pca_x509Validity_durationDays)<br />[acm-pca:x509Validity/durationHours](#list_acm-pca-acm-pca_x509Validity_durationHours)<br />[acm-pca:x509Validity/notAfter](#list_acm-pca-acm-pca_x509Validity_notAfter)<br />[acm-pca:x509Validity/notBefore](#list_acm-pca-acm-pca_x509Validity_notBefore)<br />[aws:ResourceTag/${TagKey}](#list_acm-pca-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [ListCertificateAuthorities](https://docs.aws.amazon.com/privateca/latest/APIReference/API_ListCertificateAuthorities.html)  **
   - **Description:** Grants permission to retrieve a list of the AWS Private CA certificate authority ARNs, and a summary of the status of each CA in the calling account
   - **Resource types (\*required):** 
   - **Condition keys:**  
+  - **Access level:** List
+
+- **   [ListCertificateAuthorityAssociations](https://docs.aws.amazon.com/privateca/latest/APIReference/API_ListCertificateAuthorityAssociations.html)  **
+  - **Description:** Grants permission to list the associations of a service-affiliated AWS Private CA
+  - **Resource types (\*required):** [certificate-authority\*](#list_acm-pca-resource-certificate-authority)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_acm-pca-aws_ResourceTag___TagKey_)
+  - **Access level:** List
+
+- **   [ListCertificateAuthorityReplicas](https://docs.aws.amazon.com/privateca/latest/APIReference/API_ListCertificateAuthorityReplicas.html)  **
+  - **Description:** Grants permission to list the replicas of a multi-Region AWS Private CA
+  - **Resource types (\*required):** [certificate-authority\*](#list_acm-pca-resource-certificate-authority)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_acm-pca-aws_ResourceTag___TagKey_)
   - **Access level:** List
 
 - **   [ListPermissions](https://docs.aws.amazon.com/privateca/latest/APIReference/API_ListPermissions.html)  **
@@ -328,7 +394,42 @@ AWS Private Certificate Authority defines the following condition keys that can 
 
 | Condition keys | Description | Type | 
 | --- | --- | --- | 
+|   [acm-pca:ReplicaRegion](https://docs.aws.amazon.com/privateca/latest/APIReference/API_CreateCertificateAuthorityReplica.html)  | Filters access by the AWS Region in which a replica of a multi-Region CA is created | String | 
 |   [acm-pca:TemplateArn](https://docs.aws.amazon.com/privateca/latest/userguide/UsingTemplates.html#template-varieties)  | Filters access by the arn of the certificate template used in Issue Certificate request | ARN | 
+|   [acm-pca:x509Ext/BasicConstraints/CA](https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Ext-BasicConstraints-CA)  | Filters access by the CA flag in the Basic Constraints extension of the To-Be-Signed certificate | Bool | 
+|   [acm-pca:x509Ext/BasicConstraints/critical](https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Ext-BasicConstraints-critical)  | Filters access by whether the Basic Constraints extension is marked critical in the To-Be-Signed certificate | Bool | 
+|   [acm-pca:x509Ext/BasicConstraints/pathLen](https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Ext-BasicConstraints-pathLen)  | Filters access by the path length constraint in the Basic Constraints extension of the To-Be-Signed certificate | Numeric | 
+|   [acm-pca:x509Ext/BasicConstraints/present](https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Ext-BasicConstraints-present)  | Filters access by whether the Basic Constraints extension is present in the To-Be-Signed certificate | Bool | 
+|   [acm-pca:x509Ext/ExtendedKeyUsage](https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Ext-ExtendedKeyUsage)  | Filters access by the Extended Key Usage purposes, as OIDs and RFC 5280 names, in the To-Be-Signed certificate | ArrayOfString | 
+|   [acm-pca:x509Ext/ExtendedKeyUsage/count](https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Ext-ExtendedKeyUsage-count)  | Filters access by the number of Extended Key Usage purposes in the To-Be-Signed certificate | Numeric | 
+|   [acm-pca:x509Ext/ExtendedKeyUsage/critical](https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Ext-ExtendedKeyUsage-critical)  | Filters access by whether the Extended Key Usage extension is marked critical in the To-Be-Signed certificate | Bool | 
+|   [acm-pca:x509Ext/ExtendedKeyUsage/present](https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Ext-ExtendedKeyUsage-present)  | Filters access by whether the Extended Key Usage extension is present in the To-Be-Signed certificate | Bool | 
+|   [acm-pca:x509Ext/KeyUsage](https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Ext-KeyUsage)  | Filters access by the Key Usage values in the To-Be-Signed certificate | ArrayOfString | 
+|   [acm-pca:x509Ext/KeyUsage/critical](https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Ext-KeyUsage-critical)  | Filters access by whether the Key Usage extension is marked critical in the To-Be-Signed certificate | Bool | 
+|   [acm-pca:x509Ext/KeyUsage/present](https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Ext-KeyUsage-present)  | Filters access by whether the Key Usage extension is present in the To-Be-Signed certificate | Bool | 
+|   [acm-pca:x509Key/algorithm](https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Key-algorithm)  | Filters access by the public key algorithm in the To-Be-Signed certificate | String | 
+|   [acm-pca:x509Key/curve](https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Key-curve)  | Filters access by the elliptic curve name for EC and SM2 keys in the To-Be-Signed certificate, whether the curve is designated by OID or by explicit parameters that match a named curve | String | 
+|   [acm-pca:x509Key/namedCurve](https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Key-namedCurve)  | Filters access by whether the EC or SM2 public key in the To-Be-Signed certificate designates its curve by a named curve OID rather than by explicit parameters | Bool | 
+|   [acm-pca:x509Key/size](https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Key-size)  | Filters access by the public key size in bits in the To-Be-Signed certificate | Numeric | 
+|   [acm-pca:x509SAN/DNS](https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509SAN-DNS)  | Filters access by the DNS names in the Subject Alternative Name extension of the To-Be-Signed certificate | ArrayOfString | 
+|   [acm-pca:x509SAN/IP](https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509SAN-IP)  | Filters access by the IP addresses in the Subject Alternative Name extension of the To-Be-Signed certificate | ArrayOfIPAddress | 
+|   [acm-pca:x509SAN/Name/CN](https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509SAN-Name-CN)  | Filters access by the Directory Name Common Name in the Subject Alternative Name extension of the To-Be-Signed certificate | ArrayOfString | 
+|   [acm-pca:x509SAN/OtherName/${OID}](https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509SAN-OtherName)  | Filters access by the OtherName values keyed by type-id OID in the Subject Alternative Name extension of the To-Be-Signed certificate | ArrayOfString | 
+|   [acm-pca:x509SAN/RFC822](https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509SAN-RFC822)  | Filters access by the email addresses in the Subject Alternative Name extension of the To-Be-Signed certificate | ArrayOfString | 
+|   [acm-pca:x509SAN/URI](https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509SAN-URI)  | Filters access by the URIs in the Subject Alternative Name extension of the To-Be-Signed certificate | ArrayOfString | 
+|   [acm-pca:x509SAN/count](https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509SAN-count)  | Filters access by the number of Subject Alternative Name entries in the To-Be-Signed certificate | Numeric | 
+|   [acm-pca:x509SAN/critical](https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509SAN-critical)  | Filters access by whether the Subject Alternative Name extension is marked critical in the To-Be-Signed certificate | Bool | 
+|   [acm-pca:x509SAN/present](https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509SAN-present)  | Filters access by whether the Subject Alternative Name extension is present in the To-Be-Signed certificate | Bool | 
+|   [acm-pca:x509Signature/algorithm](https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Signature-algorithm)  | Filters access by the signature algorithm in the To-Be-Signed certificate | String | 
+|   [acm-pca:x509Subject/C](https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Subject-C)  | Filters access by the Subject Country in the To-Be-Signed certificate | ArrayOfString | 
+|   [acm-pca:x509Subject/CN](https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Subject-CN)  | Filters access by the Subject Common Name in the To-Be-Signed certificate | ArrayOfString | 
+|   [acm-pca:x509Subject/O](https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Subject-O)  | Filters access by the Subject Organization in the To-Be-Signed certificate | ArrayOfString | 
+|   [acm-pca:x509Subject/OU](https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Subject-OU)  | Filters access by the Subject Organizational Unit in the To-Be-Signed certificate | ArrayOfString | 
+|   [acm-pca:x509Subject/empty](https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Subject-empty)  | Filters access by whether the Subject has no populated relative distinguished name in the To-Be-Signed certificate | Bool | 
+|   [acm-pca:x509Validity/durationDays](https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Validity-durationDays)  | Filters access by the validity period duration in days of the To-Be-Signed certificate | Numeric | 
+|   [acm-pca:x509Validity/durationHours](https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Validity-durationHours)  | Filters access by the validity period duration in hours of the To-Be-Signed certificate | Numeric | 
+|   [acm-pca:x509Validity/notAfter](https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Validity-notAfter)  | Filters access by the validity end date in the To-Be-Signed certificate | Date | 
+|   [acm-pca:x509Validity/notBefore](https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Validity-notBefore)  | Filters access by the validity start date in the To-Be-Signed certificate | Date | 
 |   [aws:RequestTag/${TagKey}](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-requesttag)  | Filters access by the tags that are passed in the request | String | 
 |   [aws:ResourceTag/${TagKey}](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-resourcetag)  | Filters access by the tags associated with the resource | String | 
 |   [aws:TagKeys](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-tagkeys)  | Filters access by the tag keys that are passed in the request | ArrayOfString | 

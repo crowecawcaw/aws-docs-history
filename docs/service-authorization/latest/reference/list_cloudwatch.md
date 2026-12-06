@@ -400,6 +400,20 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Write
 
+- **   BatchGetOmniSloReport  **
+  - **SDK client:** cloudwatchomni
+  - **IAM action:**  [cloudwatch:BatchGetOmniSloReport](#list_cloudwatch-action-BatchGetOmniSloReport) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   CompleteExperimentRun  **
+  - **SDK client:** cloudwatchomni
+  - **IAM action:**  [cloudwatch:CompleteExperimentRun](#list_cloudwatch-action-CompleteExperimentRun) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   CreateAccessGrant  **
   - **SDK client:** cloudwatchomni
   - **IAM action:**  [cloudwatch:CreateAccessGrant](#list_cloudwatch-action-CreateAccessGrant)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Permissions management, Write
@@ -426,11 +440,24 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [cloudwatch:TagResource](#list_cloudwatch-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** cloudwatch.amazonaws.com / **Access level:** Write
 
+- **   CreateExperiment  **
+  - **SDK client:** cloudwatchomni
+  - **IAM action:**  [cloudwatch:CreateExperiment](#list_cloudwatch-action-CreateExperiment)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [cloudwatch:TagResource](#list_cloudwatch-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+  - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** cloudwatch.amazonaws.com / **Access level:** Write
+
 - **   CreateIntegration  **
   - **SDK client:** cloudwatchomni
   - **IAM action:**  [cloudwatch:CreateIntegration](#list_cloudwatch-action-CreateIntegration)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [cloudwatch:PutRecords](#list_cloudwatch-action-PutRecords)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [cloudwatch:TagResource](#list_cloudwatch-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** cloudwatch.amazonaws.com / **Access level:** Write
+
+- **   CreateLookup  **
+  - **SDK client:** cloudwatchomni
+  - **IAM action:**  [cloudwatch:CreateLookup](#list_cloudwatch-action-CreateLookup)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [cloudwatch:GetTelemetryQueryResults](#list_cloudwatch-action-GetTelemetryQueryResults)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
+  - **IAM action:**  [cloudwatch:TagResource](#list_cloudwatch-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
 
 - **   CreateOmniDashboard  **
   - **SDK client:** cloudwatchomni
@@ -440,6 +467,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   CreateOneTimeDeepLinkCode  **
   - **SDK client:** cloudwatchomni
   - **IAM action:**  [cloudwatch:CreateOneTimeDeepLinkCode](#list_cloudwatch-action-CreateOneTimeDeepLinkCode) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   CreateProvisioningRolesForOrganization  **
+  - **SDK client:** cloudwatchomni
+  - **IAM action:**  [cloudwatch:CreateProvisioningRolesForOrganization](#list_cloudwatch-action-CreateProvisioningRolesForOrganization) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
@@ -497,6 +531,20 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Write
 
+- **   DeleteExperiment  **
+  - **SDK client:** cloudwatchomni
+  - **IAM action:**  [cloudwatch:DeleteExperiment](#list_cloudwatch-action-DeleteExperiment) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteExperimentRun  **
+  - **SDK client:** cloudwatchomni
+  - **IAM action:**  [cloudwatch:DeleteExperimentRun](#list_cloudwatch-action-DeleteExperimentRun) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   DeleteIntegration  **
   - **SDK client:** cloudwatchomni
   - **IAM action:**  [cloudwatch:DeleteIntegration](#list_cloudwatch-action-DeleteIntegration) 
@@ -504,9 +552,23 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Write
 
+- **   DeleteLookup  **
+  - **SDK client:** cloudwatchomni
+  - **IAM action:**  [cloudwatch:DeleteLookup](#list_cloudwatch-action-DeleteLookup) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   DeleteOmniDashboard  **
   - **SDK client:** cloudwatchomni
   - **IAM action:**  [cloudwatch:DeleteOmniDashboard](#list_cloudwatch-action-DeleteOmniDashboard) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteOmniSlo  **
+  - **SDK client:** cloudwatchomni
+  - **IAM action:**  [cloudwatch:DeleteOmniSlo](#list_cloudwatch-action-DeleteOmniSlo) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
@@ -574,6 +636,20 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Read
 
+- **   GetExperiment  **
+  - **SDK client:** cloudwatchomni
+  - **IAM action:**  [cloudwatch:GetExperiment](#list_cloudwatch-action-GetExperiment) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetExperimentRun  **
+  - **SDK client:** cloudwatchomni
+  - **IAM action:**  [cloudwatch:GetExperimentRun](#list_cloudwatch-action-GetExperimentRun) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
 - **   GetIntegration  **
   - **SDK client:** cloudwatchomni
   - **IAM action:**  [cloudwatch:GetIntegration](#list_cloudwatch-action-GetIntegration) 
@@ -588,9 +664,30 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Read
 
+- **   GetLookup  **
+  - **SDK client:** cloudwatchomni
+  - **IAM action:**  [cloudwatch:GetLookup](#list_cloudwatch-action-GetLookup) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetLookupData  **
+  - **SDK client:** cloudwatchomni
+  - **IAM action:**  [cloudwatch:GetLookup](#list_cloudwatch-action-GetLookup) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
 - **   GetOmniDashboard  **
   - **SDK client:** cloudwatchomni
   - **IAM action:**  [cloudwatch:GetOmniDashboard](#list_cloudwatch-action-GetOmniDashboard) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetOmniSlo  **
+  - **SDK client:** cloudwatchomni
+  - **IAM action:**  [cloudwatch:GetOmniSlo](#list_cloudwatch-action-GetOmniSlo) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Read
@@ -651,6 +748,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** List
 
+- **   ListAnomalies  **
+  - **SDK client:** cloudwatchomni
+  - **IAM action:**  [cloudwatch:ListAnomalies](#list_cloudwatch-action-ListAnomalies) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
 - **   ListDomainAccessGrantsForOrganization  **
   - **SDK client:** cloudwatchomni
   - **IAM action:**  [cloudwatch:ListDomainAccessGrantsForOrganization](#list_cloudwatch-action-ListDomainAccessGrantsForOrganization) 
@@ -665,6 +769,20 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** List
 
+- **   ListExperimentRuns  **
+  - **SDK client:** cloudwatchomni
+  - **IAM action:**  [cloudwatch:ListExperimentRuns](#list_cloudwatch-action-ListExperimentRuns) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListExperiments  **
+  - **SDK client:** cloudwatchomni
+  - **IAM action:**  [cloudwatch:ListExperiments](#list_cloudwatch-action-ListExperiments) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
 - **   ListIntegrations  **
   - **SDK client:** cloudwatchomni
   - **IAM action:**  [cloudwatch:ListIntegrations](#list_cloudwatch-action-ListIntegrations) 
@@ -672,9 +790,30 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** List
 
+- **   ListLookups  **
+  - **SDK client:** cloudwatchomni
+  - **IAM action:**  [cloudwatch:ListLookups](#list_cloudwatch-action-ListLookups) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListObservations  **
+  - **SDK client:** cloudwatchomni
+  - **IAM action:**  [cloudwatch:ListObservations](#list_cloudwatch-action-ListObservations) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
 - **   ListOmniDashboards  **
   - **SDK client:** cloudwatchomni
   - **IAM action:**  [cloudwatch:ListOmniDashboards](#list_cloudwatch-action-ListOmniDashboards) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListOmniSlos  **
+  - **SDK client:** cloudwatchomni
+  - **IAM action:**  [cloudwatch:ListOmniSlos](#list_cloudwatch-action-ListOmniSlos) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** List
@@ -712,6 +851,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** List
 
+- **   PutExperimentRunResults  **
+  - **SDK client:** cloudwatchomni
+  - **IAM action:**  [cloudwatch:PutExperimentRunResults](#list_cloudwatch-action-PutExperimentRunResults) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   PutIntelligenceConfiguration  **
   - **SDK client:** cloudwatchomni
   - **IAM action:**  [cloudwatch:PutIntelligenceConfiguration](#list_cloudwatch-action-PutIntelligenceConfiguration) 
@@ -722,6 +868,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   SearchPrincipals  **
   - **SDK client:** cloudwatchomni
   - **IAM action:**  [cloudwatch:SearchPrincipals](#list_cloudwatch-action-SearchPrincipals) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   StartExperimentRun  **
+  - **SDK client:** cloudwatchomni
+  - **IAM action:**  [cloudwatch:StartExperimentRun](#list_cloudwatch-action-StartExperimentRun) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
@@ -739,6 +892,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Write
 
+- **   StopExperimentRun  **
+  - **SDK client:** cloudwatchomni
+  - **IAM action:**  [cloudwatch:StopExperimentRun](#list_cloudwatch-action-StopExperimentRun) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   StopTelemetryQuery  **
   - **SDK client:** cloudwatchomni
   - **IAM action:**  [cloudwatch:StopTelemetryQuery](#list_cloudwatch-action-StopTelemetryQuery) 
@@ -749,6 +909,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   StopTelemetryQuerySession  **
   - **SDK client:** cloudwatchomni
   - **IAM action:**  [cloudwatch:StopTelemetryQuerySession](#list_cloudwatch-action-StopTelemetryQuerySession) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   SubmitFeedback  **
+  - **SDK client:** cloudwatchomni
+  - **IAM action:**  [cloudwatch:SubmitFeedback](#list_cloudwatch-action-SubmitFeedback) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
@@ -781,14 +948,33 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Write
 
+- **   UpdateExperiment  **
+  - **SDK client:** cloudwatchomni
+  - **IAM action:**  [cloudwatch:UpdateExperiment](#list_cloudwatch-action-UpdateExperiment)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** cloudwatch.amazonaws.com / **Access level:** Write
+
 - **   UpdateIntegration  **
   - **SDK client:** cloudwatchomni
   - **IAM action:**  [cloudwatch:UpdateIntegration](#list_cloudwatch-action-UpdateIntegration)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** cloudwatch.amazonaws.com / **Access level:** Write
 
+- **   UpdateLookup  **
+  - **SDK client:** cloudwatchomni
+  - **IAM action:**  [cloudwatch:UpdateLookup](#list_cloudwatch-action-UpdateLookup) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   UpdateOmniDashboard  **
   - **SDK client:** cloudwatchomni
   - **IAM action:**  [cloudwatch:UpdateOmniDashboard](#list_cloudwatch-action-UpdateOmniDashboard) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   UpdateOmniSlo  **
+  - **SDK client:** cloudwatchomni
+  - **IAM action:**  [cloudwatch:UpdateOmniSlo](#list_cloudwatch-action-UpdateOmniSlo) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write

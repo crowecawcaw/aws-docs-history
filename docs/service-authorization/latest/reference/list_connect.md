@@ -2593,6 +2593,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Read
 
+- **   ApproveTimeOff  **
+  - **SDK client:** connectscheduling
+  - **IAM action:**  [connect:ApproveTimeOff](#list_connect-action-ApproveTimeOff) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   CancelTimeOff  **
   - **SDK client:** connectscheduling
   - **IAM action:**  [connect:CancelTimeOff](#list_connect-action-CancelTimeOff) 
@@ -2617,6 +2624,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   PutTimeOffBalance  **
   - **SDK client:** connectscheduling
   - **IAM action:**  [connect:PutTimeOffBalance](#list_connect-action-PutTimeOffBalance) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   RejectTimeOff  **
+  - **SDK client:** connectscheduling
+  - **IAM action:**  [connect:RejectTimeOff](#list_connect-action-RejectTimeOff) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
