@@ -4,12 +4,37 @@ This guide provides documentation for Wickr IO Integrations. If you're using AWS
 
 # Release Notes
 
-AWS Wickr bots and integrations are regularly updated with new features, improvements, and bug fixes. This chapter provides information about the changes in each release.
+AWS Wickr bots and integrations are regularly updated with new features, improvements, and bug fixes. This chapter provides information about the changes in each release. For more information about Wickr bots, see [What are AWS Wickr bots?](bot-overview.md).
+
+## Version 6.76 - Release Date: 11/24/2026
+<a name="release-notes-6-76"></a>
+
+The 6.76 release includes an underlying client SDK update, bot metrics export, security updates, and bug fixes. The bot-enterprise images are also updated from 6.66 to 6.76.
+
+### Critical Changes
+<a name="release-notes-6-76-changes"></a>
+
+This release includes the following critical changes.
+
+**Platform Updates** This release updates the following platform components:
++ Underlying client SDK update (v6.74 to v6.76)
++ Base image refreshed with current OS and library security patches
+
+**New Features** This release adds the following features:
++ Built-in and custom bot metrics can be exported to Amazon CloudWatch or Amazon Simple Notification Service
++ Faster loading of the network user directory on large networks
+
+**Bug Fixes** This release includes the following fixes:
++ Fixed a crash that could occur after a message send completed
++ Fixed old bot devices not being suspended, which could cause bots to hit the device limit
+
+**Security Remediation** This release includes the following security fix:
++ Security updates and vulnerability fixes
 
 ## Version 6.74.02 - Release Date: 09/15/2026
 <a name="release-notes-6-74-02"></a>
 
-The 6.74.02 release includes an underlying client SDK update, runtime modernization, new APIs for message status and password management, security updates, and bug fixes. For more information about Wickr bots, see [What is Wickr Bots?](https://docs.aws.amazon.com/wickr/latest/wickrio/what-is-wickrio.html).
+The 6.74.02 release includes an underlying client SDK update, runtime modernization, new APIs for message status and password management, security updates, and bug fixes.
 
 ### Critical Changes
 <a name="release-notes-6-74-02-changes"></a>
