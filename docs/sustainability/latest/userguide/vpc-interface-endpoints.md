@@ -51,7 +51,7 @@ The following is an example of a custom endpoint policy. When you attach this po
          "Effect": "Allow",
          "Action": [
             "{{sustainability}}:{{GetEstimatedCarbonEmissions}}",
-            "{{sustainability}}:{{GetEstimatedCarbonEmissionsDimensionValues}}",
+            "{{sustainability}}:{{GetEstimatedCarbonEmissionsDimensionValues}}"
          ],
          "Resource":"*"
       }
