@@ -61,5 +61,7 @@ To install a digital content creation (DCC) adaptor on a customer-managed fleet
 
 KeyShot jobs don't use an adaptor package. To run KeyShot jobs on a customer-managed fleet, install KeyShot Studio on the worker and set the `KEYSHOT_EXECUTABLE` environment variable or add the KeyShot installation directory to the `PATH`. For more information, see [Setting up workers](https://docs.aws.amazon.com/deadline-cloud/latest/userguide/keyshot.html#keyshot-worker-setup) in the *Deadline Cloud User Guide*.
 
+ComfyUI jobs don't use an adaptor package either. To run ComfyUI jobs on a customer-managed fleet, install ComfyUI and comfy-cli on the worker and set the `COMFYUI_LOCATION` environment variable. For more information, see [Customer-managed workers](https://docs.aws.amazon.com/deadline-cloud/latest/userguide/comfyui.html#comfyui-worker-setup) in the *Deadline Cloud User Guide*.
+
 **Installing multiple adaptors on the same worker**  
 If you install more than one DCC adaptor on the same worker, install each adaptor into its own Python virtual environment. Adaptors can pin different version ranges for shared Python packages (for example, `deadline` or `openjd-adaptor-runtime`). An environment with multiple adaptors might fail with a `ResolutionImpossible` error. It might also silently downgrade a shared package and break the adaptors that need the newer version.
