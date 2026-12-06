@@ -31,7 +31,7 @@ You can create scheduled actions for your environment's Auto Scaling group in th
    + **Start time** – For one-time actions, choose the date and time to run the action.
 
      For recurrent actions, a start time is optional. Specify it to choose the earliest time the action is performed. After this time, the action recurs according to the **Recurrence** expression.
-   + **Recurrence** – Use a [Cron](http://en.wikipedia.org/wiki/Cron#CRON_expression) expression to specify the frequency with which you want the scheduled action to occur. For example, `30 6 * * 2` runs the action every Tuesday at 6:30 AM UTC.
+   + **Recurrence** – Use a [Cron](https://en.wikipedia.org/wiki/Cron#CRON_expression) expression to specify the frequency with which you want the scheduled action to occur. For example, `30 6 * * 2` runs the action every Tuesday at 6:30 AM UTC.
    + **End time** (optional) – Optional for recurrent actions. If specified, the action recurs according to the **Recurrence** expression, and is not performed again after this time.
 
      When a scheduled action ends, Auto Scaling doesn't automatically go back to its previous settings. Configure a second scheduled action to return Auto Scaling to the original settings as needed.
@@ -48,14 +48,14 @@ Scheduled actions will not be saved until applied.
 If you need to configure a large number of scheduled actions, you can use [configuration files](ebextensions.md) or [the Elastic Beanstalk API](environment-configuration-methods-after.md#configuration-options-after-awscli-commandline) to apply the configuration option changes from a YAML or JSON file. These methods also let you access the [`Suspend` option](command-options-general.md#command-options-general-autoscalingscheduledaction) to temporarily deactivate a recurrent scheduled action.
 
 **Note**  
-When working with scheduled action configuration options outside of the console, use ISO 8601 time format to specify start and end times in UTC. For example, 2015-04-28T04:07:02Z. For more information about ISO 8601 time format, see [Date and Time Formats](http://www.w3.org/TR/NOTE-datetime). The dates must be unique across all scheduled actions.
+When working with scheduled action configuration options outside of the console, use ISO 8601 time format to specify start and end times in UTC. For example, 2015-04-28T04:07:02Z. For more information about ISO 8601 time format, see [Date and Time Formats](https://www.w3.org/TR/NOTE-datetime). The dates must be unique across all scheduled actions.
 
 Elastic Beanstalk provides configuration options for scheduled action settings in the [`aws:autoscaling:scheduledaction`](command-options-general.md#command-options-general-autoscalingscheduledaction) namespace. Use the `resource_name` field to specify the name of the scheduled action.
 
 **Example Scheduled-scale-up-specific-time-long.config**  
 This configuration file instructs Elastic Beanstalk to scale out from five instances to 10 instances at 2015-12-12T00:00:00Z.  
 
-```
+```yaml
 option_settings:
   - namespace: aws:autoscaling:scheduledaction
     resource_name: ScheduledScaleUpSpecificTime
@@ -78,7 +78,7 @@ option_settings:
 **Example Scheduled-scale-up-specific-time.config**  
 To use the shorthand syntax with the EB CLI or configuration files, prepend the resource name to the namespace.  
 
-```
+```yaml
 option_settings:
   ScheduledScaleUpSpecificTime.aws:autoscaling:scheduledaction:
     MinSize: '5'
@@ -90,7 +90,7 @@ option_settings:
 **Example Scheduled-scale-down-specific-time.config**  
 This configuration file instructs Elastic Beanstalk to scale in at 2015-12-12T07:00:00Z.  
 
-```
+```yaml
 option_settings:
   ScheduledScaleDownSpecificTime.aws:autoscaling:scheduledaction:
     MinSize: '1'
@@ -102,7 +102,7 @@ option_settings:
 **Example Scheduled-periodic-scale-up.config**  
 This configuration file instructs Elastic Beanstalk to scale out every day at 9AM. The action is scheduled to begin May 14, 2015 and end January 12, 2016.  
 
-```
+```yaml
 option_settings:
   ScheduledPeriodicScaleUp.aws:autoscaling:scheduledaction:
     MinSize: '5'
@@ -116,7 +116,7 @@ option_settings:
 **Example Scheduled-periodic-scale-down.config**  
 This configuration file instructs Elastic Beanstalk to scale in to no running instance every day at 6PM. If you know that your application is mostly idle outside of business hours, you can create a similar scheduled action. If your application must be down outside of business hours, change `MaxSize` to `0`.  
 
-```
+```yaml
 option_settings:
   ScheduledPeriodicScaleDown.aws:autoscaling:scheduledaction:
     MinSize: '0'
@@ -130,7 +130,7 @@ option_settings:
 **Example Scheduled-weekend-scale-down.config**  
 This configuration file instructs Elastic Beanstalk to scale in every Friday at 6PM. If you know that your application doesn’t receive as much traffic over the weekend, you can create a similar scheduled action.  
 
-```
+```yaml
 option_settings:
   ScheduledWeekendScaleDown.aws:autoscaling:scheduledaction:
     MinSize: '1'

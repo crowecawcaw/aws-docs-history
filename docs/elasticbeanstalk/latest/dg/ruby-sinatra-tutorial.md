@@ -2,7 +2,7 @@
 
 # Deploying a sinatra application to Elastic Beanstalk
 
-This walkthrough shows how to deploy a simple [Sinatra](http://www.sinatrarb.com/) web application to AWS Elastic Beanstalk.
+This walkthrough shows how to deploy a simple [Sinatra](https://www.sinatrarb.com/) web application to AWS Elastic Beanstalk.
 
 ## Prerequisites
 <a name="ruby-sinatra-tutorial-prereqs"></a>
@@ -73,7 +73,7 @@ The Amazon S3 bucket that Elastic Beanstalk creates is shared between environmen
 1. Create a configuration file named **config.ru** with the following contents.  
 **Example config.ru**  
 
-   ```
+   ```ruby
    require './helloworld'
    run Sinatra::Application
    ```
@@ -81,7 +81,7 @@ The Amazon S3 bucket that Elastic Beanstalk creates is shared between environmen
 1. Create a Ruby code file named **helloworld.rb** with the following contents.  
 **Example helloworld.rb**  
 
-   ```
+   ```ruby
    require 'sinatra'
    get '/' do
      "Hello World!"
@@ -91,7 +91,7 @@ The Amazon S3 bucket that Elastic Beanstalk creates is shared between environmen
 1. Create a **Gemfile** with the following contents.  
 **Example Gemfile**  
 
-   ```
+   ```ruby
    source 'https://rubygems.org'
    gem 'sinatra'
    gem 'puma'
@@ -100,7 +100,7 @@ The Amazon S3 bucket that Elastic Beanstalk creates is shared between environmen
 1. Run bundle install to generate the `Gemfile.lock`  
 **Example**  
 
-   ```
+   ```bash
    ~/eb-sinatra$ bundle install
    Fetching gem metadata from https://rubygems.org/....
    Resolving dependencies...
@@ -112,7 +112,7 @@ The Amazon S3 bucket that Elastic Beanstalk creates is shared between environmen
 1. In order for Elastic Beanstalk to successfully deploy the application on the Ruby platform, we need to update `Gemfile.lock`. Some dependencies of `Gemfile.lock ` might be platform specific. Therefore, we need to add **platform ruby** to `Gemfile.lock` so that all required dependencies are installed with the deployment.  
 **Example**  
 
-   ```
+   ```bash
    ~/eb-sinatra$ bundle lock --add-platform ruby
    Fetching gem metadata from https://rubygems.org/....
    Resolving dependencies...
@@ -122,7 +122,7 @@ The Amazon S3 bucket that Elastic Beanstalk creates is shared between environmen
 1. Create a Procfile with the following contents.  
 **Example Procfile**  
 
-   ```
+   ```bash
    web: bundle exec puma -C /opt/elasticbeanstalk/config/private/pumaconf.rb
    ```
 
@@ -131,7 +131,7 @@ The Amazon S3 bucket that Elastic Beanstalk creates is shared between environmen
 
 Create a [source bundle](applications-sourcebundle.md) containing the your source files. The following command creates a source bundle named `sinatra-default.zip`.
 
-```
+```bash
 ~/eb-sinatra$ zip ../sinatra-default.zip -r * .[^.]*
 ```
 
@@ -171,7 +171,7 @@ Removing resources does not delete the Elastic Beanstalk application, so you can
 ## Next steps
 <a name="ruby-sinatra-tutorial-nextsteps"></a>
 
-For more information about Sinatra, visit [sinatrarb.com](http://sinatrarb.com/).
+For more information about Sinatra, visit [sinatrarb.com](https://sinatrarb.com/).
 
 As you continue to develop your application, you'll probably want a way to manage environments and deploy your application without manually creating a .zip file and uploading it to the Elastic Beanstalk console. The [Elastic Beanstalk Command Line Interface](eb-cli3.md) (EB CLI) provides easy-to-use commands for creating, configuring, and deploying applications to Elastic Beanstalk environments from the command line.
 

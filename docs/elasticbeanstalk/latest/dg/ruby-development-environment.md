@@ -23,50 +23,50 @@ On Linux and macOS, you can use your preferred shell and package manager. On Win
 
 Install GCC if you don't have a C compiler. On Ubuntu, use `apt`.
 
-```
+```bash
 ~$ sudo apt install gcc
 ```
 
-On Amazon Linux, use `yum`.
+On Amazon Linux, use `dnf`.
 
-```
-~$ sudo yum install gcc
+```bash
+~$ sudo dnf install gcc
 ```
 
 Install RVM to manage Ruby language installations on your machine. Use the commands at [rvm.io](https://rvm.io/) to get the project keys and run the installation script.
 
-```
+```bash
 ~$ gpg2 --recv-keys {{key1}} {{key2}}
 ~$ curl -sSL https://get.rvm.io | bash -s stable
 ```
 
 This script installs RVM in a folder named `.rvm` in your user directory, and modifies your shell profile to load a setup script whenever you open a new terminal. Load the script manually to get started.
 
-```
+```bash
 ~$ source ~/.rvm/scripts/rvm
 ```
 
 Use `rvm get head` to get the latest version.
 
-```
+```bash
 ~$ rvm get head
 ```
 
 View the available versions of Ruby.
 
-```
+```bash
 ~$ rvm list known
 ```
 
 Check [Ruby](https://docs.aws.amazon.com/elasticbeanstalk/latest/platforms/platforms-supported.html#platforms-supported.ruby) in the *AWS Elastic Beanstalk Platforms* document to find the latest version of Ruby available on an Elastic Beanstalk platform. Install that version.
 
-```
-~$ rvm install {{3.2}}
+```bash
+~$ rvm install {{4.0}}
 ```
 
 Test your Ruby installation.
 
-```
+```bash
 ~$ ruby --version
 ```
 
@@ -77,7 +77,7 @@ If you need to manage AWS resources from within your application, install the AW
 
 Install the SDK for Ruby and its dependencies with the `gem` command.
 
-```
+```bash
 $ gem install aws-sdk
 ```
 

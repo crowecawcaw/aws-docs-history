@@ -58,7 +58,7 @@ You'll need to specify the image information in your `Dockerrun.aws.json` file. 
 
 For the [ECS managed Docker platform](create_deploy_docker_v2config.md), use the `image` key in a container definition object ****:
 
-```
+```json
 "containerDefinitions": [
         {
         "name": "my-image",
@@ -67,7 +67,7 @@ For the [ECS managed Docker platform](create_deploy_docker_v2config.md), use the
 
 For the [Docker platform](single-container-docker-configuration.md) refer to the image by URL. The URL goes in the `Image` definition of your `Dockerrun.aws.json` file:
 
-```
+```json
   "Image": {
       "Name": "{{account-id}}.dkr.ecr.us-east-2.amazonaws.com/{{repository-name:latest}}",
       "Update": "true"
@@ -106,7 +106,7 @@ Before proceeding, ensure you have set up your credentials in AWS Secrets Manage
 
 1. Use [AWS Secrets Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html) to save the credentials of your private repository as a JSON-formatted secret.
 
-   ```
+   ```bash
    aws secretsmanager create-secret --name repo-credentials \
        --secret-string '{"username":"myuser","password":"mypassword"}'
    ```
@@ -145,13 +145,13 @@ This section describes another approach to authenticate Elastic Beanstalk to a p
 
 1. Generate an authentication file with the **docker login** command. For repositories on Docker Hub, run **docker login**:
 
-   ```
+   ```bash
    $ docker login
    ```
 
    For other registries, include the URL of the registry server:
 
-   ```
+   ```bash
    $ docker login {{registry-server-url}}
    ```
 **Note**  
@@ -167,7 +167,7 @@ If your Elastic Beanstalk environment uses the Amazon Linux AMI Docker platform 
 
    The following example shows the use of an authentication file named `mydockercfg` in a bucket named `amzn-s3-demo-bucket` to use a private image in a third-party registry. For the correct version number for `AWSEBDockerrunVersion`, see the note that follows the example.
 
-   ```
+   ```json
    {
      "AWSEBDockerrunVersion": "{{version-no}}",
      "Authentication": {
@@ -194,10 +194,10 @@ If your Elastic Beanstalk environment uses the Amazon Linux AMI Docker platform 
    ```
 **`Dockerrun.aws.json` versions**  
  The `AWSEBDockerrunVersion` parameter indicates the version of the `Dockerrun.aws.json` file.  
-The Docker AL2 and AL2023 platforms use the following versions of the file.  
+The Docker AL2023 platform branch uses the following versions of the file.  
 `Dockerrun.aws.json v3` — environments that use Docker Compose.
 `Dockerrun.aws.json v1` — environments that do not use Docker Compose.
-*ECS running on Amazon Linux 2* and *ECS running on AL2023* uses the `Dockerrun.aws.json v2` file. The retired platform *ECS-The Multicontainer Docker Amazon Linux AMI (AL1)* also used this same version.
+*ECS running on AL2023* uses the `Dockerrun.aws.json v2` file. The retired platform *ECS-The Multicontainer Docker Amazon Linux AMI (AL1)* also used this same version.
 
 After Elastic Beanstalk can authenticate with the online registry that hosts the private repository, your images can be deployed and pulled.
 

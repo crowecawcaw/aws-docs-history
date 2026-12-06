@@ -79,20 +79,20 @@ The Amazon S3 bucket that Elastic Beanstalk creates is shared between environmen
 
 Composer can install CakePHP and create a working project with one command:
 
-```
+```bash
 ~$ composer create-project --prefer-dist cakephp/app eb-cake
 ```
 
 Composer installs CakePHP and around 20 dependencies, and generates a default project.
 
-If you run into any issues installing CakePHP, visit the installation topic in the official documentation: [http://book.cakephp.org/4.0/en/installation.html](http://book.cakephp.org/4.0/en/installation.html)
+If you run into any issues installing CakePHP, visit the installation topic in the official documentation: [https://book.cakephp.org/4.0/en/installation.html](https://book.cakephp.org/4.0/en/installation.html)
 
 ## Deploy your application
 <a name="php-cakephp-tutorial-deploy"></a>
 
 Create a [source bundle](applications-sourcebundle.md) containing the files created by Composer. The following command creates a source bundle named `cake-default.zip`. It excludes files in the `vendor` folder, which take up a lot of space and are not necessary for deploying your application to Elastic Beanstalk.
 
-```
+```bash
 eb-cake zip ../cake-default.zip -r * .[^.]* -x "vendor/*"
 ```
 
@@ -146,7 +146,7 @@ CakePHP's database configuration is in a file named `app.php` in the `config` fo
 
 **Example \~/Eb-cake/config/app.php**  
 
-```
+```php
 <?php
 if (!defined('RDS_HOSTNAME')) {
   define('RDS_HOSTNAME', $_SERVER['RDS_HOSTNAME']);
@@ -162,7 +162,7 @@ The database connection is configured further down in `app.php`. Find the follow
 
 **Example \~/Eb-cake/config/app.php**  
 
-```
+```php
 ...
      /**
      * Connection information used by the ORM to connect
@@ -202,7 +202,7 @@ When the DB instance has finished launching, bundle up and deploy the updated ap
 
 1. Create a new source bundle:
 
-   ```
+   ```bash
    ~/eb-cake$ zip ../cake-v2-rds.zip -r * .[^.]* -x "vendor/*"
    ```
 
@@ -255,7 +255,7 @@ In addition, you can terminate database resources that you created outside of yo
 ## Next steps
 <a name="php-cakephp-tutorial-nextsteps"></a>
 
-For more information about CakePHP, read the book at [book.cakephp.org](http://book.cakephp.org/4.0/en/index.html).
+For more information about CakePHP, read the book at [book.cakephp.org](https://book.cakephp.org/4.0/en/index.html).
 
 As you continue to develop your application, you'll probably want a way to manage environments and deploy your application without manually creating a .zip file and uploading it to the Elastic Beanstalk console. The [Elastic Beanstalk Command Line Interface](eb-cli3.md) (EB CLI) provides easy-to-use commands for creating, configuring, and deploying applications to Elastic Beanstalk environments from the command line.
 

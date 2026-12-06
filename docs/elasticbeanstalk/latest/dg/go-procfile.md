@@ -8,7 +8,7 @@ For details about writing and using a `Procfile`, see [Buildfile and Procfile](p
 
 **Example Procfile**  
 
-```
+```yaml
 web: {{bin/server}}
 queue_process: {{bin/queue_processor}}
 foo: {{bin/fooapp}}
@@ -26,14 +26,14 @@ Elastic Beanstalk expects processes run from the `Procfile` to run continuously.
 If your Elastic Beanstalk Go environment uses an Amazon Linux AMI platform version (preceding Amazon Linux 2), read the additional information in this section.
 
 **Notes**  
-The information in this topic only applies to platform branches based on Amazon Linux AMI (AL1). AL2023/AL2 platform branches are incompatible with previous Amazon Linux AMI (AL1) platform versions and *require different configuration settings*.
+The information in this topic only applies to platform branches based on Amazon Linux AMI (AL1). AL2023 platform branches are incompatible with previous Amazon Linux AMI (AL1) platform versions and *require different configuration settings*.
  On [July 18, 2022](https://docs.aws.amazon.com/elasticbeanstalk/latest/relnotes/release-2022-07-18-linux-al1-retire.html), Elastic Beanstalk set the status of all platform branches based on Amazon Linux AMI (AL1) to **retired**. For more information about migrating to a current and fully supported Amazon Linux 2023 platform branch, see [Migrating your Elastic Beanstalk Linux application to Amazon Linux 2023](using-features.migration-al.md).
 
 ### Port passing — Amazon Linux AMI (AL1)
 <a name="go-procfile.alami.ports"></a>
 
 **Note**  
-The information in this topic only applies to platform branches based on Amazon Linux AMI (AL1). AL2023/AL2 platform branches are incompatible with previous Amazon Linux AMI (AL1) platform versions and *require different configuration settings*.
+The information in this topic only applies to platform branches based on Amazon Linux AMI (AL1). AL2023 platform branches are incompatible with previous Amazon Linux AMI (AL1) platform versions and *require different configuration settings*.
 
 Elastic Beanstalk configures the nginx proxy to forward requests to your application on the port number specified in the `PORT` [environment property](go-environment.md#go-options) for your application. Your application should always listen on that port. You can access this variable within your application by calling the `os.Getenv("PORT")` method.
 
@@ -43,7 +43,7 @@ In the preceding example, the `PORT` environment property for the `web` applicat
 
 You can specify the initial port by setting the `PORT` option with the [aws:elasticbeanstalk:application:environment](command-options-general.md#command-options-general-elasticbeanstalkapplicationenvironment) namespace, as shown in the following example. 
 
-```
+```yaml
 option_settings:
   - namespace:  aws:elasticbeanstalk:application:environment
     option_name:  PORT

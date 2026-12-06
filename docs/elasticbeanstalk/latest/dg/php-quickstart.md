@@ -14,7 +14,7 @@ Examples are intended for demonstration only. Do not use example applications in
 + [Step 2: Run your application locally](#php-quickstart-run-local)
 + [Step 3: Initialize and deploy your PHP application](#php-quickstart-deploy)
 + [Step 4: Browse your cloud application](#php-quickstart-run-eb-ap)
-+ [Step 5: Update and redeploy your application](#php-quickstart-run-eb-ap)
++ [Step 5: Update and redeploy your application](#php-quickstart-redeploy)
 + [Clean up](#php-quickstart-cleanup)
 + [Next steps](#php-quickstart-next-steps)
 
@@ -43,7 +43,7 @@ For this quick start, you will create a *Hello World* PHP application.
 
 Create a project directory.
 
-```
+```bash
 ~$ mkdir eb-php
 ~$ cd eb-php
 ```
@@ -63,7 +63,7 @@ Next, create an `index.php` file in the project directory and add the following 
 
 Use the following command to run your application locally.
 
-```
+```bash
 ~$ php -S localhost:5000
 ```
 
@@ -82,39 +82,41 @@ Next, you will deploy your application to an *environment* using the Elastic Bea
 
 1. Run the following **init** command.
 
-   ```
+   ```bash
    ~$ eb init -i
    ```
 
    The init command creates an application interactively. The application name will default to the local folder which is `eb-php`.
 
-   For all prompts, except SSH access, accept the defaults to create an environment with the latest PHP platform version. For troubleshooting instances, you can set up SSH access by re-running the `eb init -i`command at a later time, or connect using Amazon EC2 Instance Connect or Session Manager.
+   When prompted for the platform, choose *PHP*. For the platform branch, choose *PHP 8.5 running on 64bit Amazon Linux 2023*. For the other prompts, except SSH access, accept the defaults. For troubleshooting instances, you can set up SSH access by re-running the `eb init -i` command at a later time, or connect using Amazon EC2 Instance Connect or Session Manager.
 
 1. Create an environment and deploy your application
 
-   Run the following command to create an environment named `blue-env`.
+   Run the following command to create an environment named `blue-env`. The `--single` option creates a single-instance environment without a load balancer.
 
-   ```
-   ~$ eb create blue-env
+   ```bash
+   ~$ eb create blue-env --single
    ```
 
-   When you run the **eb create** command for the first time, Elastic Beanstalk automatically builds a zip file of your application, called a *source bundle*. Next, Elastic Beanstalk creates an environment with one or more Amazon EC2 instances, and then deploys the application into the environment.
+   When you run the **eb create** command for the first time, Elastic Beanstalk automatically builds a zip file of your application, called a *source bundle*. Next, Elastic Beanstalk creates an environment with a single Amazon EC2 instance, and then deploys the application into the environment.
 
    Deploying your application to Elastic Beanstalk might take up to five minutes.
+**Note**  
+A single-instance environment uses an Elastic IP address. If environment creation fails with the error `The maximum number of addresses has been reached`, release Elastic IP addresses that you don't use, or request a quota increase for Elastic IP addresses. Then terminate the failed environment and create it again.
 
 ## Step 4: Browse your cloud application
 <a name="php-quickstart-run-eb-ap"></a>
 
-When the process to create your environment completes, your application should be running and listening for requests on port 5000. Connect to your application with the following command:
+When the process to create your environment completes, your application should be running and serving requests on port 80. Connect to your application with the following command:
 
-```
+```bash
 ~$ eb open
 ```
 
 The `eb open` command opens a browser tab to a custom subdomain created for your application.
 
 ## Step 5: Update and redeploy your application
-<a name="php-quickstart-run-eb-ap"></a>
+<a name="php-quickstart-redeploy"></a>
 
 After you have created an application and deployed to an environment, you can deploy a new version of the application or a different application at any time. Deploying a new application version is faster because it doesn't require provisioning or restarting Amazon EC2 instances.
 
@@ -131,7 +133,7 @@ Update your PHP code to include the REQUEST\_TIME value from the server environm
 
 Redeploy your PHP code to Elastic Beanstalk with the following command:
 
-```
+```bash
 ~$ eb deploy
 ```
 
@@ -161,9 +163,11 @@ Removing resources does not delete the Elastic Beanstalk application, so you can
 
 Alternatively, you can terminate your environment with the EB CLI with the following command:
 
+```bash
+~$ eb terminate --all
 ```
-~$ eb terminate
-```
+
+The `--all` option terminates the environment and deletes the application, all of its application versions, and the source bundles that the EB CLI uploaded to Amazon S3. It also removes the `.elasticbeanstalk` directory from your project. When prompted, enter the application name to confirm. The command doesn't delete the Elastic Beanstalk Amazon S3 bucket, the Amazon EC2 instance profile, or the service role. You can keep them and reuse them for other environments.
 
 ## Next steps
 <a name="php-quickstart-next-steps"></a>

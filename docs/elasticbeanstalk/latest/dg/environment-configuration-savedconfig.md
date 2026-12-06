@@ -35,7 +35,7 @@ The saved configuration includes any settings that you have applied to the envir
 
 You can download a configuration using the EB CLI [**eb config**](eb3-config.md) command, as shown in the following example. {{NAME}} is the name of your saved configuration. 
 
-```
+```bash
 eb config get {{NAME}}
 ```
 
@@ -57,7 +57,7 @@ Saved configurations are stored in the Elastic Beanstalk S3 bucket in a folder n
 
 View the contents of a saved configuration by opening it in a text editor. The following example configuration shows the configuration of a web server environment launched with the Elastic Beanstalk management console.
 
-```
+```yaml
 EnvironmentConfigurationMetadata:
   Description: Saved configuration from a multicontainer Docker environment created with the Elastic Beanstalk Management Console
   DateCreated: '1520633151000'
@@ -83,7 +83,7 @@ OptionSettings:
     SystemType: enhanced
   aws:autoscaling:launchconfiguration:
     IamInstanceProfile: aws-elasticbeanstalk-ec2-role
-    InstanceType: t2.micro
+    InstanceType: t3.micro
     EC2KeyName: workstation-uswest2
   aws:autoscaling:updatepolicy:rollingupdate:
     RollingUpdateType: Health
@@ -101,36 +101,36 @@ You can modify the contents of a saved configuration and save it in the same loc
 The following keys are supported.
 + **AWSConfigurationTemplateVersion** (required) – The configuration template version (1.1.0.0).
 
-  ```
+  ```yaml
   AWSConfigurationTemplateVersion: 1.1.0.0
   ```
 + **Platform** – The Amazon Resource Name (ARN) of the environment's platform version. You can specify the platform by ARN or solution stack name.
 
-  ```
+  ```yaml
   Platform:
     PlatformArn: {{arn:aws:elasticbeanstalk:us-east-2::platform/Java 8 running on 64bit Amazon Linux/2.5.0}}
   ```
 + **SolutionStack** – The full name of the [solution stack](concepts.platforms.md) used to create the environment.
 
-  ```
+  ```yaml
   SolutionStack: {{64bit Amazon Linux 2017.03 v2.5.0 running Java 8}}
   ```
-+ **OptionSettings** – [Configuration option](command-options.md) settings to apply to the environment. For example, the following entry sets the instance type to t2.micro.
++ **OptionSettings** – [Configuration option](command-options.md) settings to apply to the environment. For example, the following entry sets the instance type to t3.micro.
 
-  ```
+  ```yaml
   OptionSettings:
     aws:autoscaling:launchconfiguration:
-      InstanceType: t2.micro
+      InstanceType: t3.micro
   ```
 + **Tags** – Up to 47 tags to apply to resources created within the environment.
 
-  ```
+  ```yaml
   Tags:
     Cost Center: WebApp Dev
   ```
 + **EnvironmentTier** – The type of environment to create. For a web server environment, you can exclude this section (web server is the default). For a worker environment, use the following.
 
-  ```
+  ```yaml
   EnvironmentTier:
     Name: Worker
     Type: SQS/HTTP

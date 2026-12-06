@@ -111,7 +111,7 @@ Optionally, you can also specify the following information:
 
 The following is an example of the option settings you could use when deploying your Elastic Beanstalk application inside a VPC. For more information about VPC option settings (including examples for how to specify them, default values, and valid values), see the **aws:ec2:vpc** namespace table in [Configuration options](command-options.md).
 
-```
+```yaml
 option_settings:
   - namespace: aws:autoscaling:launchconfiguration
     option_name: EC2KeyName
@@ -135,7 +135,7 @@ option_settings:
     
   - namespace: aws:autoscaling:launchconfiguration
     option_name: InstanceType
-    value: m1.small
+    value: t3.small
     
   - namespace: aws:autoscaling:launchconfiguration
     option_name: SecurityGroups

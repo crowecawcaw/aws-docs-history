@@ -17,7 +17,7 @@ The examples in this topic use the AWS CLI. Install and configure it before runn
 Prepare the following resources and access:
 + For a source build, the `CodeBuildServiceRole` required by `ImageConfiguration.Build`. This is the environment's *image build role*, which the Elastic Beanstalk console creates as `aws-elasticbeanstalk-eks-image-build-role`. For its trusted service and policies, and for the role boundary, see [Roles that you provide](beanstalk-cluster-permissions.md#beanstalk-cluster-permissions-customer-roles) and [Permissions for Beanstalk Cluster](beanstalk-cluster-permissions.md).
 + For an `ImageConfiguration.Source`, a container image that has already been pushed to its registry. The node role used by the environment must be able to pull the image. See [Roles that you provide](beanstalk-cluster-permissions.md#beanstalk-cluster-permissions-customer-roles).
-+ For a source build, a `SourceBundle`, an Amazon S3 object containing the application source. Create the archive as described in [Create an Elastic Beanstalk application source bundle](applications-sourcebundle.md), upload it to an Amazon S3 bucket in your account, and pass the bucket and object key as `S3Bucket` and `S3Key`. Set `Process` to `true` to start the build; otherwise the version remains `UNPROCESSED`.
++ For a source build, a `SourceBundle`, an Amazon S3 object containing the application source. Create the archive as described in [Create an Elastic Beanstalk application source bundle](applications-sourcebundle.md), upload it to an Amazon S3 bucket in your account, and pass the bucket and object key as `S3Bucket` and `S3Key`. Set `Process` to `true` to start the build; otherwise Elastic Beanstalk defers the build until you first deploy the application version to an environment.
 
 ## Container image input
 <a name="beanstalk-cluster-app-versions-image"></a>
@@ -63,7 +63,7 @@ A description of an application version reports its image state as two members, 
 
 Check the processing status of a source-based version with `DescribeApplicationVersions`. Set `operation_start` to the timestamp recorded immediately before the `CreateApplicationVersion` request; the event queries that follow use it to scope events to the build.
 
-```
+```bash
 $ aws elasticbeanstalk describe-application-versions \
     --application-name my-app \
     --version-labels v1-build \
@@ -75,7 +75,7 @@ Repeat this command until the version reaches a terminal status. `BUILDING` mean
 
 For a source-based version, a `PROCESSED` status and an image-build completion event confirm that Elastic Beanstalk built and recorded the image. Retrieve events for the specific version to distinguish a terminal failure from a build that is still running:
 
-```
+```bash
 $ aws elasticbeanstalk describe-events \
     --application-name my-app \
     --version-label v1-build \
@@ -85,7 +85,7 @@ $ aws elasticbeanstalk describe-events \
 
 If the version reaches `FAILED`, add `--severity ERROR` to retrieve its failure events. The events distinguish failures such as source download, role assumption, Amazon ECR authentication, and image build or push failures:
 
-```
+```bash
 $ aws elasticbeanstalk describe-events \
     --application-name my-app \
     --version-label v1-build \
@@ -96,7 +96,7 @@ $ aws elasticbeanstalk describe-events \
 
 The events identify which stage failed. To see why the build itself failed, use the `BuildArn` that a source-based version reports, which identifies the AWS CodeBuild execution that ran the build. Pass it to the following command to get the build's status and the location of its logs:
 
-```
+```bash
 $ aws codebuild batch-get-builds \
     --ids {{build-arn}} \
     --query 'builds[0].{status:buildStatus,logGroup:logs.groupName,logStream:logs.streamName}'
@@ -116,7 +116,7 @@ An application version is optional when creating a Beanstalk Cluster environment
 
 The following `CreateApplicationVersion` request provides an existing container image. Elastic Beanstalk runs the image as-is, with no build.
 
-```
+```bash
 aws elasticbeanstalk create-application-version \
   --application-name my-app \
   --version-label v1-image \
@@ -125,7 +125,7 @@ aws elasticbeanstalk create-application-version \
 
 The following request instead provides a source bundle in Amazon S3 and a build configuration that builds the image from a Dockerfile for the `arm64` architecture. To run this image, set the environment's `arch` option to `arm64` as well.
 
-```
+```bash
 operation_start=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 aws elasticbeanstalk create-application-version \
   --application-name my-app \
@@ -146,7 +146,7 @@ aws elasticbeanstalk create-application-version \
 
 The following request builds the image with Cloud Native Buildpacks instead of a Dockerfile. The source needs no Dockerfile, and the builder determines how the image is assembled. The request omits `Architecture`, so Elastic Beanstalk builds for `amd64`.
 
-```
+```bash
 operation_start=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 aws elasticbeanstalk create-application-version \
   --application-name my-app \

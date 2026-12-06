@@ -48,7 +48,7 @@ You will need the JAR file of the JDBC driver for the DB engine that you choose.
 
 You can find the latest driver for your DB engine in the following locations:
 + **MySQL** – [MySQL Connector/J](https://dev.mysql.com/downloads/connector/j/)
-+ **Oracle SE-1** – [Oracle JDBC Driver](http://www.oracle.com/technetwork/database/features/jdbc/index-091264.html)
++ **Oracle SE-1** – [Oracle JDBC Driver](https://www.oracle.com/technetwork/database/features/jdbc/index-091264.html)
 + **Postgres** – [PostgreSQL JDBC Driver](https://jdbc.postgresql.org/)
 + **SQL Server** – [Microsoft JDBC Driver](https://msdn.microsoft.com/en-us/sqlserver/aa937724.aspx)
 
@@ -74,7 +74,7 @@ You can retrieve the hostname, port, database name, user name, and password from
 
 In a Java SE environment, use `System.getenv()` to read the connection variables from the environment. The following example code shows a class that creates a connection to a PostgreSQL database.
 
-```
+```java
 private static Connection getRemoteConnection() {
     if (System.getenv("RDS_HOSTNAME") != null) {
       try {
@@ -104,7 +104,7 @@ In a Tomcat environment, environment properties are provided as system propertie
 
 The following example code shows a class that creates a connection to a PostgreSQL database.
 
-```
+```java
 private static Connection getRemoteConnection() {
     if (System.getProperty("RDS_HOSTNAME") != null) {
       try {
@@ -129,7 +129,7 @@ private static Connection getRemoteConnection() {
 
 If you have trouble getting a connection or running SQL statements, try placing the following code in a JSP file. This code connects to a DB instance, creates a table, and writes to it.
 
-```
+```java
 <%@ page import="java.sql.*" %>
 <%
   // Read RDS connection information from the environment
@@ -213,7 +213,7 @@ If you have trouble getting a connection or running SQL statements, try placing 
 
 To display the results, place the following code in the body of the HTML portion of the JSP file.
 
-```
+```xml
 <p>Established connection to RDS. Read first two rows: <%= results %></p>
 ```
 
@@ -285,7 +285,7 @@ The database might have multiple entries labeled **Security Groups**. Use the fi
 
  On Linux, install the MySQL client using the package manager for your distribution. The following example works on Ubuntu and other Debian derivatives. 
 
-```
+```bash
 // Install MySQL client
 $ sudo apt-get install mysql-client-5.5
 ...

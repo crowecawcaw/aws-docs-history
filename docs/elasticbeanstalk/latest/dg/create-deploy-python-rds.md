@@ -46,9 +46,19 @@ Add the database driver to your project's [requirements file](python-configurati
 
 **Example requirements.txt – Django with MySQL**  
 
+```text
+Django==5.2.19
+mysqlclient==2.3.2
 ```
-Django==2.2
-mysqlclient==2.0.3
+
+The `mysqlclient` package is built from source when it's installed, so it needs the MariaDB client development libraries. The platform's Python already includes its header files, and a C compiler is preinstalled. Use the [packages](customize-containers-ec2.md#linux-packages) key in a [configuration file](ebextensions.md) to install the libraries. The following example installs the build dependencies for `mysqlclient` on Amazon Linux 2023 platform branches.
+
+**Example .ebextensions/mysqlclient.config**  
+
+```yaml
+packages:
+  yum:
+    mariadb-connector-c-devel: []
 ```
 
 **Common driver packages for Python**
@@ -57,7 +67,7 @@ mysqlclient==2.0.3
 + **Oracle** – `cx_Oracle`
 + **SQL Server** – `adodbapi`
 
-For more information see [Python DatabaseInterfaces](https://wiki.python.org/moin/DatabaseInterfaces) and [Django 2.2 - supported databases](https://docs.djangoproject.com/en/2.2/ref/databases).
+For more information see [Python DatabaseInterfaces](https://wiki.python.org/moin/DatabaseInterfaces) and [Django 5.2 - supported databases](https://docs.djangoproject.com/en/5.2/ref/databases/).
 
 ## Connecting to a database
 <a name="python-rds-connect"></a>
@@ -66,7 +76,7 @@ Elastic Beanstalk provides connection information for attached DB instances in e
 
 **Example Django settings file – DATABASES dictionary**  
 
-```
+```python
 import os
 
 if 'RDS_HOSTNAME' in os.environ:

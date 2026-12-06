@@ -75,7 +75,7 @@ This section describes how to create an Elastic Beanstalk environment for your a
 
 1. On the next **AWS** options dialog box, set Amazon EC2 options and other AWS related options for your deployed application.
 
-   1. For **Container type** select **64bit Amazon Linux 2 v{{<n.n.n>}} running .NET Core.** 
+   1. For **Container type** select **64bit Amazon Linux 2023 v{{<n.n.n>}} running .NET {{<n>}}**. 
 **Note**  
 We recommend you select the current platform version of Linux. This version contains the most recent security and bug fixes that are included in our latest Amazon Machine Image (AMI). 
 

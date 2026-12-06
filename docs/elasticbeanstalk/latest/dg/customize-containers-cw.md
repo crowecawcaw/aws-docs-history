@@ -2,7 +2,7 @@
 
 # Example: Using custom Amazon CloudWatch metrics
 
-This topic provides a configuration example that integrates Elastic Beanstalk metrics with Amazon CloudWatch agent for platforms based on Amazon Linux 2 and later. The configuration example uses files and commands in an `.ebextensions` configuration file.
+This topic provides a configuration example that integrates Elastic Beanstalk metrics with Amazon CloudWatch agent for platforms based on Amazon Linux 2023. The configuration example uses files and commands in an `.ebextensions` configuration file.
 
 Amazon CloudWatch is a web service that enables you to monitor, manage, and publish various metrics, as well as configure alarm actions based on data from metrics. You can define custom metrics for your own use, and Elastic Beanstalk will push those metrics to Amazon CloudWatch. Once Amazon CloudWatch contains your custom metrics, you can view those in the Amazon CloudWatch console.
 
@@ -20,7 +20,7 @@ Elastic Beanstalk [Enhanced Health Reporting](health-enhanced.md) has native sup
 ## .Ebextensions configuration file
 <a name="customize-containers-cw-update-roles"></a>
 
-This example uses files and commands in an .ebextensions configuration file to configure and run the Amazon CloudWatch agent on the Amazon Linux 2 platform. The agent is prepackaged with Amazon Linux 2. If you're using a different operating system, additional steps for installing the agent may be necessary. For more information, see [Installing the CloudWatch agent](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/install-CloudWatch-Agent-on-EC2-Instance.html) in the *Amazon CloudWatch User Guide*.
+This example uses files and commands in an .ebextensions configuration file to configure and run the Amazon CloudWatch agent on the AL2023 platform. The agent is prepackaged with Elastic Beanstalk AL2023 platforms. If you're using a different operating system, additional steps for installing the agent may be necessary. For more information, see [Installing the CloudWatch agent](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/install-CloudWatch-Agent-on-EC2-Instance.html) in the *Amazon CloudWatch User Guide*.
 
 To use this sample, save it to a file named `cloudwatch.config` in a directory named `.ebextensions` at the top level of your project directory, then deploy your application using the Elastic Beanstalk console (include the .ebextensions directory in your [source bundle](applications-sourcebundle.md)) or the [EB CLI](eb-cli3.md).
 
@@ -32,7 +32,7 @@ This file has two sections:
 
 **.ebextensions/cloudwatch.config**
 
-```
+```yaml
 files:  
   "/opt/aws/amazon-cloudwatch-agent/bin/config.json": 
     mode: "000600"

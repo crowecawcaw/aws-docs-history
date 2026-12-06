@@ -22,7 +22,7 @@ You can use [EC2 Image Builder](https://aws.amazon.com/image-builder) to create 
 The `DefaultAmiList` field requires AWS CLI version 2.39.4 or later. Earlier versions return `null` for this field.  
 **Example - Mac OS / Linux OS**  
 
-   ```
+   ```bash
    $ aws elasticbeanstalk describe-platform-version --region {{us-east-2}} \
          --platform-arn "arn:aws:elasticbeanstalk:{{us-east-2}}::platform/{{Node.js 20 running on 64bit Amazon Linux 2023}}/{{6.1.7}}" \
          --query PlatformDescription.DefaultAmiList
@@ -39,7 +39,7 @@ The `DefaultAmiList` field requires AWS CLI version 2.39.4 or later. Earlier ver
    ```  
 **Example - Windows OS**  
 
-   ```
+   ```bash
    C:\> aws elasticbeanstalk describe-platform-version --region {{us-east-2}} --platform-arn "arn:aws:elasticbeanstalk:{{us-east-2}}::platform/{{IIS 10.0 running on 64bit Windows Server 2022}}/{{2.15.3}}" --query PlatformDescription.DefaultAmiList
    [
        {
@@ -84,7 +84,7 @@ For more information, see [Virtualization types](https://docs.aws.amazon.com/AWS
 
    Expand the **Advanced Details** section and paste the following text in the **User Data** field.
 
-   ```
+   ```yaml
    #cloud-config
      repo_releasever: {{repository version number}}
      repo_upgrade: none
@@ -105,7 +105,7 @@ The `repo_upgrade` setting disables the automatic installation of security updat
 
 1. In the Amazon EC2 console, stop the EC2 instance. Then on the **Instance Actions** menu, choose **Create Image (EBS AMI)**.
 
-1. To avoid incurring additional AWS charges, [terminate the EC2 instance](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/terminating-instances.html).
+1. To avoid incurring additional AWS charges, [terminate the EC2 instance](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/terminating-instances.html).
 
 **To use your custom AMI in an Elastic Beanstalk environment**
 
@@ -155,7 +155,7 @@ To avoid disruption of your service, test your application with a stock AMI befo
 
 To remove a custom AMI with the AWS CLI, use the following command.
 
-```
+```bash
 aws elasticbeanstalk update-environment \
   --application-name {{my-application}} \
   --environment-name {{my-environment}} \

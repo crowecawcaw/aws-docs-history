@@ -9,7 +9,7 @@ AWS Elastic Beanstalk supports a number of platform branches for different versi
 For simple Go applications, there are two ways to deploy your application:
 + Provide a source bundle with a source file at the root called `application.go` that contains the main package for your application. Elastic Beanstalk builds the binary using the following command:
 
-  ```
+  ```bash
   go build -o bin/application application.go
   ```
 
@@ -66,7 +66,7 @@ The **Environment Properties** section lets you specify environment configuratio
 
 Inside the Go environment running in Elastic Beanstalk, environment variables are accessible using the `os.Getenv` function. For example, you could read a property named `API_ENDPOINT` to a variable with the following code:
 
-```
+```go
 endpoint := os.Getenv("API_ENDPOINT")
 ```
 
@@ -87,7 +87,7 @@ Elastic Beanstalk provides many configuration options for customizing your envir
 If your Elastic Beanstalk Go environment uses an Amazon Linux AMI platform version (preceding Amazon Linux 2), read the additional information in this section.
 
 **Notes**  
-The information in this topic only applies to platform branches based on Amazon Linux AMI (AL1). AL2023/AL2 platform branches are incompatible with previous Amazon Linux AMI (AL1) platform versions and *require different configuration settings*.
+The information in this topic only applies to platform branches based on Amazon Linux AMI (AL1). AL2023 platform branches are incompatible with previous Amazon Linux AMI (AL1) platform versions and *require different configuration settings*.
  On [July 18, 2022](https://docs.aws.amazon.com/elasticbeanstalk/latest/relnotes/release-2022-07-18-linux-al1-retire.html), Elastic Beanstalk set the status of all platform branches based on Amazon Linux AMI (AL1) to **retired**. For more information about migrating to a current and fully supported Amazon Linux 2023 platform branch, see [Migrating your Elastic Beanstalk Linux application to Amazon Linux 2023](using-features.migration-al.md).
 
 ### Go configuration namespaces — Amazon Linux AMI (AL1)
@@ -96,7 +96,7 @@ The information in this topic only applies to platform branches based on Amazon 
 You can use a [configuration file](ebextensions.md) to set configuration options and perform other instance configuration tasks during deployments. Configuration options can be [platform specific](command-options-specific.md) or apply to [all platforms](command-options-general.md) in the Elastic Beanstalk service as a whole. Configuration options are organized into *namespaces*.
 
 **Note**  
-The information in this topic only applies to platform branches based on Amazon Linux AMI (AL1). AL2023/AL2 platform branches are incompatible with previous Amazon Linux AMI (AL1) platform versions and *require different configuration settings*.
+The information in this topic only applies to platform branches based on Amazon Linux AMI (AL1). AL2023 platform branches are incompatible with previous Amazon Linux AMI (AL1) platform versions and *require different configuration settings*.
 
 The Amazon Linux AMI Go platform supports one platform-specific configuration namespace in addition to the [namespaces supported by all platforms](command-options-general.md). The `aws:elasticbeanstalk:container:golang:staticfiles` namespace lets you define options that map paths on your web application to folders in your application source bundle that contain static content.
 
@@ -104,7 +104,7 @@ For example, this [configuration file](ebextensions.md) tells the proxy server t
 
 **Example .ebextensions/go-settings.config**  
 
-```
+```yaml
 option_settings:
   aws:elasticbeanstalk:container:golang:staticfiles:
     /html: statichtml

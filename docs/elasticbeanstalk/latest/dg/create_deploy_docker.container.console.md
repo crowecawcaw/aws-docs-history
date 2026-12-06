@@ -50,7 +50,7 @@ If you manage your Docker environment with Docker Compose, Elastic Beanstalk ass
 **Note**  
 Even if you select **NGINX** as a proxy server, this setting is ignored in an environment with Docker Compose. The **Proxy server** setting still defaults to **None**. 
 
-Since the NGINX web server proxy is disabled for the Docker on Amazon Linux 2 platform with Docker Compose, you must follow the instructions for generating logs for enhanced health reporting. For more information, see [Generating logs for enhanced health reporting with Docker Compose](#docker-env-cfg.healthd-logging).
+Since the NGINX web server proxy is disabled for the Docker on AL2023 platform with Docker Compose, you must follow the instructions for generating logs for enhanced health reporting. For more information, see [Generating logs for enhanced health reporting with Docker Compose](#docker-env-cfg.healthd-logging).
 
 ### Environment properties (environment variables)
 <a name="docker-software-config.env"></a>
@@ -68,7 +68,7 @@ If you manage your Docker environment with Docker Compose, you must make some ad
 ## Referencing environment variables in containers
 <a name="docker-env-cfg.env-variables"></a>
 
-If you are using the Docker Compose tool on the Amazon Linux 2 Docker platform, Elastic Beanstalk generates a Docker Compose environment file called `.env` in the root directory of your application project. This file stores the environment variables you configured for Elastic Beanstalk.
+If you are using the Docker Compose tool on the AL2023 Docker platform, Elastic Beanstalk generates a Docker Compose environment file called `.env` in the root directory of your application project. This file stores the environment variables you configured for Elastic Beanstalk.
 
 **Note**  
  If you include a `.env` file in your application bundle, Elastic Beanstalk will not generate an `.env` file. 
@@ -80,7 +80,7 @@ In order for a container to reference the environment variables you define in El
 The following files provide an example. The sample `docker-compose.yml` file demonstrates both approaches. 
 + If you define environment properties `DEBUG_LEVEL=1` and `LOG_LEVEL=error`, Elastic Beanstalk generates the following `.env` file for you:
 
-  ```
+  ```text
   DEBUG_LEVEL=1
   LOG_LEVEL=error
   ```
@@ -105,7 +105,7 @@ To learn more about environment variables in Docker Compose, see [Environment va
 ## Using interpolate feature for environment variables with Docker Compose
 <a name="docker-env-cfg.env-variables-dc-interpolate"></a>
 
-Starting with the [July 28, 2023](https://docs.aws.amazon.com/elasticbeanstalk/latest/relnotes/release-2023-07-28-al2.html) platform release, the *Docker Amazon Linux 2* platform branch offers the Docker Compose *interpolation* feature. With this feature, values in a Compose file can be set by variables and interpolated at runtime. For more information about this feature, see [Interpolation](https://docs.docker.com/compose/compose-file/12-interpolation/) on the Docker documentation website.
+The *Docker running AL2023* platform branch offers the Docker Compose *interpolation* feature. With this feature, values in a Compose file can be set by variables and interpolated at runtime. For more information about this feature, see [Interpolation](https://docs.docker.com/compose/compose-file/12-interpolation/) on the Docker documentation website.
 
 **Important**  
 If you'd like to use this feature with your applications, be aware that you'll need to implement an approach that uses platform hooks.  
@@ -160,7 +160,7 @@ For instructions on how to do this, see [Web server log configuration](health-en
 
 In order to efficiently troubleshoot issues and monitor your containerized services, you can [request instance logs](using-features.logging.md) from Elastic Beanstalk through the environment management console or the EB CLI. Instance logs are comprised of bundle logs and tail logs, combined and packaged to allow you to view logs and recent events in an efficient and straightforward manner.
 
- Elastic Beanstalk creates log directories on the container instance, one for each service defined in the `docker-compose.yml` file, at `/var/log/eb-docker/containers/{{<service name>}}`. If you are using the Docker Compose feature on the Amazon Linux 2 Docker platform, you can mount these directories to the location within the container file structure where logs are written. When you mount log directories for writing log data, Elastic Beanstalk can gather log data from these directories.
+ Elastic Beanstalk creates log directories on the container instance, one for each service defined in the `docker-compose.yml` file, at `/var/log/eb-docker/containers/{{<service name>}}`. If you are using the Docker Compose feature on the AL2023 Docker platform, you can mount these directories to the location within the container file structure where logs are written. When you mount log directories for writing log data, Elastic Beanstalk can gather log data from these directories.
 
 **To configure your service's logs files to be retrievable tail files and bundle logs**
 
@@ -215,7 +215,7 @@ For example, the following [configuration file](ebextensions.md) enables managed
 
 **Example .ebextensions/managed-platform-update.config**  
 
-```
+```yaml
 option_settings:
   aws:elasticbeanstalk:managedactions:
     ManagedActionsEnabled: true
@@ -241,7 +241,7 @@ The following example configuration file configures a Docker environment to run 
 
 **Example .ebextensions/docker-settings.config**  
 
-```
+```yaml
 option_settings:
   aws:elasticbeanstalk:environment:proxy:
     ProxyServer: none
@@ -259,7 +259,7 @@ This information is relevant to you if you are [using images from a private repo
 
 With Docker version 1.7 and later, the **docker login** command creates the authentication file in `~/.docker/config.json` in the following format.
 
-```
+```json
 {
     "auths":{
       "{{server}}":{
@@ -271,7 +271,7 @@ With Docker version 1.7 and later, the **docker login** command creates the auth
 
 With Docker version 1.6.2 and earlier, the **docker login** command creates the authentication file in `~/.dockercfg` in the following format.
 
-```
+```json
 {
     "{{server}}" :
     {
@@ -283,7 +283,7 @@ With Docker version 1.6.2 and earlier, the **docker login** command creates the 
 
 To convert a `config.json` file, remove the outer `auths` key, add an `email` key, and flatten the JSON document to match the old format.
 
-On Amazon Linux 2 Docker platform versions, Elastic Beanstalk uses the newer authentication file name and format. If you're using an Amazon Linux 2 Docker platform version, you can use the authentication file that the **docker login** command creates without any conversion.
+On AL2023 Docker platform versions, Elastic Beanstalk uses the newer authentication file name and format. If you're using an AL2023 Docker platform version, you can use the authentication file that the **docker login** command creates without any conversion.
 
 ### Configuring additional storage volumes
 <a name="docker-alami.volumes"></a>
@@ -296,7 +296,7 @@ For example, the following [configuration file](ebextensions.md) increases the s
 
 **Example .ebextensions/blockdevice-xvdcz.config**  
 
-```
+```yaml
 option_settings:
   aws:autoscaling:launchconfiguration:
     BlockDeviceMappings: /dev/xvdcz=:100::io1:500
@@ -306,7 +306,7 @@ If you use the `BlockDeviceMappings` option to configure additional volumes for 
 
 **Example .ebextensions/blockdevice-sdh.config**  
 
-```
+```yaml
 option_settings:
   aws:autoscaling:launchconfiguration:
     BlockDeviceMappings: /dev/xvdcz=:12:true:gp2,/dev/sdh=:24

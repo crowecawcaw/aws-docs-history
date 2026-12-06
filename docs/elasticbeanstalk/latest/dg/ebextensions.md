@@ -7,7 +7,7 @@ You can add AWS Elastic Beanstalk configuration files (`.ebextensions`) to your 
 **Example .ebextensions/network-load-balancer.config**  
 This example makes a simple configuration change. It modifies a configuration option to set the type of your environment's load balancer to Network Load Balancer.  
 
-```
+```yaml
 option_settings:
   aws:elasticbeanstalk:environment:
     LoadBalancerType: network
@@ -34,7 +34,7 @@ For examples of commonly used .ebextensions, see the [Elastic Beanstalk Configur
 + **Naming** – Configuration files must have the `.config` file extension.
 + **Formatting** – Configuration files must conform to YAML or JSON specifications.
 
-  When using YAML, always use spaces to indent keys at different nesting levels. For more information about YAML, see [YAML Ain't Markup Language (YAML™) Version 1.1](http://yaml.org/spec/current.html).
+  When using YAML, always use spaces to indent keys at different nesting levels. For more information about YAML, see [YAML Ain't Markup Language (YAML™) Version 1.1](https://yaml.org/spec/current.html).
 + **Uniqueness** – Use each key only once in each configuration file.
 **Warning**  
 If you use a key (for example, `option_settings`) twice in the same configuration file, one of the sections will be dropped. Combine duplicate sections into a single section, or place them in separate configuration files.

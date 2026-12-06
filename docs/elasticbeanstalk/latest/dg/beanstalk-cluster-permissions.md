@@ -133,7 +133,7 @@ Elastic Beanstalk operates a Beanstalk Cluster environment through the `AWSServi
 
 After the environment reaches the `Ready` state, read its resolved configuration:
 
-```
+```bash
 $ aws elasticbeanstalk describe-configuration-settings \
     --application-name my-app \
     --environment-name my-cluster-env \
@@ -185,7 +185,7 @@ Create the application role before you create the environment. Grant the role on
 
    With the AWS CLI or the API, choose the role by adding the `application-role` option to your `create-environment` request instead:
 
-   ```
+   ```bash
    --option-settings \
        Namespace=aws:elasticbeanstalk:eks:environment,OptionName=application-role,Value={{arn:aws:iam::111122223333:role/my-application-role}}
    ```
@@ -199,7 +199,7 @@ If the application receives `AccessDenied`, verify that you selected the intende
 
 Start with the Elastic Beanstalk events for the environment. Set `operation_start` to the timestamp recorded immediately before the failed request:
 
-```
+```bash
 $ operation_start='{{timestamp-recorded-before-the-request}}'
 $ aws elasticbeanstalk describe-events \
     --environment-name my-cluster-env \

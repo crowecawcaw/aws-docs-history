@@ -14,13 +14,13 @@ Use the `get-config` tool to retrieve plain text environment variable values and
 
 Each `get-config` tool command returns a specific type of information. Use the following syntax to run the commands of any of the tools.
 
-```
+```bash
 $ /opt/elasticbeanstalk/bin/get-config {{command}} [ {{options}} ]
 ```
 
 The following example runs the `environment` command.
 
-```
+```bash
 $ /opt/elasticbeanstalk/bin/get-config environment -k PORT
 ```
 
@@ -39,14 +39,14 @@ The following sections describe the commands for the tools.
 
 The `get-config optionsettings` command returns an object that's listing the configuration options that are set on the environment and used by the platform on environment instances. They're organized by namespace.
 
-```
+```bash
 $ /opt/elasticbeanstalk/bin/get-config optionsettings
 {"aws:elasticbeanstalk:application:environment":{"JDBC_CONNECTION_STRING":""},"aws:elasticbeanstalk:container:tomcat:jvmoptions":{"JVM Options":"","Xms":"256m","Xmx":"256m"},"aws:elasticbeanstalk:environment:proxy":{"ProxyServer":"nginx","StaticFiles":[""]},"aws:elasticbeanstalk:healthreporting:system":{"SystemType":"enhanced"},"aws:elasticbeanstalk:hostmanager":{"LogPublicationControl":"false"}}
 ```
 
 To return a specific configuration option value, use the `--namespace` (`-n`) option to specify a namespace, and the `--option-name` (`-o`) option to specify an option name.
 
-```
+```bash
 $ /opt/elasticbeanstalk/bin/get-config optionsettings -n {{aws:elasticbeanstalk:container:php:phpini}} -o {{memory_limit}}
 256M
 ```
@@ -56,7 +56,7 @@ $ /opt/elasticbeanstalk/bin/get-config optionsettings -n {{aws:elasticbeanstalk:
 
 The `get-config environment` command returns an object containing a list of environment properties, including both user-configured and provided by Elastic Beanstalk. The user-configured properties are defined in the [console](environments-cfg-softwaresettings.md#environments-cfg-softwaresettings-console) as *Plain text* or with the configuration option namespace [aws:elasticbeanstalk:application:environment](command-options-general.md#command-options-general-elasticbeanstalkapplicationenvironment).
 
-```
+```bash
 $ /opt/elasticbeanstalk/bin/get-config environment
 {"JDBC_CONNECTION_STRING":"","RDS_PORT":"3306","RDS_HOSTNAME":"anj9aw1b0tbj6b.cijbpanmxz5u.us-west-2.rds.amazonaws.com","RDS_USERNAME":"testusername","RDS_DB_NAME":"ebdb","RDS_PASSWORD":"testpassword1923851"}
 ```
@@ -65,7 +65,7 @@ For example, Elastic Beanstalk provides environment properties for connecting to
 
 To return a specific environment property, use the `--key` (`-k`) option to specify a property key.
 
-```
+```bash
 $ /opt/elasticbeanstalk/bin/get-config environment -k {{TESTPROPERTY}}
 testvalue
 ```
@@ -78,16 +78,16 @@ The `get-config` tool cannot retrieve [environment variables that store secrets]
 
 The `get-config container` command returns an object that lists platform and environment configuration values for environment instances. 
 
-The following example shows the output for the command on an Amazon Linux 2 Tomcat environment.
+The following example shows the output for the command on an AL2023 Tomcat environment.
 
-```
+```bash
 $ /opt/elasticbeanstalk/bin/get-config container
 {"common_log_list":["/var/log/eb-engine.log","/var/log/eb-hooks.log"],"default_log_list":["/var/log/nginx/access.log","/var/log/nginx/error.log"],"environment_name":"myenv-1da84946","instance_port":"80","log_group_name_prefix":"/aws/elasticbeanstalk","proxy_server":"nginx","static_files":[""],"xray_enabled":"false"}
 ```
 
 To return the value of a specific key, use the `--key` (`-k`) option to specify the key.
 
-```
+```bash
 $ /opt/elasticbeanstalk/bin/get-config container -k {{environment_name}}
 myenv-1da84946
 ```
@@ -97,21 +97,21 @@ myenv-1da84946
 
 The `get-config addons` command returns an object that contains configuration information of environment add-ons. Use it to retrieve the configuration of an Amazon RDS database that's associated with the environment.
 
-```
+```bash
 $ /opt/elasticbeanstalk/bin/get-config addons
 {"rds":{"Description":"RDS Environment variables","env":{"RDS_DB_NAME":"ebdb","RDS_HOSTNAME":"ea13k2wimu1dh8i.c18mnpu5rwvg.us-east-2.rds.amazonaws.com","RDS_PASSWORD":"password","RDS_PORT":"3306","RDS_USERNAME":"user"}}}
 ```
 
 You can restrict the result in two ways. To retrieve values for a specific add-on, use the `--add-on` (`-a`) option to specify the add-on name.
 
-```
+```bash
 $ /opt/elasticbeanstalk/bin/get-config addons -a {{rds}}
 {"Description":"RDS Environment variables","env":{"RDS_DB_NAME":"ebdb","RDS_HOSTNAME":"ea13k2wimu1dh8i.c18mnpu5rwvg.us-east-2.rds.amazonaws.com","RDS_PASSWORD":"password","RDS_PORT":"3306","RDS_USERNAME":"user"}}
 ```
 
 To return the value of a specific key within an add-on, add the `--key` (`-k`) option to specify the key.
 
-```
+```bash
 $ /opt/elasticbeanstalk/bin/get-config addons -a {{rds}} -k {{RDS_DB_NAME}}
 ebdb
 ```
@@ -120,19 +120,19 @@ ebdb
 <a name="custom-platforms-scripts.get-config.commands.platformconfig"></a>
 
 The `get-config platformconfig` command returns an object that contains platform configuration information that's constant to the platform version. The output is the same on all environments that run the same platform version. The output object for the command has two embedded objects:
-+ `GeneralConfig` – Contains information that's constant across the latest versions of all Amazon Linux 2 and Amazon Linux 2023 platform branches.
++ `GeneralConfig` – Contains information that's constant across the latest versions of all Amazon Linux 2023 platform branches.
 + `PlatformSpecificConfig` – Contains information that's constant for the platform version and is specific to it.
 
 The following example shows the output for the command on an environment that uses the *Tomcat 8.5 running Corretto 11* platform branch.
 
-```
+```bash
 $ /opt/elasticbeanstalk/bin/get-config platformconfig
 {"GeneralConfig":{"AppUser":"webapp","AppDeployDir":"/var/app/current/","AppStagingDir":"/var/app/staging/","ProxyServer":"nginx","DefaultInstancePort":"80"},"PlatformSpecificConfig":{"ApplicationPort":"8080","JavaVersion":"11","TomcatVersion":"8.5"}}
 ```
 
 To return the value of a specific key, use the `--key` (`-k`) option to specify the key. These keys are unique across the two embedded objects. You don't need to specify the object that contains the key.
 
-```
+```bash
 $ /opt/elasticbeanstalk/bin/get-config platformconfig -k {{AppStagingDir}}
 /var/app/staging/
 ```
@@ -144,7 +144,7 @@ Use the `--output` option to specify the output object format. Valid values are 
 
 The following example returns configuration option values in the YAML format.
 
-```
+```bash
 $ /opt/elasticbeanstalk/bin/get-config --output YAML optionsettings
 aws:elasticbeanstalk:application:environment:
   JDBC_CONNECTION_STRING: ""
@@ -189,7 +189,7 @@ For more information about the Amazon Linux package repository, see the [Package
 
 Use the following syntax to run the `pkg-repo` tool commands.
 
-```
+```bash
 $ /opt/elasticbeanstalk/bin/pkg-repo {{command}} [{{options}}]
 ```
 
@@ -207,7 +207,7 @@ The options apply to the commands as follows:
 
 The following example runs the **unlock** command.
 
-```
+```bash
 $ sudo /opt/elasticbeanstalk/bin/pkg-repo unlock
 Amazon Linux 2 core package repo successfully unlocked
 Amazon Linux 2 extras package repo successfully unlocked
@@ -215,7 +215,7 @@ Amazon Linux 2 extras package repo successfully unlocked
 
 The following example runs the **lock** command.
 
-```
+```bash
 $ sudo /opt/elasticbeanstalk/bin/pkg-repo lock
 Amazon Linux 2 core package repo successfully locked
 Amazon Linux 2 extras package repo successfully locked
@@ -223,7 +223,7 @@ Amazon Linux 2 extras package repo successfully locked
 
 The following example runs the **status** command.
 
-```
+```bash
 $ sudo /opt/elasticbeanstalk/bin/pkg-repo status
 Amazon Linux 2 core package repo is currently UNLOCKED
 Amazon Linux 2 extras package repo is currently UNLOCKED
@@ -231,13 +231,13 @@ Amazon Linux 2 extras package repo is currently UNLOCKED
 
 The following example runs the **help** command for the **lock** command.
 
-```
+```bash
 $ sudo /opt/elasticbeanstalk/bin/pkg-repo help lock
 ```
 
 The following example runs the **help** command for the `pkg-repo` tool.
 
-```
+```bash
 $ sudo /opt/elasticbeanstalk/bin/pkg-repo help
 ```
 
@@ -256,7 +256,7 @@ A more pragmatic approach is to use [platform hook](platforms-linux-extend.hooks
 
 The following example calls `pkg-repo` from a configuration file in the [`.ebextensions`](ebextensions.md) folder. Elastic Beanstalk runs the commands in the `update_package.config` file when you deploy your application source bundle.
 
-```
+```bash
 .ebextensions
 └── update_package.config
 ```
@@ -293,7 +293,7 @@ commands:
 
 The following example calls `pkg-repo` from a bash script as a [platform hook](platforms-linux-extend.hooks.md). Elastic Beanstalk runs the `update_package.sh` script file that's located in the `prebuild` subdirectory.
 
-```
+```bash
 .platform
 └── hooks
     └── prebuild

@@ -74,7 +74,7 @@ Next, create an application that you'll deploy to an Elastic Beanstalk environme
 
 1. Add the following to `Default.aspx:`
 
-   ```
+   ```html
    <%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="eb_aspnet.Default" %>
    
    <!DOCTYPE html>
@@ -136,17 +136,18 @@ When you finish working with your application, you can terminate your environmen
 ## AWS resources for your application
 <a name="aspnet-quickstart-eb-resources"></a>
 
-You just created a single instance application. It serves as a straightforward sample application with a single EC2 instance, so it doesn't require load balancing or auto scaling. For single instance applications Elastic Beanstalk creates the following AWS resources:
+You just created a single-instance environment. It runs your application on one EC2 instance with no load balancer, and an Auto Scaling group keeps that instance running. For single-instance environments, Elastic Beanstalk creates the following AWS resources:
 + **EC2 instance** – An Amazon EC2 virtual machine configured to run web apps on the platform you choose.
 
   Each platform runs a different set of software, configuration files, and scripts to support a specific language version, framework, web container, or combination thereof. Most platforms use either Apache or nginx as a reverse proxy that processes web traffic in front of your web app, forwards requests to it, serves static assets, and generates access and error logs.
-+ **Instance security group** – An Amazon EC2 security group configured to allow incoming traffic on port 80. This resource lets HTTP traffic from the load balancer reach the EC2 instance running your web app. By default, traffic is not allowed on other ports.
++ **Instance security group** – An Amazon EC2 security group configured to allow incoming HTTP traffic on port 80 from anywhere. By default, traffic is not allowed on other ports.
++ **Elastic IP address** – A static public IP address that's attached to the EC2 instance.
++ **Auto Scaling group** – An Auto Scaling group with a minimum and maximum of one instance. It replaces the instance if it is terminated or becomes unavailable.
 + **Amazon S3 bucket** – A storage location for your source code, logs, and other artifacts that are created when you use Elastic Beanstalk.
-+ **Amazon CloudWatch alarms** – Two CloudWatch alarms that monitor the load on the instances in your environment and are triggered if the load is too high or too low. When an alarm is triggered, your Auto Scaling group scales up or down in response.
 + **CloudFormation stack** – Elastic Beanstalk uses CloudFormation to launch the resources in your environment and propagate configuration changes. The resources are defined in a template that you can view in the [CloudFormation console](https://console.aws.amazon.com/cloudformation).
 +  **Domain name** – A domain name that routes to your web app in the form *{{subdomain}}.{{region}}.elasticbeanstalk.com*. 
 
-Elastic Beanstalk manages all of these resources. When you terminate your environment, Elastic Beanstalk terminates all the resources that it contains.
+Elastic Beanstalk manages all of these resources. When you terminate your environment, Elastic Beanstalk terminates all of them except the Amazon S3 bucket.
 
 ## Next steps
 <a name="aspnet-quickstart-next-steps"></a>

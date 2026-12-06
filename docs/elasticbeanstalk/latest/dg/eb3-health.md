@@ -36,7 +36,7 @@ If successful, the command returns recent health.
 
 The following example returns the most recent health information for a Linux environment.
 
-```
+```bash
 ~/project $ eb health
  elasticBeanstalkExa-env                                  Ok                       2015-07-08 23:13:20
 WebServer                                                                              Ruby 2.1 (Puma)
@@ -60,11 +60,11 @@ WebServer                                                                       
   i-8b2cf575    141.2    1412      0      0      0    0.003    0.002    0.001   0.001   0.000
 
   instance-id   type       az   running     load 1  load 5      user%  nice%  system%  idle%   iowait%                             cpu
-  i-d581497d    t2.micro   1a   12 mins        0.0    0.04        6.2    0.0      1.0   92.5       0.1
-  i-d481497c    t2.micro   1a   12 mins       0.01    0.09        5.9    0.0      1.6   92.4       0.1
-  i-136e00c0    t2.micro   1b   12 mins       0.15    0.07        5.5    0.0      0.9   93.2       0.0
-  i-126e00c1    t2.micro   1b   12 mins       0.17    0.14        5.7    0.0      1.4   92.7       0.1
-  i-8b2cf575    t2.micro   1c   1 hour        0.19    0.08        6.5    0.0      1.2   92.1       0.1
+  i-d581497d    t3.micro   1a   12 mins        0.0    0.04        6.2    0.0      1.0   92.5       0.1
+  i-d481497c    t3.micro   1a   12 mins       0.01    0.09        5.9    0.0      1.6   92.4       0.1
+  i-136e00c0    t3.micro   1b   12 mins       0.15    0.07        5.5    0.0      0.9   93.2       0.0
+  i-126e00c1    t3.micro   1b   12 mins       0.17    0.14        5.7    0.0      1.4   92.7       0.1
+  i-8b2cf575    t3.micro   1c   1 hour        0.19    0.08        6.5    0.0      1.2   92.1       0.1
   
   instance-id   status     id   version              ago                                                                   deployments
   i-d581497d    Deployed   1    Sample Application   12 mins

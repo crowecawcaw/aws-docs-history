@@ -2,7 +2,7 @@
 
 # Reverse proxy configuration
 
-All Amazon Linux 2 and Amazon Linux 2023 platform versions use nginx as their default reverse proxy server. The Tomcat, Node.js, PHP, and Python platform also support Apache HTTPD as an alternative. To select Apache on these platforms, set the `ProxyServer` option in the `aws:elasticbeanstalk:environment:proxy` namespace to `apache`. All platforms enable proxy server configuration in a uniform way, as described in this section.
+All Amazon Linux 2023 platform versions use nginx as their default reverse proxy server. The Tomcat, Node.js, PHP, and Python platform also support Apache HTTPD as an alternative. To select Apache on these platforms, set the `ProxyServer` option in the `aws:elasticbeanstalk:environment:proxy` namespace to `apache`. All platforms enable proxy server configuration in a uniform way, as described in this section.
 
 **Note**  
 On Amazon Linux AMI platform versions (preceding Amazon Linux 2) you might have to configure proxy servers differently. You can find these legacy details under the [respective platform topics](concepts-all-platforms.md) in this guide.
@@ -11,7 +11,7 @@ Elastic Beanstalk configures the proxy server on your environment's instances to
 
 By default, Elastic Beanstalk configures the proxy to forward requests coming in on port 80 to your main web application on port 5000. You can configure this port number by setting the `PORT` environment property using the [aws:elasticbeanstalk:application:environment](command-options-general.md#command-options-general-elasticbeanstalkapplicationenvironment) namespace in a configuration file, as shown in the following example.
 
-```
+```yaml
 option_settings:
   - namespace:  aws:elasticbeanstalk:application:environment
     option_name:  PORT
@@ -32,7 +32,7 @@ When you add or edit an nginx `.conf` configuration file, be sure to encode it a
 
 To extend the Elastic Beanstalk default nginx configuration, add `.conf` configuration files to a folder named `.platform/nginx/conf.d/` in your application source bundle. The Elastic Beanstalk nginx configuration includes `.conf` files in this folder automatically.
 
-```
+```text
 ~/workspace/my-app/
 |-- .platform
 |   `-- nginx
@@ -45,7 +45,7 @@ Configuration files in `.platform/nginx/conf.d/` are included in the `http` bloc
 
 To extend the default nginx `server` block configuration, add `.conf` configuration files to a folder named `.platform/nginx/conf.d/elasticbeanstalk/` in your application source bundle. The Elastic Beanstalk nginx configuration includes `.conf` files in this folder within the `server` block.
 
-```
+```text
 ~/workspace/my-app/
 |-- .platform
 |   `-- nginx
@@ -59,7 +59,7 @@ Use this location to add server-specific configurations, such as additional loca
 
 **Example .platform/nginx/conf.d/elasticbeanstalk/server.conf**  
 
-```
+```nginx
 location /test {
     return 200 "Hello World!";
     add_header Content-Type text/plain;
@@ -68,7 +68,7 @@ location /test {
 
 To override the Elastic Beanstalk default nginx configuration completely, include a configuration in your source bundle at `.platform/nginx/nginx.conf`:
 
-```
+```text
 ~/workspace/my-app/
 |-- .platform
 |   `-- nginx
@@ -78,7 +78,7 @@ To override the Elastic Beanstalk default nginx configuration completely, includ
 
 If you override the Elastic Beanstalk nginx configuration, add the following line to your `nginx.conf` to pull in the Elastic Beanstalk configurations for [Enhanced health reporting and monitoring in Elastic Beanstalk](health-enhanced.md), automatic application mappings, and static files.
 
-```
+```nginx
  include conf.d/elasticbeanstalk/*.conf;
 ```
 
@@ -89,7 +89,7 @@ The Tomcat, Node.js, PHP, and Python platforms allow you to choose the Apache HT
 
 **Example .ebextensions/httpd-proxy.config**  
 
-```
+```yaml
 option_settings:
   aws:elasticbeanstalk:environment:proxy:
     ProxyServer: apache
@@ -97,7 +97,7 @@ option_settings:
 You can extend the Elastic Beanstalk default Apache configuration with your additional configuration files. Alternatively, you can override the Elastic Beanstalk default Apache configuration completely.  
 To extend the Elastic Beanstalk default Apache configuration, add `.conf` configuration files to a folder named `.platform/httpd/conf.d` in your application source bundle. The Elastic Beanstalk Apache configuration includes `.conf` files in this folder automatically.  
 
-```
+```text
 ~/workspace/my-app/
 |-- .ebextensions
 |   -- httpd-proxy.config
@@ -112,7 +112,7 @@ For example, the following Apache 2.4 configuration adds a listener on port 5000
 
 **Example .platform/httpd/conf.d/port5000.conf**  
 
-```
+```apache
 listen 5000
 <VirtualHost *:5000>
   <Proxy *>
@@ -127,7 +127,7 @@ listen 5000
 ```
 To override the Elastic Beanstalk default Apache configuration completely, include a configuration in your source bundle at `.platform/httpd/conf/httpd.conf`.  
 
-```
+```text
 ~/workspace/my-app/
 |-- .ebextensions
 |   -- httpd-proxy.config
@@ -139,6 +139,6 @@ To override the Elastic Beanstalk default Apache configuration completely, inclu
 ```
 If you override the Elastic Beanstalk Apache configuration, add the following lines to your `httpd.conf` to pull in the Elastic Beanstalk configurations for [Enhanced health reporting and monitoring in Elastic Beanstalk](health-enhanced.md), automatic application mappings, and static files.  
 
-```
+```apache
 IncludeOptional conf.d/elasticbeanstalk/*.conf
 ```

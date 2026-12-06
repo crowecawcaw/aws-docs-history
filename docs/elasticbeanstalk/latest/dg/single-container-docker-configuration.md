@@ -2,7 +2,7 @@
 
 # Preparing your Docker image for deployment to Elastic Beanstalk
 
-This section describes how to prepare your Docker image for deployment to Elastic Beanstalk with either of the *Docker running AL2 or AL2023* platform branches. The configuration files that you'll require depend on whether your images are local, remote, and if you're using Docker Compose.
+This section describes how to prepare your Docker image for deployment to Elastic Beanstalk with the *Docker running AL2023* platform branch. The configuration files that you'll require depend on whether your images are local, remote, and if you're using Docker Compose.
 
 **Note**  
  For an example of a procedure that launches a Docker environment see the [QuickStart for Docker](docker-quickstart.md) topic.
@@ -37,10 +37,10 @@ A `Dockerrun.aws.json` file describes how to deploy a remote Docker image as an 
 
 **`Dockerrun.aws.json` versions**  
  The `AWSEBDockerrunVersion` parameter indicates the version of the `Dockerrun.aws.json` file.  
-The Docker AL2 and AL2023 platforms use the following versions of the file.  
+The Docker AL2023 platform branch uses the following versions of the file.  
 `Dockerrun.aws.json v3` — environments that use Docker Compose.
 `Dockerrun.aws.json v1` — environments that do not use Docker Compose.
-*ECS running on Amazon Linux 2* and *ECS running on AL2023* uses the `Dockerrun.aws.json v2` file. The retired platform *ECS-The Multicontainer Docker Amazon Linux AMI (AL1)* also used this same version.
+*ECS running on AL2023* uses the `Dockerrun.aws.json v2` file. The retired platform *ECS-The Multicontainer Docker Amazon Linux AMI (AL1)* also used this same version.
 
 
 
@@ -66,7 +66,7 @@ When using a `Dockerfile`, do not specify the **Image** key in the `Dockerrun.aw
 You can specify multiple container ports, but Elastic Beanstalk uses only the first port. It uses this port to connect your container to the host's reverse proxy and route requests from the public internet. If you're using a `Dockerfile`, the first **ContainerPort** value should match the first entry in the `Dockerfile`'s **EXPOSE** list.   
 Optionally, you can specify a list of ports in **HostPort**. **HostPort** entries specify the host ports that **ContainerPort** values are mapped to. If you don't specify a **HostPort** value, it defaults to the **ContainerPort** value.   
 
-```
+```json
 {
   "Image": {
     "Name": "{{image-name}}"
@@ -83,7 +83,7 @@ Optionally, you can specify a list of ports in **HostPort**. **HostPort** entrie
 ****Volumes****  
 Map volumes from an EC2 instance to your Docker container. Specify one or more arrays of volumes to map.  
 
-```
+```json
 {
   "Volumes": [
     {
@@ -105,7 +105,7 @@ Specify a default command to run when the container starts. For more information
 
 The following snippet is an example that illustrates the syntax of the `Dockerrun.aws.json` file for a single container.
 
-```
+```json
 {
   "AWSEBDockerrunVersion": "1",
   "Image": {
@@ -144,7 +144,7 @@ The following snippet is an example of the `Dockerfile`. If you follow the instr
 
 For more information about instructions you can include in the `Dockerfile`, see [Dockerfile reference](https://docs.docker.com/engine/reference/builder) on the Docker website.
 
-```
+```dockerfile
 FROM ubuntu:12.04
 
 RUN apt-get update

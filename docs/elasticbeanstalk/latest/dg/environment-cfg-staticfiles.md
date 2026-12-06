@@ -4,7 +4,7 @@
 
 To improve performance, you can configure the proxy server to serve static files (for example, HTML or images) from a set of directories inside your web application. When the proxy server receives a request for a file under the specified path, it serves the file directly instead of routing the request to your application.
 
-Elastic Beanstalk supports configuring the proxy to serve static files on most platform branches based on Amazon Linux 2. The one exception is Docker.
+Elastic Beanstalk supports configuring the proxy to serve static files on most platform branches based on AL2023. The one exception is Docker.
 
 **Note**  
 On the Python and Ruby platforms, Elastic Beanstalk configures some static file folders by default. For details, see the static file configuration sections for [Python](create-deploy-python-container.md#python-platform-staticfiles) and [Ruby](create_deploy_Ruby.container.md#create_deploy_Ruby.container.console.staticfiles). You can configure additional folders as explained on this page.
@@ -41,13 +41,13 @@ If you aren't seeing the **Static files** section, you have to add at least one 
 
 You can use a [configuration file](ebextensions.md) to configure static file paths and directory locations using configuration options. You can add a configuration file to your application's source bundle and deploy it during environment creation or a later deployment.
 
-If your environment uses a platform branch based on Amazon Linux 2, use the `aws:elasticbeanstalk:environment:proxy:staticfiles` namespace.
+If your environment uses a platform branch based on AL2023, use the `aws:elasticbeanstalk:environment:proxy:staticfiles` namespace.
 
 The following example configuration file tells the proxy server to serve files in the `statichtml` folder at the path `/html`, and files in the `staticimages` folder at the path `/images`.
 
 **Example .ebextensions/static-files.config**  
 
-```
+```yaml
 option_settings:
   aws:elasticbeanstalk:environment:proxy:staticfiles:
     /html: statichtml

@@ -88,4 +88,4 @@ You can use the **Sessions** section on the **Load Balancer** tab to specify whe
 ![Elastic Beanstalk Elastic Load Balancing configuration - sessions](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/images/aeb-vs-loadbalancer-sessions.png)
 
 
- For more information on Elastic Load Balancing, go to the [Elastic Load Balancing Developer Guide](http://docs.aws.amazon.com/ElasticLoadBalancing/latest/DeveloperGuide/). 
+ For more information on Elastic Load Balancing, go to the [Elastic Load Balancing User Guide](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/). 

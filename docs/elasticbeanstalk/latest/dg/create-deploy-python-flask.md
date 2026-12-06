@@ -26,7 +26,7 @@ On Linux and macOS, you can use your preferred shell and package manager. On Win
 
 In this tutorial we use Python 3.11 and the corresponding Elastic Beanstalk platform version. Install Python by following the instructions at [Setting up your Python development environment for Elastic Beanstalk](python-development-environment.md).
 
-The [Flask](http://flask.pocoo.org/) framework will be installed as part of the tutorial.
+The [Flask](https://flask.palletsprojects.com/) framework will be installed as part of the tutorial.
 
 This tutorial also uses the Elastic Beanstalk Command Line Interface (EB CLI). For details on installing and configuring the EB CLI, see [Install EB CLI with setup script (recommended)](eb-cli3.md#eb-cli3-install) and [Configure the EB CLI](eb-cli3-configuration.md).
 
@@ -39,14 +39,14 @@ Create a project directory and virtual environment for your application, and ins
 
 1. Create a project directory.
 
-   ```
+   ```bash
    ~$ mkdir eb-flask
    ~$ cd eb-flask
    ```
 
 1. Create and activate a virtual environment named `virt`:
 
-   ```
+   ```bash
    ~/eb-flask$ virtualenv virt
    ~$ source virt/bin/activate
    (virt) ~/eb-flask$
@@ -56,13 +56,13 @@ Create a project directory and virtual environment for your application, and ins
 
 1. Install Flask with `pip install`:
 
-   ```
+   ```bash
    (virt)~/eb-flask$ pip install flask==3.0.3
    ```
 
 1. View the installed libraries with `pip freeze`:
 
-   ```
+   ```bash
    (virt)~/eb-flask$ pip freeze
    blinker==1.8.2
    click==8.1.7
@@ -79,7 +79,7 @@ Create a project directory and virtual environment for your application, and ins
 
 1. Save the output from `pip freeze` to a file named `requirements.txt`.
 
-   ```
+   ```bash
    (virt)~/eb-flask$ pip freeze > requirements.txt
    ```
 
@@ -140,7 +140,7 @@ Using `application.py` as the filename and providing a callable `application` ob
 
 Run `application.py` with Python:
 
-```
+```bash
 (virt) ~/eb-flask$ python application.py
  * Serving Flask app "application" (lazy loading)
  * Environment: production
@@ -188,7 +188,7 @@ Next, you'll create your application environment and deploy your configured appl
 
 1. Initialize your EB CLI repository with the **eb init** command:
 
-   ```
+   ```bash
    ~/eb-flask$ eb init -p python-3.11 flask-tutorial --region us-east-2
    Application flask-tutorial has been created.
    ```
@@ -197,7 +197,7 @@ Next, you'll create your application environment and deploy your configured appl
 
 1. (optional) Run **eb init** again to configure a default keypair so that you can connect to the EC2 instance running your application with SSH:
 
-   ```
+   ```bash
    ~/eb-flask$ eb init
    Do you want to set up SSH for your instances?
    (y/n): y
@@ -210,7 +210,7 @@ Next, you'll create your application environment and deploy your configured appl
 
 1. Create an environment and deploy your application to it with **eb create**:
 
-   ```
+   ```bash
    ~/eb-flask$ eb create flask-env
    ```
 
@@ -244,7 +244,7 @@ The Amazon S3 bucket that Elastic Beanstalk creates is shared between environmen
 
 When the environment creation process completes, open your web site with **eb open**:
 
-```
+```bash
 ~/eb-flask$ eb open
 ```
 
@@ -276,13 +276,13 @@ Removing resources does not delete the Elastic Beanstalk application, so you can
 
 Or, with the EB CLI:
 
-```
+```bash
 ~/eb-flask$ eb terminate flask-env
 ```
 
 ## Next steps
 <a name="python-flask-more-info"></a>
 
-For more information about Flask, visit [flask.pocoo.org](http://flask.pocoo.org/).
+For more information about Flask, visit [flask.palletsprojects.com](https://flask.palletsprojects.com/).
 
 If you'd like to try out another Python web framework, check out [Deploying a Django application to Elastic Beanstalk](create-deploy-python-django.md).

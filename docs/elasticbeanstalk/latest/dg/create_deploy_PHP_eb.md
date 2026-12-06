@@ -12,4 +12,4 @@ Resources for deploying PHP applications to Elastic Beanstalk
 For more info on developing with PHP in AWS, see the following resources:
 + [GitHub](https://github.com/aws/aws-sdk-php/) — Install the AWS SDK for PHP using GitHub.
 + [PHP Developer Center](https://aws.amazon.com/php/) — Tools, docs, and sample code to develop PHP applications on AWS.
-+ [AWS SDK for PHP FAQs](http://docs.aws.amazon.com/aws-sdk-php/guide/latest/faq.html) — Get answers to commonly asked questions.
++ [AWS SDK for PHP FAQs](https://docs.aws.amazon.com/sdk-for-php/v3/developer-guide/faq.html) — Get answers to commonly asked questions.

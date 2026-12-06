@@ -25,7 +25,7 @@ The file that Elastic Beanstalk uses to configure the containers on an Amazon EC
 
 Create a `Dockerrun.aws.json` v2 text file with this name at the root of your application and add the following text: 
 
-```
+```json
 {
   "AWSEBDockerrunVersion": 2,
   "volumes": [
@@ -107,21 +107,21 @@ Next you will add some content for your PHP site to display to visitors, and a c
 
 **php-app/index.php**
 
-```
+```php
 <h1>Hello World!!!</h1>
 <h3>PHP Version <pre><?= phpversion()?></pre></h3>
 ```
 
 **php-app/static.html**
 
-```
+```html
 <h1>Hello World!</h1>
 <h3>This is a static HTML page.</h3>
 ```
 
 **proxy/conf.d/default.conf**
 
-```
+```nginx
 server {
   listen 80;
   server_name localhost;
@@ -151,7 +151,7 @@ server {
 
 Your application folder now contains the following files:
 
-```
+```text
 ├── Dockerrun.aws.json
 ├── php-app
 │   ├── index.php
@@ -193,14 +193,14 @@ The easiest way to connect to an instance in your environment is by using the EB
 
 Now that your connected to an Amazon EC2 instance hosting your docker containers, you can see how things are set up. Run `ls` on `/var/app/current`: 
 
-```
+```bash
 [ec2-user@ip-10-0-0-117 ~]$ ls /var/app/current
 Dockerrun.aws.json  php-app  proxy
 ```
 
 This directory contains the files from the source bundle that you uploaded to Elastic Beanstalk during environment creation. 
 
-```
+```bash
 [ec2-user@ip-10-0-0-117 ~]$ ls /var/log/containers
 nginx-proxy    nginx-proxy-4ba868dbb7f3-stdouterr.log     
 php-app        php-app-dcc3b3c8522c-stdouterr.log       rotated
@@ -210,7 +210,7 @@ This is where logs are created on the container instance and collected by Elasti
 
 You can also take a look at Docker to see the running containers with `docker ps`. 
 
-```
+```bash
 [ec2-user@ip-10-0-0-117 ~]$ sudo docker ps
 CONTAINER ID   IMAGE                            COMMAND                  CREATED         STATUS                  PORTS                               NAMES                                                
 4ba868dbb7f3   nginx                            "/docker-entrypoint.…"   4 minutes ago   Up 4 minutes            0.0.0.0:80->80/tcp, :::80->80/tcp   ecs-awseb-Tutorials-env-dc2aywfjwg-1-nginx-proxy-acca84ef87c4aca15400        
@@ -227,7 +227,7 @@ Amazon EC2 instances in a ECS managed Docker environment on Elastic Beanstalk ru
 
 Check the status of the container agent with an HTTP get request to `http://localhost:51678/v1/metadata`: 
 
-```
+```bash
 [ec2-user@ip-10-0-0-117 ~]$ curl http://localhost:51678/v1/metadata
 {
   "Cluster":"awseb-Tutorials-env-dc2aywfjwg",
@@ -240,7 +240,7 @@ This structure shows the name of the Amazon ECS cluster, and the ARN ([Amazon Re
 
 For more information, make an HTTP get request to `http://localhost:51678/v1/tasks`:
 
-```
+```bash
 [ec2-user@ip-10-0-0-117 ~]$ curl http://localhost:51678/v1/tasks
 {
    "Tasks":[
@@ -305,4 +305,4 @@ This structure describes the task that is run to deploy the two docker container
 + **Version** – The version of the task definition. This is incremented each time the task definition file is updated.
 + **Containers** – Information about the containers running on the instance.
 
-Even more information is available from the Amazon ECS service itself, which you can call using the AWS Command Line Interface. For instructions on using the AWS CLI with Amazon ECS, and information about Amazon ECS in general, see the [ Amazon ECS User Guide](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/ECS_GetStarted.html). 
+Even more information is available from the Amazon ECS service itself, which you can call using the AWS Command Line Interface. For instructions on using the AWS CLI with Amazon ECS, and information about Amazon ECS in general, see the [ Amazon ECS Developer Guide](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/). 

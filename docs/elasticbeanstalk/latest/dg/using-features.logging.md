@@ -2,7 +2,7 @@
 
 # Viewing logs from Amazon EC2 instances in your Elastic Beanstalk environment
 
-This topic explains the types of instance logs that Elastic Beanstalk provides. It also provides detailed instructions for retreiveing and managing them.
+This topic explains the types of instance logs that Elastic Beanstalk provides. It also provides detailed instructions for retrieving and managing them.
 
 The Amazon EC2 instances in your Elastic Beanstalk environment generate logs that you can view to troubleshoot issues with your application or configuration files. Logs created by the web server, application server, Elastic Beanstalk platform scripts, and CloudFormation are stored locally on individual instances. You can easily retrieve them by using the [environment management console](environments-console.md) or the EB CLI. You can also configure your environment to stream logs to Amazon CloudWatch Logs in real time.
 
@@ -27,13 +27,15 @@ To upload rotated logs to Amazon S3, the instances in your environment must have
 
 1. When Elastic Beanstalk finishes retrieving your logs, choose **Download**.
 
-Elastic Beanstalk stores tail and bundle logs in an Amazon S3 bucket, and generates a presigned Amazon S3 URL that you can use to access your logs. Elastic Beanstalk deletes the files from Amazon S3 after a duration of 15 minutes.
+Elastic Beanstalk stores tail and bundle logs in an Amazon S3 bucket, and generates a presigned Amazon S3 URL that you can use to access your logs. Elastic Beanstalk attempts to delete the files from Amazon S3 15 minutes after you request them.
 
 **Warning**  
-Anyone in possession of the presigned Amazon S3 URL can access the files before they are deleted. Make the URL available only to trusted parties.
+Anyone in possession of the presigned Amazon S3 URL can access the files until they are deleted. If the deletion fails, the URL can remain valid for up to 24 hours. Make the URL available only to trusted parties.
 
 **Note**  
-Your user policy must have the `s3:DeleteObject` permission. Elastic Beanstalk uses your user permissions to delete the logs from Amazon S3.
+Elastic Beanstalk deletes the logs using the permissions of the user who requested them. If you request logs, your user policy must allow `s3:DeleteObject`. Otherwise, the deletion fails, an error event appears for the environment, and the files remain in your bucket until you delete them. Elastic Beanstalk doesn't retry the deletion. To find the files, see [Log location in Amazon S3](#health-logs-s3location).  
+To list requested logs, your user policy must also allow `s3:PutObjectAcl` on the log files.  
+The `AWSElasticBeanstalkReadOnly` [managed policy](AWSHowTo.iam.managed-policies.md) allows requesting logs but doesn't include these Amazon S3 permissions. If you have only that policy, you can request logs, but the files aren't deleted automatically.
 
 To persist logs, you can configure your environment to publish logs to Amazon S3 automatically after they are rotated. To enable log rotation to Amazon S3, follow the procedure in [Configuring instance log viewing](environments-cfg-logging.md#environments-cfg-logging-console). Instances in your environment will attempt to upload logs that have been rotated once per hour.
 
@@ -55,7 +57,7 @@ To get AI-powered analysis of your environment logs, events, and instance health
 
 Logs are stored in standard locations on the Amazon EC2 instances in your environment. Elastic Beanstalk generates the following logs.
 
-**Amazon Linux 2**
+**AL2023 and Amazon Linux 2**
 + `/var/log/eb-engine.log`
 
 **Amazon Linux AMI (AL1)**
@@ -100,7 +102,7 @@ For example, logs from instance `i-0a1fd158`, in Elastic Beanstalk environment `
 **Note**  
 You can find your environment ID in the environment management console.
 
-Elastic Beanstalk deletes tail and bundle logs from Amazon S3 automatically 15 minutes after they are created. Rotated logs persist until you delete them or move them to Amazon Glacier.
+Elastic Beanstalk attempts to delete tail and bundle logs from Amazon S3 15 minutes after you request them. If the deletion fails, the files persist until you delete them. Rotated logs persist until you delete them or move them to Amazon Glacier.
 
 ## Log rotation settings on Linux
 <a name="health-logs-logrotate"></a>
@@ -142,7 +144,7 @@ For example, the `eb-activity.conf` file on Linux adds two log files to the tail
 
 **`/opt/elasticbeanstalk/tasks/taillogs.d/eb-activity.conf `**
 
-```
+```text
 /var/log/eb-commandprocessor.log
 /var/log/eb-activity.log
 ```
@@ -151,7 +153,7 @@ You can use environment configuration files (`[.ebextensions](ebextensions.md)`)
 
 Use the `files` section to add configuration files to the tasks that you want to modify. For example, the following configuration text adds a log configuration file to each instance in your environment. This log configuration file, `cloud-init.conf`, adds `/var/log/cloud-init.log` to tail logs.
 
-```
+```yaml
 files:
   "/opt/elasticbeanstalk/tasks/taillogs.d/cloud-init.conf" :
     mode: "000755"
@@ -163,7 +165,7 @@ files:
 
 Add this text to a file with the `.config` file name extension to your source bundle under a folder named `.ebextensions`.
 
-```
+```text
 ~/workspace/my-app
 |-- .ebextensions
 |   `-- tail-logs.config
@@ -173,7 +175,7 @@ Add this text to a file with the `.config` file name extension to your source bu
 
 On Linux platforms, you can also use wildcard characters in log task configurations. This configuration file adds all files with the `.log` file name extension from the `log` folder in the application root to bundle logs.
 
-```
+```yaml
 files: 
   "/opt/elasticbeanstalk/tasks/bundlelogs.d/applogs.conf" :
     mode: "000755"
@@ -224,7 +226,7 @@ The following [configuration file](ebextensions.md) enables log streaming with 1
 
 **Example .ebextensions/log-streaming.config**  
 
-```
+```yaml
 option_settings:
   aws:elasticbeanstalk:cloudwatch:logs:
     StreamLogs: true

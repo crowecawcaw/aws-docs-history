@@ -34,7 +34,7 @@ If you need to manage AWS resources from within your application, install the AW
 
 To install the SDK for PHP with Composer
 
-```
+```bash
 $ composer require aws/aws-sdk-php
 ```
 
@@ -57,7 +57,7 @@ Elastic Beanstalk stores the PHP 8.1 related RPM packages for the *PHP 8.1 on Am
 
 The following example installs the *php-debuginfo* package.
 
-```
+```bash
 $rpm -i /opt/elasticbeanstalk/RPMS/php-debuginfo-8.1.8-1.amzn2.x86_64.rpm
 ```
 
@@ -107,25 +107,25 @@ You can use the PEAR and PECL packages to install common extensions. For more in
 
 The following example commands install the Memcached extensions.
 
-```
+```bash
 $pecl install memcache
 ```
 
 Or you could also use the following:
 
-```
+```bash
 $pear install pecl/memcache
 ```
 
 The following example commands install the Redis extensions.
 
-```
+```bash
 $pecl install redis
 ```
 
 Or you could also use the following:
 
-```
+```bash
 $pear install pecl/redis
 ```
 
@@ -175,7 +175,7 @@ The **Environment Properties** section lets you specify environment configuratio
 
 Your application code can access environment properties by using `$_SERVER` or the `get_cfg_var` function.
 
-```
+```php
 $endpoint = $_SERVER['API_ENDPOINT'];
 ```
 
@@ -195,7 +195,7 @@ The following example [configuration file](ebextensions.md) specifies a static f
 
 **Example .ebextensions/php-settings.config**  
 
-```
+```yaml
 option_settings:
   aws:elasticbeanstalk:environment:proxy:
     ProxyServer: apache
@@ -228,7 +228,7 @@ Use a `composer.json` file in the root of your project source to use composer to
 
 **Example composer.json**  
 
-```
+```json
 {
     "require": {
         "monolog/monolog": "1.0.*"
@@ -249,7 +249,7 @@ To avoid the negative impact on deployment time, use Composer in your developmen
 
 1. Run the following command:
 
-   ```
+   ```bash
    % composer install
    ```
 
@@ -264,7 +264,7 @@ This topic describes how to configure Elastic Beanstalk to keep Composer up to d
 
 You can self-update Composer with the following configuration.
 
-```
+```yaml
 commands:
   01updateComposer:
     command: /usr/bin/composer.phar self-update {{2.7.0}}
@@ -272,7 +272,7 @@ commands:
 
 The following [option setting](command-options-general.md#command-options-general-elasticbeanstalkapplicationenvironment) sets the `COMPOSER_HOME` environment variable, which configures the location of the Composer cache.
 
-```
+```yaml
 option_settings:
   - namespace: aws:elasticbeanstalk:application:environment
     option_name: COMPOSER_HOME
@@ -283,7 +283,7 @@ You can combine both of these in the same configuration file in your `.ebextensi
 
 **Example .ebextensions/composer.config**  
 
-```
+```yaml
 commands:
   01updateComposer:
     command: /usr/bin/composer.phar self-update {{2.7.0}}
@@ -295,7 +295,7 @@ option_settings:
 ```
 
 **Note**  
-Due to updates to the Composer installation in the [February 22, 2024](https://docs.aws.amazon.com/elasticbeanstalk/latest/relnotes/release-2024-02-22-al2023.html), AL2023 platform release and the [February 28, 2024](https://docs.aws.amazon.com/elasticbeanstalk/latest/relnotes/release-2024-02-28-al2.html), AL2 platform release, the Composer self-update may fail if `COMPOSER_HOME` is set when the self-update executes.   
+Because of Composer installation updates in the AL2023 platform release of [February 22, 2024](https://docs.aws.amazon.com/elasticbeanstalk/latest/relnotes/release-2024-02-22-al2023.html), the Composer self-update may fail if `COMPOSER_HOME` is set when the self-update executes.   
 The following combined commands will fail to execute: `export COMPOSER_HOME=/home/webapp/composer-home && /usr/bin/composer.phar self-update 2.7.0`   
 However, the previous example will work. In the previous example, the option setting for `COMPOSER_HOME` will not be passed to the `01updateComposer` execution, and it will not be set when the self-update command executes.
 
@@ -311,7 +311,7 @@ Use a configuration file with a `files` block to add a `.ini` file to `/etc/php.
 
 **Example .ebextensions/mongo.config**  
 
-```
+```yaml
 files:
   "/etc/php.d/99mongo.ini":
     mode: "000755"

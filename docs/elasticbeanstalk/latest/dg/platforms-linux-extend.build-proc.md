@@ -11,7 +11,7 @@ For all supporting platforms, syntax and semantics are identical, and are as des
 
 To specify a custom build and configuration command for your application, place a file named `Buildfile` in the root directory of your application source. The file name is case sensitive. Use the following syntax for your `Buildfile`.
 
-```
+```text
 {{<process_name>}}: {{<command>}}
 ```
 
@@ -23,7 +23,7 @@ All paths in the `Buildfile` are relative to the root of the source bundle. In t
 
 **Example Buildfile**  
 
-```
+```text
 make: ./build.sh
 ```
 
@@ -34,7 +34,7 @@ If you want to provide custom build steps, we recommend that you use `predeploy`
 
 To specify custom commands to start and run your application, place a file named `Procfile` in the root directory of your application source. The file name is case sensitive. Use the following syntax for your `Procfile`. You can specify one or more commands.
 
-```
+```text
 {{<process_name1>}}: {{<command1>}}
 {{<process_name2>}}: {{<command2>}}
 ...
@@ -48,7 +48,7 @@ All paths in the `Procfile` are relative to the root of the source bundle. The f
 
 **Example Procfile**  
 
-```
+```text
 web: {{bin/myserver}}
 cache: {{bin/mycache}}
 foo: {{bin/fooapp}}

@@ -8,7 +8,7 @@ After [installing the EB CLI](eb-cli3.md#eb-cli3-install), you are ready to conf
 
 1. First, the EB CLI prompts you to select a region. Choose your preferred region.
 
-   ```
+   ```bash
    ~/eb $ eb init
    Select a default region
    1) us-east-1 : US East (N. Virginia)
@@ -69,11 +69,10 @@ After [installing the EB CLI](eb-cli3.md#eb-cli3-install), you are ready to conf
 
    ```
    Select a platform branch.
-   1) PHP 8.4 running on 64bit Amazon Linux 2023
-   2) PHP 8.3 running on 64bit Amazon Linux 2023
-   3) PHP 8.2 running on 64bit Amazon Linux 2023
-   4) PHP 8.1 running on 64bit Amazon Linux 2023
-   5) PHP 8.1 running on 64bit Amazon Linux 2
+   1) PHP 8.5 running on 64bit Amazon Linux 2023
+   2) PHP 8.4 running on 64bit Amazon Linux 2023
+   3) PHP 8.3 running on 64bit Amazon Linux 2023
+   4) PHP 8.2 running on 64bit Amazon Linux 2023
    (default is 1):1
    ```
 
@@ -111,14 +110,14 @@ If `.ebignore` isn't present, but `.gitignore` is, the EB CLI ignores files spec
 When `.ebignore` is present, the EB CLI doesn't use git commands to create your source bundle. This means that EB CLI ignores files specified in `.ebignore`, and includes all other files. In particular, it includes uncommitted source files.
 
 **Note**  
-In Windows, adding `.ebignore` causes the EB CLI to follow symbolic links and include the linked file when creating a source bundle. This is a known issue and will be fixed in a future update.
+In Windows, adding `.ebignore` causes the EB CLI to follow symbolic links and include the linked file when creating a source bundle. This is a known issue.
 
 ## Using named profiles
 <a name="eb-cli3-profile"></a>
 
 If you store your credentials as a named profile in a `credentials` or `config` file, you can use the [`--profile`](eb3-cmd-options.md) option to explicitly specify a profile. For example, the following command creates a new application using the `user2` profile.
 
-```
+```bash
 $ eb init --profile {{user2}}
 ```
 
@@ -126,13 +125,13 @@ You can also change the default profile by setting the `AWS_EB_PROFILE` environm
 
 **Linux, macOS, or Unix**
 
-```
+```bash
 $ export AWS_EB_PROFILE={{user2}}
 ```
 
 **Windows**
 
-```
+```bash
 > set AWS_EB_PROFILE={{user2}}
 ```
 
@@ -141,14 +140,14 @@ $ export AWS_EB_PROFILE={{user2}}
 
 You can tell the EB CLI to deploy a ZIP file or WAR file that you generate as part of a separate build process by adding the following lines to `.elasticbeanstalk/config.yml` in your project folder.
 
-```
+```yaml
 deploy:
   artifact: {{path/to/buildartifact.zip}}
 ```
 
 If you configure the EB CLI in your [Git repository](eb3-cli-git.md), and you don't commit the artifact to source, use the `--staged` option to deploy the latest build.
 
-```
+```bash
 ~/eb$ eb deploy --staged
 ```
 
@@ -178,7 +177,7 @@ If the credentials file contains a named profile with the name "eb-cli", the EB 
 
 To use the EB CLI from an Amazon EC2 instance, create a role that has access to the resources needed and assign that role to the instance when it is launched. Launch the instance and install the EB CLI by using `pip`.
 
-```
+```bash
 ~$ sudo pip install awsebcli
 ```
 

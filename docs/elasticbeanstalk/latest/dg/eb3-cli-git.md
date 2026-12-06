@@ -6,11 +6,11 @@ The EB CLI provides a Git integration so you can associate code branches with sp
 
 **To install Git and initialize your Git repository**
 
-1. Download the most recent version of Git by visiting [http://git-scm.com](http://git-scm.com).
+1. Download the most recent version of Git by visiting [https://git-scm.com](https://git-scm.com).
 
 1. Initialize your Git repository by typing the following:
 
-   ```
+   ```bash
    ~/eb$ git init
    ```
 
@@ -18,7 +18,7 @@ The EB CLI provides a Git integration so you can associate code branches with sp
 
 1. If you haven't already run **eb init**, do that now: 
 
-   ```
+   ```bash
    ~/eb$ eb init
    ```
 
@@ -27,7 +27,7 @@ The EB CLI provides a Git integration so you can associate code branches with sp
 
 You can associate a different environment with each branch of your code. When you checkout a branch, changes are deployed to the associated environment. For example, you can type the following to associate your production environment with your mainline branch, and a separate development environment with your development branch:
 
-```
+```bash
 ~/eb$ git checkout mainline
 ~/eb$ eb use prod
 ~/eb$ git checkout develop
@@ -43,13 +43,13 @@ By default, the EB CLI deploys the latest commit in the current branch, using th
 
 1. Add new and changed files to the staging area:
 
-   ```
+   ```bash
    ~/eb$ git add .
    ```
 
 1. Deploy the staged changes with **eb deploy**:
 
-   ```
+   ```bash
    ~/eb$ eb deploy --staged
    ```
 
@@ -64,7 +64,7 @@ You can control the inclusion of submodules by using the `include_git_submodules
 
 To include submodules, set this option to `true`:
 
-```
+```yaml
 global:
   include_git_submodules: {{true}}
 ```
@@ -85,6 +85,6 @@ Elastic Beanstalk's integration with CodeCommit doesn't support submodules at th
 
 You can use a Git tag as your version label to identify what application version is running in your environment. For example, type the following:
 
-```
+```bash
 ~/eb$ git tag -a v1.0 -m "My version 1.0"
 ```

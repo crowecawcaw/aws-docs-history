@@ -92,7 +92,7 @@ Builds a new version of the platform and returns the ARN for the new version. If
 | `-M`<br />OR<br />`--major-increment` | Increments the major version number (the N in N.n.n). | 
 | `-m`<br />OR<br />`--minor-increment` | Increments the minor version number (the N in n.N.n). | 
 | `-p`<br />OR<br />`--patch-increment` | Increments the patch version number (the N in n.n.N). | 
-| `-i {{INSTANCE_TYPE}}`<br />OR<br />--instance-type {{INSTANCE\_TYPE}} | Use {{INSTANCE\_TYPE}} as the instance type, such as **t1.micro**. | 
+| `-i {{INSTANCE_TYPE}}`<br />OR<br />--instance-type {{INSTANCE\_TYPE}} | Use {{INSTANCE\_TYPE}} as the instance type, such as **t3.micro**. | 
 | `-ip {{INSTANCE_PROFILE}}`<br />OR<br />`--instance-profile {{INSTANCE_PROFILE}}` | Use {{INSTANCE\_PROFILE}} as the instance profile when creating AMIs for a custom platform.<br />If the `-ip` option isn't specified, creates the instance profile `aws-elasticbeanstalk-custom-platforme-ec2-role` and uses it for the custom platform. | 
 | `-﻿-﻿tags {{key1}}={{value1}}[,{{key2}}={{value2}} ...]` | Tags are specified as a comma-separated list of `key=value` pairs. | 
 | `--timeout` {{minutes}} | Set number of minutes before the command times out. | 
@@ -243,39 +243,27 @@ Lists supported platforms and enables you to set the default platform and platfo
 ### Example 1
 <a name="eb3-platformenvexample1"></a>
 
-The following example lists the names of all configurations for all platforms that Elastic Beanstalk supports.
+The following example shows an excerpt of the output when you list the names of all configurations for all platforms that Elastic Beanstalk supports.
 
 ```
 $ eb platform list
-docker-1.5.0
-glassfish-4.0-java-7-(preconfigured-docker)
-glassfish-4.1-java-8-(preconfigured-docker)
-go-1.3-(preconfigured-docker)
-go-1.4-(preconfigured-docker)
-iis-7.5
-iis-8
-iis-8.5
-multi-container-docker-1.3.3-(generic)
-node.js
-php-5.3
-php-5.4
-php-5.5
-python
-python-2.7
-python-3.4
-python-3.4-(preconfigured-docker)
-ruby-1.9.3
-ruby-2.0-(passenger-standalone)
-ruby-2.0-(puma)
-ruby-2.1-(passenger-standalone)
-ruby-2.1-(puma)
-ruby-2.2-(passenger-standalone)
-ruby-2.2-(puma)
-tomcat-6
-tomcat-7
-tomcat-7-java-6
-tomcat-7-java-7
-tomcat-8-java-8
+corretto-21
+corretto-25
+docker
+ecs
+go-1
+iis-10.0
+node.js-24
+node.js-26
+php-8.4
+php-8.5
+python-3.14
+python-3.15
+ruby-3.4
+ruby-4.0
+tomcat-10-corretto-21
+tomcat-11-corretto-25
+...
 ```
 
 ### Example 2
@@ -286,22 +274,26 @@ The following example prompts you to choose from a list of platforms and the ver
 ```
 $ eb platform select
 Select a platform.
-1) PHP
-2) Node.js
-3) IIS
-4) Tomcat
-5) Python
-6) Ruby
-7) Docker
-8) Multi-container Docker
-9) GlassFish
-10) Go
-(default is 1): 5
+1) .NET Core on Linux
+2) .NET on Windows Server
+3) Docker
+4) Go
+5) Java
+6) Node.js
+7) PHP
+8) Packer
+9) Python
+10) Ruby
+11) Tomcat
+(make a selection): 9
 
-Select a platform version.
-1) Python 2.7
-2) Python
-3) Python 3.4 (Preconfigured - Docker)
+Select a platform branch.
+1) Python 3.15 running on 64bit Amazon Linux 2023
+2) Python 3.14 running on 64bit Amazon Linux 2023
+3) Python 3.13 running on 64bit Amazon Linux 2023
+4) Python 3.12 running on 64bit Amazon Linux 2023
+5) Python 3.11 running on 64bit Amazon Linux 2023
+(default is 1): 2
 ```
 
 ### Example 3
@@ -311,10 +303,10 @@ The following example shows information about the current default platform.
 
 ```
 $ eb platform show
-Current default platform: Python 2.7
-New environments will be running:  64bit Amazon Linux 2014.09 v1.2.0 running Python 2.7
+Current default platform: Python 3.14 running on 64bit Amazon Linux 2023
+New environments will be running:  64bit Amazon Linux 2023 v4.14.0 running Python 3.14
 
 Platform info for environment "tmp-dev":
-Current: 64bit Amazon Linux 2014.09 v1.2.0 running Python
-Latest:  64bit Amazon Linux 2014.09 v1.2.0 running Python
+Current: 64bit Amazon Linux 2023 v4.14.0 running Python 3.14
+Latest:  64bit Amazon Linux 2023 v4.14.0 running Python 3.14
 ```

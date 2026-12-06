@@ -13,7 +13,7 @@ Elastic Beanstalk managed policies don't provide granular permissions—they gra
 Our managed policies also don't cover permissions to custom resources that you might add to your solution, and that aren't managed by Elastic Beanstalk. To implement more granular permissions, minimum required permissions, or custom resource permissions, use [custom policies](#AWSHowTo.iam.policies).
 
 **Deprecated managed policies**  
-Previously, Elastic Beanstalk supported two other managed user policies, **AWSElasticBeanstalkFullAccess** and **AWSElasticBeanstalkReadOnlyAccess**. We plan on retiring these previous policies. You might still be able to see and use them in the IAM console. Nevertheless, we recommend that you transition to using the new managed user policies, and add custom policies to grant permissions to custom resources, if you have any.
+Previously, Elastic Beanstalk supported two other managed user policies, **AWSElasticBeanstalkFullAccess** and **AWSElasticBeanstalkReadOnlyAccess**. These policies were retired in 2021 and can't be attached to new IAM users, groups, or roles. They were replaced by **AdministratorAccess-AWSElasticBeanstalk** and **AWSElasticBeanstalkReadOnly**, respectively. If you still have the retired policies attached to existing users or groups, we recommend that you transition to using the current managed user policies, and add custom policies to grant permissions to custom resources, if you have any.
 
 ## Policies for integration with other services
 <a name="iam-userpolicies-managed-other-services"></a>
@@ -186,7 +186,7 @@ The policy in the following example enables a user to pull Elastic Beanstalk log
 **Note**  
 To restrict these permissions to only the logs path, use the following resource format.   
 
-```
+```json
 "arn:aws:s3:::elasticbeanstalk-{{us-east-2}}-{{123456789012}}/resources/environments/logs/*"
 ```
 

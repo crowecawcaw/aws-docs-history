@@ -11,13 +11,13 @@ For details about writing and using a `Procfile`, see [Buildfile and Procfile](p
 
 When you don't provide a `Procfile`, Elastic Beanstalk generates a default `Procfile`. If your `Gemfile` includes Puma, Elastic Beanstalk assumes you want to use your provided version of Puma and generates the following default `Procfile`.
 
-```
+```yaml
 web: bundle exec puma -C /opt/elasticbeanstalk/config/private/pumaconf.rb
 ```
 
-If your `Gemfile` does not include Puma, Elastic Beanstalk assumes you're using the pre-installed Puma application server and generates the following default `Procfile`. On Amazon Linux 2 Ruby platform branches, Elastic Beanstalk always generates the following default `Procfile` if you don't provide a `Procfile`.
+If your `Gemfile` does not include Puma, Elastic Beanstalk assumes you're using the pre-installed Puma application server and generates the following default `Procfile`.
 
-```
+```yaml
 web: puma -C /opt/elasticbeanstalk/config/private/pumaconf.rb
 ```
 
@@ -29,7 +29,7 @@ If you want to use the Passenger application server, use the following example f
 1. Use this example file to install Passenger.  
 **Example Gemfile**  
 
-   ```
+   ```ruby
    source 'https://rubygems.org'
    gem 'passenger'
    ```
@@ -37,7 +37,7 @@ If you want to use the Passenger application server, use the following example f
 1. Use this example file to instruct Elastic Beanstalk to start Passenger.  
 **Example Procfile**  
 
-   ```
+   ```yaml
    web: bundle exec passenger start /var/app/current --socket /var/run/puma/my_app.sock
    ```
 

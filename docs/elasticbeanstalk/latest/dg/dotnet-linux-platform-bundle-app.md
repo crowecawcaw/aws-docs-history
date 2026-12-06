@@ -165,4 +165,4 @@ You can include multiple applications in your source bundle. The following examp
 ├── .platform
 ```
 
-The applications in this sample target .NET 6 and set `rollForward` to `LatestMajor` in their `runtimeconfig.json` files, so they run on the .NET runtime of any .NET Core on Linux platform branch. For more information, see [Publishing a runtime-dependent application](#dotnet-linux-platform-bundle-app-runtime-dependent).
+The applications in this sample target .NET 10 and set `rollForward` to `LatestMajor` in their `runtimeconfig.json` files, so they run on the .NET runtime of any .NET Core on Linux platform branch with .NET 10 or later. For more information, see [Publishing a runtime-dependent application](#dotnet-linux-platform-bundle-app-runtime-dependent).

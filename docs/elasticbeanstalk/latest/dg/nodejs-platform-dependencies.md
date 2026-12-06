@@ -22,7 +22,7 @@ Use the `scripts` keyword to provide a start command. Currently, the `scripts` k
 
 **Example package.json – Express**  
 
-```
+```json
 {
     "name": "my-app",
     "version": "0.0.1",
@@ -49,7 +49,7 @@ If you need to install the *devDependencies* packages, set the NPM\_USE\_PRODUCT
 
 To deploy dependency packages to environment instances together with your application code, include them in a directory that's named `node_modules` in the root of your project source. For more information, see [Downloading and installing packages locally](https://docs.npmjs.com/downloading-and-installing-packages-locally) in the *npm Docs* website. 
 
-When you deploy a `node_modules` directory to an AL2023/AL2 Node.js platform version, Elastic Beanstalk assumes that you're providing your own dependency packages, and avoids installing dependencies that are specified in a [package.json](#nodejs-platform-packagejson) file. Node.js looks for dependencies in the `node_modules` directory. For more information, see [Loading from node\_modules Folders](https://nodejs.org/api/modules.html#modules_loading_from_node_modules_folders) in the Node.js documentation.
+When you deploy a `node_modules` directory to an AL2023 Node.js platform version, Elastic Beanstalk assumes that you're providing your own dependency packages, and avoids installing dependencies that are specified in a [package.json](#nodejs-platform-packagejson) file. Node.js looks for dependencies in the `node_modules` directory. For more information, see [Loading from node\_modules Folders](https://nodejs.org/api/modules.html#modules_loading_from_node_modules_folders) in the Node.js documentation.
 
 **Note**  
 If you experience any deployment issues when Elastic Beanstalk is running `npm install`, consider using the approach described in this topic as a workaround while you investigate the issue.   
@@ -78,7 +78,7 @@ Starting with the March 7, 2023 Amazon Linux 2 platform release, you can use the
 
 **Example package.json – Node.js 16 supports both HTTPS and SSH**  
 
-```
+```json
     ...
     "dependencies": {
       "aws-sdk": "https://github.com/aws/aws-sdk-js.git",
@@ -94,7 +94,7 @@ The feature to specify version ranges is not available for Node.js platform bran
 
 **Example `package.json` – Single Node.js version**  
 
-```
+```json
 {
     ...
     "engines": { "node" : "14.16.0" }
@@ -103,7 +103,7 @@ The feature to specify version ranges is not available for Node.js platform bran
 
 **Example `package.json` – Node.js version range**  
 
-```
+```json
 {
     ...
     "engines": { "node" : ">=10 <11" }

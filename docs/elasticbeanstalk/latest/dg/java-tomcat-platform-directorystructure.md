@@ -6,7 +6,7 @@ To work when deployed to a Tomcat server, compiled Java Platform Enterprise Edit
 
 In the following recommended hierarchy, the source code for the web application is placed in a `src` directory, to isolate it from the build script and the WAR file it generates.
 
-```
+```text
 ~/workspace/my-app/
 |-- build.sh            - Build script that compiles classes and creates a WAR
 |-- README.MD           - Readme file with information about your project, notes
@@ -29,11 +29,11 @@ The `src` folder contents match what you will package and deploy to the server, 
 
 The `WEB-INF` directory contains code and configurations that are not served publicly on the web server. The other folders at the root of the source directory (`css`, `images`, and `js`) are publicly available at the corresponding path on the web server.
 
-The following example is identical to the preceding project directory, except that it contains more files and subdirectories. This example project includes simple tags, model and support classes, and a Java Server Pages (JSP) file for a `record` resource. It also includes a style sheet and JavaScript for [Bootstrap](http://getbootstrap.com/), a default JSP file, and an error page for 404 errors.
+The following example is identical to the preceding project directory, except that it contains more files and subdirectories. This example project includes simple tags, model and support classes, and a Java Server Pages (JSP) file for a `record` resource. It also includes a style sheet and JavaScript for [Bootstrap](https://getbootstrap.com/), a default JSP file, and an error page for 404 errors.
 
 `WEB-INF/lib` includes a Java Archive (JAR) file containing the Java Database Connectivity (JDBC) driver for PostgreSQL. `WEB-INF/classes` is empty because class files have not been compiled yet.
 
-```
+```text
 ~/workspace/my-app/
 |-- build.sh
 |-- README.MD
@@ -71,7 +71,7 @@ The following example is identical to the preceding project directory, except th
 
 `build.sh` is a very simple shell script that compiles Java classes, constructs a WAR file, and copies it to the Tomcat `webapps` directory for local testing.
 
-```
+```bash
 cd src
 javac -d WEB-INF/classes com/myapp/model/Record.java
 javac -classpath WEB-INF/lib/*:WEB-INF/classes -d WEB-INF/classes com/myapp/model/Record.java
@@ -84,7 +84,7 @@ mv ROOT.war ../
 
 Inside the WAR file, you find the same structure that exists in the `src` directory in the preceding example, excluding the `src/com` folder. The `jar` command automatically creates the `META-INF/MANIFEST.MF` file.
 
-```
+```text
 ~/workspace/my-app/ROOT.war
 |-- META-INF
 |   `-- MANIFEST.MF
@@ -122,7 +122,7 @@ To avoid committing compiled class files and WAR files to your Git repository, o
 
 **\~/workspace/myapp/.gitignore**
 
-```
+```text
 *.zip
 *.class
 ```

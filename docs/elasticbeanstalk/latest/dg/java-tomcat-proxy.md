@@ -5,7 +5,7 @@
 The Tomcat platform uses [nginx](https://www.nginx.com/) (the default) or [Apache HTTP Server](https://httpd.apache.org/) as the reverse proxy to relay requests from port 80 on the instance to your Tomcat web container listening on port 8080. Elastic Beanstalk provides a default proxy configuration that you can extend or override completely with your own configuration.
 
 **Configuring the proxy server on your platform version**  
-All AL2023/AL2 platforms support a uniform proxy configuration feature. For more information about configuring the proxy server on your platform versions running AL2023/AL2, see [Reverse proxy configuration](platforms-linux-extend.proxy.md). 
+All AL2023 platforms support a uniform proxy configuration feature. For more information about configuring the proxy server on your platform versions running AL2023, see [Reverse proxy configuration](platforms-linux-extend.proxy.md). 
 
 ## Configuring the proxy on the Amazon Linux AMI (preceding Amazon Linux 2) Tomcat platform
 <a name="java-tomcat-proxy.alami"></a>
@@ -13,7 +13,7 @@ All AL2023/AL2 platforms support a uniform proxy configuration feature. For more
 If your Elastic Beanstalk Tomcat environment uses an Amazon Linux AMI platform version (preceding Amazon Linux 2), read the additional information in this section.
 
 **Notes**  
-The information in this topic only applies to platform branches based on Amazon Linux AMI (AL1). AL2023/AL2 platform branches are incompatible with previous Amazon Linux AMI (AL1) platform versions and *require different configuration settings*.
+The information in this topic only applies to platform branches based on Amazon Linux AMI (AL1). AL2023 platform branches are incompatible with previous Amazon Linux AMI (AL1) platform versions and *require different configuration settings*.
  On [July 18, 2022](https://docs.aws.amazon.com/elasticbeanstalk/latest/relnotes/release-2022-07-18-linux-al1-retire.html), Elastic Beanstalk set the status of all platform branches based on Amazon Linux AMI (AL1) to **retired**. For more information about migrating to a current and fully supported Amazon Linux 2023 platform branch, see [Migrating your Elastic Beanstalk Linux application to Amazon Linux 2023](using-features.migration-al.md).
 
 ### Choosing a proxy server for your Tomcat environment — Amazon Linux AMI (AL1)
@@ -23,7 +23,7 @@ Tomcat platform versions based on Amazon Linux AMI (preceding Amazon Linux 2) us
 
 **Example .ebextensions/nginx-proxy.config**  
 
-```
+```yaml
 option_settings:
   aws:elasticbeanstalk:environment:proxy:
     ProxyServer: nginx
@@ -40,7 +40,7 @@ If your application extends or overrides Apache's configuration, you might have 
 
 **Example .ebextensions/apache-legacy-proxy.config**  
 
-```
+```yaml
 option_settings:
   aws:elasticbeanstalk:environment:proxy:
     ProxyServer: apache/2.2
@@ -71,12 +71,12 @@ For a quick fix, you can also select the proxy server in the Elastic Beanstalk c
 You can extend the Elastic Beanstalk default Apache configuration with your additional configuration files. Alternatively, you can override the Elastic Beanstalk default Apache configuration completely.
 
 **Note**  
-All Amazon Linux 2 platforms support a uniform proxy configuration feature. For details about configuring the proxy server on Tomcat platform versions running Amazon Linux 2, see [Reverse proxy configuration](platforms-linux-extend.proxy.md).
-If you're migrating your Elastic Beanstalk application to an Amazon Linux 2 platform, be sure to also read the information in [Migrating your Elastic Beanstalk Linux application to Amazon Linux 2023](using-features.migration-al.md).
+All AL2023 platforms support a uniform proxy configuration feature. For details about configuring the proxy server on Tomcat platform versions running AL2023, see [Reverse proxy configuration](platforms-linux-extend.proxy.md).
+If you're migrating your Elastic Beanstalk application to an AL2023 platform, be sure to also read the information in [Migrating your Elastic Beanstalk Linux application to Amazon Linux 2023](using-features.migration-al.md).
 
 To extend the Elastic Beanstalk default Apache configuration, add `.conf` configuration files to a folder named `.ebextensions/httpd/conf.d` in your application source bundle. The Elastic Beanstalk Apache configuration includes `.conf` files in this folder automatically.
 
-```
+```text
 ~/workspace/my-app/
 |-- .ebextensions
 |   -- httpd
@@ -90,7 +90,7 @@ For example, the following Apache 2.4 configuration adds a listener on port 5000
 
 **Example .ebextensions/httpd/conf.d/port5000.conf**  
 
-```
+```apache
 listen 5000
 <VirtualHost *:5000>
   <Proxy *>
@@ -106,7 +106,7 @@ listen 5000
 
 To override the Elastic Beanstalk default Apache configuration completely, include a configuration in your source bundle at `.ebextensions/httpd/conf/httpd.conf`.
 
-```
+```text
 ~/workspace/my-app/
 |-- .ebextensions
 |   `-- httpd
@@ -117,7 +117,7 @@ To override the Elastic Beanstalk default Apache configuration completely, inclu
 
 If you override the Elastic Beanstalk Apache configuration, add the following lines to your `httpd.conf` to pull in the Elastic Beanstalk configurations for [Enhanced health reporting and monitoring in Elastic Beanstalk](health-enhanced.md), response compression, and static files.
 
-```
+```apache
 IncludeOptional conf.d/*.conf
 IncludeOptional conf.d/elasticbeanstalk/*.conf
 ```
@@ -134,7 +134,7 @@ For a working example, take a look at the Elastic Beanstalk default configuratio
 
 To extend Elastic Beanstalk's default nginx configuration, add `.conf` configuration files to a folder named `.ebextensions/nginx/conf.d/` in your application source bundle. The Elastic Beanstalk nginx configuration includes `.conf` files in this folder automatically.
 
-```
+```text
 ~/workspace/my-app/
 |-- .ebextensions
 |   `-- nginx
@@ -149,7 +149,7 @@ Files with the .conf extension in the `conf.d` folder are included in the `http`
 
 To override the Elastic Beanstalk default nginx configuration completely, include a configuration in your source bundle at `.ebextensions/nginx/nginx.conf`.
 
-```
+```text
 ~/workspace/my-app/
 |-- .ebextensions
 |   `-- nginx
@@ -160,13 +160,13 @@ To override the Elastic Beanstalk default nginx configuration completely, includ
 **Notes**  
 If you override the Elastic Beanstalk nginx configuration, add the following line to your configuration's `server` block to pull in the Elastic Beanstalk configurations for the port 80 listener, response compression, and static files.  
 
-  ```
+  ```nginx
    include conf.d/elasticbeanstalk/*.conf;
   ```
 To override the default listener on port 80, include a file named `00_application.conf` at `.ebextensions/nginx/conf.d/elasticbeanstalk/` to overwrite the Elastic Beanstalk configuration.
 Also include the following line in your configuration's `http` block to pull in the Elastic Beanstalk configurations for [Enhanced health reporting and monitoring in Elastic Beanstalk](health-enhanced.md) and logging.  
 
-  ```
+  ```nginx
       include       conf.d/*.conf;
   ```
 

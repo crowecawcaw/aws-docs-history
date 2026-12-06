@@ -17,7 +17,7 @@ You can use the `Compose Environments` API with the Elastic Beanstalk command li
 
 For example, you could make an application named `Media Library` that lets users upload and manage images and videos stored in Amazon Simple Storage Service (Amazon S3). The application has a front-end environment, `front`, that runs a web application that lets users upload and download individual files, view their library, and initiate batch processing jobs.
 
-Instead of processing the jobs directly, the front-end application adds jobs to an Amazon SQS queue. The second environment, `worker`, pulls jobs from the queue and processes them. `worker` uses a G2 instance type that has a high-performance GPU, while `front` can run on a more cost-effective generic instance type.
+Instead of processing the jobs directly, the front-end application adds jobs to an Amazon SQS queue. The second environment, `worker`, pulls jobs from the queue and processes them. `worker` uses a G5 instance type that has a high-performance GPU, while `front` can run on a more cost-effective generic instance type.
 
 You would organize the project folder, `Media Library`, into separate directories for each component, with each directory containing an environment definition file (`env.yaml`) with the source code for each:
 
@@ -41,10 +41,10 @@ AWSConfigurationTemplateVersion: 1.1.0.0
 EnvironmentTier: 
   Name: WebServer
   Type: Standard
-SolutionStack: 64bit Amazon Linux 2015.09 v2.0.4 running Java 8
+SolutionStack: 64bit Amazon Linux 2023 v4.14.0 running Docker
 OptionSettings:
   aws:autoscaling:launchconfiguration:
-    InstanceType: m4.large
+    InstanceType: m5.large
 ```
 
 **`~/workspace/media-library/worker/env.yaml`**
@@ -55,10 +55,10 @@ AWSConfigurationTemplateVersion: 1.1.0.0
 EnvironmentTier:
   Name: Worker
   Type: SQS/HTTP
-SolutionStack: 64bit Amazon Linux 2015.09 v2.0.4 running Java 8
+SolutionStack: 64bit Amazon Linux 2023 v4.14.0 running Docker
 OptionSettings:
   aws:autoscaling:launchconfiguration:
-    InstanceType: g2.2xlarge
+    InstanceType: g5.2xlarge
 ```
 
 After [creating an application version](applications-versions.md) for the front-end (`front-v1`) and worker (`worker-v1`) application components, you call the `Compose Environments` API with the version names. In this example, we use the AWS CLI to call the API.

@@ -6,7 +6,7 @@ The EB CLI is a command line interface which provides interactive commands to cr
 
 After you install the EB CLI and configure a project directory, you can create environments with a single command:
 
-```
+```bash
 $ eb create {{my-beanstalk-environment}}
 ```
 
@@ -14,7 +14,7 @@ We recommend installing with the setup script, learn how in [Install EB CLI with
 
  The AWS CLI provides direct access to low-level Elastic Beanstalk APIs. Although powerful, it is also verbose and less preferred over the EB CLI. For example, creating an environment with the AWS CLI requires the following series of commands:
 
-```
+```bash
 $ aws elasticbeanstalk check-dns-availability \
     --cname-prefix {{my-cname}}
 $ aws elasticbeanstalk create-application-version \
@@ -41,7 +41,7 @@ Pre-requisites: Git, Python, and [virtualenv](https://virtualenv.pypa.io/en/late
 
 1. Clone the repository.
 
-   ```
+   ```bash
    git clone https://github.com/aws/aws-elastic-beanstalk-cli-setup.git
    ```
 
@@ -49,21 +49,21 @@ Pre-requisites: Git, Python, and [virtualenv](https://virtualenv.pypa.io/en/late
 
    **macOS / Linux** in Bash or Zsh
 
-   ```
+   ```bash
    python ./aws-elastic-beanstalk-cli-setup/scripts/ebcli_installer.py
    ```
 
    **Windows** in PowerShell or Command window
 
-   ```
+   ```bash
    python .\aws-elastic-beanstalk-cli-setup\scripts\ebcli_installer.py
    ```
 
 1. Verify that the EB CLI is installed correctly.
 
-   ```
+   ```bash
    $ eb --version
-   EB CLI 3.21.0 (Python 3.12)
+   EB CLI 3.27.7 (Python 3.12)
    ```
 
 For complete installation instructions, see the [`aws/aws-elastic-beanstalk-cli-setup`](https://github.com/aws/aws-elastic-beanstalk-cli-setup) repository on GitHub.
@@ -82,7 +82,7 @@ We recommend using the [Install EB CLI](#eb-cli3-install) to set up the EB CLI a
 
 1. Run the following command.
 
-   ```
+   ```bash
    $ pip install awsebcli --upgrade --user
    ```
 
@@ -142,20 +142,20 @@ If you encounter issues when you try to install the EB CLI with `pip`, you can [
 
 1. Verify that the EB CLI installed correctly by running **eb --version**.
 
-   ```
+   ```bash
    $ eb --version
-   EB CLI 3.21.0 (Python 3.12)
+   EB CLI 3.27.7 (Python 3.12)
    ```
 
 The EB CLI is updated regularly to add functionality that supports [the latest Elastic Beanstalk features](https://docs.aws.amazon.com/elasticbeanstalk/latest/relnotes/). To update to the latest version of the EB CLI, run the installation command again.
 
-```
+```bash
 $ pip install awsebcli --upgrade --user
 ```
 
 If you need to uninstall the EB CLI, use `pip uninstall`.
 
-```
+```bash
 $ pip uninstall awsebcli
 ```
 
@@ -168,19 +168,19 @@ You can avoid version requirement conflicts with other `pip` packages by install
 
 1. First, install `virtualenv` with `pip`.
 
-   ```
+   ```bash
    $ pip install --user virtualenv
    ```
 
 1. Create a virtual environment.
 
-   ```
+   ```bash
    $ virtualenv {{~/eb-ve}}
    ```
 
    To use a Python executable other than the default, use the `-p` option. 
 
-   ```
+   ```bash
    $ virtualenv -p /usr/bin/python3.12 {{~/eb-ve}}
    ```
 
@@ -188,34 +188,34 @@ You can avoid version requirement conflicts with other `pip` packages by install
 
    **Linux, Unix, or macOS**
 
-   ```
+   ```bash
    $ source {{~/eb-ve}}/bin/activate
    ```
 
    **Windows**
 
-   ```
+   ```bash
    $ {{%USERPROFILE%\eb-ve}}\Scripts\activate
    ```
 
 1. Install the EB CLI.
 
-   ```
+   ```bash
    (eb-ve)$ pip install awsebcli --upgrade
    ```
 
 1. Verify that the EB CLI is installed correctly.
 
-   ```
+   ```bash
    $ eb --version
-   EB CLI 3.23.0 (Python 3.12)
+   EB CLI 3.27.7 (Python 3.12)
    ```
 
 You can use the `deactivate` command to exit the virtual environment. Whenever you start a new session, run the activation command again.
 
 To upgrade to the latest version, run the installation command again.
 
-```
+```bash
 (eb-ve)$ pip install awsebcli --upgrade
 ```
 
@@ -231,19 +231,19 @@ We recommend using the [Install EB CLI](#eb-cli3-install) to set up the EB CLI a
 
 1. Ensure you have the latest version of `Homebrew`.
 
-   ```
+   ```bash
    $ brew update
    ```
 
 1. Run `brew install awsebcli`.
 
-   ```
+   ```bash
    $ brew install awsebcli
    ```
 
 1. Verify that the EB CLI is installed correctly.
 
-   ```
+   ```bash
    $ eb --version
-   EB CLI 3.21.0 (Python 3.12)
+   EB CLI 3.27.7 (Python 3.12)
    ```

@@ -9,7 +9,7 @@ After [installing](eb-cli3.md#eb-cli3-install) and [configuring](eb-cli3-configu
 **Important**  
 Ensure that you are using the latest version of the EB CLI by running `pip install` with the `--upgrade` option:  
 
-```
+```bash
 $ sudo pip install --upgrade awsebcli
 ```
 For complete EB CLI installation instructions, see [Install EB CLI with setup script (recommended)](eb-cli3.md#eb-cli3-install).
@@ -26,7 +26,7 @@ If you already have an environment running in Elastic Beanstalk and want to use 
 
 1. Run the **eb init** command, and then choose the application and environment whose health you want to monitor. If you have only one environment running the application you choose, the EB CLI will select it automatically and you won't need to choose the environment, as shown in the following example.
 
-   ```
+   ```bash
    ~/project$ eb init
    Select an application to use
    1) elastic-beanstalk-example
@@ -69,11 +69,11 @@ If you already have an environment running in Elastic Beanstalk and want to use 
      i-8b2cf575    141.2    1412      0      0      0    0.003    0.002    0.001   0.001   0.000
    
      instance-id   type       az   running     load 1  load 5      user%  nice%  system%  idle%   iowait%                             cpu
-     i-d581497d    t2.micro   1a   12 mins        0.0    0.04        6.2    0.0      1.0   92.5       0.1
-     i-d481497c    t2.micro   1a   12 mins       0.01    0.09        5.9    0.0      1.6   92.4       0.1
-     i-136e00c0    t2.micro   1b   12 mins       0.15    0.07        5.5    0.0      0.9   93.2       0.0
-     i-126e00c1    t2.micro   1b   12 mins       0.17    0.14        5.7    0.0      1.4   92.7       0.1
-     i-8b2cf575    t2.micro   1c   1 hour        0.19    0.08        6.5    0.0      1.2   92.1       0.1
+     i-d581497d    t3.micro   1a   12 mins        0.0    0.04        6.2    0.0      1.0   92.5       0.1
+     i-d481497c    t3.micro   1a   12 mins       0.01    0.09        5.9    0.0      1.6   92.4       0.1
+     i-136e00c0    t3.micro   1b   12 mins       0.15    0.07        5.5    0.0      0.9   93.2       0.0
+     i-126e00c1    t3.micro   1b   12 mins       0.17    0.14        5.7    0.0      1.4   92.7       0.1
+     i-8b2cf575    t3.micro   1c   1 hour        0.19    0.08        6.5    0.0      1.2   92.1       0.1
      
      instance-id   status     id   version              ago                                                                   deployments
      i-d581497d    Deployed   1    Sample Application   12 mins
@@ -101,7 +101,7 @@ If you already have an environment running in Elastic Beanstalk and want to use 
      i-065716fba0e08a351     2.4   100.0    0.0    0.0    0.0    1.102*   0.865    0.601   0.413   0.091
    
      instance-id           type       az   running     % user time    % privileged time  % idle time                                  cpu
-     i-065716fba0e08a351   t2.large   1b   4 hours             0.2                  0.1         99.7
+     i-065716fba0e08a351   t3.large   1b   4 hours             0.2                  0.1         99.7
    
      instance-id           status     id   version              ago                                                           deployments
      i-065716fba0e08a351   Deployed   2    Sample Application   4 hours
@@ -154,18 +154,18 @@ The **cpu** section shows operating system metrics for each instance. The output
 
 ```
   instance-id   type       az   running     load 1  load 5      user%  nice%  system%  idle%   iowait%                             cpu
-  i-d581497d    t2.micro   1a   12 mins        0.0    0.03        0.2    0.0      0.0   99.7       0.1
-  i-d481497c    t2.micro   1a   12 mins        0.0    0.03        0.3    0.0      0.0   99.7       0.0
-  i-136e00c0    t2.micro   1b   12 mins        0.0    0.04        0.1    0.0      0.0   99.9       0.0
-  i-126e00c1    t2.micro   1b   12 mins       0.01    0.04        0.2    0.0      0.0   99.7       0.1
-  i-8b2cf575    t2.micro   1c   1 hour         0.0    0.01        0.2    0.0      0.1   99.6       0.1
+  i-d581497d    t3.micro   1a   12 mins        0.0    0.03        0.2    0.0      0.0   99.7       0.1
+  i-d481497c    t3.micro   1a   12 mins        0.0    0.03        0.3    0.0      0.0   99.7       0.0
+  i-136e00c0    t3.micro   1b   12 mins        0.0    0.04        0.1    0.0      0.0   99.9       0.0
+  i-126e00c1    t3.micro   1b   12 mins       0.01    0.04        0.2    0.0      0.0   99.7       0.1
+  i-8b2cf575    t3.micro   1c   1 hour         0.0    0.01        0.2    0.0      0.1   99.6       0.1
 ```
 
 Here is the output for Windows environments.
 
 ```
   instance-id           type       az   running     % user time    % privileged time  % idle time
-  i-065716fba0e08a351   t2.large   1b   4 hours             0.2                  0.0         99.8
+  i-065716fba0e08a351   t3.large   1b   4 hours             0.2                  0.0         99.8
 ```
 
 For information about the server and operating system metrics shown, see [Instance metrics](health-enhanced-metrics.md).
@@ -210,11 +210,11 @@ WebServer                                                                       
   i-e81cca40    141.2    1412      0      0      0    0.003    0.002    0.001   0.001   0.000
 
   instance-id   type       az   running     load 1  load 5      user%  nice%  system%  idle%   iowait%                             cpu
-  i-bb65c145    t2.micro   1a   12 mins        0.0    0.03        0.2    0.0      0.0   99.7       0.1
-  i-ba65c144    t2.micro   1a   12 mins        0.0    0.03        0.3    0.0      0.0   99.7       0.0
-  i-f6a2d525    t2.micro   1b   12 mins        0.0    0.04        0.1    0.0      0.0   99.9       0.0
-  i-e8a2d53b    t2.micro   1b   12 mins       0.01    0.04        0.2    0.0      0.0   99.7       0.1
-  i-e81cca40    t2.micro   1c   1 hour         0.0    0.01        0.2    0.0      0.1   99.6       0.1
+  i-bb65c145    t3.micro   1a   12 mins        0.0    0.03        0.2    0.0      0.0   99.7       0.1
+  i-ba65c144    t3.micro   1a   12 mins        0.0    0.03        0.3    0.0      0.0   99.7       0.0
+  i-f6a2d525    t3.micro   1b   12 mins        0.0    0.04        0.1    0.0      0.0   99.9       0.0
+  i-e8a2d53b    t3.micro   1b   12 mins       0.01    0.04        0.2    0.0      0.0   99.7       0.1
+  i-e81cca40    t3.micro   1c   1 hour         0.0    0.01        0.2    0.0      0.1   99.6       0.1
 
   instance-id   status     id   version              ago                                                                   deployments
   i-bb65c145    Deployed   1    Sample Application   12 mins

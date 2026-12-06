@@ -10,7 +10,7 @@ By default, Elastic Beanstalk configures the proxy to forward requests to your a
 The port that your application listens on doesn't affect the port that the NGINX server listens to receive requests from the load balancer.
 
 **Configuring the proxy server on your platform version**  
-All AL2023/AL2 platforms support a uniform proxy configuration feature. For more information about configuring the proxy server on your platform versions running AL2023/AL2, see [Reverse proxy configuration](platforms-linux-extend.proxy.md). 
+All AL2023 platforms support a uniform proxy configuration feature. For more information about configuring the proxy server on your platform versions running AL2023, see [Reverse proxy configuration](platforms-linux-extend.proxy.md). 
 
 ## Configuring the proxy on Amazon Linux AMI (preceding Amazon Linux 2)
 <a name="nodejs-platform-proxy.alami"></a>
@@ -18,7 +18,7 @@ All AL2023/AL2 platforms support a uniform proxy configuration feature. For more
 If your Elastic Beanstalk Node.js environment uses an Amazon Linux AMI platform version (preceding Amazon Linux 2), read the information in this section.
 
 **Notes**  
-The information in this topic only applies to platform branches based on Amazon Linux AMI (AL1). AL2023/AL2 platform branches are incompatible with previous Amazon Linux AMI (AL1) platform versions and *require different configuration settings*.
+The information in this topic only applies to platform branches based on Amazon Linux AMI (AL1). AL2023 platform branches are incompatible with previous Amazon Linux AMI (AL1) platform versions and *require different configuration settings*.
  On [July 18, 2022](https://docs.aws.amazon.com/elasticbeanstalk/latest/relnotes/release-2022-07-18-linux-al1-retire.html), Elastic Beanstalk set the status of all platform branches based on Amazon Linux AMI (AL1) to **retired**. For more information about migrating to a current and fully supported Amazon Linux 2023 platform branch, see [Migrating your Elastic Beanstalk Linux application to Amazon Linux 2023](using-features.migration-al.md).
 
 ### Extending and overriding the default proxy configuration — Amazon Linux AMI (AL1)
@@ -30,7 +30,7 @@ To extend the default configuration, add `.conf` files to `/etc/nginx/conf.d` wi
 
 The Node.js platform sets the PORT environment variable to the port that the proxy server passes traffic to. Read this variable in your code to configure the port for your application.
 
-```
+```javascript
     var port = process.env.PORT || 3000;
 
     var server = app.listen(port, function () {
@@ -43,7 +43,7 @@ The default NGINX configuration forwards traffic to an upstream server that's na
 **Example .ebextensions/proxy.config**  
 The following example removes the default configuration and adds a custom configuration that forwards traffic to port 5000, instead of 8081.  
 
-```
+```yaml
 files:
   /etc/nginx/conf.d/proxy.conf:
     mode: "000644"

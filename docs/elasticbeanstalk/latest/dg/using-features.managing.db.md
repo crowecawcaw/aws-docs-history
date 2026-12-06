@@ -53,7 +53,7 @@ You can configure the following options:
 + **Snapshot** – Choose an existing database snapshot. Elastic Beanstalk restores the snapshot and adds it to your environment. The default value is **None**. When the value is **None**, you can configure a new database using the other settings on this page.
 + **Engine** – Choose a database engine.
 + **Engine version** – Choose a specific version of the database engine.
-+ **Instance class** – Choose the DB instance class. For information about DB instance classes, see [https://aws.amazon.com/rds/](http://aws.amazon.com/rds/).
++ **Instance class** – Choose the DB instance class. For information about DB instance classes, see [https://aws.amazon.com/rds/](https://aws.amazon.com/rds/).
 + **Storage** – Choose the amount of storage to provision for your database. You can increase allocated storage later, but you can't decrease it. For information about storage allocation, see [Features](https://aws.amazon.com/rds/#features).
 + **Username** – Enter a user name of your choice using a combination of only numbers and letters.
 + **Password** – Enter a password of your choice containing 8–16 printable ASCII characters (excluding `/`, `\`, and `@`).
@@ -116,7 +116,7 @@ You can configure your environment's database instance using [configuration file
 
 **Example .ebextensions/db-instance-options.config**  
 
-```
+```yaml
 option_settings:
   aws:rds:dbinstance:
     DBAllocatedStorage: 100
@@ -126,7 +126,7 @@ If you want to configure DB instance properties that Elastic Beanstalk doesn't s
 
 **Example .ebextensions/db-instance-properties.config**  
 
-```
+```yaml
 Resources:
   AWSEBRDSDatabase:
     Type: AWS::RDS::DBInstance
@@ -218,7 +218,7 @@ Follow these steps to decouple the database from your Elastic Beanstalk environm
 1. If you want to change the deletion policy, set up a configuration file in the following format. In this example, the deletion policy is set to retain.  
 **Example**  
 
-   ```
+   ```yaml
    option_settings:
      aws:rds:dbinstance:
        DBDeletionPolicy: {{Retain}}
@@ -229,7 +229,7 @@ Follow these steps to decouple the database from your Elastic Beanstalk environm
 1. Set up a configuration file to set `HasCoupledDatabase` to `false`.  
 **Example**  
 
-   ```
+   ```yaml
    option_settings:
      aws:rds:dbinstance:
        HasCoupledDatabase: {{false}}

@@ -2,7 +2,7 @@
 
 # Deploying a Node.js Express application to Elastic Beanstalk
 
-This section walks you through deploying a sample application to Elastic Beanstalk using the Elastic Beanstalk Command Line Interface (EB CLI) and then updating the application to use the [Express](http://expressjs.com/) framework. 
+This section walks you through deploying a sample application to Elastic Beanstalk using the Elastic Beanstalk Command Line Interface (EB CLI) and then updating the application to use the [Express](https://expressjs.com/) framework. 
 
 ## Prerequisites
 <a name="create_deploy_nodejs_express.prerequisites"></a>
@@ -94,7 +94,7 @@ After you've created an environment with a sample application, you can update it
 
 1. Run the `express` command. This generates `package.json`, `app.js`, and a few directories.
 
-   ```
+   ```bash
    ~/nodejs-example-express-rds$ express
    ```
 
@@ -104,13 +104,13 @@ If the **express** command doesn't work, you may not have installed the Express 
 
 1. Set up local dependencies.
 
-   ```
+   ```bash
    ~/nodejs-example-express-rds$ npm install
    ```
 
 1. (Optional) Verify the web app server starts up.
 
-   ```
+   ```bash
    ~/nodejs-example-express-rds$ npm start
    ```
 
@@ -127,7 +127,7 @@ If the **express** command doesn't work, you may not have installed the Express 
 
 1. Deploy the changes to your Elastic Beanstalk environment with the [**eb deploy**](eb3-deploy.md) command.
 
-   ```
+   ```bash
    ~/nodejs-example-express-rds$ eb deploy
    ```
 
@@ -141,7 +141,7 @@ Next, let's update the Express application to serve static files and add a new p
 
    **`nodejs-example-express-rds/.ebextensions/staticfiles.config`**
 
-   ```
+   ```yaml
    option_settings:
        aws:elasticbeanstalk:environment:proxy:staticfiles:
            /stylesheets: public/stylesheets
@@ -151,7 +151,7 @@ Next, let's update the Express application to serve static files and add a new p
 
 1. (Optional) To confirm that static mappings are configured correctly, comment out the static mapping configuration in `nodejs-example-express-rds/app.js`. This removes the mapping from the node application.
 
-   ```
+   ```javascript
    //  app.use(express.static(path.join(__dirname, 'public'))); 
    ```
 
@@ -161,7 +161,7 @@ Next, let's update the Express application to serve static files and add a new p
 
 1. Add `nodejs-example-express-rds/routes/hike.js`. Type the following:
 
-   ```
+   ```javascript
    exports.index = function(req, res) {
     res.render('hike', {title: 'My Hiking Log'});
    };
@@ -174,13 +174,13 @@ Next, let's update the Express application to serve static files and add a new p
 
    First, add the following line to add a `require` for this route:
 
-   ```
+   ```javascript
    var hike = require('./routes/hike');
    ```
 
    Your file should look similar to the following snippet:
 
-   ```
+   ```javascript
    var express = require('express');
    var path = require('path');
    var hike = require('./routes/hike');
@@ -188,14 +188,14 @@ Next, let's update the Express application to serve static files and add a new p
 
    Then, add the following two lines to `nodejs-example-express-rds/app.js` after `var app = express();`
 
-   ```
+   ```javascript
    app.get('/hikes', hike.index);
    app.post('/add_hike', hike.add_hike);
    ```
 
    Your file should look similar to the following snippet:
 
-   ```
+   ```javascript
    var app = express();
    app.get('/hikes', hike.index);
    app.post('/add_hike', hike.add_hike);
@@ -203,13 +203,13 @@ Next, let's update the Express application to serve static files and add a new p
 
 1. Copy `nodejs-example-express-rds/views/index.jade` to `nodejs-example-express-rds/views/hike.jade`. 
 
-   ```
+   ```bash
    ~/nodejs-example-express-rds$ cp views/{{index.jade views/hike.jade}}
    ```
 
 1. Deploy the changes with the [**eb deploy**](eb3-deploy.md) command.
 
-   ```
+   ```bash
    ~/nodejs-example-express-rds$ eb deploy
    ```
 
@@ -246,13 +246,13 @@ In this next step we update the application to use Amazon RDS for MySQL.
 
 1. Run **npm install**.
 
-   ```
+   ```bash
    ~/nodejs-example-express-rds$ npm install
    ```
 
 1. Update `app.js` to connect to the database, create a table, and insert a single default hiking log. Every time this app is deployed it will drop the previous hikes table and recreate it.
 
-   ```
+   ```javascript
    /**
     * Module dependencies.
     */
@@ -338,7 +338,7 @@ In this next step we update the application to use Amazon RDS for MySQL.
 
 1. Add the following content to `routes/hike.js`. This will enable the routes to insert new hiking logs into the *HIKES* database.
 
-   ```
+   ```javascript
    const uuid = require('node-uuid');
    exports.index = function(req, res) {
      res.app.get('connection').query( 'SELECT * FROM HIKES', function(err,
@@ -367,7 +367,7 @@ In this next step we update the application to use Amazon RDS for MySQL.
 
 1. Replace the content of `routes/index.js` with the following:
 
-   ```
+   ```javascript
    /*
     * GET home page.
     */
@@ -379,7 +379,7 @@ In this next step we update the application to use Amazon RDS for MySQL.
 
 1. Add the following jade template to `views/hike.jade` to provide the user interface for adding hiking logs.
 
-   ```
+   ```text
    extends layout
    
    block content
@@ -433,7 +433,7 @@ In this next step we update the application to use Amazon RDS for MySQL.
 
 1. Deploy the changes with the [**eb deploy**](eb3-deploy.md) command.
 
-   ```
+   ```bash
    ~/nodejs-example-express-rds$ eb deploy
    ```
 
@@ -444,7 +444,7 @@ If you're done working with Elastic Beanstalk, you can terminate your environmen
 
 Use the **eb terminate** command to terminate your environment and all of the resources that it contains.
 
-```
+```bash
 ~/nodejs-example-express-rds$ eb terminate
 The environment "nodejs-example-express-rds-env" and all associated instances will be terminated.
 To confirm, type the environment name: nodejs-example-express-rds-env

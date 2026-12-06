@@ -12,7 +12,7 @@ All of the instance types in the configuration for a given Elastic Beanstalk env
 Elastic Beanstalk regularly adds support for new compatible instance types after Amazon EC2 introduces them. For information about instance types that are available, see [Instance types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html) in the *Amazon EC2 User Guide*.
 
 **Note**  
-Elastic Beanstalk now offers support for Graviton on all of the latest Amazon Linux 2 platforms across all AWS Graviton supported Regions. For more information about creating an Elastic Beanstalk environment with arm64 based instances types, see [Configuring Amazon EC2 instances using the Elastic Beanstalk console](using-features.managing.ec2.console.md).  
+Elastic Beanstalk offers support for Graviton on all AL2023 platforms across all AWS Graviton supported Regions. For more information about creating an Elastic Beanstalk environment with arm64 based instances types, see [Configuring Amazon EC2 instances using the Elastic Beanstalk console](using-features.managing.ec2.console.md).  
 Create new environments that run Amazon EC2 instances on arm64 architecture and migrate your existing applications to them with the [deployment options](using-features.deploy-existing-version.md) in Elastic Beanstalk.   
   
 To learn more about Graviton arm64 based processors, see these AWS resources:  

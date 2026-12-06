@@ -2,7 +2,7 @@
 
 # Using the ECS managed Docker platform branch in Elastic Beanstalk
 
-This topic provides an overview of the Elastic Beanstalk ECS managed Docker platform branches for Amazon Linux 2 and Amazon Linux 2023. It also provides configuration information that's specific to the Docker ECS managed platform. 
+This topic provides an overview of the Elastic Beanstalk ECS managed Docker platform branch for Amazon Linux 2023. It also provides configuration information that's specific to the Docker ECS managed platform. 
 
 **Migration from Multi-container Docker on AL1**  
 On [July 18, 2022](https://docs.aws.amazon.com/elasticbeanstalk/latest/relnotes/release-2022-07-18-linux-al1-retire.html), Elastic Beanstalk set the status of all platform branches based on Amazon Linux AMI (AL1) to **retired**. Although this chapter provides configuration information for this retired platform, we strongly recommend that you migrate to the latest supported platform branch. If you're presently using the retired *Multi-container Docker running on AL1* platform branch, you can migrate to the latest *ECS Running on AL2023* platform branch. The latest platform branch supports all of the features from the discontinued platform branch. No changes to the source code are required. For more information, see [Migrating your Elastic Beanstalk application from ECS managed Multi-container Docker on AL1 to ECS on Amazon Linux 2023](migrate-to-ec2-AL2-platform.md).
@@ -69,4 +69,4 @@ To configure Elastic Beanstalk to authenticate to a private repository, include 
 ## Extending ECS based Docker platforms for Elastic Beanstalk
 <a name="create_deploy_docker_ecs_extending_linux"></a>
 
-Elastic Beanstalk offers extensibility features that enable you to apply your own commands, scripts, software, and configurations to your application deployments. The deployment workflow for the *ECS AL2 and AL2023* platform branches varies slightly from the other Linux based platforms. For more information, see [Instance deployment workflow for ECS running on Amazon Linux 2 and later](platforms-linux-extend.workflow.ecs-al2.md). 
+Elastic Beanstalk offers extensibility features that enable you to apply your own commands, scripts, software, and configurations to your application deployments. The deployment workflow for the *ECS AL2023* platform branch varies slightly from the other Linux based platforms. For more information, see [Instance deployment workflow for ECS running on Amazon Linux 2023](platforms-linux-extend.workflow.ecs-al2.md). 

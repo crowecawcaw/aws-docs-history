@@ -149,10 +149,10 @@ If the EB CLI does not find the configuration locally, it looks in the Elastic B
 
 The EB CLI **eb create** command has several [options](eb3-create.md#eb3-createoptions) that you can use to set configuration options during environment creation. You can use these options to add an RDS database to your environment, configure a VPC, or override [recommended values](command-options.md#configuration-options-recommendedvalues).
 
-For example, the EB CLI uses the `t2.micro` instance type by default. To choose a different instance type, use the `--instance_type` option.
+For example, to use an instance type other than the Elastic Beanstalk default, use the `--instance_type` option.
 
 ```
-$ eb create my-env --instance_type {{t2.medium}}
+$ eb create my-env --instance_type {{t3.medium}}
 ```
 
 To create an Amazon RDS database instance and attach it to your environment, use the `--database` options.

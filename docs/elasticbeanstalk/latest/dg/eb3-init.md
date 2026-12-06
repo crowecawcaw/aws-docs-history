@@ -33,7 +33,7 @@ To use **eb init** to create a new key pair, you must have `ssh-keygen` installe
 | `-i`<br />`--interactive` | Forces EB CLI to prompt you to provide a value for every **eb init** command option. The `init` command prompts you to provide values for **eb init** command options that do not have a (default) value. After the first time you run the **eb init** command in a directory, EB CLI might not prompt you about any command options. Therefore, use the `--interactive` option when you want to change a setting that you previously set.  |  | 
 | `-k` {{keyname}}<br />`--keyname` {{keyname}} | The name of the Amazon EC2 key pair to use with the Secure Shell (SSH) client to securely log in to the Amazon EC2 instances running your Elastic Beanstalk application. |  | 
 | `--modules {{folder-1 folder-2}}` | List of child directories to initialize. Only for use with [Compose Environments](ebcli-compose.md). |  | 
-| `-p` {{platform-version}}<br /> `--platform` {{platform-version}} | The [platform version](concepts.platforms.md) to use. You can specify a platform, a platform and version, a platform branch, a solution stack name, or a solution stack ARN. For example:+  `php`, `PHP`, `node.js` – The latest platform version for the specified platform <br />+  `php-7.2`, `"PHP 7.2"` – The recommended (typically latest) PHP 7.2 platform version <br />+  `"PHP 7.2 running on 64bit Amazon Linux"` – The recommended (typically latest) PHP platform version in this platform branch <br />+  `"64bit Amazon Linux 2017.09 v2.6.3 running PHP 7.1"` – The PHP platform version specified by this solution stack name <br />+  `"arn:aws:elasticbeanstalk:us-east-2::platform/PHP 7.1 running on 64bit Amazon Linux/2.6.3"` – The PHP platform version specified by this solution stack ARN <br />Use [`eb platform list`](eb3-platform.md) to get a list of available configurations.<br />Specify the `--platform` option to skip interactive configuration. When you specify this option, then EB CLI does not prompt you for values for any other options. Instead, it assumes default values for each option. You can specify options for anything for which you do not want to use default values.  |  | 
+| `-p` {{platform-version}}<br /> `--platform` {{platform-version}} | The [platform version](concepts.platforms.md) to use. You can specify a platform, a platform and version, a platform branch, a solution stack name, or a solution stack ARN. For example:+  `php`, `PHP`, `node.js` – The latest platform version for the specified platform <br />+  `php-8.4`, `"PHP 8.4"` – The recommended (typically latest) PHP 8.4 platform version <br />+  `"PHP 8.4 running on 64bit Amazon Linux 2023"` – The recommended (typically latest) PHP platform version in this platform branch <br />+  `"64bit Amazon Linux 2023 v4.14.0 running PHP 8.4"` – The PHP platform version specified by this solution stack name <br />+  `"arn:aws:elasticbeanstalk:us-east-2::platform/PHP 8.4 running on 64bit Amazon Linux 2023/4.14.0"` – The PHP platform version specified by this solution stack ARN <br />Use [`eb platform list`](eb3-platform.md) to get a list of available configurations.<br />Specify the `--platform` option to skip interactive configuration. When you specify this option, then EB CLI does not prompt you for values for any other options. Instead, it assumes default values for each option. You can specify options for anything for which you do not want to use default values.  |  | 
 | `--source codecommit/{{repository-name}}/{{branch-name}}` | CodeCommit repository and branch. |  | 
 | `-﻿-﻿tags {{key1}}={{value1}}[,{{key2}}={{value2}} ...]` | Tag your application. Tags are specified as a comma-separated list of `key=value` pairs.<br />For more details, see [Tagging applications](applications-tagging.md). | 
 | [Common options](eb3-cmd-options.md) |  |  | 
@@ -53,7 +53,7 @@ If successful, the command guides you through setting up a new Elastic Beanstalk
 
 The following example request initializes EB CLI and prompts you to enter information about your application. Replace {{placeholder}} text with your own values.
 
-```
+```bash
 $ eb init -i
 Select a default region
 1) us-east-1 : US East (N. Virginia)
@@ -80,12 +80,10 @@ It appears you are using PHP. Is this correct?
 (y/n): {{y}}
 
 Select a platform branch.
-1) PHP 7.2 running on 64bit Amazon Linux
-2) PHP 7.1 running on 64bit Amazon Linux (Deprecated)
-3) PHP 7.0 running on 64bit Amazon Linux (Deprecated)
-4) PHP 5.6 running on 64bit Amazon Linux (Deprecated)
-5) PHP 5.5 running on 64bit Amazon Linux (Deprecated)
-6) PHP 5.4 running on 64bit Amazon Linux (Deprecated)
+1) PHP 8.5 running on 64bit Amazon Linux 2023
+2) PHP 8.4 running on 64bit Amazon Linux 2023
+3) PHP 8.3 running on 64bit Amazon Linux 2023
+4) PHP 8.2 running on 64bit Amazon Linux 2023
 (default is 1): {{1}}
 Do you want to set up SSH for your instances?
 (y/n): {{y}}

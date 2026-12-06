@@ -2,7 +2,7 @@
 
 # Tutorials and samples
 
-Language and framework specific tutorials are spread throughout the AWS Elastic Beanstalk Developer Guide. New and updated tutorials are added to this list as they are published. The most recent updates are shown first.
+Language and framework specific tutorials are spread throughout the AWS Elastic Beanstalk Developer Guide. New and updated tutorials are added to this list as they are published.
 
 These tutorials are targeted at intermediate users and may not contain instructions for basic steps such as signing up for AWS. If this is your first time using AWS or Elastic Beanstalk, check out the [Getting Started walkthrough](GettingStarted.md) to get your first Elastic Beanstalk environment up and running.
 + **Ruby on Rails** - [Deploying a rails application to Elastic Beanstalk](ruby-rails-tutorial.md)
@@ -40,6 +40,6 @@ More involved sample applications that show the use of additional web frameworks
 
   The application uses features of the Java SE platform to download dependencies and build on-instance, minimizing the size of the souce bundle. The application also includes nginx configuration files that override the default configuration to serve the frontend web app statically on port 80 through the proxy, and route requests to paths under `/api` to the API running on `localhost:5000`.
 + **[Does it Have Snakes?](https://github.com/awslabs/eb-tomcat-snakes)** - Tomcat application that shows the use of RDS in a Java EE web application in Elastic Beanstalk. The project shows the use of Servlets, JSPs, Simple Tag Support, Tag Files, JDBC, SQL, Log4J, Bootstrap, Jackson, and Elastic Beanstalk configuration files.
-+ **[Locust Load Generator ](https://github.com/awslabs/eb-locustio-sample)** - This project shows the use of Java SE platform features to install and run [Locust](http://locust.io/), a load generating tool written in Python. The project includes configuration files that install and configure Locust, a build script that configures a DynamoDB table, and a Procfile that runs Locust.
++ **[Locust Load Generator ](https://github.com/awslabs/eb-locustio-sample)** - This project shows the use of Java SE platform features to install and run [Locust](https://locust.io/), a load generating tool written in Python. The project includes configuration files that install and configure Locust, a build script that configures a DynamoDB table, and a Procfile that runs Locust.
 + **[Share Your Thoughts](https://github.com/awslabs/eb-demo-php-simple-app)** ([tutorial](php-ha-tutorial.md)) - PHP application that shows the use of MySQL on Amazon RDS, Composer, and configuration files.
 + **[A New Startup](https://github.com/awslabs/eb-node-express-sample)** ([tutorial](nodejs-dynamodb-tutorial.md)) - Node.js sample application that shows the use of DynamoDB, the AWS SDK for JavaScript in Node.js, npm package management, and configuration files.

@@ -78,7 +78,7 @@ Use this command to display the following information:
   + Virtual directories and their physical paths
   + Authentication settings
 
-```
+```powershell
 PS C:\migrations_workspace >  eb migrate explore
 Default Web Site
 Site2
@@ -86,7 +86,7 @@ site3
 router
 ```
 
-```
+```powershell
 PS C:\migrations_workspace >  eb migrate explore --verbose
 1: Default Web Site:
   - Bindings:
@@ -126,14 +126,14 @@ The **eb migrate cleanup** subcommand manages migration artifacts with the follo
 + Removing older migration directories
 + Maintaining critical configuration files
 
-```
+```powershell
 PS C:\migrations_workspace >   eb migrate cleanup
 Are you sure you would like to cleanup older artifacts within `./migrations/`? (y/N):
 ```
 
 Use `--force` to skip confirmation prompts during cleanup.
 
-```
+```powershell
 PS C:\migrations_workspace >   eb migrate cleanup --force
 ```
 
@@ -159,7 +159,7 @@ None of these options are required. If you run **eb migrate** without any option
 | `-i` {{instance-type}}<br />or<br />`--instance-type` {{instance-type}} | The Amazon EC2 instance type for your Elastic Beanstalk environment.<br />Type: String<br />Default: c5.2xlarge<br />For available instance types, see [Amazon EC2 instance types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html) in the *Amazon EC2 User Guide*. | 
 | `-in`<br />or<br />`--interactive` | Force interactive mode for the migration process.<br />Prompts for configuration values even when defaults are available. | 
 | `-k` {{key-name}}<br />or<br />`--keyname` {{key-name}} | Amazon EC2 key pair to enable RDP access to environment instances.<br />Useful for investigating instance-level issues not visible in logs.<br />Valid values: An existing key pair name registered with Amazon EC2 | 
-| `-p` {{platform-version}}<br />or<br />`--platform` {{platform-version}} | Elastic Beanstalk platform runtime for the environment. If not specified, automatically detected from host Windows Server version.<br />Example: `"64bit Windows Server 2016 v2.16.2 running IIS 10.0"`<br />For a list of available platform versions, use [eb platform list](eb3-platform.md#eb3-platform-list). | 
+| `-p` {{platform-version}}<br />or<br />`--platform` {{platform-version}} | Elastic Beanstalk platform runtime for the environment. If not specified, automatically detected from host Windows Server version.<br />Example: `"64bit Windows Server 2025 v2.23.8 running IIS 10.0"`<br />For a list of available platform versions, use [eb platform list](eb3-platform.md#eb3-platform-list). | 
 | `--remote` | Indicates to execute the migration in remote mode. This option allows execution from a bastion host, which connects to the target server that contains the application and configurations to be migrated to Elastic Beanstalk. Running from the bastion server, `eb migrate` discovers configurations, stages migration logic on the bastion host, then deploys your application to a new Elastic Beanstalk environment. <br />This option eliminates the need to install the EB CLI and Python on the Windows server that you need to migrate. You install Python and the EB CLI on a bastion host instead, where you run the **eb migrate** command with the `--remote` option. Use the `--target-ip` option to specify the host with the IIS configurations to migrate.<br />Must be used with `--target-ip`, `--username`, and `--password`. | 
 | `--target-ip` {{ip-address}} | Public IP address of the remote Windows machine that contains the IIS servers to be migrated.<br />Required when using `--remote`. Can only be specified when using `--remote`. | 
 | `--username` {{username}} | Username of the user profile to access the remote Windows machine that contains the IIS servers to be migrated.<br />Required when using `--remote`. Can only be specified when using `--remote`. | 
@@ -202,7 +202,7 @@ For issues during migration, use the [**eb events**](eb3-events.md) and [**eb he
 
 Basic migration in interactive mode:
 
-```
+```powershell
 PS C:\migrations_workspace >  eb migrate
 Identifying VPC configuration of this EC2 instance (i-0123456789abcdef0):
   id: vpc-1234567890abcdef0
@@ -224,7 +224,7 @@ Environment details for: EBMigratedEnv
   Region: us-west-2
   Deployed Version: app-230320_153045
   Environment ID: e-abcdef1234
-  Platform: 64bit Windows Server 2019 v2.7.0 running IIS 10.0
+  Platform: 64bit Windows Server 2025 v2.23.8 running IIS 10.0
   Tier: WebServer-Standard-1.0
   CNAME: ebmigratedenv.us-west-2.elasticbeanstalk.com
   Updated: 2023-03-20 15:30:45
@@ -232,7 +232,7 @@ Environment details for: EBMigratedEnv
 
 Migrating specific sites with custom configuration:
 
-```
+```powershell
 PS C:\migrations_workspace >  eb migrate `
     --sites "Default Web Site,InternalAPI" `
     --application-name "CorporateApp" `
@@ -244,7 +244,7 @@ PS C:\migrations_workspace >  eb migrate `
 
 Creating migration archive without deployment:
 
-```
+```powershell
 PS C:\migrations_workspace >  eb migrate --archive-only
 Using .\migrations\latest to contain artifacts for this migration run.
 Generating source bundle for sites, applications, and virtual directories...
@@ -259,7 +259,7 @@ You can execute `eb init` and `eb create` from this directory to deploy to EB.
 
 Migration with custom VPC configuration using a JSON file:
 
-```
+```powershell
 PS C:\migrations_workspace >  cat vpc-config.json
 {
     "id": "vpc-1234567890abcdef0",
@@ -289,7 +289,7 @@ PS C:\migrations_workspace eb migrate `
 
 Migrating sites with SSL certificates and host headers:
 
-```
+```powershell
 PS C:\migrations_workspace >  eb migrate `
     --sites "SecurePortal" `
     --ssl-certificates "arn:aws:acm:region:account:certificate/cert1,arn:aws:acm:region:account:certificate/cert2" `
@@ -306,7 +306,7 @@ INFO: Creating host-based routing rules:
 
 Migration with EBS snapshot configuration:fo
 
-```
+```powershell
 PS C:\migrations_workspace >  eb migrate `
     --sites "Default Web Site" `
     --ebs-snapshots "snap-1234567890abcdef0" "snap-0987654321fedcba1" `
@@ -321,7 +321,7 @@ INFO: Configuring environment with specified EBS snapshots
 
 Handling sites with complex firewall rules:
 
-```
+```powershell
 PS C:\migrations_workspace >  eb migrate `
     --sites "Default Web Site,ReportingService" `
     --copy-firewall-config `
@@ -334,7 +334,7 @@ INFO: Creating corresponding security group rules
 
 Migration with custom IAM roles:
 
-```
+```powershell
 PS C:\migrations_workspace >  eb migrate `
     --sites "SecureApp" `
     --instance-profile "CustomInstanceProfile" `
@@ -346,7 +346,7 @@ PS C:\migrations_workspace >  eb migrate `
 
 Migrating IIS applications from a remote Windows server:
 
-```
+```powershell
 PS C:\migrations_workspace >  eb migrate `
     --remote `
     --target-ip "192.0.2.10" `
@@ -371,7 +371,7 @@ Environment details for: RemoteEnv
   Region: us-west-2
   Deployed Version: app-230320_153045
   Environment ID: e-abcdef1234
-  Platform: 64bit Windows Server 2019 v2.7.0 running IIS 10.0
+  Platform: 64bit Windows Server 2025 v2.23.8 running IIS 10.0
   Tier: WebServer-Standard-1.0
   CNAME: remoteenv.us-west-2.elasticbeanstalk.com
   Updated: 2023-03-20 15:30:45
@@ -379,7 +379,7 @@ Environment details for: RemoteEnv
 
 Remote migration with specific site selection:
 
-```
+```powershell
 PS C:\migrations_workspace >  eb migrate `
     --remote `
     --target-ip "192.0.2.10" `

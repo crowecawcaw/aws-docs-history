@@ -58,7 +58,7 @@ Install Node.js on your local machine by following [How to install Node.js](http
 
 Verify your Node.js installation by running the following command.
 
-```
+```bash
 ~$ node -v
 ```
 
@@ -67,7 +67,7 @@ Verify your Node.js installation by running the following command.
 
 Create a project directory.
 
-```
+```bash
 ~$ mkdir eb-nodejs
 ~$ cd eb-nodejs
 ```
@@ -76,7 +76,7 @@ Next, create an application that you'll deploy using Elastic Beanstalk. We'll cr
 
 **Example `~/eb-nodejs/server.js`**  
 
-```
+```javascript
 const http = require('node:http');
 
 const hostname = '127.0.0.1';
@@ -100,7 +100,7 @@ This application opens a listener on port 8080. Elastic Beanstalk forwards reque
 
 Run the following command to run your application locally.
 
-```
+```bash
 ~/eb-nodejs$ node server.js
 ```
 
@@ -121,15 +121,16 @@ Run the following commands to create an Elastic Beanstalk environment for this a
 
 1. Initialize your EB CLI repository with the **eb init** command.
 
-   ```
-   ~/eb-nodejs$ eb init -p node.js nodejs-tutorial --region us-east-2
+   ```bash
+   ~/eb-nodejs$ eb init -p "Node.js 26 running on 64bit Amazon Linux 2023" \
+       nodejs-tutorial --region us-east-2
    ```
 
-   This command creates an application named `nodejs-tutorial` and configures your local repository to create environments with the latest Node.js platform version.
+   This command creates an application named `nodejs-tutorial` and configures your local repository to create environments with the recommended platform version of the *Node.js 26 running on 64bit Amazon Linux 2023* platform branch.
 
 1. (Optional) Run **eb init** again to configure a default key pair so that you can use SSH to connect to the EC2 instance running your application.
 
-   ```
+   ```bash
    ~/eb-nodejs$ eb init
    Do you want to set up SSH for your instances?
    (y/n): y
@@ -140,20 +141,22 @@ Run the following commands to create an Elastic Beanstalk environment for this a
 
    Select a key pair if you have one already, or follow the prompts to create one. If you don't see the prompt or need to change your settings later, run **eb init -i**.
 
-1. Create an environment and deploy your application to it with **eb create**. Elastic Beanstalk automatically builds a zip file for your application and deploys it to an EC2 instance in the environment. After deploying your application, Elastic Beanstalk starts it on port 8080.
+1. Create an environment and deploy your application to it with **eb create**. The `--single` option creates a single-instance environment without a load balancer. Elastic Beanstalk automatically builds a zip file for your application and deploys it to an EC2 instance in the environment. After deploying your application, Elastic Beanstalk starts it on port 8080.
 
-   ```
-   ~/eb-nodejs$ eb create nodejs-env
+   ```bash
+   ~/eb-nodejs$ eb create nodejs-env --single
    ```
 
    It takes about five minutes for Elastic Beanstalk to create your environment.
+**Note**  
+A single-instance environment uses an Elastic IP address. If environment creation fails with the error `The maximum number of addresses has been reached`, release Elastic IP addresses that you don't use, or request a quota increase for Elastic IP addresses. Then terminate the failed environment and create it again.
 
 ## Step 4: Run your application on Elastic Beanstalk
 <a name="nodejs-quickstart-run-eb-ap"></a>
 
 When the process to create your environment completes, open your website with **eb open**.
 
-```
+```bash
 ~/eb-nodejs$ eb open
 ```
 
@@ -166,24 +169,27 @@ You can terminate your environment when you finish working with your application
 
 To terminate your Elastic Beanstalk environment with the EB CLI run the following command.
 
+```bash
+~/eb-nodejs$ eb terminate --all
 ```
-~/eb-nodejs$ eb terminate
-```
+
+The `--all` option terminates the environment and deletes the application, all of its application versions, and the source bundles that the EB CLI uploaded to Amazon S3. It also removes the `.elasticbeanstalk` directory from your project. When prompted, enter the application name to confirm. The command doesn't delete the Elastic Beanstalk Amazon S3 bucket, the Amazon EC2 instance profile, or the service role. You can keep them and reuse them for other environments.
 
 ## AWS resources for your application
 <a name="nodejs-quickstart-eb-resources"></a>
 
-You just created a single instance application. It serves as a straightforward sample application with a single EC2 instance, so it doesn't require load balancing or auto scaling. For single instance applications Elastic Beanstalk creates the following AWS resources:
+You just created a single-instance environment. It runs your application on one EC2 instance with no load balancer, and an Auto Scaling group keeps that instance running. For single-instance environments, Elastic Beanstalk creates the following AWS resources:
 + **EC2 instance** – An Amazon EC2 virtual machine configured to run web apps on the platform you choose.
 
   Each platform runs a different set of software, configuration files, and scripts to support a specific language version, framework, web container, or combination thereof. Most platforms use either Apache or nginx as a reverse proxy that processes web traffic in front of your web app, forwards requests to it, serves static assets, and generates access and error logs.
-+ **Instance security group** – An Amazon EC2 security group configured to allow incoming traffic on port 80. This resource lets HTTP traffic from the load balancer reach the EC2 instance running your web app. By default, traffic is not allowed on other ports.
++ **Instance security group** – An Amazon EC2 security group configured to allow incoming HTTP traffic on port 80 from anywhere. By default, traffic is not allowed on other ports.
++ **Elastic IP address** – A static public IP address that's attached to the EC2 instance.
++ **Auto Scaling group** – An Auto Scaling group with a minimum and maximum of one instance. It replaces the instance if it is terminated or becomes unavailable.
 + **Amazon S3 bucket** – A storage location for your source code, logs, and other artifacts that are created when you use Elastic Beanstalk.
-+ **Amazon CloudWatch alarms** – Two CloudWatch alarms that monitor the load on the instances in your environment and are triggered if the load is too high or too low. When an alarm is triggered, your Auto Scaling group scales up or down in response.
 + **CloudFormation stack** – Elastic Beanstalk uses CloudFormation to launch the resources in your environment and propagate configuration changes. The resources are defined in a template that you can view in the [CloudFormation console](https://console.aws.amazon.com/cloudformation).
 +  **Domain name** – A domain name that routes to your web app in the form *{{subdomain}}.{{region}}.elasticbeanstalk.com*. 
 
-Elastic Beanstalk manages all of these resources. When you terminate your environment, Elastic Beanstalk terminates all the resources that it contains.
+Elastic Beanstalk manages all of these resources. When you terminate your environment, Elastic Beanstalk terminates all of them except the Amazon S3 bucket.
 
 ## Next steps
 <a name="nodejs-quickstart-next-steps"></a>

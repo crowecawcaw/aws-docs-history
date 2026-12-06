@@ -60,7 +60,7 @@ You can specify these platform-specific options:
 The heap size in the Java virtual machine (JVM) determines how many objects your application can create in memory before *[garbage collection](https://docs.oracle.com/javase/8/docs/technotes/guides/vm/gctuning/introduction.html)* occurs. You can modify the** Initial JVM Heap Size** (`-Xms option`) and a **Maximum JVM Heap Size **(`-Xmx` option). A larger initial heap size allows more objects to be created before garbage collection occurs, but it also means that the garbage collector will take longer to compact the heap. The maximum heap size specifies the maximum amount of memory the JVM can allocate when expanding the heap during heavy activity.
 
 **Note**  
-The available memory depends on the Amazon EC2 instance type. For more information about the EC2 instance types available for your Elastic Beanstalk environment, see [Instance Types](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html) in the *Amazon Elastic Compute Cloud User Guide for Linux Instances*.
+The available memory depends on the Amazon EC2 instance type. For more information about the EC2 instance types available for your Elastic Beanstalk environment, see [Instance Types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html) in the *Amazon Elastic Compute Cloud User Guide for Linux Instances*.
 
 The *permanent generation* is a section of the JVM heap that stores class definitions and associated metadata. To modify the size of the permanent generation, type the new size in the **Maximum JVM PermGen Size** (`-XX:MaxPermSize`) option. This setting applies only to Java 7 and earlier. This option was deprecated in JDK 8 and superseded by the **MaxMetaspace Size** (`-XX:MaxMetaspaceSize`) option.
 
@@ -99,13 +99,13 @@ For more information about using Amazon RDS with your Java application, see [Add
 
 For Tomcat platform versions released prior to [March 26, 2025](https://docs.aws.amazon.com/elasticbeanstalk/latest/relnotes/release-2025-03-26-windows.html), environment variables are accessible using `System.getProperty()`. For example, you could read a property named `API_ENDPOINT` from a variable with the following code.
 
-```
+```java
 String endpoint = System.getProperty("API_ENDPOINT");
 ```
 
 Tomcat platform versions released on or after [March 26, 2025](https://docs.aws.amazon.com/elasticbeanstalk/latest/relnotes/release-2025-03-26-windows.html), can also use `System.getenv` to access plaintext environment variables. You can continue to use `System.getProperty` to access plaintext environment variables. However, [environment variables stored as secrets](AWSHowTo.secrets.env-vars.md) are only available using `System.getenv`. For example, you could read an environment variable named `API_KEY` with the following code.
 
-```
+```java
 String apiKey = System.getenv("API_KEY");
 ```
 
@@ -134,7 +134,7 @@ The following example configuration file shows the use of the Tomcat-specific co
 
 **Example .ebextensions/tomcat-settings.config**  
 
-```
+```yaml
 option_settings:
   aws:elasticbeanstalk:container:tomcat:jvmoptions:
     Xms: 512m
@@ -153,7 +153,7 @@ Elastic Beanstalk provides many configuration options for customizing your envir
 If your Elastic Beanstalk Tomcat environment uses an Amazon Linux AMI platform version (preceding Amazon Linux 2), read the additional information in this section.
 
 **Notes**  
-The information in this topic only applies to platform branches based on Amazon Linux AMI (AL1). AL2023/AL2 platform branches are incompatible with previous Amazon Linux AMI (AL1) platform versions and *require different configuration settings*.
+The information in this topic only applies to platform branches based on Amazon Linux AMI (AL1). AL2023 platform branches are incompatible with previous Amazon Linux AMI (AL1) platform versions and *require different configuration settings*.
  On [July 18, 2022](https://docs.aws.amazon.com/elasticbeanstalk/latest/relnotes/release-2022-07-18-linux-al1-retire.html), Elastic Beanstalk set the status of all platform branches based on Amazon Linux AMI (AL1) to **retired**. For more information about migrating to a current and fully supported Amazon Linux 2023 platform branch, see [Migrating your Elastic Beanstalk Linux application to Amazon Linux 2023](using-features.migration-al.md).
 
 ### Tomcat configuration namespaces — Amazon Linux AMI (AL1)
@@ -168,7 +168,7 @@ The following example configuration file shows the use of the proxy namespace co
 
 **Example .ebextensions/tomcat-settings.config**  
 
-```
+```yaml
 option_settings:
   aws:elasticbeanstalk:environment:proxy:
     GzipCompression: 'true'
@@ -182,7 +182,7 @@ To deploy `.ebextensions` configuration files, include them in your application 
 
 **Example**  
 
-```
+```bash
 zip -ur {{your_application.war}} .ebextensions
 ```
 

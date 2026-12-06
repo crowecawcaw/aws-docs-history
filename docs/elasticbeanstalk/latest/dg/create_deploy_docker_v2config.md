@@ -36,7 +36,7 @@ An array of container definitions.
 **authentication (optional)**  
 The location in Amazon S3 of a `.dockercfg` file that contains authentication data for a private repository.
 
-The *containerDefinitions* and *volumes * sections of `Dockerrun.aws.json` use the same formatting as the corresponding sections of an Amazon ECS task definition file. For more information about the task definition format and a full list of task definition parameters, see [Amazon ECS task definitions](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_defintions.html) in the *Amazon Elastic Container Service Developer Guide*.
+The *containerDefinitions* and *volumes * sections of `Dockerrun.aws.json` use the same formatting as the corresponding sections of an Amazon ECS task definition file. For more information about the task definition format and a full list of task definition parameters, see [Amazon ECS task definitions](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definitions.html) in the *Amazon Elastic Container Service Developer Guide*.
 
 ## Volume format
 <a name="create_deploy_docker_v2config_volume_format"></a>
@@ -45,7 +45,7 @@ The *volume* parameter creates volumes from either folders in the Amazon EC2 con
 
  Volumes are specified in the following format: 
 
-```
+```json
 "volumes": [
     {
       "name": "{{volumename}}",
@@ -67,7 +67,7 @@ For more details, see the `mountPoints` field in the *Container definition forma
 
 In order for your application to use Elastic Beanstalk [environment variables stored as secrets](AWSHowTo.secrets.env-vars.md), you'll need to specify a task execution IAM role. The role must grant the Amazon ECS container permission to make AWS API calls on your behalf using AWS Secrets Manager secrets or AWS Systems Manager Parameter Store parameters to reference sensitive data. For instructions to create a task execution IAM role with the required permissions for your account, see [Amazon ECS task execution IAM role ](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_execution_IAM_role.html) in the Amazon Elastic Container Service Developer Guide.
 
-```
+```json
 {
 "AWSEBDockerrunVersion": 2,
   "executionRoleArn": "arn:aws:iam::{{111122223333}}:role/ecsTaskExecutionRole",
@@ -194,12 +194,12 @@ The following examples combine the previous `iam:PassRole` example with the exam
 
 The following examples show a subset of parameters that are commonly used in the *containerDefinitions* section. More optional parameters are available.
 
-The Beanstalk platform creates an ECS *task definition*, which includes an ECS *container definition*. Beanstalk supports a sub-set of parameters for the ECS container definition. For more information, see [Container definitions](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html#container_definitions) in the *Amazon Elastic Container Service Developer Guide*.
+The Beanstalk platform creates an ECS *task definition*, which includes an ECS *container definition*. Beanstalk supports a sub-set of parameters for the ECS container definition. For more information, see [Container definitions](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html#container_definitions) in the *Amazon Elastic Container Service Developer Guide*.
 
 A `Dockerrun.aws.json` file contains an array of one or more container definition objects with the following fields:
 
 **name**  
-The name of the container. See [Standard Container Definition Parameters](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html#standard_container_definition_params) for information about the maximum length and allowed characters.
+The name of the container. See [Standard Container Definition Parameters](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html#standard_container_definition_params) for information about the maximum length and allowed characters.
 
 **image**  
 The name of a Docker image in an online Docker repository from which you're building a Docker container. Note these conventions:   
@@ -211,7 +211,7 @@ The name of a Docker image in an online Docker repository from which you're buil
 An array of environment variables to pass to the container.  
 For example, the following entry defines an environment variable with the name **Container** and the value **PHP**:  
 
-```
+```json
 "environment": [
   {
     "name": "Container",
@@ -234,7 +234,7 @@ Volumes from the Amazon EC2 container instance to mount, and the location on the
  Elastic Beanstalk creates log volumes on the container instance, one for each Docker container, at `/var/log/containers/{{containername}}`. These volumes are named `awseb-logs-{{containername}}` and should be mounted to the location within the container file structure where logs are written.   
 For example, the following mount point maps the nginx log location in the container to the Elastic Beanstalk–generated volume for the `nginx-proxy` container.   
 
-```
+```json
 {
   "sourceVolume": "awseb-logs-nginx-proxy",
   "containerPath": "/var/log/nginx"
@@ -250,7 +250,7 @@ List of containers to link to. Linked containers can discover each other and com
 **volumesFrom**  
 Mount all of the volumes from a different container. For example, to mount volumes from a container named `web`:  
 
-```
+```json
 "volumesFrom": [
   {
     "sourceContainer": "web"
@@ -267,7 +267,7 @@ Add the information about the Amazon S3 bucket that contains the authentication 
 
 Uses the following format:
 
-```
+```json
 "authentication": {
     "bucket": "{{amzn-s3-demo-bucket}}",
     "key": "{{mydockercfg}}"
@@ -281,7 +281,7 @@ For information about generating and uploading the authentication file, see [Aut
 
 The following snippet is an example that illustrates the syntax of the `Dockerrun.aws.json` file for an instance with two containers.
 
-```
+```json
 {
   "AWSEBDockerrunVersion": 2,
   "volumes": [

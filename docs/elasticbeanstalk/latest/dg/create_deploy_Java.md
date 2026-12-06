@@ -13,7 +13,7 @@ AWS Elastic Beanstalk supports two platforms for Java applications.
 + **Tomcat** – A platform based on *Apache Tomcat*, an open source web container for applications that use Java servlets and JavaServer Pages (JSPs) to serve HTTP requests. Tomcat facilitates web application development by providing multithreading, declarative security configuration, and extensive customization. Elastic Beanstalk has platform branches for each of Tomcat's current major versions. For more information, see [The Tomcat platform](java-tomcat-platform.md).
 + **Java SE** – A platform for applications that don't use a web container, or use one other than Tomcat, such as Jetty or GlassFish. You can include any library Java Archives (JARs) used by your application in the source bundle that you deploy to Elastic Beanstalk. For more information, see [The Java SE platform](java-se-platform.md).
 
-Recent branches of both the Tomcat and Java SE platforms are based on Amazon Linux 2 and later, and use *Corretto*—the AWS Java SE distribution. The names of these platform branches include the word *Corretto* instead of *Java*.
+Current branches of both the Tomcat and Java SE platforms are based on Amazon Linux 2023, and use *Corretto*—the AWS Java SE distribution. The names of these platform branches include the word *Corretto* instead of *Java*.
 
 For a list of current platform versions, see [Tomcat](https://docs.aws.amazon.com/elasticbeanstalk/latest/platforms/platforms-supported.html#platforms-supported.java) and [Java SE](https://docs.aws.amazon.com/elasticbeanstalk/latest/platforms/platforms-supported.html#platforms-supported.javase) in the *AWS Elastic Beanstalk Platforms* guide.
 

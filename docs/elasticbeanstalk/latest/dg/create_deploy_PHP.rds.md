@@ -44,12 +44,12 @@ For more information about configuring a database instance coupled with an Elast
 <a name="php-rds-drivers"></a>
 
 To use PHP Data Objects (PDO) to connect to the database, install the driver that matches the database engine that you chose.
-+ **MySQL** – [`PDO_MYSQL`](http://php.net/manual/en/ref.pdo-mysql.php)
-+ **PostgreSQL** – [`PDO_PGSQL`](http://php.net/manual/en/ref.pdo-pgsql.php)
-+ **Oracle** – [`PDO_OCI`](http://php.net/manual/en/ref.pdo-oci.php)
-+ **SQL Server** – [`PDO_SQLSRV`](http://php.net/manual/en/ref.pdo-sqlsrv.php)
++ **MySQL** – [`PDO_MYSQL`](https://php.net/manual/en/ref.pdo-mysql.php)
++ **PostgreSQL** – [`PDO_PGSQL`](https://php.net/manual/en/ref.pdo-pgsql.php)
++ **Oracle** – [`PDO_OCI`](https://php.net/manual/en/ref.pdo-oci.php)
++ **SQL Server** – [`PDO_SQLSRV`](https://php.net/manual/en/ref.pdo-sqlsrv.php)
 
-For more information, see [http://php.net/manual/en/pdo.installation.php](http://php.net/manual/en/pdo.installation.php).
+For more information, see [https://php.net/manual/en/pdo.installation.php](https://php.net/manual/en/pdo.installation.php).
 
 ## Connecting to a database with a PDO or MySQLi
 <a name="php-rds-connect"></a>
@@ -60,7 +60,7 @@ For a PDO, create a Data Source Name (DSN) from the host, port, and name. Pass t
 
 **Example Connect to an RDS database with PDO - MySQL**  
 
-```
+```php
 <?php
 $dbhost = $_SERVER['RDS_HOSTNAME'];
 $dbport = $_SERVER['RDS_PORT'];
@@ -81,7 +81,7 @@ For MySQLi, pass the hostname, user name, password, database name, and port to t
 
 **Example Connect to an RDS database with mysqli\_connect()**  
 
-```
+```php
 $link = new mysqli($_SERVER['RDS_HOSTNAME'], $_SERVER['RDS_USERNAME'], $_SERVER['RDS_PASSWORD'], $_SERVER['RDS_DB_NAME'], $_SERVER['RDS_PORT']);
 ```
 
@@ -92,7 +92,7 @@ For Symfony version 3.2 and newer, you can use `%env({{PROPERTY_NAME}})%` to set
 
 **Example app/config/parameters.yml**  
 
-```
+```yaml
 parameters:
     database_driver:   pdo_mysql
     database_host:     '%env(RDS_HOSTNAME)%'
@@ -102,14 +102,14 @@ parameters:
     database_password: '%env(RDS_PASSWORD)%'
 ```
 
-See [External Parameters (Symfony 3.4)](http://symfony.com/doc/3.4/configuration/external_parameters.html) for more information.
+See [External Parameters (Symfony 3.4)](https://symfony.com/doc/3.4/configuration/external_parameters.html) for more information.
 
 For earlier versions of Symfony, environment variables are only accessible if they start with `SYMFONY__`. This means that the Elastic Beanstalk-defined environment properties are not accessible, and you must define your own environment properties to pass the connection information to Symfony.
 
 To connect to a database with Symfony 2, [create an environment property](create_deploy_PHP.container.md#php-console-properties) for each parameter. Then, use `%{{property.name}}%` to access the Symfony-transformed variable in a configuration file. For example, an environment property named `SYMFONY__DATABASE__USER` is accessible as `database.user`.
 
-```
+```yaml
     database_user:     "%database.user%"
 ```
 
-See [External Parameters (Symfony 2.8)](http://symfony.com/doc/2.8/configuration/external_parameters.html) for more information.
+See [External Parameters (Symfony 2.8)](https://symfony.com/doc/2.8/configuration/external_parameters.html) for more information.

@@ -2,7 +2,7 @@
 
 # Deploying a Symfony application to Elastic Beanstalk
 
-[Symfony](http://symfony.com/) is an open-source framework for developing dynamic PHP web applications. This tutorial walks you through the process of generating a Symfony application and deploying it to an AWS Elastic Beanstalk environment.
+[Symfony](https://symfony.com/) is an open-source framework for developing dynamic PHP web applications. This tutorial walks you through the process of generating a Symfony application and deploying it to an AWS Elastic Beanstalk environment.
 
 **Topics**
 + [Prerequisites](#php-symfony-tutorial-prereqs)
@@ -81,7 +81,7 @@ The Amazon S3 bucket that Elastic Beanstalk creates is shared between environmen
 
 Composer can install Symfony and create a working project with one command:
 
-```
+```bash
 ~$ composer create-project symfony/website-skeleton eb-symfony
 ```
 
@@ -94,13 +94,13 @@ If you run into any issues installing Symfony, go to the [installation](https://
 
 Go to the project directory.
 
-```
+```bash
 ~$ cd eb-symfony
 ```
 
 Create a [source bundle](applications-sourcebundle.md) containing the files created by Composer. The following command creates a source bundle named `symfony-default.zip`. It excludes files in the `vendor` folder, which take up a lot of space and are not necessary for deploying your application to Elastic Beanstalk.
 
-```
+```bash
 eb-symfony$ zip ../symfony-default.zip -r * .[^.]* -x "vendor/*"
 ```
 
@@ -176,7 +176,7 @@ In this tutorial, you used the Elastic Beanstalk console to configure composer o
 
 **Example .ebextensions/composer.config**  
 
-```
+```yaml
 option_settings:
   aws:elasticbeanstalk:container:php:phpini:
     document_root: /public

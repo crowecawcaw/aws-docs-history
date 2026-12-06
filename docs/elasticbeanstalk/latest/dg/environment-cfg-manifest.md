@@ -32,7 +32,7 @@ OptionSettings:
     SystemType: enhanced
   aws:autoscaling:launchconfiguration:
     IamInstanceProfile: aws-elasticbeanstalk-ec2-role
-    InstanceType: t2.micro
+    InstanceType: t3.micro
     EC2KeyName: workstation-uswest2
   aws:autoscaling:updatepolicy:rollingupdate:
     RollingUpdateType: Health
@@ -62,12 +62,12 @@ The following keys are supported.
   ```
   SolutionStack: {{64bit Amazon Linux 2017.03 v2.5.0 running Java 8}}
   ```
-+ **OptionSettings** – [Configuration option](command-options.md) settings to apply to the environment. For example, the following entry sets the instance type to t2.micro.
++ **OptionSettings** – [Configuration option](command-options.md) settings to apply to the environment. For example, the following entry sets the instance type to t3.micro.
 
   ```
   OptionSettings:
     aws:autoscaling:launchconfiguration:
-      InstanceType: t2.micro
+      InstanceType: t3.micro
   ```
 + **Tags** – Up to 47 tags to apply to resources created within the environment.
 

@@ -66,7 +66,7 @@ Use the **Environment Properties** section to specify environment configuration 
 
 Inside the Node.js environment that runs in AWS Elastic Beanstalk, you can access the environment variables by running `process.env.ENV_VARIABLE`.
 
-```
+```javascript
 var endpoint = process.env.API_ENDPOINT
 ```
 
@@ -80,7 +80,7 @@ See [Environment variables and other software settings](environments-cfg-softwar
 The following console software configuration categories are supported only on an Elastic Beanstalk Node.js environment that uses an Amazon Linux AMI platform version (preceding Amazon Linux 2).
 
 **Notes**  
-The information in this topic only applies to platform branches based on Amazon Linux AMI (AL1). AL2023/AL2 platform branches are incompatible with previous Amazon Linux AMI (AL1) platform versions and *require different configuration settings*.
+The information in this topic only applies to platform branches based on Amazon Linux AMI (AL1). AL2023 platform branches are incompatible with previous Amazon Linux AMI (AL1) platform versions and *require different configuration settings*.
  On [July 18, 2022](https://docs.aws.amazon.com/elasticbeanstalk/latest/relnotes/release-2022-07-18-linux-al1-retire.html), Elastic Beanstalk set the status of all platform branches based on Amazon Linux AMI (AL1) to **retired**. For more information about migrating to a current and fully supported Amazon Linux 2023 platform branch, see [Migrating your Elastic Beanstalk Linux application to Amazon Linux 2023](using-features.migration-al.md).
 
 #### Container options — Amazon Linux AMI (AL1)
@@ -101,7 +101,7 @@ You can choose the proxy to use on the instances for your environment by using t
 
 **Example .ebextensions/nodejs-settings.config**  
 
-```
+```yaml
 option_settings:
   aws:elasticbeanstalk:environment:proxy:
     ProxyServer: apache
@@ -117,7 +117,7 @@ Elastic Beanstalk provides many configuration options for customizing your envir
 If your Elastic Beanstalk Node.js environment uses an Amazon Linux AMI platform version (preceding Amazon Linux 2), consider the specific configurations and recommendations in this section.
 
 **Notes**  
-The information in this topic only applies to platform branches based on Amazon Linux AMI (AL1). AL2023/AL2 platform branches are incompatible with previous Amazon Linux AMI (AL1) platform versions and *require different configuration settings*.
+The information in this topic only applies to platform branches based on Amazon Linux AMI (AL1). AL2023 platform branches are incompatible with previous Amazon Linux AMI (AL1) platform versions and *require different configuration settings*.
  On [July 18, 2022](https://docs.aws.amazon.com/elasticbeanstalk/latest/relnotes/release-2022-07-18-linux-al1-retire.html), Elastic Beanstalk set the status of all platform branches based on Amazon Linux AMI (AL1) to **retired**. For more information about migrating to a current and fully supported Amazon Linux 2023 platform branch, see [Migrating your Elastic Beanstalk Linux application to Amazon Linux 2023](using-features.migration-al.md).
 
 ### Node.js platform-specific configuration options — Amazon Linux AMI (AL1)
@@ -127,7 +127,7 @@ Elastic Beanstalk supports some platform-specific configurations options for Ama
 
 For proxy server, you can use an NGINX or Apache proxy server. You can set the `none` value to the `ProxyServer` option. With this setting, Elastic Beanstalk runs your application as standalone, not behind any proxy server. If your environment runs a standalone application, update your code to listen to the port that NGINX forwards traffic to.
 
-```
+```javascript
 var port = process.env.PORT || 8080;
 
 app.listen(port, function() {
@@ -168,7 +168,7 @@ The following configuration file tells Elastic Beanstalk to use `npm start` to r
 
 **Example .ebextensions/node-settings.config**  
 
-```
+```yaml
 option_settings:
   aws:elasticbeanstalk:container:nodejs: 
     NodeCommand: "npm start"

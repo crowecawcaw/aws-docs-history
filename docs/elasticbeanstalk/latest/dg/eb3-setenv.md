@@ -15,7 +15,7 @@ Sets [environment properties](environments-cfg-softwaresettings.md) for the defa
 You can include as many properties as you want, but the total size of all properties cannot exceed 4096 bytes. You can delete a variable by leaving the value blank. See [Configuring environment properties (environment variables)](environments-cfg-softwaresettings.md#environments-cfg-softwaresettings-console) for limits.
 
 **Note**  
-If the `value` contains a [special character](http://tldp.org/LDP/abs/html/special-chars.html), you must escape that character by preceding it with a `\` character.
+If the `value` contains a [special character](https://tldp.org/LDP/abs/html/special-chars.html), you must escape that character by preceding it with a `\` character.
 
 ## Options
 <a name="eb3-setenvoptions"></a>
@@ -37,7 +37,7 @@ If successful, the command displays that the environment update succeeded.
 
 The following example sets the environment variable ExampleVar.
 
-```
+```bash
 $ eb setenv ExampleVar=ExampleValue
 2018-07-11 21:05:25    INFO: Environment update is starting.
 2018-07-11 21:05:29    INFO: Updating environment tmp-dev's configuration settings.
@@ -47,6 +47,6 @@ $ eb setenv ExampleVar=ExampleValue
 
 The following command sets multiple environment properties. It adds the environment property named `foo` and sets its value to `bar`, changes the value of the `JDBC_CONNECTION_STRING` property, and deletes the `PARAM4` and `PARAM5` properties.
 
-```
+```bash
 $ eb setenv foo=bar JDBC_CONNECTION_STRING=hello PARAM4= PARAM5=
 ```

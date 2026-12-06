@@ -63,7 +63,7 @@ None of these options are required. If you run **eb create** without any options
 | `--modules` {{component-a component-b}} | A list of component environments to create. This is only for use with [Compose Environments](ebcli-compose.md). | 
 | `-sb`<br />or<br />`--on-demand-base-capacity` | The minimum number of On-Demand Instances that your Auto Scaling group provisions before considering Spot Instances as your environment scales up.<br />This option can only be specified with the `--enable-spot` option. For more information, see [Auto Scaling group](using-features.managing.as.md).<br />Type: Number (integer)<br />Default: `0`<br />Valid values: `0` to `--max-instances` (when absent: `MaxSize` option in [`aws:autoscaling:asg`](command-options-general.md#command-options-general-autoscalingasg) namespace) | 
 | `-sp`<br />or<br />`--on-demand-above-base-capacity` | The percentage of On-Demand Instances as part of additional capacity that your Auto Scaling group provisions that's more than the number of instances that's specified by the `--on-demand-base-capacity` option.<br />This option can only be specified with the `--enable-spot` option. For more details, see [Auto Scaling group](using-features.managing.as.md).<br />Type: Number (integer)<br />Default: `0` for a single-instance environment; `70` for a load-balanced environment<br />Valid values: `0` to `100` | 
-| `-p` {{platform-version}}<br />or<br />`--platform` {{platform-version}} | The [platform version](concepts.platforms.md) to use. You can specify a platform, a platform and version, a platform branch, a solution stack name, or a solution stack ARN. For example:+  `php`, `PHP`, `node.js` – The latest platform version for the specified platform <br />+  `php-7.2`, `"PHP 7.2"` – The recommended (typically latest) PHP 7.2 platform version <br />+  `"PHP 7.2 running on 64bit Amazon Linux"` – The recommended (typically latest) PHP platform version in this platform branch <br />+  `"64bit Amazon Linux 2017.09 v2.6.3 running PHP 7.1"` – The PHP platform version specified by this solution stack name <br />+  `"arn:aws:elasticbeanstalk:us-east-2::platform/PHP 7.1 running on 64bit Amazon Linux/2.6.3"` – The PHP platform version specified by this solution stack ARN <br />Use [`eb platform list`](eb3-platform.md) to get a list of available configurations.<br />If you specify the `--platform` option, it overrides the value that was provided during `eb init`. | 
+| `-p` {{platform-version}}<br />or<br />`--platform` {{platform-version}} | The [platform version](concepts.platforms.md) to use. You can specify a platform, a platform and version, a platform branch, a solution stack name, or a solution stack ARN. For example:+  `php`, `PHP`, `node.js` – The latest platform version for the specified platform <br />+  `php-8.4`, `"PHP 8.4"` – The recommended (typically latest) PHP 8.4 platform version <br />+  `"PHP 8.4 running on 64bit Amazon Linux 2023"` – The recommended (typically latest) PHP platform version in this platform branch <br />+  `"64bit Amazon Linux 2023 v4.14.0 running PHP 8.4"` – The PHP platform version specified by this solution stack name <br />+  `"arn:aws:elasticbeanstalk:us-east-2::platform/PHP 8.4 running on 64bit Amazon Linux 2023/4.14.0"` – The PHP platform version specified by this solution stack ARN <br />Use [`eb platform list`](eb3-platform.md) to get a list of available configurations.<br />If you specify the `--platform` option, it overrides the value that was provided during `eb init`. | 
 | `-pr`<br />or<br />`--process` | Preprocess and validate the environment manifest and configuration files in the source bundle. Validating configuration files can identify issues prior to deploying the application version to an environment. | 
 | `-r` {{region}}<br />or<br />`--region` {{region}} | The AWS Region where you want to deploy the application.<br />For the list of values you can specify for this option, see [AWS Elastic Beanstalk Endpoints and Quotas](https://docs.aws.amazon.com/general/latest/gr/elasticbeanstalk.html) in the *AWS General Reference*. | 
 | `--sample` | Deploy the sample application to the new environment instead of the code in your repository. | 
@@ -99,7 +99,7 @@ If you enabled CodeBuild support in your application, **eb create** displays inf
 
 The following example creates an environment in interactive mode.
 
-```
+```bash
 $ eb create
 Enter Environment Name
 (default is tmp-dev): {{ENTER}}
@@ -125,7 +125,7 @@ Printing Status:
 
 The following example also creates an environment in interactive mode. In this example, your project directory doesn't have application code. The command deploys a sample application and downloads it to your local project directory.
 
-```
+```bash
 $ eb create
 Enter Environment Name
 (default is tmp-dev): {{ENTER}}
@@ -156,7 +156,7 @@ Printing Status:
 
 The following command creates an environment without displaying any prompts.
 
-```
+```bash
 $ eb create dev-env
 Creating application version archive "app-160312_014028".
 Uploading test/app-160312_014028.zip to S3. This may take a while.
@@ -177,7 +177,7 @@ Printing Status:
 
 The following command creates an environment in a custom VPC.
 
-```
+```bash
 $ eb create dev-vpc --vpc.id vpc-0ce8dd99 --vpc.elbsubnets subnet-b356d7c6,subnet-02f74b0c --vpc.ec2subnets subnet-0bb7f0cd,subnet-3b6697c1 --vpc.securitygroup sg-70cff265
 Creating application version archive "app-160312_014309".
 Uploading test/app-160312_014309.zip to S3. This may take a while.

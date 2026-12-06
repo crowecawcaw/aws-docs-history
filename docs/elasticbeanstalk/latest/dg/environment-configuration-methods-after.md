@@ -82,12 +82,7 @@ The Elastic Beanstalk console presents many configuration options on the **Confi
 
 1. In the navigation pane, choose **Configuration**.
 
-1. Find the configuration page you want to edit:
-   + If you see the option you're interested in, or you know which configuration category it's in, choose **Edit** in the configuration category for it.
-   + To look for an option, turn on **Table View**, and then enter search terms into the search box. As you type, the list gets shorter and shows only options that match your search terms.
-
-     When you see the option you're looking for, choose **Edit** in the configuration category that contains it.  
-![Table view of the configuration overview page of the Elastic Beanstalk console, showing an option search](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/images/environments-cfg-console.overview.table.search1.png)
+1. Find the configuration category that contains the option you want to change, and then choose **Edit** for that category.
 
 1. Change settings, and then choose **Save**.
 
@@ -117,7 +112,7 @@ Include `.config` files in your project folder under `.ebextensions` to deploy t
 
 For details about configuration files, see [.Ebextensions](ebextensions.md).
 
-```
+```text
 ~/workspace/my-app/
 |-- .ebextensions
 |   |-- environmentvariables.config
@@ -130,7 +125,7 @@ For details about configuration files, see [.Ebextensions](ebextensions.md).
 
 Deploy your source code with **eb deploy**.
 
-```
+```bash
 ~/workspace/my-app$ eb deploy
 ```
 
@@ -139,7 +134,7 @@ Deploy your source code with **eb deploy**.
 
 You can use the **eb config** command to apply a saved configuration to a running environment. Use the `--cfg` option with the name of the saved configuration to apply its settings to your environment.
 
-```
+```bash
 $ eb config --cfg {{v1}}
 ```
 
@@ -162,7 +157,7 @@ The following example shows settings applied in the `aws:autoscaling:launchconfi
 + The option `EC2KeyName`, set directly on the environment during creation based on repository configuration.
 + API default values for the other options.
 
-```
+```yaml
 ApplicationName: tomcat
 DateUpdated: 2015-09-30 22:51:07+00:00
 EnvironmentName: tomcat
@@ -173,8 +168,8 @@ aws:autoscaling:launchconfiguration:
     BlockDeviceMappings: null
     EC2KeyName: my-key
     IamInstanceProfile: aws-elasticbeanstalk-ec2-role
-    ImageId: ami-1f316660
-    InstanceType: t2.micro
+    ImageId: ami-0123456789abcdef0
+    InstanceType: t3.micro
 ...
 ```
 
@@ -182,19 +177,19 @@ aws:autoscaling:launchconfiguration:
 
 1. Run **eb config** to view your environment's configuration.
 
-   ```
+   ```bash
    ~/workspace/my-app/$ eb config
    ```
 
 1. Change any of the setting values using the default text editor.
 
-   ```
+   ```yaml
    aws:autoscaling:launchconfiguration:
        BlockDeviceMappings: null
        EC2KeyName: my-key
        IamInstanceProfile: aws-elasticbeanstalk-ec2-role
-       ImageId: ami-1f316660
-       InstanceType: {{t2.medium}}
+       ImageId: ami-0123456789abcdef0
+       InstanceType: {{t3.medium}}
    ```
 
 1. Save the temporary configuration file and exit.
@@ -209,18 +204,18 @@ You can also remove options from your environment with **eb config**.<a name="co
 
 1. Run **eb config** to view your environment's configuration.
 
-   ```
+   ```bash
    ~/workspace/my-app/$ eb config
    ```
 
 1. Replace any value shown with the string `null`. You can also delete the entire line containing the option that you want to remove.
 
-   ```
+   ```yaml
    aws:autoscaling:launchconfiguration:
        BlockDeviceMappings: null
        EC2KeyName: my-key
        IamInstanceProfile: aws-elasticbeanstalk-ec2-role
-       ImageId: ami-1f316660
+       ImageId: ami-0123456789abcdef0
        InstanceType: null
    ```
 
@@ -235,7 +230,7 @@ Removing options from your environment with **eb config** allows settings for th
 
 To set environment properties with the EB CLI, use **eb setenv**.
 
-```
+```bash
 ~/workspace/my-app/$ eb setenv {{ENVVAR}}={{TEST}}
 INFO: Environment update is starting.
 INFO: Updating environment my-env's configuration settings.
@@ -247,7 +242,7 @@ This command sets environment properties in the [`aws:elasticbeanstalk:applicati
 
 View environment properties set on your environment with **eb printenv**.
 
-```
+```bash
 ~/workspace/my-app/$ eb printenv
  Environment Variables:
      ENVVAR = TEST
@@ -270,7 +265,7 @@ To apply configuration files to a running environment with the AWS CLI, include 
 
 For details about configuration files, see [.Ebextensions](ebextensions.md).
 
-```
+```text
 ~/workspace/my-app-v1.zip
 |-- .ebextensions
 |   |-- environmentvariables.config
@@ -283,7 +278,7 @@ For details about configuration files, see [.Ebextensions](ebextensions.md).
 
 1. If you don't already have an Elastic Beanstalk bucket in Amazon S3, create one with `create-storage-location`:
 
-   ```
+   ```bash
    $ aws elasticbeanstalk create-storage-location
    {
        "S3Bucket": "elasticbeanstalk-us-west-2-123456789012"
@@ -292,19 +287,19 @@ For details about configuration files, see [.Ebextensions](ebextensions.md).
 
 1. Upload your application source bundle to Amazon S3.
 
-   ```
+   ```bash
    $ aws s3 cp {{sourcebundlev2.zip}} s3://elasticbeanstalk-{{us-west-2-123456789012}}/my-app/sourcebundlev2.zip
    ```
 
 1. Create the application version.
 
-   ```
+   ```bash
    $ aws elasticbeanstalk create-application-version --application-name {{my-app}} --version-label v2 --description MyAppv2 --source-bundle S3Bucket="elasticbeanstalk-{{us-west-2-123456789012}}",S3Key="{{my-app/sourcebundlev2.zip}}"
    ```
 
 1. Update the environment.
 
-   ```
+   ```bash
    $ aws elasticbeanstalk update-environment --environment-name {{my-env}} --version-label v2
    ```
 
@@ -318,7 +313,7 @@ The saved configuration must be in your Elastic Beanstalk bucket in a path named
 **To apply a saved configuration to a running environment (AWS CLI)**
 + Specify the saved configuration in an `update-environment` call with the `--template-name` option.
 
-  ```
+  ```bash
   $ aws elasticbeanstalk update-environment --environment-name {{my-env}} --template-name {{v1}}
   ```
 
@@ -333,7 +328,7 @@ Elastic Beanstalk places saved configurations in this location when you create t
 
 1. Run `update-environment` with the `--option-settings` option.
 
-   ```
+   ```bash
    $ aws elasticbeanstalk update-environment --environment-name {{my-env}} --option-settings file://{{~/ebconfigs/as-zero.json}}
    ```
 
@@ -341,7 +336,7 @@ In this example, `as-zero.json` defines options that configure the environment w
 
 **`~/ebconfigs/as-zero.json`**
 
-```
+```json
 [
     {
         "Namespace": "aws:autoscaling:asg",
@@ -369,7 +364,7 @@ You can also remove options from your environment with `update-environment`.<a n
 **To remove configuration options (AWS CLI)**
 + Run the `update-environment` command with the `--options-to-remove` option.
 
-  ```
+  ```bash
   $ aws elasticbeanstalk update-environment --environment-name {{my-env}} --options-to-remove Namespace={{aws:autoscaling:launchconfiguration}},OptionName={{InstanceType}}
   ```
 

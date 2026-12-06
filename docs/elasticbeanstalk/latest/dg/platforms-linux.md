@@ -10,22 +10,20 @@ Most of the platforms that Elastic Beanstalk supports are based on the Linux ope
 + [Supported Amazon Linux versions](#platforms-linux.versions)
 + [List of Elastic Beanstalk Linux platforms](#platforms-linux.list)
 + [Instance deployment workflow](platforms-linux-extend.workflow.md)
-+ [Instance deployment workflow for ECS running on Amazon Linux 2 and later](platforms-linux-extend.workflow.ecs-al2.md)
++ [Instance deployment workflow for ECS running on Amazon Linux 2023](platforms-linux-extend.workflow.ecs-al2.md)
 + [Platform script tools for your Elastic Beanstalk environments](custom-platforms-scripts.md)
 
 ## Supported Amazon Linux versions
 <a name="platforms-linux.versions"></a>
 
-AWS Elastic Beanstalk supports platforms based on Amazon Linux 2 and Amazon Linux 2023.
+AWS Elastic Beanstalk supports platforms based on Amazon Linux 2023. The remaining Elastic Beanstalk Amazon Linux 2 platform branches retired on August 6, 2026.
 
-For more information about Amazon Linux 2 and Amazon Linux 2023, see the following:
-+ **Amazon Linux 2** – [Amazon Linux](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-linux-ami-basics.html) in the *Amazon EC2 User Guide*.
-+ **Amazon Linux 2023** – [What is Amazon Linux 2023?](https://docs.aws.amazon.com/linux/al2023/ug/what-is-amazon-linux.html) in the *Amazon Linux 2023 User Guide*
+For more information about Amazon Linux 2023, see [What is Amazon Linux 2023?](https://docs.aws.amazon.com/linux/al2023/ug/what-is-amazon-linux.html) in the *Amazon Linux 2023 User Guide*.
 
 For details about supported platform versions, see [Elastic Beanstalk supported platforms](concepts.platforms.md).
 
 **Note**  
-You can migrate your application from an Elastic Beanstalk AL1 or AL2 platform branch to the equivalent AL2023 platform branch. For more information, see [Migrating your Elastic Beanstalk Linux application to Amazon Linux 2023](using-features.migration-al.md). 
+You can migrate your application from a retired Elastic Beanstalk AL1 or AL2 platform branch to the equivalent AL2023 platform branch. For more information, see [Migrating your Elastic Beanstalk Linux application to Amazon Linux 2023](using-features.migration-al.md). 
 
 ### Amazon Linux 2023
 <a name="platforms-linux.versions.al2023"></a>
@@ -60,7 +58,7 @@ In addition to the base operating system differences, there are platform-specifi
 ## List of Elastic Beanstalk Linux platforms
 <a name="platforms-linux.list"></a>
 
-The following list provides the Linux platforms that Elastic Beanstalk supports for different programming languages as well as for Docker containers. Elastic Beanstalk offers platforms based on Amazon Linux 2 and Amazon Linux 2023 for all of them. To learn more about a platform, select the corresponding link.
+The following list provides the Linux platforms that Elastic Beanstalk supports for different programming languages as well as for Docker containers. Elastic Beanstalk offers platforms based on Amazon Linux 2023 for all of them. To learn more about a platform, select the corresponding link.
 + [Docker (and ECS Docker)](create_deploy_docker.md) 
 + [Go](create_deploy_go.md)
 + [Tomcat (running Java SE)](create_deploy_Java.md)

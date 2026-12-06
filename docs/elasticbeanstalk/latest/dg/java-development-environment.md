@@ -14,14 +14,14 @@ This topic provides instructions to set up a Java development environment to tes
 ## Installing the Java development kit
 <a name="java-development-environment-jdk"></a>
 
-Install the Java Development Kit (JDK). If you don't have a preference, get the latest version. Download the JDK at [oracle.com](http://www.oracle.com/technetwork/java/javase/downloads/index.html) 
+Install the Java Development Kit (JDK). If you don't have a preference, get the latest version. Download the JDK at [oracle.com](https://www.oracle.com/technetwork/java/javase/downloads/index.html) 
 
 The JDK includes the Java compiler, which you can use to build your source files into class files that can be executed on an Elastic Beanstalk web server.
 
 ## Installing a web container
 <a name="java-development-environment-tomcat"></a>
 
-If you don't already have another web container or framework, install a version of Tomcat that Elastic Beanstalk supports for your Amazon Linux operating system. For a list of the current versions of Apache Tomcat that Elastic Beanstalk supports, see [Tomcat](https://docs.aws.amazon.com/elasticbeanstalk/latest/platforms/platforms-supported.html#platforms-supported.java) in the *AWS Elastic Beanstalk Platforms* document. Download the Tomcat version that applies to your environment from the [Apache Tomcat](http://tomcat.apache.org) website. 
+If you don't already have another web container or framework, install a version of Tomcat that Elastic Beanstalk supports for your Amazon Linux operating system. For a list of the current versions of Apache Tomcat that Elastic Beanstalk supports, see [Tomcat](https://docs.aws.amazon.com/elasticbeanstalk/latest/platforms/platforms-supported.html#platforms-supported.java) in the *AWS Elastic Beanstalk Platforms* document. Download the Tomcat version that applies to your environment from the [Apache Tomcat](https://tomcat.apache.org) website. 
 
 ## Downloading libraries
 <a name="java-development-environment-libraries"></a>
@@ -33,12 +33,12 @@ If you've installed Tomcat locally, you can copy the servlet API and JavaServer 
 JUnit, Google Guava, and Apache Commons provide several useful libraries. Visit their home pages to learn more:
 +  [Download JUnit](https://github.com/junit-team/junit/wiki/Download-and-Install) 
 +  [Download Google Guava](https://code.google.com/p/guava-libraries/) 
-+  [Download Apache Commons](http://commons.apache.org/downloads/) 
++  [Download Apache Commons](https://commons.apache.org/downloads/) 
 
 ## Installing the AWS SDK for Java
 <a name="java-development-environment-sdk"></a>
 
-If you need to manage AWS resources from within your application, install the AWS SDK for Java. For example, with the AWS SDK for Java, you can use Amazon DynamoDB (DynamoDB) to share session states of Apache Tomcat applications across multiple web servers. For more information, see [Manage Tomcat Session State with Amazon DynamoDB](http://docs.aws.amazon.com/AWSSdkDocsJava/latest/DeveloperGuide/java-dg-tomcat-session-manager.html) in the AWS SDK for Java documentation.
+If you need to manage AWS resources from within your application, install the AWS SDK for Java.
 
 Visit the [AWS SDK for Java home page](https://aws.amazon.com/sdk-for-java/) for more information and installation instructions.
 
@@ -51,7 +51,7 @@ Integrated development environments (IDEs) provide a wide range of features that
 
 An IDE might add files to your project folder that you might not want to commit to source control. To prevent committing these files to source control, use `.gitignore` or your source control tool's equivalent.
 
-If you just want to begin coding and don't need all of the features of an IDE, consider [installing Sublime Text](http://www.sublimetext.com/).
+If you just want to begin coding and don't need all of the features of an IDE, consider [installing Sublime Text](https://www.sublimetext.com/).
 
 **Note**  
 On May 31, 2023, the [AWS Toolkit for Eclipse](https://docs.aws.amazon.com/toolkit-for-eclipse/v1/user-guide/welcome.html) reached end of life and is no longer supported by AWS. For additional details regarding the end of life cycle for the AWS Toolkit for Eclipse, see the [README.md](https://github.com/aws/aws-toolkit-eclipse) file on the AWS Toolkit for Eclipse GitHub repository. 

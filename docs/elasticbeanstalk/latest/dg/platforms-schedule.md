@@ -26,19 +26,22 @@ The following resources can help you plan maintenance and support for your appli
 The following table lists upcoming Elastic Beanstalk platform branches and their target release date. These dates are tentative and subject to change.
 
 
+**Upcoming platform branches**  
+
 |  Runtime version / platform branch  |  Operating System  |  Target release date  | 
 | --- | --- | --- | 
-|  .NET 11  | Amazon Linux 2023 | December 2026 | 
 |  PHP 8.6  | Amazon Linux 2023 | January 2027 | 
 |  Ruby 4.1  | Amazon Linux 2023 | February 2027 | 
 
 ## Retiring platform branch schedule
 <a name="platforms-support-policy.depracation"></a>
 
-This following table lists Elastic Beanstalk platform branches that are scheduled for retirement, because some of their components are reaching their End of Life (EOL). All AL2-based platform branches have retirement dates no later than June 30, 2026, when Amazon Linux 2 reaches EOL. For more information about Amazon Linux 2, see [Amazon Linux 2 FAQs](https://aws.amazon.com/amazon-linux-2/faqs/).
+This following table lists Elastic Beanstalk platform branches that are scheduled for retirement, because some of their components are reaching their End of Life (EOL).
 
 For a more detailed list of retiring platform branches that includes their specific components, see [retiring platform versions](https://docs.aws.amazon.com/elasticbeanstalk/latest/platforms/platforms-retiring.html) in the *AWS Elastic Beanstalk Platforms* guide.
 
+
+**Retiring platform branches**  
 
 |  Runtime version / platform branch  |  Target retirement date  | 
 | --- | --- | 

@@ -37,10 +37,10 @@ The command shows an overview of the change and prompts you to confirm the upgra
 
 The following example upgrades the current platform version of the specified environment to the most recently available platform version.
 
-```
+```bash
 $ eb upgrade
-Current platform: 64bit Amazon Linux 2014.09 v1.0.9 running Python 2.7
-Latest platform:  64bit Amazon Linux 2014.09 v1.2.0 running Python 2.7
+Current platform: 64bit Amazon Linux 2023 v4.13.0 running Python 3.14
+Latest platform:  64bit Amazon Linux 2023 v4.14.0 running Python 3.14
 
 WARNING: This operation replaces your instances with minimal or zero downtime. You may cancel the upgrade after it has started by typing "eb abort".
 You can also change your platform version by typing "eb clone" and then "eb swap".

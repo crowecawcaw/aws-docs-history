@@ -73,7 +73,7 @@ Configuring a third-party backend takes four things:
 
 The following example sends metrics and logs to Datadog and keeps traces going to AWS X-Ray. First, create the secret that holds the credentials your configuration references:
 
-```
+```bash
 $ aws secretsmanager create-secret \
     --name {{my-app/otel-credentials}} \
     --secret-string '{"DD_API_KEY":"{{your-api-key}}"}'
@@ -133,7 +133,7 @@ Next, put the option settings in a file. A collector configuration contains comm
 
 Set `site` to the Datadog site that your organization uses. Then apply the file:
 
-```
+```bash
 $ aws elasticbeanstalk update-environment \
     --environment-name {{my-cluster-env}} \
     --option-settings file://options.json

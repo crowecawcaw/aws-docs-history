@@ -128,7 +128,7 @@ Choose what makes the environment scale. You can scale on the CPU or memory that
 
 The following example scales the environment to five replicas during weekday working hours in UTC:
 
-```
+```bash
 $ cat schedule.json
 [
   {

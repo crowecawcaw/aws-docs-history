@@ -61,7 +61,7 @@ The [`aws:autoscaling:asg`](command-options-general.md#command-options-general-a
 
 The following [configuration file](ebextensions.md) example configures the Auto Scaling group to use two to four instances, specific availability zones, and a cooldown period of 12 minutes (720 seconds). It enables [Capacity Rebalancing](https://docs.aws.amazon.com/autoscaling/ec2/userguide/capacity-rebalance.html) for Spot Instances. This `EnableCapacityRebalancing` option only takes effect if `EnableSpot` is set to `true` in the [`aws:ec2:instances`](command-options-general.md#command-options-general-ec2instances) namespace, as shown in the configuration file example following this one.
 
-```
+```yaml
 option_settings:
   aws:autoscaling:asg:
     Availability Zones: Any
@@ -84,11 +84,11 @@ The following [configuration file](ebextensions.md) example configures the Auto 
 
 The configuration sets the [spot allocation strategy](environments-cfg-autoscaling-spot-allocation-strategy.md) to `capacity-optimized-prioritized`. This particular allocation strategy prioritizes the instance launches from the pool based on the order of the instance types specified in the `InstanceTypes` option. If `SpotAllocationStrategy` is not specified it defaults to `capacity-optimized`.
 
-```
+```yaml
 option_settings:
   aws:ec2:instances:
     EnableSpot: true
-    InstanceTypes: 't2.micro,t3.micro,t3.small'    
+    InstanceTypes: 't3.micro,t3a.micro,t3.small'    
     SpotAllocationStrategy: capacity-optimized-prioritized
     SpotFleetOnDemandBase: '1'
     SpotFleetOnDemandAboveBasePercentage: '33'
@@ -115,7 +115,7 @@ The fist option listed, `IamInstanceProfile` in the [aws:autoscaling:launchconfi
 
 **Example — create-environment with Auto Scaling options (namespace options inline)**  
 
-```
+```bash
 aws elasticbeanstalk create-environment \
 --region us-east-1 \
 --application-name my-app \
@@ -130,7 +130,7 @@ Namespace=aws:autoscaling:asg,OptionName=MaxSize,Value=4 \
 Namespace=aws:autoscaling:asg,OptionName=MinSize,Value=2 \
 Namespace=aws:autoscaling:asg,OptionName=EnableCapacityRebalancing,Value=true \
 Namespace=aws:ec2:instances,OptionName=EnableSpot,Value=true \
-Namespace=aws:ec2:instances,OptionName=InstanceTypes,Value=t2.micro,t3.micro,t3.small \
+Namespace=aws:ec2:instances,OptionName=InstanceTypes,Value=t3.micro,t3a.micro,t3.small \
 Namespace=aws:ec2:instances,OptionName=SpotAllocationStrategy,Value=capacity-optimized-prioritized \
 Namespace=aws:ec2:instances,OptionName=SpotFleetOnDemandBase,Value=1 \
 Namespace=aws:ec2:instances,OptionName=SpotFleetOnDemandAboveBasePercentage,Value=33
@@ -151,7 +151,7 @@ As an alternative, use an `options.json` file to specify the namespace options i
 
 **Example —create-environment with Auto Scaling options (namespace options in `options.json` file)**  
 
-```
+```bash
 aws elasticbeanstalk create-environment \
 --region us-east-1 \
 --application-name my-app \
@@ -208,7 +208,7 @@ aws elasticbeanstalk create-environment \
     {
         "Namespace": "aws:ec2:instances",
         "OptionName": "InstanceTypes",
-        "Value": "t2.micro,t3.micro,t3.small"
+        "Value": "t3.micro,t3a.micro,t3.small"
     },
     {
         "Namespace": "aws:ec2:instances",
@@ -251,8 +251,8 @@ The percentage of On-Demand Instances as part of additional capacity that your A
 
 The following example creates an environment and configures the Auto Scaling group to enable Spot Instance requests for the new environment. For this example, three possible instance types can be used.
 
-```
-$ eb create --enable-spot --instance-types "t2.micro,t3.micro,t3.small"
+```bash
+$ eb create --enable-spot --instance-types "t3.micro,t3a.micro,t3.small"
 ```
 
 **Important**  

@@ -6,7 +6,7 @@ You can construct a custom URL so that anyone can quickly deploy and run a prede
 
 A Launch Now URL gives Elastic Beanstalk the minimum information that's required to create an application: the application name, solution stack, instance type, and environment type. Elastic Beanstalk uses default values for other configuration details that aren't explicitly specified in your custom Launch Now URL.
 
-A Launch Now URL uses standard URL syntax. For more information, see [RFC 3986 - Uniform Resource Identifier (URI): Generic Syntax](http://tools.ietf.org/html/rfc3986).
+A Launch Now URL uses standard URL syntax. For more information, see [RFC 3986 - Uniform Resource Identifier (URI): Generic Syntax](https://tools.ietf.org/html/rfc3986).
 
 ## URL parameters
 <a name="launch-now-url.params"></a>
@@ -24,7 +24,7 @@ The URL must contain the following parameters, which are case sensitive:
 
   The following example queries all the Python platform versions, and pipes the output through a series of commands. The result is a list of platform version ARNs (without the `/{{version}}` tail), in a human-readable format, without URL encoding.
 
-  ```
+  ```bash
   $ aws elasticbeanstalk list-platform-versions --filters 'Type="PlatformName",Operator="contains",Values="{{Python}}"' | grep PlatformArn | awk -F '"' '{print $4}' | awk -F '/' '{print $2}'
   Preconfigured Docker - Python 3.4 running on 64bit Debian
   Preconfigured Docker - Python 3.4 running on 64bit Debian
@@ -36,7 +36,7 @@ The URL must contain the following parameters, which are case sensitive:
 
   The following example adds a Perl command to the last example to URL-encode the output.
 
-  ```
+  ```bash
   $ aws elasticbeanstalk list-platform-versions --filters 'Type="PlatformName",Operator="contains",Values="{{Python}}"' | grep PlatformArn | awk -F '"' '{print $4}' | awk -F '/' '{print $2}' | perl -MURI::Escape -ne 'chomp;print uri_escape($_),"\n"'
   Preconfigured%20Docker%20-%20Python%203.4%20running%20on%2064bit%20Debian
   Preconfigured%20Docker%20-%20Python%203.4%20running%20on%2064bit%20Debian
@@ -62,8 +62,8 @@ You can specify the value of the **sourceBundleUrl** parameter as an HTTP URL, b
   + **Microsoft SQL Server Express Edition** – `30`.
   + **Microsoft SQL Server Web Edition** – `30`.
   + **Microsoft SQL Server Standard Edition** – `200`.
-+ **rdsDBInstanceClass** – Specify the database instance type. The default value is `db.t2.micro` (`db.m1.large` is for an environment that's not running in an Amazon VPC). For a list of database instance classes that are supported by Amazon RDS, see [DB Instance Class](http://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.DBInstanceClass.html) in the * Amazon Relational Database Service User Guide*.
-+ **rdsMultiAZDatabase** – Specify whether Elastic Beanstalk needs to create the database instance across multiple Availability Zones. You can specify either `true` or `false`. For more information about multiple Availability Zone deployments with Amazon RDS, see [Regions and Availability Zones](http://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.RegionsAndAvailabilityZones.html) in the * Amazon Relational Database Service User Guide*.
++ **rdsDBInstanceClass** – Specify the database instance type. The default value is `db.t2.micro`. For a list of database instance classes that are supported by Amazon RDS, see [DB Instance Class](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.DBInstanceClass.html) in the * Amazon Relational Database Service User Guide*.
++ **rdsMultiAZDatabase** – Specify whether Elastic Beanstalk needs to create the database instance across multiple Availability Zones. You can specify either `true` or `false`. For more information about multiple Availability Zone deployments with Amazon RDS, see [Regions and Availability Zones](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.RegionsAndAvailabilityZones.html) in the * Amazon Relational Database Service User Guide*.
 + **rdsDBDeletionPolicy** – Specify whether to delete or snapshot the database instance on environment termination. You can specify either `Delete` or `Snapshot`.
 
 ## Example
@@ -73,10 +73,10 @@ The following is an example Launch Now URL. After you construct your own, you ca
 
 ```
 https://console.aws.amazon.com/elasticbeanstalk/home?region={{us-west-2}}#/newApplication?applicationName={{YourCompanySampleApp}}
-      &platform={{PHP%207.3%20running%20on%2064bit%20Amazon%20Linux}}&sourceBundleUrl={{
-        http://s3.amazonaws.com/amzn-s3-demo-bucket/myobject}}&environmentType={{SingleInstance}}&tierName={{WebServer}}
-      &instanceType={{m1.small}}&withVpc={{true}}&withRds={{true}}&rdsDBEngine={{
-        postgres}}&rdsDBAllocatedStorage={{6}}&rdsDBInstanceClass={{db.m1.small}}&rdsMultiAZDatabase={{
+      &platform={{PHP%208.4%20running%20on%2064bit%20Amazon%20Linux%202023}}&sourceBundleUrl={{
+        https://s3.amazonaws.com/amzn-s3-demo-bucket/myobject}}&environmentType={{SingleInstance}}&tierName={{WebServer}}
+      &instanceType={{t3.small}}&withVpc={{true}}&withRds={{true}}&rdsDBEngine={{
+        postgres}}&rdsDBAllocatedStorage={{6}}&rdsDBInstanceClass={{db.t4g.micro}}&rdsMultiAZDatabase={{
           true}}&rdsDBDeletionPolicy={{Snapshot}}
 ```
 

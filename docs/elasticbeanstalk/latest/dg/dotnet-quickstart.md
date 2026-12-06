@@ -39,7 +39,7 @@ To get started with AWS, you need an AWS account. There are two ways to sign up 
 
 To follow the procedures in this guide, you will need a command line terminal or shell to run commands. Commands are shown in listings preceded by a prompt symbol (>) and the name of the current directory, when appropriate.
 
-```
+```powershell
 C:\eb-project> this is a command
 this is output
 ```
@@ -52,11 +52,11 @@ This tutorial uses the Elastic Beanstalk Command Line Interface (EB CLI). For de
 ### .NET Core on Windows
 <a name="dotnet-quickstart-prereq.runtime"></a>
 
-If you don't have the .NET SDK installed on your local machine, you can install it by following the [Download .NET](https://dotnet.microsoft.com/en-us/download) link on the [.NET documentation](https://learn.microsoft.com/en-us/dotnet/) website.
+This tutorial requires the .NET 10 SDK. If you don't have it installed on your local machine, you can install it by following the [Download .NET](https://dotnet.microsoft.com/en-us/download) link on the [.NET documentation](https://learn.microsoft.com/en-us/dotnet/) website.
 
-Verify your .NET SDK installation by running the following command.
+Verify your .NET SDK installation by running the following command. Confirm that the output lists a .NET 10 SDK.
 
-```
+```powershell
 C:\> dotnet --info
 ```
 
@@ -65,14 +65,14 @@ C:\> dotnet --info
 
 Create a project directory.
 
-```
+```powershell
 C:\> mkdir eb-dotnetcore
 C:\> cd eb-dotnetcore
 ```
 
 Next, create a sample Hello World RESTful web service application by running the following commands.
 
-```
+```powershell
 C:\eb-dotnetcore> dotnet new web --name HelloElasticBeanstalk
 C:\eb-dotnetcore> cd HelloElasticBeanstalk
 ```
@@ -82,15 +82,14 @@ C:\eb-dotnetcore> cd HelloElasticBeanstalk
 
 Run the following command to run your application locally.
 
-```
-C:\eb-dotnetcore\HelloElasticBeasntalk> dotnet run
+```powershell
+C:\eb-dotnetcore\HelloElasticBeanstalk> dotnet run
 ```
 
 The output should look something like the following text.
 
 ```
-info: Microsoft.Hosting.Lifetime[14]
-      Now listening on: https://localhost:7222
+Building...
 info: Microsoft.Hosting.Lifetime[14]
       Now listening on: http://localhost:5228
 info: Microsoft.Hosting.Lifetime[0]
@@ -102,7 +101,7 @@ info: Microsoft.Hosting.Lifetime[0]
 ```
 
 **Note**  
-The `dotnet` command selects a port at random when running the application locally. In this example the port is 5228. When you deploy the application to your Elastic Beanstalk environment, the application will run on port 5000.
+The `dotnet` command selects a port at random when running the application locally. In this example the port is 5228. When you deploy the application to your Elastic Beanstalk environment, IIS serves it on port 80.
 
 Enter the URL address `http://localhost:{{port}}` in your web browser. For this specific example, the command is `http://localhost:5228`. The web browser should display “Hello World\!”.
 
@@ -117,16 +116,16 @@ Run the following commands to create an Elastic Beanstalk environment for this a
 
 1. Run the following commands in the `HelloElasticBeanstalk` directory to publish and zip your application.
 
-   ```
-   C:\eb-dotnetcore\HelloElasticBeasntalk> dotnet publish -o site
-   C:\eb-dotnetcore\HelloElasticBeasntalk> cd site
-   C:\eb-dotnetcore\HelloElasticBeasntalk\site> Compress-Archive -Path * -DestinationPath ../site.zip
-   C:\eb-dotnetcore\HelloElasticBeasntalk\site> cd ..
+   ```powershell
+   C:\eb-dotnetcore\HelloElasticBeanstalk> dotnet publish -o site
+   C:\eb-dotnetcore\HelloElasticBeanstalk> cd site
+   C:\eb-dotnetcore\HelloElasticBeanstalk\site> Compress-Archive -Path * -DestinationPath ../site.zip -Force
+   C:\eb-dotnetcore\HelloElasticBeanstalk\site> cd ..
    ```
 
 1. Create a new file in the `HelloElasticBeanstalk` called `aws-windows-deployment-manifest.json` with the following contents: 
 
-   ```
+   ```json
    {
        "manifestVersion": 1,
        "deployments": {
@@ -144,29 +143,38 @@ Run the following commands to create an Elastic Beanstalk environment for this a
    }
    ```
 
+1. Create an `.ebignore` file in the `HelloElasticBeanstalk` directory. The EB CLI bundles your project directory when you deploy, and this file limits the source bundle to `site.zip` and the deployment manifest.
+
+   ```powershell
+   C:\eb-dotnetcore\HelloElasticBeanstalk> Set-Content -Path .ebignore -Encoding ascii -Value '*','!site.zip','!aws-windows-deployment-manifest.json'
+   ```
+
 1. Initialize your EB CLI repository with the **eb init** command.
 
-   ```
-   C:\eb-dotnetcore\HelloElasticBeasntalk> eb init -p iis dotnet-windows-server-tutorial --region {{us-east-2}}
+   ```powershell
+   C:\eb-dotnetcore\HelloElasticBeanstalk> eb init -p "IIS 10.0 running on 64bit Windows Server 2025" `
+       dotnet-windows-server-tutorial --region {{us-east-2}}
    ```
 
-   This command creates an application named `dotnet-windows-server-tutorial` and configures your local repository to create environments with the latest Windows server platform version.
+   This command creates an application named `dotnet-windows-server-tutorial` and configures your local repository to create environments with the recommended platform version of the *IIS 10.0 running on 64bit Windows Server 2025* platform branch.
 
-1. Create an environment and deploy your application to it with **eb create**. Elastic Beanstalk automatically builds a zip file for your application and starts it on port 5000.
+1. Create an environment and deploy your application to it with **eb create**. The `--single` option creates a single-instance environment without a load balancer. Elastic Beanstalk automatically builds a zip file for your application, and IIS serves it on port 80.
 
-   ```
-   C:\eb-dotnetcore\HelloElasticBeasntalk> eb create dotnet-windows-server-env
+   ```powershell
+   C:\eb-dotnetcore\HelloElasticBeanstalk> eb create dotnet-windows-server-env --single
    ```
 
    It takes about five minutes for Elastic Beanstalk to create your environment.
+**Note**  
+A single-instance environment uses an Elastic IP address. If environment creation fails with the error `The maximum number of addresses has been reached`, release Elastic IP addresses that you don't use, or request a quota increase for Elastic IP addresses. Then terminate the failed environment and create it again.
 
 ## Step 4: Run your application on Elastic Beanstalk
 <a name="dotnet-quickstart-run-eb-ap"></a>
 
 When the process to create your environment completes, open your website with **eb open**.
 
-```
-C:\eb-dotnetcore\HelloElasticBeasntalk> eb open
+```powershell
+C:\eb-dotnetcore\HelloElasticBeanstalk> eb open
 ```
 
 Congratulations\! You've deployed a .NET Core on Windows application with Elastic Beanstalk\! This opens a browser window using the domain name created for your application.
@@ -178,24 +186,27 @@ You can terminate your environment when you finish working with your application
 
 To terminate your Elastic Beanstalk environment with the EB CLI run the following command.
 
+```powershell
+C:\eb-dotnetcore\HelloElasticBeanstalk> eb terminate --all
 ```
-C:\eb-dotnetcore\HelloElasticBeasntalk> eb terminate
-```
+
+The `--all` option terminates the environment and deletes the application, all of its application versions, and the source bundles that the EB CLI uploaded to Amazon S3. It also removes the `.elasticbeanstalk` directory from your project. When prompted, enter the application name to confirm. The command doesn't delete the Elastic Beanstalk Amazon S3 bucket, the Amazon EC2 instance profile, or the service role. You can keep them and reuse them for other environments.
 
 ## AWS resources for your application
 <a name="dotnet-quickstart-eb-resources"></a>
 
-You just created a single instance application. It serves as a straightforward sample application with a single EC2 instance, so it doesn't require load balancing or auto scaling. For single instance applications Elastic Beanstalk creates the following AWS resources:
+You just created a single-instance environment. It runs your application on one EC2 instance with no load balancer, and an Auto Scaling group keeps that instance running. For single-instance environments, Elastic Beanstalk creates the following AWS resources:
 + **EC2 instance** – An Amazon EC2 virtual machine configured to run web apps on the platform you choose.
 
   Each platform runs a different set of software, configuration files, and scripts to support a specific language version, framework, web container, or combination thereof. Most platforms use either Apache or nginx as a reverse proxy that processes web traffic in front of your web app, forwards requests to it, serves static assets, and generates access and error logs.
-+ **Instance security group** – An Amazon EC2 security group configured to allow incoming traffic on port 80. This resource lets HTTP traffic from the load balancer reach the EC2 instance running your web app. By default, traffic is not allowed on other ports.
++ **Instance security group** – An Amazon EC2 security group configured to allow incoming HTTP traffic on port 80 from anywhere. By default, traffic is not allowed on other ports.
++ **Elastic IP address** – A static public IP address that's attached to the EC2 instance.
++ **Auto Scaling group** – An Auto Scaling group with a minimum and maximum of one instance. It replaces the instance if it is terminated or becomes unavailable.
 + **Amazon S3 bucket** – A storage location for your source code, logs, and other artifacts that are created when you use Elastic Beanstalk.
-+ **Amazon CloudWatch alarms** – Two CloudWatch alarms that monitor the load on the instances in your environment and are triggered if the load is too high or too low. When an alarm is triggered, your Auto Scaling group scales up or down in response.
 + **CloudFormation stack** – Elastic Beanstalk uses CloudFormation to launch the resources in your environment and propagate configuration changes. The resources are defined in a template that you can view in the [CloudFormation console](https://console.aws.amazon.com/cloudformation).
 +  **Domain name** – A domain name that routes to your web app in the form *{{subdomain}}.{{region}}.elasticbeanstalk.com*. 
 
-Elastic Beanstalk manages all of these resources. When you terminate your environment, Elastic Beanstalk terminates all the resources that it contains.
+Elastic Beanstalk manages all of these resources. When you terminate your environment, Elastic Beanstalk terminates all of them except the Amazon S3 bucket.
 
 ## Next steps
 <a name="dotnet-quickstart-next-steps"></a>

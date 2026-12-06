@@ -76,7 +76,7 @@ For example, to launch up to five instances at a time, while maintaining at leas
 
 **Example .ebextensions/timebased.config**  
 
-```
+```yaml
 option_settings:
   aws:autoscaling:updatepolicy:rollingupdate:
     RollingUpdateEnabled: true
@@ -90,7 +90,7 @@ To enable health-based rolling updates, with a 45-minute timeout for each batch,
 
 **Example .ebextensions/healthbased.config**  
 
-```
+```yaml
 option_settings:
   aws:autoscaling:updatepolicy:rollingupdate:
     RollingUpdateEnabled: true
@@ -100,6 +100,6 @@ option_settings:
     Timeout: PT45M
 ```
 
-`Timeout` and `PauseTime` values must be specified in [ISO8601 duration](http://en.wikipedia.org/wiki/ISO_8601#Durations): `PT{{#}}H{{#}}M{{#}}S`, where each \# is the number of hours, minutes, or seconds, respectively.
+`Timeout` and `PauseTime` values must be specified in [ISO8601 duration](https://en.wikipedia.org/wiki/ISO_8601#Durations): `PT{{#}}H{{#}}M{{#}}S`, where each \# is the number of hours, minutes, or seconds, respectively.
 
 The EB CLI and Elastic Beanstalk console apply recommended values for the preceding options. You must remove these settings if you want to use configuration files to configure the same. See [Recommended values](command-options.md#configuration-options-recommendedvalues) for details.

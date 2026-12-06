@@ -11,7 +11,7 @@ Instances in your VPC don't require public IP addresses to communicate with reso
 AWS Elastic Beanstalk supports AWS PrivateLink, which provides private connectivity to the Elastic Beanstalk service and eliminates exposure of traffic to the public internet. To enable your application to send requests to Elastic Beanstalk using AWS PrivateLink, you configure a type of VPC endpoint known as an *interface VPC endpoint* (interface endpoint). For more information, see [Interface VPC Endpoints (AWS PrivateLink)](https://docs.aws.amazon.com/vpc/latest/userguide/vpce-interface.html) in the *Amazon VPC User Guide*.
 
 **Note**  
-Elastic Beanstalk supports AWS PrivateLink and interface VPC endpoints in a limited number of AWS Regions. We're working to extend support to more AWS Regions in the near future.
+Elastic Beanstalk supports AWS PrivateLink and interface VPC endpoints in a limited number of AWS Regions.
 
 ## IPv6 support with dual-stack configuration
 <a name="vpc-vpce.ipv6"></a>
@@ -32,7 +32,7 @@ The following example demonstrates the AWS CLI sending a request to a dual-stack
 
 **Example**  
 
-```
+```bash
 aws elasticbeanstalk list-available-solution-stacks \
     --endpoint-url "{{https://elasticbeanstalk.us-east-1.api.aws}}"
 ```
@@ -41,7 +41,7 @@ The following example demonstrates the AWS Python SDK sending a request to a dua
 
 **Example**  
 
-```
+```python
 import boto3
 
 dual_stack_eb_client = boto3.client(
@@ -63,7 +63,7 @@ The following example demonstrates how to create a dual-stack VPC endpoint with 
 
 **Example**  
 
-```
+```bash
 aws ec2 create-vpc-endpoint \
     --vpc-id "{{vpc-example}}"
     --service-name "{{com.amazonaws.us-east-1.elasticbeanstalk}}"

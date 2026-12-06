@@ -54,7 +54,7 @@ You can use the AWS CLI to complete and verify the prerequisite configurations.
      
 **Example commands**  
 
-   ```
+   ```bash
    # Associate an Amazon-provided IPv6 CIDR block with your VPC
    aws ec2 associate-vpc-cidr-block \
        --vpc-id {{vpc-12345678}} \
@@ -79,7 +79,7 @@ You can use the AWS CLI to complete and verify the prerequisite configurations.
      
 **Example commands**  
 
-   ```
+   ```bash
    # List all subnets in your VPC
    aws ec2 describe-subnets \
        --region {{us-east-1}}  \
@@ -110,7 +110,7 @@ You can use the AWS CLI to complete and verify the prerequisite configurations.
      
 **Example commands**  
 
-   ```
+   ```bash
    # Add IPv6 route to Internet Gateway for public subnets
    aws ec2 create-route \
        --route-table-id {{rtb-12345678}} \
@@ -227,12 +227,12 @@ This configuration depends on the timing of data propagation at several points. 
 
 **Example of create-environment with dualstack configuration (namespace options inline)**  
 
-```
+```bash
 aws elasticbeanstalk create-environment \
 --region {{us-east-1}} \
 --application-name {{my-app}} \
 --environment-name {{my-env}} \
---solution-stack-name {{"64bit Amazon Linux 2 v3.4.0 running Python 3.8"}} \
+--solution-stack-name {{"64bit Amazon Linux 2023 v4.14.0 running Python 3.14"}} \
 --option-settings \
 Namespace=aws:autoscaling:launchconfiguration,OptionName=IamInstanceProfile,Value=aws-elasticbeanstalk-ec2-role \
 Namespace=aws:elbv2:loadbalancer,OptionName=IpAddressType,Value={{dualstack}}
@@ -244,12 +244,12 @@ As an alternative, use an `options.json` file to specify the namespace options i
 
 **Example of update-environment with dualstack configuration (namespace options in `options.json` file)**  
 
-```
+```bash
 aws elasticbeanstalk update-environment \
 --region {{us-east-1}} \
 --application-name {{my-app}} \
 --environment-name {{my-env}} \
---solution-stack-name {{"64bit Amazon Linux 2 v3.4.0 running Python 3.8"}} \
+--solution-stack-name {{"64bit Amazon Linux 2023 v4.14.0 running Python 3.14"}} \
 --option-settings \ file://options.json
 ```
 
@@ -275,12 +275,12 @@ This example `update-environment` command is useful if you need to roll back you
 
 **Example of update-environment to set IpAddressType to IPv4**  
 
-```
+```bash
 aws elasticbeanstalk update-environment \
 --region {{us-east-1}} \
 --application-name {{my-app}} \
 --environment-name {{my-env}} \
---solution-stack-name {{"64bit Amazon Linux 2 v3.4.0 running Python 3.8"}} \
+--solution-stack-name {{"64bit Amazon Linux 2023 v4.14.0 running Python 3.14"}} \
 --option-settings \
 Namespace=aws:elbv2:loadbalancer,OptionName=IpAddressType,Value={{ipv4}}
 ```
@@ -297,7 +297,7 @@ This configuration depends on the timing of data propagation at several points. 
 
 **Example .ebextensions/options.config for load balancer dualstack configuration ([shorthand syntax](ebextensions-optionsettings.md#ebextensions-optionsettings.title))**  
 
-```
+```yaml
 option_settings:
   aws:elbv2:loadbalancer:
     IpAddressType: {{dualstack}}
@@ -305,7 +305,7 @@ option_settings:
 
 **Example .ebextensions/options.config for load balancer dualstack configuration ([standard syntax](ebextensions-optionsettings.md#ebextensions-optionsettings.title))**  
 
-```
+```yaml
 option_settings:
   - namespace: aws:elbv2:loadbalancer
     option_name: IpAddressType

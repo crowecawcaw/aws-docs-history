@@ -2,7 +2,7 @@
 
 # Deploying a Node.js Express application with clustering to Elastic Beanstalk
 
-This tutorial walks you through deploying a sample application to Elastic Beanstalk using the Elastic Beanstalk Command Line Interface (EB CLI), and then updating the application to use the [Express](http://expressjs.com/) framework, [Amazon ElastiCache](https://aws.amazon.com/elasticache/), and clustering. Clustering enhances your web application's high availability, performance, and security. To learn more about Amazon ElastiCache, go to [What Is Amazon ElastiCache (Memcached)?](https://docs.aws.amazon.com/AmazonElastiCache/latest/mem-ug/Introduction.html) in the *Amazon ElastiCache (Memcached) User Guide*.
+This tutorial walks you through deploying a sample application to Elastic Beanstalk using the Elastic Beanstalk Command Line Interface (EB CLI), and then updating the application to use the [Express](https://expressjs.com/) framework, [Amazon ElastiCache](https://aws.amazon.com/elasticache/), and clustering. Clustering enhances your web application's high availability, performance, and security. To learn more about Amazon ElastiCache, go to [What Is Amazon ElastiCache (Memcached)?](https://docs.aws.amazon.com/AmazonElastiCache/latest/mem-ug/Introduction.html) in the *Amazon ElastiCache (Memcached) User Guide*.
 
 **Note**  
 This example creates AWS resources, which you might be charged for. For more information about AWS pricing, see [https://aws.amazon.com/pricing/](https://aws.amazon.com/pricing/). Some services are part of the AWS Free Usage Tier. If you are a new customer, you can test drive these services for free. See [https://aws.amazon.com/free/](https://aws.amazon.com/free/) for more information.
@@ -26,7 +26,7 @@ For details about installing and configuring the EB CLI, see [Install EB CLI wit
 **Your application directory**  
 This tutorial uses a directory called `nodejs-example-express-elasticache` for the application source bundle. Create the `nodejs-example-express-elasticache` directory for this tutorial.
 
-```
+```bash
 ~$ mkdir nodejs-example-express-elasticache
 ```
 
@@ -35,7 +35,7 @@ Each tutorial in this chapter uses it's own directory for the application source
 
 Change your current working directory to `nodejs-example-express-elasticache`.
 
-```
+```bash
 ~$ cd nodejs-example-express-elasticache
 ```
 
@@ -45,7 +45,7 @@ Now, let's set up an Elastic Beanstalk environment running the Node.js platform 
 
 1. Create a repository with the **[**eb init**](eb3-init.md)** command.
 
-   ```
+   ```bash
    ~/nodejs-example-express-elasticache$ eb init --platform {{node.js}} --region {{<region>}}
    ```
 
@@ -53,7 +53,7 @@ Now, let's set up an Elastic Beanstalk environment running the Node.js platform 
 
 1. Create an environment running a sample application with the **[**eb create**](eb3-create.md)** command.
 
-   ```
+   ```bash
    ~/nodejs-example-express-elasticache$ eb create --sample {{nodejs-example-express-elasticache}}
    ```
 
@@ -82,7 +82,7 @@ If you ever need to set sensitive cookies in the default domain name for your El
 
 1. When environment creation completes, use the [**eb open**](eb3-open.md) command to open the environment's URL in the default browser.
 
-   ```
+   ```bash
    ~/nodejs-example-express-elasticache$ eb open
    ```
 
@@ -101,7 +101,7 @@ After you've created an environment with a sample application, you can update it
 
 1. Run the `express` command. This generates `package.json`, `app.js`, and a few directories.
 
-   ```
+   ```bash
    ~/nodejs-example-express-elasticache$ express
    ```
 
@@ -111,13 +111,13 @@ If the **express** command doesn't work, you may not have installed the Express 
 
 1. Set up local dependencies.
 
-   ```
+   ```bash
    ~/nodejs-example-express-elasticache$ npm install
    ```
 
 1. (Optional) Verify the web app server starts up.
 
-   ```
+   ```bash
    ~/nodejs-example-express-elasticache$ npm start
    ```
 
@@ -134,19 +134,19 @@ If the **express** command doesn't work, you may not have installed the Express 
 
 1. Rename `nodejs-example-express-elasticache/app.js` to `nodejs-example-express-elasticache/express-app.js`.
 
-   ```
+   ```bash
    ~/nodejs-example-express-elasticache$ mv {{app.js express-app.js}}
    ```
 
 1. Update the line `var app = express();` in `nodejs-example-express-elasticache/express-app.js` to the following:
 
-   ```
+   ```javascript
    var app = module.exports = express();
    ```
 
 1. On your local computer, create a file named `nodejs-example-express-elasticache/app.js` with the following code.
 
-   ```
+   ```javascript
    /**
     * Module dependencies.
     */
@@ -225,7 +225,7 @@ If the **express** command doesn't work, you may not have installed the Express 
 
 1. Replace the contents of the `nodejs-example-express-elasticache/bin/www` file with the following:
 
-   ```
+   ```javascript
    #!/usr/bin/env node
    
    /**
@@ -348,7 +348,7 @@ If the **express** command doesn't work, you may not have installed the Express 
 
 1. Deploy the changes to your Elastic Beanstalk environment with the [**eb deploy**](eb3-deploy.md) command.
 
-   ```
+   ```bash
    ~/nodejs-example-express-elasticache$ eb deploy
    ```
 
@@ -366,7 +366,7 @@ Next, let's update the Express application to use Amazon ElastiCache.
 **Note**  
 YAML relies on consistent indentation. Match the indentation level when replacing content in an example configuration file and ensure that your text editor uses spaces, not tab characters, to indent.
 
-   ```
+   ```yaml
    Resources:
      MyCacheSecurityGroup:
        Type: 'AWS::EC2::SecurityGroup'
@@ -390,7 +390,7 @@ YAML relies on consistent indentation. Match the indentation level when replacin
          CacheNodeType:
            Fn::GetOptionSetting:
              OptionName: CacheNodeType
-             DefaultValue: cache.t2.micro
+             DefaultValue: cache.t4g.micro
          NumCacheNodes:
            Fn::GetOptionSetting:
              OptionName: NumCacheNodes
@@ -501,10 +501,10 @@ YAML relies on consistent indentation. Match the indentation level when replacin
 
 1. On your local computer, create a configuration file `nodejs-example-express-elasticache/.ebextensions/elasticache_settings.config` with the following snippet to configure ElastiCache.
 
-   ```
+   ```yaml
    option_settings:
      "aws:elasticbeanstalk:customoption":
-        CacheNodeType: cache.t2.micro
+        CacheNodeType: cache.t4g.micro
         NumCacheNodes: 1
         Engine: memcached
         NodeListPath: /var/nodelist
@@ -512,7 +512,7 @@ YAML relies on consistent indentation. Match the indentation level when replacin
 
 1. On your local computer, replace `nodejs-example-express-elasticache/express-app.js` with the following snippet. This file reads the nodes list from disk (`/var/nodelist`) and configures express to use `memcached` as a session store if nodes are present. Your file should look like the following.
 
-   ```
+   ```javascript
    /**
     * Module dependencies.
     */
@@ -603,13 +603,13 @@ YAML relies on consistent indentation. Match the indentation level when replacin
 
 1. Run **npm install**.
 
-   ```
+   ```bash
    ~/nodejs-example-express-elasticache$ npm install
    ```
 
 1. Deploy the updated application.
 
-   ```
+   ```bash
    ~/nodejs-example-express-elasticache$ eb deploy
    ```
 

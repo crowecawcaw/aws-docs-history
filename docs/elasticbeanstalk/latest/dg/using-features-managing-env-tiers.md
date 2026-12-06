@@ -50,7 +50,7 @@ The daemon sets the following HTTP headers.
 | `User-Agent` | `aws-sqsd`<br />`aws-sqsd/1.1`1 | 
 | `X-Aws-Sqsd-Msgid` | SQS message ID, used to detect message storms (an unusually high number of new messages). | 
 | `X-Aws-Sqsd-Queue` | Name of the SQS queue. | 
-| `X-Aws-Sqsd-First-Received-At` | UTC time, in [ISO 8601 format](http://www.w3.org/TR/NOTE-datetime), when the message was first received. | 
+| `X-Aws-Sqsd-First-Received-At` | UTC time, in [ISO 8601 format](https://www.w3.org/TR/NOTE-datetime), when the message was first received. | 
 | `X-Aws-Sqsd-Receive-Count` | SQS message receive count. | 
 | `X-Aws-Sqsd-Attr-{{message-attribute-name}}` | Custom message attributes assigned to the message being processed. The `message-attribute-name` is the actual message attribute name. All string and number message attributes are added to the header. Binary attributes are discarded and not included in the header. | 
 | `Content-Type` | Mime type configuration; by default, `application/json`. | 
@@ -80,7 +80,7 @@ For example, the following `cron.yaml` file creates two periodic tasks. The firs
 
 **Example cron.yaml**  
 
-```
+```yaml
 version: 1
 cron:
  - name: "backup-job"
@@ -91,7 +91,7 @@ cron:
    schedule: "0 23 * * *"
 ```
 
-The **name** must be unique for each task. The URL is the path to which the POST request is sent to trigger the job. The schedule is a [CRON expression](http://en.wikipedia.org/wiki/Cron#CRON_expression) that determines when the task runs.
+The **name** must be unique for each task. The URL is the path to which the POST request is sent to trigger the job. The schedule is a [CRON expression](https://en.wikipedia.org/wiki/Cron#CRON_expression) that determines when the task runs.
 
 When a task runs, the daemon posts a message to the environment's SQS queue with a header indicating the job that needs to be performed. Any instance in the environment can pick up the message and process the job.
 

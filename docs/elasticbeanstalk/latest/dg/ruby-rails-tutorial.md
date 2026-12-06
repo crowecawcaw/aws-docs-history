@@ -94,7 +94,7 @@ The Amazon S3 bucket that Elastic Beanstalk creates is shared between environmen
 
 Install Rails and its dependencies with the `gem` command.
 
-```
+```bash
 ~$ gem install rails
 Fetching: concurrent-ruby-1.1.9.gem
 Successfully installed concurrent-ruby-1.1.9
@@ -105,27 +105,27 @@ Successfully installed rack-2.2.3
 
 Test your Rails installation.
 
-```
+```bash
 ~$ rails --version
 Rails 6.1.4.1
 ```
 
 Use `rails new` with the name of the application to create a new Rails project.
 
-```
+```bash
 ~$ rails new ~/eb-rails
 ```
 
 Rails creates a directory with the name specified, generates all of the files needed to run a sample project locally, and then runs bundler to install all of the dependencies (Gems) defined in the project's Gemfile.
 
 **Note**  
-This process installs the latest Puma version for the project. This version might be different from the version that Elastic Beanstalk provides on the Ruby platform version of your environment. To see the Puma versions provided by Elastic Beanstalk, see [Ruby Platform History](https://docs.aws.amazon.com/elasticbeanstalk/latest/platforms/platform-history-ruby.html) in the *AWS Elastic Beanstalk Platforms guide*. For more information about the latest Puma version, see the [Puma.io](http://puma.io) website. If there’s a mismatch between the two Puma versions, use one of the following options:  
+This process installs the latest Puma version for the project. This version might be different from the version that Elastic Beanstalk provides on the Ruby platform version of your environment. To see the Puma versions provided by Elastic Beanstalk, see [Ruby Platform History](https://docs.aws.amazon.com/elasticbeanstalk/latest/platforms/platform-history-ruby.html) in the *AWS Elastic Beanstalk Platforms guide*. For more information about the latest Puma version, see the [Puma.io](https://puma.io) website. If there’s a mismatch between the two Puma versions, use one of the following options:  
 Use the Puma version installed by the prior `rails new` command. In this case you must add a `Procfile` for the platform to use your own provided Puma server version. For more information, see [Configuring the application process with a Procfile on Elastic Beanstalk.](ruby-platform-procfile.md).
 Update the Puma version to be consistent with the version pre-installed on your environment’s Ruby platform version. To do so, modify the Puma version in the [Gemfile](ruby-platform-gemfile.md#ruby-platform-gemfile.title) located in the root of your project source directory. Then run `bundle update`. For more information see the [bundle update](https://bundler.io/man/bundle-update.1.html) page on the Bundler.io website. 
 
 Test your Rails installation by running the default project locally.
 
-```
+```bash
 ~$ cd eb-rails
 ~/eb-rails$ rails server
 => Booting Puma
@@ -150,7 +150,7 @@ Open `http://localhost:3000` in a web browser to see the default project in acti
 
 This page is only visible in development mode. Add some content to the front page of the application to support production deployment to Elastic Beanstalk. Use `rails generate` to create a controller, route, and view for your welcome page. 
 
-```
+```bash
 ~/eb-rails$ rails generate controller WelcomePage welcome
       create  app/controllers/welcome_page_controller.rb
        route  get 'welcome_page/welcome'
@@ -175,7 +175,7 @@ Use a text editor to edit the content in `app/views/welcome_page/welcome.html.er
 
 **Example app/views/welcome\_page/welcome.html.erb**  
 
-```
+```html
 <h1>Welcome!</h1>
 <p>This is the front page of my first Rails application on Elastic Beanstalk.</p>
 ```
@@ -184,7 +184,7 @@ Use a text editor to edit the content in `app/views/welcome_page/welcome.html.er
 
 **Example config/routes.rb**  
 
-```
+```ruby
 Rails.application.routes.draw do
   get 'welcome_page/welcome'
   root 'welcome_page#welcome'
@@ -196,7 +196,7 @@ In order for Elastic Beanstalk to successfully deploy the application on the Rub
 
 **Example**  
 
-```
+```bash
 ~/eb-rails$ bundle lock --add-platform ruby
 Fetching gem metadata from https://rubygems.org/............
 Resolving dependencies...
@@ -241,7 +241,7 @@ Now you're ready to deploy the site to your environment.
 
 Create a [source bundle](applications-sourcebundle.md) containing the files created by Rails. The following command creates a source bundle named `rails-default.zip`.
 
-```
+```bash
 ~/eb-rails$ zip ../rails-default.zip -r * .[^.]*
 ```
 

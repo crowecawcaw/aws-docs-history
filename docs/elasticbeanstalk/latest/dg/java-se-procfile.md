@@ -10,7 +10,7 @@ For details about writing and using a `Procfile` see [Buildfile and Procfile](pl
 
 **Example Procfile**  
 
-```
+```bash
 web: java -Xms256m -jar server.jar 
 cache: java -jar mycache.jar
 web_foo: java -jar other.jar
@@ -26,7 +26,7 @@ Elastic Beanstalk assumes that all entries in the Procfile should run at all tim
 If your Elastic Beanstalk Java SE environment uses an Amazon Linux AMI platform version (preceding Amazon Linux 2), read the additional information in this section.
 
 **Notes**  
-The information in this topic only applies to platform branches based on Amazon Linux AMI (AL1). AL2023/AL2 platform branches are incompatible with previous Amazon Linux AMI (AL1) platform versions and *require different configuration settings*.
+The information in this topic only applies to platform branches based on Amazon Linux AMI (AL1). AL2023 platform branches are incompatible with previous Amazon Linux AMI (AL1) platform versions and *require different configuration settings*.
  On [July 18, 2022](https://docs.aws.amazon.com/elasticbeanstalk/latest/relnotes/release-2022-07-18-linux-al1-retire.html), Elastic Beanstalk set the status of all platform branches based on Amazon Linux AMI (AL1) to **retired**. For more information about migrating to a current and fully supported Amazon Linux 2023 platform branch, see [Migrating your Elastic Beanstalk Linux application to Amazon Linux 2023](using-features.migration-al.md).
 
 ### Port passing — Amazon Linux AMI (AL1)

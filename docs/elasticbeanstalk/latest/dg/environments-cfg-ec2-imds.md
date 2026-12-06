@@ -17,7 +17,9 @@ Code can access instance metadata from a running instance using one of two metho
 ## Platform support for IMDS
 <a name="environments-cfg-ec2-imds.plat"></a>
 
-Elastic Beanstalk platforms running on Amazon Linux 2 and Amazon Linux 2023 and Windows server all support both IMDSv1 and IMDSv2. For more information, see [Configuring IMDS using the Elastic Beanstalk console](#environments-cfg-ec2-imds.console)
+Elastic Beanstalk platforms running on Amazon Linux 2023 and Windows server all support both IMDSv1 and IMDSv2. For more information, see [Configuring IMDS using the Elastic Beanstalk console](#environments-cfg-ec2-imds.console)
+
+On AL2023 and Windows Server 2022 and later platforms, Elastic Beanstalk enables only IMDSv2 by default (the [DisableIMDSv1](command-options-general.md#command-options-general-autoscalinglaunchconfiguration) option setting defaults to `true`).
 
 ## Choosing IMDS methods
 <a name="environments-cfg-ec2-imds.choose"></a>
@@ -59,7 +61,7 @@ The `DisableIMDSv1` option setting can cause Elastic Beanstalk to migrate an exi
 
 The following [configuration file](ebextensions.md) example disables IMDSv1 using the `DisableIMDSv1` option.
 
-```
+```yaml
 option_settings:
   aws:autoscaling:launchconfiguration:
     DisableIMDSv1: true

@@ -8,7 +8,7 @@ Some Elastic Beanstalk platforms define option namespaces that are specific to t
 Previously, in platform versions based on Amazon Linux AMI (preceding Amazon Linux 2), the following two features and their respective namespaces were considered to be platform-specific features, and were listed here per platform:  
 **Proxy configuration for static files** – `aws:elasticbeanstalk:environment:proxy:staticfiles`
 **AWS X-Ray support** – `aws:elasticbeanstalk:xray`
-In Amazon Linux 2 platform versions, Elastic Beanstalk implements these features in a consistent way across all supporting platforms. The related namespace are now listed in the [Configuration options for Beanstalk Standard environments](command-options-general.md) page. We only kept mention of them on this page for platforms who had differently-named namespaces.
+In AL2023 platform versions, Elastic Beanstalk implements these features in a consistent way across all supporting platforms. The related namespace are now listed in the [Configuration options for Beanstalk Standard environments](command-options-general.md) page. We only kept mention of them on this page for platforms who had differently-named namespaces.
 
 **Topics**
 + [Docker platform options](#command-options-docker)
@@ -29,7 +29,7 @@ The following Docker-specific configuration options apply to the Docker and Prec
 
 **Note**  
 These configuration options do not apply to  
-Docker platform (Amazon Linux 2) with Docker Compose
+Docker platform (AL2023) with Docker Compose
 Multicontainer Docker platform (Amazon Linux AMI AL1) - this platform is retired
 
 
@@ -53,6 +53,8 @@ You can use the following namespace to configure the proxy server to serve stati
 Map a path served by the proxy server to a folder in your source code that contains static assets. Each option that you define in this namespace maps a different path.
 
 
+**Namespace: `aws:elasticbeanstalk:container:golang:staticfiles`**  
+
 |  **Name**  |  **Value**  | 
 | --- | --- | 
 | Path where the proxy server will serve the files.<br />Example: `/images` to serve files at `{{subdomain}}.eleasticbeanstalk.com/images`. | Name of the folder containing the files.<br />Example: `staticimages` to serve files from a folder named `staticimages` at the top level of your source bundle. | 
@@ -70,6 +72,8 @@ You can use the following namespace to configure the proxy server to serve stati
 
 Map a path served by the proxy server to a folder in your source code that contains static assets. Each option that you define in this namespace maps a different path.
 
+
+**Namespace: `aws:elasticbeanstalk:container:java:staticfiles`**  
 
 |  **Name**  |  **Value**  | 
 | --- | --- | 
@@ -104,7 +108,7 @@ See [Environment variables and other software settings](environments-cfg-softwar
 |  **Name**  |  **Description**  |  **Default**  |  **Valid values**  | 
 | --- | --- | --- | --- | 
 | GzipCompression | Set to `false` to disable response compression.<br />*Only valid on Amazon Linux AMI (preceding Amazon Linux 2) platform versions.* | `true` | `true`<br />`false` | 
-| ProxyServer | Set the proxy to use on your environment's instances. If you set this option to `apache`, Elastic Beanstalk uses [Apache 2.4](https://httpd.apache.org/docs/2.4/).<br />Set to `apache/2.2` if your application isn't ready to migrate away from [Apache 2.2](https://httpd.apache.org/docs/2.2/) due to incompatible proxy configuration settings. *This value is only valid on Amazon Linux AMI (preceding Amazon Linux 2) platform versions.*<br />Set to `nginx` to use [nginx](https://www.nginx.com/). This is the default starting with Amazon Linux 2 platform versions.<br />For more information, see [Configuring the proxy server](java-tomcat-proxy.md). | `nginx` (Amazon Linux 2)<br />`apache` (Amazon Linux AMI) | `apache`<br />`apache/2.2` – *Amazon Linux AMI only*<br />`nginx` | 
+| ProxyServer | Set the proxy to use on your environment's instances. If you set this option to `apache`, Elastic Beanstalk uses [Apache 2.4](https://httpd.apache.org/docs/2.4/).<br />Set to `apache/2.2` if your application isn't ready to migrate away from [Apache 2.2](https://httpd.apache.org/docs/2.2/) due to incompatible proxy configuration settings. *This value is only valid on Amazon Linux AMI (preceding Amazon Linux 2) platform versions.*<br />Set to `nginx` to use [nginx](https://www.nginx.com/). This is the default starting with Amazon Linux 2 platform versions.<br />For more information, see [Configuring the proxy server](java-tomcat-proxy.md). | `nginx` (AL2023 and Amazon Linux 2)<br />`apache` (Amazon Linux AMI) | `apache`<br />`apache/2.2` – *Amazon Linux AMI only*<br />`nginx` | 
 
 ## .NET Core on Linux platform options
 <a name="command-options-dotnet-core-linux"></a>
@@ -144,6 +148,8 @@ See [Environment variables and other software settings](environments-cfg-softwar
 <a name="command-options-nodejs.alami.nodejs"></a>
 
 
+**Namespace: `aws:elasticbeanstalk:container:nodejs`**  
+
 |  **Name**  |  **Description**  |  **Default**  |  **Valid values**  | 
 | --- | --- | --- | --- | 
 | NodeCommand | Command used to start the Node.js application. If an empty string is specified, `app.js` is used, then `server.js`, then `npm start` in that order. | "" | n/a | 
@@ -161,6 +167,8 @@ Map a path served by the proxy server to a folder in your source code that conta
 **Note**  
 Static file settings do not apply if `aws:elasticbeanstalk:container:nodejs::ProxyFiles` is set to `none`.
 
+
+**Namespace: `aws:elasticbeanstalk:container:nodejs:staticfiles`**  
 
 |  **Name**  |  **Value**  | 
 | --- | --- | 
@@ -209,7 +217,7 @@ See [Environment variables and other software settings](environments-cfg-softwar
 
 |  **Name**  |  **Description**  |  **Default**  |  **Valid values**  | 
 | --- | --- | --- | --- | 
-| WSGIPath | The file that contains the WSGI application. This file must have an `application` callable. | On Amazon Linux 2 Python platform versions: `application`<br />On Amazon Linux AMI Python platform versions: `application.py` | n/a | 
+| WSGIPath | The file that contains the WSGI application. This file must have an `application` callable. | On AL2023 and Amazon Linux 2 Python platform versions: `application`<br />On Amazon Linux AMI Python platform versions: `application.py` | n/a | 
 | NumProcesses | The number of daemon processes that should be started for the process group when running WSGI applications. | `1` | n/a | 
 | NumThreads | The number of threads to be created to handle requests in each daemon process within the process group when running WSGI applications. | `15` | n/a | 
 

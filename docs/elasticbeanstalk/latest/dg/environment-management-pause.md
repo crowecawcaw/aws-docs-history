@@ -34,7 +34,7 @@ You can pause both load-balanced and single-instance environments. In either cas
 
 To pause an environment with the Elastic Beanstalk API, use the [UpdateEnvironment](https://docs.aws.amazon.com/elasticbeanstalk/latest/api/API_UpdateEnvironment.html) operation with the AWS CLI or the AWS SDK to set the minimum and maximum instance counts to zero.
 
-```
+```bash
 $ aws elasticbeanstalk update-environment --environment-id e-{{vdnftxubwq}} \
   --option-settings Namespace=aws:autoscaling:asg,OptionName=MinSize,Value=0 \
                     Namespace=aws:autoscaling:asg,OptionName=MaxSize,Value=0
@@ -65,7 +65,7 @@ A single-instance environment always resumes with exactly one instance. The cons
 
 To resume an environment with the Elastic Beanstalk API, use the [UpdateEnvironment](https://docs.aws.amazon.com/elasticbeanstalk/latest/api/API_UpdateEnvironment.html) operation to set the minimum and maximum instance counts back to the values you want.
 
-```
+```bash
 $ aws elasticbeanstalk update-environment --environment-id e-{{vdnftxubwq}} \
   --option-settings Namespace=aws:autoscaling:asg,OptionName=MinSize,Value={{1}} \
                     Namespace=aws:autoscaling:asg,OptionName=MaxSize,Value={{4}}

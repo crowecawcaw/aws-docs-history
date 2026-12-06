@@ -171,7 +171,7 @@ Your environment's load balancer may have been removed out-of-band. Only make ch
 
 **Event:** *EC2 Instance Launch Failure. Waiting for a New EC2 Instance to Launch...*
 
-Availability for your environment's instance type may be low, or you may have reached the instance quota for your account. Check the [service health dashboard](http://status.aws.amazon.com/) to ensure that the Elastic Compute Cloud (Amazon EC2) service is green, or [request a quota increase](https://console.aws.amazon.com/support/home#/case/create?issueType=service-limit-increase&limitType=service-code-ec2-instances).
+Availability for your environment's instance type may be low, or you may have reached the instance quota for your account. Check the [AWS Health Dashboard](https://health.aws.amazon.com/health/status) to ensure that the Elastic Compute Cloud (Amazon EC2) service is green, or [request a quota increase](https://console.aws.amazon.com/support/home#/case/create?issueType=service-limit-increase&limitType=service-code-ec2-instances).
 
 **Event:** *None of the instances are sending data.*
 
@@ -269,7 +269,7 @@ This topic lists common error messages encountered when using the EB CLI and pos
 
 **Solution:** Add the files in your project folder to the staging area and commit:
 
-```
+```bash
 ~/my-app$ git add .
 ~/my-app$ git commit -m "First commit"
 ```
@@ -295,7 +295,7 @@ Your Elastic Beanstalk deployment might response with a 404 (if your application
 
 1. Run **eb status** to see the status of your current deployment and health of your EC2 hosts. For example:
 
-   ```
+   ```bash
    $ eb status --verbose
    
    Environment details for: python_eb_app
@@ -317,7 +317,7 @@ Using the `--verbose` switch provides information about the status of your runni
 
 1. Run **eb health** to view health information about your environment:
 
-   ```
+   ```bash
    $ eb health --refresh
     elasticBeanstalkExa-env                                  Degraded                  2016-03-28 23:13:20
    WebServer                                                                              Ruby 2.1 (Puma)
@@ -341,11 +341,11 @@ Using the `--verbose` switch provides information about the status of your runni
      i-bf300d3c    162.1    1621      0      0      0    0.003    0.002    0.001   0.001   0.000
    
      instance-id   type       az   running     load 1  load 5      user%  nice%  system%  idle%   iowait%
-     i-d581497d    t2.micro   1a   25 mins       0.16     0.1        7.0    0.0      1.7   91.0       0.1
-     i-d481497c    t2.micro   1a   25 mins       0.14     0.1        7.2    0.0      1.6   91.1       0.0
-     i-136e00c0    t2.micro   1b   25 mins        0.0    0.01        0.0    0.0      0.0   99.9       0.1
-     i-126e00c1    t2.micro   1b   25 mins       0.03    0.08        6.9    0.0      2.1   90.7       0.1
-     i-8b2cf575    t2.micro   1c   1 hour        0.05    0.41        6.9    0.0      2.0   90.9       0.0
+     i-d581497d    t3.micro   1a   25 mins       0.16     0.1        7.0    0.0      1.7   91.0       0.1
+     i-d481497c    t3.micro   1a   25 mins       0.14     0.1        7.2    0.0      1.6   91.1       0.0
+     i-136e00c0    t3.micro   1b   25 mins        0.0    0.01        0.0    0.0      0.0   99.9       0.1
+     i-126e00c1    t3.micro   1b   25 mins       0.03    0.08        6.9    0.0      2.1   90.7       0.1
+     i-8b2cf575    t3.micro   1c   1 hour        0.05    0.41        6.9    0.0      2.0   90.9       0.0
      
      instance-id   status     id   version              ago                                  deployments
      i-d581497d    Deployed   2    v2                   9 mins
@@ -359,7 +359,7 @@ Using the `--verbose` switch provides information about the status of your runni
 
 1. Run **eb logs** to download and view the logs associated with your application deployment.
 
-   ```
+   ```bash
    $ eb logs
    ```
 

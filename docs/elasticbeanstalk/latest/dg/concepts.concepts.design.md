@@ -30,6 +30,8 @@ When you configure an SSL certificate for your environment, data is encrypted be
 Elastic Beanstalk applications run on Amazon EC2 instances that have no persistent local storage. This is true for Beanstalk Standard as well as Beanstalk Cluster, in which Amazon EC2 instances are running underneath an Amazon EKS cluster. When the Amazon EC2 instances terminate, the local file system isn't saved. New Amazon EC2 instances start with a default file system. We recommend that you configure your application to store data in a persistent data source. AWS offers a number of persistent storage services that you can use for your application. The following table lists them.
 
 
+**Persistent storage services**  
+
 | Storage service | Service documentation | Elastic Beanstalk integration | 
 | --- | --- | --- | 
 | [Amazon S3](https://aws.amazon.com/s3/) | [Amazon Simple Storage Service Documentation](https://aws.amazon.com/documentation/s3/) | [Using Elastic Beanstalk with Amazon S3](AWSHowTo.S3.md) | 
@@ -39,7 +41,7 @@ Elastic Beanstalk applications run on Amazon EC2 instances that have no persiste
 | [Amazon Relational Database Service (RDS)](https://aws.amazon.com/rds/) | [Amazon Relational Database Service Documentation](https://aws.amazon.com/documentation/rds/) | [Using Elastic Beanstalk with Amazon RDS](AWSHowTo.RDS.md) | 
 
 **Note**  
-Elastic Beanstalk Standard creates a *webapp* user for you to set up as the owner of application directories on EC2 instances. For Amazon Linux 2 platform versions that are released on or after [Feburary 3, 2022](https://docs.aws.amazon.com/elasticbeanstalk/latest/relnotes/release-2022-02-03-linux.html#release-2022-02-03-linux.changes), Elastic Beanstalk assigns the *webapp* user a uid (user id) and gid (group id) value of 900 for new environments. It does the same for existing environments following a platform version update. This approach keeps consistent access permission for the *webapp* user to permanent file system storage.  
+Elastic Beanstalk Standard creates a *webapp* user for you to set up as the owner of application directories on EC2 instances. For AL2023 platform versions, Elastic Beanstalk assigns the *webapp* user a uid (user id) and gid (group id) value of 900 for new environments. It does the same for existing environments following a platform version update. This approach keeps consistent access permission for the *webapp* user to permanent file system storage.  
 In the unlikely situation that another user or process is already using 900, the operating system defaults the *webapp* user uid and gid to another value. Run the Linux command **id webapp** on your EC2 instances to verify the uid and gid values that are assigned to the *webapp* user.
 
 ## Fault tolerance
