@@ -38,7 +38,7 @@ If you don’t supply the `--region` parameter, the system chooses the region by
 Required: No
 
 **--client-cert-hsm-tls-file {{<client certificate hsm tls path>}}**  
- Path to the client certificate used for TLS client-HSM mutual authentication.   
+ Path to the client certificate used for TLS client-HSM mutual authentication. Mutual TLS is the recommended way to authenticate your client with a certificate. For more information, see [Set up mutual TLS between client and AWS CloudHSM (recommended)](getting-started-setup-mtls.md).   
  Only use this option if you have registered at least one trust anchor onto HSM with CloudHSM CLI. You must set this option in combination with `--client-key-hsm-tls-file`.   
 Required: No
 

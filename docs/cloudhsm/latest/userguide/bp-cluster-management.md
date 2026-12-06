@@ -28,6 +28,8 @@ For applications that require durability of newly generated keys, we recommend h
 
 **Use private subnets to limit access to your instance**: Launch your HSMs and client instances in the private subnets of your VPC. This limits access to your HSMs from the outside world.
 
+**Use mutual TLS to authenticate your clients**: Set up mutual TLS (mTLS) between your client instances and AWS CloudHSM, and enforce it on the cluster. With mTLS enforced, an HSM accepts connections only from clients that present a certificate. The trust anchor that you registered on the HSM must issue that certificate. This adds certificate-based client authentication on top of the credentials of your HSM users. mTLS is available on hsm2m.medium clusters. See [Set up mutual TLS between client and AWS CloudHSM (recommended)](getting-started-setup-mtls.md) for more information.
+
 **Use VPC endpoints to access APIs**: The AWS CloudHSM data plane was designed to operate without needing access to the internet or AWS APIs. If your client instance requires access to the AWS CloudHSM API, you can use VPC endpoints to access the API without requiring internet access on your client instance. See [AWS CloudHSM and VPC endpoints](cloudhsm-vpc-endpoint.md) for more information.
 
 ## Reduce costs by scaling to your needs

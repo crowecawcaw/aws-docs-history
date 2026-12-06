@@ -103,10 +103,6 @@ Usage: configure-ksp.exe [OPTIONS]
 Options:
   -a <HSM ENI IP>...
           The address of the HSM instance
-      --server-client-cert-file <CLIENT CERTIFICATE FILE>
-          The client certificate used for TLS client-server mutual authentication
-      --server-client-key-file <CLIENT KEY FILE>
-          The client private key used for TLS client-server mutual authentication
       --cluster-id <CLUSTER ID>
           The id of the cluster containing the HSM instance(s)
       --disable-key-availability-check
