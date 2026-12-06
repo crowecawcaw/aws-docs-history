@@ -1,0 +1,7 @@
+
+
+# AWS-native structured sources: AWS Lake Formation enforcement at query time
+
+ AWS Glue Data Catalog does not attach a per-table ACL to the metadata it shares, so AWS Context records none. Database, table, and column nodes built from a `GLUE_DATA_CATALOG` connection are public.
+
+ AWS Lake Formation governs the data behind those nodes when a query runs. When an agent reads rows during `AgenticRetrieve`, or when you run a statement with `ExecuteSql`, AWS Lake Formation applies its permissions, including column-level and row-level filters. A table that the principal can’t read returns no rows, however relevant its metadata was to the question. Which principal AWS Lake Formation evaluates depends on the connection. If the connection has a data access role, AWS Context runs the query under that role. Without a user identity on the request, AWS Lake Formation evaluates the role, so every caller gets the same data. If the connection has no data access role, AWS Context runs the query with the caller’s own credentials, and AWS Lake Formation evaluates the caller’s IAM principal. When the request carries a user identity through trusted identity propagation, AWS Lake Formation evaluates the permissions granted to that user. For how to configure the data access role, see [Permissions for AWS Glue tables and Amazon S3 Tables](glue-data-catalog-source.md#glue-tables-permissions). For how a user’s identity reaches AWS Lake Formation, see [User-level access with trusted identity propagation](identity-user-level-access.md).

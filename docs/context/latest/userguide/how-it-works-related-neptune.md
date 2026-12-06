@@ -1,0 +1,7 @@
+
+
+# Amazon Neptune Analytics
+
+ AWS Context uses [Amazon Neptune Analytics](https://docs.aws.amazon.com/neptune-analytics/latest/userguide/what-is-neptune-analytics.html) to store and query Agent Context, a graph of entities, relationships, and metadata derived from your connected sources. Your custom ontology’s business concepts, definitions, and relationships are represented in the same graph, connecting business meaning to relevant documents and table metadata. During retrieval, AWS Context uses Neptune Analytics to follow these relationships and gather related context for agents. For example, it can connect a business concept to the tables that describe it and the documents that explain it. For information about how agentic retrieval uses a custom ontology, see [How a custom ontology is used in agentic retrieval](agentic-retrieval-custom-ontology.md). AWS Context manages the underlying graph resources, so you don’t need to provision or manage a separate Neptune Analytics graph to use AWS Context.
+
+If you already work with graph data, you’ll recognize the model of nodes, typed edges, and traversal by hops. You query an Agent Context through the AWS Context interfaces rather than through Neptune Analytics directly.
