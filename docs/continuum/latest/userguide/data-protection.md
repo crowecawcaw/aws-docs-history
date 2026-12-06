@@ -17,12 +17,35 @@ We strongly recommend that you never put confidential or sensitive information, 
 
 
 **Note**  
-The data protection information in this topic applies to AWS Continuum. It does not cover AWS Continuum for penetration testing (formerly known as Security Agent).
+The data protection information in this topic applies to AWS Continuum, including AWS Continuum for code vulnerabilities and AWS Continuum for software supply chain. Except for [Cross-Region inference](#data-protection-cross-region), it does not cover penetration testing. The data opt-out information in this topic applies to AWS Continuum for code vulnerabilities.
+
+## Cross-Region inference
+<a name="data-protection-cross-region"></a>
+
+This section applies to code vulnerabilities and penetration testing.
+
+AWS Continuum automatically selects the optimal AWS Region within your geographic area to process your inference requests. This approach maximizes available compute resources and model availability. Your data remains stored only in the Region where the request originated. However, AWS Continuum might process input prompts and output results outside that Region. AWS Continuum encrypts all data in transit across the Amazon secure network.
+
+AWS Continuum securely routes inference requests to available compute resources within the geographic area where the request originated, as follows:
++ Inference requests that originate in the United States are processed within the United States.
+
+For penetration testing, AWS Continuum uses [geographic cross-Region inference](https://docs.aws.amazon.com/bedrock/latest/userguide/geographic-cross-region-inference.html). This applies to every penetration testing feature, including code remediation. Data transmitted during cross-Region processing stays on the AWS network and doesn't traverse the public internet.
+
+For penetration testing, cross-Region inference is always on, and you can't opt out of it. Service control policies (SCPs) and AWS Control Tower controls that restrict your content to specific Regions don't change this routing.
+
+## Data that Continuum for software supply chain stores
+<a name="data-protection-supply-chain"></a>
 
 **Note**  
-AWS Continuum automatically selects the optimal AWS Region within your geographic area to process your inference requests. This approach maximizes available compute resources and model availability. Your data remains stored only in the Region where the request originated. However, AWS Continuum might process input prompts and output results outside that Region. AWS Continuum encrypts all data in transit across the Amazon secure network.  
-AWS Continuum securely routes inference requests to available compute resources within the geographic area where the request originated, as follows:  
-Inference requests that originate in the United States are processed within the United States.
+AWS Continuum for software supply chain is in preview release and is subject to change.
+
+Continuum for software supply chain stores the policies and policy exceptions that you create. It also stores the package decisions that it records. Continuum for software supply chain scopes this data to the AWS Region and account where you create it. It encrypts your data in transit using TLS.
+
+Continuum for software supply chain does not use your content to train or improve AI models.
+
+Continuum for software supply chain stores each policy until you delete it. It stores each policy exception until you delete it, or for 45 days after the exception expires.
+
+Each time Continuum for software supply chain evaluates a package, it records a package decision. A package decision records the package URL, the caller principal, the decision, and the evidence for the decision. Continuum for software supply chain stores each package decision for 45 days. For more information about package decisions and the evidence that they record, see [Package decisions and evidence](sc-concepts.md#sc-concepts-decisions).
 
 ## Opting out of using your data for service improvement
 <a name="data-protection-opt-out"></a>

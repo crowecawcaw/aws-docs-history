@@ -16,6 +16,8 @@ To change permissions, use an identity authorized to update the relevant IAM pol
 + [I am not authorized to associate a collector with my environment](#security_iam_troubleshoot-collector-association)
 + [My Amazon S3 integration can't access my bucket](#security_iam_troubleshoot-integration-s3)
 + [I am not authorized to pass the role for an integration](#security_iam_troubleshoot-integration-passrole)
++ [I am not authorized to pass the service role for penetration testing](#security_iam_troubleshoot-pt-passrole)
++ [I am not authorized to perform a supply chain action](#security_iam_troubleshoot-sc-access-denied)
 
 ## I want to allow people outside of my AWS account to access my AWS Continuum resources
 <a name="security_iam_troubleshoot-cross-account-access"></a>
@@ -97,7 +99,7 @@ To resolve this error, verify the following:
 
 If role validation succeeds, verify that the console operator has `continuum:CreateIntegration` and `iam:PassRole` for the exact integration role. For the complete console permission guidance, see [Allowing users to access the AWS Continuum console](security_iam_id-based-policy-examples.md#security_iam_id-based-policy-examples-console).
 
-For the full set of bucket permissions, the trust policy, and the integration procedure, see [Getting started through Amazon S3](cv-getting-started.md#cv-getting-started-s3).
+For the full set of bucket permissions, the trust policy, and the integration procedure, see [Amazon S3](integrations.md#integrations-s3).
 
 ## I am not authorized to pass the role for an integration
 <a name="security_iam_troubleshoot-integration-passrole"></a>
@@ -105,3 +107,31 @@ For the full set of bucket permissions, the trust policy, and the integration pr
 You might see an `AccessDeniedException` error that mentions `iam:PassRole` when you create an integration that supplies an IAM role for AWS Continuum to use, such as an Amazon S3 integration. This happens when the calling principal doesn't have permission to pass the specified role to AWS Continuum.
 
 To resolve this error, grant the calling principal the `iam:PassRole` action for the exact role that the integration uses. For an Amazon S3 integration, the role must belong to the same account and use the `/continuum/integrations/` path. Restrict the permission by using the `iam:PassedToService` condition key with the value `continuum.amazonaws.com`.
+
+## I am not authorized to pass the service role for penetration testing
+<a name="security_iam_troubleshoot-pt-passrole"></a>
+
+You might see an `AccessDeniedException` error that mentions `iam:PassRole` when you create or update an environment that uses an IAM role for penetration testing. This happens when the calling principal doesn't have permission to pass the role to AWS Continuum.
+
+To resolve this error, grant the calling principal the `iam:PassRole` action for the exact role, with the `iam:PassedToService` condition key set to `pentesting.continuum.amazonaws.com`. This value differs from the value for integration roles. For an example policy, see [Example: Pass the service role to AWS Continuum](pt-security-iam-policy-examples.md#pt-security-iam-policy-examples-passrole).
+
+## I am not authorized to perform a supply chain action
+<a name="security_iam_troubleshoot-sc-access-denied"></a>
+
+**Note**  
+AWS Continuum for software supply chain is in preview release and is subject to change.
+
+You might see an `AccessDeniedException` error when your identity-based policy doesn't allow the Continuum for software supply chain action that you called on the resource that the request tried to access.
+
+This error can have one of the following causes:
++ The policy doesn't grant the action. The error names the action, such as `continuum:CreateSupplyChainPolicy` or `continuum:CreatePackageDecision`.
++ The resource ARN in the policy doesn't match the resource that the request tried to access, for example the Region, the account, or the resource type.
++ A tag condition in the policy doesn't match, such as `aws:ResourceTag`, `aws:RequestTag`, or `aws:TagKeys`.
++ The policy doesn't grant `*` as the resource for a decision action. The five decision actions support only `*` as the resource.
+
+To resolve this error, grant the calling principal the action that the error names:
++ For a configuration action on a policy or policy exception, grant the action on the resource ARN. For the create and list actions, grant the action on `supply-chain-policy/*` or `supply-chain-policy-exception/*`.
++ For a decision action, grant the action on `*`. The five decision actions support only `*` as the resource.
++ If the policy uses tag conditions, confirm that the resource tags or the request tags satisfy the `aws:ResourceTag`, `aws:RequestTag`, or `aws:TagKeys` condition.
+
+To prevent this error, start from the example policies and grant each role only the actions that it needs. To view example policies, see [Supply chain policy examples](security_iam_id-based-policy-examples.md#security_iam_id-based-policy-examples-sc).

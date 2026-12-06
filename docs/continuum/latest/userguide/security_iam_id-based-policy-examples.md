@@ -4,7 +4,7 @@
 
 By default, users and roles don't have permission to create or modify AWS Continuum resources. An IAM administrator can grant these permissions through policies.
 
-The IAM action prefix for AWS Continuum is `continuum`. For instructions on creating IAM policies, see [Creating IAM policies (console)](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_create-console.html) in the *IAM User Guide*. For information about collector authorization policies, see [Authorizing an environment to use collector data](cv-adding-context.md#cv-adding-context-cross-account).
+The IAM action prefix for AWS Continuum is `continuum`. For instructions on creating IAM policies, see [Creating IAM policies (console)](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_create-console.html) in the *IAM User Guide*. For information about collector authorization policies, see [Authorizing an environment to use collector data](cv-adding-context.md#cv-adding-context-cross-account). For penetration testing policy examples, see [Identity-based policy examples for penetration testing](pt-security-iam-policy-examples.md).
 
 **Topics**
 + [Policy best practices](#security_iam_service-with-iam-policy-best-practices)
@@ -12,6 +12,7 @@ The IAM action prefix for AWS Continuum is `continuum`. For instructions on crea
 + [Allowing users to view their own permissions](#security_iam_id-based-policy-examples-view-own-permissions)
 + [Allowing users to view findings and issues](#security_iam_id-based-policy-examples-view-findings)
 + [Allowing users to submit custom findings](#security_iam_id-based-policy-examples-submit-findings)
++ [Supply chain policy examples](#security_iam_id-based-policy-examples-sc)
 
 ## Policy best practices
 <a name="security_iam_service-with-iam-policy-best-practices"></a>
@@ -58,7 +59,7 @@ Use the following permissions to create and manage integrations and their roles.
 | View integrations | Console operator | `continuum:ListIntegrations` and `continuum:GetIntegration`. These read permissions do not grant permission to reference an integration from an environment. | 
 | Create a GitHub integration | Console operator | `continuum:StartIntegrationAuthorization`, `continuum:CreateIntegration`, `continuum:ListIntegrations`, and `continuum:GetIntegration`. GitHub installation and OAuth authorization are separate prerequisites. Creating a GitHub integration does not require `iam:PassRole`. | 
 | Create an Amazon S3 integration | Console operator | `continuum:CreateIntegration`, `continuum:ListIntegrations`, and `continuum:GetIntegration`. The role picker requires `iam:ListRoles` with `Resource: "*"`. Bucket browsing requires `s3:ListAllMyBuckets` with `Resource: "*"`. Creation also requires `iam:PassRole` on the exact same-account integration role under `/continuum/integrations/`. Restrict `iam:PassRole` with `iam:PassedToService` set to `continuum.amazonaws.com`. | 
-| Create the Amazon S3 integration role | Customer administrator | `iam:CreateRole` and `iam:PutRolePolicy`. The verification command also requires `iam:GetRole`. Create the role under `/continuum/integrations/`. For the trust and access policies, see [Granting access to the bucket](cv-getting-started.md#cv-getting-started-s3-role). | 
+| Create the Amazon S3 integration role | Customer administrator | `iam:CreateRole` and `iam:PutRolePolicy`. The verification command also requires `iam:GetRole`. Create the role under `/continuum/integrations/`. For the trust and access policies, see [Granting bucket access](integrations.md#integrations-s3-role). | 
 | Read source code and deliver patches | Amazon S3 integration role | AWS Continuum assumes this role by using its trust policy and matching external ID. Grant the integration role these permissions:+  Bucket – Unconditional `s3:ListBucket` on the bucket <br />+  Source objects – `s3:GetObject` and `s3:GetObjectVersion` <br />+  Patch destination – `s3:PutObject`, `s3:GetObject`, and `s3:GetObjectVersion` <br />These permissions belong to the integration role, not the console operator. | 
 | Delete an integration | Console operator | `continuum:DeleteIntegration`, `continuum:ListIntegrations`, and `continuum:GetIntegration`. You cannot delete an integration that an environment references. | 
 
@@ -186,3 +187,162 @@ For more information about permissions to use the console, see [Allowing users t
      ]
   }
   ```
+
+## Supply chain policy examples
+<a name="security_iam_id-based-policy-examples-sc"></a>
+
+**Note**  
+AWS Continuum for software supply chain is in preview release and is subject to change.
+
+The following example policies grant permissions for AWS Continuum for software supply chain tasks. In the resource ARNs, replace the example Region and account ID with your AWS Region and AWS account ID. For the concepts behind policies, policy exceptions, and decisions, see [AWS Continuum for software supply chain concepts](sc-concepts.md). For the full list of supply chain operations, see the [AWS Continuum API Reference](https://docs.aws.amazon.com/continuum/latest/APIReference/).
+
+### Read-only supply chain access
+<a name="security_iam_id-based-policy-examples-sc-read-only"></a>
+
+This policy grants read-only access to supply chain policies, policy exceptions, decisions, evidence, and vulnerability metadata. The first statement grants the configuration get and list actions on the supply chain resources. The second statement grants the decision read actions, which support only `*` as the resource.
+
+```json
+{
+   "Version": "2012-10-17",
+   "Statement": [
+      {
+         "Sid": "ReadSupplyChainConfiguration",
+         "Effect": "Allow",
+         "Action": [
+            "continuum:GetSupplyChainPolicy",
+            "continuum:ListSupplyChainPolicies",
+            "continuum:GetSupplyChainManagedPolicy",
+            "continuum:GetSupplyChainPolicyException",
+            "continuum:ListSupplyChainPolicyExceptions"
+         ],
+         "Resource": [
+            "arn:aws:continuum:{{us-east-1}}:{{123456789012}}:supply-chain-policy/*",
+            "arn:aws:continuum:{{us-east-1}}:{{123456789012}}:supply-chain-policy-exception/*",
+            "arn:aws:continuum:{{us-east-1}}:{{123456789012}}:supply-chain-managed-policy/*"
+         ]
+      },
+      {
+         "Sid": "ReadPackageDecisions",
+         "Effect": "Allow",
+         "Action": [
+            "continuum:GetPackageDecision",
+            "continuum:ListPackageDecisions",
+            "continuum:ListDecisionEvidence",
+            "continuum:GetVulnerability"
+         ],
+         "Resource": "*"
+      }
+   ]
+}
+```
+
+### Manage policies and policy exceptions
+<a name="security_iam_id-based-policy-examples-sc-manage"></a>
+
+This policy grants the create, update, and delete actions for policies and policy exceptions, along with the get and list actions. It also grants `continuum:GetSupplyChainManagedPolicy` so that the principal can read the service-managed baseline when it creates a policy exception for it. It also grants the tagging actions so that the principal can add, remove, and list tags on its policies and exceptions:
+
+```json
+{
+   "Version": "2012-10-17",
+   "Statement": [
+      {
+         "Sid": "ManageSupplyChainPolicies",
+         "Effect": "Allow",
+         "Action": [
+            "continuum:CreateSupplyChainPolicy",
+            "continuum:GetSupplyChainPolicy",
+            "continuum:UpdateSupplyChainPolicy",
+            "continuum:DeleteSupplyChainPolicy",
+            "continuum:ListSupplyChainPolicies",
+            "continuum:CreateSupplyChainPolicyException",
+            "continuum:GetSupplyChainPolicyException",
+            "continuum:UpdateSupplyChainPolicyException",
+            "continuum:DeleteSupplyChainPolicyException",
+            "continuum:ListSupplyChainPolicyExceptions",
+            "continuum:GetSupplyChainManagedPolicy",
+            "continuum:TagResource",
+            "continuum:UntagResource",
+            "continuum:ListTagsForResource"
+         ],
+         "Resource": [
+            "arn:aws:continuum:{{us-east-1}}:{{123456789012}}:supply-chain-policy/*",
+            "arn:aws:continuum:{{us-east-1}}:{{123456789012}}:supply-chain-policy-exception/*",
+            "arn:aws:continuum:{{us-east-1}}:{{123456789012}}:supply-chain-managed-policy/*"
+         ]
+      }
+   ]
+}
+```
+
+### Build role: request decisions only
+<a name="security_iam_id-based-policy-examples-sc-build-role"></a>
+
+Each action is granted separately, so a build role needs only `continuum:CreatePackageDecision`. This policy grants a build role permission to request package decisions and nothing else.
+
+```json
+{
+   "Version": "2012-10-17",
+   "Statement": [
+      {
+         "Sid": "CreatePackageDecisionsOnly",
+         "Effect": "Allow",
+         "Action": "continuum:CreatePackageDecision",
+         "Resource": "*"
+      }
+   ]
+}
+```
+
+### Restrict supply chain access by tag
+<a name="security_iam_id-based-policy-examples-sc-tags"></a>
+
+This policy uses attribute-based access control (ABAC). The first statement allows a principal to update, delete, and read only the policies tagged `team=payments`, using `aws:ResourceTag`. The second statement allows the principal to create a policy only when the request applies the tag `team=payments` and no other tag key, using `aws:RequestTag` and `aws:TagKeys`.
+
+```json
+{
+   "Version": "2012-10-17",
+   "Statement": [
+      {
+         "Sid": "ManageTaggedPolicies",
+         "Effect": "Allow",
+         "Action": [
+            "continuum:GetSupplyChainPolicy",
+            "continuum:UpdateSupplyChainPolicy",
+            "continuum:DeleteSupplyChainPolicy"
+         ],
+         "Resource": "arn:aws:continuum:{{us-east-1}}:{{123456789012}}:supply-chain-policy/*",
+         "Condition": {
+            "StringEquals": {
+               "aws:ResourceTag/team": "payments"
+            }
+         }
+      },
+      {
+         "Sid": "CreatePoliciesWithRequiredTag",
+         "Effect": "Allow",
+         "Action": "continuum:CreateSupplyChainPolicy",
+         "Resource": "arn:aws:continuum:{{us-east-1}}:{{123456789012}}:supply-chain-policy/*",
+         "Condition": {
+            "StringEquals": {
+               "aws:RequestTag/team": "payments"
+            },
+            "ForAllValues:StringEquals": {
+               "aws:TagKeys": [
+                  "team"
+               ]
+            }
+         }
+      }
+   ]
+}
+```
+
+### Granting supply chain permissions from the console
+<a name="security_iam_id-based-policy-examples-sc-console"></a>
+
+In the AWS Continuum console, the **Grant permissions** card attaches an inline policy to a role. It offers three inline policies:
++ **CLI access** – Grants `continuum:CreatePackageDecision` so that a build role can request decisions. This is the policy in [Build role: request decisions only](#security_iam_id-based-policy-examples-sc-build-role).
++ **Read-only** – Grants the supply chain get and list actions. This matches [Read-only supply chain access](#security_iam_id-based-policy-examples-sc-read-only).
++ **Full access** – Grants all of the supply chain actions. For the full list, see [Supply chain actions](security_iam_service-with-iam.md#security_iam_service-with-iam-id-based-policies-sc-actions).
+
+The card copies an `aws iam put-role-policy` command that attaches the inline policy to the role that you choose. Run the command with credentials that can update the role. Continuum for software supply chain adds no AWS managed policy and no service-linked role, so the console creates inline policies instead.

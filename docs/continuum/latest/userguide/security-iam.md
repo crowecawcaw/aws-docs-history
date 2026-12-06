@@ -10,6 +10,7 @@ AWS Identity and Access Management (IAM) is an AWS service that helps an adminis
 + [Managing access using policies](#security_iam_access-manage)
 + [How AWS Continuum works with IAM](security_iam_service-with-iam.md)
 + [Identity-based policy examples for AWS Continuum](security_iam_id-based-policy-examples.md)
++ [Permissions for penetration testing](pt-security-iam.md)
 + [AWS managed policies for AWS Continuum](security-iam-awsmanpol.md)
 + [Using service-linked roles for AWS Continuum](using-service-linked-roles.md)
 + [Troubleshooting AWS Continuum identity and access](security_iam_troubleshoot.md)

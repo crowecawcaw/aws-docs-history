@@ -34,6 +34,41 @@ Identity-based policies are JSON permissions policy documents that you can attac
 
 With IAM identity-based policies, you can specify allowed or denied actions and resources as well as the conditions under which actions are allowed or denied. To learn about all of the elements that you can use in a JSON policy, see [IAM JSON policy elements reference](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements.html) in the *IAM User Guide*.
 
+### Supply chain actions
+<a name="security_iam_service-with-iam-id-based-policies-sc-actions"></a>
+
+**Note**  
+AWS Continuum for software supply chain is in preview release and is subject to change.
+
+Continuum for software supply chain adds the following actions. Each action is `continuum:{{OperationName}}`, and you grant each action separately. You sign requests with Signature Version 4 (SigV4) and the signing name `continuum`. For an overview of the capability, see [Software supply chain](software-supply-chain.md).
+
+The configuration actions manage policies, policy exceptions, and the service-managed baseline:
++ `continuum:CreateSupplyChainPolicy`
++ `continuum:GetSupplyChainPolicy`
++ `continuum:UpdateSupplyChainPolicy`
++ `continuum:DeleteSupplyChainPolicy`
++ `continuum:ListSupplyChainPolicies`
++ `continuum:GetSupplyChainManagedPolicy`
++ `continuum:CreateSupplyChainPolicyException`
++ `continuum:GetSupplyChainPolicyException`
++ `continuum:UpdateSupplyChainPolicyException`
++ `continuum:DeleteSupplyChainPolicyException`
++ `continuum:ListSupplyChainPolicyExceptions`
+
+The decision actions evaluate packages and read decisions, evidence, and vulnerability metadata:
++ `continuum:CreatePackageDecision`
++ `continuum:GetPackageDecision`
++ `continuum:ListPackageDecisions`
++ `continuum:ListDecisionEvidence`
++ `continuum:GetVulnerability`
+
+The tagging actions add, remove, and list tags on policies and policy exceptions:
++ `continuum:TagResource`
++ `continuum:UntagResource`
++ `continuum:ListTagsForResource`
+
+The five decision actions support only `*` as the resource, and they return only data from the caller's account. For the resources that the configuration and tagging actions use, see [Policy resources for AWS Continuum](#security_iam_service-with-iam-id-based-policies-resources). For the full list of supply chain operations, see the [AWS Continuum API Reference](https://docs.aws.amazon.com/continuum/latest/APIReference/).
+
 ### Identity-based policy examples for AWS Continuum
 <a name="security_iam_service-with-iam-id-based-policies-examples"></a>
 
@@ -75,6 +110,26 @@ For information about scoping policies to a collector, an environment, and a dat
 
 To view examples of AWS Continuum identity-based policies, see [Identity-based policy examples for AWS Continuum](security_iam_id-based-policy-examples.md).
 
+### Supply chain resources
+<a name="security_iam_service-with-iam-id-based-policies-resources-sc"></a>
+
+Continuum for software supply chain adds the following resource types. The Amazon Resource Name (ARN) format is `arn:aws:continuum:{{region}}:{{account-id}}:{{resource-type}}/{{id}}`.
++ `supply-chain-policy/{{id}}` – A deny-only policy that you own. You can add tags to this resource.
++ `supply-chain-policy-exception/{{id}}` – A policy exception that you own. You can add tags to this resource.
++ `supply-chain-managed-policy/{{id}}` – The service-managed malicious-package baseline. This resource is read-only and can't be tagged. It is a service-managed policy, not an IAM managed policy. You read it with `continuum:GetSupplyChainManagedPolicy`.
+
+Policies and policy exceptions support tags. The service-managed baseline doesn't support tags.
+
+The configuration actions authorize on these resources as follows:
++ The create and list actions authorize on `supply-chain-policy/*` or `supply-chain-policy-exception/*`. `ListSupplyChainPolicies` authorizes on `supply-chain-policy/*`, even though it also returns the service-managed baseline.
++ The get, update, and delete actions authorize on the ID of the policy or policy exception.
+
+The tagging actions act on the policy or policy exception whose ARN you pass. You can't tag the service-managed baseline.
+
+The five decision actions have no resource type. They support only `*` as the resource and return only data from the caller's account.
+
+Continuum for software supply chain adds no AWS managed policy and no service-linked role. For the supply chain concepts behind these resources, see [AWS Continuum for software supply chain concepts](sc-concepts.md).
+
 ## Policy condition keys for AWS Continuum
 <a name="security_iam_service-with-iam-id-based-policies-conditionkeys"></a>
 
@@ -87,6 +142,17 @@ The `Condition` element specifies when statements execute based on defined crite
 For information about conditions in collector authorization policies, see [Authorizing an environment to use collector data](cv-adding-context.md#cv-adding-context-cross-account). For information about conditions in a policy, see [IAM JSON policy elements: Condition](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition.html) in the *IAM User Guide*.
 
 To view examples of AWS Continuum identity-based policies, see [Identity-based policy examples for AWS Continuum](security_iam_id-based-policy-examples.md).
+
+### Supply chain condition keys
+<a name="security_iam_service-with-iam-id-based-policies-conditionkeys-sc"></a>
+
+Continuum for software supply chain supports attribute-based access control (ABAC) on policies and policy exceptions. You can use the following AWS global condition keys:
++ `aws:ResourceTag/{{tag-key}}` – Control access to a policy or policy exception based on the tags on that resource.
++ `aws:RequestTag/{{tag-key}}` and `aws:TagKeys` – Control the tags that a caller can apply when it calls `continuum:CreateSupplyChainPolicy` or `continuum:CreateSupplyChainPolicyException`.
+
+Tags that you pass to `CreateSupplyChainPolicy` or `CreateSupplyChainPolicyException` are authorized on the create action through `aws:RequestTag/{{tag-key}}` and `aws:TagKeys`. There is no separate `continuum:TagResource` permission check for the tags that you set when you create the resource.
+
+Continuum for software supply chain has no service-specific condition keys. For an example policy that restricts access by tag, see [Restrict supply chain access by tag](security_iam_id-based-policy-examples.md#security_iam_id-based-policy-examples-sc-tags).
 
 ## Using temporary credentials with AWS Continuum
 <a name="security_iam_service-with-iam-roles-tempcreds"></a>

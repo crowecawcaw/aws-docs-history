@@ -38,7 +38,7 @@ In **Patch details**, choose the source's information icon, labeled **Patch info
 
 To check delivery status and failure details, choose the issue's **Patch delivery** status. You can download an available patch from the console even if delivery to your code source fails.
 
-For instructions on configuring the Amazon S3 integration role's patch permissions, see [Granting access to the bucket](cv-getting-started.md#cv-getting-started-s3-role). For information about console permissions, see [Allowing users to access the AWS Continuum console](security_iam_id-based-policy-examples.md#security_iam_id-based-policy-examples-console).
+For instructions on configuring the Amazon S3 integration role's patch permissions, see [Granting bucket access](integrations.md#integrations-s3-role). For information about console permissions, see [Allowing users to access the AWS Continuum console](security_iam_id-based-policy-examples.md#security_iam_id-based-policy-examples-console).
 
 ## Tracking pull and merge requests
 <a name="cv-viewing-patches-lifecycle"></a>

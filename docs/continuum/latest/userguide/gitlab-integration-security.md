@@ -24,7 +24,7 @@ If you rotate or reuse the token, GitLab can revoke the token that AWS Continuum
 ## Private projects only
 <a name="gitlab-integration-security-visibility"></a>
 
-A patch for a vulnerability discloses the vulnerability to anyone who can read the repository. For this reason, AWS Continuum works only with GitLab groups and projects whose visibility is **Private**. AWS Continuum treats **Internal** visibility, which lets every signed-in user of the instance read the project, the same as **Public**.
+A patch for a vulnerability discloses the vulnerability to anyone who can read the repository. For this reason, for code vulnerabilities, AWS Continuum works only with GitLab groups and projects whose visibility is **Private**. AWS Continuum treats **Internal** visibility, which lets every signed-in user of the instance read the project, the same as **Public**.
 
 AWS Continuum checks visibility at each of the following points:
 + When you create the integration, AWS Continuum rejects a group or project that isn't private.
