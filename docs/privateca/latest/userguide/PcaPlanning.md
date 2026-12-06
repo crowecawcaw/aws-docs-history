@@ -12,5 +12,5 @@ In addition, you should determine whether your organization prefers to host its 
 + [Design a CA hierarchy](ca-hierarchy.md)
 + [Manage the private CA lifecycle](ca-lifecycle.md)
 + [Plan your AWS Private CA certificate revocation method](revocation-setup.md)
-+ [Understand AWS Private CA CA modes](short-lived-certificates.md)
++ [Understand AWS Private CA CA modes](ca-usage-mode.md)
 + [Plan for resilience in AWS Private CA](disaster-recovery-resilience.md)

@@ -4,7 +4,7 @@
 
 Before you can configure a certificate revocation list (CRL) as part of the [CA creation process](create-CA.md), some prior setup may be necessary. This section explains the prerequisites and options that you should understand before creating a CA with a CRL attached. 
 
-For information about using Online Certificate Status Protocol (OCSP) as an alternative or a supplement to a CRL, see [](create-CA.md#PcaCreateRevocation) and [Customize OCSP URL for AWS Private CA](ocsp-customize.md).
+For information about using Online Certificate Status Protocol (OCSP) as an alternative or a supplement to a CRL, see [Certificate revocation options](create-CA.md#PcaCreateRevocation) and [Customize OCSP URL for AWS Private CA](ocsp-customize.md).
 
 **Topics**
 + [CRL types](#crl-type)

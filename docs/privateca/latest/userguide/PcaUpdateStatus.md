@@ -20,7 +20,7 @@ For all status values except `DELETED` and `FAILED`, you are billed for the CA.
   <tr><td><code>PENDING_CERTIFICATE</code> – The CA has been created and needs a certificate to be operational.*</td><td>No</td><td>No</td><td>No</td><td>No</td><td>No</td><td>No</td><td>Yes</td></tr>
   <tr><td><code>ACTIVE</code></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
   <tr><td><code>DISABLED</code> – You have manually disabled the CA.</td><td>No</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes</td><td>Yes</td></tr>
-  <tr><td><code>EXPIRED</code> – The CA certificate has expired.**</td><td>No</td><td>No</td><td>No</td><td>No</td><td>Yes</td><td>No</td><td>Yes</td></tr>
+  <tr><td><code>EXPIRED</code> – The CA certificate has expired.**</td><td>No</td><td>No</td><td>No</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
   <tr><td><code>FAILED</code></td><td colspan="6">The <code>CreateCertificateAuthority</code> action failed. This can occur because of a network outage, backend AWS failure, or other errors. A failed CA cannot be recovered. Delete the CA and create a new one.</td><td>No</td></tr>
   <tr><td><code>DELETED</code></td><td colspan="6">Your CA is within the restoration period, which can have a length of 7-30 days. After this period, it is permanently deleted. <ul><li> If you call the <code>RestoreCertificateAuthority</code> API on a CA with <code>DELETED</code> status and an expired certificate, the CA will be set to <code>EXPIRED</code>. </li><li> For more information about deleting a CA, see <a href="PCADeleteCA.md">Delete your private CA</a>. </li></ul></td><td>No</td></tr>
 </tbody>
@@ -36,7 +36,7 @@ You cannot directly change the status of an expired CA. If you import a new cert
 + If you attempt to issue a new certificate with an expired CA, the `IssueCertificate` API returns `InvalidStateException`. An expired root CA must self-sign a new root CA certificate before it can issue new subordinate certificates.
 + `The ListCertificateAuthorities` and `DescribeCertificateAuthority` APIs return a status of `EXPIRED` if the CA certificate is expired, regardless of whether the CA status is set to `ACTIVE` or `DISABLED`. However, if the expired CA has been set to `DELETED`, the status returned is `DELETED`.
 + The `UpdateCertificateAuthority` API cannot update the status of an expired CA.
-+ The `RevokeCertificate` API cannot be used to revoke any expired certificate, including a CA certificate.
++ The `RevokeCertificate` API can revoke an expired certificate, including an expired CA certificate. AWS Private CA rejects a request to revoke the self-signed certificate of a root CA.
 
 ## Relation between CA status and CA lifecycle
 <a name="status-and-lifecycle"></a>

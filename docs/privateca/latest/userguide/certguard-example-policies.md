@@ -2,10 +2,7 @@
 
 # Example policies
 
-**Note**  
-X.509 certificate condition keys aren't supported yet in the resource-based policy of a private CA, including AWS RAM customer managed permissions and policies that you set with [PutPolicy](https://docs.aws.amazon.com/privateca/latest/APIReference/API_PutPolicy.html). Support is coming soon. You can use the keys today in identity-based policies, service control policies (SCPs), and resource control policies (RCPs). For details and alternatives, see [Supported policy types](certguard-policy-types.md).
-
-The following examples show common certificate governance controls. Most examples are `Deny` statements that you can use in an identity-based policy, SCP, RCP, or VPC endpoint policy. The example that allows only an approved DNS name uses an `Allow` statement, which you can use in an identity-based policy. Combine statements as needed, and scope them to the principals or CAs they're meant for.
+The following examples show common certificate governance controls. Most examples are `Deny` statements that you can use in an identity-based policy, SCP, RCP, or VPC endpoint policy. The example that allows only an approved DNS name is an `Allow` statement, for example in an AWS RAM customer managed permission. Combine statements as needed, and scope them to the principals or CAs they're meant for.
 
 ## Require approved key algorithms and sizes
 <a name="certguard-example-key-strength"></a>

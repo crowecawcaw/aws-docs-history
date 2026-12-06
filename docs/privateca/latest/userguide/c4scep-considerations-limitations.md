@@ -9,7 +9,7 @@ Keep in mind the following considerations and limitations when using Connector f
 
 **CA operating modes**
 
-You can only use Connector for SCEP with private CAs that use a general-purpose operating mode. Connector for SCEP defaults to issuing certificates with a validity period of one year. A private CA using a short-lived certificate mode doesn't support issuing certificates with a validity period greater than seven days. For information about operating modes, see [Understand AWS Private CA CA modes](short-lived-certificates.md).
+You can only use Connector for SCEP with private CAs that use a general-purpose operating mode. Connector for SCEP defaults to issuing certificates with a validity period of one year. A private CA using a short-lived certificate mode doesn't support issuing certificates with a validity period greater than seven days. For information about operating modes, see [Understand AWS Private CA CA modes](ca-usage-mode.md).
 
 **Challenge passwords**
 + Distribute your challenge passwords very carefully and share only with highly trusted individuals and clients. A single challenge password can be used to issue any certificate, with any subject and SANs, which poses a security risk.

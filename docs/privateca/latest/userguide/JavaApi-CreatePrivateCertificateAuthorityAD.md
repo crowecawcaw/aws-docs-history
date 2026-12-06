@@ -4,7 +4,7 @@
 
 The following Java sample shows how to use the [CreateCerticateAuthority](https://docs.aws.amazon.com/privateca/latest/APIReference/API_CreateCertificateAuthority.html) operation to create a CA that can be installed in the Enterprise NTAuth store of Microsoft Active Directory (AD).
 
-The operation creates a private root certificate authority (CA) using custom object identifiers (OIDs). For more information and an AWS CLI example of an equivalent operation, see [Create a CA for Active Directory login](create-CA.md#example_5). 
+The operation creates a private root certificate authority (CA) using custom object identifiers (OIDs). For more information and an AWS CLI example of an equivalent operation, see [Create a CA for Active Directory login](create-CA.md#example_6). 
 
 If successful, this function returns the Amazon Resource Name (ARN) of the CA. 
 

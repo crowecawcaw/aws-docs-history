@@ -24,3 +24,4 @@ After you create an active private CA and configured access to it, you can issue
 + [Delete your private CA](PCADeleteCA.md)
 + [Restore a private CA](PCARestoreCA.md)
 + [Use externally signed private CA certificates](PcaExternalRoot.md)
++ [Service-affiliated certificate authorities in AWS Private Certificate Authority](service-affiliated-cas.md)

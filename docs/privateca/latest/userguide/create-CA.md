@@ -29,9 +29,10 @@ For the latest AWS Private CA pricing information, see [AWS Private Certificate 
    + If you are opening the console in a Region where you have no private CAs, the introductory page appears. Choose **Create a private CA**. 
    + If you are opening the console in a Region where you have already created a CA, the **Private certificate authorities** page opens with a list of your CAs. Choose **Create CA**.
 
-1. <a name="PcaCreateCaMode"></a>Under **Mode options**, choose the expiration mode of the certificates that your CA issues.
+1. <a name="PcaCreateCaMode"></a>Under **Mode options**, choose the mode of your CA. The mode determines the validity period of the certificates that your CA issues and, for a service-affiliated CA, which AWS service the CA issues certificates to. You can't change the mode after you create the CA.
    + **General-purpose** – Issues certificates that can be configured with any expiration date. This is the default.
    + **Short-lived certificate** – Issues certificates with a maximum validity period of seven days. A short validity period can substitute in some cases for a revocation mechanism.
+   + **Service-affiliated** – A service-affiliated CA is a private CA in your account that you affiliate with an AWS service. AWS issues end-entity certificates from the CA only for the resources that you associate with the CA in that service. The service affiliation sets the CA configuration that the service needs. When you choose this mode, the **Service affiliation** list appears, where you choose that service. For more information, see [Service-affiliated certificate authorities in AWS Private Certificate Authority](service-affiliated-cas.md) and [Secure workloads with AWS Private Certificate Authority and AWS IAM for agents](PcaWorkloadIdentity.md).
 
 1. <a name="PcaCreateCaType"></a>On the **Type options** section of the console, choose the type of private certificate authority that you want to create. 
    + Choosing **Root** establishes a new CA hierarchy. This CA is backed by a self-signed certificate. It serves as the ultimate signing authority for other CAs and end-entity certificates in the hierarchy.
@@ -135,7 +136,7 @@ While on the details page, you can finish configuring your CA by choosing **Acti
 ------
 #### [ CLI ]
 
-Use the [create-certificate-authority](https://docs.aws.amazon.com/cli/latest/reference/acm-pca/create-certificate-authority.html) command to create a private CA. You must specify the CA configuration (containing algorithm and subject-name information), the revocation configuration (if you plan to use OCSP and/or a CRL), and the CA type (root or subordinate). The configuration and revocation configuration details are contained in two files that you supply as arguments to the command. Optionally, you can also configure the CA usage mode (for issuing standard or short-lived certificates), attach tags, and provide an idempotency token.
+Use the [create-certificate-authority](https://docs.aws.amazon.com/cli/latest/reference/acm-pca/create-certificate-authority.html) command to create a private CA. You must specify the CA configuration (containing algorithm and subject-name information), the revocation configuration (if you plan to use OCSP and/or a CRL), and the CA type (root or subordinate). The configuration and revocation configuration details are contained in two files that you supply as arguments to the command. Optionally, you can also configure the CA usage mode, attach tags, and provide an idempotency token. The `--usage-mode` parameter accepts `GENERAL_PURPOSE | SHORT_LIVED_CERTIFICATE | SERVICE_AFFILIATED`. To create a service-affiliated CA, from which only the affiliated AWS service can issue certificates, also specify the `--service-affiliation` parameter with the `ServiceAffiliationCode` of that service.
 
 If you are configuring a CRL, you must have a secured Amazon S3 bucket in place *before* you issue the **create-certificate-authority** command. For more information, see [Access policies for CRLs in Amazon S3](crl-planning.md#s3-policies).
 
@@ -513,7 +514,28 @@ $ aws acm-pca describe-certificate-authority \
 	...
 ```
 
-### Example 6: Create a CA for Active Directory login
+### Example 6: Create a service-affiliated CA for AWS IAM for agents and workloads
+<a name="example_service_affiliated"></a>
+
+This example creates a root CA in the service-affiliated mode with the AWS IAM for agents and workloads affiliation. It sets the `--usage-mode` parameter to `SERVICE_AFFILIATED`, and the `--service-affiliation` parameter names the affiliated service. Only the affiliated AWS service can issue certificates from a service-affiliated CA. For this affiliation, AWS Security Token Service issues the certificates to your workloads. For more information, see [Secure workloads with AWS Private Certificate Authority and AWS IAM for agents](PcaWorkloadIdentity.md).
+
+For the contents of `ca_config.json`, see [Step 1: Create the CA](PcaWorkloadIdentity-get-started.md#workload-identity-create-ca).
+
+**Note**  
+AWS Private CA does not perform validity checks on root CA certificates.
+
+```
+$ aws acm-pca create-certificate-authority \
+	     --region us-east-1 \
+	     --certificate-authority-configuration file://{{ca_config.json}} \
+	     --certificate-authority-type "ROOT" \
+	     --usage-mode SERVICE_AFFILIATED \
+	     --service-affiliation ServiceAffiliationCode=IAM_WORKLOAD_IDENTITY
+```
+
+To activate the CA, see [Step 2: Activate the CA](PcaWorkloadIdentity-get-started.md#workload-identity-activate-ca).
+
+### Example 7: Create a CA for Active Directory login
 <a name="example_6"></a>
 
 You can create a private CA suitable for use in the Enterprise NTAuth store of Microsoft Active Directory (AD), where it can issue card-logon or domain-controller certificates. For information about importing a CA certificate into AD, see [How to import third-party certification authority (CA) certificates into the Enterprise NTAuth store](https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/import-third-party-ca-to-enterprise-ntauth-store). 
@@ -596,7 +618,7 @@ This description should contain the following section.
 ...
 ```
 
-### Example 7: Create a Matter CA with an attached CRL and the CDP extension omitted from issued certificates
+### Example 8: Create a Matter CA with an attached CRL and the CDP extension omitted from issued certificates
 <a name="example_7"></a>
 
 You can create a private CA suitable for issuing certificates for the Matter smart home standard. In this example, the CA configuration in `ca_config_PAA.txt` defines a Matter Product Attestation Authority (PAA) with the Vendor ID (VID) set to FFF1.
