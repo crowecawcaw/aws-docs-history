@@ -13,6 +13,7 @@ AWS Transform accelerates the transformation of your mainframe modernization app
 + [Assess and reimagine job plan](#transform-app-mainframe-workflow-assess-and-reimagine)
 + [Supported languages for business rules extraction](transform-app-mainframe-reimagine-supported.md)
 + [Reimagine job plan](#transform-app-mainframe-workflow-reimagine-job-plan)
++ [Build your modernized application with the Modernization Build Agent (preview)](transform-app-mainframe-build-agent.md)
 + [Custom job plan](#transform-app-mainframe-workflow-custom-job-plan)
 
 ## Prerequisite: Prepare project inputs in S3
@@ -179,7 +180,9 @@ The Assess and reimagine job plan is a predefined workflow for modernizing mainf
 
 Mainframe modernization journeys typically start with evaluating the codebase to identify contents and understand relationships and dependencies. After this evaluation, you can start to decompose and select portions of the source code to modernize. The boundaries of decomposition are determined based on business functions.
 
-The business function catalog decomposes your codebase into discrete business functions, which are built on a foundation of deterministic data paths that map each business function from start to finish. A data path is the route that data takes, starting with a business trigger through to the final write within the mainframe code. Rather than limiting analysis to a single entry point, the system spans batch jobs, CICS transactions, and their shared data stores to identify coherent units of business work.
+The business function catalog decomposes your codebase into discrete business functions, which are built on a foundation of deterministic data paths that map each business function from start to finish. A data path is the route that data takes, starting with a business trigger through to the final write within the mainframe code. Rather than limiting analysis to a single entry point, the system spans batch jobs, CICS transactions, screens, queues, and their shared data stores to identify coherent units of business work.
+
+AWS Transform groups data paths into the same business function only when they affect the same data fields. Data paths that use the same table or file but affect different fields belong to separate business functions. Each business function has a name and a description that explain the business work it performs.
 
 A business function is a body of work that starts from a business trigger and ends at a measurable business outcome. AWS Transform provides a catalog of business functions that a line of business can act on, enabling informed decisions about what to modernize first.
 
@@ -212,6 +215,8 @@ To interact with the graph, select an element to show additional details about i
     + Reads
     + Writes
     + Programs
+    + Screens
+    + Queues
 
 Through the chat, you can interrogate the outputs to understand the elements contained within each business function, and explore the boundaries through the business function graph.
 
@@ -259,7 +264,91 @@ Each `requirements.md` file is organized into the following parts:
 + **Global preconditions** – Conditions that must hold true across the entire workflow before and during processing. Configurable values appear as parameter placeholders.
 + **Numbered workflow sections** – Each section represents a discrete stage of the business function. Every section contains the following:
   + A **user story** that states the goal as a role, the action that role wants to take, and the resulting outcome.
-  + A list of **Requirements** in EARS (Easy Approach to Requirements Syntax) format, each with a unique identifier.
+  + A list of **Requirements** in EARS (Easy Approach to Requirements Syntax) format, each with a unique identifier. EARS requirements follow patterns such as "When …, the system shall …". Each requirement is testable on its own, so each requirement is also its own acceptance criterion.
+
+##### How requirements are organized
+<a name="transform-app-mainframe-workflow-reimagine-requirements-organization"></a>
+
+Requirements are organized in the following hierarchy:
+
+1. **Estate** – Your full mainframe codebase.
+
+1. **Domain** – A business area within the estate, for example cards.
+
+1. **Business function** – A body of work that starts from a business trigger and ends at a measurable business outcome. The business function is the unit that you select to reimagine and to build with the modernization build agent.
+
+1. **Requirement** – One testable rule, traced to the source that it came from.
+
+Requirement IDs are unique within a business function. Different business functions can each have a requirement with the same ID, so a requirement is identified by its business function and ID together, for example `DailyTransactionProcessingandInterestPosting/REQ-F-012`.
+
+The following is an example requirement from the DailyTransactionProcessingandInterestPosting business function of [CardDemo](https://github.com/aws-samples/aws-mainframe-modernization-carddemo), the AWS mainframe sample application on GitHub:
++ **REQ-F-012** – When a category balance has a non-zero interest rate, the system shall compute the monthly interest as the category balance multiplied by the interest rate, divided by 1200, and add the monthly interest to the account's total interest.
+
+After your architects approve the requirements, you can use them to build the modernized application. For more information, see [Build your modernized application with the Modernization Build Agent (preview)](transform-app-mainframe-build-agent.md).
+
+#### Review the requirements coverage report
+<a name="transform-app-mainframe-workflow-requirements-coverage-report"></a>
+
+After AWS Transform generates requirements, it produces a requirements coverage report. The report shows whether the requirements capture all of your code: it accounts for every line of code in your codebase and traces each requirement back to the business rules and source lines that it came from. Use the report to review the requirements before your architects approve them, instead of reading every requirement line by line.
+
+AWS Transform stores the report in your Amazon S3 bucket, in the .zip file of requirements outputs under `transform-output/{{job-ID}}/spec_gen/`. In the .zip file, the report is a set of HTML files: `coverage-report.html`, an `assets` folder, and a `programs` folder with a detail page for each program. To view the report, download and extract the .zip file, and then open `coverage-report.html` in a web browser. You can't view the report in the AWS Transform web application.
+
+**Contents of the report**
+
+The report header shows the workspace ID, the job ID, and the date and time that the report was generated. The report then contains the following sections.
+
+**Aggregate coverage**
++ **Codebase** – The number of programs, total lines of code, business functions, and unsupported programs.
++ **Requirements** – The total number of requirements.
++ **Business rules** – The total number of business rules, broken down by disposition and counted by rule.
++ **Code coverage** – The total lines of code, the percentage of lines accounted for, and a breakdown by disposition counted by line of code.
+
+**Detailed coverage**
+
+You can view the detailed coverage in three ways:
++ **By business function** – Business functions grouped under their business domain, with the number of programs, lines of code, requirements, and business rules for each. Expand a business function to see the breakdown for each program, and choose a program to open its detail page. Unsupported programs are listed separately at the end.
++ **By program** – The same breakdown, listed by program.
++ **Code explorer** – Your codebase as a folder tree. For each file, the explorer shows the file type, lines of code, the business function that the file belongs to, and the number of business rules.
+
+Each **program detail page** shows the source code of the program with the disposition of every line. Choose a line to see the business rules that cite it and the requirements that those rules trace to.
+
+**Dispositions**
+
+AWS Transform assigns every line of code exactly one disposition. Code in supported programs is analyzed and receives one of the following dispositions. These dispositions apply to both business rules and lines of code.
+
+
+| Disposition | Meaning | 
+| --- | --- | 
+| Traced | Linked to a documented requirement, with citations to the exact source lines. | 
+| Cited as open question | A requirement was drafted but couldn't be confirmed against its source rule, so it's listed as an open question for review. | 
+| Technical | Boilerplate, not-applicable, or unreachable logic, or lines that aren't code (comments, blank lines, and declarations). This logic isn't modeled as a business rule. | 
+| Unresolved | A gap. The code was expected to resolve to a disposition but didn't. | 
+
+Code that isn't analyzed produces no business rules, and appears only in the **Codebase** and **Code coverage** sections, with one of the following dispositions:
+
+
+| Disposition | Meaning | 
+| --- | --- | 
+| Unsupported | The program type or language isn't supported by AWS Transform, so it's excluded from analysis. For the supported languages, see [Supported languages for business rules extraction](transform-app-mainframe-reimagine-supported.md). | 
+| Out of scope | The code belongs to a business function that you didn't select for this job. | 
+
+A large share of lines with the **Technical** disposition is expected. Most lines in a mainframe program are declarations, comments, and other logic that doesn't express a business rule.
+
+**To review the requirements coverage report**
+
+1. Download the requirements .zip file from your Amazon S3 bucket, extract it, and open `coverage-report.html` in a web browser.
+
+1. In **Aggregate coverage**, check the **Unresolved** count. Any unresolved code is a gap in the requirements.
+
+1. Review the items with the **Cited as open question** disposition.
+
+1. Check the **Unsupported** and **Out of scope** code. Confirm that it matches what you expect to leave out of this job.
+
+1. For the business functions that your team knows best, open the program detail pages. Choose lines to confirm that each business rule traces to the right requirement.
+
+1. When your architects are satisfied with the requirements and the report, they approve the requirements, and you can start a build. AWS Transform doesn't have a separate approval step.
+
+When you build the application with the modernization build agent, the build produces a coverage report for the modernized code that uses the same requirements. For more information, see [Build results and the coverage report](transform-app-mainframe-build-agent-results.md).
 
 **Note**  
 Selecting a second set of business functions restarts the reimagine step for the newly selected functions. The console then shows results only for the new selection, so any issues with the business rules from your previous business functions, and the Amazon S3 links that store the outputs for the business logic and requirements, are no longer displayed. Your earlier outputs are not lost. You can still access them from the **Artifacts** tab or in your Amazon S3 bucket.
@@ -271,12 +360,16 @@ AWS Transform maintains traceability between the artifacts it generates througho
 
 You can view all the traceability details for each business function using the `traceability.yaml` file. It describes how each business rule maps to a requirement.
 
+To review traceability across your whole codebase, use the requirements coverage report. It traces each requirement to the business rules and the source lines that it came from, and shows how every line of code is accounted for. For more information, see [Review the requirements coverage report](#transform-app-mainframe-workflow-requirements-coverage-report). After you build the application with the modernization build agent, the build coverage report links each requirement to the modernized code that implements it. For more information, see [Build results and the coverage report](transform-app-mainframe-build-agent-results.md).
+
 For interactive traceability, you can use the IDE plugin in VS Code and Open VSX compatible editors. For more information, see [Developer tools](https://docs.aws.amazon.com/transform/latest/userguide/developer-tools.html#developer-tools-ide-plugin).
 
 ## Reimagine job plan
 <a name="transform-app-mainframe-workflow-reimagine-job-plan"></a>
 
 For applications that you have scoped for modernization and are ready to reimagine, you can run a standalone reimagine job. The job analyzes your code and data, extracts business logic, identifies business domains, and generates modernization requirements for each business domain.
+
+After AWS Transform generates the requirements, you can build the modernized application from them. For more information, see [Build your modernized application with the Modernization Build Agent (preview)](transform-app-mainframe-build-agent.md).
 
 ## Custom job plan
 <a name="transform-app-mainframe-workflow-custom-job-plan"></a>

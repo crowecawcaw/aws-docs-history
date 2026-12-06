@@ -80,6 +80,7 @@ During this phase, you can migrate and modernize your mainframe applications and
 + Set up modernization environments with appropriate runtime, databases, and third-party software
 + Migrate and modernize source code and data:
   + You can modernize your application iteratively based on business domains in the application codebase
+  + You can build modernized applications from approved requirements with the [modernization build agent](transform-app-mainframe-build-agent.md) (preview)
   + Scale modernization environments as needed to support your modernization workloads
 + Establish CI/CD (continuous integration, continuous delivery) pipeline
 + Migrate selected workloads to initiate your modernization.

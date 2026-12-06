@@ -12,7 +12,6 @@ AWS Transform is designed to accelerate the modernization of legacy mainframe ap
 + [Supported Regions and quotas for AWS Transform mainframe](#qt-webapp-mainframe-service-regions)
 + [High-level overview of mainframe modernization journey](transform-app-mainframe-modernization-journey.md)
 + [Transformation of mainframe applications](transform-app-mainframe-workflow.md)
-+ [Build and deploy your modernized application post-refactoring](transform-app-mainframe-workflow-build-deploy.md)
 
 ## Capabilities and key features
 <a name="transform-app-mainframe-features"></a>
@@ -21,6 +20,7 @@ AWS Transform provides the following capabilities for mainframe modernization:
 + Supports modernization of z/OS mainframe applications written in COBOL (Common Business-Oriented Language) and PL/I (Programming Language One) with associated JCL (Job Control Language), CICS (Customer Information Control System) transactions, BMS (Basic Mapping Support) screens, Db2 databases, and VSAM (Virtual Storage Access Method) data files.
 + Supports refactoring of Fujitsu GS21 mainframe applications with PSAM (Presentation Service Access Method), Japanese character sets, and NDB (Network Data Base) data files.
 + Performs goal-driven reasoning, analysis, decomposition, planning, documentation generation, and code refactoring.
++ Builds modernized Java applications from the requirements that the assess and reimagine or standalone reimagine workflow generates, with the modernization build agent (preview). Each build delivers the code and a coverage report that accounts for every requirement. For more information, see [Build your modernized application with the Modernization Build Agent (preview)](transform-app-mainframe-build-agent.md).
 + Automatically refactors COBOL-based mainframe workloads into modern, cloud-optimized Java applications. 
 + Orchestrates and integrates seamlessly with underlying tools executing analysis, documentation, decomposition, planning, and code refactoring.
 + Helps you set up cloud environments for modernized mainframe applications by providing ready-to-use Infrastructure as Code (IaC) templates.
@@ -37,6 +37,7 @@ Here's a high-level walkthrough of AWS Transform for modernizing and migrating m
 1. Depending on the goal you provided, AWS Transform can:
    + Assess and reimagine the codebase
    + Create a custom job based on the objective
+   + Build the modernized application from the approved requirements, with the modernization build agent (preview)
 
 Along the way, AWS Transform might request information from you to execute the tasks.
 
@@ -52,6 +53,7 @@ AWS Transform will gather additional information from you in the following scena
 + When additional information is needed to execute tasks.
 + When approval is required for intermediate artifacts (for example, domains decomposition or wave planning).
 + When issues arise that AWS Transform cannot automatically resolve.
++ When the modernization build agent recommends an architecture for a build, and your architects need to accept or adjust it.
 
 ## Supported file types for transformation of mainframe applications
 <a name="transform-app-mainframe-supported-files"></a>

@@ -10,6 +10,8 @@ Security is a shared responsibility between AWS and you. The [shared responsibil
 
 This documentation helps you understand how to apply the shared responsibility model when using AWS Transform. The following topics show you how to configure AWS Transform to meet your security and compliance objectives. You also learn how to use other AWS services that help you to monitor and secure your AWS Transform resources. 
 
+For how responsibility is shared when you build a modernized mainframe application with the modernization build agent, see [Shared responsibility for builds](transform-app-mainframe-build-agent.md#transform-app-mainframe-build-agent-shared-responsibility).
+
 **Topics**
 + [Data protection in AWS Transform](data-protection.md)
 + [Identity and access management for AWS Transform](security-iam.md)
