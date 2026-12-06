@@ -16,26 +16,26 @@ To use URL and domain category filtering, you provide either the `aws_url_catego
 **aws\_url\_category keyword**
 + Supported protocol in rules: HTTP
 + Traffic handling:
-  + **For HTTP traffic** - Evaluates complete URLs
+  + **For HTTP traffic** - Evaluates the complete URL, including the domain and path
   + **For HTTPS traffic** - Requires TLS inspection to evaluate URLs. Without TLS inspection, HTTPS traffic is treated as encrypted TLS traffic and cannot be evaluated
 + Performs evaluation in the following order:
   + Complete URL path evaluation (up to 30 recursive path lookups)
   + If no match is found, falls back to domain-level evaluation (up to 10 recursive subdomain lookups)
 + Matches against:
   + URI field from HTTP request headers (requires TLS inspection for HTTPS traffic)
-  + Host field from HTTP request headers
+  + Domain from HTTP request headers
 
 **aws\_domain\_category keyword**
 + Supported protocols in rules: TLS, HTTP
 + Traffic handling:
-  + **For HTTP traffic** - Evaluates domain from Host field
+  + **For HTTP traffic** - Evaluates the domain
   + **For TLS traffic** - Evaluates domain from SNI field
   + No TLS inspection required
 + Performs domain-level evaluation:
   + Evaluates only domain-level information (up to 10 recursive subdomain lookups)
 + Matches against:
   + Server Name Indication (SNI) field from TLS handshake
-  + Host field from HTTP request headers
+  + Domain from HTTP request headers
 
 **Supported categories**  
 
@@ -98,6 +98,7 @@ To use URL and domain category filtering, you provide either the `aws_url_catego
 
 + [TLS inspection](https://docs.aws.amazon.com/network-firewall/latest/developerguide/tls-inspection-configurations.html) must be enabled on your firewall to perform URL category filtering on HTTPS traffic
 + Without TLS inspection, only domain-level filtering is possible for encrypted traffic
++ To strengthen domain-based filtering for encrypted traffic, and to prevent a client from asserting an allowed domain while connecting to an unrelated IP address, consider enabling resolved IP validation. It verifies that the connection's destination IP address was resolved from the matched domain by your VPC's Amazon Route 53 Resolver, and extends domain-based filtering to traffic that carries no domain name. For more information, see [Resolved IP validation in AWS Network Firewall](route53-resolved-ip-validation.md).
 + A single URL might map to multiple categories
 + Category database is automatically maintained and updated
 + You can specify multiple categories in a single rule
