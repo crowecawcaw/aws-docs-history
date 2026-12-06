@@ -9,4 +9,5 @@ A service-linked role is a type of service role that is linked to an AWS service
 + [Service-linked roles for split cost allocation data](split-cost-allocation-data-SLR.md)
 + [Service-linked roles for Data Exports](data-exports-SLR.md)
 + [Service-linked roles for Budgets](budgets-SLR.md)
++ [Service-linked roles for Budgets actions](budgets-actions-SLR.md)
 + [Service-linked roles for user attributes for cost allocation](ubca-SLR.md)

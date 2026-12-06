@@ -12,7 +12,7 @@
 
    The dropdown shows your 10 most recently accessed views. To see all views, choose **See all views** at the bottom of the dropdown menu.
 
-1. From the **Billing vieBilling view** modal, choose either `billing group view` or `billing transfer views`.
+1. In the **Billing view** modal, choose either **Billing group** or **Billing transfer view**.
 
 1. Use the search bar to filter results across all columns in the table.
 
@@ -28,4 +28,4 @@
 
 1. Select the desired billing view and select **Choose**.
 
-You can analyze billing transfer showback/chargeback views and billing group views in AWS Cost and Usage Report (during beta, only legacy AWS Cost and Usage Report is supported), Cost Explorer, and the **Bills** page.
+Billing transfer showback/chargeback views and billing group views are available in AWS Cost and Usage Report, Cost Explorer, and the **Bills** page.

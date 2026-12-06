@@ -14,7 +14,7 @@ You can customize your exports by choosing specific data dimensions, time period
 
 1. From the dropdown list, choose the billing view you want to use:
    + **Primary view**: Shows cost management data for your current account.
-   + **Billing Group views**: Shows cost management data for accounts included in billing groups via .
+   + **Billing Group views**: Shows cost management data for accounts included in billing groups via AWS Billing Conductor.
    + **Billing Transfer views**: Shows cost management data for accounts that have transferred their AWS billing responsibility to you.
 
 1. In the navigation pane, choose **Data Exports**.
@@ -24,4 +24,5 @@ You can customize your exports by choosing specific data dimensions, time period
 1. For a new export, choose **Create export**, and then follow the export creation workflow. The selected billing view is automatically applied to the new export.
 
 **Note**  
-Custom billing views are not currently supported for Data Exports. All other billing view types are supported.
+Custom billing views are not currently supported for Data Exports. All other billing view types are supported.  
+For the features that support pro forma costs in each account type, see [AWS services that support pro forma-based billing view costs](https://docs.aws.amazon.com/billingconductor/latest/userguide/service-integrations-support-proforma.html) in the *AWS Billing Conductor User Guide*.

@@ -17,7 +17,7 @@ When you create a budget using a billing view, the budget only tracks cost and u
 1. From the dropdown list, choose the billing view you want to use:
    + **Primary view**: Shows cost management data for your current account.
    + **Custom views**: Shows filtered cost management data based on defined criteria.
-   + **AWS managed billing views (billing transfer view and billing group views)**: Shows cost management data for bill source accounts transferring their bills via Billing Transfer and for accounts included in billing groups via .
+   + **AWS managed billing views (billing transfer view and billing group views)**: Shows cost management data for bill source accounts transferring their bills via Billing Transfer and for accounts included in billing groups via AWS Billing Conductor.
 
 1. In the navigation pane, choose **Budgets**.
 

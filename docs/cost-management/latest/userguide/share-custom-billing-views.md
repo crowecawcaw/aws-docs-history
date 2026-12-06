@@ -42,3 +42,13 @@ For more advanced use cases such as sharing with an entire AWS Organizational Un
 Once a custom billing view is shared, you can see which accounts have access to it from the **Sharing** tab on the view details page. Note that if you're using AWS Billing Conductor, a custom billing view contains cost management data based on your standard AWS bill, even when being accessed by an account belonging to a billing group. Additionally, you can view a list of all resource shares you’ve created in AWS RAM. For more information, see [Viewing resource shares you created in AWS RAM](https://docs.aws.amazon.com/ram/latest/userguide/working-with-sharing-view-rs.html).
 
 You have the flexibility to edit the sharing permissions of a custom billing view at any time, allowing you to maintain control over who has access to your cost management data. For details, see [Managing shared access to custom billing views](https://docs.aws.amazon.com/cost-management/latest/userguide/manage-shared-access-custom-billing-views.html).
+
+If sharing fails with "The resource you are attempting to share can only be shared within your AWS Organization.", you haven't turned on sharing with AWS Organizations in AWS RAM.
+
+**To fix the AWS Organization sharing error**
+
+1. Sign in to the management account.
+
+1. In the AWS RAM console, turn on sharing with AWS Organizations. Don't use the AWS Organizations console for this step. For more information, see [Enable resource sharing within AWS Organizations](https://docs.aws.amazon.com/ram/latest/userguide/getting-started-sharing.html#getting-started-sharing-orgs) in the *AWS RAM User Guide*.
+
+1. Share the custom billing view again. If the error continues, contact AWS Support.

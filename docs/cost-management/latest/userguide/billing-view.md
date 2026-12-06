@@ -4,16 +4,27 @@
 
 Billing View is a feature that helps you manage and control access to cost management data within your AWS environment. With Billing View, cost management data is represented as an AWS resource. Through resource-based policies, you can configure what data is accessible to an account when using AWS Billing and Cost Management tools. A billing view is identified by a unique Amazon Resource Name (ARN), which can be referenced in identity-based policies to perform specific IAM actions on the cost management data contained in that billing view.
 
-There are four different types of billing views:
+There are five types of billing views. The following table shows what each type contains.
 
 
-
-| Type | Description | Managed by | Shareable? | 
+| Type | Description | Months with data | What it contains | 
 | --- | --- | --- | --- | 
-| Primary billing view | By default, each account has access to its primary billing view, which contains all the cost management data associated with that account. For the management account of an organization, this includes all cost management data incurred by all accounts within the organization. For standalone AWS accounts not using AWS Organizations, as well as for member accounts within an organization, the primary billing view contains all cost management data incurred within the individual account.<br />When your account is part of a billing group (standard or billing transfer), your primary view shows cost data controlled by either your management account or the bill transfer account. | AWS | Not shareable with other accounts | 
-| Billing group billing view | Accounts that have enabled AWS Billing Conductor also have access to billing group billing views, which correspond to each billing group. For more information about billing groups, see [Billing groups](https://docs.aws.amazon.com/billingconductor/latest/userguide/creating-abc.html) in the AWS Billing Conductor User Guide. | AWS | Not shareable with other accounts | 
-| Custom billing view | Customers can create and delete custom billing views that provide cost visibility across organizations. These billing views can be derived from primary billing views, other custom billing views, billing group views, and/or billing transfer views, and combines cost management data from multiple accounts belonging to multiple organizations. Apply filters to specify which subset of cross-organizational data to include in your view. | Customer | Shareable with accounts within and outside your organization | 
-| Billing transfer view | When you use billing transfer as a bill transfer account, you have access to billing transfer views from the time the transfer begins.<br />Billing transfer includes two view types:<br />- My view: Shows the billing data that your bill transfer account is financially responsible for<br />- Showback/chargeback view:Shows billing data configured for showback or chargeback purposes | AWS | Not shareable with other accounts | 
+| Primary billing view | Each account has one. | All months | All cost management data for the account. For the management account of an organization, this includes all accounts in the organization.<br />If your account is part of a billing group (standard or billing transfer), this view shows the cost data that your management account or the bill transfer account controls. | 
+| Billing group billing view | One for each billing group in AWS Billing Conductor. For more information, see [Billing groups](https://docs.aws.amazon.com/billingconductor/latest/userguide/creating-abc.html) in the AWS Billing Conductor User Guide. | The billing periods when the billing group exists | Pro forma cost data for the accounts in the billing group. | 
+| Custom billing view | You create and delete this view. | The months that its source views cover | A filtered subset of one or more source views. A source can be a primary, custom, billing group, or billing transfer view. | 
+| Billing transfer: My view | One for each bill source account. | From the month that the transfer begins | The billing data that the bill transfer account is financially responsible for. | 
+| Billing transfer: Showback/chargeback view | One for each bill source account. | From the month that the transfer begins | Billing data that the bill transfer account configures in AWS Billing Conductor for showback or chargeback. | 
+
+The following table shows who can see each type, who manages it, and whether you can share it.
+
+
+| Type | Who can see it | Who manages it | Shareable? | 
+| --- | --- | --- | --- | 
+| Primary billing view | The account itself | AWS | No | 
+| Billing group billing view | The management account that created the billing group | AWS | No | 
+| Custom billing view | The owner, and each account that you share the view with | Customer | Yes, with accounts within and outside your organization | 
+| Billing transfer: My view | The bill transfer account | AWS | No | 
+| Billing transfer: Showback/chargeback view | The bill transfer account | AWS | No | 
 
 By using billing view, you can create custom billing views from your organization’s management (payer) account, which you can define to include a set of filtered cost management data you have access to. A custom billing view resource can then be shared with other accounts. When a custom billing view is shared with an account, that account can then access the cost management data defined in the custom billing view.
 

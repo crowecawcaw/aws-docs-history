@@ -11,7 +11,7 @@ You can use AWS Budgets to enable simple-to-complex cost and usage tracking. Som
 + Setting a daily utilization or coverage budget to track your RI or Savings Plans. You can choose to be notified through email and Amazon SNS topics when your utilization drops below 80 percent for a given day.
 + Setting a custom period budget that aligns with your fiscal year, project duration, or grant period. For example, you can create a budget for April 15th, 2025 through July 15th, 2025 to track a three-month project.
 
-AWS Budgets information is updated up to three times a day. Updates typically occur 8–12 hours after the previous update. Budgets can track your blended, unblended, net unblended, amortized, and net amortized costs. Budgets can include or exclude charges such as discounts, refunds, support fees, and taxes.
+AWS Budgets information is updated up to three times a day. Updates typically occur 8–12 hours after the previous update. Budgets can track your blended, unblended, net unblended, amortized, and net amortized costs. Budgets can include or exclude charges such as discounts, refunds, support fees, and taxes. AI cost budgets are updated within minutes of usage.
 
 You can create the following types of budgets:
 + **Cost budgets**: Set spending limits for services and receive alerts when costs approach or exceed your defined threshold.
@@ -20,6 +20,7 @@ You can create the following types of budgets:
 + **RI coverage budgets**: Set a coverage threshold and get alerted when the percentage of your instance hours covered by RIs falls below this level, enabling you to monitor how much of your usage is reservation-covered.
 + **Savings Plans utilization budgets**: Establish a utilization threshold for your Savings Plans and receive notifications when usage drops below this level, allowing you to identify unused or under-utilized Savings Plans.
 + **Savings Plans coverage budgets**: Define a coverage threshold and get alerted when the percentage of your eligible usage covered by Savings Plans falls below this level, helping you track how much of your usage is covered by Savings Plans.
++ **AI cost budgets**: Set spending limits for Amazon Bedrock, Kiro, and AWS Quick, get alerts within minutes of usage, and block new Amazon Bedrock requests at the limit. For more information, see [Creating an AI cost budget](create-ai-cost-budget.md). You can also create AI cost budgets for individual users and groups (preview). These budgets send alerts and don't block usage.
 
 You can set up optional notifications that warn you if you exceed, or are forecasted to exceed, your budgeted amount for cost or usage budgets. Or if you fall below your target utilization and coverage for RI or Savings Plans budgets. You can have notifications sent to an Amazon SNS topic, to an email address, or to both. For more information, see [Creating an Amazon SNS topic for budget notifications](budgets-sns-policy.md).
 

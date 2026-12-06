@@ -6,6 +6,8 @@ You can use AWS Budgets to run an action on your behalf when a budget exceeds a 
 
 Your available actions include applying an IAM policy or a service control policy (SCP). They also include targeting specific Amazon EC2 or Amazon RDS instances in your account. You can use SCPs so that you don't need to provision any new resources during the budget period.
 
+For AI budgets, you can also block new Amazon Bedrock requests when spend reaches the budget limit. For more information, see [Blocking Amazon Bedrock usage with an AI budget](budgets-action-block-bedrock.md). Blocking isn't available for AI cost budgets for users or groups. These budgets send alerts.
+
 **Note**  
 From the management account, you can apply an SCP to another account. However, you can't target Amazon EC2 or Amazon RDS instances in another account. 
 
@@ -17,3 +19,4 @@ You can also configure multiple actions to initiate at the same notification thr
 + [Setting up a role for AWS Budgets to run budget actions](budgets-action-role.md)
 + [Configuring a budget action](budgets-action-configure.md)
 + [Reviewing and approving your budget action](budgets-action-review.md)
++ [Blocking Amazon Bedrock usage with an AI budget](budgets-action-block-bedrock.md)
