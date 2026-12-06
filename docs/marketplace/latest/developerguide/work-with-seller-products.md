@@ -25,7 +25,8 @@ Each product type has a different product entity. An *entity* can be a product o
 | Software as a service (SaaS) products | SaaSProduct@1.0 | 
 | Machine learning (ML) products | MachineLearningProduct@1.0 | 
 | Professional services products | ProfessionalServicesProduct@1.0 | 
-| Products integrated with AWS Services (RTB Fabric module and Data as a Service products, which share the generic Product@1.0 entity and are differentiated by the delivery option) | Product@1.0 | 
+| Data as a Service (DaaS) products (the generic Product@1.0 entity with the data-as-a-service delivery option) | Product@1.0 | 
+| Products integrated with AWS Services (RTB Fabric module, ECR Public, and SSE Connect products, which share the generic Product@1.0 entity and are differentiated by the delivery option) | Product@1.0 | 
 
 **Note**  
 Single-AMI with CloudFormation product types and AWS Data Exchange data products are not supported.
@@ -54,6 +55,7 @@ The following topics describe how to use the Catalog API to perform actions on y
 + [Work with EC2 Image Builder component products](work-with-ec2-image-builder-products.md)
 + [Work with container-based products using the AWS Marketplace APIs](work-with-container-products.md)
 + [Work with SaaS products using the AWS Marketplace APIs](work-with-saas-products.md)
++ [Work with DaaS products using the AWS Marketplace APIs](work-with-daas-products.md)
 + [Work with machine learning products using AWS Marketplace APIs](work-with-ml-products.md)
 + [Working with professional services products using AWS Marketplace APIs](work-with-professional-services-products.md)
 + [Working with products integrated with AWS Services](work-with-additional-product-types.md)
@@ -190,6 +192,15 @@ Content-type: application/json
         [
           "https://{{example.com/my-video}}"
         ],
+        "PromotionalMedia":
+        [
+          {
+            "Type": "Image",
+            "Url": "https://{{amzn-s3-demo-bucket}}.s3.amazonaws.com/{{image.png}}",
+            "Title": "{{Product dashboard}}",
+            "Description": "{{The main dashboard of my product.}}"
+          }
+        ],
         "Highlights":
         [
           "{{123example45}}"
@@ -236,6 +247,20 @@ Provide information for the fields to add the `UpdateInformation` change type:
   + `VideoUrls` (array of strings) – The list of URLs to publicly available, externally hosted videos to be provided as a reference to buyers in your product information.
 **Note**  
 Currently, AWS Marketplace supports one URL in the array.
+  + `PromotionalMedia` (array of structures or null) – The list of images and videos to show buyers in your product information. Max 15 items: up to 10 images and 5 videos. Each URL must be a publicly accessible HTTPS URL to an object in an Amazon S3 bucket, such as a presigned URL. URLs served through Amazon CloudFront aren't supported. AWS Marketplace copies each file when it processes the change set, and `DescribeEntity` returns the URLs of the copies. Use `null` to remove all promotional media from the product. For media specifications, see [Enhance your AWS Marketplace product with promotional media](https://docs.aws.amazon.com/marketplace/latest/userguide/promotional-media.html).
+
+    Each item is either an image or a video:
+    + An image item includes the following fields:
+      + `Type` (string) (required) – `Image`.
+      + `Url` (string) (required) – The URL to the image file in Amazon S3.
+      + `Title` (string) (required) – The title of the image. Max length: 100 characters.
+      + `Description` (string) – The description of the image. Max length: 200 characters.
+    + A video item includes the following fields:
+      + `Type` (string) (required) – `Video`.
+      + `Url` (string) (required) – The URL to the video file in Amazon S3.
+      + `Title` (string) (required) – The title of the video. Max length: 100 characters.
+      + `Description` (string) – The description of the video. Max length: 200 characters.
+      + `PreviewUrl` (string) – The URL to a preview image of the video in Amazon S3.
   + `Highlights` (array of strings) – The list of short callouts for key product features.
   + `AdditionalResources` (array of structures) – The list of references to additional resources to learn about your product. Each reference is made up of a text name and a URL:
     + `Text` (string) – The name or title of the resource.
@@ -281,6 +306,9 @@ The following schema validations are specific to `UpdateInformation` actions in 
 | Sku (string) | Max length: 100 Optional | 400 | 
 | LogoUrl (string) | URL pattern: <br />^https://(www\\.)?[-a-zA-Z0- 9@.]{1,256}\\.[a-zA-Z0-9()]{2,63}\\b([-a-zA- Z0-9@\+./]\*)<br />Required | 400 | 
 | VideoUrls (array of strings) | URL pattern: <br />https://(www\\\\.)?[-a-zA-Z0- 9@.\_]{1,256}\\\\.[a-zA-Z0-9()]{2,63}\\\\b([-a-zA-Z0-9@\_\+.\\/] <br />Optional | 400 | 
+| PromotionalMedia (array of structures or null) | Min 0 - Max 15 Max 10 images and 5 videos.<br />Each item requires `Type`, `Url`, and `Title`, and can also have `Description`. Only items with `Type` set to `Video` can have `PreviewUrl`. Other fields aren't allowed.<br />Optional | 400 | 
+| PromotionalMedia.Title (string) | Max length: 100 | 400 | 
+| PromotionalMedia.Description (string) | Max length: 200 | 400 | 
 | Highlights (array of strings) | Required: Min 1 - Max 3 | 400 | 
 | AdditionalResources (array of structures) | Max length: 500 Optional | 400 | 
 | SupportDescription (string) | Max length: 2000Required | 400 | 

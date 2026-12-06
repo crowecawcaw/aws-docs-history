@@ -564,7 +564,7 @@ Provide information for the fields to add the `UpdateRelatedProducts` change typ
   + `Type` (string) (required) – Must be `Solution@1.0`.
 + `DetailsDocument` (object) (required) – The details of the request. Each field is optional, but you must include at least one change to update.
   + `IntegrationDescription` (string) – Description of how the products work together in this solution. Max length: 5000 characters. Must not contain leading or trailing whitespaces or control characters.
-  + `AwsMarketplaceProducts` (array of objects) – AWS Marketplace products included in this solution. Max 5 items
+  + `AwsMarketplaceProducts` (array of objects) – AWS Marketplace products included in this solution. Max 7 items.
     + `ProductId` (string) – AWS Marketplace product ID (a UUID or a string beginning with `prod-`). Max length: 50 characters.
   + `NonAwsMarketplaceProducts` (array of objects) – Products not available on AWS Marketplace. Max 5 items.
     + `Type` (string) (required) – Type of the product. Possible values: `Software`, `Consulting`, `Hardware`, `Communication`, `Professional Service`, `Managed Service`, `Value-Added Resale`, `Training`
@@ -596,7 +596,7 @@ In addition to [common asynchronous errors](#solution-error-codes), the followin
 | --- | --- | 
 | INCOMPATIBLE\_OPERATION\_UPDATE\_RELATED\_PRODUCTS\_SOLUTION | The operation to update related products isn't supported for public solutions. To make this change, first change the solution's visibility to limited and try again. | 
 | INVALID\_AWS\_MARKETPLACE\_PRODUCTS | AWS Marketplace product '%s' is not available for your account. Choose a Public product or a Limited product where you have allowlist access, or contact the seller to request access. | 
-| INVALID\_AWS\_MARKETPLACE\_PRODUCTS | The specified product type '%s' isn't supported. Provide one of these valid product types: [AmiProduct, SaaSProduct, ContainerProduct, MachineLearningProduct, ProfessionalServicesProduct, DataProduct] and try again. | 
+| INVALID\_AWS\_MARKETPLACE\_PRODUCTS | The specified product type '%s' isn't supported. Provide one of these valid product types: [AmiProduct, SaaSProduct, ContainerProduct, MachineLearningProduct, ProfessionalServicesProduct, Product] and try again. | 
 | INVALID\_AWS\_MARKETPLACE\_PRODUCTS | Product '%s' not found. Provide a valid product ID in the same catalog. | 
 | INVALID\_NON\_AWS\_MARKETPLACE\_PRODUCTS | The specified Non-AWS Marketplace product URLs aren't accessible: [%s]. Verify that the URLs are valid and publicly accessible, and try again. | 
 | INVALID\_INTEGRATION\_DESCRIPTION | Provide a solution IntegrationDescription between 1 and 5000 characters. | 
@@ -753,8 +753,8 @@ You can set target visibilities to `Limited`, `Public`, or `Restricted`.
 To move a solution to `Public` visibility, you must meet the following requirements:  
 You must have a public profile on AWS Marketplace.
 The solution must have no non-`Public` products.
-The solution must have at least 2 `Public` AWS Marketplace products.
-The solution must have at least 1 AWS Marketplace product from the same AWS account.
+The solution must have at least 1 `Public` AWS Marketplace product.
+The solution must have at least 1 `Public` AWS Marketplace product from the solution's owning AWS account or one of its subsidiary accounts.
 The solution must have the `RequestPrivateOffer` buyer engagement option enabled.
 The AWS Marketplace Seller Operations team reviews all requests to move a solution to `Public` visibility. For support, see [Getting support for AWS Marketplace](https://docs.aws.amazon.com/marketplace/latest/buyerguide/getting-support.html).
 
@@ -843,9 +843,9 @@ The following errors are specific to `UpdateVisibility` actions in the AWS Marke
 | --- | --- | 
 | INVALID\_VISIBILITY\_TRANSITION | The solution can't be moved back to Draft state. Once released, solutions can only transition between Limited, Public, and Restricted states. | 
 | TOO\_FEW\_USE\_CASES | At least one use case is required to make a solution public. Add a use case and try again. | 
-| TOO\_FEW\_PUBLIC\_PRODUCTS | A minimum of 2 public AWS Marketplace products are required to make a solution public. Add the required products and try again. | 
+| TOO\_FEW\_PUBLIC\_PRODUCTS | At least one public AWS Marketplace product is required to make a solution public. Add a public AWS Marketplace product and try again. | 
 | INCOMPATIBLE\_PRODUCTS | The solution contains one or more non-public AWS Marketplace products. To make the solution public, remove all non-public products and try again. | 
-| TOO\_FEW\_SELF\_OWNED\_PRODUCTS | The solution requires at least one AWS Marketplace product owned by the solution owner. Add an AWS Marketplace product from your account and try again. | 
+| TOO\_FEW\_SELF\_OWNED\_PRODUCTS | A solution requires at least one public AWS Marketplace product from the solution's owning account or one of its subsidiary accounts. Add a product from one of those accounts and try again. | 
 | INCOMPATIBLE\_BUYER\_ENGAGEMENT\_OPTIONS | The RequestPrivateOffer buyer engagement option must be enabled to make this solution public. Enable RequestPrivateOffer and try again. | 
 | INCOMPATIBLE\_OPERATION\_UPDATE\_VISIBILITY | UpdateVisibility isn't supported for solutions in Draft state. Publish the solution first from Draft to Limited using ReleaseSolution, then use UpdateVisibility to change to Public or Restricted. | 
 | LIMIT\_EXCEEDED\_TOO\_MANY\_PUBLIC\_SOLUTIONS | This account has reached its limit of 100 public solutions. Update an existing public solution to Limited or Restricted visibility and try again. | 
