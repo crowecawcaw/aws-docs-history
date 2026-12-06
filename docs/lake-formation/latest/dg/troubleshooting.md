@@ -8,6 +8,7 @@ If you encounter issues when working with AWS Lake Formation, consult the topics
 + [General troubleshooting](#trouble-general)
 + [Troubleshooting cross-account access](#trouble-cross-account)
 + [Troubleshooting blueprints and workflows](#trouble-workflows)
++ [Troubleshooting trusted identity propagation](tip-troubleshooting.md)
 + [Known issues for AWS Lake Formation](limitations.md)
 + [Updated error message](error-message-update.md)
 

@@ -24,14 +24,14 @@ After creating IAM Identity Center integration, you can't update the instance `A
 
 1. Select **Add**.
 
-1. (Optioanlly) On the **IAM Identity Center integration** page you can either enabled trusted identity propagation for Amazon Redshift connect or disable it. Lake Formation propagates identity to downstream based on the effective permissions, so that authorized applications can access data on behalf of users.
+1. (Optional) On the **IAM Identity Center integration** page you can either enable trusted identity propagation for Amazon Redshift connect or disable it. Lake Formation propagates identity to downstream based on the effective permissions, so that authorized applications can access data on behalf of users.
 
 ------
 #### [ AWS CLI ]
 
 You can add or remove third-party applications for the IAM Identity Center integration by running the following AWS CLI command. When you set external filtering status to `ENABLED`, it enables the IAM Identity Center to provide identity management for third-party applications to access data managed by Lake Formation. You can also enable or disable the IAM Identity Center integration by setting the application status. 
 
-```
+```bash
 aws lakeformation update-lake-formation-identity-center-configuration \
  --external-filtering '{"AuthorizedTargets": ["{{<app arn1>}}", "{{<app arn2>}}"], "Status": "ENABLED"}'\
  --share-recipients '[{"DataLakePrincipalIdentifier": "{{<444455556666>}}"}
@@ -43,7 +43,7 @@ If you have an existing LF IDC application, but wish to add the `Redshift:Connec
 
 ```
 aws lakeformation update-lake-formation-identity-center-configuration \
---service-integrations '[{                                                            
+--service-integrations '[{
   "Redshift": [{
     "RedshiftConnect": {
       "Authorization": "ENABLED"

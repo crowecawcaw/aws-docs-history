@@ -21,7 +21,7 @@ Before you learn about the details of the Lake Formation permissions model, it i
 + [Changing the default settings for your data lake](change-settings.md)
 + [Implicit Lake Formation permissions](implicit-permissions.md)
 + [Lake Formation permissions reference](lf-permissions-reference.md)
-+ [Integrating IAM Identity Center](identity-center-integration.md)
++ [Granting permissions to users and groups](identity-center-integration.md)
 + [Adding an Amazon S3 location to your data lake](register-data-lake.md)
 + [Hybrid access mode](hybrid-access-mode.md)
 + [Creating objects in the AWS Glue Data Catalog](populating-catalog.md)

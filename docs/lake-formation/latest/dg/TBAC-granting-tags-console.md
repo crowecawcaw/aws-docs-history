@@ -71,7 +71,7 @@ To grant permissions on LF-Tags, in the **LF-Tag permissions** section, specify 
 + Choose one or more LF-Tag using the drop-down.
 
 ## Specify the LF-Tag key-value pairs
-<a name="w2aac15b9c27c19c21c15"></a>
+<a name="w2aac15b9c29c19c21c15"></a>
 
 1. To grant permissions on LF-Tag key-value pairs, (you need to first choose choose **LF-Tag key-value pair permissions** as the **Permission type**) choose **Add LF-Tag key-value pair** to reveal the first row of fields for specifying LF-Tag key and values.  
 ![LF-Tag key-value pair permissions interface with key and values input fields and permissions checkboxes.](https://docs.aws.amazon.com/lake-formation/latest/dg/images/tag-key-value-pair.png)
@@ -87,7 +87,7 @@ If one of the rows in the **Values** list has focus, pressing **Enter** selects 
 1. To add another LF-Tag, choose **Add LF-Tag** again, and repeat the previous two steps.
 
 ## Specify the LF-Tag expressions
-<a name="w2aac15b9c27c19c21c17"></a>
+<a name="w2aac15b9c29c19c21c17"></a>
 
 1. To grant permissions on LF-Tag expressions, (you need to first choose choose **LF-Tag expression permissions** as the **Permission type**).  
 ![LF-Tag expression permissions option selected with datalake_user added as principal.](https://docs.aws.amazon.com/lake-formation/latest/dg/images/tag-expression.png)

@@ -34,7 +34,7 @@ Lake Formation permits IAM roles from external accounts to act as carrier roles 
 #### [ AWS CLI ]
 + The following example shows how to create Lake Formation integration with IAM Identity Center. You can also specify the `Status` (`ENABLED`, `DISABLED`) of the applications. 
 
-  ```
+  ```bash
   aws lakeformation create-lake-formation-identity-center-configuration \
       --catalog-id {{<123456789012>}} \
       --instance-arn {{<arn:aws:sso:::instance/ssoins-112111f12ca1122p>}} \
@@ -44,7 +44,7 @@ Lake Formation permits IAM roles from external accounts to act as carrier roles 
   ```
 + The following example shows how to view a Lake Formation integration with IAM Identity Center.
 
-  ```
+  ```bash
   aws lakeformation describe-lake-formation-identity-center-configuration
    --catalog-id {{<123456789012>}}
   ```
@@ -63,13 +63,13 @@ Lake Formation permits IAM roles from external accounts to act as carrier roles 
   ```
 + Use the `describe-lake-formation-identity-center-configuration` command to describe the lake formation identity center application. `Redshift:Connect` service integration is essential for cross-service and cross-cluster IdC identity propagation:
 
-  ```
+  ```bash
   aws lakeformation describe-lake-formation-identity-center-configuration --catalog-id <123456789012>
   ```
 
   Response:
 
-  ```
+  ```json
   {
       "CatalogId": "CATALOG ID",
       "InstanceArn": "INSTANCE ARN",

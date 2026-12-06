@@ -22,7 +22,7 @@
 
 You can delete IAM Identity Center integration by running the following AWS CLI command. 
 
-```
+```bash
  aws lakeformation delete-lake-formation-identity-center-configuration \
      --catalog-id {{<123456789012>}}
 ```

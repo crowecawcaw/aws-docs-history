@@ -169,7 +169,7 @@ The following log shows the source identity information in an example `s3:GetObj
 ```
 
 **See Also**  
-For information about tracking IAM Identity Center user context in CloudTrail logs, see [Integrating IAM Identity Center](identity-center-integration.md).
+For information about tracking user context in CloudTrail logs, see [Auditing user access in CloudTrail logs](identity-center-ct-logs.md).
 
 **Amazon Redshift federated catalog access monitoring**  
 Amazon Redshift federated catalogs in the AWS Glue Data Catalog do not generate `GetDataAccess` events in Lake Formation CloudTrail logs. To track data access for Amazon Redshift tables in the Data Catalog, monitor `GetTable` and `BatchGetTable` events, which capture metadata access patterns for Redshift federated tables, including table name, database name, and catalog ID information.

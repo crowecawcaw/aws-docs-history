@@ -61,7 +61,7 @@ The following are the requirements for a user-defined role:
 ------
 + Add the following trust policy to the IAM role to allow the Lake Formation service to assume the role and vend temporary credentials to the integrated analytical engines.
 
-  To include IAM Identity Center user context in the CloudTrail logs, the trust policy must have the permission for the `sts:SetContext` action.
+  To include IAM Identity Center user context in the CloudTrail logs, the trust policy must have the permission for the `sts:SetContext` action. For more information, see [Auditing with legacy trusted identity propagation](identity-center-ct-logs.md#identity-center-ct-logs-legacy).
 
 ------
 #### [ JSON ]

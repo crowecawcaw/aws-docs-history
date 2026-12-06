@@ -12,7 +12,7 @@
 
 1. [Assign permissions to Lake Formation users](#permissions-lf-principal)
 
-1. [Integrating IAM Identity Center](identity-center-integration.md)
+1. [Granting permissions to users and groups](identity-center-integration.md)
 
 1. [(Optional) External data filtering settings](#external-data-filter)
 
@@ -29,7 +29,7 @@ To set up Lake Formation using AWS console, go to [Create a data lake administra
 ## Set up Lake Formation resources using CloudFormation template
 <a name="lf-setup-cfn"></a>
 **Note**  
-The CloudFormation stack performs steps 1 to 6 of the above, except step 2 and 5. Perform [Change the default permission model or use hybrid access mode](#setup-change-cat-settings) and [Integrating IAM Identity Center](identity-center-integration.md) manually from the Lake Formation console.
+The CloudFormation stack performs steps 1 to 6 of the above, except step 2 and 5. Perform [Change the default permission model or use hybrid access mode](#setup-change-cat-settings) and [Granting permissions to users and groups](identity-center-integration.md) manually from the Lake Formation console.
 
 1. Sign into the AWS CloudFormation console at [https://console.aws.amazon.com/cloudformation](https://console.aws.amazon.com/cloudformation/) as an IAM administrator in the US East (N. Virginia) Region.
 

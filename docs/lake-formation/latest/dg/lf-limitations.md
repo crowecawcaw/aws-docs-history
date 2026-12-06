@@ -17,7 +17,7 @@ See [Service quotas](https://docs.aws.amazon.com/general/latest/gr/lake-formatio
 + [S3 Tables catalog integration limitations](notes-s3-catalog.md)
 + [Hive metadata store data sharing considerations and limitations](notes-hms.md)
 + [Amazon Redshift data sharing limitations](notes-rs-datashare.md)
-+ [IAM Identity Center integration limitations](identity-center-lf-notes.md)
++ [Trusted identity propagation considerations and limitations](identity-center-lf-notes.md)
 + [Lake Formation tag-based access control best practices and considerations](lf-tag-considerations.md)
 + [Attribute-based access control considerations, limitations, and supported regions](abac-considerations.md)
 + [Row-level security policy limitations](rls-policies-limitations.md)

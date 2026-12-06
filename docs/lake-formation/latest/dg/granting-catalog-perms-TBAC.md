@@ -138,6 +138,13 @@ You can use the AWS Command Line Interface (AWS CLI) and the Lake Formation tag-
 
   ```
   aws lakeformation grant-permissions --principal DataLakePrincipalIdentifier=123456789012 --permissions "CREATE_TABLE" --permissions-with-grant-option "CREATE_TABLE" --resource '{ "LFTagPolicy": {"CatalogId":"111122223333","ResourceType":"DATABASE","Expression":[{"TagKey":"module","TagValues":["orders"]}]}}'
+  ```  
+**Example**  
+
+  The next example grants the LF-Tag expression "`module=orders`" to the IdP group `data-analysts` when you use trusted identity propagation. Every member of the group receives the `CREATE_TABLE` permission on matching databases. You can also grant to an IdP user with `user:{{subject}}`. For more information about principal formats, see [Specifying principals in Lake Formation](tip-principals.md).
+
+  ```
+  aws lakeformation grant-permissions --principal DataLakePrincipalIdentifier=group:data-analysts --permissions "CREATE_TABLE" --resource '{ "LFTagPolicy": {"CatalogId":"111122223333","ResourceType":"DATABASE","Expression":[{"TagKey":"module","TagValues":["orders"]}]}}'
   ```
 
 ------

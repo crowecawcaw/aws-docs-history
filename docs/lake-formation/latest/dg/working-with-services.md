@@ -49,3 +49,4 @@ The following tables lists the types of Lake Formation permissions supported by 
 + [Using AWS Lake Formation with Amazon EMR](emr-integ-lf.md)
 + [Using AWS Lake Formation with Quick](qs-integ-lf.md)
 + [Using AWS Lake Formation with AWS CloudTrail Lake](cloudtrail-lake-integ-lf.md)
++ [Trusted identity propagation support](tip-service-support.md)

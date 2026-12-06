@@ -5,7 +5,7 @@
 This topic describes the steps you need to follow to grant attribute-based access permissions on Data Catalog resources. You can use the Lake Formation console or the AWS Command Line Interface (AWS CLI). 
 
 ## Granting permissions using ABAC (AWS Management Console)
-<a name="w2aac15b9c31c19b5b1"></a>
+<a name="w2aac15b9c33c19b5b1"></a>
 
 1. Open the Lake Formation console at [https://console.aws.amazon.com/lakeformation/](https://console.aws.amazon.com/lakeformation/), and sign in as a data lake administrator, the resource creator, or an IAM user who has **Grantable permissions** on the resource.
 

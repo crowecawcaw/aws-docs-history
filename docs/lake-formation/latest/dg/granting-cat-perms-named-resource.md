@@ -8,6 +8,14 @@ When you use the named resource method to grant permissions, you can specify the
 
 You can grant permissions by using the AWS Lake Formation console, APIs, or the AWS Command Line Interface (AWS CLI).
 
+**Note**  
+You can use the named resource method to grant permissions to users and groups that are propagated through trusted identity propagation. Set the `DataLakePrincipalIdentifier` to `user:{{subject}}` or `group:{{name}}`, as in the following example.  
+
+```
+aws lakeformation grant-permissions --principal DataLakePrincipalIdentifier=group:data-analysts --permissions "SELECT" --resource '{ "Table": {"DatabaseName":"retail", "Name":"inventory"}}'
+```
+For more information, see [Granting permissions to users and groups](identity-center-integration.md) and [Specifying principals in Lake Formation](tip-principals.md).
+
 **Topics**
 + [Granting catalog permissions using the named resource method](granting-multi-catalog-permissions.md)
 + [Granting database permissions using the named resource method](granting-database-permissions.md)

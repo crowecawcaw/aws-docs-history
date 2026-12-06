@@ -294,9 +294,10 @@ The following table lists the supported dynamic user attributes.
 | ${context.aws.PrincipalAccount} | The AWS account ID of the querying principal, such as 111122223333. | owner\_account\_id = ${context.aws.PrincipalAccount} | 
 | ${context.aws.PrincipalArn} | The ARN of the querying IAM principal, such as arn:aws:iam::111122223333:role/Analyst. | ${context.aws.PrincipalArn} LIKE '%:role/Analyst%' | 
 | ${context.iam.{{tag-key}}} | The value of the IAM session tag {{tag-key}} on the querying principal. | ${context.iam.team} = 'analytics' | 
+| ${idp.{{attribute-key}}} | The value of the identity provider attribute {{attribute-key}} for a user who signs in through IAM federation with enhanced trusted identity propagation. | department = ${idp.department} | 
 | ${context.datazone.projectId} | The Amazon DataZone project ID of the querying principal. | project\_id = ${context.datazone.projectId} | 
 
-The `aws.` namespace supports only `PrincipalAccount` and `PrincipalArn`. The `datazone.` namespace supports only `projectId`.
+The `aws.` namespace supports only `PrincipalAccount` and `PrincipalArn`. The `datazone.` namespace supports only `projectId`. The `idp.` namespace reads attributes from the identity provider for users who sign in through IAM federation with enhanced trusted identity propagation. Use the attribute key exactly as the identity provider sends it, such as `${idp.department}`. For more information, see [Filtering rows based on user attributes](tip-setup-iam-federation.md#tip-rls-idp-attributes).
 
 **Example Dynamic user attributes**  
 

@@ -67,3 +67,18 @@ A *data lake administrator* is a principal who can grant any principal (includin
 IAM administrative users—users with the `AdministratorAccess` AWS managed policy—are not automatically data lake administrators. For example, they can't grant Lake Formation permissions on catalog objects unless they have been granted permissions to do so. However, they can use the Lake Formation console or API to designate themselves as data lake administrators.
 
 For information about the capabilities of a data lake administrator, see [Implicit Lake Formation permissions](implicit-permissions.md). For information about designating a user as a data lake administrator, see [Create a data lake administrator](initial-lf-config.md#create-data-lake-admin).
+
+## Carrier role
+<a name="terminology-carrier-role"></a>
+
+A *carrier role* is an AWS Identity and Access Management (IAM) role that an application or query engine assumes to call Lake Formation on behalf of an end user. With trusted identity propagation, Lake Formation evaluates the end user's propagated identity, not only the carrier role.
+
+## Subject
+<a name="terminology-subject"></a>
+
+The *subject* is the value that identifies a user who signs in through trusted identity propagation, such as an email address or a user name. Lake Formation matches `user:` grants against the subject exactly, and doesn't validate the subject when you grant permissions.
+
+## Propagated identity
+<a name="terminology-propagated-identity"></a>
+
+The *propagated identity* is the end user's identity that is carried with the session into Lake Formation when an application or query engine accesses data on the user's behalf. Lake Formation evaluates the propagated identity to determine the user's permissions.

@@ -180,7 +180,7 @@ How ABAC conditions work:
 + The condition evaluates IAM session tags or principal tags at query time.
 + If the condition evaluates to true, the RLS policy attachment is active, and the filter is applied.
 + If the condition evaluates to false, the attachment is ignored for that session.
-+ ABAC conditions only support IAM attributes. IAM Identity Center attributes are not supported.
++ ABAC conditions only support IAM attributes. IAM Identity Center attributes are not supported. For trusted identity propagation and IdP attribute conditions, see [Filtering rows based on user attributes](tip-setup-iam-federation.md#tip-rls-idp-attributes).
 
 **Setting up a default policy**  
 A default RLS policy applies to all principals accessing the table. Think of the default as a deny-by-default baseline: create a policy whose filter expression is `FALSE` so that principals see no rows by default, and then grant explicit policies to the principals who need access. To create the default policy attachment, use `SetDefault: true` and omit the `Principal` field.

@@ -1,12 +1,12 @@
 
 
-# Prerequisites for IAM Identity Center integration with Lake Formation
+# Completing the prerequisites for legacy trusted identity propagation
 
  The following are the prerequisites for integrating IAM Identity Center with Lake Formation. 
 
 1. Enable IAM Identity Center – Enabling IAM Identity Center is a prerequisite to support authentication and identity propagation.
 
-1. Choose your identity source – After you enable IAM Identity Center, you must have an identify provider to manage users and groups. You can either use the built-in Identity Center directory as an identity source or use external IdP, such as Microsoft Entra ID or Okta. 
+1. Choose your identity source – After you enable IAM Identity Center, you must have an identity provider to manage users and groups. You can either use the built-in Identity Center directory as an identity source or use external IdP, such as Microsoft Entra ID or Okta. 
 
     For more information, see [Manage your identity source](https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-identity-source.html) and [Connect to an external identity provider](https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-identity-source-idp.html) in the AWS IAM Identity Center User Guide. 
 

@@ -86,3 +86,6 @@ If you want to view permissions on a table that was shared with your AWS account
   ```
   aws lakeformation list-permissions  --resource-type TABLE --resource '{ "Table": {"DatabaseName":"logs", "Name":"alexa-logs", "CatalogId":"123456789012"}}'
   ```
+
+**Trusted identity propagation principals**  
+When you use trusted identity propagation, the `DataLakePrincipalIdentifier` in the `ListPermissions` output and on the console shows the principal in the format that you granted: `user:{{subject}}` for an identity provider (IdP) user, `group:{{name}}` for an IdP group, and `IdpUsers` for a grant that targets all IdP users or an IdP attribute condition. Lake Formation doesn't resolve these values to IAM ARNs. For more information about principal formats, see [Specifying principals in Lake Formation](tip-principals.md).

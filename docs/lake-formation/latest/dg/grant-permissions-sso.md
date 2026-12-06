@@ -1,6 +1,6 @@
 
 
-# Granting permissions to users and groups
+# Granting permissions with legacy trusted identity propagation
 
 Your data lake administrator can grant permissions to IAM Identity Center users and groups on Data Catalog resources (databases, tables, and views) to allow easy data access. To grant or revoke data lake permissions, the grantor requires permissions for the following IAM Identity Center actions.
 + [DescribeUser](https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_DescribeUser.html)
@@ -25,7 +25,7 @@ You can only grant permissions on resources in your account. To cascade permissi
 
 1. Select **Grant**.
 
-1. On the **Grant data lake permissions** page, choose, **IAM Identity Center** users and groups. 
+1. On the **Grant data lake permissions** page, choose **IAM Identity Center** users and groups. 
 
 1. Select **Add** to choose the users and groups to grant permissions.  
 ![Grant data lake permissions screen with IAM Identity Center users and groups selected.](https://docs.aws.amazon.com/lake-formation/latest/dg/images/identity-center-grant-perm.png)
@@ -50,9 +50,9 @@ You can only grant permissions on resources in your account. To cascade permissi
 ------
 #### [ AWS CLI ]
 
-The following example shows how to grant IAM Identity Center user `SELECT` permission on a table.
+The following AWS CLI command grants an IAM Identity Center user `SELECT` permission on a table.
 
-```
+```bash
 aws lakeformation grant-permissions \
 --principal DataLakePrincipalIdentifier=arn:aws:identitystore:::user/{{<UserId>}} \
 --permissions "SELECT" \
