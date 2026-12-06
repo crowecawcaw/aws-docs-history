@@ -1,8 +1,11 @@
 
 
-AWS FinOps Agent is in preview release and is subject to change.
+AWS Ops Agent for FinOps is in preview release and is subject to change.
 
-# Enable Slack with AWS FinOps Agent
+# Enable Slack with AWS Ops Agent for FinOps
+
+**Note**  
+During the preview, the Slack and Jira integrations in AWS Ops Agent for FinOps are separate from the integrations in AWS Ops Agent. Set them up here to get notifications from FinOps automations and reports. We're working toward one setup for both. The Slack app keeps the name **AWS FinOps Agent** during the preview.
 
 Enable the agent to post task and automation results to Slack channels you connect. During preview, the connection is one-way: the agent posts to Slack but does not read messages, accept commands, or respond to mentions. The agent cannot edit or delete posts, manage channel membership, or interact with threads after posting.
 
@@ -29,7 +32,7 @@ The Slack integration cannot be configured while the AWS Management Console is i
 ## Register a Slack integration
 <a name="slack-register-integration"></a>
 
-Registering a Slack integration is a one-time setup in an AWS account. The AWS FinOps Agent console provides a guided wizard with three steps. Before you begin, make sure you are signed in to the Slack workspace where you want to install the AWS FinOps Agent Slack app in the same browser.
+Registering a Slack integration is a one-time setup in an AWS account. The AWS Ops Agent for FinOps console provides a guided wizard with three steps. Before you begin, make sure you are signed in to the Slack workspace where you want to install the AWS FinOps Agent Slack app in the same browser.
 
 1. **Getting started.** The wizard provides an overview of the integration process and what you will need.
 
@@ -47,7 +50,7 @@ The integration is registered once at the account level. A connection is created
 **Important**  
 Add the AWS FinOps Agent Slack app to the channel before you create the connection. From Slack, open the channel, choose the channel name, choose the **Integrations** tab, and add the AWS FinOps Agent app. Without the app in the channel, the agent cannot post messages to this channel.
 
-1. Open the agent you want to connect from the AWS FinOps Agent console to go to its detail page.
+1. Open the agent you want to connect from the AWS Ops Agent for FinOps console to go to its detail page.
 
 1. Choose **Add connection**, then choose **Slack**. The Slack option is available only after a Slack integration is registered in your account.
 
@@ -69,7 +72,7 @@ After a Slack connection is created, the agent has one capability within the con
 <a name="slack-integration-message-details"></a>
 
 Every agent-posted message includes the following:
-+ A summary line that identifies the source (task name, automation name, or conversation turn) and a link back to the AWS FinOps Agent web application.
++ A summary line that identifies the source (task name, automation name, or conversation turn) and a link back to the AWS Ops Agent for FinOps web application.
 + The result content, formatted in Slack markdown (headings, bold, lists, tables, code blocks).
 + Any artifacts the user attached to the message, uploaded as files in the channel. Supported artifact types are `.html`, `.pdf`, and `.pptx`.
 

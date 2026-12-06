@@ -1,31 +1,31 @@
 
 
-AWS FinOps Agent is in preview release and is subject to change.
+AWS Ops Agent for FinOps is in preview release and is subject to change.
 
-# Identity and access management for AWS FinOps Agent
+# Identity and access management for AWS Ops Agent for FinOps
 
-AWS Identity and Access Management (IAM) is an AWS service that helps an administrator securely control access to AWS resources. IAM administrators control who can be *authenticated* (signed in) and *authorized* (have permissions) to use AWS FinOps Agent resources. IAM is an AWS service that you can use with no additional charge.
+AWS Identity and Access Management (IAM) is an AWS service that helps an administrator securely control access to AWS resources. IAM administrators control who can be *authenticated* (signed in) and *authorized* (have permissions) to use AWS Ops Agent for FinOps resources. IAM is an AWS service that you can use with no additional charge.
 
 **Topics**
 + [Audience](#security_iam_audience)
 + [Authenticating with identities](#security_iam_authentication)
 + [Managing access using policies](#security_iam_access-manage)
-+ [How AWS FinOps Agent works with IAM](security_iam_service-with-iam.md)
-+ [Identity-based policy examples for AWS FinOps Agent](security_iam_id-based-policy-examples.md)
-+ [Troubleshooting AWS FinOps Agent identity and access](security_iam_troubleshoot.md)
++ [How AWS Ops Agent for FinOps works with IAM](security_iam_service-with-iam.md)
++ [Identity-based policy examples for AWS Ops Agent for FinOps](security_iam_id-based-policy-examples.md)
++ [Troubleshooting AWS Ops Agent for FinOps identity and access](security_iam_troubleshoot.md)
 
 ## Audience
 <a name="security_iam_audience"></a>
 
 How you use AWS Identity and Access Management (IAM) differs based on your role:
-+ **Service user** - request permissions from your administrator if you cannot access features (see [Troubleshooting AWS FinOps Agent identity and access](security_iam_troubleshoot.md))
-+ **Service administrator** - determine user access and submit permission requests (see [How AWS FinOps Agent works with IAM](security_iam_service-with-iam.md))
-+ **IAM administrator** - write policies to manage access (see [Identity-based policy examples for AWS FinOps Agent](security_iam_id-based-policy-examples.md))
++ **Service user** - request permissions from your administrator if you cannot access features (see [Troubleshooting AWS Ops Agent for FinOps identity and access](security_iam_troubleshoot.md))
++ **Service administrator** - determine user access and submit permission requests (see [How AWS Ops Agent for FinOps works with IAM](security_iam_service-with-iam.md))
++ **IAM administrator** - write policies to manage access (see [Identity-based policy examples for AWS Ops Agent for FinOps](security_iam_id-based-policy-examples.md))
 
 ## Authenticating with identities
 <a name="security_iam_authentication"></a>
 
-To use AWS FinOps Agent, sign in to AWS as an IAM user or assume an IAM role that has the required permissions.
+To use AWS Ops Agent for FinOps, sign in to AWS as an IAM user or assume an IAM role that has the required permissions.
 
 ### AWS account root user
 <a name="security_iam_authentication-rootuser"></a>
@@ -35,7 +35,7 @@ To use AWS FinOps Agent, sign in to AWS as an IAM user or assume an IAM role tha
 ### Federated identity
 <a name="security_iam_authentication-federated"></a>
 
-AWS FinOps Agent does not support federated identities.
+AWS Ops Agent for FinOps does not support federated identities.
 
 ### IAM users and groups
 <a name="security_iam_authentication-iamuser"></a>
@@ -45,7 +45,7 @@ An *IAM user* is an identity with specific permissions for a single person or ap
 ### IAM roles
 <a name="security_iam_authentication-iamrole"></a>
 
-An *IAM role* is an identity with specific permissions that provides temporary credentials. To use a role with AWS FinOps Agent, configure the role with the permissions required for the workflows it performs. For more information, see [Methods to assume a role](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_manage-assume.html) in the *IAM User Guide*.
+An *IAM role* is an identity with specific permissions that provides temporary credentials. To use a role with AWS Ops Agent for FinOps, configure the role with the permissions required for the workflows it performs. For more information, see [Methods to assume a role](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_manage-assume.html) in the *IAM User Guide*.
 
 ## Managing access using policies
 <a name="security_iam_access-manage"></a>
@@ -66,7 +66,7 @@ Identity-based policies can be *inline policies* (embedded directly into a singl
 ### Resource-based policies
 <a name="security_iam_access-manage-resource-based-policies"></a>
 
-AWS FinOps Agent does not support resource-based policies. You cannot use a resource-based policy to grant another AWS account access to an agent or its data. AWS FinOps Agent uses the roles and policies described in the [IAM setup guide](setting-up.md). Adding a policy to the agent role does not add supported access to additional AWS services or resources.
+AWS Ops Agent for FinOps does not support resource-based policies. You cannot use a resource-based policy to grant another AWS account access to an agent or its data. AWS Ops Agent for FinOps uses the roles and policies described in the [IAM setup guide](setting-up.md). Adding a policy to the agent role does not add supported access to additional AWS services or resources.
 
 To analyze organization-wide cost data, see [Setting up organization-wide access and a delegated administrator](setting-up-organization-access.md).
 

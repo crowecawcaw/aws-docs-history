@@ -1,8 +1,11 @@
 
 
-AWS FinOps Agent is in preview release and is subject to change.
+AWS Ops Agent for FinOps is in preview release and is subject to change.
 
-# Enable Jira with AWS FinOps Agent
+# Enable Jira with AWS Ops Agent for FinOps
+
+**Note**  
+During the preview, the Slack and Jira integrations in AWS Ops Agent for FinOps are separate from the integrations in AWS Ops Agent. Set them up here to get notifications from FinOps automations and reports. We're working toward one setup for both. The Jira app keeps the name **AWS FinOps Agent** during the preview.
 
 Enable the agent to create issues, add comments, and read issues within the Jira projects you connect. The agent cannot update issue fields (assignee, priority, status transitions), delete issues, or manage Jira workflows. This setup requires Jira Cloud and does not support on-premises Jira.
 
@@ -21,7 +24,7 @@ Before registering a Jira integration, verify that you have the following:
 **Switch out of multi-session**  
 The Jira integration cannot be configured while the AWS Management Console is in multi-session mode. Open the account menu in the top-right corner of the console, choose **Turn off multi-session support**, then sign back in and continue this setup.
 + A Jira Cloud site URL and the space keys of the Jira projects where the agent will create tickets.
-+ A Jira administrator who can install the AWS FinOps Agent Forge app on the Jira site and authorize the following OAuth permission scopes:
++ A Jira administrator who can install the AWS Ops Agent for FinOps Forge app on the Jira site and authorize the following OAuth permission scopes:
 
 
 <table>
@@ -53,7 +56,7 @@ If your AWS console administrator and Jira administrator are different people, t
 ## Register a Jira integration
 <a name="jira-register-integration"></a>
 
-Registering a Jira integration is a one-time setup per Jira site. The AWS FinOps Agent console provides a guided wizard with five steps. Before you begin, make sure you are signed in to the Jira Cloud site where you want to install the Forge app in the same browser.
+Registering a Jira integration is a one-time setup per Jira site. The AWS Ops Agent for FinOps console provides a guided wizard with five steps. Before you begin, make sure you are signed in to the Jira Cloud site where you want to install the Forge app in the same browser.
 
 1. **Getting started.** The wizard provides an overview of the integration process and what you will need.
 
@@ -72,7 +75,7 @@ The integration is now registered at the account level and available to any agen
 
 The integration is registered once at the account level. A connection is created per agent. Because each agent has its own detail page, you create the connection from the detail page of the agent you want to bind to Jira, which specifies the project that agent can access.
 
-1. Open the agent you want to connect from the AWS FinOps Agent console to go to its detail page.
+1. Open the agent you want to connect from the AWS Ops Agent for FinOps console to go to its detail page.
 
 1. Choose **Add connection**, then choose **Jira**. The Jira option is available only after a Jira integration is registered in your account.
 
@@ -99,7 +102,7 @@ The agent does not select assignees or route tickets to specific engineering tea
 
 Every agent-created issue includes the following:
 + A summary with the anomaly or recommendation details.
-+ A description with affected accounts and services, estimated cost impact, root-cause analysis (for anomalies), implementation guidance (for optimizations), and a link back to the task in the AWS FinOps Agent web application.
++ A description with affected accounts and services, estimated cost impact, root-cause analysis (for anomalies), implementation guidance (for optimizations), and a link back to the task in the AWS Ops Agent for FinOps web application.
 + An issue type specified by the agent based on context, defaulting to “Task” when the user does not specify one.
 
 The agent does not set the Assignee or Priority fields. It defers to Jira's project-level default assignee, auto-assignment rules, and priority schemes.

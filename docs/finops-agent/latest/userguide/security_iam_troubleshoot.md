@@ -1,17 +1,17 @@
 
 
-AWS FinOps Agent is in preview release and is subject to change.
+AWS Ops Agent for FinOps is in preview release and is subject to change.
 
-# Troubleshooting AWS FinOps Agent identity and access
+# Troubleshooting AWS Ops Agent for FinOps identity and access
 
-Use the following information to help you diagnose and fix common issues that you might encounter when working with AWS FinOps Agent and IAM.
+Use the following information to help you diagnose and fix common issues that you might encounter when working with AWS Ops Agent for FinOps and IAM.
 
 **Topics**
-+ [I am not authorized to perform an action in AWS FinOps Agent](#security_iam_troubleshoot-no-permissions)
++ [I am not authorized to perform an action in AWS Ops Agent for FinOps](#security_iam_troubleshoot-no-permissions)
 + [I am not authorized to perform iam:PassRole](#security_iam_troubleshoot-passrole)
-+ [I want to allow people outside of my AWS account to access my AWS FinOps Agent resources](#security_iam_troubleshoot-cross-account-access)
++ [I want to allow people outside of my AWS account to access my AWS Ops Agent for FinOps resources](#security_iam_troubleshoot-cross-account-access)
 
-## I am not authorized to perform an action in AWS FinOps Agent
+## I am not authorized to perform an action in AWS Ops Agent for FinOps
 <a name="security_iam_troubleshoot-no-permissions"></a>
 
 If you receive an error that you're not authorized to perform an action, your policies must be updated to allow you to perform the action.
@@ -29,11 +29,11 @@ If you need help, contact your AWS administrator. Your administrator is the pers
 ## I am not authorized to perform iam:PassRole
 <a name="security_iam_troubleshoot-passrole"></a>
 
-If you receive an error that you're not authorized to perform the `iam:PassRole` action, your policies must be updated to allow you to pass a role to AWS FinOps Agent.
+If you receive an error that you're not authorized to perform the `iam:PassRole` action, your policies must be updated to allow you to pass a role to AWS Ops Agent for FinOps.
 
 Some AWS services allow you to pass an existing role to that service instead of creating a new service role or service-linked role. To do this, you must have permissions to pass the role to the service.
 
-The following example error occurs when an IAM user named `marymajor` tries to use the console to perform an action in AWS FinOps Agent. However, the action requires the service to have permissions that are granted by a service role. Mary does not have permissions to pass the role to the service.
+The following example error occurs when an IAM user named `marymajor` tries to use the console to perform an action in AWS Ops Agent for FinOps. However, the action requires the service to have permissions that are granted by a service role. Mary does not have permissions to pass the role to the service.
 
 ```
 User: arn:aws:iam::123456789012:user/marymajor is not authorized to perform: iam:PassRole
@@ -43,7 +43,7 @@ In this case, Mary's policies must be updated to allow her to perform the `iam:P
 
 If you need help, contact your AWS administrator. Your administrator is the person who provided you with your sign-in credentials.
 
-## I want to allow people outside of my AWS account to access my AWS FinOps Agent resources
+## I want to allow people outside of my AWS account to access my AWS Ops Agent for FinOps resources
 <a name="security_iam_troubleshoot-cross-account-access"></a>
 
-AWS FinOps Agent does not support cross-account access through resource-based policies. Adding a resource-based policy or another policy to the agent role does not grant a different AWS account access to an agent or its data. For organization-wide cost analysis, see [AWS Organizations and delegated administrators](setting-up-organization-access.md).
+AWS Ops Agent for FinOps does not support cross-account access through resource-based policies. Adding a resource-based policy or another policy to the agent role does not grant a different AWS account access to an agent or its data. For organization-wide cost analysis, see [AWS Organizations and delegated administrators](setting-up-organization-access.md).

@@ -1,10 +1,10 @@
 
 
-AWS FinOps Agent is in preview release and is subject to change.
+AWS Ops Agent for FinOps is in preview release and is subject to change.
 
 # Task management
 
-AWS FinOps Agent supports three task types: on-demand, scheduled, and event-based. Each runs through a shared task queue.
+AWS Ops Agent for FinOps supports three task types: on-demand, scheduled, and event-based. Each runs through a shared task queue.
 
 ## On-demand tasks
 <a name="task-management-on-demand"></a>

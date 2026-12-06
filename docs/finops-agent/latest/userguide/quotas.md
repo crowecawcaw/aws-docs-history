@@ -1,10 +1,10 @@
 
 
-AWS FinOps Agent is in preview release and is subject to change.
+AWS Ops Agent for FinOps is in preview release and is subject to change.
 
 # Quotas
 
-The following table describes the quotas for AWS FinOps Agent.
+The following table describes the quotas for AWS Ops Agent for FinOps.
 
 
 | Name | Default | Adjustable | Description | 
@@ -25,7 +25,7 @@ During preview, request a quota increase by opening an AWS Support case:
 
 1. Open the [Create case](https://console.aws.amazon.com/support/home#/case/create) page in the AWS Support Center.
 
-1. For **Service**, choose **AWS FinOps Agent**.
+1. For **Service**, choose **AWS Ops Agent for FinOps**.
 
 1. For **Category**, choose **General**.
 

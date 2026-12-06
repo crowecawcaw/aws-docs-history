@@ -1,14 +1,14 @@
 
 
-AWS FinOps Agent is in preview release and is subject to change.
+AWS Ops Agent for FinOps is in preview release and is subject to change.
 
 # Setting up organization-wide access and a delegated administrator
 
 Use organization-wide access to give an agent access to cost and usage data across the accounts in your AWS organization. The organization management account enables this access. You can then create organization-wide agents in a registered delegated administrator account or in the management account.
 
-Enabling organization-wide access creates the AWS FinOps Agent service-linked role, `AWSServiceRoleForFinOpsAgent`, and enables trusted access with AWS Organizations. AWS FinOps Agent uses the role to read data across your organization and includes new accounts as they are added. Organization-wide agents use this role instead of a customer-created agent role. They still need an operator role for web application operations.
+Enabling organization-wide access creates the AWS Ops Agent for FinOps service-linked role, `AWSServiceRoleForFinOpsAgent`, and enables trusted access with AWS Organizations. AWS Ops Agent for FinOps uses the role to read data across your organization and includes new accounts as they are added. Organization-wide agents use this role instead of a customer-created agent role. They still need an operator role for web application operations.
 
-The service-linked role primarily reads cost, usage, and resource data in each member account, including AWS CloudTrail events, Amazon CloudWatch metrics, and CloudWatch Logs configuration. It can't read CloudWatch log events. The role can also start cost analyses, run or cancel read-only Data Hub queries, and create and manage the EventBridge rules that AWS FinOps Agent owns. It can't change your other resources.
+The service-linked role primarily reads cost, usage, and resource data in each member account, including AWS CloudTrail events, Amazon CloudWatch metrics, and CloudWatch Logs configuration. It can't read CloudWatch log events. The role can also start cost analyses, run or cancel read-only Data Hub queries, and create and manage the EventBridge rules that AWS Ops Agent for FinOps owns. It can't change your other resources.
 
 Owners of member accounts don't need to do anything. New accounts are included automatically as they join the organization. An organization-wide agent can read data for every account in the organization; you can't exclude individual accounts. To limit an agent to one account, create an account-scoped agent instead.
 
@@ -21,7 +21,7 @@ Everyone who can use an organization-wide agent can read data for every member a
 ## What you see in each account
 <a name="setting-up-organization-account-scenarios"></a>
 
-The signed-in account determines the organization controls and create actions available in the console. Delegated administrator registration applies only to AWS FinOps Agent; registering as a delegated administrator for another service doesn't grant this access. The following table describes the organization setup and agent creation actions available in each account.
+The signed-in account determines the organization controls and create actions available in the console. Delegated administrator registration applies only to AWS Ops Agent for FinOps; registering as a delegated administrator for another service doesn't grant this access. The following table describes the organization setup and agent creation actions available in each account.
 
 
 **Organization setup and agent creation by account**  
@@ -36,16 +36,16 @@ Registration does not grant a person permission to sign in to the delegated admi
 
 ## Prerequisites
 <a name="setting-up-organization-prerequisites"></a>
-+ Access to the AWS FinOps Agent console in the US East (N. Virginia) Region, where organization setup and organization-wide agents run.
++ Access to the AWS Ops Agent for FinOps console in the US East (N. Virginia) Region, where organization setup and organization-wide agents run.
 + An AWS organization with all features enabled. An organization that uses only consolidated billing must enable all features before enabling trusted access.
 + A signed-in IAM identity in the management account with the permissions in [Permissions for organization setup](#setting-up-organization-permissions).
-+ If you use a delegated administrator, an active member account in the same organization and a role you can use to sign in to it. AWS FinOps Agent supports one delegated administrator at a time.
++ If you use a delegated administrator, an active member account in the same organization and a role you can use to sign in to it. AWS Ops Agent for FinOps supports one delegated administrator at a time.
 + Permissions to create and manage agents in the account that hosts them. Organization setup supplements the [administrator setup policy](setting-up.md#setting-up-administrator-policy); it does not replace agent creation permissions or the [operator role permissions](setting-up.md#setting-up-operator-policy).
 
 ## Permissions for organization setup
 <a name="setting-up-organization-permissions"></a>
 
-Attach the following supplemental policy to the management account administrator's IAM identity. With this policy, you can use the console to read organization status, enable AWS FinOps Agent organization-wide access, create its service-linked role, and manage its delegated administrator. Replace {{111122223333}} with your management account ID, {{o-exampleorgid}} with your organization ID, and {{444455556666}} with the member account you intend to register.
+Attach the following supplemental policy to the management account administrator's IAM identity. With this policy, you can use the console to read organization status, enable AWS Ops Agent for FinOps organization-wide access, create its service-linked role, and manage its delegated administrator. Replace {{111122223333}} with your management account ID, {{o-exampleorgid}} with your organization ID, and {{444455556666}} with the member account you intend to register.
 
 ```json
 {
@@ -119,7 +119,7 @@ For more information about creating service-linked roles, see [Create a service-
 ## Enabling access from the management account
 <a name="setting-up-organization-enable"></a>
 
-1. Sign in to the management account, open the AWS FinOps Agent console, and select the US East (N. Virginia) Region.
+1. Sign in to the management account, open the AWS Ops Agent for FinOps console, and select the US East (N. Virginia) Region.
 
 1. On the **Agents** page, choose **Set up organization-wide access**. You can also open **Settings**, choose **AWS Organizations enablement**, and choose **Enable organization-wide access**.
 
@@ -132,7 +132,7 @@ For more information about creating service-linked roles, see [Create a service-
 1. Wait for the success notification. Deploying the role usually takes several minutes and can take up to 24 hours for a large organization. If setup fails, resolve the displayed permission or organization configuration error and choose **Finish setup** again to resume.
 
 **Note**  
-Enable organization-wide access through the AWS FinOps Agent console. Turning on trusted access directly in AWS Organizations does not complete AWS FinOps Agent organization setup.
+Enable organization-wide access through the AWS Ops Agent for FinOps console. Turning on trusted access directly in AWS Organizations does not complete AWS Ops Agent for FinOps organization setup.
 
 ## Creating an organization-wide agent
 <a name="setting-up-organization-create-agent"></a>
@@ -158,4 +158,4 @@ From the management account, open **Settings**, **AWS Organizations enablement**
 
 Disabling organization-wide access or removing an account's delegated administrator status makes its organization-wide agents inactive. You can still open their past conversations, context files, and artifacts. Their automations are canceled, and they can't start new conversations in the web application until organization access is restored. The agents keep their organization scope and don't fall back to account scope.
 
-The console action **Disable trusted access** disables AWS FinOps Agent organization-wide access. It leaves the AWS Organizations trusted access configuration and service-linked roles in place. Re-enable access from the management account to restore eligible organization-wide agents.
+The console action **Disable trusted access** disables AWS Ops Agent for FinOps organization-wide access. It leaves the AWS Organizations trusted access configuration and service-linked roles in place. Re-enable access from the management account to restore eligible organization-wide agents.

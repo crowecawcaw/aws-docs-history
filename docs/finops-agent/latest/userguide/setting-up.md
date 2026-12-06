@@ -1,8 +1,8 @@
 
 
-AWS FinOps Agent is in preview release and is subject to change.
+AWS Ops Agent for FinOps is in preview release and is subject to change.
 
-# AWS FinOps Agent IAM setup guide
+# AWS Ops Agent for FinOps IAM setup guide
 
 When you create an agent, the creation wizard can create the required IAM roles and attach the policies for you. Most customers do not need to configure IAM manually. For the standard flow, see [Creating an agent](creating-an-agent.md).
 
@@ -18,7 +18,7 @@ Create the following 4 IAM policies. The policy names shown are samples and can 
 
 Sample name: `FinOpsAgentSetupPolicy`
 
-This policy grants the administrator permissions to create and manage AWS FinOps Agent instances, configure third-party integrations, and generate login sessions for web application users. Attach this policy directly to the administrator's IAM user or role.
+This policy grants the administrator permissions to create and manage AWS Ops Agent for FinOps instances, configure third-party integrations, and generate login sessions for web application users. Attach this policy directly to the administrator's IAM user or role.
 
 ```json
 {
@@ -421,7 +421,7 @@ You have 2 options for creating this policy:
 }
 ```
 
-AWS FinOps Agent uses Amazon EventBridge actions to manage event-triggered automations for cost anomaly investigation. Without these permissions, the agent cannot create event-triggered automations for cost anomaly investigation. The `events:ManagedBy` condition restricts the EventBridge write actions to rules that the agent created on your behalf, so rules you create directly are not affected. The `aws:ResourceAccount` condition limits these EventBridge permissions to rules in your own account.
+AWS Ops Agent for FinOps uses Amazon EventBridge actions to manage event-triggered automations for cost anomaly investigation. Without these permissions, the agent cannot create event-triggered automations for cost anomaly investigation. The `events:ManagedBy` condition restricts the EventBridge write actions to rules that the agent created on your behalf, so rules you create directly are not affected. The `aws:ResourceAccount` condition limits these EventBridge permissions to rules in your own account.
 
 The CloudTrail actions support cost anomaly investigation. The agent uses `cloudtrail:LookupEvents` to find the API activity behind a cost change.
 
@@ -432,7 +432,7 @@ You can remove actions you do not need. For example, if you remove `cloudtrail:L
 
 Sample name: `FinOpsAgentOperatorPolicy`
 
-This policy defines what actions the web application can perform with the AWS FinOps Agent service. It covers managing conversations, tasks, automations, context files, and reports. This policy will be attached to the operator IAM role in [Step 2](#setting-up-step-2).
+This policy defines what actions the web application can perform with the AWS Ops Agent for FinOps service. It covers managing conversations, tasks, automations, context files, and reports. This policy will be attached to the operator IAM role in [Step 2](#setting-up-step-2).
 
 You have 2 options for creating this policy:
 + **Option 1: Auto-create during agent creation (recommended).** The agent creation wizard creates the policy as an AWS managed policy and attaches it to the operator role automatically. You can skip this section and let the wizard handle it.
@@ -536,11 +536,11 @@ The Cost Explorer read actions in this policy are optional and not required to a
 ## Step 2: Create 2 IAM roles
 <a name="setting-up-step-2"></a>
 
-AWS FinOps Agent requires 2 IAM roles. Each role serves a different purpose and is assumed by the AWS FinOps Agent service to perform different operations.
+AWS Ops Agent for FinOps requires 2 IAM roles. Each role serves a different purpose and is assumed by the AWS Ops Agent for FinOps service to perform different operations.
 
-The **agent role** (sample name: `FinOpsAgentRole`) is the role the AWS FinOps Agent service assumes to query your AWS billing data, optimization recommendations, and infrastructure metrics. When you ask the agent a question about your costs, the service uses this role to call AWS APIs like AWS Cost Explorer and AWS Compute Optimizer. Attach [Policy 2 (`FinOpsAgentAgentPolicy`)](#setting-up-agent-policy) to this role.
+The **agent role** (sample name: `FinOpsAgentRole`) is the role the AWS Ops Agent for FinOps service assumes to query your AWS billing data, optimization recommendations, and infrastructure metrics. When you ask the agent a question about your costs, the service uses this role to call AWS APIs like AWS Cost Explorer and AWS Compute Optimizer. Attach [Policy 2 (`FinOpsAgentAgentPolicy`)](#setting-up-agent-policy) to this role.
 
-The **operator role** (sample name: `FinOpsAgentOperatorRole`) is the role the AWS FinOps Agent service assumes to perform web application operations. When you send a chat message, create a task, or upload a context file, the service uses this role's credentials to execute those actions. Attach [Policy 3 (`FinOpsAgentOperatorPolicy`)](#setting-up-operator-policy) to this role.
+The **operator role** (sample name: `FinOpsAgentOperatorRole`) is the role the AWS Ops Agent for FinOps service assumes to perform web application operations. When you send a chat message, create a task, or upload a context file, the service uses this role's credentials to execute those actions. Attach [Policy 3 (`FinOpsAgentOperatorPolicy`)](#setting-up-operator-policy) to this role.
 
 **Note**  
 People using an agent act with its operator and agent roles, not their own IAM permissions.
@@ -556,7 +556,7 @@ Create 2 IAM roles using the trust policy below, then attach the corresponding p
 ### Trust policy
 <a name="setting-up-trust-policy"></a>
 
-Both roles use the same trust policy. This trust policy allows the AWS FinOps Agent service account to assume the role using `sts:AssumeRole` and to stamp the calling user's identity onto the session using `sts:SetSourceIdentity`.
+Both roles use the same trust policy. This trust policy allows the AWS Ops Agent for FinOps service account to assume the role using `sts:AssumeRole` and to stamp the calling user's identity onto the session using `sts:SetSourceIdentity`.
 
 ```json
 {
@@ -586,7 +586,42 @@ Both roles use the same trust policy. This trust policy allows the AWS FinOps Ag
 
 Replace `{{accountId}}` with your AWS account ID. The `agentspace/*` wildcard allows any agent in the account to assume the role. To restrict the role to a specific agent, replace the wildcard with the agent ID after you create the agent.
 
-**Why `sts:SetSourceIdentity`?** When AWS FinOps Agent assumes one of these roles on behalf of a web application user, it sets the user's IAM unique identifier as the session's `SourceIdentity`. Every AWS CloudTrail event the agent generates while using these credentials carries that `sourceIdentity` field, so you can attribute agent-driven activity back to the individual user. Without this permission, the role assumption still succeeds, but downstream CloudTrail events do not include the `sourceIdentity` field. For details, see [How caller identity appears in CloudTrail](monitoring-overview.md#cloudtrail-caller-identity).
+**Why `sts:SetSourceIdentity`?** When AWS Ops Agent for FinOps assumes one of these roles on behalf of a web application user, it sets the user's IAM unique identifier as the session's `SourceIdentity`. Every AWS CloudTrail event the agent generates while using these credentials carries that `sourceIdentity` field, so you can attribute agent-driven activity back to the individual user. Without this permission, the role assumption still succeeds, but downstream CloudTrail events do not include the `sourceIdentity` field. For details, see [How caller identity appears in CloudTrail](monitoring-overview.md#cloudtrail-caller-identity).
+
+## Permissions for AWS Ops Agent
+<a name="setting-up-ops-agent-permissions"></a>
+
+If your team adds the FinOps specialist to an Agent Space in AWS Ops Agent, two identities on the AWS Ops Agent side need `finops-agent` permissions. These permissions are in addition to the AWS Ops Agent permissions described in [FinOps specialist](https://docs.aws.amazon.com/devopsagent/latest/userguide/specialists-finops-specialist.html) in the *AWS Ops Agent User Guide*. For how the connection works, see [Adding the FinOps specialist to AWS Ops Agent](connecting-to-ops-agent.md).
+
+**The administrator who adds the specialist.** When you add the FinOps specialist, AWS Ops Agent authorizes your IAM identity on two actions together: `finops-agent:GetAgentSpace` on the FinOps agent space you choose, and `aidevops:AssociateService` on the Agent Space. Your identity also needs `finops-agent:ListAgentSpaces` so the console can list your FinOps agent spaces. [Policy 1: Admin setup policy](#setting-up-administrator-policy) includes both `finops-agent` actions. Adding the specialist is an administrator task, like creating an agent space. If you only use the FinOps web application, you don't need these permissions.
+
+**The Agent Space role.** AWS Ops Agent uses the Agent Space role to send questions to the FinOps agent space and read the answers. If that role uses the AWS managed policy for AWS Ops Agent, it includes these permissions and you don't need to change it. If you maintain your own policy for the role, add the following IAM policy statement.
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "OpsAgentFinOpsSpecialist",
+      "Effect": "Allow",
+      "Action": [
+        "finops-agent:CreateConversation",
+        "finops-agent:CreateTurn",
+        "finops-agent:GetTurn",
+        "finops-agent:CancelTurn"
+      ],
+      "Resource": [
+        "{{finops-agent-space-arn}}",
+        "{{finops-agent-space-arn}}/*"
+      ]
+    }
+  ]
+}
+```
+
+In this policy, replace {{finops-agent-space-arn}} with the ARN of your FinOps agent space, which is shown on the agent space's detail page in the AWS Ops Agent for FinOps console.
+
+These actions let AWS Ops Agent start and continue conversations in the FinOps agent space. They don't let it create or change agent spaces, automations, context files, or integrations. Answers follow the FinOps agent space's own agent and operator roles.
 
 ## Activate dependent AWS services
 <a name="setting-up-service-activation"></a>

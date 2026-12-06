@@ -1,15 +1,15 @@
 
 
-AWS FinOps Agent is in preview release and is subject to change.
+AWS Ops Agent for FinOps is in preview release and is subject to change.
 
-# How AWS FinOps Agent works with IAM
+# How AWS Ops Agent for FinOps works with IAM
 
-Before you use IAM to manage access to AWS FinOps Agent, learn what IAM features are available to use with AWS FinOps Agent.
+Before you use IAM to manage access to AWS Ops Agent for FinOps, learn what IAM features are available to use with AWS Ops Agent for FinOps.
 
-For more information about the AWS managed policies that AWS FinOps Agent uses, see [AWS managed policies for AWS FinOps Agent](security-iam-awsmanpol.md).
+For more information about the AWS managed policies that AWS Ops Agent for FinOps uses, see [AWS managed policies for AWS Ops Agent for FinOps](security-iam-awsmanpol.md).
 
 
-| IAM feature | AWS FinOps Agent support | 
+| IAM feature | AWS Ops Agent for FinOps support | 
 | --- | --- | 
 | [Identity-based policies](#security_iam_service-with-iam-id-based-policies) |  Yes | 
 | [Resource-based policies](#security_iam_service-with-iam-resource-based-policies) |  No  | 
@@ -23,9 +23,9 @@ For more information about the AWS managed policies that AWS FinOps Agent uses, 
 | [Service roles](#security_iam_service-with-iam-roles-service) |  Yes | 
 | [Service-linked roles](#security_iam_service-with-iam-roles-service-linked) |  Yes | 
 
-To get a high-level view of how AWS FinOps Agent and other AWS services work with most IAM features, see [AWS services that work with IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-services-that-work-with-iam.html) in the *IAM User Guide*.
+To get a high-level view of how AWS Ops Agent for FinOps and other AWS services work with most IAM features, see [AWS services that work with IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-services-that-work-with-iam.html) in the *IAM User Guide*.
 
-## Identity-based policies for AWS FinOps Agent
+## Identity-based policies for AWS Ops Agent for FinOps
 <a name="security_iam_service-with-iam-id-based-policies"></a>
 
 **Supports identity-based policies:** Yes
@@ -34,21 +34,21 @@ Identity-based policies are JSON permissions policy documents that you can attac
 
 With IAM identity-based policies, you can specify allowed or denied actions and resources as well as the conditions under which actions are allowed or denied. To learn about all of the elements that you can use in a JSON policy, see [IAM JSON policy elements reference](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements.html) in the *IAM User Guide*.
 
-### Identity-based policy examples for AWS FinOps Agent
+### Identity-based policy examples for AWS Ops Agent for FinOps
 <a name="security_iam_service-with-iam-id-based-policies-examples"></a>
 
-To view examples of AWS FinOps Agent identity-based policies, see [Identity-based policy examples for AWS FinOps Agent](security_iam_id-based-policy-examples.md).
+To view examples of AWS Ops Agent for FinOps identity-based policies, see [Identity-based policy examples for AWS Ops Agent for FinOps](security_iam_id-based-policy-examples.md).
 
-## Resource-based policies within AWS FinOps Agent
+## Resource-based policies within AWS Ops Agent for FinOps
 <a name="security_iam_service-with-iam-resource-based-policies"></a>
 
 **Supports resource-based policies:** No 
 
-AWS FinOps Agent does not support resource-based policies. You cannot use a resource-based policy to grant cross-account access to an agent or its data. AWS FinOps Agent limits each agent role session to the actions the service supports. Adding a policy to the agent role doesn't give the agent access to other AWS services or resources.
+AWS Ops Agent for FinOps does not support resource-based policies. You cannot use a resource-based policy to grant cross-account access to an agent or its data. AWS Ops Agent for FinOps limits each agent role session to the actions the service supports. Adding a policy to the agent role doesn't give the agent access to other AWS services or resources.
 
 To analyze organization-wide cost data, see [Setting up organization-wide access and a delegated administrator](setting-up-organization-access.md).
 
-## Policy actions for AWS FinOps Agent
+## Policy actions for AWS Ops Agent for FinOps
 <a name="security_iam_service-with-iam-id-based-policies-actions"></a>
 
 **Supports policy actions:** Yes
@@ -57,9 +57,9 @@ Administrators can use AWS JSON policies to specify who has access to what. That
 
 The `Action` element of a JSON policy describes the actions that you can use to allow or deny access in a policy. Include actions in a policy to grant permissions to perform the associated operation.
 
-To see a list of AWS FinOps Agent actions, see [Actions Defined by AWS FinOps Agent ](https://docs.aws.amazon.com/IAM/latest/UserGuide/list_awsfinopsagent.html#awsfinopsagent-actions-as-permissions) in the *Service Authorization Reference*.
+To see a list of AWS Ops Agent for FinOps actions, see [Actions Defined by AWS Ops Agent for FinOps ](https://docs.aws.amazon.com/IAM/latest/UserGuide/list_awsfinopsagent.html#awsfinopsagent-actions-as-permissions) in the *Service Authorization Reference*.
 
-Policy actions in AWS FinOps Agent use the following prefix before the action:
+Policy actions in AWS Ops Agent for FinOps use the following prefix before the action:
 
 ```
 finops-agent
@@ -74,9 +74,9 @@ To specify multiple actions in a single statement, separate them with commas.
          ]
 ```
 
-To view examples of AWS FinOps Agent identity-based policies, see [Identity-based policy examples for AWS FinOps Agent](security_iam_id-based-policy-examples.md).
+To view examples of AWS Ops Agent for FinOps identity-based policies, see [Identity-based policy examples for AWS Ops Agent for FinOps](security_iam_id-based-policy-examples.md).
 
-## Policy resources for AWS FinOps Agent
+## Policy resources for AWS Ops Agent for FinOps
 <a name="security_iam_service-with-iam-id-based-policies-resources"></a>
 
 **Supports policy resources:** Yes
@@ -89,11 +89,11 @@ The `Resource` JSON policy element specifies the object or objects to which the 
 "Resource": "*"
 ```
 
-To see a list of AWS FinOps Agent resource types and their ARNs, see [Resources Defined by AWS FinOps Agent ](https://docs.aws.amazon.com/IAM/latest/UserGuide/list_awsfinopsagent.html#awsfinopsagent-resources-for-iam-policies) in the *Service Authorization Reference*. To learn with which actions you can specify the ARN of each resource, see [Actions Defined by AWS FinOps Agent ](https://docs.aws.amazon.com/IAM/latest/UserGuide/list_awsfinopsagent.html#awsfinopsagent-actions-as-permissions).
+To see a list of AWS Ops Agent for FinOps resource types and their ARNs, see [Resources Defined by AWS Ops Agent for FinOps ](https://docs.aws.amazon.com/IAM/latest/UserGuide/list_awsfinopsagent.html#awsfinopsagent-resources-for-iam-policies) in the *Service Authorization Reference*. To learn with which actions you can specify the ARN of each resource, see [Actions Defined by AWS Ops Agent for FinOps ](https://docs.aws.amazon.com/IAM/latest/UserGuide/list_awsfinopsagent.html#awsfinopsagent-actions-as-permissions).
 
-To view examples of AWS FinOps Agent identity-based policies, see [Identity-based policy examples for AWS FinOps Agent](security_iam_id-based-policy-examples.md).
+To view examples of AWS Ops Agent for FinOps identity-based policies, see [Identity-based policy examples for AWS Ops Agent for FinOps](security_iam_id-based-policy-examples.md).
 
-## Policy condition keys for AWS FinOps Agent
+## Policy condition keys for AWS Ops Agent for FinOps
 <a name="security_iam_service-with-iam-id-based-policies-conditionkeys"></a>
 
 **Supports service-specific policy condition keys:** Yes
@@ -102,18 +102,18 @@ Administrators can use AWS JSON policies to specify who has access to what. That
 
 The `Condition` element specifies when statements execute based on defined criteria. You can create conditional expressions that use [condition operators](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html), such as equals or less than, to match the condition in the policy with values in the request. To see all AWS global condition keys, see [AWS global condition context keys](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html) in the *IAM User Guide*.
 
-To see a list of AWS FinOps Agent condition keys, see [Condition Keys for AWS FinOps Agent ](https://docs.aws.amazon.com/IAM/latest/UserGuide/list_awsfinopsagent.html#awsfinopsagent-policy-keys) in the *Service Authorization Reference*. To learn with which actions and resources you can use a condition key, see [Actions Defined by AWS FinOps Agent ](https://docs.aws.amazon.com/IAM/latest/UserGuide/list_awsfinopsagent.html#awsfinopsagent-actions-as-permissions).
+To see a list of AWS Ops Agent for FinOps condition keys, see [Condition Keys for AWS Ops Agent for FinOps ](https://docs.aws.amazon.com/IAM/latest/UserGuide/list_awsfinopsagent.html#awsfinopsagent-policy-keys) in the *Service Authorization Reference*. To learn with which actions and resources you can use a condition key, see [Actions Defined by AWS Ops Agent for FinOps ](https://docs.aws.amazon.com/IAM/latest/UserGuide/list_awsfinopsagent.html#awsfinopsagent-actions-as-permissions).
 
-To view examples of AWS FinOps Agent identity-based policies, see [Identity-based policy examples for AWS FinOps Agent](security_iam_id-based-policy-examples.md).
+To view examples of AWS Ops Agent for FinOps identity-based policies, see [Identity-based policy examples for AWS Ops Agent for FinOps](security_iam_id-based-policy-examples.md).
 
-## ACLs in AWS FinOps Agent
+## ACLs in AWS Ops Agent for FinOps
 <a name="security_iam_service-with-iam-acls"></a>
 
 **Supports ACLs:** No 
 
 Access control lists (ACLs) control which principals (account members, users, or roles) have permissions to access a resource. ACLs are similar to resource-based policies, although they do not use the JSON policy document format.
 
-## ABAC with AWS FinOps Agent
+## ABAC with AWS Ops Agent for FinOps
 <a name="security_iam_service-with-iam-tags"></a>
 
 **Supports ABAC (tags in policies):** Partial
@@ -126,21 +126,21 @@ If a service supports all three condition keys for every resource type, then the
 
 For more information about ABAC, see [Define permissions with ABAC authorization](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_attribute-based-access-control.html) in the *IAM User Guide*. To view a tutorial with steps for setting up ABAC, see [Use attribute-based access control (ABAC)](https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_attribute-based-access-control.html) in the *IAM User Guide*.
 
-## Using temporary credentials with AWS FinOps Agent
+## Using temporary credentials with AWS Ops Agent for FinOps
 <a name="security_iam_service-with-iam-roles-tempcreds"></a>
 
 **Supports temporary credentials:** Yes
 
 Temporary credentials provide short-term access to AWS resources and are automatically created when you use federation or switch roles. AWS recommends that you dynamically generate temporary credentials instead of using long-term access keys. For more information, see [Temporary security credentials in IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html) and [AWS services that work with IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-services-that-work-with-iam.html) in the *IAM User Guide*.
 
-## Cross-service principal permissions for AWS FinOps Agent
+## Cross-service principal permissions for AWS Ops Agent for FinOps
 <a name="security_iam_service-with-iam-principal-permissions"></a>
 
 **Supports forward access sessions (FAS):** Yes
 
  Forward access sessions (FAS) use the permissions of the principal calling an AWS service, combined with the requesting AWS service to make requests to downstream services. For policy details when making FAS requests, see [Forward access sessions](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_forward_access_sessions.html). 
 
-## Service roles for AWS FinOps Agent
+## Service roles for AWS Ops Agent for FinOps
 <a name="security_iam_service-with-iam-roles-service"></a>
 
 **Supports service roles:** Yes
@@ -148,9 +148,9 @@ Temporary credentials provide short-term access to AWS resources and are automat
  A service role is an [IAM role](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html) that a service assumes to perform actions on your behalf. An IAM administrator can create, modify, and delete a service role from within IAM. For more information, see [Create a role to delegate permissions to an AWS service](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-service.html) in the *IAM User Guide*. 
 
 **Warning**  
-Changing the permissions for a service role might break AWS FinOps Agent functionality. Edit service roles only when AWS FinOps Agent provides guidance to do so.
+Changing the permissions for a service role might break AWS Ops Agent for FinOps functionality. Edit service roles only when AWS Ops Agent for FinOps provides guidance to do so.
 
-## Service-linked roles for AWS FinOps Agent
+## Service-linked roles for AWS Ops Agent for FinOps
 <a name="security_iam_service-with-iam-roles-service-linked"></a>
 
 **Supports service-linked roles:** Yes

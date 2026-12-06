@@ -1,6 +1,6 @@
 
 
-AWS FinOps Agent is in preview release and is subject to change.
+AWS Ops Agent for FinOps is in preview release and is subject to change.
 
 # Asking about costs
 
@@ -16,7 +16,7 @@ The agent accesses the following services through its configured IAM role:
 | AWS Cost Optimization Hub | Cost-saving recommendations and recommendation summaries across services. | 
 | AWS Compute Optimizer | Rightsizing recommendations for EC2, Auto Scaling groups, EBS, Lambda, RDS, ECS, and idle resource detection. | 
 
-The depth of the agent's responses depends on which IAM permissions are enabled. If a data source is not granted, the agent disables the tools that depend on it and notes the limitation in its response. For the full list of IAM actions, see the [AWS FinOps Agent IAM setup guide](setting-up.md).
+The depth of the agent's responses depends on which IAM permissions are enabled. If a data source is not granted, the agent disables the tools that depend on it and notes the limitation in its response. For the full list of IAM actions, see the [AWS Ops Agent for FinOps IAM setup guide](setting-up.md).
 
 You can ask follow-up questions within the same conversation to refine results or explore related topics. The agent retains context across sessions through memory and applies preferences you have explicitly recorded, such as preferred cost views or common breakdowns, in future interactions.
 

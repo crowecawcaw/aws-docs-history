@@ -1,20 +1,20 @@
 
 
-AWS FinOps Agent is in preview release and is subject to change.
+AWS Ops Agent for FinOps is in preview release and is subject to change.
 
 # Using the web application
 
-The web application is where you do day-to-day work with AWS FinOps Agent. From it, you can chat with the agent, manage tasks and automations, upload context files, and download generated artifacts.
+The web application is where you do day-to-day work with AWS Ops Agent for FinOps. From it, you can chat with the agent, manage tasks and automations, upload context files, and download generated artifacts.
 
 ## Accessing the web application
 <a name="accessing-the-web-application"></a>
 
-Open the AWS FinOps Agent console in your AWS account, navigate to the Agents page, and locate your agent. Choose the web application link to open it in a new browser tab. You authenticate through your AWS console session. During preview, each session lasts 30 minutes. After the session expires, you are redirected to re-authenticate through the AWS console.
+Open the AWS Ops Agent for FinOps console in your AWS account, navigate to the Agents page, and locate your agent. Choose the web application link to open it in a new browser tab. You authenticate through your AWS console session. During preview, each session lasts 30 minutes. After the session expires, you are redirected to re-authenticate through the AWS console.
 
 **Note**  
 **Trouble accessing the web application?** If you cannot open the web application or receive a permissions error, check the following:  
-Verify with your administrator that your IAM identity has the AWS FinOps Agent operator permissions attached. Without these permissions, the web application cannot authenticate your session. See [End-user web app policy](setting-up.md#setting-up-end-user-policy) for the required policy.
-Check whether your AWS console session has expired. If it has, sign in to the AWS console again and reopen the web application from the AWS FinOps Agent console.
+Verify with your administrator that your IAM identity has the AWS Ops Agent for FinOps operator permissions attached. Without these permissions, the web application cannot authenticate your session. See [End-user web app policy](setting-up.md#setting-up-end-user-policy) for the required policy.
+Check whether your AWS console session has expired. If it has, sign in to the AWS console again and reopen the web application from the AWS Ops Agent for FinOps console.
 
 ## Layout overview
 <a name="webapp-layout"></a>
@@ -42,7 +42,7 @@ The agent's display name appears in the bottom of the side navigation, so you ca
 
 The chat area is the primary way to interact with the agent. The initial view shows a prompt input and a set of suggested prompts under **Prompts to try out**. Choose a suggested prompt or type your own message and choose send. Each chat message can be up to 1,000 characters.
 
-For an overview of what you can ask, see [Chatting with AWS FinOps Agent](chatting-with-finops-agent.md).
+For an overview of what you can ask, see [Chatting with AWS Ops Agent for FinOps](chatting-with-finops-agent.md).
 
 **Continuing a conversation.** Each conversation maintains its own context. You can ask follow-up questions that reference earlier parts of the conversation. If you navigate to a workspace and return, your conversation is preserved.
 
@@ -80,7 +80,7 @@ The simplest way to give feedback is through the thumbs up and thumbs down butto
 ### In-product feedback (thumbs up and thumbs down)
 <a name="submitting-feedback-in-product"></a>
 
-Every agent response and every task result has thumbs up and thumbs down buttons. Use them to tell the AWS FinOps Agent team whether a specific response or task result was useful.
+Every agent response and every task result has thumbs up and thumbs down buttons. Use them to tell the AWS Ops Agent for FinOps team whether a specific response or task result was useful.
 + **In a chat conversation.** The buttons appear after each agent response. Choose them to rate that turn.
 + **On a task result.** The buttons appear at the bottom of the task detail page. Choose them to rate the overall result of the task.
 
@@ -101,4 +101,4 @@ Feedback you submit is associated with the conversation turn or task you rated.
 ### Documentation feedback
 <a name="submitting-feedback-docs-feedback"></a>
 
-To submit feedback about this user guide (corrections, missing information, suggestions), choose **Feedback** at the bottom of any page. Documentation feedback is routed to the AWS FinOps Agent documentation team.
+To submit feedback about this user guide (corrections, missing information, suggestions), choose **Feedback** at the bottom of any page. Documentation feedback is routed to the AWS Ops Agent for FinOps documentation team.

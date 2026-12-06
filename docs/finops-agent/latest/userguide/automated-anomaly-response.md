@@ -1,6 +1,6 @@
 
 
-AWS FinOps Agent is in preview release and is subject to change.
+AWS Ops Agent for FinOps is in preview release and is subject to change.
 
 # Event-triggered cost anomaly investigation
 
@@ -24,9 +24,9 @@ Connect the Slack channel that the agent posts investigation summaries to. If yo
 
 Connecting Slack to an agent is a two-part process: register a Slack integration at the account level, then create a connection that binds a channel to your agent.
 
-1. Register a Slack integration for your account, if you have not already. This is a one-time setup per Slack workspace. For the full process, including adding the AWS FinOps Agent Slack app to the channel, see [Enable Slack with AWS FinOps Agent](slack-integration.md).
+1. Register a Slack integration for your account, if you have not already. This is a one-time setup per Slack workspace. For the full process, including adding the AWS FinOps Agent Slack app to the channel, see [Enable Slack with AWS Ops Agent for FinOps](slack-integration.md).
 
-1. Open your agent from the AWS FinOps Agent console, where you will see an **Add connection** button.
+1. Open your agent from the AWS Ops Agent for FinOps console, where you will see an **Add connection** button.
 
 1. Choose **Add connection**, then choose **Slack**. The Slack option is available only after a Slack integration is registered in your account.
 

@@ -1,6 +1,6 @@
 
 
-AWS FinOps Agent is in preview release and is subject to change.
+AWS Ops Agent for FinOps is in preview release and is subject to change.
 
 # Reflect your organization with context files and memory
 

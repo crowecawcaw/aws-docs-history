@@ -1,24 +1,24 @@
 
 
-AWS FinOps Agent is in preview release and is subject to change.
+AWS Ops Agent for FinOps is in preview release and is subject to change.
 
-# Using service-linked roles for AWS FinOps Agent
+# Using service-linked roles for AWS Ops Agent for FinOps
 
-AWS FinOps Agent uses an IAM [service-linked role](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_terms-and-concepts.html#iam-term-service-linked-role). A service-linked role is a unique type of IAM role that is linked directly to AWS FinOps Agent. Service-linked roles are predefined by AWS FinOps Agent and include all the permissions that the service requires to call other AWS services on your behalf.
+AWS Ops Agent for FinOps uses an IAM [service-linked role](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_terms-and-concepts.html#iam-term-service-linked-role). A service-linked role is a unique type of IAM role that is linked directly to AWS Ops Agent for FinOps. Service-linked roles are predefined by AWS Ops Agent for FinOps and include all the permissions that the service requires to call other AWS services on your behalf.
 
-A service-linked role makes setting up AWS FinOps Agent for organization-wide access easier because you don't have to manually add the necessary permissions. AWS FinOps Agent defines the permissions of its service-linked role, and unless defined otherwise, only AWS FinOps Agent can assume the role. The defined permissions include the trust policy and the permissions policy, and that permissions policy cannot be attached to any other IAM entity.
+A service-linked role makes setting up AWS Ops Agent for FinOps for organization-wide access easier because you don't have to manually add the necessary permissions. AWS Ops Agent for FinOps defines the permissions of its service-linked role, and unless defined otherwise, only AWS Ops Agent for FinOps can assume the role. The defined permissions include the trust policy and the permissions policy, and that permissions policy cannot be attached to any other IAM entity.
 
 For information about other services that support service-linked roles, see [AWS services that work with IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-services-that-work-with-iam.html) and look for the services that have **Yes** in the **Service-linked role** column. Choose a **Yes** with a link to view the service-linked role documentation for that service.
 
-## Service-linked role permissions for AWS FinOps Agent
+## Service-linked role permissions for AWS Ops Agent for FinOps
 <a name="service-linked-role-permissions"></a>
 
-AWS FinOps Agent uses the service-linked role named `AWSServiceRoleForFinOpsAgent`. AWS FinOps Agent assumes this role in the management account and member accounts to read the cost, billing, optimization, and infrastructure data that supports organization-wide agent workflows.
+AWS Ops Agent for FinOps uses the service-linked role named `AWSServiceRoleForFinOpsAgent`. AWS Ops Agent for FinOps assumes this role in the management account and member accounts to read the cost, billing, optimization, and infrastructure data that supports organization-wide agent workflows.
 
 The `AWSServiceRoleForFinOpsAgent` service-linked role trusts the following service to assume the role:
 + `finops-agent.amazonaws.com`
 
-The role permissions policy named `AWSFinOpsAgentServiceRolePolicy` allows AWS FinOps Agent to complete the following actions on the specified resources. The permissions are primarily read-only and scoped to cost and infrastructure data. Additional actions let AWS FinOps Agent start cost analyses, run or cancel read-only queries in Data Hub, and manage Amazon EventBridge rules. The `events:ManagedBy` condition restricts the EventBridge write actions to rules that AWS FinOps Agent created on your behalf.
+The role permissions policy named `AWSFinOpsAgentServiceRolePolicy` allows AWS Ops Agent for FinOps to complete the following actions on the specified resources. The permissions are primarily read-only and scoped to cost and infrastructure data. Additional actions let AWS Ops Agent for FinOps start cost analyses, run or cancel read-only queries in Data Hub, and manage Amazon EventBridge rules. The `events:ManagedBy` condition restricts the EventBridge write actions to rules that AWS Ops Agent for FinOps created on your behalf.
 
 ```json
 {
@@ -508,30 +508,30 @@ The role permissions policy named `AWSFinOpsAgentServiceRolePolicy` allows AWS F
 }
 ```
 
-For changes to this policy, see [AWS FinOps Agent updates to AWS managed policies](security-iam-awsmanpol.md#security-iam-awsmanpol-updates).
+For changes to this policy, see [AWS Ops Agent for FinOps updates to AWS managed policies](security-iam-awsmanpol.md#security-iam-awsmanpol-updates).
 
 You must configure permissions to allow your users, groups, or roles to create, edit, or delete a service-linked role. For more information, see [Service-linked role permissions](https://docs.aws.amazon.com/IAM/latest/UserGuide/using-service-linked-roles.html#service-linked-role-permissions) in the *IAM User Guide*.
 
-## Creating a service-linked role for AWS FinOps Agent
+## Creating a service-linked role for AWS Ops Agent for FinOps
 <a name="creating-a-service-linked-role"></a>
 
-You don't need to manually create the `AWSServiceRoleForFinOpsAgent` role. AWS FinOps Agent creates the service-linked role in the management account and in your member accounts when you enable organization-wide access from the management account. Enabling organization-wide access turns on trusted access for AWS FinOps Agent and provisions the role so the agent can read data across the accounts in your organization.
+You don't need to manually create the `AWSServiceRoleForFinOpsAgent` role. AWS Ops Agent for FinOps creates the service-linked role in the management account and in your member accounts when you enable organization-wide access from the management account. Enabling organization-wide access turns on trusted access for AWS Ops Agent for FinOps and provisions the role so the agent can read data across the accounts in your organization.
 
-If you delete this service-linked role and then need to create it again, you can use the same process to recreate the role in your account. When you enable organization-wide access again, AWS FinOps Agent creates the service-linked role for you again.
+If you delete this service-linked role and then need to create it again, you can use the same process to recreate the role in your account. When you enable organization-wide access again, AWS Ops Agent for FinOps creates the service-linked role for you again.
 
-## Editing a service-linked role for AWS FinOps Agent
+## Editing a service-linked role for AWS Ops Agent for FinOps
 <a name="editing-a-service-linked-role"></a>
 
-AWS FinOps Agent does not allow you to edit the `AWSServiceRoleForFinOpsAgent` service-linked role. After you create a service-linked role, you cannot change the name of the role because various entities might reference the role. However, you can edit the description of the role using IAM. For more information, see [Editing a service-linked role](https://docs.aws.amazon.com/IAM/latest/UserGuide/using-service-linked-roles.html#edit-service-linked-role) in the *IAM User Guide*.
+AWS Ops Agent for FinOps does not allow you to edit the `AWSServiceRoleForFinOpsAgent` service-linked role. After you create a service-linked role, you cannot change the name of the role because various entities might reference the role. However, you can edit the description of the role using IAM. For more information, see [Editing a service-linked role](https://docs.aws.amazon.com/IAM/latest/UserGuide/using-service-linked-roles.html#edit-service-linked-role) in the *IAM User Guide*.
 
-## Deleting a service-linked role for AWS FinOps Agent
+## Deleting a service-linked role for AWS Ops Agent for FinOps
 <a name="deleting-a-service-linked-role"></a>
 
-If you no longer need to use AWS FinOps Agent for organization-wide access, we recommend that you delete the `AWSServiceRoleForFinOpsAgent` role. That way you don't have an unused entity that is not actively monitored or maintained. Before you can delete the role, you must disable organization-wide access for AWS FinOps Agent so that the role is no longer in use in your member accounts.
+If you no longer need to use AWS Ops Agent for FinOps for organization-wide access, we recommend that you delete the `AWSServiceRoleForFinOpsAgent` role. That way you don't have an unused entity that is not actively monitored or maintained. Before you can delete the role, you must disable organization-wide access for AWS Ops Agent for FinOps so that the role is no longer in use in your member accounts.
 
 You can use the IAM console, the IAM CLI, or the IAM API to delete the service-linked role. For more information, see [Deleting a service-linked role](https://docs.aws.amazon.com/IAM/latest/UserGuide/using-service-linked-roles.html#delete-service-linked-role) in the *IAM User Guide*.
 
-## Supported Regions for AWS FinOps Agent service-linked roles
+## Supported Regions for AWS Ops Agent for FinOps service-linked roles
 <a name="service-linked-role-supported-regions"></a>
 
-AWS FinOps Agent supports using service-linked roles in the AWS Regions where the service is available. AWS FinOps Agent organization-wide access is available in the US East (N. Virginia) (`us-east-1`) Region.
+AWS Ops Agent for FinOps supports using service-linked roles in the AWS Regions where the service is available. AWS Ops Agent for FinOps organization-wide access is available in the US East (N. Virginia) (`us-east-1`) Region.
