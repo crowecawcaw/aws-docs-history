@@ -32,6 +32,8 @@ To see what quotas can be adjusted, see the [ACM quotas table](https://docs.aws.
 
 The following quotas apply to the ACM API for each region and account. ACM throttles API requests at different quotas depending on the API operation. Throttling means that ACM rejects an otherwise valid request because the request exceeds the operation's quota for the number of requests per second. When a request is throttled, ACM returns a `ThrottlingException` error. The following table lists each API operation and the quota at which ACM throttles requests for that operation. 
 
+Certificate actions operations, such as `RenewMemberCertificate`, count against the target account's quota for the matching ACM or AWS Private CA operation. When that quota is exceeded, the certificate actions operation returns a `ThrottlingException`. For more information, see [Understand operation results](acm-certificate-actions-perform.md#acm-certificate-actions-results).
+
 **Note**  
 In addition to the API actions listed in the table below, ACM can also call the external `IssueCertificate` action from AWS Private CA. For up-to-date rate quota information on `IssueCertificate`, see the [endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/acm-pca.html#limits_acm-pca) for AWS Private CA.
 
@@ -87,7 +89,7 @@ For more information, see [AWS Certificate Manager API Reference](https://docs.a
 ## ACME protocol request rate quotas
 <a name="acme-protocol-rate-limits"></a>
 
-The following quotas apply to requests that ACME clients send to an ACME endpoint over the ACME protocol. These quotas are separate from the ACM API request rate quotas in the preceding section. Per-operation request rate quotas for the ACME protocol are tiered: read operations at 25 requests per second per account, write operations at 20 requests per second per account, and certificate operations (FinalizeOrder, RevokeCertificate) at 1 request per second per account. When a request exceeds the quota, the endpoint returns a rate limit error.
+The following quotas apply to requests that ACME clients send to an ACME endpoint over the ACME protocol. These quotas are separate from the ACM API request rate quotas in the preceding section. Requests that exceed the quota fail with a rate limit error.
 
 **Requests-per-second quota for each ACME protocol operation**
 
@@ -96,7 +98,7 @@ The following quotas apply to requests that ACME clients send to an ACME endpoin
 | Operation | Requests per second | 
 | --- | --- | 
 | ChangeAccountKey | 20 | 
-| FinalizeOrder | 1 | 
+| FinalizeOrder | 0.2 | 
 | GetCertificate | 25 | 
 | GetDirectory | 25 | 
 | GetOrder | 25 | 

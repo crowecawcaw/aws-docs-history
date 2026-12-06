@@ -42,6 +42,7 @@ aws acm list-certificates \
 aws acm search-certificates \
     --filter-statement '{"Filter": {"AcmCertificateMetadataFilter": {"RootHierarchyType": "N2_AMAZON_MANAGED"}}}'
 ```
+Certificate inventory for organizations includes Amazon N2 certificates with the issuance type `AMAZON_ISSUED`, the same as public certificates, and doesn't filter by root hierarchy. To find them in the inventory, filter on the issuer of the Amazon N2 CA that issued them. For more information, see [Search and investigate inventory certificates](acm-inventory-search.md).
 
 **AWS integrated services**  <a name="amazon-n2-integrated-term"></a>
 You can associate an Amazon N2 certificate with the resource of an integrated service by specifying the certificate ARN. You do not need to export the certificate. For the list of integrated services, see [Managed automation with integrated services](acm-services.md).  

@@ -4,6 +4,8 @@
 
 When you have attempted to renew a certificate, ACM provides a *Renewal status* information field in the certificate details. You can use the AWS Certificate Manager console, the ACM API, the AWS CLI, or the Health Dashboard to check the renewal status of an ACM certificate. If you use the console, AWS CLI, or ACM API, the renewal status can have one of the four possible status values listed below. Similar values are displayed if you use the Health Dashboard. 
 
+This section checks one certificate at a time. If you use AWS Organizations and have an ACM plan, certificate inventory for organizations records a finding for each ACM certificate across your organization that ACM hasn't renewed on time. For more information, see [Review certificate findings](acm-inventory-search.md#acm-inventory-findings).
+
 **Pending automatic renewal**  
 ACM is attempting to automatically validate the domain names in the certificate. For more information, see [Renewal for domains validated by DNS](dns-renewal-validation.md). No further action is required. 
 

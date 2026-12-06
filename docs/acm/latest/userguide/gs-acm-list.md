@@ -4,6 +4,8 @@
 
 With the ACM console or AWS CLI, you can search for certificates in your account. The [SearchCertificates](https://docs.aws.amazon.com/acm/latest/APIReference/API_SearchCertificates.html) operation provides advanced filtering capabilities. You can filter certificates by ARN, X.509 attributes, and ACM specific properties like certificate status, type and renewal eligibility. You can also combine filters with AND, OR, and NOT logical operators.
 
+`SearchCertificates` searches the ACM certificates in one account and Region. To search the certificates across your organization's accounts and Regions, including certificate authorities and certificates from AWS Private CA, use certificate inventory for organizations. For more information, see [Search and investigate inventory certificates](acm-inventory-search.md).
+
 **Note**  
 The [ListCertificates](https://docs.aws.amazon.com/acm/latest/APIReference/API_ListCertificates.html) operation still exists for basic listing with limited filtering options such as key type, key usage, certificate status, and certificate key pair origin. By default, `ListCertificates` does not return Amazon N2 certificates. To include them, use the `RootHierarchyTypes` filter. For more information, see [Listing and finding](acm-amazon-n2-characteristics.md#amazon-n2-listing).
 

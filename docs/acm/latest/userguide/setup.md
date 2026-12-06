@@ -8,6 +8,7 @@ With AWS Certificate Manager (ACM) you can provision and manage SSL/TLS certific
 + [Sign up for an AWS account](#sign-up-for-aws)
 + [Register a domain name for ACM](#setup-domain)
 + [(Optional) Configure a CAA record](#setup-caa)
++ [(Optional) Set up an ACM plan for your organization](#setup-acm-plan)
 
 ## Sign up for an AWS account
 <a name="sign-up-for-aws"></a>
@@ -88,3 +89,22 @@ example.com    CAA            0        issue      ";"
 ```
 
 For more information about how to add or modify DNS records, check with your DNS provider. Route 53 supports CAA records. If Route 53 is your DNS provider, see [CAA Format](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/ResourceRecordTypes.html#CAAFormat) for more information about creating a record. 
+
+## (Optional) Set up an ACM plan for your organization
+<a name="setup-acm-plan"></a>
+
+An ACM plan applies to an organization in AWS Organizations. Only the management account can start, change, or cancel the plan. For what each plan includes, see [ACM plans](acm-plans.md).
+
+1. Check that your account is the management account of an organization in AWS Organizations, and that the organization has all features turned on.
+
+1. In AWS Organizations, turn on trusted access for the `inventory.acm.amazonaws.com` service principal. To manage the inventory from another account, register that account as a delegated administrator for the same service principal. For more information, see [Prerequisites](acm-inventory-setup.md#acm-inventory-prerequisites).
+
+1. From the management account, choose a plan and turn on certificate inventory in the Region that you want as your home Region. Your plan, and its charge, start with this step, even if setup then fails, so finish the earlier steps first.
+   + In the ACM console, choose **Settings**, then **Upgrade**. The upgrade wizard starts with **Choose plan**.
+   + With the API, call `PutInventoryConfiguration` with `InventoryTier` set to `ESSENTIALS` or `PRO`, as described in [Turn on certificate inventory](acm-inventory-setup.md#acm-inventory-turn-on). Before you call it, create the `AWSServiceRoleForCertificateManagerInventory` service-linked role in the management account, and make sure that your principal has the permissions in [Required IAM permissions](acm-inventory-setup.md#acm-inventory-permissions), including `user-subscriptions:CreateClaim`.
+
+   Choose your home Region carefully. You can't change it later. For more information, see [Home Region](acm-inventory.md#acm-inventory-home-region).
+
+1. (Optional) To act on certificates in member accounts, turn on certificate actions. For more information, see [Set up and manage certificate actions](acm-certificate-actions-setup.md).
+
+The inventory takes time to collect certificates from your accounts. To follow its progress, see [Check configuration and provisioning status](acm-inventory-setup.md#acm-inventory-status).

@@ -19,7 +19,7 @@ You can use the ACM console or the AWS CLI to list detailed metadata about your 
      + **Domain** – The fully qualified domain name (FQDN) for the certificate.
      + **Status** – The domain validation status. Possible values are: **Pending validation** \| **Revoked** \| **Failed** \| **Validation timed out** \| **Success**
    + **Details**
-     + **In use?** – Whether the certificate is associated with an [AWS integrated service](acm-services.md) Possible values are: **Yes** \| **No**
+     + **In use?** – Whether the certificate is associated with an [AWS integrated service](acm-services.md) Possible values are: **Yes** \| **No**. This field covers only the resources in this account. To see where a certificate is used across your organization, see [Find where a certificate is deployed](acm-inventory-search.md#acm-inventory-usages).
      + **Domain name** – The first fully qualified domain name (FQDN) for the certificate.
      + **Managed by** – Identifies the AWS service that manages the certificate with ACM.
      + **Number of additional names** – Number of domain names for which the certificate is valid
@@ -128,6 +128,8 @@ The command returns information similar to the following:
     }
 }
 ```
+
+`InUseBy` lists the AWS resources in this account that use the certificate. To see where a certificate is used across your organization, see [Find where a certificate is deployed](acm-inventory-search.md#acm-inventory-usages).
 
 **Note**  
 For certificates issued through ACME, `CertificateKeyPairOrigin` is `ACME`, and the output also includes `AcmeEndpointArn` and `AcmeAccountId`.

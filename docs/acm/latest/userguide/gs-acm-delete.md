@@ -8,6 +8,7 @@ You can use the ACM console or the AWS CLI to delete a certificate. Deleting a t
 You cannot delete an ACM certificate that is being used by another AWS service. To delete a certificate that is in use, you must first remove the certificate association. This is done using the console or CLI *for the associated service*.
 You can delete only *expired* certificates issued through ACME (certificates with a `CertificateKeyPairOrigin` of `ACME`). An ACME certificate remains in your account until one year after it expires, when ACM automatically removes it.
 Deleting a certificate issued by a private certificate authority (CA) has no effect on the CA. You will continue to be charged for the CA until it is deleted. For more information, see [Deleting Your Private CA](https://docs.aws.amazon.com/privateca/latest/userguide/PCADeleteCA.html) in the *AWS Private Certificate Authority User Guide*.
+With certificate actions turned on, the management account or the delegated administrator can delete an ACM certificate in a member account with `DeleteMemberCertificate`, without signing in to that account. The same rule applies: you can't delete a certificate that's in use. For more information, see [Manage an ACM certificate](acm-certificate-actions-perform.md#acm-certificate-actions-acm).
 
 **To delete a certificate using the console**
 

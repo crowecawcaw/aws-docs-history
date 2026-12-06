@@ -57,3 +57,4 @@ The following are some best practices when using ACM certificates:
 + Once a certificate is renewed, you should begin using it immediately.
 + Test and implement automated deployment processes for renewed certificates.
 + Monitor certificate deployments using [Amazon EventBridge metrics and alarms](supported-events.md).
++ If your organization uses certificate inventory, use it to check that every exported ACM certificate across your organization has monitoring and alarms before it expires. The inventory doesn't scan your hosts to check whether you replaced an exported certificate there. If you run the AWS Workload Credentials Provider, it reports the hosts where it deploys a certificate. For more information, see [How certificate inventory observes certificates](acm-inventory.md#acm-inventory-observation) and [Certificate and TLS endpoint telemetry](acm-cert-automation-telemetry.md).

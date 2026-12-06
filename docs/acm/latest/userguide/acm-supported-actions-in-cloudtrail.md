@@ -53,6 +53,8 @@ ACM records management events and data events in CloudTrail.
 + [Removing tags from a resource ([UntagResource](https://docs.aws.amazon.com/acm/latest/APIReference/API_UntagResource.html))](#ct-acm-untagresource)
 + [Updating an ACME domain validation ([UpdateAcmeDomainValidation](https://docs.aws.amazon.com/acm/latest/APIReference/API_UpdateAcmeDomainValidation.html))](#ct-acme-updateacmedomainvalidation)
 + [Updating an ACME endpoint ([UpdateAcmeEndpoint](https://docs.aws.amazon.com/acm/latest/APIReference/API_UpdateAcmeEndpoint.html))](#ct-acme-updateacmeendpoint)
++ [Certificate inventory operations](#ct-acm-inventory)
++ [Certificate actions operations](#ct-acm-certificate-actions)
 
 **Data events**
 + [Finalizing an order (FinalizeOrder)](#ct-acme-finalizeorder)
@@ -64,6 +66,7 @@ ACM records management events and data events in CloudTrail.
 + [Requesting a nonce (NewNonce)](#ct-acme-newnonce)
 + [Creating an order (NewOrder)](#ct-acme-neworder)
 + [Revoking a certificate (RevokeCertificate)](#ct-acme-revokecertificate)
++ [Sending certificate telemetry (PutCertificateTelemetry)](#ct-workload-telemetry) (logged by AWS Workload Telemetry, event source `workload-telemetry.amazonaws.com`)
 
 ## Management events
 <a name="ct-management-events"></a>
@@ -2210,10 +2213,84 @@ The following CloudTrail example shows a log entry for the `UpdateAcmeEndpoint` 
 }
 ```
 
+### Certificate inventory operations
+<a name="ct-acm-inventory"></a>
+
+CloudTrail logs the operations of certificate inventory for organizations as management events with the event source `acm.amazonaws.com`, the same event source as other ACM operations. If you already have a trail that records ACM management events, it records these operations too. CloudTrail logs each operation under an event name that matches the operation name: `GetInventoryConfiguration`, `GetInventoryInsights`, `ListInventoryFindings`, `ListInventoryRelatedResources`, `ListInventoryUsages`, `PutInventoryConfiguration`, and `SearchInventory`.
+
+Look for these events in your organization's home Region, where certificate inventory runs. For more information, see [Home Region](acm-inventory.md#acm-inventory-home-region).
+
+The following CloudTrail example shows a log entry for the `GetInventoryConfiguration` operation.
+
+```
+{
+  "eventVersion": "1.11",
+  "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:example-session",
+    "arn": "arn:aws:sts::123456789012:assumed-role/example-role/example-session",
+    "accountId": "123456789012",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE",
+    "sessionContext": {
+      "sessionIssuer": {
+        "type": "Role",
+        "principalId": "AROAEXAMPLEID",
+        "arn": "arn:aws:iam::123456789012:role/example-role",
+        "accountId": "123456789012",
+        "userName": "example-role"
+      },
+      "attributes": {
+        "creationDate": "2026-12-01T20:28:43Z",
+        "mfaAuthenticated": "false"
+      }
+    }
+  },
+  "eventTime": "2026-12-01T20:28:46Z",
+  "eventSource": "acm.amazonaws.com",
+  "eventName": "GetInventoryConfiguration",
+  "awsRegion": "us-east-1",
+  "sourceIPAddress": "192.0.2.0",
+  "userAgent": "aws-cli/2.0",
+  "requestParameters": null,
+  "responseElements": null,
+  "requestID": "a1b2c3d4-5678-90ab-cdef-EXAMPLE33333",
+  "eventID": "a1b2c3d4-5678-90ab-cdef-EXAMPLE44444",
+  "readOnly": true,
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "recipientAccountId": "123456789012",
+  "eventCategory": "Management"
+}
+```
+
+### Certificate actions operations
+<a name="ct-acm-certificate-actions"></a>
+
+CloudTrail logs the operations of certificate actions for organizations as management events with the event source `acm.amazonaws.com`. The event name is the operation name:
++ `DeleteMemberCertificate`
++ `DeleteMemberCertificateAuthority`
++ `RenewMemberCertificate`
++ `RestoreMemberCertificateAuthority`
++ `RevokeMemberCertificate`
++ `RevokeMemberIssuedCertificate`
++ `UpdateMemberCertificateAuthority`
++ `UpdateMemberCertificateOptions`
+
+Certificate actions requests go to your organization's inventory home Region, so look for the calling account's events there.
+
+Turning on certificate actions first records `iam:CreateServiceLinkedRole` in the management account, under the principal that created the role. When ACM creates the role in a member account, that account records `iam:CreateServiceLinkedRole` under `AWSServiceRoleForOrganizations`, with `organizations.amazonaws.com` as `invokedBy`.
+
+Certificate actions are turned on and off with `PutInventoryConfiguration`, which appears in the calling account, as described in [Certificate inventory operations](#ct-acm-inventory). A member operation appears in the calling account under the caller's identity, with the target ARN in its request parameters. For a successful call, the target account records the following events:
++ An AWS STS `AssumeRole` event, with `management.acm.amazonaws.com` as `userIdentity.invokedBy` and `AWS Internal` as `sourceIPAddress`.
++ The ACM or AWS Private CA operation, performed under `AWSServiceRoleForCertificateManagerOrganizationManagement`. The assumed role appears as `sessionContext.sessionIssuer`, and `userIdentity.invokedBy` is `management.acm.amazonaws.com`.
++ The member operation's event from the calling account.
+
+The role session name contains `acm-` followed by the request ID of the member operation. Use it to match the target account's events to the caller's event. The caller's event records the identity that started the request. The request ID in the session name is set by ACM, and it isn't a separate IAM authorization in the target account.
+
 ## Data events
 <a name="ct-data-events"></a>
 
-ACM logs the following ACME protocol operations as CloudTrail data events. Unlike management events, data events are not logged by default. To record them, configure data event logging in your CloudTrail trail or event data store.
+ACM logs the following ACME protocol operations as CloudTrail data events. Unlike management events, data events are not logged by default. To record them, configure data event logging in your CloudTrail trail or event data store. Certificate telemetry data events are logged by AWS Workload Telemetry, not by ACM.
 
 ### Finalizing an order (FinalizeOrder)
 <a name="ct-acme-finalizeorder"></a>
@@ -2709,3 +2786,65 @@ The following CloudTrail example shows a data event log entry for the `RevokeCer
   "eventCategory": "Data"
 }
 ```
+
+### Sending certificate telemetry (PutCertificateTelemetry)
+<a name="ct-workload-telemetry"></a>
+
+The AWS Workload Credentials Provider sends certificate telemetry to AWS Workload Telemetry, which logs each call in CloudTrail as a data event with the event source `workload-telemetry.amazonaws.com`. ACM doesn't log these events. For more information about the telemetry, see [Certificate and TLS endpoint telemetry](acm-cert-automation-telemetry.md). Events are recorded in the Regions where telemetry is available. A call that fails request signing isn't recorded.
+
+Data events aren't recorded in CloudTrail **Event history**. To record them, you need a trail or event data store. CloudTrail doesn't log data events by default, and additional charges apply. For more information, see [Logging data events](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html) in the *AWS CloudTrail User Guide* and [CloudTrail pricing](https://aws.amazon.com/cloudtrail/pricing/). To log certificate telemetry, add the following resource type to a trail or event data store using advanced event selectors.
+
+
+| Data event type (console) | `resources.type` value | Data APIs logged | 
+| --- | --- | --- | 
+| Workload Telemetry certificate telemetry | AWS::WorkloadTelemetry::CertificateTelemetry | PutCertificateTelemetry | 
+
+`PutCertificateTelemetry` is the only data event for this resource type, so filtering on `eventName` doesn't narrow what's logged.
+
+AWS Workload Telemetry doesn't log management events.
+
+The following CloudTrail example shows a `PutCertificateTelemetry` call from the Workload Credentials Provider that sent one discovery observation.
+
+```
+{
+  "eventVersion": "1.11",
+  "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:i-1234567890abcdef0",
+    "arn": "arn:aws:sts::123456789012:assumed-role/ExampleInstanceRole/i-1234567890abcdef0",
+    "accountId": "123456789012"
+  },
+  "eventTime": "2026-10-29T06:32:52Z",
+  "eventSource": "workload-telemetry.amazonaws.com",
+  "eventName": "PutCertificateTelemetry",
+  "awsRegion": "us-west-2",
+  "sourceIPAddress": "203.0.113.10",
+  "userAgent": "aws-workload-credentials-provider/4.0.0",
+  "requestParameters": {
+    "computeType": "EC2",
+    "os": "LINUX",
+    "arch": "X86_64",
+    "observationCount": 1
+  },
+  "responseElements": null,
+  "requestID": "a1b2c3d4-5678-90ab-cdef-EXAMPLE44444",
+  "eventID": "a1b2c3d4-5678-90ab-cdef-EXAMPLE55555",
+  "readOnly": false,
+  "resources": [
+    {
+      "accountId": "123456789012",
+      "type": "AWS::WorkloadTelemetry::CertificateTelemetry",
+      "ARN": "arn:aws:workload-telemetry:us-west-2:123456789012:certificate-telemetry"
+    }
+  ],
+  "eventType": "AwsApiCall",
+  "managementEvent": false,
+  "recipientAccountId": "123456789012",
+  "eventCategory": "Data",
+  "tlsDetails": {
+    "clientProvidedHostHeader": "workload-telemetry.us-west-2.api.aws"
+  }
+}
+```
+
+The event records the call, not the telemetry. The request parameters describe the host and the number of items in the request; none of them identify a certificate, endpoint, or other resource. Each event is delivered only to the account whose credentials made the call.

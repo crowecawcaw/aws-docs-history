@@ -16,6 +16,8 @@ You obtain certificates from a CA outside ACM, such as a third-party CA or your 
 Amazon N2 certificates  
 ACM issues Amazon N2 certificates from the Amazon N2 CAs, for authentication outside web browsers, such as mutual TLS (mTLS). They chain to the Amazon N2 roots or to the Starfield Services Root Certificate Authority - G2 (SFG2) root certificate. Amazon N2 certificates have the same `Type` as public certificates (`AMAZON_ISSUED`). You request them with the `RootHierarchyType` parameter. For more information, see [Amazon N2 certificates](acm-amazon-n2-certificates.md).
 
+If you use AWS Organizations, an ACM plan adds certificate inventory for organizations. It shows every type of certificate on this page across your organization's accounts and Regions. With the Pro plan, it also shows your AWS Private CA certificate authorities and the certificates that they issue directly, outside ACM. For more information, see [Certificate inventory for organizations](acm-inventory.md).
+
 ## Choose a certificate type
 <a name="certificate-types-choose"></a>
 
@@ -52,6 +54,8 @@ ACM issues Amazon N2 certificates from the Amazon N2 CAs, for authentication out
 | Imported | `ImportCertificate` | `IMPORTED` | Not returned | Not returned | 
 
 In a request, `RootHierarchyType` accepts only `N2_AMAZON_MANAGED` and `N2_SFG2_AMAZON_MANAGED`. Any other value fails with a `ValidationException`. To request a public certificate, omit `RootHierarchyType`. To request a private certificate, specify `CertificateAuthorityArn` instead. You cannot specify both `RootHierarchyType` and `CertificateAuthorityArn`.
+
+Certificate inventory for organizations labels each certificate with an issuance type instead of `Type`. Public, ACME, and Amazon N2 certificates have the issuance type `AMAZON_ISSUED`. Private certificates have `PRIVATE_CA_ISSUED`, and imported certificates have `IMPORTED`. A certificate that a AWS Private CA certificate authority issues directly, outside ACM, has `PRIVATE_CA_DIRECT`. A certificate that AWS Workload Credentials Provider telemetry finds on a host keeps the issuance type of the matching certificate in ACM or AWS Private CA. If the inventory has no other record of it, its issuance type is `EXTERNAL`. For more information, see [Issuance Type](acm-concepts.md#concept-issuance-type).
 
 `CertificateUsage` accepts `CLIENT_AND_SERVER_AUTH` and `CLIENT_AUTH_ONLY`, and only with an Amazon N2 `RootHierarchyType`. For the supported combinations, see [How Amazon N2 certificates work in ACM](acm-amazon-n2-certificates.md#acm-amazon-n2-how-it-works).
 

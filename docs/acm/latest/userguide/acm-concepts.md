@@ -7,25 +7,44 @@ This section provides definitions of concepts used by AWS Certificate Manager.
 **Topics**
 + [Automated Certificate Management Environment (ACME)](#concept-acme)
 + [ACM Certificate](#concept-acm-cert)
++ [ACM Plan](#concept-acm-plan)
 + [ACM Root CAs](#ACM-root-CAs)
 + [Apex Domain](#concept-apex)
 + [Asymmetric Key Cryptography](#concept-asymmetric)
++ [Certificate actions for organizations](#concept-certificate-actions)
 + [Certificate Authority](#concept-ca)
++ [Certificate Chain](#concept-certificate-chain)
++ [Certificate Health](#concept-certificate-health)
++ [Certificate Identifier](#concept-certificate-identifier)
++ [Certificate inventory for organizations](#concept-certificate-inventory)
++ [Certificate Series](#concept-certificate-series)
 + [Certificate Transparency Logging](#concept-transparency)
++ [Delegated Administrator](#concept-delegated-administrator)
 + [Domain Name System](#concept-dns)
 + [Domain Names](#concept-dn)
 + [Encryption and Decryption](#concept-encrypt)
++ [Expiry Notification](#concept-expiry-notification)
++ [Finding](#concept-finding)
 + [Fully Qualified Domain Name (FQDN)](#concept-fqdn)
++ [Home Region](#concept-home-region)
 + [Hypertext Transfer Protocol (HTTP)](#concept-http)
++ [Inventory Scope](#concept-inventory-scope)
++ [Issuance Type](#concept-issuance-type)
++ [Member Operation](#concept-member-operation)
 + [Public Key Infrastructure (PKI)](#concept-pki)
++ [Related Resource](#concept-related-resource)
 + [Root Certificate](#concept-root)
 + [Secure Sockets Layer (SSL)](#concept-ssl)
 + [Secure HTTPS](#concept-https)
 + [SSL Server Certificates](#concept-sslcert)
 + [Symmetric Key Cryptography](#concept-symmetric)
++ [Telemetry](#concept-telemetry)
 + [Transport Layer Security (TLS)](#concept-tls)
 + [Trust](#concept-trust)
++ [Trusted Access](#concept-trusted-access)
++ [Usage](#concept-usage)
 + [Wildcard Certificate](#concept-wildcard)
++ [AWS Workload Credentials Provider](#concept-workload-credentials-provider)
 
 ## Automated Certificate Management Environment (ACME)
 <a name="concept-acme"></a>
@@ -117,6 +136,11 @@ Certificate:
          12:b9:35:d5
 ```
 
+## ACM Plan
+<a name="concept-acm-plan"></a>
+
+An ACM plan turns on organization-wide certificate management for an organization in AWS Organizations. With a plan, the organization's management account or its delegated administrator can see the organization's certificates in one inventory and act on them in any account. The management account holds the plan, and it applies to the whole organization. ACM offers two plans, Essentials and Pro, which differ in what the inventory collects. You choose a plan in the ACM console, or with `InventoryTier` in `PutInventoryConfiguration`. Without a plan, the inventory doesn't collect certificates. For more information, see [ACM plans](acm-plans.md) and [(Optional) Set up an ACM plan for your organization](setup.md#setup-acm-plan).
+
 ## ACM Root CAs
 <a name="ACM-root-CAs"></a>
 
@@ -147,10 +171,40 @@ Unlike [Symmetric Key Cryptography](#concept-symmetric), asymmetric cryptography
 
 ACM certificates are X.509 SSL/TLS certificates that bind the identity of your website and the details of your organization to the public key that is contained in the certificate. ACM uses your AWS KMS key to encrypt the private key. For more information, see [Security for certificate private keys](data-protection.md#kms).
 
+## Certificate actions for organizations
+<a name="concept-certificate-actions"></a>
+
+Certificate actions for organizations is a capability of ACM. With it, an AWS Organizations management account or its delegated administrator can renew, revoke, delete, restore, and update existing ACM certificates and AWS Private CA resources in the accounts in the organization. It's a separate opt-in from certificate inventory. For more information, see [Manage certificates across your organization](acm-certificate-actions.md).
+
 ## Certificate Authority
 <a name="concept-ca"></a>
 
 A certificate authority (CA) is an entity that issues digital certificates. Commercially, the most common type of digital certificate is based on the ISO X.509 standard. The CA issues signed digital certificates that affirm the identity of the certificate subject and bind that identity to the public key contained in the certificate. A CA also typically manages certificate revocation.
+
+## Certificate Chain
+<a name="concept-certificate-chain"></a>
+
+A certificate chain is the ordered list of certificates that links a certificate to a trusted [root certificate](#concept-root). The chain starts with the certificate, includes each intermediate CA certificate that signed the one before it, and ends at the root. A client that verifies a certificate builds this chain and checks each signature in it. When you get or export an ACM certificate, ACM returns its certificate chain with it. For a private certificate, the chain comes from the AWS Private CA certificate authority hierarchy that issued it.
+
+## Certificate Health
+<a name="concept-certificate-health"></a>
+
+In certificate inventory, a certificate's health is the highest severity among the open [findings](#concept-finding) of the certificate series it's current in: critical, high, medium, low, or informational. A certificate with no open findings is healthy. A certificate that no rule applies to, for example because no ACM certificate holds it now, has a health of not applicable. Until its findings are evaluated, a certificate's health is not evaluated. You can search, sort, and count certificates by health.
+
+## Certificate Identifier
+<a name="concept-certificate-identifier"></a>
+
+In certificate inventory, a certificate identifier is the Secure Hash Algorithm 256-bit (SHA-256) hash of a certificate's Distinguished Encoding Rules (DER)-encoded bytes, written as 64 lowercase hexadecimal characters. The same certificate has the same identifier in every account and Region. For more information, see [Certificate identifiers](acm-inventory.md#acm-inventory-identifiers).
+
+## Certificate inventory for organizations
+<a name="concept-certificate-inventory"></a>
+
+Certificate inventory for organizations is a capability of ACM that gives an organization in AWS Organizations one read-only view of the certificates observed across its accounts and Regions. Each certificate that it observes has an inventory record, which is an observation rather than an AWS resource. For more information, see [Certificate inventory for organizations](acm-inventory.md).
+
+## Certificate Series
+<a name="concept-certificate-series"></a>
+
+In certificate inventory, a certificate series is the set of certificates that one ACM certificate holds over its life. Each renewal or reimport adds a certificate to the series and replaces the one before it, while the ACM certificate keeps the same ARN. The inventory records each certificate in the series separately, and reports whether the ACM certificate holds it now or has replaced it. Findings are evaluated on the series, so a finding describes the ACM certificate rather than one certificate in it. For more information, see [Find the ACM and AWS Private CA resources for a certificate](acm-inventory-search.md#acm-inventory-related-resources).
 
 ## Certificate Transparency Logging
 <a name="concept-transparency"></a>
@@ -182,6 +236,11 @@ Before the Amazon CA issues a publicly trusted SSL/TLS certificate for your doma
 ```
 
 All ACM public certificates are automatically recorded in certificate transparency logs. Per browser policy requirements, you cannot opt out of certificate transparency logging. ACM does not record Amazon N2 certificates in certificate transparency logs. For more information, see [Certificate transparency logging](acm-amazon-n2-characteristics.md#amazon-n2-transparency). 
+
+## Delegated Administrator
+<a name="concept-delegated-administrator"></a>
+
+In AWS Organizations, a delegated administrator is a member account that the management account registers to administer a service for the organization. For an ACM plan, you register a delegated administrator for the service principal `inventory.acm.amazonaws.com`. The delegated administrator can then use certificate inventory and, when it's turned on, certificate actions, the same as the management account. Only the management account can start, change, or cancel the plan. For more information, see [Who can use certificate inventory](acm-inventory.md#acm-inventory-who).
 
 ## Domain Name System
 <a name="concept-dns"></a>
@@ -216,10 +275,25 @@ A domain name that is not fully qualified is called a partially qualified domain
 
 Encryption is the process of providing data confidentiality. Decryption reverses the process and recovers the original data. Unencrypted data is typically called plaintext whether it is text or not. Encrypted data is typically called ciphertext. HTTPS encryption of messages between clients and servers uses algorithms and keys. Algorithms define the step-by-step procedure by which plaintext data is converted into ciphertext (encryption) and ciphertext is converted back into the original plaintext (decryption). Keys are used by algorithms during the encryption or decryption process. Keys can be either private or public.
 
+## Expiry Notification
+<a name="concept-expiry-notification"></a>
+
+In certificate inventory, expiry notifications tell your organization about certificates that are about to expire, across all the accounts and Regions in the inventory scope. ACM publishes them to an Amazon SNS topic in the management account and the home Region. You choose when they start, 7, 30, 60, or 90 days before a certificate expires, and whether each certificate is notified once, daily, or weekly. Expiry notifications are separate from the Amazon EventBridge events that ACM sends in each account. For more information, see [Get notified before certificates expire](acm-inventory-setup.md#acm-inventory-expiry-notifications).
+
+## Finding
+<a name="concept-finding"></a>
+
+In certificate inventory, a finding is a problem that the inventory records on a certificate that it observes, such as an ACM certificate that ACM hasn't renewed on time, or an expired certificate that's still in use. Each finding has a type and a severity. Findings are evaluated on a [certificate series](#concept-certificate-series). For more information, see [Review certificate findings](acm-inventory-search.md#acm-inventory-findings).
+
 ## Fully Qualified Domain Name (FQDN)
 <a name="concept-fqdn"></a>
 
 See [Domain Names](#concept-dn).
+
+## Home Region
+<a name="concept-home-region"></a>
+
+In certificate inventory, the home Region is the one Region where your organization sends all certificate inventory requests. Your first inventory configuration sets it, and you can't change it. For more information, see [Home Region](acm-inventory.md#acm-inventory-home-region).
 
 ## Hypertext Transfer Protocol (HTTP)
 <a name="concept-http"></a>
@@ -232,6 +306,28 @@ Unlike DNS-validated certificates, you can't issue HTTP-validated certificates d
 
 While HTTP is widely used, it's important to note that it transmits data in plain text. For secure communication, HTTPS (HTTP Secure) is used, which encrypts the data using SSL/TLS protocols. For more information on secure communications, see [Secure HTTPS](#concept-https).
 
+## Inventory Scope
+<a name="concept-inventory-scope"></a>
+
+In certificate inventory, the inventory scope is the set of accounts and Regions that the inventory collects certificates from. The account scope selects all accounts, or includes or excludes organizational units (OUs) and accounts. The regional scope selects all Regions, or includes or excludes specific Regions. For more information, see [Choose which accounts to collect from](acm-inventory-setup.md#acm-inventory-account-scope) and [Choose which Regions to collect from](acm-inventory-setup.md#acm-inventory-regional-scope).
+
+## Issuance Type
+<a name="concept-issuance-type"></a>
+
+In certificate inventory, a certificate's issuance type says how it was issued or brought into AWS:
++ Issued by ACM as a public certificate.
++ Issued by ACM from a AWS Private CA certificate authority. ACM manages and renews it.
++ Issued directly by a AWS Private CA certificate authority, without ACM, for example through `IssueCertificate`. ACM doesn't manage or renew it.
++ Issued elsewhere and imported into ACM.
++ Issued elsewhere and observed in use on a host, without being held in ACM.
+
+You can search and count certificates by issuance type. For more information, see [Search and investigate inventory certificates](acm-inventory-search.md).
+
+## Member Operation
+<a name="concept-member-operation"></a>
+
+In certificate actions, a member operation is an ACM operation that acts on one ACM or AWS Private CA resource in an account in your organization, such as `RenewMemberCertificate`. You name the resource by its ARN, and ACM performs the action in the resource's account and Region through a service-linked role in that account. For more information, see [Perform certificate actions across your organization](acm-certificate-actions-perform.md).
+
 ## Public Key Infrastructure (PKI)
 <a name="concept-pki"></a>
 
@@ -240,6 +336,11 @@ Public Key Infrastructure (PKI) is a system of processes, technologies, and poli
 ACM implements several key components of PKI. It acts as a Certificate Authority (CA), a trusted third party that issues digital certificates, binding public keys to entities such as domains or organizations. ACM issues X.509 certificates, which contain information about the entity, its public key, and the certificate's validity period. It also handles the complete lifecycle of certificates, including issuance, renewal, and revocation. To ensure the legitimacy of certificate requests, ACM supports various methods to validate domain ownership, such as DNS validation and HTTP validation.
 
 By leveraging PKI, ACM enables secure HTTPS connections, digital signatures, and encrypted communication for AWS resources and applications. This infrastructure is essential for maintaining the confidentiality, integrity, and authenticity of data transmitted over the internet. For more information on how ACM implements PKI, see [Getting started with AWS Certificate Manager certificates](gs.md).
+
+## Related Resource
+<a name="concept-related-resource"></a>
+
+In certificate inventory, a related resource is an ACM certificate, a AWS Private CA certificate, or a AWS Private CA certificate authority that an inventory record corresponds to. Unlike the inventory record, a related resource has an ARN, so it's what you act on with certificate actions. One inventory record can have several related resources, for example when you import the same certificate into more than one account. For more information, see [Find the ACM and AWS Private CA resources for a certificate](acm-inventory-search.md#acm-inventory-related-resources).
 
 ## Root Certificate
 <a name="concept-root"></a>
@@ -266,6 +367,11 @@ HTTPS transactions require server certificates to authenticate a server. A serve
 
 Symmetric key cryptography uses the same key to both encrypt and decrypt digital data. See also [Asymmetric Key Cryptography](#concept-asymmetric). 
 
+## Telemetry
+<a name="concept-telemetry"></a>
+
+In ACM, telemetry is information that the AWS Workload Credentials Provider sends to AWS Workload Telemetry about the certificates on your hosts, for certificate inventory. The provider sends two types, and you turn each one on separately. Discovery reports the certificates and TLS settings that the ports you configure return. Automation reports the result of each certificate refresh. The provider sends nothing until you turn a type on, and it never sends private keys. For more information, see [AWS Workload Credentials Provider](acm-certificate-automation.md).
+
 ## Transport Layer Security (TLS)
 <a name="concept-tls"></a>
 
@@ -276,7 +382,22 @@ See [Secure Sockets Layer (SSL)](#concept-ssl).
 
 In order for a web browser to trust the identity of a website, the browser must be able to verify the website's certificate. Browsers, however, trust only a small number of certificates known as CA root certificates. A trusted third party, known as a certificate authority (CA), validates the identity of the website and issues a signed digital certificate to the website's operator. The browser can then check the digital signature to validate the identity of the website. If validation is successful, the browser displays a lock icon in the address bar.
 
+## Trusted Access
+<a name="concept-trusted-access"></a>
+
+In AWS Organizations, trusted access lets a service perform tasks in the accounts in your organization. Certificate inventory requires trusted access for the service principal `inventory.acm.amazonaws.com`. If you turn trusted access off, certificate actions stop until you turn it back on. For more information, see [Prerequisites](acm-inventory-setup.md#acm-inventory-prerequisites).
+
+## Usage
+<a name="concept-usage"></a>
+
+In certificate inventory, a usage is a place where a certificate is observed in use, such as an Application Load Balancer or a Amazon CloudFront distribution that ACM reports as using the certificate. Each usage shows when the inventory last observed the certificate there. An Amazon EC2 instance, Amazon ECS task, or Amazon EKS pod where the AWS Workload Credentials Provider reports the certificate is also a usage. For more information, see [Find where a certificate is deployed](acm-inventory-search.md#acm-inventory-usages).
+
 ## Wildcard Certificate
 <a name="concept-wildcard"></a>
 
 A wildcard certificate secures multiple subdomains at the same level by using an asterisk (`*`) in the leftmost position of the domain name. For example, a certificate for `*.example.com` protects `login.example.com` and `test.example.com`. A wildcard protects only one subdomain level: it does not protect the [apex domain](#concept-dn) `example.com`, or multi-level subdomains such as `test.login.example.com`.
+
+## AWS Workload Credentials Provider
+<a name="concept-workload-credentials-provider"></a>
+
+The AWS Workload Credentials Provider is an open source provider that you run on your hosts. It automates deploying exportable ACM certificates to your hosts. It runs on Amazon EC2 instances, in containers on Amazon ECS and Amazon EKS, and on on-premises servers. On Amazon EC2, Amazon ECS, and Amazon EKS, with telemetry turned on, it also reports the certificates it finds and deploys, so that your inventory can include them. For more information, see [AWS Workload Credentials Provider](acm-certificate-automation.md).

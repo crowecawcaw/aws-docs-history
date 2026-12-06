@@ -4,6 +4,8 @@
 
 The AWS Workload Credentials Provider automates the use of [public](https://docs.aws.amazon.com/acm/latest/userguide/acm-exportable-certificates.html), [private](https://docs.aws.amazon.com/acm/latest/userguide/export-private.html), and Amazon N2 certificates exported from ACM. The provider periodically retrieves certificates and their private keys, writes them to configured paths, and optionally runs a command to reload dependent services such as web servers.
 
+The provider can also send telemetry about the certificates it deploys and the TLS endpoints it finds on your hosts, so that certificate inventory for organizations can include them. Telemetry requires version 4.0.0 or later and is sent only from Amazon EC2, Amazon ECS, and Amazon EKS, not from on-premises servers or AWS Lambda. Telemetry is off until you turn it on. For more information, see [Certificate and TLS endpoint telemetry](acm-cert-automation-telemetry.md).
+
 **Tip**  
 For publicly trusted certificates, you can instead use the ACME protocol to automate issuance and renewal directly on your hosts with industry-standard ACME clients, without exporting certificates from ACM. For more information, see [ACME certificate automation](acm-acme.md).
 

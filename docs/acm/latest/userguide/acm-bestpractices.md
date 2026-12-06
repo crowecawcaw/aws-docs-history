@@ -13,6 +13,7 @@
 + [Adding or deleting domain names](#best-practices-add-delete)
 + [Domain name privacy](#best-practices-domain-name-privacy)
 + [Turn on AWS CloudTrail](#best-practices-ct)
++ [Keep certificate inventory collecting](#best-practices-inventory-collection)
 
 ## Account-level separation
 <a name="best-practices-account-separation"></a>
@@ -104,3 +105,8 @@ Do not include confidential or sensitive information in public certificate domai
 <a name="best-practices-ct"></a>
 
 Turn on CloudTrail logging before you begin using ACM. CloudTrail enables you to monitor your AWS deployments by retrieving a history of AWS API calls for your account, including API calls made via the AWS Management Console, the AWS SDKs, the AWS Command Line Interface, and higher-level Amazon Web Services. You can also identify which users and accounts called the ACM APIs, the source IP address the calls were made from, and when the calls occurred. You can integrate CloudTrail into applications using the API, automate trail creation for your organization, check the status of your trails, and control how administrators turn CloudTrail logging on and off. For more information, see [Creating a Trail](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-create-and-update-a-trail.html). Go to [Using CloudTrail with AWS Certificate Manager](cloudtrail.md) to see example trails for ACM actions. 
+
+## Keep certificate inventory collecting
+<a name="best-practices-inventory-collection"></a>
+
+If your organization uses certificate inventory, make sure that `ProvisioningStatus` stays `ENABLED` and that trusted access for certificate inventory stays turned on in AWS Organizations, so that collection doesn't stop. Keep the `AWSServiceRoleForCertificateManagerInventory` service-linked role in place. To check, call `GetInventoryConfiguration` and read `ProvisioningStatus` and `ProvisioningStatusReason`. For more information, see [Prerequisites](acm-inventory-setup.md#acm-inventory-prerequisites) and [Check configuration and provisioning status](acm-inventory-setup.md#acm-inventory-status).

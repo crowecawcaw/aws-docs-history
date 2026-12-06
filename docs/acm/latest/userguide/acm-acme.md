@@ -34,7 +34,7 @@ ACM provides a managed ACME server that you access through ACME endpoints. The a
 
 Unlike a typical public ACME service, where the client proves domain ownership each time it requests a certificate, the ACM ACME server uses domains that an administrator approves in advance. This separates the administrator who controls which domains an endpoint can issue for from the application owners who request certificates. For more information, see [ACME domain validation](acm-acme-domain-validation.md).
 
-Certificates issued through ACME receive standard ACM ARNs and appear in your ACM certificate inventory.
+Certificates issued through ACME receive standard ACM ARNs and appear in your list of ACM certificates.
 
 ## ACME certificate characteristics
 <a name="acm-acme-characteristics"></a>
@@ -74,6 +74,8 @@ The following operational behaviors and constraints apply to ACME-issued certifi
 + **Deletion:** You can delete expired ACME-issued certificates by calling `DeleteCertificate`. ACM automatically removes ACME-issued certificates one year after expiration.
 + **Key pair origin:** `CertificateKeyPairOrigin` is `ACME` on `DescribeCertificate`, `ListCertificates`, and `SearchCertificates` responses.
 + **Unsupported ACM APIs:** `ExportCertificate`, `RevokeCertificate`, `RenewCertificate`, and `ResendValidationEmail` are not supported for ACME-issued certificates. Lifecycle is managed by the ACME client.
+
+Because the ACME client renews these certificates, ACM can't tell you when a client stops renewing. If you use AWS Organizations and have an ACM plan, certificate inventory for organizations records a finding when an ACME-issued certificate is about to expire. For more information, see [Review certificate findings](acm-inventory-search.md#acm-inventory-findings).
 
 ## When to use ACME vs. RequestCertificate
 <a name="acm-acme-when-to-use"></a>

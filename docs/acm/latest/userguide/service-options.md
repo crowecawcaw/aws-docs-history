@@ -26,4 +26,6 @@ Use ACME when you need publicly trusted certificates for customer-managed infras
 **AWS Private CA (direct issuance)**  
 Use AWS Private CA directly when you need private certificates and want full control over the private key. You create your own CA hierarchy, generate your own private key and CSR, and call `IssueCertificate`. Certificates issued by a private CA are not publicly trusted and cannot be used on the public internet. For more information, see the [AWS Private CA User Guide](https://docs.aws.amazon.com/privateca/latest/userguide/PcaWelcome.html).
 
+No matter how you issue certificates with ACM or AWS Private CA, organizations in AWS Organizations can monitor them across accounts and Regions in one place with certificate inventory. For more information, see [Certificate inventory for organizations](acm-inventory.md).
+
 *Both ACM and ACME certificate automation are covered in this guide. You are in the right place.*

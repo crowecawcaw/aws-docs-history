@@ -58,7 +58,7 @@ After successful issuance, Certbot stores the certificate and private key in its
 ## ACME certificates in ACM
 <a name="acm-acme-issuance-certificates-in-acm"></a>
 
-Certificates issued through ACME automatically receive a standard ACM certificate ARN and appear in the ACM certificate inventory. However, ACME-issued certificates have important differences from certificates issued through `RequestCertificate`.
+Certificates issued through ACME automatically receive a standard ACM certificate ARN and appear in your list of ACM certificates. However, ACME-issued certificates have important differences from certificates issued through `RequestCertificate`.
 
 **Key differences**
 + **Private key is client-side:** The certificate private key is generated and stored by the ACME client. ACM does not have access to the private key.

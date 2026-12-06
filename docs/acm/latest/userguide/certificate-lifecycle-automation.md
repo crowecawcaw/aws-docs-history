@@ -12,6 +12,8 @@ AWS Certificate Manager (ACM) can renew your certificates and deploy them where 
 | [ACME certificate automation](acm-acme.md) | You need public certificates on hosts that you manage, and you can run an ACME client such as Certbot or cert-manager. The client requests, renews, and installs the certificates. | 
 | [AWS Workload Credentials Provider](acm-certificate-automation.md) | You export ACM certificates to hosts that you manage and cannot use ACME. The provider deploys each renewed certificate to your hosts. | 
 
+Automation runs in each account. If you use AWS Organizations, an ACM plan lets you check it across your organization from one account. Certificate inventory for organizations records a finding when ACM hasn't renewed a certificate on time, or when an imported or ACME certificate is about to expire. With certificate actions turned on, you can renew an ACM certificate in a member account without signing in to it. For more information, see [Review certificate findings](acm-inventory-search.md#acm-inventory-findings) and [Perform certificate actions across your organization](acm-certificate-actions-perform.md).
+
 **Topics**
 + [Managed certificate renewal in AWS Certificate Manager](managed-renewal.md)
 + [Managed automation with integrated services](acm-services.md)

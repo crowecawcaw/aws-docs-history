@@ -171,4 +171,4 @@ Changing the permissions for a service role might break ACM functionality. Edit 
 
  A service-linked role is a type of service role that is linked to an AWS service. The service can assume the role to perform an action on your behalf. Service-linked roles appear in your AWS account and are owned by the service. An IAM administrator can view, but not edit the permissions for service-linked roles. 
 
-For details about creating or managing service-linked roles, see [AWS services that work with IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-services-that-work-with-iam.html). Find a service in the table that includes a `Yes` in the **Service-linked role** column. Choose the **Yes** link to view the service-linked role documentation for that service.
+ACM uses service-linked roles for certificate renewal and, if you use AWS Organizations, for certificate inventory and certificate actions. For details about each role and how to create, edit, and delete it, see [Use a service-linked role (SLR) with ACM](acm-slr.md).

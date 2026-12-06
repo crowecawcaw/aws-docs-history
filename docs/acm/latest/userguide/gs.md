@@ -6,13 +6,17 @@ ACM manages public, private, and imported certificates. Certificates are used to
 
 You can also automate public certificate issuance using the Automated Certificate Management Environment (ACME) protocol for workloads running on customer-managed infrastructure. For more information, see [ACME certificate automation](acm-acme.md).
 
+If you use AWS Organizations, an ACM plan lets you see the certificates across your organization's accounts and Regions in one inventory, review their findings, and act on them from one account. To set up a plan, see [(Optional) Set up an ACM plan for your organization](setup.md#setup-acm-plan).
+
 **Note**  
 To automate public certificate issuance and renewal outside integrated services such as on Amazon EC2 instances, use the ACME protocol. For more information, see [ACME certificate automation](acm-acme.md). Alternatively, if you cannot use ACME, you can automate exportable certificates issued from ACM through [AWS Workload Credentials Provider](acm-certificate-automation.md).
 
 **Note**  
 Because certificates signed by a private CA are not trusted by default, administrators must install them in client trust stores.
 
-To begin issuing certificates, sign into the AWS Management Console and open the ACM console at [https://console.aws.amazon.com/acm/home](https://console.aws.amazon.com/acm/home). If the introductory page appears, choose **Get Started**. Otherwise, choose **Certificate Manager** or **Private CAs** in the left navigation pane. 
+To begin issuing certificates, sign into the AWS Management Console and open the ACM console at [https://console.aws.amazon.com/acm/home](https://console.aws.amazon.com/acm/home). If the introductory page appears, choose **Get Started**. Otherwise, use the navigation pane: **Dashboard**, **Certificates**, **ACME**, **Private CAs**, and **Settings**.
+
+If your organization has an ACM plan, choose **Dashboard** for an overview of your organization's certificates, or **Certificates** to search them. From the management account or the delegated administrator, these pages show your organization's certificate inventory. To change its settings, choose **Settings**.
 
 **Topics**
 + [Set up to use AWS Certificate Manager](setup.md)

@@ -6,6 +6,8 @@ AWS Certificate Manager is integrated with AWS CloudTrail, a service that provid
 
 Using the information collected by CloudTrail, you can determine the request that was made to ACM, the IP address from which the request was made, who made the request, when it was made, and additional details. For more information, see [Viewing Events with CloudTrail Event History](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html). When supported event activity occurs in ACM, that activity is recorded in a CloudTrail event along with other AWS service events in **Event history**. You can view, search, and download recent events in your AWS account. 
 
+Certificate telemetry from the AWS Workload Credentials Provider is logged by AWS Workload Telemetry (event source `workload-telemetry.amazonaws.com`), not by ACM. These events are data events, so they don't appear in **Event history**. For more information, see [Sending certificate telemetry (PutCertificateTelemetry)](acm-supported-actions-in-cloudtrail.md#ct-workload-telemetry).
+
 Additionally, you can configure other AWS services to further analyze and act upon the event data collected in CloudTrail logs. 
 
 For more information about CloudTrail, consult the following documentation: 
