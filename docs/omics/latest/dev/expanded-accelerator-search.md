@@ -24,17 +24,13 @@ Expanded accelerator search places a task as follows:
 
 Expanded accelerator search uses the following fields in addition to the standard task resource fields. Set `acceleratorCount` (required, at least 1), `cpu` (WDL) or `cpus` (Nextflow), and `memory` as you would for any GPU task. These values set the minimums. For more information, see [Task accelerators in a HealthOmics workflow definition](task-accelerators.md).
 
-The following table describes the expanded search fields.
+Expanded accelerator search uses the following fields:
++ `acceleratorType` (required) — A comma-separated list of accelerator types, for example `"nvidia-l4,nvidia-tesla-a10g"`. A predefined accelerator bundle, such as `nvidia-l4-a10g`, adds each of its accelerator types to the list.
++ `omicsMaxCpu` — The maximum number of vCPUs, as an integer. Must be at least the minimum vCPUs. The default is no upper limit.
++ `omicsMaxMemory` — The maximum memory, in the same format as `memory`. Must be at least the minimum memory. The default is no upper limit.
++ `omicsResourceWaitTimeoutInMin` — How long HealthOmics searches for capacity before the task fails, in minutes. The allowed range is 20–10080 minutes (7 days). HealthOmics sets a value less than 20 to 20 and a value greater than 10080 to 10080, and writes a warning to the run log. The default is 20 minutes.
 
-
-| Field | Type | Default when omitted | Notes | 
-| --- | --- | --- | --- | 
-| acceleratorType | String | Required | A comma-separated list of accelerator types, for example "nvidia-l4,nvidia-tesla-a10g". A predefined accelerator bundle, such as nvidia-l4-a10g, adds each of its accelerator types to the list. | 
-| omicsMaxCpu | Integer | No upper limit | The maximum number of vCPUs. Must be at least the minimum vCPUs. | 
-| omicsMaxMemory | String, in the same format as memory | No upper limit | The maximum memory. Must be at least the minimum memory. | 
-| omicsResourceWaitTimeoutInMin | Integer | 20 minutes | How long HealthOmics searches for capacity before the task fails. The allowed range is 20–10080 minutes (7 days). HealthOmics sets a value below 20 to 20 and a value above 10080 to 10080, and writes a warning to the run log. | 
-
-A task with a single accelerator type and `omicsMaxCpu` or `omicsMaxMemory` also uses expanded search. If a task lists several accelerator types and omits both maximums, HealthOmics searches every size at or above your minimums. Without either field, a single accelerator type works as described in [Task accelerators in a HealthOmics workflow definition](task-accelerators.md).
+A task with a single accelerator type and `omicsMaxCpu` or `omicsMaxMemory` also uses expanded search. If a task lists several accelerator types and omits both maximums, HealthOmics searches every size equal to or greater than your minimums. Without either field, a single accelerator type works as described in [Task accelerators in a HealthOmics workflow definition](task-accelerators.md).
 
 In Nextflow, set the accelerator types and number of GPUs with the `accelerator` directive, for example `accelerator 1, type: 'nvidia-l4,nvidia-tesla-a10g'`, and set `omicsMaxCpu`, `omicsMaxMemory`, and `omicsResourceWaitTimeoutInMin` as process directives. To use expanded search inside `omicsResourceFallbackOrder`, set these fields in a profile rather than at the task level. For an example, see [Use expanded search in a fallback profile](#expanded-accelerator-search-fallback).
 
