@@ -7,7 +7,7 @@
 
 On Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Opus 5.5, Claude Sonnet 5.5, and Claude Haiku 5.5, each thinking block is tied to the model and the conversation that produced it. On Claude Mythos 5.1, thinking blocks are tied to the model only; the conversation prefix isn't checked. The API checks that the system prompt, the tool list, and all messages before the block are unchanged when you replay that block in a later request. This protects the integrity of Claude's reasoning: reasoning produced under one set of instructions cannot be replayed under a different set.
 
-If your harness sends conversation history back exactly as it received it, nothing changes for you. If you edit history between requests — injecting per-turn reminders, summarizing older turns, or rebuilding the system prompt — the API rejects the request by default.
+If your harness sends conversation history back exactly as it received it, nothing changes for you. If you edit history between requests — injecting per-turn reminders, summarizing older turns, or rebuilding the system prompt — the API can reject the request. The default depends on the model and your AWS account. For details, see [Default behavior for a prefix mismatch](#claude-messages-thinking-block-binding-default-behavior).
 
 **What is checked on replay**
 
@@ -15,11 +15,28 @@ If your harness sends conversation history back exactly as it received it, nothi
 | **Check** | **Description** | 
 | --- | --- | 
 | Model | The model reading the block is allowed to read the producer's thinking. A model cannot read another model's thinking unless the two are explicitly compatible. This check applies on any thinking-capable model. A block that fails this check is always dropped as model\_binding\_mismatch, and the request still succeeds. For which models read each other's blocks, see [Model compatibility](#claude-messages-thinking-block-binding-model-compatibility). | 
-| Conversation prefix | The top-level system prompt, tools, and all message content before the block are unchanged from the request that produced it. Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Opus 5.5, Claude Sonnet 5.5, and Claude Haiku 5.5 run this check. By default, a failed check returns a 400 error. Claude Mythos 5.1 doesn't run this check: a block replayed after the prefix changed reaches the model, and prefix\_mismatch\_behavior has no effect. | 
+| Conversation prefix | The top-level system prompt, tools, and all message content before the block are unchanged from the request that produced it. Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Opus 5.5, Claude Sonnet 5.5, and Claude Haiku 5.5 run this check. The default outcome of a failed check depends on the model and your AWS account. For details, see [Default behavior for a prefix mismatch](#claude-messages-thinking-block-binding-default-behavior). Claude Mythos 5.1 doesn't run this check: a block replayed after the prefix changed reaches the model, and prefix\_mismatch\_behavior has no effect. | 
 | Organization | The thinking block was produced by the same AWS account, or an account in the same customer group. A block replayed from a different account — or one minted in a Claude app (claude.ai or Claude Code) — is removed before the model runs; the request still succeeds. Applies on Claude Fable 5.2, Claude Mythos 5.2, Claude Sonnet 5.5, and Claude Haiku 5.5. | 
 
 **Note**  
 A thinking block whose signature has been altered or cannot be decrypted always returns a 400, regardless of these checks or the beta value.
+
+## Default behavior for a prefix mismatch
+<a name="claude-messages-thinking-block-binding-default-behavior"></a>
+
+If a request doesn't set `prefix_mismatch_behavior` and a thinking block fails the conversation prefix check, the request has the following outcome.
+
+
+| **Model** | **Outcome when the conversation prefix changed** | 
+| --- | --- | 
+| Claude Fable 5.2, Claude Mythos 5.2 | The request fails with a 400 error. | 
+| Claude Fable 5.1, Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5 | For AWS accounts that first used Claude on Amazon Bedrock on or after August 31, 2026 (00:00 UTC), the request fails with a 400 error. For other accounts, the request succeeds and the block reaches the model unchanged. | 
+
+The date is based on when the AWS account first used Claude on Amazon Bedrock, not on when the AWS account was created. The default for an account can change.
+
+When a request sets `prefix_mismatch_behavior`, that setting applies to every account.
+
+To check the default for your account, change content before a thinking block in a conversation and send it to the model without `block_binding`. A 400 error means that the check is enforced for your account.
 
 ## Model compatibility
 <a name="claude-messages-thinking-block-binding-model-compatibility"></a>
@@ -65,7 +82,7 @@ Add `block_binding` to the `thinking` object and include the beta value in `anth
 
 | **Value** | **Behavior on a failed check** | 
 | --- | --- | 
-| "error" (default) | Request fails with 400 invalid\_request\_error naming the failed block. Not retryable; returned before any streaming events. | 
+| "error" | Request fails with 400 invalid\_request\_error naming the failed block. Not retryable; returned before any streaming events. | 
 | "drop\_block" | Request succeeds with 200. The failing block is removed before the model, along with every later thinking block in the conversation, and each removed block is listed in input\_transformations. Dropping blocks restarts the prompt cache from the first dropped block and can increase output tokens, so treat drop\_block as a temporary fix while you remove the edit that causes the mismatch. | 
 
 Neither value changes the model check, which always drops.
@@ -87,6 +104,10 @@ When the beta value is sent, the response may include a top-level `input_transfo
 ```
 
 This is a top-level array (a sibling of `usage`), present only with the beta value; `[]` when no blocks were removed and absent otherwise. Each entry contains a `path` identifying the removed block and a `reason`: `model_binding_mismatch` (created by a different model), `prefix_binding_mismatch` (the conversation prefix changed), `organization_binding_mismatch` (created by another account or customer group), or `end_user_binding_mismatch` (created in a Claude app). In streaming responses, the array appears within the message object inside the `message_start` event. Removed blocks do not count toward `input_tokens`.
+
+Each entry has one of the following `type` values:
++ `thinking_dropped` – The block was removed before the model ran.
++ `thinking_mismatch_allowed` – The block failed the conversation prefix check and reached the model unchanged, because the check isn't enforced by default for your account. The `reason` is `prefix_binding_mismatch`. This type appears only when `prefix_mismatch_behavior` isn't set.
 
 ## Organization-locked thinking
 <a name="claude-messages-thinking-block-binding-organization-locked"></a>
@@ -128,6 +149,7 @@ This error is permanent for that request — an automatic retry loop will not cl
 
 ## Guidance for multi-turn and agentic applications
 <a name="claude-messages-thinking-block-binding-guidance"></a>
++ To get the same behavior across AWS accounts, set `prefix_mismatch_behavior` explicitly instead of relying on the default.
 + Replay assistant turns exactly as they were returned, including thinking blocks with empty `thinking` text, and keep the system prompt and tools stable within a conversation. A serializer that skips empty thinking blocks silently removes the model's earlier reasoning.
 + Changes that invalidate later thinking blocks include editing earlier messages, changing `system` or `tools`, re-rendering an earlier message with different values (such as the current date), and changing earlier tool results or images. For an image or document referenced by URL, the check covers the fetched content, so a URL whose content changes between turns also invalidates later thinking.
 + Changes that are safe include appending messages and changing `output_config.effort`, `max_tokens`, `tool_choice`, `metadata`, or `cache_control`. Server-side compaction doesn't count as an edit.

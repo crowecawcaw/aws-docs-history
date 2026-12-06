@@ -36,6 +36,7 @@ The following table lists the trusted access programs in Amazon Bedrock. For a p
 | --- | --- | --- | 
 | [Anthropic Enterprise Frontier Safeguards (EFS)](anthropic-efs-enterprise-data-controls.md) | anthropic-efs | Anthropic | 
 | [Anthropic Enterprise Data Controls (EDC)](anthropic-efs-enterprise-data-controls.md) | anthropic-edc | Anthropic | 
+| [OpenAI Private Safety Processing (PSP)](openai-private-safety-processing.md) | hidden in preview | OpenAI | 
 
 You can use trusted access programs in the commercial AWS Regions where Amazon Bedrock is available. For the endpoints, see [Amazon Bedrock endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/bedrock.html) in the AWS General Reference.
 

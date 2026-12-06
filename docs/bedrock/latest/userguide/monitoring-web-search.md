@@ -4,6 +4,8 @@
 
 Web Search on Amazon Bedrock is integrated with AWS CloudTrail. CloudTrail captures API activity for Web Search so you can audit who invoked the tool, when, and from where.
 
+When you use Web Search on `bedrock-runtime` with cross-Region inference, Web Search events are recorded in the trail for your source Region, even when model inference runs in another Region. For details, see [Use Web Search with cross-Region inference](web-search.md#web-search-cris).
+
 Web Search activity is recorded as CloudTrail data events. Data events are not logged by default. To capture them, create a trail (or event data store) and enable data event logging for Web Search. For the steps, see [Logging data events with AWS CloudTrail](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html). Additional charges apply for data events.
 
 Once data event logging is enabled, CloudTrail captures the following for each recorded call:

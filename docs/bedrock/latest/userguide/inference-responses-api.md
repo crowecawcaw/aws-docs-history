@@ -327,11 +327,15 @@ Two condition keys let a policy on either resource constrain the other. The infe
 **Behavior differences**
 + **Requests are always synchronous.** `background=true` is rejected with a 400 error. The `store` parameter is unaffected and keeps its default of `true`, so stored, multi-turn conversations work normally.
 + **`model` is required on every request**, including one that supplies `previous_response_id`. This differs from the OpenAI Responses API specification and from `bedrock-mantle`, where the model can be omitted and inherited from the previous response. The model is part of what the request is authorized against, so it has to be named in the request itself.
-+ **Server-side tool use and pre-configured tools aren't available**, including [web search](web-search.md). Client-side tool use works on both endpoints.
++ **Server-side tool use and pre-configured tools aren't available**, except [web search](web-search.md) for supported models. Client-side tool use works on both endpoints.
 + **Only the default project is supported.** The `OpenAI-Project` header is accepted only as `default` or as your own default project ARN; any other value is rejected. See [Projects](projects.md).
 + **Application inference profiles aren't supported.** A request that names one as its inference target is rejected with a 400 error. System, geographic, and global inference profiles work normally.
 + **[Guardrails](guardrails.md) are supported.** Set the `X-Amzn-Bedrock-GuardrailIdentifier` and `X-Amzn-Bedrock-GuardrailVersion` request headers. With the OpenAI SDK, pass these values through `extra_headers`. For more information, see [Test your guardrail](guardrails-test.md).
 + **A stored response belongs to the AWS Region that served it.** Retrieving, canceling, or deleting it, and continuing the conversation with `previous_response_id`, are all handled by that Region. A response ID that can't be found — because it never existed, belongs to another account, or was never stored — returns the same 404 error in every case.
+
+**Watermarking**
+
+OpenAI GPT models add a text watermark to their output when a request to the `bedrock-runtime` endpoint sets the `x-openai-watermark` header to `true`. With the OpenAI SDK, pass the header in `extra_headers` for a single request, as you do for the guardrail headers, or in `default_headers` for every request from a client. Support depends on the model, speed tier, and Region. For the models that support the watermark and its limits, see [Watermarking in Amazon Bedrock](watermarking.md).
 
 **Monitoring and cost**
 

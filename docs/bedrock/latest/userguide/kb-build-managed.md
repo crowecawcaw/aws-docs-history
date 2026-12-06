@@ -42,6 +42,7 @@ The following table summarizes the key differences between Bedrock Managed and C
 + [Use IAM Identity Center identities for ACL-aware retrieval](kb-managed-identity-idc.md)
 + [Use SAML federated identities for ACL-aware retrieval](kb-managed-identity-saml.md)
 + [Resource policies for managed knowledge bases](kb-managed-cross-account.md)
++ [AWS Context integration with managed knowledge bases](integrate-managed-kb-context.md)
 + [Amazon Quick integration with managed knowledge bases](kb-managed-byo-fmkb.md)
 + [Connect to your knowledge base through AgentCore Gateway](kb-gateway-target.md)
 + [Native multimodal processing](kb-managed-native-multimodal.md)

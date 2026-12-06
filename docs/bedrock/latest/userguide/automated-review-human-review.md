@@ -29,6 +29,7 @@ When automated review flags activity, it opens a case. A case groups the flagged
 | Not enrolled in EFS or EDC (public preview) | AWS reviewers | 
 | Enrolled in EFS, which keeps retained inputs and outputs in your own Amazon S3 bucket | You | 
 | Enrolled in EDC, which keeps retained inputs and outputs in Amazon-managed storage | You | 
+| Enrolled in [Private Safety Processing (PSP)](openai-private-safety-processing.md) for OpenAI models | Automated review only. No human review by AWS or OpenAI. | 
 
 Your account is enrolled when the program's status is `enabled`. For any other status, such as `eligible` or `disabled`, AWS reviewers review your cases. To check your status, see [Trusted access programs in Amazon Bedrock](trusted-access-programs.md).
 

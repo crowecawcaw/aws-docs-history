@@ -4,12 +4,18 @@
 
 Web Search is a built-in tool that provides web search capability in Amazon Bedrock. When you enable it, supported models can retrieve current information from the web during a request and use it to ground their answers, instead of relying only on the data they were trained on. Responses include citations to the sources the model used. Web Search is hosted and built by AWS. Retrieval from the external web occurs only when both your request and your IAM permissions allow it.
 
+Web Search is a built-in, server-side tool. You add one tool to your Responses API request, and Amazon Bedrock runs the search and returns a grounded response with citations. Web Search combines an Amazon-operated web index of tens of billions of continually refreshed documents with a knowledge graph of verified facts. It returns semantic snippets instead of raw pages, so results fit in the model's context window with low latency. Web Search supports domain filtering and user location, and it supports English, Spanish, French, German, Italian, and Japanese.
+
+You can use Web Search on both the `bedrock-mantle` and `bedrock-runtime` endpoints. On `bedrock-runtime`, you can use it with cross-Region inference to route requests across AWS Regions for higher throughput. For details, see [Use Web Search with cross-Region inference](#web-search-cris).
+
 ## Data governance
 <a name="web-search-data-governance"></a>
 
 To keep retrieval within the AWS boundary while still allowing cached page content, set `external_web_access` to `false`. Search is then served from the Amazon Bedrock web index and Fetch is served from the Amazon Bedrock cache.
 
 The [AmazonBedrockFullAccess](security-iam-awsmanpol.md#security-iam-awsmanpol-AmazonBedrockFullAccess) policy grants Search and Fetch but not `bedrock-websearch:ExternalWebAccess`. Because `external_web_access` defaults to `true`, omitting the parameter with this policy causes each Fetch attempt to fail its backend authorization check before the cache is read. The overall Responses API request can still complete using Search observations, but Fetch contributes no page content. Explicitly setting the parameter to `false` avoids this failure and keeps retrieval within the AWS boundary. Depending on the model you are using, your data is subject to the automated [Amazon Bedrock abuse detection](abuse-detection.md) mechanisms.
+
+Web Search runs entirely within AWS, so search queries and results stay within your AWS environment. When you use Web Search on `bedrock-runtime` with cross-Region inference, authorization, tool invocation, and CloudTrail logging stay in your source Region. Model inference runs in a Region that your selected inference profile allows. For details, see [Use Web Search with cross-Region inference](#web-search-cris).
 
 ## When to use Web Search
 <a name="web-search-when-to-use"></a>
@@ -37,10 +43,9 @@ Search is always served from the Amazon Bedrock web index. The `external_web_acc
 ### Supported models
 <a name="web-search-supported-models"></a>
 
-Amazon Bedrock supports Web Search for OpenAI GPT-5.4 and later models in the commercial US Regions, served through the `bedrock-mantle` endpoint using the Responses API. In AWS GovCloud (US), it is supported on `openai.gpt-5.6-terra`, `openai.gpt-5.6-luna`, and `openai.gpt-5.4`. Examples in this guide use `openai.gpt-5.6-terra`. For Web Search pricing, refer to the [Amazon Bedrock pricing page](https://aws.amazon.com/bedrock/pricing/).
+Amazon Bedrock supports Web Search for OpenAI GPT-5.4 and later frontier models and for Amazon Ergo-1.0 in the commercial US Regions, through the Responses API. The OpenAI GPT models support Web Search on both the `bedrock-mantle` and `bedrock-runtime` endpoints. Amazon Ergo-1.0 supports Web Search on the `bedrock-runtime` endpoint through cross-Region inference. In AWS GovCloud (US), it is supported on `openai.gpt-5.6-terra`, `openai.gpt-5.6-luna`, and `openai.gpt-5.4`. Examples in this guide use `openai.gpt-5.6-terra`. For Web Search pricing, refer to the [Amazon Bedrock pricing page](https://aws.amazon.com/bedrock/pricing/).
 
-**Note**  
-Web Search is a server-side tool, so it isn't available when you call the Responses API on the `bedrock-runtime` endpoint. To use it, call the Responses API on `bedrock-mantle`. For the other differences between the two endpoints, see [Using the Responses API on the bedrock-runtime endpoint](inference-responses-api.md#bedrock-mantle-responses-runtime).
+For the differences between the two endpoints, see [Using the Responses API on the bedrock-runtime endpoint](inference-responses-api.md#bedrock-mantle-responses-runtime).
 
 ### Regional availability
 <a name="web-search-regional-availability"></a>
@@ -65,7 +70,74 @@ Web Search processes queries in-Region. See current availability below.
 | --- | --- | 
 | AWS GovCloud (US-West) | us-gov-west-1 | 
 
-Web Search is strictly regional. Each Region operates its own search and fetch tier, and queries, fetches, index data, and results are not routed across Regions. A query issued in a given Region stays within that Region's boundary.
+Web Search is strictly regional. Each Region operates its own search and fetch tier, and queries, fetches, index data, and results are not routed across Regions. A query issued in a given Region stays within that Region's boundary. This applies when you use cross-Region inference too: Web Search runs in your source Region, and only model inference runs in another Region. For details, see [Use Web Search with cross-Region inference](#web-search-cris).
+
+### Use Web Search with cross-Region inference
+<a name="web-search-cris"></a>
+
+On the `bedrock-runtime` endpoint, you can use Web Search with [cross-Region inference](cross-region-inference.md). Cross-Region inference routes model inference across AWS Regions for higher throughput. You can add web grounding to applications that already run on `bedrock-runtime` without switching endpoints.
+
+Web Search on `bedrock-runtime` is available from the following source Regions through US and Global cross-Region inference profiles:
++ US East (N. Virginia) (`us-east-1`)
++ US East (Ohio) (`us-east-2`)
++ US West (Oregon) (`us-west-2`)
+
+When you send a request with Web Search through a cross-Region inference profile, the work is split between Regions as follows:
++ **Source Region** – The Region you send the request to. Authorization, Web Search tool invocation (Search and Fetch), and CloudTrail logging stay in this Region. Web Search events are recorded in the source Region's trail.
++ **Inference Region** – Model inference runs in a Region that your selected inference profile allows. A US profile routes inference to Regions in the United States. A Global profile can route inference to supported Regions worldwide.
+
+To use Web Search with cross-Region inference, call the Responses API on `bedrock-runtime` and set the model to an inference profile ID, such as `us.openai.gpt-5.6-terra` or `global.openai.gpt-5.6-terra`, or `us.amazon.ergo-1.0` or `global.amazon.ergo-1.0`. For the inference profile ID of an OpenAI GPT model, see its model card.
+
+In addition to the [Web Search permissions](security-web-search.md), the caller needs permission to invoke the model through the inference profile. For details, see [Route model inference requests across AWS Regions with cross-Region inference](cross-region-inference.md).
+
+The following example calls Amazon Ergo-1.0 with Web Search through the OpenAI SDK, authenticating with an Amazon Bedrock API key:
+
+```python
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://bedrock-runtime.us-east-1.amazonaws.com/openai/v1",
+)
+
+response = client.responses.create(
+    model="global.amazon.ergo-1.0",
+    input="What are the most significant AWS launches announced this month?",
+    tools=[{"type": "web_search", "external_web_access": False}],
+)
+
+print(response.output_text)
+```
+
+The following example uses an OpenAI GPT model:
+
+```python
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://bedrock-runtime.us-east-1.amazonaws.com/openai/v1",
+)
+
+response = client.responses.create(
+    model="global.openai.gpt-5.6-terra",
+    input="What are the most significant AWS launches announced this month?",
+    tools=[{"type": "web_search", "external_web_access": False}],
+)
+
+print(response.output_text)
+```
+
+```bash
+curl "https://bedrock-runtime.us-east-1.amazonaws.com/openai/v1/responses" \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "global.openai.gpt-5.6-terra",
+    "input": "What are the most significant AWS launches announced this month?",
+    "tools": [{"type": "web_search", "external_web_access": false}]
+  }'
+```
+
+For the OpenAI GPT models, the tool parameters, citations, and streaming behavior are the same as on `bedrock-mantle`. For cost details, see the [Amazon Bedrock pricing page](https://aws.amazon.com/bedrock/pricing/).
 
 ## Enable Web Search
 <a name="enable-web-search"></a>

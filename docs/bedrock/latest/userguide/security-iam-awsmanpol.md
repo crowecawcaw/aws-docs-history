@@ -32,229 +32,232 @@ This policy includes the following permissions:
 +  `iam` (AWS Identity and Access Management) – Allows principals to pass roles, but only allows IAM roles with "Amazon Bedrock" in them to be passed to the Amazon Bedrock service. The permissions are restricted to `bedrock.amazonaws.com` for Amazon Bedrock operations. 
 +  `kms` (AWS Key Management Service) – Allows principals to describe AWS KMS keys and aliases. 
 +  `bedrock` (Amazon Bedrock) – Allows principals read and write access to all actions in the Amazon Bedrock control plane and runtime service. 
++  `bedrock-websearch` (Web Search on Amazon Bedrock) – Allows principals to call the Web Search Search and Fetch operations (`bedrock-websearch:InvokeSearch` and `bedrock-websearch:InvokeFetch`). This policy doesn't grant `bedrock-websearch:ExternalWebAccess`. For details, see [Identity and access management for Web Search](security-web-search.md). 
 +  `sagemaker` (Amazon SageMaker AI) – Allows principals to access the Amazon SageMaker AI resources in the customer's account, which serves as the foundation for the Amazon Bedrock Marketplace feature. 
-
-------
-#### [ JSON ]
-
-****  
 
 ```json
 {
-     "Version":"2012-10-17",		 	 	 
-     "Statement": [
-         {
-             "Sid": "BedrockAll",
-             "Effect": "Allow",
-             "Action": [
-                 "bedrock:*"
-             ],
-             "Resource": "*"
-         },
-         {
-             "Sid": "DescribeKey",
-             "Effect": "Allow",
-             "Action": [
-                 "kms:DescribeKey"
-             ],
-             "Resource": "arn:*:kms:*:::*"
-         },
-         {
-             "Sid": "APIsWithAllResourceAccess",
-             "Effect": "Allow",
-             "Action": [
-                 "iam:ListRoles",
-                 "ec2:DescribeVpcs",
-                 "ec2:DescribeSubnets",
-                 "ec2:DescribeSecurityGroups"
-             ],
-             "Resource": "*"
-         },
-         {
-             "Sid": "MarketplaceModelEndpointMutatingAPIs",
-             "Effect": "Allow",
-             "Action": [
-                 "sagemaker:CreateEndpoint",
-                 "sagemaker:CreateEndpointConfig",
-                 "sagemaker:CreateModel",
-                 "sagemaker:DeleteEndpoint",
-                 "sagemaker:UpdateEndpoint"
-             ],
-             "Resource": [
-                 "arn:aws:sagemaker:*:*:endpoint/*",
-                 "arn:aws:sagemaker:*:*:endpoint-config/*",
-                 "arn:aws:sagemaker:*:*:model/*"
-             ],
-             "Condition": {
-                 "StringEquals": {
-                     "aws:CalledViaLast": "bedrock.amazonaws.com",
-                     "aws:ResourceTag/sagemaker-sdk:bedrock": "compatible"
-                 }
-             }
-         },
-         {
-             "Sid": "MarketplaceModelEndpointAddTagsOperations",
-             "Effect": "Allow",
-             "Action": [
-                 "sagemaker:AddTags"
-             ],
-             "Resource": [
-                 "arn:aws:sagemaker:*:*:endpoint/*",
-                 "arn:aws:sagemaker:*:*:endpoint-config/*",
-                 "arn:aws:sagemaker:*:*:model/*"
-             ],
-             "Condition": {
-                 "ForAllValues:StringEquals": {
-                     "aws:TagKeys": [
-                         "sagemaker-sdk:bedrock",
-                         "bedrock:marketplace-registration-status",
-                         "sagemaker-studio:hub-content-arn"
-                     ]
-                 },
-                 "StringLike": {
-                     "aws:RequestTag/sagemaker-sdk:bedrock": "compatible",
-                     "aws:RequestTag/bedrock:marketplace-registration-status": "registered",
-                     "aws:RequestTag/sagemaker-studio:hub-content-arn": "arn:aws:sagemaker:*:aws:hub-content/SageMakerPublicHub/Model/*"
-                 }
-             }
-         },
-         {
-             "Sid": "MarketplaceModelEndpointDeleteTagsOperations",
-             "Effect": "Allow",
-             "Action": [
-                 "sagemaker:DeleteTags"
-             ],
-             "Resource": [
-                 "arn:aws:sagemaker:*:*:endpoint/*",
-                 "arn:aws:sagemaker:*:*:endpoint-config/*",
-                 "arn:aws:sagemaker:*:*:model/*"
-             ],
-             "Condition": {
-                 "ForAllValues:StringEquals": {
-                     "aws:TagKeys": [
-                         "sagemaker-sdk:bedrock",
-                         "bedrock:marketplace-registration-status",
-                         "sagemaker-studio:hub-content-arn"
-                     ]
-                 },
-                 "StringLike": {
-                     "aws:ResourceTag/sagemaker-sdk:bedrock": "compatible",
-                     "aws:ResourceTag/bedrock:marketplace-registration-status": "registered",
-                     "aws:ResourceTag/sagemaker-studio:hub-content-arn": "arn:aws:sagemaker:*:aws:hub-content/SageMakerPublicHub/Model/*"
-                 }
-             }
-         },
-         {
-             "Sid": "MarketplaceModelEndpointNonMutatingAPIs",
-             "Effect": "Allow",
-             "Action": [
-                 "sagemaker:DescribeEndpoint",
-                 "sagemaker:DescribeEndpointConfig",
-                 "sagemaker:DescribeModel",
-                 "sagemaker:DescribeInferenceComponent",
-                 "sagemaker:ListEndpoints",
-                 "sagemaker:ListTags"
-             ],
-             "Resource": [
-                 "arn:aws:sagemaker:*:*:endpoint/*",
-                 "arn:aws:sagemaker:*:*:endpoint-config/*",
-                 "arn:aws:sagemaker:*:*:model/*"
-             ],
-             "Condition": {
-                 "StringEquals": {
-                     "aws:CalledViaLast": "bedrock.amazonaws.com"
-                 }
-             }
-         },
-         {
-             "Sid": "MarketplaceModelEndpointInvokingOperations",
-             "Effect": "Allow",
-             "Action": [
-                 "sagemaker:InvokeEndpoint",
-                 "sagemaker:InvokeEndpointWithResponseStream"
-             ],
-             "Resource": [
-                 "arn:aws:sagemaker:*:*:endpoint/*"
-             ],
-             "Condition": {
-                 "StringEquals": {
-                     "aws:CalledViaLast": "bedrock.amazonaws.com",
-                     "aws:ResourceTag/sagemaker-sdk:bedrock": "compatible"
-                 }
-             }
-         },
-         {
-             "Sid": "DiscoveringMarketplaceModel",
-             "Effect": "Allow",
-             "Action": [
-                 "sagemaker:DescribeHubContent"
-             ],
-             "Resource": [
-                 "arn:aws:sagemaker:*:aws:hub-content/SageMakerPublicHub/Model/*",
-                 "arn:aws:sagemaker:*:aws:hub/SageMakerPublicHub"
-             ]
-         },
-         {
-             "Sid": "AllowMarketplaceModelsListing",
-             "Effect": "Allow",
-             "Action": [
-                 "sagemaker:ListHubContents"
-             ],
-             "Resource": "arn:aws:sagemaker:*:aws:hub/SageMakerPublicHub"
-         },
-         {
-             "Sid": "PassRoleToSageMaker",
-             "Effect": "Allow",
-             "Action": [
-                 "iam:PassRole"
-             ],
-             "Resource": [
-                 "arn:aws:iam::*:role/*SageMaker*ForBedrock*"
-             ],
-             "Condition": {
-                 "StringEquals": {
-                     "iam:PassedToService": [
-                         "sagemaker.amazonaws.com",
-                         "bedrock.amazonaws.com"
-                     ]
-                 }
-             }
-         },
-         {
-             "Sid": "PassRoleToBedrock",
-             "Effect": "Allow",
-             "Action": [
-                 "iam:PassRole"
-             ],
-             "Resource": "arn:aws:iam::*:role/*AmazonBedrock*",
-             "Condition": {
-                 "StringEquals": {
-                     "iam:PassedToService": [
-                         "bedrock.amazonaws.com"
-                     ]
-                 }
-             }
-         },
-         {
-             "Sid": "MarketplaceOperationsFromBedrockFor3pModels",
-             "Effect": "Allow",
-             "Action": [
-                 "aws-marketplace:Subscribe",
-                 "aws-marketplace:ViewSubscriptions",
-                 "aws-marketplace:Unsubscribe"
-             ],
-             "Resource": "*",
-             "Condition": {
-                 "StringEquals": {
-                     "aws:CalledViaLast": "bedrock.amazonaws.com"
-                 }
-             }
-         }
-     ]
- }
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "BedrockAll",
+            "Effect": "Allow",
+            "Action": [
+                "bedrock:*"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Sid": "DescribeKey",
+            "Effect": "Allow",
+            "Action": [
+                "kms:DescribeKey"
+            ],
+            "Resource": "arn:*:kms:*:::*"
+        },
+        {
+            "Sid": "APIsWithAllResourceAccess",
+            "Effect": "Allow",
+            "Action": [
+                "iam:ListRoles",
+                "ec2:DescribeVpcs",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeSecurityGroups"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Sid": "MarketplaceModelEndpointMutatingAPIs",
+            "Effect": "Allow",
+            "Action": [
+                "sagemaker:CreateEndpoint",
+                "sagemaker:CreateEndpointConfig",
+                "sagemaker:CreateModel",
+                "sagemaker:DeleteEndpoint",
+                "sagemaker:UpdateEndpoint"
+            ],
+            "Resource": [
+                "arn:aws:sagemaker:*:*:endpoint/*",
+                "arn:aws:sagemaker:*:*:endpoint-config/*",
+                "arn:aws:sagemaker:*:*:model/*"
+            ],
+            "Condition": {
+                "StringEquals": {
+                    "aws:CalledViaLast": "bedrock.amazonaws.com",
+                    "aws:ResourceTag/sagemaker-sdk:bedrock": "compatible"
+                }
+            }
+        },
+        {
+            "Sid": "MarketplaceModelEndpointAddTagsOperations",
+            "Effect": "Allow",
+            "Action": [
+                "sagemaker:AddTags"
+            ],
+            "Resource": [
+                "arn:aws:sagemaker:*:*:endpoint/*",
+                "arn:aws:sagemaker:*:*:endpoint-config/*",
+                "arn:aws:sagemaker:*:*:model/*"
+            ],
+            "Condition": {
+                "ForAllValues:StringEquals": {
+                    "aws:TagKeys": [
+                        "sagemaker-sdk:bedrock",
+                        "bedrock:marketplace-registration-status",
+                        "sagemaker-studio:hub-content-arn"
+                    ]
+                },
+                "StringLike": {
+                    "aws:RequestTag/sagemaker-sdk:bedrock": "compatible",
+                    "aws:RequestTag/bedrock:marketplace-registration-status": "registered",
+                    "aws:RequestTag/sagemaker-studio:hub-content-arn": "arn:aws:sagemaker:*:aws:hub-content/SageMakerPublicHub/Model/*"
+                }
+            }
+        },
+        {
+            "Sid": "MarketplaceModelEndpointDeleteTagsOperations",
+            "Effect": "Allow",
+            "Action": [
+                "sagemaker:DeleteTags"
+            ],
+            "Resource": [
+                "arn:aws:sagemaker:*:*:endpoint/*",
+                "arn:aws:sagemaker:*:*:endpoint-config/*",
+                "arn:aws:sagemaker:*:*:model/*"
+            ],
+            "Condition": {
+                "ForAllValues:StringEquals": {
+                    "aws:TagKeys": [
+                        "sagemaker-sdk:bedrock",
+                        "bedrock:marketplace-registration-status",
+                        "sagemaker-studio:hub-content-arn"
+                    ]
+                },
+                "StringLike": {
+                    "aws:ResourceTag/sagemaker-sdk:bedrock": "compatible",
+                    "aws:ResourceTag/bedrock:marketplace-registration-status": "registered",
+                    "aws:ResourceTag/sagemaker-studio:hub-content-arn": "arn:aws:sagemaker:*:aws:hub-content/SageMakerPublicHub/Model/*"
+                }
+            }
+        },
+        {
+            "Sid": "MarketplaceModelEndpointNonMutatingAPIs",
+            "Effect": "Allow",
+            "Action": [
+                "sagemaker:DescribeEndpoint",
+                "sagemaker:DescribeEndpointConfig",
+                "sagemaker:DescribeModel",
+                "sagemaker:DescribeInferenceComponent",
+                "sagemaker:ListEndpoints",
+                "sagemaker:ListTags"
+            ],
+            "Resource": [
+                "arn:aws:sagemaker:*:*:endpoint/*",
+                "arn:aws:sagemaker:*:*:endpoint-config/*",
+                "arn:aws:sagemaker:*:*:model/*"
+            ],
+            "Condition": {
+                "StringEquals": {
+                    "aws:CalledViaLast": "bedrock.amazonaws.com"
+                }
+            }
+        },
+        {
+            "Sid": "MarketplaceModelEndpointInvokingOperations",
+            "Effect": "Allow",
+            "Action": [
+                "sagemaker:InvokeEndpoint",
+                "sagemaker:InvokeEndpointWithResponseStream"
+            ],
+            "Resource": [
+                "arn:aws:sagemaker:*:*:endpoint/*"
+            ],
+            "Condition": {
+                "StringEquals": {
+                    "aws:CalledViaLast": "bedrock.amazonaws.com",
+                    "aws:ResourceTag/sagemaker-sdk:bedrock": "compatible"
+                }
+            }
+        },
+        {
+            "Sid": "DiscoveringMarketplaceModel",
+            "Effect": "Allow",
+            "Action": [
+                "sagemaker:DescribeHubContent"
+            ],
+            "Resource": [
+                "arn:aws:sagemaker:*:aws:hub-content/SageMakerPublicHub/Model/*",
+                "arn:aws:sagemaker:*:aws:hub/SageMakerPublicHub"
+            ]
+        },
+        {
+            "Sid": "AllowMarketplaceModelsListing",
+            "Effect": "Allow",
+            "Action": [
+                "sagemaker:ListHubContents"
+            ],
+            "Resource": "arn:aws:sagemaker:*:aws:hub/SageMakerPublicHub"
+        },
+        {
+            "Sid": "PassRoleToSageMaker",
+            "Effect": "Allow",
+            "Action": [
+                "iam:PassRole"
+            ],
+            "Resource": [
+                "arn:aws:iam::*:role/*SageMaker*ForBedrock*"
+            ],
+            "Condition": {
+                "StringEquals": {
+                    "iam:PassedToService": [
+                        "sagemaker.amazonaws.com",
+                        "bedrock.amazonaws.com"
+                    ]
+                }
+            }
+        },
+        {
+            "Sid": "PassRoleToBedrock",
+            "Effect": "Allow",
+            "Action": [
+                "iam:PassRole"
+            ],
+            "Resource": "arn:aws:iam::*:role/*AmazonBedrock*",
+            "Condition": {
+                "StringEquals": {
+                    "iam:PassedToService": [
+                        "bedrock.amazonaws.com"
+                    ]
+                }
+            }
+        },
+        {
+            "Sid": "MarketplaceOperationsFromBedrockFor3pModels",
+            "Effect": "Allow",
+            "Action": [
+                "aws-marketplace:Subscribe",
+                "aws-marketplace:ViewSubscriptions",
+                "aws-marketplace:Unsubscribe"
+            ],
+            "Resource": "*",
+            "Condition": {
+                "StringEquals": {
+                    "aws:CalledViaLast": "bedrock.amazonaws.com"
+                }
+            }
+        },
+        {
+            "Sid": "BedrockWebSearch",
+            "Effect": "Allow",
+            "Action": [
+                "bedrock-websearch:InvokeSearch",
+                "bedrock-websearch:InvokeFetch"
+            ],
+            "Resource": "arn:aws:bedrock-websearch:*:*:*"
+        }
+    ]
+}
 ```
-
-------
 
 ## AWS managed policy: AmazonBedrockReadOnly
 <a name="security-iam-awsmanpol-AmazonBedrockReadOnly"></a>
@@ -348,6 +351,7 @@ View details about updates to AWS managed policies for Amazon Bedrock since this
 
 | Change | Description | Date | 
 | --- | --- | --- | 
+| [AmazonBedrockFullAccess](#security-iam-awsmanpol-AmazonBedrockFullAccess) – Update to an existing policy | Amazon Bedrock added the `bedrock-websearch:InvokeSearch` and `bedrock-websearch:InvokeFetch` actions so that a role can use [Web Search](web-search.md). | December 1, 2026 | 
 | [AmazonBedrockLimitedAccess](#security-iam-awsmanpol-AmazonBedrockLimitedAccess) – Update to an existing policy | Amazon Bedrock added the `bedrock:CancelInvoke` action so that a role can cancel a response that the [Responses API](inference-responses-api.md#bedrock-mantle-responses) is still generating. `bedrock:GetInvoke` is already covered by the `bedrock:Get*` action in this policy. `bedrock:DeleteInvoke` is not included, because deleting a stored response destroys data — grant that action explicitly to the roles that need it. | August 13, 2026 | 
 | [AmazonBedrockMantleFullAccess](#security-iam-awsmanpol-AmazonBedrockMantleFullAccess) – New policy | Amazon Bedrock added a new policy to grant full access to all Amazon Bedrock Mantle operations. | December 3, 2025 | 
 | [AmazonBedrockMantleReadOnly](#security-iam-awsmanpol-AmazonBedrockMantleReadOnly) – New policy | Amazon Bedrock added a new policy to grant read-only access to Amazon Bedrock Mantle resources. | December 3, 2025 | 

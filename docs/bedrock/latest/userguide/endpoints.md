@@ -4,7 +4,7 @@
 
 An endpoint is the URL that your application uses to send [inference](inference.md) requests to Amazon Bedrock. Amazon Bedrock provides two inference endpoints. The endpoint you choose determines which APIs and features are available.
 
-For most new applications, use the `bedrock-runtime` endpoint. Use `bedrock-mantle` when you specifically need capabilities that are currently available only there, such as server-side and pre-configured tools (including [web search](web-search.md)), background inference, [Projects](projects.md), or [Workspaces](workspaces.md). To see which endpoint each model supports, see [Endpoint availability](models-endpoint-availability.md). The following table compares the two endpoints.
+For most new applications, use the `bedrock-runtime` endpoint. Use `bedrock-mantle` when you specifically need capabilities that are currently available only there, such as server-side and pre-configured tools (other than [web search](web-search.md), which is available on both endpoints for supported models), background inference, [Projects](projects.md), or [Workspaces](workspaces.md). To see which endpoint each model supports, see [Endpoint availability](models-endpoint-availability.md). The following table compares the two endpoints.
 
 
 | **Endpoint** | **Supported APIs** | **Description** | 
@@ -34,7 +34,7 @@ The Messages API is available on both endpoints. [Structured outputs](structured
 **Note**  
 The Responses API is also available on both endpoints without identical feature support. On `bedrock-runtime`:  
 **Requests are always synchronous.** `background=true` is rejected with a 400 error. The `store` parameter is unaffected and keeps its default of `true`, so stored, multi-turn conversations work normally.
-**Server-side tool use and pre-configured tools are not available**, including [web search](web-search.md). Client-side tool use works on both endpoints.
+**Server-side tool use and pre-configured tools are not available**, except [web search](web-search.md) for supported models. Client-side tool use works on both endpoints.
 **Only the default project is supported.** See [Projects](projects.md).
 **A stored response belongs to the AWS Region that served it.** Retrieving, cancelling, or deleting it, and continuing the conversation with `previous_response_id`, are all handled by that Region.
 

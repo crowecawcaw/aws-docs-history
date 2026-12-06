@@ -102,6 +102,7 @@ To see which prompt caching types a model supports, refer to [Models at a glance
 | Amazon Nova Pro | amazon.nova-pro-v1:0 | Generally Available | 1K\* | 4 | 5 minutes | `system` and `messages` | 
 | Amazon Nova Lite | amazon.nova-lite-v1:0 | Generally Available | 1K\* | 4 | 5 minutes | `system` and `messages` | 
 | Amazon Nova Micro | amazon.nova-micro-v1:0 | Generally Available | 1K\* | 4 | 5 minutes | `system` and `messages` | 
+| Amazon Ergo-1.0 | amazon.ergo-1.0 | Generally Available | 1,024 | 4 | 30 minutes | `system` and `tools` | 
 
 *\* Amazon Nova models support a maximum of 20K tokens for prompt caching. Prompt caching is primarily for text prompts.*
 

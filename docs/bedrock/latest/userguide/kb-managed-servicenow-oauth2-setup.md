@@ -161,7 +161,7 @@ Store the credentials in an AWS Secrets Manager secret in the same AWS Region as
 | clientId | The App Client ID from step 4. | 
 | clientSecret | The App Client Secret revealed at creation time in step 4. | 
 | instanceUrl | Full ServiceNow instance URL (include https://, no trailing slash). | 
-| aclCheckPath | (Optional) The path to the real-time ACL verifier Scripted REST API endpoint (for example, /api/{{namespace}}/{{resource}}). Add this field only when you enable document-level access control and set up the endpoint to resolve advanced (scripted) user criteria. See [Set up the real-time ACL verifier endpoint for advanced criteria](#kb-managed-servicenow-oauth2-acl-verifier). | 
+| aclCheckPath | The path to the real-time ACL verifier Scripted REST API endpoint (for example, /api/{{namespace}}/{{resource}}). Set this field when you enable document-level access control. See [Set up the real-time ACL verifier endpoint](#kb-managed-servicenow-oauth2-acl-verifier). | 
 
 **Important**  
 The `instanceUrl` must not have a trailing slash.
@@ -245,10 +245,10 @@ done
 
 If every table returns HTTP 200, the ACL tables are readable and you can proceed. If any table returns HTTP 403, the service account is missing an ACL-read role — complete the role assignment described earlier on this page.
 
-### Set up the real-time ACL verifier endpoint for advanced criteria
+### Set up the real-time ACL verifier endpoint
 <a name="kb-managed-servicenow-oauth2-acl-verifier"></a>
 
-ServiceNow's advanced user criteria (`advanced = true`) hold a server-side script. Because of this, the connector crawl can't resolve their membership automatically. Without a way to evaluate them, the affected articles would be invisible to everyone. To resolve advanced criteria on demand, install a Scripted REST API on your ServiceNow instance. At retrieve time, the connector sends the requesting user and a batch of document sys IDs to this endpoint and receives an allow or deny verdict for each document. This setup is required only if your content uses advanced (scripted) user criteria.
+ServiceNow's advanced user criteria (`advanced = true`) hold a server-side script. Because of this, the connector crawl can't resolve their membership automatically. Without a way to evaluate them, the affected articles would be invisible to everyone. To resolve advanced criteria on demand, install a Scripted REST API on your ServiceNow instance. At retrieve time, the connector sends the requesting user and a batch of document sys IDs to this endpoint and receives an allow or deny verdict for each document. You must set up this endpoint for every ServiceNow data source with document-level access control enabled. This applies no matter what kind of user criteria your content uses. Without it, every real-time check fails, and Bedrock Managed Knowledge Base returns no documents from the data source.
 
 The connector reaches the endpoint using the same OAuth 2.0 credentials stored in the connector's AWS Secrets Manager secret, and finds the endpoint path from an `aclCheckPath` field on that secret.
 
@@ -290,8 +290,9 @@ To set up the endpoint, complete the following steps.
    (function process(request, response) {
        // Contract:
        //   IN : { "user_email": "<email>", "document_ids": ["<sys_id>", ...] }   (<= 50 ids)
-       //   OUT: 200 { "result": { "<sys_id>": true|false, ... } }   strict booleans
-       //        404 { "error": "User not found or inactive" }        -> connector denies (USER_NOT_FOUND)
+       //   OUT (on the wire; the Scripted REST serializer wraps every setBody value under "result"):
+       //        200 { "result": { "<sys_id>": true|false, ... } }              strict booleans
+       //        404 { "result": { "error": "User not found or inactive" } }  -> connector denies (USER_NOT_FOUND)
        //   A sys_id omitted from the map is treated as NOT granted (fail-closed).
    
        var body = request.body && request.body.data ? request.body.data : {};
@@ -300,7 +301,7 @@ To set up the endpoint, complete the following steps.
    
        if (!userEmail || !documentIds.length) {
            response.setStatus(200);
-           response.setBody({ result: {} });
+           response.setBody({});
            return;
        }
    
@@ -368,7 +369,7 @@ To set up the endpoint, complete the following steps.
        }
    
        response.setStatus(200);
-       response.setBody({ result: result });   // Scripted REST serializer wraps under "result"
+       response.setBody(result);   // Scripted REST serializer wraps this under "result"
    
        // ------------------------------------------------------------
        function evaluateDocument(articleSysId, uSysId, uGroups, uRoles) {

@@ -6,6 +6,8 @@ Web Search on Amazon Bedrock uses AWS Identity and Access Management (IAM) to co
 
 The IAM service prefix for Web Search is `bedrock-websearch`. Use this prefix when you write policy statements, for example `bedrock-websearch:InvokeSearch`.
 
+The same Web Search actions apply on the `bedrock-mantle` and `bedrock-runtime` endpoints, including when you use cross-Region inference on `bedrock-runtime`. Web Search is authorized in your source Region. For details, see [Use Web Search with cross-Region inference](web-search.md#web-search-cris).
+
 ## Actions
 <a name="security-web-search-actions"></a>
 

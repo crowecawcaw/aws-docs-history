@@ -16,6 +16,9 @@ The following OpenAI models are available in Amazon Bedrock:
 | [GPT-6.1 Terra](model-card-openai-gpt-6-1-terra.md) | A Terra-line model offering balanced performance with detailed visual reasoning, accurate computer use, and improved factuality at a low price. | 
 | [GPT-6 Sol](model-card-openai-gpt-6-sol.md) | GPT-6 Sol supports complex coding and agentic workflows. | 
 | [GPT-6 Luna](model-card-openai-gpt-6-luna.md) | GPT-6 Luna is designed for focused, high-volume tasks. | 
+| [Daybreak Blue: GPT-6 Luna](model-card-openai-gpt-daybreak-blue-6-luna.md) | Daybreak Blue: GPT-6 Luna supports focused, high-volume defensive security work for approved teams. Requires Trusted Access for Cyber enrollment. | 
+| [Daybreak Blue: GPT-6 Sol](model-card-openai-gpt-daybreak-blue-6-sol.md) | Daybreak Blue: GPT-6 Sol supports complex code review and multistep incident response for approved defenders. Requires Trusted Access for Cyber enrollment. | 
+| [Daybreak Red: GPT-6 Cyber](model-card-openai-gpt-6-cyber.md) | Daybreak Red: GPT-6 Cyber supports authorized vulnerability discovery, exploit validation, and remediation. Requires Trusted Access for Cyber enrollment. | 
 | [GPT-5.6 Sol](model-card-openai-gpt-56-sol.md) | The most capable OpenAI model yet, delivering frontier reasoning and state-of-the-art agentic performance across coding, cybersecurity, and scientific research. | 
 | [GPT-5.6 Terra](model-card-openai-gpt-56-terra.md) | Balanced performance competitive with GPT-5.5 at half the cost, built for everyday production workloads at scale. | 
 | [GPT-5.6 Luna](model-card-openai-gpt-56-luna.md) | Fast and affordable inference at OpenAI's lowest cost, built for high-volume tasks where speed and efficiency matter. | 

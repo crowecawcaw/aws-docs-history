@@ -25,7 +25,7 @@ Amazon Bedrock does not share your content with model providers for any current 
 | **Mode** | **Behavior** | 
 | --- | --- | 
 | none | Zero data retention. No request or response data is written to durable storage by AWS or shared with the model provider. On the Responses API, store defaults to false and store=true is rejected. Background mode is not available. Chat Completions and Messages requests are never retained. | 
-| default | Default means the data retention policy of the model applies. There is no change to previous model retention behavior. Actual retention depends on the model — consult the model's terms for specifics. AWS may retain the data for safety and abuse-prevention purposes. The model provider does not receive it. On the Responses API, `store` defaults to `true` and may be set to either value.Setting `store=false` does not guarantee zero data retention. Some models may still retain data for safety review even when `store=false` — in this case, data is retained but is not retrievable by the customer through `GET /v1/responses/{id}`. If you require guaranteed zero retention, set `data_retention_mode` to `none`. | 
+| default | Default means the data retention policy of the model applies. There is no change to previous model retention behavior. Actual retention depends on the model — consult the model's terms for specifics. AWS may retain the data for safety and abuse-prevention purposes. The model provider does not receive it. On the Responses API, `store` defaults to `true` and may be set to either value. This applies to every model, including models that your account can use with ZDR.Setting `store=false` does not guarantee zero data retention. Some models may still retain data for safety review even when `store=false` — in this case, data is retained but is not retrievable by the customer through `GET /v1/responses/{id}`. If you require guaranteed zero retention, set `data_retention_mode` to `none`. | 
 | aws\_review | This mode allows your inputs and outputs to be retained for automated or human review by AWS, unless a trusted access program changes who reviews them. Review is carried out by AWS within the AWS boundary — the model provider does not review your content, and your inputs and outputs are not shared with the provider. Some model providers require Amazon to conduct human review as a condition of access to their models, and this mode is required for access to those models. If a model does not require human review, AWS will not review your content.<br />For more information, see [Automated review and human review](automated-review-human-review.md). | 
 | `provider_data_share`<br />**(legacy)** | **This mode is legacy, and Amazon Bedrock does not share your content with model providers today.** Setting this mode does not cause your inputs or outputs to be shared with a model provider. New configurations should use `aws_review`.<br />**If you are already set to `provider_data_share`, you do not need to change anything** — it sits above `aws_review` in the ordering below, so it continues to satisfy every model that requires human review. | 
 | inherit | No opinion at this scope — defer to a broader scope. This is the default for new accounts and projects. | 
@@ -36,7 +36,7 @@ Some model providers require that inputs and outputs be available for human revi
 
 | **Mode** | **Who reviews your content** | **Does your content leave AWS?** | 
 | --- | --- | --- | 
-| aws\_review | AWS, unless a trusted access program changes it to customer review | No | 
+| aws\_review | AWS, unless a trusted access program changes it. For example, Anthropic EFS uses customer review. | No | 
 | provider\_data\_share (legacy) | No one — provider review is not supported today | No | 
 AWS reviews content only for models whose provider requires human review. Sharing content with model providers is not supported today, so `provider_data_share` grants a permission that is not exercised — use `aws_review` instead. To learn how Amazon Bedrock reviews your inputs and outputs, who reviews them, and what information the model provider receives, see [Automated review and human review](automated-review-human-review.md).
 
@@ -186,11 +186,13 @@ The Bedrock control plane does not expose a per-model retention signal.
 
 Each model declares the retention modes that satisfy its requirement through `allowed_modes`, which lists every mode at or above the minimum the model needs. If your effective mode sits below what the model requires — see [How modes are ordered](#data-retention-mode-ordering) — the model will appear as `status: "unavailable"` in the models list on the bedrock-mantle endpoint, and requests to it on the bedrock-runtime endpoint will fail with a `ValidationException` error.
 
-**Example:** Claude Fable 5, Claude Fable 5.1, and Claude Fable 5.2 require human review (`allowed_modes: ["aws_review", "provider_data_share"]`).
+**Example 1:** Claude Fable 5, Claude Fable 5.1, and Claude Fable 5.2 require human review (`allowed_modes: ["aws_review", "provider_data_share"]`).
 
 You must explicitly set your data retention mode to `aws_review`, or to the legacy `provider_data_share`, before you can invoke these models, including when your account is enrolled in Anthropic Enterprise Frontier Safeguards (EFS) or Anthropic Enterprise Data Controls (EDC). If your effective mode is `none` or `default`, or if you haven't set a mode, these models will be unavailable. If your account is approved for ZDR on the model, you can also use `none` or `default`.
 
 By setting `aws_review`, you are explicitly instructing us to retain your inputs and outputs so that AWS can perform the human review the model provider requires as a condition of access. Your content is not shared with the model provider. If a trusted access program that you're enrolled in changes who reviews your inputs and outputs, the program's page describes it.
+
+**Example 2:** GPT-6 Cyber requires data retention (`allowed_modes: ["default", "aws_review", "provider_data_share"]`). Zero data retention (ZDR) isn't available for GPT-6 Cyber. If your effective mode is `none`, the model is unavailable, even if your account is approved for ZDR on other OpenAI models. If your account is enrolled in OpenAI Private Safety Processing (PSP), set `default` for the projects or accounts that call the OpenAI models that PSP supports. If you already use `aws_review`, you can keep it. For more information, see [PSP for OpenAI models](openai-private-safety-processing.md).
 
 **Note**  
 At launch, there is no console UI for configuring data retention. Customers must use the API (see "Configuring data retention" above) or the Bedrock SDK.
@@ -257,6 +259,9 @@ Accounts approved for ZDR on a specific model will see `"none"` included in that
 **Anthropic Claude models**  
 If you're eligible for Anthropic Enterprise Frontier Safeguards (EFS), you can get ZDR for certain Claude models that require data retention. If you enroll in EFS or Anthropic Enterprise Data Controls (EDC) without ZDR, or after your ZDR period ends, Amazon Bedrock retains your inputs and outputs for those models. The program's page describes where Amazon Bedrock stores them, for how long, and who reviews them. For more information, see [Enterprise Frontier Safeguards (EFS) and Enterprise Data Controls (EDC) for Anthropic models](anthropic-efs-enterprise-data-controls.md) and [Model-specific abuse detection](abuse-detection.md#abuse-detection-model-specific).
 
+**OpenAI models**  
+If your account is approved for ZDR on OpenAI models, those models keep ZDR when you enroll in OpenAI Private Safety Processing (PSP). Some OpenAI models, such as GPT-6 Cyber, require data retention, and ZDR isn't available for them. PSP lets you store their retained inputs and outputs in your own Amazon S3 bucket. If you enroll in PSP without ZDR approval, PSP applies to all of your OpenAI models in the enrolled scope, and Amazon Bedrock stores the inputs and outputs that it retains from those models under your PSP storage configuration. The program's page describes where Amazon Bedrock stores them, for how long, and who reviews them. For more information, see [PSP for OpenAI models](openai-private-safety-processing.md).
+
 ## Enforcing retention policy with IAM
 <a name="data-retention-iam"></a>
 
@@ -300,7 +305,7 @@ You can enforce a data retention policy across your organization using IAM polic
 }
 ```
 
-This prevents anyone in the organization from setting data retention to anything other than `none`, ensuring no inference data is ever retained.
+This prevents anyone in the organization from setting data retention to anything other than `none`, ensuring no inference data is ever retained. This policy also blocks models that require data retention, such as GPT-6 Cyber. To use them through a trusted access program such as OpenAI Private Safety Processing (PSP), add an exception for the accounts that you enroll. For an example, see [PSP for OpenAI models](openai-private-safety-processing.md).
 
 **Example SCP — permit AWS retention but not human review:**
 
@@ -335,14 +340,16 @@ For models requiring `aws_review` (currently Claude Fable 5, Claude Fable 5.1, a
 
 For the legacy `provider_data_share` mode: Amazon Bedrock does not share your content with model providers today, so this mode results in the same handling as `aws_review` — retained within the AWS boundary for up to 30 days, and reviewed by AWS only where the model requires it.
 
-For models under `default` mode: data may be retained for abuse detection purposes — see [Amazon Bedrock abuse detection](abuse-detection.html) for required retention details. For retention beyond abuse detection (for example, Responses API with `store=true`), consult the model's documentation and terms.
+For models under `default` mode: data may be retained for abuse detection purposes — see [Amazon Bedrock abuse detection](abuse-detection.html) for required retention details. If your account is enrolled in OpenAI Private Safety Processing (PSP), the program's page describes where Amazon Bedrock stores your retained inputs and outputs and who reviews them. For retention beyond abuse detection (for example, Responses API with `store=true`), consult the model's documentation and terms.
 
-See [Anthropic Terms of Service](https://aws.amazon.com/legal/bedrock/third-party-models/) for model-specific data handling details.
+Separately from safety retention, APIs that store state, such as the Responses API, keep requests and responses when `store` is `true`, so that you can retrieve them or continue a conversation. A trusted access program that changes where retained content is stored, such as PSP, doesn't change where this data is stored.
+
+See [the third-party model terms](https://aws.amazon.com/legal/bedrock/third-party-models/) on the AWS website for model-specific data handling details.
 
 ## Where retained inputs and outputs are stored
 <a name="data-retention-storage-location"></a>
 
-By default, Amazon Bedrock stores retained inputs and outputs in Amazon-managed storage. Some trusted access programs let you store them in your own Amazon S3 bucket instead. For details, see the program's page.
+By default, Amazon Bedrock stores retained inputs and outputs in Amazon-managed storage. Some trusted access programs let you store them in your own Amazon S3 bucket instead. For details, see each program's page.
 
 ## IAM actions reference
 <a name="data-retention-iam-reference"></a>
@@ -362,15 +369,17 @@ By default, Amazon Bedrock stores retained inputs and outputs in Amazon-managed 
 | --- | --- | 
 | GET /data-retention | bedrock:GetAccountDataRetention | 
 | PUT /data-retention | bedrock:PutAccountDataRetention | 
-| PUT /v1/data\_retention/storage/anthropic | bedrock:PutAccountDataRetentionStorage | 
-| GET /v1/data\_retention/storage/anthropic | bedrock:GetAccountDataRetentionStorage | 
-| DELETE /v1/data\_retention/storage/anthropic | bedrock:DeleteAccountDataRetentionStorage | 
-| PUT /v1/data\_retention/organization-storage/anthropic | bedrock:PutOrganizationDataRetentionStorage | 
-| GET /v1/data\_retention/organization-storage/anthropic | bedrock:GetOrganizationDataRetentionStorage | 
-| DELETE /v1/data\_retention/organization-storage/anthropic | bedrock:DeleteOrganizationDataRetentionStorage | 
-| PUT /v1/projects/{projectIdentifier}/data\_retention/storage/anthropic | bedrock:PutProjectDataRetentionStorage | 
-| GET /v1/projects/{projectIdentifier}/data\_retention/storage/anthropic | bedrock:GetProjectDataRetentionStorage | 
-| DELETE /v1/projects/{projectIdentifier}/data\_retention/storage/anthropic | bedrock:DeleteProjectDataRetentionStorage | 
+| PUT /v1/data\_retention/storage/{modelProvider} | bedrock:PutAccountDataRetentionStorage | 
+| GET /v1/data\_retention/storage/{modelProvider} | bedrock:GetAccountDataRetentionStorage | 
+| DELETE /v1/data\_retention/storage/{modelProvider} | bedrock:DeleteAccountDataRetentionStorage | 
+| PUT /v1/data\_retention/organization-storage/{modelProvider} | bedrock:PutOrganizationDataRetentionStorage | 
+| GET /v1/data\_retention/organization-storage/{modelProvider} | bedrock:GetOrganizationDataRetentionStorage | 
+| DELETE /v1/data\_retention/organization-storage/{modelProvider} | bedrock:DeleteOrganizationDataRetentionStorage | 
+| PUT /v1/projects/{projectIdentifier}/data\_retention/storage/{modelProvider} | bedrock:PutProjectDataRetentionStorage | 
+| GET /v1/projects/{projectIdentifier}/data\_retention/storage/{modelProvider} | bedrock:GetProjectDataRetentionStorage | 
+| DELETE /v1/projects/{projectIdentifier}/data\_retention/storage/{modelProvider} | bedrock:DeleteProjectDataRetentionStorage | 
 | POST /projects | bedrock:CreateProject | 
 | GET /projects/{projectIdentifier} | bedrock:GetProject | 
 | POST /projects/{projectIdentifier} | bedrock:UpdateProject | 
+
+`{modelProvider}` is `anthropic` for EFS and EDC, or `openai` for PSP. The IAM actions are the same for both providers.
