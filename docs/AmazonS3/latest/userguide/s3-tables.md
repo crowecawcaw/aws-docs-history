@@ -18,6 +18,7 @@ The data in S3 Tables is stored in a new bucket type: a *table bucket*, which st
 + [Accessing table data](s3-tables-access.md)
 + [Working with Apache Iceberg V3](working-with-apache-iceberg-v3.md)
 + [Replicating S3 tables](s3-tables-replication-tables.md)
++ [Directly ingest data into S3 Tables using PutRows](s3-tables-putrows.md)
 + [S3 Tables AWS Regions, endpoints, and service quotas](s3-tables-regions-quotas.md)
 + [Making requests to S3 Tables over IPv6](s3-tables-ipv6.md)
 + [Security for S3 Tables](s3-tables-security-overview.md)

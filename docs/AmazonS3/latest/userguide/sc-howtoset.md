@@ -2,7 +2,7 @@
 
 # Setting the storage class of an object
 
-You can specify a storage class for an object when you upload it. If you don't, Amazon S3 uses the default Amazon S3 Standard storage class for objects in general purpose buckets. You can also change the storage class of an object that's already stored in an Amazon S3 general purpose bucket to any other storage class using the Amazon S3 console, AWS SDKs, or the AWS Command Line Interface (AWS CLI). All of these approaches use Amazon S3 API operations to send requests to Amazon S3.
+You can specify a storage class for an object when you upload it. If you don't, Amazon S3 uses the default storage class of the general purpose bucket, which is S3 Standard unless you configure a different default. For more information, see [Setting the default storage class for a bucket](bucket-default-storage-class.md). You can also change the storage class of an object that's already stored in an Amazon S3 general purpose bucket to any other storage class using the Amazon S3 console, AWS SDKs, or the AWS Command Line Interface (AWS CLI). All of these approaches use Amazon S3 API operations to send requests to Amazon S3.
 
 **Note**  
 You can't change the storage class of objects stored in directory buckets.
@@ -25,7 +25,7 @@ When setting the storage class programmatically you provide the value of the sto
 ## Setting the storage class on a new object
 <a name="setting-storage-class"></a>
 
-To set the storage class when you upload an object, you can use the following methods.
+A storage class that you specify on the request takes precedence over the default storage class of the bucket. To set the storage class when you upload an object, you can use the following methods.
 
 ### Using the S3 console
 <a name="setting-storage-class-console"></a>
@@ -55,7 +55,7 @@ To set the storage class when uploading a new object in the console:
 ### Using the REST API
 <a name="setting-storage-class-rest"></a>
 
-You can specify the storage class on an object when you create it using the `PutObject`, `POST Object` Object, and `CreateMultipartUpload` API operations, add the `x-amz-storage-class` request header. If you don't add this header, Amazon S3 uses the default S3 Standard (`STANDARD`) storage class.
+You can specify the storage class on an object when you create it using the `PutObject`, `POST Object` Object, and `CreateMultipartUpload` API operations, add the `x-amz-storage-class` request header. If you don't add this header, Amazon S3 uses the default storage class of the bucket, which is S3 Standard (`STANDARD`) unless you configure a different default.
 
 This example request uses the `[PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html)` command to set the storage class on a new object to S3 Intelligent-Tiering:
 

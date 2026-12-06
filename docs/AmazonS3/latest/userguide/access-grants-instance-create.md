@@ -4,7 +4,7 @@
 
 To get started with using AmazonS3 Access Grants, you first create an S3 Access Grants instance. You can create only one S3 Access Grants instance per AWS Region per account. The S3 Access Grants instance serves as the container for your S3 Access Grants resources, which include registered locations and grants. 
 
-With S3 Access Grants, you can create permission grants to your S3 data for AWS Identity and Access Management (IAM) users and roles. If you've [added your corporate identity directory](https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-identity-source-idp.html) to AWS IAM Identity Center, you can associate this IAM Identity Center instance of your corporate directory with your S3 Access Grants instance. After you've done so, you can create access grants for your corporate users and groups. If you haven't yet added your corporate directory to IAM Identity Center, you can associate your S3 Access Grants instance with an IAM Identity Center instance later. 
+With S3 Access Grants, you can create permission grants to your S3 data for AWS Identity and Access Management (IAM) users and roles, and for users and groups from your corporate directory. Your corporate users can sign in through IAM federation with your external identity provider or through AWS IAM Identity Center. New IAM Identity Center instances use the [simplified experience for trusted identity propagation](https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.html). They work with S3 Access Grants without any extra setup. With the simplified experience, IAM Identity Center adds the user's identity to each AWS session. If you have an existing IAM Identity Center instance that isn't opted in yet, associate it with your S3 Access Grants instance until you opt in. For more information, see [S3 Access Grants and corporate directory identities](access-grants-directory-ids.md).
 
 You can create an S3 Access Grants instance by using the Amazon S3 console, the AWS Command Line Interface (AWS CLI), the Amazon S3 REST API, and AWS SDKs.
 
@@ -14,7 +14,7 @@ You can create an S3 Access Grants instance by using the Amazon S3 console, the 
 Before you can grant access to your S3 data with S3 Access Grants, you must first create an S3 Access Grants instance in the same AWS Region as your S3 data. 
 
 **Prerequisites**  
-If you want to grant access to your S3 data by using identities from your corporate directory, [add your corporate identity directory](https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-identity-source-idp.html) to AWS IAM Identity Center. If you're not yet ready to do so, you can associate your S3 Access Grants instance with an IAM Identity Center instance later.
+You don't need an AWS IAM Identity Center instance to create an S3 Access Grants instance. If you have an existing IAM Identity Center instance that isn't opted in to the simplified experience for trusted identity propagation yet and you want to grant access to its users and groups, associate it with your S3 Access Grants instance after you create the instance. You can do this with the AWS CLI, the Amazon S3 REST API, or the AWS SDKs. For more information, see [Associate or disassociate your IAM Identity Center instance](access-grants-instance-idc.md).
 
 **To create an S3 Access Grants instance**
 
@@ -27,12 +27,6 @@ If you want to grant access to your S3 data by using identities from your corpor
 1. On the **S3 Access Grants** page, choose **Create S3 Access Grants instance**. 
 
    1. In **Step 1** of the **Set up Access Grants instance** wizard, verify that you want to create the instance in the current AWS Region. Make sure that this is the same AWS Region where your S3 data is located. You can create one S3 Access Grants instance per AWS Region per account. 
-
-   1. (Optional) If you've [added your corporate identity directory](https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-identity-source-idp.html) to AWS IAM Identity Center, you can associate this IAM Identity Center instance of your corporate directory with your S3 Access Grants instance.
-
-      To do so, select **Add IAM Identity Center instance in {{region}}**. Then enter the IAM Identity Center instance Amazon Resource Name (ARN). 
-
-      If you haven't yet added your corporate directory to IAM Identity Center, you can associate your S3 Access Grants instance with an IAM Identity Center instance later. 
 
    1. To create the S3 Access Grants instance, choose **Next**. To register a location, see [Step 2 - register a location](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-instance.html).
 

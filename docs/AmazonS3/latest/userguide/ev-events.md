@@ -35,7 +35,7 @@ The following are examples of some of the Amazon S3 event notification messages 
   ],
   "detail": {
     "version": "0",
-    "event-version": "1.2",
+    "event-version": "1.3",
     "bucket": {
       "name": "amzn-s3-demo-bucket1",
       "aws-generated-tags": {
@@ -76,7 +76,7 @@ The following are examples of some of the Amazon S3 event notification messages 
   ],
   "detail": {
     "version": "0",
-    "event-version": "1.2",
+    "event-version": "1.3",
     "bucket": {
       "name": "amzn-s3-demo-bucket1"
     },
@@ -112,7 +112,7 @@ The following are examples of some of the Amazon S3 event notification messages 
   ],
   "detail": {
     "version": "0",
-    "event-version": "1.2",
+    "event-version": "1.3",
     "bucket": {
       "name": "amzn-s3-demo-bucket1"
     },
@@ -147,7 +147,7 @@ The following are examples of some of the Amazon S3 event notification messages 
   ],
   "detail": {
     "version": "0",
-    "event-version": "1.2",
+    "event-version": "1.3",
     "bucket": {
       "name": "amzn-s3-demo-bucket1"
     },
@@ -182,7 +182,7 @@ The following are examples of some of the Amazon S3 event notification messages 
   ],
   "detail": {
     "version": "0",
-    "event-version": "1.2",
+    "event-version": "1.3",
     "bucket": {
       "name": "amzn-s3-demo-bucket1"
     },
@@ -222,7 +222,7 @@ The following are examples of some of the Amazon S3 event notification messages 
   ],
   "detail": {
     "version": "0",
-    "event-version": "1.2",
+    "event-version": "1.3",
     "bucket": {
       "name": "amzn-s3-demo-bucket1"
     },
@@ -260,7 +260,7 @@ The following are examples of some of the Amazon S3 event notification messages 
   ],
   "detail": {
     "version": "0",
-    "event-version": "1.2",
+    "event-version": "1.3",
     "bucket": {
       "name": "amzn-s3-demo-bucket1"
     },
@@ -301,7 +301,7 @@ The detail field contains a JSON object with information about the event. The fo
 + `request-id` – Request ID in S3 response.
 + `requester` – AWS account ID or AWS service principal of requester.
 + `source-ip-address` – Source IP address of S3 request. Only present for events triggered by an S3 request.
-+ `reason` – For **Object Created** events, the S3 API used to create the object: [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html), [POST Object](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTObjectPOST.html), [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html), or [CompleteMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html). For **Object Deleted** events, this is set to **DeleteObject** when an object is deleted by an S3 API call, or **Lifecycle Expiration** when an object is deleted by an S3 Lifecycle expiration rule. For more information, see [Expiring objects](lifecycle-expire-general-considerations.md).
++ `reason` – For **Object Created** events, the S3 API used to create the object: [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html), [POST Object](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTObjectPOST.html), [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html), or [CompleteMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html). For **Object Deleted** events, this is set to **DeleteObject** when an object is deleted by an S3 API call, or **Lifecycle Expiration** when an object is deleted by an S3 Lifecycle expiration rule. For more information, see [Expiring objects](lifecycle-expire-general-considerations.md). For **Object Multipart Upload Part Created** events, this is set to **UploadPart**, or to **UploadPartCopy** if the part was copied from an existing object.
 + `deletion-type` – For **Object Deleted** events, when an unversioned object is deleted, or a versioned object is permanently deleted, this is set to **Permanently Deleted**. When a delete marker is created for a versioned object, this is set to **Delete Marker Created**. For more information, see [Deleting object versions from a versioning-enabled bucket](DeletingObjectVersions.md).
 **Note**  
 Some object attributes (such as `etag` and `size`) are present only when a delete marker is created.
@@ -316,3 +316,10 @@ Some object attributes (such as `etag` and `size`) are present only when a delet
   + `retain-until-date` – The date in ISO-8601 format until which the object is retained after the change. For objects with an active event hold, this is the dynamically computed date at the time Amazon S3 processes the event.
   + `event-hold` – The event hold state after the change: `ON` or `OFF`. Only present for event-hold operations (setting or releasing an event hold).
   + `event-hold-duration` – The event hold duration as `{"days": N}` or `{"years": N}`. Only present when an event hold duration is set or modified.
++ `multipart-upload-event-data` – For **Object Multipart Upload Part Created**, **Object Multipart Upload Aborted**, and **Object Created** events with reason **CompleteMultipartUpload**, a block that contains information about the multipart upload. For **Object Multipart Upload Part Created** events, this block contains the following fields:
+  + `upload-id` – The upload ID of the multipart upload.
+  + `part-number` – The part number of the uploaded part.
+  + `part-size` – The size of the uploaded part, in bytes.
+  + `part-etag` – The entity tag (ETag) of the uploaded part.
+
+  For **Object Multipart Upload Aborted** events, and for **Object Created** events with reason **CompleteMultipartUpload**, this block contains only the `upload-id` field.

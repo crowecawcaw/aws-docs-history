@@ -12,7 +12,7 @@ For large object downloads, use the S3 Transfer Manager in the Java v1/v2, Pytho
 
 To download multiple objects, use AWS CloudShell, the AWS CLI, or the AWS SDKs. For more information, see [Downloading multiple objects](#download-multiple-objects).
 
-If you need to download part of an object, you use extra parameters with the AWS CLI or REST API to specify only the bytes that you want to download. For more information, see [Downloading part of an object](#download-objects-parts).
+You can download part of a completed object, or a part of a multipart upload that is in progress. To do so, you use additional parameters with the AWS CLI or REST API to specify the part that you want or specify only the bytes that you want to download. For more information, see [Downloading a part of an object](#download-object-and-mpu-parts).
 
 If you need to download an object that you don't own, ask the object owner to generate a presigned URL that allows you to download the object. For more information, see [Downloading an object from another AWS account](#download-objects-from-another-account).
 
@@ -21,7 +21,7 @@ When you download objects outside of the AWS network, data-transfer fees apply. 
 **Topics**
 + [Downloading an object](#download-an-object)
 + [Downloading multiple objects](#download-multiple-objects)
-+ [Downloading part of an object](#download-objects-parts)
++ [Downloading a part of an object](#download-object-and-mpu-parts)
 + [Downloading an object from another AWS account](#download-objects-from-another-account)
 + [Downloading archived objects](#download-archived-objects)
 + [Downloading objects based on metadata](#download-objects-based-on-metadata)
@@ -148,12 +148,17 @@ For examples of how to download all objects in an Amazon S3 bucket with the AWS 
 
 For general information about using different AWS SDKs, see [Developing with Amazon S3 using the AWS SDKs](https://docs.aws.amazon.com/AmazonS3/latest/API/sdk-general-information-section.html) in the *Amazon S3 API Reference*.
 
-## Downloading part of an object
+## Downloading a part of an object
+<a name="download-object-and-mpu-parts"></a>
+
+You can download a part of a completed object, or a part of a multipart upload in progress. The operation that you use depends on your workload, whether the object you want to read is already completely uploaded or the upload is still in progress.
+
+### Downloading part of a completed object (GetObject)
 <a name="download-objects-parts"></a>
 
 You can download part of an object by using the AWS CLI or REST API. To do so, you use additional parameters to specify which part of an object that you want to download.
 
-### Using the AWS CLI
+#### Using the AWS CLI
 <a name="download-objects-part-cli"></a>
 
 The following example command performs a `GET` request for a range of bytes in the object named `{{folder/my_data}}` in the bucket named `{{amzn-s3-demo-bucket1}}`. In the request, the byte range must be prefixed with `bytes=`. The partial object is downloaded to the output file named `{{my_data_range}}`. To use this example command, replace the `{{user input placeholders}}` with your own information.
@@ -169,10 +174,39 @@ For more information about the HTTP `Range` header, see [RFC 9110](https://www.r
 **Note**  
 Amazon S3 doesn't support retrieving multiple ranges of data in a single `GET` request.
 
-### Using the REST API
+#### Using the REST API
 <a name="download-objects-part-rest"></a>
 
 You can use the `partNumber` and `Range` parameters in the REST API to retrieve object parts from Amazon S3. For more information, see [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html) in the *Amazon Simple Storage Service API Reference*.
+
+### Downloading a part of an in progress multipart upload and after it completes (GetPart)
+<a name="download-mpu-parts"></a>
+
+You can download an individual part of an in progress multipart upload by using the GetPart operation with the AWS CLI or REST API. The `GetPart` operation reads a part of a multipart upload, identified by an upload ID and a part number, both while the upload is in progress and after it completes. GetPart differs from the GetObject operation because `GetObject` with the `partNumber` parameter reads parts of completed objects only.
+
+A GetPart request returns one part. To read a range of bytes within a part, include the `Range` parameter. A request for a full part returns `200 OK`, and a request for a valid byte range returns `206 Partial Content` with a `Content-Range` header. The response includes the `x-amz-multipart-upload-status` header, which reports whether the upload is in progress or complete.
+
+To receive a notification when a part is uploaded to a multipart upload, use the `s3:MultipartUpload:PartUploaded` event with Amazon S3 Event Notifications or Amazon EventBridge. For more information, see [Amazon S3 Event Notifications](EventNotifications.md) and [Using EventBridge](EventBridge.md).
+
+**Note**  
+GetPart is only supported for Amazon S3 general purpose buckets. It is not supported for [Amazon S3 on Outposts](https://docs.aws.amazon.com/AmazonS3/latest/s3-outposts/S3onOutposts.html), [directory buckets](directory-buckets-overview.md), and [access points](access-points.md).  
+GetPart is only supported for multipart uploads that were initiated after November 29, 2026, 00:00 UTC. GetPart is also not supported for multipart uploads completed with non-consecutive part numbers. Use GetObject instead.
+
+#### Using the AWS CLI
+<a name="download-mpu-parts-cli"></a>
+
+The following AWS CLI `get-part` example command reads a part of a multipart upload. This command reads part number `1` of the upload that `--upload-id` identifies, for the object `{{folder/my_data}}` in the bucket `{{amzn-s3-demo-bucket1}}`. You must include an `outfile`, which is a file name for the downloaded part, such as `{{my_downloaded_part}}`. To use this example command, replace the `{{user input placeholders}}` with your own information.
+
+```bash
+aws s3api get-part --bucket {{{{amzn-s3-demo-bucket1}}}} --key {{folder/my_data}} --upload-id {{UploadId}} --part-number {{1}} {{my_downloaded_part}}
+```
+
+To use the `get-part` command, upgrade to the latest AWS CLI and AWS SDKs.
+
+#### Using the REST API
+<a name="download-mpu-parts-rest"></a>
+
+You can use the GetPart operation in the REST API to read a part of a multipart upload. The `part` query parameter distinguishes a GetPart request from a GetObject request. For more information, see [GetPart](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetPart.html) in the *Amazon Simple Storage Service API Reference*.
 
 ## Downloading an object from another AWS account
 <a name="download-objects-from-another-account"></a>

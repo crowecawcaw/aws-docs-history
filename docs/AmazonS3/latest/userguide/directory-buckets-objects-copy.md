@@ -35,7 +35,7 @@ Entity tags (ETags) for S3 Express One Zone are random alphanumeric strings and 
 **Additional checksums**  
 S3 Express One Zone offers you the option to choose the checksum algorithm that is used to validate your data during upload or download. You can select one of the following Secure Hash Algorithms (SHA) or Cyclic Redundancy Check (CRC) data-integrity check algorithms: CRC32, CRC32C, SHA-1, and SHA-256. MD5-based checksums are not supported with the S3 Express One Zone storage class. 
 
-For more information, see [S3 additional checksum best practices](s3-express-optimizing-performance.md#s3-express-optimizing-performance-checksums).
+For more information, see [Use CRC32 or CRC32C for the best performance](s3-express-optimizing-performance.md#s3-express-optimizing-performance-checksums).
 
 **Supported features**  
 For more information about which Amazon S3 features are supported for S3 Express One Zone, see [Differences for directory buckets](s3-express-differences.md). 

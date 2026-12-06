@@ -8,6 +8,7 @@ The following sections include the supported AWS Regions and service quotas for 
 + [S3 Tables AWS Regions and endpoints](#s3-tables-regions)
 + [S3 Tables quotas](#s3-tables-quotas)
 + [S3 Tables table migration quotas](#s3-tables-migration-quotas)
++ [S3 Tables PutRows quotas](#s3-tables-putrows-quotas)
 
 ## S3 Tables AWS Regions and endpoints
 <a name="s3-tables-regions"></a>
@@ -46,3 +47,18 @@ The following are the quotas for S3 Tables table migration.
 | Source object size | 10 GiB | No | The maximum size of a single source object that can be migrated. | 
 | Concurrent migrations per account | 10 | No | The number of concurrent migrations allowed per account. | 
 | Concurrent migrations per destination table | 1 | No | The number of concurrent migrations allowed per destination table at any time. | 
+
+## S3 Tables PutRows quotas
+<a name="s3-tables-putrows-quotas"></a>
+
+The following are the quotas for writing rows to tables with PutRows.
+
+
+| Name | Default | Adjustable | Description | 
+| --- | --- | --- | --- | 
+| Request payload size | 50 MiB (52,428,800 bytes) | No | The size limit applies to the larger of: 1) compressed request payload size, 2) uncompressed request payload size, or 3) decoded value size | 
+| Rows per request | 100,000 | No | The maximum number of rows in a single PutRows request. | 
+| Partition values per request | 1,000 | No | The maximum number of distinct partition values that the rows in a single PutRows request can have. If your rows span more partitions, split them across multiple requests. | 
+| Requests per second | 1,000 | No | The number of PutRows requests per second per AWS account. If you exceed this rate, PutRows returns TooManyRequestsException. Retry with exponential backoff. | 
+| Data throughput | 10 GB/s | No | The maximum rate of data that you can write with PutRows per table. | 
+| Table schema size | 1 MB | No | The maximum size of the schema of a table that PutRows writes to. | 

@@ -243,6 +243,8 @@ You can specify the storage class for the object replicas. By default, Amazon S3
 ...
 ```
 
+Amazon S3 uses the storage class that you specify in the `StorageClass` element of the destination. If you don't specify one, replicas use the storage class of the source object. Replicas don't use the default storage class of the destination bucket. For more information, see [Setting the default storage class for a bucket](bucket-default-storage-class.md).
+
 ### Add multiple destination buckets
 <a name="multiple-destination-buckets-configuration"></a>
 

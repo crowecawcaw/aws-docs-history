@@ -8,6 +8,8 @@ S3 Intelligent-Tiering delivers automatic storage cost savings in three low late
 
 S3 Intelligent-Tiering is the recommended storage class for data with unknown, changing, or unpredictable access patterns, independent of object size or retention period, such as data lakes, data analytics, and new applications.
 
+To store new objects in S3 Intelligent-Tiering, specify the storage class when you upload them, or set S3 Intelligent-Tiering as the default storage class of the bucket. For more information, see [Setting the default storage class for a bucket](bucket-default-storage-class.md). To move existing objects to S3 Intelligent-Tiering, use an S3 Lifecycle configuration. For more information, see [Transitioning objects using Amazon S3 Lifecycle](lifecycle-transition-general-considerations.md).
+
  The S3 Intelligent-Tiering storage class supports all Amazon S3 features, including the following:
 + S3 Inventory, for verifying the access tier of objects
 + S3 Replication, for replicating data to any AWS Region

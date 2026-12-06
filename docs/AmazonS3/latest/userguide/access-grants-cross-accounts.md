@@ -5,7 +5,8 @@
 With S3 Access Grants, you can grant Amazon S3 data access to the following: 
 + AWS Identity and Access Management (IAM) identities within your account
 + IAM identities in other AWS accounts
-+ Directory users or groups in your AWS IAM Identity Center instance
++ Users and groups from your corporate directory who sign in through IAM federation or AWS IAM Identity Center
++ Federated users who share an identity provider attribute, such as `department=Finance`
 
 First, configure cross-account access for the other account. This includes granting access to your S3 Access Grants instance, either by sharing it through AWS Resource Access Manager (AWS RAM) or by using a resource policy. Then, grant access to your S3 data (buckets, prefixes, or objects) by using grants. 
 
@@ -366,3 +367,41 @@ After configuring cross-account access, the user or role in the second account c
 + Calls `ListAccessGrantsInstances` to list the S3 Access Grants instances shared with it through AWS RAM. For more information, see [Get the details of an S3 Access Grants instance](access-grants-instance-view.md).
 + Calls `ListCallerAccessGrants` with `instanceScope` set to `ALL` to list the grants it has access to across its own instance and all instances shared with it through AWS RAM. For more information, see [List the caller's access grants](access-grants-list-grants.md).
 + Requests temporary credentials from S3 Access Grants. With `instanceScope` set to `ALL` on `GetDataAccess`, it can request credentials for a path in any instance shared with it. The account ID in the request no longer needs to be the account that owns the data. For more information on how to make these requests, see [Request access to Amazon S3 data through S3 Access Grants](access-grants-credentials.md).
+
+## Limit where users of your shared instance can sign in from
+<a name="access-grants-cross-accounts-issuer"></a>
+
+Grants for directory users, directory groups, and attributes match values in the session. When you share your S3 Access Grants instance with other accounts, a user in one of those accounts can match a grant if their subject, group name, or attribute value is the same as the identifier in the grant. To allow only users who sign in through sources that you trust, add condition keys to the resource policy of your S3 Access Grants instance. You add the resource policy in Step 2 earlier on this page.
+
+Use two condition keys. `aws:OriginIdentity/Issuer` identifies the identity provider of a user who signs in through IAM federation. For an OIDC provider, the value is your issuer, such as `idp.example.com`. For a SAML provider, the value is the SHA-384 hash of the provider's signing key, which you can get with the IAM `GetSAMLProvider` operation. `aws:IdentityCenterInstanceArn` identifies the AWS IAM Identity Center instance of a user who signs in through IAM Identity Center. You need this second key because sessions for users that you create directly in IAM Identity Center don't include an issuer.
+
+The following example resource policy shares the S3 Access Grants instance in account 111122223333 with account 444455556666. Federated users must come from `idp.example.com`, and IAM Identity Center users must come from instance `ssoins-EXAMPLE`. Requests with no signed-in user, such as requests from IAM roles, include neither key, so the conditions don't limit them. To use this example policy, replace `{{444455556666}}` with the account that you share your instance with, `{{111122223333}}` with your account ID, `{{us-west-2}}` with the Region of your instance, `{{idp.example.com}}` with your issuer, and `{{arn:aws:sso:::instance/ssoins-EXAMPLE}}` with the ARN of your IAM Identity Center instance.
+
+```json
+{
+    "Version": "2012-10-17",		 	 	 
+    "Statement": [
+        {
+            "Sid": "ShareWithTrustedIdentityProvider",
+            "Effect": "Allow",
+            "Principal": {
+                "AWS": "{{444455556666}}"
+            },
+            "Action": [
+                "s3:ListAccessGrants",
+                "s3:ListAccessGrantsLocations",
+                "s3:GetDataAccess",
+                "s3:GetAccessGrantsInstanceForPrefix",
+                "s3:ListCallerAccessGrants"
+            ],
+            "Resource": "arn:aws:s3:{{us-west-2}}:{{111122223333}}:access-grants/default",
+            "Condition": {
+                "StringEqualsIfExists": {
+                    "aws:OriginIdentity/Issuer": "{{idp.example.com}}",
+                    "aws:IdentityCenterInstanceArn": "{{arn:aws:sso:::instance/ssoins-EXAMPLE}}"
+                }
+            }
+        }
+    ]
+}
+```

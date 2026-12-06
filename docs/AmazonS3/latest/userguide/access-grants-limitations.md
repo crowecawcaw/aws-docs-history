@@ -16,6 +16,15 @@ You can register **1,000 S3 Access Grants locations** per S3 Access Grants insta
  **Grant**   
 You can create **100,000 grants** per S3 Access Grants instance. See [Create a grant](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-grant.html).
 
+ **Attribute grant**   
+Each attribute grant contains **1 key and 1 value**. S3 Access Grants matches the key and value exactly, and the comparison is case sensitive. The claim in the identity provider token must contain a single value. Attribute grants match only users who sign in through IAM federation. See [Create grants](access-grants-grant-create.md).
+
+ **Grantee identifier**   
+A grantee identifier can have up to **128 characters**. The allowed characters depend on the grantee type.  
++ Directory user name: letters, digits, spaces, and the characters `_ . : / = + - @`.
++ Directory group name: any characters that AWS IAM Identity Center allows in a group display name, such as `R&D` or `Finance (EU)`.
++ Attribute key and value: up to 128 characters each. A key can contain letters, digits, and the characters `_ . : / + - @`. A value can also contain spaces and `=`.
+
 ## S3 Access Grants AWS Regions
 <a name="access-grants-limitations-regions"></a>
 
@@ -40,6 +49,7 @@ You can create **100,000 grants** per S3 Access Grants instance. See [Create a g
 | ap-southeast-2 | Asia Pacific (Sydney) | 
 | ap-southeast-3 | Asia Pacific (Jakarta) | 
 | ap-southeast-4 | Asia Pacific (Melbourne) | 
+| ap-southeast-5 | Asia Pacific (Malaysia) | 
 | ap-southeast-6 | Asia Pacific (New Zealand) | 
 | ap-southeast-7 | Asia Pacific (Thailand) | 
 | ca-central-1 | Canada (Central) | 
@@ -60,3 +70,5 @@ You can create **100,000 grants** per S3 Access Grants instance. See [Create a g
 | sa-east-1 | South America (São Paulo) | 
 | us-gov-east-1 | AWS GovCloud (US-East) | 
 | us-gov-west-1 | AWS GovCloud (US-West) | 
+| cn-north-1 | China (Beijing) | 
+| cn-northwest-1 | China (Ningxia) | 

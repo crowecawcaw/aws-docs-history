@@ -2,17 +2,18 @@
 
 # VPC connectivity for S3 Tables
 
-All tables in S3 Tables are in the Apache Iceberg format and are made up of two types of S3 objects. These two types of objects are data files which store the data and metadata files which track information about the data files at different points in time. All table bucket, namespace, and table operations (for example, `CreateNamespace`, `CreateTable`, and so on) are routed through an S3 Tables endpoint (`s3tables.region.amazonaws.com`) and all object-level operations that read or write the data and metadata files continue to be routed through an S3 service endpoint (`s3.region.amazonaws.com`). 
+All tables in S3 Tables are in the Apache Iceberg format and are made up of two types of S3 objects. These two types of objects are data files which store the data and metadata files which track information about the data files at different points in time. All table bucket, namespace, and table operations (for example, `CreateNamespace`, `CreateTable`, and so on) are routed through an S3 Tables endpoint (`s3tables.region.amazonaws.com`) and all object-level operations that read or write the data and metadata files continue to be routed through an S3 service endpoint (`s3.region.amazonaws.com`). PutRows requests are routed through the S3 Tables PutRows endpoint (`account-id.putrows.s3tables-data.region.api.aws`).
 
 To access S3 Tables, Amazon S3 supports two types of VPC endpoints by using AWS PrivateLink: gateway endpoints and interface endpoints. A gateway endpoint is a gateway that you specify in your route table to access S3 from your VPC over the AWS network. Interface endpoints extend the functionality of gateway endpoints by using private IP addresses to route requests to Amazon S3 from within your VPC, on premises, or from a VPC in another AWS Region by using VPC peering or AWS Transit Gateway. 
 
-To access S3 Tables from a VPC, we recommend creating two VPC endpoints (one for S3 and the other for S3 Tables). You can create either a gateway or an interface endpoint to route file (object) level operations to S3 and an interface endpoint to route bucket and table-level operations to S3 Tables. You can create and use VPC endpoints for file-level requests using S3. For more information, see [Gateway endpoints](https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html) in the *AWS PrivateLink* User Guide. 
+To access S3 Tables from a VPC, we recommend creating two VPC endpoints (one for S3 and the other for S3 Tables). You can create either a gateway or an interface endpoint to route file (object) level operations to S3 and an interface endpoint to route bucket and table-level operations to S3 Tables. If you write rows with PutRows from your VPC, use a gateway endpoint for Amazon S3. PutRows requests are routed through the Amazon S3 gateway endpoint. Interface endpoints aren't supported for PutRows. You can create and use VPC endpoints for file-level requests using S3. For more information, see [Gateway endpoints](https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html) in the *AWS PrivateLink* User Guide. 
 
 To learn more about using AWS PrivateLink to create and work with endpoints for S3 Tables, see the following topics. To create a VPC interface endpoint, see [Create a VPC endpoint](https://docs.aws.amazon.com/vpc/latest/privatelink/create-interface-endpoint.html#create-interface-endpoint-aws) in the *AWS PrivateLink Guide*.
 
 **Topics**
 + [Creating VPC endpoints for S3 Tables](#s3-tables-endpoints)
 + [Accessing table buckets and tables through endpoints using the AWS CLI](#s3-tables-endpoints-cli-sdks)
++ [Accessing PutRows through a gateway endpoint](#s3-tables-putrows-gateway-endpoint)
 + [Configuring a VPC network when using query engines](#s3-tables-query-engine)
 + [Using the dual-stack endpoints to access tables and table buckets](#s3-tables-dual-stack-endpoints)
 + [Using VPC endpoint policy conditions with table bucket policies](#s3-tables-vpc-endpoint-policies)
@@ -61,6 +62,51 @@ aws s3tables list-table-buckets --endpoint https://{{vpce-0123456afghjipljb-aac}
 aws s3tables list-tables --table-bucket-arn arn:aws:s3tables:{{us-east-1}}:{{123456789301}}:bucket/{{amzn-s3-demo-bucket}} --endpoint https://{{vpce-0123456afghjipljb-aac}}.s3tables.{{us-east-1}}.vpce.amazonaws.com --region {{us-east-1}}
 ```
 
+## Accessing PutRows through a gateway endpoint
+<a name="s3-tables-putrows-gateway-endpoint"></a>
+
+To write rows with PutRows from a VPC without an internet gateway or NAT device, use a gateway endpoint for Amazon S3 (`com.amazonaws.{{region}}.s3`) and associate it with the route tables of the subnets where your producers run. If those route tables already have an Amazon S3 gateway endpoint, PutRows requests use it, and you don't need to create another endpoint. Requests to the PutRows endpoint from those subnets are routed over the AWS network. You don't need to change the endpoint URL in your producers or the AWS SDKs.
+
+When you use an Amazon S3 gateway endpoint with PutRows, note the following:
++ The Amazon S3 gateway endpoint routes PutRows requests and Amazon S3 object requests. Other S3 Tables operations, such as `CreateTable` and `GetChannel`, use the S3 Tables endpoint, and require an interface endpoint for S3 Tables.
++ A gateway endpoint supports traffic from resources in the same VPC and Region only. It doesn't support traffic from on premises, from peered VPCs, from other Regions, or through AWS Transit Gateway.
++ Gateway endpoints are available at no additional charge.
+
+The following example creates a gateway endpoint for Amazon S3, which PutRows uses, and associates it with a route table. Replace the {{user input placeholders}} with your own information.
+
+```
+aws ec2 create-vpc-endpoint \
+  --vpc-id {{vpc-1a2b3c4d}} \
+  --vpc-endpoint-type Gateway \
+  --service-name com.amazonaws.{{us-east-1}}.s3 \
+  --route-table-ids {{rtb-11aa22bb}} \
+  --region {{us-east-1}}
+```
+
+You can attach an endpoint policy to the gateway endpoint to control which tables producers in your VPC can write to. The endpoint policy applies to all traffic through the Amazon S3 gateway endpoint, including Amazon S3 object requests, so make sure that it also allows the Amazon S3 access that your VPC needs. The following example policy statement allows PutRows only on the tables in a specific table bucket.
+
+```json
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "AllowPutRowsToSpecificBucket",
+            "Principal": "*",
+            "Action": [
+                "s3tables:GetTableData",
+                "s3tables:PutTableData",
+                "s3tables:GetTableMetadataLocation",
+                "s3tables:UpdateTableMetadataLocation"
+            ],
+            "Effect": "Allow",
+            "Resource": "arn:aws:s3tables:{{us-east-1}}:{{111122223333}}:bucket/{{amzn-s3-demo-bucket}}/table/*"
+        }
+    ]
+}
+```
+
+For more information about gateway endpoints, see [Gateway endpoints](https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html) in the *AWS PrivateLink Guide*. For more information about PutRows, see [Directly ingest data into S3 Tables using PutRows](s3-tables-putrows.md).
+
 ## Configuring a VPC network when using query engines
 <a name="s3-tables-query-engine"></a>
 
@@ -71,6 +117,8 @@ Use the following steps to configure a VPC network when using query engines.
 1.  For table and table bucket level operations that route to S3 Tables, create a new interface endpoint. For more information, see [Access an AWS service using an interface VPC endpoint](https://docs.aws.amazon.com/vpc/latest/privatelink/create-interface-endpoint.html#create-interface-endpoint-aws).
 
 1.  For all object level operations that route to Amazon S3, create a gateway endpoint or a interface endpoint. For more information on gateway endpoints, see [Create a gateway endpoint](https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html#create-gateway-endpoint-s3).
+
+1. If producers in your VPC write rows with PutRows, make sure that their subnets' route tables are associated with a gateway endpoint for Amazon S3. You can use the same gateway endpoint as in step 3. For more information, see [Accessing PutRows through a gateway endpoint](#s3-tables-putrows-gateway-endpoint).
 
 1.  Next, configure your data resources and launch an Amazon EMR cluster. For more information, see [Getting started with Amazon EMR](https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-gs.html).
 

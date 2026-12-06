@@ -18,7 +18,7 @@ You can specify SSE-KMS as the default encryption type when you create a new tab
  When you specify SSE-KMS as the default encryption type, the key you use for encryption must allow access to the S3 Tables maintenance service principal. If the maintenance service principal does not have access, you will be unable to create tables in that table bucket. For more information, see [Granting the S3 Tables maintenance service principal permissions to your KMS key](s3-tables-kms-permissions.md#tables-kms-maintenance-permissions).
 
 ### Using the AWS CLI
-<a name="w2aac20c35c15b3c17b9b9b1"></a>
+<a name="w2aac20c37c15b3c17b9b9b1"></a>
 
 To use the following example AWS CLI command, replace the {{user input placeholders}} with your own information.
 
@@ -49,7 +49,7 @@ The following permissions are required to create encrypted tables
 + `s3tables:PutTableEncryption`
 
 ## Using the AWS CLI
-<a name="w2aac20c35c15b3c17c13b1"></a>
+<a name="w2aac20c37c15b3c17c13b1"></a>
 
 The following AWS CLI example creates a new table with a basic schema, and encrypts it with a customer managed AWS KMS key. To use the command, replace the {{user input placeholders}} with your own information.
 

@@ -6,7 +6,19 @@ An individual access *grant* in an S3 Access Grants instance allows a specific i
 
 After you [register at least one location](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-location.html) in your S3 Access Grants instance, you can create an access grant.
 
-The grantee can be an IAM user or role or a directory user or group. A directory user is a user from your corporate directory or external identity source that you [associated with your S3 Access Grants instance](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-instance-idc.html). For more information, see [S3 Access Grants and corporate directory identities](access-grants-directory-ids.md). To create a grant for a specific directory user or group from IAM Identity Center, find the GUID that IAM Identity Center uses to identify that user in IAM Identity Center, for example, `a1b2c3d4-5678-90ab-cdef-EXAMPLE11111`. For more information about how to use IAM Identity Center to view user information, see [View user and group assignments](https://docs.aws.amazon.com/singlesignon/latest/userguide/get-started-view-assignments.html) in the *AWS IAM Identity Center user guide*. 
+The grantee can be an IAM user or role, a directory user or group, or an attribute. A directory user or group comes from your corporate directory. Your users can sign in through AWS IAM Identity Center or through IAM federation with your external identity provider (IdP). For more information, see [S3 Access Grants and corporate directory identities](access-grants-directory-ids.md).
+
+For a directory user or group, you enter one identifier. The identifier can be either of the following.
++ A name. For a user, this is the subject that IAM sets from your IdP token, for example, `00u1a2b3c4EXAMPLE`. For a group, this is the group's display name in IAM Identity Center, for example, `finance-analysts`.
++ The ID that IAM Identity Center uses for the user or group, for example, `a1b2c3d4-5678-90ab-cdef-EXAMPLE11111`. For more information about how to view user information in IAM Identity Center, see [View user and group assignments](https://docs.aws.amazon.com/singlesignon/latest/userguide/get-started-view-assignments.html) in the *AWS IAM Identity Center user guide*.
+
+S3 Access Grants stores the identifier exactly as you enter it. When a user requests access, S3 Access Grants matches grants that use the user's name and grants that use the user's IAM Identity Center ID. Matching is exact and case sensitive. Leading zeros, hyphens, and capitalization must match the value in the user's session.
+
+An attribute grant gives access to every federated user whose IdP token contains a specific claim and value. The identifier has the form `aws:TransactionContext/IdentityProvider/{{key}}={{value}}`, for example, `aws:TransactionContext/IdentityProvider/department=Finance`. Each attribute grant contains one key and one value. S3 Access Grants matches the key and value exactly, and the comparison is case sensitive.
+
+S3 Access Grants doesn't check that the identifier belongs to a real user, group, or attribute when you create a grant. A successful request means that S3 Access Grants saved the grant. It doesn't mean that the grant matches a user. For the cases where a saved grant doesn't match, see [Why a saved grant might not give access](#access-grants-grant-create-no-match).
+
+An application-scoped grant limits a grant to one IAM Identity Center application. Application-scoped grants match only users who sign in through an IAM Identity Center instance that isn't opted in to the [simplified experience for trusted identity propagation](https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.html). With the simplified experience, IAM Identity Center adds the user's identity to each AWS session. Application-scoped grants don't match users who sign in through IAM federation or through an IAM Identity Center instance that is opted in to the simplified experience. You can create an application-scoped grant only for a directory user or group, and only if your S3 Access Grants instance is associated with an IAM Identity Center instance that isn't opted in. Otherwise, `CreateAccessGrant` rejects the request and the grant isn't created. You can create application-scoped grants in the Amazon S3 console, the AWS CLI, the Amazon S3 REST API, or the AWS SDKs.
 
 You can grant access to a bucket, a prefix, or an object. A prefix in Amazon S3 is a string of characters in the beginning of an object key name that is used to organize objects within a bucket. This can be any string of allowed characters, for example, object key names in your bucket that start with the `engineering/` prefix. 
 
@@ -31,6 +43,31 @@ If you need to create an access grant that grants access to only one object, you
 You cannot create a grant to a bucket if the bucket does not yet exist. However, you can create a grant to a prefix that does not yet exist. 
 For the maximum number of grants that you can create in your S3 Access Grants instance, see [S3 Access Grants limitations](access-grants-limitations.md).
 
+## Why a saved grant might not give access
+<a name="access-grants-grant-create-no-match"></a>
+
+When you create a grant, S3 Access Grants doesn't check that the identifier belongs to a real user, group, or attribute. A successful request means that the grant is saved. It doesn't mean that the grant matches anyone. If a user can't get the access that you expect, check for the following causes.
+
+### The identifier doesn't match the user's session
+<a name="access-grants-grant-create-no-match-identifier"></a>
+
+S3 Access Grants compares identifiers exactly, and the comparison is case sensitive. A grant doesn't match when:
++ The value is different in any way. For example, the grant uses `00U1A2B3C4EXAMPLE` but the session has `00u1a2b3c4EXAMPLE`. Update the grant to match the value that your identity provider sends.
++ You changed which identity provider claim IAM maps to the subject, for example, from email to an immutable user ID. Grants on the old values stop matching. Create new grants that use the new values.
+
+### Some grants work only with certain sign-in methods
+<a name="access-grants-grant-create-no-match-signin"></a>
+
+Some grants rely on information that only certain sign-in methods include in the user's session, such as group membership or identity provider attributes. If the session doesn't include that information, the grant doesn't match.
+
+For users who sign in through IAM federation:
++ If the IAM identity provider isn't linked to an IAM Identity Center directory, the session has no group membership and no IAM Identity Center user ID. Group grants and grants that use an IAM Identity Center user or group ID don't match. Grant access by user name or attribute instead, or link the IAM identity provider to an IAM Identity Center directory.
++ If the user's subject isn't a user name in IAM Identity Center, S3 Access Grants denies the request, and no grant applies, not even grants for the IAM role. This applies when the IAM identity provider is linked to a directory. To fix this, add the user to IAM Identity Center with a user name that matches their subject.
+
+Attribute grants match only sessions that your application gets through IAM federation, with `AssumeRoleWithWebIdentity` or `AssumeRoleWithSAML`. IAM adds the claims from the identity provider's token, such as `department=Finance`, to these sessions, including when the IAM identity provider is linked to an IAM Identity Center directory. Sessions that your application gets through IAM Identity Center don't include these claims, even when IAM Identity Center uses the same external identity provider as its identity source. For users whose sessions come from IAM Identity Center, grant access by user name or group.
+
+To see which grants match each sign-in type, see [Which grants match each sign-in type](access-grants-directory-ids.md#access-grants-directory-ids-matching).
+
 You can create an access grant by using the Amazon S3 console, AWS CLI, the Amazon S3 REST API, and AWS SDKs.
 
 ## Using the S3 console
@@ -52,9 +89,14 @@ You can create an access grant by using the Amazon S3 console, AWS CLI, the Amaz
 
    1. Under **Permissions and access**, select the **Permission** level, either **Read**, **Write**, or both. 
 
-      Then choose the **Grantee type**. If you have added your corporate directory to IAM Identity Center and associated this IAM Identity Center instance with your S3 Access Grants instance, you can choose **Directory identity from IAM Identity Center**. If you choose this option, get the ID of the user or group from IAM Identity Center and enter it in this section. 
+      Then choose the **Grantee identifier type**.
+      + To grant access to a user from your corporate directory, choose **Directory user**. For **Subject**, enter the user's subject exactly as your identity provider sends it.
+      + To grant access to a group, choose **Directory group**. For **Group name**, enter the group name exactly as it appears in IAM Identity Center.
+      + To grant access to federated users who share an identity provider attribute, choose **Attribute**. Under **Runtime claim**, enter the **Key** and **Value**, for example, `department` and `Finance`. Values are case sensitive.
 
-      If the **Grantee type** is an IAM user or role, choose **IAM principal**. Under **IAM principal type**, choose **User** or **Role**. Then, under **IAM principal user**, either choose from the list or enter the identity's ID. 
+      (Optional) For a directory user or group, you can limit the grant to one IAM Identity Center application by entering its application ARN. You can use an application ARN only if your S3 Access Grants instance is associated with an IAM Identity Center instance that isn't opted in to the simplified experience. If you leave the application ARN empty, the grant applies to requests from any application.
+
+      If the **Grantee identifier type** is an IAM user or role, choose **IAM principal**. Under **IAM principal type**, choose **User** or **Role**. Then, under **IAM principal user**, either choose from the list or enter the identity's ID. 
 
    1. To create the S3 Access Grants grant, choose **Next** or **Create grant**.
 
@@ -69,7 +111,7 @@ You can create an access grant by using the Amazon S3 console, AWS CLI, the Amaz
 
 To install the AWS CLI, see [Installing the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) in the *AWS Command Line Interface User Guide*. 
 
-The following examples show how to create an access grant request for an IAM principal and how to create an access grant request for a corporate directory user or group. 
+The following examples show how to create an access grant request for an IAM principal, a corporate directory user or group, and an attribute. 
 
 To use the following example commands, replace the `{{user input placeholders}}` with your own information.
 
@@ -84,7 +126,7 @@ aws s3control create-access-grant \
 --access-grants-location-id {{a1b2c3d4-5678-90ab-cdef-EXAMPLE22222}} \
 --access-grants-location-configuration {{S3SubPrefix=prefixB*}} \
 --permission {{READ}} \
---grantee GranteeType={{IAM}},GranteeIdentifier=arn:aws:iam::{{123456789012}}:{{user}}/{{data-consumer-3}}
+--grantee GranteeType={{IAM}},GranteeIdentifier=arn:aws:iam::{{111122223333}}:{{user}}/{{data-consumer-3}}
 ```
 
 **Example Create an access grant response**  
@@ -106,11 +148,32 @@ aws s3control create-access-grant \
 }
 ```
 
-**Create an access grant request for a directory user or group**  
-To create an access grant request for a directory user or group, you must first get the GUID for the directory user or group by running one of the following commands.
+**Example Create an access grant for a directory user by name**  
+The grantee type is `DIRECTORY_USER` and the grantee identifier is the name that your IdP sends for the user. For a group, use `DIRECTORY_GROUP` and the group name.  
 
-**Example Get a GUID for a directory user or group**  
-You can find the GUID of an IAM Identity Center user through the IAM Identity Center console or by using the AWS CLI or AWS SDKs. The following command lists the users in he specified IAM Identity Center instance, with their names and identifiers.  
+```
+aws s3control create-access-grant \
+--account-id {{111122223333}} \
+--access-grants-location-id {{default}} \
+--access-grants-location-configuration S3SubPrefix="{{{{amzn-s3-demo-bucket}}/finance/*}}" \
+--permission {{READ}} \
+--grantee GranteeType={{DIRECTORY_USER}},GranteeIdentifier={{00u1a2b3c4EXAMPLE}}
+```
+
+**Example Create an access grant for an attribute**  
+The grantee type is `ATTRIBUTE` and the grantee identifier is the IdP claim and its value.  
+
+```
+aws s3control create-access-grant \
+--account-id {{111122223333}} \
+--access-grants-location-id {{default}} \
+--access-grants-location-configuration S3SubPrefix="{{{{amzn-s3-demo-bucket}}/finance/*}}" \
+--permission {{READ}} \
+--grantee GranteeType=ATTRIBUTE,GranteeIdentifier="aws:TransactionContext/IdentityProvider/{{department}}={{Finance}}"
+```
+
+**Example Get an IAM Identity Center ID for a directory user or group**  
+To create a grant with an IAM Identity Center ID instead of a name, first get the ID. You can find the ID of an IAM Identity Center user through the IAM Identity Center console or by using the AWS CLI or AWS SDKs. The following command lists the users in the specified IAM Identity Center instance, with their names and identifiers.  
 
 ```
 aws identitystore list-users --identity-store-id {{d-1a2b3c4d1234}} 
@@ -121,12 +184,12 @@ This command lists the groups in the specified IAM Identity Center instance.
 aws identitystore list-groups --identity-store-id {{d-1a2b3c4d1234}}
 ```
 
-**Example Create an access grant for a directory user or group**  
-This command is similar to creating a grant for IAM users or roles, except the grantee type is `DIRECTORY_USER` or `DIRECTORY_GROUP`, and the grantee identifier is the GUID for the directory user or group.  
+**Example Create an access grant for a directory user or group by IAM Identity Center ID**  
+This command is similar to creating a grant for IAM users or roles, except the grantee type is `DIRECTORY_USER` or `DIRECTORY_GROUP`, and the grantee identifier is the IAM Identity Center ID for the directory user or group.  
 
 ```
 aws s3control create-access-grant \
---account-id {{123456789012}} \
+--account-id {{111122223333}} \
 --access-grants-location-id {{default}} \
 --access-grants-location-configuration {{S3SubPrefix="{{amzn-s3-demo-bucket}}/rafael/*}}" \
 --permission {{READWRITE}} \

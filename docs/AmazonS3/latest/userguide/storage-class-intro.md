@@ -14,6 +14,7 @@ The following sections provide details of the various storage classes and how to
 + [Storage class for Amazon S3 on Outposts](#s3-outposts)
 + [Comparing the Amazon S3 storage classes](#sc-compare)
 + [Setting the storage class of an object](sc-howtoset.md)
++ [Setting the default storage class for a bucket](bucket-default-storage-class.md)
 + [Amazon S3 analytics – Storage Class Analysis](analytics-storage-class.md)
 + [Managing storage costs with Amazon S3 Intelligent-Tiering](intelligent-tiering.md)
 + [Understanding S3 Glacier storage classes for long-term data storage](glacier-storage-classes.md)
@@ -23,7 +24,7 @@ The following sections provide details of the various storage classes and how to
 <a name="sc-freq-data-access"></a>
 
 For performance-sensitive use cases (those that require millisecond access time) and frequently accessed data, Amazon S3 provides the following storage classes:
-+ **S3 Standard** (`STANDARD`) – The default storage class. If you don't specify the storage class when you upload an object, Amazon S3 assigns the S3 Standard storage class. To help you optimize costs between S3 Standard and S3 Standard-IA you can use [Amazon S3 analytics – Storage Class Analysis](analytics-storage-class.md).
++ **S3 Standard** (`STANDARD`) – The default storage class. Amazon S3 assigns the S3 Standard storage class when you don't specify a storage class on upload and you haven't set a different default storage class for the bucket. For more information, see [Setting the default storage class for a bucket](bucket-default-storage-class.md). To help you optimize costs between S3 Standard and S3 Standard-IA you can use [Amazon S3 analytics – Storage Class Analysis](analytics-storage-class.md).
 + **S3 Express One Zone** (`EXPRESS_ONEZONE`) – Amazon S3 Express One Zone is a high-performance, single-zone Amazon S3 storage class that is purpose-built to deliver consistent, single-digit millisecond data access for your most latency-sensitive applications. S3 Express One Zone is the lowest latency cloud object storage class available today, with data access speed up to 10x faster and with request costs 50 percent lower than S3 Standard. With S3 Express One Zone, your data is redundantly stored on multiple devices within a single Availability Zone. For more information, see [S3 Express One Zone](directory-bucket-high-performance.md#s3-express-one-zone).
 + **Reduced Redundancy Storage ** (`REDUCED_REDUNDANCY`) – The Reduced Redundancy Storage (RRS) class is designed for noncritical, reproducible data that can be stored with less redundancy than the S3 Standard storage class.
 **Important**  

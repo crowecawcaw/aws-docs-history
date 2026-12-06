@@ -17,6 +17,8 @@ We recommend that you use multipart upload in the following ways:
 **Note**  
 For more information about using the Amazon S3 Express One Zone storage class with directory buckets, see [S3 Express One Zone](directory-bucket-high-performance.md#s3-express-one-zone) and [Working with directory buckets](directory-buckets-overview.md). For more information about using multipart upload with S3 Express One Zone and directory buckets, see [Using multipart uploads with directory buckets](s3-express-using-multipart-upload.md).
 
+You can read multipart upload objects after they are complete. You can also read individual parts of an in-progress multipart upload before the full object finishes uploading, so you can start processing data sooner in your end-to-end pipelines. For more information, see [Downloading objects](download-objects.md).
+
 ## Multipart upload process
 <a name="mpu-process"></a>
 
@@ -115,6 +117,7 @@ For a multipart upload walkthrough that uses AWS Lambda functions, see [Uploadin
 + [Complete Multipart Upload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html)
 + [Abort Multipart Upload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_AbortMultipartUpload.html)
 + [List Parts](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListParts.html)
++ [Get Part](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetPart.html)
 + [List Multipart Uploads](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListMultipartUploads.html)
 
 ## AWS Command Line Interface support for multipart upload
@@ -127,6 +130,7 @@ The following topics in the AWS Command Line Interface describe the operations f
 + [Complete Multipart Upload](https://docs.aws.amazon.com/cli/latest/reference/s3api/complete-multipart-upload.html)
 + [Abort Multipart Upload](https://docs.aws.amazon.com/cli/latest/reference/s3api/abort-multipart-upload.html)
 + [List Parts](https://docs.aws.amazon.com/cli/latest/reference/s3api/list-parts.html)
++ [Get Part](https://docs.aws.amazon.com/cli/latest/reference/s3api/get-part.html)
 + [List Multipart Uploads](https://docs.aws.amazon.com/cli/latest/reference/s3api/list-multipart-uploads.html)
 
 ## AWS SDK support for multipart upload
@@ -141,6 +145,7 @@ You can use an AWS SDKs to upload an object in parts. For a list of AWS SDKs sup
 + [Complete Multipart Upload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html)
 + [Abort Multipart Upload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_AbortMultipartUpload.html)
 + [List Parts](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListParts.html)
++ [Get Part](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetPart.html)
 + [List Multipart Uploads](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListMultipartUploads.html)
 
 ## Multipart upload API and permissions
@@ -159,6 +164,7 @@ You must have the necessary permissions to use the multipart upload operations. 
 | Complete Multipart Upload | You must be allowed to perform the `s3:PutObject` action on an object to complete a multipart upload. <br />The bucket owner must allow the initiator to perform the `s3:PutObject` action on an object in order for the initiator to complete a multipart upload for that object. | 
 | Stop Multipart Upload | You must be allowed to perform the `s3:AbortMultipartUpload` action to stop a multipart upload. <br />By default, the bucket owner and the initiator of the multipart upload are allowed to perform this action as a part of IAM and S3 bucket polices. If the initiator is an IAM user, that user's AWS account is also allowed to stop that multipart upload. With VPC endpoint policies, the initiator of the multipart upload doesn't automatically gain the permission to perform the `s3:AbortMultipartUpload` action.<br />In addition to these defaults, the bucket owner can allow other principals to perform the `s3:AbortMultipartUpload` action on an object. The bucket owner can deny any principal the ability to perform the `s3:AbortMultipartUpload` action. | 
 | List Parts | You must be allowed to perform the `s3:ListMultipartUploadParts` action to list parts in a multipart upload.<br />By default, the bucket owner has permission to list parts for any multipart upload to the bucket. The initiator of the multipart upload has the permission to list parts of the specific multipart upload. If the multipart upload initiator is an IAM user, the AWS account controlling that IAM user also has permission to list parts of that upload.<br /> In addition to these defaults, the bucket owner can allow other principals to perform the `s3:ListMultipartUploadParts` action on an object. The bucket owner can also deny any principal the ability to perform the `s3:ListMultipartUploadParts` action. | 
+| Get Part | To read a part of a completed multipart upload using `GetPart` or `GetObject`, you must have the `s3:GetObject` action permission on the object (or `s3:GetObjectVersion`, if the multipart upload was initiated in a bucket with versioning enabled). To read a part of an in-progress multipart upload, you must also have the `s3:GetIncompleteUpload` action. | 
 | List Multipart Uploads | You must be allowed to perform the `s3:ListBucketMultipartUploads` action on a bucket to list multipart uploads in progress to that bucket.<br />In addition to the default, the bucket owner can allow other principals to perform the `s3:ListBucketMultipartUploads` action on the bucket. | 
 | AWS KMS Encrypt and Decrypt related permissions | To perform a multipart upload with encryption using an AWS Key Management Service (AWS KMS) KMS key, the requester must have the following permissions:+  The `kms:Decrypt` and `kms:GenerateDataKey` actions on the key. <br />+  The `kms:GenerateDataKey` action for the [CreateMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html) API. <br />+  The `kms:Decrypt` action on the [UploadPart](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPart.html) and [UploadPartCopy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html) APIs. <br /> These permissions are required because Amazon S3 must decrypt and read data from the encrypted file parts before it completes the multipart upload. The `kms:Decrypt` permission, and the server-side encryption with customer-provided encryption keys, are also required for you to obtain an object's checksum value. If you don't have these required permissions when you use the [CompleteMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html) API, the object is created without a checksum value.<br />If your IAM user or role is in the same AWS account as the KMS key, then validate that you have permissions on both the key and IAM policies. If your IAM user or role belongs to a different account than the KMS key, then you must have the permissions on both the key policy and your IAM user or role. | 
 | SSE-C (server-side encryption with customer-provided encryption keys) | When you use the [CompleteMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html) API, you must provide the SSE-C (server-side encryption with customer-provided encryption keys), or your object will be created without a checksum, and no checksum value is returned. | 

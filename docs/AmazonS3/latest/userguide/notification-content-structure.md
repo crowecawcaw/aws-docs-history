@@ -16,7 +16,7 @@ The maximum size of an event notification message is 64 KB. When using Amazon SQ
 {  
    "Records":[  
       {  
-         "eventVersion":"2.6",
+         "eventVersion":"2.7",
          "eventSource":"aws:s3",
          "awsRegion":"us-west-2",
          "eventTime":"{{The time, in ISO-8601 format (for example, 1970-01-01T00:00:00.000Z) when Amazon S3 finished processing the request}}",
@@ -61,6 +61,12 @@ The maximum size of an event notification message is 64 KB. When using Amazon SQ
             "retainUntilDate": "{{The date, in ISO-8601 format, until which the object is retained}}",
             "eventHold": "{{The event hold state after the change: ON or OFF; present for event-hold operations}}",
             "eventHoldDuration": "{{The event hold duration after the change, as {"days": N} or {"years": N}. Present when an event hold duration is set or modified.}}"
+         },
+         "multipartUploadEventData": {
+            "uploadId": "{{The multipart upload ID; present for the s3:MultipartUpload:PartUploaded, s3:MultipartUpload:PartCopied, and s3:MultipartUpload:Aborted events and the s3:ObjectCreated:CompleteMultipartUpload event}}",
+            "partNumber": "{{The part number; present for the s3:MultipartUpload:PartUploaded and s3:MultipartUpload:PartCopied events}}",
+            "partSize": "{{The size of the uploaded part, in bytes; present for the s3:MultipartUpload:PartUploaded and s3:MultipartUpload:PartCopied events}}",
+            "partETag": "{{The entity tag (ETag) of the uploaded part; present for the s3:MultipartUpload:PartUploaded and s3:MultipartUpload:PartCopied events}}"
          }
       }
    ]
@@ -96,6 +102,7 @@ Note the following about the event message structure:
 + The `objectAnnotation` key value is only visible for annotation events (`ObjectAnnotation:Put` and `ObjectAnnotation:Delete`). It contains an array with the annotation `name`, `size` (Put events only), and `eTag` (Put events only).
 + For `ObjectCreated:Copy` events, the `object` block includes a `hasObjectAnnotation` boolean field that indicates whether the copied object has annotations.
 + The `objectRetentionEventData` key value is only visible for Object Lock retention events (`ObjectRetention:Put`). It contains the object's Object Lock retention state after the change. The `mode` and `retainUntilDate` fields are always present. The `eventHold` field (`ON` or `OFF`) is present for event-hold operations, and `eventHoldDuration` is present when an event hold duration is set or modified.
++ For the `s3:MultipartUpload:PartUploaded` and `s3:MultipartUpload:PartCopied` events, the `multipartUploadEventData` block includes `uploadId`, `partNumber`, `partSize`, and `partETag`. For the `s3:MultipartUpload:Aborted` event and the `s3:ObjectCreated:CompleteMultipartUpload` event, the `multipartUploadEventData` block includes only `uploadId`.
 
 ## Example messages
 <a name="notification-content-structure-examples"></a>
@@ -126,7 +133,7 @@ The following is an example of a message that Amazon S3 sends to publish an `s3:
  1. {  
  2.    "Records":[  
  3.       {  
- 4.          "eventVersion":"2.6",
+ 4.          "eventVersion":"2.7",
  5.          "eventSource":"aws:s3",
  6.          "awsRegion":"us-west-2",
  7.          "eventTime":"1970-01-01T00:00:00.000Z",

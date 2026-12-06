@@ -113,7 +113,7 @@ Objects in S3 Express One Zone are automatically encrypted by server-side encryp
 
 S3 Express One Zone offers you the option to choose the checksum algorithm that is used to validate your data during upload or download. You can select one of the following Secure Hash Algorithms (SHA) or Cyclic Redundancy Check (CRC) data-integrity check algorithms: CRC32, CRC32C, SHA-1, and SHA-256. MD5-based checksums are not supported with the S3 Express One Zone storage class. 
 
-For more information, see [S3 additional checksum best practices](s3-express-optimizing-performance.md#s3-express-optimizing-performance-checksums).
+For more information, see [Use CRC32 or CRC32C for the best performance](s3-express-optimizing-performance.md#s3-express-optimizing-performance-checksums).
 
 ### AWS Signature Version 4 (SigV4)
 <a name="s3-express-features-sigv4"></a>
@@ -150,4 +150,4 @@ For more information about working with the S3 Express One Zone storage class an
 + [Networking for directory buckets in an Availability Zone](directory-bucket-az-networking.md)
 + [Creating directory buckets in an Availability Zone](directory-bucket-create.md)
 + [Regional and Zonal endpoints for directory buckets in an Availability Zone](endpoint-directory-buckets-AZ.md)
-+ [Optimizing S3 Express One Zone performance](s3-express-performance.md)
++ [Optimizing S3 Express One Zone performance](s3-express-optimizing-performance.md)

@@ -4,7 +4,9 @@
 
 AWS managed table buckets are specialized Amazon S3 table buckets designed to store AWS managed tables, such as [S3 Metadata](metadata-tables-overview.md) journal and live inventory tables. Unlike customer-managed table buckets that you create and manage directly, AWS managed table buckets are automatically provisioned by AWS when you configure features that require AWS managed tables. When managed tables are created, they belong to a predefined namespace that's based on the name of the source bucket. This predefined namespace can't be modified. 
 
-Each AWS account has one AWS managed table bucket per Region, following the naming convention `aws-s3`. This bucket serves as a centralized location for all managed tables associated with your account's resources in that Region.
+AWS managed table buckets have fixed names that AWS sets, such as `aws-s3` for S3 Metadata tables, `aws-emr` for Amazon EMR system tables, and `aws-catalog` for resource system tables.
+
+AWS managed table buckets also store system tables from other AWS services. For more information, see [Working with system tables](working-with-system-tables.md).
 
 The following table compares AWS managed table buckets with customer-managed table buckets.
 
@@ -12,7 +14,7 @@ The following table compares AWS managed table buckets with customer-managed tab
 | **Feature** | **AWS managed table buckets** | **Customer-managed table buckets** | 
 | --- | --- | --- | 
 | Creation | Automatically created by AWS services | You create these manually | 
-| Naming | Use a standard naming convention (aws-s3) | You define your own names | 
+| Naming | Use fixed names set by AWS, such as aws-s3, aws-emr, or aws-catalog | You define your own names | 
 | Table creation | Only AWS services can create tables | You can create tables | 
 | Namespace control | You can't create or delete namespaces (all tables belong to a fixed namespace) | You can create and delete namespaces | 
 | Access | Read-only access | Full access | 

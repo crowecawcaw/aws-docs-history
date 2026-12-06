@@ -62,6 +62,18 @@ Request metrics are published only when all three dimensions (`TableBucketName`,
 | FirstByteLatency | The per-request time from the complete request being received to when the response starts being returned. | Milliseconds | Sum | 1-minute | 
 | TotalRequestLatency | The elapsed per-request time from the first byte received to the last byte sent. | Milliseconds | Sum | 1-minute | 
 
+## PutRows metrics in CloudWatch
+<a name="s3-tables-putrows-metrics"></a>
+
+The `AWS/S3/Tables` namespace includes the following PutRows metric. You can filter this metric by table bucket, namespace, table, or channel.
+
+
+**PutRows metrics**  
+
+| Metric Name | Description | Units | Statistics | Granularity | 
+| --- | --- | --- | --- | --- | 
+| PutRowsCommitBlocked | Reports a value of 1 while S3 Tables can't commit the rows that PutRows accepted for a channel, because of an issue that you can fix, such as a disabled or revoked AWS KMS key. No data is reported while commits succeed. To find the cause, call GetChannel. | Count | Sum | 1-minute | 
+
 ## S3 Tables dimensions in CloudWatch
 <a name="s3-tables-dimensions"></a>
 
@@ -75,3 +87,4 @@ The following dimensions are used to filter S3 Tables metrics.
 | TableBucketName | The name of the Amazon S3 table bucket | my-table-bucket | 
 | Namespace | The namespace within the table bucket that contains one or more tables | my-department | 
 | TableName | The name of a specific table within a namespace | transactions | 
+| ChannelId | The PutRows channel for a table. Used only by PutRows metrics. | default | 

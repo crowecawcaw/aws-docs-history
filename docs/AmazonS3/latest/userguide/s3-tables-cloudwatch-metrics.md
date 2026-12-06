@@ -17,6 +17,9 @@ Monitor S3 Tables requests to quickly identify and act on operational issues. Th
 + latency measurements
 + error rates
 
+**PutRows metrics**  
+Monitor the health of data ingestion for tables that you write to with PutRows. These metrics tell you when S3 Tables can't commit the rows that PutRows accepted for a table because of an issue that you can fix, such as a disabled AWS KMS key. PutRows metrics are reported once every minute and are provided for all tables that PutRows writes to. You don't need to turn on request metrics to receive them.
+
 **Note**  
 **Best-effort CloudWatch metrics delivery**  
 CloudWatch metrics are delivered on a best-effort basis. Most requests for an Amazon S3 object that have request metrics result in a data point being sent to CloudWatch.  

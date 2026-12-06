@@ -19,3 +19,4 @@ Using Amazon CloudWatch alarms, you watch a single metric over a time period tha
 + [Logging with AWS CloudTrail for S3 Tables](s3-tables-logging.md)
 + [Logging requests for S3 Tables using server access logging](s3-tables-server-logs.md)
 + [Monitoring metrics with Amazon CloudWatch](s3-tables-cloudwatch-metrics.md)
++ [Gaining visibility into your S3 Tables storage activity and usage with Amazon S3 Storage Lens for Tables](s3-tables-storage-lens.md)

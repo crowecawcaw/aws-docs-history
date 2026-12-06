@@ -17,6 +17,7 @@
 + [Monitoring and auditing S3 Files](s3-files-monitoring-logging.md)
 + [Performance specifications](s3-files-performance.md)
 + [Security for S3 Files](s3-files-security.md)
++ [Connecting to your file system over VPC mount targets and S3 Files Endpoints](s3-files-networking.md)
 + [How S3 Files is metered](s3-files-metering.md)
 + [S3 Files best practices](s3-files-best-practices.md)
 + [Unsupported features, limits, and quotas](s3-files-quotas.md)

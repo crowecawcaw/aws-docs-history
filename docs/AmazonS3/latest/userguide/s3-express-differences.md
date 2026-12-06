@@ -19,7 +19,7 @@ When using Amazon S3, you can choose the bucket type that best fits your applica
   + For directory buckets, `ListObjectsV2` does not return objects in lexicographical (alphabetical) order. Additionally, prefixes must end in a delimiter and only "/" can be specified as the delimiter. 
   + For directory buckets, `ListObjectsV2` response includes the prefixes that are related only to in-progress multipart uploads.
 + **Deletion behavior** – When you delete an object in a directory bucket, Amazon S3 recursively deletes any empty directories in the object path. For example, if you delete the object key `dir1/dir2/file1.txt`, Amazon S3 deletes `file1.txt`. If the` dir1/` and `dir2/` directories are empty and contain no other objects, Amazon S3 also deletes those directories. 
-+ **ETags and checksums** – Entity tags (ETags) for directory buckets are random alphanumeric strings unique to the object and not MD5 checksums. For more information about using additional checksums with directory buckets, see [S3 additional checksum best practices](s3-express-optimizing-performance.md#s3-express-optimizing-performance-checksums).
++ **ETags and checksums** – Entity tags (ETags) for directory buckets are random alphanumeric strings unique to the object and not MD5 checksums. For more information about using additional checksums with directory buckets, see [Use CRC32 or CRC32C for the best performance](s3-express-optimizing-performance.md#s3-express-optimizing-performance-checksums).
 + **Object keys in `DeleteObjects` requests** 
   + Object keys in `DeleteObjects` requests must contain at least one non-white space character. Strings of all white space characters aren't supported in `DeleteObjects` requests.
   + Object keys in `DeleteObjects` requests cannot contain Unicode control characters, except for the newline (`\n`), tab (`\t`), and carriage return (`\r`) characters.
@@ -66,3 +66,5 @@ The following Amazon S3 features are not supported by directory buckets:
 + Server-side encryption with customer-provided keys (SSE-C)
 + The option to copy an existing bucket's settings when creating a new bucket in the Amazon S3 console
 + Enhanced access denied (HTTP `403 Forbidden`) error messages
++ HTTP
++ SigV2

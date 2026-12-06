@@ -175,7 +175,7 @@ If you are using an interactive notebook session with AWS Glue 5.0, specify the 
 ------
 
 ### Sample scripts
-<a name="w2aac20c25c29c19c13"></a>
+<a name="w2aac20c25c31c19c13"></a>
 
 The following example PySpark scripts can be used to test querying S3 tables with an AWS Glue job. These scripts connect to your table bucket and runs queries to: create a new namespace, create a sample table, insert data into the table, and return the table data. To use the scripts, replace the {{placeholder values}} with the information for you own table bucket.
 
