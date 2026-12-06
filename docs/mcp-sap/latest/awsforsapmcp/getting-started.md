@@ -54,12 +54,26 @@ The MCP Server supports SAP S/4HANA, SAP ERP Central Component (ECC), and SAP Su
 ## Network Prerequisites
 <a name="network-prerequisites"></a>
 + Allow outbound HTTPS access from the Amazon Bedrock AgentCore Runtime elastic network interface (ENI) to the SAP system. If traffic flows through an Application Load Balancer (ALB) or Network Load Balancer (NLB), allow outbound HTTPS access to that ALB or NLB instead.
-+ Allow outbound HTTPS access from Amazon Bedrock AgentCore Runtime to AWS services such as AWS Secrets Manager, Amazon S3, and Amazon Bedrock AgentCore Identity. Because these service endpoints are public, the private subnet where Amazon Bedrock AgentCore Runtime runs must provide internet access through a NAT Gateway. As an alternative, you can use VPC endpoints to access these services privately.
++ Allow outbound HTTPS access from Amazon Bedrock AgentCore Runtime to AWS services such as AWS Secrets Manager, Amazon S3, and Amazon Bedrock AgentCore Identity. Because these service endpoints are public, the private subnet where Amazon Bedrock AgentCore Runtime runs must provide internet access through a NAT Gateway. As an alternative, you can use VPC endpoints to access these services privately. If your VPC has no internet access, see [VPC endpoints for a VPC without internet access](#vpc-endpoints).
 + Inbound connectivity on HTTPS (443) port from the MCP client (AI agent) to Amazon Bedrock AgentCore Runtime.
 + For detailed prerequisites, refer to the Amazon Bedrock AgentCore documentation:
   +  [AgentCore Runtime](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html) 
   +  [AgentCore Identity](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html) 
   +  [AgentCore VPC configuration](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-vpc.html) 
+
+## VPC endpoints for a VPC without internet access
+<a name="vpc-endpoints"></a>
+
+If your VPC has no internet access, create the VPC endpoints that every Amazon Bedrock AgentCore Runtime requires. For the list, see [Required VPC endpoints](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-vpc.html#agentcore-required-endpoints).
+
+The AWS for SAP MCP Server needs these additional VPC endpoints.
++ Basic Authentication:
+  + Secrets Manager endpoint: `com.amazonaws.<region>.secretsmanager` 
++ Any OAuth flow (M2M, User Federation, or On-Behalf-Of Token Exchange):
+  + AgentCore control endpoint: `com.amazonaws.<region>.bedrock-agentcore-control` 
+  + AgentCore endpoint: `com.amazonaws.<region>.bedrock-agentcore` 
++  **MCP Server Log Level** set to `DEBUG`:
+  + Amazon Bedrock Runtime endpoint: `com.amazonaws.<region>.bedrock-runtime` 
 
 ## Authentication Prerequisites
 <a name="auth-prerequisites"></a>
