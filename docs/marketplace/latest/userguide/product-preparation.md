@@ -44,6 +44,8 @@ The following table lists the methods that you can use to deliver software produ
 | Data as a Service (DaaS) | Data as a Service | You can offer data and content that you deliver yourself, for example through an API, a web portal, an Amazon S3 location, or a managed feed. DaaS products support contract, pay as you go, contract with consumption, and free pricing models.<br />For more information, see [DaaS products in AWS Marketplace](daas-products.md). | 
 | Professional services | Professional services | You can offer professional services that support or work with other AWS Marketplace products. | 
 | RTB Fabric module | RTB Fabric Module | You deliver a bid-traffic module that buyers deploy in the AWS RTB Fabric console. Buyers subscribe on AWS Marketplace or from the RTB Fabric console, then deploy your module in RTB Fabric, which verifies the subscription.<br />For more information, see [Products Integrated with AWS Services in AWS Marketplace](additional-product-types.md). | 
+| Premium container images on Amazon ECR Public | ECR Public | You deliver premium container images from your Amazon ECR Public repository. Buyers subscribe on AWS Marketplace, then authenticate to Amazon ECR Public and pull the images. Amazon ECR Public verifies the subscription when the image is pulled.<br />For more information, see [Products Integrated with AWS Services in AWS Marketplace](additional-product-types.md). | 
+| SSE Connect | AWS VPC SSE Connect | You deliver a product that buyers subscribe to on AWS Marketplace and then activate in the AWS VPC SSE Connect console. For contract agreements, you verify the buyer's entitlement by calling `GetEntitlements`. For pay-as-you-go subscriptions, you confirm the subscription from the `License Updated` event (`GetEntitlements` doesn't return pay-as-you-go agreements) and meter usage by calling `BatchMeterUsage`.<br />For more information, see [Products Integrated with AWS Services in AWS Marketplace](additional-product-types.md). | 
 
 ## Designation for products running on AWS
 <a name="designation-delivery-methods"></a>
@@ -63,3 +65,5 @@ Products that are deployed on AWS receive a special designation in the AWS Marke
 | Data-based  | Yes  | 
 | Professional services-based  | No  | 
 | RTB Fabric module  | Yes  | 
+| ECR Public  | Yes  | 
+| SSE Connect  | Only for products that run entirely on AWS. For more information, refer to the [Architecture guidelines](saas-guidelines.md#saas-architecture) later in this guide. | 

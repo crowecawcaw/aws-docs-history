@@ -99,6 +99,4 @@ One of the steps is **Testing and integrations**. It tells you which metering an
 
 When you submit a change to a product, AWS Marketplace creates a request.
 
-To see your requests, in the left navigation pane, under **Build**, choose **Requests**. The **Requests history** table lists them.
-
-Requests are no longer shown on a tab of a product-type page. For more information, see [Managing your requests](requests.md).
+To see a product's requests, open the product and choose the **Change history** tab. To see why a request failed, choose its name. For more information, see [Managing your requests](requests.md).

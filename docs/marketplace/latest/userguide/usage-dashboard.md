@@ -4,7 +4,7 @@
 
 The Usage dashboard provides visualizations and fine-grained data for customers using SaaS and server usage-based products. AWS Marketplace sellers can use this dashboard to track customer consumption across usage-based products to make decisions on product support, pricing, conversion from public to private offers, and product discontinuation. The dashboard provides data from the last 6 months, which is a rolling window.
 
-To open the dashboard, sign in to the [AWS Marketplace Management Portal](https://us-east-1.console.aws.amazon.com/partnercentral/home), choose **Insights**, choose **Sales operations**, then choose the **Usage** tab. 
+To open the dashboard, sign in to [AWS Partner Central](https://us-east-1.console.aws.amazon.com/partnercentral/insights/usage). In the left navigation pane, under **Marketplace insights**, choose **Usage**.
 
 **Note**  
 This dashboard displays usage for all the dimension keys specified at the time of the offer creation. For example, for Amazon Machine Image (AMI) products, dimension keys are instance types, and all instance types specified in the offer appear in this dashboard, even when priced at $0. To see product usage for a dimension that wasn't specified at the time of offer creation, consider republishing the product to include the dimension you need.
@@ -115,7 +115,7 @@ For more information about filtering, see [Exporting data from visuals](https://
 | End user postal code | The billing address postal code associated with the account that used the product. | 
 | Product title | The title of the product. | 
 | Legacy product ID | The legacy unique identifier for the product. | 
-| Product ID | The friendly unique identifier for the product. | 
+| Product ID | If a mapping is available, this column shows the product's legacy ID, such as a globally unique identifier (GUID). Otherwise, it shows the AWS Marketplace product ID, such as `prod-o4grxfafcxxxx`. If neither ID is available, it shows `Not provided`. | 
 | Product code | The existing entitlement product code used to meter the product. This value is also used to join data with a report, or to reference what's provided in AWS Marketplace Metering Service. | 
 | Offer ID | The identifier for the offer that the buyer signed. | 
 | Offer name | The seller-defined name of the offer. | 

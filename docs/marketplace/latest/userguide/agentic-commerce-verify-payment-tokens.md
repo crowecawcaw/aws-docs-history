@@ -19,7 +19,7 @@ Always check the `iss` (issuer) claim. Your endpoint holds keys for two kinds of
 
 1. Verify the token signature with that key. AWS Marketplace signs payment tokens with `ES384`, the Elliptic Curve Digital Signature Algorithm (ECDSA) using P-384 and SHA-384. Reject any token that uses another algorithm.
 
-1. Require the `iss` claim to equal `agentcore-payments.marketplace.amazonaws.com`. Reject any other value. Also require the `aud` claim to equal your endpoint's own issuer value, the `iss` that you put in your quotes. Reject any other value.
+1. Require the `iss` claim to equal `awsmp-agentpay.amazonaws.com`. Reject any other value. Also require the `aud` claim to equal your endpoint's own issuer value, the `iss` that you put in your quotes. Reject any other value.
 
 1. Check the token's time claims, and reject a token that has expired.
 

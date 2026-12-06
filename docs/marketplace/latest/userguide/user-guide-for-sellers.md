@@ -106,5 +106,4 @@ You can complete the following tasks in AWS Partner Central:
 + Initiate an automatic Amazon Machine Image (AMI) scan to detect vulnerabilities. 
 
 **Note**  
-You publish and manage data products in AWS Partner Central, and you prepare their data sets in the AWS Data Exchange console. AWS Data Exchange providers can use AWS Partner Central to register as a seller, request AWS Data Exchange on-boarding, access seller reports, and submit refund requests.  
-RTB Fabric module products can be created in AWS Partner Central or with the AWS Marketplace Catalog API. Sellers use AWS Partner Central for registration, offers, agreements, reports, and refunds.
+You publish and manage data products in AWS Partner Central, and you prepare their data sets in the AWS Data Exchange console. AWS Data Exchange providers can use AWS Partner Central to register as a seller, request AWS Data Exchange on-boarding, access seller reports, and submit refund requests.

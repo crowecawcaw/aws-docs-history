@@ -137,7 +137,7 @@ The offer will be published and extended only if the request succeeds. If the re
 
 Sellers can add call-to-action buttons to their product detail pages. The buttons enable buyers to request private offers and guided product demos. You can add one or both buttons to your product detail pages.
 
-You can use the buttons with Amazon Machine Image (AMI) products, container products, software as a service (SaaS) products, and RTB Fabric module products. This includes AMI products delivered with an AWS CloudFormation template and container products delivered with a Helm chart.
+You can use the buttons with Amazon Machine Image (AMI) products, container products, software as a service (SaaS) products, RTB Fabric module products, ECR Public products, and SSE Connect products. This includes AMI products delivered with an AWS CloudFormation template and container products delivered with a Helm chart.
 
 To use the buttons, you must be eligible to receive AWS referrals through the APN Customer Engagements (ACE) program, which AWS Partner Network (APN) partners use to co-sell with AWS. When buyers request an offer or a demo, they enter their contact details and a description of their use case into a form. AWS evaluates each request when a buyer submits it.
 

@@ -2,7 +2,7 @@
 
 # Working with agreements
 
-You view and manage agreements from the **Agreements** page in the [AWS Marketplace Management Portal](https://us-east-1.console.aws.amazon.com/partnercentral/home). On the **Agreements** page, the **Agreements** table shows the contracts for products you sell in AWS Marketplace. In the **Agreements** table, an agreement can have one of the following statuses:
+You view and manage agreements from the **Agreements** page in [AWS Partner Central](https://us-east-1.console.aws.amazon.com/partnercentral/home). On the **Agreements** page, the **Agreements** table shows the contracts for products you sell in AWS Marketplace. In the **Agreements** table, an agreement can have one of the following statuses:
 + **Active – **The terms of the agreement are active.
 + **Expired – **The agreement ended on the defined contract end date.
 + **Renewed – **The agreement was renewed, creating a new agreement with updated terms.
@@ -35,7 +35,7 @@ Use the following procedure to download agreement details in a .pdf file.
 
 **To download agreement details**
 
-1. Sign into the [AWS Marketplace Management Portal](https://us-east-1.console.aws.amazon.com/partnercentral/home), and choose **Agreements**.
+1. Sign in to [AWS Partner Central](https://us-east-1.console.aws.amazon.com/partnercentral/home), and choose **Agreements**.
 
 1. In the **Agreements** table, select the option next to the agreement and choose **View details**. Alternatively, you can choose the link for the agreement in the **Agreement ID** column.
 

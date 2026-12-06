@@ -6,7 +6,7 @@ The listing performance dashboard provides an overview of, and detailed data abo
 
 **Note**  
 To unlock this dashboard, you must enroll the [AWS Marketplace Seller Prime](https://pages.awscloud.com/aws-marketplace-seller-prime.html) program.
-To open this dashboard, sign in to the [AWS Marketplace Management Portal](https://us-east-1.console.aws.amazon.com/partnercentral/home), choose **Insights**, **Marketing**, and then choose the **Listing performance** tab.
+To open this dashboard, sign in to [AWS Partner Central](https://us-east-1.console.aws.amazon.com/partnercentral/insights/listing-performance). In the left navigation pane, under **Marketplace insights**, choose **Listing performance**.
 
 For more information about using the AWS Marketplace dashboards, see [Seller dashboards](dashboards.md), earlier in this section.
 

@@ -60,6 +60,8 @@ The rest of this page applies to both unless it says otherwise. The sections on 
 + Machine Learning
 + AI agents
 + RTB Fabric module
++ ECR Public
++ SSE Connect
 
 **Note**  
 Solution listings do not currently support Amazon Data Exchange (ADX) products.

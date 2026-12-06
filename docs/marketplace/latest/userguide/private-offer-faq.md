@@ -143,7 +143,7 @@ This error occurs when a buyer account already has an active subscription to a p
 
 Each buyer account can only have one active subscription to a SaaS contract or contract with consumption product. To update or expand an active subscription:
 
-1. Create an agreement-based offer from the **Agreements** tab in the [AWS Partner Central](https://aws.amazon.com/marketplace/management/homepage).
+1. Create an agreement-based offer from the **Agreements** page in [AWS Partner Central](https://us-east-1.console.aws.amazon.com/partnercentral/home).
 
 1. Include any pending payment terms from the original offer in the agreement-based offer, as it will override remaining payments not yet invoiced.
 
@@ -152,25 +152,25 @@ Each buyer account can only have one active subscription to a SaaS contract or c
 
 **For Marketplace Private Offer (MPPO):**
 
-1. Navigate to the Agreements tab in [AMMP](https://aws.amazon.com/marketplace/management/homepage).
+1. Sign in to [AWS Partner Central](https://us-east-1.console.aws.amazon.com/partnercentral/home) and choose **Agreements**.
 
 1. Search for the buyer's account ID.
 
 1. Select the buyer's current agreement.
 
-1. Choose "Create Agreement Based Offer."
+1. Choose **Amend agreement**.
 
 **For Channel Partner Private Offer (CPPO):**
 
-1. The ISV grants a selling authorization to the channel partner with new pricing from their Partners tab, including the number of license units, payment terms to CP, and contract duration.
+1. The ISV grants a selling authorization to the channel partner with new pricing from the **Selling authorizations** page in AWS Partner Central, including the number of license units, payment terms to CP, and contract duration.
 
-1. The channel partner navigates to the Agreements tab in [AMMP](https://aws.amazon.com/marketplace/management/homepage).
+1. The channel partner signs in to [AWS Partner Central](https://us-east-1.console.aws.amazon.com/partnercentral/home) and chooses **Agreements**.
 
 1. Search for the buyer's account ID.
 
 1. Select the buyer's current agreement.
 
-1. Choose **Create Agreement Based Offer**.
+1. Choose **Amend agreement**.
 
 1. Open the **Selling Authorization** list and select the new opportunity from step 1. This enables the channel partner to input terms for the agreement-based offer.
 

@@ -21,12 +21,9 @@
 
 1. Sign in to the [AWS Partner Central console](https://us-east-1.console.aws.amazon.com/partnercentral/home).
 
-1. Go to **Private offers** → **Private Offer Sets**.
+1. Choose **Offers**, and then choose the **Private offer sets** tab.
 
 1. Choose **Create offer set**.
-
-**Note**  
-Some accounts show a left navigation bar. If you see this, go to **Sell** → **Private Offers**.
 
 ## Step 1: Configure offer set details
 <a name="step-1-configure-offer-set-details"></a>

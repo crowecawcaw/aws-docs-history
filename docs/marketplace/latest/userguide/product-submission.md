@@ -8,7 +8,7 @@ When you choose **Create product**, AWS Partner Central creates your product as 
 
 **Note**  
 Data product providers create products in AWS Partner Central and prepare their data sets in the AWS Data Exchange console. For more information, see [Publishing a new product](https://docs.aws.amazon.com/data-exchange/latest/userguide/publishing-products.html) in the *AWS Data Exchange User Guide*.  
-RTB Fabric module products are created in AWS Partner Central or with the AWS Marketplace Catalog API. For more information, see [Working with seller products](https://docs.aws.amazon.com/marketplace/latest/developerguide/work-with-seller-products.html) in the *AWS Marketplace Developer Guide*.
+RTB Fabric module, ECR Public, and SSE Connect products are created in AWS Partner Central or with the AWS Marketplace Catalog API. For SSE Connect products, creation in AWS Partner Central is available only to allow-listed sellers. For more information, see [Working with seller products](https://docs.aws.amazon.com/marketplace/latest/developerguide/work-with-seller-products.html) in the *AWS Marketplace Developer Guide*.
 
 For the steps for your product type, see the following topics:
 + [Creating AMI-based products](ami-single-ami-products.md)

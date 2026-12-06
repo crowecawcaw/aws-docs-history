@@ -129,9 +129,15 @@ Please refer to [SaaS-based products](https://docs.aws.amazon.com/marketplace/la
 ### AMI-based products
 <a name="ami-products-esc"></a>
 
-AMI-based products in the AWS European Sovereign Cloud deliver Amazon Machine Images (AMIs) with the **AMI (standalone)** delivery method. In AWS Partner Central, the **AMI with CloudFormation** and **EC2 Image Builder component** delivery methods aren't offered for the AWS European Sovereign Cloud catalog. AMI-based products support the following pricing options: Free, hourly, and hourly annual.
+AMI-based products in the AWS European Sovereign Cloud deliver Amazon Machine Images (AMIs) with the **AMI (standalone)** or **AMI with CloudFormation** delivery method. The **EC2 Image Builder component** delivery method isn't offered for the AWS European Sovereign Cloud catalog. The pricing options depend on the delivery method:
++ **AMI (standalone)**: Free, hourly, hourly annual, contract, usage-based (custom metering), and Bring Your Own License (BYOL).
++ **AMI with CloudFormation**: Free, hourly, and hourly annual.
 
-Sellers who have registered as AWS Marketplace sellers in the AWS ESC and have created an AWS ESC account (see [Multi-Catalog for Marketplace sellers](https://docs.aws.amazon.com/marketplace/latest/userguide/multi_catalog.html) for more information) can start listing their AMI products. To list an AMI-based product, complete the following steps:
+Sellers who have registered as AWS Marketplace sellers in the AWS ESC and have created an AWS ESC account (see [Multi-Catalog for Marketplace sellers](https://docs.aws.amazon.com/marketplace/latest/userguide/multi_catalog.html) for more information) can start listing their AMI products.
+
+**AMI with CloudFormation products:** Create a new AMI with CloudFormation product by using the [AWS Marketplace Catalog API](https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/welcome.html). To add a version to an existing AMI with CloudFormation product, use AWS Partner Central with the `aws-eusc` catalog selected.
+
+**AMI (standalone) products:** To list a standalone AMI product, complete the following steps:
 
 1. List your product in AWS Partner Central. For the steps, see [How to create a product listing in ESC](#create-product-listing-esc).
 
@@ -152,7 +158,7 @@ For more information, see [AMI-based products](https://docs.aws.amazon.com/marke
 ### Container products
 <a name="container-products-esc"></a>
 
-Container products are software packaged as container images that buyers deploy on AWS container services such as Amazon ECS and Amazon EKS. Container products support the following pricing options: Free, hourly, hourly annual, usage-based, Bring Your Own License (BYOL), and monthly.
+Container products are software packaged as container images that buyers deploy on AWS container services such as Amazon ECS and Amazon EKS. Container products support the following pricing options: Free, hourly, hourly annual, usage-based (custom metering), monthly, Bring Your Own License (BYOL), and contract.
 
 Sellers who have registered as AWS Marketplace sellers in the AWS ESC and have created an AWS ESC account (see [Multi-Catalog for Marketplace sellers](https://docs.aws.amazon.com/marketplace/latest/userguide/multi_catalog.html) for more information) can start listing their container products. To list a container product, complete the following steps:
 
@@ -220,7 +226,7 @@ For detailed product preparation guidance, see the [Preparing your product for A
 ## Private Offers in AWS Marketplace in the AWS ESC
 <a name="private-offers-esc"></a>
 
-The ESC currently supports the following private offer types with flexible payment scheduler (FPS) and upfront payment:
+The ESC currently supports the following private offer types with flexible payment scheduler (FPS) and upfront payment for all ESC product types:
 + **Direct Private Offers**: Create customized offers directly with buyers, including custom pricing, payment terms, and contract duration
 + **Channel Partner Private Offers (CPPO)**: Extend private offers through authorized channel partners who resell your products to end customers
 
@@ -242,9 +248,9 @@ You can create private offers for ESC customers using the same private offer wor
 
 1. Select your ESC product and complete the private offer details.
 
-1. Choose either **Contract pricing with installment plan**, which is the flexible payment scheduler (FPS), or **Contract pricing with upfront payment**.
+1. Choose either **Contract pricing with installment plan**, which is the flexible payment scheduler (FPS), or **Contract pricing with upfront payment**. An installment plan can have up to 86 payments.
 
-1. Set the currency. Private offers for ESC products default to EUR, but private offers can also use USD.
+1. Set the currency. Private offers for ESC products, including installment plans, default to EUR but can also use USD.
 
 1. Extend the offer to your ESC customer's AWS account ID. The customer's account must be in the ESC partition.
 

@@ -187,7 +187,7 @@ The following table shows descriptions of the fields referred to in the [Offers 
 | Agreement acceptance date | The date when the customer subscribed to the product, in the format `MM-DD-YYYY`. | 
 | Agreement end date | The date when the contract expires, formatted in the format `MM-DD-YYYY`. For metered or pay-as-you-go subscriptions, this date is set to `JAN-1-9999`. | 
 | Agreement end date | The date when the contract expires, formatted in the format `MM-DD-YYYY`. For metered or pay-as-you-go subscriptions, this date is set to `JAN-1-9999`. | 
-| Purchase amount | The estimated cost of the agreement, otherwise known as total contract value. This applies to SaaS, professional services, server, and RTB Fabric module product types and contract or annual pricing types. | 
+| Purchase amount | The estimated cost of the agreement, otherwise known as total contract value. This applies to SaaS, professional services, server, RTB Fabric module, ECR Public, and SSE Connect product types and contract or annual pricing types. | 
 | Channel partner company name | Name of the account that purchased a product or service at wholesale cost from an ISV to resell to a customer. | 
 | Channel partner AWS account ID | ID of the AWS account of the AWS Marketplace Channel Partner that purchased a product or service from an ISV to resell to a customer. | 
 | Wholesale price | The wholesale cost from an ISV to resell a product to the AWS Marketplace Channel Partner. | 

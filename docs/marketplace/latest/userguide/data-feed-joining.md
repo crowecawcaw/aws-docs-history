@@ -22,11 +22,9 @@ The following diagram shows the relationships between tables in the Catalog doma
 ![Relationships between the Product, Offer_Product, Offer, Offer_Target, and Legacy_id_mapping tables in the Catalog domain.](https://docs.aws.amazon.com/marketplace/latest/userguide/images/datafeeds-catalog-details.png)
 
 
-The `Product`, `Offer_Product`, `Offer`, `Offer_Target`, and `Legacy_id_mapping`\_tables are in the Catalog domain.
+The `Product`, `Offer_Product`, `Offer`, `Offer_Target`, and `Legacy_id_mapping` tables are in the Catalog domain.
 
 The `Offer_Target` table includes a value field for the `account_id` of the target, but only when the `target_type` value is `account`.
-
-The `Legacy_id_mapping` table is not used for current data.
 
 **Note**  
 For more information about these tables, including a description of each field in the table and the joins that can be created, see the following topics:  

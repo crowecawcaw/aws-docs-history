@@ -4,7 +4,7 @@
 
 **Amazon SNS notifications aren't available to new sellers**  
 If you registered your seller account after July 15, 2026, use Amazon EventBridge to receive events. If you registered on or before that date, you can continue to use Amazon SNS. For more information, see [Managing SaaS subscription events with Amazon EventBridge](saas-eventbridge-integration.md).  
-Amazon SNS is not available for RTB Fabric module products. That product type uses Amazon EventBridge.
+Amazon SNS is not available for RTB Fabric module, ECR Public, or SSE Connect products. Those product types use Amazon EventBridge.
 
 If you use Amazon SNS notifications, plan to migrate to EventBridge. New notifications are available only in EventBridge.
 

@@ -33,7 +33,7 @@ The EULA is between you and the buyer. Using the SCMP as your EULA is at your di
 ### Getting started with the SCMP
 <a name="standard-contracts-sign-up"></a>
 
-You can update a EULA to the SCMP and offer it to buyers of new and existing single Amazon Machine Instance (AMI) and software as a service (SaaS) products, and of RTB Fabric module products. The procedure that you use to request the update depends on whether a product is or is not listed through a self-service listing (SSL). 
+You can update a EULA to the SCMP and offer it to buyers of new and existing single Amazon Machine Instance (AMI) and software as a service (SaaS) products, and of RTB Fabric module, ECR Public, and SSE Connect products. The procedure that you use to request the update depends on whether a product is or is not listed through a self-service listing (SSL). 
 
 If you have questions, send an email message to the AWS Marketplace Standard Contracts team at aws-mp-standardcontract@amazon.com.
 

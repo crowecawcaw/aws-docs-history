@@ -4,7 +4,7 @@
 
  If your product is a SaaS contracts product, your product calls the AWS Marketplace Entitlement Service to retrieve the customer’s entitlement using the [GetEntitlements](https://docs.aws.amazon.com/marketplaceentitlement/latest/APIReference/API_GetEntitlements.html) API. Your product should verify subsequent usage on that account against the AWS Marketplace Entitlement Service. For example, if the customer provisions 10 users on the account, your product should check the AWS Marketplace Entitlement Service for entitlement to that capacity. 
 
-`GetEntitlements` also applies to the RTB Fabric module product type. The fulfilling AWS service checks entitlements for RTB Fabric module products.
+`GetEntitlements` also applies to the RTB Fabric module, ECR Public, and SSE Connect product types. The fulfilling AWS service checks entitlements for RTB Fabric module and ECR Public products. For SSE Connect products, both the AWS service and you (the seller) verify entitlement: for contract agreements, you call `GetEntitlements`; for pay-as-you-go subscriptions, `GetEntitlements` doesn't return the agreement, so you confirm the subscription from the `License Updated` event and treat the `License Deprovisioned` event as the end of the subscription.
 
 To verify a customer's entitlement to your product, use the `GetEntitlements` operation in the AWS Marketplace Entitlement Service. The AWS Marketplace Entitlement Service is available only in the US East (N. Virginia) Region, accessible through `entitlement.marketplace.us-east-1.amazonaws.com` or `entitlement-marketplace.us-east-1.api.aws`.
 

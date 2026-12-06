@@ -9,7 +9,7 @@ The supplementary reports are published daily at 16:00 UTC if there were new sub
 ## Agreement details report
 <a name="agreement-details-report"></a>
 
-The agreement details report helps you support the customers that are on a software as a service (SaaS) contract free trial or on a free trial of an RTB Fabric module product. The report includes agreement details such as the subscriber name, subscriber ID, offer ID, agreement start, and agreement end date.
+The agreement details report helps you support the customers that are on a software as a service (SaaS) contract free trial or on a free trial of an RTB Fabric module, ECR Public, or SSE Connect product. The report includes agreement details such as the subscriber name, subscriber ID, offer ID, agreement start, and agreement end date.
 
 You only receive this report if relevant information is available. If you don't receive this report when you expect it, contact the AWS Marketplace support team on the [AWS Partner Central and Marketplace Support page](https://us-east-1.console.aws.amazon.com/partnercentral/support?region=us-east-1) in the AWS Partner Central console.
 

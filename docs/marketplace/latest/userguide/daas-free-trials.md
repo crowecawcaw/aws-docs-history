@@ -32,13 +32,13 @@ You create DaaS free trial offers in AWS Partner Central.
 
 1. Review the pricing:
    + For pay as you go products, review the **Paid pricing terms**. Buyers pay these rates after the free trial ends.
-   + For contract products, review the **Product dimensions**. You can set the quantity limits for each dimension, and **Remove** or **Add dimensions**.
+   + For contract and contract with consumption products, review the **Product dimensions**. You can set the quantity limits for each dimension, and **Remove** or **Add dimensions**.
 
-1. For contract products, view the **Service agreement** and select the EULA version. Then go to the review page.
+1. For contract and contract with consumption products, view the **Service agreement** and select the EULA version. Then go to the review page.
 
 1. Verify the information, and then submit the free trial.
 
-For pay as you go products, AWS Marketplace adds the free trial to your public offer. There's no separate free trial offer, and the free trial converts automatically. For contract products, AWS Marketplace creates a separate free trial offer that doesn't convert.
+For pay as you go products, AWS Marketplace adds the free trial to your public offer. There's no separate free trial offer, and the free trial converts automatically. For contract and contract with consumption products, AWS Marketplace creates a separate free trial offer that doesn't convert.
 
 ## Canceling a DaaS free trial offer
 <a name="daas-free-trials-cancel"></a>

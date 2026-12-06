@@ -42,7 +42,7 @@ Every page shows the same left navigation pane. It has 10 groups.
 | If you used to go to | Now | 
 | --- | --- | 
 | The Products pages, one per product type | Under **Build**, any product type. They all open the **Products and services** page, which lists every type. See [Creating a product in AWS Marketplace](creating-a-product.md). | 
-| The Requests tab of a product page | Under **Build**, choose **Requests**. See [Managing your requests](requests.md). | 
+| The Requests tab of a product page | Open the product from **Products and services**, and then choose the **Change history** tab. If **Build** shows a link for each product type instead, choose **Requests**. See [Managing your requests](requests.md). | 
 | Settings, for tax, KYC, or bank details | Under **Settings**, choose the specific item: **KYC**, **Tax and invoices**, **Payment details**, or **AWS Marketplace notifications**. The item named **Account** opens AWS Partner Central settings, not your AWS Marketplace seller settings. | 
 | Insights, for seller reports and dashboards | Under **Marketplace insights**. | 
 | Partners, for selling authorizations | Under **Sell**, choose **Selling authorizations**. | 

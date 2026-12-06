@@ -9,7 +9,7 @@ The **Search Performance** dashboard helps you optimize your product discoverabi
 
 The **Search Performance** dashboard provides AWS Marketplace Sellers with comprehensive analytics to improve product listing discoverability across multiple search channels. This dashboard includes both external search engine optimization (SEO) insights as well as internal AWS Marketplace search data and recommendations.
 
-To open the dashboard, start the AWS Marketplace Management Portal and go to the **Insights** tab. For more information about controlling access to the dashboard, see [Seller dashboards](dashboards.md), earlier in this section.
+To open the dashboard, sign in to [AWS Partner Central](https://us-east-1.console.aws.amazon.com/partnercentral/insights/search-performance). In the left navigation pane, under **Marketplace insights**, choose **Search performance**. For more information about controlling access to the dashboard, see [Seller dashboards](dashboards.md), earlier in this section.
 
 In the **Search Performance** dashboard, you can optimize your product visibility on external search engines like Google, as well as within AWS Marketplace search results with:
 + Keyword performance analytics

@@ -58,6 +58,10 @@ Contact details for customer support, including email address and phone number. 
 ## D
 <a name="glossary-d"></a>
 
+**Data as a Service (DaaS) product**  <a name="glossary-daas-product"></a>
+A product that sells data and content through AWS Marketplace. The seller delivers the data to buyers directly and manages buyer access.  
+*Learn more:* [DaaS products in AWS Marketplace](daas-products.md)
+
 **doing business as (DBA)**  <a name="glossary-dba"></a>
 A name under which a business operates that is different from its legal registered name. Can be used as the display name in AWS Marketplace.  
 *See also:* [display name](#glossary-display-name), [legal company name](#glossary-legal-company-name)  
@@ -85,6 +89,9 @@ The name that appears to buyers on AWS Marketplace, which can be the legal compa
 
 ## E
 <a name="glossary-e"></a>
+
+***ECR Public product***  <a name="glossary-ecr-public-premium-product"></a>
+A product that delivers premium container images that you host in an Amazon ECR Public repository. Buyers subscribe on AWS Marketplace, then authenticate to Amazon ECR Public and pull the images. Amazon ECR Public verifies the subscription each time an image is pulled.
 
 **eligible jurisdiction**  <a name="glossary-eligible-jurisdiction"></a>
 Countries or regions where sellers can be based to offer paid products on AWS Marketplace, with specific requirements varying by location.  
@@ -183,6 +190,9 @@ A product that delivers a bid-traffic module that buyers deploy in the AWS RTB F
 
 ## S
 <a name="glossary-s"></a>
+
+***SSE Connect product***  <a name="glossary-sse-connect-product"></a>
+A product that provides connectivity through SSE Connect. Buyers subscribe on AWS Marketplace, then activate the product in the AWS VPC SSE Connect console. For contract agreements, you verify the buyer's entitlement by calling `GetEntitlements`. For pay-as-you-go subscriptions, you confirm the subscription from the `License Updated` event, because `GetEntitlements` doesn't return pay-as-you-go agreements, and you meter usage by calling `BatchMeterUsage`.
 
 **SWIFT code**  <a name="glossary-swift-code"></a>
 A unique identification code for banks used in international wire transfers. Required for non-US sellers to receive payments from AWS Marketplace.  

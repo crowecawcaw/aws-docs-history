@@ -20,6 +20,8 @@ Listing fees for software and data public offers are determined by the deploymen
 + Server (Amazon Machine Image (AMI), container, and machine learning) – 20%
 + AWS Data Exchange – 3%
 + RTB Fabric module – 15% (public and private offers)
++ ECR Public – 20% for public offers
++ SSE Connect – 3% for public offers
 
 **Note**  
 Standard public offer listing fees apply to purchases made through [AWS Marketplace Express Checkout](saas-express-checkout.md#saas-express-checkout-pricing).

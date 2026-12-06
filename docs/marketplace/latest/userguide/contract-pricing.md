@@ -8,7 +8,7 @@ Contract pricing is available for the following products:
 + Single AMI-based products and AMI with AWS CloudFormation template-based products. For more information, see [Contract pricing for AMI products on AWS Marketplace](ami-contracts.md)
 + Container-based products. For more information, see [Contract pricing for container products](container-license-manager-integration.md#container-contracts).
 + Software as a service (SaaS)-based products. For more information, see [Pricing for SaaS contracts](saas-contracts.md).
-+ RTB Fabric module products. For more information, see [Pricing](additional-product-types-pricing.md).
++ RTB Fabric module, ECR Public, and SSE Connect products. For more information, see [Pricing](additional-product-types-pricing.md).
 + Data as a Service (DaaS) products. For more information, see [DaaS product pricing in AWS Marketplace](daas-pricing-models.md).
 
 **Note**  

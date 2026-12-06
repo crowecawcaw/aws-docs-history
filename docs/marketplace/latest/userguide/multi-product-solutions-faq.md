@@ -33,7 +33,9 @@ This FAQ addresses common questions about multi-product solutions, including sol
 ## What is the difference between a product and a solution?
 <a name="product-vs-solution-difference"></a>
 
-A product is any single software (SaaS, AMI, Container, AI Agent, ADX), service, or AWS Service. Partners can transact and deploy a product through AWS Marketplace or can sell and deploy it directly outside of AWS Marketplace. A solution is a collection of one or more products that addresses a specific customer problem and defines how partners go to market. When a solution includes two or more AWS Marketplace products, it can be taken public on AWS Marketplace as a multi-product solution. To sell a multi-product solution, create an offer set that groups multiple private offers from each constituting product. Then extend the offer set to your customer.
+A product is any single software offering, such as a software as a service (SaaS) product, an Amazon Machine Image (AMI), a container, an artificial intelligence (AI) agent, or an AWS Data Exchange product. A product can also be a service or an AWS service. With AWS Marketplace, you can transact and deploy a product, or you can sell and deploy it directly outside of AWS Marketplace.
+
+A solution is a collection of one or more products that addresses a specific customer problem and defines how you go to market. When your solution includes at least one public AWS Marketplace product, you can make it public on AWS Marketplace as a single-product or multi-product solution. To sell a multi-product solution, you extend an offer set to your customer. For more information about preparing your offer set, see [Preparing your offer set](preparing-your-offer-set.md).
 
 ## Do I need to be an AWS Partner to create solutions?
 <a name="aws-partner-to-create-solutions"></a>
@@ -51,7 +53,7 @@ Solutions can be used throughout AWS Partner Central for Foundational Technical 
 ## How do I track the status of my change requests?
 <a name="track-change-request-status"></a>
 
-After you submit a change request, you can view the status from the Requests page (in the left navigation pane, under **Build**, choose **Requests**). The status could be any of the following:
+After you submit a change request, you can view the status on the **Change history** tab of your solution. The status could be any of the following:
 + **Under review** – Your request is being reviewed. Most requests are reviewed automatically in the system, though some require manual review by the AWS Marketplace team.
 + **Succeeded** – Your request is complete. Your solution has been updated as requested.
 + **Action required** – You need to update your request to fix an issue or answer a question. Choose the request to see the details, including any issues.

@@ -9,7 +9,7 @@ As an independent software vendor (ISV), you can authorize AWS Marketplace Chann
 + Professional services products
 
 **Note**  
-Channel Partner private offers aren't yet available for RTB Fabric module products. A selling authorization can't be created for this product type.
+Channel Partner private offers aren't yet available for RTB Fabric module, ECR Public, or SSE Connect products. A selling authorization can't be created for these product types.
 
 The following procedure outlines how ISVs can create a selling authorization for an AWS Marketplace Channel Partner. To use this feature, you must have permissions to use the **Selling authorizations** tab in AWS Partner Central. For more information, see [Policies for AWS Marketplace sellers](detailed-management-portal-permissions.md#seller-managed-policies). 
 

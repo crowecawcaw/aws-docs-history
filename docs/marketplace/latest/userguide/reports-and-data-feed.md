@@ -10,7 +10,7 @@ AWS Marketplace provides as much data as possible in reports, data feeds, and da
 + Amazon standards and tenets for protecting customer data.
 + The terms and conditions that buyers accept when they buy a product on AWS Marketplace. As a seller, you are contractually bound to securely manage buyer data and to delete data upon buyer's request.
 
-Agreements, invoices, and disbursements for RTB Fabric module products appear in the same seller reports, dashboards, and data feeds as SaaS products.
+Agreements, invoices, and disbursements for RTB Fabric module, ECR Public, and SSE Connect products appear in the same seller reports, dashboards, and data feeds as SaaS products.
 
 **Note**  
 To cancel the notification emails for a report, contact the AWS Marketplace Seller Operations team on the [AWS Partner Central and Marketplace Support page](https://us-east-1.console.aws.amazon.com/partnercentral/support?region=us-east-1). 

@@ -4,7 +4,7 @@
 
 The billed revenue dashboard provides information about all billed sales in AWS Marketplace. This report is expected to save time and is available approximately 45 days earlier than the legacy [monthly billed revenue report](https://docs.aws.amazon.com/marketplace/latest/userguide/monthly-billed-revenue-report.html). The legacy report delivers on the 15th day of each month, which delays visibility on billings of the prior month.
 
-To open this dashboard, sign in to the [AWS Marketplace Management Portal](https://us-east-1.console.aws.amazon.com/partnercentral/home), choose **Insights**, **Finance operations**, and then choose the **Billed revenue** tab.
+To open this dashboard, sign in to [AWS Partner Central](https://us-east-1.console.aws.amazon.com/partnercentral/insights/billed-revenue). In the left navigation pane, under **Marketplace insights**, choose **Billed revenue**.
 
 **Topics**
 + [Refresh frequency of the billed revenue dashboard](#publication-schedule)
@@ -26,11 +26,11 @@ If you don’t see an expected customer invoice, use the following procedure bef
 
 1. Confirm that the offer was accepted by the customer using one or more of the following tools:
    + [Notification for AWS Marketplace events](https://docs.aws.amazon.com/marketplace/latest/userguide/notifications.html)
-   + [AWS Marketplace Management Portal agreements tab](https://docs.aws.amazon.com/marketplace/latest/userguide/private-offers-upgrades-and-renewals.html#private-offers-upgrades-and-renewals-process)
+   + [Agreements page in AWS Partner Central](https://docs.aws.amazon.com/marketplace/latest/userguide/private-offers-upgrades-and-renewals.html#private-offers-upgrades-and-renewals-process)
 
 1. (For private offers) After you confirm that the customer accepted the offer, review the offer invoice schedule and amounts:
-   + For private offers, check the AWS Marketplace Management Portal ** Offers** tab.
-   + For channel partner private offers, check the AWS Marketplace Management Portal **Partners** tab to view a custom payment schedule within the partner opportunity.
+   + For private offers, check the **Private offers** tab of the **Offers** page in AWS Partner Central.
+   + For channel partner private offers, check the selling authorization on the **Selling authorizations** page in AWS Partner Central to view a custom payment schedule.
 
 1. Consider if the transaction uses a [usage pricing model](https://docs.aws.amazon.com/marketplace/latest/userguide/pricing.html#usage-pricing), where customers are billed on the second and third day of each month for the previous month of usage.
 
@@ -192,6 +192,6 @@ Customer charges display in this granular data section 24 hours after the custom
 | Payer postal code | The billing address postal code associated with the account that the charges are billed to. | 
 | ISV account ID | The identifier of the product or service owner. | 
 | ISV company name | The business name of the product or service owner. | 
-| Product ID | The friendly unique identifier for the software product. | 
+| Product ID | If a mapping is available, this column shows the product's legacy ID, such as a globally unique identifier (GUID). Otherwise, it shows the AWS Marketplace product ID, such as `prod-o4grxfafcxxxx`. If neither ID is available, it shows `Not provided`. | 
 | Disbursed net revenue | The total amount for the transaction disbursed to the seller. If the amount does not equal the "seller net revenue", then this is a partial payment. | 
 | Undisbursed net revenue | The total amount of the transaction not disbursed to the seller. If the amount is anything other than zero, a remaining balance is owed by the customer. | 

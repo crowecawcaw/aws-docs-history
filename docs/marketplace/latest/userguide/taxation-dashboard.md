@@ -4,7 +4,7 @@
 
 The taxation dashboard provides visualization and fine-grained data on US and international tax for transactions in AWS Marketplace.
 
-To open this dashboard, sign in to the [AWS Marketplace Management Portal](https://us-east-1.console.aws.amazon.com/partnercentral/home), choose **Insights**, **Marketing**, and then choose the **Listing performance** tab.
+To open this dashboard, sign in to [AWS Partner Central](https://us-east-1.console.aws.amazon.com/partnercentral/insights/tax). In the left navigation pane, under **Marketplace insights**, choose **Tax**.
 
 **Topics**
 + [Refresh frequency of the taxation dashboard](#publication-schedule)

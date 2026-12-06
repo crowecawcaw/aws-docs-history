@@ -13,7 +13,7 @@ Customers have different payment terms with AWS, so some funds in the uncollecte
 
 The collections and disbursements dashboard provides information for operational and financial processes. The dashboard refreshes daily. For more information, see the following topics.
 
-To open the dashboard, sign in to the [AWS Marketplace Management Portal](https://us-east-1.console.aws.amazon.com/partnercentral/home), choose **Insights**, **Finance operations**, and then choose the **Collections and disbursements** tab.
+To open the dashboard, sign in to [AWS Partner Central](https://us-east-1.console.aws.amazon.com/partnercentral/insights/collections-and-disbursement). In the left navigation pane, under **Marketplace insights**, choose **Collections and disbursements**.
 
 **Topics**
 + [Refresh frequency of the collections and disbursements dashboard](#publication-schedule)
@@ -185,7 +185,7 @@ For information about how to export and download data from a Quick table, see [E
 | Payer postal code | The billing address postal code associated with the account that the charges are billed to. | 
 | ISV account ID | The identifier of the product or service owner. | 
 | ISV company name | The business name of the product or service owner. | 
-| Product ID | The friendly unique identifier for the software product. | 
+| Product ID | If a mapping is available, this column shows the product's legacy ID, such as a globally unique identifier (GUID). Otherwise, it shows the AWS Marketplace product ID, such as `prod-o4grxfafcxxxx`. If neither ID is available, it shows `Not provided`. | 
 | Disbursement status | A status associated with an invoice to confirm that AWS has disbursed no funds, partial or all funds to your bank account. Possible statuses are: Disbursed, Partially disbursed, Failed, Not disbursed.  | 
 | Disbursed net revenue | The total amount for the transaction disbursed to the seller. If the amount does not equal the "seller net revenue", then this is a partial payment. | 
 | Undisbursed net revenue | The total amount for the transaction not disbursed to the seller. If the amount is anything other than zero, a remaining balance is owed by the customer. | 

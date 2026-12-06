@@ -4,7 +4,7 @@
 
 This dashboard provides information about agreements and renewals within 24 hours of signing an agreement in AWS Marketplace. This dashboard can help you track expiring subscriptions.
 
-To open the dashboard, start the AWS Marketplace Management Portal, choose the **Insights** tab, and then choose **Sales operations**.
+To open the dashboard, sign in to [AWS Partner Central](https://us-east-1.console.aws.amazon.com/partnercentral/insights/agreements-and-renewals). In the left navigation pane, under **Marketplace insights**, choose **Agreements and renewals**.
 
 **Topics**
 + [Section 1: Controls](#agreements-renewals-dashboard-controls)

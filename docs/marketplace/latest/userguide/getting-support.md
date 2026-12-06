@@ -64,8 +64,6 @@ Following are the support options available to sellers:
 | **How to contact**<br />Use the Support page in the AWS Partner Central console. | **How to contact**<br />Use the Support page in the AWS Partner Central console. | **How to contact**<br />Use the Support page in the AWS Partner Central console. | **How to contact**<br />Use the [AWS Support Console](https://support.console.aws.amazon.com/support/home?). | 
 | **Reasons to contact**+  Private offer creation enablement <br />+  Modifications to MPPOs via Agreement-Based Offers (ABO) <br />+  Private offer ad-hoc requests <br />+  CPPO re-drives  | **Reasons to contact**+  Disbursement questions <br />+  Late payments regarding MPPOs and CPPOs <br />+  Enablement invoice training, disbursements, and reporting  | **Reasons to contact**+  Onboarding support <br />+  Seller support and education <br />+  Seller and catalog quality and security <br />+  AMI permissions <br />+  Setting-up seller account information  | **Reasons to contact**+  Account and billing support <br />+  Switch to invoicing requests  | 
 
-For refund and cancellation requests, choose **Get support** on the Support page.
-
 **Note**  
 To create cases in the AWS Support Console, you need AWS Support permissions. For more information, see [AWS Support identity-based policy examples](https://docs.aws.amazon.com/awssupport/latest/user/security_iam_id-based-policy-examples.html) in the *AWS Support User Guide*. For the permissions that the Support page needs, see [Required permissions](#get-support-seller-permissions).
 

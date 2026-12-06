@@ -19,6 +19,8 @@ Before you create a leads-only listing, make sure that the following requirement
   + **SaaS products:** contract, or contract with consumption pricing
   + **Server products (AMI and container):** contract
   + **RTB Fabric module products:** contract
+  + **ECR Public products:** contract
+  + **SSE Connect products:** contract, pay-as-you-go, and contract with consumption
 + Machine learning products, AWS Data Exchange products, and other product types don't support leads-only listings.
 
 ## Create a new leads-only listing

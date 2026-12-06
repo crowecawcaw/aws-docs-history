@@ -19,4 +19,4 @@ Provide usage instructions that help ensure that the buyer can successfully conf
 ## Where usage instructions appear
 <a name="additional-product-types-usage-instructions-by-type"></a>
 
-You set usage instructions on the product's delivery option, with the `AddDeliveryOption` operation. The instructions appear on the product detail page before purchase, and where the buyer sees them after purchase.
+You set usage instructions the same way for RTB Fabric module, ECR Public, and SSE Connect products: on the product's delivery option, with the `AddDeliveryOption` operation. The instructions appear in the same two places for all three product types – on the product detail page before purchase, and where the buyer sees them after purchase.
