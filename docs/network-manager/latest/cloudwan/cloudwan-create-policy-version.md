@@ -21,6 +21,7 @@ You can create a core network policy version through either the AWS Cloud WAN co
 + [Core network policy sections](#cloudwan-policy-sections)
 + [Service insertion](cloudwan-policy-service-insertion.md)
 + [Routing policies](cloudwan-routing-policies.md)
++ [Policy Dry Run](cloudwan-policy-dry-run.md)
 + [Create a policy version using the console](cloudwan-create-policy-console.md)
 + [Create a policy version using JSON](cloudwan-create-policy-json.md)
 + [Enable multipath resilience](enable-multipath-resilience-cloudwan.md)

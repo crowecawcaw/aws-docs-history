@@ -21,6 +21,7 @@ The following are the supported core network attachment types.
   You can also create a Connect peer through the Network Manager console. 
 + VPC
 + Transit gateway route table
++ SSE connect
 
 You can create an attachment using either using the Network Manager console or by using the command line or API.
 
@@ -30,5 +31,6 @@ You can create an attachment using either using the Network Manager console or b
 + [VPC attachments](cloudwan-vpc-attachment.md)
 + [Site-to-Site VPN attachments in Cloud WAN](cloudwan-s2s-vpn-attachment.md)
 + [Transit gateway route table attachments](cloudwan-tgw-attachment.md)
++ [SSE connect attachments](cloudwan-sse-attachment.md)
 + [Accept or reject a core network attachment](cloudwan-attachments-acceptance.md)
 + [Delete an attachment](cloudwan-attachments-deleting.md)

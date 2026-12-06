@@ -65,6 +65,9 @@ The following are the supported core network attachments:
 + Transit gateway route table
 + VPC
 + VPN
++ SSE connect
+
+  An SSE connect attachment is global and covers the edge locations derived from the AWS Regions configured on the SSE connect. For more information about SSE connect attachments, see [SSE connect attachments](cloudwan-sse-attachment.md).
 
 ## Considerations
 <a name="cloudwan-policy-service-insertion-considerations"></a>
