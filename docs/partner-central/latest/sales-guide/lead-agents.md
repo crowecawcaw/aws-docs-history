@@ -61,6 +61,13 @@ The outreach email agent creates a targeted prospecting email with messaging ali
 **Note**  
 You can run each agent action multiple times on the same lead to produce new versions. Agent outputs are also available through Model Context Protocol (MCP) integration.
 
+## Channel recommendation
+<a name="lead-agents-channel-recommendation"></a>
+
+A channel recommendation tells you whether email or a phone call is the channel most often recommended for leads similar to this one, based on geography, country, region, and company segment. The recommendation includes best engagement windows, which are the days and times recommended for that channel, in Coordinated Universal Time (UTC). The recommendation reflects this group of similar leads, not this lead's own contact history. The **Sales play**, **Call script**, and **Outreach email draft** actions add it to their output.
+
+**Best for:** deciding whether to email or call a lead, and choosing when to reach out.
+
 ## Related resources
 <a name="lead-agents-related"></a>
 + [Enriching leads](lead-enrichment.md)
