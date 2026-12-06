@@ -19,7 +19,7 @@ We strongly recommend that you never put confidential or sensitive information, 
 
 CloudWatch always encrypts data at rest. By default, CloudWatch uses AWS owned keys to encrypt your data. You don't need to take any action to use AWS owned keys.
 
-For CloudWatch Dataset resources, you can optionally use a customer managed key in AWS Key Management Service to encrypt your data. For more information, see [Encryption at rest for OpenTelemetry metrics](cmk-encryption.md).
+For CloudWatch Dataset resources, you can optionally use a customer managed key in AWS Key Management Service to encrypt your data. For more information, see [Encryption at rest for OpenTelemetry metrics and profiles](cmk-encryption.md).
 
 ## Encryption in transit
 <a name="encryption-transit"></a>

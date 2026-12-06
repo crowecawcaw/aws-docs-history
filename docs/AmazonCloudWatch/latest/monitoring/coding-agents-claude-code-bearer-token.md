@@ -5,13 +5,13 @@
 On this path, Claude Code sends OpenTelemetry (OTel) metrics directly to the Amazon CloudWatch native OTLP metrics endpoint and authenticates with a bearer token (a CloudWatch metrics API key). No OpenTelemetry collector is required. This is the fastest way for an individual developer or a small team to get Claude Code metrics into the Coding Agent Insights dashboards.
 
 **Important**  
-Bearer tokens are long-term credentials. We recommend them only where short-term AWS credentials are not feasible, such as developer laptops outside AWS. For the security trade-offs and key rotation guidance, see [Setting up bearer token authentication for Metrics](CloudWatch-OTLP-MetricsBearerTokenAuth.md). Organizations that federate identity through corporate SSO should use the enterprise rollout with Claude apps gateway instead. See [Set up Claude Code with the Claude apps gateway](coding-agents-claude-code-gateway.md).
+Bearer tokens are long-term credentials. We recommend them only where short-term AWS credentials are not feasible, such as developer laptops outside AWS. For the security trade-offs and key rotation guidance, see [Setting up bearer token authentication for metrics and profiles](CloudWatch-OTLP-MetricsBearerTokenAuth.md). Organizations that federate identity through corporate SSO should use the enterprise rollout with Claude apps gateway instead. See [Set up Claude Code with the Claude apps gateway](coding-agents-claude-code-gateway.md).
 
 ## Prerequisites
 <a name="coding-agents-claude-code-bearer-token-prereqs"></a>
 + Claude Code installed on the developer's machine.
 + A working way for Claude Code to call a model for inference. This telemetry setup is independent of inference, so you can use either an Anthropic account (the default Claude Code provider) or Amazon Bedrock. To use Amazon Bedrock for inference, see [Claude Code on Amazon Bedrock](https://code.claude.com/docs/en/amazon-bedrock) in the Claude Code documentation.
-+ A CloudWatch metrics API key (bearer token), created from an IAM user that has CloudWatch metrics permissions. For the procedure that creates the IAM user and generates the key, see [Setting up bearer token authentication for Metrics](CloudWatch-OTLP-MetricsBearerTokenAuth.md).
++ A CloudWatch metrics API key (bearer token), created from an IAM user that has CloudWatch metrics permissions. For the procedure that creates the IAM user and generates the key, see [Setting up bearer token authentication for metrics and profiles](CloudWatch-OTLP-MetricsBearerTokenAuth.md).
 
 ## Configure the metrics exporter
 <a name="coding-agents-claude-code-bearer-token-configure"></a>
@@ -27,7 +27,7 @@ export OTEL_EXPORTER_OTLP_METRICS_HEADERS="Authorization=Bearer {{YOUR_API_KEY}}
 ```
 
 **Note**  
-Treat the bearer token as a secret. Avoid committing it to source control or shell profiles that are shared or backed up insecurely. Rotate the key periodically as described in [Setting up bearer token authentication for Metrics](CloudWatch-OTLP-MetricsBearerTokenAuth.md).
+Treat the bearer token as a secret. Avoid committing it to source control or shell profiles that are shared or backed up insecurely. Rotate the key periodically as described in [Setting up bearer token authentication for metrics and profiles](CloudWatch-OTLP-MetricsBearerTokenAuth.md).
 
 ## Add identity and organizational attributes
 <a name="coding-agents-claude-code-bearer-token-attributes"></a>

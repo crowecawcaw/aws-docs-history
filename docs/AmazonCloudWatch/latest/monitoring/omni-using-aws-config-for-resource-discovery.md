@@ -120,5 +120,5 @@ For a connected Microsoft Azure tenant, Omni discovers Azure resources through a
 ## Related information
 <a name="omni-using-aws-config-for-resource-discovery-related-information"></a>
 + [Using Context Graph](omni-using-context-graph.md)
-+ [Monitor applications with the application map](omni-monitor-applications-with-the-application-map.md)
++ [Monitor applications](omni-monitor-applications-with-the-application-map.md)
 + [Working with the configuration recorder](https://docs.aws.amazon.com/config/latest/developerguide/stop-start-recorder.html) in the *AWS Config Developer Guide*

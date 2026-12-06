@@ -2,7 +2,7 @@
 
 # Using Context Graph
 
-Use the Context Graph to understand the services, resources, and relationships that Omni has identified in your environment. Omni builds the graph from your telemetry and from resources it discovers in your account. A dependency is one kind of relationship: evidence that one component called another. The application map is a visual view of this graph. For the node and relationship types shown on the map, see [Monitor applications with the application map](omni-monitor-applications-with-the-application-map.md).
+Use the Context Graph to understand the services, resources, and relationships that Omni has identified in your environment. Omni builds the graph from your telemetry and from resources it discovers in your account. A dependency is one kind of relationship: evidence that one component called another. The application map is a visual view of this graph. For the node and relationship types shown on the map, see [Monitor applications](omni-monitor-applications-with-the-application-map.md).
 
 **Note**  
 Omni builds the graph from telemetry you are already sending and from the resources it finds in your account. You do not need to create or maintain the graph. The telemetry and resource attributes you send determine how completely and accurately Omni represents your environment.
@@ -51,7 +51,7 @@ Use consistent OpenTelemetry resource attributes so Omni can identify services a
 
 **Group services into an application**: Set `service.namespace` on related services so they are grouped into the same application.
 
-**Distinguish deployments**: Use `deployment.environment` to distinguish deployments such as production and staging.
+**Distinguish deployments**: Use `deployment.environment.name` to distinguish deployments such as production and staging.
 
 **Important**  
 Set identity attributes consistently across every replica of a service. Two replicas that declare **different** values become separate nodes and split their telemetry. A replica that leaves an attribute unset folds onto the replica that declares it.
@@ -150,6 +150,6 @@ Check the following when the graph does not show what you expect:
 
 | To do this | See | 
 | --- | --- | 
-| Read the map, group it, and open a service from it | [Monitor applications with the application map](omni-monitor-applications-with-the-application-map.md) | 
+| Read the map, group it, and open a service from it | [Monitor applications](omni-monitor-applications-with-the-application-map.md) | 
 | Instrument a service so it appears in the graph | [Send telemetry to CloudWatch Omni](omni-send-telemetry.md) | 
 | Query the telemetry behind a node | [Explore and query your telemetry](omni-explore-and-query-your-telemetry.md) | 

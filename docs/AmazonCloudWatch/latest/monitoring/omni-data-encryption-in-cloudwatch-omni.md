@@ -17,6 +17,9 @@ To choose what content enters your telemetry, see [Protect sensitive data](omni-
 | Evaluation job and configuration metadata | AWS KMS key | Supported | 
 | Staging storage in Amazon S3 | SSE-S3, with versioning and TLS-enforced access | — | 
 | Forward access session credentials | A dedicated service-managed AWS KMS key. These credentials are envelope-encrypted, bound by encryption context to the job that uses them, and never written to logs. | Service-managed | 
+| Experiment and run records, including per-case status and scores, and run span summaries when you turn them on | An AWS KMS key that CloudWatch owns and manages in its own account, not in yours, with automatic key rotation. These records are held in Amazon DynamoDB and do not include your agent's inputs or outputs. | Not supported. Experiments does not accept a customer managed key. | 
+| Hosted experiment run orchestration state | An AWS KMS key that CloudWatch owns and manages in its own account, not in yours. Kept for 7 days after the run's orchestration ends. | Not supported. Experiments does not accept a customer managed key. | 
+| Experiment case records in your results log group | The encryption of your CloudWatch Logs log group | Supported. Associate the key with the log group in CloudWatch Logs. | 
 
 **Important**  
 Customer managed key support is enabled per account, so the option might not appear when you configure your space. Removing a customer managed key from a space requires `kms:Decrypt` on the outgoing key, so the caller can still read data already written under it.

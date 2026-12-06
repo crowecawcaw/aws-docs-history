@@ -1,17 +1,17 @@
 
 
-# Encryption at rest for OpenTelemetry metrics
+# Encryption at rest for OpenTelemetry metrics and profiles
 
 ## What is a CloudWatch Dataset
 <a name="cmk-encryption-dataset-overview"></a>
 
-OpenTelemetry (OTel) metrics that you send to Amazon CloudWatch are stored in a resource called a Dataset. Every AWS account has a `default` dataset in each Region where all OTel metrics reside. The `default` dataset is the only supported dataset — you cannot create additional datasets.
+OpenTelemetry (OTel) metrics and profile data that you send to Amazon CloudWatch are stored in a resource called a Dataset. Every AWS account has a `default` dataset in each Region, and it holds all of this data. The `default` dataset is the only supported dataset. You can't create additional datasets. Everything on this page, including encryption, keys, key policies, and every action and configuration, applies to the dataset.
 
 Datasets can be encrypted and tagged like other AWS resources. The dataset ARN has the following format:
 
 `arn:{{{partition}}}:cloudwatch:{{{region}}}:{{{account-id}}}:dataset/default`
 
-To view the current encryption configuration of your dataset, use the `GetDataset` API:
+To view the current encryption configuration of your dataset, use the [GetDataset](https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_GetDataset.html) API or the [get-dataset](https://docs.aws.amazon.com/cli/latest/reference/cloudwatch/get-dataset.html) AWS CLI command:
 
 ```bash
 aws cloudwatch get-dataset \
@@ -23,11 +23,12 @@ If a customer managed key is associated with the dataset, the response includes 
 ## Options for encryption at rest
 <a name="cmk-encryption-options"></a>
 
-CloudWatch always encrypts Dataset data at rest. By default, CloudWatch encrypts all data at rest using AWS owned keys. You don't need to take any action to protect your data using AWS owned keys. For more information, see [AWS owned keys](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-owned-cmk) in the AWS Key Management Service Developer Guide.
+CloudWatch always encrypts the data in your dataset at rest on the server side. By default, CloudWatch encrypts all data at rest using AWS owned keys. You don't need to take any action to protect your data using AWS owned keys. For more information, see [AWS owned keys](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-owned-cmk) in the AWS Key Management Service Developer Guide.
 
 If you want to manage the keys that are used to encrypt your Dataset data, you can use a customer managed key in AWS Key Management Service (AWS KMS). For more information, see [Customer managed keys](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk) in the AWS Key Management Service Developer Guide.
 
-When you use a customer managed key, AWS KMS charges apply. For more information about pricing, see [AWS Key Management Service pricing](https://aws.amazon.com/kms/pricing/).
+**Important**  
+When you use a customer managed key, AWS KMS charges apply. For more information about pricing, see [AWS Key Management Service pricing](https://aws.amazon.com/kms/pricing/) on the AWS website.
 
 ## How CloudWatch uses a customer managed key for Dataset encryption
 <a name="cmk-encryption-how-it-works"></a>
@@ -35,11 +36,13 @@ When you use a customer managed key, AWS KMS charges apply. For more information
 **Important**  
 Customer managed key encryption applies to the `default` dataset. The `default` dataset is the only supported dataset — you cannot create additional datasets.
 
-When you associate a customer managed key with the `default` dataset, CloudWatch uses the key to encrypt all OTel metric data stored in that dataset.
+When you associate a customer managed key with the `default` dataset, CloudWatch uses the key to encrypt the data that it stores in that dataset.
+
+Metrics and profile data are stored in the same dataset. Because of that, they share the same dataset APIs and key policies to manage encryption. The identities that write to or read from the dataset must be allowed `kms:Decrypt` on the key. For more information about profiles, see [Profiles in Amazon CloudWatch](CloudWatch_Profiles.md). For the key policy, see [Configuring key policy permissions](#cmk-encryption-permissions).
 
 CloudWatch uses the service principal (`cloudwatch.amazonaws.com`) directly with key policy permissions. CloudWatch does not use grants or IAM roles to access your AWS KMS key.
 
-CloudWatch does not cache data keys. However, CloudWatch caches `kms:Decrypt` responses for up to 15 minutes. Changes to a key policy might take up to 15 minutes to take effect.
+CloudWatch doesn't cache data keys. For every request that writes to or reads from the dataset, CloudWatch checks that the caller is allowed `kms:Decrypt` on the key. CloudWatch caches a successful check for up to 15 minutes and a failed check for up to 60 seconds. Because of that, changes to a key policy can take up to 15 minutes to take effect.
 
 CloudWatch uses the following encryption context for all AWS KMS cryptographic operations:
 + Key: `aws:cloudwatch:arn`
@@ -57,9 +60,11 @@ The AWS KMS key that you use with CloudWatch Dataset must meet the following req
 ## Configuring key policy permissions
 <a name="cmk-encryption-permissions"></a>
 
-To use a customer managed key with CloudWatch Dataset, the key policy must grant CloudWatch permission to use the key. The following example key policy grants CloudWatch the necessary permissions and includes confused deputy protection.
+To use a customer managed key with CloudWatch Dataset, the key policy must grant CloudWatch permission to use the key. One key policy covers all the data in the `default` dataset. The following example key policy grants CloudWatch the necessary permissions and includes confused deputy protection.
 
-The caller who associates or uses the Dataset must have `kms:Decrypt` permission, scoped to the CloudWatch `ViaService` and encryption context as shown in the `AllowCallerDecrypt` statement below. Replace {{YourApplicationRole}} with the IAM role used to call CloudWatch Dataset APIs.
+CloudWatch checks that the caller is allowed `kms:Decrypt` on the key for every request that writes to or reads from the dataset, and for the calls that associate or remove the key. The `AllowCallerDecrypt` statement in the following example allows your own IAM principals to use the key, but only for requests that CloudWatch makes for your `default` dataset. In it, list every IAM principal that writes to or reads from the dataset, and every principal that calls `AssociateDatasetKmsKey` or `DisassociateDatasetKmsKey`. For the CloudWatch agent, this is its IAM role, such as the Amazon EC2 instance role or the Amazon EKS node role. Replace {{YourApplicationRole}} with these principals, and keep the statements that give your key administrators access to the key.
+
+The `CloudWatchAgentServerPolicy` and `CloudWatchAgentAdminPolicy` managed policies don't include `kms:Decrypt`. If your key policy keeps the default statement that allows IAM policies to grant access to the key, you can grant `kms:Decrypt` to these principals with an IAM policy instead. The example key policy doesn't include that statement.
 
 **Example Key policy for CloudWatch Dataset encryption**  
 
@@ -133,15 +138,17 @@ For more information about key policies, see [Key policies in AWS KMS](https://d
 ## To associate a customer managed key with a Dataset
 <a name="cmk-encryption-associate"></a>
 
-Use the `AssociateDatasetKmsKey` API to associate a customer managed key with a Dataset. You must specify `default` as the dataset identifier.
+Use the [AssociateDatasetKmsKey](https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_AssociateDatasetKmsKey.html) API to associate a customer managed key with a Dataset. You must specify `default` as the dataset identifier.
 
-To associate a customer managed key by using the AWS CLI, run the following command:
+To associate a customer managed key by using the AWS CLI, run the [associate-dataset-kms-key](https://docs.aws.amazon.com/cli/latest/reference/cloudwatch/associate-dataset-kms-key.html) command. Replace {{key-id}}, the example account ID, and the example Region with your own values:
 
 ```bash
 aws cloudwatch associate-dataset-kms-key \
     --dataset-identifier default \
     --kms-key-arn arn:aws:kms:{{us-east-1}}:{{111122223333}}:key/{{key-id}}
 ```
+
+CloudWatch begins using the key for subsequent encryption operations. Profiles stored before the association can remain encrypted with an AWS owned key.
 
 ## Changing or removing encryption configuration
 <a name="cmk-encryption-change-disassociate"></a>
@@ -151,15 +158,19 @@ You can change or remove the customer managed key that encrypts your Dataset dat
 ### To change the customer managed key
 <a name="cmk-encryption-change-key"></a>
 
-To replace the customer managed key, call `AssociateDatasetKmsKey` again with a new key ARN. The caller must have `kms:Decrypt` permission on both the current key and the new key. CloudWatch begins using the new key for subsequent encryption operations.
+To replace the customer managed key, call `AssociateDatasetKmsKey` again with a new key ARN. The caller must have `kms:Decrypt` permission on both the current key and the new key. CloudWatch begins using the new key for subsequent encryption operations. Profiles already stored under the previous key can remain encrypted under it.
 
 **Note**  
-If the currently associated key has been deleted, is scheduled for deletion, is pending import, is unavailable, or has been disabled, CloudWatch does not require `kms:Decrypt` permission on the current key and the rotation proceeds. If the key was only disabled, consider re-enabling it rather than rotating, because re-enabling allows CloudWatch to resume decrypting existing metric data encrypted with that key.
+The currently associated key might be deleted, scheduled for deletion, pending import, unavailable, or disabled. In these cases, CloudWatch doesn't require `kms:Decrypt` permission on it. The rotation proceeds. If the key was only disabled, consider re-enabling it rather than rotating, because re-enabling allows CloudWatch to resume decrypting existing data in the dataset that's encrypted with that key.
+
+**Important**  
+If you use CloudWatch Profiles, keep the previous key enabled, and keep its key policy statements for CloudWatch, for at least 7 days after you change the key.  
+CloudWatch keeps profile data for 7 days. Profiles stored under the previous key can stay encrypted with it for up to 7 days. During this period, the previous key might be disabled or deleted, or its statements for CloudWatch might be removed. If so, profile queries whose time range includes those profiles fail with HTTP status 403. Profile queries over other time ranges keep working.
 
 ### To remove the customer managed key
 <a name="cmk-encryption-disassociate"></a>
 
-To remove the customer managed key and revert to AWS owned key encryption, call `DisassociateDatasetKmsKey`. The caller must have `kms:Decrypt` permission on the currently associated key.
+To remove the customer managed key and revert to AWS owned key encryption, call [DisassociateDatasetKmsKey](https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_DisassociateDatasetKmsKey.html), or run the [disassociate-dataset-kms-key](https://docs.aws.amazon.com/cli/latest/reference/cloudwatch/disassociate-dataset-kms-key.html) command. The caller must have `kms:Decrypt` permission on the currently associated key. CloudWatch encrypts new data with an AWS owned key. Profiles already stored under the key can remain encrypted under it.
 
 ```bash
 aws cloudwatch disassociate-dataset-kms-key \
@@ -167,22 +178,31 @@ aws cloudwatch disassociate-dataset-kms-key \
 ```
 
 **Note**  
-If the currently associated key has been deleted, is scheduled for deletion, is pending import, is unavailable, or has been disabled, CloudWatch does not require `kms:Decrypt` permission on that key and the disassociation proceeds. If the key was only disabled, consider re-enabling it instead of disassociating, because re-enabling allows CloudWatch to resume decrypting your existing metric data.
+If the currently associated key is deleted, scheduled for deletion, pending import, unavailable, or disabled, CloudWatch doesn't require `kms:Decrypt` permission on it. The disassociation proceeds. If the key was only disabled, consider re-enabling it instead of disassociating, because re-enabling allows CloudWatch to resume decrypting your existing data in the dataset.
 
 **Important**  
-After you disassociate a customer managed key, there is a 3-hour enforcement window during which CloudWatch still requires `kms:Decrypt` permission on the previously associated key. Don't disable or delete the key during this window.
+After you remove a customer managed key, CloudWatch continues to require `kms:Decrypt` on the previous key for at least 3 hours, and sometimes longer. During this time, requests that write to or read from the dataset fail for callers that aren't allowed `kms:Decrypt` on the previous key.  
+If you use CloudWatch Profiles, keep the previous key enabled for at least 7 days after you remove it from the dataset. For the same period, also keep its key policy statements for CloudWatch. Profiles stored under the previous key can stay encrypted with it for up to 7 days, and profile queries over those time ranges fail if the key can't be used.
 
 ## Recovering from a deleted or unusable KMS key
 <a name="cmk-encryption-recovering"></a>
 
-If the customer managed KMS key associated with your dataset is deleted, scheduled for deletion, or becomes unavailable, your dataset enters a degraded state:
-+ CloudWatch can't encrypt new metric data that you publish to the dataset, and ingestion fails.
-+ CloudWatch can't decrypt existing data that was encrypted with the unusable key, so query operations fail.
+If the customer managed key is disabled, deleted, scheduled for deletion, or unavailable, or if a caller is no longer allowed `kms:Decrypt` on it, CloudWatch rejects that caller's requests to write to or read from the dataset with HTTP status 403. A caller whose earlier successful check is still cached can keep sending and querying for up to 15 minutes. If AWS KMS throttles the check or doesn't respond, the request fails with a server error, such as HTTP status 503. Retry the request.
+
+For profile data in the dataset, the following also applies:
++ Profiles that CloudWatch received but can't process while the key is unusable are retried for 1 day and then lost, so restore the key as soon as you can.
++ You might remove only the key policy statements for the CloudWatch service principal and keep `AllowCallerDecrypt`. In that case, CloudWatch still accepts profiles but can't store them, and they are lost after 1 day. Profile queries over time ranges stored under the key fail with HTTP status 403. Profile queries over other time ranges keep working.
 
 Your recovery options depend on the key state:
-+ **Key is disabled** — Re-enable the key in AWS KMS. This is the preferred recovery path because CloudWatch can resume decrypting your existing metric data after the key is active again.
-+ **Key is pending deletion** — Cancel the key deletion in AWS KMS before the waiting period expires. After the key returns to an enabled state, CloudWatch resumes normal operations.
-+ **Key has been permanently deleted or is otherwise unrecoverable** — Remove the stale association or rotate to a new key (see below). Note that existing data encrypted with the deleted key is permanently unreadable.
+
+Key is disabled  
+Re-enable the key in AWS KMS. This is the preferred recovery path because CloudWatch can resume decrypting your existing data after the key is active again. CloudWatch also keeps trying to process the profiles it received while the key was unusable, for 1 day after it received them.
+
+Key is pending deletion  
+Cancel the key deletion in AWS KMS before the waiting period expires. After the key returns to an enabled state, CloudWatch resumes normal operations.
+
+Key has been permanently deleted or is otherwise unrecoverable  
+Remove the stale association or rotate to a new key. For more information, see [Remove the stale key association](#cmk-encryption-recovering-disassociate) and [Rotate to a new key](#cmk-encryption-recovering-rotate). Note that existing data encrypted with the deleted key is permanently unreadable.
 
 If the key is permanently deleted or otherwise unrecoverable, you can remove the association or rotate to a new key without needing access to the old key:
 
@@ -201,6 +221,8 @@ aws cloudwatch disassociate-dataset-kms-key \
 
 Call `AssociateDatasetKmsKey` with a new, valid KMS key ARN. CloudWatch validates the new key and associates it with your dataset. Access to the previously associated key is not required. Existing data that was encrypted with the deleted key is no longer readable, but new data is encrypted with the new key.
 
+In the following command, replace {{new-key-id}}, the example account ID, and the example Region with your own values:
+
 ```bash
 aws cloudwatch associate-dataset-kms-key \
     --dataset-identifier default \
@@ -210,21 +232,19 @@ aws cloudwatch associate-dataset-kms-key \
 ### Error responses for unusable keys
 <a name="cmk-encryption-recovering-errors"></a>
 
-When you call `DisassociateDatasetKmsKey` or `AssociateDatasetKmsKey` (rotation path) and the currently associated key is inaccessible, CloudWatch does not require access to that key and the operation proceeds normally. This applies when:
-+ The key has been deleted (KMS returns `NotFoundException`).
-+ The key is in the `PendingDeletion`, `PendingImport`, or `Unavailable` state.
-+ The key has been disabled.
-
-If you call these operations when the key is accessible but the caller lacks `kms:Decrypt` permission, the operation fails with one of the following errors. Each error message includes the KMS request ID for troubleshooting.
-
-`ResourceNotFoundException`  
-The specified KMS key does not exist. Message format: `KMS key {{key-arn}} does not exist. KMS request id: {{request-id}}.`
-
-`ValidationException`  
-The specified KMS key is in an unusable state that is not tolerated on this code path. Message format: `KMS key {{key-arn}} is in an unusable state: {{state-description}}. KMS request id: {{request-id}}.`
+When you associate a key, CloudWatch first checks the new key: that it exists, is enabled, is a symmetric encryption key, and that its key policy allows the CloudWatch service principal. It then checks that you are allowed `kms:Decrypt` on the currently associated key, if there is one, and on the new key. When you remove a key, CloudWatch checks that you are allowed `kms:Decrypt` on the currently associated key. If the currently associated key is deleted, disabled, pending deletion, pending import, or unavailable, CloudWatch skips the check on that key and the operation proceeds.
 
 `AccessDeniedException`  
-The specified KMS key is disabled, or the caller lacks permission. Message format: `KMS key {{key-arn}} is disabled. KMS request id: {{request-id}}.`
+The new key doesn't exist, is disabled or pending deletion, isn't a symmetric encryption key, or its key policy doesn't allow the CloudWatch service principal. Or you aren't allowed `kms:Decrypt` on the new key or on the currently associated key; that message includes the AWS KMS request ID.
+
+`ValidationException`  
+A key that CloudWatch checks is in another state, such as `Creating` or `Updating`. Or the key ARN is an alias, a key ID, or a key in another AWS Region.
+
+`ResourceNotFoundException`  
+You called `DisassociateDatasetKmsKey` and no key is associated.
+
+`InternalFailure`  
+AWS KMS throttled the request or returned an error. Retry the request.
 
 For more information about KMS key states, see [Key states of AWS KMS keys](https://docs.aws.amazon.com/kms/latest/developerguide/key-state.html) in the *AWS Key Management Service Developer Guide*.
 
@@ -282,5 +302,7 @@ The following CloudTrail event names appear in log entries for CloudWatch Datase
 + `ReEncrypt`
 
 Each log entry includes the encryption context, which you can use to identify the specific Dataset that the operation applies to.
+
+To find these events, see [Searching for AWS KMS events in CloudTrail](https://docs.aws.amazon.com/kms/latest/developerguide/logging-using-cloudtrail.html#searching-kms-ct) in the AWS Key Management Service Developer Guide.
 
 For more information about monitoring AWS KMS key usage, see [Monitoring AWS Key Management Service](https://docs.aws.amazon.com/kms/latest/developerguide/monitoring-overview.html) in the AWS Key Management Service Developer Guide.

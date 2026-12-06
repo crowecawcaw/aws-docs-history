@@ -1,19 +1,19 @@
 
 
-# Setting up bearer token authentication for Metrics
+# Setting up bearer token authentication for metrics and profiles
 
 **Note**  
-This page covers bearer token authentication for the CloudWatch Metrics OTLP endpoint. For CloudWatch Logs bearer token authentication, see [Setting up bearer token authentication for Logs](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_HTTP_Endpoints_BearerTokenAuth.html) in the *CloudWatch Logs User Guide*. For traces bearer token authentication, see [Setting up bearer token authentication for traces](https://docs.aws.amazon.com/xray/latest/devguide/xray-opentelemetry-bearer-token.html) in the *X-Ray Developer Guide*. Each service requires its own API key.
+This page covers bearer token authentication for the CloudWatch OTLP metrics endpoint and the OTLP profiles endpoint. The same API key works for both. For CloudWatch Logs bearer token authentication, see [Setting up bearer token authentication for Logs](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_HTTP_Endpoints_BearerTokenAuth.html) in the *CloudWatch Logs User Guide*. For traces bearer token authentication, see [Setting up bearer token authentication for traces](https://docs.aws.amazon.com/xray/latest/devguide/xray-opentelemetry-bearer-token.html) in the *X-Ray Developer Guide*. Metrics and profiles share one CloudWatch API key. Logs and traces each require their own API key.
 
-Before you can send metrics using bearer token authentication with the CloudWatch OTLP endpoint, you need to:
-+ Create an IAM user with CloudWatch Metrics permissions
+Before you can send metrics or profile data using bearer token authentication, you need to:
++ Create an IAM user with permissions to send metrics, profile data, or both
 + Generate service-specific credentials (API key)
 
 **Important**  
-We recommend using SigV4 authentication with short-term credentials for all workloads where this is possible. SigV4 provides the strongest security posture. Restrict the use of API keys (bearer tokens) to scenarios where short-term credential-based authentication is not feasible, such as sending metrics from non-AWS environments, third-party vendors, or platforms that do not support the AWS SDK. When you are ready to incorporate CloudWatch Metrics into applications with greater security requirements, switch to short-term credentials. For more information, see [Alternatives to long-term access keys](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#bp-workloads-use-roles) in the *IAM User Guide*.
+We recommend using SigV4 authentication with short-term credentials for all workloads where this is possible. SigV4 provides the strongest security posture. Restrict the use of API keys (bearer tokens) to scenarios where short-term credential-based authentication is not feasible, such as sending metrics or profile data from non-AWS environments, third-party vendors, or platforms that do not support the AWS SDK. When you are ready to incorporate CloudWatch Metrics into applications with greater security requirements, switch to short-term credentials. For more information, see [Alternatives to long-term access keys](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#bp-workloads-use-roles) in the *IAM User Guide*.
 
 **Important**  
-The CloudWatch OTLP endpoint requires TLS (HTTPS). Bearer token requests sent over plain HTTP are rejected. Always use `https://monitoring.{{AWS Region}}.amazonaws.com/v1/metrics` when configuring your client.
+The CloudWatch OTLP endpoint requires TLS (HTTPS). Bearer token requests sent over plain HTTP are rejected. Always use `https://monitoring.{{AWS Region}}.amazonaws.com/v1/metrics` for metrics or `https://monitoring.{{AWS Region}}.amazonaws.com/v1development/profiles` for profile data when configuring your client.
 
 ## Option 1: Quick start using the AWS console
 <a name="CloudWatch-OTLP-MetricsBearerTokenAuth-QuickStart"></a>
@@ -67,9 +67,9 @@ If you prefer more control over the IAM configuration or need to customize permi
 ### Step 1: Create an IAM user
 <a name="CloudWatch-OTLP-MetricsBearerTokenAuth-Step1"></a>
 
-Create an IAM user for metric ingestion:
+Create an IAM user for metric and profile ingestion:
 
-**To create an IAM user for metric ingestion**
+**To create an IAM user for metric and profile ingestion**
 
 1. Sign in to the AWS Management Console and navigate to IAM.
 
@@ -89,7 +89,7 @@ Create an IAM user for metric ingestion:
 
    **Option B: Create a custom policy**
 
-   Create and attach the following IAM policy:
+   Create and attach the following IAM policy. To send profile data with an API key, the identity needs the `cloudwatch:PutProfileRecords` and `cloudwatch:CallWithBearerToken` permissions.
 
    ```
    {
@@ -103,6 +103,14 @@ Create an IAM user for metric ingestion:
                    "cloudwatch:PutMetricData"
                ],
                "Resource": "*"
+           },
+           {
+               "Sid": "CloudWatchProfilesAPIs",
+               "Effect": "Allow",
+               "Action": [
+                   "cloudwatch:PutProfileRecords"
+               ],
+               "Resource": "arn:aws:cloudwatch:*:*:dataset/*"
            },
            {
                "Sid": "KMSDecryptForCMKDatasets",
@@ -122,15 +130,17 @@ Create an IAM user for metric ingestion:
    }
    ```
 
+   If you send only metrics, you can remove the `CloudWatchProfilesAPIs` statement. If you send only profile data, you can remove `cloudwatch:PutMetricData` from the `CloudWatchMetricsAPIs` statement, but keep `cloudwatch:CallWithBearerToken`, which profile data also needs.
+
 1. Choose **Next** and then choose **Create user**.
 
 **Note**  
-The KMS permissions are required if you plan to send metrics to datasets that use customer-managed KMS keys (CMK). The conditions restrict KMS access to only keys used through the CloudWatch service for dataset resources.
+The KMS permissions are required if you plan to send metrics or profile data to datasets that use customer managed keys. The conditions restrict KMS access to only keys used through the CloudWatch service for dataset resources.
 
 ### Step 2: Generate service-specific credentials (API key)
 <a name="CloudWatch-OTLP-MetricsBearerTokenAuth-Step2"></a>
 
-Generate the CloudWatch Metrics API key using the [CreateServiceSpecificCredential](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateServiceSpecificCredential.html) API. You can also use the [create-service-specific-credential](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/iam/create-service-specific-credential.html) AWS CLI command. For the credential age, you can specify a value between 1–36600 days. If you don't specify a credential age, the API key won't expire.
+Generate the CloudWatch API key using the [CreateServiceSpecificCredential](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateServiceSpecificCredential.html) API. You can also use the [create-service-specific-credential](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/iam/create-service-specific-credential.html) AWS CLI command. For the credential age, you can specify a value between 1–36600 days. If you don't specify a credential age, the API key won't expire.
 
 To generate an API key with an expiration of 30 days:
 
@@ -141,12 +151,12 @@ aws iam create-service-specific-credential \
     --credential-age-days 30
 ```
 
-The response is a [ServiceSpecificCredential](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ServiceSpecificCredential.html) object. The `ServiceCredentialSecret` value is your CloudWatch Metrics API key (bearer token).
+The response is a [ServiceSpecificCredential](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ServiceSpecificCredential.html) object. The `ServiceCredentialSecret` value is your CloudWatch API key (bearer token).
 
 **Important**  
 Store the `ServiceCredentialSecret` value securely. You can't retrieve it later. If you lose it, you must generate a new API key.
 
-### Step 3: Send metrics
+### Step 3: Send metrics or profile data
 <a name="CloudWatch-OTLP-MetricsBearerTokenAuth-Step3"></a>
 
 You can immediately send metrics to the OTLP endpoint using your bearer token:
@@ -158,32 +168,34 @@ curl -X POST "https://monitoring.us-east-1.amazonaws.com/v1/metrics" \
      -d '{"resourceMetrics":[]}'
 ```
 
-The endpoint accepts both `application/json` and `application/x-protobuf` content types.
+To send profile data, send OTLP profiles export requests to `https://monitoring.us-east-1.amazonaws.com/v1development/profiles` with the same `Authorization: Bearer {{YOUR_API_KEY}}` header. For more information about sending profile data, see [Publish profile data to Amazon CloudWatch](CloudWatch-Profiles-publish.md).
 
-## Control permissions for generating and using CloudWatch Metrics API keys
+Both endpoints accept the `application/json` and `application/x-protobuf` content types.
+
+## Control permissions for generating and using CloudWatch API keys
 <a name="CloudWatch-OTLP-MetricsBearerTokenAuth-Permissions"></a>
 
-### Controlling the generation of CloudWatch Metrics API keys
+### Controlling the generation of CloudWatch API keys
 <a name="CloudWatch-OTLP-MetricsBearerTokenAuth-Permissions-Generation"></a>
 
-The [`iam:CreateServiceSpecificCredential`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsidentityandaccessmanagementiam.html#awsidentityandaccessmanagementiam-actions-as-permissions) action controls the generation of a service-specific key (such as a CloudWatch Metrics API key). You can scope this action to IAM users as a resource to limit the users for which a key can be generated.
+The [`iam:CreateServiceSpecificCredential`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsidentityandaccessmanagementiam.html#awsidentityandaccessmanagementiam-actions-as-permissions) action controls the generation of a service-specific key (such as a CloudWatch API key). You can scope this action to IAM users as a resource to limit the users for which a key can be generated.
 
 You can use the following condition keys to impose conditions on the permission for the `iam:CreateServiceSpecificCredential` action:
 + [`iam:ServiceSpecificCredentialAgeDays`](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_ServiceSpecificCredentialAgeDays) — Lets you specify, in the condition, the key's expiration time in days.
 + [`iam:ServiceSpecificCredentialServiceName`](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_ServiceSpecificCredentialServiceName) — Lets you specify, in the condition, the name of a service.
 
-### Controlling the usage of CloudWatch Metrics API keys
+### Controlling the usage of CloudWatch API keys
 <a name="CloudWatch-OTLP-MetricsBearerTokenAuth-Permissions-Usage"></a>
 
-The `cloudwatch:CallWithBearerToken` action controls the use of a CloudWatch Metrics API key. To prevent an identity from using CloudWatch Metrics API keys, attach a policy that denies the `cloudwatch:CallWithBearerToken` action to the IAM user associated with the key.
+The `cloudwatch:CallWithBearerToken` action controls the use of a CloudWatch API key, for both metrics and profile data. To prevent an identity from using CloudWatch API keys, attach a policy that denies the `cloudwatch:CallWithBearerToken` action to the IAM user associated with the key.
 
 **Note**  
-Bearer tokens for CloudWatch Metrics can only be used with the OTLP metrics ingestion endpoint (`https://monitoring.{{AWS Region}}.amazonaws.com/v1/metrics`). They cannot be used to call any other CloudWatch API or endpoint, including query APIs (`GetMetricData`, `ListMetrics`, `DescribeAlarms`), the PromQL query endpoint, the OTLP traces endpoint, or the OTLP logs endpoint.
+You can use CloudWatch API keys only with the OTLP metrics ingestion endpoint (`https://monitoring.{{AWS Region}}.amazonaws.com/v1/metrics`) and the OTLP profiles ingestion endpoint (`https://monitoring.{{AWS Region}}.amazonaws.com/v1development/profiles`). They cannot be used to call any other CloudWatch API or endpoint, including query APIs (`GetMetricData`, `ListMetrics`, `DescribeAlarms`), the PromQL query endpoint, the profiles query API, the OTLP traces endpoint, or the OTLP logs endpoint. To query profile data, use SigV4 authentication. For more information, see [Query profile data in Amazon CloudWatch](CloudWatch-Profiles-query.md).
 
 ### Example policies
 <a name="CloudWatch-OTLP-MetricsBearerTokenAuth-Permissions-Examples"></a>
 
-**Prevent an identity from generating and using CloudWatch Metrics API keys:**
+**Prevent an identity from generating and using CloudWatch API keys:**
 
 ```
 {
@@ -205,7 +217,7 @@ Bearer tokens for CloudWatch Metrics can only be used with the OTLP metrics inge
 **Warning**  
 This policy prevents the creation of credentials for all AWS services that support creating service-specific credentials. For more information, see [Service-specific credentials for IAM users](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_service-specific-creds.html) in the *IAM User Guide*.
 
-**Prevent an identity from using CloudWatch Metrics API keys:**
+**Prevent an identity from using CloudWatch API keys:**
 
 ```
 {
@@ -220,7 +232,7 @@ This policy prevents the creation of credentials for all AWS services that suppo
 }
 ```
 
-**Allow the creation of CloudWatch Metrics keys only if they expire within 90 days:**
+**Allow the creation of CloudWatch API keys only if they expire within 90 days:**
 
 ```
 {
@@ -295,6 +307,8 @@ Never hardcode API keys directly in collector configuration files. Configuration
 **Note**  
 With bearer token authentication, you do not need the `sigv4auth` extension, AWS credentials files, IAM roles, or IRSA configuration. This makes the collector configuration portable across any environment — AWS, on-premises, or other cloud providers.
 
+The preceding example sends metrics. To send profile data with an OpenTelemetry Collector, see [Use an OpenTelemetry Collector](CloudWatch-Profiles-publish-emit.md#CloudWatch-Profiles-publish-collector).
+
 ## Rotating API keys
 <a name="CloudWatch-OTLP-MetricsBearerTokenAuth-Rotation"></a>
 
@@ -303,7 +317,7 @@ Regularly rotating your API keys reduces the risk of unauthorized access. You sh
 ### Rotation process
 <a name="CloudWatch-OTLP-MetricsBearerTokenAuth-Rotation-Process"></a>
 
-To rotate an API key without interrupting metric delivery, follow this procedure:
+To rotate an API key without interrupting metric or profile delivery, follow this procedure:
 
 **To rotate an API key**
 
@@ -331,7 +345,7 @@ IAM allows a maximum of 2 service-specific credentials per IAM user per service.
        --status Inactive
    ```
 
-1. Verify that metric delivery is not impacted. Send a test request using the new key and confirm you receive an HTTP 200 response. You can also monitor your application's existing CloudWatch metrics to confirm data continues to arrive.
+1. Verify that metric or profile delivery isn't affected. Send a test request using the new key and confirm you receive an HTTP 200 response. You can also monitor your application's existing CloudWatch metrics to confirm data continues to arrive.
 
 1. After confirming successful delivery with the new key, delete the previous credential:
 
@@ -394,7 +408,7 @@ If you suspect that an API key has been compromised, take the following steps im
    ```
 
 **Note**  
-To carry out these actions through the API, you must authenticate with AWS credentials and not with a CloudWatch Metrics API key. Bearer tokens can only be used for metric ingestion, not for IAM management operations.
+To carry out these actions through the API, you must authenticate with AWS credentials and not with a CloudWatch API key. You can use API keys only for metric and profile ingestion, not for IAM management operations.
 
 You can also use the following IAM API operations to manage compromised keys:
 + [ResetServiceSpecificCredential](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ResetServiceSpecificCredential.html) — Reset the key to generate a new password without deleting the credential. The key must not have expired.
@@ -402,7 +416,7 @@ You can also use the following IAM API operations to manage compromised keys:
 ## Security best practices for API keys
 <a name="CloudWatch-OTLP-MetricsBearerTokenAuth-BestPractices"></a>
 
-Follow these best practices to protect your CloudWatch Metrics API keys:
+Follow these best practices to protect your CloudWatch API keys:
 + **Never embed API keys in source code.** Do not hard-code API keys in application code, collector configuration files, or version control systems. Use the `bearertokenauth` extension with `filename` or `${env:VAR}` to inject secrets at runtime.
 + **Use a secrets manager.** Store API keys in [AWS Secrets Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html) or an equivalent secrets management solution. This enables centralized access control, audit logging, and automated rotation.
 + **Set an expiration on all keys.** Always specify a `--credential-age-days` value when creating API keys. To enforce a maximum key lifetime across your organization, use the `iam:ServiceSpecificCredentialAgeDays` IAM condition key.
@@ -414,12 +428,12 @@ Follow these best practices to protect your CloudWatch Metrics API keys:
 ## Logging API key usage with CloudTrail
 <a name="CloudWatch-OTLP-MetricsBearerTokenAuth-CloudTrail"></a>
 
-You can use AWS CloudTrail to log data events for CloudWatch Metrics OTLP ingestion. CloudWatch emits `AWS::CloudWatch::Dataset` data events for calls to the OTLP endpoint, enabling you to audit metric ingestion activity including API key usage.
+You can use AWS CloudTrail to log data events for CloudWatch OTLP metric and profile ingestion. CloudWatch emits `AWS::CloudWatch::Dataset` data events for calls to the OTLP endpoint, so you can audit metric and profile ingestion activity including API key usage.
 
 **Note**  
 The S3 bucket that you specify for the trail must have a bucket policy that allows CloudTrail to write log files to it. For more information, see [Amazon S3 bucket policy for CloudTrail](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/create-s3-bucket-policy-for-cloudtrail.html) in the *AWS CloudTrail User Guide*.
 
-**To enable CloudTrail logging for CloudWatch Metrics API key usage**
+**To enable CloudTrail logging for CloudWatch API key usage**
 
 1. Create a trail:
 
@@ -430,7 +444,7 @@ The S3 bucket that you specify for the trail must have a bucket policy that allo
        --region us-east-1
    ```
 
-1. Configure advanced event selectors to capture CloudWatch Metrics write (ingestion) data events:
+1. Configure advanced event selectors to capture CloudWatch write (ingestion) data events for metrics and profile data:
 
    ```
    aws cloudtrail put-event-selectors \
@@ -454,4 +468,4 @@ The S3 bucket that you specify for the trail must have a bucket policy that allo
        --region us-east-1
    ```
 
-The `readOnly: false` filter limits logging to write operations (PutMetricData), which includes all OTLP ingestion calls. To identify bearer token usage among these events, query your trail logs (through Athena or CloudTrail Lake) and filter by the IAM user name associated with your API key (for example, `cloudwatch-metrics-api-key-user`). Events from OTLP ingestion include `AdditionalEventData.protocol` set to `OTLP` in the event payload, which you can use in post-hoc queries to distinguish them from classic PutMetricData SDK calls.
+The `readOnly: false` filter limits logging to write operations, which include all OTLP metric and profile ingestion calls. CloudTrail records OTLP metric ingestion as `PutMetricData` events and profile ingestion as `PutOtelProfiles` events. A profile ingestion call that uses an API key appears as a normal `PutOtelProfiles` data event whose identity is the IAM user that owns the key. To identify bearer token usage among these events, query your trail logs (through Athena or CloudTrail Lake) and filter by the IAM user name associated with your API key (for example, `cloudwatch-metrics-api-key-user`). Events from OTLP metric ingestion include `AdditionalEventData.protocol` set to `OTLP` in the event payload, which you can use in post-hoc queries to distinguish them from classic PutMetricData SDK calls. For more information about these events, see [CloudWatch data events in CloudTrail](logging_cw_api_calls.md#CloudWatch-data-plane-events).

@@ -26,13 +26,15 @@ Three concepts determine where your telemetry lives and who can reach it.
 
 The following sections describe what you can do in CloudWatch Omni:
 + Trace, evaluate, and debug AI agents. See [Monitor AI agents](omni-monitor-ai-agents.md).
-+ View your services, their dependencies, and their health, discovered automatically from your telemetry. See [Monitor applications with the application map](omni-monitor-applications-with-the-application-map.md).
++ View your services, their dependencies, and their health, discovered automatically from your telemetry. See [Monitor applications](omni-monitor-applications-with-the-application-map.md).
 + Ask questions about your telemetry in plain language. See [Ask the Omni agent](omni-ask-the-omni-agent.md).
-+ Query across logs, metrics, and traces. See [Explore and query your telemetry](omni-explore-and-query-your-telemetry.md).
++ Query across logs, metrics, traces, and profiles. See [Explore and query your telemetry](omni-explore-and-query-your-telemetry.md).
++ Use profile data to find the code that uses the most CPU and memory. See [Analyze profiles in CloudWatch Omni](omni-profiles.md).
 + Build shared views of your systems. See [Dashboards](omni-dashboards.md).
 + Investigate with your team and keep a record of what you find. See [Threads](omni-threads.md).
 + Receive a notification when a condition you define is met. See [Alerts](omni-alerts.md).
 + Investigate incidents to find the root cause. See [Investigate with the AWS DevOps Agent](omni-investigate-with-the-aws-devops-agent.md).
++ Show what each service does from its code in GitHub. For information about connecting GitHub, see [Connect GitHub](omni-connect-github.md).
 + Connect Omni to Slack. See [Connect Slack](omni-connect-slack.md).
 + Page your on-call responders through PagerDuty. For information about connecting PagerDuty, see [Connect PagerDuty](omni-connect-pagerduty.md).
 + Call Omni from code or a coding agent. See [Use Omni skills](omni-use-omni-skills.md).

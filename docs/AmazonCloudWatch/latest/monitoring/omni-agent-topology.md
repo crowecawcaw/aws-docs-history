@@ -6,7 +6,7 @@ The agent topology shows how the parts of your agent connect — agents, tools, 
 
 The agent topology is in **preview release** and is subject to change.
 
-For the map of your services and their dependencies, see [Monitor applications with the application map](omni-monitor-applications-with-the-application-map.md).
+For the map of your services and their dependencies, see [Monitor applications](omni-monitor-applications-with-the-application-map.md).
 
 ## How the graph is built
 <a name="omni-agent-topology-how-the-graph-is-built"></a>

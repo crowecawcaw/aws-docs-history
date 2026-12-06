@@ -10,13 +10,13 @@ Copilot sends OTLP metrics directly to the CloudWatch native OTLP metrics endpoi
 This guide covers only how to emit Copilot's OTel metrics to CloudWatch, which is independent of how Copilot calls a model for inference. Copilot uses its own models by default, but enterprises can bring their own model provider keys—including Amazon Bedrock. For more information, see [Use your own API keys](https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/use-your-own-api-keys) in the GitHub Copilot documentation.
 
 **Important**  
-Bearer tokens are long-term credentials. We recommend them only where short-term AWS credentials are not feasible, such as developer laptops outside AWS. For the security trade-offs and key rotation guidance, see [Setting up bearer token authentication for Metrics](CloudWatch-OTLP-MetricsBearerTokenAuth.md).
+Bearer tokens are long-term credentials. We recommend them only where short-term AWS credentials are not feasible, such as developer laptops outside AWS. For the security trade-offs and key rotation guidance, see [Setting up bearer token authentication for metrics and profiles](CloudWatch-OTLP-MetricsBearerTokenAuth.md).
 
 ## Prerequisites
 <a name="coding-agents-copilot-prereqs"></a>
 + GitHub Copilot installed, on a version that supports OpenTelemetry metrics export.
 + An active GitHub Copilot subscription for model inference. Copilot uses its own models by default; to use Amazon Bedrock instead, configure a custom model key as described in [Use your own API keys](https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/use-your-own-api-keys) in the GitHub Copilot documentation.
-+ A CloudWatch metrics API key (bearer token), created from an IAM user that has CloudWatch metrics permissions. For the procedure that creates the IAM user and generates the key, see [Setting up bearer token authentication for Metrics](CloudWatch-OTLP-MetricsBearerTokenAuth.md).
++ A CloudWatch metrics API key (bearer token), created from an IAM user that has CloudWatch metrics permissions. For the procedure that creates the IAM user and generates the key, see [Setting up bearer token authentication for metrics and profiles](CloudWatch-OTLP-MetricsBearerTokenAuth.md).
 
 ## Configure the metrics exporter
 <a name="coding-agents-copilot-configure"></a>
@@ -30,7 +30,7 @@ export OTEL_EXPORTER_OTLP_HEADERS="Authorization=Bearer {{YOUR_API_KEY}}"
 ```
 
 **Note**  
-Treat the bearer token as a secret. Avoid committing it to source control or to shared shell profiles, and rotate the key periodically as described in [Setting up bearer token authentication for Metrics](CloudWatch-OTLP-MetricsBearerTokenAuth.md).
+Treat the bearer token as a secret. Avoid committing it to source control or to shared shell profiles, and rotate the key periodically as described in [Setting up bearer token authentication for metrics and profiles](CloudWatch-OTLP-MetricsBearerTokenAuth.md).
 
 ## Add identity and organizational attributes
 <a name="coding-agents-copilot-attributes"></a>

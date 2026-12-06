@@ -19,7 +19,7 @@ Use this tutorial to instrument an application with OpenTelemetry, send its tele
 
 1. Instrument outbound calls: Make sure your instrumentation covers the outbound operations that you want to see as dependencies, such as HTTP client requests, database calls, and AWS SDK calls. Omni uses spans from these calls to identify service dependencies. A call that is not instrumented might not appear as a dependency.
 
-1. Configure service metrics: Add the CloudWatch plugin for OpenTelemetry to your instrumentation, following the optional OpenTelemetry instrumentation step in [Send application telemetry](omni-send-application-telemetry.md). The plugin generates request, error, and duration (RED) metrics from your application's spans, and Omni uses those metrics for service request, latency, and errors. For the package to install for your language and its documentation, see [Monitor a service](omni-monitor-a-service.md). The plugin derives these metrics from your spans but does not export them itself. The metrics exporter in your OpenTelemetry configuration sends them, so configure a metrics exporter alongside your trace exporter.
+1. Configure service metrics: Add the CloudWatch plugin for OpenTelemetry to your instrumentation, following the optional OpenTelemetry instrumentation step in [Send application telemetry](omni-send-application-telemetry.md). The plugin generates request, error, and duration (RED) metrics from your application's spans, and Omni uses those metrics for service request, latency, and errors. For the package to install for your language and its documentation, see [Service health](omni-monitor-a-service.md). The plugin derives these metrics from your spans but does not export them itself. The metrics exporter in your OpenTelemetry configuration sends them, so configure a metrics exporter alongside your trace exporter.
 
 ## Step 2: Send telemetry to CloudWatch
 <a name="omni-tutorial-monitor-an-application-step-2-send-telemetry-to"></a>
@@ -33,14 +33,14 @@ Use this tutorial to instrument an application with OpenTelemetry, send its tele
 
 1. Open Application map in Omni. Set the time range to include the requests that you generated. The application map reflects telemetry observed during the selected period. Find the application identified by the service.namespace value that you configured in step 1. The application contains the services that share that namespace. Each service is identified by its service.name.
 
-1. Open the application to review its services and dependencies. Each service appears as a service node named with the service name you set in step 1. For more information, see [Monitor applications with the application map](omni-monitor-applications-with-the-application-map.md).
+1. Open the application to review its services and dependencies. Each service appears as a service node named with the service name you set in step 1. For more information, see [Monitor applications](omni-monitor-applications-with-the-application-map.md).
 
 ## Step 4: Examine service health
 <a name="omni-tutorial-monitor-an-application-step-4-examine-service-health"></a>
 
-1. Select a service from the application map. Review the available request, latency, and error information for the selected time range. You can also inspect the services and resources connected to it. For more information about finding and monitoring services, see [Monitor a service](omni-monitor-a-service.md).
+1. Select a service from the application map. Review the available request, latency, and error information for the selected time range. You can also inspect the services and resources connected to it. For more information about finding and monitoring services, see [Service health](omni-monitor-a-service.md).
 
-1. From the service, pivot into its traces to follow one request across your services, span by span. For the application traces, see [Application traces](omni-application-traces.md).
+1. From the service, pivot into its traces to follow one request across your services, span by span. For the application traces, see [Tracing](omni-application-traces.md).
 
 ## Next steps
 <a name="omni-tutorial-monitor-an-application-step-4-examine-service-health-next-steps"></a>

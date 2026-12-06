@@ -1,8 +1,8 @@
 
 
-# Quickstart: Send metrics, logs, and traces to CloudWatch with OpenTelemetry
+# Quickstart: Send metrics, logs, traces, and profiles to CloudWatch with OpenTelemetry
 
-In about 20 minutes, you send three signals from one application to CloudWatch: a metric, a log record, and a trace. You see the metric in Query Studio, the log in CloudWatch Logs, and the trace in Transaction Search.
+In about 20 minutes, you send three signals from one application to CloudWatch: a metric, a log record, and a trace. You see the metric in Query Studio, the log in CloudWatch Logs, and the trace in Transaction Search. You can also send profiles to CloudWatch with OpenTelemetry. For more information, see [Profiles in Amazon CloudWatch](CloudWatch_Profiles.md).
 
 This is the recommended path for new telemetry. You use the OpenTelemetry SDK, then the OpenTelemetry Collector, then the CloudWatch OpenTelemetry Protocol (OTLP) endpoints, and finally Query Studio, CloudWatch Logs, and Transaction Search. This path works the same way on Amazon EKS, Amazon ECS, Amazon EC2, and on-premises servers. The instrumentation that you write here doesn't change when you deploy.
 
@@ -56,7 +56,7 @@ Sending metrics over OTLP uses the `cloudwatch:PutMetricData` permission, even t
 
 People who query metrics or create alarms also need the `cloudwatch:GetMetricData` and `cloudwatch:ListMetrics` permissions. For more information, see [IAM permissions for PromQL](CloudWatch-PromQL.md#CloudWatch-PromQL-IAM).
 
-Workloads outside AWS can use a bearer token instead of SigV4 for metrics, logs, and traces. Each service needs its own API key. For more information, including the Regions where traces support bearer tokens, see [Setting up bearer token authentication for Metrics](CloudWatch-OTLP-MetricsBearerTokenAuth.md) and [Setting up bearer token authentication for traces](https://docs.aws.amazon.com/xray/latest/devguide/xray-opentelemetry-bearer-token.html).
+Workloads outside AWS can use a bearer token instead of SigV4 for metrics, profile data, logs, and traces. Metrics and profile data share a CloudWatch API key. Logs and traces each need their own API key. For more information, including the Regions where traces support bearer tokens, see [Setting up bearer token authentication for metrics and profiles](CloudWatch-OTLP-MetricsBearerTokenAuth.md) and [Setting up bearer token authentication for traces](https://docs.aws.amazon.com/xray/latest/devguide/xray-opentelemetry-bearer-token.html).
 
 ## Step 1: Instrumenting your application
 <a name="GettingSetup-Instrument"></a>
@@ -381,7 +381,7 @@ The following table shows where the Collector runs and which credentials to use 
 | Amazon EKS | A DaemonSet or Deployment. Applications send to its Service. | IAM roles for service accounts or Amazon EKS Pod Identity | 
 | Amazon ECS | A sidecar container in the task | Task role | 
 | Amazon EC2 | A service on each instance | Instance profile | 
-| On-premises | A service on each host, or a central gateway | IAM Roles Anywhere, or a bearer token for metrics, logs, and traces | 
+| On-premises | A service on each host, or a central gateway | IAM Roles Anywhere, or a bearer token for metrics, profile data, logs, and traces | 
 
 Before you go to production, also plan for the following:
 + Configure the sending queue and retry settings on each exporter.

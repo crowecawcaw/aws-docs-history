@@ -130,36 +130,21 @@ To check if Application Signals on Amazon EKS using the [Amazon CloudWatch Obser
     "Version":"2012-10-17",		 	 	 
     "Statement": [
         {
-            "Sid": "CloudWatchApplicationSignalsResourceExplorerReadPermissions",
+            "Sid": "CloudWatchApplicationSignalsEksReadPermissions",
             "Effect": "Allow",
             "Action": [
-                "resource-explorer-2:ListIndexes",
-                "resource-explorer-2:Search"
+                "eks:ListAddons",
+                "eks:ListClusters"
             ],
             "Resource": "*"
         },
         {
-            "Sid": "CloudWatchApplicationSignalsResourceExplorerSLRPermissions",
+            "Sid": "CloudWatchApplicationSignalsEksDescribeAddonReadPermissions",
             "Effect": "Allow",
             "Action": [
-                "iam:CreateServiceLinkedRole"
+                "eks:DescribeAddon"
             ],
-            "Resource": "arn:aws:iam::*:role/aws-service-role/resource-explorer-2.amazonaws.com/AWSServiceRoleForResourceExplorer",
-            "Condition": {
-                "StringEquals": {
-                    "iam:AWSServiceName": [
-                        "resource-explorer-2.amazonaws.com"
-                    ]
-                }
-            }
-        },
-        {
-            "Sid": "CloudWatchApplicationSignalsResourceExplorerCreateIndexPermissions",
-            "Effect": "Allow",
-            "Action": [
-                "resource-explorer-2:CreateIndex"
-            ],
-            "Resource": "arn:aws:resource-explorer-2:*:*:index/*"
+            "Resource": "arn:aws:eks:*:*:addon/*/amazon-cloudwatch-observability/*"
         }
     ]
 }

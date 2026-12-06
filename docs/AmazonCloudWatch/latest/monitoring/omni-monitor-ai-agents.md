@@ -2,14 +2,14 @@
 
 # Monitor AI agents
 
-CloudWatch Omni agent observability includes tracing, evaluations, datasets, and experiments. Agent telemetry is ingested into the same CloudWatch Omni space and CloudWatch Dataset as your other telemetry.
+CloudWatch Omni agent observability includes tracing, evaluations, datasets, and experiments. Agent telemetry is ingested into the same Omni space and CloudWatch Dataset as your other telemetry.
 
 **Note**  
 **New to agent monitoring?** Follow [Tutorial: Fix a production quality regression](omni-agents-close-the-loop.md). It starts with installing the IDE extension, then takes you through your first traces and your first evaluation.
 
 The following animation shows the agent monitoring workflow in the Omni web UI: agent metrics and latency, evaluation scores across evaluators, per-trace evaluator detail, evaluation datasets, and a prompt playground comparison that scores two model configurations.
 
-![The Omni web UI moving through agent metrics, evaluation scores, datasets, and a prompt playground comparison.](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/images/omni-agent-walkthrough-57s.gif)
+![The Omni web UI showing agent metrics, evaluation scores, datasets, and a prompt playground comparison.](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/images/omni-agent-walkthrough-57s.gif)
 
 
 ## What you can do
@@ -18,7 +18,7 @@ The following animation shows the agent monitoring workflow in the Omni web UI: 
 + **Analyze agent behavior** — explore traces, sessions, and the agent topology to debug failures and latency. See [Analyze agent behavior](omni-agents-analyze.md).
 + **Evaluate agent quality** — score outputs with built-in or custom evaluators. These include open-source evaluators from DeepEval and AutoEval (see [Evaluators and evaluations](omni-agents-evaluators.md)). You can also build datasets from real runs and compare changes with experiments. See [Evaluate agent quality](omni-agents-evaluate.md).
 + **Develop in the IDE** — test your agent locally, manage prompts, and get AI assistance during development. See [Develop with the IDE extension](omni-develop-with-the-ide-extension.md).
-+ **Monitor in production** — track aggregate agent health. See [Monitor agents in the web UI](omni-monitor-agents-in-the-web-ui.md).
++ **Monitor in production** — track aggregate agent health and what your agents cost. See [Monitor agents in the web UI](omni-monitor-agents-in-the-web-ui.md) and [Agent cost](omni-agent-cost.md).
 
 The following diagram shows how these stages form a loop:
 
@@ -48,10 +48,10 @@ You can explore these concepts in more detail:
 <a name="omni-monitor-ai-agents-available-across-two-surfaces"></a>
 
 Agent monitoring is available through two surfaces that serve different workflows:
-+ **Omni web UI** — a production-time experience for monitoring agents, with aggregate and fleet-level views alongside trace and evaluation analysis.
++ **Omni web UI** — a production-time experience for monitoring agents, with aggregate and fleet-level views alongside trace and evaluation analysis. It is also where you create experiments and read their verdicts.
 + **IDE extension** — a development-time experience for the local build-test-iterate loop, including instrumenting your agent, testing it locally, managing prompts, and running experiments. The extension works in VS Code, Kiro, and Cursor.
 
-Both surfaces connect to the same space, so the data you collect is available wherever you work. Use the IDE extension for local instrumentation and troubleshooting during development. Use the Omni web UI for production monitoring, fleet-level views, and online evaluations. The following table is the complete per-capability reference.
+Both surfaces connect to the same space, so the data you collect is available wherever you work. Use the IDE extension for local instrumentation and troubleshooting during development. Use the Omni web UI for production monitoring, fleet-level views, online evaluations, and experiments. The following table is the complete per-capability reference.
 
 ## Feature availability by surface
 <a name="omni-monitor-ai-agents-feature-availability-by-surface"></a>
@@ -66,7 +66,7 @@ Both surfaces connect to the same space, so the data you collect is available wh
 | Evaluators and evaluations | Yes | Yes | 
 | Online evaluations | Yes | No | 
 | Prompt playground | Yes | Yes | 
-| Experiments | No | Yes | 
+| Experiments | Yes | Yes | 
 | Prompt management and versioning | No | Yes | 
 | Test your agent locally | No | Yes | 
 | Agent-assisted instrumentation setup | No | Yes | 

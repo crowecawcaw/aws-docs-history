@@ -4,7 +4,7 @@
 
 Use Agent traces to find the agent runs you need to inspect, open a run to see what the agent did, and act on what you find: score runs with evaluators, turn failures into dataset test cases, and compare runs side by side. A trace records one complete agent run; a span records one operation within it, such as a model invocation, a tool call, or a retrieval. For the full trace, span, and session vocabulary, see [Monitor AI agents](omni-monitor-ai-agents.md).
 
-For traces of requests crossing your services and dependencies, see [Application traces](omni-application-traces.md).
+For traces of requests crossing your services and dependencies, see [Tracing](omni-application-traces.md).
 
 ## Open Agent traces
 <a name="omni-agent-traces-open-agent-traces"></a>
@@ -76,4 +76,4 @@ What you see on this page depends on the telemetry your agent sends. These check
 | Manage the test sets you build from runs | [Datasets](omni-agents-datasets.md) | 
 | Query trace records directly with SQL | [Explore and query your telemetry](omni-explore-and-query-your-telemetry.md) | 
 | Walk the find, fix, verify workflow end to end | [Tutorial: Fix a production quality regression](omni-agents-close-the-loop.md) | 
-| Investigate traces of requests across your services | [Application traces](omni-application-traces.md) | 
+| Investigate traces of requests across your services | [Tracing](omni-application-traces.md) | 

@@ -24,9 +24,20 @@ The metrics endpoint follows the pattern `https://monitoring.{{AWS Region}}.amaz
 
 You need to configure your OpenTelemetry collector to start sending metrics to CloudWatch. The endpoint supports two authentication methods:
 + **AWS Signature Version 4 (SigV4)**– The recommended authentication method using short-term credentials. For more information, see [AWS Signature Version 4 for API requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html).
-+ **Bearer token (API key)**– For workloads running outside AWS or environments that do not support the AWS SDK. Uses a long-lived API key passed in the `Authorization` header. For more information, see [Setting up bearer token authentication for Metrics](CloudWatch-OTLP-MetricsBearerTokenAuth.md).
++ **Bearer token (API key)**– For workloads running outside AWS or environments that do not support the AWS SDK. Uses a long-lived API key passed in the `Authorization` header. For more information, see [Setting up bearer token authentication for metrics and profiles](CloudWatch-OTLP-MetricsBearerTokenAuth.md).
 
 **Private connectivity:** You can send OTLP metrics from a VPC without internet access by creating an interface VPC endpoint for `com.amazonaws.{{region}}.monitoring`. With private DNS enabled, the standard metrics endpoint URL resolves to the interface endpoint. For more information, see [Using CloudWatch, CloudWatch Synthetics, and CloudWatch Network Monitoring with interface VPC endpoints](cloudwatch-and-interface-VPC.md).
+
+## Profiles endpoint
+<a name="CloudWatch-ProfilesEndpoint"></a>
+
+The profiles endpoint follows the pattern `https://monitoring.{{AWS Region}}.amazonaws.com/v1development/profiles`. For example, for the US West (Oregon) (us-west-2) Region, the endpoint is `https://monitoring.us-west-2.amazonaws.com/v1development/profiles`.
+
+The profiles endpoint supports OTLP/HTTP only. It doesn't accept OTLP/gRPC requests. Send requests with a `Content-Type` of `application/x-protobuf` or `application/json`. For more information about sending profile data, see [Publish profile data to Amazon CloudWatch](CloudWatch-Profiles-publish.md).
+
+The endpoint supports two authentication methods:
++ **AWS Signature Version 4 (SigV4)** – The recommended authentication method using short-term credentials. Sign requests for the `monitoring` service. For more information, see [AWS Signature Version 4 for API requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html).
++ **Bearer token (API key)** – For workloads running outside AWS or environments that don't support the AWS SDK. Uses the same CloudWatch API key as the metrics endpoint, passed in the `Authorization` header. For more information, see [Setting up bearer token authentication for metrics and profiles](CloudWatch-OTLP-MetricsBearerTokenAuth.md).
 
 ## Traces endpoint
 <a name="CloudWatch-TracesEndpoint"></a>
@@ -60,7 +71,7 @@ The table lists the common endpoint limits and restrictions for metrics, traces,
 
 | Limit | Endpoint | Additional information | 
 | --- | --- | --- | 
-| Required collector extension | [sigv4authextension](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/extension/sigv4authextension) | To send metrics, logs, or traces to the OTLP endpoints, use sigv4authextension, or authenticate with a bearer token by using the [bearertokenauth extension](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/extension/bearertokenauthextension). See [Setting up bearer token authentication for Metrics](CloudWatch-OTLP-MetricsBearerTokenAuth.md) or [Setting up bearer token authentication for Logs](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_HTTP_Endpoints_BearerTokenAuth.html), or [Setting up bearer token authentication for traces](https://docs.aws.amazon.com/xray/latest/devguide/xray-opentelemetry-bearer-token.html). | 
+| Required collector extension | [sigv4authextension](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/extension/sigv4authextension) | To send metrics, profile data, logs, or traces to the OTLP endpoints, use sigv4authextension, or authenticate with a bearer token by using the [bearertokenauth extension](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/extension/bearertokenauthextension). See [Setting up bearer token authentication for metrics and profiles](CloudWatch-OTLP-MetricsBearerTokenAuth.md) or [Setting up bearer token authentication for Logs](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_HTTP_Endpoints_BearerTokenAuth.html), or [Setting up bearer token authentication for traces](https://docs.aws.amazon.com/xray/latest/devguide/xray-opentelemetry-bearer-token.html). | 
 | Supported protocol | HTTP | The endpoint supports only HTTP and doesn't support gRPC | 
 | Supported OTLP versions | OTLP 1.x |   | 
 | Payload format | binary, json | The endpoint accepts requests using binary and json formats | 

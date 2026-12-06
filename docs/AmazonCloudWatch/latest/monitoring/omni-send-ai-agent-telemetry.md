@@ -6,7 +6,7 @@ Add OpenTelemetry tracing to an AI agent written in Python or Node.js with LangG
 
 If you are monitoring an application or service instead, see [Send application telemetry](omni-send-application-telemetry.md). For the endpoints and authentication that every path uses, see "Choose an endpoint" in [Send telemetry to CloudWatch Omni](omni-send-telemetry.md).
 
-Step 2 shows one environment at a time: expand the section for where your agent runs (Amazon Bedrock AgentCore, AWS Lambda, Amazon EC2, Amazon ECS, or Amazon EKS).
+Step 2 shows one compute platform at a time: expand the section for where your agent runs (Amazon Bedrock AgentCore, AWS Lambda, Amazon EC2, Amazon ECS, or Amazon EKS).
 
 ## Choose how to instrument
 <a name="omni-send-ai-agent-telemetry-choose-how-to-instrument"></a>
@@ -225,6 +225,13 @@ npm install @aws/aws-distro-opentelemetry-node-autoinstrumentation@">=0.13.0" ai
 
 Expand the section for where your agent runs. Each one ends at Step 3.
 
+The examples label the agent's deployment environment—the stage that a deployed copy of your agent runs in, such as `prod`, `staging`, or a canary—with the OpenTelemetry resource attribute `deployment.environment.name`. A resource attribute describes the process that sends the telemetry, so it applies to every span the process sends. Agent overview, Agent traces, Agent sessions, the Evaluation dashboard, and online evaluations use the label to filter and scope by environment, in the Omni web UI and in the IDE extension's cloud mode. Omni does not infer a stage from account, Region, or resource names, so telemetry without the attribute shows no environment.
+
+Replace `<stage>` in the examples with the stage's name, and follow these rules for the value:
++ Set it in each stage's own deployment configuration: the runtime's environment variables on AgentCore, the function configuration on Lambda, the task definition on Amazon ECS, the pod spec on Amazon EKS, or the process environment on Amazon EC2 or any other platform. If you set it in your agent's code or in a value that every stage shares, every stage reports the same environment.
++ Use one name for each stage everywhere, without a version or a date. Values are compared exactly, so `prod`, `production`, and `Prod` are three environments.
++ Use the same service name (`service.name` or `OTEL_SERVICE_NAME`) in every stage. Stages that report different service names appear as different agents.
+
 ### Start the agent with instrumentation
 <a name="omni-send-ai-agent-telemetry-step-2-run-your-agent-and-deliver-its-traces-start-the-agent-with-instrumentation"></a>
 
@@ -316,20 +323,23 @@ Set these environment variables on the AgentCore runtime:
 
 ```bash
 AWS_GENAI_CONTENT_EXTRACTION_OPT_OUT=true
+OTEL_RESOURCE_ATTRIBUTES=deployment.environment.name=<stage>
 ```
 + `AWS_GENAI_CONTENT_EXTRACTION_OPT_OUT=true` keeps prompt and response text in the spans, which **Agent traces** and evaluators read. For production redaction and who can read kept content, see [Protect sensitive data](omni-data-protection.md).
++ `OTEL_RESOURCE_ATTRIBUTES` labels the runtime's stage. A runtime that does not set it reports the AgentCore Runtime default, `bedrock-agentcore:default`.
 + If you build your own container image, its command must start the agent under the OpenTelemetry launcher, as shown in the Amazon EC2, ECS, and EKS sections of Step 2. Images built by the AgentCore starter toolkit do this already.
 
 With the AgentCore starter toolkit:
 
 ```bash
 agentcore deploy \
-  --env AWS_GENAI_CONTENT_EXTRACTION_OPT_OUT=true
+  --env AWS_GENAI_CONTENT_EXTRACTION_OPT_OUT=true \
+  --env OTEL_RESOURCE_ATTRIBUTES=deployment.environment.name=<stage>
 ```
 + `--env` is repeatable, and its values are not persisted, so pass them on every deployment.
 + The toolkit sets `AGENT_OBSERVABILITY_ENABLED` for you; do not pass it with `--env`.
 
-With infrastructure as code, this is the environment block for the runtime resource. AgentCore Runtime injects `AGENT_OBSERVABILITY_ENABLED=true`. When the AWS Distro for OpenTelemetry starts, that flag configures the trace-export defaults, including `OTEL_TRACES_EXPORTER=otlp`, `OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf`, and the regional X-Ray OTLP endpoint. Do not duplicate those managed defaults in the runtime resource; the only variable to set here is the content-extraction opt-out. The name and value are identical across tooling; only the syntax changes.
+With infrastructure as code, this is the environment block for the runtime resource. AgentCore Runtime injects `AGENT_OBSERVABILITY_ENABLED=true`. When the AWS Distro for OpenTelemetry starts, that flag configures the trace-export defaults, including `OTEL_TRACES_EXPORTER=otlp`, `OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf`, and the regional X-Ray OTLP endpoint. Do not duplicate those managed defaults in the runtime resource; set only the content-extraction opt-out and `OTEL_RESOURCE_ATTRIBUTES`. The names and values are identical across tooling; only the syntax changes.
 
 ------
 #### [ CDK TypeScript ]
@@ -337,6 +347,7 @@ With infrastructure as code, this is the environment block for the runtime resou
 ```typescript
 environmentVariables: {
   AWS_GENAI_CONTENT_EXTRACTION_OPT_OUT: "true",
+  OTEL_RESOURCE_ATTRIBUTES: "deployment.environment.name=<stage>",
 }
 ```
 
@@ -346,6 +357,7 @@ environmentVariables: {
 ```python
 environment_variables={
     "AWS_GENAI_CONTENT_EXTRACTION_OPT_OUT": "true",
+    "OTEL_RESOURCE_ATTRIBUTES": "deployment.environment.name=<stage>",
 }
 ```
 
@@ -355,6 +367,7 @@ environment_variables={
 ```
 environment_variables = {
   AWS_GENAI_CONTENT_EXTRACTION_OPT_OUT = "true"
+  OTEL_RESOURCE_ATTRIBUTES             = "deployment.environment.name=<stage>"
 }
 ```
 
@@ -364,6 +377,7 @@ environment_variables = {
 ```yaml
 EnvironmentVariables:
   AWS_GENAI_CONTENT_EXTRACTION_OPT_OUT: "true"
+  OTEL_RESOURCE_ATTRIBUTES: "deployment.environment.name=<stage>"
 ```
 
 ------
@@ -398,6 +412,7 @@ OTEL_PYTHON_DISTRO=aws_distro
 OTEL_PYTHON_CONFIGURATOR=aws_configurator
 OTEL_PYTHON_DISABLED_INSTRUMENTATIONS=none
 OTEL_AWS_APPLICATION_SIGNALS_ENABLED=false
+OTEL_RESOURCE_ATTRIBUTES=deployment.environment.name=<stage>
 OTEL_EXPORTER_OTLP_TRACES_HEADERS=x-aws-log-group=<your-custom-log-group>,x-aws-log-stream=<your-custom-log-stream>
 OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
 OTEL_TRACES_EXPORTER=otlp
@@ -413,6 +428,7 @@ The Python Lambda layer enables a limited set of instrumentations by default to 
 ```bash
 AGENT_OBSERVABILITY_ENABLED=true
 OTEL_AWS_APPLICATION_SIGNALS_ENABLED=false
+OTEL_RESOURCE_ATTRIBUTES=deployment.environment.name=<stage>
 OTEL_EXPORTER_OTLP_TRACES_HEADERS=x-aws-log-group=<your-custom-log-group>,x-aws-log-stream=<your-custom-log-stream>
 OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
 OTEL_TRACES_EXPORTER=otlp
@@ -450,7 +466,7 @@ On Amazon EC2, the instance role signs the traces.
 #### Start the agent with its environment
 <a name="omni-send-ai-agent-telemetry-amazon-ec2-start-the-agent-with-its-environment"></a>
 
-Put the variables in the agent's systemd unit (`Environment=` lines) or start script, and make the launcher the unit's command.
+Put the variables in the agent's systemd unit (`Environment=` lines) or start script on each stage's instances, and make the launcher the unit's command.
 
 ------
 #### [ Python ]
@@ -500,7 +516,7 @@ On Amazon ECS, the task role signs the traces.
 #### Start the agent with its environment
 <a name="omni-send-ai-agent-telemetry-amazon-ecs-start-the-agent-with-its-environment"></a>
 
-Put the variables in the `environment` block of the agent's container definition, and make the launcher the container's command.
+Put the variables in the `environment` block of the agent's container definition, in the task definition that each stage deploys, and make the launcher the container's command.
 
 ------
 #### [ Python ]
@@ -550,7 +566,7 @@ On Amazon EKS, the pod's service account role signs the traces.
 #### Start the agent with its environment
 <a name="omni-send-ai-agent-telemetry-amazon-eks-start-the-agent-with-its-environment"></a>
 
-Put the variables in the `env` block of the agent's container in the pod spec, and make the launcher the container's command.
+Put the variables in the `env` block of the agent's container in the pod spec that each stage applies, and make the launcher the container's command.
 
 ------
 #### [ Python ]
@@ -630,5 +646,9 @@ The following table lists common troubleshooting steps for missing or incomplete
 | Spans reach the log group but do not appear under Agent traces | Verify that Transaction Search is enabled and that the trace destination is CloudWatch Logs. Traces sent before Transaction Search was enabled are not searchable. After changing the destination, wait 10 minutes and invoke the agent again. | 
 | Only some requests have traces | Check the caller's sampling decision. Unless the agent is the root service, leave OTEL\_TRACES\_SAMPLER unset so it follows the parent trace. | 
 | Prompt, response, or tool content is blank | Set AWS\_GENAI\_CONTENT\_EXTRACTION\_OPT\_OUT=true to keep model payloads and tool request/response data on spans. If content is still missing, verify that the framework instrumentation captures it and that the application does not redact it. | 
+| The only environment is bedrock-agentcore:default | The AgentCore runtime does not set its own environment. Set OTEL\_RESOURCE\_ATTRIBUTES on the runtime and deploy again. | 
+| A stage's environment is empty | The variable does not reach the agent process, or a second OTEL\_RESOURCE\_ATTRIBUTES definition replaces it. Check the stage's deployed configuration. | 
+| The environment appears on the application map but not on the agent pages | The telemetry sets the older deployment.environment attribute. Replace it with deployment.environment.name. | 
+| Each stage appears as a separate agent | The stages report different service names. Set the same OTEL\_SERVICE\_NAME in every stage. | 
 
 For additional runtime-specific issues, see [Troubleshooting Python automatic instrumentation](https://opentelemetry.io/docs/zero-code/python/troubleshooting/), [JavaScript zero-code instrumentation](https://opentelemetry.io/docs/zero-code/js/), and [JavaScript zero-code configuration](https://opentelemetry.io/docs/zero-code/js/configuration/).

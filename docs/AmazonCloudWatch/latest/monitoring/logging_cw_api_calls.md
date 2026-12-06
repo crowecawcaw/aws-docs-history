@@ -209,7 +209,7 @@ The following log file entry shows that a user called the CloudWatch Logs `Creat
 ## CloudWatch data events in CloudTrail
 <a name="CloudWatch-data-plane-events"></a>
 
-CloudTrail captures API activities for two groups of CloudWatch data plane operations. The first group is the metric data-plane APIs: [ GetMetricData](https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_GetMetricData.html), [ GetMetricWidgetImage](https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_GetMetricWidgetImage.html), [ PutMetricData](https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_PutMetricData.html), [ GetMetricStatistics](https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_GetMetricStatistics.html), and [ ListMetrics](https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_ListMetrics.html). The second group is the Prometheus-compatible query APIs for Prometheus Query Language (PromQL): `QueryMetrics`, `GetSeries`, and `GetLabels`. For more information about these APIs, see [Prometheus-compatible APIs](CloudWatch-PromQL-APIs.md).
+CloudTrail captures API activities for three groups of CloudWatch data plane operations. The first group is the metric data-plane APIs: [ GetMetricData](https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_GetMetricData.html), [ GetMetricWidgetImage](https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_GetMetricWidgetImage.html), [ PutMetricData](https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_PutMetricData.html), [ GetMetricStatistics](https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_GetMetricStatistics.html), and [ ListMetrics](https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_ListMetrics.html). The second group is the Prometheus-compatible query APIs for Prometheus Query Language (PromQL): `QueryMetrics`, `GetSeries`, and `GetLabels`. For more information about these APIs, see [Prometheus-compatible APIs](CloudWatch-PromQL-APIs.md). The third group is the Amazon CloudWatch Profiles operations: profile ingestion through the OpenTelemetry Protocol (OTLP) endpoint and the profile query operations. For more information, see [Profiles in Amazon CloudWatch](CloudWatch_Profiles.md).
 
 CloudTrail logs each data event under one of two CloudWatch data resource types, as shown in the following table.
 
@@ -225,12 +225,25 @@ CloudTrail logs each data event under one of two CloudWatch data resource types,
 | `QueryMetrics` | `AWS::CloudWatch::Dataset` | 
 | `GetSeries` | `AWS::CloudWatch::Dataset` | 
 | `GetLabels` | `AWS::CloudWatch::Dataset` | 
+| `PutOtelProfiles` (profile data sent through the OpenTelemetry Protocol (OTLP) endpoint) | `AWS::CloudWatch::Dataset` | 
+| `GetProfileTypes` | `AWS::CloudWatch::Dataset` | 
+| `GetProfileLabelNames` | `AWS::CloudWatch::Dataset` | 
+| `GetProfileLabelValues` | `AWS::CloudWatch::Dataset` | 
+| `GetProfileSeries` | `AWS::CloudWatch::Dataset` | 
+| `SelectProfileSeries` | `AWS::CloudWatch::Dataset` | 
+| `SelectProfileMergeStacktraces` | `AWS::CloudWatch::Dataset` | 
+| `GetProfileDiff` | `AWS::CloudWatch::Dataset` | 
+| `SelectProfileHeatmap` | `AWS::CloudWatch::Dataset` | 
 
 **Note**  
 CloudTrail records `QueryMetrics`, `GetSeries`, and `GetLabels` query requests with `readOnly` set to `true` and an `eventSource` of `monitoring.amazonaws.com`. To log PromQL query requests, enable data events for the CloudWatch dataset resource type.
 
 **Note**  
-Metrics that you send to CloudWatch through the OpenTelemetry Protocol (OTLP) endpoint are recorded as `PutMetricData` data events under the `AWS::CloudWatch::Dataset` resource type (not `AWS::CloudWatch::Metric`). These events include an `additionalEventData` field with the value `{"protocol": "OTLP"}`. To log these OTLP metric ingestion events, enable data events for the CloudWatch dataset resource type.
+CloudTrail records the requests that send metrics and profile data to CloudWatch through the OpenTelemetry Protocol (OTLP) endpoint, and Amazon CloudWatch Profiles query requests, as data events under the `AWS::CloudWatch::Dataset` resource type. To log these events, enable data events with an advanced event selector on this resource type.  
+CloudTrail records OTLP metric requests as `PutMetricData` events under the `AWS::CloudWatch::Dataset` resource type, not `AWS::CloudWatch::Metric`. These events include an `additionalEventData` field with the value `{"protocol": "OTLP"}`.  
+Profile data that you send to the OTLP endpoint is recorded as `PutOtelProfiles` events with `readOnly` set to `false`. CloudTrail doesn't record the profile data, so `requestParameters` is `null`. Profile query requests are recorded with `readOnly` set to `true`. Their `requestParameters` field contains the query's profile type, label selector, and time range.  
+Query events include label selectors, so don't put sensitive values in profile labels. CloudTrail doesn't log trace and span IDs.  
+The `cloudwatch:PutProfileRecords` permission covers the ingestion event. The `cloudwatch:GetProfileRecords` permission covers every query event.
 
 [ Data events](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html#logging-data-events), also known as data plane operations, give you insight into the resource operations performed on or within a resource. Data events are often high-volume activities. 
 
@@ -245,9 +258,9 @@ Data plane events can be filtered by resource type. Because there are additional
 Using the information that CloudTrail collects, you can identify the API request, the IP address of the requester, the requester's identity, and the date and time of the request. Logging these data events with CloudTrail helps you enable operational and risk auditing, governance, and compliance of your AWS account.
 
 **Note**  
-When you view the **GetMetricData** events in CloudTrail, you might see more calls than the calls that you initiated. This is because CloudWatch logs events to CloudTrail for **GetMetricData** actions that are initiated by internal components. For example, you'll see **GetMetricData** calls initiated by CloudWatch dashboards to refresh widget data, and **GetMetricData** calls initiated by a monitoring account to retrieve data from a source account, in cross-account observability. These internally-initiated calls don't incur CloudWatch charges, but they do count toward the number of events logged in CloudTrail, and CloudTrail charges according to the number of events logged.
+When you view the `GetMetricData` events in CloudTrail, you might see more calls than the calls that you initiated. This is because CloudWatch logs events to CloudTrail for `GetMetricData` actions that are initiated by internal components. For example, you'll see `GetMetricData` calls initiated by CloudWatch dashboards to refresh widget data, and `GetMetricData` calls initiated by a monitoring account to retrieve data from a source account, in cross-account observability. These internally-initiated calls don't incur CloudWatch charges, but they do count toward the number of events logged in CloudTrail, and CloudTrail charges according to the number of events logged.
 
-The following is an example of a CloudTrail event for a **GetMetricData** operation.
+The following is an example of a CloudTrail event for a `GetMetricData` operation.
 
 ```json
 {
@@ -328,7 +341,7 @@ The following is an example of a CloudTrail event for a **GetMetricData** operat
 }
 ```
 
-The following is an example of a CloudTrail event for a **PutMetricData** operation.
+The following is an example of a CloudTrail event for a `PutMetricData` operation.
 
 ```json
 {
@@ -394,21 +407,21 @@ The following is an example of a CloudTrail event for a **PutMetricData** operat
     }
 ```
 
-The following is an example of a CloudTrail event for a **PutMetricData** operation for metrics that were sent using the OpenTelemetry Protocol (OTLP).
+The following is an example of a CloudTrail event for a `PutMetricData` operation for metrics that were sent using the OpenTelemetry Protocol (OTLP).
 
 ```json
 {
     "eventVersion": "1.11",
     "userIdentity": {
         "type": "AssumedRole",
-        "principalId": "AROAEXAMPLEID:i-EXAMPLE0123456789",
+        "principalId": "AROA123456789EXAMPLE:i-EXAMPLE0123456789",
         "arn": "arn:aws:sts::111122223333:assumed-role/CloudWatchAgentServerRole/i-EXAMPLE0123456789",
         "accountId": "111122223333",
         "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
         "sessionContext": {
             "sessionIssuer": {
                 "type": "Role",
-                "principalId": "AROAEXAMPLEID",
+                "principalId": "AROA123456789EXAMPLE",
                 "arn": "arn:aws:iam::111122223333:role/CloudWatchAgentServerRole",
                 "accountId": "111122223333",
                 "userName": "CloudWatchAgentServerRole"
@@ -451,7 +464,7 @@ The following is an example of a CloudTrail event for a **PutMetricData** operat
 }
 ```
 
-The following is an example of a CloudTrail event for a **QueryMetrics** (PromQL) operation.
+The following is an example of a CloudTrail event for a `QueryMetrics` (PromQL) operation.
 
 ```json
 {
@@ -481,6 +494,94 @@ The following is an example of a CloudTrail event for a **QueryMetrics** (PromQL
     "resources": [{
         "type": "AWS::CloudWatch::Dataset"
     }],
+    "eventType": "AwsApiCall",
+    "managementEvent": false,
+    "recipientAccountId": "111122223333",
+    "eventCategory": "Data",
+    "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "monitoring.us-east-1.amazonaws.com"
+    }
+}
+```
+
+The following is an example of a CloudTrail event for a `PutOtelProfiles` operation for profile data that was sent using the OpenTelemetry Protocol (OTLP).
+
+```json
+{
+    "eventVersion": "1.11",
+    "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROA123456789EXAMPLE:i-1234567890abcdef0",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ExampleProfilesCollectorRole/i-1234567890abcdef0",
+        "accountId": "111122223333",
+        "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+    },
+    "eventTime": "2026-11-04T14:36:36Z",
+    "eventSource": "monitoring.amazonaws.com",
+    "eventName": "PutOtelProfiles",
+    "awsRegion": "us-east-1",
+    "sourceIPAddress": "EXAMPLE_IP_ADDRESS",
+    "userAgent": "OpenTelemetry Collector Contrib/0.164.0 (linux/amd64)",
+    "requestParameters": null,
+    "responseElements": null,
+    "requestID": "a1b2c3d4-5678-90ab-cdef-EXAMPLE33333",
+    "eventID": "a1b2c3d4-5678-90ab-cdef-EXAMPLE44444",
+    "readOnly": false,
+    "resources": [
+        {
+            "type": "AWS::CloudWatch::Dataset",
+            "ARN": "arn:aws:cloudwatch:us-east-1:111122223333:dataset/default"
+        }
+    ],
+    "eventType": "AwsApiCall",
+    "managementEvent": false,
+    "recipientAccountId": "111122223333",
+    "eventCategory": "Data",
+    "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "monitoring.us-east-1.amazonaws.com"
+    }
+}
+```
+
+The following is an example of a CloudTrail event for a `SelectProfileMergeStacktraces` operation.
+
+```json
+{
+    "eventVersion": "1.11",
+    "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROA123456789EXAMPLE:example-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ExampleRole/example-session",
+        "accountId": "111122223333",
+        "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+    },
+    "eventTime": "2026-11-04T14:39:49Z",
+    "eventSource": "monitoring.amazonaws.com",
+    "eventName": "SelectProfileMergeStacktraces",
+    "awsRegion": "us-east-1",
+    "sourceIPAddress": "EXAMPLE_IP_ADDRESS",
+    "userAgent": "curl/8.5.0",
+    "requestParameters": {
+        "profileTypeID": "process_cpu:cpu:nanoseconds:cpu:nanoseconds",
+        "labelSelector": "{}",
+        "start": 1793799587000,
+        "end": 1793803187000,
+        "maxNodes": 4
+    },
+    "responseElements": null,
+    "requestID": "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+    "eventID": "a1b2c3d4-5678-90ab-cdef-EXAMPLE22222",
+    "readOnly": true,
+    "resources": [
+        {
+            "type": "AWS::CloudWatch::Dataset",
+            "ARN": "arn:aws:cloudwatch:us-east-1:111122223333:dataset/default"
+        }
+    ],
     "eventType": "AwsApiCall",
     "managementEvent": false,
     "recipientAccountId": "111122223333",
@@ -564,7 +665,7 @@ The following example shows a CloudTrail log entry for the `StartMonitoringAsses
 
 CloudTrail logging for Query generator console events is also supported. Query generator is currently supported for CloudWatch Metric Insights and CloudWatch Logs Insights. In these CloudTrail events, the `eventSource` is `monitoring.amazonaws.com`.
 
-The following example shows a CloudTrail log entry that demonstrates the **GenerateQuery** action in CloudWatch Metrics Insights. 
+The following example shows a CloudTrail log entry that demonstrates the `GenerateQuery` action in CloudWatch Metrics Insights. 
 
 ```json
 {

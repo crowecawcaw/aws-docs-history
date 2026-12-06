@@ -35,7 +35,7 @@ Start the agent with this configuration the same way as any other agent configur
 ```
 
 **Note**  
-The agent signs requests to the CloudWatch OTLP endpoints with its own credentials. The `CloudWatchAgentServerPolicy` managed policy grants the permissions the agent needs to send metrics, logs, and traces to these endpoints.
+The agent signs requests to the CloudWatch OTLP endpoints with its own credentials. The `CloudWatchAgentServerPolicy` managed policy grants the permissions the agent needs to send metrics, profile data, logs, and traces to these endpoints.
 
 ## Append an OpenTelemetry collector configuration in YAML
 <a name="CloudWatch-OTLPCloudWatchAgent-YAML"></a>

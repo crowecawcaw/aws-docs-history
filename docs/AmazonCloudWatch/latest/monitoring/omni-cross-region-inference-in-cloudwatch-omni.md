@@ -13,7 +13,7 @@ For most space Regions, CloudWatch Omni uses geographic inference profiles, whic
 + Requests from a space in Australia are processed within Australia.
 + Requests from a space in Japan are processed within Japan.
 
-For how to control what content reaches your telemetry, see [Protect sensitive data](omni-data-protection.md). For how evaluations use judge models, see [Evaluators and evaluations](omni-agents-evaluators.md). For how CloudWatch Omni and the AWS services it calls on your behalf use your content, see [Opting out of using your data for service improvement](omni-opting-out-of-using-your-data-for-service-improvement.md).
+For how to control what content reaches your telemetry, see [Protect sensitive data](omni-data-protection.md). For how evaluations use judge models, see [Evaluators and evaluations](omni-agents-evaluators.md). For other AWS services CloudWatch Omni calls that process your content, see [Other AWS services that process your content](omni-other-aws-services-that-process-your-content.md).
 
 ## Global cross-Region inference for specific Regions
 <a name="omni-cross-region-inference-in-cloudwatch-omni-global-cross-region-inference-for-specific-regions"></a>

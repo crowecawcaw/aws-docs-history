@@ -1,6 +1,6 @@
 
 
-# Application traces
+# Tracing
 
 An application trace records one request as it passes through your services and dependencies. A span records one operation within that trace. Use this page to find a request, inspect the operations inside it, and open the related logs or service metrics.
 
@@ -65,7 +65,7 @@ The results show when each span occurred and the operation it represents.
 
 1. Open related logs or service metrics when you need more evidence.
 
-For aggregate application topology, see [Monitor applications with the application map](omni-monitor-applications-with-the-application-map.md). For one service's health and telemetry, see [Monitor a service](omni-monitor-a-service.md).
+For aggregate application topology, see [Monitor applications](omni-monitor-applications-with-the-application-map.md). For one service's health and telemetry, see [Service health](omni-monitor-a-service.md).
 
 ## Inspect a trace
 <a name="omni-application-traces-inspect-a-trace"></a>
@@ -132,7 +132,7 @@ Choose **Show metrics for this service** to investigate the metrics associated w
 
 Use service metrics to determine whether the problem in the trace occurred alongside a broader change in request volume, latency, errors, or infrastructure behavior.
 
-For service-level monitoring, see [Monitor a service](omni-monitor-a-service.md).
+For service-level monitoring, see [Service health](omni-monitor-a-service.md).
 
 ## When trace information is incomplete
 <a name="omni-application-traces-when-trace-information-is-incomplete"></a>
@@ -151,8 +151,8 @@ Trace investigation depends on the telemetry your applications send. Use the fol
 |  |  | 
 | --- |--- |
 | To do this | See or choose | 
-| Review the service involved in the trace | [Monitor a service](omni-monitor-a-service.md) | 
-| See application topology and dependencies | [Monitor applications with the application map](omni-monitor-applications-with-the-application-map.md) | 
+| Review the service involved in the trace | [Service health](omni-monitor-a-service.md) | 
+| See application topology and dependencies | [Monitor applications](omni-monitor-applications-with-the-application-map.md) | 
 | Open logs associated with the request | Show logs for this trace | 
 | Examine metrics for the service | Show metrics for this service | 
 | Query trace or log records directly | [Explore and query your telemetry](omni-explore-and-query-your-telemetry.md) | 

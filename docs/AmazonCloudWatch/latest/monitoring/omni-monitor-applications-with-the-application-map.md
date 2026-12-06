@@ -1,6 +1,6 @@
 
 
-# Monitor applications with the application map
+# Monitor applications
 
 Use the application map to understand how your applications and services interact with each other and to identify what needs the most attention. The application map shows your application services, their dependencies, and related cloud resources. You can also organize your application map by other dimensions such as environment, resource type, or related services.
 
@@ -23,7 +23,7 @@ Start with the application map to find which applications have problems, and whi
 
 1. Open the service or its telemetry when you need more detailed evidence.
 
-For detailed service monitoring, see [Monitor a service](omni-monitor-a-service.md). To investigate individual requests and operations, see [Application traces](omni-application-traces.md).
+For detailed service monitoring, see [Service health](omni-monitor-a-service.md). To investigate individual requests and operations, see [Tracing](omni-application-traces.md).
 
 ## Understand what appears on the map
 <a name="omni-monitor-applications-with-the-application-map-understand-what-appears-on-the-map"></a>
@@ -81,7 +81,7 @@ Use **Show all infrastructure** to include resources discovered in your account 
 
 1. **Individual hosts, tasks, and identities are left out on purpose.** The map does not create nodes for EC2 instances, ECS tasks and containers, or IAM roles and users. Leaving these out keeps the map focused on your services and their dependencies.
 
-1. **Two nodes can carry the same service name.** Omni creates a separate node for each combination of AWS account, AWS Region, cloud provider, and deployment environment. Each combination is a separate deployment of the service. The service details page shows a node's account, Region, and cloud provider as node attributes, so you can tell two deployments apart there. Set those attributes consistently. If some replicas of one service set `deployment.environment` and others leave it unset, Omni splits that service into more than one node and divides its traffic and dependencies between them. See [Using Context Graph](omni-using-context-graph.md).
+1. **Two nodes can carry the same service name.** Omni creates a separate node for each combination of AWS account, AWS Region, cloud provider, and deployment environment. Each combination is a separate deployment of the service. The service details page shows a node's account, Region, and cloud provider as node attributes, so you can tell two deployments apart there. Set those attributes consistently. If some replicas of one service set `deployment.environment.name` and others leave it unset, Omni splits that service into more than one node and divides its traffic and dependencies between them. See [Using Context Graph](omni-using-context-graph.md).
 
 1. **Resources that Omni finds by inspecting your account appear on a delay, and the time range does not filter them.** Telemetry updates the map continuously, and telemetry-derived nodes are the ones observed inside the range you select. A resource that Omni learns about by discovering what is deployed in your account appears after the next scheduled refresh. It then reflects the most recent discovery rather than the selected range, so narrowing the range does not remove it. Such a resource can appear with its name before anything has called it, and it shows no metrics or traces because Omni has not observed any. For which discovery sources contribute what, see [Using Context Graph](omni-using-context-graph.md).
 
@@ -91,8 +91,8 @@ Use **Show all infrastructure** to include resources discovered in your account 
 
 | To do this | See | 
 | --- | --- | 
-| Open a single service, its dependencies, and its health | [Monitor a service](omni-monitor-a-service.md) | 
-| Follow one request through your services | [Application traces](omni-application-traces.md) | 
+| Open a single service, its dependencies, and its health | [Service health](omni-monitor-a-service.md) | 
+| Follow one request through your services | [Tracing](omni-application-traces.md) | 
 | Query the logs, metrics, and traces behind a node | [Explore and query your telemetry](omni-explore-and-query-your-telemetry.md) | 
 | Understand spaces and where this telemetry is stored | [CloudWatch Omni](cloudwatch-omni.md) | 
 

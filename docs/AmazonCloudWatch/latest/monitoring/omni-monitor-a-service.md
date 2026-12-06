@@ -1,6 +1,6 @@
 
 
-# Monitor a service
+# Service health
 
 ## Open a service
 <a name="omni-monitor-a-service-open-a-service"></a>
@@ -26,7 +26,7 @@ From the service details view, you can continue directly into the telemetry behi
 + From a service, choose **Analyze traces** or **View traces**.
 + From a point on a metric chart, choose **Search for traces** to see the traces from exactly that time bucket or **Open in Explore** to continue analysis in Explore. On a latency chart the option is **Search for slow traces**, biased toward the slow requests behind the point you chose.
 
-For how to read the traces list, inspect a trace's spans, and pivot from a span to logs or service metrics, see [Application traces](omni-application-traces.md). For an agent's own runs, see [Agent traces](omni-agent-traces.md). To query trace data directly instead, see [Explore and query your telemetry](omni-explore-and-query-your-telemetry.md).
+For how to read the traces list, inspect a trace's spans, and pivot from a span to logs or service metrics, see [Tracing](omni-application-traces.md). For an agent's own runs, see [Agent traces](omni-agent-traces.md). To query trace data directly instead, see [Explore and query your telemetry](omni-explore-and-query-your-telemetry.md).
 
 ![](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/images/omni-service-detail.png)
 
@@ -49,5 +49,5 @@ The request metrics (**Requests**, **Errors**, and **Latency**) are derived from
 | --- | --- | 
 | Query trace data with SQL, or pivot by trace ID | [Explore and query your telemetry](omni-explore-and-query-your-telemetry.md) | 
 | Explore an agent's own traces and sessions | [Agent traces](omni-agent-traces.md) and [Agent sessions](omni-agent-sessions.md) | 
-| Investigate an individual request end to end | [Application traces](omni-application-traces.md) | 
-| See the whole system a service belongs to | [Monitor applications with the application map](omni-monitor-applications-with-the-application-map.md) | 
+| Investigate an individual request end to end | [Tracing](omni-application-traces.md) | 
+| See the whole system a service belongs to | [Monitor applications](omni-monitor-applications-with-the-application-map.md) | 

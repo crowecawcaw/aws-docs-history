@@ -17,5 +17,5 @@ For application performance monitoring, CloudWatch [Application Signals](https:/
 **Topics**
 + [OTLP Endpoints](CloudWatch-OTLPEndpoint.md)
 + [Getting started](CloudWatch-OTLPGettingStarted.md)
-+ [Setting up bearer token authentication for Metrics](CloudWatch-OTLP-MetricsBearerTokenAuth.md)
++ [Setting up bearer token authentication for metrics and profiles](CloudWatch-OTLP-MetricsBearerTokenAuth.md)
 + [Troubleshooting](CloudWatch-OTLPTroubleshooting.md)

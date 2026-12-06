@@ -6,7 +6,7 @@ The confused deputy problem is a security issue where an entity that does not ha
 
 We recommend using the `aws:SourceArn` and `aws:SourceAccount` global condition context keys in resource policies to limit the permissions that CloudWatch Omni gives another service to the resource. Use `aws:SourceArn` if you want only one resource to be associated with the cross-service access. Use `aws:SourceAccount` if you want to allow any resource in that account to be associated with the cross-service use.
 
-CloudWatch Omni assumes IAM roles in your account to read your telemetry, both during setup and during evaluation. To prevent it from being used as a confused deputy, restrict the roles you create so that they can only be assumed on your behalf.
+CloudWatch Omni assumes IAM roles in your account to read your telemetry, both during setup and during evaluation, and for hosted experiment runs. To prevent it from being used as a confused deputy, restrict the roles you create so that they can only be assumed on your behalf.
 
 ## Setup and data-access roles
 <a name="omni-cross-service-confused-deputy-prevention-setup-and-data-access-roles"></a>
@@ -52,3 +52,8 @@ Dataset integration reads your CloudWatch Logs data through a role that CloudWat
   ]
 }
 ```
+
+## Experiment execution role
+<a name="omni-cross-service-confused-deputy-prevention-experiment-execution-role"></a>
+
+When CloudWatch assumes an experiment's execution role, it passes the experiment's account as `aws:SourceAccount` and the experiment's ARN as `aws:SourceArn`. Condition the role's trust policy on both, so that the role can be assumed only for experiments in your own account. For the trust policy, see [Security for experiments](omni-security-for-experiments.md).

@@ -120,7 +120,7 @@ The identity sending metrics needs the `cloudwatch:PutMetricData` permission. Fo
 }
 ```
 
-For bearer token authentication, see [Setting up bearer token authentication for Metrics](CloudWatch-OTLP-MetricsBearerTokenAuth.md).
+For bearer token authentication, see [Setting up bearer token authentication for metrics and profiles](CloudWatch-OTLP-MetricsBearerTokenAuth.md).
 
 ## Verify metrics are arriving
 <a name="metrics-otel-send-verify"></a>

@@ -96,7 +96,7 @@ Steps:
       ```
 
 **Tip**  
-For on-premises hosts that send metrics, logs, or traces, you can use bearer token authentication as a simpler alternative to configuring AWS access keys. Bearer tokens don't require the `aws configure` step or credential files on the host. For more information, see [Setting up bearer token authentication for Metrics](CloudWatch-OTLP-MetricsBearerTokenAuth.md) and [Setting up bearer token authentication for traces](https://docs.aws.amazon.com/xray/latest/devguide/xray-opentelemetry-bearer-token.html).
+For on-premises hosts that send metrics, profile data, logs, or traces, you can use bearer token authentication as a simpler alternative to configuring AWS access keys. Bearer tokens don't require the `aws configure` step or credential files on the host. For more information, see [Setting up bearer token authentication for metrics and profiles](CloudWatch-OTLP-MetricsBearerTokenAuth.md) and [Setting up bearer token authentication for traces](https://docs.aws.amazon.com/xray/latest/devguide/xray-opentelemetry-bearer-token.html).
 
 ------
 
@@ -162,9 +162,9 @@ For on-premises hosts that send metrics, logs, or traces, you can use bearer tok
 ## Authenticate with a bearer token (API key)
 <a name="CloudWatch-OTLPBearerTokenAuth-Option"></a>
 
-If you don't need to configure AWS credentials on the host – for example, when running on non-AWS infrastructure, other cloud providers, or CI/CD pipelines – you can use bearer token authentication instead of SigV4. Bearer tokens are supported for the metrics, logs, and traces endpoints (separate API keys are required for each service).
+If you don't need to configure AWS credentials on the host – for example, when running on non-AWS infrastructure, other cloud providers, or CI/CD pipelines – you can use bearer token authentication instead of SigV4. You can use bearer tokens with the metrics, profiles, logs, and traces endpoints. Metrics and profiles share one CloudWatch API key. Logs and traces each need their own API key.
 
-For setup instructions, see [Setting up bearer token authentication for Metrics](CloudWatch-OTLP-MetricsBearerTokenAuth.md). For logs, see [Setting up bearer token authentication for Logs](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_HTTP_Endpoints_BearerTokenAuth.html). For traces, including the Regions where bearer tokens are supported, see [Setting up bearer token authentication for traces](https://docs.aws.amazon.com/xray/latest/devguide/xray-opentelemetry-bearer-token.html) in the *X-Ray Developer Guide*.
+For setup instructions, see [Setting up bearer token authentication for metrics and profiles](CloudWatch-OTLP-MetricsBearerTokenAuth.md). For logs, see [Setting up bearer token authentication for Logs](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_HTTP_Endpoints_BearerTokenAuth.html). For traces, including the Regions where bearer tokens are supported, see [Setting up bearer token authentication for traces](https://docs.aws.amazon.com/xray/latest/devguide/xray-opentelemetry-bearer-token.html) in the *X-Ray Developer Guide*.
 
 For a collector configuration example using bearer tokens, see the bearer token metrics example in the collector configuration examples below.
 
@@ -342,7 +342,7 @@ service:
 
 **Metrics with bearer token authentication**
 
-The following is an example to send metrics using a bearer token to us-east-1. For setup instructions and security best practices, see [Setting up bearer token authentication for Metrics](CloudWatch-OTLP-MetricsBearerTokenAuth.md).
+The following is an example to send metrics using a bearer token to us-east-1. For setup instructions and security best practices, see [Setting up bearer token authentication for metrics and profiles](CloudWatch-OTLP-MetricsBearerTokenAuth.md).
 
 ```
 extensions:

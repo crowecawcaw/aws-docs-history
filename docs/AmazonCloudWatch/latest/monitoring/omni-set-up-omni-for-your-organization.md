@@ -253,7 +253,7 @@ For setup instructions, see [Cross-account cross-Region log centralization](http
 ### What centralization adds to your space
 <a name="omni-set-up-omni-for-your-organization-part-2-create-a-space-in-a-member-account-what-centralization-adds-to-your-space"></a>
 + **Logs and metrics from all source accounts and Regions in one place** — Analyze and act on telemetry across all your accounts and Regions from the centralized account. See [Explore and query your telemetry](omni-explore-and-query-your-telemetry.md) and [Alerts](omni-alerts.md).
-+ **Application map spans accounts** — The application map includes services discovered from all source accounts (when Context Graph is enabled as part of your centralization rules), so you see cross-account dependencies. See [Monitor applications with the application map](omni-monitor-applications-with-the-application-map.md).
++ **Application map spans accounts** — The application map includes services discovered from all source accounts (when Context Graph is enabled as part of your centralization rules), so you see cross-account dependencies. See [Monitor applications](omni-monitor-applications-with-the-application-map.md).
 
 ### What to know
 <a name="omni-set-up-omni-for-your-organization-part-2-create-a-space-in-a-member-account-what-to-know"></a>

@@ -42,7 +42,7 @@ To get a high-level view of how CloudWatch Omni and other AWS services work with
 
 **Policy resources.** CloudWatch Omni supports the following resource types in policies:
 
-`access-grant`, `access-profile`, `alert`, `dataset`, `domain`, `integration`, `omni-dashboard`, `space`, and `view`.
+`access-grant`, `access-profile`, `alert`, `dataset`, `domain`, `experiment`, `integration`, `omni-dashboard`, `space`, and `view`.
 
 Domains and access grants that are scoped to an organization use the `organization-domain` and `organization-access-grant` resource types.
 
@@ -85,7 +85,7 @@ For what each policy grants action by action, the permissions that read metadata
 ## Service roles used for setup
 <a name="omni-identity-and-access-management-for-cloudwatch-omni-service-roles-used-for-setup"></a>
 
-Setup uses several IAM roles, and CloudWatch Omni creates most of them for you. When you enable a capability, the service assumes its service-linked role and creates the role in your account with the matching AWS managed policy attached. Two roles are yours to create and pass in: the domain access role for an organization domain, and the evaluation execution role for online agent evaluations. You can also supply your own space operator role instead of letting CloudWatch Omni create one.
+Setup uses several IAM roles, and CloudWatch Omni creates most of them for you. When you enable a capability, the service assumes its service-linked role and creates the role in your account with the matching AWS managed policy attached. Two roles are yours to create and pass in: the domain access role for an organization domain, and the evaluation execution role for online agent evaluations. CloudWatch Omni can create the execution role for experiments when you create your space or in Omni setup in the CloudWatch console, or you can create it yourself. You can also supply your own space operator role instead of letting CloudWatch Omni create one.
 
 
 | Role | Purpose | Created by | Required | 
@@ -96,19 +96,22 @@ Setup uses several IAM roles, and CloudWatch Omni creates most of them for you. 
 | CloudWatchOmniDatasetIntegrationExecutionRole | Dataset integration. Assumed by logs.amazonaws.com, and restricted to dataset integrations in your own account. | CloudWatch Omni | Required for dataset integration | 
 | AgentCoreEvaluationRole | Execution role for online agent evaluations. You pass its ARN when you create or update a space. | You | Optional. You can opt out, or point to an existing role. | 
 | CloudWatchOmniProvisioningRole | With this role, your organization's management account or delegated administrator can create the account's space and Dataset integration for you. It carries CloudWatchOmniProvisioningPolicy, and it trusts cloudwatch.amazonaws.com only for requests from your organization's management account and its organization domain. There is one role per member account, under the /service-role/ path. | CloudWatch Omni | Required only when your organization's administrator sets up the space for you | 
+| CloudWatchOmniExperimentsRole, with a suffix, or a role that you name | The role CloudWatch assumes to start and follow an experiment's hosted runs in Amazon Bedrock AgentCore and to write their records to your results log group. You set its ARN when you create the experiment, as experimentConfig.dataset.executionRoleArn, and you can change it with UpdateExperiment. It must be in the experiment's account. See [Security for experiments](omni-security-for-experiments.md). | CloudWatch Omni, when you create your space or in Omni setup, or you | Required for each experiment | 
 
 **Required** means the role must exist for that capability to work, not that you have to create it yourself.
 
 The operator role trusts the CloudWatch Omni service principal `cloudwatch.amazonaws.com`. For the trust policies that setup uses, see [Cross-service confused deputy prevention](omni-cross-service-confused-deputy-prevention.md).
 
-Several operations take a role ARN that you supply, including your own operator role, the domain access role, and the evaluation execution role. Your calling principal needs `iam:PassRole` for the role you pass.
+Several operations take a role ARN that you supply, including your own operator role, the domain access role, the evaluation execution role, and the execution role for experiments. Your calling principal needs `iam:PassRole` for the role you pass.
 
 ## Tag-based access control
 <a name="omni-identity-and-access-management-for-cloudwatch-omni-tag-based-access-control"></a>
 
-CloudWatch Omni supports tags on 11 resource types: `space`, `domain`, `organization-domain`, `access-grant`, `organization-access-grant`, `access-profile`, `omni-dashboard`, `alert`, `view`, `integration`, and `dataset`. You cannot tag any other CloudWatch resource through CloudWatch Omni.
+CloudWatch Omni supports tags on 12 resource types: `space`, `domain`, `organization-domain`, `access-grant`, `organization-access-grant`, `access-profile`, `omni-dashboard`, `alert`, `experiment`, `view`, `integration`, and `dataset`. You cannot tag any other CloudWatch resource through CloudWatch Omni.
 
-Eight of these accept tags at creation: `space`, `domain`, `organization-domain`, `access-grant`, `organization-access-grant`, `access-profile`, `omni-dashboard`, and `alert`. For these, you can use `aws:RequestTag/*` and `aws:TagKeys` in your policies to control what a principal is allowed to create.
+Nine of these accept tags at creation: `space`, `domain`, `organization-domain`, `access-grant`, `organization-access-grant`, `access-profile`, `omni-dashboard`, `alert`, and `experiment`. For these, you can use `aws:RequestTag/*` and `aws:TagKeys` in your policies to control what a principal is allowed to create.
+
+An experiment's tags also apply to its runs. Runs have no ARN and no tags of their own, so each run action is checked against the tags of its experiment.
 
 The remaining three (`view`, `integration`, and `dataset`) are tagged after they exist, so the request-tag condition keys do not apply to them.
 

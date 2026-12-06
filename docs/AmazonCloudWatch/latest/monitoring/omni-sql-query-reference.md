@@ -2,7 +2,7 @@
 
 # SQL query reference
 
-CloudWatch Omni supports SQL for querying logs and traces. This page covers CloudWatch Omni SQL: the supported syntax and the behaviors that differ from other SQL dialects. To build SQL queries interactively, use Explore. See [Explore and query your telemetry](omni-explore-and-query-your-telemetry.md).
+CloudWatch Omni supports SQL for querying logs and traces. This page covers CloudWatch Omni SQL: the supported syntax and the behaviors that differ from other SQL dialects. To build SQL queries interactively, use Explore. See [Explore and query your telemetry](omni-explore-and-query-your-telemetry.md). To build a profile query in Explore, see [Query profiles in Explore](omni-profiles-explore.md).
 
 SQL is the same language wherever you write a query in Omni: in Explore, in an alert condition, and through the public API.
 

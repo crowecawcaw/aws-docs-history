@@ -9,6 +9,7 @@ On-demand evaluation scores a trace when you ask. An **online evaluation** score
 
 An online evaluation is a configuration that you create, and then enable:
 + **Agents to evaluate** — chosen by service name from the agents seen in your space's telemetry.
++ **Environment (optional)** — the deployment environment to evaluate, such as `prod`. Leave it empty to evaluate every environment.
 + **Evaluators to run** — one or more evaluators from the catalog described below.
 + **Sampling percentage** — how much of the matching traffic is evaluated. Sampling is your cost control: judge-based evaluators invoke a judge model for every sampled trace, so evaluate a fraction of high-volume traffic.
 + **Session settings (optional)** — a session timeout that determines when a conversation is considered complete, so session-level evaluators can score the full exchange. The timeout is measured from a session's last activity: a session is evaluated only after it has been idle for this long. A session that never goes idle — for example a long-running or continuously reused session that always has recent activity — is never treated as complete, so it is never evaluated and produces no results. Set the timeout shorter than the typical gap between turns in your sessions so they finalize and are scored.
@@ -39,7 +40,7 @@ The default execution role created for you covers built-in and third-party evalu
 
 1. In your space, under `Evaluate`, choose `Online evaluations`, and then choose `New evaluation`.
 
-1. Select the agents to evaluate, the evaluators to run, and the sampling percentage.
+1. Select the agents to evaluate, the evaluators to run, and the sampling percentage. To evaluate one deployment stage only, choose or enter it in the **Environment** field. The evaluation then covers only sessions whose agent spans carry that value in the `deployment.environment.name` resource attribute (see [Send AI agent telemetry](omni-send-ai-agent-telemetry.md)). Values are compared exactly, and each evaluation covers one environment.
 
 1. Grant the permissions the evaluation needs. Every online evaluation needs permission to write its results (CloudWatch Logs and metrics). If you include a custom evaluator, the evaluation's execution role must also be allowed to invoke that evaluator's judge — the exact permission depends on the judge's type (see **Permissions for custom evaluators**). Built-in and third-party evaluators need no additional permissions.
 

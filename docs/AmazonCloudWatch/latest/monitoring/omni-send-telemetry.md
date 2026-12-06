@@ -131,4 +131,4 @@ On-premises hosts can obtain temporary AWS credentials with [IAM Roles Anywhere]
 ## Next steps
 <a name="omni-send-telemetry-next-steps"></a>
 
-When telemetry is arriving, see [Monitor AI agents](omni-monitor-ai-agents.md) and [Monitor applications with the application map](omni-monitor-applications-with-the-application-map.md). To control who can access the space, see [Control access to your space](omni-control-access-to-your-space.md). To keep sensitive content out of the telemetry you send and store, see [Protect sensitive data](omni-data-protection.md).
+When telemetry is arriving, see [Monitor AI agents](omni-monitor-ai-agents.md) and [Monitor applications](omni-monitor-applications-with-the-application-map.md). To control who can access the space, see [Control access to your space](omni-control-access-to-your-space.md). To keep sensitive content out of the telemetry you send and store, see [Protect sensitive data](omni-data-protection.md).
