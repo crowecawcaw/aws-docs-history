@@ -4,6 +4,9 @@
 
 This tutorial shows how to set up an EMR Serverless application with Trusted Identity Propagation (TIP). You then query a sample table using identity-based access controls through Amazon SageMaker Unified Studio. With this setup, EMR Serverless runs each user's Spark queries with their own IAM Identity Center identity, and Lake Formation enforces per-user permissions on AWS Glue Data Catalog tables.
 
+**Note**  
+This tutorial uses the earlier version of trusted identity propagation. For the recommended simplified version, see [Simplified trusted identity propagation](emr-serverless-tip-simplified.md).
+
 **TIP not supported in EMR Studio interactive workloads**  
 Interactive workloads through EMR Studio do not support Trusted Identity Propagation with EMR Serverless. Use Amazon SageMaker Unified Studio as the client-facing application for TIP-enabled interactive workloads.
 

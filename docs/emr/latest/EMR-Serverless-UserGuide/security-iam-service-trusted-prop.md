@@ -2,6 +2,9 @@
 
 # Trusted Identity Propagation
 
+**Note**  
+This topic describes the earlier version of trusted identity propagation. We recommend simplified trusted identity propagation, which needs less setup and also supports batch jobs and workforce users who reach AWS through IAM federation. Simplified trusted identity propagation is supported on Amazon EMR Serverless releases 7.8.0 and higher. The `IdentityCenterConfiguration` and `UserBackgroundSessionsEnabled` parameters are not used with the simplified version. For more information, see [Simplified trusted identity propagation](emr-serverless-tip-simplified.md).
+
 With Amazon EMR releases 7.8.0 and higher, you can propagate user-identities from AWS IAM Identity Center to interactive workloads with EMR Serverless through Apache Livy Endpoint. Apache Livy interactive workloads will further propagate supplied identity to downstream services like Amazon S3, Lake Formation and Amazon Redshift, enabling secure data access via user identity in these downstream. The following sections provide a conceptual overview, prerequisites, and steps required to launch and propagate identity to interactive workloads with EMR Serverless through Apache Livy Endpoint.
 
 ## Overview

@@ -15,6 +15,9 @@ This section describes how to launch an EMR Serverless application that uses S3 
 + [Using S3 Access Grants with Amazon EMR](https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-access-grants.html)
 + [Using S3 Access Grants with Amazon EMR on EKS](https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/access-grants.html)
 
+**Note**  
+Simplified trusted identity propagation also works with Amazon S3 Access Grants, so that Amazon EMR Serverless can propagate a workforce user's identity when it accesses Amazon S3 data. For more information, see [Simplified trusted identity propagation](emr-serverless-tip-simplified.md).
+
 ## Launch an EMR Serverless application with S3 Access Grants for data management
 <a name="access-grants-launch"></a>
 

@@ -14,6 +14,7 @@ This documentation helps you understand how to apply the shared responsibility m
 + [Security best practices for Amazon EMR Serverless](security-best-practices.md)
 + [Data protection](data-protection.md)
 + [Identity and Access Management (IAM) in Amazon EMR Serverless](security_iam_service-with-iam.md)
++ [Simplified trusted identity propagation](emr-serverless-tip-simplified.md)
 + [Trusted Identity Propagation](security-iam-service-trusted-prop.md)
 + [Using Lake Formation with EMR Serverless](lake-formation-section.md)
 + [Inter-worker encryption](interworker-encryption.md)

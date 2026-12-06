@@ -6,6 +6,8 @@ Amazon EMR Serverless is integrated with AWS CloudTrail, a service that provides
 
 To learn more, refer to the [AWS CloudTrail User Guide](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html).
 
+To audit the identity that Amazon EMR Serverless propagates to downstream services with simplified trusted identity propagation, see [Audit identity with simplified trusted identity propagation](emr-serverless-tip-simplified-auditing.md).
+
 ## EMR Serverless information in CloudTrail
 <a name="service-name-info-in-cloudtrail"></a>
 
