@@ -43,7 +43,7 @@ To establish a remote connection from VS Code to a Amazon SageMaker Unified Stud
 + VS Code with Microsoft Remote SSH (version 0.74.0 or higher), and AWS Toolkit (version 3.87.0 or higher) extension installed on your local machine.
 
 **Important**  
-Remote Space connections are currently not supported for TIP (Trusted Identity Propagation) enabled project profiles. For instructions on how to set the `enableTrustedIdentityPropagationPermissions` to false to use remote connection for Spaces, see [Trusted identity propagation](https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/trusted-identity-propagation.html).
+Remote Space connections are currently not supported for TIP (Trusted Identity Propagation) enabled project profiles or accounts. For instructions on how to disable TIP, see [Trusted identity propagation](https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/trusted-identity-propagation.html).
 
 ### VS Code specific network requirements
 <a name="vs-code-network-requirements"></a>

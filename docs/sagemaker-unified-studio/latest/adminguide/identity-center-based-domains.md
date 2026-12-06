@@ -14,4 +14,3 @@ Once your domain is created, you can navigate to the Amazon SageMaker Unified St
 + [Edit domains](edit-domain.md)
 + [Delete domains](delete-domain.md)
 + [Upgrade Amazon DataZone domains to Amazon SageMaker unified domains](upgrade-domain.md)
-+ [Trusted identity propagation](trusted-identity-propagation.md)

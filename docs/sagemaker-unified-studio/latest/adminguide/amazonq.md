@@ -76,7 +76,31 @@ The SageMaker Data Agent provides intelligent assistance for code generation, er
 ### Disable the SageMaker Data Agent
 <a name="data-agent-admin-disable"></a>
 
-To disable the SageMaker Data Agent in your domain, use IAM permissions to deny the required API actions. The following IAM policy statement denies the Amazon DataZone API actions that the SageMaker Data Agent requires. Add this statement to your project role policy.
+Domain administrators can use domain management settings to disable the SageMaker Data Agent for all users in a domain. You can do this in both IAM and IAM Identity Center (IdC) domains. To also deny the SageMaker Data Agent API actions, use IAM permissions.
+
+**To disable SageMaker Data Agent in domain management settings**
+
+1. On the **Choose project** page, or in a project's navigation pane, choose **Domain management**. Domain management opens in a new tab.
+
+1. In the navigation pane, choose **Settings**.
+
+1. In the **Data Agent** section, choose **Disable**.
+
+1. In the **Disable Data Agent** dialog box, choose **Disable**. The **Status** changes to **Disabled**.
+
+After users refresh their browser, they no longer see the SageMaker Data Agent.
+
+**To enable SageMaker Data Agent in domain management settings**
+
+1. On the **Choose project** page, or in a project's navigation pane, choose **Domain management**.
+
+1. In the navigation pane, choose **Settings**.
+
+1. In the **Data Agent** section, choose **Enable**.
+
+1. In the **Enable Data Agent** dialog box, choose **Enable**. The **Status** changes to **Enabled**.
+
+Domain management settings don't deny calls to the SageMaker Data Agent API actions. To deny these API actions, use IAM permissions. The following IAM policy statement denies the Amazon DataZone API actions that the SageMaker Data Agent requires. Add this statement to your project role policy.
 
 ```
 {
@@ -97,9 +121,3 @@ The following list describes the denied actions:
 + `datazone:SendMessage` – Prevents sending messages to the SageMaker Data Agent.
 + `datazone:GenerateCode` – Prevents the SageMaker Data Agent from generating code suggestions.
 + `datazone:StartConversation`, `datazone:GetConversation`, `datazone:ListConversations` – Prevents users from starting, retrieving, or listing SageMaker Data Agent conversations.
-
-In IAM Identity Center (IdC) domains, you can also disable the SageMaker Data Agent through the domain configuration page. This option provides a domain-level control to turn off the SageMaker Data Agent for all users in the domain.
-
-The following image shows the domain configuration option for disabling the SageMaker Data Agent.
-
-![Screenshot of the domain configuration page showing the toggle option to disable the SageMaker Data Agent.](https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/images/data-agent/disable-data-agent.png)

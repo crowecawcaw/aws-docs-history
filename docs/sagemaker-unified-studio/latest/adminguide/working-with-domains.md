@@ -15,3 +15,4 @@ Both domain types provide access to the same core Amazon SageMaker Unified Studi
 **Topics**
 + [Identity Center-based domains](identity-center-based-domains.md)
 + [IAM-based domains and projects](iam-based-domains.md)
++ [Trusted identity propagation](trusted-identity-propagation.md)

@@ -2,33 +2,21 @@
 
 # Trusted identity propagation
 
-Trusted identity propagation in IAM Identity Center enables administrators of AWS services to grant permissions based on user attributes, such as user ID or group associations. With trusted identity propagation, identity context is added to an IAM role to identify the user requesting access to AWS resources. This context is propagated to other AWS services. 
+Amazon SageMaker Unified Studio supports trusted identity propagation, which carries each user's individual identity through the analytics engines in a project. With trusted identity propagation, you can enforce per-user data access control and capture per-user audit trails, even when users share the same IAM role.
 
-Starting on 9/30/2025, Amazon SageMaker Unified Studio supports trusted identity propagation for tasks that include Amazon Athena, Amazon Redshift, AWS Glue, Amazon EMR on EC2, and Amazon EMR Serverless. To enable trusted identity propagation within your Amazon SageMaker unified domains, you can do either of the following: 
-+ [Create a new Amazon SageMaker unified domain](create-domain-sagemaker-unified-studio-manual.md) - from 9/30/2025 and beyond, all newly created Amazon SageMaker unified domains support trusted identity propagation with IdC for tasks that include Amazon Athena, Amazon Redshift, AWS Glue, Amazon EMR on EC2, and Amazon EMR Serverless. Other than creating a new domain, no further action is required from the administrator to configure trusted identity propagation for their new domain. 
-+ Update your existing Amazon SageMaker unified domain - if your domain was created prior to 9/30/2025, navigate to your domain's details page and locate the update notification banner. To update your domain to support Trusted Identity Propagation in AWS Glue, Amazon EMR on EC2, and Amazon EMR Serverless as well as Amazon Athena and Amazon Redshift, choose the **Update now** button.
+When identity propagation is active, AWS Lake Formation and Amazon S3 Access Grants can grant data access to an individual user, a group, or an attribute, such as department or cost center. Grants to a group or an attribute automatically cover people who join later. AWS CloudTrail records the individual user behind each request. A user's identity is carried across the accounts in the same AWS organization. Your existing IAM policies, Lake Formation permissions, and IAM Identity Center configurations continue to work unchanged.
 
-Once this update is complete, you must set the `enableTrustedIdentityPropagationPermissions` property in your project profile's default Tooling blueprint To do this, complete the following procedure: 
+Trusted identity propagation applies to interactive sessions across the analytics engines in Amazon SageMaker Unified Studio, including Amazon Athena, Amazon Redshift, AWS Glue, Amazon EMR on EC2, Amazon EMR Serverless, and Amazon EMR on EKS. For scheduled sessions, identity propagation is supported for workflows that run on Amazon MWAA, which run as the identity of the user who created the schedule.
 
-1. Navigate to the Amazon SageMaker management console at [https://console.aws.amazon.com/datazone](https://console.aws.amazon.com/datazone) and use the region selector in the top navigation bar to choose the appropriate AWS Region.
+You can turn on trusted identity propagation for users who sign in through IAM federation with a SAML or OIDC identity provider, or for users who sign in through IAM Identity Center. For domains that were created before the IAM Identity Center toggle was available, you can turn on identity propagation through a project profile. The following topics describe each approach.
 
-1. Choose the domain that contains the project profile whose Tooling blueprint you want to update.
+**Note**  
+When identity propagation is active, AWS Lake Formation, Amazon S3 Access Grants, and Amazon Redshift evaluate the union of the grants on the individual identity and the grants on the IAM role, and apply the least-restrictive combination. Review your existing role-level grants when you add identity-based grants, so that you don't unintentionally widen access.
 
-1. Choose the **Project profiles** tab and then choose the project profile that you want to update.
-
-1. In the project profile details page, choose **Edit**.
-
-1. On the project profile's edit page, in the **Tooling blueprint parameters** section, choose the **enableTrustedIdentityPropagationPermissions** parameter and then choose **Edit**. 
-
-1. On the **Edit blueprint parameter** page, set the **enableTrustedIdentityPropagationPermissions** parameter value to **True**. 
-
-1. Optional - to enforce authorization based on trusted identity propagation identity, you can make the **enableTrustedIdentityPropagationPermissions** parameter non-editable by unchecking the **Editable** checkbox under **Editable value**.
-
-1. Choose **Save** in the **Edit blueprint parameter** page.
-
-**Important**  
-In the current release, trusted identity propagation within Amazon SageMaker unified domains is only supported for SQL analytics, interactive Spark sessions, and end-to-end machine learning lifecycle tasks with Amazon Athena, Amazon Redshift, AWS Glue, Amazon EMR on EC2, and Amazon EMR Serverless. Therefore, even though you can set the "enableTrustedIdentityPropagationPermissions" parameter value to "True" in the Tooling blueprint of any of your project profiles, such as All capabilities, Generative AI application development, SQL analytics, or any custom project profile, trusted identity propagation and authorization based on Trusted Identity Propagation is only supported for the Amazon Athena, Amazon Redshift, AWS Glue, Amazon EMR on EC2, and Amazon EMR Serverless tools within the chosen project profile.   
-We recommend creating a dedicated project profile for trusted identity propagation supported tools and setting enableTrustedIdentityPropagationPermissions to True. This approach clearly establishes trusted identity propagation as the data authorization method for all projects using this profile.  
-Additionally, AWS Lake Formation does not support attribute-based (conditional) grants to AWS IAM Identity Center principals. For more information, see [Attribute-based access control for Lake Formation](https://docs.aws.amazon.com/lake-formation/latest/dg/abac-granting-permissions.html). Amazon SageMaker Unified Studio relies on these grants. These grants give project members access to AWS Glue Data Catalog resources, such as catalogs, databases, and tables associated with your project. As a result, project members that are IAM Identity Center principals do not receive this access automatically. Therefore, when `enableTrustedIdentityPropagationPermissions` is set to `True`, an administrator must grant Lake Formation permissions directly to the IAM Identity Center user or group. For instructions on granting permissions to IAM Identity Center users and groups, see [Granting permissions to IAM Identity Center users and groups](https://docs.aws.amazon.com/lake-formation/latest/dg/grant-permissions-sso.html). These grants apply to the user or group in every project they belong to. Limit the grants to only the catalogs, databases, tables, or Amazon S3 locations that the user needs.
-
-Notebooks in Amazon SageMaker Unified Studio support trusted identity propagation for SQL analytics (Amazon Athena, Amazon Redshift) and interactive Spark sessions (Amazon EMR Serverless). When you run these tasks from a notebook in a project whose profile has `enableTrustedIdentityPropagationPermissions` set to **True**, the engine uses your IAM Identity Center identity for fine-grained data access control. AWS Glue and Amazon EMR on EC2 do not support trusted identity propagation from notebooks. These services use compatibility permission mode for data access instead. 
+**Topics**
++ [TIP for AWS IAM federation](tip-iam-federation.md)
++ [TIP for AWS IAM Identity Center](tip-with-iam-identity-center.md)
++ [Auditing with AWS CloudTrail](tip-auditing-cloudtrail.md)
++ [Identity based subscriptions](identity-publishing-subscribing.md)
++ [Identity for Amazon MWAA Serverless](identity-mwaa-serverless.md)
++ [Setting identity in project profiles](setting-identity-in-project-profiles.md)
