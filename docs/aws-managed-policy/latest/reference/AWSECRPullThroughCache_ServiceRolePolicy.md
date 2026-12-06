@@ -15,13 +15,13 @@ This policy is attached to a service-linked role that allows the service to perf
 <a name="AWSECRPullThroughCache_ServiceRolePolicy-details"></a>
 + **Type**: Service-linked role policy 
 + **Creation time**: November 26, 2021, 21:51 UTC 
-+ **Edited time:** May 12, 2026, 18:12 UTC
++ **Edited time:** November 29, 2026, 20:07 UTC
 + **ARN**: `arn:aws:iam::aws:policy/aws-service-role/AWSECRPullThroughCache_ServiceRolePolicy`
 
 ## Policy version
 <a name="AWSECRPullThroughCache_ServiceRolePolicy-version"></a>
 
-**Policy version:** v4 (default)
+**Policy version:** v5 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -66,6 +66,26 @@ The policy's default version is the version that defines the permissions for the
           "aws:ResourceAccount" : "${aws:PrincipalAccount}"
         }
       }
+    },
+    {
+      "Sid" : "ECRPublicPremiumAuth",
+      "Effect" : "Allow",
+      "Action" : [
+        "ecr-public:GetAuthorizationToken",
+        "sts:GetServiceBearerToken"
+      ],
+      "Resource" : "*",
+      "Condition" : {
+        "StringEquals" : {
+          "aws:ResourceAccount" : "${aws:PrincipalAccount}"
+        }
+      }
+    },
+    {
+      "Sid" : "ECRPublicPremiumPull",
+      "Effect" : "Allow",
+      "Action" : "ecr-public:GetPremiumImage",
+      "Resource" : "arn:aws:ecr-public:::entitled-repository/*"
     }
   ]
 }

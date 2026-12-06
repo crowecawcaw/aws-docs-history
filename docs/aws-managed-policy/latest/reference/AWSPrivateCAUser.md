@@ -15,13 +15,13 @@ You can attach `AWSPrivateCAUser` to your users, groups, and roles.
 <a name="AWSPrivateCAUser-details"></a>
 + **Type**: AWS managed policy 
 + **Creation time**: February 14, 2023, 18:16 UTC 
-+ **Edited time:** February 12, 2026, 18:01 UTC
++ **Edited time:** December 01, 2026, 14:27 UTC
 + **ARN**: `arn:aws:iam::aws:policy/AWSPrivateCAUser`
 
 ## Policy version
 <a name="AWSPrivateCAUser-version"></a>
 
-**Policy version:** v4 (default)
+**Policy version:** v5 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -65,7 +65,9 @@ The policy's default version is the version that defines the permissions for the
       "Action" : [
         "acm-pca:RevokeCertificate",
         "acm-pca:GetCertificate",
-        "acm-pca:ListPermissions"
+        "acm-pca:ListPermissions",
+        "acm-pca:ListCertificateAuthorityReplicas",
+        "acm-pca:ListCertificateAuthorityAssociations"
       ],
       "Resource" : "arn:aws:acm-pca:*:*:certificate-authority/*"
     },

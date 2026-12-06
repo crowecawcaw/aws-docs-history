@@ -15,13 +15,13 @@ This policy is attached to a service-linked role that allows the service to perf
 <a name="AWSServiceRoleForAIDevOpsPolicy-details"></a>
 + **Type**: Service-linked role policy 
 + **Creation time**: February 16, 2026, 14:27 UTC 
-+ **Edited time:** November 09, 2026, 20:07 UTC
++ **Edited time:** November 30, 2026, 20:17 UTC
 + **ARN**: `arn:aws:iam::aws:policy/aws-service-role/AWSServiceRoleForAIDevOpsPolicy`
 
 ## Policy version
 <a name="AWSServiceRoleForAIDevOpsPolicy-version"></a>
 
-**Policy version:** v3 (default)
+**Policy version:** v4 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -125,6 +125,36 @@ The policy's default version is the version that defines the permissions for the
       "Condition" : {
         "StringLike" : {
           "iam:AWSServiceName" : "vpc-lattice.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Sid" : "ManageAIDevOpsManagedNetworkScopes",
+      "Effect" : "Allow",
+      "Action" : [
+        "networkmanager:AssociateNetworkScopePrincipal",
+        "networkmanager:DeleteNetworkScope",
+        "networkmanager:DisassociateNetworkScopePrincipal"
+      ],
+      "Resource" : "arn:aws:networkmanager:*:*:network-scope/*",
+      "Condition" : {
+        "StringEquals" : {
+          "networkmanager:ManagedBy" : "aidevops.amazonaws.com",
+          "aws:ResourceAccount" : "${aws:PrincipalAccount}"
+        }
+      }
+    },
+    {
+      "Sid" : "ReadAIDevOpsManagedNetworkScopes",
+      "Effect" : "Allow",
+      "Action" : [
+        "networkmanager:GetNetworkScope",
+        "networkmanager:ListNetworkScopePrincipals"
+      ],
+      "Resource" : "arn:aws:networkmanager:*:*:network-scope/*",
+      "Condition" : {
+        "StringEquals" : {
+          "aws:ResourceAccount" : "${aws:PrincipalAccount}"
         }
       }
     }

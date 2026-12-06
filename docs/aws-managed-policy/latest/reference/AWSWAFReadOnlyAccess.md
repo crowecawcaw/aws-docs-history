@@ -15,13 +15,13 @@ You can attach `AWSWAFReadOnlyAccess` to your users, groups, and roles.
 <a name="AWSWAFReadOnlyAccess-details"></a>
 + **Type**: AWS managed policy 
 + **Creation time**: October 06, 2015, 20:43 UTC 
-+ **Edited time:** July 01, 2026, 04:27 UTC
++ **Edited time:** November 30, 2026, 20:47 UTC
 + **ARN**: `arn:aws:iam::aws:policy/AWSWAFReadOnlyAccess`
 
 ## Policy version
 <a name="AWSWAFReadOnlyAccess-version"></a>
 
-**Policy version:** v13 (default)
+**Policy version:** v14 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -205,6 +205,38 @@ The policy's default version is the version that defines the permissions for the
       "Effect" : "Allow",
       "Action" : [
         "bedrock-agentcore:GatewayListResourcesForWebACL"
+      ],
+      "Resource" : "*"
+    },
+    {
+      "Sid" : "AllowReadActionsForELBProxy",
+      "Effect" : "Allow",
+      "Action" : [
+        "elasticloadbalancing:GetProxyWafAssociation"
+      ],
+      "Resource" : "*"
+    },
+    {
+      "Sid" : "AllowListActionsForELBProxy",
+      "Effect" : "Allow",
+      "Action" : [
+        "elasticloadbalancing:ListProxyWafAssociations"
+      ],
+      "Resource" : "*"
+    },
+    {
+      "Sid" : "AllowGetActionForAmplifyGen3",
+      "Effect" : "Allow",
+      "Action" : [
+        "amplifygen3:GetWebACLForResource"
+      ],
+      "Resource" : "arn:aws:amplifygen3:*:*:app/*"
+    },
+    {
+      "Sid" : "AllowListActionsForAmplifyGen3",
+      "Effect" : "Allow",
+      "Action" : [
+        "amplifygen3:ListResourcesForWebACL"
       ],
       "Resource" : "*"
     }

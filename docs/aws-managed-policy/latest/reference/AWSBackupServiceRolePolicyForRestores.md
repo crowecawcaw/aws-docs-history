@@ -15,13 +15,13 @@ You can attach `AWSBackupServiceRolePolicyForRestores` to your users, groups, an
 <a name="AWSBackupServiceRolePolicyForRestores-details"></a>
 + **Type**: Service role policy 
 + **Creation time**: January 12, 2019, 00:23 UTC 
-+ **Edited time:** August 27, 2026, 23:57 UTC
++ **Edited time:** November 29, 2026, 18:17 UTC
 + **ARN**: `arn:aws:iam::aws:policy/service-role/AWSBackupServiceRolePolicyForRestores`
 
 ## Policy version
 <a name="AWSBackupServiceRolePolicyForRestores-version"></a>
 
-**Policy version:** v36 (default)
+**Policy version:** v37 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -627,6 +627,45 @@ The policy's default version is the version that defines the permissions for the
         "backup:ListRecoveryPointsByBackupVault",
         "backup:DescribeRestoreJob"
       ],
+      "Resource" : "*"
+    },
+    {
+      "Sid" : "EC2AttachDetachVolumePermissions",
+      "Effect" : "Allow",
+      "Action" : [
+        "ec2:AttachVolume",
+        "ec2:DetachVolume"
+      ],
+      "Resource" : [
+        "arn:aws:ec2:*:*:instance/*",
+        "arn:aws:ec2:*:*:volume/*"
+      ],
+      "Condition" : {
+        "Null" : {
+          "aws:ResourceTag/aws:backup:source-resource" : "false"
+        }
+      }
+    },
+    {
+      "Sid" : "EC2ModifyInstanceAttributePermissions",
+      "Effect" : "Allow",
+      "Action" : [
+        "ec2:ModifyInstanceAttribute"
+      ],
+      "Resource" : [
+        "arn:aws:ec2:*:*:instance/*",
+        "arn:aws:ec2:*:*:volume/*"
+      ],
+      "Condition" : {
+        "Null" : {
+          "aws:ResourceTag/aws:backup:source-resource" : "false"
+        }
+      }
+    },
+    {
+      "Sid" : "BackupExternalRestoreJobPermissions",
+      "Effect" : "Allow",
+      "Action" : "backup-external:StartRestoreJob",
       "Resource" : "*"
     }
   ]

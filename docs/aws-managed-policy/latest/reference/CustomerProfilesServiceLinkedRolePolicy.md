@@ -15,13 +15,13 @@ This policy is attached to a service-linked role that allows the service to perf
 <a name="CustomerProfilesServiceLinkedRolePolicy-details"></a>
 + **Type**: Service-linked role policy 
 + **Creation time**: March 07, 2023, 22:56 UTC 
-+ **Edited time:** March 05, 2026, 21:12 UTC
++ **Edited time:** November 30, 2026, 04:57 UTC
 + **ARN**: `arn:aws:iam::aws:policy/aws-service-role/CustomerProfilesServiceLinkedRolePolicy`
 
 ## Policy version
 <a name="CustomerProfilesServiceLinkedRolePolicy-version"></a>
 
-**Policy version:** v3 (default)
+**Policy version:** v4 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -66,7 +66,8 @@ The policy's default version is the version that defines the permissions for the
         "profile:BatchGetProfile",
         "profile:GetRecommender",
         "profile:GetCalculatedAttributeForProfile",
-        "profile:GetProfileRecommendations"
+        "profile:GetProfileRecommendations",
+        "profile:BatchGetIntentForProfile"
       ],
       "Resource" : "*"
     }

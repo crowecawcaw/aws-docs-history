@@ -15,13 +15,13 @@ You can attach `AIDevOpsAgentAccessPolicy` to your users, groups, and roles.
 <a name="AIDevOpsAgentAccessPolicy-details"></a>
 + **Type**: AWS managed policy 
 + **Creation time**: March 26, 2026, 03:42 UTC 
-+ **Edited time:** November 14, 2026, 00:07 UTC
++ **Edited time:** November 30, 2026, 20:27 UTC
 + **ARN**: `arn:aws:iam::aws:policy/AIDevOpsAgentAccessPolicy`
 
 ## Policy version
 <a name="AIDevOpsAgentAccessPolicy-version"></a>
 
-**Policy version:** v16 (default)
+**Policy version:** v17 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -728,6 +728,7 @@ The policy's default version is the version that defines the permissions for the
         "networkmanager:GetNetworkResourceRelationships",
         "networkmanager:GetNetworkResources",
         "networkmanager:GetNetworkRoutes",
+        "networkmanager:GetNetworkScope",
         "networkmanager:GetSites",
         "networkmanager:GetSiteToSiteVpnAttachment",
         "networkmanager:GetTransitGatewayPeering",
@@ -735,6 +736,7 @@ The policy's default version is the version that defines the permissions for the
         "networkmanager:GetTransitGatewayRouteTableAttachment",
         "networkmanager:GetVpcAttachment",
         "networkmanager:List*",
+        "networkmanager:QueryTopology",
         "networkmonitor:GetMonitor",
         "networkmonitor:GetProbe",
         "networkmonitor:ListMonitors",
@@ -1012,6 +1014,8 @@ The policy's default version is the version that defines the permissions for the
         "wafv2:GetWebACL",
         "wafv2:GetWebACLForResource",
         "wafv2:List*",
+        "wellarchitected:ListAgent*",
+        "wellarchitected:GetAgent*",
         "wisdom:Get*",
         "wisdom:List*",
         "wisdom:Query*",
@@ -1036,6 +1040,22 @@ The policy's default version is the version that defines the permissions for the
         "xray:List*"
       ],
       "Resource" : "*"
+    },
+    {
+      "Sid" : "AIOPSFinOpsAgentAccess",
+      "Effect" : "Allow",
+      "Action" : [
+        "finops-agent:CreateConversation",
+        "finops-agent:CreateTurn",
+        "finops-agent:GetTurn",
+        "finops-agent:CancelTurn"
+      ],
+      "Resource" : "arn:aws:finops-agent:*:*:agentspace/*",
+      "Condition" : {
+        "StringEquals" : {
+          "aws:ResourceAccount" : "${aws:PrincipalAccount}"
+        }
+      }
     },
     {
       "Sid" : "AIOPSAPIGatewayAccess",

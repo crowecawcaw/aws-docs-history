@@ -15,13 +15,13 @@ You can attach `AWSCertificateManagerPrivateCAPrivilegedUser` to your users, gro
 <a name="AWSCertificateManagerPrivateCAPrivilegedUser-details"></a>
 + **Type**: AWS managed policy 
 + **Creation time**: June 20, 2019, 17:43 UTC 
-+ **Edited time:** February 12, 2026, 18:00 UTC
++ **Edited time:** December 01, 2026, 14:27 UTC
 + **ARN**: `arn:aws:iam::aws:policy/AWSCertificateManagerPrivateCAPrivilegedUser`
 
 ## Policy version
 <a name="AWSCertificateManagerPrivateCAPrivilegedUser-version"></a>
 
-**Policy version:** v4 (default)
+**Policy version:** v5 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -65,7 +65,9 @@ The policy's default version is the version that defines the permissions for the
       "Action" : [
         "acm-pca:RevokeCertificate",
         "acm-pca:GetCertificate",
-        "acm-pca:ListPermissions"
+        "acm-pca:ListPermissions",
+        "acm-pca:ListCertificateAuthorityReplicas",
+        "acm-pca:ListCertificateAuthorityAssociations"
       ],
       "Resource" : "arn:aws:acm-pca:*:*:certificate-authority/*"
     },

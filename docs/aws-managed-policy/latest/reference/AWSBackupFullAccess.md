@@ -15,13 +15,13 @@ You can attach `AWSBackupFullAccess` to your users, groups, and roles.
 <a name="AWSBackupFullAccess-details"></a>
 + **Type**: AWS managed policy 
 + **Creation time**: November 18, 2019, 22:21 UTC 
-+ **Edited time:** November 05, 2026, 18:57 UTC
++ **Edited time:** November 29, 2026, 18:17 UTC
 + **ARN**: `arn:aws:iam::aws:policy/AWSBackupFullAccess`
 
 ## Policy version
 <a name="AWSBackupFullAccess-version"></a>
 
-**Policy version:** v31 (default)
+**Policy version:** v32 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -547,6 +547,12 @@ The policy's default version is the version that defines the permissions for the
           "iam:PassedToService" : "malware-protection.guardduty.amazonaws.com"
         }
       }
+    },
+    {
+      "Sid" : "AwsBackupExternalAllAccessPermissions",
+      "Effect" : "Allow",
+      "Action" : "backup-external:*",
+      "Resource" : "*"
     }
   ]
 }

@@ -15,13 +15,13 @@ You can attach `AWSWAFFullAccess` to your users, groups, and roles.
 <a name="AWSWAFFullAccess-details"></a>
 + **Type**: AWS managed policy 
 + **Creation time**: October 06, 2015, 20:44 UTC 
-+ **Edited time:** November 05, 2026, 22:17 UTC
++ **Edited time:** November 30, 2026, 20:47 UTC
 + **ARN**: `arn:aws:iam::aws:policy/AWSWAFFullAccess`
 
 ## Policy version
 <a name="AWSWAFFullAccess-version"></a>
 
-**Policy version:** v18 (default)
+**Policy version:** v19 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -284,6 +284,42 @@ The policy's default version is the version that defines the permissions for the
       "Effect" : "Allow",
       "Action" : [
         "bedrock-agentcore:GatewayListResourcesForWebACL"
+      ],
+      "Resource" : "*"
+    },
+    {
+      "Sid" : "AllowActionsForELBProxy",
+      "Effect" : "Allow",
+      "Action" : [
+        "elasticloadbalancing:CreateProxyWafAssociation",
+        "elasticloadbalancing:DeleteProxyWafAssociation",
+        "elasticloadbalancing:GetProxyWafAssociation"
+      ],
+      "Resource" : "*"
+    },
+    {
+      "Sid" : "AllowListActionsForELBProxy",
+      "Effect" : "Allow",
+      "Action" : [
+        "elasticloadbalancing:ListProxyWafAssociations"
+      ],
+      "Resource" : "*"
+    },
+    {
+      "Sid" : "AllowActionsForAmplifyGen3",
+      "Effect" : "Allow",
+      "Action" : [
+        "amplifygen3:AssociateWebACL",
+        "amplifygen3:DisassociateWebACL",
+        "amplifygen3:GetWebACLForResource"
+      ],
+      "Resource" : "arn:aws:amplifygen3:*:*:app/*"
+    },
+    {
+      "Sid" : "AllowListActionsForAmplifyGen3",
+      "Effect" : "Allow",
+      "Action" : [
+        "amplifygen3:ListResourcesForWebACL"
       ],
       "Resource" : "*"
     }

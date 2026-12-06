@@ -15,13 +15,13 @@ You can attach `AWSMarketplaceManageSubscriptions` to your users, groups, and ro
 <a name="AWSMarketplaceManageSubscriptions-details"></a>
 + **Type**: AWS managed policy 
 + **Creation time**: February 06, 2015, 18:40 UTC 
-+ **Edited time:** November 18, 2026, 17:17 UTC
++ **Edited time:** December 04, 2026, 19:27 UTC
 + **ARN**: `arn:aws:iam::aws:policy/AWSMarketplaceManageSubscriptions`
 
 ## Policy version
 <a name="AWSMarketplaceManageSubscriptions-version"></a>
 
-**Policy version:** v10 (default)
+**Policy version:** v11 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -68,7 +68,8 @@ The policy's default version is the version that defines the permissions for the
         "aws-marketplace:ListPurchaseOptions",
         "aws-marketplace:ListFulfillmentOptions",
         "aws-marketplace:SearchFacets",
-        "aws-marketplace:SearchListings"
+        "aws-marketplace:SearchListings",
+        "aws-marketplace:ListListingAttributes"
       ],
       "Resource" : [
         "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/product/*",

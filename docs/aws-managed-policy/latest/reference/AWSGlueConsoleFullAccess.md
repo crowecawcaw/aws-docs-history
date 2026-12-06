@@ -15,13 +15,13 @@ You can attach `AWSGlueConsoleFullAccess` to your users, groups, and roles.
 <a name="AWSGlueConsoleFullAccess-details"></a>
 + **Type**: AWS managed policy 
 + **Creation time**: August 14, 2017, 13:37 UTC 
-+ **Edited time:** September 10, 2026, 20:27 UTC
++ **Edited time:** November 29, 2026, 22:47 UTC
 + **ARN**: `arn:aws:iam::aws:policy/AWSGlueConsoleFullAccess`
 
 ## Policy version
 <a name="AWSGlueConsoleFullAccess-version"></a>
 
-**Policy version:** v15 (default)
+**Policy version:** v16 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -138,6 +138,43 @@ The policy's default version is the version that defines the permissions for the
           "cloudformation:CreateAction" : [
             "CreateStack"
           ]
+        }
+      }
+    },
+    {
+      "Sid" : "CatalogDiscoveryStatusForConsole",
+      "Effect" : "Allow",
+      "Action" : [
+        "aws-catalog:GetCatalogDiscovery"
+      ],
+      "Resource" : "*"
+    },
+    {
+      "Sid" : "ResourceExplorerIndexForCatalogDiscovery",
+      "Effect" : "Allow",
+      "Action" : [
+        "resource-explorer-2:CreateIndex"
+      ],
+      "Resource" : "arn:aws:resource-explorer-2:*:*:index/*"
+    },
+    {
+      "Sid" : "ResourceExplorerStreamingAccessForCatalogDiscovery",
+      "Effect" : "Allow",
+      "Action" : [
+        "resource-explorer-2:CreateStreamingAccessForService"
+      ],
+      "Resource" : "*"
+    },
+    {
+      "Sid" : "ResourceExplorerServiceLinkedRole",
+      "Effect" : "Allow",
+      "Action" : [
+        "iam:CreateServiceLinkedRole"
+      ],
+      "Resource" : "arn:aws:iam::*:role/aws-service-role/resource-explorer-2.amazonaws.com/AWSServiceRoleForResourceExplorer",
+      "Condition" : {
+        "StringEquals" : {
+          "iam:AWSServiceName" : "resource-explorer-2.amazonaws.com"
         }
       }
     },

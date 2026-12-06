@@ -15,13 +15,13 @@ You can attach `AWSLakeFormationDataAdmin` to your users, groups, and roles.
 <a name="AWSLakeFormationDataAdmin-details"></a>
 + **Type**: AWS managed policy 
 + **Creation time**: August 08, 2019, 17:33 UTC 
-+ **Edited time:** February 12, 2026, 18:02 UTC
++ **Edited time:** November 29, 2026, 19:27 UTC
 + **ARN**: `arn:aws:iam::aws:policy/AWSLakeFormationDataAdmin`
 
 ## Policy version
 <a name="AWSLakeFormationDataAdmin-version"></a>
 
-**Policy version:** v6 (default)
+**Policy version:** v7 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -80,6 +80,31 @@ The policy's default version is the version that defines the permissions for the
       "Effect" : "Deny",
       "Action" : [
         "lakeformation:PutDataLakeSettings"
+      ],
+      "Resource" : "*"
+    },
+    {
+      "Sid" : "AWSLakeFormationIdentityStoreRead",
+      "Effect" : "Allow",
+      "Action" : [
+        "identitystore:GetUserId",
+        "identitystore:ListGroupMembershipsForMember",
+        "identitystore:DescribeGroup",
+        "identitystore:ListUsers",
+        "identitystore:ListGroups"
+      ],
+      "Resource" : [
+        "arn:aws:identitystore::*:identitystore/*",
+        "arn:aws:identitystore:::user/*",
+        "arn:aws:identitystore:::group/*",
+        "arn:aws:identitystore:::membership/*"
+      ]
+    },
+    {
+      "Sid" : "AWSLakeFormationIdentityCenterDiscovery",
+      "Effect" : "Allow",
+      "Action" : [
+        "sso:ListInstances"
       ],
       "Resource" : "*"
     }

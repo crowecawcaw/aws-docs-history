@@ -15,13 +15,13 @@ You can attach `AWSElasticDisasterRecoveryEc2InstancePolicy` to your users, grou
 <a name="AWSElasticDisasterRecoveryEc2InstancePolicy-details"></a>
 + **Type**: Service role policy 
 + **Creation time**: May 26, 2022, 12:30 UTC 
-+ **Edited time:** November 27, 2023, 13:39 UTC
++ **Edited time:** December 01, 2026, 00:57 UTC
 + **ARN**: `arn:aws:iam::aws:policy/service-role/AWSElasticDisasterRecoveryEc2InstancePolicy`
 
 ## Policy version
 <a name="AWSElasticDisasterRecoveryEc2InstancePolicy-version"></a>
 
-**Policy version:** v5 (default)
+**Policy version:** v6 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -105,6 +105,14 @@ The policy's default version is the version that defines the permissions for the
           "sts:TransitiveTagKeys" : "SourceInstanceARN"
         }
       }
+    },
+    {
+      "Sid" : "DRSEc2InstancePolicy6",
+      "Effect" : "Allow",
+      "Action" : [
+        "drs:RebindSourceServer"
+      ],
+      "Resource" : "arn:aws:drs:*:*:source-server/*"
     }
   ]
 }

@@ -15,13 +15,13 @@ You can attach `AIDevOpsAgentActionsPolicy` to your users, groups, and roles.
 <a name="AIDevOpsAgentActionsPolicy-details"></a>
 + **Type**: AWS managed policy 
 + **Creation time**: June 23, 2026, 22:27 UTC 
-+ **Edited time:** August 19, 2026, 22:47 UTC
++ **Edited time:** November 30, 2026, 21:37 UTC
 + **ARN**: `arn:aws:iam::aws:policy/AIDevOpsAgentActionsPolicy`
 
 ## Policy version
 <a name="AIDevOpsAgentActionsPolicy-version"></a>
 
-**Policy version:** v2 (default)
+**Policy version:** v3 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -62,6 +62,57 @@ The policy's default version is the version that defines the permissions for the
         "sts:DecodeAuthorizationMessage"
       ],
       "Resource" : "*"
+    },
+    {
+      "Sid" : "AIDevOpsElevatedCreateInternetMonitorSLR",
+      "Effect" : "Allow",
+      "Action" : "iam:CreateServiceLinkedRole",
+      "Resource" : "arn:aws:iam::*:role/aws-service-role/internetmonitor.amazonaws.com/AWSServiceRoleForInternetMonitor",
+      "Condition" : {
+        "StringEquals" : {
+          "aws:CalledViaLast" : "internetmonitor.amazonaws.com",
+          "iam:AWSServiceName" : "internetmonitor.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Sid" : "AIDevOpsElevatedCreateNetworkFlowMonitorSLR",
+      "Effect" : "Allow",
+      "Action" : "iam:CreateServiceLinkedRole",
+      "Resource" : [
+        "arn:aws:iam::*:role/aws-service-role/networkflowmonitor.amazonaws.com/AWSServiceRoleForNetworkFlowMonitor",
+        "arn:aws:iam::*:role/aws-service-role/topology.networkflowmonitor.amazonaws.com/AWSServiceRoleForNetworkFlowMonitor_Topology"
+      ],
+      "Condition" : {
+        "StringEquals" : {
+          "aws:CalledViaLast" : "networkflowmonitor.amazonaws.com",
+          "iam:AWSServiceName" : [
+            "networkflowmonitor.amazonaws.com",
+            "topology.networkflowmonitor.amazonaws.com"
+          ]
+        }
+      }
+    },
+    {
+      "Sid" : "AIDevOpsElevatedCreateNetworkMonitorSLR",
+      "Effect" : "Allow",
+      "Action" : "iam:CreateServiceLinkedRole",
+      "Resource" : "arn:aws:iam::*:role/aws-service-role/networkmonitor.amazonaws.com/AWSServiceRoleForNetworkMonitor",
+      "Condition" : {
+        "StringEquals" : {
+          "aws:CalledViaLast" : "networkmonitor.amazonaws.com",
+          "iam:AWSServiceName" : "networkmonitor.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Sid" : "AIDevOpsElevatedGetNetworkObservabilitySLRs",
+      "Effect" : "Allow",
+      "Action" : "iam:GetRole",
+      "Resource" : [
+        "arn:aws:iam::*:role/AWSServiceRoleForNetworkFlowMonitor",
+        "arn:aws:iam::*:role/AWSServiceRoleForNetworkFlowMonitor_Topology"
+      ]
     }
   ]
 }

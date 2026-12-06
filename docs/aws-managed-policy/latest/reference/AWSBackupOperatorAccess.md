@@ -15,13 +15,13 @@ You can attach `AWSBackupOperatorAccess` to your users, groups, and roles.
 <a name="AWSBackupOperatorAccess-details"></a>
 + **Type**: AWS managed policy 
 + **Creation time**: November 18, 2019, 22:23 UTC 
-+ **Edited time:** November 05, 2026, 18:57 UTC
++ **Edited time:** November 29, 2026, 18:17 UTC
 + **ARN**: `arn:aws:iam::aws:policy/AWSBackupOperatorAccess`
 
 ## Policy version
 <a name="AWSBackupOperatorAccess-version"></a>
 
-**Policy version:** v29 (default)
+**Policy version:** v30 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -429,6 +429,33 @@ The policy's default version is the version that defines the permissions for the
           "iam:PassedToService" : "malware-protection.guardduty.amazonaws.com"
         }
       }
+    },
+    {
+      "Sid" : "AwsBackupExternalReadAccess",
+      "Effect" : "Allow",
+      "Action" : [
+        "backup-external:GetActivationCredentials",
+        "backup-external:GetAgentDownload",
+        "backup-external:GetAgentUpgradeSettings",
+        "backup-external:GetAppliance",
+        "backup-external:GetApplianceSizingRecommendation",
+        "backup-external:GetNode",
+        "backup-external:GetResourceProvider",
+        "backup-external:GetResourceTarget",
+        "backup-external:ListAppliances",
+        "backup-external:ListDisks",
+        "backup-external:ListNodes",
+        "backup-external:ListResourceProviders",
+        "backup-external:ListResourceTargets",
+        "backup-external:ListTags"
+      ],
+      "Resource" : "*"
+    },
+    {
+      "Sid" : "AwsBackupExternalResourceSync",
+      "Effect" : "Allow",
+      "Action" : "backup-external:StartResourceProviderSync",
+      "Resource" : "*"
     }
   ]
 }

@@ -15,13 +15,13 @@ You can attach `AWSBackupServiceRolePolicyForBackup` to your users, groups, and 
 <a name="AWSBackupServiceRolePolicyForBackup-details"></a>
 + **Type**: Service role policy 
 + **Creation time**: January 10, 2019, 21:01 UTC 
-+ **Edited time:** February 23, 2026, 19:42 UTC
++ **Edited time:** November 29, 2026, 18:17 UTC
 + **ARN**: `arn:aws:iam::aws:policy/service-role/AWSBackupServiceRolePolicyForBackup`
 
 ## Policy version
 <a name="AWSBackupServiceRolePolicyForBackup-version"></a>
 
-**Policy version:** v30 (default)
+**Policy version:** v31 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -290,13 +290,13 @@ The policy's default version is the version that defines the permissions for the
       ],
       "Resource" : "arn:aws:kms:*:*:key/*",
       "Condition" : {
+        "ForAnyValue:StringEquals" : {
+          "kms:EncryptionContextKeys" : "aws:ebs:id"
+        },
         "StringLike" : {
           "kms:ViaService" : [
             "ec2.*.amazonaws.com"
           ]
-        },
-        "ForAnyValue:StringEquals" : {
-          "kms:EncryptionContextKeys" : "aws:ebs:id"
         }
       }
     },
@@ -591,13 +591,13 @@ The policy's default version is the version that defines the permissions for the
       ],
       "Resource" : "*",
       "Condition" : {
+        "ForAnyValue:StringEquals" : {
+          "kms:EncryptionContextKeys" : "aws:dsql:ClusterId"
+        },
         "StringLike" : {
           "kms:ViaService" : [
             "dsql.*.amazonaws.com"
           ]
-        },
-        "ForAnyValue:StringEquals" : {
-          "kms:EncryptionContextKeys" : "aws:dsql:ClusterId"
         }
       }
     },
@@ -641,8 +641,8 @@ The policy's default version is the version that defines the permissions for the
       "Resource" : "arn:aws:eks:*:*:access-entry/*",
       "Condition" : {
         "StringEquals" : {
-          "eks:policyArn" : "arn:aws:eks::aws:cluster-access-policy/AWSBackupFullAccessPolicyForBackup",
-          "eks:accessScope" : "cluster"
+          "eks:accessScope" : "cluster",
+          "eks:policyArn" : "arn:aws:eks::aws:cluster-access-policy/AWSBackupFullAccessPolicyForBackup"
         }
       }
     },
@@ -665,6 +665,17 @@ The policy's default version is the version that defines the permissions for the
           "iam:PassedToService" : "malware-protection.guardduty.amazonaws.com"
         }
       }
+    },
+    {
+      "Sid" : "BackupExternalJobPermissions",
+      "Effect" : "Allow",
+      "Action" : [
+        "backup-external:StartBackupJob",
+        "backup-external:StartCopyJob",
+        "backup-external:ListResourceTargets",
+        "backup-external:ListTags"
+      ],
+      "Resource" : "*"
     }
   ]
 }

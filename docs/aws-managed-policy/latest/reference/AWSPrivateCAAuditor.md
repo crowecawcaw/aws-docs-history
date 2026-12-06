@@ -15,13 +15,13 @@ You can attach `AWSPrivateCAAuditor` to your users, groups, and roles.
 <a name="AWSPrivateCAAuditor-details"></a>
 + **Type**: AWS managed policy 
 + **Creation time**: February 14, 2023, 18:33 UTC 
-+ **Edited time:** February 14, 2023, 18:33 UTC
++ **Edited time:** December 01, 2026, 14:27 UTC
 + **ARN**: `arn:aws:iam::aws:policy/AWSPrivateCAAuditor`
 
 ## Policy version
 <a name="AWSPrivateCAAuditor-version"></a>
 
-**Policy version:** v1 (default)
+**Policy version:** v2 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -43,7 +43,9 @@ The policy's default version is the version that defines the permissions for the
         "acm-pca:GetCertificate",
         "acm-pca:GetPolicy",
         "acm-pca:ListPermissions",
-        "acm-pca:ListTags"
+        "acm-pca:ListTags",
+        "acm-pca:ListCertificateAuthorityReplicas",
+        "acm-pca:ListCertificateAuthorityAssociations"
       ],
       "Resource" : "arn:aws:acm-pca:*:*:certificate-authority/*"
     },
