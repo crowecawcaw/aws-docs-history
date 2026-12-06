@@ -6,6 +6,7 @@ The following table describes the documentation releases for Aurora MySQL Releas
 
 | Change | Description | Date | 
 | --- |--- |--- |
+| [Aurora MySQL version 8.4.900](AuroraMySQL.Updates.84900.md) | Aurora MySQL version 8.4.900 is available in preview for database cluster groups for Aurora. This version is compatible with MySQL 8.4.12. | December 2, 2026 | 
 | [Aurora MySQL version 8.4.12](AuroraMySQL.Updates.8412.md) | Aurora MySQL version 8.4.12 is available. This version is compatible with MySQL 8.4.12. | November 20, 2026 | 
 | [Aurora MySQL version 8.4.7.1](AuroraMySQL.Updates.847.md) | Aurora MySQL version 8.4.7.1 is available. This patch for Aurora MySQL version 8.4.7 includes security and stability fixes. | November 9, 2026 | 
 | [Aurora MySQL version 8.4.10](AuroraMySQL.Updates.8410.md) | Aurora MySQL version 8.4.10 is available. This version is compatible with MySQL 8.4.10. | October 26, 2026 | 
