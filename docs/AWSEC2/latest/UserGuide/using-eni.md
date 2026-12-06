@@ -117,6 +117,10 @@ The following instance types support multiple network cards. For information abo
 | i7ie.metal-48xl | 2 | 
 | i8ge.48xlarge | 2 | 
 | i8ge.metal-48xl | 2 | 
+| i9g.48xlarge | 2 | 
+| i9g.metal-48xl | 2 | 
+| i9ge.48xlarge | 2 | 
+| i9ge.metal-48xl | 2 | 
 | m6idn.32xlarge | 2 | 
 | m6idn.metal | 2 | 
 | m6in.32xlarge | 2 | 
@@ -141,6 +145,9 @@ The following instance types support multiple network cards. For information abo
 | p6-b200.48xlarge | 8 | 
 | p6-b300.48xlarge | 17 | 
 | p6e-gb200.36xlarge | 17 | 
+| p7-rubin.48xlarge | 18 | 
+| p7-verarubin.88xlarge | 2 | 
+| p7n-verarubin.88xlarge | 10 | 
 | r8gb.48xlarge | 2 | 
 | r8gb.metal-48xl | 2 | 
 | r8gn.48xlarge | 2 | 
@@ -166,3 +173,4 @@ The following instance types support multiple network cards. For information abo
 | u7in-24tb.224xlarge | 2 | 
 | u7in-32tb.224xlarge | 2 | 
 | u7inh-32tb.480xlarge | 2 | 
+| u8inh-48tb.516xlarge | 3 | 

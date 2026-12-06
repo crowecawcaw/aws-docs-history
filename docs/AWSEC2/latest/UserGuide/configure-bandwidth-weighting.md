@@ -30,7 +30,7 @@ The following are some considerations that might affect your bandwidth weighting
 Instance types in the following instance families support configurable bandwidth weighting.
 + **General purpose:** M8a, M8g, M8gd, M8i, M8id, M8i-flex, M9g, M9gd
 + **Compute optimized:** C8a, C8g, C8gd, C8i, C8id, C8i-flex, C9g, C9gd
-+ **Memory optimized:** R8a, R8g, R8gd, R8i, R8id, R8i-flex, R9g, R9gd, X8g, X8aedz, X8i
++ **Memory optimized:** R8a, R8g, R8gd, R8i, R8id, R8i-flex, R9g, R9gd, U8inh-48tb, X8g, X8aedz, X8i, X9g, X9gd
 
 ## Check current bandwidth settings
 <a name="config-bw-check-settings"></a>
@@ -516,6 +516,7 @@ The following table shows the networking performance, in Gbps, that can be achie
 | r9gd.24xlarge | 50.0 | 62.5 | 41.0 | 
 | r9gd.48xlarge | 100.0 | 125.0 | 82.0 | 
 | r9gd.metal-48xl | 100.0 | 125.0 | 82.0 | 
+| u8inh-48tb.516xlarge | 100.0 | 125.0 | 80.0 | 
 | x8g.medium | 0.52 / 12.5 | 0.65 / 12.5 | 0.441 / 10.0 | 
 | x8g.large | 0.937 / 12.5 | 1.171 / 12.5 | 0.779 / 10.0 | 
 | x8g.xlarge | 1.875 / 12.5 | 2.344 / 12.5 | 1.562 / 10.0 | 
@@ -550,6 +551,24 @@ The following table shows the networking performance, in Gbps, that can be achie
 | x8i.96xlarge | 100.0 | 125.0 | 80.0 | 
 | x8i.metal-48xl | 75.0 | 93.75 | 60.0 | 
 | x8i.metal-96xl | 100.0 | 125.0 | 80.0 | 
+| x9g.medium | 0.55 / 15.0 | 0.688 / 15.0 | 0.455 / 12.0 | 
+| x9g.large | 1.0 / 15.0 | 1.25 / 15.0 | 0.81 / 12.0 | 
+| x9g.xlarge | 2.1 / 15.0 | 2.625 / 15.0 | 1.725 / 12.0 | 
+| x9g.2xlarge | 4.25 / 17.0 | 5.313 / 17.0 | 3.5 / 14.0 | 
+| x9g.4xlarge | 8.5 / 17.0 | 10.625 / 17.0 | 7.0 / 14.0 | 
+| x9g.12xlarge | 25.0 | 31.25 | 20.5 | 
+| x9g.24xlarge | 50.0 | 62.5 | 41.0 | 
+| x9g.48xlarge | 100.0 | 125.0 | 82.0 | 
+| x9g.metal-48xl | 100.0 | 125.0 | 82.0 | 
+| x9gd.medium | 0.55 / 15.0 | 0.688 / 15.0 | 0.455 / 12.0 | 
+| x9gd.large | 1.0 / 15.0 | 1.25 / 15.0 | 0.81 / 12.0 | 
+| x9gd.xlarge | 2.1 / 15.0 | 2.625 / 15.0 | 1.725 / 12.0 | 
+| x9gd.2xlarge | 4.25 / 17.0 | 5.313 / 17.0 | 3.5 / 14.0 | 
+| x9gd.4xlarge | 8.5 / 17.0 | 10.625 / 17.0 | 7.0 / 14.0 | 
+| x9gd.12xlarge | 25.0 | 31.25 | 20.5 | 
+| x9gd.24xlarge | 50.0 | 62.5 | 41.0 | 
+| x9gd.48xlarge | 100.0 | 125.0 | 82.0 | 
+| x9gd.metal-48xl | 100.0 | 125.0 | 82.0 | 
 
 ## Amazon EBS performance
 <a name="config-bw-ebs-impact"></a>
@@ -832,6 +851,7 @@ The following table shows the Amazon EBS performance, in Gbps, that can be achie
 | r9gd.24xlarge | 36.0 | 23.5 | 45.0 | 
 | r9gd.48xlarge | 72.0 | 47.0 | 90.0 | 
 | r9gd.metal-48xl | 72.0 | 47.0 | 90.0 | 
+| u8inh-48tb.516xlarge | 80.0 | 55.0 | 100.0 | 
 | x8g.medium | 0.315 / 10.0 | 0.185 / 6.25 | 0.394 / 10.0 | 
 | x8g.large | 0.63 / 10.0 | 0.396 / 6.25 | 0.788 / 10.0 | 
 | x8g.xlarge | 1.25 / 10.0 | 0.781 / 6.25 | 1.563 / 10.0 | 
@@ -866,3 +886,21 @@ The following table shows the Amazon EBS performance, in Gbps, that can be achie
 | x8i.96xlarge | 80.0 | 55.0 | 100.0 | 
 | x8i.metal-48xl | 60.0 | 41.25 | 75.0 | 
 | x8i.metal-96xl | 80.0 | 55.0 | 100.0 | 
+| x9g.medium | 0.38 / 12.0 | 0.242 / 7.75 | 0.475 / 12.0 | 
+| x9g.large | 0.76 / 12.0 | 0.51 / 7.75 | 0.95 / 12.0 | 
+| x9g.xlarge | 1.5 / 12.0 | 0.975 / 7.75 | 1.875 / 12.0 | 
+| x9g.2xlarge | 3.0 / 12.0 | 1.937 / 7.75 | 3.75 / 12.0 | 
+| x9g.4xlarge | 6.0 / 12.0 | 3.875 / 7.75 | 7.5 / 12.0 | 
+| x9g.12xlarge | 18.0 | 11.75 | 22.5 | 
+| x9g.24xlarge | 36.0 | 23.5 | 45.0 | 
+| x9g.48xlarge | 72.0 | 47.0 | 90.0 | 
+| x9g.metal-48xl | 72.0 | 47.0 | 90.0 | 
+| x9gd.medium | 0.38 / 12.0 | 0.242 / 7.75 | 0.475 / 12.0 | 
+| x9gd.large | 0.76 / 12.0 | 0.51 / 7.75 | 0.95 / 12.0 | 
+| x9gd.xlarge | 1.5 / 12.0 | 0.975 / 7.75 | 1.875 / 12.0 | 
+| x9gd.2xlarge | 3.0 / 12.0 | 1.937 / 7.75 | 3.75 / 12.0 | 
+| x9gd.4xlarge | 6.0 / 12.0 | 3.875 / 7.75 | 7.5 / 12.0 | 
+| x9gd.12xlarge | 18.0 | 11.75 | 22.5 | 
+| x9gd.24xlarge | 36.0 | 23.5 | 45.0 | 
+| x9gd.48xlarge | 72.0 | 47.0 | 90.0 | 
+| x9gd.metal-48xl | 72.0 | 47.0 | 90.0 | 

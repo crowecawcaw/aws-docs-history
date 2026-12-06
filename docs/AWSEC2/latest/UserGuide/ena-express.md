@@ -541,6 +541,7 @@ The following instance types support ENA Express.
 | u7in-24tb.224xlarge | x86\_64 | 
 | u7in-32tb.224xlarge | x86\_64 | 
 | u7inh-32tb.480xlarge | x86\_64 | 
+| u8inh-48tb.516xlarge | x86\_64 | 
 | x2idn.16xlarge | x86\_64 | 
 | x2idn.24xlarge | x86\_64 | 
 | x2idn.32xlarge | x86\_64 | 
@@ -569,6 +570,14 @@ The following instance types support ENA Express.
 | x8i.96xlarge | x86\_64 | 
 | x8i.metal-48xl | x86\_64 | 
 | x8i.metal-96xl | x86\_64 | 
+| x9g.12xlarge | arm64 | 
+| x9g.24xlarge | arm64 | 
+| x9g.48xlarge | arm64 | 
+| x9g.metal-48xl | arm64 | 
+| x9gd.12xlarge | arm64 | 
+| x9gd.24xlarge | arm64 | 
+| x9gd.48xlarge | arm64 | 
+| x9gd.metal-48xl | arm64 | 
 
 ------
 #### [ Accelerated computing ]
@@ -592,6 +601,9 @@ The following instance types support ENA Express.
 | p6-b200.48xlarge | x86\_64 | 
 | p6-b300.48xlarge | x86\_64 | 
 | p6e-gb200.36xlarge | arm64 | 
+| p7-rubin.48xlarge | x86\_64 | 
+| p7-verarubin.88xlarge | arm64 | 
+| p7n-verarubin.88xlarge | arm64 | 
 
 ------
 #### [ Storage optimized ]
@@ -635,6 +647,18 @@ The following instance types support ENA Express.
 | i8ge.48xlarge | arm64 | 
 | i8ge.metal-24xl | arm64 | 
 | i8ge.metal-48xl | arm64 | 
+| i9g.8xlarge | arm64 | 
+| i9g.12xlarge | arm64 | 
+| i9g.16xlarge | arm64 | 
+| i9g.24xlarge | arm64 | 
+| i9g.48xlarge | arm64 | 
+| i9g.metal-48xl | arm64 | 
+| i9ge.6xlarge | arm64 | 
+| i9ge.12xlarge | arm64 | 
+| i9ge.18xlarge | arm64 | 
+| i9ge.24xlarge | arm64 | 
+| i9ge.48xlarge | arm64 | 
+| i9ge.metal-48xl | arm64 | 
 | im4gn.4xlarge | arm64 | 
 | im4gn.8xlarge | arm64 | 
 | im4gn.16xlarge | arm64 | 

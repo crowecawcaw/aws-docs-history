@@ -30,6 +30,8 @@ Only the instance owner can access the console output.
 
 You can retrieve the latest serial console output during the instance lifecycle. This option is only supported on [Nitro-based instances](instance-types.md#instance-hypervisor-type).
 
+Amazon EC2 doesn't record console output while an EC2 Serial Console session is connected to the instance. Anything produced during the session, including the commands you type, the output shown, and boot messages from a reboot, doesn't appear in the console output or the latest console output. Recording resumes shortly after the session ends.
+
 ------
 #### [ Console ]
 

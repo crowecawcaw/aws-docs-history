@@ -12,7 +12,7 @@ When traffic goes through an internet gateway or a [local gateway](https://docs.
 | --- | --- | 
 | Instance types with less than 32 vCPUs | Limited to 5 Gbps | 
 | Instance types with more than 32 vCPUs | Limited to 50% of the available bandwidth for the instance type | 
-| C8in, C8ine, M8in, M8ine, M8idn, R8in, R8idn instances | Limited to the baseline bandwidth for the instance type | 
+| C8in, C8ine, M8in, M8ine, M8idn, R8in, R8idn, X9g, X9gd instances | Limited to the baseline bandwidth for the instance type | 
 
 **Single-flow traffic**  
 When instances are not in the same [cluster placement group](placement-strategies.md#placement-groups-cluster), bandwidth for single-flow traffic is limited to 5 Gbps. To reduce latency and increase single-flow bandwidth, try one of the following:

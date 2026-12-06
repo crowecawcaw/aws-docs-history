@@ -562,6 +562,7 @@ For ENA queue values for all instance types, including types that do not support
 | r9gd.24xlarge | 1 | 24 | 16 | 128 | 384 | 
 | r9gd.48xlarge | 1 | 24 | 32 | 128 | 768 | 
 | r9gd.metal-48xl | 1 | 24 | 32 | 128 | 768 | 
+| u8inh-48tb.516xlarge | 3 | 8 | 32 | 128 | 1536 | 
 | x8aedz.large | 1 | 4 | 2 | 2 | 8 | 
 | x8aedz.xlarge | 1 | 4 | 4 | 4 | 16 | 
 | x8aedz.3xlarge | 1 | 8 | 4 | 16 | 48 | 
@@ -584,6 +585,24 @@ For ENA queue values for all instance types, including types that do not support
 | x8i.96xlarge | 1 | 24 | 32 | 128 | 1536 | 
 | x8i.metal-48xl | 1 | 24 | 32 | 128 | 768 | 
 | x8i.metal-96xl | 1 | 24 | 32 | 128 | 1536 | 
+| x9g.medium | 1 | 2 | 1 | 1 | 2 | 
+| x9g.large | 1 | 3 | 2 | 2 | 6 | 
+| x9g.xlarge | 1 | 4 | 4 | 4 | 16 | 
+| x9g.2xlarge | 1 | 4 | 8 | 8 | 32 | 
+| x9g.4xlarge | 1 | 8 | 8 | 16 | 64 | 
+| x9g.12xlarge | 1 | 12 | 16 | 64 | 192 | 
+| x9g.24xlarge | 1 | 24 | 16 | 128 | 384 | 
+| x9g.48xlarge | 1 | 24 | 32 | 128 | 768 | 
+| x9g.metal-48xl | 1 | 24 | 32 | 128 | 768 | 
+| x9gd.medium | 1 | 2 | 1 | 1 | 2 | 
+| x9gd.large | 1 | 3 | 2 | 2 | 6 | 
+| x9gd.xlarge | 1 | 4 | 4 | 4 | 16 | 
+| x9gd.2xlarge | 1 | 4 | 8 | 8 | 32 | 
+| x9gd.4xlarge | 1 | 8 | 8 | 16 | 64 | 
+| x9gd.12xlarge | 1 | 12 | 16 | 64 | 192 | 
+| x9gd.24xlarge | 1 | 24 | 16 | 128 | 384 | 
+| x9gd.48xlarge | 1 | 24 | 32 | 128 | 768 | 
+| x9gd.metal-48xl | 1 | 24 | 32 | 128 | 768 | 
 
 ------
 #### [ Storage optimized ]

@@ -137,6 +137,13 @@ The following table summarizes the possible encryption outcomes.
 
 
 
+**Amazon EBS TRIM behavior**  
+Amazon EBS uses two volume properties to control and report TRIM. `TrimOnAttach` is a settable, volume-level property that sets whether the volume is enabled to accept TRIM the next time it is attached. `TrimState` is a read-only, per-attachment property that shows whether the attached volume is enabled to accept TRIM. For more information, see [Amazon EBS volumes TRIM support](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html) in the *Amazon EBS User Guide*.
+
+The TRIM properties of the replacement root volume depend on the source that you use for the replacement:
++ When you restore the root volume to its launch state, replace it using a snapshot, or replace it using an AMI, Amazon EBS preserves the `TrimState` of the original root volume. Amazon EBS also takes the `TrimOnAttach` value from the original root volume. If the `TrimOnAttach` and `TrimState` properties of the original root volume differ, the replacement root volume keeps the same values as the original root volume. Amazon EBS does not reset them to a volume type default.
++ When you replace the root volume using an existing Amazon EBS volume, Amazon EC2 compares the `TrimState` of the original root volume with the `TrimOnAttach` property of the replacement volume. Amazon EC2 accepts the replacement volume only if these two values match. If they do not match, Amazon EC2 does not accept the replacement volume.
+
 ## Replace a root volume
 <a name="replace"></a>
 

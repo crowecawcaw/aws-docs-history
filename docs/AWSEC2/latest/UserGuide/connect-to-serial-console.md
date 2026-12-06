@@ -12,6 +12,7 @@ You can connect to the serial console of your EC2 instance by using the Amazon E
 + It takes 30 seconds to tear down a session after you've disconnected from the serial console to allow a new session.
 + Supported serial console ports: `ttyS0` (Linux instances) and `COM1` (Windows instances)
 + When you connect to the serial console, you might observe a slight drop in your instance’s throughput.
++ Amazon EC2 doesn't record the instance's console output while a serial console session is connected. For more information, see [Instance console output](troubleshoot-unreachable-instance.md#instance-console-console-output).
 
 **Topics**
 + [Connect using the browser-based client](#sc-connect-browser-based-client)

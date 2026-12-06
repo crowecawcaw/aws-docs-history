@@ -214,6 +214,8 @@ Nitro Sandboxes are not available on flex instances, such as C7i-flex, M7i-flex,
   <tr><td>X8g</td><td>All instance types, <b>except</b>: <code>x8g.medium</code> | <code>x8g.metal-24xl</code> | <code>x8g.metal-48xl</code></td></tr>
   <tr><td>X8aedz</td><td>All instance types, <b>except</b>: <code>x8aedz.metal-12xl</code> | <code>x8aedz.metal-24xl</code></td></tr>
   <tr><td>X8i</td><td>All instance types, <b>except</b>: <code>x8i.large</code> | <code>x8i.metal-48xl</code> | <code>x8i.metal-96xl</code></td></tr>
+  <tr><td>X9g</td><td>All instance types, <b>except</b>: <code>x9g.medium</code> | <code>x9g.metal-48xl</code></td></tr>
+  <tr><td>X9gd</td><td>All instance types, <b>except</b>: <code>x9gd.medium</code> | <code>x9gd.metal-48xl</code></td></tr>
   <tr><td>z1d</td><td>All instance types, <b>except</b>: <code>z1d.large</code> | <code>z1d.metal</code></td></tr>
 </tbody>
 </table>
@@ -236,6 +238,8 @@ Nitro Sandboxes are not available on flex instances, such as C7i-flex, M7i-flex,
   <tr><td>I7ie</td><td>All instance types, <b>except</b>: <code>i7ie.large</code> | <code>i7ie.metal-24xl</code> | <code>i7ie.metal-48xl</code></td></tr>
   <tr><td>I8g</td><td>All instance types, <b>except</b>: <code>i8g.metal-24xl</code> | <code>i8g.metal-48xl</code></td></tr>
   <tr><td>I8ge</td><td>All instance types, <b>except</b>: <code>i8ge.metal-24xl</code> | <code>i8ge.metal-48xl</code></td></tr>
+  <tr><td>I9g</td><td>All instance types, <b>except</b>: <code>i9g.metal-48xl</code></td></tr>
+  <tr><td>I9ge</td><td>All instance types, <b>except</b>: <code>i9ge.metal-48xl</code></td></tr>
 </tbody>
 </table>
 

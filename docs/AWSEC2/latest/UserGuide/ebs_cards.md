@@ -52,6 +52,7 @@ The following instance types support multiple EBS cards. For information about t
   <tr><td>r8ib.metal-96xl</td><td>2</td></tr>
   <tr><td>r8idb.96xlarge</td><td>2</td></tr>
   <tr><td>r8idb.metal-96xl</td><td>2</td></tr>
+  <tr><td>u8inh-48tb.516xlarge</td><td>3</td></tr>
   <tr><td colspan="2"><b>Accelerated Computing</b></td></tr>
   <tr><td>g7.48xlarge</td><td>2</td></tr>
 </tbody>

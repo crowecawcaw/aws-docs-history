@@ -42,7 +42,7 @@ For EBS volumes, you also specify the following information:
 + The ID of the snapshot to use to create the block device (snap-*xxxxxxxx*). This value is optional as long as you specify a volume size. You can't specify the ID of an archived snapshot.
 + The size of the volume, in GiB. The specified size must be greater than or equal to the size of the specified snapshot.
 + Whether to delete the volume on instance termination (`true` or `false`). The default value is `true` for the root volume and `false` for attached volumes. When you create an AMI, its block device mapping inherits this setting from the instance. When you launch an instance, it inherits this setting from the AMI.
-+ The volume type, which can be `gp2` and `gp3` for General Purpose SSD, `io1` and `io2` for Provisioned IOPS SSD, `st1` for Throughput Optimized HDD, `sc1` for Cold HDD, or `standard` for Magnetic.
++ The volume type, which can be `gp2`, `gp3`, and `gp3a` for General Purpose SSD, `io1`, `io2`, and `io2a` for Provisioned IOPS SSD, `st1` for Throughput Optimized HDD, `sc1` for Cold HDD, or `standard` for Magnetic.
 + The number of input/output operations per second (IOPS) that the volume supports. (Used only with `io1` and `io2` volumes.)
 + Some instance types support more than one EBS card. You can select the EBS card for the volume to be attached to by specifying the EBS card index. For more information, see [EBS cards](ebs_cards.md).
 

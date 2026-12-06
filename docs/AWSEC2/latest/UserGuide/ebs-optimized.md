@@ -797,7 +797,7 @@ C8a, C8g, C8gd, C8i, C8id, C8i-flex, C9g, C9gd instance types support configurab
 <a name="current-memory-optimized"></a>
 
 **Note**  
-R8a, R8g, R8gd, R8i, R8id, R8i-flex, R9g, R9gd, X8g, X8aedz, X8i instance types support configurable bandwidth weightings. With these instance types, you can optimize an instance's bandwidth for either networking performance or Amazon EBS performance. The following table shows the default Amazon EBS bandwidth performance for these instance types. For more information, see [EC2 instance bandwidth weighting configuration](configure-bandwidth-weighting.md).
+R8a, R8g, R8gd, R8i, R8id, R8i-flex, R9g, R9gd, U8inh-48tb, X8g, X8aedz, X8i, X9g, X9gd instance types support configurable bandwidth weightings. With these instance types, you can optimize an instance's bandwidth for either networking performance or Amazon EBS performance. The following table shows the default Amazon EBS bandwidth performance for these instance types. For more information, see [EC2 instance bandwidth weighting configuration](configure-bandwidth-weighting.md).
 For maximum IOPS performance with U7i instances, we recommend that you use io2 BlockExpress volumes.
 
 
@@ -1179,6 +1179,7 @@ For maximum IOPS performance with U7i instances, we recommend that you use io2 B
   <tr><td>u7in-24tb.224xlarge <sup>2</sup></td><td colspan="2">100000</td><td colspan="2">12500.0</td><td colspan="2">560000</td></tr>
   <tr><td>u7in-32tb.224xlarge <sup>2</sup></td><td colspan="2">100000</td><td colspan="2">12500.0</td><td colspan="2">560000</td></tr>
   <tr><td>u7inh-32tb.480xlarge <sup>2</sup></td><td colspan="2">160000</td><td colspan="2">20000.0</td><td colspan="2">840000</td></tr>
+  <tr><td>u8inh-48tb.516xlarge <sup>2</sup></td><td colspan="2">240000</td><td colspan="2">30000.0</td><td colspan="2">1200000</td></tr>
   <tr><td>x1.16xlarge <sup>2</sup></td><td colspan="2">7000</td><td colspan="2">875.0</td><td colspan="2">40000</td></tr>
   <tr><td>x1.32xlarge <sup>2</sup></td><td colspan="2">14000</td><td colspan="2">1750.0</td><td colspan="2">80000</td></tr>
   <tr><td>x1e.xlarge <sup>2</sup></td><td colspan="2">500</td><td colspan="2">62.5</td><td colspan="2">3700</td></tr>
@@ -1248,6 +1249,24 @@ For maximum IOPS performance with U7i instances, we recommend that you use io2 B
   <tr><td>x8i.96xlarge <sup>2</sup></td><td colspan="2">80000</td><td colspan="2">10000.0</td><td colspan="2">480000</td></tr>
   <tr><td>x8i.metal-48xl <sup>2</sup></td><td colspan="2">60000</td><td colspan="2">7500.0</td><td colspan="2">240000</td></tr>
   <tr><td>x8i.metal-96xl <sup>2</sup></td><td colspan="2">80000</td><td colspan="2">10000.0</td><td colspan="2">480000</td></tr>
+  <tr><td>x9g.medium <sup>1</sup></td><td>380</td><td>12000</td><td>47.50</td><td>1500.00</td><td>2500</td><td>48000</td></tr>
+  <tr><td>x9g.large <sup>1</sup></td><td>760</td><td>12000</td><td>95.00</td><td>1500.00</td><td>3600</td><td>48000</td></tr>
+  <tr><td>x9g.xlarge <sup>1</sup></td><td>1500</td><td>12000</td><td>187.50</td><td>1500.00</td><td>6000</td><td>48000</td></tr>
+  <tr><td>x9g.2xlarge <sup>1</sup></td><td>3000</td><td>12000</td><td>375.00</td><td>1500.00</td><td>12000</td><td>48000</td></tr>
+  <tr><td>x9g.4xlarge <sup>1</sup></td><td>6000</td><td>12000</td><td>750.00</td><td>1500.00</td><td>24000</td><td>48000</td></tr>
+  <tr><td>x9g.12xlarge <sup>2</sup></td><td colspan="2">18000</td><td colspan="2">2250.0</td><td colspan="2">72000</td></tr>
+  <tr><td>x9g.24xlarge <sup>2</sup></td><td colspan="2">36000</td><td colspan="2">4500.0</td><td colspan="2">144000</td></tr>
+  <tr><td>x9g.48xlarge <sup>2</sup></td><td colspan="2">72000</td><td colspan="2">9000.0</td><td colspan="2">288000</td></tr>
+  <tr><td>x9g.metal-48xl <sup>2</sup></td><td colspan="2">72000</td><td colspan="2">9000.0</td><td colspan="2">288000</td></tr>
+  <tr><td>x9gd.medium <sup>1</sup></td><td>380</td><td>12000</td><td>47.50</td><td>1500.00</td><td>2500</td><td>48000</td></tr>
+  <tr><td>x9gd.large <sup>1</sup></td><td>760</td><td>12000</td><td>95.00</td><td>1500.00</td><td>3600</td><td>48000</td></tr>
+  <tr><td>x9gd.xlarge <sup>1</sup></td><td>1500</td><td>12000</td><td>187.50</td><td>1500.00</td><td>6000</td><td>48000</td></tr>
+  <tr><td>x9gd.2xlarge <sup>1</sup></td><td>3000</td><td>12000</td><td>375.00</td><td>1500.00</td><td>12000</td><td>48000</td></tr>
+  <tr><td>x9gd.4xlarge <sup>1</sup></td><td>6000</td><td>12000</td><td>750.00</td><td>1500.00</td><td>24000</td><td>48000</td></tr>
+  <tr><td>x9gd.12xlarge <sup>2</sup></td><td colspan="2">18000</td><td colspan="2">2250.0</td><td colspan="2">72000</td></tr>
+  <tr><td>x9gd.24xlarge <sup>2</sup></td><td colspan="2">36000</td><td colspan="2">4500.0</td><td colspan="2">144000</td></tr>
+  <tr><td>x9gd.48xlarge <sup>2</sup></td><td colspan="2">72000</td><td colspan="2">9000.0</td><td colspan="2">288000</td></tr>
+  <tr><td>x9gd.metal-48xl <sup>2</sup></td><td colspan="2">72000</td><td colspan="2">9000.0</td><td colspan="2">288000</td></tr>
   <tr><td>z1d.large <sup>1</sup></td><td>800</td><td>3170</td><td>100.00</td><td>396.25</td><td>3333</td><td>13333</td></tr>
   <tr><td>z1d.xlarge <sup>1</sup></td><td>1580</td><td>3170</td><td>197.50</td><td>396.25</td><td>6667</td><td>13333</td></tr>
   <tr><td>z1d.2xlarge <sup>2</sup></td><td colspan="2">3170</td><td colspan="2">396.25</td><td colspan="2">13333</td></tr>
@@ -1365,6 +1384,26 @@ For maximum IOPS performance with U7i instances, we recommend that you use io2 B
   <tr><td>i8ge.48xlarge <sup>2</sup></td><td colspan="2">60000</td><td colspan="2">7500.0</td><td colspan="2">240000</td></tr>
   <tr><td>i8ge.metal-24xl <sup>2</sup></td><td colspan="2">30000</td><td colspan="2">3750.0</td><td colspan="2">120000</td></tr>
   <tr><td>i8ge.metal-48xl <sup>2</sup></td><td colspan="2">60000</td><td colspan="2">7500.0</td><td colspan="2">240000</td></tr>
+  <tr><td>i9g.large <sup>1</sup></td><td>625</td><td>10000</td><td>78.12</td><td>1250.00</td><td>2500</td><td>40000</td></tr>
+  <tr><td>i9g.xlarge <sup>1</sup></td><td>1250</td><td>10000</td><td>156.25</td><td>1250.00</td><td>5000</td><td>40000</td></tr>
+  <tr><td>i9g.2xlarge <sup>1</sup></td><td>2500</td><td>10000</td><td>312.50</td><td>1250.00</td><td>10000</td><td>40000</td></tr>
+  <tr><td>i9g.4xlarge <sup>1</sup></td><td>5000</td><td>10000</td><td>625.00</td><td>1250.00</td><td>20000</td><td>40000</td></tr>
+  <tr><td>i9g.8xlarge <sup>2</sup></td><td colspan="2">10000</td><td colspan="2">1250.0</td><td colspan="2">40000</td></tr>
+  <tr><td>i9g.12xlarge <sup>2</sup></td><td colspan="2">15000</td><td colspan="2">1875.0</td><td colspan="2">60000</td></tr>
+  <tr><td>i9g.16xlarge <sup>2</sup></td><td colspan="2">20000</td><td colspan="2">2500.0</td><td colspan="2">80000</td></tr>
+  <tr><td>i9g.24xlarge <sup>2</sup></td><td colspan="2">30000</td><td colspan="2">3750.0</td><td colspan="2">120000</td></tr>
+  <tr><td>i9g.48xlarge <sup>2</sup></td><td colspan="2">60000</td><td colspan="2">7500.0</td><td colspan="2">240000</td></tr>
+  <tr><td>i9g.metal-48xl <sup>2</sup></td><td colspan="2">60000</td><td colspan="2">7500.0</td><td colspan="2">240000</td></tr>
+  <tr><td>i9ge.large <sup>1</sup></td><td>625</td><td>10000</td><td>78.12</td><td>1250.00</td><td>2500</td><td>40000</td></tr>
+  <tr><td>i9ge.xlarge <sup>1</sup></td><td>1250</td><td>10000</td><td>156.25</td><td>1250.00</td><td>5000</td><td>40000</td></tr>
+  <tr><td>i9ge.2xlarge <sup>1</sup></td><td>2500</td><td>10000</td><td>312.50</td><td>1250.00</td><td>10000</td><td>40000</td></tr>
+  <tr><td>i9ge.3xlarge <sup>1</sup></td><td>3750</td><td>10000</td><td>468.75</td><td>1250.00</td><td>15000</td><td>40000</td></tr>
+  <tr><td>i9ge.6xlarge <sup>1</sup></td><td>7500</td><td>10000</td><td>937.50</td><td>1250.00</td><td>30000</td><td>40000</td></tr>
+  <tr><td>i9ge.12xlarge <sup>2</sup></td><td colspan="2">15000</td><td colspan="2">1875.0</td><td colspan="2">60000</td></tr>
+  <tr><td>i9ge.18xlarge <sup>2</sup></td><td colspan="2">22500</td><td colspan="2">2812.5</td><td colspan="2">90000</td></tr>
+  <tr><td>i9ge.24xlarge <sup>2</sup></td><td colspan="2">30000</td><td colspan="2">3750.0</td><td colspan="2">120000</td></tr>
+  <tr><td>i9ge.48xlarge <sup>2</sup></td><td colspan="2">60000</td><td colspan="2">7500.0</td><td colspan="2">240000</td></tr>
+  <tr><td>i9ge.metal-48xl <sup>2</sup></td><td colspan="2">60000</td><td colspan="2">7500.0</td><td colspan="2">240000</td></tr>
   <tr><td>im4gn.large <sup>1</sup></td><td>1250</td><td>10000</td><td>156.25</td><td>1250.00</td><td>5000</td><td>40000</td></tr>
   <tr><td>im4gn.xlarge <sup>1</sup></td><td>2500</td><td>10000</td><td>312.50</td><td>1250.00</td><td>10000</td><td>40000</td></tr>
   <tr><td>im4gn.2xlarge <sup>1</sup></td><td>5000</td><td>10000</td><td>625.00</td><td>1250.00</td><td>20000</td><td>40000</td></tr>
@@ -1481,6 +1520,9 @@ For maximum IOPS performance with U7i instances, we recommend that you use io2 B
   <tr><td>p6-b200.48xlarge <sup>2</sup></td><td colspan="2">100000</td><td colspan="2">12500.0</td><td colspan="2">400000</td></tr>
   <tr><td>p6-b300.48xlarge <sup>2</sup></td><td colspan="2">100000</td><td colspan="2">12500.0</td><td colspan="2">400000</td></tr>
   <tr><td>p6e-gb200.36xlarge <sup>2</sup></td><td colspan="2">60000</td><td colspan="2">7500.0</td><td colspan="2">240000</td></tr>
+  <tr><td>p7-rubin.48xlarge <sup>2</sup></td><td colspan="2">80000</td><td colspan="2">10000.0</td><td colspan="2">400000</td></tr>
+  <tr><td>p7-verarubin.88xlarge <sup>2</sup></td><td colspan="2">80000</td><td colspan="2">10000.0</td><td colspan="2">400000</td></tr>
+  <tr><td>p7n-verarubin.88xlarge <sup>2</sup></td><td colspan="2">80000</td><td colspan="2">10000.0</td><td colspan="2">400000</td></tr>
   <tr><td>trn1.2xlarge <sup>1</sup></td><td>5000</td><td>20000</td><td>625.00</td><td>2500.00</td><td>16250</td><td>65000</td></tr>
   <tr><td>trn1.32xlarge <sup>2</sup></td><td colspan="2">80000</td><td colspan="2">10000.0</td><td colspan="2">260000</td></tr>
   <tr><td>trn1n.32xlarge <sup>2</sup></td><td colspan="2">80000</td><td colspan="2">10000.0</td><td colspan="2">260000</td></tr>

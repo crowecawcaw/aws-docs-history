@@ -113,6 +113,8 @@ The `AWS/EC2` namespace includes additional Amazon EBS metrics for volumes that 
 |  EBSIOBalance%  | Provides information about the percentage of I/O credits remaining in the burst bucket. This metric is available for basic monitoring only.<br />This metric is available only for some `*.4xlarge` instance sizes and smaller that burst to their maximum performance for only 30 minutes at least once every 24 hours.<br />The `Sum` statistic is not applicable to this metric. | Percent |  +  Minimum <br />+  Maximum   | 
 |  EBSByteBalance%  | Provides information about the percentage of throughput credits remaining in the burst bucket. This metric is available for basic monitoring only.<br />This metric is available only for some `*.4xlarge` instance sizes and smaller that burst to their maximum performance for only 30 minutes at least once every 24 hours.<br />The `Sum` statistic is not applicable to this metric. | Percent |  +  Minimum <br />+  Maximum   | 
 
+Amazon EBS CloudWatch metrics that include application write I/O will also include TRIM I/O.
+
 For information about the metrics provided for your EBS volumes, see [Metrics for Amazon EBS volumes](https://docs.aws.amazon.com/ebs/latest/userguide/using_cloudwatch_ebs.html#ebs-volume-metrics) in the *Amazon EBS User Guide*. For information about the metrics provided for your EC2 Fleets and Spot Fleets, see [Monitor your EC2 Fleet or Spot Fleet using CloudWatch](ec2-fleet-cloudwatch-metrics.md).
 
 ## Status check metrics

@@ -87,6 +87,17 @@ EFAs support the following interfaces and libraries:
 All of the following instance types support EFA. Additionally, the tables indicate RDMA read, RDMA write, Accelerator Data Transfer (ADT), and Accelerator Command Initiation (ACI) support for the instance types.
 
 ------
+#### [ Nitro v7 (EFA v5) ]
+
+
+| Instance type | RDMA read support | RDMA write support | Accelerator Data Transfer (ADT) | Accelerator Command Initiation (ACI) | 
+| --- |--- |--- |--- |--- |
+| Accelerated Computing | 
+| --- |
+| p7-verarubin.88xlarge | Yes | Yes | Yes | Yes | 
+| p7n-verarubin.88xlarge | Yes | Yes | Yes | Yes | 
+
+------
 #### [ Nitro v6 (EFA v4) ]
 
 
@@ -212,6 +223,7 @@ All of the following instance types support EFA. Additionally, the tables indica
 | r9g.metal-48xl | Yes | Yes | No | No | 
 | r9gd.48xlarge | Yes | Yes | No | No | 
 | r9gd.metal-48xl | Yes | Yes | No | No | 
+| u8inh-48tb.516xlarge | No | No | No | No | 
 | x8aedz.24xlarge | Yes | Yes | No | No | 
 | x8aedz.metal-24xl | Yes | Yes | No | No | 
 | x8i.48xlarge | Yes | Yes | No | No | 
@@ -219,10 +231,18 @@ All of the following instance types support EFA. Additionally, the tables indica
 | x8i.96xlarge | Yes | Yes | No | No | 
 | x8i.metal-48xl | Yes | Yes | No | No | 
 | x8i.metal-96xl | Yes | Yes | No | No | 
+| x9g.48xlarge | Yes | Yes | No | No | 
+| x9g.metal-48xl | Yes | Yes | No | No | 
+| x9gd.48xlarge | Yes | Yes | No | No | 
+| x9gd.metal-48xl | Yes | Yes | No | No | 
 | Storage Optimized | 
 | --- |
 | i8ge.48xlarge | Yes | Yes | No | No | 
 | i8ge.metal-48xl | Yes | Yes | No | No | 
+| i9g.48xlarge | Yes | Yes | No | No | 
+| i9g.metal-48xl | Yes | Yes | No | No | 
+| i9ge.48xlarge | Yes | Yes | No | No | 
+| i9ge.metal-48xl | Yes | Yes | No | No | 
 | Accelerated Computing | 
 | --- |
 | g7.8xlarge | Yes | Yes | Yes | Yes | 
@@ -236,6 +256,7 @@ All of the following instance types support EFA. Additionally, the tables indica
 | p6-b200.48xlarge | Yes | Yes | Yes | Yes | 
 | p6-b300.48xlarge | Yes | Yes | Yes | Yes | 
 | p6e-gb200.36xlarge | Yes | Yes | Yes | No | 
+| p7-rubin.48xlarge | Yes | Yes | Yes | Yes | 
 | trn3.48xlarge | Yes | Yes | No | No | 
 | High Performance Computing | 
 | --- |
