@@ -1,22 +1,9 @@
 
 
-# Step 1: Install the SQL Drivers and AWS Schema Conversion Tool on Your Local Computer
+# Step 1: Set Up DMS Schema Conversion
 
-First, install the SQL drivers and the AWS Schema Conversion Tool (AWS SCT) on your local computer. Do the following:
+DMS Schema Conversion runs in the AWS DMS console. You don’t install any software or JDBC drivers on your local computer.
 
-1. Download the JDBC driver for Microsoft SQL Server [mssql-jdbc-7.2.2.jre11.jar](https://docs.microsoft.com/en-us/sql/connect/jdbc/release-notes-for-the-jdbc-driver?view=sql-server-ver15#72).
+Create the AWS resources that DMS Schema Conversion needs, such as a VPC, IAM roles, and an Amazon S3 bucket. For instructions on creating AWS resources, see [Step 1: Create AWS Resources](schema-conversion-sql-server-mysql-step-1.md) in the DMS Schema Conversion walkthrough.
 
-1. Download the [JDBC driver for Aurora MySQL](https://dev.mysql.com/downloads/connector/j/). Amazon Aurora MySQL uses the MySQL driver.
-
-1. Install AWS SCT and the required JDBC drivers.
-
-   1. See [Installing, verifying, and updating the Schema Conversion Tool](https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Installing.html), and choose the appropriate link to download AWS SCT.
-
-   1. Start AWS SCT, and choose **Settings**, **Global settings**.
-
-   1. In **Global settings**, choose **Drivers**, and then choose **Browse** for **Microsoft SQL Server driver path**. Locate the JDBC driver for SQL Server, and choose **OK**.
-
-   1. Choose **Browse** for **MySQL driver path**. Locate the JDBC driver you downloaded for Aurora MySQL, and choose **OK**.  
-![Locating JDBC Drivers](https://docs.aws.amazon.com/dms/latest/sbs/images/sbs-rdsqlserver2aurora-drivers.png)
-
-   1. Choose **OK** to close the **Global settings** dialog box.
+You must create all your AWS and DMS Schema Conversion resources in an AWS Region that supports DMS Schema Conversion. For more information about supported Regions, see the [Supported Regions for DMS Schema Conversion](https://docs.aws.amazon.com/dms/latest/userguide/CHAP_SchemaConversion.html#schema-conversion-supported-regions) in the *[.shared]`DMS` User Guide*.

@@ -2,7 +2,9 @@
 
 # Step 2: Configure Your Microsoft SQL Server Source Database
 
-After installing the SQL drivers and AWS Schema Conversion Tool, you can configure your Microsoft SQL Server source database using one of several options, depending on how you plan to migrate your data.
+After setting up DMS Schema Conversion, configure your Microsoft SQL Server source database using one of several options, depending on how you plan to migrate your data.
+
+Create a separate source database user for DMS Schema Conversion. Don’t use an administrator user. For information about which privileges you need to grant to this user, see [Step 2: Configure Your Source Database](schema-conversion-sql-server-mysql-step-2.md) in the DMS Schema Conversion walkthrough and [Using a Microsoft SQL Server database as a source in DMS Schema Conversion](https://docs.aws.amazon.com/dms/latest/userguide/data-providers-sql-server.html) in the *[.shared]`DMS` User Guide*. For information about which privileges you need to grant to the AWS DMS source user, see [Using a SQL Server Database as a Source](https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Source.SQLServer.html) in the *[.shared]`DMS` User Guide*.
 
 When configuring your source database, you can choose to migrate existing data only, migrate existing data and replicate ongoing changes, or migrate existing data and use change data capture (CDC) to replicate ongoing changes. For more information about these options, see [Prerequisites](chap-sqlserver2aurora.prerequisites.md).
 
