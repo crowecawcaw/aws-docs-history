@@ -2,7 +2,7 @@
 
 # Deleting Aurora zero-ETL integrations
 
-When you delete a zero-ETL integration, Amazon Aurora removes it from the source Aurora DB cluster. Your transactional data isn't deleted from Amazon Aurora or the analytics destination, but Aurora doesn't send new data to Amazon Redshift or Amazon SageMaker.
+When you delete a zero-ETL integration, Amazon Aurora removes it from the source Aurora DB cluster. Your transactional data is not deleted from Amazon Aurora or the analytics destination, but Aurora does not send new data to Amazon Redshift or Amazon SageMaker.
 
 You can only delete an integration when it has a status of `Active`, `Failed`, `Syncing`, or `Needs attention`.
 

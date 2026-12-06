@@ -101,7 +101,7 @@ Make a note of this password as you will need it later to create a Secrets Manag
    + For the Cohere Embed model, use `vector(1024)`. To learn more, see [Cohere Embed models](https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters-embed.html).
    + For the Cohere Embed Multilingual v3, use `vector(1024)`.
 
-   The first four columns are mandatory. For metadata handling, Bedrock writes data from your metadata files to the `custom_metadata` column. We recommend creating this column if you plan to use metadata and filtering. If you don't create a `custom_metadata` column, add individual columns for each metadata attribute in your table before you begin ingestion. For more information, see [Configure and customize queries and response generation](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html).
+   The first four columns are required. Bedrock automatically writes data from your metadata files to the `custom_metadata` column. You don't populate or target this column yourself—for example, through a data source transform function. We recommend that you create this column if you plan to use metadata and filtering. If you don't create a `custom_metadata` column, add an individual column for each metadata attribute to your table before you begin ingestion. For more information, see [Configure and customize queries and response generation](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html).
 
 1. Follow these steps to create the required indexes that Bedrock uses to query your data:
    + Create an index with the cosine operator which the bedrock can use to query the data.

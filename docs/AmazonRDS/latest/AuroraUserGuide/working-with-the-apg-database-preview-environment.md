@@ -62,13 +62,13 @@ To create an instance in the Database Preview Environment using the Aurora API o
 rds-preview.us-east-2.amazonaws.com
 ```
 
-## PostgreSQL version 17 in the Database Preview environment
-<a name="PostgreSQL.Concepts.General.version17"></a>
+## PostgreSQL version 19 Beta 4 in the Database Preview environment
+<a name="PostgreSQL.Concepts.General.version19"></a>
 
 **Important**  
-This is preview documentation for Aurora PostgreSQL version 17. It is subject to change.
+This is preview documentation for Aurora PostgreSQL version 19 Beta 4. It is subject to change.
 
-PostgreSQL version 17.0 is now available in the Amazon RDS Database Preview environment. PostgreSQL version 17 contains several improvements that are described in the following PostgreSQL documentation:
-+ [ PostgreSQL 17 Released](https://www.postgresql.org/about/news/postgresql-17-released-2936/)
+PostgreSQL version 19 Beta 4 is now available in the Amazon RDS Database Preview environment. PostgreSQL version 19 Beta 4 contains several improvements that are described in the following PostgreSQL documentation:
++ [ PostgreSQL release 19 Beta 4](https://www.postgresql.org/docs/release/19.0/)
 
 For information on the Database Preview Environment, see [Working with the database preview environment](working-with-the-apg-database-preview-environment.md). To access the Preview Environment from the console, select [https://console.aws.amazon.com/rds-preview/](https://console.aws.amazon.com/rds-preview/).

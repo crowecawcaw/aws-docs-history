@@ -244,6 +244,8 @@ The following usernames are reserved for Aurora MySQL features and cannot be use
 + `rdsproxyadmin`
 + `rdsrepladmin`
 + `rdsrepladmin_priv_checks_user`
++ `rds_aurora_data_movement_admin`
++ `rds_aurora_sd_guard_admin`
 + `rds_superuser_role`
 + `AWS_COMPREHEND_ACCESS`
 + `AWS_LAMBDA_ACCESS`

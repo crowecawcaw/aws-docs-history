@@ -2,9 +2,9 @@
 
 # Modifying Aurora zero-ETL integrations
 
-You can modify only the name, description, and data filtering options for a zero-ETL integration in a supported data warehouse. You can't modify the AWS KMS key used to encrypt the integration, or the source or target databases.
+You can modify only the name, description, and data filtering options for a zero-ETL integration in a supported data warehouse. You cannot modify the AWS KMS key used to encrypt the integration, or the source or target databases.
 
-If you add a data filter to an existing integration, Aurora reevaluates the filter as if it always existed. It removes any data that is currently in the target data warehouse that doesn't match the new filtering criteria. If you *remove* a data filter from an integration, it replicates any data that previously didn't match the filtering criteria (but now does) into the target data warehouse. For more information, see [Data filtering for Aurora zero-ETL integrations](zero-etl.filtering.md).
+If you add a data filter to an existing integration, Aurora reevaluates the filter as if it always existed. It removes any data that is currently in the target data warehouse that does not match the new filtering criteria. If you *remove* a data filter from an integration, it replicates any data that previously did not match the filtering criteria (but now does) into the target data warehouse. For more information, see [Data filtering for Aurora zero-ETL integrations](zero-etl.filtering.md).
 
 You can modify a zero-ETL integration using the AWS Management Console, the AWS CLI, or the Amazon RDS API.
 

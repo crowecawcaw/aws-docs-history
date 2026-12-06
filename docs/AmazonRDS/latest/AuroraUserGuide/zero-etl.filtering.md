@@ -5,7 +5,7 @@
 Aurora zero-ETL integrations support data filtering, which lets you control which data is replicated from your source Aurora DB cluster to your target data warehouse. Instead of replicating the entire database, you can apply one or more filters to selectively include or exclude specific tables. This helps you optimize storage and query performance by ensuring that only relevant data is transferred. Currently, filtering is limited to the database and table levels. Column- and row-level filtering are not supported.
 
 Data filtering can be useful when you want to:
-+ Join certain tables from two or more different source clusters, and you don't need complete data from either cluster.
++ Join certain tables from two or more different source clusters, and you do not need complete data from either cluster.
 + Save costs by performing analytics using only a subset of tables rather than an entire fleet of databases.
 + Filter out sensitive information—such as phone numbers, addresses, or credit card details—from certain tables.
 
@@ -34,7 +34,7 @@ Each filter has the following elements:
 | --- | --- | 
 | Filter type | An `Include` filter type *includes* all tables that match one of the patterns in the filter expression. An `Exclude` filter type *excludes* all tables that match one of the patterns. | 
 | Filter expression | A comma-separated list of patterns. Expressions must use [Maxwell filter syntax](https://maxwells-daemon.io/filtering/). | 
-| Pattern | A filter pattern in the format `{{database}}.{{table}}` for Aurora MySQL, or `{{database}}.{{schema}}.{{table}}` for Aurora PostgreSQL. You can specify literal names, or define regular expressions. For Aurora MySQL, regular expressions are supported in both the database and table name. For Aurora PostgreSQL, regular expressions are supported only in the schema and table name, not in the database name. <br />You can't include column-level filters or denylists.<br />A single integration can have a maximum of 99 total patterns. In the console, you can enter patterns within a single filter expression, or spread them out among multiple expressions. A single pattern can't exceed 256 characters in length. | 
+| Pattern | A filter pattern in the format `{{database}}.{{table}}` for Aurora MySQL, or `{{database}}.{{schema}}.{{table}}` for Aurora PostgreSQL. You can specify literal names, or define regular expressions. For Aurora MySQL, regular expressions are supported in both the database and table name. For Aurora PostgreSQL, regular expressions are supported only in the schema and table name, not in the database name. <br />You cannot include column-level filters or denylists.<br />A single integration can have a maximum of 99 total patterns. In the console, you can enter patterns within a single filter expression, or spread them out among multiple expressions. A single pattern cannot exceed 256 characters in length. | 
 
 **Important**  
 If you select an Aurora PostgreSQL source DB cluster, you must specify at least one data filter pattern. At minimum, the pattern must include a single database (`{{database-name}}.*.*`) for replication to the target data warehouse.
@@ -50,7 +50,7 @@ Do not include personally identifying, confidential, or sensitive information in
 ### Data filters in the AWS CLI
 <a name="zero-etl.filtering-cli"></a>
 
-When using the AWS CLI to add a data filter, the syntax differs slightly from the console. You must assign a filter type (`Include` or `Exclude`) to each pattern individually, so you can't group multiple patterns under one filter type.
+When using the AWS CLI to add a data filter, the syntax differs slightly from the console. You must assign a filter type (`Include` or `Exclude`) to each pattern individually, so you cannot group multiple patterns under one filter type.
 
 For example, in the console you can group the following comma-separated patterns under a single `Include` statement:
 
@@ -83,7 +83,7 @@ However, when using the AWS CLI, the same data filter must be in the following f
 ## Filter logic
 <a name="zero-etl.filtering-evaluate"></a>
 
-If you don't specify any data filters in your integration, Aurora assumes a default filter of `include:*.*`, which replicates all tables to the target data warehouse. However, if you add at least one filter, the default logic switches to `exclude:*.*`, which excludes all tables by default. This lets you explicitly define which databases and tables to include in replication.
+If you do not specify any data filters in your integration, Aurora assumes a default filter of `include:*.*`, which replicates all tables to the target data warehouse. However, if you add at least one filter, the default logic switches to `exclude:*.*`, which excludes all tables by default. This lets you explicitly define which databases and tables to include in replication.
 
 For example, if you define the following filter:
 
@@ -217,7 +217,7 @@ If you add a filter after you create an integration, Aurora treats it as if it a
    The following image shows an example of data filters for a MySQL integration:  
 ![Data filters for a zero-ETL integration in the RDS console.](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/images/zero-etl-filter-data.png)
 
-1. When you're satisfied with the changes, choose **Continue** and **Save changes**.
+1. When you are satisfied with the changes, choose **Continue** and **Save changes**.
 
 ### AWS CLI
 <a name="add-filter-cli"></a>

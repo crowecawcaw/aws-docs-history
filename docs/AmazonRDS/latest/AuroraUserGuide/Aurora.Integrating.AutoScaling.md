@@ -144,7 +144,7 @@ You can add, edit, or delete auto scaling policies using the AWS Management Cons
 
 When a replica is added by Aurora Auto Scaling, its DB instance ID is prefixed by `application-autoscaling-`, for example, `application-autoscaling-61aabbcc-4e2f-4c65-b620-ab7421abc123`.
 
-The following tag is automatically added to the DB instance. You can view it on the **Tags** tab of the DB instance detail page.
+When Aurora Auto Scaling adds a replica, it copies all tags from the current writer DB instance to the new DB instance and automatically adds the following tag. You can view the tags on the **Tags** tab of the DB instance detail page.
 
 
 | Tag | Value | 
