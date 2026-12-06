@@ -10,28 +10,42 @@ Before you start working with your pull through cache rules, verify that you hav
 The following examples use the default Amazon ECR repository namespace values that the AWS Management Console uses. Ensure that you use the Amazon ECR private repository URI that you've configured.
 
 ## For Amazon ECR Public
-<a name="w2aac30c31b9b1"></a>
+<a name="w2aac30c33b9b1"></a>
 
 ```
 docker pull {{aws_account_id}}.dkr.ecr.{{region}}.amazonaws.com/{{ecr-public}}/{{repository_name/image_name:tag}}
 ```
 
+## For Amazon ECR Public premium repositories
+<a name="w2aac30c33b9b3"></a>
+
+Include the publisher's registry alias in the path.
+
+```
+docker pull {{aws_account_id}}.dkr.ecr.{{region}}.amazonaws.com/{{ecr-premium}}/{{publisher-alias}}/{{repository_name}}:{{tag}}
+```
+
+Consider the following when you pull premium images:
++ The first pull succeeds only if the entitled account has an active AWS Marketplace subscription that includes the repository. If the roles are set up correctly but the pull returns `NAME_UNKNOWN` or not found, check the subscription and the image path.
++ If the first pull returns not found, wait briefly and pull again.
++ If the subscription ends, images that are already cached stay in your private registry and you can still pull them. Pull through cache no longer refreshes them from the upstream.
+
 ## Kubernetes container registry
-<a name="w2aac30c31b9b3"></a>
+<a name="w2aac30c33b9b5"></a>
 
 ```
 docker pull {{aws_account_id}}.dkr.ecr.{{region}}.amazonaws.com/{{kubernetes}}/{{repository_name/image_name:tag}}
 ```
 
 ## Quay
-<a name="w2aac30c31b9b5"></a>
+<a name="w2aac30c33b9b7"></a>
 
 ```
 docker pull {{aws_account_id}}.dkr.ecr.{{region}}.amazonaws.com/{{quay}}/{{repository_name/image_name:tag}}
 ```
 
 ## Docker Hub
-<a name="w2aac30c31b9b7"></a>
+<a name="w2aac30c33b9b9"></a>
 
 For Docker Hub official images:
 
@@ -49,28 +63,28 @@ docker pull {{aws_account_id}}.dkr.ecr.{{region}}.amazonaws.com/{{docker-hub}}/{
 ```
 
 ## GitHub Container Registry
-<a name="w2aac30c31b9b9"></a>
+<a name="w2aac30c33b9c11"></a>
 
 ```
 docker pull {{aws_account_id}}.dkr.ecr.{{region}}.amazonaws.com/{{github}}/{{repository_name/image_name:tag}}
 ```
 
 ## Microsoft Azure Container Registry
-<a name="w2aac30c31b9c11"></a>
+<a name="w2aac30c33b9c13"></a>
 
 ```
 docker pull {{aws_account_id}}.dkr.ecr.{{region}}.amazonaws.com/{{azure}}/{{repository_name/image_name:tag}}
 ```
 
 ## GitLab Container Registry
-<a name="w2aac30c31b9c13"></a>
+<a name="w2aac30c33b9c15"></a>
 
 ```
 docker pull {{aws_account_id}}.dkr.ecr.{{region}}.amazonaws.com/{{gitlab}}/{{repository_name/image_name:tag}}
 ```
 
 ## Chainguard Registry
-<a name="w2aac30c31b9c15"></a>
+<a name="w2aac30c33b9c17"></a>
 
 ```
 docker pull {{aws_account_id}}.dkr.ecr.{{region}}.amazonaws.com/{{chainguard}}/{{repository_name/image_name:tag}}

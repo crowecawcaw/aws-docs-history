@@ -19,7 +19,7 @@ For upstream registries that require authentication with secrets, you must store
 The following steps show how to create a pull through cache rule and a Secrets Manager secret using the Amazon ECR console. To create a secret using the Secrets Manager console, see [Storing your upstream repository credentials in an AWS Secrets Manager secret](pull-through-cache-creating-secret.md).
 
 ### For Amazon ECR Public, Kubernetes container registry, or Quay
-<a name="w2aac30c27b9b7b1"></a>
+<a name="w2aac30c29b9b7b1"></a>
 
 1. Open the Amazon ECR console at [https://console.aws.amazon.com/ecr/](https://console.aws.amazon.com/ecr/).
 
@@ -37,8 +37,31 @@ The following steps show how to create a pull through cache rule and a Secrets M
 
 1. Repeat the previous step for each pull through cache you want to create. The pull through cache rules are created separately for each Region.
 
+### For Amazon ECR Public premium repositories
+<a name="w2aac30c29b9b7b3"></a>
+
+To cache images from Amazon ECR Public premium repositories, the account that holds the AWS Marketplace subscription (the entitled account) must have an active subscription. If you create the rule in a different account or partition from the entitled account, create the custom role and the upstream role first. For more information, see [Setting up permissions for Amazon ECR Public premium repository pull through cache](pull-through-cache-premium.md).
+
+1. Open the Amazon ECR console at [https://console.aws.amazon.com/ecr/](https://console.aws.amazon.com/ecr/).
+
+1. From the navigation bar, choose the Region to configure your private registry settings in.
+
+1. In the navigation pane, choose **Private registry**, **Pull through cache**.
+
+1. On the **Pull through cache configuration** page, choose **Add rule**.
+
+1. On the **Step 1: Specify upstream** page, for **Registry**, choose **ECR Public for premium content**. Choose whether the entitled account is the same account or a different account, and then choose **Next**.
+
+1. On the **Step 2: Configure authentication** page, do one of the following, and then choose **Next**:
+   + For the same account, you don't need to enter anything. Amazon ECR uses the pull through cache service-linked role.
+   + For cross account, enter the ARN of the custom role in this account and the ARN of the upstream role in the entitled account.
+
+1. On the **Step 3: Specify a destination** page, for **Amazon ECR repository prefix**, specify the repository namespace prefix to use when caching premium images, and then choose **Next**. Cached repositories use the naming scheme `{{prefix}}/{{publisher-alias}}/{{repository-name}}`.
+
+1. On the **Step 4: Review and create** page, review the pull through cache rule configuration and then choose **Create**.
+
 ### For Docker Hub
-<a name="w2aac30c27b9b7b3"></a>
+<a name="w2aac30c29b9b7b5"></a>
 
 1. Open the Amazon ECR console at [https://console.aws.amazon.com/ecr/](https://console.aws.amazon.com/ecr/).
 
@@ -73,7 +96,7 @@ The AWS Management Console only displays Secrets Manager secrets with names usin
 1. Repeat the previous step for each pull through cache you want to create. The pull through cache rules are created separately for each Region.
 
 ### For GitHub Container Registry
-<a name="w2aac30c27b9b7b5"></a>
+<a name="w2aac30c29b9b7b7"></a>
 
 1. Open the Amazon ECR console at [https://console.aws.amazon.com/ecr/](https://console.aws.amazon.com/ecr/).
 
@@ -108,7 +131,7 @@ The AWS Management Console only displays Secrets Manager secrets with names usin
 1. Repeat the previous step for each pull through cache you want to create. The pull through cache rules are created separately for each Region.
 
 ### For Microsoft Azure Container Registry
-<a name="w2aac30c27b9b7b7"></a>
+<a name="w2aac30c29b9b7b9"></a>
 
 1. Open the Amazon ECR console at [https://console.aws.amazon.com/ecr/](https://console.aws.amazon.com/ecr/).
 
@@ -149,7 +172,7 @@ The AWS Management Console only displays Secrets Manager secrets with names usin
 1. Repeat the previous step for each pull through cache you want to create. The pull through cache rules are created separately for each Region.
 
 ### For GitLab Container Registry
-<a name="w2aac30c27b9b7b9"></a>
+<a name="w2aac30c29b9b7c11"></a>
 
 1. Open the Amazon ECR console at [https://console.aws.amazon.com/ecr/](https://console.aws.amazon.com/ecr/).
 
@@ -207,7 +230,7 @@ To learn more about customizing cache and upstream namespaces, see [Customizing 
 1. Repeat these steps for each pull through cache you want to create. The pull through cache rules are created separately for each Region.
 
 ### For Amazon ECR private registry from another AWS account
-<a name="w2aac30c27b9b7c13"></a>
+<a name="w2aac30c29b9b7c15"></a>
 
 1. Open the Amazon ECR console at [https://console.aws.amazon.com/ecr/](https://console.aws.amazon.com/ecr/).
 
@@ -234,7 +257,7 @@ To learn more about customizing cache and upstream namespaces, see [Customizing 
 1. Repeat these steps for each pull through cache you want to create. The pull through cache rules are created separately for each Region.
 
 ### For Chainguard Registry
-<a name="w2aac30c27b9b7c15"></a>
+<a name="w2aac30c29b9b7c17"></a>
 
 1. Open the Amazon ECR console at [https://console.aws.amazon.com/ecr/](https://console.aws.amazon.com/ecr/).
 
@@ -276,7 +299,7 @@ Use the [create-pull-through-cache-rule](https://docs.aws.amazon.com/cli/latest/
 The following examples are provided for each supported upstream registry.
 
 ### For Amazon ECR Public
-<a name="w2aac30c27c11b7b1"></a>
+<a name="w2aac30c29c11b7b1"></a>
 
 The following example creates a pull through cache rule for the Amazon ECR Public registry. It specifies a repository prefix of `ecr-public`, which results in each repository created using the pull through cache rule to have the naming scheme of `ecr-public/{{upstream-repository-name}}`.
 
@@ -287,8 +310,33 @@ aws ecr create-pull-through-cache-rule \
      --region {{us-east-2}}
 ```
 
+### For Amazon ECR Public premium repositories
+<a name="w2aac30c29c11b7b3"></a>
+
+To cache images from Amazon ECR Public premium repositories, the account that holds the AWS Marketplace subscription (the entitled account) must have an active subscription. Which options you specify depends on where the pull through cache rule is created.
+
+**Same account** – If you create the rule in the entitled account, Amazon ECR uses the pull through cache service-linked role to authenticate, and you don't need to specify any roles. The following example specifies a repository prefix of `ecr-premium`, which results in each repository created using the pull through cache rule to have the naming scheme of `ecr-premium/{{publisher-alias}}/{{repository-name}}`.
+
+```
+aws ecr create-pull-through-cache-rule \
+     --ecr-repository-prefix {{ecr-premium}} \
+     --upstream-registry-url ecr-premium.aws.com \
+     --region {{us-east-2}}
+```
+
+**Different account or partition** – If you create the rule in another account, specify two IAM roles. The custom role is in the account that owns the rule, and pull through cache assumes it. The upstream role is in the entitled account, and the custom role uses it to pull from Amazon ECR Public. The entitled account must be in the `aws` partition. If the rule is in AWS GovCloud (US) or the AWS European Sovereign Cloud, use that partition in the custom role ARN. For the policies that these roles need, see [Setting up permissions for Amazon ECR Public premium repository pull through cache](pull-through-cache-premium.md).
+
+```
+aws ecr create-pull-through-cache-rule \
+     --ecr-repository-prefix {{ecr-premium}} \
+     --upstream-registry-url ecr-premium.aws.com \
+     --custom-role-arn arn:aws:iam::{{111122223333}}:role/{{example-custom-role}} \
+     --upstream-role-arn arn:aws:iam::{{444455556666}}:role/{{example-upstream-role}} \
+     --region {{us-east-2}}
+```
+
 ### For Kubernetes Container Registry
-<a name="w2aac30c27c11b7b3"></a>
+<a name="w2aac30c29c11b7b5"></a>
 
 The following example creates a pull through cache rule for the Kubernetes public registry. It specifies a repository prefix of `kubernetes`, which results in each repository created using the pull through cache rule to have the naming scheme of `kubernetes/{{upstream-repository-name}}`.
 
@@ -300,7 +348,7 @@ aws ecr create-pull-through-cache-rule \
 ```
 
 ### For Quay
-<a name="w2aac30c27c11b7b5"></a>
+<a name="w2aac30c29c11b7b7"></a>
 
 The following example creates a pull through cache rule for the Quay public registry. It specifies a repository prefix of `quay`, which results in each repository created using the pull through cache rule to have the naming scheme of `quay/{{upstream-repository-name}}`.
 
@@ -312,7 +360,7 @@ aws ecr create-pull-through-cache-rule \
 ```
 
 ### For Docker Hub
-<a name="w2aac30c27c11b7b7"></a>
+<a name="w2aac30c29c11b7b9"></a>
 
 The following example creates a pull through cache rule for the Docker Hub registry. It specifies a repository prefix of `docker-hub`, which results in each repository created using the pull through cache rule to have the naming scheme of `docker-hub/{{upstream-repository-name}}`. You must specify the full Amazon Resource Name (ARN) of the secret containing your Docker Hub credentials.
 
@@ -325,7 +373,7 @@ aws ecr create-pull-through-cache-rule \
 ```
 
 ### For GitHub Container Registry
-<a name="w2aac30c27c11b7b9"></a>
+<a name="w2aac30c29c11b7c11"></a>
 
 The following example creates a pull through cache rule for the GitHub Container Registry. It specifies a repository prefix of `github`, which results in each repository created using the pull through cache rule to have the naming scheme of `github/{{upstream-repository-name}}`. You must specify the full Amazon Resource Name (ARN) of the secret containing your GitHub Container Registry credentials.
 
@@ -338,7 +386,7 @@ aws ecr create-pull-through-cache-rule \
 ```
 
 ### For Microsoft Azure Container Registry
-<a name="w2aac30c27c11b7c11"></a>
+<a name="w2aac30c29c11b7c13"></a>
 
 The following example creates a pull through cache rule for the Microsoft Azure Container Registry. It specifies a repository prefix of `azure`, which results in each repository created using the pull through cache rule to have the naming scheme of `azure/{{upstream-repository-name}}`. You must specify the full Amazon Resource Name (ARN) of the secret containing your Microsoft Azure Container Registry credentials.
 
@@ -351,7 +399,7 @@ aws ecr create-pull-through-cache-rule \
 ```
 
 ### For GitLab Container Registry
-<a name="w2aac30c27c11b7c13"></a>
+<a name="w2aac30c29c11b7c15"></a>
 
 The following example creates a pull through cache rule for the GitLab Container Registry. It specifies a repository prefix of `gitlab`, which results in each repository created using the pull through cache rule to have the naming scheme of `gitlab/{{upstream-repository-name}}`. You must specify the full Amazon Resource Name (ARN) of the secret containing your GitLab Container Registry credentials.
 
@@ -364,7 +412,7 @@ aws ecr create-pull-through-cache-rule \
 ```
 
 ### For Amazon ECR private registry within your AWS account
-<a name="w2aac30c27c11b7c15"></a>
+<a name="w2aac30c29c11b7c17"></a>
 
 The following example creates a pull through cache rule for the Amazon ECR private registry for cross-Region within the same AWS account. It specifies a repository prefix of `ecr`, which results in each repository created using the pull through cache rule to have the naming scheme of `ecr/{{upstream-repository-name}}`. 
 
@@ -376,7 +424,7 @@ aws ecr create-pull-through-cache-rule \
 ```
 
 ### For Amazon ECR private registry from another AWS account
-<a name="w2aac30c27c11b7c17"></a>
+<a name="w2aac30c29c11b7c19"></a>
 
 The following example creates a pull through cache rule for the Amazon ECR private registry for cross-Region within the same AWS account. It specifies a repository prefix of `ecr`, which results in each repository created using the pull through cache rule to have the naming scheme of `ecr/{{upstream-repository-name}}`. You must specify the full Amazon Resource Name (ARN) of the IAM role with the permissions created in [Creating a pull through cache rule in Amazon ECR](pull-through-cache-creating-rule.md).
 
@@ -389,7 +437,7 @@ aws ecr create-pull-through-cache-rule \
 ```
 
 ### For Chainguard Registry
-<a name="w2aac30c27c11b7c19"></a>
+<a name="w2aac30c29c11b7c21"></a>
 
 The following example creates a pull through cache rule for the Chainguard Registry. It specifies a repository prefix of `chainguard`, which results in each repository created using the pull through cache rule to have the naming scheme of `chainguard/{{upstream-repository-name}}`. You must specify the full Amazon Resource Name (ARN) of the secret containing your Chainguard Registry credentials.
 

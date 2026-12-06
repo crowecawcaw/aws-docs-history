@@ -12,61 +12,13 @@ The **AWSServiceRoleForECRPullThroughCache** service-linked role trusts the foll
 
 **Permissions details**
 
-The `AWSECRPullThroughCache_ServiceRolePolicy` permissions policy is attached to the service-linked role. This managed policy grants Amazon ECR permission to perform the following actions. For more information, see [`AWSECRPullThroughCache_ServiceRolePolicy`](security-iam-awsmanpol.md#security-iam-awsmanpol-AWSECRPullThroughCache_ServiceRolePolicy).
+The `AWSECRPullThroughCache_ServiceRolePolicy` permissions policy is attached to the service-linked role. This managed policy grants Amazon ECR permission to perform the following actions.
 + `ecr` – Allows the Amazon ECR service to pull and push images to a private repository.
 + `secretsmanager:GetSecretValue` – Allows the Amazon ECR service to retrieve the encrypted contents of an AWS Secrets Manager secret. This is required when using a pull through cache rule to cache images from an upstream registry that requires authentication in your private registry. This permission applies only to secrets with the `ecr-pullthroughcache/` name prefix.
++ `ecr-public:GetAuthorizationToken` and `sts:GetServiceBearerToken` – Lets you use a pull through cache rule to get an authorization token for Amazon ECR Public.
++ `ecr-public:GetPremiumImage` – Lets you cache images from Amazon ECR Public premium repositories that your account is entitled to.
 
-The `AWSECRPullThroughCache_ServiceRolePolicy` policy contains the following JSON.
-
-------
-#### [ JSON ]
-
-****  
-
-```json
-{
-    "Version":"2012-10-17",		 	 	 
-    "Statement": [
-        {
-            "Sid": "ECR",
-            "Effect": "Allow",
-            "Action": [
-                "ecr:GetAuthorizationToken",
-                "ecr:BatchCheckLayerAvailability",
-                "ecr:InitiateLayerUpload",
-                "ecr:UploadLayerPart",
-                "ecr:CompleteLayerUpload",
-                "ecr:PutImage",
-                "ecr:BatchGetImage",
-                "ecr:BatchImportUpstreamImage",
-                "ecr:GetDownloadUrlForLayer",
-                "ecr:GetImageCopyStatus"
-            ],
-            "Resource": "*",
-            "Condition": {
-	            "StringEquals": {
-	                "aws:ResourceAccount": "${aws:PrincipalAccount}"
-	            }
-	        }
-        },
-        {
-            "Sid": "SecretsManager",
-            "Effect": "Allow",
-            "Action": [
-                "secretsmanager:GetSecretValue"
-            ],
-            "Resource": "arn:aws:secretsmanager:*:*:secret:ecr-pullthroughcache/*",
-            "Condition": {
-                "StringEquals": {
-                    "aws:ResourceAccount": "${aws:PrincipalAccount}"
-                }
-            }
-        }
-    ]
-}
-```
-
-------
+To view the permissions for this policy, see [AWSECRPullThroughCache\_ServiceRolePolicy](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSECRPullThroughCache_ServiceRolePolicy.html) in the *AWS Managed Policy Reference*.
 
 You must configure permissions to allow an IAM entity (for example a user, group, or role) to create, edit, or delete a service-linked role. For more information, see [Service-linked role permissions](https://docs.aws.amazon.com/IAM/latest/UserGuide/using-service-linked-roles.html#service-linked-role-permissions) in the *IAM User Guide*.
 
