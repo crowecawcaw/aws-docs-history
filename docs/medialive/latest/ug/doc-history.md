@@ -7,6 +7,7 @@ The following table describes the documentation for this release of AWS Elementa
 
 | Change | Description | Date | 
 | --- |--- |--- |
+| [Vmask profile for A/B forensic video watermarking](feature-ab-watermark.md) | A/B forensic video watermarking now supports the Vmask profile, which reduces watermark visibility by adapting the watermark to the content of each frame. | December 31, 2026 | 
 | [JPEG XS (TR-07) usage types](billing-usage-reports.md) | The usage type components now include the JPEGXS codec and the L500 input bitrate level. | November 18, 2026 | 
 | [JPEG XS (TR-07) input; MediaConnect Router row](inputs-supported-codecs-by-input-type.md) | The table now lists JPEG XS as a video codec for MediaConnect inputs. The table also now includes a row for MediaConnect Router inputs. | November 18, 2026 | 
 | [JPEG XS (TR-07) input specification](input-specification.md) | A new section describes how to complete the input specification for a channel that ingests JPEG XS (TR-07) video from MediaConnect inputs or MediaConnect Router inputs, including the API field `jpegXsInputSpecification`. | November 18, 2026 | 

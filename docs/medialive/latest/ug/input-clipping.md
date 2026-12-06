@@ -14,7 +14,7 @@ The integration with input switching works as follows. When MediaLive is getting
 
 1. Create the MP4 file input in the usual way. See [Setting up an MP4 input](mp4-pull-input.md).
 
-1. Attach the input to the channel in the usual way. See [Attach inputs to the channel](creating-a-channel-step2.md). 
+1. Attach the input to the channel in the usual way. See [Attaching inputs to the channel](creating-a-channel-step2.md). 
 
 1. Create a switch input action in the schedule that specifies the start time and end time for the clip. See [Creating actions in the schedule (console)](schedule-using-console-create.md).
 

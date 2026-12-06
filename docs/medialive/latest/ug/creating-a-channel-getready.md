@@ -8,7 +8,7 @@ Here is the information that you need, listed in the order in which your will us
 + You need to know if you will run the channel in the AWS Cloud or on on-premises hardware in a MediaLive Anywhere cluster. Some features and resources are available only for one channel mode. For information, see [Running channels in AWS Elemental MediaLive Anywhere](feature-emla.md). For information about deploying a MediaLive Anywhere cluster, see [Setting up AWS Elemental MediaLive Anywhere](setup-emla.md).
 + You will need the following information when you follow the procedure in [Complete channel and input details](creating-a-channel-step1.md):
   + Whether you will implement any resiliency features of MediaLive, and particularly whether you will create a standard channel or a single-pipeline channel. You made these decisions in step 3 of [Preparing the upstream and downstream systems in a workflow](container-planning-uss-dss.md).
-+  You will need the following information when you follow the procedure in [Attach inputs to the channel](creating-a-channel-step2.md):
++  You will need the following information when you follow the procedure in [Attaching inputs to the channel](creating-a-channel-step2.md):
   + The names of the input or inputs to use in this channel. You created the input or inputs in [Setup: Creating inputs](medialive-inputs.md).
 + You will need the following information to create the input selectors, as part of the procedure in [Complete the settings for each input](creating-a-channel-step2a.md):
   + The assets to extract from each input. You identified these assets in [Map the output encodes to the sources](channel-map-output-source.md), as part of planning the channel.

@@ -37,4 +37,5 @@ Ensure that the IAM role that MediaLive assumes has `secretsmanager:GetSecretVal
 
 **Topics**
 + [Setting up A/B video watermarking](ab-watermark-configure.md)
++ [Choosing a custom or Vmask profile](ab-watermark-profiles.md)
 + [Troubleshooting](ab-watermark-troubleshooting.md)

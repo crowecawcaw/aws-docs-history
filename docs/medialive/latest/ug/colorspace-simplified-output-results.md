@@ -10,6 +10,7 @@ This section describes how MediaLive handles the color space and color space met
 + [Result when converting color space to SDR](#color-space-simplified-output-sdr)
 + [Result when converting color space to HDR10](#colorspace-simplified-output-hdr10)
 + [Result when converting color space to Dolby Vision 8.1](#color-space-simplified-output-dolby81)
++ [Result when converting color space to Dolby Vision 8.4](#color-space-simplified-output-dolby84)
 
 ## General process for handling color space conversion
 <a name="color-space-simplified-results-general"></a>
@@ -91,3 +92,19 @@ Read this section if you set up one or more outputs to [convert the color space]
 | Content in an SDR color space | +  Converts the content to the new color space and brightness function. The conversion maps the pixels to code values that represent the same color as the original code values. <br />+  Changes the color space metadata to specify the new color space. <br />+  Changes the brightness metadata to specify the new standard. <br />+  If you completed **Max CLL** and **Max FALL**, the values in those fields are inserted in the display metadata. <br />+  It calculates the Dolby Vision 8.1 display metadata for the content.  There is no change to the pixel values of the content. In effect, this conversion fits the smaller SDR color space into the larger HDR color space and maps the pixels to new code values that represent the same color. <br />The conversion doesn't actually make the existing color richer. However, the bright parts of the content are brighter, and the dark parts are darker. | 
 | Content in HDR10 | MediaLive makes the following changes:+  It doesn't change the pixel values, because HDR10 and Dolby Vision 8.1 both use the same color space. <br />+  It changes the color space metadata to identify the new color space.  <br />+  It applies the new brightness function to the content. After the conversion, the color space hasn't changed. However, the bright parts of the content are brighter, and the dark parts are darker. | 
 | Content in HLG |  +  There is no color space conversion—there is no change to the pixel values of the content. This is appropriate because HDR10 and HLG use the same color space (they are different only in brightness function and display metadata).  <br />+  Converts the content to the new brightness function.  <br />+  Changes the color space metadata to the new color space. <br />+  Change the brightness metadata to specify the new standard. <br />+  If you completed **Max CLL** and **Max FALL**, MediaLive inserts the values from those fields into the display metadata.  <br />+  It calculates the Dolby Vision 8.1 display metadata for the content.    | 
+
+## Result when converting color space to Dolby Vision 8.4
+<a name="color-space-simplified-output-dolby84"></a>
+
+Read this section if you set up one or more outputs to [convert the color space](color-space-simplified-output-handling.md#colorspace-simplified-output-setup-convert) to Dolby Vision 8.4. The base layer of Dolby Vision 8.4 is HLG, so you can produce Dolby Vision from HLG content without first converting it to HDR10. Displays that support Dolby Vision show the output as Dolby Vision. Other displays show the HLG base layer, which MediaLive signals in one of two forms. You choose the form in the **Alternative transfer function** field:
++ **Omit** (the default) – MediaLive marks the brightness function as HLG, so HLG-capable displays show the video as HLG. Dolby recommends this form for ARIB, ATSC, mobile, OTT, and Apple HLS delivery.
++ **Insert** – MediaLive marks the brightness function as SDR (Rec. 2020) and adds an Alternative Transfer Characteristics SEI message that carries HLG as the preferred brightness function. Decoders that support that message show the video as HLG. Other decoders show it as SDR, so this form works with SDR decoders and displays that support Rec. 2020. Dolby recommends this form for DVB broadcast and DVB-DASH delivery.
+
+The following table shows how MediaLive handles each type of color space that it encounters in the source.
+
+
+|  Color space that MediaLive encounters  |  How MediaLive handles the color space  | 
+| --- | --- | 
+| Content in an SDR color space | +  Converts the content to the Rec. 2020 color space and the HLG brightness function. <br />+  Changes the color space metadata to specify Rec. 2020. <br />+  Sets the brightness metadata to HLG, in the form that you chose in **Alternative transfer function**. <br />+  Calculates the Dolby Vision 8.4 display metadata for the content. This conversion fits the smaller SDR color space into the larger HDR color space. The conversion doesn't actually make the existing color richer. | 
+| Content in HDR10 |  +  Converts the content from the HDR10 brightness function (PQ) to HLG. The color space doesn't change, because HDR10 and Dolby Vision 8.4 both use Rec. 2020. <br />+  Sets the brightness metadata to HLG, in the form that you chose in **Alternative transfer function**. <br />+  Doesn't pass through the HDR10 display metadata (SMPTE ST 2086, MaxCLL, and MaxFALL). <br />+  Calculates the Dolby Vision 8.4 display metadata for the content.   | 
+| Content in HLG |  +  Doesn't convert the color space or the brightness function, because the base layer of Dolby Vision 8.4 is HLG. <br />+  Sets the brightness metadata to HLG, in the form that you chose in **Alternative transfer function**. <br />+  Calculates the Dolby Vision 8.4 display metadata for the content.   | 

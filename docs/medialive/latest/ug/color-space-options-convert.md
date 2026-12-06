@@ -30,3 +30,4 @@ The following table identifies the color spaces in the source that can be conver
 | Rec. 601, Rec. 709, HLG | HDR10 | 
 | Rec. 601, Rec. 709, HDR10 | HLG | 
 | HDR10<br />If MediaLive encounters a portion of non-HDR10 content, it passes through the color space and color space metadata for that portion, | Dolby Vision 8.1 | 
+| Rec. 601, Rec. 709, HLG, HDR10 | Dolby Vision 8.4 | 

@@ -56,3 +56,7 @@ You can set up to convert the source color space in one or more outputs.
    If you choose **HDR10**, the **Max CLL** and **Max FALL** fields appear. Complete these fields to set the display metadata. 
 
 1. Go back to **Codec details** and choose **Additional settings**. More fields appear, including **Color metadata**. In **Color metadata**, choose **Insert** or **Ignore** to specify how you want to handle the color space metadata.
+
+   For Dolby Vision 8.1 or Dolby Vision 8.4, set **Color metadata** to **Insert**. MediaLive reports a validation error if you choose **Ignore**.
+
+   If you chose **Dolby Vision 8.4**, also set **Alternative transfer function** to **Omit** or **Insert**. To choose between them, see [Result when converting color space to Dolby Vision 8.4](color-space-output-dolby84.md).

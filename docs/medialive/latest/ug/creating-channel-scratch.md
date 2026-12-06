@@ -16,7 +16,7 @@ MediaLive validates all the information once, after you save the channel.
 **Topics**
 + [Getting ready](creating-a-channel-getready.md)
 + [Complete channel and input details](creating-a-channel-step1.md)
-+ [Attach inputs to the channel](creating-a-channel-step2.md)
++ [Attaching inputs to the channel](creating-a-channel-step2.md)
 + [Complete the settings for each input](creating-a-channel-step2a.md)
 + [Complete general settings](creating-a-channel-step3.md)
 + [Configure outputs](creating-a-channel-step4.md)

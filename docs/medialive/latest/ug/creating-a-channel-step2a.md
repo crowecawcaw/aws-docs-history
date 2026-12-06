@@ -20,8 +20,8 @@ As soon as you attach the input on the **Attach input** sections, the **Input at
 1. When ready, go to the [next step](creating-a-channel-step3.md).
 
 **Topics**
-+ [Input settings—Network input settings](input-network-input.md)
-+ [Input settings—Other settings](input-other-settings.md)
-+ [Input settings—Video selector](input-video-selector.md)
-+ [Input settings—Audio selectors](input-audio-selectors.md)
-+ [Input settings—Caption selectors](input-caption-selectors.md)
++ [Network input settings](input-network-input.md)
++ [Other input settings](input-other-settings.md)
++ [Video selector input settings](input-video-selector.md)
++ [Audio selector input settings](input-audio-selectors.md)
++ [Caption selector input settings](input-caption-selectors.md)

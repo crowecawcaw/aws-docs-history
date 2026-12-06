@@ -81,6 +81,8 @@ Perform these steps if you plan to convert the color space in a MediaLive output
    + The input (source) color space that the file handles.
    + The output color space that the file handles. Choose HDR10 for a file that handles either HDR10 or Dolby Vision 8.1. HDR10 and Dolby Vision 8.1 are the same in terms of color correction.
 
+     Choose HLG 2020 for a file that handles either HLG or Dolby Vision 8.4. For color correction, MediaLive treats Dolby Vision 8.4 as HLG.
+
 **Runtime handling**
 
 When you start the channel, MediaLive will use the 3D LUTs files as follows:
@@ -137,3 +139,7 @@ You can set up to convert the color space in one or more MediaLive outputs. You 
 1. Go back to **Codec details** and choose **Additional settings**. More fields appear, including **Color metadata**. 
 
    In **Color metadata**, choose **Insert** or **Ignore** to specify how you want to handle the color space metadata. Typically, you omit it only if you know that the downstream system can't handle it properly.
+
+   For Dolby Vision 8.1 or Dolby Vision 8.4, set **Color metadata** to **Insert**. MediaLive reports a validation error if you choose **Ignore**.
+
+   If you chose **Dolby Vision 8.4**, also set **Alternative transfer function** to **Omit** or **Insert**. To choose between them, see [Result when converting color space to Dolby Vision 8.4](colorspace-simplified-output-results.md#color-space-simplified-output-dolby84).

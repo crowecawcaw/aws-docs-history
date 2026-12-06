@@ -14,4 +14,6 @@ The following table shows which conversions MediaLive supports. Read across each
 | Rec. 601, Rec. 709, HLG | HDR10 | Yes | 
 | Rec. 601, Rec. 709, HDR10 | HLG | Yes | 
 | Rec. 601, Rec. 709, HLG, HDR10 | Dolby Vision 8.1 | Yes | 
+| Rec. 601, Rec. 709, HLG, HDR10 | Dolby Vision 8.4 | Yes | 
 | Dolby Vision 8.1 | Any color space supported by MediaLive | Not supported | 
+| Dolby Vision 8.4 | Any color space supported by MediaLive | Not supported | 

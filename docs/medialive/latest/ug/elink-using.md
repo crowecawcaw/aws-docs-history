@@ -71,7 +71,7 @@ Use MediaLive to set up the device.
 
    As soon as you create the input, the input appears in the [**Device details** page](device-view.md), in the **Attachments** tab.
 
-1. When you are ready to use the Elemental Link input in a channel, attach the input to a channel, in the same way as you attach any input. For information, see [The procedure to attach inputs](attach-inputs-procedure.md).
+1. When you are ready to use the Elemental Link input in a channel, attach the input to a channel, in the same way as you attach any input. For information, see [Attaching inputs to the channel](creating-a-channel-step2.md).
 
    Typically, you attach the input to the channel after the operator at the upstream system has powered on the AWS Elemental Link hardware device, connected it to the internet, and started sending a video stream. You wait to attach the input, in order to avoid charges for an idle input and for a running channel.
 

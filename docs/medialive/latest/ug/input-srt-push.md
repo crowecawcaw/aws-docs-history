@@ -1,6 +1,6 @@
 
 
-# Channel input—SRT listener input
+# SRT listener channel input
 
 Follow these guidelines to verify that the input is set up correctly.
 

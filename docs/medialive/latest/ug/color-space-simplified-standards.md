@@ -12,5 +12,6 @@ To read this table, find a color space in the first column, then read across to 
 | Rec. 601  | Rec. 601  | BT.1886  | Not applicable. This color space doesn't include display metadata. | 
 | Rec. 709 | Rec. 709  | BT.1886  | Not applicable. This color space doesn't include display metadata. | 
 | HDR10  | Rec. 2020 | SMPTE ST 2084 (PQ)  | SMPTE ST 2086  | 
-| HLG or HLG 2020  | Rec. 2020 | HLG rec. 2020 (ARIB\_STD-B67/HLG) | Not applicable. This color space doesn't include display metadata. | 
+| HLG or HLG 2020  | Rec. 2020 | HLG Rec. 2020 (ARIB\_STD-B67/HLG) | Not applicable. This color space doesn't include display metadata. | 
 | Dolby Vision 8.1 | Rec. 2020 | SMPTE ST 2084 (PQ) | Proprietary Dolby Vision 8.1 metadata (RPU), on a per-frame basis, and SMPTE ST 2086 on a per-stream basis. | 
+| Dolby Vision 8.4 | Rec. 2020 | HLG Rec. 2020 (ARIB\_STD-B67/HLG) | Each frame carries proprietary Dolby Vision 8.4 metadata (RPU). | 

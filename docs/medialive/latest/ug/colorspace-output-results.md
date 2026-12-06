@@ -9,4 +9,5 @@ This section describes how MediaLive handles the color space and color space met
 + [Result when converting color space to SDR](colorspace-output-sdr.md)
 + [Result when converting color space to HDR10](colorspace-output-hdr10.md)
 + [Result when converting color space to Dolby Vision 8.1](color-space-output-dolby81.md)
++ [Result when converting color space to Dolby Vision 8.4](color-space-output-dolby84.md)
 + [Result when removing color space metadata](colorspace-output-remove.md)

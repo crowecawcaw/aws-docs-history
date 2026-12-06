@@ -1,6 +1,6 @@
 
 
-# Channel input—RTMP push input
+# RTMP push channel input
 
 Follow these guidelines to verify that the input is set up correctly.
 

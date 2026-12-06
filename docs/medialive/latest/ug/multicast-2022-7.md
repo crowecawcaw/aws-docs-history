@@ -10,7 +10,7 @@ Before you start, confirm that your upstream system sends two identical copies o
 
 **To set up SMPTE 2022-7 seamless protection switching**
 
-1. On the input, complete **Secondary URL**. If you use source-specific multicast (SSM), also complete **Secondary source IP**. For more information, see [Create a multicast input](setup-input-multicast.md).
+1. On the input, complete **Secondary URL**. If you use source-specific multicast (SSM), also complete **Secondary source IP**. For more information, see [Creating the multicast input](setup-input-multicast.md).
 
 1. On the channel, [attach the input](input-multicast.md) and choose two different logical interfaces. The **Primary interface** receives the stream at **Multicast URL**. The **Secondary interface** receives the stream at **Secondary URL**.
 
