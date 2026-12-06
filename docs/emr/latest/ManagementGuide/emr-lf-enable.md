@@ -69,6 +69,22 @@ To use a runtime role for your EMR cluster, you must create a security configura
 
    Alternatively, you can use the [Amazon EMR console](https://console.aws.amazon.com/emr) to create a security configuration with custom settings.
 
+For simplified trusted identity propagation on release 8.2 and higher, use the following `IAMConfiguration` in your security configuration. `EnableApplicationScopedIAMRole` is a `true` or `false` setting that turns runtime roles on or off for the cluster. `DefaultApplicationScopedIAMRole` is the ARN of the IAM role that Amazon EMR uses as the runtime role for a request without an execution role, on a cluster where `EnableApplicationScopedIAMRole` is `false`. For more information, see [Simplified trusted identity propagation](emr-tip-simplified.md).
+
+```
+{
+    "AuthorizationConfiguration": {
+        "LakeFormationConfiguration": {
+            "AuthorizedSessionTagValue": "Amazon EMR"
+        },
+        "IAMConfiguration": {
+            "EnableApplicationScopedIAMRole": false,
+            "DefaultApplicationScopedIAMRole": "<IAM-Role-Arn>"
+        }
+    }
+}
+```
+
 ## Step 2: Launch an Amazon EMR cluster
 <a name="emr-lf-launch-cluster"></a>
 

@@ -8,4 +8,5 @@ You can use the AWS Management Console, the AWS Command Line Interface (AWS CLI)
 
 **Topics**
 + [Create a security configuration with the Amazon EMR console or with the AWS CLI](emr-create-security-configuration.md)
++ [Configure application-scoped IAM roles for simplified trusted identity propagation](emr-security-configuration-app-scoped-iam-role.md)
 + [Specify a security configuration for an Amazon EMR cluster](emr-specify-security-configuration.md)

@@ -11,6 +11,9 @@ Previously, Amazon EMR clusters ran Amazon EMR jobs or queries with permissions 
 On Amazon EMR clusters with runtime roles, you can also apply AWS Lake Formation based access control to Spark, Hive, and Presto jobs and queries against your data lakes. To learn more on how to integrate with AWS Lake Formation, see [Integrate Amazon EMR with AWS Lake Formation](emr-lake-formation.md).
 
 **Note**  
+With simplified trusted identity propagation on Amazon EMR on EC2 release 8.2 and higher, a runtime role automatically carries the identity of the user who submits the job to downstream services, with no identity-propagation configuration. For a step without an execution role, on a cluster where `EnableApplicationScopedIAMRole` is `false`, Amazon EMR uses the cluster's `DefaultApplicationScopedIAMRole` as the runtime role. If that field isn't set, callers that use simplified trusted identity propagation fall back to `IAMRoleForEMRIdentityCenterApplicationARN` on a cluster that uses IAM Identity Center, or to the instance profile on a cluster without IAM Identity Center. When `EnableApplicationScopedIAMRole` is `true`, Amazon EMR rejects a step that doesn't specify an execution role. A step runs without a propagated identity only when Amazon EMR falls back to the instance profile. For more information, see [Simplified trusted identity propagation](emr-tip-simplified.md).
+
+**Note**  
 When you specify a runtime role for an Amazon EMR step, the jobs or queries that you submit can only access AWS resources that the policies attached to the runtime role allow. These jobs and queries can't access the Instance Metadata Service on the EC2 instances of the cluster or use the EC2 instance profile of the cluster to access any AWS resources. 
 
 ## Prerequisites for launching an Amazon EMR cluster with a runtime role
@@ -177,6 +180,9 @@ You must create a condition based on the `elasticmapreduce:ExecutionRoleArn` con
     }
 }
 ```
+
+**Note**  
+The `elasticmapreduce:ExecutionRoleArn` condition applies only when a request passes an execution role. On a cluster where `EnableApplicationScopedIAMRole` is `true`, every request must pass an execution role. Amazon EMR never substitutes `DefaultApplicationScopedIAMRole`, so this condition always applies. When Amazon EMR uses the default role because `EnableApplicationScopedIAMRole` is `false`, this condition doesn't constrain which role Amazon EMR uses. In that case, control access through the caller's permissions for `AddJobFlowSteps`, `GetClusterSessionCredentials`, and `StartSession` on the cluster.
 
 ### Establish trust between runtime roles and Amazon EMR clusters
 <a name="external-id"></a>

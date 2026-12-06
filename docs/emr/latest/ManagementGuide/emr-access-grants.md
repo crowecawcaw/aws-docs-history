@@ -50,6 +50,7 @@ Take note of the following behaviors and limitations when you use S3 Access Gran
   + AWS CLI requests to Amazon S3 that use IAM roles
   + S3 access through the open-source S3A protocol
 + The `fallbackToIAM` option isn't supported for EMR clusters that use trusted identity propagation with IAM Identity Center.
++ Simplified trusted identity propagation also works with S3 Access Grants on Amazon EMR on EC2 release 8.2 and higher. For more information, see [Simplified trusted identity propagation](emr-tip-simplified.md).
 + [S3 Access Grants with AWS Lake Formation](#emr-access-grants-lf) is only supported with Amazon EMR clusters that run on Amazon EC2.
 
 ### Behavioral considerations

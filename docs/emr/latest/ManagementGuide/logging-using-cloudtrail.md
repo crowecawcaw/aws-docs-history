@@ -10,6 +10,9 @@ Every event or log entry contains information about who generated the request. T
 + Whether the request was made with temporary security credentials for a role or federated user.
 + Whether the request was made by another AWS service.
 
+**Note**  
+For workloads that use simplified trusted identity propagation, CloudTrail records the identity of the individual user that Amazon EMR runs the workload on behalf of. For more information, see [Audit access with simplified trusted identity propagation](emr-tip-simplified-auditing.md).
+
 CloudTrail is active in your AWS account when you create the account and you automatically have access to the CloudTrail **Event history**. The CloudTrail **Event history** provides a viewable, searchable, downloadable, and immutable record of the past 90 days of recorded management events in an AWS Region. For more information, see [Working with CloudTrail Event history](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html) in the *AWS CloudTrail User Guide*. There are no CloudTrail charges for viewing the **Event history**.
 
 For an ongoing record of events in your AWS account past 90 days, create a trail or a [CloudTrail Lake](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake.html) event data store.

@@ -4,6 +4,9 @@
 
 With Amazon EMR releases 6.15.0 and higher, you can use identities from AWS IAM Identity Center to authenticate with an Amazon EMR cluster. The following sections provides a conceptual overview, prerequisites, and steps required to launch an EMR cluster with Identity Center integration.
 
+**Note**  
+This topic describes the earlier version of trusted identity propagation. We recommend simplified trusted identity propagation, which requires no IAM Identity Center application, uses a trusted session tag instead of OAuth scopes, and also supports workforce users who reach AWS through IAM federation. Simplified trusted identity propagation is supported on Amazon EMR on EC2 release 8.2 and higher. For more information, see [Simplified trusted identity propagation](emr-tip-simplified.md).
+
 **Topics**
 + [Overview](#emr-idc-overview)
 + [Features and benefits](#emr-idc-features)

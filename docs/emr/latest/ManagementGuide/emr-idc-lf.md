@@ -4,6 +4,9 @@
 
 You can integrate [AWS Lake Formation](https://docs.aws.amazon.com/lake-formation/latest/dg/) with your AWS IAM Identity Center enabled EMR cluster.
 
+**Note**  
+When the security configuration sets `AuthorizedSessionTagValue`, the trust policy of the IAM role for Identity Center must allow `sts:TagSession` (release 8.2 and higher). Without it, fine-grained access control jobs fail with a Lake Formation access denied error after the Identity Center instance moves to the simplified experience. For the role and its trust policy, see [Create an IAM role for Identity Center](emr-idc-start.md#emr-idc-start-role).
+
 First, be sure you have an Identity Center instance set up in the same Region as your cluster. For more information, see [Create an Identity Center instance](emr-idc-start.md#emr-idc-start-instance). You can find the instance ARN in the IAM Identity Center console when you view the instance details, or use the following command to view details for all your instances from the CLI:
 
 ```bash,sh,zsh

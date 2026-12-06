@@ -7,6 +7,9 @@
 
 This tutorial demonstrates how to use TIP identity with EMR on EC2 cluster to propagate user identities from IAM Identity Center (IDC) to AWS Lake Formation for data access authorization based on TIP identity. The IDC user will use EMR-Studio to run analysis on the Parquet table. We will see permission management using Named Data Catalog Resource as well with Tag based permission. In this tutorial we grant access to the table to IDC user **aws-dataengineer** using Named Catalog method and IDC user **aws-datanalyst** using LF-Tag based method.
 
+**Note**  
+This tutorial uses the earlier version of trusted identity propagation. We recommend simplified trusted identity propagation. For more information, see [Simplified trusted identity propagation](emr-tip-simplified.md).
+
 In this tutorial, we grant access to the table using two methods:
 + Named Catalog method for IDC user **aws-dataengineer**
 + LF-Tag based method for IDC user **aws-datanalyst**

@@ -67,18 +67,19 @@ When you create the role, use the following permissions policy:
 }
 ```
 
-The trust policy for this role allows the InstanceProfile role to let it assume the role.
+The trust policy for this role allows the InstanceProfile role to let it assume the role and tag the session.
 
 ```bash,sh,zsh
 {
     "Sid": "AssumeRole",
     "Effect": "Allow",
     "Principal": {
-        "AWS": "arn:aws:iam::12345678912:role/EMR_EC2_DefaultRole"
+        "AWS": "arn:aws:iam::{{123456789012}}:role/EMR_EC2_DefaultRole"
     },
     "Action": [
         "sts:AssumeRole",
-        "sts:SetContext"
+        "sts:SetContext",
+        "sts:TagSession"
     ]
 }
 ```

@@ -122,7 +122,7 @@ The following Amazon EMR features are currently not available in an Amazon EMR c
 + Persistent application user interfaces
 + One-click access to persistent application user interfaces is currently not available for Amazon EMR clusters with multiple primary nodes or for Amazon EMR clusters integrated with AWS Lake Formation.
 + Runtime role-based access control. For more information, see [Additional considerations](emr-steps-runtime-roles.md#emr-steps-runtime-roles-considerations) in [Runtime roles for Amazon EMR steps](emr-steps-runtime-roles.md).
-+ Amazon EMR integration with AWS IAM Identity Center (trusted identity propagation). For more information, see [Integrate Amazon EMR with AWS IAM Identity Center](emr-idc.md).
++ Amazon EMR integration with AWS IAM Identity Center (trusted identity propagation), including simplified trusted identity propagation. For more information, see [Integrate Amazon EMR with AWS IAM Identity Center](emr-idc.md) and [Simplified trusted identity propagation](emr-tip-simplified.md).
 
 **Note**  
  To use Kerberos authentication in your cluster, you must configure an external KDC.  

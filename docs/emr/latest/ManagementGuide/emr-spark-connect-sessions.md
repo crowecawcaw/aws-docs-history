@@ -288,5 +288,5 @@ Consider the following when using Spark Connect sessions on Amazon EMR:
 + `spark.stop()` only closes the local client connection. The session continues running on the cluster until you call `TerminateSession` or the idle timeout expires.
 + High Availability (HA) clusters with multiple primary nodes are not supported for Spark Connect sessions.
 + Python UDFs may fail with a `No module named 'pyspark'` error because the Python worker process spawned by the executor JVM starts without `pyspark` on its `PYTHONPATH`. To work around this, set the executor `PYTHONPATH` to include `pyspark` when you start the session, for example by passing `spark.executorEnv.PYTHONPATH` in the session engine configuration.
-+ Trusted Identity Propagation (TIP) is not supported for Spark Connect sessions.
-+ Fine-grained access control (FGAC) through Lake Formation is not supported for Spark Connect sessions in this release.
++ Simplified trusted identity propagation is supported for Spark Connect sessions on Amazon EMR on EC2 release 8.2 and higher. The earlier version of trusted identity propagation does not support Spark Connect sessions. For more information, see [Simplified trusted identity propagation](emr-tip-simplified.md).
++ On Amazon EMR release 8.2 and higher, Spark Connect sessions support fine-grained access control through Lake Formation. Earlier releases don't support fine-grained access control for Spark Connect sessions. For instructions on setting up Lake Formation, see [Enable Lake Formation with Amazon EMR](emr-lf-enable.md).

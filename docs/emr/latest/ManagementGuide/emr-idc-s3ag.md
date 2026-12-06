@@ -19,7 +19,7 @@ Use the following AWS CLI command to create a new instance named `{{MyInstance}}
 
 ```bash,sh,zsh
 aws s3control-access-grants create-access-grants-instance \
---account-id {{12345678912}} \
+--account-id {{111122223333}} \
 --identity-center-arn "{{identity-center-instance-arn}}" \
 ```
 
@@ -27,7 +27,7 @@ Then, create an S3 Access Grants location, replacing the red values with your ow
 
 ```bash,sh,zsh
 aws s3control-access-grants create-access-grants-location \
---account-id {{12345678912}} \
+--account-id {{111122223333}} \
 --location-scope s3:// \
 --iam-role-arn "{{access-grant-role-arn}}" \
 --region {{aa-example-1}}
@@ -43,7 +43,7 @@ Finally, create the grants for the identities that have access to your cluster:
 
 ```bash,sh,zsh
 aws s3control-access-grants create-access-grant \
---account-id {{12345678912}} \
+--account-id {{111122223333}} \
 --access-grants-location-id "default" \
 --access-grants-location-configuration S3SubPrefix="{{s3-bucket-prefix}}"
 --permission READ \

@@ -5,10 +5,13 @@
 User background sessions enable long-running analytics and machine learning workloads to continue even after the user has logged off from their notebook interface. Starting with EMR on EC2 release 7.11, this capability is available through EMR-EC2's trusted identity propagation feature. The following sections explains the configuration options and behaviors for user background sessions.
 
 **Note**  
+This content applies to the earlier version of trusted identity propagation. With simplified trusted identity propagation, background sessions are controlled at the IAM Identity Center instance level, and the `EnableUserBackgroundSession` security configuration field is not used. For more information, see [Background sessions and identity lifetime](emr-tip-simplified-get-started.md#emr-tip-simplified-background-sessions).
+
+**Note**  
 User background session settings only affect Spark workloads launched through SageMaker Unified Studio. Changes to this setting apply to new Livy sessions—existing active sessions remain unaffected.
 
 ## Configure user background sessions
-<a name="w2aac34c29c15b7"></a>
+<a name="w2aac34c31c17b9"></a>
 
 User background sessions must be enabled at two levels for proper functionality:
 
@@ -17,7 +20,7 @@ User background sessions must be enabled at two levels for proper functionality:
 1. **EMR cluster level** (configured by EMR cluster administrators)
 
 ### Enable user background sessions for Amazon EMR
-<a name="w2aac34c29c15b7b7"></a>
+<a name="w2aac34c31c17b9b7"></a>
 
 To enable user background sessions for you must set the `userBackgroundSessionsEnabled` parameter to `true` in the `identityCenterConfiguration` when creating EMR security configuration.
 
@@ -45,7 +48,7 @@ aws emr create-security-configuration --name "idc-userBackgroundSession-enabled-
 		"IdentityCenterInstanceARN": {{"arn:aws:sso:::instance/ssoins-123xxxxxxxxxx789"}},
 		"IdentityCenterApplicationAssigmentRequired": false,
 		"EnableUserBackgroundSession": true,
-		"IAMRoleForEMRIdentityCenterApplicationARN": "arn:aws:iam::{{12345678912}}:role/{{YOUR_ROLE}}"
+		"IAMRoleForEMRIdentityCenterApplicationARN": "arn:aws:iam::{{111122223333}}:role/{{YOUR_ROLE}}"
 		}
 	},\
 	"AuthorizationConfiguration": {

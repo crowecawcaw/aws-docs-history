@@ -7,6 +7,9 @@
 
 This tutorial demonstrates how to use trusted-identity with an EMR on EC2 cluster to propagate user identities to AWS Lake Formation for data-access authorization for Iceberg tables. The IDC user will use EMR-Studio to run analysis on the table. We will see permission management using Named Data Catalog Resource as well with Tag Based permission. In this tutorial we grant access to the Iceberg table to the IAM Identity Center user *aws-dataengineer* using Named Catalog method and IDC user *aws-datanalyst* using the LF-Tag based method.
 
+**Note**  
+This tutorial uses the earlier version of trusted identity propagation. We recommend simplified trusted identity propagation. For more information, see [Simplified trusted identity propagation](emr-tip-simplified.md).
+
 ### Prerequisites
 <a name="identity-federation-iceberg-prereqs"></a>
 
