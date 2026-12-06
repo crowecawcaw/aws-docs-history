@@ -6,7 +6,7 @@ To contribute to this user guide, choose the **Edit this page on GitHub** link t
 
 # Grant Kubernetes workloads access to AWS using Kubernetes Service Accounts
 
-A Kubernetes service account provides an identity for processes that run in a Pod. For more information see [Managing Service Accounts](https://kubernetes.io/docs/reference/access-authn-authz/service-accounts-admin) in the Kubernetes documentation. If your Pod needs access to AWS services, you can map the service account to an AWS Identity and Access Management identity to grant that access. For more information, see [IAM roles for service accounts](iam-roles-for-service-accounts.md) or [Learn how EKS Pod Identity grants pods access to AWS services](pod-identities.md).
+A Kubernetes service account provides an identity for processes that run in a Pod. For more information see [Managing Service Accounts](https://kubernetes.io/docs/reference/access-authn-authz/service-accounts-admin) in the Kubernetes documentation. If your Pod needs access to AWS services, you can map the service account to an AWS Identity and Access Management identity to grant that access. For more information, see [IAM roles for service accounts](iam-roles-for-service-accounts.md) or [Learn how EKS Pod Identity grants pods access to AWS services](pod-identities.md). To give a workload its own verifiable identity that it can use inside and outside AWS, see [Give agents and workloads in EKS a verifiable identity with IAM for agents](pod-identity-workload-identity.md).
 
 ## Service account tokens
 <a name="service-account-tokens"></a>

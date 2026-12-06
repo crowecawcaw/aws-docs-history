@@ -40,7 +40,6 @@ The following table lists the minimum CoreDNS Add-on version required for each K
 | 1.34 | v1.13.2-eksbuild.24 | 
 | 1.33 | v1.12.4-eksbuild.31 | 
 | 1.32 | v1.11.4-eksbuild.53 | 
-| 1.31 | v1.11.4-eksbuild.53 | 
 
 ### Configuring CoreDNS autoscaling in the AWS Management Console
 <a name="coredns-autoscaling-console"></a>

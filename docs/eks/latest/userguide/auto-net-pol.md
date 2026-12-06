@@ -198,17 +198,17 @@ On IPv6 clusters, network policies don’t filter a pod’s IPv4 egress. Pods on
 
 1. The platform team applies a DNS-based policy to the EKS cluster.
 
-1. The Network Policy Controller is responsible for monitoring the creation of policies within the cluster and then reconciling policy endpoints. In this use case, the network policy controller instructs the node agent to filter DNS requests based on the allow-listed domains in the created policy. Domain names are allow-listed using the FQDN or a domain name that matches a pattern defined in the Kubernetes resource configuration.
+1. The Network Policy Controller monitors the creation of policies within the cluster and reconciles policy endpoints. In this use case, the network policy controller instructs the node agent to track DNS responses for the allow-listed domains in the created policy. You allow-list domain names by using the FQDN or a domain name pattern defined in the Kubernetes resource configuration.
 
-1. Workload A attempts to resolve the IP for a cluster-external endpoint. The DNS request first goes through a proxy that filters such requests based on the allow list applied through the network policy.
+1. Workload A attempts to resolve the IP for a cluster-external endpoint. The DNS request first goes through a proxy that checks the requested domain name against the allow list applied through the network policy.
 
-1. After the DNS request goes through the DNS filter allow list, the proxy forwards it to CoreDNS,
+1. The proxy forwards the DNS request to CoreDNS whether or not the domain name is on the allow list. The proxy doesn’t block DNS requests, so don’t rely on DNS-based rules to filter DNS queries.
 
-1. CoreDNS in turn sends the request to the External DNS Resolver (Amazon Route 53 Resolver) to get the list of IP addresses behind the domain name.
+1. CoreDNS in turn sends the request to the upstream DNS server set in your VPC’s DHCP options set to get the list of IP addresses behind the domain name. By default, this is the Amazon Route 53 Resolver.
 
-1. The resolved IPs with TTL are returned in the response to the DNS request. These IPs are then written in an eBPF map which is used in the next step for IP layer enforcement.
+1. The DNS response returns the resolved IPs with their time to live (TTL). If the domain name is on the allow list, the proxy writes these IPs to an eBPF map, which the next step uses for IP layer enforcement. The proxy doesn’t write IPs for other domain names to the map.
 
-1. The eBPF probes attached to the Pod veth interface will then filter egress traffic from Workload A to the cluster-external endpoint based on the rules in place. This ensures pods can only send cluster-external traffic to the IPs of allow listed domains. The validity of these IPs is based on the TTL retrieved from the External DNS Resolver (Amazon Route 53 Resolver).
+1. The eBPF probes attached to the Pod `veth` interface then filter egress traffic from Workload A to the cluster-external endpoint based on the rules in place. This ensures pods can only send cluster-external traffic to the IPs of allow-listed domains. The TTL from the upstream DNS server determines how long these IPs stay valid.
 
 #### Using the Application Network Policy
 <a name="_using_the_application_network_policy"></a>
@@ -351,6 +351,7 @@ The network policy capabilities supported in EKS are evaluated in a specific ord
 ### Using DNS-based policies in EKS
 <a name="_using_dns_based_policies_in_eks"></a>
 + DNS based rules defined using the `ApplicationNetworkPolicy` are only applicable to workloads running in EKS Auto Mode-launched EC2 instances. If you are running a mixed mode cluster (consisting of both EKS Auto and non EKS Auto worker nodes), your DNS-based rules are only effective in the EKS Auto mode worker nodes (EC2 managed instances).
++ DNS-based rules control which IP addresses your pods can connect to. They don’t block DNS queries. Your pods can still resolve domain names that aren’t on the allow list, so DNS itself can be used as a data channel, for example by encoding data in query names or by reading TXT record answers. If your VPC uses the Amazon Route 53 Resolver, you can filter DNS queries with Route 53 Resolver DNS Firewall. For more information, see [Interaction with Amazon Route 53 DNS firewall](#auto-net-pol-dns-firewall).
 
 ### Validating your DNS policies
 <a name="_validating_your_dns_policies"></a>
@@ -359,6 +360,6 @@ The network policy capabilities supported in EKS are evaluated in a specific ord
 +  **Monitor application behavior after policy changes** - After deploying new or modified network policies to production, closely monitor application logs, error rates, and performance metrics to quickly identify any connectivity issues. Establish clear rollback procedures so you can rapidly revert policy changes if they cause unexpected application behavior or service disruptions.
 
 ### Interaction with Amazon Route 53 DNS firewall
-<a name="_interaction_with_amazon_route_53_dns_firewall"></a>
+<a name="auto-net-pol-dns-firewall"></a>
 
 EKS Admin and Network policies are evaluated first at the pod level when traffic is initiated. If an EKS network policy allows egress to a specific domain, the pod then performs a DNS query that reaches the Route 53 Resolver. At this point, Route 53 DNS Firewall rules are evaluated. If DNS Firewall blocks the domain query, DNS resolution fails and the connection cannot be established, even though the EKS network policy allowed it. This creates complementary security layers: EKS DNS-based network policies provide pod-level egress control for application-specific access requirements and multi-tenant security boundaries, while DNS Firewall provides VPC-wide protection against known malicious domains and enforces organization-wide blocklists.

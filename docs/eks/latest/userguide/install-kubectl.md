@@ -91,16 +91,6 @@ Procedure:
      ```bash
      curl -O https://s3.us-west-2.amazonaws.com/amazon-eks/1.32.13/2026-07-05/bin/darwin/amd64/kubectl
      ```
-   + Kubernetes `1.31` 
-
-     ```bash
-     curl -O https://s3.us-west-2.amazonaws.com/amazon-eks/1.31.14/2026-07-05/bin/darwin/amd64/kubectl
-     ```
-   + Kubernetes `1.30` 
-
-     ```bash
-     curl -O https://s3.us-west-2.amazonaws.com/amazon-eks/1.30.14/2026-07-05/bin/darwin/amd64/kubectl
-     ```
 
 1. (Optional) Verify the downloaded binary with the `SHA-256` checksum for your binary.
 
@@ -129,16 +119,6 @@ Procedure:
 
         ```bash
         curl -O https://s3.us-west-2.amazonaws.com/amazon-eks/1.32.13/2026-07-05/bin/darwin/amd64/kubectl.sha256
-        ```
-      + Kubernetes `1.31` 
-
-        ```bash
-        curl -O https://s3.us-west-2.amazonaws.com/amazon-eks/1.31.14/2026-07-05/bin/darwin/amd64/kubectl.sha256
-        ```
-      + Kubernetes `1.30` 
-
-        ```bash
-        curl -O https://s3.us-west-2.amazonaws.com/amazon-eks/1.30.14/2026-07-05/bin/darwin/amd64/kubectl.sha256
         ```
 
    1. Check the `SHA-256` checksum for your downloaded binary.
@@ -205,16 +185,6 @@ Procedure:
      ```bash
      curl -O https://s3.us-west-2.amazonaws.com/amazon-eks/1.32.13/2026-07-05/bin/linux/amd64/kubectl
      ```
-   + Kubernetes `1.31` 
-
-     ```bash
-     curl -O https://s3.us-west-2.amazonaws.com/amazon-eks/1.31.14/2026-07-05/bin/linux/amd64/kubectl
-     ```
-   + Kubernetes `1.30` 
-
-     ```bash
-     curl -O https://s3.us-west-2.amazonaws.com/amazon-eks/1.30.14/2026-07-05/bin/linux/amd64/kubectl
-     ```
 
 1. (Optional) Verify the downloaded binary with the `SHA-256` checksum for your binary.
 
@@ -243,16 +213,6 @@ Procedure:
 
         ```bash
         curl -O https://s3.us-west-2.amazonaws.com/amazon-eks/1.32.13/2026-07-05/bin/linux/amd64/kubectl.sha256
-        ```
-      + Kubernetes `1.31` 
-
-        ```bash
-        curl -O https://s3.us-west-2.amazonaws.com/amazon-eks/1.31.14/2026-07-05/bin/linux/amd64/kubectl.sha256
-        ```
-      + Kubernetes `1.30` 
-
-        ```bash
-        curl -O https://s3.us-west-2.amazonaws.com/amazon-eks/1.30.14/2026-07-05/bin/linux/amd64/kubectl.sha256
         ```
 
    1. Check the `SHA-256` checksum for your downloaded binary with one of the following commands.
@@ -327,16 +287,6 @@ Procedure:
      ```bash
      curl -O https://s3.us-west-2.amazonaws.com/amazon-eks/1.32.13/2026-07-05/bin/linux/arm64/kubectl
      ```
-   + Kubernetes `1.31` 
-
-     ```bash
-     curl -O https://s3.us-west-2.amazonaws.com/amazon-eks/1.31.14/2026-07-05/bin/linux/arm64/kubectl
-     ```
-   + Kubernetes `1.30` 
-
-     ```bash
-     curl -O https://s3.us-west-2.amazonaws.com/amazon-eks/1.30.14/2026-07-05/bin/linux/arm64/kubectl
-     ```
 
 1. (Optional) Verify the downloaded binary with the `SHA-256` checksum for your binary.
 
@@ -365,16 +315,6 @@ Procedure:
 
         ```bash
         curl -O https://s3.us-west-2.amazonaws.com/amazon-eks/1.32.13/2026-07-05/bin/linux/arm64/kubectl.sha256
-        ```
-      + Kubernetes `1.31` 
-
-        ```bash
-        curl -O https://s3.us-west-2.amazonaws.com/amazon-eks/1.31.14/2026-07-05/bin/linux/arm64/kubectl.sha256
-        ```
-      + Kubernetes `1.30` 
-
-        ```bash
-        curl -O https://s3.us-west-2.amazonaws.com/amazon-eks/1.30.14/2026-07-05/bin/linux/arm64/kubectl.sha256
         ```
 
    1. Check the `SHA-256` checksum for your downloaded binary with one of the following commands.
@@ -450,16 +390,6 @@ Procedure:
      ```bash
      curl.exe -O https://s3.us-west-2.amazonaws.com/amazon-eks/1.32.13/2026-07-05/bin/windows/amd64/kubectl.exe
      ```
-   + Kubernetes `1.31` 
-
-     ```bash
-     curl.exe -O https://s3.us-west-2.amazonaws.com/amazon-eks/1.31.14/2026-07-05/bin/windows/amd64/kubectl.exe
-     ```
-   + Kubernetes `1.30` 
-
-     ```bash
-     curl.exe -O https://s3.us-west-2.amazonaws.com/amazon-eks/1.30.14/2026-07-05/bin/windows/amd64/kubectl.exe
-     ```
 
 1. (Optional) Verify the downloaded binary with the `SHA-256` checksum for your binary.
 
@@ -488,16 +418,6 @@ Procedure:
 
         ```bash
         curl.exe -O https://s3.us-west-2.amazonaws.com/amazon-eks/1.32.13/2026-07-05/bin/windows/amd64/kubectl.exe.sha256
-        ```
-      + Kubernetes `1.31` 
-
-        ```bash
-        curl.exe -O https://s3.us-west-2.amazonaws.com/amazon-eks/1.31.14/2026-07-05/bin/windows/amd64/kubectl.exe.sha256
-        ```
-      + Kubernetes `1.30` 
-
-        ```bash
-        curl.exe -O https://s3.us-west-2.amazonaws.com/amazon-eks/1.30.14/2026-07-05/bin/windows/amd64/kubectl.exe.sha256
         ```
 
    1. Check the `SHA-256` checksum for your downloaded binary.

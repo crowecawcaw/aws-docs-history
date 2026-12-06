@@ -23,6 +23,24 @@ G7 support in EKS Auto Mode is available on all Kubernetes versions that EKS Aut
 
 For more information, see [EKS Auto Mode supported instance reference](automode-learn-instances.md#auto-supported-instances) and [Deploy an accelerated workload](auto-accelerated.md).
 
+## November 17, 2026
+<a name="_november_17_2026"></a>
+
+ **Feature**: EKS Auto Mode resource optimization is now available in preview. Resource optimization recommends CPU and memory requests for your Deployments and StatefulSets based on the usage it observes for each container. You turn it on by creating a `ClusterResourceOptimizationPolicy`, which selects namespaces and workloads and sets a mode for them:
++  `Recommend` (default): Resource optimization produces recommendations and doesn’t change any Pod.
++  `Apply`: Resource optimization also resizes running Pods in place to match its recommendations. It never edits the Pod template, so GitOps tools such as Argo CD and Flux don’t detect drift.
+
+Resource optimization requires Kubernetes version 1.36 or later and is available at no additional charge. It is available in the following AWS Regions:
++ US East (N. Virginia) (`us-east-1`)
++ US East (Ohio) (`us-east-2`)
++ US West (Oregon) (`us-west-2`)
++ Europe (Frankfurt) (`eu-central-1`)
++ Europe (Ireland) (`eu-west-1`)
++ Asia Pacific (Seoul) (`ap-northeast-2`)
++ Asia Pacific (Tokyo) (`ap-northeast-1`)
+
+For more information, see [Rightsize workloads with resource optimization](auto-resource-optimization.md) and [Turn on and configure EKS Auto Mode resource optimization](auto-ro-enable.md).
+
 ## November 9, 2026
 <a name="_november_9_2026"></a>
 

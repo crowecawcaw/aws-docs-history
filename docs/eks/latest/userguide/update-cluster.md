@@ -30,7 +30,7 @@ To learn more about what goes into a cluster update, see [Best Practices for Clu
 
 ## Considerations for Amazon EKS Auto Mode
 <a name="_considerations_for_amazon_eks_auto_mode"></a>
-+ The compute capability of Amazon EKS Auto Mode controls the Kubernetes version of nodes. After you upgrade the control plane, EKS Auto Mode will begin incrementally updating managed nodes. EKS Auto Mode respects pod disruption budgets.
++ The compute capability of Amazon EKS Auto Mode controls the Kubernetes version of nodes. After you upgrade the control plane, EKS Auto Mode marks the existing nodes as drifted and incrementally replaces them with nodes that run the new Kubernetes version. EKS Auto Mode respects NodePool disruption budgets and pod disruption budgets during the replacement. For details, see [Update the Kubernetes Version of an EKS Auto Mode cluster](auto-upgrade.md).
 + You do not have to manually upgrade the capabilities of Amazon EKS Auto Mode, including the compute autoscaling, block storage, and load balancing capabilities.
 
 **Note**  
