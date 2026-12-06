@@ -75,7 +75,7 @@ Follow the steps in this section to deploy your template and create a stack.
 1. Choose **Submit** to launch your stack.
 
 **Note**  
-CloudFormation automatically validates your template before provisioning resources. If validation detects errors such as invalid property syntax or resource name conflicts, the stack creation stops before any resources are provisioned. To review validation results, open the stack's **Events** tab and choose the operation ID. On the Operation view page, choose the **Deployment validations** tab.
+CloudFormation automatically validates your template before provisioning resources. If validation detects errors such as invalid property syntax or resource name conflicts, the stack creation stops before any resources are provisioned. To review validation results, open the stack's **Events** tab and choose the operation ID. On the Operation view page, choose the **Validation results** tab.
 
 CloudFormation will then proceed to create all the resources defined in the template.
 

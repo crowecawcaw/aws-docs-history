@@ -4,6 +4,8 @@
 
 With pre-deployment validation, you can identify and resolve potential deployment issues before CloudFormation provisions resources. Pre-deployment validation runs automatically on Create Stack, Update Stack, and Create Change Set operations, catching common errors in seconds.
 
+Data protection and business continuity controls also check stack operations before any resource changes, and their findings appear with validation results. The `DisableValidation` parameter skips both early validation and the data protection and business continuity controls. For more information, see [Data protection and business continuity controls](https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/aws-managed-proactive-controls.html) in the *CloudFormation Hooks User Guide*.
+
 **Topics**
 + [How pre-deployment validation works](#validate-stack-deployments-how-it-works)
 + [Considerations](#validate-stack-deployments-considerations)
@@ -91,7 +93,7 @@ Pre-deployment validation runs automatically on CreateStack and UpdateStack oper
 
 1. If validation detects errors, the operation stops before provisioning begins. The stack status reflects the validation failure.
 
-1. To review validation results, open the stack's **Events** tab and choose the operation ID—or choose the link in the banner or the **Status reason** column. The Operation view page opens directly on the **Deployment validations** tab, which shows validation details, including Logical ID, Resource type, Validation type, Mode, and Status reason.
+1. To review validation results, open the stack's **Events** tab and choose the operation ID—or choose the link in the banner or the **Status reason** column. The Operation view page opens directly on the **Validation results** tab, which shows validation details, including Logical ID, Resource type, Validation type, Mode, and Status reason.
 
 1. Fix the identified issues in your template and retry the operation.
 
@@ -118,7 +120,7 @@ You can also use change sets to validate your template before deployment. Change
 
 1. On the **Review** page, choose **Create change set**.
 
-1. CloudFormation creates the change set and runs validation checks. Review the validation results in the **Deployment validation** tab.
+1. CloudFormation creates the change set and runs validation checks. Review the findings on the **Validation results** tab.
 
 1. If validation passes or you're satisfied with the warnings, choose **Execute Change set** to deploy your changes.
 

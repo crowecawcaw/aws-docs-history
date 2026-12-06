@@ -13,6 +13,7 @@ The following examples show policy statements that you could use to allow or den
 + [Deny IAM resources in stack templates](#w2aac43c23c17c15)
 + [Allow stack creation with specific resource types](#w2aac43c23c17c17)
 + [Control access based on resource-mutating API actions](#w2aac43c23c17c19)
++ [Deny use of the `DisableValidation` parameter](#iam-policy-example-deny-disable-validation)
 + [Restrict stack set operations based on Region and resource types](#resource-level-permissions-service-managed-stack-set)
 + [Allow all IaC generator operations](#iam-policy-example-for-iac-generator)
 
@@ -234,6 +235,34 @@ The following policy grants permissions to filter access by the name of a resour
 ```
 
 ------
+
+## Deny use of the `DisableValidation` parameter
+<a name="iam-policy-example-deny-disable-validation"></a>
+
+By default, any principal that is allowed to call `cloudformation:CreateStack`, `cloudformation:UpdateStack`, or `cloudformation:CreateChangeSet` can pass the `DisableValidation` parameter. The following policy denies these actions when `cloudformation:DisableValidation` is `true`. You can attach this policy to pipeline roles and AI agent roles.
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DenyProactiveControlOverride",
+      "Effect": "Deny",
+      "Action": [
+        "cloudformation:CreateStack",
+        "cloudformation:UpdateStack",
+        "cloudformation:CreateChangeSet"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "Bool": {
+          "cloudformation:DisableValidation": "true"
+        }
+      }
+    }
+  ]
+}
+```
 
 ## Restrict stack set operations based on Region and resource types
 <a name="resource-level-permissions-service-managed-stack-set"></a>

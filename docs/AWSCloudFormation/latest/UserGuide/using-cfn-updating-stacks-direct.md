@@ -11,7 +11,7 @@ When updating a stack, CloudFormation might interrupt resources or replace updat
 **Pre-deployment validation**  
 When you perform a direct stack update, CloudFormation automatically validates your template against common failure scenarios before modifying any resources. If validation detects errors, the update stops and no resources are changed.
 
-To view validation results in the console, open the stack's **Events** tab and choose the operation ID. Then choose the **Deployment validations** tab. To view results with the AWS CLI, use the [describe-events](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/describe-events.html) command. To skip validation, use the `--disable-validation` flag in the AWS CLI or set `DisableValidation` to `true` in the API call.
+To view validation results in the console, open the stack's **Events** tab and choose the operation ID. Then choose the **Validation results** tab. To view results with the AWS CLI, use the [describe-events](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/describe-events.html) command. To skip validation, use the `--disable-validation` flag in the AWS CLI or set `DisableValidation` to `true` in the API call. Findings from data protection and business continuity controls appear with validation results, and `--disable-validation` also skips the data protection and business continuity controls.
 
 **To update a stack (console)**
 

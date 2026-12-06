@@ -9,6 +9,7 @@ The table rows describing updates to the template reference content from May 201
 
 | Change | Description | Date | 
 | --- |--- |--- |
+| [AWS-managed proactive controls](doc-history.md) | CloudFormation adds AWS-managed proactive controls for data protection and business continuity that check stack operations before any resource changes. For more information, see [AWS-managed proactive controls](https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/aws-managed-proactive-controls.html) in the *CloudFormation Hooks User Guide*. | November 29, 2026 | 
 | [PDF guide available](doc-history.md) | You can now download the *AWS CloudFormation User Guide* as a PDF. | May 30, 2025 | 
 | [Moved template reference content to a new guide](doc-history.md) | CloudFormation published the *CloudFormation Template Reference Guide*. For details, see [The CloudFormation Template Reference Guide](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/link-to-reference-guide.html). | May 30, 2025 | 
 | [IaC generator supports partial scanning](doc-history.md) | You can now choose specific resource types to scan for, making it easier to generate Infrastructure-as-Code (IaC) templates from your existing resources. For more information, see [Start a resource scan with CloudFormation IaC generator](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/iac-generator-start-resource-scan.html). | March 27, 2025 | 

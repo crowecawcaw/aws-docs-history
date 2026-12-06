@@ -177,6 +177,9 @@ The following list describes the CloudFormation-specific conditions. These condi
 `cloudformation:ChangeSetName`  
 An CloudFormation change set name that you want to associate with a policy. Use this condition to control which change sets users can execute or delete.
 
+`cloudformation:DisableValidation`  
+Whether the request disables pre-deployment validation and data protection and business continuity controls. Use this condition to control which users can skip them when they create or update stacks or create change sets.
+
 `cloudformation:ImportResourceTypes`  
 The template resource types that you want to associate with a policy, such as `AWS::EC2::Instance`. Use this condition to control which resource types users can work with when they import resources into a stack. This condition is checked against the resource types that users declare in the `ResourcesToImport` parameter, which is currently supported only for AWS CLI and API requests. When using this parameter, you must specify all the resource types you want users to control during import operations. For more information about the `ResourcesToImport` parameter, see the [CreateChangeSet](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_CreateChangeSet.html) action in the *AWS CloudFormation API Reference*.  
 For a list of possible `ResourcesToImport`, see [Resource type support](resource-import-supported-resources.md).  

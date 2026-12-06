@@ -129,7 +129,8 @@ CloudFormation property-level change sets does not resolve cross-stack reference
   ```
 
 **Note**  
-In addition to property syntax validation and resource name conflict detection, change set creation checks for service quota limits, Recorder conflicts, and ECR repository delete readiness. These checks operate in WARN mode – CloudFormation creates the change set successfully, but warnings indicate potential issues. We recommend that you address these issues before you execute the change set.
+In addition to property syntax validation and resource name conflict detection, change set creation checks for service quota limits, Recorder conflicts, and ECR repository delete readiness. These checks operate in WARN mode – CloudFormation creates the change set successfully, but warnings indicate potential issues. We recommend that you address these issues before you execute the change set.  
+Findings from data protection and business continuity controls appear with validation results, and `--disable-validation` also skips the data protection and business continuity controls.
 
 **Express mode**  
 To create a change set that uses express mode, add the `--deployment-config` parameter:
