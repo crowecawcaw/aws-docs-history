@@ -6,10 +6,23 @@ This page lists the current and previous versions of AWS Elastic Beanstalk's Rub
 
 See the [Supported platforms](platforms-supported.md) page for information on the latest version of each platform supported by Elastic Beanstalk. Detailed release notes are available for recent releases at [AWS Elastic Beanstalk Release Notes](https://docs.aws.amazon.com/elasticbeanstalk/latest/relnotes/). 
 
-## November 19, 2026 – present
+## December 4, 2026 – present
+<a name="platform-history-2026-12-04"></a>
+
+The following Elastic Beanstalk platform versions for Ruby have been current since December 4, 2026:
+
+
+
+|  Platform Version and *Solution Stack Name*   |  AMI  |  Language  |  Package Manager  |  Application Server  |  AWS X-Ray  |  Proxy Server  | 
+| --- | --- | --- | --- | --- | --- | --- | 
+|  ** Ruby 4.0 AL2023 version 4.15.5** <br /> * 64bit Amazon Linux 2023 v4.15.5 running Ruby 4.0 *  | 2023.12.20261127 | Ruby 4.0.10 | RubyGems 4.0.20 | Puma 8.1.4 | 3.7.2 | nginx 1.30.7 | 
+|  ** Ruby 3.4 AL2023 version 4.15.5** <br /> * 64bit Amazon Linux 2023 v4.15.5 running Ruby 3.4 *  | 2023.12.20261127 | Ruby 3.4.13-p195 | RubyGems 3.6.9 | Puma 8.1.4 | 3.7.2 | nginx 1.30.7 | 
+|  ** Ruby 3.3 AL2023 version 4.15.5** <br /> * 64bit Amazon Linux 2023 v4.15.5 running Ruby 3.3 *  | 2023.12.20261127 | Ruby 3.3.14-p208 | RubyGems 3.5.22 | Puma 8.1.4 | 3.7.2 | nginx 1.30.7 | 
+
+## November 19, 2026 – December 3, 2026
 <a name="platform-history-2026-11-19"></a>
 
-The following Elastic Beanstalk platform versions for Ruby have been current since November 19, 2026:
+The following Elastic Beanstalk platform versions for Ruby were current between November 19, 2026 and December 3, 2026:
 
 
 

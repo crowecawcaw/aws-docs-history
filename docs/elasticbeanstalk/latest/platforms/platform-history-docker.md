@@ -8,10 +8,22 @@ For Docker platform versions that were current earlier than September 25, 2017, 
 
 See the [Supported platforms](platforms-supported.md) page for information on the latest version of each platform supported by Elastic Beanstalk. Detailed release notes are available for recent releases at [AWS Elastic Beanstalk Release Notes](https://docs.aws.amazon.com/elasticbeanstalk/latest/relnotes/). 
 
-## November 19, 2026 – present
+## December 4, 2026 – present
+<a name="platform-history-2026-12-04"></a>
+
+The following Elastic Beanstalk platform versions for Single Container Docker have been current since December 4, 2026:
+
+
+
+|  Platform Version and *Solution Stack Name*   |  AMI  |  ECS Agent  |  Docker  |  Docker Compose  |  Proxy Server  | 
+| --- | --- | --- | --- | --- | --- | 
+|  ** Docker AL2023 version 4.14.5** <br /> * 64bit Amazon Linux 2023 v4.14.5 running Docker *  | 2023.12.20261127 |  | 25.0.18 | 5.8.1 | nginx 1.30.7 | 
+|  ** ECS AL2023 version 4.8.5** <br /> * 64bit Amazon Linux 2023 v4.8.5 running ECS *  | 2023.12.20261127 | 1.108.3 | 25.0.18 |  |  | 
+
+## November 19, 2026 – December 3, 2026
 <a name="platform-history-2026-11-19"></a>
 
-The following Elastic Beanstalk platform versions for Single Container Docker have been current since November 19, 2026:
+The following Elastic Beanstalk platform versions for Single Container Docker were current between November 19, 2026 and December 3, 2026:
 
 
 

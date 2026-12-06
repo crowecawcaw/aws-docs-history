@@ -6,10 +6,24 @@ This page lists the current and previous versions of AWS Elastic Beanstalk's PHP
 
 See the [Supported platforms](platforms-supported.md) page for information on the latest version of each platform supported by Elastic Beanstalk. Detailed release notes are available for recent releases at [AWS Elastic Beanstalk Release Notes](https://docs.aws.amazon.com/elasticbeanstalk/latest/relnotes/). 
 
-## November 19, 2026 – present
+## December 4, 2026 – present
+<a name="platform-history-2026-12-04"></a>
+
+The following Elastic Beanstalk platform versions for PHP have been current since December 4, 2026:
+
+
+
+|  Platform Version and *Solution Stack Name*   |  AMI  |  Language  |  Package Manager  |  Proxy Server  | 
+| --- | --- | --- | --- | --- | 
+|  ** PHP 8.5 AL2023 version 4.14.5** <br /> * 64bit Amazon Linux 2023 v4.14.5 running PHP 8.5 *  | 2023.12.20261127 | PHP 8.5.13 | Composer 2.11.3, PIE 1.6.1 | nginx 1.30.7 (default), Apache 2.4.71 | 
+|  ** PHP 8.4 AL2023 version 4.14.5** <br /> * 64bit Amazon Linux 2023 v4.14.5 running PHP 8.4 *  | 2023.12.20261127 | PHP 8.4.28 | Composer 2.11.3, PIE 1.6.1 | nginx 1.30.7 (default), Apache 2.4.71 | 
+|  ** PHP 8.3 AL2023 version 4.14.5** <br /> * 64bit Amazon Linux 2023 v4.14.5 running PHP 8.3 *  | 2023.12.20261127 | PHP 8.3.37 | Composer 2.11.3, PIE 1.6.1 | nginx 1.30.7 (default), Apache 2.4.71 | 
+|  ** PHP 8.2 AL2023 version 4.14.5** <br /> * 64bit Amazon Linux 2023 v4.14.5 running PHP 8.2 *  | 2023.12.20261127 | PHP 8.2.36 | Composer 2.11.3, PIE 1.6.1 | nginx 1.30.7 (default), Apache 2.4.71 | 
+
+## November 19, 2026 – December 3, 2026
 <a name="platform-history-2026-11-19"></a>
 
-The following Elastic Beanstalk platform versions for PHP have been current since November 19, 2026:
+The following Elastic Beanstalk platform versions for PHP were current between November 19, 2026 and December 3, 2026:
 
 
 
