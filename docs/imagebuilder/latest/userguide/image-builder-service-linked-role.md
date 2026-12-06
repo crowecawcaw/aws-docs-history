@@ -13,6 +13,10 @@ For information about other services that support service-linked roles, see [AWS
 
 Image Builder uses the **AWSServiceRoleForImageBuilder** service-linked role to allow EC2 Image Builder to access AWS resources on your behalf. The service-linked role trusts the *imagebuilder.amazonaws.com* service to assume the role.
 
+For builds that don't specify an execution role, Image Builder uses this role's permissions to launch build and test instances and to create images. It doesn't use the permissions of the principal that starts the build. Policies that deny that principal access to an AMI don't apply when the role launches instances from that AMI.
+
+Service control policies (SCPs) don't apply to the role. To control the permissions that builds use, specify an execution role. For more information, see [Your responsibility for build and test instances](data-protection.md#build-instance-trust) and [Indirect permissions with service-linked roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/using-service-linked-roles.html#create-service-linked-role-permissions-transfer) in the *IAM User Guide*.
+
 The service-linked role includes the permissions for on-demand AMI scans. Image Builder uses the service-linked role for the scan if you don't specify an execution role for the image. For more information, see [Permissions for on-demand AMI scans](integ-inspector.md#integ-inspector-ami-scan-permissions).
 
 You don't need to manually create this service-linked role. Image Builder creates the service-linked role for you when you create your first Image Builder image. This applies whether you use the AWS Management Console, the AWS CLI, AWS Tools for PowerShell, or the AWS API.

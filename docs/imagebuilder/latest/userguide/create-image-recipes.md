@@ -142,7 +142,7 @@ To provide the data values as command line parameters, refer to the parameter na
 
        Subscribe to the product before you use it as a parent image. For more information, see [AWS Marketplace integration in Image Builder](integ-marketplace.md).
 **Note**  
-When you use an AMI ID or an SSM parameter that resolves to an AMI, you must have access to that AMI in your account. The AMI must also exist in the same Region where Image Builder runs the build.
+When you use an AMI ID or an SSM parameter that resolves to an AMI, the AMI must be available to your account (your account owns it, another account shares it with you, or it's public). The AMI must also exist in the same Region where Image Builder runs the build. To control which AMIs your builds can launch from, see [Your responsibility for build and test instances](data-protection.md#build-instance-trust).
 The Linux and macOS examples specify an AMI ID, and the Windows example uses an Image Builder image ARN.
 The `parentImage` parameter accepts an AMI ID, an Image Builder image ARN, an `ssm:` parameter reference, or an AWS Marketplace product ID. If the value doesn't match one of these formats, Image Builder returns an `InvalidParameterValueException` for the `parentImage` parameter.
    + **semanticVersion** (string, required) – Enter the version number that you want to create in the format *<major>.<minor>.<patch>*. Image Builder supports automatic version incrementing for recipes, allowing you to use wildcard patterns in your recipe versions. When you create a recipe with a wildcard version such as `1.0.x`, Image Builder automatically increments the version (for example, `1.0.1`, `1.0.2`, `1.0.3`, and so on). This eliminates the need to manually track and increment recipe versions. To learn more about semantic versioning for Image Builder resources, see [Semantic versioning in Image Builder](ibhow-semantic-versioning.md).
@@ -181,7 +181,7 @@ The Linux example uses this encoded value.
 ------
 #### [ Linux ]
 
-   The base image (`parentImage` property) in the following example is an AMI. When you use an AMI, you must have access to it. The AMI must also be in the source Region, which is the Region where you run the command. Save the file as `create-image-recipe.json`, and use it in the **create-image-recipe** command. The following example shows the recipe JSON file:
+   The base image (`parentImage` property) in the following example is an AMI. The AMI must be in the source Region, which is the Region where you run the command. Save the file as `create-image-recipe.json`, and use it in the **create-image-recipe** command. The following example shows the recipe JSON file:
 
    ```json
    {
@@ -231,7 +231,7 @@ To learn more about semantic versioning for Image Builder resources, see [Semant
 ------
 #### [ macOS ]
 
-   The base image (`parentImage` property) in the following example is an AMI. When you use an AMI, you must have access to it. The AMI must also be in the source Region, which is the Region where you run the command. Save the file as `create-image-recipe.json`, and use it in the **create-image-recipe** command. The following example shows the recipe JSON file:
+   The base image (`parentImage` property) in the following example is an AMI. The AMI must be in the source Region, which is the Region where you run the command. Save the file as `create-image-recipe.json`, and use it in the **create-image-recipe** command. The following example shows the recipe JSON file:
 
    ```json
    {
@@ -309,7 +309,7 @@ The path for the JSON file should follow the appropriate convention for the base
    The settings in `additionalInstanceConfiguration` become separate parameters. For example, `systemsManagerAgent.uninstallAfterBuild` becomes `SystemsManagerAgent_UninstallAfterBuild`, and `userDataOverride` becomes `AdditionalInstanceConfiguration_UserDataOverride`. The `Component` parameter takes an array of `ComponentConfiguration` objects, and Boolean values are `$true` or `$false`.
 
 **Linux recipe**  
-The base image (`ParentImage` parameter) in this example is an AMI. When you use an AMI, you must have access to it. The AMI must also be in the source Region, which is the Region where you run the cmdlet.
+The base image (`ParentImage` parameter) in this example is an AMI. The AMI must be in the source Region, which is the Region where you run the cmdlet.
 
    Run the following cmdlet to create the recipe:
 
@@ -354,7 +354,7 @@ This example refers to the latest version of the Windows Server 2016 English Ful
    ```
 
 **macOS recipe**  
-The base image (`ParentImage` parameter) in this example is an AMI. When you use an AMI, you must have access to it. The AMI must also be in the source Region, which is the Region where you run the cmdlet.
+The base image (`ParentImage` parameter) in this example is an AMI. The AMI must be in the source Region, which is the Region where you run the cmdlet.
 
    Run the following cmdlet to create the recipe:
 
