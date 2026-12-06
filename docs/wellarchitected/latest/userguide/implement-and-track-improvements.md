@@ -1,7 +1,5 @@
 
 
-AWS Well-Architected Agent is in preview release and is subject to change.
-
 # Implement and track improvements
 
  The ideal outcome of successful implementations is a reduction in HRIs and MRIs, resulting in an improvement to the architectural health of your workload. 
@@ -18,6 +16,6 @@ AWS Well-Architected Agent is in preview release and is subject to change.
 ## Timeline
 <a name="timeline"></a>
 
- The timeline for these steps varies per organization, as every organization is different and has unique challenges. However, following successful WAFRs performed with many customers at AWS, we recommend this phase to take between 90 and 180 days. 
+ The timeline for these steps varies per organization, as every organization is different and has unique challenges. However, following successful WAFRs performed with many customers at AWS, this phase should take between 90 and 180 days. 
 
  If your list of HRIs and MRIs takes longer, re-prioritize them and come up with a shorter list so that you can start practicing the process to get some improvement. Then, repeat with your remaining items. 

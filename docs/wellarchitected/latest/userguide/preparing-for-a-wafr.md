@@ -1,7 +1,5 @@
 
 
-AWS Well-Architected Agent is in preview release and is subject to change.
-
 # Preparing for a WAFR
 
  It's important not to rush into running a Well-Architected Framework Review (WAFR) without sufficient preparation. Rushing can lead to the process taking longer than expected, which provides a less favorable outcome and makes taking action more difficult. 
@@ -21,9 +19,9 @@ AWS Well-Architected Agent is in preview release and is subject to change.
 ## Mechanisms
 <a name="mechanisms"></a>
 
- *Mechanisms* replace human best efforts with repeatable, scalable processes and tools, which are often automated, to achieve a desired outcome. A mechanism is a complete cycle where you create a tool or a process, drive its adoption, and inspect the results to make course corrections. This cycle takes controllable inputs and transforms them into ongoing outputs to address a recurring business challenge. 
+ *Mechanisms* replace human best efforts with repeatable, scalable processes and tools, which are often automated, to achieve a desired outcome. In a mechanism, controllable inputs feed a tool or process, you drive its adoption to produce ongoing outputs, and an inspection step loops back to refine the tool and make course corrections. This cycle addresses a recurring business challenge. 
 
-![Mechanisms flywheel](https://docs.aws.amazon.com/wellarchitected/latest/userguide/images/mechanism-flywheel.png)
+![Inputs feed a tool that drives adoption and outputs, with an inspection step looping back to refine the tool.](https://docs.aws.amazon.com/wellarchitected/latest/userguide/images/mechanism-flywheel.png)
 
 
  The cyclic nature of a mechanism makes it best suited for solving recurring problems or opportunities. The WAFR is a mechanism with a tool, an adoption process, and an inspection process that all operate in a complete cycle. 

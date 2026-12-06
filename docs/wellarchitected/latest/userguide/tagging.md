@@ -1,7 +1,5 @@
 
 
-AWS Well-Architected Agent is in preview release and is subject to change.
-
 # Tagging your AWS WA Tool resources
 
 To help you manage your AWS WA Tool resources, you can assign your own metadata to each resource in the form of *tags*. This topic describes tags and shows you how to create them.
@@ -35,14 +33,12 @@ You can tag new or existing AWS WA Tool resources.
 
 If you're using the AWS WA Tool console, you can apply tags to new resources when they are created or to existing resources at any time. For existing workloads you can apply tags through the **Properties** tab. For existing custom lenses, profiles, and review templates you can apply tags through the **Overview** tab. 
 
-If you're using the AWS WA Tool API, the AWS CLI, or an AWS SDK, you can apply tags to new resources using the `tags` parameter on the relevant API action or to existing resources using the `TagResource` API action. For more information, see [TagResource](https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_TagResource.html).
+If you're using the AWS WA Tool API, the AWS CLI, or an AWS SDK, you can apply tags to new resources using the `tags` parameter on the relevant API action or to existing resources using the `TagResource` API action. For more information about the `TagResource` action, see [TagResource](https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_TagResource.html).
 
 Some resource-creating actions enable you to specify tags for a resource when the resource is created. If tags cannot be applied during resource creation, the resource creation process fails. This ensures that resources you intended to tag on creation are either created with specified tags or not created at all. If you tag resources at the time of creation, you don't need to run custom tagging scripts after resource creation.
 
 The following table describes the AWS WA Tool resources that can be tagged, and the resources that can be tagged on creation.
 
-
-**Tagging support for AWS WA Tool resources**  
 
 | Resource | Supports tags | Supports tag propagation | Supports tagging on creation (AWS WA Tool API, AWS CLI, AWS SDK) | 
 | --- | --- | --- | --- | 
@@ -153,10 +149,8 @@ AWS WA Tool allows you to add or delete tags associated with your resources dire
 ## Working with tags using the API
 <a name="tag-resources-api-sdk"></a>
 
-Use the following AWS WA Tool API operations to add, update, list, and delete the tags for your resources.
+The following table lists the AWS WA Tool API operations you use to add, update, list, and delete tags for your resources.
 
-
-**Tagging support for AWS WA Tool resources**  
 
 | Task | API action | 
 | --- | --- | 

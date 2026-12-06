@@ -1,7 +1,5 @@
 
 
-AWS Well-Architected Agent is in preview release and is subject to change.
-
 # Share a workload in AWS Well-Architected Tool
 
 You can share a workload that you own with other AWS accounts, users, an organization, and organization units (OUs) in the same AWS Region.
@@ -65,4 +63,4 @@ To see who has shared access to a workload, choose **Shares** from the [View wor
 
 To prevent an entity from sharing workloads, attach a policy that denies `wellarchitected:CreateWorkloadShare` actions.
 
-You can also share custom lenses that you own with other AWS accounts, users, your organization, and OUs in the same AWS Region. For details, refer to [Sharing a custom lens in AWS WA Tool](lenses-sharing.md).
+You can also share custom lenses that you own with other AWS accounts, users, your organization, and OUs in the same AWS Region. For more information about sharing custom lenses, see [Sharing a custom lens in AWS WA Tool](lenses-sharing.md).

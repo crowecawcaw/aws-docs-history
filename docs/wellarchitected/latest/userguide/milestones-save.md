@@ -1,7 +1,5 @@
 
 
-AWS Well-Architected Agent is in preview release and is subject to change.
-
 # Saving a milestone
 
 A milestone records the current state of a workload. The owner of a workload can save a milestone at any time.

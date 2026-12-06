@@ -1,7 +1,5 @@
 
 
-AWS Well-Architected Agent is in preview release and is subject to change.
-
 # Editing a profile in AWS WA Tool
 
 **To edit a profile**

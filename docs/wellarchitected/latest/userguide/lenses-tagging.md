@@ -1,7 +1,5 @@
 
 
-AWS Well-Architected Agent is in preview release and is subject to change.
-
 # Adding tags to a custom lens in AWS WA Tool
 
 **To add tags to a custom lens**

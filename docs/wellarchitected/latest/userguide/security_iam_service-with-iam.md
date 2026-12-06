@@ -1,15 +1,13 @@
 
 
-AWS Well-Architected Agent is in preview release and is subject to change.
-
 # How AWS Well-Architected works with IAM
 
 Before you use IAM to manage access to AWS Well-Architected, learn what IAM features are available to use with AWS Well-Architected.
 
+The following table shows the IAM features you can use with AWS Well-Architected.
 
-**IAM features you can use with AWS Well-Architected**  
 
-| IAM feature | AWS Well-Architected Tool | AWS Well-Architected Agent | 
+| IAM feature | AWS Well-Architected Tool | Well-Architected optimization | 
 | --- | --- | --- | 
 | [Identity-based policies](#security_iam_service-with-iam-id-based-policies) |  Yes |  Yes | 
 | [Resource-based policies](#security_iam_service-with-iam-resource-based-policies) |  No  |  Yes | 
@@ -39,9 +37,9 @@ Resource-based policies are JSON policy documents that you attach to a resource.
 
 To enable cross-account access, you can specify an entire account or IAM entities in another account as the principal in a resource-based policy. For more information, see [Cross account resource access in IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies-cross-account-resource-access.html) in the *IAM User Guide*.
 
-The AWS Well-Architected Tool does not support resource-based policies. AWS Well-Architected Agent supports resource-based policies attached to two resource types:
-+ **Agent profile** – Use the `PutAgentProfilePolicy`, `GetAgentProfilePolicy`, and `DeleteAgentProfilePolicy` operations to manage the policy attached to an agent profile. The profile policy controls cross-account access to the profile and its child resources, such as recommendations, goals, and contexts. Only the profile owner can call these operations. The policy must be valid IAM JSON with `Allow`-only statements and no negation condition operators.
-+ **Agent recommendation** – Use the `PutAgentRecommendationPolicy`, `GetAgentRecommendationPolicy`, and `DeleteAgentRecommendationPolicy` operations to manage the policy attached to an agent recommendation.
+The AWS Well-Architected Tool does not support resource-based policies. Well-Architected optimization supports resource-based policies attached to two resource types:
++ **Optimization profile** – Use the `PutAgentProfilePolicy`, `GetAgentProfilePolicy`, and `DeleteAgentProfilePolicy` operations to manage the policy attached to an optimization profile. The profile policy controls cross-account access to the profile and its child resources, such as recommendations, goals, and contexts. Only the profile owner can call these operations. The policy must be valid IAM JSON with `Allow`-only statements and no negation condition operators.
++ **Optimization recommendation** – Use the `PutAgentRecommendationPolicy`, `GetAgentRecommendationPolicy`, and `DeleteAgentRecommendationPolicy` operations to manage the policy attached to an optimization recommendation.
 
 For details about these operations, see the *Service Authorization Reference*.
 
@@ -89,7 +87,7 @@ To specify all workloads that belong to a specific account, use the wildcard (\*
 "Resource": "arn:aws:wellarchitected:{{us-west-2}}:{{123456789012}}:workload/*" 
 ```
 
-AWS Well-Architected Agent defines two additional resource types, the agent profile and the agent recommendation. These resources have the following ARN formats:
+Well-Architected optimization defines two additional resource types, the optimization profile and the optimization recommendation. These resources have the following ARN formats:
 
 ```
 arn:${Partition}:wellarchitected:${Region}:${Account}:agent-profile/${ProfileName} 
@@ -114,7 +112,7 @@ Administrators can use AWS JSON policies to specify who has access to what. That
 
 The `Condition` element specifies when statements execute based on defined criteria. You can create conditional expressions that use [condition operators](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html), such as equals or less than, to match the condition in the policy with values in the request. To see all AWS global condition keys, see [AWS global condition context keys](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html) in the *IAM User Guide*.
 
-`wellarchitected:JiraProjectKey` is the only service-specific condition key in AWS Well-Architected. It applies to the AWS Well-Architected Tool, which uses it for the AWS Well-Architected Tool Connector for Jira. AWS Well-Architected Agent defines no service-specific condition keys. Both services support using some global condition keys. To see all AWS global condition keys, see [AWS Global Condition Context Keys](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html) in the *Service Authorization Reference*.
+`wellarchitected:JiraProjectKey` is the only service-specific condition key in AWS Well-Architected. It applies to the AWS Well-Architected Tool, which uses it for the AWS Well-Architected Tool Connector for Jira. Well-Architected optimization defines no service-specific condition keys. Both services support using some global condition keys. To see all AWS global condition keys, see [AWS Global Condition Context Keys](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html) in the *Service Authorization Reference*.
 
 ## ACLs in AWS Well-Architected
 <a name="security_iam_service-with-iam-acls"></a>
@@ -142,18 +140,18 @@ Temporary credentials provide short-term access to AWS resources and are automat
 
  Forward access sessions (FAS) use the permissions of the principal calling an AWS service, combined with the requesting AWS service to make requests to downstream services. For policy details when making FAS requests, see [Forward access sessions](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_forward_access_sessions.html). 
 
-AWS Well-Architected Agent does not use forward access sessions. During resource discovery and recommendation generation, it makes downstream calls under IAM roles rather than a forwarded customer session: where you supply an execution role, AWS WA Agent assumes that execution role and then a per-account access role from it; for an organizational profile with no execution role, it assumes the `` service-linked role in the member account. The downstream calls carry the permissions of those roles. For the full role model, see [AWS Well-Architected Agent access model](security-iam-agent.md).
+Well-Architected optimization does not use forward access sessions. During resource discovery and recommendation generation, it makes downstream calls under IAM roles rather than a forwarded customer session: where you supply an execution role, WA optimization assumes that execution role and then a per-account access role from it; for an organizational profile with no execution role, it assumes the `` service-linked role in the member account. The downstream calls carry the permissions of those roles. For more information about the full role model, see [Well-Architected optimization access model](security-iam-optimization.md).
 
 ## Service roles for AWS Well-Architected
 <a name="security_iam_service-with-iam-roles-service"></a>
 
  A service role is an [IAM role](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html) that a service assumes to perform actions on your behalf. An IAM administrator can create, modify, and delete a service role from within IAM. For more information, see [Create a role to delegate permissions to an AWS service](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-service.html) in the *IAM User Guide*. 
 
-The AWS Well-Architected Tool does not use service roles. AWS Well-Architected Agent uses a customer-managed execution role that you pass to the service when you create an agent profile. AWS WA Agent assumes this execution role to orchestrate cross-account resource discovery, and a pass-role check during profile creation validates that the caller has permission to pass the role to the service. For details about the execution role, the pass-role model, and the cross-account role chain, see [AWS Well-Architected Agent access model](security-iam-agent.md).
+The AWS Well-Architected Tool does not use service roles. Well-Architected optimization uses a customer-managed execution role that you pass to the service when you create an optimization profile. WA optimization assumes this execution role to orchestrate cross-account resource discovery, and a pass-role check during profile creation validates that the caller has permission to pass the role to the service. For more information about the execution role, the pass-role model, and the cross-account role chain, see [Well-Architected optimization access model](security-iam-optimization.md).
 
 ## Service-linked roles for AWS Well-Architected
 <a name="security_iam_service-with-iam-roles-service-linked"></a>
 
  A service-linked role is a type of service role that is linked to an AWS service. The service can assume the role to perform an action on your behalf. Service-linked roles appear in your AWS account and are owned by the service. An IAM administrator can view, but not edit the permissions for service-linked roles. 
 
-AWS Well-Architected uses service-linked roles for both services under the brand. The AWS Well-Architected Tool uses the `AWSServiceRoleForWellArchitected` service-linked role for organization sharing, and AWS Well-Architected Agent uses two service-linked roles: the `` role for resource scanning and the `` role for AWS Organizations access. For details about creating or managing these service-linked roles, see [Using service-linked roles for AWS Well-Architected](using-service-linked-roles.md).
+AWS Well-Architected uses service-linked roles for both services under the brand. The AWS Well-Architected Tool uses the `AWSServiceRoleForWellArchitected` service-linked role for organization sharing, and Well-Architected optimization uses two service-linked roles: the `` role for resource scanning and the `` role for AWS Organizations access. For more information about creating or managing these service-linked roles, see [Using service-linked roles for AWS Well-Architected](using-service-linked-roles.md).

@@ -1,7 +1,5 @@
 
 
-AWS Well-Architected Agent is in preview release and is subject to change.
-
 # Syncing a workload
 
  For Automatic syncing, the connector automatically syncs improvement items when you update a workload (for example, when you complete a question or select a new best practice). 
@@ -10,7 +8,7 @@ AWS Well-Architected Agent is in preview release and is subject to change.
 
 **To manually sync a workload**
 
-1.  When you are ready to sync your workload to Jira, select **Workloads** in the left navigation pane. Then, select the workload you want to sync. 
+1.  Choose **Workloads** in the left navigation pane, then select the workload you want to sync. 
 
 1.  In the workload overview, choose **Sync with Jira**. 
 

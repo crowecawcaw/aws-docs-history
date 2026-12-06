@@ -1,7 +1,5 @@
 
 
-AWS Well-Architected Agent is in preview release and is subject to change.
-
 # Share invitations
 
 A share invitation is a request to share a workload, custom lens, or review template owned by another AWS account. A workload or lens can be shared with all users in an AWS account, individual users, or both. 
@@ -55,7 +53,7 @@ Detailed description of the permission.
 
 For workload invitations, the workload is added to the **Workloads** and **Dashboard** pages. For custom lens invitations, the custom lens is added to the **Custom lenses** page. For profile invitations, the profile is added to the **Profiles** page. For review template invitations, the template is added to the **Review templates** page.
 
-You have seven days to accept an invitation. If you do not accept the invitation within seven days, it's automatically expired.
+You have seven days to accept an invitation. If you don't accept the invitation within seven days, it's automatically expired.
 
 If a user and their AWS account both have accepted workload invitations, the workload invitation for the user determines the user's permission.
 

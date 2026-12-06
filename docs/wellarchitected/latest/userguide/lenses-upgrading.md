@@ -1,7 +1,5 @@
 
 
-AWS Well-Architected Agent is in preview release and is subject to change.
-
 # Upgrading a lens in AWS WA Tool
 
 Lenses can be upgraded for workloads and review templates.

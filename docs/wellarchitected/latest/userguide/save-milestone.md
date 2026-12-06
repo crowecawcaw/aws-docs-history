@@ -1,7 +1,5 @@
 
 
-AWS Well-Architected Agent is in preview release and is subject to change.
-
 # Saving a milestone for a workload in AWS WA Tool
 
 You can save a milestone for a workload at any time. A milestone records the current state of the workload.
@@ -18,4 +16,4 @@ The name must be between 3 and 100 characters. At least three characters must no
 
 After a milestone is saved, you can't change the workload data that was captured in that milestone.
 
-For more information, see [Milestones](milestones.md).
+For more information about milestones, see [Milestones](milestones.md).

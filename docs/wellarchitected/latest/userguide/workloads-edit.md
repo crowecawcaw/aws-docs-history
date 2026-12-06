@@ -1,7 +1,5 @@
 
 
-AWS Well-Architected Agent is in preview release and is subject to change.
-
 # Edit a workload in AWS Well-Architected Tool
 
 You can edit the details of a workload that you own.
@@ -16,9 +14,9 @@ You can edit the details of a workload that you own.
 
 1. Make your changes to the workload.
 
-   For a description of each of the fields, see [Defining a workload in AWS WA Tool](define-workload.md).
+   For more information about each of the fields, see [Defining a workload in AWS WA Tool](define-workload.md).
 **Note**  
-When updating an existing workload, you can **Activate Trusted Advisor**, which automatically creates the IAM role for the workload owner. The owners of associated accounts for workloads with Trusted Advisor activated need to create a role in IAM. For details, see [Activating Trusted Advisor for a workload in IAM](activate-ta-in-iam.md).
+When updating an existing workload, you can **Activate Trusted Advisor**, which automatically creates the IAM role for the workload owner. The owners of associated accounts for workloads with Trusted Advisor activated need to create a role in IAM. For more information about creating this role, see [Activating Trusted Advisor for a workload in IAM](activate-ta-in-iam.md).
 
 1. Choose **Save** to save your changes to the workload.
 

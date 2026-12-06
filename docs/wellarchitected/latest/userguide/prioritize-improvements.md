@@ -1,7 +1,5 @@
 
 
-AWS Well-Architected Agent is in preview release and is subject to change.
-
 # Prioritize improvements
 
  No organization has unlimited time and resources. Addressing all identified HRIs and MRIs at once might not be the right way to get the most out of a WAFR. 
@@ -11,9 +9,9 @@ AWS Well-Architected Agent is in preview release and is subject to change.
 ## Prioritize for implementation
 <a name="prioritize-for-implementation"></a>
 
- One approach that can help you visualize solutions priority is the [Eisenhower-style plot](https://www.eisenhower.me/eisenhower-matrix/). There are different ways to use the tool. When evaluating, consider both the importance of the improvement (how much value it brings to your business) and the effort to implement the improvement (time required, complexity to implement, or headcount). 
+ One approach that can help you visualize solutions priority is the [Eisenhower-style plot](https://www.eisenhower.me/eisenhower-matrix/) on the Eisenhower website. There are different ways to use the tool. When evaluating, consider both the importance of the improvement (how much value it brings to your business) and the effort to implement the improvement (time required, complexity to implement, or headcount). 
 
-![Eisenhower plot](https://docs.aws.amazon.com/wellarchitected/latest/userguide/images/eisenhower.png)
+![Prioritization matrix plotting items by Impact and Ease, forming four quadrants.](https://docs.aws.amazon.com/wellarchitected/latest/userguide/images/eisenhower.png)
 
 
  The output of this analysis provides a set of risks that have the most impact on your business but are not too complex to implement. These are good candidates to start implementing in the first iteration. 
@@ -22,7 +20,7 @@ AWS Well-Architected Agent is in preview release and is subject to change.
 <a name="solution-characteristics"></a>
 
  When selecting a solution for an identified risk, consider the following: 
-+  [**SMART goals:**](https://www.forbes.com/advisor/business/smart-goals/) Think of specific, measurable, achievable, relevant, and time-bound (SMART) goals. 
++  [**SMART goals**](https://www.forbes.com/advisor/business/smart-goals/) on the Forbes website: Think of specific, measurable, achievable, relevant, and time-bound (SMART) goals. 
 +  **Owners:** For every solution, identify an owner. 
 +  **Simple over complex:** Complex solutions can work, but they make the improvement more difficult to implement, and they can take longer to create. Choose simplicity over complexity unless the complex solution is a non-negotiable requirement. 
 +  [**Make two-way door decisions:**](https://aws.amazon.com/executive-insights/content/how-amazon-defines-and-operationalizes-a-day-1-culture/) Solutions should be extensible and designed to improve and evolve over time. When possible, avoid static solutions that cannot adapt as your architecture develops. 

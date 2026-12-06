@@ -1,7 +1,5 @@
 
 
-AWS Well-Architected Agent is in preview release and is subject to change.
-
 # AWS managed policies for AWS Well-Architected
 
 An AWS managed policy is a standalone policy that is created and administered by AWS. AWS managed policies are designed to provide permissions for many common use cases so that you can start assigning permissions to users, groups, and roles.
@@ -17,7 +15,7 @@ For more information, see [AWS managed policies](https://docs.aws.amazon.com/IAM
 
 You can attach the `WellArchitectedConsoleFullAccess` policy to your IAM identities.
 
-This policy grants full access to AWS Well-Architected, including the Well-Architected Tool for workload reviews and lens management, and AWS Well-Architected Agent for automated architecture analysis. It includes permissions for AWS Organizations delegated administrator management, AWS Trusted Advisor data access, service-linked role management for Well-Architected service principals, IAM role and policy creation scoped to `service-role/*` for console-guided execution role setup, and `iam:PassRole` conditioned to Well-Architected and Agent service principals.
+This policy grants full access to AWS Well-Architected, including the Well-Architected Tool for workload reviews and lens management, and Well-Architected optimization for automated architecture analysis. It includes permissions for AWS Organizations delegated administrator management, AWS Trusted Advisor data access, service-linked role management for Well-Architected service principals, IAM role and policy creation scoped to `service-role/*` for console-guided execution role setup, and `iam:PassRole` conditioned to Well-Architected and Optimization service principals.
 
 For more details about this policy, including the full JSON policy document, see [WellArchitectedConsoleFullAccess](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/WellArchitectedConsoleFullAccess.html) in the *AWS Managed Policy Reference*.
 
@@ -26,16 +24,16 @@ For more details about this policy, including the full JSON policy document, see
 
 You can attach the `WellArchitectedConsoleReadOnlyAccess` policy to your IAM identities.
 
-This policy grants read-only access to AWS Well-Architected, including the Well-Architected Tool for viewing workloads and lenses, and AWS Well-Architected Agent for viewing architecture analysis results. It includes read-only permissions for AWS Organizations organization structure visibility and AWS Trusted Advisor data access.
+This policy grants read-only access to AWS Well-Architected, including the Well-Architected Tool for viewing workloads and lenses, and Well-Architected optimization for viewing architecture analysis results. It includes read-only permissions for AWS Organizations organization structure visibility and AWS Trusted Advisor data access.
 
 For more details about this policy, including the full JSON policy document, see [WellArchitectedConsoleReadOnlyAccess](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/WellArchitectedConsoleReadOnlyAccess.html) in the *AWS Managed Policy Reference*.
 
 ## AWS managed policy: WellArchitectedAgentResourceScanning
 <a name="security-iam-awsmanpol-WellArchitectedAgentResourceScanning"></a>
 
-You can attach the `WellArchitectedAgentResourceScanning` policy to the access roles in your workload accounts that AWS Well-Architected Agent analyzes.
+You can attach the `WellArchitectedAgentResourceScanning` policy to the access roles in your workload accounts that Well-Architected optimization analyzes.
 
-This policy grants AWS WA Agent read-only access to AWS resource configurations, security settings, and operational data across your accounts to generate optimization recommendations. The policy provides broad read-only access because AWS WA Agent must evaluate cross-service configurations holistically. All actions are read-only (`Get*`, `Describe*`, `List*`, `BatchGet*`). No create, update, delete, or invoke actions are included.
+This policy grants WA optimization read-only access to AWS resource configurations, security settings, and operational data across your accounts to generate optimization recommendations. The policy provides broad read-only access because WA optimization must evaluate cross-service configurations holistically. All actions are read-only (`Get*`, `Describe*`, `List*`, `BatchGet*`). No create, update, delete, or invoke actions are included.
 
 For more details about this policy, including the full JSON policy document, see [WellArchitectedAgentResourceScanning](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/WellArchitectedAgentResourceScanning.html) in the *AWS Managed Policy Reference*.
 
@@ -60,18 +58,18 @@ For more details about this policy, including the full JSON policy document, see
 ## AWS managed policy: AWSWellArchitectedAgentResourceScanningServiceRolePolicy
 <a name="security-iam-awsmanpol-AWSWellArchitectedAgentResourceScanningServiceRolePolicy"></a>
 
-This policy is attached to the `` service-linked role in each account of your organization. AWS Well-Architected Agent uses this role to analyze accounts for organizational profiles. When you enable AWS Organizations integration, AWS Organizations creates this role in your member accounts, and AWS WA Agent creates it in your management account.
+This policy is attached to the `` service-linked role in each account of your organization. Well-Architected optimization uses this role to analyze accounts for organizational profiles. When you enable AWS Organizations integration, AWS Organizations creates this role in your member accounts, and WA optimization creates it in your management account.
 
-This policy grants AWS WA Agent read-only access to AWS resource configurations, security settings, and operational data to generate optimization recommendations. The policy provides broad read-only access beecause AWS WA Agent must evaluate cross-service configurations holistically. All actions are read-only, such as `Get*`, `Describe*`, `List*`, and `BatchGet*`. No create, update, delete, or invoke actions are included. Each permission is limited to resources in the account that contains the service-linked role.
+This policy grants WA optimization read-only access to AWS resource configurations, security settings, and operational data to generate optimization recommendations. The policy provides broad read-only access beecause WA optimization must evaluate cross-service configurations holistically. All actions are read-only, such as `Get*`, `Describe*`, `List*`, and `BatchGet*`. No create, update, delete, or invoke actions are included. Each permission is limited to resources in the account that contains the service-linked role.
 
 For more details about this policy, including the full JSON policy document, see [AWSWellArchitectedAgentResourceScanningServiceRolePolicy](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSWellArchitectedAgentResourceScanningServiceRolePolicy.html) in the *AWS Managed Policy Reference*.
 
 ## AWS managed policy: AWSWellArchitectedAgentOrganizationsServiceRolePolicy
 <a name="security-iam-awsmanpol-AWSWellArchitectedAgentOrganizationsServiceRolePolicy"></a>
 
-This policy is attached to the `` service-linked role in your organization's management account. AWS Well-Architected Agent creates this role when you enable AWS Organizations integration.
+This policy is attached to the `` service-linked role in your organization's management account. Well-Architected optimization creates this role when you enable AWS Organizations integration.
 
-This policy grants AWS WA Agent read-only access to your organization structure and delegated administrator information in AWS Organizations. AWS WA Agent uses this access to determine which accounts and organizational units are in scope for organizational profiles and reports. All actions are read-only (`Describe*`, `List*`).
+This policy grants WA optimization read-only access to your organization structure and delegated administrator information in AWS Organizations. WA optimization uses this access to determine which accounts and organizational units are in scope for organizational profiles and reports. All actions are read-only (`Describe*`, `List*`).
 
 For more details about this policy, including the full JSON policy document, see [AWSWellArchitectedAgentOrganizationsServiceRolePolicy](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSWellArchitectedAgentOrganizationsServiceRolePolicy.html) in the *AWS Managed Policy Reference*.
 
@@ -80,14 +78,16 @@ For more details about this policy, including the full JSON policy document, see
 
 View details about updates to AWS managed policies for AWS Well-Architected since this service began tracking these changes. For automatic alerts about changes to this page, subscribe to the RSS feed in [Release notes](release-notes.md).
 
+The following table describes the updates to AWS managed policies for AWS Well-Architected.
+
 
 | Change | Description | Date | 
 | --- | --- | --- | 
-| [AWSWellArchitectedAgentOrganizationsServiceRolePolicy](#security-iam-awsmanpol-AWSWellArchitectedAgentOrganizationsServiceRolePolicy) – New policy | AWS Well-Architected Agent added a new service-linked role policy that grants read-only access to your organization structure for organizational profiles and reports.  | November 16, 2026 | 
-| [AWSWellArchitectedAgentResourceScanningServiceRolePolicy](#security-iam-awsmanpol-AWSWellArchitectedAgentResourceScanningServiceRolePolicy) – New policy | AWS Well-Architected Agent added a new service-linked role policy that grants read-only access to your organization structure for organizational profiles and reports.  | November 16, 2026 | 
-| [WellArchitectedAgentResourceScanning](#security-iam-awsmanpol-WellArchitectedAgentResourceScanning) – New policy | AWS Well-Architected Agent added a new service-linked role policy that grants read-only access to resource configurations in each account of your organization for recommendation generation. | October 1, 2026 | 
-| [WellArchitectedConsoleFullAccess](#security-iam-awsmanpol-WellArchitectedConsoleFullAccess) – Updated policy | Updated to include permissions for AWS Well-Architected Agent, including AWS Organizations delegated administrator management, IAM role and policy creation for execution role setup, and `iam:PassRole` for Well-Architected and Agent service principals. | October 1, 2026 | 
-| [WellArchitectedConsoleReadOnlyAccess](#security-iam-awsmanpol-WellArchitectedConsoleReadOnlyAccess) – Updated policy | Updated to include read-only permissions for AWS Well-Architected Agent, including AWS Organizations organization visibility and AWS Trusted Advisor read access. | October 1, 2026 | 
+| [AWSWellArchitectedAgentOrganizationsServiceRolePolicy](#security-iam-awsmanpol-AWSWellArchitectedAgentOrganizationsServiceRolePolicy) – New policy | Well-Architected optimization added a new service-linked role policy that grants read-only access to your organization structure for organizational profiles and reports.  | November 16, 2026 | 
+| [AWSWellArchitectedAgentResourceScanningServiceRolePolicy](#security-iam-awsmanpol-AWSWellArchitectedAgentResourceScanningServiceRolePolicy) – New policy | Well-Architected optimization added a new service-linked role policy that grants read-only access to your organization structure for organizational profiles and reports.  | November 16, 2026 | 
+| [WellArchitectedAgentResourceScanning](#security-iam-awsmanpol-WellArchitectedAgentResourceScanning) – New policy | Well-Architected optimization added a new service-linked role policy that grants read-only access to resource configurations in each account of your organization for recommendation generation. | October 1, 2026 | 
+| [WellArchitectedConsoleFullAccess](#security-iam-awsmanpol-WellArchitectedConsoleFullAccess) – Updated policy | Updated to include permissions for Well-Architected optimization, including AWS Organizations delegated administrator management, IAM role and policy creation for execution role setup, and `iam:PassRole` for Well-Architected and Optimization service principals. | October 1, 2026 | 
+| [WellArchitectedConsoleReadOnlyAccess](#security-iam-awsmanpol-WellArchitectedConsoleReadOnlyAccess) – Updated policy | Updated to include read-only permissions for Well-Architected optimization, including AWS Organizations organization visibility and AWS Trusted Advisor read access. | October 1, 2026 | 
 | AWS Well-Architected started tracking policy changes | AWS Well-Architected started tracking changes for its AWS managed policies. | October 1, 2026 | 
 | AWS WA Tool changed managed policy | Added `"wellarchitected:Export*"` to ` WellArchitectedConsoleReadOnlyAccess`. | June 22, 2023 | 
 | AWS WA Tool added service role policy | Added `AWSWellArchitectedDiscoveryServiceRolePolicy` to allow AWS Well-Architected Tool to access AWS services and resources that relate to AWS WA Tool resources. | May 3, 2023 | 

@@ -1,7 +1,5 @@
 
 
-AWS Well-Architected Agent is in preview release and is subject to change.
-
 # Deactivating Trusted Advisor for a workload
 
 **To deactivate Trusted Advisor for a workload**

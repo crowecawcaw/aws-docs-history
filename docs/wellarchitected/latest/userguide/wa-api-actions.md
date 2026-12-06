@@ -1,26 +1,25 @@
 
 
-AWS Well-Architected Agent is in preview release and is subject to change.
-
 # API actions
 
 The following API actions are available for AWS Well-Architected services. All actions use the `wellarchitected` service namespace. For complete API reference documentation, see the [AWS Well-Architected API Reference](https://docs.aws.amazon.com/wellarchitected/latest/APIReference/Welcome.html).
 
-## AWS Well-Architected Agent actions
-<a name="agent-api-agent-actions"></a>
+## Well-Architected optimization actions
+<a name="optimization-api-optimization-actions"></a>
 
-The following actions are for AWS Well-Architected Agent.
+The following actions are for Well-Architected optimization.
 
 ### Profiles
-<a name="agent-api-profiles"></a>
+<a name="optimization-api-profiles"></a>
 + [CreateAgentProfile](https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_CreateAgentProfile.html)
++ [CreateAgentBasicProfile](https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_CreateAgentBasicProfile.html)
 + [DeleteAgentProfile](https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_DeleteAgentProfile.html)
 + [GetAgentProfile](https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_GetAgentProfile.html)
 + [ListAgentProfiles](https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_ListAgentProfiles.html)
 + [UpdateAgentProfile](https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_UpdateAgentProfile.html)
 
 ### Goals
-<a name="agent-api-goals"></a>
+<a name="optimization-api-goals"></a>
 + [CreateAgentGoal](https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_CreateAgentGoal.html)
 + [DeleteAgentGoal](https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_DeleteAgentGoal.html)
 + [GetAgentGoal](https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_GetAgentGoal.html)
@@ -28,7 +27,7 @@ The following actions are for AWS Well-Architected Agent.
 + [UpdateAgentGoal](https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_UpdateAgentGoal.html)
 
 ### Application context
-<a name="agent-api-context"></a>
+<a name="optimization-api-context"></a>
 + [CreateAgentContext](https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_CreateAgentContext.html)
 + [DeleteAgentContext](https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_DeleteAgentContext.html)
 + [GetAgentContext](https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_GetAgentContext.html)
@@ -36,7 +35,7 @@ The following actions are for AWS Well-Architected Agent.
 + [UpdateAgentContext](https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_UpdateAgentContext.html)
 
 ### Recommendations
-<a name="agent-api-recommendations"></a>
+<a name="optimization-api-recommendations"></a>
 + [GetAgentRecommendation](https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_GetAgentRecommendation.html)
 + [ListAgentRecommendations](https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_ListAgentRecommendations.html)
 + [ListAgentRecommendationItems](https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_ListAgentRecommendationItems.html)
@@ -44,13 +43,41 @@ The following actions are for AWS Well-Architected Agent.
 + [PutAgentRecommendationFeedback](https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_PutAgentRecommendationFeedback.html)
 
 ### Recommendation generation
-<a name="agent-api-recommendation-generation"></a>
+<a name="optimization-api-recommendation-generation"></a>
 + [StartAgentRecommendationGeneration](https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_StartAgentRecommendationGeneration.html)
 + [GetAgentRecommendationGeneration](https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_GetAgentRecommendationGeneration.html)
 + [ListAgentRecommendationGenerations](https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_ListAgentRecommendationGenerations.html)
 
+### Profile and recommendation policies
+<a name="optimization-api-policies"></a>
++ [GetAgentProfilePolicy](https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_GetAgentProfilePolicy.html)
++ [PutAgentProfilePolicy](https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_PutAgentProfilePolicy.html)
++ [DeleteAgentProfilePolicy](https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_DeleteAgentProfilePolicy.html)
++ [GetAgentRecommendationPolicy](https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_GetAgentRecommendationPolicy.html)
++ [PutAgentRecommendationPolicy](https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_PutAgentRecommendationPolicy.html)
++ [DeleteAgentRecommendationPolicy](https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_DeleteAgentRecommendationPolicy.html)
+
+### Preferences
+<a name="optimization-api-preferences"></a>
++ [GetAgentPreferences](https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_GetAgentPreferences.html)
++ [PutAgentPreferences](https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_PutAgentPreferences.html)
+
+### Organizational profiles
+<a name="optimization-api-organizational-profiles"></a>
++ [CreateAgentOrganizationalProfile](https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_CreateAgentOrganizationalProfile.html)
++ [UpdateAgentOrganizationalProfile](https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_UpdateAgentOrganizationalProfile.html)
+
+### Organizational reports
+<a name="optimization-api-organizational-reports"></a>
++ [CreateAgentOrganizationalReport](https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_CreateAgentOrganizationalReport.html)
++ [DeleteAgentOrganizationalReport](https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_DeleteAgentOrganizationalReport.html)
++ [GetAgentOrganizationalReport](https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_GetAgentOrganizationalReport.html)
++ [GetAgentOrganizationalReportData](https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_GetAgentOrganizationalReportData.html)
++ [ListAgentOrganizationalReports](https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_ListAgentOrganizationalReports.html)
++ [SendAgentOrganizationalReportDataToS3](https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_SendAgentOrganizationalReportDataToS3.html)
+
 ## AWS Well-Architected Tool actions
-<a name="agent-api-tool-actions"></a>
+<a name="optimization-api-tool-actions"></a>
 
 The following actions are for the AWS Well-Architected Tool.
 

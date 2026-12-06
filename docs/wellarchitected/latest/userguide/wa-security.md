@@ -1,7 +1,5 @@
 
 
-AWS Well-Architected Agent is in preview release and is subject to change.
-
 # Security in AWS Well-Architected
 
 Cloud security at AWS is the highest priority. As an AWS customer, you benefit from data centers and network architectures that are built to meet the requirements of the most security-sensitive organizations.
@@ -12,11 +10,11 @@ Security is a shared responsibility between AWS and you. The [shared responsibil
 
 This documentation helps you understand how to apply the shared responsibility model when using AWS Well-Architected services. The following topics show you how to configure these services to meet your security and compliance objectives. You also learn how to use other AWS services that help you monitor and secure your resources.
 
-The security information in this chapter applies to both the AWS Well-Architected Tool and AWS Well-Architected Agent. Where the access model differs between services, service-specific guidance is provided.
+The security information in this chapter applies to both the AWS Well-Architected Tool and Well-Architected optimization. Where the access model differs between services, service-specific guidance is provided.
 
 **Topics**
-+ [Data handling and privacy](#agent-security-data-handling)
-+ [Shared responsibility for AI-generated content](#agent-security-ai-responsibility)
++ [Data handling and privacy](#optimization-security-data-handling)
++ [Shared responsibility for AI-generated content](#optimization-security-ai-responsibility)
 + [Data protection in AWS Well-Architected](data-protection.md)
 + [Compliance validation for AWS Well-Architected](wat-compliance.md)
 + [Incident response in AWS Well-Architected](incident-response.md)
@@ -28,15 +26,15 @@ The security information in this chapter applies to both the AWS Well-Architecte
 + [Logging AWS Well-Architected API calls with AWS CloudTrail](logging-using-cloudtrail.md)
 
 ## Data handling and privacy
-<a name="agent-security-data-handling"></a>
+<a name="optimization-security-data-handling"></a>
 
-AWS WA Agent analyzes resource telemetry, usage patterns, and configuration data from your AWS environment. It does not access the contents of your data stores such as Amazon S3 objects or database records.
+WA optimization analyzes resource telemetry, usage patterns, and configuration data from your AWS environment. It does not access the contents of your data stores such as Amazon S3 objects or database records.
 
-All permissions granted to AWS WA Agent through the managed policy use read-only actions (`Get*`, `List*`, `Describe*`). AWS WA Agent cannot create, modify, or delete resources in your accounts.
+All permissions granted to WA optimization through the managed policy use read-only actions (`Get*`, `List*`, `Describe*`). WA optimization cannot create, modify, or delete resources in your accounts.
 
 ## Shared responsibility for AI-generated content
-<a name="agent-security-ai-responsibility"></a>
+<a name="optimization-security-ai-responsibility"></a>
 
-AWS WA Agent does not execute AI-generated remediation steps on your behalf. AI-generated guided actions are provided for your review and validation. You are responsible for reviewing, testing, and executing these steps in your environment.
+WA optimization does not execute AI-generated remediation steps on your behalf. AI-generated guided actions are provided for your review and validation. You are responsible for reviewing, testing, and executing these steps in your environment.
 
-Remediation derived from AWS Trusted Advisor checks uses pre-built SSM Runbooks that are deterministic and tested. AWS WA Agent can trigger these on your behalf with your consent.
+Remediation derived from AWS Trusted Advisor checks uses pre-built SSM Runbooks that are deterministic and tested. WA optimization can trigger these on your behalf with your consent.

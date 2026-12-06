@@ -1,7 +1,5 @@
 
 
-AWS Well-Architected Agent is in preview release and is subject to change.
-
 # Configuring the connector
 
  With the AWS Well-Architected Tool Connector for Jira, you can configure Jira syncing at the account level, the workload level, or both. You can configure workload-level Jira settings independent of account-level settings, or override your account-level settings on a specific workload to specify the workload's sync behavior. You can also configure Jira settings when [Defining a workload](define-workload.md). 
@@ -12,7 +10,7 @@ AWS Well-Architected Agent is in preview release and is subject to change.
  By using Automatic sync, you consent to AWS WA Tool modifying your workload in response to changes in Jira.   
  If you have sensitive information you do not wish to sync to Jira, do not input this information into the **Notes** field in your workloads. 
 +  **Automatic sync:** The connector automatically updates your Jira project and your workload each time a question is updated, including selecting or deselecting a best practice and completing a question. 
-+  **Manual sync:** You must choose **Sync with Jira** in the workload dashboard when you want to sync improvement items between Jira and the AWS WA Tool. You can also choose which specific pillars and questions you want to sync. For more detail, see [Syncing a workload](syncing-workload.md). 
++  **Manual sync:** You must choose **Sync with Jira** in the workload dashboard when you want to sync improvement items between Jira and the AWS WA Tool. You can also choose which specific pillars and questions you want to sync. For more information about syncing a workload, see [Syncing a workload](syncing-workload.md). 
 
 **To configure the connector at the account level**
 
@@ -62,4 +60,4 @@ AWS Well-Architected Agent is in preview release and is subject to change.
 
 1.  Choose **Save**. 
 
- For detail on performing a manual sync, see [Syncing a workload](syncing-workload.md). 
+ For more information about performing a manual sync, see [Syncing a workload](syncing-workload.md). 

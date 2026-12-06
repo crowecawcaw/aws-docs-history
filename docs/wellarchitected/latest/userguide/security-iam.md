@@ -1,7 +1,5 @@
 
 
-AWS Well-Architected Agent is in preview release and is subject to change.
-
 # Identity and access management for AWS Well-Architected
 
 AWS Identity and Access Management (IAM) is an AWS service that helps an administrator securely control access to AWS resources. IAM administrators control who can be *authenticated* (signed in) and *authorized* (have permissions) to use AWS Well-Architected resources. IAM is an AWS service that you can use with no additional charge.
@@ -11,7 +9,7 @@ AWS Identity and Access Management (IAM) is an AWS service that helps an adminis
 + [Authenticating with identities](#security_iam_authentication)
 + [Managing access using policies](#security_iam_access-manage)
 + [How AWS Well-Architected works with IAM](security_iam_service-with-iam.md)
-+ [AWS Well-Architected Agent access model](security-iam-agent.md)
++ [Well-Architected optimization access model](security-iam-optimization.md)
 + [AWS Well-Architected identity-based policy examples](security_iam_id-based-policy-examples.md)
 + [AWS managed policies for AWS Well-Architected](security-iam-awsmanpol.md)
 + [Using service-linked roles for AWS Well-Architected](using-service-linked-roles.md)

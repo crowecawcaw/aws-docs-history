@@ -1,12 +1,10 @@
 
 
-AWS Well-Architected Agent is in preview release and is subject to change.
-
 # AWS Well-Architected Tool Connector for Jira
 
  You can use the AWS Well-Architected Tool Connector for Jira to link your Jira account with AWS Well-Architected Tool and sync improvement items from your workloads to Jira projects to help you create a closed-loop mechanism in implementing improvements. 
 
- The connector provides both Automatic and Manual syncing. For more detail, see [Configuring the connector.](configuring-jira.md) 
+ The connector provides both Automatic and Manual syncing. For more information about configuring the connector, see [Configuring the connector.](configuring-jira.md) 
 
  The connector can be set up at the account level and the workload level, with the option to override your account-level settings per workload. At the workload level, you can also choose to exclude a workload from syncing entirely. 
 

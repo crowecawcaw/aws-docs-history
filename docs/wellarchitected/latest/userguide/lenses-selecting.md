@@ -1,7 +1,5 @@
 
 
-AWS Well-Architected Agent is in preview release and is subject to change.
-
 # Determining which lens to upgrade in AWS WA Tool
 
 You can find which workloads aren't using the most current lens version by viewing the **Notifications** page. 

@@ -1,7 +1,5 @@
 
 
-AWS Well-Architected Agent is in preview release and is subject to change.
-
 # Modify shared access in AWS Well-Architected
 
 You can modify a pending or accepted workload invitation.

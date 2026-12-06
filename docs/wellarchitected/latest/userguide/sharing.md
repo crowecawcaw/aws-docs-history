@@ -1,7 +1,5 @@
 
 
-AWS Well-Architected Agent is in preview release and is subject to change.
-
 # Sharing your AWS WA Tool resources
 
 To share a resource that you own, do the following:
@@ -14,7 +12,7 @@ To share a resource that you own, do the following:
 **Notes**  
 Sharing a resource makes it available for use by principals outside of the AWS account that created the resource. Sharing doesn't change any permissions that apply to the resource in the account that created it.
 AWS WA Tool is a Regional service. The principals that you share with can access resource shares in only the AWS Regions in which they were created.
-To share resources in a Region introduced after March 20, 2019, both you and the shared AWS account must enable the Region in the AWS Management Console. For more information, refer to [AWS Global Infrastructure](https://aws.amazon.com/about-aws/global-infrastructure/).
+To share resources in a Region introduced after March 20, 2019, both you and the shared AWS account must enable the Region in the AWS Management Console. For more information, refer to [AWS Global Infrastructure](https://aws.amazon.com/about-aws/global-infrastructure/) on the AWS website.
 
 ## Activate resource sharing within AWS Organizations
 <a name="getting-started-sharing-orgs"></a>
@@ -23,7 +21,7 @@ When your account is managed by AWS Organizations, you can take advantage of tha
 
 To share resources within an organization, you must first use the AWS WA Tool console or AWS Command Line Interface (AWS CLI) to enable sharing with AWS Organizations. When you share resources in your organization, AWS WA Tool doesn't send invitations to principals. Principals in your organization gain access to shared resources without exchanging invitations.
 
-When you activate resource sharing within your organization, AWS WA Tool creates a service-linked role called `AWSServiceRoleForWellArchitected` that grants AWS WA Tool permission to retrieve information about the organization it is a member of. For details about this service-linked role, including its permissions and how to delete it, see [Service-linked role permissions for AWS Well-Architected Tool organization sharing and resource discovery](using-service-linked-roles-tool-org-sharing.md).
+When you activate resource sharing within your organization, AWS WA Tool creates a service-linked role called `AWSServiceRoleForWellArchitected` that grants AWS WA Tool permission to retrieve information about the organization it is a member of. For more information about this service-linked role, including its permissions and how to delete it, see [Service-linked role permissions for AWS Well-Architected Tool organization sharing and resource discovery](using-service-linked-roles-tool-org-sharing.md).
 
 If you no longer need to share resources with your entire organization or OUs, you can disable resource sharing.
 

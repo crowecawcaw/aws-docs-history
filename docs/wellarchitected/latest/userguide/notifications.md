@@ -1,7 +1,5 @@
 
 
-AWS Well-Architected Agent is in preview release and is subject to change.
-
 # Notifications
 
 The **Notifications** page displays version differences for workloads and review templates that have lenses and profiles associated with them. You can upgrade to the newest version of a lens or profile for a workload from the Notifications page. 
@@ -9,11 +7,11 @@ The **Notifications** page displays version differences for workloads and review
 ## Lens notifications
 <a name="lenses-notifications"></a>
 
-When a new version of a lens is available, a banner appears at the top of the **Workloads** or **Review templates** page to notify you. If you view a specific workload or review template using an outdated lens, you will also see a banner indicating that a new lens version is available.
+When a new version of a lens is available, a banner appears at the top of the **Workloads** or **Review templates** page to notify you. If you view a specific workload or review template using an outdated lens, you'll also see a banner indicating that a new lens version is available.
 
 Choose **View available upgrades** for a list of workloads or review templates that can be upgraded.
 
-See [Upgrading a lens in AWS WA Tool](lenses-upgrading.md) for instructions on upgrading a lens for a workload or a review template. 
+For more information about upgrading a lens for a workload or a review template, see [Upgrading a lens in AWS WA Tool](lenses-upgrading.md). 
 
 When the owner of a shared lens deletes it, if you have a workload associated with the deleted lens, you will receive a notification that you can still use the lens in your existing workload, but you will not be able to add it to new workloads.
 
@@ -44,4 +42,4 @@ There are two types of **Profile notifications**:
 
 Once the profile is upgraded, the latest version number and updated date is displayed in the **Profile** section of the workload. 
 
-See [Tool profiles](tool-profiles.md) for more information.
+For more information about profiles, see [Tool profiles](tool-profiles.md).

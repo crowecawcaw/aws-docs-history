@@ -1,7 +1,5 @@
 
 
-AWS Well-Architected Agent is in preview release and is subject to change.
-
 # Identify and understand risks
 
  View identified risks as improvement opportunities. 
@@ -21,7 +19,7 @@ AWS Well-Architected Agent is in preview release and is subject to change.
 
  You can combine all these findings in one report by choosing [Generate report](https://docs.aws.amazon.com/wellarchitected/latest/userguide/workloads-report.html) from the WA Tool Dashboard. 
 
- We recommend sending a recap email to the WAFR attendees along with the report, and summarize the key findings and the suggested improvement plan to prepare them for the next step. 
+ As a best practice, send a recap email to the WAFR attendees along with the report, and summarize the key findings and the suggested improvement plan to prepare them for the next step. 
 
 ## Managing risks
 <a name="managing-risks"></a>

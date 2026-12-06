@@ -1,7 +1,5 @@
 
 
-AWS Well-Architected Agent is in preview release and is subject to change.
-
 # AWS Well-Architected identity-based policy examples
 
 By default, users and roles don't have permission to create or modify AWS Well-Architected resources. They also can't perform tasks using the AWS Management Console, AWS CLI, or AWS API. An IAM administrator must create IAM policies that grant users and roles permission to perform specific API operations on the specified resources they need. The administrator must then attach those policies to the users or groups that require those permissions.
@@ -13,7 +11,7 @@ To learn how to create an IAM identity-based policy using these example JSON pol
 + [Using the AWS Well-Architected console](#security_iam_id-based-policy-examples-console)
 + [Allow users to view their own permissions](#security_iam_id-based-policy-examples-view-own-permissions)
 + [AWS Well-Architected Tool examples](#security_iam_id-based-policy-examples-tool)
-+ [AWS Well-Architected Agent examples](#security_iam_id-based-policy-examples-agent)
++ [Well-Architected optimization examples](#security_iam_id-based-policy-examples-optimization)
 
 ## Policy best practices
 <a name="security_iam_service-with-iam-policy-best-practices"></a>
@@ -30,21 +28,21 @@ For more information about best practices in IAM, see [Security best practices i
 ## Using the AWS Well-Architected console
 <a name="security_iam_id-based-policy-examples-console"></a>
 
-To access the AWS Well-Architected console, you must have a minimum set of permissions. These permissions must allow you to list and view details about AWS Well-Architected resources in your AWS account, including workloads, lenses, and agent profiles. If you create an identity-based policy that is more restrictive than the minimum required permissions, the console won't function as intended for entities (users or roles) with that policy.
+To access the AWS Well-Architected console, you must have a minimum set of permissions. These permissions must allow you to list and view details about AWS Well-Architected resources in your AWS account, including workloads, lenses, and optimization profiles. If you create an identity-based policy that is more restrictive than the minimum required permissions, the console won't function as intended for the affected users or roles.
 
-To ensure that those entities can still use the AWS Well-Architected console, also attach the following AWS managed policy to the entities:
+If you want those users and roles to keep using the AWS Well-Architected console, also attach the following AWS managed policy to them:
 
 ```
 WellArchitectedConsoleReadOnlyAccess
 ```
 
-To allow the ability to create, change, and delete workloads and manage agent profiles, attach the following AWS managed policy to the entities:
+If you want those users and roles to create, change, and delete workloads and manage optimization profiles, attach the following AWS managed policy to them:
 
 ```
 WellArchitectedConsoleFullAccess
 ```
 
-For more information, see [Adding Permissions to a User](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_change-permissions.html#users_change_permissions-add-console) in the *IAM User Guide*.
+For more information about adding permissions to a user, see [Adding Permissions to a User](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_change-permissions.html#users_change_permissions-add-console) in the *IAM User Guide*.
 
 You don't need to allow minimum console permissions for users that are making calls only to the AWS CLI or the AWS API. Instead, allow access to only the actions that match the API operation that you're trying to perform.
 
@@ -228,17 +226,17 @@ In this example, you want to grant a user in your AWS account read-only access t
 
 ------
 
-## AWS Well-Architected Agent examples
-<a name="security_iam_id-based-policy-examples-agent"></a>
+## Well-Architected optimization examples
+<a name="security_iam_id-based-policy-examples-optimization"></a>
 
-The following examples show policies for common access patterns in AWS Well-Architected Agent.
+The following examples show policies for common access patterns in Well-Architected optimization.
 
-### Allow AWS WA Agent profile administration
-<a name="security_iam_id-based-policy-examples-agent-admin"></a>
+### Allow WA optimization profile administration
+<a name="security_iam_id-based-policy-examples-optimization-admin"></a>
 
-This policy grants full administrative access to AWS WA Agent, including creating and managing profiles, goals, and application context. Attach this policy to users who set up and configure AWS WA Agent profiles for your organization.
+This policy grants full administrative access to WA optimization, including creating and managing profiles, goals, and application context. Attach this policy to users who set up and configure WA optimization profiles for your organization.
 
-This policy also grants `iam:PassRole` so the administrator can pass the execution role to AWS WA Agent during profile creation. The condition restricts `PassRole` to the Well-Architected Agent service principal.
+This policy also grants `iam:PassRole` so the administrator can pass the execution role to WA optimization during profile creation. The condition restricts `PassRole` to the Well-Architected Optimization service principal.
 
 ```json
 {
@@ -301,10 +299,10 @@ This policy also grants `iam:PassRole` so the administrator can pass the executi
 }
 ```
 
-### Allow viewing and acting on AWS WA Agent recommendations
-<a name="security_iam_id-based-policy-examples-agent-consumer"></a>
+### Allow viewing and acting on WA optimization recommendations
+<a name="security_iam_id-based-policy-examples-optimization-consumer"></a>
 
-This policy grants access to view recommendations and update their status without allowing profile management. Attach this policy to users who triage and act on recommendations but do not configure AWS WA Agent profiles.
+This policy grants access to view recommendations and update their status without allowing profile management. Attach this policy to users who triage and act on recommendations but do not configure WA optimization profiles.
 
 ```json
 {

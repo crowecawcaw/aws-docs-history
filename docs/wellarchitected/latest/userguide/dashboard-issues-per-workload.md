@@ -1,12 +1,10 @@
 
 
-AWS Well-Architected Agent is in preview release and is subject to change.
-
 # Well-Architected Framework issues per workload
 
 The **Well-Architected Framework issues per workload** section displays information for each workload.
 
-![Picture showing the issues per workload section of the Dashboard.](https://docs.aws.amazon.com/wellarchitected/latest/userguide/images/dashboard-issues-per-workload.png)
+![Dashboard table row showing a workload with total issues and High and Medium issue counts for each Well-Architected pillar, and a last-updated time.](https://docs.aws.amazon.com/wellarchitected/latest/userguide/images/dashboard-issues-per-workload.png)
 
 
 The following information is displayed for each workload:

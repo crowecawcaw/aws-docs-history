@@ -1,7 +1,5 @@
 
 
-AWS Well-Architected Agent is in preview release and is subject to change.
-
 # Well-Architected Framework issues by improvement plan item
 
 The **Well-Architected Framework issues by improvement plan item** section displays the improvement plan items for all your workloads. You can filter the items based on pillar and severity.

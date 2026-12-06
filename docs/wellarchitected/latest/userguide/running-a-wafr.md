@@ -1,7 +1,5 @@
 
 
-AWS Well-Architected Agent is in preview release and is subject to change.
-
 # Running a WAFR
 
  After all the required preparation, it is time for you to run a Well-Architected Framework Review (WAFR). In this section, we'll explore tips and tricks to become more efficient while conducting your WAFR. 

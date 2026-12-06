@@ -1,7 +1,5 @@
 
 
-AWS Well-Architected Agent is in preview release and is subject to change.
-
 # Viewing milestones
 
 You can view milestones for a workload in the following ways:

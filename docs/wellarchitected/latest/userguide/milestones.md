@@ -1,7 +1,5 @@
 
 
-AWS Well-Architected Agent is in preview release and is subject to change.
-
 # Milestones
 
 A milestone records the state of a workload at a particular point in time.
