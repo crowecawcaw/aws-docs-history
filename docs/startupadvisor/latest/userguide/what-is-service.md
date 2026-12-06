@@ -2,7 +2,7 @@
 
 # What is AWS Startup Advisor?
 
- AWS Startup Advisor is an AI-powered build assistant for startups. It provides AWS-vetted, Solutions Architect-curated skills and guidance for startups on account setup, architecture, Activate credits, cost, security, migration, AI, scalability, and operations. AWS Startup Advisor delivers this guidance as skills that founders and their coding agents can use. You receive recommendations directly in your development environment, so you can act on them as you build.
+ AWS Startup Advisor is an AI-powered build assistant for startups. It provides AWS-vetted, Solutions Architect-curated skills and guidance for startups on account setup, architecture, Activate credits, cost, security, migration, AI, scalability, operations, and monetization. AWS Startup Advisor delivers this guidance as skills that founders and their coding agents can use. You receive recommendations directly in your development environment, so you can act on them as you build.
 
 This guide is for startup founders and startup developers who build on AWS. You can use AWS Startup Advisor at any stage, whether you are building your product from scratch, have an existing product or service you are enhancing or scaling, or if you are migrating from another cloud provider to AWS.
 
@@ -22,10 +22,12 @@ This guide is for startup founders and startup developers who build on AWS. You 
 +  **Get stage-aware architecture advice** – Get AWS architecture recommendations tuned to your startup’s stage, team size, runway, and credits, or review an existing architecture before a fundraise.
 +  **Deploy local code to AWS ** – Move local code to AWS, from architecture to permissions.
 +  **Optimize costs** – Get specific cost-saving actions for your workloads.
++  **Decide how to monetize your app** – Decide when and how to start charging your app’s users.
 +  **Harden security for your stage** – Apply security guidance that fits your stage, whether you build an MVP or sell to enterprises.
 +  **Migrate to AWS ** – Move your workloads to AWS from another provider.
 +  **Deploy an AI agent** – Deploy an AI agent to AWS.
-+  **Operate your workload** – Investigate production incidents and run release-readiness reviews with [AWS DevOps Agent](https://aws.amazon.com/devops-agent/), which proposes fixes for you to review.
++  **Request Amazon Bedrock model access** – [Request access to Amazon Bedrock models](using-skills.md#skill-bedrock-model-access), including frontier models, from your coding agent or IDE.
++  **Operate your workload** – Investigate production incidents and run release-readiness reviews with [AWS Ops Agent (formerly AWS DevOps Agent)](https://aws.amazon.com/devops-agent/), which proposes fixes for you to review.
 +  **Apply for AWS Activate credits** – Prepare and stage your AWS Activate credit application for you to review and submit yourself.
 +  **Get answers about AWS Activate and startup programs** – Look up the AWS Activate FAQ, credits guide, programs, partner offers, and sample architectures.
 +  **Use AWS-curated prompts and agents** – Copy ready-made prompts for your coding agent and download installable agents for common startup tasks.
@@ -57,7 +59,7 @@ If you are a first-time user of AWS Startup Advisor, we recommend that you begin
 
 You can access AWS Startup Advisor in any of the following ways. You get the same skills and the same context across all of them.
 +  **Web** – Get started on the web at [https://startups.aws.com/](https://startups.aws.com/).
-+  **IDE extension** – Install the AWS Startup Advisor IDE extension from the marketplace for your IDE. For VS Code, download and install it from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=AmazonWebServices.aws-startup-advisor). For Cursor and Kiro, download and install it from the [Open VSX Registry](https://open-vsx.org/extension/amazonwebservices/aws-startup-advisor). The IDE extension works inside Kiro or any VS Code-based IDE.
++  **IDE extension** – Install the AWS Startup Advisor IDE extension from the marketplace for your IDE. For VS Code, download and install it from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=AmazonWebServices.aws-startup-advisor). For Grok Build (formerly Cursor) and Kiro, download and install it from the [Open VSX Registry](https://open-vsx.org/extension/amazonwebservices/aws-startup-advisor). The IDE extension works inside Kiro or any VS Code-based IDE.
 +  **Plugin** – Install the plugin for Claude Code or Codex. Every plugin install includes the skills and configures the `aws-mcp` server.
 +  **Standalone skills** – Install just the skills in other coding agents, such as Kiro, fx, or GitHub Copilot.
 

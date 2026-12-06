@@ -33,9 +33,12 @@ When you use the plugin or the skills in a coding agent, some tools must be pres
 +  ** `uv` ** – Required for the `aws-mcp` server. To install `uv`, see [the uv documentation](https://docs.astral.sh/uv/).
 +  **Python 3** – Required for the bundled validation scripts.
 +  **Git** – Required because the `llm-to-bedrock` skill delivers its changes on a branch.
++  **Node.js 18 or later** – Required for Amazon Bedrock model access requests. Your coding agent uses Node.js to send the request, and offers to open the installer if it’s missing.
+
+Amazon Bedrock model access requires a paid account plan. If your account is on the free account plan, you must upgrade to a paid account plan first.
 
 The following are optional:
 +  **Heroku CLI, Azure CLI, or gcloud CLI (authenticated)** – For live discovery when you migrate from those providers.
 +  **Terraform** – To run `fmt`, `init`, and `validate` on generated Terraform.
 
-Setting up AWS DevOps Agent for the **Operate** capabilities needs a one-time IAM setup that your coding agent performs with your credentials, only after you approve it. It is not administrator access, and nothing is enabled or charged before then. For the permissions this setup uses, see [Permissions for AWS DevOps Agent](security-iam-devops-agent.md).
+Setting up AWS Ops Agent (formerly AWS DevOps Agent) for the **Operate** capabilities needs a one-time IAM setup that your coding agent performs with your credentials, only after you approve it. It is not administrator access, and nothing is enabled or charged before then. For the permissions this setup uses, see [Permissions for AWS Ops Agent](security-iam-devops-agent.md).

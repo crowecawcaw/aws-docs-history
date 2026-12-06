@@ -16,7 +16,7 @@ If the AWS Management Console tells you that you’re not authorized to perform 
 The following example error occurs when the `mateojackson` IAM user tries to view **Cost & Credits** but does not have `startups:GetSpendSummary` permissions.
 
 ```
-User: arn:aws:iam::123456789012:user/mateojackson is not authorized to perform: startups:GetSpendSummary
+User: arn:aws:iam::111122223333:user/mateojackson is not authorized to perform: startups:GetSpendSummary
 ```
 
 In this case, Mateo asks his administrator to update his policies to allow him to call the `startups:GetSpendSummary` action.
