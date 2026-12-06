@@ -16,9 +16,9 @@ Although all of these resolutions are labeled "high definition (HD)," that doesn
 + [Overview](#high-dpi-overview)
 + [Limitations](#high-dpi-limitations)
 + [Enabling high DPI mode for Android](#high-dpi-android)
-+ [Enabling high DPI mode for Windows, macOS, or Linux](#w2aac27c17)
-+ [Adjusting the scaling settings on a Windows WorkSpace](#w2aac27c19)
-+ [Adjusting the scaling settings on a Linux WorkSpace](#w2aac27c21)
++ [Enabling high DPI mode for Windows, macOS, or Linux](#w2aac29c17)
++ [Adjusting the scaling settings on a Windows WorkSpace](#w2aac29c19)
++ [Adjusting the scaling settings on a Linux WorkSpace](#w2aac29c21)
 
 ## Overview
 <a name="high-dpi-overview"></a>
@@ -50,7 +50,7 @@ The maximum display size supported for high DPI mode in the Amazon WorkSpaces cl
    The screen resolution of your WorkSpace will change to match the high DPI resolution of your device.
 
 ## Enabling high DPI mode for Windows, macOS, or Linux
-<a name="w2aac27c17"></a>
+<a name="w2aac29c17"></a>
 
 **To enable high DPI mode for Windows, macOS, or Linux**
 
@@ -87,7 +87,7 @@ If the images and text in your WorkSpace are smaller than you prefer, you will a
 When you dock or undock a laptop, or switch to another client device, you might need to readjust the scaling settings in the WorkSpace to suit the new monitor.
 
 ## Adjusting the scaling settings on a Windows WorkSpace
-<a name="w2aac27c19"></a>
+<a name="w2aac29c19"></a>
 
 **To adjust the scaling settings on a Windows WorkSpace**
 
@@ -108,7 +108,7 @@ If you see the message "The display settings cannot be changed from a remote ses
 1. If you are using multiple monitors, repeat these steps to set the scaling settings for each monitor.
 
 ## Adjusting the scaling settings on a Linux WorkSpace
-<a name="w2aac27c21"></a>
+<a name="w2aac29c21"></a>
 
 **To adjust the scaling settings on a Linux WorkSpace**
 **Note**  

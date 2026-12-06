@@ -17,6 +17,7 @@ The following information helps you get started with the WorkSpaces macOS client
 + [IPv6 network settings](#osx_ipv6_settings)
 + [Command shortcuts](#osx_shortcuts)
 + [Remap the Windows logo key or the Command key](#osx_remap_command_key)
++ [Use Zoom with media offloading on macOS](#osx-zoom-offloading)
 + [Disconnect](#osx_disconnect)
 + [Clipboard support](#osx_clipboard_support)
 + [Diagnostic log upload](#diagnostic-log-uploads-osx)
@@ -272,6 +273,13 @@ By default, the Windows logo key on a Windows keyboard and the Command key on an
 1. If your WorkSpaces macOS client application is running, choose **Amazon WorkSpaces**, **Quit Amazon WorkSpaces** in the client to close the client application.
 
 1. Restart the WorkSpaces macOS client application and log in to your WorkSpace. The Windows logo key or the Command key should now be mapped to the Windows logo key.
+
+## Use Zoom with media offloading on macOS
+<a name="osx-zoom-offloading"></a>
+
+With Zoom media offloading on the WorkSpaces macOS client, you can send Zoom audio and video directly between your computer and Zoom instead of through your WorkSpace. To use it, install the Zoom VDI client in your WorkSpace and the Zoom VDI plugin on your macOS computer. The plugin runs locally on your computer.
+
+For more information about supported versions, setup steps, and confirming that the plugin is connected, see [Zoom media offloading on Windows and macOS clients](https://docs.aws.amazon.com/workspaces/latest/adminguide/communication-optimization.html#zoom-media-optimized-rtc) in the *Amazon WorkSpaces Administration Guide*. On macOS, you pair the plugin with your WorkSpace by using a QR code, and you must grant the plugin Accessibility and Screen Recording permissions.
 
 ## Disconnect
 <a name="osx_disconnect"></a>

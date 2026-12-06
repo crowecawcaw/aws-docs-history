@@ -17,6 +17,7 @@ The following information will help you get started with the WorkSpaces Windows 
 + [Connection settings](#windows-connection-settings)
 + [Using external displays](#using-external-displays)
 + [Keyboard shortcuts](#keyboard-shortcuts)
++ [Use Zoom with media offloading on Windows](#windows-zoom-offloading)
 + [Disconnecting and exiting](#windows_disconnect)
 + [Clipboard support](#windows_clipboard_support)
 + [Diagnostic logging](#diagnostic-log-uploads-users)
@@ -352,6 +353,13 @@ In the new client experience, in addition to the supported keyboard shortcuts de
 **Classic client experience**
 
 In the classic client experience, in addition to the supported keyboard shortcuts described above, you can send a Ctrl \+ Alt \+ Del command to your WorkSpace from the client. To do so, choose **View** > **Send Ctrl \+ Alt \+ Del**.
+
+## Use Zoom with media offloading on Windows
+<a name="windows-zoom-offloading"></a>
+
+With Zoom media offloading on the WorkSpaces Windows client, you can send Zoom audio and video directly between your computer and Zoom instead of through your WorkSpace. To use it, install the Zoom VDI client in your WorkSpace and the Zoom VDI plugin on your Windows computer. The plugin runs locally on your computer.
+
+For more information about supported versions, setup steps, and confirming that the plugin is connected, see [Zoom media offloading on Windows and macOS clients](https://docs.aws.amazon.com/workspaces/latest/adminguide/communication-optimization.html#zoom-media-optimized-rtc) in the *Amazon WorkSpaces Administration Guide*.
 
 ## Disconnecting and exiting
 <a name="windows_disconnect"></a>
