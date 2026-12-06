@@ -66,6 +66,9 @@ The following Lambda MicroVMs actions are logged as management events:
 + `ListMicrovms`
 + `GetMicrovm`
 + `ListManagedMicrovmImages`
++ `TagResource` (event name: `TagResource20170331v2`)
++ `UntagResource` (event name: `UntagResource20170331v2`)
++ `ListTags` (event name: `ListTags20170331`)
 
 ### Data events
 <a name="microvms-monitoring-cloudtrail-data"></a>

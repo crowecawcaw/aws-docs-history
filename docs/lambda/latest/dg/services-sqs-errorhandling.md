@@ -21,7 +21,7 @@ To avoid reprocessing successfully processed messages in a failed batch, you can
 **Note**  
 The [Batch Processor utility](https://docs.aws.amazon.com/powertools/python/latest/utilities/batch/) from Powertools for AWS Lambda handles all of the partial batch response logic automatically. This utility simplifies implementing batch processing patterns and reduces the custom code needed to handle batch item failures correctly. It is available for Python, Java, Typescript, and .NET.
 
-When `ReportBatchItemFailures` is activated, Lambda doesn't [scale down message polling](#services-sqs-backoff-strategy) when function invocations fail. If you expect some messages to fail—and you don't want those failures to impact the message processing rate—use `ReportBatchItemFailures`.
+When you activate `ReportBatchItemFailures` and your function returns a response, Lambda doesn't apply [backoff](#services-sqs-backoff-strategy), even if the response reports failed messages in `batchItemFailures`. If your function throws an exception or times out, Lambda still backs off. If you expect some messages to fail—and you don't want those failures to impact the message processing rate—return them in `batchItemFailures` instead of throwing an exception.
 
 **Note**  
 Keep the following in mind when using partial batch responses:  

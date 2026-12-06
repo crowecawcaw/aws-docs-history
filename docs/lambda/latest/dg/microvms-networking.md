@@ -243,6 +243,9 @@ Lambda manages these addresses for you. They appear in Amazon EC2 `DescribeAddre
 To use service-managed Elastic IP addresses, you must meet the following requirements:
 + The VPC of the connector subnets must have an internet gateway attached, or the connector will fail with `InternetGatewayNotAttached`. For traffic to reach the internet through the Elastic IP addresses, the connector subnets also need a route to the internet gateway.
 + The operator role must allow `ec2:AllocateAddress` and `ec2:AssociateAddress`. For more information, see [Prerequisites](#microvms-networking-connectors-prereqs).
++ If VPC Block Public Access is turned on for your account in the connector's Region, the connector subnets must have a bidirectional exclusion. Without one, the connector still creates successfully, but outbound connections through its Elastic IP addresses time out. An egress-only exclusion isn't enough: it allows outbound traffic only through NAT gateways and egress-only internet gateways, and the connector's Elastic IP addresses send traffic directly through the internet gateway.
+
+  A bidirectional exclusion also allows inbound internet traffic to other resources in the excluded subnets, so use subnets dedicated to the connector. For more information, see [Create and delete exclusions](https://docs.aws.amazon.com/vpc/latest/userguide/security-vpc-bpa-basics.html#security-vpc-bpa-exclusions) in the *Amazon VPC User Guide*.
 
 The following AWS CLI command creates a connector with service-managed Elastic IP addresses. Replace the subnet ID, security group ID, and account ID with your own values.
 

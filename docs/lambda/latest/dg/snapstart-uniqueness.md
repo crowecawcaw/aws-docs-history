@@ -98,7 +98,7 @@ When SnapStart is enabled, Lambda takes a snapshot of your function's execution 
 When Lambda restores an execution environment from a snapshot, it reseeds the kernel random number generator from `/dev/random` and `/dev/urandom` with fresh entropy. Software that reads random numbers directly from these devices maintains randomness with SnapStart.
 
 If your application depends on randomness, we recommend that you use cryptographically secure random number generators (CSPRNGs). In addition to the AL provided OpenSSL, the Lambda managed runtimes that support SnapStart (Java version 11\+, Python version 3.12\+, and .NET version 8\+), include the following built-in CSPRNGs:
-+ **Java:** `java.security.SecureRandom`
++ **Java:** `new java.security.SecureRandom()`, which uses the `NativePRNG` algorithm. The `DRBG` and `SHA1PRNG` algorithms (for example, `SecureRandom.getInstance("DRBG")`) don't guarantee unique values when Lambda restores your function from a snapshot.
 + **Python:** `random.SystemRandom`
 + **.NET:** `System.Security.Cryptography.RandomNumberGenerator`
 

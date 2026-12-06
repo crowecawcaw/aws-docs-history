@@ -80,8 +80,11 @@ Lambda doesn't provide managed runtimes for language versions which aren't sched
 To use a language version before Lambda provides a managed runtime for it, or a version that Lambda doesn't plan to support, you can create a [customer-managed runtime](runtimes-customer-managed.md).
 
 The following list shows the target launch month for upcoming Lambda runtimes. These dates are indicative only and subject to change.
-+ **Node.js 26** - November 2026
-+ **Python 3.15** - November 2026
++ **Ruby 4.1** - March 2027
++ **Java 29** - October 2027
++ **Node.js 27** - November 2027
++ **Python 3.16** - November 2027
++ **.NET 12** - December 2027
 
 For information about how Lambda deprecates runtimes and a list of deprecated runtimes, see [Runtime deprecation](runtime-support-policy.md).
 

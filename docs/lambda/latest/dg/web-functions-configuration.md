@@ -97,7 +97,7 @@ Tags have the following requirements:
 ## Using the metadata endpoint
 <a name="web-functions-configuration-metadata-endpoint"></a>
 
-The Lambda metadata endpoint is a local HTTP API within the execution environment. It returns metadata in a simple JSON format, including the Availability Zone (AZ) ID where the environment is running. Use it to route to same-AZ resources such as Amazon ElastiCache and Amazon RDS for lower latency. You can also use it to implement AZ-aware resilience patterns.
+The Lambda metadata endpoint is a local HTTP API within the execution environment. It returns metadata in a simple JSON format, including the Availability Zone (AZ) ID where the environment is running and the ID of the execution environment. Use the AZ ID to route to same-AZ resources such as Amazon ElastiCache and Amazon RDS for lower latency. You can also use it to implement AZ-aware resilience patterns.
 
 **Note**  
 A Web Function runs a persistent web server rather than a per-invocation handler. Read the metadata endpoint once at application startup and cache the value, or read it per request if you need it in request context. Don't assume a fresh per-invocation handler. For a multi-Region Web Function, the endpoint reports the AZ within the AWS Region that is serving the request.
@@ -149,4 +149,13 @@ RESPONSE=$(curl -s -H "Authorization: Bearer ${AWS_LAMBDA_METADATA_TOKEN}" "$MET
 AZ_ID=$(echo "$RESPONSE" | jq -r '.AvailabilityZoneID')
 ```
 
-The endpoint returns `application/json`. For example: `{"AvailabilityZoneID": "use1-az1"}`.
+The endpoint returns `application/json`. The following example shows the response:
+
+```json
+{
+  "AvailabilityZoneID": "use1-az1",
+  "ExecutionEnvironmentID": "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111"
+}
+```
++ `AvailabilityZoneID` – The ID of the Availability Zone where the execution environment is running.
++ `ExecutionEnvironmentID` – The ID of the execution environment where the Web Function is running.

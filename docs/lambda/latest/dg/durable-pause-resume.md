@@ -61,6 +61,8 @@ To check the status, call [GetDurableExecution](https://docs.aws.amazon.com/lamb
 
 The response includes the reason only if you set `IncludeExecutionData` to `true`, which is the default.
 
+Each execution can receive up to 1,000 pause and resume requests. After an execution reaches this quota, [PauseDurableExecution](https://docs.aws.amazon.com/lambda/latest/api/API_PauseDurableExecution.html) returns a `ServiceQuotaExceededException`. You can still resume the execution if it's paused, but you can't pause it again. For more information, see [Durable functions](gettingstarted-limits.md#durable-functions-quotas) in [Lambda quotas](gettingstarted-limits.md).
+
 ## Resume an execution
 <a name="durable-pause-resume-resume"></a>
 
