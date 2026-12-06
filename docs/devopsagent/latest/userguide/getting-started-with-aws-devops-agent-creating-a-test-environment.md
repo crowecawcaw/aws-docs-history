@@ -2,12 +2,12 @@
 
 # Creating a test environment
 
-This guide provides hands-on tests to validate AWS DevOps Agent’s incident response functionality using sample architecture. Use this supplement if you want to test DevOps Agent before connecting your production systems.
+This guide provides hands-on tests to validate AWS Ops Agent’s incident response functionality using sample architecture. Use this supplement if you want to test Ops Agent before connecting your production systems.
 
 ## Prerequisites
 <a name="prerequisites"></a>
 + AWS account with administrative access
-+ AWS DevOps Agent Space created with and configured using the Auto create DevOps Agent role flow
++ AWS Ops Agent Space created with and configured using the Auto create Ops Agent role flow
 + For the EC2 test: an existing VPC with at least one subnet in the region where you'll deploy.
 
 ## Cost and safety overview
@@ -32,16 +32,16 @@ This guide provides hands-on tests to validate AWS DevOps Agent’s incident res
 <a name="set-up-your-aws-account-for-testing"></a>
 
 **Important**  
-** Infrastructure resources need to be deployed in the AWS account where you created your DevOps Agent Space’s primary cloud account. The specific region does not matter.
+** Infrastructure resources need to be deployed in the AWS account where you created your Ops Agent Space’s primary cloud account. The specific region does not matter.
 
 1. Log into AWS Console: [https://console.aws.amazon.com](https://console.aws.amazon.com)
 
-1. Ensure you're working in the same AWS account where your DevOps Agent Space is located
+1. Ensure you're working in the same AWS account where your Ops Agent Space is located
 
 1. You can use any region for your testing resources
 
 **Note**  
-The 1:1 mapping between your DevOps Agent’s primary account and the test environment resources you are creating simplifies the test setup. You can easily extend your DevOps Agent Space to include secondary accounts and enable cross-account investigations.
+The 1:1 mapping between your Ops Agent’s primary account and the test environment resources you are creating simplifies the test setup. You can easily extend your Ops Agent Space to include secondary accounts and enable cross-account investigations.
 
 ## Choose your test
 <a name="choose-your-test"></a>
@@ -51,7 +51,7 @@ You can run either test independently or both together:
 ### Test option A: EC2 CPU capacity test
 <a name="test-option-a-ec2-cpu-capacity-test"></a>
 
-**Purpose**: Validate AWS DevOps Agent’s ability to detect and investigate EC2 performance issues
+**Purpose**: Validate AWS Ops Agent’s ability to detect and investigate EC2 performance issues
 
 **Estimated time**: 5 minutes setup \+ 10 minutes automatic execution
 
@@ -60,7 +60,7 @@ You can run either test independently or both together:
 ### Test option B: Lambda error rate test
 <a name="test-option-b-lambda-error-rate-test"></a>
 
-**Purpose**: Validate AWS DevOps Agent’s ability to detect and investigate Lambda function errors
+**Purpose**: Validate AWS Ops Agent’s ability to detect and investigate Lambda function errors
 
 **Estimated time**: 10 minutes setup \+ 2 minutes to trigger
 
@@ -72,7 +72,7 @@ You can run either test independently or both together:
 ### Step 1: Deploy CloudFormation stack for EC2 test
 <a name="step-1-deploy-cloudformation-stack-for-ec2-test"></a>
 
-We'll use CloudFormation to create our test resources, which allows AWS DevOps Agent to properly track and investigate them.
+We'll use CloudFormation to create our test resources, which allows AWS Ops Agent to properly track and investigate them.
 
 1. **Navigate to CloudFormation**:
 
@@ -90,7 +90,7 @@ We'll use CloudFormation to create our test resources, which allows AWS DevOps A
 
          ```
          AWSTemplateFormatVersion: '2010-09-09'
-         Description: 'AWS DevOps Agent EC2 CPU Test Stack'
+         Description: 'AWS Ops Agent EC2 CPU Test Stack'
          Parameters:
            VpcId:
              Type: AWS::EC2::VPC::Id
@@ -107,7 +107,7 @@ We'll use CloudFormation to create our test resources, which allows AWS DevOps A
            TestSecurityGroup:
              Type: AWS::EC2::SecurityGroup
              Properties:
-               GroupDescription: AWS DevOps Agent beta testing security group
+               GroupDescription: AWS Ops Agent beta testing security group
                VpcId: !Ref VpcId
                SecurityGroupIngress:
                  - IpProtocol: tcp
@@ -176,7 +176,7 @@ We'll use CloudFormation to create our test resources, which allows AWS DevOps A
                    # Create the CPU stress test script
                    cat > /home/ec2-user/cpu-stress-test.sh << 'EOF'
                    #!/bin/bash
-                   echo "Starting AWS DevOpsAgent CPU Stress Test"
+                   echo "Starting AWS Ops Agent CPU Stress Test"
                    echo "Time: $(date)"
                    echo "Instance: $(curl -s http://169.254.169.254/latest/meta-data/instance-id)"
                    echo ""
@@ -222,7 +222,7 @@ We'll use CloudFormation to create our test resources, which allows AWS DevOps A
                    chmod +x /home/ec2-user/auto-shutdown.sh
                    nohup /home/ec2-user/auto-shutdown.sh > /home/ec2-user/auto-shutdown.log 2>&1 &
                    
-                   echo "AWS DevOpsAgent test setup completed at $(date)" > /home/ec2-user/setup-complete.txt
+                   echo "AWS Ops Agent test setup completed at $(date)" > /home/ec2-user/setup-complete.txt
                Tags:
                  - Key: Name
                    Value: AWS-DevOpsAgent-Test-Instance
@@ -301,7 +301,7 @@ We'll use CloudFormation to create our test resources, which allows AWS DevOps A
 
    1. Status will change from`CREATE_IN_PROGRESS`to`CREATE_COMPLETE`
 
-   1. **Important**: Your EC2 instance is now part of a CloudFormation stack that AWS DevOpsAgent can track\!
+   1. **Important**: Your EC2 instance is now part of a CloudFormation stack that AWS Ops Agent can track.
 
 #### Optional: Secure SSH access (only if you plan to connect to the instance)
 <a name="optional-secure-ssh-access-only-if-you-plan-to-connect-to-the-instance"></a>
@@ -343,7 +343,7 @@ Skip this step if you just want to run the automated test
 1. **Optional: Manual re-run** (for additional testing):
    + Connect to your instance: EC2 console →`AWS-DevOpsAgent-Test-Instance`→ **Connect** → **Session Manager**
    + Run the stress test again:`./cpu-stress-test.sh`
-   + Perfect for testing AWS DevOpsAgent's response multiple times
+   + Perfect for testing AWS Ops Agent's response multiple times
 
 ## Test option B: Lambda error rate test
 <a name="test-option-b-lambda-error-rate-test"></a>
@@ -367,7 +367,7 @@ Skip this step if you just want to run the automated test
 
          ```
          AWSTemplateFormatVersion: '2010-09-09'
-         Description: 'AWS DevOpsAgent Lambda Error Test Stack'
+         Description: 'AWS Ops Agent Lambda Error Test Stack'
          Resources:
            # IAM Role for Lambda function
            LambdaExecutionRole:
@@ -403,14 +403,14 @@ Skip this step if you just want to run the automated test
                    import time
                    from datetime import datetime
                    def lambda_handler(event, context):
-                       print(f"AWS DevOpsAgent Test Lambda - {datetime.now()}")
+                       print(f"AWS Ops Agent Test Lambda - {datetime.now()}")
                        print(f"Event: {json.dumps(event)}")
                        
                        # Intentionally generate errors for testing
                        error_scenarios = [
                            "Simulated database connection timeout",
                            "Test API rate limit exceeded", 
-                           "Intentional validation error for AWS DevOpsAgent testing"
+                           "Intentional validation error for AWS Ops Agent testing"
                        ]
                        
                        # Always throw an error for testing purposes
@@ -418,8 +418,8 @@ Skip this step if you just want to run the automated test
                        print(f"Generating test error: {error_message}")
                        
                        # This will create a Lambda error that CloudWatch will detect
-                       raise Exception(f"AWS DevOpsAgent Test Error: {error_message}")
-               Description: AWS DevOpsAgent beta test function - intentionally generates errors
+                       raise Exception(f"AWS Ops Agent Test Error: {error_message}")
+               Description: AWS Ops Agent beta test function - intentionally generates errors
                Timeout: 30
                Tags:
                  - Key: Name
@@ -458,7 +458,7 @@ Skip this step if you just want to run the automated test
              
            TestCommand:
              Description: AWS CLI command to test the function
-             Value: !Sub 'aws lambda invoke --function-name ${TestLambdaFunction} --payload "{\"test\":\"AWS DevOpsAgent validation\"}" response.json'
+             Value: !Sub 'aws lambda invoke --function-name ${TestLambdaFunction} --payload "{\"test\":\"AWS Ops Agent validation\"}" response.json'
          ```
 
    1. In the CloudFormation console, select **Upload a template file**
@@ -514,7 +514,7 @@ Skip this step if you just want to run the automated test
 
          ```
          {
-         "test": "AWS DevOpsAgent validation",
+         "test": "AWS Ops Agent validation",
          "timestamp": "2024-01-01T00:00:00Z"
          }
          ```
@@ -529,10 +529,10 @@ Skip this step if you just want to run the automated test
 
    1. **CloudWatch alarm** should trigger within 2-3 minutes
 
-   1. **AWS DevOpsAgent** should now be able to detect the alarm with an **Investigation** in the **Operator app** which you will set up next.
+   1. **AWS Ops Agent** should now be able to detect the alarm with an **Investigation** in the **Operator app** which you will set up next.
 
-## Validate AWS DevOps Agent detection
-<a name="validate-aws-devops-agent-detection"></a>
+## Validate AWS Ops Agent detection
+<a name="validate-aws-ops-agent-detection"></a>
 
 ### Step 1: Sanity check CloudWatch alarms (optional)
 <a name="step-1-sanity-check-cloudwatch-alarms-optional"></a>
@@ -549,12 +549,12 @@ This step is for ensuring that the above tests are now in an alarm state.
 + Check`AWS-DevOpsAgent-Lambda-Error-Test`alarm
 + Should show **In alarm** within 2-3 minutes of running tests
 
-### Step 2: Start a AWS DevOps Agent Investigation
-<a name="step-2-start-a-aws-devops-agent-investigation"></a>
+### Step 2: Start an AWS Ops Agent Investigation
+<a name="step-2-start-an-aws-ops-agent-investigation"></a>
 
-1. Open your **AWS DevOps Agent AgentSpace**
+1. Open your **AWS Ops Agent Space**
 
-1. Choose **Admin access**. This will open the DevOps Agent Space web app in a new window
+1. Choose **Admin access**. This will open the Ops Agent Space web app in a new window
 
 1. Choose the **Start Investigation** button
 
@@ -562,7 +562,7 @@ This step is for ensuring that the above tests are now in an alarm state.
 
    1. **Investigation details:** Describe the investigation you'd like to run. Include any details you can about the investigation goals, areas to explore, or relevant information.
 
-   1. **Investigation starting point**: Describe the information you'd like to start the investigation from. You can mention an alarm, metric, log snippet, or anything else to give DevOps Agent a starting point to work from. In this case, provide a summary of the alarms you just created.
+   1. **Investigation starting point**: Describe the information you'd like to start the investigation from. You can mention an alarm, metric, log snippet, or anything else to give Ops Agent a starting point to work from. In this case, provide a summary of the alarms you just created.
 
    1. **Date and time of incident** (ISO 8601 preferred): YYYY-MM-DDTHH:MMZ
 
@@ -572,11 +572,11 @@ This step is for ensuring that the above tests are now in an alarm state.
 
    1. **Region ** where the incident occurred
 
-   1. **Priority** - AWS DevOpsAgent allows for 2 concurrent investigations. The Priority allows for you to define the order of execution of your investigations.
+   1. **Priority** - AWS Ops Agent allows for 2 concurrent investigations. The Priority allows for you to define the order of execution of your investigations.
 
 1. Choose Investigate to launch the investigation.
 
-1. Choose your Investigation listed in the dashboard. You will be taken to the Investigation Details screen where you can view the granular steps that DevOps Agent is taking.
+1. Choose your Investigation listed in the dashboard. You will be taken to the Investigation Details screen where you can view the granular steps that Ops Agent is taking.
 
 ### Expected Results
 <a name="expected-results"></a>

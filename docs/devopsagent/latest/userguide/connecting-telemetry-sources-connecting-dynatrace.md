@@ -5,24 +5,24 @@
 ## Built-in, 2-way integration
 <a name="built-in-2-way-integration"></a>
 
-Currently, AWS DevOps Agent supports Dynatrace users with a built-in, 2-way integration enabling the following:
-+ **Topology resource mapping** - AWS DevOps Agent will augment your DevOps Agent Space Topology with entities and relationships available to it from your Dynatrace environment.
+Currently, AWS Ops Agent supports Dynatrace users with a built-in, 2-way integration enabling the following:
++ **Topology resource mapping** - AWS Ops Agent will augment your Ops Agent Space Topology with entities and relationships available to it from your Dynatrace environment.
 + **Automated Investigation triggering** - Dynatrace Workflows can be configured to trigger incident resolution Investigations from Dynatrace Problems.
-+ **Telemetry introspection** - AWS DevOps Agent can introspect Dynatrace telemetry as it investigates an issue. It uses a Dynatrace Model Context Protocol (MCP) server that AWS DevOps Agent hosts.
-+ **Status updates** - AWS DevOps Agent publishes key investigation findings, root cause analyses, and generated mitigation plans to the Dynatrace user interface.
++ **Telemetry introspection** - AWS Ops Agent can introspect Dynatrace telemetry as it investigates an issue. It uses a Dynatrace Model Context Protocol (MCP) server that AWS Ops Agent hosts.
++ **Status updates** - AWS Ops Agent publishes key investigation findings, root cause analyses, and generated mitigation plans to the Dynatrace user interface.
 
-AWS DevOps Agent sends an event to Dynatrace when an investigation starts and each time its status changes, including when it completes or fails. It also sends updates as the investigation progresses. It sends these events for every investigation that Dynatrace triggers, even when an investigation ends without findings. To stop status updates, or limit them to the investigations that you choose, without removing the integration, see [Notification policies](connecting-to-ticketing-and-chat-notification-policies.md).
+AWS Ops Agent sends an event to Dynatrace when an investigation starts and each time its status changes, including when it completes or fails. It also sends updates as the investigation progresses. It sends these events for every investigation that Dynatrace triggers, even when an investigation ends without findings. To stop status updates, or limit them to the investigations that you choose, without removing the integration, see [Notification policies](connecting-to-ticketing-and-chat-notification-policies.md).
 
 ## Prerequisites
 <a name="prerequisites"></a>
 
-The AWS DevOps Agent integration with Dynatrace requires **Dynatrace SaaS**. The integration depends on Dynatrace platform features (Workflows, AppEngine apps including the SRE Agents app, and Open Authorization (OAuth) clients) that are only available in Dynatrace SaaS environments.
+The AWS Ops Agent integration with Dynatrace requires **Dynatrace SaaS**. The integration depends on Dynatrace platform features (Workflows, AppEngine apps including the SRE Agents app, and Open Authorization (OAuth) clients) that are only available in Dynatrace SaaS environments.
 
-**Dynatrace Managed (on-premises) is not supported**, and Dynatrace has no plans to bring these platform features to Managed. If you are running Dynatrace Managed, you will need to upgrade to Dynatrace SaaS before connecting it to AWS DevOps Agent. See [Upgrading from Dynatrace Managed to SaaS](https://www.dynatrace.com/platform/saas-upgrade/).
+**Dynatrace Managed (on-premises) is not supported**, and Dynatrace has no plans to bring these platform features to Managed. If you are running Dynatrace Managed, you will need to upgrade to Dynatrace SaaS before connecting it to AWS Ops Agent. See [Upgrading from Dynatrace Managed to SaaS](https://www.dynatrace.com/platform/saas-upgrade/).
 
 To receive status updates in Dynatrace, your environment also needs the following:
-+ Your OAuth client must have the `openpipeline:events:ingest` permission. The client's subject user also needs a policy that grants this permission, such as the built-in **OpenPipeline Ingest** policy. This permission lets AWS DevOps Agent send events to Dynatrace. For more information about the permissions, see [Step 1: Connect](#step-1-connect).
-+ Your Dynatrace environment must use the Dynatrace Platform Subscription (DPS) licensing model. AWS DevOps Agent sends events to the Dynatrace events ingest endpoint (`/platform/ingest/v1/events`), which is available only for the DPS licensing model.
++ Your OAuth client must have the `openpipeline:events:ingest` permission. The client's subject user also needs a policy that grants this permission, such as the built-in **OpenPipeline Ingest** policy. This permission lets AWS Ops Agent send events to Dynatrace. For more information about the permissions, see [Step 1: Connect](#step-1-connect).
++ Your Dynatrace environment must use the Dynatrace Platform Subscription (DPS) licensing model. AWS Ops Agent sends events to the Dynatrace events ingest endpoint (`/platform/ingest/v1/events`), which is available only for the DPS licensing model.
 
 If the Dynatrace SRE Agents app shows no events for an investigation that Dynatrace triggered, configure log delivery for your Agent Space and check the vended logs for delivery failures. For more information, see [Vended Logs and Metrics](configuring-integrations-and-knowledge-vended-logs-and-metrics.md).
 
@@ -88,7 +88,7 @@ Establish connection to your Dynatrace environment
 1. Review and add
 
 **Note**  
-The permissions in step 3 are the full set that AWS DevOps Agent requests. With the `storage` permissions, AWS DevOps Agent reads your Dynatrace data. With `openpipeline:events:ingest`, it sends status updates. The permissions on the OAuth client only define what the client can request, so you must also grant them to the client's subject user through policies.
+The permissions in step 3 are the full set that AWS Ops Agent requests. With the `storage` permissions, AWS Ops Agent reads your Dynatrace data. With `openpipeline:events:ingest`, it sends status updates. The permissions on the OAuth client only define what the client can request, so you must also grant them to the client's subject user through policies.
 
 Without a policy that grants `openpipeline:events:ingest`, Dynatrace rejects each event with a 403 error. The response body looks like the following:
 
@@ -98,7 +98,7 @@ Without a policy that grants `openpipeline:events:ingest`, Dynatrace rejects eac
 
 For more information about these policies, see [Dynatrace default policies reference](https://docs.dynatrace.com/docs/manage/identity-access-management/use-cases/built-in-policies) on the Dynatrace website.
 
-Each registration connects to one Dynatrace OAuth client. To connect additional Dynatrace accounts, repeat this process for each one. You can connect multiple Dynatrace environments. You can then scope each DevOps Agent Space to specific environments.
+Each registration connects to one Dynatrace OAuth client. To connect additional Dynatrace accounts, repeat this process for each one. You can connect multiple Dynatrace environments. You can then scope each Ops Agent Space to specific environments.
 
 ### Step 2: Enable
 <a name="step-2-enable"></a>
@@ -116,15 +116,15 @@ Activate Dynatrace in a specific Agent space and configure appropriate scoping
 
 1. Dynatrace appears with a Registered status. Choose **Add** to add the registration you want to your Agent Space.
 
-1. Dynatrace Environment ID - Provide the Dynatrace environment ID you would like to associate with this DevOps agent space.
+1. Dynatrace Environment ID - Provide the Dynatrace environment ID you would like to associate with this Ops Agent space.
 
-1. Enter one or more Dynatrace Entity IDs - these help DevOps agent discover your most important resources, examples might be services or applications. **If you are unsure you can press remove.**
+1. Enter one or more Dynatrace Entity IDs - these help Ops Agent discover your most important resources, examples might be services or applications. **If you are unsure you can press remove.**
 
 1. Review and press Save
 
 1. Copy the Webhook URL and Webhook Secret. You will use these in the Dynatrace **SRE Agents** app to complete the connection. See the [Getting Started section](https://www.dynatrace.com/hub/detail/community-cloudsreagents/) for details.
 
-**Note:** AWS DevOps Agent shows the webhook secret one time. If you lose it, rotate the webhook to generate a new secret. The webhook URL does not change. For instructions on managing webhook credentials, see [Managing webhook credentials](configuring-integrations-and-knowledge-invoking-devops-agent-through-webhook.md#managing-webhook-credentials).
+**Note:** AWS Ops Agent shows the webhook secret one time. If you lose it, rotate the webhook to generate a new secret. The webhook URL does not change. For instructions on managing webhook credentials, see [Managing webhook credentials](configuring-integrations-and-knowledge-invoking-devops-agent-through-webhook.md#managing-webhook-credentials).
 
 A single Agent Space can use more than one Dynatrace registration, and more than one environment from each. To add another registration or environment, repeat these steps.
 
@@ -136,7 +136,7 @@ To complete your Dynatrace setup, use the Dynatrace **SRE Agents** app to config
 #### Supported Event Schemas
 <a name="supported-event-schemas"></a>
 
-AWS DevOps Agent supports two types of events from Dynatrace using webhooks. The supported event schemas are documented below:
+AWS Ops Agent supports two types of events from Dynatrace using webhooks. The supported event schemas are documented below:
 
 ##### Incident Event
 <a name="incident-event"></a>

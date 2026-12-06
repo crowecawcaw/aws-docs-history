@@ -2,20 +2,20 @@
 
 # Setting Up IAM Identity Center Authentication
 
-IAM Identity Center authentication provides a centralized way to manage user access to the AWS DevOps Agent Space web application. This guide explains how to configure IAM Identity Center authentication and manage users.
+IAM Identity Center authentication provides a centralized way to manage user access to the AWS Ops Agent Space web application. This guide explains how to configure IAM Identity Center authentication and manage users.
 
 ## Prerequisites
 <a name="prerequisites"></a>
 
 Before setting up IAM Identity Center authentication, ensure you have:
 + IAM Identity Center enabled in your organization or account
-+ Administrator permissions in AWS DevOps Agent
++ Administrator permissions in AWS Ops Agent
 + An Agent Space configured or ready to create
 
 ## Authentication options
 <a name="authentication-options"></a>
 
-AWS DevOps Agent offers two authentication methods for accessing the Agent Space web app:
+AWS Ops Agent offers two authentication methods for accessing the Agent Space web app:
 
 **IAM Identity Center authentication** – Recommended for production environments. Provides centralized user management, integration with external identity providers, and sessions up to 12 hours.
 
@@ -42,16 +42,16 @@ In the **Connect [Agent Space] to IAM Identity Center** section:
 
 1. **Select the IAM Identity Center Application Role Name option** – Choose one of three options:
 
-**Auto-create a new DevOps Agent role** (recommended):
+**Auto-create a new Ops Agent role** (recommended):
 + The system automatically creates a new service role with appropriate permissions
 + This is the simplest option and works for most use cases
 
 **Assign an existing role**:
 + Use an existing IAM role that you've already created
 + The system will verify the role has the required permissions. For the managed policy, the trust policy, and the inline policy that the role needs, see [IAM role requirements for an existing or custom role](#iam-role-requirements-for-an-existing-or-custom-role).
-+ Choose this option if your organization has pre-created roles for AWS DevOps Agent
++ Choose this option if your organization has pre-created roles for AWS Ops Agent
 
-**Create a new DevOps Agent role using a policy template**:
+**Create a new Ops Agent role using a policy template**:
 + Use the provided policy details to create your own custom role in the IAM Console. The same policies are listed in [IAM role requirements for an existing or custom role](#iam-role-requirements-for-an-existing-or-custom-role).
 + Choose this option if you need to customize the role permissions
 
@@ -64,11 +64,11 @@ After choosing Connect, the system automatically:
 ### IAM role requirements for an existing or custom role
 <a name="iam-role-requirements-for-an-existing-or-custom-role"></a>
 
-If you choose **Auto-create a new DevOps Agent role**, AWS DevOps Agent configures the role for you. For the other two options, configure the role as follows:
+If you choose **Auto-create a new Ops Agent role**, AWS Ops Agent configures the role for you. For the other two options, configure the role as follows:
 
 1. Open the IAM console at [https://console.aws.amazon.com/iam/home\#/roles](https://console.aws.amazon.com/iam/home#/roles), and attach the `AIDevOpsOperatorAppAccessPolicy` AWS managed policy to the role.
 
-1. Set the trust policy of the role. Replace `<account-id>` with your account ID, `<region>` with your Region, and `<agentspace-id>` with your Agent Space ID. The second statement lets AWS DevOps Agent use trusted identity propagation with IAM Identity Center. It requires the `sts:SetContext` action and the `sts:RequestContextProviders` condition key. Use the following trust policy:
+1. Set the trust policy of the role. Replace `<account-id>` with your account ID, `<region>` with your Region, and `<agentspace-id>` with your Agent Space ID. The second statement lets AWS Ops Agent use trusted identity propagation with IAM Identity Center. It requires the `sts:SetContext` action and the `sts:RequestContextProviders` condition key. Use the following trust policy:
 
 ```
 {
@@ -162,7 +162,7 @@ If you want to access the Agent Space web app immediately without setting up IAM
 ## Adding users and groups
 <a name="adding-users-and-groups"></a>
 
-To connect your IAM Identity Center instance with DevOps Agent, you need the following IAM permissions:
+To connect your IAM Identity Center instance with Ops Agent, you need the following IAM permissions:
 + aidevops:EnableOperatorApp
 + sso:CreateApplicationAssignment
 + sso:DeleteApplicationAssignment
@@ -174,7 +174,7 @@ After configuring IAM Identity Center authentication, you need to grant specific
 ### Step 1: Access user management
 <a name="step-1-access-user-management"></a>
 
-1. In the AWS DevOps Agent console, select your Agent Space
+1. In the AWS Ops Agent console, select your Agent Space
 
 1. Go to the **Access** tab
 

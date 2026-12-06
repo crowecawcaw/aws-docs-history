@@ -11,7 +11,7 @@ You can run a custom agent immediately from the agent detail page or through Cha
 
 **To run a custom agent from the detail page:**
 
-1. Navigate to the **Agents** page in your DevOps Agent web app.
+1. Navigate to the **Agents** page in your Ops Agent web app.
 
 1. Choose the custom agent you want to run.
 
@@ -40,11 +40,11 @@ A custom agent can only run one invocation at a time. If the agent is already ru
 ## Configuring triggers
 <a name="configuring-triggers"></a>
 
-Triggers run a custom agent automatically based on defined conditions. AWS DevOps Agent supports two types of triggers:
+Triggers run a custom agent automatically based on defined conditions. AWS Ops Agent supports two types of triggers:
 + **Schedule triggers** – Execute the agent at recurring intervals using EventBridge-compatible cron or rate expressions.
 + **Event triggers** – Execute the agent when a webhook event arrives from a connected integration, passing the event payload as context.
 
-Both kinds of trigger are created from the **Triggers** tab of the custom agent. To open it, navigate to the **Agents** page in your DevOps Agent web app, choose the custom agent, and then choose the **Triggers** tab.
+Both kinds of trigger are created from the **Triggers** tab of the custom agent. To open it, navigate to the **Agents** page in your Ops Agent web app, choose the custom agent, and then choose the **Triggers** tab.
 
 ### Creating a schedule trigger
 <a name="creating-a-schedule-trigger"></a>
@@ -82,7 +82,7 @@ An event trigger runs the custom agent when a webhook event arrives from a conne
 
 **Prerequisites:**
 
-Before creating an event trigger, you must have a connected integration with an active webhook in your agent space. Any integration with an active webhook can serve as an event source. For more information about setting up integrations, see [Invoking DevOps Agent through a webhook](configuring-integrations-and-knowledge-invoking-devops-agent-through-webhook.md).
+Before creating an event trigger, you must have a connected integration with an active webhook in your agent space. Any integration with an active webhook can serve as an event source. For more information about setting up integrations, see [Invoking Ops Agent through a webhook](configuring-integrations-and-knowledge-invoking-devops-agent-through-webhook.md).
 
 **To create an event trigger:**
 
@@ -110,7 +110,7 @@ The filter expression acts as both a condition and, optionally, a projection:
 + When the result is the boolean `true` (for example, a predicate like `severity == 'critical'`), the agent receives the raw event payload as context.
 + When the result is any other truthy value (for example, a projection like `{sev: severity}`), the agent receives the projected result as context.
 
-AWS DevOps Agent truncates this context at 10,000 characters.
+AWS Ops Agent truncates this context at 10,000 characters.
 
 If you leave the filter expression empty, the agent runs on every event from that source and receives the raw event payload as context.
 
@@ -121,7 +121,7 @@ If you leave the filter expression empty, the agent runs on every event from tha
 + `severity == 'critical'` – Predicate: runs the agent only when severity equals critical, passing the raw event payload as context.
 + `{sev: severity}` – Projection: runs the agent on every event, passing an object containing only the severity field as context. Because a multiselect hash always includes its keys, the result is never empty and does not filter.
 
-Because payload shape differs for each source, the available fields depend on the integration. When an event arrives but a trigger does not run, AWS DevOps Agent emits a notice describing why. For example, the notice might state that the filter expression matched nothing. The notice also lists the top-level fields present in that payload. For more information, see [Vended logs and metrics](configuring-integrations-and-knowledge-vended-logs-and-metrics.md).
+Because payload shape differs for each source, the available fields depend on the integration. When an event arrives but a trigger does not run, AWS Ops Agent emits a notice describing why. For example, the notice might state that the filter expression matched nothing. The notice also lists the top-level fields present in that payload. For more information, see [Vended logs and metrics](configuring-integrations-and-knowledge-vended-logs-and-metrics.md).
 
 ### Creating triggers programmatically
 <a name="creating-triggers-programmatically"></a>

@@ -1,13 +1,13 @@
 
 
-# Connecting to DevOps Agent Remote Servers
+# Connecting to Ops Agent Remote Servers
 
-AWS DevOps Agent provides dedicated remote servers for the Model Context Protocol (MCP) and Agent-to-Agent (A2A) protocol. Use these servers to connect your IDE, CLI, or custom agent integrations to an Agent Space.
+AWS Ops Agent provides dedicated remote servers for the Model Context Protocol (MCP) and Agent-to-Agent (A2A) protocol. Use these servers to connect your IDE, CLI, or custom agent integrations to an Agent Space.
 
 ## Supported protocols
 <a name="supported-protocols"></a>
-+ **MCP (Model Context Protocol)** – Connect IDE and CLI clients such as Kiro, Claude Code, Cursor, and other MCP-compatible tools. For setup instructions, see [Connecting to the DevOps Agent MCP server](connecting-to-devops-agent-remote-servers-connecting-to-the-devops-agent-mcp-server.md).
-+ **A2A (Agent-to-Agent) v1.0** – Connect autonomous agents for agent-to-agent communication. For protocol details, see [Integrating with the DevOps Agent A2A server](connecting-to-devops-agent-remote-servers-integrating-with-the-devops-agent-a2a-server.md).
++ **MCP (Model Context Protocol)** – Connect IDE and CLI clients such as Kiro, Claude Code, Cursor, and other MCP-compatible tools. For setup instructions, see [Connecting to the Ops Agent MCP server](connecting-to-devops-agent-remote-servers-connecting-to-the-devops-agent-mcp-server.md).
++ **A2A (Agent-to-Agent) v1.0** – Connect autonomous agents for agent-to-agent communication. For protocol details, see [Integrating with the Ops Agent A2A server](connecting-to-devops-agent-remote-servers-integrating-with-the-devops-agent-a2a-server.md).
 
 ## Endpoints
 <a name="endpoints"></a>

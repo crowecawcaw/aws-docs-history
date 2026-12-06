@@ -2,12 +2,12 @@
 
 # Connecting ServiceNow
 
-This tutorial walks you through connecting a ServiceNow instance to AWS DevOps Agent to enable it to automatically initiate incident response investigations when a ticket is created and post its key findings into the originating ticket. It also contains examples for how to configure your ServiceNow instance to send only specific tickets to a DevOps Agent Space and how to orchestrate ticket routing across multiple DevOps Agent Spaces.
+This tutorial walks you through connecting a ServiceNow instance to AWS Ops Agent to enable it to automatically initiate incident response investigations when a ticket is created and post its key findings into the originating ticket. It also contains examples for how to configure your ServiceNow instance to send only specific tickets to an Ops Agent Space and how to orchestrate ticket routing across multiple Ops Agent Spaces.
 
 ## Initial Setup
 <a name="initial-setup"></a>
 
-The first step is to create in ServiceNow an OAuth application client that AWS DevOps can use to access your ServiceNow instance.
+The first step is to create in ServiceNow an OAuth application client that AWS Ops Agent can use to access your ServiceNow instance.
 
 ### Create a ServiceNow OAuth application client
 <a name="create-a-servicenow-oauth-application-client"></a>
@@ -32,16 +32,16 @@ The first step is to create in ServiceNow an OAuth application client that AWS D
 ![New record form for OAuth client credentials with fields for name, client ID, and secret.](https://docs.aws.amazon.com/devopsagent/latest/userguide/images/aeff4c127f7c.png)
 
 
-### Connect your ServiceNow OAuth client to AWS DevOps Agent
-<a name="connect-your-servicenow-oauth-client-to-aws-devops-agent"></a>
+### Connect your ServiceNow OAuth client to AWS Ops Agent
+<a name="connect-your-servicenow-oauth-client-to-aws-ops-agent"></a>
 
 You can start this process from the **Capability Providers** page or from an Agent Space.
 
-1. Open the [AWS DevOps Agent console](https://console.aws.amazon.com/aidevops/home).
+1. Open the [AWS Ops Agent console](https://console.aws.amazon.com/aidevops/home).
 
 1. To start from the **Capability Providers** page, choose **Capability Providers**, find the **ServiceNow** card in the **Available** section, and choose **Register**. To start from an Agent Space, choose any Agent Space that you created, and then choose **Capabilities**, **Communications**, **Add**, **ServiceNow**, **Register**.
 
-1. Authorize DevOps Agent to access your ServiceNow instance using the OAuth application client you just created.
+1. Authorize Ops Agent to access your ServiceNow instance using the OAuth application client you just created.
 
 Each registration connects to one ServiceNow instance. To connect additional instances, repeat this process for each one.
 
@@ -55,30 +55,30 @@ You will not see this information again
 ![Webhook Configuration panel showing connected status and webhook URL.](https://docs.aws.amazon.com/devopsagent/latest/userguide/images/80d0a319f87e.png)
 
 
-**Note:** AWS DevOps Agent shows the webhook secret one time. If you lose it, rotate the webhook to generate a new secret. The webhook URL does not change. For instructions on managing webhook credentials, see [Managing webhook credentials](configuring-integrations-and-knowledge-invoking-devops-agent-through-webhook.md#managing-webhook-credentials).
+**Note:** AWS Ops Agent shows the webhook secret one time. If you lose it, rotate the webhook to generate a new secret. The webhook URL does not change. For instructions on managing webhook credentials, see [Managing webhook credentials](configuring-integrations-and-knowledge-invoking-devops-agent-through-webhook.md#managing-webhook-credentials).
 
 ### Configure your ServiceNow Business Rule
 <a name="configure-your-servicenow-business-rule"></a>
 
-Once you have established connectivity, you’ll need to configure a business rule in ServiceNow to send tickets to your DevOps Agent Space(s).
+Once you have established connectivity, you’ll need to configure a business rule in ServiceNow to send tickets to one or more Ops Agent Spaces.
 
 1. Navigate to Activity Subscriptions → Administration → Business Rules, and choose New.
 
 1. Set the “Table” field to “Incident [incident]”, check the “Advanced” box, and set the rule to run after Insert, Update, and Delete.
 
 **Important**  
-If you set the rule to run on Update, the comments that AWS DevOps Agent posts can trigger it again. ServiceNow records each comment as an update by your OAuth application user. Each of those updates triggers the rule and sends the incident to AWS DevOps Agent again.
+If you set the rule to run on Update, the comments that AWS Ops Agent posts can trigger it again. ServiceNow records each comment as an update by your OAuth application user. Each of those updates triggers the rule and sends the incident to AWS Ops Agent again.
 
 To prevent this, exclude updates by the OAuth application user. This is the user that you chose when you created the OAuth application client. Its login name is the **User ID** field on that user's record, not the display name. In the following condition, replace `<oauth-user-id>` with that login name. On the **Advanced** tab, set the **Condition** field to `gs.getUserName() != '<oauth-user-id>'`.
 
-If you only need to send new incidents to AWS DevOps Agent, set the rule to run after Insert only instead.
+If you only need to send new incidents to AWS Ops Agent, set the rule to run after Insert only instead.
 
 ![Business Rule form for CloudSmith Integration on Incident table.](https://docs.aws.amazon.com/devopsagent/latest/userguide/images/6f2a7370e2c0.png)
 
 
 1. Navigate to the “Advanced” tab and add the following webhook script, inserting your webhook secret and URL where indicated, and choose Submit.
 
-The following ServiceNow Business Rule script is a reference example. It might not work for every ServiceNow configuration or incident routing scenario. You might need to change it for your use case. For example, some Business Rule triggers and filter conditions send events that do not start an investigation. AWS DevOps Agent accepts these events and returns HTTP 200, so ServiceNow shows no error.
+The following ServiceNow Business Rule script is a reference example. It might not work for every ServiceNow configuration or incident routing scenario. You might need to change it for your use case. For example, some Business Rule triggers and filter conditions send events that do not start an investigation. AWS Ops Agent accepts these events and returns HTTP 200, so ServiceNow shows no error.
 
 ```
 (function executeRule(current, previous /*null when async*/ ) {
@@ -215,7 +215,7 @@ The following ServiceNow Business Rule script is a reference example. It might n
 })(current, previous);
 ```
 
-If you registered your ServiceNow connection from the **Capability Providers** page, navigate to the DevOps Agent Space where you want to investigate ServiceNow incident tickets. Choose Capabilities, then Communications, and then choose the ServiceNow instance you registered on the Capability Providers page. A single DevOps Agent Space can use more than one ServiceNow registration. To add another instance, repeat this step. Now, everything should be set up, and all incidents where the caller is set to “Problem Administrator” (to mimic the permissions you gave the AWS DevOps OAuth client) will trigger a incident response investigation in the configured DevOps Agent Space. You can test this by creating a new incident in ServiceNow and setting the Caller field of the incident as “Problem Administrator.” 
+If you registered your ServiceNow connection from the **Capability Providers** page, navigate to the Ops Agent Space where you want to investigate ServiceNow incident tickets. Choose Capabilities, then Communications, and then choose the ServiceNow instance you registered on the Capability Providers page. A single Ops Agent Space can use more than one ServiceNow registration. To add another instance, repeat this step. Now, everything should be set up, and all incidents where the caller is set to “Problem Administrator” (to mimic the permissions you gave the AWS Ops Agent OAuth client) will trigger a incident response investigation in the configured Ops Agent Space. You can test this by creating a new incident in ServiceNow and setting the Caller field of the incident as “Problem Administrator.” 
 
 ![ServiceNow incident form showing number INC0010001 with Problem Administrator caller.](https://docs.aws.amazon.com/devopsagent/latest/userguide/images/4c7d24a85f88.png)
 
@@ -223,26 +223,26 @@ If you registered your ServiceNow connection from the **Capability Providers** p
 ### ServiceNow ticket updates
 <a name="servicenow-ticket-updates"></a>
 
-During all triggered incident response Investigations, your DevOps Agent will provide updates of its key findings, root cause analyses, and mitigation plans into the originating ticket. The agent findings are posted to the comments of an incident, and we'll currently only post agent records of type `finding`, `cause`, `investigation_summary`, `mitigation_summary` , and investigation status updates (e.g `AWS DevOps Agent started/finished its investigation`). If notifications are off for the ServiceNow integration, or its notification policy leaves the investigation out, the agent doesn't post these updates. For more information about notification policies, see [Notification policies](connecting-to-ticketing-and-chat-notification-policies.md).
+During all triggered incident response Investigations, your Ops Agent will provide updates of its key findings, root cause analyses, and mitigation plans into the originating ticket. The agent findings are posted to the comments of an incident, and we'll currently only post agent records of type `finding`, `cause`, `investigation_summary`, `mitigation_summary` , and investigation status updates (e.g `AWS Ops Agent started/finished its investigation`). If notifications are off for the ServiceNow integration, or its notification policy leaves the investigation out, the agent doesn't post these updates. For more information about notification policies, see [Notification policies](connecting-to-ticketing-and-chat-notification-policies.md).
 
 ## Ticket routing and orchestration examples
 <a name="ticket-routing-and-orchestration-examples"></a>
 
-### Scenario: Filtering which incidents are sent to a DevOps Agent Space
-<a name="scenario-filtering-which-incidents-are-sent-to-a-devops-agent-space"></a>
+### Scenario: Filtering which incidents are sent to an Ops Agent Space
+<a name="scenario-filtering-which-incidents-are-sent-to-an-ops-agent-space"></a>
 
-This is a simple scenario but needs some configuration in ServiceNow to create a field in ServiceNow to track incident source. For the purpose of this example, create a new Source (u\_source) field using the SNOW form builder. This will enable tracking the incident source and use it to route requests from a particular source to a DevOps Agent Space. Routing is accomplished by creating a Service Now Business Rule and in the When to run tab setting “When” triggers and “Filter Conditions.” In this example the filter conditions are set as follows: 
+This is a simple scenario but needs some configuration in ServiceNow to create a field in ServiceNow to track incident source. For the purpose of this example, create a new Source (u\_source) field using the SNOW form builder. This will enable tracking the incident source and use it to route requests from a particular source to an Ops Agent Space. Routing is accomplished by creating a Service Now Business Rule and in the When to run tab setting “When” triggers and “Filter Conditions.” In this example the filter conditions are set as follows: 
 
 ![When to run tab with before trigger and filter for Source contains Dynatrace.](https://docs.aws.amazon.com/devopsagent/latest/userguide/images/fac7a186beee.png)
 
 
-### Scenario: Routing incidents across multiple DevOps Agent Spaces
-<a name="scenario-routing-incidents-across-multiple-devops-agent-spaces"></a>
+### Scenario: Routing incidents across multiple Ops Agent Spaces
+<a name="scenario-routing-incidents-across-multiple-ops-agent-spaces"></a>
 
-This example shows how to trigger an Investigation in DevOps Agent Space B when the urgency is `1`, category is `Software` , or Service is `AWS`, and trigger an Investigation in DevOps Agent Space A when the service is `AWS`, and source is `Dynatrace`.
+This example shows how to trigger an Investigation in Ops Agent Space B when the urgency is `1`, category is `Software` , or Service is `AWS`, and trigger an Investigation in Ops Agent Space A when the service is `AWS`, and source is `Dynatrace`.
 
 This scenario can be accomplished in two ways. The webhook script itself can be updated to include this business logic. In this scenario we will show how to accomplish it with a ServiceNow Business Rule, for transparency and simplify debugging. Routing is accomplished by creating two Service Now Business Rules.
-+ Create a Business Rule in ServiceNow for DevOps Agent Space A and create a condition using the condition builder to only send the events based on our specified condition.
++ Create a Business Rule in ServiceNow for Ops Agent Space A and create a condition using the condition builder to only send the events based on our specified condition.
 
 ![Business rule configuration form with filter conditions for Urgency and Category.](https://docs.aws.amazon.com/devopsagent/latest/userguide/images/bca2f3928bf0.png)
 
@@ -251,7 +251,7 @@ This scenario can be accomplished in two ways. The webhook script itself can be 
 ![Business rule configuration form for sending events to Agent Space B.](https://docs.aws.amazon.com/devopsagent/latest/userguide/images/bc29e4db1a76.png)
 
 
-Now, when you create a new Incident that matches the condition specified, it will either trigger an investigation on DevOps Agent Space A or DevOps Agent Space B, providing you with fine grained control over incident routing.
+Now, when you create a new Incident that matches the condition specified, it will either trigger an investigation on Ops Agent Space A or Ops Agent Space B, providing you with fine grained control over incident routing.
 
 ## (Optional) Permissions for directed actions
 <a name="optional-permissions-for-directed-actions"></a>

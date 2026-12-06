@@ -1,15 +1,15 @@
 
 
-# Getting started with AWS DevOps Agent using AWS CloudFormation
+# Getting started with AWS Ops Agent using AWS CloudFormation
 
 ## Overview
 <a name="overview"></a>
 
-This guide shows you how to use AWS CloudFormation templates to create and deploy AWS DevOps Agent resources. The templates automate the creation of an agent space, AWS Identity and Access Management (IAM) roles, an operator app, and AWS account associations as infrastructure as code.
+This guide shows you how to use AWS CloudFormation templates to create and deploy AWS Ops Agent resources. The templates automate the creation of an agent space, AWS Identity and Access Management (IAM) roles, an operator app, and AWS account associations as infrastructure as code.
 
 The CloudFormation approach automates the manual steps described in the [CLI onboarding guide](https://docs.aws.amazon.com/devopsagent/latest/userguide/getting-started-with-aws-devops-agent-cli-onboarding-guide.html) by defining all required resources in declarative YAML templates.
 
-AWS DevOps Agent is available in multiple AWS Regions. For the full list, see [Supported Regions](about-aws-devops-agent-supported-regions.md).
+AWS Ops Agent is available in multiple AWS Regions. For the full list, see [Supported Regions](about-aws-devops-agent-supported-regions.md).
 
 ## Prerequisites
 <a name="prerequisites"></a>
@@ -40,7 +40,7 @@ Save the following template as `devops-agent-stack.yaml`:
 
 ```
 AWSTemplateFormatVersion: '2010-09-09'
-Description: AWS DevOps Agent - Agent Space with IAM roles, operator app, and AWS association
+Description: AWS Ops Agent - Agent Space with IAM roles, operator app, and AWS association
 
 Parameters:
   AgentSpaceName:
@@ -53,7 +53,7 @@ Parameters:
     Description: Description for the agent space
 
 Resources:
-  # IAM role assumed by the DevOps Agent service to monitor the account
+  # IAM role assumed by the Ops Agent service to monitor the account
   DevOpsAgentSpaceRole:
     Type: AWS::IAM::Role
     Properties:
@@ -227,7 +227,7 @@ Save the following template as `devops-agent-service-account.yaml`. This templat
 
 ```
 AWSTemplateFormatVersion: '2010-09-09'
-Description: AWS DevOps Agent - Cross-account IAM role for secondary account monitoring
+Description: AWS Ops Agent - Cross-account IAM role for secondary account monitoring
 
 Parameters:
   MonitoringAccountId:
@@ -300,7 +300,7 @@ Save the following template as `devops-agent-source-association.yaml`:
 
 ```
 AWSTemplateFormatVersion: '2010-09-09'
-Description: AWS DevOps Agent - Source AWS association for cross-account monitoring
+Description: AWS Ops Agent - Source AWS association for cross-account monitoring
 
 Parameters:
   AgentSpaceId:
@@ -358,7 +358,7 @@ Save the following template as `devops-agent-content.yaml`. A time-based trigger
 
 ```
 AWSTemplateFormatVersion: '2010-09-09'
-Description: AWS DevOps Agent - Example skill, memory store, custom agent, and scheduled trigger
+Description: AWS Ops Agent - Example skill, memory store, custom agent, and scheduled trigger
 
 Parameters:
   AgentSpaceId:
@@ -552,10 +552,10 @@ aws cloudformation delete-stack \
 ## Next steps
 <a name="next-steps"></a>
 
-After you have deployed your AWS DevOps Agent by using AWS CloudFormation:
+After you have deployed your AWS Ops Agent by using AWS CloudFormation:
 + To connect additional integrations, see [Configuring integrations and knowledge](configuring-integrations-and-knowledge.md).
 + If you register a third-party integration, get its webhook URL and secret by rotating the webhook in the console. AWS CloudFormation does not return the webhook secret as a stack output, because it is sensitive. For instructions on managing webhook credentials, see [Managing webhook credentials](configuring-integrations-and-knowledge-invoking-devops-agent-through-webhook.md#managing-webhook-credentials).
-+ To learn about agent skills and capabilities, see [DevOps Agent skills](about-aws-devops-agent-devops-agent-skills-index.md).
++ To learn about agent skills and capabilities, see [Ops Agent skills](about-aws-devops-agent-devops-agent-skills-index.md).
 + For more information about managing skills, custom agents, and other assets as infrastructure as code, see [Managing assets](about-aws-devops-agent-managing-assets.md).
-+ To understand the operator web app, see [What is a DevOps Agent web app?](about-aws-devops-agent-what-is-a-devops-agent-web-app.md).
-+ For detailed property references for the CloudFormation resource types used in this guide, see [AWS DevOps Agent resource type reference](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/AWS_DevOpsAgent.html) in the *AWS CloudFormation Template Reference*.
++ To understand the operator web app, see [What is an Ops Agent web app?](about-aws-devops-agent-what-is-a-devops-agent-web-app.md).
++ For detailed property references for the CloudFormation resource types used in this guide, see [AWS Ops Agent resource type reference](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/AWS_DevOpsAgent.html) in the *AWS CloudFormation Template Reference*.

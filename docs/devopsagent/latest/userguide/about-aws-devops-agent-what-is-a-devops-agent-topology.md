@@ -1,13 +1,13 @@
 
 
-# What is a DevOps Agent Topology?
+# What is an Ops Agent Topology?
 
-AWS DevOps Agent's automatically discovers and visualizes the resources and relationships within your applications and uses the resulting topology to understand your infrastructure during incident investigations and when making preventative recommendations.
+AWS Ops Agent's automatically discovers and visualizes the resources and relationships within your applications and uses the resulting topology to understand your infrastructure during incident investigations and when making preventative recommendations.
 
 ## How topology graphs are created
 <a name="how-topology-graphs-are-created"></a>
 
-AWS DevOps Agent builds topology graphs through several automated processes:
+AWS Ops Agent builds topology graphs through several automated processes:
 + **Resource discovery** – The agent automatically scans your AWS accounts to identify resources like compute instances, storage services, networking components, and databases that are part of your applications.
 + **Relationship detection** – The agent analyzes configuration data, CloudFormation stacks, and resource tags to determine how resources relate to one another.
 + **Code and deployment mapping** – When connected to CI/CD pipelines, the agent links infrastructure resources back to their deployment processes and changed application and infrastructure code.
@@ -18,7 +18,7 @@ AWS DevOps Agent builds topology graphs through several automated processes:
 
 Resource mapping provides several capabilities that enhance incident investigation and prevention:
 + **Interactive visualization** – Explore your application topology through an interactive graph in the Operator Web App. You can zoom and navigate the topology to understand complex relationships between resources. You can also use Chat to query topology information using natural language, such as 'Show me all Lambda functions connected to this DynamoDB table' or 'What resources are affected by this alarm?'.
-+ **Contextual investigation** – During incident investigations, AWS DevOps Agent is assisted by the resource topology to identify affected components, understand blast radius, and trace the impact path through your systems.
++ **Contextual investigation** – During incident investigations, AWS Ops Agent is assisted by the resource topology to identify affected components, understand blast radius, and trace the impact path through your systems.
 + **Root cause analysis** – The detailed understanding of resource relationships helps pinpoint where issues originate, even in complex distributed systems with many interdependencies.
 + **Impact assessment** – When analyzing incidents, the agent can better determine which downstream services might be affected by identifying dependency chains in the topology.
 + **Preventative recommendations** – The agent uses topology insights to make targeted recommendations for resilience improvements, suggesting changes that will have the most significant impact on system stability.
@@ -64,11 +64,11 @@ Resources are discovered through 2 methods:
 ## Investigation scope beyond topology
 <a name="investigation-scope-beyond-topology"></a>
 
-While the application topology provides important context during investigations, AWS DevOps Agent is not limited to investigating only the resources shown in the topology. The agent may use additional data sources, such as AWS service APIs or connected observability tools, to investigate resources that are not in the application topology.
+While the application topology provides important context during investigations, AWS Ops Agent is not limited to investigating only the resources shown in the topology. The agent may use additional data sources, such as AWS service APIs or connected observability tools, to investigate resources that are not in the application topology.
 
 To limit the resources the agent has access to, restrict the policy for the role assigned to the agent to access cross-account resources. For more information, see [Limiting Agent Access in an AWS Account](aws-devops-agent-security-limiting-agent-access-in-an-aws-account.md).
 
 ## Topology and the Agent Space Understanding memory
 <a name="topology-and-the-agent-space-understanding-memory"></a>
 
-The topology graph feeds the Agent Space Understanding memory, which holds a structured summary of your infrastructure for use during investigations. When topology discovery completes for a new Agent Space, AWS DevOps Agent automatically generates the Agent Space Understanding memory. For more information, see [DevOps Agent Memories](about-aws-devops-agent-devops-agent-memories-index.md).
+The topology graph feeds the Agent Space Understanding memory, which holds a structured summary of your infrastructure for use during investigations. When topology discovery completes for a new Agent Space, AWS Ops Agent automatically generates the Agent Space Understanding memory. For more information, see [Ops Agent Memories](about-aws-devops-agent-devops-agent-memories-index.md).

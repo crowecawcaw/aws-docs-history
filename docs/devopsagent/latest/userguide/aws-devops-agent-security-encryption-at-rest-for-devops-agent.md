@@ -1,8 +1,8 @@
 
 
-# Encryption at rest for AWS DevOps Agent
+# Encryption at rest for AWS Ops Agent
 
-AWS DevOps Agent encrypts all customer data at rest. By default, AWS DevOps Agent uses AWS owned keys to automatically encrypt your data at no additional charge. You cannot view, manage, or audit the use of AWS owned keys. However, you do not need to take any action to protect these keys. Your data is automatically secured.
+AWS Ops Agent encrypts all customer data at rest. By default, AWS Ops Agent uses AWS owned keys to automatically encrypt your data at no additional charge. You cannot view, manage, or audit the use of AWS owned keys. However, you do not need to take any action to protect these keys. Your data is automatically secured.
 
 You can choose to encrypt your data using a symmetric customer managed key that you create, own, and manage in AWS Key Management Service (AWS KMS). Because you have full control of this layer of encryption, you can perform tasks such as the following:
 + Establishing and maintaining key policies
@@ -15,20 +15,20 @@ You can choose to encrypt your data using a symmetric customer managed key that 
 For more information, see [Customer managed keys](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk) in the *AWS Key Management Service Developer Guide*.
 
 **Note**  
-** AWS DevOps Agent automatically enables encryption at rest using AWS owned keys to protect customer data at no charge. Standard AWS KMS charges apply when you use a customer managed key. For more information about pricing, see [AWS Key Management Service pricing](https://aws.amazon.com/kms/pricing/).
+** AWS Ops Agent automatically enables encryption at rest using AWS owned keys to protect customer data at no charge. Standard AWS KMS charges apply when you use a customer managed key. For more information about pricing, see [AWS Key Management Service pricing](https://aws.amazon.com/kms/pricing/).
 
 ## Customer managed keys
 <a name="customer-managed-keys"></a>
 
 Customer managed keys are KMS keys in your AWS account that you create, own, and manage. You have full control over these KMS keys, including establishing and maintaining their key policies.
 
-When you configure a customer managed key, AWS DevOps Agent uses it to protect sensitive resource data. AWS DevOps Agent uses [envelope encryption](https://docs.aws.amazon.com/encryption-sdk/latest/developer-guide/concepts.html#envelope-encryption) with the AWS Encryption SDK hierarchical keyring. Your KMS key is used to generate branch keys, which in turn protect your data.
+When you configure a customer managed key, AWS Ops Agent uses it to protect sensitive resource data. AWS Ops Agent uses [envelope encryption](https://docs.aws.amazon.com/encryption-sdk/latest/developer-guide/concepts.html#envelope-encryption) with the AWS Encryption SDK hierarchical keyring. Your KMS key is used to generate branch keys, which in turn protect your data.
 
 You can specify a customer managed key when you create the following resources:
-+ **Agent Space** — Encrypts Agent Space details and content created from the DevOps Agent Web App related to investigations, skills, and chat.
++ **Agent Space** — Encrypts Agent Space details and content created from the Ops Agent Web App related to investigations, skills, and chat.
 + **Service** — Encrypts third-party service credentials at rest.
 
-To configure a customer managed key in AWS DevOps Agent, follow these steps.
+To configure a customer managed key in AWS Ops Agent, follow these steps.
 
 ### Step 1: Create a customer managed key
 <a name="step-1-create-a-customer-managed-key"></a>
@@ -43,7 +43,7 @@ You can create a symmetric customer managed key by using the AWS KMS console or 
 | Key usage | ENCRYPT\_DECRYPT | 
 
 **Note**  
-** AWS DevOps Agent only supports symmetric encryption KMS keys with the `SYMMETRIC_DEFAULT` key spec and the `ENCRYPT_DECRYPT` key usage. Multi-Region keys and asymmetric keys are not currently supported.
+** AWS Ops Agent only supports symmetric encryption KMS keys with the `SYMMETRIC_DEFAULT` key spec and the `ENCRYPT_DECRYPT` key usage. Multi-Region keys and asymmetric keys are not currently supported.
 
 For more information, see [Creating a symmetric customer managed key](https://docs.aws.amazon.com/kms/latest/developerguide/create-keys.html#create-symmetric-cmk) in the *AWS Key Management Service Developer Guide*.
 
@@ -52,11 +52,11 @@ For more information, see [Creating a symmetric customer managed key](https://do
 
 Key policies control access to your customer managed key. Every customer managed key must have exactly one key policy, which contains statements that determine who can use the key and how they can use it.
 
-Your key policy must grant permissions to both the calling principal (your IAM identity) and the AWS DevOps Agent service. AWS DevOps Agent accesses your key using two sets of credentials:
+Your key policy must grant permissions to both the calling principal (your IAM identity) and the AWS Ops Agent service. AWS Ops Agent accesses your key using two sets of credentials:
 
 1. **Your caller credentials** — Used for all synchronous operations, including key validation, encryption at resource creation time, and any API call that returns a direct response to the caller.
 
-1. **AWS DevOps Agent service principal** — Used for asynchronous operations that run in the background, such as operational investigations, incident analysis, event correlation, and root cause analysis generation.
+1. **AWS Ops Agent service principal** — Used for asynchronous operations that run in the background, such as operational investigations, incident analysis, event correlation, and root cause analysis generation.
 
 The following table lists the required KMS actions:
 
@@ -69,7 +69,7 @@ The following table lists the required KMS actions:
 | kms:Encrypt | Encrypt data | 
 | kms:ReEncrypt | Re-encrypt data under the same or different key | 
 
-AWS DevOps Agent validates all of these permissions at configuration time using dry-run operations. If any permission is missing, the request fails with an exception.
+AWS Ops Agent validates all of these permissions at configuration time using dry-run operations. If any permission is missing, the request fails with an exception.
 
 The following is an example key policy. Replace the placeholder values with your own.
 
@@ -158,22 +158,24 @@ The following is an example key policy. Replace the placeholder values with your
 
 The policy contains the following statements:
 + **AllowKeyAdministration** — Grants the account root full administrative access to the key. Replace `111122223333` with your AWS account ID.
-+ **AllowCallerAccessViaService** — Grants your IAM principals the KMS permissions required for all synchronous AWS DevOps Agent operations. This includes key validation at resource creation time, as well as encrypt and decrypt operations for any API call that returns a direct response to the caller. The `kms:ViaService` condition ensures that you can use the key only through the AWS DevOps Agent service. Replace `111122223333` with your AWS account ID and `us-east-1` with your AWS Region.
-+ **AllowDevOpsAgentServiceAccessForAgentSpace** / **AllowDevOpsAgentServiceAccessForService** — Grants the `aidevops.amazonaws.com` service principal the KMS permissions required for asynchronous operations. AWS DevOps Agent uses this service principal to encrypt and decrypt your data when performing background operations such as operational investigations, analyzing incidents, correlating events across services, and generating root cause analyses. Without this access, AWS DevOps Agent cannot read the encrypted data needed to carry out investigations on your behalf. The `aws:SourceArn` condition restricts access to requests originating from your AWS DevOps Agent resources, and the `kms:EncryptionContext` condition ensures that the encryption context matches your resource ARNs. Replace `111122223333` with your AWS account ID and `us-east-1` with your AWS Region.
++ **AllowCallerAccessViaService** — Grants your IAM principals the KMS permissions required for all synchronous AWS Ops Agent operations. This includes key validation at resource creation time, as well as encrypt and decrypt operations for any API call that returns a direct response to the caller. The `kms:ViaService` condition ensures that you can use the key only through the AWS Ops Agent service. Replace `111122223333` with your AWS account ID and `us-east-1` with your AWS Region.
++ **AllowDevOpsAgentServiceAccessForAgentSpace** / **AllowDevOpsAgentServiceAccessForService** — Grants the `aidevops.amazonaws.com` service principal the KMS permissions required for asynchronous operations. AWS Ops Agent uses this service principal to encrypt and decrypt your data when performing background operations such as operational investigations, analyzing incidents, correlating events across services, and generating root cause analyses. Without this access, AWS Ops Agent cannot read the encrypted data needed to carry out investigations on your behalf. The `aws:SourceArn` condition restricts access to requests originating from your AWS Ops Agent resources, and the `kms:EncryptionContext` condition ensures that the encryption context matches your resource ARNs. Replace `111122223333` with your AWS account ID and `us-east-1` with your AWS Region.
+
+If you connect an encrypted Agent Space to other Agent Spaces in a constellation, two more permissions are required. The key policy must allow the other Agent Spaces' accounts to decrypt through AWS Ops Agent. The constellation role of each Agent Space that calls the encrypted Agent Space also needs an inline `kms:Decrypt` policy, because the AWS managed policy `AIDevOpsConstellationAccessPolicy` doesn't include it. For the required statements, see [Connecting Agent Spaces in a constellation](agent-space-constellations-connecting-agent-spaces-in-a-constellation.md#step-2-add-permissions-for-agent-spaces-encrypted-with-a-customer-managed-key).
 
 For more information about key policies, see [Key policies in AWS KMS](https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html) in the *AWS Key Management Service Developer Guide*.
 
 ### Step 3: Specify the key when creating a resource
 <a name="step-3-specify-the-key-when-creating-a-resource"></a>
 
-After you create your key and configure the key policy, you can specify the key when creating AWS DevOps Agent resources.
+After you create your key and configure the key policy, you can specify the key when creating AWS Ops Agent resources.
 
 #### Console
 <a name="console"></a>
 
 To configure a customer managed key when creating an Agent Space in the console:
 
-1. Open the AWS DevOps Agent console.
+1. Open the AWS Ops Agent console.
 
 1. Choose **Create Agent Space** or **Register Service**.
 
@@ -224,12 +226,12 @@ Specify the `kmsKeyArn` parameter when registering a service. The value must be 
 **Note**  
 ** You must specify the customer managed key at resource creation time. You cannot add or change the customer managed key for an existing resource.
 
-## AWS DevOps Agent encryption context
-<a name="aws-devops-agent-encryption-context"></a>
+## AWS Ops Agent encryption context
+<a name="aws-ops-agent-encryption-context"></a>
 
 An [encryption context](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#encrypt_context) is a set of non-secret key-value pairs that contain additional contextual information about the data. AWS KMS uses the encryption context as [additional authenticated data](https://docs.aws.amazon.com/crypto/latest/userguide/cryptography-concepts.html#term-aad) to support authenticated encryption. When you include an encryption context in a request to encrypt data, AWS KMS binds the encryption context to the encrypted data. To decrypt data, you must include the same encryption context in the request.
 
-AWS DevOps Agent uses the following encryption context on all cryptographic operations:
+AWS Ops Agent uses the following encryption context on all cryptographic operations:
 
 ```
 {
@@ -237,15 +239,15 @@ AWS DevOps Agent uses the following encryption context on all cryptographic oper
 }
 ```
 
-The encryption context value is the ARN of the AWS DevOps Agent resource being encrypted. You can use this encryption context in your key policy conditions and in AWS CloudTrail logs to audit how your key is being used.
+The encryption context value is the ARN of the AWS Ops Agent resource being encrypted. You can use this encryption context in your key policy conditions and in AWS CloudTrail logs to audit how your key is being used.
 
 ## Key management
 <a name="key-management"></a>
 
-If you disable or schedule deletion of your KMS key, AWS DevOps Agent cannot decrypt your data. This results in `AccessDeniedException` errors on operations that read encrypted data.
+If you disable or schedule deletion of your KMS key, AWS Ops Agent cannot decrypt your data. This results in `AccessDeniedException` errors on operations that read encrypted data.
 
 **Important**  
-** If you choose to use a customer managed key, you are responsible for managing the key and its permissions. If the key is disabled or deleted, or if AWS DevOps Agent loses permission to use the key, you lose access to the encrypted data.
+** If you choose to use a customer managed key, you are responsible for managing the key and its permissions. If the key is disabled or deleted, or if AWS Ops Agent loses permission to use the key, you lose access to the encrypted data.
 
 The following table describes common failure scenarios:
 
@@ -259,20 +261,20 @@ The following table describes common failure scenarios:
 
 Before disabling or deleting a key:
 
-1. Verify that no active AWS DevOps Agent resources depend on the key.
+1. Verify that no active AWS Ops Agent resources depend on the key.
 
 1. Consider disabling the key first to test the impact before scheduling deletion.
 
 1. AWS KMS enforces a minimum waiting period before key deletion, giving you time to cancel if needed.
 
-**Note:**: AWS DevOps Agent does not automatically re-encrypt data under a new key. If you need to rotate to a new customer managed key, you must create a new resource with the new key.
+**Note:**: AWS Ops Agent does not automatically re-encrypt data under a new key. If you need to rotate to a new customer managed key, you must create a new resource with the new key.
 
 If your AWS IAM Identity Center instance uses a customer managed AWS KMS key, the key policy must allow AWS managed applications to use the key through Identity Store. You need this permission to assign groups to access profiles. The baseline KMS key policy in the *AWS IAM Identity Center User Guide* includes this statement (`AllowManagedApps`). This requirement doesn't apply when you assign users. For more information about access profiles, see [Controlling web app access with access profiles](aws-devops-agent-security-controlling-web-app-access-with-access-profiles.md).
 
 ## Monitoring your encryption keys
 <a name="monitoring-your-encryption-keys"></a>
 
-When you use a customer managed key with AWS DevOps Agent, you can use [AWS CloudTrail](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html) to track requests that AWS DevOps Agent sends to AWS KMS.
+When you use a customer managed key with AWS Ops Agent, you can use [AWS CloudTrail](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html) to track requests that AWS Ops Agent sends to AWS KMS.
 
 You can filter CloudTrail events by:
 + **Event source** — `kms.amazonaws.com`

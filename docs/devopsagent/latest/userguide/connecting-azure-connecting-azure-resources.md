@@ -2,7 +2,7 @@
 
 # Connecting Azure Resources
 
-Azure Resources integration enables AWS DevOps Agent to discover and investigate resources in your Azure subscriptions during incident investigations. The agent uses Azure Resource Graph for resource discovery and can access metrics, logs, and configuration data across your Azure environment.
+Azure Resources integration enables AWS Ops Agent to discover and investigate resources in your Azure subscriptions during incident investigations. The agent uses Azure Resource Graph for resource discovery and can access metrics, logs, and configuration data across your Azure environment.
 
 This integration follows a two-step process: register Azure at the AWS account level, then associate specific Azure subscriptions with individual Agent Spaces. You can create more than one Azure Resources registration in an account, and register the same Azure tenant in more than one AWS account. If you use App Registration, each registration must use a different application (client ID). For more information, see [Connecting Azure](configuring-integrations-and-knowledge-connecting-azure-index.html).
 
@@ -10,7 +10,7 @@ This integration follows a two-step process: register Azure at the AWS account l
 <a name="prerequisites"></a>
 
 Before connecting Azure Resources, ensure you have:
-+ Access to the AWS DevOps Agent console
++ Access to the AWS Ops Agent console
 + An Azure account with access to the target subscription
 + For Admin Consent method: an account with permission to perform admin consent in Microsoft Entra ID
 + For App Registration method: an Entra application with permissions to configure federated identity credentials, and [Outbound Identity Federation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_enable-federation.html) enabled in your AWS account
@@ -25,7 +25,7 @@ The Admin Consent method uses a consent-based flow with the AWS DevOps Agent man
 ### Step 1: Start the registration
 <a name="step-1-start-the-registration"></a>
 
-1. Sign in to the AWS Management Console and navigate to the AWS DevOps Agent console
+1. Sign in to the AWS Management Console and navigate to the AWS Ops Agent console
 
 1. Go to the **Capability Providers** page
 
@@ -51,7 +51,7 @@ The Admin Consent method uses a consent-based flow with the AWS DevOps Agent man
 
 1. Sign in with an account belonging to the same Azure tenant
 
-1. After authorization, you are redirected back to the AWS DevOps Agent console with a success status
+1. After authorization, you are redirected back to the AWS Ops Agent console with a success status
 
 ### Step 4: Assign roles
 <a name="step-4-assign-roles"></a>
@@ -66,7 +66,7 @@ The App Registration method uses your own Entra application with federated ident
 ### Step 1: Start the registration
 <a name="step-1-start-the-registration"></a>
 
-1. In the AWS DevOps Agent console, go to the **Capability Providers** page
+1. In the AWS Ops Agent console, go to the **Capability Providers** page
 
 1. In the **Available** section, find the **Azure Cloud** card and choose **Register**
 
@@ -95,7 +95,7 @@ Fill in the registration form with:
 ### Step 4: Create the IAM role
 <a name="step-4-create-the-iam-role"></a>
 
-An IAM role will be automatically created when you submit the registration through the console. It permits AWS DevOps Agent to assume credentials and invoke `sts:GetWebIdentityToken`.
+An IAM role will be automatically created when you submit the registration through the console. It permits AWS Ops Agent to assume credentials and invoke `sts:GetWebIdentityToken`.
 
 ### Step 5: Assign roles
 <a name="step-5-assign-roles"></a>
@@ -105,7 +105,7 @@ See [Assigning Azure roles](#assigning-azure-roles) below. Search for the Entra 
 ### Step 6: Complete the registration
 <a name="step-6-complete-the-registration"></a>
 
-1. Confirm the configuration in the AWS DevOps Agent console
+1. Confirm the configuration in the AWS Ops Agent console
 
 1. Choose **Submit** to complete the registration
 
@@ -128,7 +128,7 @@ After registration, grant the application read access to your Azure subscription
 
 1. (Optional) To enable the agent to access Azure Kubernetes Service (AKS) clusters, complete the following AKS access setup.
 
-**Security Requirement:** The service principal must be assigned only the **Reader** role (and optionally the AKS read-only roles listed below). The Reader role serves as a security boundary that restricts the agent to read-only operations and limits the impact of indirect prompt injection attacks. Assigning roles with write or action permissions significantly increases the blast radius of prompt injection and may result in compromise of Azure resources. AWS DevOps Agent performs only read operations. The agent does not modify, create, or delete Azure resources.
+**Security Requirement:** The service principal must be assigned only the **Reader** role (and optionally the AKS read-only roles listed below). The Reader role serves as a security boundary that restricts the agent to read-only operations and limits the impact of indirect prompt injection attacks. Assigning roles with write or action permissions significantly increases the blast radius of prompt injection and may result in compromise of Azure resources. AWS Ops Agent performs only read operations. The agent does not modify, create, or delete Azure resources.
 
 ### AKS access setup (optional)
 <a name="aks-access-setup-optional"></a>
@@ -205,12 +205,12 @@ kubectl apply -f devops-agent-reader.yaml
 ### Least-privileged custom role (optional)
 <a name="least-privileged-custom-role-optional"></a>
 
-For tighter access control, you can create a custom Azure role scoped to only the resource providers AWS DevOps Agent uses, instead of the broad Reader role:
+For tighter access control, you can create a custom Azure role scoped to only the resource providers AWS Ops Agent uses, instead of the broad Reader role:
 
 ```
 {
-  "Name": "AWS DevOps Agent - Azure Reader",
-  "Description": "Least-privilege read-only access for AWS DevOps Agent incident investigations.",
+  "Name": "AWS Ops Agent - Azure Reader",
+  "Description": "Least-privilege read-only access for AWS Ops Agent incident investigations.",
   "Actions": [
     "Microsoft.AlertsManagement/*/read",
     "Microsoft.Compute/*/read",
@@ -245,7 +245,7 @@ For tighter access control, you can create a custom Azure role scoped to only th
 
 After registering Azure at the account level, associate specific subscriptions with your Agent Spaces:
 
-1. In the AWS DevOps Agent console, select your Agent Space
+1. In the AWS Ops Agent console, select your Agent Space
 
 1. Go to the **Capabilities** tab
 

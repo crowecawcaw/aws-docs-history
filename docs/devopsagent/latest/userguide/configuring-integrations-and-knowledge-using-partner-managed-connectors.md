@@ -2,16 +2,16 @@
 
 # Using partner-managed connectors
 
-A partner-managed connector connects AWS DevOps Agent to a *Model Context Protocol (MCP)* server that a partner hosts. Examples include a partner's observability or incident management service. The partner publishes the connector in the [AWS DevOps Agent Tools repository](https://github.com/aws/tools-for-devops-agent) on the GitHub website. The connector defines the server's endpoints and the authentication methods that it accepts. It can also list skills that the partner recommends.
+A partner-managed connector connects AWS Ops Agent to a *Model Context Protocol (MCP)* server that a partner hosts. Examples include a partner's observability or incident management service. The partner publishes the connector in the [AWS DevOps Agent Tools repository](https://github.com/aws/tools-for-devops-agent) on the GitHub website. The connector defines the server's endpoints and the authentication methods that it accepts. It can also list skills that the partner recommends.
 
-With a connector, you don't need to look up the partner's endpoint URLs, OAuth URLs, or scopes. You choose an endpoint and enter only your own credentials, and AWS DevOps Agent builds the rest of the registration from the connector. Use a connector when the partner publishes one for its MCP server. For instructions on registering any other MCP server, see [Registering an MCP server](configuring-integrations-and-knowledge-connecting-mcp-servers.html#registering-an-mcp-server-account-level).
+With a connector, you don't need to look up the partner's endpoint URLs, OAuth URLs, or scopes. You choose an endpoint and enter only your own credentials, and AWS Ops Agent builds the rest of the registration from the connector. Use a connector when the partner publishes one for its MCP server. For instructions on registering any other MCP server, see [Registering an MCP server](configuring-integrations-and-knowledge-connecting-mcp-servers.html#registering-an-mcp-server-account-level).
 
 In this topic, *connector* means the partner's definition, and *MCP server* means the registration that you create from it. The console uses the same terms.
 
 A connector registers an MCP server, so its tools work as they do for an MCP server that you register yourself. A connector also provides the following:
 + **Fixed configuration** – The endpoint URLs, the authentication methods, and the OAuth URLs and scopes come from the connector. You can't change them.
 + **Recommended skills** – You can install the skills that the connector recommends when you add it to an Agent Space. Later, you can install more, turn them on or off, or remove them.
-+ **Alert webhook** – When you add the connector to an Agent Space, AWS DevOps Agent creates a webhook so that alerts from the partner's product can start investigations. Some connectors also define the alert payload for you.
++ **Alert webhook** – When you add the connector to an Agent Space, AWS Ops Agent creates a webhook so that alerts from the partner's product can start investigations. Some connectors also define the alert payload for you.
 
 ## How partner-managed connectors work
 <a name="how-partner-managed-connectors-work"></a>
@@ -34,14 +34,14 @@ The following list describes how a registration relates to Agent Spaces and to c
 
 A recommended skill is a skill that the partner suggests for its connector, such as guidance on using the partner's tools during an investigation. Recommended skills come from the skills catalog in the AWS DevOps Agent Tools repository on the GitHub website. You can install recommended skills when you add the connector to an Agent Space. When you edit the MCP server later, you can install more skills, enable or disable installed skills, or remove them.
 
-An installed recommended skill appears with the other skills in your Agent Space. Its content comes from the catalog, so you can't edit it. The agent loads it in the same way as any other skill. For more information about skills, see [DevOps Agent Skills](about-aws-devops-agent-devops-agent-skills-index.md).
+An installed recommended skill appears with the other skills in your Agent Space. Its content comes from the catalog, so you can't edit it. The agent loads it in the same way as any other skill. For more information about skills, see [Ops Agent Skills](about-aws-devops-agent-devops-agent-skills-index.md).
 
 ## Before you begin
 <a name="before-you-begin"></a>
 
 To use a partner-managed connector, verify that you have the following:
 + An account with the partner that can create the credentials that the connector requires, such as an API key or an OAuth client. The connector's setup guide lists the steps in the partner's product.
-+ Permission to register capability providers and to add capabilities to an Agent Space in the AWS DevOps Agent console.
++ Permission to register capability providers and to add capabilities to an Agent Space in the AWS Ops Agent console.
 + (Optional) An existing private connection, if you reach the partner's endpoint through a private network. For more information about private connections, see [Connecting to privately hosted tools](configuring-integrations-and-knowledge-connecting-to-privately-hosted-tools.md).
 
 For more information about the security considerations that apply to any MCP server, such as allowlisting only the tools that you need, see [Security considerations](configuring-integrations-and-knowledge-connecting-mcp-servers.html#security-considerations).
@@ -56,7 +56,7 @@ Find a connector to see its setup guide and recommended skills before you regist
 
 To find a connector on the **Capability Providers** page, complete the following steps:
 
-1. Open the AWS DevOps Agent console at [https://console.aws.amazon.com/aidevops/home](https://console.aws.amazon.com/aidevops/home).
+1. Open the AWS Ops Agent console at [https://console.aws.amazon.com/aidevops/home](https://console.aws.amazon.com/aidevops/home).
 
 1. In the navigation pane, choose **Capability Providers**.
 
@@ -71,7 +71,7 @@ The connector's page opens. To skip it and start the registration, you can choos
 
 To find a connector from an Agent Space, complete the following steps:
 
-1. Open the AWS DevOps Agent console at [https://console.aws.amazon.com/aidevops/home](https://console.aws.amazon.com/aidevops/home), and then select your Agent Space.
+1. Open the AWS Ops Agent console at [https://console.aws.amazon.com/aidevops/home](https://console.aws.amazon.com/aidevops/home), and then select your Agent Space.
 
 1. Choose the **Capabilities** tab.
 
@@ -97,32 +97,32 @@ To start the registration, choose **Register**. For instructions on registering 
 ## Registering a connector
 <a name="registering-a-connector"></a>
 
-When you register a connector, AWS DevOps Agent creates an MCP server registration in your AWS account from the connector definition. The registration has four steps. The console skips the steps that the connector doesn't need.
+When you register a connector, AWS Ops Agent creates an MCP server registration in your AWS account from the connector definition. The registration has four steps. The console skips the steps that the connector doesn't need.
 
 ### Step 1: MCP server details
 <a name="step-1-mcp-server-details"></a>
 
-In this step, you name the MCP server and choose where AWS DevOps Agent connects. The step title includes the connector's name, for example **Example Corp MCP server details**.
+In this step, you name the MCP server and choose where AWS Ops Agent connects. The step title includes the connector's name, for example **Example Corp MCP server details**.
 
 If the step shows **Setup guide**, expand it before you fill in the form, and complete the partner's steps. They show how to create the credentials that you enter in [Step 3: Authentication configuration](#step-3-authentication-configuration). To keep a copy of the steps, choose **Copy**.
 
 Enter the following information:
-+ **Name** – Enter a short name for this MCP server. The console fills in the connector's name, which you can change. Use letters, numbers, hyphens (`-`), and underscores (`_`). The name must be unique in your AWS account. AWS DevOps Agent adds the name to the start of each tool name, and a tool name can have at most 64 characters, so keep the name short.
++ **Name** – Enter a short name for this MCP server. The console fills in the connector's name, which you can change. Use letters, numbers, hyphens (`-`), and underscores (`_`). The name must be unique in your AWS account. AWS Ops Agent adds the name to the start of each tool name, and a tool name can have at most 64 characters, so keep the name short.
 + **Endpoint** – Some partners offer more than one endpoint, such as a regional site. If so, choose the endpoint that your account with the partner uses. Otherwise, the console shows the connector's endpoint. The endpoint URL appears in AWS CloudTrail logs in your account.
 + **Connector fields** – Some connectors ask for more values, such as the name of your instance with the partner. Each field shows the label that the connector gives it. Enter the value from your account with the partner.
 + **Connect to endpoint using a private connection** – (Optional) Select this option to route requests to the partner's endpoint through an existing private connection. For a connector that uses OAuth, you can choose a separate private connection for the token exchange.
-+ **Advanced configuration** – (Optional) Choose a customer managed AWS Key Management Service (AWS KMS) key to encrypt the registration. For more information about encryption, see [Encryption at rest for DevOps Agent](aws-devops-agent-security-encryption-at-rest-for-devops-agent.md).
++ **Advanced configuration** – (Optional) Choose a customer managed AWS Key Management Service (AWS KMS) key to encrypt the registration. For more information about encryption, see [Encryption at rest for Ops Agent](aws-devops-agent-security-encryption-at-rest-for-devops-agent.md).
 
 Choose **Next**.
 
 ### Step 2: Authentication method
 <a name="step-2-authentication-method"></a>
 
-In this step, you choose how AWS DevOps Agent authenticates to the partner's product. You see this step only when the connector offers more than one authentication method. The connector defines the order of the methods. Choose one of the following:
-+ **API key** – AWS DevOps Agent authenticates with a key that you create in the partner's product, so you control its permissions.
-+ **OAuth client credentials** – AWS DevOps Agent authenticates with a client ID and secret that you create in the partner's product.
-+ **Sign in to** *partner* (for example, **Sign in to Example Corp**) – AWS DevOps Agent acts on your behalf after you sign in to the partner's product. It uses an OAuth client that the connector provides, or one that you create in the partner's product and enter in the next step.
-+ **Sign in with dynamic client registration** – AWS DevOps Agent acts on your behalf after you sign in. It creates its own OAuth client with the partner, so you don't need to create or enter one.
+In this step, you choose how AWS Ops Agent authenticates to the partner's product. You see this step only when the connector offers more than one authentication method. The connector defines the order of the methods. Choose one of the following:
++ **API key** – AWS Ops Agent authenticates with a key that you create in the partner's product, so you control its permissions.
++ **OAuth client credentials** – AWS Ops Agent authenticates with a client ID and secret that you create in the partner's product.
++ **Sign in to** *partner* (for example, **Sign in to Example Corp**) – AWS Ops Agent acts on your behalf after you sign in to the partner's product. It uses an OAuth client that the connector provides, or one that you create in the partner's product and enter in the next step.
++ **Sign in with dynamic client registration** – AWS Ops Agent acts on your behalf after you sign in. It creates its own OAuth client with the partner, so you don't need to create or enter one.
 
 Choose **Next**.
 
@@ -145,7 +145,7 @@ For OAuth client credentials, complete the following steps:
 
 1. Enter the **Client ID** and **Client secret** that you created in the partner's product.
 
-1. (Optional) Add **Additional scopes** and **Additional exchange parameters**. AWS DevOps Agent requests them in addition to the scopes and parameters that the connector defines.
+1. (Optional) Add **Additional scopes** and **Additional exchange parameters**. AWS Ops Agent requests them in addition to the scopes and parameters that the connector defines.
 
 #### Sign in to the partner
 <a name="sign-in-to-the-partner"></a>
@@ -169,7 +169,7 @@ To finish the registration, complete the following steps:
 
 1. If you chose a sign-in method, sign in on the partner's page that the console opens, and then approve access.
 
-The console returns to AWS DevOps Agent, and the registration is complete. If you registered from an Agent Space, the console then opens the steps to add the connector to that Agent Space. If you registered from the **Capability Providers** page, see [Adding a connector to an Agent Space](#adding-a-connector-to-an-agent-space).
+The console returns to AWS Ops Agent, and the registration is complete. If you registered from an Agent Space, the console then opens the steps to add the connector to that Agent Space. If you registered from the **Capability Providers** page, see [Adding a connector to an Agent Space](#adding-a-connector-to-an-agent-space).
 
 If registration fails, the console stays on the review step and shows the error. Correct the details, and then choose **Register** again.
 
@@ -178,7 +178,7 @@ If registration fails, the console stays on the review step and shows the error.
 
 When you add a connector to an Agent Space, you choose the tools that agents can use there, and optionally install the connector's recommended skills. If you registered the connector from the **Capability Providers** page, start from your Agent Space:
 
-1. Open the AWS DevOps Agent console at [https://console.aws.amazon.com/aidevops/home](https://console.aws.amazon.com/aidevops/home), and then select your Agent Space.
+1. Open the AWS Ops Agent console at [https://console.aws.amazon.com/aidevops/home](https://console.aws.amazon.com/aidevops/home), and then select your Agent Space.
 
 1. Choose the **Capabilities** tab.
 
@@ -209,7 +209,7 @@ To save the connector to the Agent Space, complete the following steps:
 
 1. Choose **Save**.
 
-AWS DevOps Agent adds the MCP server to the Agent Space, and then installs the skills that you selected. If a skill fails to install, a notification lists it, and the MCP server stays in the Agent Space. To try again, edit the connector in the Agent Space, and then select the skill. For instructions on editing a connector, see [Editing a connector in an Agent Space](#editing-a-connector-in-an-agent-space).
+AWS Ops Agent adds the MCP server to the Agent Space, and then installs the skills that you selected. If a skill fails to install, a notification lists it, and the MCP server stays in the Agent Space. To try again, edit the connector in the Agent Space, and then select the skill. For instructions on editing a connector, see [Editing a connector in an Agent Space](#editing-a-connector-in-an-agent-space).
 
 ### Setting up the alert webhook
 <a name="setting-up-the-alert-webhook"></a>
@@ -218,7 +218,7 @@ After you choose **Save**, the console opens **Set up alert webhook**. It opens 
 
 To set up the webhook, complete the following steps:
 
-1. Copy the **Webhook URL**, the **Header** or **Signing secret**, and the **Request body** or **Request body format**. AWS DevOps Agent shows the secret only once.
+1. Copy the **Webhook URL**, the **Header** or **Signing secret**, and the **Request body** or **Request body format**. AWS Ops Agent shows the secret only once.
 
 1. (Optional) To save the URL and the secret in a file, choose **Download .csv file**.
 
@@ -235,7 +235,7 @@ The values work as follows:
 
 Which of **Header** or **Signing secret** you see depends on how the webhook authenticates. Either the connector sets it, or you choose it in **Select tools**. It doesn't depend on the authentication method that you chose when you registered the connector.
 
-For more information about the webhook's authentication and payload, see [Invoking DevOps Agent through Webhook](configuring-integrations-and-knowledge-invoking-devops-agent-through-webhook.md). For more information about replacing a lost secret, see [Rotating webhook credentials](configuring-integrations-and-knowledge-invoking-devops-agent-through-webhook.html#rotating-webhook-credentials).
+For more information about the webhook's authentication and payload, see [Invoking Ops Agent through Webhook](configuring-integrations-and-knowledge-invoking-devops-agent-through-webhook.md). For more information about replacing a lost secret, see [Rotating webhook credentials](configuring-integrations-and-knowledge-invoking-devops-agent-through-webhook.html#rotating-webhook-credentials).
 
 ### Where the connector appears
 <a name="where-the-connector-appears"></a>
@@ -247,7 +247,7 @@ On the **Capabilities** tab, the connector appears in the section for its first 
 
 You can change the tools of a connector in an Agent Space, and install, enable, disable, or remove its recommended skills. To edit a connector, complete the following steps:
 
-1. Open the AWS DevOps Agent console at [https://console.aws.amazon.com/aidevops/home](https://console.aws.amazon.com/aidevops/home), and then select your Agent Space.
+1. Open the AWS Ops Agent console at [https://console.aws.amazon.com/aidevops/home](https://console.aws.amazon.com/aidevops/home), and then select your Agent Space.
 
 1. On the **Capabilities** tab, select the MCP server in its section, and then choose **Edit**.
 
@@ -261,7 +261,7 @@ You can change the tools of a connector in an Agent Space, and install, enable, 
 
 On **Review and save**, the **Tools** table has a **Change** column, which shows **Added**, a classification change such as **Read only → Mutative**, **Removed**, **Removed (Destructive)**, or **Removed (no longer available)**. The table header shows the number of changes, for example **3 changes**.
 
-AWS DevOps Agent saves your changes, and the alert webhook stays the same. Before you save, the review warns you if the change removes skills. It also warns you if another connector in the Agent Space recommends a skill that you disable or remove, because the change applies to that connector too. You can install a removed skill again later.
+AWS Ops Agent saves your changes, and the alert webhook stays the same. Before you save, the review warns you if the change removes skills. It also warns you if another connector in the Agent Space recommends a skill that you disable or remove, because the change applies to that connector too. You can install a removed skill again later.
 
 If a skill change fails, a notification lists it, and your other changes are kept. To try again, edit the connector again.
 
@@ -270,7 +270,7 @@ If a skill change fails, a notification lists it, and your other changes are kep
 
 To remove a connector from an Agent Space, complete the following steps:
 
-1. Open the AWS DevOps Agent console at [https://console.aws.amazon.com/aidevops/home](https://console.aws.amazon.com/aidevops/home), and then select your Agent Space.
+1. Open the AWS Ops Agent console at [https://console.aws.amazon.com/aidevops/home](https://console.aws.amazon.com/aidevops/home), and then select your Agent Space.
 
 1. On the **Capabilities** tab, select the MCP server in its section, and then choose **Remove**.
 
@@ -278,14 +278,14 @@ To remove a connector from an Agent Space, complete the following steps:
 
 The MCP server is removed from the Agent Space. Removing it also deletes the connector's recommended skills that are installed in the Agent Space. This includes a recommended skill that you installed on your own. A skill stays installed if another connector in the Agent Space also recommends it. The confirmation names the skill, or gives the number of skills, before anything is deleted. You can't undo this action.
 
-If AWS DevOps Agent can't check which skills are installed, the confirmation says so. In that case, the skills stay installed, and **Remove** removes only the MCP server.
+If AWS Ops Agent can't check which skills are installed, the confirmation says so. In that case, the skills stay installed, and **Remove** removes only the MCP server.
 
 ## Updating or deregistering a connector
 <a name="updating-or-deregistering-a-connector"></a>
 
 To find a connector registration, complete the following steps:
 
-1. Open the AWS DevOps Agent console at [https://console.aws.amazon.com/aidevops/home](https://console.aws.amazon.com/aidevops/home).
+1. Open the AWS Ops Agent console at [https://console.aws.amazon.com/aidevops/home](https://console.aws.amazon.com/aidevops/home).
 
 1. In the navigation pane, choose **Capability Providers**.
 
@@ -293,7 +293,7 @@ To find a connector registration, complete the following steps:
 
 1. In **Registrations**, select the MCP server.
 
-If the registration uses **Sign in to** *partner* or **Sign in with dynamic client registration**, you can sign in again without deregistering, for example after the partner revokes access. Choose **Actions**, and then choose **Update**. On the review step, leave **Authorization URL** empty, choose **Update**, and then sign in on the partner's page. AWS DevOps Agent refreshes its access, and your client credentials and Agent Space associations stay the same.
+If the registration uses **Sign in to** *partner* or **Sign in with dynamic client registration**, you can sign in again without deregistering, for example after the partner revokes access. Choose **Actions**, and then choose **Update**. On the review step, leave **Authorization URL** empty, choose **Update**, and then sign in on the partner's page. AWS Ops Agent refreshes its access, and your client credentials and Agent Space associations stay the same.
 
 To change an API key or OAuth client credentials, or to use a newer version of the connector, deregister the MCP server and register the connector again. To deregister, first remove the MCP server from every Agent Space that uses it. For instructions on removing it, see [Removing a connector from an Agent Space](#removing-a-connector-from-an-agent-space). Then select the MCP server, choose **Actions**, and choose **Deregister**. The console deregisters the MCP server right away, without asking you to confirm.
 
@@ -315,7 +315,7 @@ MCP server names must be unique in your AWS account. To resolve this issue, ente
 ### The alert webhook page shows no credential
 <a name="the-alert-webhook-page-shows-no-credential"></a>
 
-If **Set up alert webhook** shows an error instead of the header or signing secret, AWS DevOps Agent didn't return a credential for the webhook. To get one, rotate the webhook. For instructions on rotating the webhook, see [Rotating webhook credentials](configuring-integrations-and-knowledge-invoking-devops-agent-through-webhook.html#rotating-webhook-credentials).
+If **Set up alert webhook** shows an error instead of the header or signing secret, AWS Ops Agent didn't return a credential for the webhook. To get one, rotate the webhook. For instructions on rotating the webhook, see [Rotating webhook credentials](configuring-integrations-and-knowledge-invoking-devops-agent-through-webhook.html#rotating-webhook-credentials).
 
 ### Alerts don't start investigations
 <a name="alerts-dont-start-investigations"></a>
@@ -332,9 +332,9 @@ For more troubleshooting steps, see [Troubleshooting webhooks](configuring-integ
 
 ## Related topics
 <a name="related-topics"></a>
-+ [AWS DevOps Agent Security](aws-devops-agent-security.md)
++ [AWS Ops Agent Security](aws-devops-agent-security.md)
 + [Connecting MCP Servers](configuring-integrations-and-knowledge-connecting-mcp-servers.md)
 + [Connecting to privately hosted tools](configuring-integrations-and-knowledge-connecting-to-privately-hosted-tools.md)
-+ [DevOps Agent Skills](about-aws-devops-agent-devops-agent-skills-index.md)
-+ [Invoking DevOps Agent through Webhook](configuring-integrations-and-knowledge-invoking-devops-agent-through-webhook.md)
++ [Ops Agent Skills](about-aws-devops-agent-devops-agent-skills-index.md)
++ [Invoking Ops Agent through Webhook](configuring-integrations-and-knowledge-invoking-devops-agent-through-webhook.md)
 + [Working with directed actions](working-with-devops-agent-working-with-directed-actions.md)

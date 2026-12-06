@@ -12,12 +12,12 @@ Two authentication methods are available for both MCP and A2A endpoints:
 ### Prerequisites
 <a name="prerequisites"></a>
 + The access tokens feature must be enabled on your Agent Space.
-+ You must have IAM permissions to manage access tokens (`aidevops:CreateAccessToken`, `aidevops:RevokeAccessToken`, `aidevops:RotateAccessToken`). For the full list, see [DevOps Agent IAM permissions](aws-devops-agent-security-devops-agent-iam-permissions.md).
++ You must have IAM permissions to manage access tokens (`aidevops:CreateAccessToken`, `aidevops:RevokeAccessToken`, `aidevops:RotateAccessToken`). For the full list, see [Ops Agent IAM permissions](aws-devops-agent-security-devops-agent-iam-permissions.md).
 
 ### Enable access tokens
 <a name="enable-access-tokens"></a>
 
-1. Sign in to the AWS Management Console and open the AWS DevOps Agent console.
+1. Sign in to the AWS Management Console and open the AWS Ops Agent console.
 
 1. Choose your Agent Space.
 
@@ -30,7 +30,7 @@ Two authentication methods are available for both MCP and A2A endpoints:
 ### Create a token
 <a name="create-a-token"></a>
 
-1. Open the DevOps Agent web app for your Agent Space, then from the navigation menu, choose **Settings**, then choose **Access Tokens**.
+1. Open the Ops Agent web app for your Agent Space, then from the navigation menu, choose **Settings**, then choose **Access Tokens**.
 
 1. Choose **Generate token**.
 
@@ -64,7 +64,7 @@ SigV4 authentication uses your AWS credentials instead of an access token. The K
 ### Prerequisites
 <a name="prerequisites"></a>
 + AWS credentials available in the environment (through SSO, environment variables, or credential file).
-+ Your credentials must have permission to invoke AWS DevOps Agent operations. For the required permissions, see [DevOps Agent IAM permissions](aws-devops-agent-security-devops-agent-iam-permissions.md).
++ Your credentials must have permission to invoke AWS Ops Agent operations. For the required permissions, see [Ops Agent IAM permissions](aws-devops-agent-security-devops-agent-iam-permissions.md).
 + `uvx` installed (the proxy runs through `uvx mcp-proxy-for-aws@latest`).
 
 ### Example configuration
@@ -119,14 +119,14 @@ When creating an access token, you can optionally specify an IP allowlist. When 
 #### Chat history and token rotation
 <a name="chat-history-and-token-rotation"></a>
 
-Each token has its own chat history. When you rotate a token, AWS DevOps Agent treats the new token value as a new identity. Chats that you created with the previous token no longer appear through the remote server.
+Each token has its own chat history. When you rotate a token, AWS Ops Agent treats the new token value as a new identity. Chats that you created with the previous token no longer appear through the remote server.
 
 #### Responding to a compromised token
 <a name="responding-to-a-compromised-token"></a>
 
 If you suspect a token has been compromised, follow these steps:
 
-1. **Block all token access** – In the AWS DevOps Agent console, open your Agent Space, choose the **Configuration** tab, and choose **Disable** in the Access tokens section. This immediately blocks all token-based access to the Agent Space.
+1. **Block all token access** – In the AWS Ops Agent console, open your Agent Space, choose the **Configuration** tab, and choose **Disable** in the Access tokens section. This immediately blocks all token-based access to the Agent Space.
 
 1. **Revoke compromised tokens** – In the web app, go to **Settings** > **Access Tokens**, choose the compromised token, and choose **Revoke**. You can revoke tokens even while access tokens are disabled.
 
@@ -166,12 +166,12 @@ Replace `{agentSpaceId}` and `{accessTokenId}` with the values from the previous
 ### Traceability
 <a name="traceability"></a>
 
-AWS DevOps Agent records remote server activity in AWS CloudTrail. Use these records to trace who invoked a remote server and what the agent did as a result. AWS DevOps Agent delivers CloudTrail events to the AWS account that hosts the Agent Space.
+AWS Ops Agent records remote server activity in AWS CloudTrail. Use these records to trace who invoked a remote server and what the agent did as a result. AWS Ops Agent delivers CloudTrail events to the AWS account that hosts the Agent Space.
 
 #### Access token authentication events
 <a name="access-token-authentication-events"></a>
 
-Each time AWS DevOps Agent authenticates an access token for an MCP or A2A endpoint, it emits an `AuthenticateAccessToken` event to CloudTrail. AWS DevOps Agent records both successful and failed authentications. Use these records to audit legitimate use and detect rejected attempts. Examples include expired or revoked tokens, and requests blocked by an IP allowlist.
+Each time AWS Ops Agent authenticates an access token for an MCP or A2A endpoint, it emits an `AuthenticateAccessToken` event to CloudTrail. AWS Ops Agent records both successful and failed authentications. Use these records to audit legitimate use and detect rejected attempts. Examples include expired or revoked tokens, and requests blocked by an IP allowlist.
 
 The event has the following characteristics:
 + **Event source** – `aidevops.amazonaws.com`
@@ -197,12 +197,12 @@ The event includes the following key fields:
 | errorCode, errorMessage | For failed authentications, the reason the authentication was rejected. | 
 
 **Note**  
-** AWS DevOps Agent never records the raw bearer token value. Only the opaque access token ID appears in the event.
+** AWS Ops Agent never records the raw bearer token value. Only the opaque access token ID appears in the event.
 
 #### Downstream action events
 <a name="downstream-action-events"></a>
 
-When you use an access token, AWS DevOps Agent assumes a role on your behalf to perform actions. AWS DevOps Agent logs this `AssumeRole` call in CloudTrail with session tags that identify the token and caller:
+When you use an access token, AWS Ops Agent assumes a role on your behalf to perform actions. AWS Ops Agent logs this `AssumeRole` call in CloudTrail with session tags that identify the token and caller:
 + `AgentSpaceId` – Identifier of the Agent Space.
 + `UserId` – Identity of the token creator.
 + `AccessTokenId` – Unique identifier of the token.
@@ -216,7 +216,7 @@ Each action that the agent takes on your behalf has a corresponding downstream A
 #### SigV4 invocations
 <a name="sigv4-invocations"></a>
 
-Invocations that use AWS SigV4 authentication instead of an access token do not produce `AuthenticateAccessToken` events. AWS DevOps Agent attributes SigV4 requests to your AWS Identity and Access Management (IAM) identity. You can trace the actions the agent performs through the downstream AWS API calls they trigger.
+Invocations that use AWS SigV4 authentication instead of an access token do not produce `AuthenticateAccessToken` events. AWS Ops Agent attributes SigV4 requests to your AWS Identity and Access Management (IAM) identity. You can trace the actions the agent performs through the downstream AWS API calls they trigger.
 
 ### VPC endpoint policy limitation
 <a name="vpc-endpoint-policy-limitation"></a>

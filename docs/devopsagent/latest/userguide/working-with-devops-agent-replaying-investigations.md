@@ -14,7 +14,7 @@ Replays are best used after an incident has been resolved and you make a change 
 ## Start a replay
 <a name="start-a-replay"></a>
 
-To start a replay from your DevOps Agent Space web app:
+To start a replay from your Ops Agent Space web app:
 
 1. Open a **completed** investigation from the Incident Response tab.
 

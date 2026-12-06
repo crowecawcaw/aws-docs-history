@@ -1,8 +1,8 @@
 
 
-# Integrating AWS DevOps Agent with Amazon EventBridge
+# Integrating AWS Ops Agent with Amazon EventBridge
 
-You can integrate AWS DevOps Agent with your event-driven applications by using events that occur during investigation and mitigation lifecycles. AWS DevOps Agent sends events to Amazon EventBridge when the state of an investigation or mitigation changes. You can then create EventBridge rules that take action based on these events.
+You can integrate AWS Ops Agent with your event-driven applications by using events that occur during investigation and mitigation lifecycles. AWS Ops Agent sends events to Amazon EventBridge when the state of an investigation or mitigation changes. You can then create EventBridge rules that take action based on these events.
 
 For example, you can create rules that perform the following actions:
 + Invoke an AWS Lambda function to process investigation results when an investigation completes.
@@ -10,28 +10,28 @@ For example, you can create rules that perform the following actions:
 + Update a ticketing system when a new investigation is created.
 + Start an AWS Step Functions workflow when a mitigation action completes.
 
-## How EventBridge routes AWS DevOps Agent events
-<a name="how-eventbridge-routes-aws-devops-agent-events"></a>
+## How EventBridge routes AWS Ops Agent events
+<a name="how-eventbridge-routes-aws-ops-agent-events"></a>
 
-AWS DevOps Agent sends events to the EventBridge default event bus. EventBridge then evaluates the events against the rules that you create. When an event matches a rule's event pattern, EventBridge sends the event to the specified targets.
+AWS Ops Agent sends events to the EventBridge default event bus. EventBridge then evaluates the events against the rules that you create. When an event matches a rule's event pattern, EventBridge sends the event to the specified targets.
 
-The following diagram shows how EventBridge routes AWS DevOps Agent events.
+The following diagram shows how EventBridge routes AWS Ops Agent events.
 
 ![Amazon EventBridge routing events from AWS source through rules to targets such as AWS services.](https://docs.aws.amazon.com/devopsagent/latest/userguide/images/eventbridge-integration-how-it-works.png)
 
 
-1. AWS DevOps Agent sends an event to the EventBridge default event bus when an investigation or mitigation lifecycle state changes.
+1. AWS Ops Agent sends an event to the EventBridge default event bus when an investigation or mitigation lifecycle state changes.
 
 1. EventBridge evaluates the event against the rules that you created.
 
 1. If the event matches a rule's event pattern, EventBridge sends the event to the targets specified in the rule.
 
-## AWS DevOps Agent events
-<a name="aws-devops-agent-events"></a>
+## AWS Ops Agent events
+<a name="aws-ops-agent-events"></a>
 
-AWS DevOps Agent sends the following events to EventBridge. All events use the source `aws.aidevops`.
+AWS Ops Agent sends the following events to EventBridge. All events use the source `aws.aidevops`.
 
-AWS DevOps Agent emits these events for investigations, including the mitigation phase of an investigation. Other kinds of agent work, such as incident prevention evaluations and custom agent invocations, do not emit these events.
+AWS Ops Agent emits these events for investigations, including the mitigation phase of an investigation. Other kinds of agent work, such as incident prevention evaluations and custom agent invocations, do not emit these events.
 
 The `time` field of each event is the time that the investigation or mitigation was last updated, not the time that EventBridge received the event. A field with no value is omitted from `detail` rather than set to `null`.
 
@@ -64,18 +64,18 @@ The `time` field of each event is the time that the investigation or mitigation 
 | Mitigation Timed Out | A mitigation action exceeded the maximum allowed duration. | 
 | Mitigation Cancelled | A mitigation action was canceled before completion. | 
 
-For detailed field descriptions and example events, see [DevOps Agent events detail reference](integrating-devops-agent-into-event-driven-applications-using-amazon-eventbridge-devops-agent-events-detail-reference.md).
+For detailed field descriptions and example events, see [Ops Agent events detail reference](integrating-devops-agent-into-event-driven-applications-using-amazon-eventbridge-devops-agent-events-detail-reference.md).
 
-## Creating event patterns that match AWS DevOps Agent events
-<a name="creating-event-patterns-that-match-aws-devops-agent-events"></a>
+## Creating event patterns that match AWS Ops Agent events
+<a name="creating-event-patterns-that-match-aws-ops-agent-events"></a>
 
-EventBridge rules use event patterns to select events and route them to targets. An event pattern matches the structure of the events that it handles. You create event patterns to filter AWS DevOps Agent events based on the event fields.
+EventBridge rules use event patterns to select events and route them to targets. An event pattern matches the structure of the events that it handles. You create event patterns to filter AWS Ops Agent events based on the event fields.
 
 The following examples show event patterns for common use cases.
 
-**Match all AWS DevOps Agent events**
+**Match all AWS Ops Agent events**
 
-The following event pattern matches all events from AWS DevOps Agent.
+The following event pattern matches all events from AWS Ops Agent.
 
 ```
 {
@@ -139,14 +139,14 @@ A `Completed` event identifies the summary that the agent produced, but it does 
 | detail.metadata.execution\_id | executionId (required) | 
 | Not in the event | recordType — use investigation\_summary\_md for an investigation summary, or mitigation\_summary\_md for a mitigation summary | 
 
-`ListJournalRecords` returns a list of [JournalRecord](https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_JournalRecord.html) objects. An execution can have more than one summary record of the same type. Select the record whose `recordId` matches `detail.data.summary_record_id`, then read its `content`. AWS DevOps Agent has no operation that returns a single journal record by ID.
+`ListJournalRecords` returns a list of [JournalRecord](https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_JournalRecord.html) objects. An execution can have more than one summary record of the same type. Select the record whose `recordId` matches `detail.data.summary_record_id`, then read its `content`. AWS Ops Agent has no operation that returns a single journal record by ID.
 
 Note the following before you build on `summary_record_id`:
 + The field is present only when a summary record was written for the execution. A `Completed` event without it means that no summary is available for that execution, so you must handle its absence.
 + `Failed`, `Timed Out`, and `Cancelled` events never include it.
 + To retrieve the summary, you need the `aidevops:ListJournalRecords` permission in the account that runs your event consumer.
 
-For more information about permissions, see [DevOps Agent IAM permissions](aws-devops-agent-security-devops-agent-iam-permissions.md).
+For more information about permissions, see [Ops Agent IAM permissions](aws-devops-agent-security-devops-agent-iam-permissions.md).
 
 **Retrieve a summary with the AWS CLI**
 
@@ -208,7 +208,7 @@ Use `detail-type` to decide which record type to request. Both investigation and
 ## Amazon EventBridge permissions
 <a name="amazon-eventbridge-permissions"></a>
 
-AWS DevOps Agent doesn't require additional permissions to deliver events to EventBridge. The events are sent to the default event bus automatically.
+AWS Ops Agent doesn't require additional permissions to deliver events to EventBridge. The events are sent to the default event bus automatically.
 
 Depending on the targets that you configure for your EventBridge rules, you might need to add specific permissions. For more information about the permissions required for targets, see [Using resource-based policies for Amazon EventBridge](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-use-resource-based.html) in the *Amazon EventBridge User Guide*.
 

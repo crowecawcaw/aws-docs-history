@@ -2,14 +2,14 @@
 
 # On Demand DevOps Tasks
 
-AWS DevOps Agent On Demand Tasks is a generative artificial intelligence (AI) powered conversational assistant that enables operations teams to query their application architecture, analyze system health, and access investigation insights using natural language. You can ask questions about your AWS resources, system metrics, alarm status, deployment history, and incident patterns. Chat provides immediate answers grounded in your actual infrastructure and operations data, eliminating the need to navigate between multiple AWS consoles or monitoring tools.
+AWS Ops Agent On Demand Tasks is a generative artificial intelligence (AI) powered conversational assistant that enables operations teams to query their application architecture, analyze system health, and access investigation insights using natural language. You can ask questions about your AWS resources, system metrics, alarm status, deployment history, and incident patterns. Chat provides immediate answers grounded in your actual infrastructure and operations data, eliminating the need to navigate between multiple AWS consoles or monitoring tools.
 
-Chat is integrated throughout the DevOps Agent Space web app and provides context-aware responses based on the page you are viewing. The interface maintains conversation history, enabling you to continue previous discussions and build on earlier queries.
+Chat is integrated throughout the Ops Agent Space web app and provides context-aware responses based on the page you are viewing. The interface maintains conversation history, enabling you to continue previous discussions and build on earlier queries.
 
 ## Tasks capabilities
 <a name="tasks-capabilities"></a>
 
-AWS DevOps Agent On Demand Tasks provides comprehensive capabilities to help you manage and understand your infrastructure:
+AWS Ops Agent On Demand Tasks provides comprehensive capabilities to help you manage and understand your infrastructure:
 
 **Resource queries** – Ask about AWS resources in your Agent Space, including Lambda functions, DynamoDB tables, EKS deployments, certificates, and infrastructure configurations. Chat can filter and analyze resources based on attributes like runtime versions, capacity settings, or deployment status. For example, ask "How many Lambdas are using Python 3.8?" or "Do I have any certificates about to expire?"
 
@@ -28,16 +28,16 @@ AWS DevOps Agent On Demand Tasks provides comprehensive capabilities to help you
 ### Investigation prompt
 <a name="investigation-prompt"></a>
 
-In AWS DevOps Agent chat, you see a prompt to create a formal investigation when a complex issue needs deeper root cause analysis. You do not need to wait for a full analysis in the conversation. Choose the prompt to launch an investigation for a thorough, step-by-step analysis.
+In AWS Ops Agent chat, you see a prompt to create a formal investigation when a complex issue needs deeper root cause analysis. You do not need to wait for a full analysis in the conversation. Choose the prompt to launch an investigation for a thorough, step-by-step analysis.
 
 ## Accessing Chat
 <a name="accessing-chat"></a>
 
-AWS DevOps Agent Chat (Chat) is a persistent panel in the Agent Space web app. Use Chat to ask about incidents, improvements, and your topology. Chats are shared within the Agent Space. Everyone who has access to the Agent Space can see them.
+AWS Ops Agent Chat (Chat) is a persistent panel in the Agent Space web app. Use Chat to ask about incidents, improvements, and your topology. Chats are shared within the Agent Space. Everyone who has access to the Agent Space can see them.
 
 The panel has a **\+ New chat** button and a **Pages** section for Incidents, Improvements, and Topology. Its **Chats** section lists your recent conversations. The **View all chats** list lets you search your chats, and its **All** filter shows every chat in the Agent Space.
 
-You can also start a new chat by adding the `?newChat` query parameter to any DevOps Agent web app URL for your Agent Space. Use this parameter to link to a fresh conversation from external tools, runbooks, or bookmarks.
+You can also start a new chat by adding the `?newChat` query parameter to any Ops Agent web app URL for your Agent Space. Use this parameter to link to a fresh conversation from external tools, runbooks, or bookmarks.
 
 Chat provides context-aware responses based on where you access it:
 
@@ -54,7 +54,7 @@ The chat interface remains available as you switch between pages, but the contex
 ## Context-aware responses
 <a name="context-aware-responses"></a>
 
-Chat adapts its responses based on the page you are viewing in the DevOps Agent Space web app. This context awareness ensures you receive relevant information without needing to specify which investigation or resource scope you are asking about.
+Chat adapts its responses based on the page you are viewing in the Ops Agent Space web app. This context awareness ensures you receive relevant information without needing to specify which investigation or resource scope you are asking about.
 
 When viewing an investigation detail page, Chat automatically understands you are asking about that specific investigation. Questions like "What logs did you look at?" or "Which hypotheses did you explore?" refer to the investigation currently displayed. When you provide steering input, Chat applies it to the active investigation and creates a new root cause version if appropriate.
 
@@ -75,7 +75,7 @@ Chat maintains conversation history to enable you to continue previous discussio
 
 **Continuing conversations** – Select any conversation from your history to resume where you left off. Chat maintains the full context of previous messages, enabling you to ask follow-up questions that reference earlier parts of the conversation. When you switch pages while viewing a conversation, the conversation context remains but page-specific context updates based on your current location.
 
-**Renaming conversations** – By default, AWS DevOps Agent generates a title from your first message. Renaming lets you replace it with a descriptive title that appears in the sidebar, the View all chats dialog, and the chat header.
+**Renaming conversations** – By default, AWS Ops Agent generates a title from your first message. Renaming lets you replace it with a descriptive title that appears in the sidebar, the View all chats dialog, and the chat header.
 
 To rename a conversation, choose the menu on the conversation in your chat history and select **Rename**. For example, you might use *Payment service latency Nov 12* or *EKS migration plan*. Because conversations are shared within the Agent Space, the new title is visible to everyone who has access.
 
@@ -88,7 +88,7 @@ Note that conversation history is isolated within each Agent Space. Conversation
 ## Starting an investigation from Chat
 <a name="starting-an-investigation-from-chat"></a>
 
-In AWS DevOps Agent chat, you see a prompt to create a formal investigation when a complex issue comes up. Investigations provide a structured, step-by-step analysis that goes deeper than a conversational exchange.
+In AWS Ops Agent chat, you see a prompt to create a formal investigation when a complex issue comes up. Investigations provide a structured, step-by-step analysis that goes deeper than a conversational exchange.
 
 When you see an investigation prompt, choose it to create a new investigation. The investigation opens in the Incident Response view. You can continue chatting while the investigation runs.
 
@@ -97,9 +97,9 @@ For more information about investigations, see [Autonomous incident response](pr
 ## Generating artifacts
 <a name="generating-artifacts"></a>
 
-AWS DevOps Agent supports chat artifacts — structured, versioned documents generated by the agent during a conversation. Artifacts provide a dedicated, interactive panel in the chat UI for reviewing and editing AI-generated content, such as operational reports, error summaries, and health assessments.
+AWS Ops Agent supports chat artifacts — structured, versioned documents generated by the agent during a conversation. Artifacts provide a dedicated, interactive panel in the chat UI for reviewing and editing AI-generated content, such as operational reports, error summaries, and health assessments.
 
-You can request artifacts from any page in the DevOps Agent Space web app. Chat uses the current page context to scope the artifact content.
+You can request artifacts from any page in the Ops Agent Space web app. Chat uses the current page context to scope the artifact content.
 
 ### How artifacts work
 <a name="how-artifacts-work"></a>
@@ -163,7 +163,7 @@ In addition, your message text and attachment content together must fit within t
 ### Use cases
 <a name="use-cases"></a>
 
-Common ways to use file attachments with the DevOps Agent:
+Common ways to use file attachments with the Ops Agent:
 + Attach a screenshot of an alarm or error dashboard and ask Chat to interpret what is failing and where to look next.
 + Attach service source code and ask Chat to review the change, suggest fixes, or explain its behavior.
 + Attach a configuration file (for example, a YAML, JSON, or TOML config) and ask Chat to troubleshoot why a deployment, alarm, or integration is misbehaving.
@@ -177,7 +177,7 @@ The following examples demonstrate the types of questions you can ask Chat. Thes
 ### Artifact generation queries
 <a name="artifact-generation-queries"></a>
 
-From any page in the DevOps Agent Space web app:
+From any page in the Ops Agent Space web app:
 + Generate a weekly operational health summary for my Agent Space
 + Create a report of all 4xx errors from last week
 + Build an incident summary report for the last 30 days
@@ -188,7 +188,7 @@ From any page in the DevOps Agent Space web app:
 ### Resource information queries
 <a name="resource-information-queries"></a>
 
-From any page in the DevOps Agent Space web app:
+From any page in the Ops Agent Space web app:
 + How many Lambda functions are using Python 3.8?
 + Do I have any certificates about to expire?
 + List all DynamoDB tables with on-demand billing
@@ -269,12 +269,12 @@ From Prevention page:
 ## Enabling Chat in your Agent Space
 <a name="enabling-chat-in-your-agent-space"></a>
 
-Chat is available in all DevOps Agent Space web apps. The setup process depends on whether you have a new or existing Agent Space.
+Chat is available in all Ops Agent Space web apps. The setup process depends on whether you have a new or existing Agent Space.
 
 ### New Agent Spaces
 <a name="new-agent-spaces"></a>
 
-Chat is **automatically enabled** when you create a new Agent Space. No additional configuration or IAM permissions setup is required. After you configure your DevOps Agent Space web app, Chat is immediately available as a persistent panel in the web app.
+Chat is **automatically enabled** when you create a new Agent Space. No additional configuration or IAM permissions setup is required. After you configure your Ops Agent Space web app, Chat is immediately available as a persistent panel in the web app.
 
 ### Existing Agent Spaces
 <a name="existing-agent-spaces"></a>
@@ -283,14 +283,14 @@ If you created your Agent Space before Chat was released, you must enable the re
 
 **Option 1: Revoke and re-enable operator app access**
 
-Navigate to the AWS DevOps Agent Admin Console, locate the **Action** dropdown, and disable the current operator access configuration. 
+Navigate to the AWS Ops Agent Admin Console, locate the **Action** dropdown, and disable the current operator access configuration. 
 
 ![Actions dropdown menu showing options including Disable Operator Access highlighted.](https://docs.aws.amazon.com/devopsagent/latest/userguide/images/6f3b13aeccc7.png)
 
 
 Then enable the auto-create option for operator access. 
 
-![Operator access section with Auto-create a new AWS DevOps Agent role option selected.](https://docs.aws.amazon.com/devopsagent/latest/userguide/images/1446286ed5e6.png)
+![Enable web app section with the Auto-create a new Ops Agent role option selected.](https://docs.aws.amazon.com/devopsagent/latest/userguide/images/1446286ed5e6.png)
 
 
 This automatically applies the required IAM permissions for Chat along with all other current operator permissions.
@@ -304,9 +304,9 @@ Add the following IAM permissions to your existing operator access role:
 + `aidevops:GetChat` – Retrieve chat metadata, including the title and archive status
 + `aidevops:UpdateChat` – Rename or archive a chat conversation
 
-Navigate to the AWS IAM console, locate your DevOps Agent operator role, and add these permissions to the role policy. Chat becomes available immediately after the permissions are added.
+Navigate to the AWS IAM console, locate your Ops Agent operator role, and add these permissions to the role policy. Chat becomes available immediately after the permissions are added.
 
-After completing either option, refresh your DevOps Agent Space web app, and the chat panel appears in the web app.
+After completing either option, refresh your Ops Agent Space web app, and the chat panel appears in the web app.
 
 ## Operator permissions that Chat uses
 <a name="operator-permissions-that-chat-uses"></a>
@@ -334,4 +334,4 @@ Chat uses operator permissions only for the actions in the preceding table. For 
 
 To control who can do these actions in Chat, control who can use Chat with `aidevops:CreateChat` and `aidevops:SendMessage`.
 
-If operator permissions do not allow an action, the call fails and the asset does not change. For more information about these policies, see [AWS Managed policies for AWS DevOps Agent](aws-devops-agent-security-devops-agent-iam-permissions.html#aws-managed-policies-for-aws-devops-agent).
+If operator permissions do not allow an action, the call fails and the asset does not change. For more information about these policies, see [AWS Managed policies for AWS Ops Agent](aws-devops-agent-security-devops-agent-iam-permissions.html#aws-managed-policies-for-aws-ops-agent).

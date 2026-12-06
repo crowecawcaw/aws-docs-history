@@ -2,13 +2,13 @@
 
 # Connecting multiple AWS Accounts
 
-Secondary AWS accounts allow AWS DevOps Agent to investigate resources across multiple AWS accounts in your organization. When your applications span multiple accounts, adding secondary accounts ensures the agent has visibility into all relevant resources during incident investigations. Greater access to the accounts and resources composing an application ensures greater investigation accuracy.
+Secondary AWS accounts allow AWS Ops Agent to investigate resources across multiple AWS accounts in your organization. When your applications span multiple accounts, adding secondary accounts ensures the agent has visibility into all relevant resources during incident investigations. Greater access to the accounts and resources composing an application ensures greater investigation accuracy.
 
 ## Prerequisites
 <a name="prerequisites"></a>
 
 Before adding a secondary AWS account, ensure you have:
-+ Access to the AWS DevOps Agent console in the primary account
++ Access to the AWS Ops Agent console in the primary account
 + Administrative access to the secondary AWS account
 + IAM permissions to create roles in the secondary account
 + Permission to pass an IAM role (`iam:PassRole`) in the primary account. See [Required permissions in your primary account](#required-permissions-in-your-primary-account).
@@ -16,7 +16,7 @@ Before adding a secondary AWS account, ensure you have:
 ## Required permissions in your primary account
 <a name="required-permissions-in-your-primary-account"></a>
 
-When you connect or update a secondary AWS account, AWS DevOps Agent checks that the calling principal can pass an IAM role. The principal is the IAM user or role that makes the request in the primary account. If the principal does not have `iam:PassRole`, the request fails with an HTTP 403 `AccessDeniedException` that names `iam:PassRole`. This happens even when the principal already has full access to AWS DevOps Agent (for example, `aidevops:*`). Add `iam:PassRole` to your identity policy in the primary account before you add a secondary account.
+When you connect or update a secondary AWS account, AWS Ops Agent checks that the calling principal can pass an IAM role. The principal is the IAM user or role that makes the request in the primary account. If the principal does not have `iam:PassRole`, the request fails with an HTTP 403 `AccessDeniedException` that names `iam:PassRole`. This happens even when the principal already has full access to AWS Ops Agent (for example, `aidevops:*`). Add `iam:PassRole` to your identity policy in the primary account before you add a secondary account.
 
 The following policy grants the smallest set of permissions the check requires:
 
@@ -51,7 +51,7 @@ In addition to the steps below, you can use the [CLI onboarding guide](getting-s
 ### Step 1: Start the secondary account configuration
 <a name="step-1-start-the-secondary-account-configuration"></a>
 
-1. Sign in to the AWS Management Console and navigate to the AWS DevOps Agent console
+1. Sign in to the AWS Management Console and navigate to the AWS Ops Agent console
 
 1. Select your Agent Space
 
@@ -127,7 +127,7 @@ In addition to the steps below, you can use the [CLI onboarding guide](getting-s
 ### Step 7: Complete the configuration
 <a name="step-7-complete-the-configuration"></a>
 
-1. Return to the AWS DevOps Agent console in the primary account
+1. Return to the AWS Ops Agent console in the primary account
 
 1. Choose **Next** to complete the secondary account configuration
 
@@ -136,12 +136,12 @@ In addition to the steps below, you can use the [CLI onboarding guide](getting-s
 ## Understanding the required policies
 <a name="understanding-the-required-policies"></a>
 
-AWS DevOps Agent requires three policy components to access resources in a secondary account:
-+ **Trust policy** – Enables the AWS DevOps Agent service principal (`aidevops.amazonaws.com`) to assume the role in the secondary account directly. The policy uses confused deputy prevention. This security control prevents an unauthorized service from using your role to access your resources. These conditions allow only your Agent Space in the primary account to initiate access.
-+ **AIDevOpsAgentAccessPolicy (AWS managed policy)** – Provides the core read-only permissions AWS DevOps Agent needs to investigate resources in the secondary account. This policy is maintained by AWS and updated as new capabilities are added.
+AWS Ops Agent requires three policy components to access resources in a secondary account:
++ **Trust policy** – Enables the AWS Ops Agent service principal (`aidevops.amazonaws.com`) to assume the role in the secondary account directly. The policy uses confused deputy prevention. This security control prevents an unauthorized service from using your role to access your resources. These conditions allow only your Agent Space in the primary account to initiate access.
++ **AIDevOpsAgentAccessPolicy (AWS managed policy)** – Provides the core read-only permissions AWS Ops Agent needs to investigate resources in the secondary account. This policy is maintained by AWS and updated as new capabilities are added.
 + **Inline policy** – Provides additional permissions specific to your Agent Space configuration. This policy is generated based on your Agent Space settings and may include permissions for specific integrations or features.
 
-The AWS DevOps Agent service assumes the role in the secondary account directly through its service principal. The trust policy conditions ensure that only your Agent Space in the primary account can initiate this cross-account access.
+The AWS Ops Agent service assumes the role in the secondary account directly through its service principal. The trust policy conditions ensure that only your Agent Space in the primary account can initiate this cross-account access.
 
 To build the role before you start the console steps, use the examples in the onboarding guides. The [CLI onboarding guide](getting-started-with-aws-devops-agent-cli-onboarding-guide.md#create-the-cross-account-role-in-the-external-account) shows the trust policy and the inline policy as JSON. The [AWS CloudFormation guide](getting-started-with-aws-devops-agent-getting-started-with-aws-devops-agent-using-aws-cloudformation.md) shows the same role as a template, in the cross-account monitoring part. Use the template to deploy the role to many accounts, for example with AWS CloudFormation StackSets. Replace the account IDs and the Agent Space ARN with your own values. In step 6, compare the inline policy that the console shows with the inline policy in your template. Add any extra permission that your Agent Space configuration needs.
 

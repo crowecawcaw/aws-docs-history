@@ -2,12 +2,12 @@
 
 # Proactive incident prevention
 
-AWS DevOps Agent analyzes patterns across your incident investigations to deliver targeted recommendations that continuously improve your operational posture and prevent future incidents. Access proactive incident prevention through the Improvements page in the Operator Web App.
+AWS Ops Agent analyzes patterns across your incident investigations to deliver targeted recommendations that continuously improve your operational posture and prevent future incidents. Access proactive incident prevention through the Improvements page in the Operator Web App.
 
 ## How proactive incident prevention works
 <a name="how-proactive-incident-prevention-works"></a>
 
-AWS DevOps Agent evaluates recent incident investigations to identify lasting improvements to prevent future incidents and quicken the mean time to detection (MTTD). The agent analyzes multiple incidents to identify recommendations that may prevent whole classes of incidents in the future, focusing on the most impactful recommendations to ensure they are actionable.
+AWS Ops Agent evaluates recent incident investigations to identify lasting improvements to prevent future incidents and quicken the mean time to detection (MTTD). The agent analyzes multiple incidents to identify recommendations that may prevent whole classes of incidents in the future, focusing on the most impactful recommendations to ensure they are actionable.
 
 By default, the agent automatically runs evaluations weekly. You can pause the schedule if you prefer to run evaluations only on demand. Manual evaluations are always available, which is useful when a recent investigation warrants a quick turnaround on recommended improvements.
 
@@ -36,14 +36,14 @@ The summary helps you quickly understand what the agent discovered during its mo
 ## Controlling evaluations
 <a name="controlling-evaluations"></a>
 
-You can control when AWS DevOps Agent evaluates incidents and generates recommendations:
+You can control when AWS Ops Agent evaluates incidents and generates recommendations:
 + **Running evaluations manually** – Choose the **Run Now** button in the Improvements page to start an evaluation immediately. This is useful when a recent investigation warrants a quick turnaround on recommended improvements.
 + **Stopping active evaluations** – Choose the **Stop Evaluation** button in the Improvements page to halt an evaluation that is currently in progress.
 
 ## Managing recommendations
 <a name="managing-recommendations"></a>
 
-AWS DevOps Agent provides recommendations in the Improvements page where you can review and manage them:
+AWS Ops Agent provides recommendations in the Improvements page where you can review and manage them:
 + **Viewing recommendation details** – Choose a recommendation to open the recommendation details page, where you can see more information about the suggested improvement including the incidents that informed the recommendation, the expected impacts, and next steps. For recommendations with code changes, you can also view the agent-ready specification that can be handed to a coding agent for implementation.
 + **Keep** – Choose ‘Keep’ to retain a recommendation in your backlog for tracking. This allows you to monitor which improvements you plan to implement and track their progress.
 + **Discard** – Choose ‘Discard’ to remove a recommendation from your backlog. When you discard a recommendation, you can provide a natural language explanation of why it doesn’t meet your needs. The agent learns from this feedback and uses it to inform future recommendations, ensuring they become more aligned with your operational priorities and requirements over time.
@@ -54,7 +54,7 @@ AWS DevOps Agent provides recommendations in the Improvements page where you can
 ## Recommendation prioritization
 <a name="recommendation-prioritization"></a>
 
-AWS DevOps Agent automatically ranks your recommendations by priority to help you focus on the most impactful improvements first. The ranking considers your team’s specific context, operational patterns, and the severity of issues each recommendation addresses.
+AWS Ops Agent automatically ranks your recommendations by priority to help you focus on the most impactful improvements first. The ranking considers your team’s specific context, operational patterns, and the severity of issues each recommendation addresses.
 
 ### How prioritization works
 <a name="how-prioritization-works"></a>
@@ -87,7 +87,7 @@ Recommendations that you have already marked as Keep retain their position in yo
 ## Agent-ready specifications
 <a name="agent-ready-specifications"></a>
 
-For recommendations that involve code or configuration changes, AWS DevOps Agent can generate an agent-ready specification. This specification provides a structured document that can be handed directly to a coding agent for implementation.
+For recommendations that involve code or configuration changes, AWS Ops Agent can generate an agent-ready specification. This specification provides a structured document that can be handed directly to a coding agent for implementation.
 
 The specification includes:
 + **Problem statement** – A summary of the issue and its root cause

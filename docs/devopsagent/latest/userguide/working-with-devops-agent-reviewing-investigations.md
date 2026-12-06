@@ -23,20 +23,20 @@ For more information about running an investigation again and comparing the two 
 ## Launch a Review
 <a name="launch-a-review"></a>
 
-You can review only a completed investigation. To launch a Review from your DevOps Agent Space web app:
+You can review only a completed investigation. To launch a Review from your Ops Agent Space web app:
 
-1. Open a **completed** investigation from the Incident Response tab of your DevOps Agent Space web app.
+1. Open a **completed** investigation from the Incident Response tab of your Ops Agent Space web app.
 
 1. Choose **Review** on the completed investigation to open the **Review & replay** tab.
 
 1. Choose **Run review**.
 
-1. DevOps Agent runs the Review and displays the results on the **Review & replay** tab.
+1. Ops Agent runs the Review and displays the results on the **Review & replay** tab.
 
 ## Automatic Reviews
 <a name="automatic-reviews"></a>
 
-AWS DevOps Agent can automatically review a sample of your completed investigations. An automatic Review is the same Review that you launch yourself. The Grader agent runs every Review, including automatic Reviews. You see the same overall verdict and per-criterion breakdown. You get ongoing visibility into investigation quality without launching each Review yourself.
+AWS Ops Agent can automatically review a sample of your completed investigations. An automatic Review is the same Review that you launch yourself. The Grader agent runs every Review, including automatic Reviews. You see the same overall verdict and per-criterion breakdown. You get ongoing visibility into investigation quality without launching each Review yourself.
 
 The following table describes how automatic Reviews work.
 

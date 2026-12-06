@@ -2,26 +2,26 @@
 
 # Vended Logs and Metrics
 
-You can monitor your agent spaces and service operations by using vended Amazon CloudWatch metrics and logs. This topic describes the CloudWatch metrics that the AWS DevOps Agent automatically publishes to your account and the vended logs that you can configure for delivery to your preferred destinations.
+You can monitor your agent spaces and service operations by using vended Amazon CloudWatch metrics and logs. This topic describes the CloudWatch metrics that the AWS Ops Agent automatically publishes to your account and the vended logs that you can configure for delivery to your preferred destinations.
 
 ## Vended CloudWatch metrics
 <a name="vended-cloudwatch-metrics"></a>
 
-AWS DevOps Agent automatically publishes metrics to Amazon CloudWatch in your account. These metrics are available without any configuration. You can use them to monitor usage, track operational activity, and create alarms.
+AWS Ops Agent automatically publishes metrics to Amazon CloudWatch in your account. These metrics are available without any configuration. You can use them to monitor usage, track operational activity, and create alarms.
 
 ### Service-Linked Role
 <a name="service-linked-role"></a>
 
-To have Amazon CloudWatch metrics published in your account for this service, AWS DevOps Agent will automatically create the [service-linked role](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create-service-linked-role.html) **AWSServiceRoleForAIDevOps** Service-Linked Role for you. If the IAM role invoking the API do not have appropriate permission the resource creation will fail with an InvalidParameterException.
+To have Amazon CloudWatch metrics published in your account for this service, AWS Ops Agent will automatically create the [service-linked role](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create-service-linked-role.html) **AWSServiceRoleForAIDevOps** Service-Linked Role for you. If the IAM role invoking the API do not have appropriate permission the resource creation will fail with an InvalidParameterException.
 
 **Important**  
-Customers who created their AgentSpace before March 13, 2026 will need to manually create the **AWSServiceRoleForAIDevOps** Service Linked Role to have CloudWatch metrics for AWS DevOps Agent published in their account.
+Customers who created their AgentSpace before March 13, 2026 will need to manually create the **AWSServiceRoleForAIDevOps** Service Linked Role to have CloudWatch metrics for AWS Ops Agent published in their account.
 
 ### Manually Create Service-Linked Role (For existing customers)
 <a name="manually-create-service-linked-role-for-existing-customers"></a>
 
 Do one of the following:
-+ In the IAM console, create the **AWSServiceRoleForAIDevOps** role under the **AWS DevOps Agent** service.
++ In the IAM console, create the **AWSServiceRoleForAIDevOps** role under the **AWS Ops Agent** service.
 + From the AWS CLI, run the following command:
 
 ```
@@ -53,15 +53,15 @@ All metrics include the following dimension.
 | ConsumedChatRequests | The number of chat requests that an agent space consumed for Chat with investigation. On-demand chat sessions do not count toward this metric. They emit ConsumedOnDemandTime instead. To get the total count for your account, use the SUM statistic across all AgentSpaceUUID dimensions. | Count | Every 5 minutes | Sum, Average | 
 | ConsumedInvestigationTime | The time spent running investigations in an agent space. | Seconds | Every 5 minutes | Sum, Average, Maximum | 
 | ConsumedEvaluationTime | The time spent running evaluations in an agent space. | Seconds | Every 5 minutes | Sum, Average, Maximum | 
-| TopologyCompletionCount | The number of topology processing completions. AWS DevOps Agent emits this metric when a topology finishes processing, whether from initial creation during onboarding, a manual update, or a scheduled daily refresh. Each data point has the value 1. | None | Event-driven (emitted on each completion) | Sum, SampleCount | 
-| InvestigationsCompleted | The number of times an investigation changed to the Completed status. Each data point has the value 1, and its timestamp is the time that the investigation ended. The end statuses are Completed, Failed, Timed out, and Cancelled. If an investigation runs again after it ends (for example, when you steer it), AWS DevOps Agent counts it again when it ends. AWS DevOps Agent does not count a change from one end status to another (for example, Failed to Cancelled). | Count | Event-driven (emitted when an investigation ends) | Sum | 
-| InvestigationsFailed | The number of times an investigation changed to the Failed status. AWS DevOps Agent counts this metric with the same rules as InvestigationsCompleted. Each data point has the value 1. | Count | Event-driven (emitted when an investigation ends) | Sum | 
-| InvestigationsTimedOut | The number of times an investigation changed to the Timed out status. AWS DevOps Agent counts this metric with the same rules as InvestigationsCompleted. Each data point has the value 1. | Count | Event-driven (emitted when an investigation ends) | Sum | 
-| InvestigationsCancelled | The number of times an investigation changed to the Cancelled status. AWS DevOps Agent counts this metric with the same rules as InvestigationsCompleted. Each data point has the value 1. | Count | Event-driven (emitted when an investigation ends) | Sum | 
+| TopologyCompletionCount | The number of topology processing completions. AWS Ops Agent emits this metric when a topology finishes processing, whether from initial creation during onboarding, a manual update, or a scheduled daily refresh. Each data point has the value 1. | None | Event-driven (emitted on each completion) | Sum, SampleCount | 
+| InvestigationsCompleted | The number of times an investigation changed to the Completed status. Each data point has the value 1, and its timestamp is the time that the investigation ended. The end statuses are Completed, Failed, Timed out, and Cancelled. If an investigation runs again after it ends (for example, when you steer it), AWS Ops Agent counts it again when it ends. AWS Ops Agent does not count a change from one end status to another (for example, Failed to Cancelled). | Count | Event-driven (emitted when an investigation ends) | Sum | 
+| InvestigationsFailed | The number of times an investigation changed to the Failed status. AWS Ops Agent counts this metric with the same rules as InvestigationsCompleted. Each data point has the value 1. | Count | Event-driven (emitted when an investigation ends) | Sum | 
+| InvestigationsTimedOut | The number of times an investigation changed to the Timed out status. AWS Ops Agent counts this metric with the same rules as InvestigationsCompleted. Each data point has the value 1. | Count | Event-driven (emitted when an investigation ends) | Sum | 
+| InvestigationsCancelled | The number of times an investigation changed to the Cancelled status. AWS Ops Agent counts this metric with the same rules as InvestigationsCompleted. Each data point has the value 1. | Count | Event-driven (emitted when an investigation ends) | Sum | 
 | InvestigationsCompletedWithCause | The number of completed investigations that found a cause. Each data point has the value 1. To get the percentage of completed investigations that found a cause, divide this metric by InvestigationsCompleted for the same period. | Count | Event-driven (emitted when an investigation completes) | Sum | 
 | InvestigationsCompletedWithMitigationPlan | The number of completed investigations that have a mitigation plan. Each data point has the value 1. To get the percentage of completed investigations that have a mitigation plan, divide this metric by InvestigationsCompleted for the same period. | Count | Event-driven (emitted when an investigation completes) | Sum | 
-| TimeToFirstCause | The time that an investigation took to report its first cause. This time does not include time that the investigation waited for a person to respond. Thus, the metric shows how long the agent worked, not how long the investigation was open. AWS DevOps Agent sends one data point for each investigation. The timestamp is the time that the investigation reported the first cause. | Seconds | Event-driven (emitted once for each investigation) | p50, SampleCount | 
-| TimeToFirstMitigationPlan | The time that an investigation took to report its first mitigation plan. This time does not include time that the investigation waited for a person to respond. Thus, the metric shows how long the agent worked, not how long the investigation was open. AWS DevOps Agent sends one data point for each investigation. The timestamp is the time that the investigation reported the first mitigation plan. | Seconds | Event-driven (emitted once for each investigation) | p50, SampleCount | 
+| TimeToFirstCause | The time that an investigation took to report its first cause. This time does not include time that the investigation waited for a person to respond. Thus, the metric shows how long the agent worked, not how long the investigation was open. AWS Ops Agent sends one data point for each investigation. The timestamp is the time that the investigation reported the first cause. | Seconds | Event-driven (emitted once for each investigation) | p50, SampleCount | 
+| TimeToFirstMitigationPlan | The time that an investigation took to report its first mitigation plan. This time does not include time that the investigation waited for a person to respond. Thus, the metric shows how long the agent worked, not how long the investigation was open. AWS Ops Agent sends one data point for each investigation. The timestamp is the time that the investigation reported the first mitigation plan. | Seconds | Event-driven (emitted once for each investigation) | p50, SampleCount | 
 | InvestigationsGradedHelpful | The result of a grader agent review of an investigation. Each data point has the value 1 if the review found the investigation helpful, and 0 if it did not. The Sum statistic is the number of helpful reviews. The SampleCount statistic is the total number of reviews. For more information, see [Reviewing investigations](reviewing-investigations.md). | Count | Event-driven (emitted when a Review records its verdict) | Sum, SampleCount | 
 
 ### Viewing metrics in the CloudWatch console
@@ -90,14 +90,14 @@ For more information about alarms and metric math, see the following topics in t
 <a name="prerequisites"></a>
 
 Before you configure log delivery, make sure that you have the following:
-+ An active AWS account with access to the AWS DevOps Agent console
++ An active AWS account with access to the AWS Ops Agent console
 + An IAM principal with permissions for CloudWatch Logs delivery APIs
 + (Optional) An Amazon S3 bucket or Amazon Data Firehose delivery stream, if you plan to use those as log destinations
 
 ## Vended logs
 <a name="vended-logs"></a>
 
-AWS DevOps Agent supports vended logs that provide visibility into events that your agent spaces and service registrations process. Vended logs use the Amazon CloudWatch Logs infrastructure to deliver logs to your preferred destination.
+AWS Ops Agent supports vended logs that provide visibility into events that your agent spaces and service registrations process. Vended logs use the Amazon CloudWatch Logs infrastructure to deliver logs to your preferred destination.
 
 To use vended logs, you must configure a delivery destination. The following destinations are supported:
 + **Amazon CloudWatch Logs** – A log group in your account
@@ -112,7 +112,7 @@ A single log type is supported: `APPLICATION_LOGS`. This log type covers all ope
 ### Log event types
 <a name="log-event-types"></a>
 
-The following table summarizes the events that AWS DevOps Agent logs.
+The following table summarizes the events that AWS Ops Agent logs.
 
 
 | Event | Description | Log level | 
@@ -127,13 +127,13 @@ The following table summarizes the events that AWS DevOps Agent logs.
 | Topology creation finished | A topology creation job completed processing. This event applies to initial creation, updates, and daily refreshes. | INFO | 
 | Resource discovery failed | Resource discovery during topology creation encountered a failure. | ERROR | 
 | Service registration failed | Service registration encounters an unrecoverable failure | ERROR | 
-| Webhook Validation fails | When webhook received by Devops agent doesn't match the expected schema | ERROR | 
+| Webhook Validation fails | When webhook received by Ops Agent doesn't match the expected schema | ERROR | 
 | Association Validation status updates | When a Agent space association(typical primary/secondary account), validation status changes from valid to invalid and vice versa(for example, caused by malformed role, that is not assumable by the service). | ERROR/INFO | 
 
 ### Permissions
 <a name="permissions"></a>
 
-AWS DevOps Agent uses [CloudWatch vended logs (V2 permissions)](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AWS-vended-logs-permissions-V2.html) to deliver logs. To set up log delivery, the IAM role that configures the delivery must have the following permissions:
+AWS Ops Agent uses [CloudWatch vended logs (V2 permissions)](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AWS-vended-logs-permissions-V2.html) to deliver logs. To set up log delivery, the IAM role that configures the delivery must have the following permissions:
 + `aidevops:AllowVendedLogDeliveryForResource` – Required to allow log delivery for the agent space resource.
 + Permissions for the CloudWatch Logs delivery APIs (`logs:PutDeliverySource`, `logs:PutDeliveryDestination`, `logs:CreateDelivery`, and related operations).
 + Permissions specific to your chosen delivery destination.
@@ -146,14 +146,14 @@ For the full IAM policy that is required for each destination type, see the foll
 ### Configure log delivery (console)
 <a name="configure-log-delivery-console"></a>
 
-AWS DevOps Agent provides two locations in the AWS Management Console to configure log delivery:
+AWS Ops Agent provides two locations in the AWS Management Console to configure log delivery:
 + **Service Registration settings page** – Configure log delivery for service-level events. These logs use the service ARN (`arn:aws:aidevops:<region>:<account-id>:service/<account-id>`) as the resource.
 + **Agent Space page** – Configure log delivery for events that are specific to an individual agent space. These logs use the agent space ARN (`arn:aws:aidevops:<region>:<account-id>:agentspace/<agent-space-id>`) as the resource.
 
 #### To configure log delivery for a service registration
 <a name="to-configure-log-delivery-for-a-service-registration"></a>
 
-1. Open the AWS DevOps Agent console in the AWS Management Console.
+1. Open the AWS Ops Agent console in the AWS Management Console.
 
 1. In the navigation pane, choose **Settings**.
 
@@ -186,7 +186,7 @@ AWS DevOps Agent provides two locations in the AWS Management Console to configu
 #### To configure log delivery for an agent space
 <a name="to-configure-log-delivery-for-an-agent-space"></a>
 
-1. Open the AWS DevOps Agent console in the AWS Management Console.
+1. Open the AWS Ops Agent console in the AWS Management Console.
 
 1. Choose the agent space that you want to configure.
 
@@ -220,14 +220,14 @@ AWS DevOps Agent provides two locations in the AWS Management Console to configu
 <a name="configure-log-delivery-cloudwatch-api"></a>
 
 You can also use the CloudWatch Logs API to configure log delivery programmatically. A working log delivery consists of three elements:
-+ A **DeliverySource** – Represents the AWS DevOps Agent space resource that generates the logs.
++ A **DeliverySource** – Represents the AWS Ops Agent space resource that generates the logs.
 + A **DeliveryDestination** – Represents the destination where logs are written.
 + A **Delivery** – Connects a delivery source to a delivery destination.
 
 #### Step 1: Create a delivery source
 <a name="step-1-create-a-delivery-source"></a>
 
-Use the [PutDeliverySource](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDeliverySource.html) operation to create a delivery source. Pass the ARN of your AWS DevOps Agent space resource and specify `APPLICATION_LOGS` as the log type.
+Use the [PutDeliverySource](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDeliverySource.html) operation to create a delivery source. Pass the ARN of your AWS Ops Agent space resource and specify `APPLICATION_LOGS` as the log type.
 
 The following example creates a delivery source for an agent space:
 
@@ -320,12 +320,12 @@ You can also configure log delivery by using AWS CloudFormation with the followi
 + [AWS::Logs::DeliveryDestination](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-logs-deliverydestination.html)
 + [AWS::Logs::Delivery](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-logs-delivery.html)
 
-Set `ResourceArn` to the AWS DevOps Agent agent space or service ARN, and set `LogType` to `APPLICATION_LOGS`.
+Set `ResourceArn` to the AWS Ops Agent agent space or service ARN, and set `LogType` to `APPLICATION_LOGS`.
 
 ### Log schema reference
 <a name="log-schema-reference"></a>
 
-AWS DevOps Agent uses a shared log schema across all event types. Not every log event uses every field.
+AWS Ops Agent uses a shared log schema across all event types. Not every log event uses every field.
 
 The following table describes the fields in the log schema.
 
@@ -356,12 +356,12 @@ The following table describes the fields in the log schema.
 ### Manage and disable log delivery
 <a name="manage-and-disable-log-delivery"></a>
 
-You can modify or remove log delivery at any time from the AWS DevOps Agent console in the AWS Management Console or by using the CloudWatch Logs API.
+You can modify or remove log delivery at any time from the AWS Ops Agent console in the AWS Management Console or by using the CloudWatch Logs API.
 
 #### Manage log delivery (console)
 <a name="manage-log-delivery-console"></a>
 
-1. Open the AWS DevOps Agent console in the AWS Management Console.
+1. Open the AWS Ops Agent console in the AWS Management Console.
 
 1. Navigate to the **Settings** page (for service-level logs) or the specific **Agent Space** page (for Agent Space-level logs).
 
@@ -374,7 +374,7 @@ You can modify or remove log delivery at any time from the AWS DevOps Agent cons
 #### Disable log delivery (console)
 <a name="disable-log-delivery-console"></a>
 
-1. Open the AWS DevOps Agent console in the AWS Management Console.
+1. Open the AWS Ops Agent console in the AWS Management Console.
 
 1. Navigate to the **Settings** page (for service-level logs) or the specific **Agent Space** page (for Agent Space-level logs).
 
@@ -399,7 +399,7 @@ To remove a log delivery by using the API, delete the resources in the following
 ## Pricing
 <a name="pricing"></a>
 
-The AWS DevOps Agent does not charge for enabling vended logs. However, you can incur charges for the delivery, ingestion, storage or access, depending on the log delivery destination that you select. For pricing details, see **Vended Logs** on the **Logs** tab at [Amazon CloudWatch Pricing](https://aws.amazon.com/cloudwatch/pricing/).
+The AWS Ops Agent does not charge for enabling vended logs. However, you can incur charges for the delivery, ingestion, storage or access, depending on the log delivery destination that you select. For pricing details, see **Vended Logs** on the **Logs** tab at [Amazon CloudWatch Pricing](https://aws.amazon.com/cloudwatch/pricing/).
 
 For destination-specific pricing, see the following:
 + [Amazon CloudWatch Logs Pricing](https://aws.amazon.com/cloudwatch/pricing/)

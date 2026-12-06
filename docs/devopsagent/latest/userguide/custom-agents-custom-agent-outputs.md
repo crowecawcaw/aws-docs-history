@@ -77,7 +77,7 @@ Notifications appear in your configured notification channels as they are sent d
 ## Recommendations
 <a name="recommendations"></a>
 
-Recommendations are actionable suggestions that appear on the **Improvements** page of your DevOps Agent web app. Custom agents can create recommendations to surface findings, propose changes, or suggest operational enhancements based on their analysis.
+Recommendations are actionable suggestions that appear on the **Improvements** page of your Ops Agent web app. Custom agents can create recommendations to surface findings, propose changes, or suggest operational enhancements based on their analysis.
 
 ### Producing recommendations
 <a name="producing-recommendations"></a>

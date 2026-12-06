@@ -2,10 +2,10 @@
 
 # Deleting an Agent space
 
-This page explains how to delete an AWS DevOps Agent agent space and remove the IAM resources that were created in your AWS account when you enabled AWS DevOps Agent. AWS DevOps Agent does not provide an automatic disable or uninstall action. You remove resources by following the procedures on this page.
+This page explains how to delete an AWS Ops Agent agent space and remove the IAM resources that were created in your AWS account when you enabled AWS Ops Agent. AWS Ops Agent does not provide an automatic disable or uninstall action. You remove resources by following the procedures on this page.
 
 **Important**  
-** Deleting the agent space permanently removes all investigation data, chat history, agent journals, recommendations, and the application topology graph. You lose access to the data as soon as you delete the agent space. AWS DevOps Agent then permanently deletes it from all its systems within 30 days. For more information about the deletion timeline, see [How AWS DevOps Agent deletes your data](#how-aws-devops-agent-deletes-your-data).
+** Deleting the agent space permanently removes all investigation data, chat history, agent journals, recommendations, and the application topology graph. You lose access to the data as soon as you delete the agent space. AWS Ops Agent then permanently deletes it from all its systems within 30 days. For more information about the deletion timeline, see [How AWS Ops Agent deletes your data](#how-aws-ops-agent-deletes-your-data).
 
 **Important**  
 ** Deleting the IAM roles removes the agent's access to your AWS account and users' access to the operator web app. You can't undo these actions.
@@ -15,20 +15,20 @@ This page explains how to delete an AWS DevOps Agent agent space and remove the 
 
 Before you begin, make sure that you have the following:
 + Sign-in access to the AWS Management Console as an IAM user or user in IAM Identity Center.
-+ Permissions to delete agent spaces in the AWS DevOps Agent service (`aidevops:ListAgentSpaces` and `aidevops:DeleteAgentSpace`).
++ Permissions to delete agent spaces in the AWS Ops Agent service (`aidevops:ListAgentSpaces` and `aidevops:DeleteAgentSpace`).
 + Permissions to manage IAM roles and policies in your AWS account (`iam:ListRoles`, `iam:ListPolicies`, `iam:ListAttachedRolePolicies`, `iam:DetachRolePolicy`, `iam:DeleteRole`, and `iam:DeletePolicy`).
 
-AWS DevOps Agent is a regional service. The agent space and the data it generates are stored in the AWS Region where you enabled the agent. You must perform the agent space deletion procedure in each Region where your account has an agent space. IAM resources are global, so you only delete them once. For the list of Regions where AWS DevOps Agent is available, see [Supported Regions](about-aws-devops-agent-supported-regions.md).
+AWS Ops Agent is a regional service. The agent space and the data it generates are stored in the AWS Region where you enabled the agent. You must perform the agent space deletion procedure in each Region where your account has an agent space. IAM resources are global, so you only delete them once. For the list of Regions where AWS Ops Agent is available, see [Supported Regions](about-aws-devops-agent-supported-regions.md).
 
 **Important**  
 ** You must delete resources in the following order. The IAM roles cannot be safely removed while the agent space still references them.
 
-The following table lists the resources created when you enable AWS DevOps Agent. Use it as a checklist while you work through the procedures.
+The following table lists the resources created when you enable AWS Ops Agent. Use it as a checklist while you work through the procedures.
 
 
 | AWS service | Resource type | Resource name | 
 | --- | --- | --- | 
-| AWS DevOps Agent | Agent space | The name you gave the agent space (default: DevOpsAgentSpace) | 
+| AWS Ops Agent | Agent space | The name you gave the agent space (default: DevOpsAgentSpace) | 
 | AWS Identity and Access Management (IAM) | Role | AgentSpace role (typically named DevOpsAgentRole-AgentSpace-\*) | 
 | AWS Identity and Access Management (IAM) | Role | WebappAdmin role (typically named DevOpsAgentRole-WebappAdmin-\*) | 
 | AWS Identity and Access Management (IAM) | Customer-managed policy | Any customer-managed policies attached to the AgentSpace role | 
@@ -43,19 +43,19 @@ The exact role and policy names depend on your onboarding path. Use the AWS CLI 
 
 Deleting the agent space removes its service association, its operator app configuration, and all investigation data, chat history, agent journals, recommendations, and the application topology graph.
 
-### How AWS DevOps Agent deletes your data
-<a name="how-aws-devops-agent-deletes-your-data"></a>
+### How AWS Ops Agent deletes your data
+<a name="how-aws-ops-agent-deletes-your-data"></a>
 
-Deletion is permanent, and the timeline matters if you need to preserve any data before you delete it. When you delete an agent space, AWS DevOps Agent deletes its data in two stages:
+Deletion is permanent, and the timeline matters if you need to preserve any data before you delete it. When you delete an agent space, AWS Ops Agent deletes its data in two stages:
 + **Immediately:** The data is marked for deletion and is no longer accessible through the service. You can no longer reach it through the console, the operator web app, the AWS CLI, or the API.
-+ **Within 30 days:** AWS DevOps Agent permanently deletes the data from all its systems.
++ **Within 30 days:** AWS Ops Agent permanently deletes the data from all its systems.
 
 You can't restore an agent space or its data after you delete it, including during the 30-day period. If you need to keep any investigation findings, chat history, or other information, save a copy before you delete the agent space.
 
-### Using the AWS DevOps Agent console
-<a name="using-the-aws-devops-agent-console"></a>
+### Using the AWS Ops Agent console
+<a name="using-the-aws-ops-agent-console"></a>
 
-1. Open the AWS DevOps Agent console at [https://console.aws.amazon.com/aidevops/](https://console.aws.amazon.com/aidevops/).
+1. Open the AWS Ops Agent console at [https://console.aws.amazon.com/aidevops/](https://console.aws.amazon.com/aidevops/).
 
 1. Change your AWS Region to the Region where the agent space lives.
 
@@ -94,13 +94,13 @@ aws devops-agent list-agent-spaces --region REGION
 ## Delete IAM resources
 <a name="delete-iam-resources"></a>
 
-These procedures walk you through how to remove the IAM roles and any customer-managed IAM policies that were created in your AWS account when you enabled AWS DevOps Agent. Because the role and policy names depend on your onboarding path, the procedures below either search for them by prefix in the IAM console or discover their full names through the AWS CLI.
+These procedures walk you through how to remove the IAM roles and any customer-managed IAM policies that were created in your AWS account when you enabled AWS Ops Agent. Because the role and policy names depend on your onboarding path, the procedures below either search for them by prefix in the IAM console or discover their full names through the AWS CLI.
 
 **Important**  
-** Leaving customer-managed policies in your account is the most common cause of failures the next time you re-enable AWS DevOps Agent through the same onboarding path. Complete all steps in this section to avoid issues if you re-enable later.
+** Leaving customer-managed policies in your account is the most common cause of failures the next time you re-enable AWS Ops Agent through the same onboarding path. Complete all steps in this section to avoid issues if you re-enable later.
 
-### Deleting the AWS DevOps Agent IAM roles (console)
-<a name="deleting-the-aws-devops-agent-iam-roles-console"></a>
+### Deleting the AWS Ops Agent IAM roles (console)
+<a name="deleting-the-aws-ops-agent-iam-roles-console"></a>
 
 1. Open the IAM console at [https://console.aws.amazon.com/iam/](https://console.aws.amazon.com/iam/).
 
@@ -164,16 +164,16 @@ aws iam list-roles --query "Roles[?starts_with(RoleName, 'DevOpsAgentRole-')].Ro
 aws iam list-policies --scope Local --query "Policies[?starts_with(PolicyName, 'AIDevOps')].PolicyName" --output text
 ```
 
-## Re-enabling AWS DevOps Agent after cleanup
-<a name="re-enabling-aws-devops-agent-after-cleanup"></a>
+## Re-enabling AWS Ops Agent after cleanup
+<a name="re-enabling-aws-ops-agent-after-cleanup"></a>
 
-If you removed AWS DevOps Agent resources by following the procedures above and you later want to enable AWS DevOps Agent again, see [Getting started with AWS DevOps Agent](getting-started-with-aws-devops-agent.md). Keep the following in mind:
+If you removed AWS Ops Agent resources by following the procedures above and you later want to enable AWS Ops Agent again, see [Getting started with AWS Ops Agent](getting-started-with-aws-devops-agent.md). Keep the following in mind:
 + If you did not delete the customer-managed IAM policies, the next enablement attempt through the same onboarding path may fail with a role-already-exists error. Delete the leftover policies first.
 + After you delete an agent space, the name is reserved for a short period. If you re-enable immediately and use the same name, creation may be delayed.
 
 ## Related resources
 <a name="related-resources"></a>
-+ [What are DevOps Agent Spaces?](about-aws-devops-agent-what-are-devops-agent-spaces.md)
-+ [DevOps Agent IAM permissions](aws-devops-agent-security-devops-agent-iam-permissions.md)
-+ [AWS DevOps Agent Security](aws-devops-agent-security.md)
-+ [Getting started with AWS DevOps Agent](getting-started-with-aws-devops-agent.md)
++ [What are Ops Agent Spaces?](about-aws-devops-agent-what-are-devops-agent-spaces.md)
++ [Ops Agent IAM permissions](aws-devops-agent-security-devops-agent-iam-permissions.md)
++ [AWS Ops Agent Security](aws-devops-agent-security.md)
++ [Getting started with AWS Ops Agent](getting-started-with-aws-devops-agent.md)

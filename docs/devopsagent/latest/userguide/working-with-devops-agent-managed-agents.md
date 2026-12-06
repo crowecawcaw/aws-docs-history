@@ -2,7 +2,7 @@
 
 # Managed agents
 
-Managed agents are the agents that AWS DevOps Agent provides and maintains for you. They power the platform's built-in capabilities, such as answering questions in chat, running incident investigations, reviewing releases, and learning your environment. Unlike [custom agents](working-with-devops-agent-custom-agents-index.md), which you define and configure yourself, managed agents are owned by the platform: you do not create, delete, or run them directly, and their tools and skills are managed for you.
+Managed agents are the agents that AWS Ops Agent provides and maintains for you. They power the platform's built-in capabilities, such as answering questions in chat, running incident investigations, reviewing releases, and learning your environment. Unlike [custom agents](working-with-devops-agent-custom-agents-index.md), which you define and configure yourself, managed agents are owned by the platform: you do not create, delete, or run them directly, and their tools and skills are managed for you.
 
 Managed agents appear in the **Managed agents** section of the **Agents** page in your Agent Space Operator Web App, alongside the **Custom agents** section. Each managed agent has its own page, giving you the same visibility into a managed agent that you already have into a custom agent: what the agent does, the instructions it runs with, and a history of what it has done.
 
@@ -27,7 +27,6 @@ The managed agents available in your Agent Space can include:
 + **Incident UI** - Generation of an investigation's outputs, including those posted to other platforms, through the user interface (UI).
 + **Evaluation** - Agent performance scoring and policy compliance checks.
 + **Grader** - Quality assessment of a completed investigation. This is the agent behind a Review. For more information, see [Reviewing investigations](working-with-devops-agent-reviewing-investigations.md).
-+ **Release testing** - Automated UI and API testing against deployed web applications and REST APIs.
 + **Learning** - Production, refresh, and upkeep of managed memories, from topology understanding and monitor root causes to the knowledge graph that links memories.
 
 ## Managed agent page
@@ -170,7 +169,7 @@ For more information about giving feedback, see [Autonomous incident response](p
 
 When a block can't read its data, it shows **Not measured** instead of a zero. The message on the block gives one of the following reasons:
 + The window ends before the vended metrics start. Choose a window that ends on or after the start date that the note on the Dashboard shows.
-+ Your account has no `AWSServiceRoleForAIDevOps` service-linked role. AWS DevOps Agent reads the vended metrics through this role and creates it for you. However, if you created your Agent Space before March 13, 2026, you need to create the role yourself. For the steps, see [Manually create the service-linked role](configuring-integrations-and-knowledge-vended-logs-and-metrics.md#manually-create-service-linked-role-for-existing-customers).
++ Your account has no `AWSServiceRoleForAIDevOps` service-linked role. AWS Ops Agent reads the vended metrics through this role and creates it for you. However, if you created your Agent Space before March 13, 2026, you need to create the role yourself. For the steps, see [Manually create the service-linked role](configuring-integrations-and-knowledge-vended-logs-and-metrics.md#manually-create-service-linked-role-for-existing-customers).
 + The service-linked role exists but can't read your Agent Space's CloudWatch metrics yet. Check the role's permissions.
 + The metrics aren't available for a reason that the Dashboard doesn't recognize.
 + The Dashboard couldn't read the data. The message shows the error. To try again, reload the Dashboard.

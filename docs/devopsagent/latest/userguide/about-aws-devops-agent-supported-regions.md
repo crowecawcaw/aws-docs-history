@@ -2,14 +2,14 @@
 
 # Supported Regions
 
-This topic describes the AWS Regions where you can use AWS DevOps Agent. For more information about AWS Regions, see [Specify which AWS Regions your account can use](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-regions.html) in the *AWS Account Management Reference Guide*.
+This topic describes the AWS Regions where you can use AWS Ops Agent. For more information about AWS Regions, see [Specify which AWS Regions your account can use](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-regions.html) in the *AWS Account Management Reference Guide*.
 
 [\!NOTE] Not all features are available in every Region. For more information, see [Feature availability by Region](#feature-availability-by-region).
 
 ## Cross-Region resource monitoring
 <a name="cross-region-resource-monitoring"></a>
 
-AWS DevOps Agent can monitor and investigate resources in AWS accounts located in any AWS Region, regardless of which supported Region you create your Agent Space in. When you associate an AWS account with an Agent Space, the agent discovers and maps resources across all Regions within that account. This means you do not need an Agent Space in every Region where your workloads run.
+AWS Ops Agent can monitor and investigate resources in AWS accounts located in any AWS Region, regardless of which supported Region you create your Agent Space in. When you associate an AWS account with an Agent Space, the agent discovers and maps resources across all Regions within that account. This means you do not need an Agent Space in every Region where your workloads run.
 
 Cross-Region monitoring stays within an AWS partition. An Agent Space in AWS GovCloud (US-West) can be associated only with AWS GovCloud (US) accounts. An Agent Space in any other supported Region can't be associated with AWS GovCloud (US) accounts.
 
@@ -18,7 +18,7 @@ Choose a supported Region based on your preferred data residency, proximity to y
 ## Supported Regions
 <a name="supported-regions"></a>
 
-AWS DevOps Agent is available in the following AWS Regions.
+AWS Ops Agent is available in the following AWS Regions.
 
 
 | Region Name | Region Code | Console Link | 
@@ -66,7 +66,7 @@ AWS DevOps Agent is available in the following AWS Regions.
 ## Feature availability by Region
 <a name="feature-availability-by-region"></a>
 
-Not all AWS DevOps Agent features are available in every Region. The following table shows which features are available in each supported Region.
+Not all AWS Ops Agent features are available in every Region. The following table shows which features are available in each supported Region.
 
 
 | Feature | Available Regions | 
@@ -74,17 +74,20 @@ Not all AWS DevOps Agent features are available in every Region. The following t
 | Production operations (investigations, recommendations, prevention) | All supported Regions | 
 | On-demand DevOps tasks | All supported Regions | 
 | Custom agents | All supported Regions | 
-| Code Change Risk Analysis — preview | All supported commercial Regions | 
-| Release testing (removed on December 1, 2026) | US East (N. Virginia) us-east-1 only | 
+| Code Change Risk Analysis | All supported commercial Regions | 
 | Sandbox — preview | All commercial AWS Regions (in the aws partition) | 
 | Sandbox AWS managed package registry — preview | US East (N. Virginia) us-east-1, US East (Ohio) us-east-2, US West (Oregon) us-west-2, Asia Pacific (Mumbai) ap-south-1, Asia Pacific (Singapore) ap-southeast-1, Asia Pacific (Sydney) ap-southeast-2, Asia Pacific (Tokyo) ap-northeast-1, Europe (Frankfurt) eu-central-1, Europe (Ireland) eu-west-1, Europe (London) eu-west-2, Europe (Paris) eu-west-3, Europe (Stockholm) eu-north-1 | 
+| [Networking specialist](specialists-networking.html) — preview | US East (N. Virginia) us-east-1, US East (Ohio) us-east-2, US West (Oregon) us-west-2, Europe (Ireland) eu-west-1, Europe (Frankfurt) eu-central-1, Europe (Stockholm) eu-north-1, Asia Pacific (Singapore) ap-southeast-1, Asia Pacific (Sydney) ap-southeast-2, Asia Pacific (Tokyo) ap-northeast-1, Asia Pacific (Mumbai) ap-south-1 | 
+| [FinOps specialist](specialists-finops.html) — preview | US East (N. Virginia) us-east-1 only | 
+| [Well-Architected optimization specialist](specialists-well-architected-optimization.html) | All supported commercial Regions | 
+| [Agent Space Constellations](configuring-integrations-and-knowledge-agent-space-constellations-index.html) | All supported AWS Regions within the aws partition | 
 
 In AWS GovCloud (US-West), some of these features are not available. For more information, see [AWS GovCloud (US)](#aws-govcloud-us).
 
 ## AWS GovCloud (US)
 <a name="aws-govcloud-us"></a>
 
-You can use AWS DevOps Agent in AWS GovCloud (US-West). Some features work differently in this Region, and some are not available. For example, Sandbox is not available, and you can associate only AWS GovCloud (US) accounts with an Agent Space. For more information about the differences, see [AWS DevOps Agent in AWS GovCloud (US)](https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-devops-agent.html) in the *AWS GovCloud (US) User Guide*.
+You can use AWS Ops Agent in AWS GovCloud (US-West). Some features work differently in this Region, and some are not available. For example, Sandbox is not available, and you can associate only AWS GovCloud (US) accounts with an Agent Space. For more information about the differences, see [AWS Ops Agent in AWS GovCloud (US)](https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-devops-agent.html) in the *AWS GovCloud (US) User Guide*.
 
 ## Considerations
 <a name="considerations"></a>

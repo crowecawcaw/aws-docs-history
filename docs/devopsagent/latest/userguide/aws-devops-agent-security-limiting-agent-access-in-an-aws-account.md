@@ -2,12 +2,12 @@
 
 # Limiting Agent Access in an AWS Account
 
-AWS DevOps Agent uses IAM roles to discover and describe AWS resources during incident investigations and preventative evaluations. You can control the level of access the agent has by configuring IAM policies attached to these roles. The application topology doesn't show everything the agent has access to—IAM policies are the only way to truly limit what AWS service APIs and resources the agent can access.
+AWS Ops Agent uses IAM roles to discover and describe AWS resources during incident investigations and preventative evaluations. You can control the level of access the agent has by configuring IAM policies attached to these roles. The application topology doesn't show everything the agent has access to—IAM policies are the only way to truly limit what AWS service APIs and resources the agent can access.
 
-## Understanding IAM roles for AWS DevOps Agent
-<a name="understanding-iam-roles-for-aws-devops-agent"></a>
+## Understanding IAM roles for AWS Ops Agent
+<a name="understanding-iam-roles-for-aws-ops-agent"></a>
 
-AWS DevOps Agent uses IAM roles to access resources in two types of accounts:
+AWS Ops Agent uses IAM roles to access resources in two types of accounts:
 + **Primary account role** – Grants the agent access to resources in the AWS account where you create the Agent Space.
 + **Secondary account roles** – Grants the agent access to resources in additional AWS accounts that you connect to the Agent Space.
 
@@ -16,7 +16,7 @@ For either type of account, you can restrict which AWS services the agent can ac
 ## Understanding permission guardrails
 <a name="understanding-permission-guardrails"></a>
 
-AWS DevOps Agent applies a permission guardrail to every session it creates when accessing your AWS resources. This guardrail acts as a ceiling — it defines the maximum set of permissions the agent can ever use, regardless of what permissions you grant on the IAM role.
+AWS Ops Agent applies a permission guardrail to every session it creates when accessing your AWS resources. This guardrail acts as a ceiling — it defines the maximum set of permissions the agent can ever use, regardless of what permissions you grant on the IAM role.
 
 ### How it works
 <a name="how-it-works"></a>
@@ -25,7 +25,7 @@ When the agent assumes your IAM role, it passes a [session policy](https://docs.
 
 1. **Your IAM role policies** — The managed policy and any inline policies you attach to the role.
 
-1. **The permission guardrail** — A session policy applied by AWS DevOps Agent at assume-role time.
+1. **The permission guardrail** — A session policy applied by AWS Ops Agent at assume-role time.
 
 A permission must be present in both layers to take effect. If you add a permission to your role that is not included in the guardrail, the agent cannot use it.
 
@@ -77,7 +77,7 @@ The following table lists the additional permissions the guardrail supports beyo
 | Amazon Athena | athena:StartQueryExecution, athena:StopQueryExecution | Run Athena queries against your data catalog. The workgroup must use managed query results because the agent lacks s3:PutObject permissions. See [Managed query results](https://docs.aws.amazon.com/athena/latest/ug/managed-results.html). | 
 | AWS KMS | kms:Decrypt | Decrypt encrypted resources such as S3 objects | 
 
-**Note:** This list might expand over time as new capabilities are added to AWS DevOps Agent. The guardrail blocks any permissions not listed here or in the `AIDevOpsAgentAccessPolicy` and `ReadOnlyAccess` managed policies.
+**Note:** This list might expand over time as new capabilities are added to AWS Ops Agent. The guardrail blocks any permissions not listed here or in the `AIDevOpsAgentAccessPolicy` and `ReadOnlyAccess` managed policies.
 
 ### Permissions blocked by the guardrail
 <a name="permissions-blocked-by-the-guardrail"></a>
@@ -93,7 +93,7 @@ For example, write operations like `s3:PutObject`, `ec2:TerminateInstances`, or 
 | Layer | Who controls it | Purpose | 
 | --- | --- | --- | 
 | IAM role policies | You | Define what you intend the agent to be able to do | 
-| Permission guardrail | AWS DevOps Agent | Defines the maximum the agent can ever do | 
+| Permission guardrail | AWS Ops Agent | Defines the maximum the agent can ever do | 
 | Effective permissions | Intersection of both | What the agent can actually do | 
 
 This model ensures that the agent operates within a well-defined security boundary while giving you flexibility to extend its capabilities for your specific use case.
@@ -237,15 +237,15 @@ When you create an Agent Space or add secondary accounts, you have the option to
 
 **When creating an Agent Space**
 
-From the DevOps Agent console in the AWS Management Console...
-+ Choose **Create a new DevOps Agent role using a policy document** and follow the instructions
+From the Ops Agent console in the AWS Management Console...
++ Choose **Create a new Ops Agent role using a policy document** and follow the instructions
 
 **When editing an Agent Space**
 
-From the DevOps Agent console in the AWS Management Console...
+From the Ops Agent console in the AWS Management Console...
 + Select the **Capabilities** tab
 + Select the secondary account you want to edit from the **Cloud** section and choose Edit
-+ Chose **Create a new DevOps Agent policy using a template** and follow the instructions
++ Chose **Create a new Ops Agent policy using a template** and follow the instructions
 
 ## Custom policy best practices
 <a name="custom-policy-best-practices"></a>

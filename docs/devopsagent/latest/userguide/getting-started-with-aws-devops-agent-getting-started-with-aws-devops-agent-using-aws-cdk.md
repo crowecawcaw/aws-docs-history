@@ -1,15 +1,15 @@
 
 
-# Getting started with AWS DevOps Agent using AWS CDK
+# Getting started with AWS Ops Agent using AWS CDK
 
 ## Overview
 <a name="overview"></a>
 
-This guide shows you how to use the AWS Cloud Development Kit (AWS CDK) to create and deploy AWS DevOps Agent resources. The AWS CDK application automates the creation of an agent space, AWS Identity and Access Management (IAM) roles, an operator app, and AWS account associations through AWS CloudFormation.
+This guide shows you how to use the AWS Cloud Development Kit (AWS CDK) to create and deploy AWS Ops Agent resources. The AWS CDK application automates the creation of an agent space, AWS Identity and Access Management (IAM) roles, an operator app, and AWS account associations through AWS CloudFormation.
 
 The AWS CDK approach automates the manual steps described in the [CLI onboarding guide](https://docs.aws.amazon.com/devopsagent/latest/userguide/getting-started-with-aws-devops-agent-cli-onboarding-guide.html) by defining all required resources as infrastructure as code.
 
-AWS DevOps Agent is available in multiple AWS Regions. For the full list, see [Supported Regions](about-aws-devops-agent-supported-regions.md).
+AWS Ops Agent is available in multiple AWS Regions. For the full list, see [Supported Regions](about-aws-devops-agent-supported-regions.md).
 
 ## Prerequisites
 <a name="prerequisites"></a>
@@ -39,7 +39,7 @@ This guide is divided into the following parts:
 
 ### Part 1: DevOpsAgentStack (monitoring account)
 <a name="part-1-devopsagentstack-monitoring-account"></a>
-+ **IAM role** (`DevOpsAgentRole-AgentSpace`) — Assumed by the DevOps Agent service to monitor the account. Includes the `AIDevOpsAgentAccessPolicy` managed policy and an inline policy that allows creation of the Resource Explorer service-linked role.
++ **IAM role** (`DevOpsAgentRole-AgentSpace`) — Assumed by the Ops Agent service to monitor the account. Includes the `AIDevOpsAgentAccessPolicy` managed policy and an inline policy that allows creation of the Resource Explorer service-linked role.
 + **IAM role** (`DevOpsAgentRole-WebappAdmin`) — Operator app role with the `AIDevOpsOperatorAppAccessPolicy` managed policy for agent operations.
 + **Agent space** (`MyCDKAgentSpace`) — The central agent space, created by using the `AWS::DevOpsAgent::AgentSpace` CloudFormation resource. Includes operator app configuration.
 + **Association** (AWS monitor) — Links the monitoring account to the agent space by using the `AWS::DevOpsAgent::Association` CloudFormation resource.
@@ -420,9 +420,9 @@ cdk destroy DevOpsAgentStack --profile monitoring
 ## Next steps
 <a name="next-steps"></a>
 
-After you have deployed your AWS DevOps Agent by using the AWS CDK:
+After you have deployed your AWS Ops Agent by using the AWS CDK:
 
-1. Learn about the full range of DevOps Agent capabilities in the [AWS DevOps Agent User Guide](https://docs.aws.amazon.com/devopsagent/latest/userguide/).
+1. Learn about the full range of Ops Agent capabilities in the [AWS Ops Agent User Guide](https://docs.aws.amazon.com/devopsagent/latest/userguide/).
 
 1. Consider integrating the AWS CDK deployment into your CI/CD pipelines for automated infrastructure management.
 
@@ -430,10 +430,10 @@ After you have deployed your AWS DevOps Agent by using the AWS CDK:
 
 ## Additional resources
 <a name="additional-resources"></a>
-+ [AWS DevOps Agent User Guide](https://docs.aws.amazon.com/devopsagent/latest/userguide/)
++ [AWS Ops Agent User Guide](https://docs.aws.amazon.com/devopsagent/latest/userguide/)
 + [Sample CDK repository](https://github.com/aws-samples/sample-aws-devops-agent-cdk) on the GitHub website
 + [CLI onboarding guide](https://docs.aws.amazon.com/devopsagent/latest/userguide/getting-started-with-aws-devops-agent-cli-onboarding-guide.html)
 + [Managing assets](about-aws-devops-agent-managing-assets.md)
-+ [AWS CDK DevOps Agent construct library reference](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_devopsagent-readme.html) in the *AWS CDK API Reference*
++ [AWS CDK Ops Agent construct library reference](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_devopsagent-readme.html) in the *AWS CDK API Reference*
 + [CfnAsset](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_devopsagent.CfnAsset.html) and [CfnTrigger](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_devopsagent.CfnTrigger.html) construct references in the *AWS CDK API Reference*
-+ [AWS DevOps Agent resource type reference](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/AWS_DevOpsAgent.html) in the *AWS CloudFormation Template Reference*
++ [AWS Ops Agent resource type reference](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/AWS_DevOpsAgent.html) in the *AWS CloudFormation Template Reference*

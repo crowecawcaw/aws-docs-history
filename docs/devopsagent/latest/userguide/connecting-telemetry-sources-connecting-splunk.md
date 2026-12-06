@@ -5,9 +5,9 @@
 ## Built-in, 1 way integration
 <a name="built-in-1-way-integration"></a>
 
-Currently, AWS DevOps Agent supports Splunk users with built-in, 1 way integration, enabling the following:
-+ **Automated Investigation triggering** - Splunk events can be configured to trigger AWS DevOps Agent incident resolution Investigations via AWS DevOps Agent webhooks.
-+ **Telemetry introspection** - AWS DevOps Agent can introspect Splunk telemetry as it investigates an issue via each provider's remote MCP server.
+Currently, AWS Ops Agent supports Splunk users with built-in, 1 way integration, enabling the following:
++ **Automated Investigation triggering** - Splunk events can be configured to trigger AWS Ops Agent incident resolution Investigations via AWS Ops Agent webhooks.
++ **Telemetry introspection** - AWS Ops Agent can introspect Splunk telemetry as it investigates an issue via each provider's remote MCP server.
 
 ## Prerequisites
 <a name="prerequisites"></a>
@@ -24,9 +24,9 @@ Your Splunk Administrator needs to perform the following steps:
 + enable [REST API access ](https://docs.splunk.com/Documentation/SplunkCloud/latest/RESTTUT/RESTandCloud)
 + [enable token authentication ](https://help.splunk.com/en/splunk-cloud-platform/administer/manage-users-and-security/9.2.2406/authenticate-into-the-splunk-platform-with-tokens/enable-or-disable-token-authentication) on the deployment.
 + Create a new role named `mcp_user`, and grant it the following permissions:
-  + The `mcp_tool_execute` capability, so that the role can use the Model Context Protocol (MCP) server tools. Splunk MCP Server version 1.3 and later can map roles to MCP tools. If you use this mapping, allow the role on each tool that you want AWS DevOps Agent to use.
+  + The `mcp_tool_execute` capability, so that the role can use the Model Context Protocol (MCP) server tools. Splunk MCP Server version 1.3 and later can map roles to MCP tools. If you use this mapping, allow the role on each tool that you want AWS Ops Agent to use.
   + The `search` capability, so that the role can run searches.
-  + Read access to the indexes that you want AWS DevOps Agent to query. In Splunk, these are the role's allowed indexes (`srchIndexesAllowed`).
+  + Read access to the indexes that you want AWS Ops Agent to query. In Splunk, these are the role's allowed indexes (`srchIndexesAllowed`).
 + assign the role 'mcp\_user' to any users on the deployment who are authorized to use the MCP server.
 + create the token for the authorized users with audience as 'mcp' and set the appropriate expiration, if the user does not have the permission to create tokens themselves.
 
@@ -89,7 +89,7 @@ Activate Splunk in a specific Agent space and configure appropriate scoping
 
 1. Copy the Webhook URL and API Key
 
-**Note:** AWS DevOps Agent shows the webhook API key one time. If you lose it, rotate the webhook to generate a new key. The webhook URL does not change. For instructions on managing webhook credentials, see [Managing webhook credentials](configuring-integrations-and-knowledge-invoking-devops-agent-through-webhook.md#managing-webhook-credentials).
+**Note:** AWS Ops Agent shows the webhook API key one time. If you lose it, rotate the webhook to generate a new key. The webhook URL does not change. For instructions on managing webhook credentials, see [Managing webhook credentials](configuring-integrations-and-knowledge-invoking-devops-agent-through-webhook.md#managing-webhook-credentials).
 
 You can associate more than one Splunk registration with a single Agent Space. To add another registration, repeat the steps in this procedure.
 
@@ -98,7 +98,7 @@ You can associate more than one Splunk registration with a single Agent Space. T
 
 Using the Webhook URL and API Key you can configure Splunk to send events to trigger an investigation, for example from an alarm.
 
-Splunk webhooks use bearer token authentication. For the complete webhook request format, payload schema, and example code, see [Invoking DevOps Agent through Webhook](configuring-integrations-and-knowledge-invoking-devops-agent-through-webhook.md). Use the Version 2 (Bearer token authentication) examples, setting the `Authorization: Bearer <Token>` header with the API Key from Step 2.
+Splunk webhooks use bearer token authentication. For the complete webhook request format, payload schema, and example code, see [Invoking Ops Agent through Webhook](configuring-integrations-and-knowledge-invoking-devops-agent-through-webhook.md). Use the Version 2 (Bearer token authentication) examples, setting the `Authorization: Bearer <Token>` header with the API Key from Step 2.
 
 Send webhooks with Splunk [https://help.splunk.com/en/splunk-enterprise/alert-and-respond/alerting-manual/9.4/configure-alert-actions/use-a-webhook-alert-action](https://help.splunk.com/en/splunk-enterprise/alert-and-respond/alerting-manual/9.4/configure-alert-actions/use-a-webhook-alert-action) (note select no authorization and instead use the custom header option)
 

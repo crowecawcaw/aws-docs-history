@@ -1,8 +1,8 @@
 
 
-# DevOps Agent Memories
+# Ops Agent Memories
 
-Memories hold the facts AWS DevOps Agent knows about your Agent Space, such as the recurring root causes of an alarm or how your services connect. Agents read the memories that match their task, so they spend fewer steps rediscovering your environment during an investigation. Memories differ from [DevOps Agent Skills](about-aws-devops-agent-devops-agent-skills-index.md). A skill is a procedure that you give the agent. A memory is what the agent has learned or been told, from facts about your environment to lessons about how to use its tools.
+Memories hold the facts AWS Ops Agent knows about your Agent Space, such as the recurring root causes of an alarm or how your services connect. Agents read the memories that match their task, so they spend fewer steps rediscovering your environment during an investigation. Memories differ from [Ops Agent Skills](about-aws-devops-agent-devops-agent-skills-index.md). A skill is a procedure that you give the agent. A memory is what the agent has learned or been told, from facts about your environment to lessons about how to use its tools.
 
 ## What are memories
 <a name="what-are-memories"></a>
@@ -14,7 +14,7 @@ Each memory is versioned. Every update creates a new version, and earlier versio
 A *memory store* groups related memories by topic. Each store has a name and a description, and agents read the description to decide whether to open it.
 
 Stores come from two places, and agents use both kinds the same way:
-+ **Managed stores:** AWS DevOps Agent creates and maintains these as it learns from activity in your Agent Space. For more information, see [Managed memories](devops-agent-memories-managed-memories.md).
++ **Managed stores:** AWS Ops Agent creates and maintains these as it learns from activity in your Agent Space. For more information, see [Managed memories](devops-agent-memories-managed-memories.md).
 + **Custom stores:** You create these for the knowledge that matters to a team, a service, or a recurring problem. You can fill them by hand, upload files, import files with Chat, or sync them from a source such as Confluence. For more information, see [Custom memories](devops-agent-memories-custom-memories.md).
 
 ### How memories differ from skills and agent instructions
@@ -22,7 +22,7 @@ Stores come from two places, and agents use both kinds the same way:
 
 Choose where to put knowledge by what you want the agent to do with it:
 + **Agent instructions** are rules that you write for every session. For example: "Start every investigation by querying the service's CloudWatch Logs for errors in the 30 minutes before the alarm fired." The agent loads instructions at the start of every session. For more information, see [Agent instructions](about-aws-devops-agent-agent-instructions.md).
-+ **Skills** are procedures that you write or import, which the agent follows when they apply to the task, such as the steps to investigate Amazon RDS latency. For more information, see [DevOps Agent Skills](about-aws-devops-agent-devops-agent-skills-index.md).
++ **Skills** are procedures that you write or import, which the agent follows when they apply to the task, such as the steps to investigate Amazon RDS latency. For more information, see [Ops Agent Skills](about-aws-devops-agent-devops-agent-skills-index.md).
 + **Memories** are facts and lessons that the agent uses when they apply to the task, such as a monitor's recurring root causes or a query pattern that worked in past investigations. The learning agent writes most memories, and you can add your own.
 
 The agent reads a skill or a memory only when it applies to the task, but it follows agent instructions in every session. Put a rule that must always apply in agent instructions.
@@ -40,7 +40,7 @@ Browsing and searching both work from names and descriptions, and the agent read
 ## Knowledge graph
 <a name="knowledge-graph"></a>
 
-AWS DevOps Agent links related memories across your stores into a *knowledge graph*. Each link in the graph is a *relationship*, which connects two memories and records why they are related and the evidence for it. For example, a relationship can connect two alarms that fired during the same incident, a monitor and the upstream component that caused its alarms, or an alarm and a reflection on a past mistake. When an agent reads a memory, it can follow these links to the connected ones.
+AWS Ops Agent links related memories across your stores into a *knowledge graph*. Each link in the graph is a *relationship*, which connects two memories and records why they are related and the evidence for it. For example, a relationship can connect two alarms that fired during the same incident, a monitor and the upstream component that caused its alarms, or an alarm and a reflection on a past mistake. When an agent reads a memory, it can follow these links to the connected ones.
 
 The learning agent builds and refreshes the knowledge graph. For more information, see [Build knowledge graph](devops-agent-memories-managed-memories.html#build-knowledge-graph). For more information about browsing the graph, see [Viewing memories and the knowledge graph](#viewing-memories-and-the-knowledge-graph).
 
@@ -55,7 +55,7 @@ Results appear in one list, with text matches first and semantic matches after t
 
 **To search memories:**
 
-1. On the **Knowledge** page in the DevOps Agent web app, choose the **Memories** tab.
+1. On the **Knowledge** page in the Ops Agent web app, choose the **Memories** tab.
 
 1. In **Search memory stores**, enter at least three characters. To find a memory whose name you know, type part of the name. To find a memory when you don't know its name, describe the problem in a few words, such as `checkout latency spikes at night`.
 
@@ -68,7 +68,7 @@ Agents use the same semantic search during their work.
 ## Viewing memories and the knowledge graph
 <a name="viewing-memories-and-the-knowledge-graph"></a>
 
-You view stores and their contents on the **Knowledge** page in the DevOps Agent web app.
+You view stores and their contents on the **Knowledge** page in the Ops Agent web app.
 
 **To view memories:**
 
@@ -97,7 +97,7 @@ If the learning agent hasn't built the knowledge graph for your Agent Space yet,
 ## Editing memories with Chat
 <a name="editing-memories-with-chat"></a>
 
-You can create, update, and delete memories by asking AWS DevOps Agent in Chat. Chat writes to your stores directly. Chat can't change the relationships in the knowledge graph. When you change a memory, the learning agent judges its relationships again the next time it builds the graph.
+You can create, update, and delete memories by asking AWS Ops Agent in Chat. Chat writes to your stores directly. Chat can't change the relationships in the knowledge graph. When you change a memory, the learning agent judges its relationships again the next time it builds the graph.
 
 **Examples:**
 + "Remember that the storage service is called Orders Storage Service." Chat creates or updates a memory in the `directives` store.

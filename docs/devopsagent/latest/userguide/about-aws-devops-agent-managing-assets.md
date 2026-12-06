@@ -2,9 +2,9 @@
 
 # Managing assets
 
-AWS DevOps Agent stores the configuration and reference material for an Agent Space as **assets**, the customer-managed resources that shape what the agent knows and how it behaves. Skills, AGENTS.md files, and attachments are all assets, and you can create, read, update, and delete them programmatically through the Asset API.
+AWS Ops Agent stores the configuration and reference material for an Agent Space as **assets**, the customer-managed resources that shape what the agent knows and how it behaves. Skills, AGENTS.md files, and attachments are all assets, and you can create, read, update, and delete them programmatically through the Asset API.
 
-To configure what AWS DevOps Agent knows and how it behaves, manage assets in your Agent Space. This topic covers the asset model, IAM permissions, and the metadata each asset type expects. Use the AWS CLI, the AWS SDK for Python (Boto3), or AWS CloudFormation to manage assets end-to-end. For the conceptual overview of skills themselves, see [DevOps Agent Skills](about-aws-devops-agent-devops-agent-skills-index.md). For agent-generated knowledge that you do not create yourself, see [Learned Skills](devops-agent-skills-learned-skills.md).
+To configure what AWS Ops Agent knows and how it behaves, manage assets in your Agent Space. This topic covers the asset model, IAM permissions, and the metadata each asset type expects. Use the AWS CLI, the AWS SDK for Python (Boto3), or AWS CloudFormation to manage assets end-to-end. For the conceptual overview of skills themselves, see [Ops Agent Skills](about-aws-devops-agent-devops-agent-skills-index.md). For agent-generated knowledge that you do not create yourself, see [Learned Skills](devops-agent-skills-learned-skills.md).
 
 ## When to use the Asset API
 <a name="when-to-use-the-asset-api"></a>
@@ -19,12 +19,12 @@ Every operation in the Asset API is exposed through the AWS CLI as `aws devops-a
 ## Asset API operations
 <a name="asset-api-operations"></a>
 
-The Asset API exposes the following operations. Each row lists the IAM action you must grant to call the operation and the resource the action applies to. Every action lives in the `aidevops:` namespace and, except for `ListAssetTypes`, applies to an Agent Space resource of the form `arn:aws:aidevops:<region>:<account-id>:agentspace/<agentSpaceId>`. For broader background on `aidevops:` permissions, see [DevOps Agent IAM permissions](aws-devops-agent-security-devops-agent-iam-permissions.md).
+The Asset API exposes the following operations. Each row lists the IAM action you must grant to call the operation and the resource the action applies to. Every action lives in the `aidevops:` namespace and, except for `ListAssetTypes`, applies to an Agent Space resource of the form `arn:aws:aidevops:<region>:<account-id>:agentspace/<agentSpaceId>`. For broader background on `aidevops:` permissions, see [Ops Agent IAM permissions](aws-devops-agent-security-devops-agent-iam-permissions.md).
 
 
 | Operation | Description | IAM action | Resource | 
 | --- | --- | --- | --- | 
-| ListAssetTypes | List the asset types supported by AWS DevOps Agent. | aidevops:ListAssetTypes | \* | 
+| ListAssetTypes | List the asset types supported by AWS Ops Agent. | aidevops:ListAssetTypes | \* | 
 | CreateAsset | Create a new asset in an Agent Space (skill, AGENTS.md, attachment, custom agent, memory store, memory, test profile, or feedback). | aidevops:CreateAsset | Agent Space | 
 | GetAsset | Retrieve an asset's metadata and version information. | aidevops:GetAsset | Agent Space | 
 | UpdateAsset | Update the metadata or content of an existing asset. | aidevops:UpdateAsset | Agent Space | 
@@ -118,7 +118,7 @@ A `skill` asset packages instructions and reference material that the agent load
 **Required `metadata` properties:**
 + **name** (string) – An identifier for the skill. Lowercase letters, numbers, and hyphens only, 1–64 characters. Must not start or end with a hyphen. Required for simple skills only. For zip uploads the service reads `name` from the `SKILL.md` frontmatter and any value supplied here is ignored.
 + **description** (string) – A 1–1024 character explanation of when the agent should use the skill. Required for simple skills only. For zip uploads the service reads `description` from the `SKILL.md` frontmatter and any value supplied here is ignored.
-+ **agent\_types** (array of strings) – One or more agent types this skill applies to. Use `["GENERIC"]` to make the skill available to all agent types. Other values include `CHAT`, `INCIDENT_TRIAGE`, `INCIDENT_RCA`, `INCIDENT_MITIGATION`, `INCIDENT_UI`, `PREVENTION`, `RELEASE_READINESS_REVIEW`, `CODE_CHANGE_RISK_ANALYSIS`, and `RELEASE_TESTING`. The `GENERIC` value cannot be combined with other values.
++ **agent\_types** (array of strings) – One or more agent types this skill applies to. Use `["GENERIC"]` to make the skill available to all agent types. Other values include `CHAT`, `INCIDENT_TRIAGE`, `INCIDENT_RCA`, `INCIDENT_MITIGATION`, `INCIDENT_UI`, `PREVENTION`, `RELEASE_READINESS_REVIEW`, and `CODE_CHANGE_RISK_ANALYSIS`. The `GENERIC` value cannot be combined with other values.
 
 **Optional `metadata` properties:**
 + **skill\_type** (string) – Defaults to `USER`. `LEARNED` marks skills that the agent generates, and the service sets `MANAGED` on skills that you add from the [Skills Catalog](devops-agent-skills-skills-catalog.md). The service rejects `LEARNED` when you create a skill, and rejects `MANAGED` in any create or update request. You can change only the `status` of a `MANAGED` skill, and you can delete it. On the **Skills** tab of the **Knowledge** page, `MANAGED` skills appear under **Custom skills**, not **Managed skills**. The **Managed skills** section lists skills that the agent generates.
@@ -143,7 +143,7 @@ A `skill` asset packages instructions and reference material that the agent load
 An `agents_md` asset is a markdown file containing standing agent instructions for a specific agent type. The agent loads the matching AGENTS.md at the start of every task. For more information about agent instructions, see [Agent instructions](about-aws-devops-agent-agent-instructions.md).
 
 **Required `metadata` properties:**
-+ **agent\_type** (string) – The agent type the AGENTS.md file applies to. Valid values are `GENERIC`, `CHAT`, `INCIDENT_TRIAGE`, `INCIDENT_RCA`, `INCIDENT_MITIGATION`, `INCIDENT_UI`, `PREVENTION`, `RELEASE_READINESS_REVIEW`, `CODE_CHANGE_RISK_ANALYSIS`, and `RELEASE_TESTING`.
++ **agent\_type** (string) – The agent type the AGENTS.md file applies to. Valid values are `GENERIC`, `CHAT`, `INCIDENT_TRIAGE`, `INCIDENT_RCA`, `INCIDENT_MITIGATION`, `INCIDENT_UI`, `PREVENTION`, `RELEASE_READINESS_REVIEW`, and `CODE_CHANGE_RISK_ANALYSIS`.
 
 **Example `metadata`:**
 
@@ -206,7 +206,7 @@ Each entry in `skills` and `memory_stores` must resolve to an existing asset of 
 ### memory\_store
 <a name="memory-store"></a>
 
-A `memory_store` asset is a container that groups related memory files. The agent reads the store's name and description to decide whether to open it and list the memories inside. Memories and memory stores support agent memory. For more information about memories, see [DevOps Agent memories](about-aws-devops-agent-devops-agent-memories-index.md).
+A `memory_store` asset is a container that groups related memory files. The agent reads the store's name and description to decide whether to open it and list the memories inside. Memories and memory stores support agent memory. For more information about memories, see [Ops Agent memories](about-aws-devops-agent-devops-agent-memories-index.md).
 
 Create memories in two steps. First, create the `memory_store`. Then, create each `memory` inside it, as described in [memory](#memory).
 
@@ -249,6 +249,14 @@ A `memory` asset is an individual memory file that belongs to a memory store. Th
 <a name="test-profile"></a>
 
 A `test_profile` asset stores a reusable configuration for a release-testing run, including the kind of testing to perform and the target endpoint.
+
+**Important: Release testing no longer supported** AWS Ops Agent no longer supports release testing as of December 2, 2026. You can no longer use test profiles to run tests.
+
+The following calls fail with a `ValidationException`:
++ `CreateBacklogTask` with the task type `RELEASE_TESTING`.
++ Creating or updating a skill, AGENTS.md file, or memory store whose only agent type is `RELEASE_TESTING`, through the Asset API or AWS CloudFormation.
+
+You can still read, list, and delete these items. Items that also apply to another agent type work as before.
 
 **Required `metadata` properties:**
 + **test\_agent\_type** (string) – The type of testing this profile performs. Valid values are `releaseUiTesting` and `releaseApiTesting`.
@@ -508,7 +516,7 @@ response = client.create_asset(
 ### Import a skill from a repository
 <a name="import-a-skill-from-a-repository"></a>
 
-You can create a skill by importing it directly from a GitHub repository directory. AWS DevOps Agent fetches the skill content, extracts the name and description from the SKILL.md frontmatter, and creates the skill in your Agent Space. This lets you manage skills in version control and import or sync them programmatically.
+You can create a skill by importing it directly from a GitHub repository directory. AWS Ops Agent fetches the skill content, extracts the name and description from the SKILL.md frontmatter, and creates the skill in your Agent Space. This lets you manage skills in version control and import or sync them programmatically.
 
 **Prerequisites:**
 + Your Agent Space must have a GitHub account associated. See [Connecting to GitHub](connecting-to-cicd-pipelines-connecting-github.md).
@@ -742,7 +750,7 @@ The following template creates the single-file `rds-performance-investigation` s
 
 ```
 AWSTemplateFormatVersion: '2010-09-09'
-Description: A DevOps Agent skill managed as an AWS::DevOpsAgent::Asset resource.
+Description: An Ops Agent skill managed as an AWS::DevOpsAgent::Asset resource.
 
 Parameters:
   AgentSpaceId:
@@ -898,7 +906,7 @@ The following trigger runs the `rds-firefighter` custom agent once a day:
 
 The `AgentSpaceId`, `Type`, `Condition`, and `Action` properties are create-only. Changing any of them replaces the trigger. The `Status` property accepts `Active` or `Inactive` and can be updated in place. Set it to `Inactive` to pause the trigger without deleting it. For more information about schedule expression syntax, see [Executing custom agents](custom-agents-executing-custom-agents.md).
 
-`AWS::DevOpsAgent::Asset` and `AWS::DevOpsAgent::Trigger` are available in the AWS Regions where AWS DevOps Agent is offered. For more information about supported AWS Regions, see [Supported Regions](about-aws-devops-agent-supported-regions.md). To deploy the parent Agent Space, IAM roles, and operator app as infrastructure as code, see [Getting started with AWS DevOps Agent using AWS CloudFormation](getting-started-with-aws-devops-agent-getting-started-with-aws-devops-agent-using-aws-cloudformation.md).
+`AWS::DevOpsAgent::Asset` and `AWS::DevOpsAgent::Trigger` are available in the AWS Regions where AWS Ops Agent is offered. For more information about supported AWS Regions, see [Supported Regions](about-aws-devops-agent-supported-regions.md). To deploy the parent Agent Space, IAM roles, and operator app as infrastructure as code, see [Getting started with AWS Ops Agent using AWS CloudFormation](getting-started-with-aws-devops-agent-getting-started-with-aws-devops-agent-using-aws-cloudformation.md).
 
 ## Examples for the other asset types
 <a name="examples-for-the-other-asset-types"></a>

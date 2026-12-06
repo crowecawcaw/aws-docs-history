@@ -2,9 +2,9 @@
 
 # Managed memories
 
-AWS DevOps Agent creates and maintains managed memories as it learns from activity in your Agent Space. A background learning agent runs a set of scheduled tasks that analyze your Agent Space and your recent investigations. You don't maintain managed memories yourself. You can read, search, and deactivate them, and you can update them through Chat, but you can't delete a managed store. For more information about how agents read memories, see [DevOps Agent Memories](about-aws-devops-agent-devops-agent-memories-index.md).
+AWS Ops Agent creates and maintains managed memories as it learns from activity in your Agent Space. A background learning agent runs a set of scheduled tasks that analyze your Agent Space and your recent investigations. You don't maintain managed memories yourself. You can read, search, and deactivate them, and you can update them through Chat, but you can't delete a managed store. For more information about how agents read memories, see [Ops Agent Memories](about-aws-devops-agent-devops-agent-memories-index.md).
 
-AWS DevOps Agent previously presented some of this knowledge as *learned skills*. It now keeps the same knowledge as memories, in the stores on this page.
+AWS Ops Agent previously presented some of this knowledge as *learned skills*. It now keeps the same knowledge as memories, in the stores on this page.
 
 ## Learning tasks
 <a name="learning-tasks"></a>
@@ -69,7 +69,7 @@ This task learns from your recent investigations how the agent can use its tools
 + **Common Errors:** Errors that recur, with their fixes. Each entry describes one error, such as querying an account the agent can't access or writing an aggregation query that doesn't parse, and the action that avoids or fixes it.
 + **Output Management:** Guidance for tool calls that return large responses. Each entry describes a parameter change or a processing step that makes the output smaller and keeps the details that matter for diagnosis.
 
-When the agent can access your infrastructure, AWS DevOps Agent checks each pattern against your environment before adding it. The memory states confirmed patterns directly, marks unconfirmed patterns as unconfirmed, and leaves out patterns that the check disproved.
+When the agent can access your infrastructure, AWS Ops Agent checks each pattern against your environment before adding it. The memory states confirmed patterns directly, marks unconfirmed patterns as unconfirmed, and leaves out patterns that the check disproved.
 
 ### Learn chat tool-use best practices
 <a name="learn-chat-tool-use-best-practices"></a>
@@ -79,7 +79,7 @@ This task learns from your recent chat sessions how the agent can use its tools 
 ### Reflect on investigation feedback
 <a name="reflect-on-investigation-feedback"></a>
 
-This task learns from your feedback on recent investigations. It runs at most once a day, after you mark an investigation incorrect and enter its actual root cause. It writes the `reflections` store, which holds lessons about what past investigations missed. When you submit feedback on an investigation, AWS DevOps Agent creates a memory that explains why the actual root cause differs from what the investigation found. Later investigations of the same alarm read the memory so they don't repeat the mistake.
+This task learns from your feedback on recent investigations. It runs at most once a day, after you mark an investigation incorrect and enter its actual root cause. It writes the `reflections` store, which holds lessons about what past investigations missed. When you submit feedback on an investigation, AWS Ops Agent creates a memory that explains why the actual root cause differs from what the investigation found. Later investigations of the same alarm read the memory so they don't repeat the mistake.
 
 For more information, see [Provide feedback on investigations](production-operations-autonomous-incident-response.html#provide-feedback-on-investigations).
 

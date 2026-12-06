@@ -2,7 +2,7 @@
 
 # Setting Up External Identity Provider (IdP) Authentication
 
-External identity provider (IdP) authentication allows your organization to use an existing OIDC-compatible identity provider, such as Okta or Microsoft Entra ID, to manage user access to the AWS DevOps Agent Space web application. Users sign in with their corporate credentials directly through your IdP, without requiring AWS IAM Identity Center.
+External identity provider (IdP) authentication allows your organization to use an existing OIDC-compatible identity provider, such as Okta or Microsoft Entra ID, to manage user access to the AWS Ops Agent Space web application. Users sign in with their corporate credentials directly through your IdP, without requiring AWS IAM Identity Center.
 
 ## Prerequisites
 <a name="prerequisites"></a>
@@ -10,7 +10,7 @@ External identity provider (IdP) authentication allows your organization to use 
 Before setting up external IdP authentication, ensure you have:
 + An OIDC-compatible identity provider (Okta or Microsoft Entra ID)
 + Administrator access to your identity provider
-+ Administrator permissions to access AWS DevOps Agent console
++ Administrator permissions to access AWS Ops Agent console
 + An Agent Space configured or ready to create
 
 ## How it works
@@ -39,7 +39,7 @@ Choose your identity provider and follow the corresponding setup instructions.
 
 1. Select **OIDC - OpenID Connect** as the sign-in method and **Web Application** as the application type. Choose **Next**
 
-1. Set a descriptive name for the application (for example, `AWS DevOps Agent`)
+1. Set a descriptive name for the application (for example, `AWS Ops Agent`)
 
 1. Under **Grant type**, ensure the following are checked:
    + **Authorization Code** (default)
@@ -64,14 +64,14 @@ Choose your identity provider and follow the corresponding setup instructions.
 ** On the ** Sign On ** tab, verify the ** Issuer ** is set to ** Okta URL ** (not Dynamic). This ensures a stable issuer URL.
 
 **Note**  
-** Do not add a ** groups ** claim to the ID token in your authorization server's Claims tab. AWS DevOps Agent does not use group membership from your IdP.
+** Do not add a ** groups ** claim to the ID token in your authorization server's Claims tab. AWS Ops Agent does not use group membership from your IdP.
 
 #### Option B: Microsoft Entra ID
 <a name="option-b-microsoft-entra-id"></a>
 
 1. In the Azure portal, navigate to **Microsoft Entra ID** > **App registrations** > **New registration**
 
-1. Set a descriptive name (for example, `AWS DevOps Agent`)
+1. Set a descriptive name (for example, `AWS Ops Agent`)
 
 1. Under **Supported account types**, select the option appropriate for your organization (typically **Accounts in this organizational directory only**)
 
@@ -89,12 +89,12 @@ Choose your identity provider and follow the corresponding setup instructions.
    + `https://login.microsoftonline.com/{tenant-id}/v2.0`
 
 **Note**  
-** Do not enable the ** groups ** optional claim in ** Token configuration **. AWS DevOps Agent does not use group membership from your IdP.
+** Do not enable the ** groups ** optional claim in ** Token configuration **. AWS Ops Agent does not use group membership from your IdP.
 
 ### Step 2: Enable the Operator App with IdP authentication
 <a name="step-2-enable-the-operator-app-with-idp-authentication"></a>
 
-1. In the AWS DevOps Agent console, select your Agent Space
+1. In the AWS Ops Agent console, select your Agent Space
 
 1. Go to the **Access** tab
 
@@ -107,9 +107,9 @@ Choose your identity provider and follow the corresponding setup instructions.
    + **Client Secret** — The client secret from your OIDC application
 
 1. Under **Identity Provider Application Role Name**, choose one of three options:
-   + **Auto-create a new DevOps Agent role** (recommended) — Creates a new service role with appropriate permissions
+   + **Auto-create a new Ops Agent role** (recommended) — Creates a new service role with appropriate permissions
    + **Assign an existing role** — Use an existing IAM role that you've already created
-   + **Create a new DevOps Agent role using a policy template** — Use the provided details to create your own role in the IAM Console
+   + **Create a new Ops Agent role using a policy template** — Use the provided details to create your own role in the IAM Console
 
 1. Review the **Callback URL** warning alert displayed in the form. Copy this URL — you will need to add it to your identity provider's allowed redirect URIs before users can sign in.
 
@@ -250,7 +250,7 @@ To remove a user's access to all applications, disable the account. Navigate to 
 
 You can rotate the client secret without disconnecting:
 
-1. In the AWS DevOps Agent console, select your Agent Space
+1. In the AWS Ops Agent console, select your Agent Space
 
 1. Go to the **Access** tab
 
@@ -276,9 +276,9 @@ After configuring external IdP authentication:
 <a name="session-management"></a>
 
 External IdP sessions for the Agent Space web app have the following characteristics:
-+ **Session duration** — Browser sessions last up to 8 hours. This is not configurable in AWS DevOps Agent. If your IdP's session lifetime exceeds 8 hours, users may be re-authenticated automatically on their next visit without entering credentials. Configure your IdP's session and token lifetimes according to your organization's security requirements.
++ **Session duration** — Browser sessions last up to 8 hours. This is not configurable in AWS Ops Agent. If your IdP's session lifetime exceeds 8 hours, users may be re-authenticated automatically on their next visit without entering credentials. Configure your IdP's session and token lifetimes according to your organization's security requirements.
 + **Credential refresh** — Sessions are automatically refreshed using OIDC refresh tokens without requiring users to re-authenticate
-+ **Multi-factor authentication** — Supported when configured in your identity provider. The IdP handles MFA during login — no additional configuration is needed in AWS DevOps Agent
++ **Multi-factor authentication** — Supported when configured in your identity provider. The IdP handles MFA during login — no additional configuration is needed in AWS Ops Agent
 
 ### Logout behavior
 <a name="logout-behavior"></a>
@@ -303,15 +303,15 @@ To immediately revoke a user's access, you can revoke their sessions directly in
 
 **Client secret storage** — The client secret you provide during setup is encrypted using your customer-managed KMS key if you provided one when creating the Agent Space, or a service-owned key otherwise. It is never returned in API responses or displayed in the console after initial configuration.
 
-**Client secret rotation** — Entra client secrets have a configurable expiration. Set a reminder to rotate the secret before it expires using the **Rotate client secret** option in the AWS DevOps Agent console. If the secret expires, users will be unable to log in until it is rotated.
+**Client secret rotation** — Entra client secrets have a configurable expiration. Set a reminder to rotate the secret before it expires using the **Rotate client secret** option in the AWS Ops Agent console. If the secret expires, users will be unable to log in until it is rotated.
 
 **Token lifetime management** — The lifetime of tokens (access tokens, refresh tokens) issued by your identity provider is controlled by your IdP's configuration. We recommend configuring appropriate token lifetimes in your IdP:
 + **Okta** — Configure token lifetimes under **Security** > **API** > **Authorization Servers** > **Access Policies**
 + **Microsoft Entra ID** — Configure token lifetimes using [token lifetime policies](https://learn.microsoft.com/en-us/entra/identity-platform/configurable-token-lifetimes)
 
-**Groups claim** — Do not enable the groups claim in your identity provider's token configuration. AWS DevOps Agent does not currently use group membership from your IdP.
+**Groups claim** — Do not enable the groups claim in your identity provider's token configuration. AWS Ops Agent does not currently use group membership from your IdP.
 
-**User identifier** — AWS DevOps Agent uses a provider-specific claim to uniquely identify users:
+**User identifier** — AWS Ops Agent uses a provider-specific claim to uniquely identify users:
 + **Okta** — Uses the `sub` claim from the ID token
 + **Microsoft Entra ID** — Uses the `oid` (object identifier) claim from the ID token
 
@@ -320,7 +320,7 @@ These identifiers are immutable and appear in CloudTrail logs for audit purposes
 ## Disconnecting external IdP
 <a name="disconnecting-external-idp"></a>
 
-1. In the AWS DevOps Agent console, select your Agent Space
+1. In the AWS Ops Agent console, select your Agent Space
 
 1. Go to the **Access** tab
 
@@ -342,8 +342,8 @@ Active user sessions will continue until they expire or the next credential refr
 + **IdP configuration error after login** — Your identity provider did not return a refresh token. Ensure the `offline_access` scope and refresh token grant type are enabled:
   + **Okta** — Go to your application's **General** tab and enable the **Refresh Token** checkbox under **Grant type**
   + **Entra** — Go to **API permissions** and ensure `offline_access` is listed under delegated permissions
-+ **Authentication succeeds but web app shows error** — Verify the redirect URI in your IdP exactly matches the **Callback URL** shown in the AWS DevOps Agent console.
-+ **Authentication failures** — If the **groups** optional claim is enabled in your IdP, disable it. AWS DevOps Agent does not use group claims.
++ **Authentication succeeds but web app shows error** — Verify the redirect URI in your IdP exactly matches the **Callback URL** shown in the AWS Ops Agent console.
++ **Authentication failures** — If the **groups** optional claim is enabled in your IdP, disable it. AWS Ops Agent does not use group claims.
 + **Login fails after IdP authentication** — For Entra, verify `requestedAccessTokenVersion` is not set to `null` in the application **Manifest**. For Okta, verify the **Issuer URL** is correct.
 + **Error page after choosing Logout (Okta)** — If you see a `post_logout_redirect_uri` error after logging out, add `https://{agentSpaceId}.aidevops.global.app.aws/authorizer/welcome` as a **Sign-out redirect URI** in your Okta application's **General** tab.
 + **Users stay on identity provider page after logout (Entra)** — To redirect users back to the web app after logout, add `https://{agentSpaceId}.aidevops.global.app.aws/authorizer/welcome` as a **Redirect URI** in your Entra application's **Authentication** page.

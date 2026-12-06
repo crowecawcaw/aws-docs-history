@@ -1,15 +1,15 @@
 
 
-# Getting started with AWS DevOps Agent using Terraform
+# Getting started with AWS Ops Agent using Terraform
 
 ## Overview
 <a name="overview"></a>
 
-This guide shows you how to use Terraform to create and deploy AWS DevOps Agent resources. The Terraform configuration automates the creation of an agent space, IAM roles, an operator app, and AWS account associations.
+This guide shows you how to use Terraform to create and deploy AWS Ops Agent resources. The Terraform configuration automates the creation of an agent space, IAM roles, an operator app, and AWS account associations.
 
 The Terraform approach automates the manual steps described in the [CLI onboarding guide](https://docs.aws.amazon.com/devopsagent/latest/userguide/getting-started-with-aws-devops-agent-cli-onboarding-guide.html) by defining all required resources as infrastructure as code.
 
-AWS DevOps Agent is available in the following 6 AWS Regions: US East (N. Virginia), US West (Oregon), Asia Pacific (Sydney), Asia Pacific (Tokyo), Europe (Frankfurt), and Europe (Ireland). For more information about supported Regions, see [Supported Regions for AWS DevOps Agent](about-aws-devops-agent-supported-regions.md).
+AWS Ops Agent is available in the following 6 AWS Regions: US East (N. Virginia), US West (Oregon), Asia Pacific (Sydney), Asia Pacific (Tokyo), Europe (Frankfurt), and Europe (Ireland). For more information about supported Regions, see [Supported Regions for AWS Ops Agent](about-aws-devops-agent-supported-regions.md).
 
 ## Prerequisites
 <a name="prerequisites"></a>
@@ -35,7 +35,7 @@ This guide is divided into four parts:
 
 ### Part 1: Monitoring account
 <a name="part-1-monitoring-account"></a>
-+ **IAM role** (`DevOpsAgentRole-AgentSpace-*`) — Assumed by the DevOps Agent service to monitor the account. Includes the `AIDevOpsAgentAccessPolicy` managed policy and an inline policy that allows creation of the Resource Explorer service-linked role. Created only when `existing_agentspace_role_arn` is not set.
++ **IAM role** (`DevOpsAgentRole-AgentSpace-*`) — Assumed by the Ops Agent service to monitor the account. Includes the `AIDevOpsAgentAccessPolicy` managed policy and an inline policy that allows creation of the Resource Explorer service-linked role. Created only when `existing_agentspace_role_arn` is not set.
 + **IAM role** (`DevOpsAgentRole-WebappAdmin-*`) — Operator app role with the `AIDevOpsOperatorAppAccessPolicy` managed policy for agent operations. Created only when `existing_operator_role_arn` is not set.
 + **Agent space** (configurable name) — The central agent space, created using the `awscc_devopsagent_agent_space` resource. Includes operator app configuration.
 + **Association** (AWS monitor) — Links the monitoring account to the agent space using the `awscc_devopsagent_association` resource.
@@ -78,7 +78,7 @@ Edit `terraform.tfvars` with your agent space name and description:
 
 ```
 agent_space_name        = "MyCompanyAgentSpace"
-agent_space_description = "DevOps Agent Space for monitoring production workloads"
+agent_space_description = "Ops Agent Space for monitoring production workloads"
 ```
 
 ## Part 1: Deploy the agent space
@@ -239,7 +239,7 @@ cat response.json
 ## Part 3 (Optional): Register third-party integrations
 <a name="part-3-optional-register-third-party-integrations"></a>
 
-In this section, you register external services (Dynatrace, ServiceNow, Splunk, New Relic, GitLab, PagerDuty) with the agent space. These integrations enable AWS DevOps Agent to access telemetry, incident data, and source control information during investigations.
+In this section, you register external services (Dynatrace, ServiceNow, Splunk, New Relic, GitLab, PagerDuty) with the agent space. These integrations enable AWS Ops Agent to access telemetry, incident data, and source control information during investigations.
 
 Unlike the AWS CDK sample — which requires a separate IntegrationsStack phase and manual wiring of the agent space ID — these resources reference the agent space directly and can be deployed in the same `terraform apply` as Part 1.
 
@@ -279,7 +279,7 @@ integrations = {
 
 For the complete shape of each integration, see `terraform.tfvars.example` in the sample repository.
 
-**ServiceNow requirement:** Always set `instance_id` explicitly to the short instance name (for example, `"ven04972"` — not the full `instance_url`). If `instance_id` is omitted, the association falls back to `instance_url`, which the DevOps Agent API rejects with a `400 GeneralServiceException: instanceId '<url>' does not match the registered ServiceNow instance`.
+**ServiceNow requirement:** Always set `instance_id` explicitly to the short instance name (for example, `"ven04972"` — not the full `instance_url`). If `instance_id` is omitted, the association falls back to `instance_url`, which the Ops Agent API rejects with a `400 GeneralServiceException: instanceId '<url>' does not match the registered ServiceNow instance`.
 
 **Security:** The `integrations` variable is marked `sensitive`, so its values are redacted from plan and apply output. Do not commit real credentials to `terraform.tfvars`. For production, source secrets from AWS Secrets Manager or AWS Systems Manager Parameter Store (for example, using `data` sources) rather than plaintext.
 
@@ -491,7 +491,7 @@ When these values are set, the corresponding role resources in `iam.tf` are skip
 <a name="troubleshooting"></a>
 
 **IAM propagation delays**
-+ The configuration includes a 30-second `time_sleep` between IAM role creation and Agent Space creation. The DevOps Agent service validates the operator role's trust policy during Agent Space creation, and this can fail if IAM hasn't fully propagated. If you still see trust policy errors, wait a minute and run `terraform apply` again — the IAM roles will already exist and the apply will pick up where it left off.
++ The configuration includes a 30-second `time_sleep` between IAM role creation and Agent Space creation. The Ops Agent service validates the operator role's trust policy during Agent Space creation, and this can fail if IAM hasn't fully propagated. If you still see trust policy errors, wait a minute and run `terraform apply` again — the IAM roles will already exist and the apply will pick up where it left off.
 
 **ServiceNow `instanceId does not match` error**
 + Set `instance_id` explicitly in the `service_now` integration block to the short instance name (for example, `"ven04972"`), not the full `instance_url`. See the note in Part 3 above.
@@ -556,15 +556,15 @@ terraform destroy
 ## Next steps
 <a name="next-steps"></a>
 
-After you have deployed your AWS DevOps Agent using Terraform:
+After you have deployed your AWS Ops Agent using Terraform:
 
-1. Learn about the full range of DevOps Agent capabilities in the [AWS DevOps Agent User Guide](https://docs.aws.amazon.com/devopsagent/latest/userguide/).
+1. Learn about the full range of Ops Agent capabilities in the [AWS Ops Agent User Guide](https://docs.aws.amazon.com/devopsagent/latest/userguide/).
 
 1. Consider integrating the Terraform deployment into your CI/CD pipelines for automated infrastructure management.
 
 ## Additional resources
 <a name="additional-resources"></a>
-+ [AWS DevOps Agent User Guide](https://docs.aws.amazon.com/devopsagent/latest/userguide/)
++ [AWS Ops Agent User Guide](https://docs.aws.amazon.com/devopsagent/latest/userguide/)
 + [Sample Terraform repository](https://github.com/aws-samples/sample-aws-devops-agent-terraform)
 + [CLI onboarding guide](https://docs.aws.amazon.com/devopsagent/latest/userguide/getting-started-with-aws-devops-agent-cli-onboarding-guide.html)
 + [awscc\_devopsagent\_agent\_space](https://registry.terraform.io/providers/hashicorp/awscc/latest/docs/resources/devopsagent_agent_space) resource in the *Terraform Registry*

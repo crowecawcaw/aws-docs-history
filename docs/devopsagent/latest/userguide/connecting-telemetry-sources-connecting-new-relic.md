@@ -5,9 +5,9 @@
 ## Built-in, 1 way integration
 <a name="built-in-1-way-integration"></a>
 
-Currently, AWS DevOps Agent supports New Relic users with built-in, 1 way integration, enabling the following:
-+ **Automated Investigation triggering** - New Relic events can be configured to trigger AWS DevOps Agent incident resolution Investigations via AWS DevOps Agent webhooks.
-+ **Telemetry introspection** - AWS DevOps Agent can introspect New Relic telemetry as it investigates an issue via each provider's remote MCP server.
+Currently, AWS Ops Agent supports New Relic users with built-in, 1 way integration, enabling the following:
++ **Automated Investigation triggering** - New Relic events can be configured to trigger AWS Ops Agent incident resolution Investigations via AWS Ops Agent webhooks.
++ **Telemetry introspection** - AWS Ops Agent can introspect New Relic telemetry as it investigates an issue via each provider's remote MCP server.
 
 ## Onboarding
 <a name="onboarding"></a>
@@ -61,7 +61,7 @@ Activate New Relic in a specific Agent space and configure appropriate scoping
 
 1. Copy the Webhook URL and API Key
 
-**Note:** AWS DevOps Agent shows the webhook API key one time. If you lose it, rotate the webhook to generate a new key. The webhook URL does not change. For instructions on managing webhook credentials, see [Managing webhook credentials](configuring-integrations-and-knowledge-invoking-devops-agent-through-webhook.md#managing-webhook-credentials).
+**Note:** AWS Ops Agent shows the webhook API key one time. If you lose it, rotate the webhook to generate a new key. The webhook URL does not change. For instructions on managing webhook credentials, see [Managing webhook credentials](configuring-integrations-and-knowledge-invoking-devops-agent-through-webhook.md#managing-webhook-credentials).
 
 A single Agent Space can use more than one New Relic registration. To add another registration, repeat these steps.
 
@@ -70,7 +70,7 @@ A single Agent Space can use more than one New Relic registration. To add anothe
 
 Using the Webhook URL and API Key you can configure New Relic to send events to trigger an investigation, for example from an alarm. For more details on setting up webhooks, see [Change tracking webhooks](https://docs.newrelic.com/docs/change-tracking/change-tracking-webhooks/).
 
-New Relic webhooks use bearer token authentication. For the complete webhook request format, payload schema, and example code, see [Invoking DevOps Agent through Webhook](configuring-integrations-and-knowledge-invoking-devops-agent-through-webhook.md). Use the Version 2 (Bearer token authentication) examples, setting the `Authorization: Bearer <Token>` header with the API Key from Step 2.
+New Relic webhooks use bearer token authentication. For the complete webhook request format, payload schema, and example code, see [Invoking Ops Agent through Webhook](configuring-integrations-and-knowledge-invoking-devops-agent-through-webhook.md). Use the Version 2 (Bearer token authentication) examples, setting the `Authorization: Bearer <Token>` header with the API Key from Step 2.
 
 Send webhooks with New Relic [https://newrelic.com/instant-observability/webhook-notifications](https://newrelic.com/instant-observability/webhook-notifications). You can either select Bearer token for the authorization type, or select no authorization and add the `Authorization: Bearer <Token>` as a custom header instead.
 

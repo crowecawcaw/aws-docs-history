@@ -1,13 +1,13 @@
 
 
-# AWS DevOps Agent CLI onboarding guide
+# AWS Ops Agent CLI onboarding guide
 
 ## Overview
 <a name="overview"></a>
 
-With AWS DevOps Agent, you can monitor and manage your AWS infrastructure. This guide walks you through setting up AWS DevOps Agent by using the AWS Command Line Interface (AWS CLI). You create IAM roles, set up an agent space, and associate your AWS account. You also enable the operator app and optionally connect third-party integrations. This guide takes approximately 20 minutes to complete.
+With AWS Ops Agent, you can monitor and manage your AWS infrastructure. This guide walks you through setting up AWS Ops Agent by using the AWS Command Line Interface (AWS CLI). You create IAM roles, set up an agent space, and associate your AWS account. You also enable the operator app and optionally connect third-party integrations. This guide takes approximately 20 minutes to complete.
 
-AWS DevOps Agent is available in six AWS Regions: US East (N. Virginia), US West (Oregon), Asia Pacific (Sydney), Asia Pacific (Tokyo), Europe (Frankfurt), and Europe (Ireland). For more information about supported Regions, see [Supported Regions for AWS DevOps Agent](about-aws-devops-agent-supported-regions.md).
+AWS Ops Agent is available in six AWS Regions: US East (N. Virginia), US West (Oregon), Asia Pacific (Sydney), Asia Pacific (Tokyo), Europe (Frankfurt), and Europe (Ireland). For more information about supported Regions, see [Supported Regions for AWS Ops Agent](about-aws-devops-agent-supported-regions.md).
 
 ## Prerequisites
 <a name="prerequisites"></a>
@@ -28,8 +28,8 @@ Throughout this guide, replace the following placeholder values with your own:
 ## IAM roles setup
 <a name="iam-roles-setup"></a>
 
-### 1. Create the DevOps Agent space role
-<a name="1-create-the-devops-agent-space-role"></a>
+### 1. Create the Ops Agent space role
+<a name="1-create-the-ops-agent-space-role"></a>
 
 Create the IAM trust policy by running the following command:
 
@@ -164,7 +164,7 @@ aws iam attach-role-policy \
   --policy-arn arn:aws:iam::aws:policy/AIDevOpsOperatorAppAccessPolicy
 ```
 
-This managed policy grants the operator app permissions to access agent space features. These features include investigations, recommendations, knowledge management, chat, and AWS Support integration. The policy scopes access to the specific agent space by using the `aws:PrincipalTag/AgentSpaceId` condition. For more information about the full list of actions, see [DevOps Agent IAM permissions](aws-devops-agent-security-devops-agent-iam-permissions.md).
+This managed policy grants the operator app permissions to access agent space features. These features include investigations, recommendations, knowledge management, chat, and AWS Support integration. The policy scopes access to the specific agent space by using the `aws:PrincipalTag/AgentSpaceId` condition. For more information about the full list of actions, see [Ops Agent IAM permissions](aws-devops-agent-security-devops-agent-iam-permissions.md).
 
 ## Onboarding steps
 <a name="onboarding-steps"></a>
@@ -233,12 +233,12 @@ For IAM Identity Center authentication, use `--auth-flow idc` and provide `--idc
 ### 4. (Optional) Associate additional source accounts
 <a name="4-optional-associate-additional-source-accounts"></a>
 
-To monitor additional accounts with AWS DevOps Agent, create an IAM cross-account role.
+To monitor additional accounts with AWS Ops Agent, create an IAM cross-account role.
 
 #### Create the cross-account role in the external account
 <a name="create-the-cross-account-role-in-the-external-account"></a>
 
-Switch to the external account and create the trust policy. With this trust policy, the AWS DevOps Agent service principal (`aidevops.amazonaws.com`) can assume the role in the secondary account directly. The `aws:SourceAccount` and `aws:SourceArn` conditions provide confused deputy prevention. This security control prevents an unauthorized service from using your role to access your resources. These conditions allow only your Agent Space in the primary account to assume the role. Replace `MONITORING_ACCOUNT_ID` with the ID of the primary account that hosts the Agent Space that you set up in step 2.
+Switch to the external account and create the trust policy. With this trust policy, the AWS Ops Agent service principal (`aidevops.amazonaws.com`) can assume the role in the secondary account directly. The `aws:SourceAccount` and `aws:SourceArn` conditions provide confused deputy prevention. This security control prevents an unauthorized service from using your role to access your resources. These conditions allow only your Agent Space in the primary account to assume the role. Replace `MONITORING_ACCOUNT_ID` with the ID of the primary account that hosts the Agent Space that you set up in step 2.
 
 Run the following command to create the trust policy:
 
@@ -338,7 +338,7 @@ aws devops-agent associate-service \
 ### 5. (Optional) Associate GitHub
 <a name="5-optional-associate-github"></a>
 
-**Note:** You must first register GitHub through the AWS DevOps Agent console by using the OAuth flow before you can associate it through the CLI.
+**Note:** You must first register GitHub through the AWS Ops Agent console by using the OAuth flow before you can associate it through the CLI.
 
 For instructions on registering GitHub through the console, see [Connecting to CI/CD pipelines](configuring-integrations-and-knowledge-connecting-to-cicd-pipelines-index.md).
 
@@ -539,7 +539,7 @@ The response includes webhook information for integration. You can use this webh
 ### 10. (Optional) Register and associate Datadog
 <a name="10-optional-register-and-associate-datadog"></a>
 
-You must first register Datadog through the AWS DevOps Agent console by using the OAuth flow before you can associate it through the CLI. For more information, see [Connecting Datadog](connecting-telemetry-sources-connecting-datadog.md).
+You must first register Datadog through the AWS Ops Agent console by using the OAuth flow before you can associate it through the CLI. For more information, see [Connecting Datadog](connecting-telemetry-sources-connecting-datadog.md).
 
 List the registered services:
 
@@ -666,11 +666,11 @@ aws devops-agent list-associations \
 ## Next steps
 <a name="next-steps"></a>
 + To connect additional integrations, see [Configuring integrations and knowledge](configuring-integrations-and-knowledge.md).
-+ To learn about agent skills and capabilities, see [DevOps Agent skills](about-aws-devops-agent-devops-agent-skills-index.md).
++ To learn about agent skills and capabilities, see [Ops Agent skills](about-aws-devops-agent-devops-agent-skills-index.md).
 + For more information about managing skills, custom agents, and other assets as infrastructure as code, see [Managing assets](about-aws-devops-agent-managing-assets.md).
-+ To understand the operator web app, see [What is a DevOps Agent web app](about-aws-devops-agent-what-is-a-devops-agent-web-app.md).
++ To understand the operator web app, see [What is an Ops Agent web app](about-aws-devops-agent-what-is-a-devops-agent-web-app.md).
 
 ## Notes
 <a name="notes"></a>
 + Replace `<AGENT_SPACE_ID>`, `<MONITORING_ACCOUNT_ID>`, `<EXTERNAL_ACCOUNT_ID>`, `<REGION>`, and so on with your actual values.
-+ For a list of supported Regions, see [Supported Regions for AWS DevOps Agent](about-aws-devops-agent-supported-regions.md).
++ For a list of supported Regions, see [Supported Regions for AWS Ops Agent](about-aws-devops-agent-supported-regions.md).

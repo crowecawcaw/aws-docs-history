@@ -2,18 +2,18 @@
 
 # Agent instructions
 
-Use agent instructions to provide always-on guidance that AWS DevOps Agent applies to every session. A session is a single conversation or investigation with an agent.
+Use agent instructions to provide always-on guidance that AWS Ops Agent applies to every session. A session is a single conversation or investigation with an agent.
 
-Unlike [DevOps Agent Skills](about-aws-devops-agent-devops-agent-skills-index.md), which load on demand when the agent matches a skill description to the current task, agent instructions are always present from the start of every session, regardless of what the agent is working on.
+Unlike [Ops Agent Skills](about-aws-devops-agent-devops-agent-skills-index.md), which load on demand when the agent matches a skill description to the current task, agent instructions are always present from the start of every session, regardless of what the agent is working on.
 
-You set agent instructions from each [managed agent's page](working-with-devops-agent-managed-agents.md) on the **Agents** page in your [DevOps Agent Web App](about-aws-devops-agent-what-is-a-devops-agent-web-app.md). There you set both the shared global instructions that apply to every agent and the instructions specific to that agent. Instructions are stored as an AGENTS.md file.
+You set agent instructions from each [managed agent's page](working-with-devops-agent-managed-agents.md) on the **Agents** page in your [Ops Agent Web App](about-aws-devops-agent-what-is-a-devops-agent-web-app.md). There you set both the shared global instructions that apply to every agent and the instructions specific to that agent. Instructions are stored as an AGENTS.md file.
 
 ## What are agent instructions
 <a name="what-are-agent-instructions"></a>
 
 Agent instructions provide unconditional, always-on guidance for your agents. At the start of every session, the agent service retrieves the instructions configured for your Agent Space and injects their content directly into the agent system prompt. The agent does not decide whether to load them; they are always present.
 
-Agent instructions are stored as AGENTS.md files and differ from [DevOps Agent Skills](about-aws-devops-agent-devops-agent-skills-index.md) in several important ways:
+Agent instructions are stored as AGENTS.md files and differ from [Ops Agent Skills](about-aws-devops-agent-devops-agent-skills-index.md) in several important ways:
 
 
 | Aspect | Skill | Agent instructions (AGENTS.md) | 
@@ -62,7 +62,6 @@ The managed agents available for agent-specific instructions are:
 + **Evaluation** - Agent performance scoring and policy compliance checks.
 + **Grader** – Quality assessment of a completed investigation. This is the agent behind a Review, and its instructions also apply to automatic Reviews. For more information, see [Reviewing investigations](working-with-devops-agent-reviewing-investigations.md).
 + **Code Change Risk Analysis** – Code reviews of pull requests, merge requests, and code changes. For more information, see [Reviewing code changes](code-change-risk-analysis-reviewing-code-changes.md).
-+ **Release testing** – Automated UI and API testing against deployed web applications and REST APIs.
 + **Learning** - Produces, refreshes, and maintains managed memories, from topology understanding and monitor root causes to the knowledge graph.
 
 ## Content size guidance
@@ -72,7 +71,7 @@ Every time you start a conversation or investigation, the agent reads your entir
 
 **Note:** The hard limit is 25 KB. A recommended size of about 120 lines works well for most configurations.
 
-Focus your instructions on guidance that must be present in every session. For specialized investigation procedures that apply only to specific tasks, consider using [DevOps Agent Skills](about-aws-devops-agent-devops-agent-skills-index.md) instead.
+Focus your instructions on guidance that must be present in every session. For specialized investigation procedures that apply only to specific tasks, consider using [Ops Agent Skills](about-aws-devops-agent-devops-agent-skills-index.md) instead.
 
 ## Example
 <a name="example"></a>
@@ -133,7 +132,7 @@ Only that agent's sessions receive this content.
 ## Managing agent instructions
 <a name="managing-agent-instructions"></a>
 
-AWS DevOps Agent provides management capabilities for agent instructions through the Operator Web App.
+AWS Ops Agent provides management capabilities for agent instructions through the Operator Web App.
 
 **Viewing instructions:** Open the managed agent's page from the **Agents** page and go to the **Agent definition** tab. Each instructions section shows the current content. Use the **Preview** view to see the rendered markdown or the **Code** view to see the raw markdown.
 

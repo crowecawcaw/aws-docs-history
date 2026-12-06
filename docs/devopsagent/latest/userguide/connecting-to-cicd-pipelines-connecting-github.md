@@ -2,19 +2,19 @@
 
 # Connecting GitHub
 
-GitHub integration enables AWS DevOps Agent to access code repositories and receive deployment events during incident investigations. This integration follows a two-step process: account-level registration of GitHub, followed by connecting specific repositories to individual Agent Spaces.
+GitHub integration enables AWS Ops Agent to access code repositories and receive deployment events during incident investigations. This integration follows a two-step process: account-level registration of GitHub, followed by connecting specific repositories to individual Agent Spaces.
 
-AWS DevOps Agent supports GitHub.com (SaaS), GitHub Enterprise Cloud with data residency (`*.ghe.com`), and GitHub Enterprise Server (self-hosted) instances.
+AWS Ops Agent supports GitHub.com (SaaS), GitHub Enterprise Cloud with data residency (`*.ghe.com`), and GitHub Enterprise Server (self-hosted) instances.
 
 You can register GitHub in two ways. **App registration** installs the AWS DevOps Agent GitHub App in your account or organization. The GitHub App supports webhooks and fine-grained permissions, and we recommend it for most use cases. **Personal access token** authenticates with a token from your GitHub account. Use it for individual access when you do not need webhook-based features. For more information, see [Registering GitHub with a personal access token](#registering-github-with-a-personal-access-token).
 
-With **App registration**, you can also register a GitHub App that you own. AWS DevOps Agent creates this private app in your GitHub account or organization. For more information, see [Registering GitHub with a custom GitHub App](#registering-github-with-a-custom-github-app).
+With **App registration**, you can also register a GitHub App that you own. AWS Ops Agent creates this private app in your GitHub account or organization. For more information, see [Registering GitHub with a custom GitHub App](#registering-github-with-a-custom-github-app).
 
 ## Prerequisites
 <a name="prerequisites"></a>
 
 Before you connect GitHub, confirm that you meet the following prerequisites:
-+ You have access to the AWS DevOps Agent admin console.
++ You have access to the AWS Ops Agent admin console.
 + Your AWS Identity and Access Management (IAM) identity has the permissions to register GitHub and to add repositories. If you use a least-privilege identity, include `aidevops:InitiateServiceRegistration` for the **Submit** step. Registration is an administrative task, and the [Operator policy](aws-devops-agent-security-devops-agent-iam-permissions.md#operator-policy) example does not include this action. Also include `aidevops:SearchServiceAccessibleResource` for the step that adds repositories. The Operator and Read-only policy examples include that action. For more information, see [Agent Space management actions](aws-devops-agent-security-devops-agent-iam-permissions.md#agent-space-management-actions).
 + You have a GitHub user account or organization with admin permissions.
 + For App registration, you have authorization to install GitHub Apps in your account or organization.
@@ -40,7 +40,7 @@ GitHub is registered at the AWS account level and shared among all Agent Spaces 
 
 1. Sign in to the AWS Management Console
 
-1. Navigate to the AWS DevOps Agent console
+1. Navigate to the AWS Ops Agent console
 
 1. Go to the **Capabilities** tab
 
@@ -53,7 +53,7 @@ If GitHub hasn't been registered yet, you'll be prompted to register it first.
 ### Step 2: Choose connection type
 <a name="step-2-choose-connection-type"></a>
 
-On the **Register GitHub account / organization** screen, under **Connection type**, choose how AWS DevOps Agent connects to GitHub:
+On the **Register GitHub account / organization** screen, under **Connection type**, choose how AWS Ops Agent connects to GitHub:
 + **App registration** (recommended) – Install the AWS DevOps Agent GitHub App in your account or organization. The GitHub App supports webhooks and fine-grained permissions. Continue with [Step 3](#step-3-configure-the-github-app-registration).
 + **Personal access token** – Authenticate with a personal access token from your GitHub account. This option provides individual access and does not support webhooks. Skip the remaining steps in this section and see [Registering GitHub with a personal access token](#registering-github-with-a-personal-access-token).
 
@@ -65,16 +65,16 @@ Select whether you're connecting as a user or organization:
 + **Organization** – A shared GitHub account where multiple people can collaborate across many projects at once. If you select **Organization**, enter the GitHub organization name. The name must match your GitHub organization name exactly, because you must authorize and install the app on that organization in the following steps.
 
 Select the **GitHub App permissions** for your GitHub App. The permission level determines the actions the GitHub App can perform in your repository:
-+ **Read and write** (default): The GitHub App requests both read and write permissions. This enables all features. DevOps Agent can post inline pull request comments, propose fixes, and trigger workflows.
-+ **Read-only**: The GitHub App requests only read permissions. DevOps Agent can view code and pull requests but cannot post comments, propose fixes, or trigger workflows.
-+ **Custom app**: AWS DevOps Agent creates a private GitHub App in your GitHub account or organization. You own the app and choose its access level when GitHub creates it. For the remaining steps, see [Registering GitHub with a custom GitHub App](#registering-github-with-a-custom-github-app).
++ **Read and write** (default): The GitHub App requests both read and write permissions. This enables all features. Ops Agent can post inline pull request comments, propose fixes, and trigger workflows.
++ **Read-only**: The GitHub App requests only read permissions. Ops Agent can view code and pull requests but cannot post comments, propose fixes, or trigger workflows.
++ **Custom app**: AWS Ops Agent creates a private GitHub App in your GitHub account or organization. You own the app and choose its access level when GitHub creates it. For the remaining steps, see [Registering GitHub with a custom GitHub App](#registering-github-with-a-custom-github-app).
 
 #### Verification method
 <a name="verification-method"></a>
 
-Under **Verification method**, choose how AWS DevOps Agent confirms that the GitHub App is installed in the account or organization you specified:
-+ **Browser-based callback** (default) – After you choose **Submit**, AWS DevOps Agent redirects you to GitHub to authorize the GitHub App and, if needed, install it. Continue with [Step 4](#step-4-set-up-the-github-app).
-+ **Verify with a personal access token** – Enter a personal access token. AWS DevOps Agent uses the token once to confirm that the GitHub App is installed in the account or organization you specified, and then discards it. The token is not stored. Registration completes when you choose **Submit**, with no redirect to GitHub.
+Under **Verification method**, choose how AWS Ops Agent confirms that the GitHub App is installed in the account or organization you specified:
++ **Browser-based callback** (default) – After you choose **Submit**, AWS Ops Agent redirects you to GitHub to authorize the GitHub App and, if needed, install it. Continue with [Step 4](#step-4-set-up-the-github-app).
++ **Verify with a personal access token** – Enter a personal access token. AWS Ops Agent uses the token once to confirm that the GitHub App is installed in the account or organization you specified, and then discards it. The token is not stored. Registration completes when you choose **Submit**, with no redirect to GitHub.
 
 Use **Verify with a personal access token** when the GitHub App is already installed. For example, use it when you connect the same organization from another AWS account or Region. If the GitHub App is not installed yet, register with **Browser-based callback** first.
 
@@ -87,7 +87,7 @@ Verification with a personal access token is available only for GitHub.com. For 
 
 If you are connecting to a GitHub Enterprise Server instance, choose **Use GitHub Enterprise** and enter the HTTPS URL of your instance (for example, `https://github.example.com`).
 
-If your GitHub Enterprise Server instance is not publicly accessible, you can optionally configure a private connection to allow AWS DevOps Agent to securely reach your instance. For more information, see [Connecting to privately hosted tools](configuring-integrations-and-knowledge-connecting-to-privately-hosted-tools.md).
+If your GitHub Enterprise Server instance is not publicly accessible, you can optionally configure a private connection to allow AWS Ops Agent to securely reach your instance. For more information, see [Connecting to privately hosted tools](configuring-integrations-and-knowledge-connecting-to-privately-hosted-tools.md).
 
 **Note**  
 ** Do not include `/api/v3` or any trailing path in the URL — enter only the base URL.
@@ -106,30 +106,30 @@ If you chose **Custom app** in Step 3, see [Creating a custom GitHub App](#creat
 #### For GitHub.com
 <a name="for-githubcom"></a>
 
-1. GitHub redirects you to sign in and authorize AWS DevOps Agent.
+1. GitHub redirects you to sign in and authorize AWS Ops Agent.
 
-1. Review the authorization request and authorize AWS DevOps Agent.
+1. Review the authorization request and authorize AWS Ops Agent.
 
-1. After you authorize, AWS DevOps Agent completes the registration. If the GitHub App is not yet installed on the account or organization you specified, you continue to the installation page (see Step 5). If the app is already installed, registration completes without reinstalling it.
+1. After you authorize, AWS Ops Agent completes the registration. If the GitHub App is not yet installed on the account or organization you specified, you continue to the installation page (see Step 5). If the app is already installed, registration completes without reinstalling it.
 
-1. After installation, AWS DevOps Agent receives events from your connected repositories, including deployment events.
+1. After installation, AWS Ops Agent receives events from your connected repositories, including deployment events.
 
 **Note**  
 ** You must authorize and install the app on the same User or Organization you specified during registration. If you authorize or install on a different account or organization, registration fails and you must restart the process, selecting the correct account or organization.
 
 **Note**  
-** AWS DevOps Agent uses a separate GitHub App for each permission level (Read and write, and Read-only), and each app is authorized independently. GitHub remembers an authorization until you revoke it under Settings > Applications > Authorized GitHub Apps. If you previously authorized the app at this permission level, GitHub might skip the authorization screen. If you change the permission level, GitHub prompts you to authorize the corresponding app the first time.
+** AWS Ops Agent uses a separate GitHub App for each permission level (Read and write, and Read-only), and each app is authorized independently. GitHub remembers an authorization until you revoke it under Settings > Applications > Authorized GitHub Apps. If you previously authorized the app at this permission level, GitHub might skip the authorization screen. If you change the permission level, GitHub prompts you to authorize the corresponding app the first time.
 
 #### For GitHub Enterprise Server and GitHub Enterprise Cloud with data residency
 <a name="for-github-enterprise-server-and-github-enterprise-cloud-with-data-residency"></a>
 
-GitHub Enterprise Server and GitHub Enterprise Cloud with data residency both use the GitHub App Manifest flow, which automatically sets up a new GitHub App on your instance. During setup, your browser is redirected twice: once to your instance and once back to AWS DevOps Agent.
+GitHub Enterprise Server and GitHub Enterprise Cloud with data residency both use the GitHub App Manifest flow, which automatically sets up a new GitHub App on your instance. During setup, your browser is redirected twice: once to your instance and once back to AWS Ops Agent.
 
-1. AWS DevOps Agent redirects your browser to your GitHub Enterprise instance's **Create GitHub App** page.
+1. AWS Ops Agent redirects your browser to your GitHub Enterprise instance's **Create GitHub App** page.
 
 1. The app name is pre-filled. Change the name if needed, then choose **Create GitHub App**.
 
-1. After AWS DevOps Agent redirects your browser back, it exchanges the manifest code for app credentials.
+1. After AWS Ops Agent redirects your browser back, it exchanges the manifest code for app credentials.
 
 ### Step 5: Select repositories and complete installation
 <a name="step-5-select-repositories-and-complete-installation"></a>
@@ -144,18 +144,18 @@ Skip this step if the GitHub App is already installed on your account or organiz
 
 1. Choose **Install & Authorize**.
 
-1. You'll be redirected back to the AWS DevOps Agent console, where GitHub will appear as registered at the account level.
+1. You'll be redirected back to the AWS Ops Agent console, where GitHub will appear as registered at the account level.
 
 ## Registering GitHub with a personal access token
 <a name="registering-github-with-a-personal-access-token"></a>
 
-A personal access token registration connects GitHub without installing the AWS DevOps Agent GitHub App. AWS DevOps Agent stores the token and uses it to authenticate GitHub API requests on your behalf. Use this option when you cannot install a GitHub App, or when you need only individual repository access without webhook-based features.
+A personal access token registration connects GitHub without installing the AWS DevOps Agent GitHub App. AWS Ops Agent stores the token and uses it to authenticate GitHub API requests on your behalf. Use this option when you cannot install a GitHub App, or when you need only individual repository access without webhook-based features.
 
 A personal access token registration supports GitHub.com, GitHub Enterprise Server, and GitHub Enterprise Cloud with data residency. For a GitHub Enterprise Server instance that is not publicly accessible, you can use a private connection.
 
 Consider the following limitations before you choose this option:
-+ **No webhooks** – GitHub does not send webhook events to a personal access token registration. AWS DevOps Agent does not receive real-time events such as pull request, push, or deployment notifications. Automated Code Change Risk Analysis reviews and automatic verification testing do not trigger for repositories connected through a personal access token registration. You can still request Code Change Risk Analysis through DevOps Agent chat or through coding agent integrations. For more information, see [Reviewing code changes](code-change-risk-analysis-reviewing-code-changes.md). If you need real-time events, use App registration.
-+ **Repository access follows the token** – When you scope the registration to an organization, AWS DevOps Agent lists the repositories in that organization that the token can access. When you connect the token owner's personal account, AWS DevOps Agent lists only the repositories that the token owner owns. The agent can perform only the operations that the token permits.
++ **No webhooks** – GitHub does not send webhook events to a personal access token registration. AWS Ops Agent does not receive real-time events such as pull request, push, or deployment notifications. Automated Code Change Risk Analysis reviews and automatic verification testing do not trigger for repositories connected through a personal access token registration. You can still request Code Change Risk Analysis through Ops Agent chat or through coding agent integrations. For more information, see [Reviewing code changes](code-change-risk-analysis-reviewing-code-changes.md). If you need real-time events, use App registration.
++ **Repository access follows the token** – When you scope the registration to an organization, AWS Ops Agent lists the repositories in that organization that the token can access. When you connect the token owner's personal account, AWS Ops Agent lists only the repositories that the token owner owns. The agent can perform only the operations that the token permits.
 + **No token update** – You cannot update the token of an existing GitHub registration. To replace an expired or rotated token, deregister the registration and register GitHub again with the new token. Then reconnect the repositories to your Agent Spaces.
 
 ### Creating a personal access token
@@ -165,14 +165,14 @@ Create the token in GitHub before you register. You can use a classic token or a
 
 For a classic token, select the following scopes:
 + `repo` – Required to read repository contents and metadata
-+ `read:org` – Required when you scope the registration to an organization. AWS DevOps Agent uses it to confirm that the token owner is an active member of the organization.
++ `read:org` – Required when you scope the registration to an organization. AWS Ops Agent uses it to confirm that the token owner is an active member of the organization.
 
 For a fine-grained token, configure the following:
-+ If you scope the registration to an organization, set the **Resource owner** to that organization. Select the repositories that AWS DevOps Agent can access.
++ If you scope the registration to an organization, set the **Resource owner** to that organization. Select the repositories that AWS Ops Agent can access.
 + Under **Repository permissions**, grant **Contents: Read-only** and **Metadata: Read-only**.
 + Under **Organization permissions**, grant **Members: Read-only** when you scope the registration to an organization.
 
-Set an expiration that fits your security policy. AWS DevOps Agent cannot renew the token. Before the token expires, create a new token, deregister the GitHub registration, and register again.
+Set an expiration that fits your security policy. AWS Ops Agent cannot renew the token. Before the token expires, create a new token, deregister the GitHub registration, and register again.
 
 ### Registering with a personal access token
 <a name="registering-with-a-personal-access-token"></a>
@@ -188,7 +188,7 @@ Set an expiration that fits your security policy. AWS DevOps Agent cannot renew 
    + **GitHub Enterprise URL** – Enter the HTTPS root URL of your GitHub Enterprise instance (for example, `https://github.example.com` or `https://octocorp.ghe.com`). This applies to GitHub Enterprise Server and GitHub Enterprise Cloud with data residency. Leave this field blank to connect to GitHub.com. Do not include `/api/v3` or any trailing path.
    + **Private connection** – If your GitHub Enterprise Server instance is not publicly accessible, select a private connection. For more information, see [Connecting to privately hosted tools](configuring-integrations-and-knowledge-connecting-to-privately-hosted-tools.md).
 
-1. Choose **Submit**. AWS DevOps Agent validates the token with GitHub and confirms the identity of the token owner. When you enter an organization, it also confirms that the token owner is an active member of that organization.
+1. Choose **Submit**. AWS Ops Agent validates the token with GitHub and confirms the identity of the token owner. When you enter an organization, it also confirms that the token owner is an active member of that organization.
 
 After registration completes, GitHub appears as registered at the account level. Connect repositories to your Agent Spaces as described in [Connecting repositories to an Agent Space](#connecting-repositories-to-an-agent-space).
 
@@ -211,20 +211,20 @@ The following errors apply to **Verify with a personal access token**:
 ## Registering GitHub with a custom GitHub App
 <a name="registering-github-with-a-custom-github-app"></a>
 
-A custom GitHub App registration connects GitHub through a GitHub App that you own. When you choose **Custom app**, AWS DevOps Agent creates this private app in your GitHub account or organization. You administer the app in GitHub. Use this option when your organization requires ownership of every GitHub App that accesses its repositories.
+A custom GitHub App registration connects GitHub through a GitHub App that you own. When you choose **Custom app**, AWS Ops Agent creates this private app in your GitHub account or organization. You administer the app in GitHub. Use this option when your organization requires ownership of every GitHub App that accesses its repositories.
 
-A custom GitHub App supports the same features as the AWS DevOps Agent GitHub App. These features include webhooks, automated Code Change Risk Analysis reviews, and automatic verification testing. A custom GitHub App is available only for GitHub.com. For GitHub Enterprise Server and GitHub Enterprise Cloud with data residency, AWS DevOps Agent already creates a GitHub App on your instance during App registration.
+A custom GitHub App supports the same features as the AWS DevOps Agent GitHub App. These features include webhooks, automated Code Change Risk Analysis reviews, and automatic verification testing. A custom GitHub App is available only for GitHub.com. For GitHub Enterprise Server and GitHub Enterprise Cloud with data residency, AWS Ops Agent already creates a GitHub App on your instance during App registration.
 
 When you choose **Custom app**, the console hides the **Verification method**, **Use GitHub Enterprise**, and private connection options. These options do not apply to a custom GitHub App.
 
 ### How a custom GitHub App works
 <a name="how-a-custom-github-app-works"></a>
 
-AWS DevOps Agent uses the GitHub App Manifest flow to create the app. The manifest sets the app name, the webhook URL, and the callback URL. It also sets the permissions for the access level that you choose. The app name has the form `DevOpsAgent-<Region>-<identifier>`, and the app is private to your account or organization.
+AWS Ops Agent uses the GitHub App Manifest flow to create the app. The manifest sets the app name, the webhook URL, and the callback URL. It also sets the permissions for the access level that you choose. The app name has the form `DevOpsAgent-<Region>-<identifier>`, and the app is private to your account or organization.
 
-GitHub returns the app credentials to AWS DevOps Agent, which stores them encrypted. You never handle the app private key or the webhook secret.
+GitHub returns the app credentials to AWS Ops Agent, which stores them encrypted. You never handle the app private key or the webhook secret.
 
-You choose the access level when AWS DevOps Agent creates the app. **Read-only access** grants the read-level permissions listed in [Permissions of a custom GitHub App](#permissions-of-a-custom-github-app). **Read and write access** grants the read and write permissions in the same table. To change the permissions later, edit the app in GitHub, and then accept the new permissions on the installation.
+You choose the access level when AWS Ops Agent creates the app. **Read-only access** grants the read-level permissions listed in [Permissions of a custom GitHub App](#permissions-of-a-custom-github-app). **Read and write access** grants the read and write permissions in the same table. To change the permissions later, edit the app in GitHub, and then accept the new permissions on the installation.
 
 ### Prerequisites for a custom GitHub App
 <a name="prerequisites-for-a-custom-github-app"></a>
@@ -246,18 +246,18 @@ Before you register a custom GitHub App, confirm that you meet the following pre
 
 1. Under **GitHub App permissions**, choose **Custom app**.
 
-1. Choose **Submit**. The **Create your GitHub App for AWS DevOps Agent** page opens.
+1. Choose **Submit**. The **Create your GitHub App for AWS Ops Agent** page opens.
 
 1. Choose **Read-only access** or **Read and write access**. GitHub opens the **Create GitHub App** page with the app name and settings pre-filled.
 
-1. Review the app name, and then choose **Create GitHub App**. GitHub creates the app and redirects your browser back to AWS DevOps Agent.
+1. Review the app name, and then choose **Create GitHub App**. GitHub creates the app and redirects your browser back to AWS Ops Agent.
 
 1. Complete [Step 5: Select repositories and complete installation](#step-5-select-repositories-and-complete-installation). After installation, GitHub appears as registered at the account level.
 
 ### Permissions of a custom GitHub App
 <a name="permissions-of-a-custom-github-app"></a>
 
-The following table lists the permissions that AWS DevOps Agent sets in the app manifest for each access level. GitHub shows these permissions on the Create GitHub App page, and you can review them before you create the app. The app also subscribes to the push, pull request, issues, and workflow run events.
+The following table lists the permissions that AWS Ops Agent sets in the app manifest for each access level. GitHub shows these permissions on the Create GitHub App page, and you can review them before you create the app. The app also subscribes to the push, pull request, issues, and workflow run events.
 
 
 | Permission | Read-only access | Read and write access | 
@@ -278,7 +278,7 @@ The following table lists the permissions that AWS DevOps Agent sets in the app 
 
 You administer a custom GitHub App in GitHub. To view or change the app definition, go to **Settings > Developer settings > GitHub Apps** in your account or organization. To change the repositories that the app can access, or to uninstall the app, go to **Settings > Applications > Installed GitHub Apps**.
 
-When you deregister the registration in the AWS DevOps Agent console, AWS DevOps Agent deletes the stored app credentials and stops receiving webhook events. The app definition and its installation remain in GitHub. To delete the app, go to **Settings > Developer settings > GitHub Apps** and choose the app. On the **Advanced** tab, choose **Delete GitHub App**.
+When you deregister the registration in the AWS Ops Agent console, AWS Ops Agent deletes the stored app credentials and stops receiving webhook events. The app definition and its installation remain in GitHub. To delete the app, go to **Settings > Developer settings > GitHub Apps** and choose the app. On the **Advanced** tab, choose **Delete GitHub App**.
 
 ### Troubleshooting custom GitHub App registration
 <a name="troubleshooting-custom-github-app-registration"></a>
@@ -294,7 +294,7 @@ If registration with a custom GitHub App fails, compare the error message with t
 
 After registering GitHub at the account level, you can connect specific repositories to individual Agent Spaces:
 
-1. In the AWS DevOps Agent console, select your Agent Space
+1. In the AWS Ops Agent console, select your Agent Space
 
 1. Go to the **Capabilities** tab
 
@@ -316,12 +316,12 @@ You can connect different sets of repositories to different Agent Spaces based o
 When you select repositories in the GitHub connection step, they are automatically added to the **Code Review and Automated Testing** section. This section configures which repositories automatically trigger [Code Change Risk Analysis](code-change-risk-analysis-reviewing-code-changes.md) and automated testing capabilities.
 
 **Note**  
-Automated triggers depend on webhook events from the GitHub App. For repositories connected through a [personal access token registration](#registering-github-with-a-personal-access-token), automated reviews and automated testing do not run. Request Code Change Risk Analysis through DevOps Agent chat or coding agent integrations instead.
+Automated triggers depend on webhook events from the GitHub App. For repositories connected through a [personal access token registration](#registering-github-with-a-personal-access-token), automated reviews and automated testing do not run. Request Code Change Risk Analysis through Ops Agent chat or coding agent integrations instead.
 
 The Code Review and Automated Testing configuration includes:
 + **Capabilities** — Choose code review and automated testing capabilities for each repository. The section provides two per-repository settings:
-  + **Auto trigger change review** — When enabled for a repository, DevOps Agent automatically runs [Code Change Risk Analysis](code-change-risk-analysis-reviewing-code-changes.md) each time a pull request is opened or updated. Review findings appear as inline comments on the pull request. This is enabled by default for all connected repositories.
-  + **Automatic verification testing** — When enabled for a repository, DevOps Agent builds, runs, and tests your code changes in a managed verification environment during code reviews. This provides functional validation beyond static analysis. For more information, see [Automatic verification testing](code-change-risk-analysis-reviewing-code-changes.md#automatic-verification-testing). This is enabled by default for all connected repositories.
+  + **Auto trigger change review** — When enabled for a repository, Ops Agent automatically runs [Code Change Risk Analysis](code-change-risk-analysis-reviewing-code-changes.md) each time a pull request is opened or updated. Review findings appear as inline comments on the pull request. This is enabled by default for all connected repositories.
+  + **Automatic verification testing** — When enabled for a repository, Ops Agent builds, runs, and tests your code changes in a managed verification environment during code reviews. This provides functional validation beyond static analysis. For more information, see [Automatic verification testing](code-change-risk-analysis-reviewing-code-changes.md#automatic-verification-testing). This is enabled by default for all connected repositories.
 + **Repository list** — Shows all repositories you selected during the connection step. Use the search field to filter repositories by name. Each repository has independent checkboxes for both capabilities.
 + **Verification environment** (optional) — In **Advanced settings**, associate each repository with a Release Management environment when automatic verification testing requires access to private resources in your VPC. The environment contains the private connection and runtime role that the verification testing environment uses.
 
@@ -361,7 +361,7 @@ To associate an environment:
 The **Verification environment** field appears only for repositories with **Automatic verification testing** enabled. To use a different VPC for a repository, create another environment and associate it with that repository.
 
 **Note**  
-** A private connection selected when registering GitHub Enterprise Server allows DevOps Agent to reach the GitHub instance. A private connection in a Release Management environment allows the code-review verification testing environment to reach private resources needed to build and test your code. Configure each connection for its respective purpose.
+** A private connection selected when registering GitHub Enterprise Server allows Ops Agent to reach the GitHub instance. A private connection in a Release Management environment allows the code-review verification testing environment to reach private resources needed to build and test your code. Configure each connection for its respective purpose.
 
 ### Advanced settings: trigger filters
 <a name="advanced-settings-trigger-filters"></a>
@@ -396,17 +396,17 @@ You can define up to 5 filter groups per repository, with up to 20 patterns per 
 The AWS DevOps Agent GitHub App:
 + Requests access to your repositories — you can review the specific permissions during GitHub App installation
 + Receives deployment events and other repository events
-+ Allows AWS DevOps Agent to correlate code changes with operational incidents
++ Allows AWS Ops Agent to correlate code changes with operational incidents
 + Can be uninstalled at any time through your GitHub settings
 
-For GitHub Enterprise Server and GitHub Enterprise Cloud with data residency, AWS DevOps Agent automatically creates the GitHub App on your instance during registration. You can manage the app's repository access or uninstall it through **Settings > Applications > Installed GitHub Apps**. To delete the app definition entirely, go to **Settings > Developer settings > GitHub Apps**.
+For GitHub Enterprise Server and GitHub Enterprise Cloud with data residency, AWS Ops Agent automatically creates the GitHub App on your instance during registration. You can manage the app's repository access or uninstall it through **Settings > Applications > Installed GitHub Apps**. To delete the app definition entirely, go to **Settings > Developer settings > GitHub Apps**.
 
 For a custom GitHub App on GitHub.com, you own the app and manage it in the same GitHub settings pages. For more information, see [Managing a custom GitHub App](#managing-a-custom-github-app).
 
 ## GitHub App permission updates
 <a name="github-app-permission-updates"></a>
 
-AWS DevOps Agent may request permission updates after you install the GitHub App to support new features. Permission update requests apply to the AWS DevOps Agent GitHub App. A custom GitHub App does not receive these requests, because you own the app and manage its permissions in GitHub. When AWS DevOps Agent requests a permission update:
+AWS Ops Agent may request permission updates after you install the GitHub App to support new features. Permission update requests apply to the AWS DevOps Agent GitHub App. A custom GitHub App does not receive these requests, because you own the app and manage its permissions in GitHub. When AWS Ops Agent requests a permission update:
 
 1. You will receive a notification from GitHub regarding the permission update request.
 
@@ -414,10 +414,10 @@ AWS DevOps Agent may request permission updates after you install the GitHub App
 
 1. Choose **Accept new permissions** to grant the updated permissions.
 
-No changes are required in your service or application. After you accept the updated permissions, the next installation access token that AWS DevOps Agent requests from GitHub will automatically include the new permissions.
+No changes are required in your service or application. After you accept the updated permissions, the next installation access token that AWS Ops Agent requests from GitHub will automatically include the new permissions.
 
 **Note**  
-** Until you accept a permission update, AWS DevOps Agent continues to operate with the previously granted permissions. New capabilities that depend on the updated permissions will not be available until you approve the request. The app will retain its current permissions if you choose not to accept the new permissions.
+** Until you accept a permission update, AWS Ops Agent continues to operate with the previously granted permissions. New capabilities that depend on the updated permissions will not be available until you approve the request. The app will retain its current permissions if you choose not to accept the new permissions.
 
 ### Requested permissions
 <a name="requested-permissions"></a>
@@ -430,8 +430,8 @@ If you selected **Read-only** during registration, the GitHub App requests only 
 | Permission | Access level | Purpose | 
 | --- | --- | --- | 
 | Checks | Read and write | Post Code Change Risk Analysis results as check runs on pull requests, allowing review status to appear directly in the GitHub UI. | 
-| Workflows | Read and write | Read workflow definitions and trigger GitHub Actions workflows for release testing in your CI/CD pipelines. | 
-| Actions | Read and write | Monitor GitHub Actions workflow runs and access run logs during incident investigations and release testing. | 
+| Workflows | Read and write | Read workflow definitions and trigger GitHub Actions workflows in your CI/CD pipelines. | 
+| Actions | Read and write | Monitor GitHub Actions workflow runs and access run logs during incident investigations. | 
 | Contents | Read and write | Read repository source code for code review analysis and dependency mapping. Write access enables the agent to propose fixes for identified issues. | 
 | Pull requests | Read and write | Read pull request details to trigger automated code reviews. Write access enables posting inline review comments with findings and recommended fixes. | 
 | Issues | Read and write | Create and manage issues in your connected repositories. | 
@@ -458,15 +458,15 @@ The token must allow writes. For a classic token, use the `repo` scope, which gr
 
 ## Managing GitHub connections
 <a name="managing-github-connections"></a>
-+ **Updating repository access** – To change which repositories the GitHub App can access, go to your GitHub account or organization settings. For GitHub Enterprise Server or GitHub Enterprise Cloud with data residency, go to your instance settings. Then navigate to installed GitHub Apps and modify the AWS DevOps Agent app configuration.
-+ **Viewing connected repositories** – In the AWS DevOps Agent console, select your Agent Space and go to the Capabilities tab to view connected repositories in the Pipeline section.
++ **Updating repository access** – To change which repositories the GitHub App can access, go to your GitHub account or organization settings. For GitHub Enterprise Server or GitHub Enterprise Cloud with data residency, go to your instance settings. Then navigate to installed GitHub Apps and modify the AWS Ops Agent app configuration.
++ **Viewing connected repositories** – In the AWS Ops Agent console, select your Agent Space and go to the Capabilities tab to view connected repositories in the Pipeline section.
 + **Replacing a personal access token** – You cannot update the token of an existing GitHub registration. To replace a token, deregister the registration from the **Capability Providers** page. Then register GitHub again with the new token, and reconnect the repositories to your Agent Spaces. Revoke the old token in your GitHub settings.
 + **Removing GitHub connection** – To disconnect GitHub from an Agent Space, choose the connection in the Pipeline section, then choose **Remove**. To remove the GitHub registration from your account, navigate to the **Capability Providers** page. Under **Currently registered**, choose **View all** on the **GitHub** card. In **Registrations**, select your registration, and then choose **Deregister** from the **Actions** menu.
 
 To fully remove the GitHub integration, do the following:
 + To uninstall the GitHub App, go to your GitHub account or organization settings.
-+ To reconnect, re-register GitHub in the AWS DevOps Agent console.
++ To reconnect, re-register GitHub in the AWS Ops Agent console.
 
-For GitHub Enterprise Server and GitHub Enterprise Cloud with data residency, AWS DevOps Agent creates the GitHub App on your instance during registration. To clean up the app entirely, do both of the following:
+For GitHub Enterprise Server and GitHub Enterprise Cloud with data residency, AWS Ops Agent creates the GitHub App on your instance during registration. To clean up the app entirely, do both of the following:
 + **Uninstall the app** – Go to **Settings > Applications > Installed GitHub Apps**, choose **Configure** on the app, then uninstall it.
-+ **Delete the app** – Go to **Settings > Developer settings > GitHub Apps**, choose the app, go to the **Advanced** tab, and choose **Delete GitHub App**. **Warning:** Deleting the GitHub App is permanent and cannot be undone. To create a new app, re-register GitHub in the AWS DevOps Agent console.
++ **Delete the app** – Go to **Settings > Developer settings > GitHub Apps**, choose the app, go to the **Advanced** tab, and choose **Delete GitHub App**. **Warning:** Deleting the GitHub App is permanent and cannot be undone. To create a new app, re-register GitHub in the AWS Ops Agent console.

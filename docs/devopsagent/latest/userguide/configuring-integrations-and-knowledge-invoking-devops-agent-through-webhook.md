@@ -1,24 +1,24 @@
 
 
-# Invoking DevOps Agent through Webhook
+# Invoking Ops Agent through Webhook
 
-Webhooks allow external systems to automatically trigger AWS DevOps Agent investigations. This enables integration with ticketing systems, monitoring tools, and other platforms that can send HTTP requests when incidents occur.
+Webhooks allow external systems to automatically trigger AWS Ops Agent investigations. This enables integration with ticketing systems, monitoring tools, and other platforms that can send HTTP requests when incidents occur.
 
 ## Prerequisites
 <a name="prerequisites"></a>
 
 Before configuring webhook access, ensure you have:
-+ An Agent Space configured in AWS DevOps Agent
-+ Access to the AWS DevOps Agent console
++ An Agent Space configured in AWS Ops Agent
++ Access to the AWS Ops Agent console
 + The external system that will send webhook requests
 
 ## Webhook types
 <a name="webhook-types"></a>
 
-AWS DevOps Agent supports the following types of webhooks:
+AWS Ops Agent supports the following types of webhooks:
 + **Integration-specific webhooks** – Automatically generated when you configure third-party integrations like Dynatrace, Splunk, Datadog, New Relic, ServiceNow, or Slack. These webhooks are associated with the specific integration and use authentication methods determined by the integration type
-+ **Generic webhooks** – Created manually to trigger investigations from any source that a specific integration does not cover. In the AWS DevOps Agent console, create a generic webhook from the **Agent Space Webhook** table on the **Capabilities** tab of your Agent Space. Choose an authentication method: **HMAC** or **API key** (bearer token).
-+ **Grafana alert webhooks** – Grafana can send alert notifications directly to AWS DevOps Agent through webhook contact points. For setup instructions including a custom notification template, see [Connecting Grafana](connecting-telemetry-sources-connecting-grafana.md#configuring-grafana-alert-webhooks).
++ **Generic webhooks** – Created manually to trigger investigations from any source that a specific integration does not cover. In the AWS Ops Agent console, create a generic webhook from the **Agent Space Webhook** table on the **Capabilities** tab of your Agent Space. Choose an authentication method: **HMAC** or **API key** (bearer token).
++ **Grafana alert webhooks** – Grafana can send alert notifications directly to AWS Ops Agent through webhook contact points. For setup instructions including a custom notification template, see [Connecting Grafana](connecting-telemetry-sources-connecting-grafana.md#configuring-grafana-alert-webhooks).
 
 Each Agent Space can have one HMAC webhook and one API key webhook. When you add a webhook, the console offers only the authentication types that are not in use. If you choose a type that is in use, the console shows the message "This Agent Space already has a webhook with this authentication type."
 
@@ -45,9 +45,9 @@ The authentication method for your webhook depends on which integration it's ass
 ### Understanding HMAC authentication
 <a name="understanding-hmac-authentication"></a>
 
-HMAC (Hash-based Message Authentication Code) is a cryptographic mechanism that verifies both the integrity and authenticity of a webhook request. When you send a webhook with HMAC authentication, you generate a signature by hashing the request timestamp and payload together using your secret key with the SHA-256 algorithm. AWS DevOps Agent independently computes the same hash on its side and compares the two signatures. If they match, the request is accepted.
+HMAC (Hash-based Message Authentication Code) is a cryptographic mechanism that verifies both the integrity and authenticity of a webhook request. When you send a webhook with HMAC authentication, you generate a signature by hashing the request timestamp and payload together using your secret key with the SHA-256 algorithm. AWS Ops Agent independently computes the same hash on its side and compares the two signatures. If they match, the request is accepted.
 
-Because the timestamp is included in the signature, HMAC also provides replay protection — AWS DevOps Agent can reject requests with timestamps that are too far in the past, preventing an attacker from capturing and resending a valid request.
+Because the timestamp is included in the signature, HMAC also provides replay protection — AWS Ops Agent can reject requests with timestamps that are too far in the past, preventing an attacker from capturing and resending a valid request.
 
 ### Choosing between HMAC and Bearer token
 <a name="choosing-between-hmac-and-bearer-token"></a>
@@ -69,7 +69,7 @@ Because the timestamp is included in the signature, HMAC also provides replay pr
 ### Step 1: Navigate to the webhook configuration
 <a name="step-1-navigate-to-the-webhook-configuration"></a>
 
-1. Sign in to the AWS Management Console and navigate to the AWS DevOps Agent console
+1. Sign in to the AWS Management Console and navigate to the AWS Ops Agent console
 
 1. Select your Agent Space
 
@@ -99,12 +99,12 @@ Webhooks are automatically generated when you complete the configuration of a th
 ### Step 3: Configure your external system
 <a name="step-3-configure-your-external-system"></a>
 
-Use the webhook endpoint URL and credentials to configure your external system to send requests to AWS DevOps Agent. The specific configuration steps depend on your external system.
+Use the webhook endpoint URL and credentials to configure your external system to send requests to AWS Ops Agent. The specific configuration steps depend on your external system.
 
 ## Managing webhook credentials
 <a name="managing-webhook-credentials"></a>
 
-Webhook credentials are sensitive. AWS DevOps Agent shows the webhook secret one time, when you create the webhook. It does not return the secret again through the console, the API, or infrastructure as code. The webhook URL stays available. If you lose the secret, or you create the webhook without recording it, rotate the webhook to generate a new secret.
+Webhook credentials are sensitive. AWS Ops Agent shows the webhook secret one time, when you create the webhook. It does not return the secret again through the console, the API, or infrastructure as code. The webhook URL stays available. If you lose the secret, or you create the webhook without recording it, rotate the webhook to generate a new secret.
 
 ### Rotating webhook credentials
 <a name="rotating-webhook-credentials"></a>
@@ -113,7 +113,7 @@ You can rotate the credentials of any webhook from the **Capabilities** tab. Rot
 
 To rotate a webhook:
 
-1. Sign in to the AWS Management Console and open the AWS DevOps Agent console.
+1. Sign in to the AWS Management Console and open the AWS Ops Agent console.
 
 1. Select your Agent Space.
 
@@ -395,5 +395,5 @@ Most likely you have hit the limit for the month. Please talk to your AWS contac
 ## Related topics
 <a name="related-topics"></a>
 + [Creating an Agent Space](getting-started-with-aws-devops-agent-creating-an-agent-space.md)
-+ [What is a DevOps Agent Web App?](about-aws-devops-agent-what-is-a-devops-agent-web-app.md)
-+ [DevOps Agent IAM permissions](aws-devops-agent-security-devops-agent-iam-permissions.md)
++ [What is an Ops Agent Web App?](about-aws-devops-agent-what-is-a-devops-agent-web-app.md)
++ [Ops Agent IAM permissions](aws-devops-agent-security-devops-agent-iam-permissions.md)

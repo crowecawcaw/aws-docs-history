@@ -2,10 +2,10 @@
 
 # Connecting PagerDuty
 
-PagerDuty integration enables AWS DevOps Agent to access and update incident data, on-call schedules, and service information from your PagerDuty account during incident investigations and automated response. This integration uses OAuth 2.0 for secure authentication.
+PagerDuty integration enables AWS Ops Agent to access and update incident data, on-call schedules, and service information from your PagerDuty account during incident investigations and automated response. This integration uses OAuth 2.0 for secure authentication.
 
 **Important**  
-** AWS DevOps Agent only supports the newer PagerDuty OAuth 2.0 (Scoped OAuth). Legacy PagerDuty OAuth with redirect uri is not supported.
+** AWS Ops Agent only supports the newer PagerDuty OAuth 2.0 (Scoped OAuth). Legacy PagerDuty OAuth with redirect uri is not supported.
 
 ## PagerDuty requirements
 <a name="pagerduty-requirements"></a>
@@ -24,7 +24,7 @@ PagerDuty is registered at the AWS account level and shared among all Agent Spac
 
 1. Sign in to the AWS Management Console
 
-1. Navigate to the AWS DevOps Agent console
+1. Navigate to the AWS Ops Agent console
 
 1. Go to the **Capability Providers** page (accessible from the side navigation)
 
@@ -39,7 +39,7 @@ PagerDuty is registered at the AWS account level and shared among all Agent Spac
 + In a separate browser tab, log in to PagerDuty and navigate to **Integrations > App Registration**
 + Create a new app using **OAuth 2.0 Scoped OAuth**
 + Under **Permissions**, grant the following minimum required scopes: `incidents.read`, `incidents.write`, `services.read`, `webhook_subscriptions.read`, and `webhook_subscriptions.write`
-+ Enable **Events Integration** to allow bi-directional communication between AWS DevOps Agent and PagerDuty
++ Enable **Events Integration** to allow bi-directional communication between AWS Ops Agent and PagerDuty
 
 **Configure OAuth credentials:**
 + **Permission scope** – The minimum required scopes are: `incidents.read`, `incidents.write`, `services.read`, `webhook_subscriptions.read`, `webhook_subscriptions.write`
@@ -61,7 +61,7 @@ PagerDuty is registered at the AWS account level and shared among all Agent Spac
 
 After registering PagerDuty at the account level, you can connect it to individual Agent Spaces:
 
-1. In the AWS DevOps Agent console, select your Agent Space
+1. In the AWS Ops Agent console, select your Agent Space
 
 1. Go to the **Capabilities** tab
 
@@ -83,13 +83,13 @@ When you grant the OAuth scopes during registration, you already have `incidents
 ## Managing PagerDuty connections
 <a name="managing-pagerduty-connections"></a>
 + **Updating credentials** – If your OAuth credentials need to be updated, deregister PagerDuty from the Capability Providers page and re-register with the new credentials.
-+ **Viewing connections** – In the AWS DevOps Agent console, select your Agent Space and go to the Capabilities tab to view connected communication integrations.
++ **Viewing connections** – In the AWS Ops Agent console, select your Agent Space and go to the Capabilities tab to view connected communication integrations.
 + **Customizing notifications** – To choose which PagerDuty incidents get updates, such as only Critical and High incidents, or to stop updates without removing the connection, set a notification policy for the PagerDuty integration. For more information about notification policies, see [Notification policies](connecting-to-ticketing-and-chat-notification-policies.md).
 + **Removing PagerDuty** – To disconnect PagerDuty from an Agent Space, select it in the Communications section and choose **Remove**. To completely remove the registration, remove it from all Agent Spaces first, then deregister from the Capability Providers page.
 
 ## Webhook support
 <a name="webhook-support"></a>
 
-AWS DevOps Agent only supports PagerDuty V3 webhooks. Earlier webhook versions are not supported.
+AWS Ops Agent only supports PagerDuty V3 webhooks. Earlier webhook versions are not supported.
 
 For more information about PagerDuty V3 webhook subscriptions, see [Webhooks Overview](https://developer.pagerduty.com/docs/webhooks-overview#webhook-subscriptions) in the PagerDuty developer documentation.

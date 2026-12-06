@@ -2,7 +2,7 @@
 
 # Creating a custom agent
 
-You can create a custom agent in two ways: using the form in the DevOps Agent web app, or through a guided conversation in Chat. Both methods result in the same custom agent configuration stored in your Agent Space.
+You can create a custom agent in two ways: using the form in the Ops Agent web app, or through a guided conversation in Chat. Both methods result in the same custom agent configuration stored in your Agent Space.
 
 Before creating a custom agent, you must have an Agent Space with at least one connected integration. For more information, see [Creating an Agent Space](getting-started-with-aws-devops-agent-creating-an-agent-space.md).
 
@@ -13,7 +13,7 @@ The form lets you quickly create a custom agent by specifying a name, system pro
 
 **To create a custom agent using the form:**
 
-1. Navigate to the **Agents** page in your DevOps Agent web app.
+1. Navigate to the **Agents** page in your Ops Agent web app.
 
 1. In the **Custom Agents** section, choose **Create agent**.
 
@@ -36,7 +36,7 @@ Chat provides a guided, conversational experience for creating custom agents. Th
 
 **To create a custom agent using Chat:**
 
-1. Navigate to the **Agents** page in your DevOps Agent web app.
+1. Navigate to the **Agents** page in your Ops Agent web app.
 
 1. In the **Custom Agents** section, choose **Create agent**.
 
@@ -75,7 +75,7 @@ You can import a custom agent's system prompt directly from a Markdown file in a
 
 **To import a custom agent from a repository:**
 
-1. Navigate to the **Agents** page in your DevOps Agent web app.
+1. Navigate to the **Agents** page in your Ops Agent web app.
 
 1. In the **Custom Agents** section, choose **Create agent**.
 
@@ -115,7 +115,7 @@ When you update the Markdown file in your repository, open the imported agent's 
 ## Community custom agents
 <a name="community-custom-agents"></a>
 
-The [AWS DevOps Agent Tools repository](https://github.com/aws/tools-for-devops-agent) includes pre-built custom agent configurations for recurring operational tasks such as health reports, operational reviews, and service quota monitoring. The repository is maintained by the AWS DevOps Agent service team, and all contributions go through the same security review bar before being added. To browse what's available, see the [custom agents catalog](https://aws.github.io/tools-for-devops-agent/custom-agents/) on the GitHub website.
+The [AWS DevOps Agent Tools repository](https://github.com/aws/tools-for-devops-agent) includes pre-built custom agent configurations for recurring operational tasks such as health reports, operational reviews, and service quota monitoring. The repository is maintained by the AWS Ops Agent service team, and all contributions go through the same security review bar before being added. To browse what's available, see the [custom agents catalog](https://aws.github.io/tools-for-devops-agent/custom-agents/) on the GitHub website.
 
 To use a community custom agent, import it from the repository using the **Import from repository** flow on the **Agents** page. Copy the URL of the agent's Markdown file and paste it as the repository URL. For details, see [Importing a custom agent from a repository](#importing-a-custom-agent-from-a-repository).
 
@@ -202,7 +202,7 @@ For more information about Code Change Risk Analysis, see [Code Change Risk Anal
 
 Skills provide your custom agent with additional domain knowledge, investigation procedures, or specialized capabilities. When a custom agent runs, it loads its assigned skills and can reference their instructions during invocation.
 
-You can assign skills during creation (using either the form or Chat) or add them later by editing the agent. Skills assigned to a custom agent must already exist in your Agent Space. For more information about creating skills, see [DevOps Agent Skills](about-aws-devops-agent-devops-agent-skills-index.md).
+You can assign skills during creation (using either the form or Chat) or add them later by editing the agent. Skills assigned to a custom agent must already exist in your Agent Space. For more information about creating skills, see [Ops Agent Skills](about-aws-devops-agent-devops-agent-skills-index.md).
 
 Custom agents also have built-in capabilities for creating artifacts and recommendations that do not require skill assignment. For more information, see [Custom agent outputs](custom-agents-custom-agent-outputs.md).
 
@@ -233,4 +233,4 @@ Remove the directives store from cluster-audit-agent.
 
 Attach only the stores that are relevant to the agent's purpose. As with tools, a focused set follows the principle of least privilege and keeps the agent's decisions consistent.
 
-For more information about memory, see [DevOps Agent Memories](about-aws-devops-agent-devops-agent-memories-index.md). For attachment limits, see [Quotas](quotas.md).
+For more information about memory, see [Ops Agent Memories](about-aws-devops-agent-devops-agent-memories-index.md). For attachment limits, see [Quotas](quotas.md).

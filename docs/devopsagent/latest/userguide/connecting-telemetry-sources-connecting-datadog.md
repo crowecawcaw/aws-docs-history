@@ -5,9 +5,9 @@
 ## Built-in, 1 way integration
 <a name="built-in-1-way-integration"></a>
 
-Currently, AWS DevOps Agent supports Datadog users with built-in, 1 way integration, enabling the following:
-+ **Automated Investigation triggering** - Datadog events can be configured to trigger AWS DevOps Agent incident resolution Investigations via AWS DevOps Agent webhooks.
-+ **Telemetry introspection** - AWS DevOps Agent can introspect Datadog telemetry as it investigates an issue via each provider's remote MCP server.
+Currently, AWS Ops Agent supports Datadog users with built-in, 1 way integration, enabling the following:
++ **Automated Investigation triggering** - Datadog events can be configured to trigger AWS Ops Agent incident resolution Investigations via AWS Ops Agent webhooks.
++ **Telemetry introspection** - AWS Ops Agent can introspect Datadog telemetry as it investigates an issue via each provider's remote MCP server.
 
 ## Onboarding
 <a name="onboarding"></a>
@@ -20,10 +20,10 @@ Establish connection to your Datadog remote MCP endpoint with account access cre
 #### Choosing an authentication method
 <a name="choosing-an-authentication-method"></a>
 
-You connect AWS DevOps Agent to the Datadog Model Context Protocol (MCP) server through one of three authentication methods. You choose the method when you register Datadog. The method stays the same for the life of the registration.
+You connect AWS Ops Agent to the Datadog Model Context Protocol (MCP) server through one of three authentication methods. You choose the method when you register Datadog. The method stays the same for the life of the registration.
 
 The **Authentication method** setting has the following options:
-+ **OAuth** – Uses Open Authorization (OAuth) 2.0, with a sign-in to your Datadog account. AWS DevOps Agent registers its own OAuth client through dynamic client registration (DCR). For more information about DCR, see [OAuth 2.0 Dynamic Client Registration Protocol](https://datatracker.ietf.org/doc/html/rfc7591) on the IETF website.
++ **OAuth** – Uses Open Authorization (OAuth) 2.0, with a sign-in to your Datadog account. AWS Ops Agent registers its own OAuth client through dynamic client registration (DCR). For more information about DCR, see [OAuth 2.0 Dynamic Client Registration Protocol](https://datatracker.ietf.org/doc/html/rfc7591) on the IETF website.
 + **API key and application key** – Uses a Datadog API key and a Datadog application key. For more information about these keys, see [API and Application Keys](https://docs.datadoghq.com/account_management/api-app-keys/) on the Datadog website.
 + **Access token** – Uses a Datadog personal access token or service access token. For more information about these tokens, see [Personal Access Tokens](https://docs.datadoghq.com/account_management/personal-access-tokens/) and [Service Access Tokens](https://docs.datadoghq.com/account_management/service-access-tokens/) on the Datadog website.
 
@@ -38,9 +38,9 @@ Before you register Datadog, make sure that the following are true:
 + You know the MCP endpoint URL for your Datadog site.
 + You have the Datadog credentials for the authentication method that you chose.
 
-To register Datadog with AWS DevOps Agent:
+To register Datadog with AWS Ops Agent:
 
-1. Open the [Capability Providers page](https://console.aws.amazon.com/aidevops/home#/services) in the AWS DevOps Agent console.
+1. Open the [Capability Providers page](https://console.aws.amazon.com/aidevops/home#/services) in the AWS Ops Agent console.
 
 1. On the **Capability Providers** page, choose **Register** for **Datadog**.
 
@@ -95,7 +95,7 @@ For more information about the available toolsets and the tools each one contain
 
 With OAuth, you finish the registration in Datadog. After you choose **Add**, the Datadog consent page opens in the same browser tab. For more information about OAuth in Datadog, see [OAuth 2.0 (recommended)](https://docs.datadoghq.com/mcp_server/setup/#oauth-20-recommended) on the Datadog website.
 
-To authorize AWS DevOps Agent in Datadog:
+To authorize AWS Ops Agent in Datadog:
 
 1. On the Datadog consent page, sign in with the Datadog account that you want to connect.
 
@@ -140,7 +140,7 @@ A single Agent Space can use more than one Datadog registration. To add another 
 
 Using the Webhook URL and API Key from Step 2, you can configure Datadog to send events that trigger an investigation, such as when a monitor alerts.
 
-Datadog webhooks use bearer token authentication. For the general webhook request format and payload schema, see [Invoking DevOps Agent through Webhook](configuring-integrations-and-knowledge-invoking-devops-agent-through-webhook.md). The following sections provide a ready-to-use Datadog configuration; you don't need to construct the payload yourself.
+Datadog webhooks use bearer token authentication. For the general webhook request format and payload schema, see [Invoking Ops Agent through Webhook](configuring-integrations-and-knowledge-invoking-devops-agent-through-webhook.md). The following sections provide a ready-to-use Datadog configuration; you don't need to construct the payload yourself.
 
 #### Step 3.1: Create the webhook in Datadog
 <a name="step-31-create-the-webhook-in-datadog"></a>
@@ -236,14 +236,14 @@ Send a test notification from a monitor (**Test Notifications** in the monitor e
 
 1. **An investigation starts in your Agent Space.** (A test notification's investigation closes without root causes — that's expected.) A 200 response without an investigation means the payload failed validation after it was accepted. Check the webhook response body in the Datadog event stream: an invalid payload returns a 200 response whose body lists the validation errors (for example, `'P2' is not one of ['CRITICAL', 'HIGH', ...]`), while a valid payload returns `{"message": "Webhook received"}`. The most common causes are a non-literal `priority` value (see the preceding mapping table) and a duplicate `incidentId` from an earlier test in the same alert cycle.
 
-For general webhook troubleshooting, see [Invoking DevOps Agent through Webhook](configuring-integrations-and-knowledge-invoking-devops-agent-through-webhook.md).
+For general webhook troubleshooting, see [Invoking Ops Agent through Webhook](configuring-integrations-and-knowledge-invoking-devops-agent-through-webhook.md).
 
 Learn more: [Datadog Remote MCP Server](https://www.datadoghq.com/blog/datadog-remote-mcp-server/)
 
 ## Credential updates
 <a name="credential-updates"></a>
 
-Use this procedure to replace the credentials of a Datadog registration without deregistering it. Your Agent Space associations stay in place. You update a registration after you rotate a Datadog key or token, or before a token expires. An OAuth refresh token lasts 90 days, and you can't extend it. After it expires, AWS DevOps Agent can't use the Datadog tools until you re-authorize.
+Use this procedure to replace the credentials of a Datadog registration without deregistering it. Your Agent Space associations stay in place. You update a registration after you rotate a Datadog key or token, or before a token expires. An OAuth refresh token lasts 90 days, and you can't extend it. After it expires, AWS Ops Agent can't use the Datadog tools until you re-authorize.
 
 What the update does depends on the authentication method of the registration:
 + **OAuth** – Restarts the Datadog consent flow. After you approve access, Datadog issues a new refresh token that lasts 90 days.
@@ -252,7 +252,7 @@ What the update does depends on the authentication method of the registration:
 
 To update the credentials of a Datadog registration:
 
-1. Open the [Capability Providers page](https://console.aws.amazon.com/aidevops/home#/services) in the AWS DevOps Agent console.
+1. Open the [Capability Providers page](https://console.aws.amazon.com/aidevops/home#/services) in the AWS Ops Agent console.
 
 1. Under **Currently registered**, find the **Datadog** card, and then choose **View all**.
 

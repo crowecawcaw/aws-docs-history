@@ -1,8 +1,8 @@
 
 
-# AWS DevOps Agent events detail reference
+# AWS Ops Agent events detail reference
 
-Events from AWS services have common metadata fields, including `source`, `detail-type`, `account`, `region`, and `time`. These events also contain a `detail` field with data specific to the service. For AWS DevOps Agent events, the `source` is always `aws.aidevops` and the `detail-type` identifies the specific event.
+Events from AWS services have common metadata fields, including `source`, `detail-type`, `account`, `region`, and `time`. These events also contain a `detail` field with data specific to the service. For AWS Ops Agent events, the `source` is always `aws.aidevops` and the `detail-type` identifies the specific event.
 
 The `time` field is the time that the investigation or mitigation was last updated. It is not the time that EventBridge received the event. Fields in `detail` that have no value are omitted rather than set to `null`. As a result, you must treat `metadata.execution_id` and `data.summary_record_id` as optional.
 
@@ -21,7 +21,7 @@ The following `detail-type` values identify investigation events:
 + `Investigation Linked`
 + `Investigation Skipped`
 
-The `source` and `detail-type` fields are included below because they contain specific values for AWS DevOps Agent events. For definitions of the other metadata fields that are included in all events, see [Event structure](https://docs.aws.amazon.com/eventbridge/latest/ref/overiew-event-structure.html) in the *Amazon EventBridge Events Reference*.
+The `source` and `detail-type` fields are included below because they contain specific values for AWS Ops Agent events. For definitions of the other metadata fields that are included in all events, see [Event structure](https://docs.aws.amazon.com/eventbridge/latest/ref/overiew-event-structure.html) in the *Amazon EventBridge Events Reference*.
 
 The following is the JSON structure for investigation events.
 
@@ -52,7 +52,7 @@ The following is the JSON structure for investigation events.
 
 **`detail-type`** Identifies the type of event. For investigation events, this is one of the event names listed previously.
 
-**`source`** Identifies the service that generated the event. For AWS DevOps Agent events, this value is `aws.aidevops`.
+**`source`** Identifies the service that generated the event. For AWS Ops Agent events, this value is `aws.aidevops`.
 
 **`detail`** A JSON object that contains event-specific data. The `detail` object includes the following fields:
 + `version` (string) – The schema version of the event detail. Currently `1.0.0`.
@@ -141,7 +141,7 @@ The following `detail-type` values identify mitigation events:
 + `Mitigation Timed Out`
 + `Mitigation Cancelled`
 
-The `source` and `detail-type` fields are included below because they contain specific values for AWS DevOps Agent events. For definitions of the other metadata fields that are included in all events, see [Event structure](https://docs.aws.amazon.com/eventbridge/latest/ref/overiew-event-structure.html) in the *Amazon EventBridge Events Reference*.
+The `source` and `detail-type` fields are included below because they contain specific values for AWS Ops Agent events. For definitions of the other metadata fields that are included in all events, see [Event structure](https://docs.aws.amazon.com/eventbridge/latest/ref/overiew-event-structure.html) in the *Amazon EventBridge Events Reference*.
 
 The following is the JSON structure for mitigation events.
 
@@ -172,7 +172,7 @@ The following is the JSON structure for mitigation events.
 
 **`detail-type`** Identifies the type of event. For mitigation events, this is one of the event names listed previously.
 
-**`source`** Identifies the service that generated the event. For AWS DevOps Agent events, this value is `aws.aidevops`.
+**`source`** Identifies the service that generated the event. For AWS Ops Agent events, this value is `aws.aidevops`.
 
 **`detail`** A JSON object that contains event-specific data. The `detail` object includes the following fields:
 + `version` (string) – The schema version of the event detail. Currently `1.0.0`.

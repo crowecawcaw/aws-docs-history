@@ -1,6 +1,6 @@
 
 
-# Connecting to the DevOps Agent MCP server
+# Connecting to the Ops Agent MCP server
 
 ## Connect with Kiro
 <a name="connect-with-kiro"></a>
@@ -33,7 +33,7 @@ The Kiro power includes `aws-mcp` as a fallback, which provides direct AWS API a
 ## Connect with Claude Code
 <a name="connect-with-claude-code"></a>
 
-For [Claude Code](https://code.claude.com/docs/en/overview) users, AWS DevOps Agent is available from the **aws-agents-for-devsecops** Claude plugin, which brings both AWS DevOps Agent and AWS Security Agent capabilities into Claude. Install it from [Claude plugins](https://claude.com/plugins/aws-agents-for-devsecops) or the [source repository](https://github.com/aws/agent-toolkit-for-aws/tree/main/plugins/aws-agents-for-devsecops).
+For [Claude Code](https://code.claude.com/docs/en/overview) users, AWS Ops Agent is available from the **aws-agents-for-devsecops** Claude plugin, which brings both AWS Ops Agent and AWS Security Agent capabilities into Claude. Install it from [Claude plugins](https://claude.com/plugins/aws-agents-for-devsecops) or the [source repository](https://github.com/aws/agent-toolkit-for-aws/tree/main/plugins/aws-agents-for-devsecops).
 
 1. Install the **aws-agents-for-devsecops** plugin.
 

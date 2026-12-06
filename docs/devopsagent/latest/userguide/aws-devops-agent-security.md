@@ -1,20 +1,20 @@
 
 
-# AWS DevOps Agent Security
+# AWS Ops Agent Security
 
-This document provides information about security considerations, data protection, access controls, and compliance capabilities for AWS DevOps Agent. Use this information to understand how AWS DevOps Agent is designed to meet your security and compliance requirements.
+This document provides information about security considerations, data protection, access controls, and compliance capabilities for AWS Ops Agent. Use this information to understand how AWS Ops Agent is designed to meet your security and compliance requirements.
 
 ## Multi-layered security
 <a name="multi-layered-security"></a>
 
-AWS DevOps Agent implements security at multiple layers. Even if broader permissions are granted to the agent's IAM role, the agent enforces its own internal access controls to limit the scope of its actions.
+AWS Ops Agent implements security at multiple layers. Even if broader permissions are granted to the agent's IAM role, the agent enforces its own internal access controls to limit the scope of its actions.
 
-We recommend following the principle of least privilege when configuring IAM permissions for AWS DevOps Agent, and implementing security at multiple layers. Defense in depth ensures that no single misconfiguration can compromise the security of your environment.
+We recommend following the principle of least privilege when configuring IAM permissions for AWS Ops Agent, and implementing security at multiple layers. Defense in depth ensures that no single misconfiguration can compromise the security of your environment.
 
 ## Agent Spaces
 <a name="agent-spaces"></a>
 
-Agent Spaces serve as the primary security boundary in AWS DevOps Agent. Each Agent Space:
+Agent Spaces serve as the primary security boundary in AWS Ops Agent. Each Agent Space:
 + Operates independently with its own configurations and permissions
 + Defines which AWS accounts and resources the agent can access
 + Establishes connections to third-party platforms
@@ -26,27 +26,27 @@ Chats and investigations are shared within an Agent Space. To keep your teams' w
 ## Regional processing and data flow
 <a name="regional-processing-and-data-flow"></a>
 
-AWS DevOps Agent operates globally with regional processing capabilities. The agent retrieves operational data from AWS regions across all AWS accounts granted access within the configured Agent Space. This multi-region cross-account data collection ensures comprehensive incident analysis while respecting geographical boundaries for inference processing.
+AWS Ops Agent operates globally with regional processing capabilities. The agent retrieves operational data from AWS regions across all AWS accounts granted access within the configured Agent Space. This multi-region cross-account data collection ensures comprehensive incident analysis while respecting geographical boundaries for inference processing.
 
 ### Amazon Bedrock usage and cross-region inference
 <a name="amazon-bedrock-usage-and-cross-region-inference"></a>
 
-AWS DevOps Agent will automatically select the optimal region within your geography to process your inference requests. This maximizes available compute resources, model availability, and delivers the best customer experience. Your data will remain stored only in the region where your Agent Space is created, however, input prompts and output results may be processed outside that region as described in the following list. All data will be transmitted encrypted across Amazon's secure network.
+AWS Ops Agent will automatically select the optimal region within your geography to process your inference requests. This maximizes available compute resources, model availability, and delivers the best customer experience. Your data will remain stored only in the region where your Agent Space is created, however, input prompts and output results may be processed outside that region as described in the following list. All data will be transmitted encrypted across Amazon's secure network.
 
-AWS DevOps Agent will securely route your inference requests to available compute resources within the geographic area where the request originated, as follows:
+AWS Ops Agent will securely route your inference requests to available compute resources within the geographic area where the request originated, as follows:
 + Inference requests originating in Europe will be processed within Europe.
 + Inference requests originating in the United States will be processed within the United States.
 + Inference requests originating in Australia will be processed within Australia.
 + Inference requests originating within Japan will be processed within Japan.
 + Inference requests originating in Canada will be processed within North America (Canada or United States).
 + If an inference request originates in an area not listed, it will be processed by default within the United States.
-+ DevOps Agent and Bedrock are not impacted by customer policies in Service Control Policies (SCPs) or Control Tower that restrict customer content to specific regions
++ Ops Agent and Bedrock are not impacted by customer policies in Service Control Policies (SCPs) or Control Tower that restrict customer content to specific regions
 + Bedrock may use regions other than the originating region within your geography to perform stateless inference to optimize performance and availability
 
 #### European Union routing details
 <a name="european-union-routing-details"></a>
 
-For Agent Spaces in a European Region, AWS DevOps Agent uses the EU cross-Region inference profile. The following routing rules apply, as described in the AWS Artificial Intelligence Blog post [Unlocking AI flexibility in Europe: A guide to cross-region inference for EU data processing and model access](https://aws.amazon.com/blogs/machine-learning/unlocking-ai-flexibility-in-europe-a-guide-to-cross-region-inference-for-eu-data-processing-and-model-access/) :
+For Agent Spaces in a European Region, AWS Ops Agent uses the EU cross-Region inference profile. The following routing rules apply, as described in the AWS Artificial Intelligence Blog post [Unlocking AI flexibility in Europe: A guide to cross-region inference for EU data processing and model access](https://aws.amazon.com/blogs/machine-learning/unlocking-ai-flexibility-in-europe-a-guide-to-cross-region-inference-for-eu-data-processing-and-model-access/) :
 + Requests from a source Region in the EU are only routed to other AWS Regions in the EU.
 + Requests from EU source Regions are not routed to non-EU Regions. Europe (London) is a European Region but is handled separately from the EU data boundary, so it is not used as a destination Region for these requests.
 + Requests originating in Europe (London) are only routed between available EU Regions and Europe (London).
@@ -54,7 +54,7 @@ For Agent Spaces in a European Region, AWS DevOps Agent uses the EU cross-Region
 ### Global cross-Region inference for specific Regions
 <a name="global-cross-region-inference-for-specific-regions"></a>
 
-For the following Regions, the geography-based routing described previously does not apply. Instead, AWS DevOps Agent will automatically select the optimal region globally to process your inference requests.
+For the following Regions, the geography-based routing described previously does not apply. Instead, AWS Ops Agent will automatically select the optimal region globally to process your inference requests.
 + Asia Pacific (Seoul) – `ap-northeast-2`
 + Asia Pacific (Singapore) – `ap-southeast-1`
 + Asia Pacific (Mumbai) – `ap-south-1`
@@ -63,7 +63,7 @@ For the following Regions, the geography-based routing described previously does
 ### Inference in AWS GovCloud (US)
 <a name="inference-in-aws-govcloud-us"></a>
 
-For Agent Spaces in AWS GovCloud (US-West), the cross-Region inference routing described previously does not apply. AWS DevOps Agent does not use cross-Region inference, and it uses only foundation models that are available in Amazon Bedrock in the AWS GovCloud (US) Regions. For more information about the differences in AWS GovCloud (US), see [AWS DevOps Agent in AWS GovCloud (US)](https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-devops-agent.html) in the *AWS GovCloud (US) User Guide*.
+For Agent Spaces in AWS GovCloud (US-West), the cross-Region inference routing described previously does not apply. AWS Ops Agent does not use cross-Region inference, and it uses only foundation models that are available in Amazon Bedrock in the AWS GovCloud (US) Regions. For more information about the differences in AWS GovCloud (US), see [AWS Ops Agent in AWS GovCloud (US)](https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-devops-agent.html) in the *AWS GovCloud (US) User Guide*.
 
 ## Identity and access management
 <a name="identity-and-access-management"></a>
@@ -71,17 +71,17 @@ For Agent Spaces in AWS GovCloud (US-West), the cross-Region inference routing d
 ### Authentication methods
 <a name="authentication-methods"></a>
 
-AWS DevOps Agent provides two authentication methods to log into the AWS DevOps Agent Space web app:
+AWS Ops Agent provides two authentication methods to log into the AWS Ops Agent Space web app:
 + **AWS Identity Center integration** – The primary authentication method uses OAuth 2.0 with session-based authentication using HTTP-only cookies. AWS Identity Center can federate with external identity providers through standard OIDC and SAML protocols, including providers like Okta, Ping Identity, and Microsoft Entra ID. This method supports multi-factor authentication through your identity provider. AWS Identity Center defaults to session durations of up to 12 hours and can be configured to a desired duration.
-+ **IAM authentication link** – An alternative method provides direct access to the web app from the AWS Management Console using JWT-based tokens derived from an existing AWS Management Console session. This option is useful for evaluating AWS DevOps Agent before implementing full Identity Center integration as well as gaining administrative access if the AWS DevOps Agent web app becomes inaccessible through Identity Center based authentication. Sessions are limited to 8 hours.
++ **IAM authentication link** – An alternative method provides direct access to the web app from the AWS Management Console using JWT-based tokens derived from an existing AWS Management Console session. This option is useful for evaluating AWS Ops Agent before implementing full Identity Center integration as well as gaining administrative access if the AWS Ops Agent web app becomes inaccessible through Identity Center based authentication. Sessions are limited to 8 hours.
 
 ### IAM roles
 <a name="iam-roles"></a>
 
-AWS DevOps Agent uses IAM roles to define access permissions:
+AWS Ops Agent uses IAM roles to define access permissions:
 + **Primary account role** – Grants the agent access to resources in the AWS account where you create the Agent Space.
 + **Secondary account roles** – Grants the agent access to resources in additional AWS accounts connected to the Agent Space.
-+ **Web app role** – Grants users access to AWS DevOps Agent investigation data and findings in the web app.
++ **Web app role** – Grants users access to AWS Ops Agent investigation data and findings in the web app.
 
 These roles should be configured following the principle of least privilege, granting only the necessary read-only permissions required for investigations.
 
@@ -91,7 +91,7 @@ These roles should be configured following the principle of least privilege, gra
 ### Data encryption
 <a name="data-encryption"></a>
 
-AWS DevOps Agent encrypts all customer data:
+AWS Ops Agent encrypts all customer data:
 + **Encryption at rest** – All data is encrypted with AWS-managed keys.
 + **Encryption in transit** – All retrieved logs, metrics, knowledge items, ticket metadata, and other data are encrypted in transit inside the agent's private network and to outside networks.
 
@@ -100,12 +100,12 @@ AWS DevOps Agent encrypts all customer data:
 
 Data is stored in the region where your Agent Space is created, while inference processing may occur within your geography as described in the preceding Amazon Bedrock usage section.
 
-When you delete an Agent Space, you lose access to its data immediately. AWS DevOps Agent then permanently deletes the data from all its systems within 30 days. For more information about the deletion timeline, see [How AWS DevOps Agent deletes your data](deleting-an-agent-space.md#how-aws-devops-agent-deletes-your-data).
+When you delete an Agent Space, you lose access to its data immediately. AWS Ops Agent then permanently deletes the data from all its systems within 30 days. For more information about the deletion timeline, see [How AWS Ops Agent deletes your data](deleting-an-agent-space.md#how-aws-ops-agent-deletes-your-data).
 
 ### Personal identifiable information (PII)
 <a name="personal-identifiable-information-pii"></a>
 
-AWS DevOps Agent does not filter PII information when summarizing data gathered during investigations, recommendation evaluations, or chat responses. It is recommended that PII data be redacted before storing in observability logs.
+AWS Ops Agent does not filter PII information when summarizing data gathered during investigations, recommendation evaluations, or chat responses. It is recommended that PII data be redacted before storing in observability logs.
 
 ## Agent journal and audit logging
 <a name="agent-journal-and-audit-logging"></a>
@@ -122,30 +122,30 @@ Both the Incident Investigation and Prevention capabilities maintain detailed jo
 ### AWS CloudTrail integration
 <a name="aws-cloudtrail-integration"></a>
 
-All AWS DevOps Agent API calls are automatically captured by AWS CloudTrail within the hosting AWS account. Using the information collected by CloudTrail, you can determine:
+All AWS Ops Agent API calls are automatically captured by AWS CloudTrail within the hosting AWS account. Using the information collected by CloudTrail, you can determine:
 + The request that was made to the agent
 + The IP address from which the request was made
 + Who made the request
 + When it was made
 
-For MCP and A2A remote server connections, you can review `AuthenticateAccessToken` events that AWS DevOps Agent records in CloudTrail each time it authenticates an access token, including failed authentications. For more information about event fields and correlating authentications with downstream actions, see [Traceability](connecting-to-devops-agent-remote-servers-authentication-and-security.md#traceability) in *Authentication and security*.
+For MCP and A2A remote server connections, you can review `AuthenticateAccessToken` events that AWS Ops Agent records in CloudTrail each time it authenticates an access token, including failed authentications. For more information about event fields and correlating authentications with downstream actions, see [Traceability](connecting-to-devops-agent-remote-servers-authentication-and-security.md#traceability) in *Authentication and security*.
 
 **Note**  
-For management and data events, only request parameters that are defined by the AWS DevOps Agent API are eligible for redaction. Any additional fields that you include in a request that are not part of the API are recorded in CloudTrail exactly as you sent them and are not redacted. Do not include passwords or other sensitive information in fields that are not part of the API.
+For management and data events, only request parameters that are defined by the AWS Ops Agent API are eligible for redaction. Any additional fields that you include in a request that are not part of the API are recorded in CloudTrail exactly as you sent them and are not redacted. Do not include passwords or other sensitive information in fields that are not part of the API.
 
 ## Prompt injection protection
 <a name="prompt-injection-protection"></a>
 
-A prompt injection attack occurs when an attacker embeds malicious instructions into external data, such as a webpage or document, that a generative AI system will later process. AWS DevOps Agent natively consumes many data sources as part of its normal operations, including logs, resource tags, and other operational data. AWS DevOps Agent protects against prompt injection attacks through the safeguards below, but it is important to ensure all connected data sources and user access to those data sources are trusted. See [Shared responsibility model](#shared-responsibility-model) section for more.
+A prompt injection attack occurs when an attacker embeds malicious instructions into external data, such as a webpage or document, that a generative AI system will later process. AWS Ops Agent natively consumes many data sources as part of its normal operations, including logs, resource tags, and other operational data. AWS Ops Agent protects against prompt injection attacks through the safeguards below, but it is important to ensure all connected data sources and user access to those data sources are trusted. See [Shared responsibility model](#shared-responsibility-model) section for more.
 
 Prompt injection safeguards:
 + **Limited write capabilities** – By default, the tools available to the agent are not able to mutate resources, with the exception of opening tickets and support cases. This prevents malicious instructions from modifying your infrastructure or applications. Directed actions are the exception. A directed action creates or modifies a resource, and the capability is disabled by default. If you turn it on, every directed action still requires operator approval before it runs. For more information, see [Working with directed actions](working-with-devops-agent-working-with-directed-actions.md).
-+ **Account boundary enforcement** – AWS DevOps Agent only operates within the boundary permitted by the roles assigned to the agent in the primary and connected secondary AWS accounts. The agent cannot access or modify resources outside of its configured scope.
-+ **AI safety protections** – AWS DevOps Agent uses models with AI Safety Level 3 (ASL-3) protections, which include built-in classifiers that detect and resist prompt injection attempts. When the [content safety guardrail](#content-safety-guardrail) is on, which is the default, the agent also uses a prompt attack filter that detects and blocks prompt injection and jailbreak attempts. For more information about the filter, see [Detect prompt attacks with Amazon Bedrock Guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html) in the *Amazon Bedrock User Guide*.
++ **Account boundary enforcement** – AWS Ops Agent only operates within the boundary permitted by the roles assigned to the agent in the primary and connected secondary AWS accounts. The agent cannot access or modify resources outside of its configured scope.
++ **AI safety protections** – AWS Ops Agent uses models with AI Safety Level 3 (ASL-3) protections, which include built-in classifiers that detect and resist prompt injection attempts. When the [content safety guardrail](#content-safety-guardrail) is on, which is the default, the agent also uses a prompt attack filter that detects and blocks prompt injection and jailbreak attempts. For more information about the filter, see [Detect prompt attacks with Amazon Bedrock Guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html) in the *Amazon Bedrock User Guide*.
 + **Immutable audit trail** – The agent journal logs every reasoning step and action taken. Journal entries cannot be modified by the agent once recorded, preventing prompt injection attacks from hiding malicious actions.
 
-While AWS DevOps Agent provides multiple layers of protection against prompt injection attacks, certain configurations can increase risk:
-+ **Custom MCP server tools** – The bring-your-own MCP feature allows you to introduce custom tools to the agent, which can present additional opportunities for prompt injection. Custom tools may not have the same security controls as native AWS DevOps Agent tools, and malicious instructions could potentially use these tools in unintended ways. See [Shared responsibility model](#shared-responsibility-model) section for more.
+While AWS Ops Agent provides multiple layers of protection against prompt injection attacks, certain configurations can increase risk:
++ **Custom MCP server tools** – The bring-your-own MCP feature allows you to introduce custom tools to the agent, which can present additional opportunities for prompt injection. Custom tools may not have the same security controls as native AWS Ops Agent tools, and malicious instructions could potentially use these tools in unintended ways. See [Shared responsibility model](#shared-responsibility-model) section for more.
 + **Authorized user attacks** – Users who are authorized to operate within the AWS account boundary or connected tools have a higher chance of attempting an attack against the agent. These users may have the ability to modify data sources that the agent consumes, such as logs or resource tags, making it easier to embed malicious instructions that the agent will process.
 
 To mitigate these risks:
@@ -154,7 +154,7 @@ To mitigate these risks:
 
    1. Ensure they are only permitted to perform read-only actions
 
-   1. Verify that users of external tools accessed by MCP servers are trusted entities, as AWS DevOps Agents interfacing with MCP rely on the implicit trust relationship established between these tool users and the AWS DevOps Agent
+   1. Verify that users of external tools accessed by MCP servers are trusted entities, as AWS Ops Agents interfacing with MCP rely on the implicit trust relationship established between these tool users and the AWS Ops Agent
 
 1. Apply the principle of least privilege when granting users access to systems that provide data to the agent
 
@@ -165,7 +165,7 @@ To mitigate these risks:
 ### Content safety guardrail
 <a name="content-safety-guardrail"></a>
 
-AWS DevOps Agent provides a content safety guardrail, powered by Amazon Bedrock Guardrails, that screens the prompts sent to your Agent Space. It helps keep prompt injection and jailbreak attempts from reaching the agent. We manage the guardrail for you. It is on by default, including for existing Agent Spaces, unless you turn it off.
+AWS Ops Agent provides a content safety guardrail, powered by Amazon Bedrock Guardrails, that screens the prompts sent to your Agent Space. It helps keep prompt injection and jailbreak attempts from reaching the agent. We manage the guardrail for you. It is on by default, including for existing Agent Spaces, unless you turn it off.
 
 #### Choosing whether to turn off the guardrail
 <a name="choosing-whether-to-turn-off-the-guardrail"></a>
@@ -175,7 +175,7 @@ AWS DevOps Agent provides a content safety guardrail, powered by Amazon Bedrock 
 #### Turning the content safety guardrail on or off
 <a name="turning-the-content-safety-guardrail-on-or-off"></a>
 
-1. Open the [Agent Spaces page](https://console.aws.amazon.com/aidevops/home#/agent-spaces) in the AWS DevOps Agent console and choose your Agent Space.
+1. Open the [Agent Spaces page](https://console.aws.amazon.com/aidevops/home#/agent-spaces) in the AWS Ops Agent console and choose your Agent Space.
 
 1. On the **Configuration** tab, turn **Enable content safety guardrail** on or off.
 
@@ -186,7 +186,7 @@ To check whether the guardrail is on, open the Agent Space web app and choose **
 ## Integration security
 <a name="integration-security"></a>
 
-AWS DevOps Agent supports several integration types, each with its own security model:
+AWS Ops Agent supports several integration types, each with its own security model:
 + **Native bidirectional integrations** – Built-in integrations that can send data to the agent and receive updates from the agent. This uses the vendor’s authentication methods
 + **MCP servers** – Remote Model Context Protocol servers that use OAuth 2.0 authentication flows and API keys to securely communicate with external systems.
 + **Webhook triggers** – Investigation triggers from remote services such as tickets or observability systems. Webhooks use either Hash-based Message Authentication Code (HMAC) signatures or an API key (bearer token) for security.
@@ -198,7 +198,7 @@ AWS DevOps Agent supports several integration types, each with its own security 
 
 Some external tools are authenticated at the account level and shared among all Agent Spaces in the account. When you register these tools, you authenticate once at the account level, and then each Agent Space can connect to specific resources within that registered connection.
 
-Connecting an Agent Space to a resource within a registered connection is an Agent Space operation. For example, if you have permission to modify an Agent Space, you can associate a Slack or Microsoft Teams channel by entering its channel ID or channel link. You don't need to be a member of that channel. To control who can create associations, manage Agent Space permissions through AWS Identity and Access Management (IAM) policies. For more information about the IAM actions that control associations, see [DevOps Agent IAM permissions](aws-devops-agent-security-devops-agent-iam-permissions.html).
+Connecting an Agent Space to a resource within a registered connection is an Agent Space operation. For example, if you have permission to modify an Agent Space, you can associate a Slack or Microsoft Teams channel by entering its channel ID or channel link. You don't need to be a member of that channel. To control who can create associations, manage Agent Space permissions through AWS Identity and Access Management (IAM) policies. For more information about the IAM actions that control associations, see [Ops Agent IAM permissions](aws-devops-agent-security-devops-agent-iam-permissions.html).
 
 The following tools use account-level registration:
 + **GitHub** – Uses OAuth flow for authentication. After registering GitHub at the account level, each Agent Space can connect to specific repositories within your GitHub organization.
@@ -215,14 +215,14 @@ The following tools use account-level registration:
 ## Network connectivity
 <a name="network-connectivity"></a>
 
-AWS DevOps Agent connects to your third-party systems and remote MCP servers to perform investigations and other operations.
+AWS Ops Agent connects to your third-party systems and remote MCP servers to perform investigations and other operations.
 
-### Inbound traffic from AWS DevOps Agent to your systems
-<a name="inbound-traffic-from-aws-devops-agent-to-your-systems"></a>
+### Inbound traffic from AWS Ops Agent to your systems
+<a name="inbound-traffic-from-aws-ops-agent-to-your-systems"></a>
 
-AWS DevOps Agent initiates outbound connections to your third-party systems and remote MCP servers, which arrive as inbound traffic to your infrastructure. How you secure this traffic depends on how your tools are hosted:
-+ **Privately hosted tools** – If your tools are reachable from within an AWS VPC, you can use AWS DevOps Agent *private connections* to keep traffic isolated to AWS networks, and off of the public internet. For more information, see [Connecting to privately hosted tools](configuring-integrations-and-knowledge-connecting-to-privately-hosted-tools.md).
-+ **Publicly hosted tools** – If your tools are reachable over the public internet and use IP allowlisting or firewall rules, you must allow inbound traffic from the following AWS DevOps Agent source IP addresses:
+AWS Ops Agent initiates outbound connections to your third-party systems and remote MCP servers, which arrive as inbound traffic to your infrastructure. How you secure this traffic depends on how your tools are hosted:
++ **Privately hosted tools** – If your tools are reachable from within an AWS VPC, you can use AWS Ops Agent *private connections* to keep traffic isolated to AWS networks, and off of the public internet. For more information, see [Connecting to privately hosted tools](configuring-integrations-and-knowledge-connecting-to-privately-hosted-tools.md).
++ **Publicly hosted tools** – If your tools are reachable over the public internet and use IP allowlisting or firewall rules, you must allow inbound traffic from the following AWS Ops Agent source IP addresses:
   + Asia Pacific (Sydney) (ap-southeast-2)
     + `13.237.95.197`
     + `13.238.84.102`
@@ -329,10 +329,10 @@ AWS DevOps Agent initiates outbound connections to your third-party systems and 
     + `13.51.143.119`
     + `13.62.195.255`
 
-### Outbound traffic from your VPC to AWS DevOps Agent
-<a name="outbound-traffic-from-your-vpc-to-aws-devops-agent"></a>
+### Outbound traffic from your VPC to AWS Ops Agent
+<a name="outbound-traffic-from-your-vpc-to-aws-ops-agent"></a>
 
-For outbound traffic from your AWS VPC to AWS DevOps Agent (for example, using [DevOps Agent through outbound webhooks](configuring-integrations-and-knowledge-invoking-devops-agent-through-webhook.md)), you can use VPC Endpoints to keep this network traffic isolated to AWS networks. For more information, see [VPC Endpoints (AWS PrivateLink)](aws-devops-agent-security-vpc-endpoints-aws-privatelink.md).
+For outbound traffic from your AWS VPC to AWS Ops Agent (for example, using [Ops Agent through outbound webhooks](configuring-integrations-and-knowledge-invoking-devops-agent-through-webhook.md)), you can use VPC Endpoints to keep this network traffic isolated to AWS networks. For more information, see [VPC Endpoints (AWS PrivateLink)](aws-devops-agent-security-vpc-endpoints-aws-privatelink.md).
 
 ## Shared responsibility model
 <a name="shared-responsibility-model"></a>
@@ -343,7 +343,7 @@ For outbound traffic from your AWS VPC to AWS DevOps Agent (for example, using [
 AWS is responsible for:
 + Maintaining the security of data retrieved by the agent
 + Securing native tools available for use by the agent
-+ Protecting the infrastructure that runs AWS DevOps Agent
++ Protecting the infrastructure that runs AWS Ops Agent
 
 ### Customer responsibilities
 <a name="customer-responsibilities"></a>
@@ -362,6 +362,6 @@ Customers are responsible for:
 ## Data usage
 <a name="data-usage"></a>
 
-AWS does not use agent data, chat messages, or data from integrated data sources to train models or improve the product. The AWS DevOps Agent Space uses customer in-product feedback to improve the agent’s responses and investigations, but AWS does not use it to improve the service itself.
+AWS does not use agent data, chat messages, or data from integrated data sources to train models or improve the product. The AWS Ops Agent Space uses customer in-product feedback to improve the agent’s responses and investigations, but AWS does not use it to improve the service itself.
 
-To provide the service and assess its performance, we may collect operational signals about your use of AWS DevOps Agent's Release Manager, such as metrics based on your feedback to the Code Change Risk Analysis comments (such as whether you fixed a flagged issue, agreed to address it later, disagreed with it, or implemented a suggested code change).
+To provide the service and assess its performance, we may collect operational signals about your use of AWS Ops Agent's Release Manager, such as metrics based on your feedback to the Code Change Risk Analysis comments (such as whether you fixed a flagged issue, agreed to address it later, disagreed with it, or implemented a suggested code change).

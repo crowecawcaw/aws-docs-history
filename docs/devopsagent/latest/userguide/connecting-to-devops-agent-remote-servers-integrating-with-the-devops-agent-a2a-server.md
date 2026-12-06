@@ -1,10 +1,10 @@
 
 
-# Integrating with the DevOps Agent A2A server
+# Integrating with the Ops Agent A2A server
 
-With the AWS DevOps Agent Agent-to-Agent (A2A) server, your autonomous agent can delegate operational work to the DevOps Agent over the [A2A v1.0 protocol](https://a2a-protocol.org/latest/specification/). Your agent discovers the DevOps Agent through an agent card, then sends messages to investigate incidents, review architecture, analyze costs, and map topology. The server implements the A2A v1.0 specification with the HTTP\+JSON binding.
+With the AWS Ops Agent A2A server, your autonomous agent can delegate operational work to the Ops Agent over the [A2A v1.0 protocol](https://a2a-protocol.org/latest/specification/). Your agent discovers the Ops Agent through an agent card, then sends messages to investigate incidents, review architecture, analyze costs, and map topology. The server implements the A2A v1.0 specification with the HTTP\+JSON binding.
 
-This page describes the DevOps Agent's own A2A server. To connect the DevOps Agent as a client to a *remote* A2A agent that you host, see [Connecting Remote A2A Agents](configuring-integrations-and-knowledge-connecting-remote-a2a-agents.md) instead.
+This page describes the Ops Agent's own A2A server. To connect the Ops Agent as a client to a *remote* A2A agent that you host, see [Connecting Remote A2A Agents](configuring-integrations-and-knowledge-connecting-remote-a2a-agents.md) instead.
 
 ## Endpoint
 <a name="endpoint"></a>
@@ -57,7 +57,7 @@ The card lists two `supportedInterfaces` entries, one per tenant, both using the
 ## Tenancy
 <a name="tenancy"></a>
 
-The DevOps Agent A2A server is multi-tenant in two independent dimensions: the **Agent Space** a request runs against, and the **interface tenant** that selects between conversational chat and asynchronous investigation.
+The Ops Agent A2A server is multi-tenant in two independent dimensions: the **Agent Space** a request runs against, and the **interface tenant** that selects between conversational chat and asynchronous investigation.
 
 ### Agent Space isolation
 <a name="agent-space-isolation"></a>
@@ -204,7 +204,7 @@ Subscribing to a task that has already reached a terminal state returns HTTP 400
 ## Task states
 <a name="task-states"></a>
 
-The server maps DevOps Agent task status to A2A v1.0 task states.
+The server maps Ops Agent task status to A2A v1.0 task states.
 
 
 | A2A task state | Meaning | 

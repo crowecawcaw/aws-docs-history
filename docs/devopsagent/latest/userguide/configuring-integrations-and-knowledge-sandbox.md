@@ -2,7 +2,7 @@
 
 # Set up a Sandbox
 
-AWS DevOps Agent Sandbox (Sandbox) is a preview feature that gives AWS DevOps Agent a secure, isolated Linux environment where it can write and run code during investigations, chat conversations, and custom agent invocations. Some problems are faster and more reliable to solve with code than through reasoning alone. With Sandbox, the agent complements its reasoning with computation—for example, to analyze a large log file, calculate statistics across a set of metrics, or parse and correlate data from multiple sources.
+AWS Ops Agent Sandbox (Sandbox) is a preview feature that gives AWS Ops Agent a secure, isolated Linux environment where it can write and run code during investigations, chat conversations, and custom agent invocations. Some problems are faster and more reliable to solve with code than through reasoning alone. With Sandbox, the agent complements its reasoning with computation—for example, to analyze a large log file, calculate statistics across a set of metrics, or parse and correlate data from multiple sources.
 
 Each sandbox is ephemeral and scoped to a single investigation, chat conversation, or custom agent invocation, so the code the agent runs stays isolated from your other resources. You control the environment's outbound network access and the registries the agent installs packages from. By default, the sandbox restricts outbound network access: until you add an entry to the networking allowlist, it can reach only AWS service endpoints.
 
@@ -14,7 +14,7 @@ Sandbox is available in all commercial AWS Regions (in the `aws` partition). For
 ## How Sandbox works
 <a name="how-sandbox-works"></a>
 
-When you configure Sandbox for an Agent Space, AWS DevOps Agent automatically provisions a fresh Linux environment while it works on an investigation, a chat conversation, or a custom agent invocation. In this environment, the agent can run shell commands and read and write files, then read the results back into its analysis. The environment lasts only for as long as the agent using it is running, and no two investigations, chat conversations, or invocations share one.
+When you configure Sandbox for an Agent Space, AWS Ops Agent automatically provisions a fresh Linux environment while it works on an investigation, a chat conversation, or a custom agent invocation. In this environment, the agent can run shell commands and read and write files, then read the results back into its analysis. The environment lasts only for as long as the agent using it is running, and no two investigations, chat conversations, or invocations share one.
 
 The environment comes with pre-configured AWS profiles for the AWS accounts connected to your Agent Space. The agent can use these profiles to make AWS CLI and boto3 (AWS SDK for Python) calls to those accounts, scoped to the same permissions the agent already has. This lets the agent query and correlate AWS resources programmatically with code.
 
@@ -27,7 +27,7 @@ Two settings control what the environment can do:
 ### Sandbox environment isolation
 <a name="sandbox-environment-isolation"></a>
 
-AWS DevOps Agent runs each sandbox in an isolated Lambda MicroVM. Each MicroVM is scoped to a single investigation, chat conversation, or custom agent invocation. AWS DevOps Agent discards it when that work ends. When the agent makes AWS CLI or SDK calls from the sandbox, it routes those calls through a proxy. That proxy limits the calls to read-only operations, so sandbox code cannot modify or delete your AWS resources.
+AWS Ops Agent runs each sandbox in an isolated Lambda MicroVM. Each MicroVM is scoped to a single investigation, chat conversation, or custom agent invocation. AWS Ops Agent discards it when that work ends. When the agent makes AWS CLI or SDK calls from the sandbox, it routes those calls through a proxy. That proxy limits the calls to read-only operations, so sandbox code cannot modify or delete your AWS resources.
 
 ### Skills in the sandbox
 <a name="skills-in-the-sandbox"></a>
@@ -51,7 +51,7 @@ Before you configure Sandbox, determine the following:
 ## Configure Sandbox for an Agent Space
 <a name="configure-sandbox-for-an-agent-space"></a>
 
-1. Sign in to the AWS Management Console and open the AWS DevOps Agent console.
+1. Sign in to the AWS Management Console and open the AWS Ops Agent console.
 
 1. Select your Agent Space and choose the **Capabilities** tab.
 
@@ -67,7 +67,7 @@ After you configure Sandbox, the **Sandbox** section shows the registry for each
 <a name="configure-package-registries"></a>
 
 In the **Package registries** section, choose a registry for Python packages (`pip` and `uv`) and one for Node.js packages (`npm`). The options for each are:
-+ **AWS managed** – A mirror of the public PyPI or npm registry that AWS DevOps Agent maintains. Available only in [some Regions](about-aws-devops-agent-supported-regions.md#feature-availability-by-region).
++ **AWS managed** – A mirror of the public PyPI or npm registry that AWS Ops Agent maintains. Available only in [some Regions](about-aws-devops-agent-supported-regions.md#feature-availability-by-region).
 + **Custom** – An HTTPS URL for a registry that you trust, such as a private registry that you manage or the public PyPI or npm registry. Don't include a secret in the URL.
 + **None** – The agent can't install packages for that language.
 
@@ -143,7 +143,7 @@ The following limits apply to each Sandbox configuration during preview.
 ## Security considerations
 <a name="security-considerations"></a>
 
-AWS DevOps Agent isolates each investigation, chat conversation, and custom agent invocation in its own sandbox environment, so code and data from one are never shared with another. AWS DevOps Agent inspects and filters all traffic leaving the sandbox so that only safe, permitted requests reach their destinations. It permits requests to AWS service endpoints and to package registries you configure, and requests that match your networking allowlist. It denies all other requests.
+AWS Ops Agent isolates each investigation, chat conversation, and custom agent invocation in its own sandbox environment, so code and data from one are never shared with another. AWS Ops Agent inspects and filters all traffic leaving the sandbox so that only safe, permitted requests reach their destinations. It permits requests to AWS service endpoints and to package registries you configure, and requests that match your networking allowlist. It denies all other requests.
 
 ### Security best practices
 <a name="security-best-practices"></a>
@@ -153,4 +153,4 @@ The agent writes and runs code in the sandbox, so keep the following in mind whe
 + **Scope allowlist entries narrowly.** Use exact host patterns and specific path patterns rather than broad wildcards such as `**` and `/**`, and grant only the HTTP methods that are required.
 + **Use package registries you trust.** Choose the **AWS managed** registry or a **Custom** registry that you manage. A registry that you manage also lets you control which packages and versions the agent can install. Choose **None** for a language the agent doesn't need.
 
-For more information about the AWS DevOps Agent security model, see [AWS DevOps Agent Security](aws-devops-agent-security.md).
+For more information about the AWS Ops Agent security model, see [AWS Ops Agent Security](aws-devops-agent-security.md).

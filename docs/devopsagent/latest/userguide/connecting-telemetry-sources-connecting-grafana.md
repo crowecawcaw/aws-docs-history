@@ -2,9 +2,9 @@
 
 # Connecting Grafana
 
-Grafana integration enables AWS DevOps Agent to query metrics, dashboards, and alerting data from your Grafana instance during incident investigations. This integration follows a two-step process: account-level registration of Grafana, followed by connecting it to individual Agent Spaces.
+Grafana integration enables AWS Ops Agent to query metrics, dashboards, and alerting data from your Grafana instance during incident investigations. This integration follows a two-step process: account-level registration of Grafana, followed by connecting it to individual Agent Spaces.
 
-To improve security, the Grafana integration only enables read-only tools. Write tools are disabled and cannot be enabled. This means the agent can query and read data from your Grafana instance but cannot create, modify, or delete any Grafana resources such as dashboards, alerts, or annotations. For more information, see [Security in AWS DevOps Agent](https://docs.aws.amazon.com/devopsagent/latest/userguide/aws-devops-agent-security.html).
+To improve security, the Grafana integration only enables read-only tools. Write tools are disabled and cannot be enabled. This means the agent can query and read data from your Grafana instance but cannot create, modify, or delete any Grafana resources such as dashboards, alerts, or annotations. For more information, see [Security in AWS Ops Agent](https://docs.aws.amazon.com/devopsagent/latest/userguide/aws-devops-agent-security.html).
 
 ## Grafana requirements
 <a name="grafana-requirements"></a>
@@ -24,7 +24,7 @@ Grafana is registered at the AWS account level and shared among all Agent Spaces
 
 1. Sign in to the AWS Management Console
 
-1. Navigate to the AWS DevOps Agent console
+1. Navigate to the AWS Ops Agent console
 
 1. Go to the **Capability Providers** page (accessible from the side navigation)
 
@@ -54,7 +54,7 @@ Grafana is registered at the AWS account level and shared among all Agent Spaces
 
 After registering Grafana at the account level, you can connect it to individual Agent Spaces:
 
-1. In the AWS DevOps Agent console, select your Agent Space
+1. In the AWS Ops Agent console, select your Agent Space
 
 1. Go to the **Capabilities** tab
 
@@ -69,7 +69,7 @@ A single Agent Space can use more than one Grafana registration. To connect anot
 ## Configuring Grafana alert webhooks
 <a name="configuring-grafana-alert-webhooks"></a>
 
-You can configure Grafana to automatically trigger AWS DevOps Agent investigations when alerts fire by sending webhooks through Grafana contact points. For details on webhook authentication methods and credential management, see [Invoking DevOps Agent through Webhook](configuring-integrations-and-knowledge-invoking-devops-agent-through-webhook.md).
+You can configure Grafana to automatically trigger AWS Ops Agent investigations when alerts fire by sending webhooks through Grafana contact points. For details on webhook authentication methods and credential management, see [Invoking Ops Agent through Webhook](configuring-integrations-and-knowledge-invoking-devops-agent-through-webhook.md).
 
 If you lose the webhook secret, rotate the webhook to generate a new secret. The webhook URL does not change. For instructions on managing webhook credentials, see [Managing webhook credentials](configuring-integrations-and-knowledge-invoking-devops-agent-through-webhook.md#managing-webhook-credentials).
 
@@ -101,7 +101,7 @@ In your Grafana instance, navigate to **Alerting > Contact points > Notification
 {{ end }}
 ```
 
-This template formats Grafana alerts into the webhook payload structure expected by AWS DevOps Agent. It maps alert labels, annotations, and status into the appropriate fields, and copies every alert label into `data.metadata`. For more information about what the agent receives from `data`, see [Limitations](#limitations).
+This template formats Grafana alerts into the webhook payload structure expected by AWS Ops Agent. It maps alert labels, annotations, and status into the appropriate fields, and copies every alert label into `data.metadata`. For more information about what the agent receives from `data`, see [Limitations](#limitations).
 
 **Note:** This template processes only the first alert in a group. Grafana groups multiple firing alerts into a single notification by default. To ensure each alert is sent individually, configure your notification policies to group by `alertname`. Additionally, this template does not escape special JSON characters in label values or annotations. Ensure that alert labels and the `summary` annotation do not contain characters such as double quotes or newlines, which would produce invalid JSON.
 
@@ -112,7 +112,7 @@ This template formats Grafana alerts into the webhook payload structure expected
 
 1. Select **Webhook** as the integration type
 
-1. Set the **URL** to your AWS DevOps Agent webhook endpoint
+1. Set the **URL** to your AWS Ops Agent webhook endpoint
 
 1. Under **Optional Webhook settings**, configure the authentication headers based on your webhook type. See [Webhook authentication methods](configuring-integrations-and-knowledge-invoking-devops-agent-through-webhook.md#webhook-authentication-methods) for details.
 
@@ -131,7 +131,7 @@ This template formats Grafana alerts into the webhook payload structure expected
 
 1. Choose **Save policy**
 
-When a matching alert fires, Grafana will send the formatted payload to AWS DevOps Agent, which will start an investigation automatically.
+When a matching alert fires, Grafana will send the formatted payload to AWS Ops Agent, which will start an investigation automatically.
 
 ## Limitations
 <a name="limitations"></a>
@@ -144,11 +144,11 @@ When a matching alert fires, Grafana will send the formatted payload to AWS DevO
 <a name="amazon-managed-grafana-considerations"></a>
 
 If you are using [Amazon Managed Grafana](https://aws.amazon.com/grafana/) (AMG), be aware of the following limitations:
-+ **Webhook contact points are not supported** – AMG does not currently support webhook contact points in its alerting configuration. You cannot use AMG to send alert webhooks directly to AWS DevOps Agent. For details, see [Alerting contact points in Amazon Managed Grafana](https://docs.aws.amazon.com/grafana/latest/userguide/v9-alerting-explore-contacts.html).
-+ **Service account token expiration** – AMG service account tokens have a maximum expiration of 30 days. You will need to rotate tokens and update your Grafana registration in AWS DevOps Agent before they expire. See [Managing Grafana connections](#managing-grafana-connections) for how to update credentials. For details on AMG token limits, see [Service accounts in Amazon Managed Grafana](https://docs.aws.amazon.com/grafana/latest/userguide/service-accounts.html).
++ **Webhook contact points are not supported** – AMG does not currently support webhook contact points in its alerting configuration. You cannot use AMG to send alert webhooks directly to AWS Ops Agent. For details, see [Alerting contact points in Amazon Managed Grafana](https://docs.aws.amazon.com/grafana/latest/userguide/v9-alerting-explore-contacts.html).
++ **Service account token expiration** – AMG service account tokens have a maximum expiration of 30 days. You will need to rotate tokens and update your Grafana registration in AWS Ops Agent before they expire. See [Managing Grafana connections](#managing-grafana-connections) for how to update credentials. For details on AMG token limits, see [Service accounts in Amazon Managed Grafana](https://docs.aws.amazon.com/grafana/latest/userguide/service-accounts.html).
 
 ## Managing Grafana connections
 <a name="managing-grafana-connections"></a>
 + **Updating credentials** – If your service account token expires or needs to be updated, you can rotate it without deregistering. On the **Capability Providers** page, under **Currently registered**, choose **View all** on the **Grafana** card. In **Registrations**, select your Grafana registration, choose **Update** from the **Actions** menu, and enter the new token. Your Agent Space associations are preserved.
-+ **Viewing connected instances** – In the AWS DevOps Agent console, select your Agent Space and go to the Capabilities tab to view connected telemetry sources.
++ **Viewing connected instances** – In the AWS Ops Agent console, select your Agent Space and go to the Capabilities tab to view connected telemetry sources.
 + **Removing Grafana** – To disconnect Grafana from an Agent Space, select it in the Telemetry section and choose **Remove**. To completely remove the registration, remove it from all Agent Spaces first, then deregister from the Capability Providers page.

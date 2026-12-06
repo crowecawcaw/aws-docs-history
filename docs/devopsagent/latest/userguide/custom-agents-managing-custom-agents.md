@@ -11,7 +11,7 @@ You can edit a custom agent using the form or through Chat. The form lets you up
 
 **To edit a custom agent using the form:**
 
-1. Navigate to the **Agents** page in your DevOps Agent web app.
+1. Navigate to the **Agents** page in your Ops Agent web app.
 
 1. Choose the custom agent you want to edit.
 
@@ -58,7 +58,7 @@ The agent detail page shows a complete history of all invocations for a custom a
 
 **To view invocation history:**
 
-1. Navigate to the **Agents** page in your DevOps Agent web app.
+1. Navigate to the **Agents** page in your Ops Agent web app.
 
 1. Choose the custom agent you want to inspect.
 

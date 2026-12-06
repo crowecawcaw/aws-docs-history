@@ -2,7 +2,7 @@
 
 # Connecting Azure DevOps
 
-Azure DevOps integration enables AWS DevOps Agent to access repositories and pipeline execution history in your Azure DevOps organization. The agent can correlate code changes and deployments with operational incidents to help identify potential root causes.
+Azure DevOps integration enables AWS Ops Agent to access repositories and pipeline execution history in your Azure DevOps organization. The agent can correlate code changes and deployments with operational incidents to help identify potential root causes.
 
 **Note:** Azure DevOps pipelines can use source code from Azure Repos, GitHub, or Bitbucket. The Azure DevOps integration provides access to pipeline execution history regardless of the source provider. However, to access the actual source code during investigations, the repository must be connected separately through a supported integration such as [Connecting GitHub](connecting-to-cicd-pipelines-connecting-github.md). Source code in Bitbucket is not directly accessible through this integration.
 
@@ -12,7 +12,7 @@ This integration follows a two-step process: register Azure DevOps at the AWS ac
 <a name="prerequisites"></a>
 
 Before connecting Azure DevOps, ensure you have:
-+ Access to the AWS DevOps Agent console
++ Access to the AWS Ops Agent console
 + An Azure DevOps organization with at least one project containing a repository and pipeline history
 + Permissions to add users to your Azure DevOps organization
 + For Admin Consent method: an account with permission to perform admin consent in Microsoft Entra ID
@@ -28,7 +28,7 @@ The Admin Consent method uses a consent-based flow with the AWS DevOps Agent man
 ### Step 1: Start the registration
 <a name="step-1-start-the-registration"></a>
 
-1. Open the AWS DevOps Agent console at [https://console.aws.amazon.com/aidevops/home](https://console.aws.amazon.com/aidevops/home).
+1. Open the AWS Ops Agent console at [https://console.aws.amazon.com/aidevops/home](https://console.aws.amazon.com/aidevops/home).
 
 1. In the navigation pane, choose **Capability Providers**.
 
@@ -52,7 +52,7 @@ The Admin Consent method uses a consent-based flow with the AWS DevOps Agent man
 
 1. Sign in with an account belonging to the same Azure tenant
 
-1. After authorization, you are redirected back to the AWS DevOps Agent console with a success status
+1. After authorization, you are redirected back to the AWS Ops Agent console with a success status
 
 ### Step 4: Grant access in Azure DevOps
 <a name="step-4-grant-access-in-azure-devops"></a>
@@ -67,7 +67,7 @@ App Registration is shared between Azure Resources and Azure DevOps. If you have
 ### Step 1: Start the ADO App Registration
 <a name="step-1-start-the-ado-app-registration"></a>
 
-1. In the AWS DevOps Agent console, go to the **Capability Providers** page
+1. In the AWS Ops Agent console, go to the **Capability Providers** page
 
 1. In the **Available** section, find the **Azure Cloud** card and choose **Register**
 
@@ -96,12 +96,12 @@ Fill in the registration form with:
 ### Step 4: Create the IAM role
 <a name="step-4-create-the-iam-role"></a>
 
-An IAM role will be automatically created when you submit the registration through the console. It permits AWS DevOps Agent to assume credentials and invoke `sts:GetWebIdentityToken`.
+An IAM role will be automatically created when you submit the registration through the console. It permits AWS Ops Agent to assume credentials and invoke `sts:GetWebIdentityToken`.
 
 ### Step 5: Complete the registration
 <a name="step-5-complete-the-registration"></a>
 
-1. Confirm the configuration in the AWS DevOps Agent console
+1. Confirm the configuration in the AWS Ops Agent console
 
 1. Choose **Submit** to complete the registration
 
@@ -134,7 +134,7 @@ After registration, grant the application access to your Azure DevOps organizati
 
 After registering Azure DevOps at the account level, associate specific projects with your Agent Spaces:
 
-1. In the AWS DevOps Agent console, select your Agent Space
+1. In the AWS Ops Agent console, select your Agent Space
 
 1. Go to the **Capabilities** tab
 

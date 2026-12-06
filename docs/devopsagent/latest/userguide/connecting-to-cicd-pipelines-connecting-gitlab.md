@@ -2,7 +2,7 @@
 
 # Connecting GitLab
 
-GitLab integration enables AWS DevOps Agent to monitor deployments from GitLab Pipelines to inform causal investigations during incident response. This integration follows a two-step process: account-level registration of GitLab, followed by connecting specific projects to individual Agent Spaces.
+GitLab integration enables AWS Ops Agent to monitor deployments from GitLab Pipelines to inform causal investigations during incident response. This integration follows a two-step process: account-level registration of GitLab, followed by connecting specific projects to individual Agent Spaces.
 
 ## Registering GitLab (account-level)
 <a name="registering-gitlab-account-level"></a>
@@ -14,7 +14,7 @@ GitLab is registered at the AWS account level and shared among all Agent Spaces 
 
 1. Sign in to the AWS Management Console
 
-1. Navigate to the AWS DevOps Agent console
+1. Navigate to the AWS Ops Agent console
 
 1. Go to the **Capability Providers** page (accessible from the side navigation)
 
@@ -36,7 +36,7 @@ On the GitLab registration page, configure the following:
 #### Private connectivity for GitLab Self-Managed
 <a name="private-connectivity-for-gitlab-self-managed"></a>
 
-**Connect to endpoint using a private connection** – If your GitLab Self-Managed instance isn't reachable over the public internet, select this option to have AWS DevOps Agent reach it through a private connection to your VPC. Create the private connection before you register GitLab, then select the existing connection here. For more information, see [Connecting to privately hosted tools](configuring-integrations-and-knowledge-connecting-to-privately-hosted-tools.md).
+**Connect to endpoint using a private connection** – If your GitLab Self-Managed instance isn't reachable over the public internet, select this option to have AWS Ops Agent reach it through a private connection to your VPC. Create the private connection before you register GitLab, then select the existing connection here. For more information, see [Connecting to privately hosted tools](configuring-integrations-and-knowledge-connecting-to-privately-hosted-tools.md).
 
 **Access token** – Provide a GitLab personal access token:
 
@@ -49,13 +49,13 @@ On the GitLab registration page, configure the following:
    + `read_virtual_registry` – Required to access virtual registry information
    + `read_registry` – Required to access registry information
    + `api` – Required for read and write API access
-   + `self_rotate` - Required for rotating tokens. This feature is currently unsupported by AWS DevOps Agent but will be supported at a later date. Adding now prevents the need to create a new token in the future.
+   + `self_rotate` - Required for rotating tokens. This feature is currently unsupported by AWS Ops Agent but will be supported at a later date. Adding now prevents the need to create a new token in the future.
 
 1. Set the token expiration to a maximum of 365 days from the current date
 
 1. Copy the generated token
 
-1. Return to the AWS DevOps Agent console
+1. Return to the AWS Ops Agent console
 
 1. Paste the token into the "Access Token" field
 
@@ -71,7 +71,7 @@ Choose **Next** to review your configuration, then choose **Submit** to complete
 
 After registering GitLab at the account level, you can connect specific projects to individual Agent Spaces:
 
-1. In the AWS DevOps Agent console, select your Agent Space
+1. In the AWS Ops Agent console, select your Agent Space
 
 1. Go to the **Capabilities** tab
 
@@ -85,7 +85,7 @@ After registering GitLab at the account level, you can connect specific projects
 
 1. Choose **Save**
 
-AWS DevOps Agent monitors these projects for deployments from GitLab Pipelines to inform causal investigations. A single Agent Space can use projects from multiple registrations. To add projects from another registration, repeat these steps.
+AWS Ops Agent monitors these projects for deployments from GitLab Pipelines to inform causal investigations. A single Agent Space can use projects from multiple registrations. To add projects from another registration, repeat these steps.
 
 ## Configuring Code Review and Automated Testing
 <a name="configuring-code-review-and-automated-testing"></a>
@@ -94,8 +94,8 @@ When you select projects in the GitLab connection step, they are automatically a
 
 The Code Review and Automated Testing configuration includes:
 + **Capabilities** — Choose code review and automated testing capabilities for each project. The section provides two per-project settings:
-  + **Auto trigger change review** — When enabled for a project, DevOps Agent automatically runs [Code Change Risk Analysis](code-change-risk-analysis-reviewing-code-changes.md) each time a merge request is opened or updated. Review findings appear as inline comments on the merge request. This is enabled by default for all connected projects.
-  + **Automatic verification testing** — When enabled for a project, DevOps Agent builds, runs, and tests your code changes in a managed verification environment during code reviews. This provides functional validation beyond static analysis. For more information, see [Automatic verification testing](code-change-risk-analysis-reviewing-code-changes.md#automatic-verification-testing). This is enabled by default for all connected projects.
+  + **Auto trigger change review** — When enabled for a project, Ops Agent automatically runs [Code Change Risk Analysis](code-change-risk-analysis-reviewing-code-changes.md) each time a merge request is opened or updated. Review findings appear as inline comments on the merge request. This is enabled by default for all connected projects.
+  + **Automatic verification testing** — When enabled for a project, Ops Agent builds, runs, and tests your code changes in a managed verification environment during code reviews. This provides functional validation beyond static analysis. For more information, see [Automatic verification testing](code-change-risk-analysis-reviewing-code-changes.md#automatic-verification-testing). This is enabled by default for all connected projects.
 + **Project list** — Shows all projects you selected during the connection step. Use the search field to filter projects by name. Each project has independent checkboxes for both capabilities.
 + **Verification environment** (optional) — In **Advanced settings**, associate each project with a Release Management environment when automatic verification testing requires access to private resources in your VPC. The environment contains the private connection and runtime role that the verification testing environment uses.
 
@@ -135,7 +135,7 @@ To associate an environment:
 The **Verification environment** field appears only for projects with **Automatic verification testing** enabled. To use a different VPC for a project, create another environment and associate it with that project.
 
 **Note**  
-** A private connection selected when registering GitLab Self-Managed allows DevOps Agent to reach the GitLab instance. A private connection in a Release Management environment allows the code-review verification testing environment to reach private resources needed to build and test your code. Configure each connection for its respective purpose.
+** A private connection selected when registering GitLab Self-Managed allows Ops Agent to reach the GitLab instance. A private connection in a Release Management environment allows the code-review verification testing environment to reach private resources needed to build and test your code. Configure each connection for its respective purpose.
 
 ### Advanced settings: trigger filters
 <a name="advanced-settings-trigger-filters"></a>
@@ -197,7 +197,7 @@ You can register GitLab successfully, but one or more projects that you expect t
 
 **Cause**
 
-For a Personal connection, AWS DevOps Agent lists projects where the access token's user is a member. A project does not appear if that user is not a member, even if the user can view the project through another GitLab access path.
+For a Personal connection, AWS Ops Agent lists projects where the access token's user is a member. A project does not appear if that user is not a member, even if the user can view the project through another GitLab access path.
 
 **Resolution**
 + Confirm that the access token's user is a member of each project that you want to connect.
@@ -223,5 +223,5 @@ The token cannot read the selected project, or GitLab is temporarily throttling 
 ## Managing GitLab connections
 <a name="managing-gitlab-connections"></a>
 + **Updating access token** – If your access token expires or needs to be updated, you can rotate it without deregistering. On the **Capability Providers** page, under **Currently registered**, choose **View all** on the **GitLab** card. In **Registrations**, select your GitLab registration, choose **Update** from the **Actions** menu, and enter the new token. Your Agent Space associations and project connections are preserved.
-+ **Viewing connected projects** – In the AWS DevOps Agent console, select your Agent Space and go to the Capabilities tab to view connected projects in the Pipeline section.
++ **Viewing connected projects** – In the AWS Ops Agent console, select your Agent Space and go to the Capabilities tab to view connected projects in the Pipeline section.
 + **Removing GitLab connection** – To disconnect GitLab projects from an Agent Space, select the connection in the Pipeline section and choose **Remove**. To remove the GitLab registration completely, remove it from all Agent Spaces first, then delete the registration at the account level.

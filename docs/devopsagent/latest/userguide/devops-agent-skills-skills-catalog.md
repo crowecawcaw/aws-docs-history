@@ -2,9 +2,9 @@
 
 # Skills Catalog
 
-The AWS DevOps Agent Skills Catalog, available in the DevOps Agent web app, lists published skills, such as skills that investigate AWS Health events or check service quotas. The skills come from the [AWS DevOps Agent Tools repository](https://github.com/aws/tools-for-devops-agent) on the GitHub website. You can add a skill to your Agent Space without a GitHub account or a zip file. Agents use it the same way they use the skills that you create.
+The AWS Ops Agent Skills Catalog, available in the Ops Agent web app, lists published skills, such as skills that investigate AWS Health events or check service quotas. The skills come from the [AWS DevOps Agent Tools repository](https://github.com/aws/tools-for-devops-agent) on the GitHub website. You can add a skill to your Agent Space without a GitHub account or a zip file. Agents use it the same way they use the skills that you create.
 
-When you add a skill, AWS DevOps Agent copies it into your Agent Space as a *catalog skill*. Its name, description, files, and agent types come from the Skills Catalog, and you can't edit them. You can activate, deactivate, and delete it, and you can sync it to the current version in the Skills Catalog. Catalog skills don't count toward the limit of 200 user-created skills in an Agent Space.
+When you add a skill, AWS Ops Agent copies it into your Agent Space as a *catalog skill*. Its name, description, files, and agent types come from the Skills Catalog, and you can't edit them. You can activate, deactivate, and delete it, and you can sync it to the current version in the Skills Catalog. Catalog skills don't count toward the limit of 200 user-created skills in an Agent Space.
 
 ## Browsing the Skills Catalog
 <a name="browsing-the-skills-catalog"></a>
@@ -17,7 +17,7 @@ You can search the Skills Catalog and read a skill's files before you add it.
 
 **To browse the Skills Catalog:**
 
-1. On the **Knowledge** page in the DevOps Agent web app, choose the **Skills** tab.
+1. On the **Knowledge** page in the Ops Agent web app, choose the **Skills** tab.
 
 1. Next to **Add skill**, choose **Browse catalog**. The **Skills Catalog** tab opens.
 
@@ -30,6 +30,7 @@ You can search the Skills Catalog and read a skill's files before you add it.
 You can also open the Skills Catalog by choosing **Add skill** and then **Browse catalog**.
 
 Each skill in the Skills Catalog shows its tier, which says who maintains the skill:
++ **AWS Support managed** – AWS Support maintains and supports the skill.
 + **Partner-managed** – A partner maintains the skill.
 + **Community** – A member of the community contributed the skill.
 
@@ -40,7 +41,7 @@ If your operator role doesn't have the catalog actions, the **Skills Catalog** t
 ## Adding a skill to your Agent Space
 <a name="adding-a-skill-to-your-agent-space"></a>
 
-Before you add a skill, check what it needs to work. Some skills need more AWS Identity and Access Management (IAM) permissions in the roles that AWS DevOps Agent uses to access your accounts. Others need an integration, such as a Model Context Protocol (MCP) server. To find out what a skill needs, read its README.md file, or its SKILL.md file if it has no README.md. If you haven't set up what a skill needs yet, you can add it as inactive.
+Before you add a skill, check what it needs to work. Some skills need more AWS Identity and Access Management (IAM) permissions in the roles that AWS Ops Agent uses to access your accounts. Others need an integration, such as a Model Context Protocol (MCP) server. To find out what a skill needs, read its README.md file, or its SKILL.md file if it has no README.md. If you haven't set up what a skill needs yet, you can add it as inactive.
 
 **To add a skill to your Agent Space:**
 
@@ -55,7 +56,7 @@ Your Agent Space can have one copy of each catalog skill. If you delete your cop
 ## How agents use catalog skills
 <a name="how-agents-use-catalog-skills"></a>
 
-Agents use a catalog skill only after you add it to your Agent Space, and only while it's active and targets their agent type. They don't browse the Skills Catalog. To check a skill's agent types before you add it, choose **Details**. For more information about how agents use skills, see [DevOps Agent Skills](about-aws-devops-agent-devops-agent-skills-index.md).
+Agents use a catalog skill only after you add it to your Agent Space, and only while it's active and targets their agent type. They don't browse the Skills Catalog. To check a skill's agent types before you add it, choose **Details**. For more information about how agents use skills, see [Ops Agent Skills](about-aws-devops-agent-devops-agent-skills-index.md).
 
 Your Agent Space can also have another skill with the same name, such as a copy that you imported from GitHub. Agents might use only one of them, so delete the copy that you don't need.
 
@@ -69,6 +70,6 @@ To read a catalog skill's files, choose the skill. It opens in its own tab, whic
 ## Syncing catalog skills
 <a name="syncing-catalog-skills"></a>
 
-Syncing updates a catalog skill to its current version in the Skills Catalog. Catalog skills don't update automatically. To sync one, choose **Sync** on the skill's row. AWS DevOps Agent replaces the skill's files, name, description, and agent types with those of the current version. The skill keeps its status. If the skill is already up to date, nothing changes.
+Syncing updates a catalog skill to its current version in the Skills Catalog. Catalog skills don't update automatically. To sync one, choose **Sync** on the skill's row. AWS Ops Agent replaces the skill's files, name, description, and agent types with those of the current version. The skill keeps its status. If the skill is already up to date, nothing changes.
 
 If the Skills Catalog no longer lists a skill that you added, the skill stays in your Agent Space and keeps working. You can't sync it, and its row has no **Latest source on GitHub** link. If you delete the skill, you can't add it again.

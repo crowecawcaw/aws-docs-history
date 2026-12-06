@@ -2,7 +2,7 @@
 
 # Troubleshooting private connections
 
-This page describes common problems you might encounter when creating or using a [private connection](configuring-integrations-and-knowledge-connecting-to-privately-hosted-tools.md) for AWS DevOps Agent, and how to resolve them. Each section describes a symptom, the most likely causes, and the steps to fix it.
+This page describes common problems you might encounter when creating or using a [private connection](configuring-integrations-and-knowledge-connecting-to-privately-hosted-tools.md) for AWS Ops Agent, and how to resolve them. Each section describes a symptom, the most likely causes, and the steps to fix it.
 
 For an overview of how private connections work, see [Connecting to privately hosted tools](configuring-integrations-and-knowledge-connecting-to-privately-hosted-tools.md).
 
@@ -38,7 +38,7 @@ After you create a private connection, the console shows the status as **Connect
 
 **Cause**
 
-Create failed most often results from a configuration problem in the request or in your VPC, rather than a service error. When a connection has a failed status, AWS DevOps Agent describes the reason in the `failureMessage` field, so read that field before you work through the checklist.
+Create failed most often results from a configuration problem in the request or in your VPC, rather than a service error. When a connection has a failed status, AWS Ops Agent describes the reason in the `failureMessage` field, so read that field before you work through the checklist.
 
 **Resolution**
 
@@ -80,7 +80,7 @@ The private connection reaches the **Active** state, but when you register a cap
 
 **Cause**
 
-A private connection reaching **Active** confirms that the network path to your VPC is established. It doesn't confirm that your target service is answering on the expected address and port. When you register a capability provider, AWS DevOps Agent validates that the endpoint is reachable and responding, and this is where a misconfigured target surfaces. The message tells you which layer failed:
+A private connection reaching **Active** confirms that the network path to your VPC is established. It doesn't confirm that your target service is answering on the expected address and port. When you register a capability provider, AWS Ops Agent validates that the endpoint is reachable and responding, and this is where a misconfigured target surfaces. The message tells you which layer failed:
 + A **timed out** message means the connection never reached a listening service. A registration that runs soon after the connection reaches **Active** can time out while the data path becomes ready. The service calls this timeout transient and asks you to retry. A timeout that continues after you retry usually means that the connection's port ranges don't include the endpoint's port, that the host address or DNS resolution is wrong, or that a security group is blocking the traffic.
 + A **connection was interrupted** message means the connection was reset or dropped, typically by a TLS handshake failure or the service closing the connection.
 + An **unable to access tools** message means the endpoint responded but rejected the request. This is usually an authorization or provider-side error rather than a network problem.
@@ -128,7 +128,7 @@ Registering or using a capability provider fails with a certificate error. The w
 
 **Cause**
 
-AWS DevOps Agent couldn't validate the certificate chain that your service presented. The common causes are a certificate issued by a private or internal certificate authority (CA), a chain that's missing its intermediate certificates, an expired certificate in the chain, or a certificate that doesn't cover the hostname in your endpoint URL.
+AWS Ops Agent couldn't validate the certificate chain that your service presented. The common causes are a certificate issued by a private or internal certificate authority (CA), a chain that's missing its intermediate certificates, an expired certificate in the chain, or a certificate that doesn't cover the hostname in your endpoint URL.
 
 **Note**  
 ** These messages ask for a certificate from a publicly trusted CA, but a private CA is supported. Supply the chain on the private connection, as described in the resolution steps.
@@ -158,7 +158,7 @@ You registered an OAuth-based MCP server (Client Credentials or 3LO) or a remote
 
 **Cause**
 
-For OAuth-based capability providers, AWS DevOps Agent calls two endpoints: the **target URL** (the MCP server or remote agent endpoint) and the **exchange URL** (the OAuth token exchange endpoint). When you select a single private connection, it applies to *both* endpoints. If the two endpoints are reachable only through different network paths, a single private connection can't route to both.
+For OAuth-based capability providers, AWS Ops Agent calls two endpoints: the **target URL** (the MCP server or remote agent endpoint) and the **exchange URL** (the OAuth token exchange endpoint). When you select a single private connection, it applies to *both* endpoints. If the two endpoints are reachable only through different network paths, a single private connection can't route to both.
 
 **Resolution**
 + If both endpoints are reachable through the same path, ensure the private connection's host address can route to both the MCP server or remote agent endpoint and the token exchange endpoint.
@@ -173,7 +173,7 @@ Deleting a private connection fails with `Private connection '<name>' is in use 
 
 **Cause**
 
-A private connection can't be deleted while a registered capability provider still references it. AWS DevOps Agent refuses the deletion before it removes any resources, so your connection stays in its current state.
+A private connection can't be deleted while a registered capability provider still references it. AWS Ops Agent refuses the deletion before it removes any resources, so your connection stays in its current state.
 
 **Resolution**
 
@@ -192,19 +192,19 @@ You expected the managed resource gateway and its ENIs to be removed, but they s
 
 **Cause**
 
-The managed resource gateway and ENIs are removed only when you delete the private connection through AWS DevOps Agent. The most common reasons they remain are that `DeletePrivateConnection` was never actually called, or that the `AWSAIDevOpsManaged` tag was removed from the managed resources so deletion can't proceed.
+The managed resource gateway and ENIs are removed only when you delete the private connection through AWS Ops Agent. The most common reasons they remain are that `DeletePrivateConnection` was never actually called, or that the `AWSAIDevOpsManaged` tag was removed from the managed resources so deletion can't proceed.
 
 **Important**  
-** AWS DevOps Agent tags the resources it manages (the resource gateway and its ENIs) with `AWSAIDevOpsManaged`. The service-linked role can act only on resources that carry this tag, so ** do not remove or modify the `AWSAIDevOpsManaged` tag **. If the tag is missing, `DeletePrivateConnection` can't clean up the resources and deletion fails.
+** AWS Ops Agent tags the resources it manages (the resource gateway and its ENIs) with `AWSAIDevOpsManaged`. The service-linked role can act only on resources that carry this tag, so ** do not remove or modify the `AWSAIDevOpsManaged` tag **. If the tag is missing, `DeletePrivateConnection` can't clean up the resources and deletion fails.
 
 **Resolution**
-+ **Delete the connection through AWS DevOps Agent.** Use the console (**Capability providers** > **Private connections** > **Actions** > **Remove**) or the CLI:
++ **Delete the connection through AWS Ops Agent.** Use the console (**Capability providers** > **Private connections** > **Actions** > **Remove**) or the CLI:
 
 ``` aws devops-agent delete-private-connection \ --name my-mcp-tool-connection ```
 
-The status changes to `DELETE_IN_PROGRESS` while AWS DevOps Agent removes the managed resource gateway and ENIs from your VPC.
+The status changes to `DELETE_IN_PROGRESS` while AWS Ops Agent removes the managed resource gateway and ENIs from your VPC.
 + **If deletion fails, confirm the `AWSAIDevOpsManaged` tag is still present.** If the tag was removed from the resource gateway or its ENIs, re-apply it to those resources, then run the deletion again.
-+ **Don't try to delete the managed resource gateway directly.** The resource gateway is read-only in your account and is fully managed by AWS DevOps Agent, and you can't delete it yourself through Amazon VPC Lattice. Deleting the private connection is what triggers its removal.
++ **Don't try to delete the managed resource gateway directly.** The resource gateway is read-only in your account and is fully managed by AWS Ops Agent, and you can't delete it yourself through Amazon VPC Lattice. Deleting the private connection is what triggers its removal.
 + If you deleted the private connection, the tag is present, and the resource gateway or ENIs still remain after deletion completes, contact AWS Support to reconcile the resources.
 
 ## Requesting help
@@ -218,4 +218,4 @@ If you work through the relevant section for your issue and the problem persists
 + [Configuring firewall rules for private connections](configuring-integrations-and-knowledge-connecting-to-privately-hosted-tools.md#configuring-firewall-rules-for-private-connections)
 + [VPC Endpoints (AWS PrivateLink)](aws-devops-agent-security-vpc-endpoints-aws-privatelink.md)
 + [Connecting MCP Servers](configuring-integrations-and-knowledge-connecting-mcp-servers.md)
-+ [AWS DevOps Agent Security](aws-devops-agent-security.md)
++ [AWS Ops Agent Security](aws-devops-agent-security.md)

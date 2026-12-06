@@ -1,8 +1,8 @@
 
 
-# DevOps Agent IAM permissions
+# Ops Agent IAM permissions
 
-AWS DevOps Agent uses service-specific AWS Identity and Access Management (IAM) actions to control access to its features and capabilities. These actions determine what users can do within the AWS DevOps Agent console and Operator Web App. This is separate from the AWS service API permissions that the agent itself uses to investigate your resources.
+AWS Ops Agent uses service-specific AWS Identity and Access Management (IAM) actions to control access to its features and capabilities. These actions determine what users can do within the AWS Ops Agent console and Operator Web App. This is separate from the AWS service API permissions that the agent itself uses to investigate your resources.
 
 For more information about limiting agent access, see [Limiting Agent Access in an AWS Account](aws-devops-agent-security-limiting-agent-access-in-an-aws-account.md).
 
@@ -127,12 +127,12 @@ These actions control the ability to add and manage assets in an Agent Space, in
 + **aidevops:UpdateAssetFile** – Allows users to replace the content or metadata of an existing file in an asset.
 + **aidevops:DeleteAssetFile** – Allows users to remove a single file from an asset.
 + **aidevops:ListAssetFiles** – Allows users to list the files within an asset.
-+ **aidevops:ListAssetTypes** – Allows users to list the asset types supported by AWS DevOps Agent. This action is not scoped to a specific Agent Space and requires `Resource: "*"`.
++ **aidevops:ListAssetTypes** – Allows users to list the asset types supported by AWS Ops Agent. This action is not scoped to a specific Agent Space and requires `Resource: "*"`.
 
 ## Catalog actions
 <a name="catalog-actions"></a>
 
-These actions control access to the AWS DevOps Agent Skills Catalog. In these action names, a capability is an item in the catalog, such as a skill. The Skills Catalog uses `aidevops:ListCatalogCapabilities`, `aidevops:GetCatalogCapability`, and `aidevops:ListCatalogCapabilityFiles`, but not `aidevops:ListCatalogCapabilityTypes`. The actions aren't scoped to a specific Agent Space and require `Resource: "*"`. To add skills from the Skills Catalog to an Agent Space, you also need `aidevops:CreateAsset`, and to sync them, `aidevops:UpdateAsset`. For more information, see [Skills Catalog](devops-agent-skills-skills-catalog.md).
+These actions control access to the AWS Ops Agent Skills Catalog. In these action names, a capability is an item in the catalog, such as a skill. The Skills Catalog uses `aidevops:ListCatalogCapabilities`, `aidevops:GetCatalogCapability`, and `aidevops:ListCatalogCapabilityFiles`, but not `aidevops:ListCatalogCapabilityTypes`. The actions aren't scoped to a specific Agent Space and require `Resource: "*"`. To add skills from the Skills Catalog to an Agent Space, you also need `aidevops:CreateAsset`, and to sync them, `aidevops:UpdateAsset`. For more information, see [Skills Catalog](devops-agent-skills-skills-catalog.md).
 + **aidevops:GetCatalogCapability** – Allows users to retrieve a capability and its files from the catalog.
 + **aidevops:ListCatalogCapabilities** – Allows users to list the capabilities in the catalog.
 + **aidevops:ListCatalogCapabilityFiles** – Allows users to list the files in a capability from the catalog.
@@ -189,7 +189,7 @@ To set the IAM role of an access profile, you also need `iam:PassRole`. For the 
 <a name="usage-and-monitoring-actions"></a>
 
 These actions control access to usage information:
-+ **aidevops:GetAccountUsage** – Allows users to view the AWS DevOps Agent monthly quota for investigation hours, prevention evaluation hours, and chat requests, as well as the current month's usage.
++ **aidevops:GetAccountUsage** – Allows users to view the AWS Ops Agent monthly quota for investigation hours, prevention evaluation hours, and chat requests, as well as the current month's usage.
 
 ## Common IAM policy examples
 <a name="common-iam-policy-examples"></a>
@@ -197,7 +197,7 @@ These actions control access to usage information:
 ### Administrator policy
 <a name="administrator-policy"></a>
 
-This policy grants full access to all AWS DevOps Agent features:
+This policy grants full access to all AWS Ops Agent features:
 
 ```
 {
@@ -317,10 +317,39 @@ This policy grants view-only access to investigations and recommendations:
 }
 ```
 
-## Using service-linked roles for AWS DevOps Agent
-<a name="using-service-linked-roles-for-aws-devops-agent"></a>
+### Prevent principals from creating constellation connections
+<a name="prevent-principals-from-creating-constellation-connections"></a>
 
-AWS DevOps Agent uses AWS Identity and Access Management (IAM) [service-linked roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/using-service-linked-roles.html). A service-linked role is a unique type of IAM role that is linked directly to AWS DevOps Agent. Service-linked roles are predefined by AWS DevOps Agent and include all the permissions that the service requires to call other AWS services on your behalf.
+The `aidevops:ServiceType` condition key filters association operations by the type of service in the association. For Agent Space Constellations connections, the value is `agentspace`. Condition values are case-sensitive.
+
+To prevent principals from creating constellation connections, deny `aidevops:AssociateService` when `aidevops:ServiceType` is `agentspace`. The key also applies to `aidevops:GetAssociation`, `aidevops:UpdateAssociation`, `aidevops:DisassociateService`, and `aidevops:ListWebhooks`. It doesn't apply to `aidevops:ListAssociations`.
+
+The following JSON policy denies the operation that creates a connection:
+
+```
+{
+  "Version": "2012-10-17",		 	 	 		 	 	 
+  "Statement": [
+    {
+      "Effect": "Deny",
+      "Action": "aidevops:AssociateService",
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aidevops:ServiceType": "agentspace"
+        }
+      }
+    }
+  ]
+}
+```
+
+For more information about Agent Space Constellations, see [Agent Space Constellations](configuring-integrations-and-knowledge-agent-space-constellations-index.md).
+
+## Using service-linked roles for AWS Ops Agent
+<a name="using-service-linked-roles-for-aws-ops-agent"></a>
+
+AWS Ops Agent uses AWS Identity and Access Management (IAM) [service-linked roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/using-service-linked-roles.html). A service-linked role is a unique type of IAM role that is linked directly to AWS Ops Agent. Service-linked roles are predefined by AWS Ops Agent and include all the permissions that the service requires to call other AWS services on your behalf.
 
 ### Service-linked role permissions
 <a name="service-linked-role-permissions"></a>
@@ -340,7 +369,7 @@ The role uses the managed policy `AWSServiceRoleForAIDevOpsPolicy` with the foll
 ### Creating the service-linked role
 <a name="creating-the-service-linked-role"></a>
 
-You don't need to manually create the `AWSServiceRoleForAIDevOps` service-linked role. When you start using AWS DevOps Agent, the service creates the service-linked role for you.
+You don't need to manually create the `AWSServiceRoleForAIDevOps` service-linked role. When you start using AWS Ops Agent, the service creates the service-linked role for you.
 
 To allow the service to create the role on your behalf, you must have the `iam:CreateServiceLinkedRole` permission. We recommend scoping this permission with an `iam:AWSServiceName` condition for `aidevops.amazonaws.com` to follow the principle of least privilege. For more information, see [Service-linked role permissions](https://docs.aws.amazon.com/IAM/latest/UserGuide/using-service-linked-roles.html#service-linked-role-permissions).
 
@@ -352,14 +381,14 @@ You cannot edit the `AWSServiceRoleForAIDevOps` service-linked role. After the r
 ### Deleting the service-linked role
 <a name="deleting-the-service-linked-role"></a>
 
-If you no longer need to use AWS DevOps Agent, we recommend that you delete the `AWSServiceRoleForAIDevOps` service-linked role. Before you can delete the role, you must first remove any private connections configured in your Agent Space. Deleting the service-linked role does not automatically remove VPC Lattice resource gateways tagged with `AWSAIDevOpsManaged` that were previously created by the service. You should delete these resource gateways manually if they are no longer needed. For more information, see [Deleting a service-linked role](https://docs.aws.amazon.com/IAM/latest/UserGuide/using-service-linked-roles.html#delete-service-linked-role).
+If you no longer need to use AWS Ops Agent, we recommend that you delete the `AWSServiceRoleForAIDevOps` service-linked role. Before you can delete the role, you must first remove any private connections configured in your Agent Space. Deleting the service-linked role does not automatically remove VPC Lattice resource gateways tagged with `AWSAIDevOpsManaged` that were previously created by the service. You should delete these resource gateways manually if they are no longer needed. For more information, see [Deleting a service-linked role](https://docs.aws.amazon.com/IAM/latest/UserGuide/using-service-linked-roles.html#delete-service-linked-role).
 
-## AWS Managed policies for AWS DevOps Agent
-<a name="aws-managed-policies-for-aws-devops-agent"></a>
+## AWS Managed policies for AWS Ops Agent
+<a name="aws-managed-policies-for-aws-ops-agent"></a>
 
 AWS addresses many common use cases by providing standalone IAM policies that are created and administered by AWS. These AWS managed policies grant necessary permissions for common use cases so that you can avoid having to investigate what permissions are needed. For more information, see [AWS managed policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html#aws-managed-policies) in the \_IAM User Guide\_.
 
-The following AWS managed policies, which you can attach to users in your account, are specific to AWS DevOps Agent.
+The following AWS managed policies, which you can attach to users in your account, are specific to AWS Ops Agent.
 
 ### AIDevOpsAgentReadOnlyAccess
 <a name="aidevopsagentreadonlyaccess"></a>
@@ -636,11 +665,11 @@ Provides access to use the AWS DevOps operator web app for an Agent Space.
 ### AIDevOpsChannelAccessPolicy
 <a name="aidevopschannelaccesspolicy"></a>
 
-With this policy, you can chat with AWS DevOps Agent from a Slack channel and manage investigations for your [Agent Spaces](about-aws-devops-agent-what-are-devops-agent-spaces.md).
+With this policy, you can chat with AWS Ops Agent from a Slack channel and manage investigations for your [Agent Spaces](about-aws-devops-agent-what-are-devops-agent-spaces.md).
 
-Attach this policy to the AWS Identity and Access Management (IAM) role of a Slack channel that uses bidirectional communication. When you associate the channel and choose **Auto-create a new DevOps Agent role**, the console attaches this policy to the role. For instructions on connecting Slack, see [Connecting Slack](connecting-to-ticketing-and-chat-connecting-slack.md).
+Attach this policy to the AWS Identity and Access Management (IAM) role of a Slack channel that uses bidirectional communication. When you associate the channel and choose **Auto-create a new Ops Agent role**, the console attaches this policy to the role. For instructions on connecting Slack, see [Connecting Slack](connecting-to-ticketing-and-chat-connecting-slack.md).
 
-When you send a message in the channel, AWS DevOps Agent assumes the role. It sets the `AgentSpaceId` session tag to the ID of the Agent Space that the channel is associated with.
+When you send a message in the channel, AWS Ops Agent assumes the role. It sets the `AgentSpaceId` session tag to the ID of the Agent Space that the channel is associated with.
 
 If you choose **Assign an existing role**, or if you create a role from the policy template, attach this policy to the role yourself. You can also add both statements of this policy to the permissions policy of the role.
 
@@ -648,8 +677,8 @@ If you choose **Assign an existing role**, or if you create a role from the poli
 <a name="permissions-details"></a>
 
 This policy includes the following statements:
-+ `AllowChatActions` – You can start a chat and send messages to AWS DevOps Agent from the channel.
-+ `AllowAgentSpaceActions` – AWS DevOps Agent can read and manage items in the Agent Space when it answers your message.
++ `AllowChatActions` – You can start a chat and send messages to AWS Ops Agent from the channel.
++ `AllowAgentSpaceActions` – AWS Ops Agent can read and manage items in the Agent Space when it answers your message.
 
 The `AllowAgentSpaceActions` statement covers the following Agent Space items:
 + Assets
@@ -729,7 +758,7 @@ The following JSON shows the policy document of `AIDevOpsChannelAccessPolicy`:
 }
 ```
 
-The policy document uses the following IAM policy variables. IAM replaces each variable with its value when AWS DevOps Agent uses the role, so keep the variables as they are when you copy the statements.
+The policy document uses the following IAM policy variables. IAM replaces each variable with its value when AWS Ops Agent uses the role, so keep the variables as they are when you copy the statements.
 + `${aws:PrincipalTag/AgentSpaceId}` – The value of the `AgentSpaceId` session tag, which is the ID of the Agent Space of the channel.
 + `${aws:PrincipalAccount}` – The ID of the AWS account that owns the role.
 
@@ -1744,6 +1773,60 @@ Provides permissions required by the AWS DevOps Agent to conduct investigations 
   ]
 }
 ```
+
+### AIDevOpsConstellationAccessPolicy
+<a name="aidevopsconstellationaccesspolicy"></a>
+
+Provides permissions required by AWS DevOps Agent to coordinate with Agent Spaces connected through Agent Space Constellations. Attach this policy to the *constellation role* of an Agent Space, which is the IAM role that AWS DevOps Agent assumes when that Agent Space calls a connected Agent Space. For more information about the constellation role, see [Connecting Agent Spaces in a constellation](agent-space-constellations-connecting-agent-spaces-in-a-constellation.md).
+
+The following JSON policy document grants the AWS Ops Agent operations that connected Agent Spaces use to coordinate investigations:
+
+```
+{
+  "Version": "2012-10-17",		 	 	 		 	 	 
+  "Statement": [
+    {
+      "Sid": "ConstellationScopedCoordination",
+      "Effect": "Allow",
+      "Action": [
+        "aidevops:CreateBacklogTask",
+        "aidevops:GetBacklogTask",
+        "aidevops:ListBacklogTasks",
+        "aidevops:GetAsset",
+        "aidevops:GetAssetContent",
+        "aidevops:GetAssetFile",
+        "aidevops:ListAssets",
+        "aidevops:ListAssetFiles",
+        "aidevops:ListExecutions",
+        "aidevops:ListJournalRecords",
+        "aidevops:SendMessage",
+        "aidevops:UpdateBacklogTask"
+      ],
+      "Resource": "arn:aws:aidevops:*:*:agentspace/*",
+      "Condition": {
+        "Null": {
+          "aidevops:SourceAgentSpaceArn": "false",
+          "aidevops:TargetAgentSpaceArn": "false"
+        }
+      }
+    },
+    {
+      "Sid": "ConstellationCoordination",
+      "Effect": "Allow",
+      "Action": [
+        "aidevops:GetAgentSpace"
+      ],
+      "Resource": "arn:aws:aidevops:*:*:agentspace/*"
+    }
+  ]
+}
+```
+
+The policy has two statements:
++ `ConstellationScopedCoordination` – Allows the backlog task, message, execution, journal, and asset operations on Agent Spaces. The `Null` condition requires both the `aidevops:SourceAgentSpaceArn` and `aidevops:TargetAgentSpaceArn` condition keys, so the statement applies only to requests that identify both a source Agent Space and a target Agent Space.
++ `ConstellationCoordination` – Allows `aidevops:GetAgentSpace`, so that an Agent Space can read the name and description of a connected Agent Space.
+
+The policy doesn't include AWS KMS permissions. If an Agent Space is encrypted with a customer managed key, add an inline `kms:Decrypt` policy to the constellation role of each Agent Space that calls it, and allow that account in the key policy. For the required statements, see [Connecting Agent Spaces in a constellation](agent-space-constellations-connecting-agent-spaces-in-a-constellation.md#step-2-add-permissions-for-agent-spaces-encrypted-with-a-customer-managed-key).
 
 ### AIDevOpsOrganizationsAccessPolicy
 <a name="aidevopsorganizationsaccesspolicy"></a>

@@ -2,7 +2,7 @@
 
 # Working with directed actions
 
-AWS DevOps Agent can act on your connected services and AWS accounts when an operator explicitly asks it to. For example, an operator investigating an incident can ask the agent to describe the state of a resource. With the appropriate permissions and approvals, the operator can also ask the agent to remediate an issue directly.
+AWS Ops Agent can act on your connected services and AWS accounts when an operator explicitly asks it to. For example, an operator investigating an incident can ask the agent to describe the state of a resource. With the appropriate permissions and approvals, the operator can also ask the agent to remediate an issue directly.
 
 The agent distinguishes two kinds of operations:
 + **Read-only actions**: operations that only read information from your connected services and AWS accounts. These are available by default.
@@ -27,9 +27,9 @@ A site reliability engineer (SRE) asks the agent in chat to look for any account
 
 1. **The action is fully auditable.** The call appears in AWS CloudTrail with a source identity that attributes it to the approving operator. CloudTrail records the approved and executed parameters.
 
-The same flow applies when you inspect any investigation mitigation plan or improvement recommendation and ask the agent to execute a step. The agent turns the step into a specific proposed operation and requests approval before acting.
+The same flow applies when you inspect any investigation mitigation plan or improvement recommendation and ask the agent to execute a step. The agent turns the step into a specific proposed operation and requests approval before acting. To run a whole mitigation plan one stage at a time, see [Running a mitigation plan](mitigation-plans-running-a-mitigation-plan.md).
 
-The same flow applies to third-party tools. An operator triaging alert noise asks the agent to raise the threshold on a Grafana alert rule. AWS DevOps Agent classifies this tool as mutating, and the team enabled it for elevated access on the integration. The agent presents an approval request showing the tool and parameters. After approval, the agent invokes the tool through the integration. AWS DevOps Agent attributes the action to the approving operator.
+The same flow applies to third-party tools. An operator triaging alert noise asks the agent to raise the threshold on a Grafana alert rule. AWS Ops Agent classifies this tool as mutating, and the team enabled it for elevated access on the integration. The agent presents an approval request showing the tool and parameters. After approval, the agent invokes the tool through the integration. AWS Ops Agent attributes the action to the approving operator.
 
 Before directed actions are enabled, or without a registered elevated role, the agent still investigates with read-only actions. It provides manual remediation steps instead of an executable change.
 
@@ -37,8 +37,8 @@ Before directed actions are enabled, or without a registered elevated role, the 
 <a name="prerequisites"></a>
 
 Before you can use directed actions, you need the following:
-+ An agent space in AWS DevOps Agent with at least one association to an AWS account or supported third-party integration.
-+ Permissions to update the agent space and its associations, for example through the AWS DevOps Agent console or API.
++ An agent space in AWS Ops Agent with at least one association to an AWS account or supported third-party integration.
++ Permissions to update the agent space and its associations, for example through the AWS Ops Agent console or API.
 + Permissions in the target account to create an IAM role and define its trust and permission policies, for directed actions against AWS accounts.
 + `iam:PassRole` permission on `arn:aws:iam::<account-id>:role/*` in your own account, with the condition key `iam:PassedToService` set to `aidevops.amazonaws.com`, to register the role on the association. A broader `iam:PassRole` grant also satisfies this requirement.
 + Access to the agent space for the operators who will approve directed actions.
@@ -51,7 +51,7 @@ Directed actions must be enabled on the agent space before any other elevated co
 ### Enabling in the console
 <a name="enabling-in-the-console"></a>
 
-1. Open the AWS DevOps Agent console.
+1. Open the AWS Ops Agent console.
 
 1. Choose your agent space.
 
@@ -87,7 +87,7 @@ The `preferences` field has the following behaviors:
 ## Registering an elevated role for an AWS account
 <a name="registering-an-elevated-role-for-an-aws-account"></a>
 
-For each associated AWS account, you can optionally register an *elevated role*. The monitor account and any source accounts each support an elevated role registration. An elevated role is an IAM role in your account that AWS DevOps Agent assumes to perform directed actions on your behalf. You register the role by setting `agentElevatedRoleArn` on the association's AWS configuration.
+For each associated AWS account, you can optionally register an *elevated role*. The monitor account and any source accounts each support an elevated role registration. An elevated role is an IAM role in your account that AWS Ops Agent assumes to perform directed actions on your behalf. You register the role by setting `agentElevatedRoleArn` on the association's AWS configuration.
 
 When you register an elevated role, keep the following in mind:
 + Registration is optional per account. If you do not register an elevated role for an account, only read-only actions are available for that account.
@@ -97,7 +97,7 @@ When you register an elevated role, keep the following in mind:
 ### Creating the role with AWS CloudFormation (recommended)
 <a name="creating-the-role-with-aws-cloudformation-recommended"></a>
 
-The trust policy of the elevated role must include all three AWS Security Token Service (STS) actions that AWS DevOps Agent uses: `sts:AssumeRole`, `sts:SetSourceIdentity`, and `sts:TagSession`. It must also contain the confused deputy conditions. If any of the three actions is missing, directed actions fail at credential time. This happens even when the association validation status is `valid`.
+The trust policy of the elevated role must include all three AWS Security Token Service (STS) actions that AWS Ops Agent uses: `sts:AssumeRole`, `sts:SetSourceIdentity`, and `sts:TagSession`. It must also contain the confused deputy conditions. If any of the three actions is missing, directed actions fail at credential time. This happens even when the association validation status is `valid`.
 
 The following AWS CloudFormation template creates the role with all three actions and the conditions. It also attaches the AWS managed policy `AIDevOpsAgentActionsPolicy`. Use this template rather than creating the role manually.
 
@@ -107,7 +107,7 @@ Save the following template as `devops-agent-elevated-role.yaml` and deploy it i
 
 ```
 AWSTemplateFormatVersion: '2010-09-09'
-Description: AWS DevOps Agent - Elevated role for directed actions
+Description: AWS Ops Agent - Elevated role for directed actions
 
 Parameters:
   # Set only when the agent space is in another account.
@@ -240,7 +240,7 @@ For more information about the confused deputy problem, see [The confused deputy
 ### Writing the trust policy
 <a name="writing-the-trust-policy"></a>
 
-The elevated role must trust the AWS DevOps Agent service principal. Validation exercises the assume-role path. AWS DevOps Agent uses three STS actions when it assumes the role. The trust policy must allow all three: `sts:AssumeRole`, `sts:SetSourceIdentity`, and `sts:TagSession`. If you omit `sts:SetSourceIdentity` or `sts:TagSession`, directed actions fail at credential time even when the validation status is `valid`.
+The elevated role must trust the AWS Ops Agent service principal. Validation exercises the assume-role path. AWS Ops Agent uses three STS actions when it assumes the role. The trust policy must allow all three: `sts:AssumeRole`, `sts:SetSourceIdentity`, and `sts:TagSession`. If you omit `sts:SetSourceIdentity` or `sts:TagSession`, directed actions fail at credential time even when the validation status is `valid`.
 
 The following example shows a trust policy for an elevated role. Replace `111122223333` with your AWS account ID and `us-east-1` with the AWS Region of your agent space.
 
@@ -276,9 +276,9 @@ The `aws:SourceAccount` and `aws:SourceArn` conditions protect against the confu
 ### Granting permissions to the elevated role
 <a name="granting-permissions-to-the-elevated-role"></a>
 
-The elevated role's permission policy defines the ceiling of what AWS DevOps Agent can ever do in your account through directed actions. The agent never operates at this ceiling. Every directed action requires operator approval. The credentials issued for an approved action carry a session policy. The session policy scopes them down to the specific operation and resources that the operator approved. The agent composes the session policy only from a curated list of supported AWS IAM actions that AWS DevOps Agent maintains. An action outside that list can never be part of a session policy. To browse the list, open the **Configuration** page in the AWS DevOps Agent console. Choose **View Supported Actions** in the **Agent Actions** section. You have two options for the permission policy.
+The elevated role's permission policy defines the ceiling of what AWS Ops Agent can ever do in your account through directed actions. The agent never operates at this ceiling. Every directed action requires operator approval. The credentials issued for an approved action carry a session policy. The session policy scopes them down to the specific operation and resources that the operator approved. The agent composes the session policy only from a curated list of supported AWS IAM actions that AWS Ops Agent maintains. An action outside that list can never be part of a session policy. To browse the list, open the **Configuration** page in the AWS Ops Agent console. Choose **View Supported Actions** in the **Agent Actions** section. You have two options for the permission policy.
 
-**Option 1: Attach the AWS managed policy.** AWS DevOps Agent provides the `AIDevOpsAgentActionsPolicy` managed policy. Its ARN is `arn:aws:iam::aws:policy/AIDevOpsAgentActionsPolicy`. For the policy document in code format, see the AWS Managed Policy Reference Guide.
+**Option 1: Attach the AWS managed policy.** AWS Ops Agent provides the `AIDevOpsAgentActionsPolicy` managed policy. Its ARN is `arn:aws:iam::aws:policy/AIDevOpsAgentActionsPolicy`. For the policy document in code format, see the AWS Managed Policy Reference Guide.
 
 The managed policy has the following characteristics:
 + It grants broad permissions: all actions, on all resources. It excludes identity, credential, and organization management services. The excluded services are `account:*`, `cognito-identity:*`, `iam:*`, `identitystore:*`, `organizations:*`, `ram:*`, `rolesanywhere:*`, `sso:*`, and `sts:*`. As a result, the role cannot manage identities or obtain further access.
@@ -294,12 +294,12 @@ With either option, you can further restrict what the agent can do using service
 <a name="validation-lifecycle"></a>
 
 How trust-policy validation runs depends on the account type.
-+ **Monitor (primary) account.** Validation is synchronous. AWS DevOps Agent validates the role when you save it. The result is available by the time the page reloads or the API call returns. `agentElevatedRoleArnStatus` reflects `valid` or `invalid` immediately.
++ **Monitor (primary) account.** Validation is synchronous. AWS Ops Agent validates the role when you save it. The result is available by the time the page reloads or the API call returns. `agentElevatedRoleArnStatus` reflects `valid` or `invalid` immediately.
 + **Source (secondary) accounts.** Validation is asynchronous. After you register an elevated role, the following happens:
 
   1. The association immediately accepts the registration and reports `agentElevatedRoleArnStatus` as `pending-confirmation`.
 
-  1. AWS DevOps Agent validates the role by exercising the assume-role path.
+  1. AWS Ops Agent validates the role by exercising the assume-role path.
 
   1. The status transitions to `valid` if validation succeeds, or `invalid` if it fails.
 
@@ -322,7 +322,7 @@ These guardrails complement the controls you own: the elevated role's permission
 ## Categorizing tools for third-party integrations
 <a name="categorizing-tools-for-third-party-integrations"></a>
 
-Third-party and MCP integrations expose tools in three categories that gate whether the agent can invoke the tool and what approval is required. AWS DevOps Agent assigns fixed classifications for native integrations. You assign them for customer-configured MCP servers.
+Third-party and MCP integrations expose tools in three categories that gate whether the agent can invoke the tool and what approval is required. AWS Ops Agent assigns fixed classifications for native integrations. You assign them for customer-configured MCP servers.
 
 
 | Classification | Meaning | Behavior | 
@@ -336,7 +336,7 @@ Third-party and MCP integrations expose tools in three categories that gate whet
 
 For MCP server associations (including the SigV4 variant), you classify tools yourself through `toolDetails`, a per-tool list of entries. Each entry has a `name` and a `toolClassification`.
 + Each `name` must exactly match an entry in the association's enabled tools list. A mismatch is rejected at registration time.
-+ Tools without a stored classification default to `READ_ONLY`. If you register or update an MCP server association programmatically, through an AWS SDK, the AWS CLI, or a direct API call, and you do not supply `toolDetails`, AWS DevOps Agent treats every tool on that association as `READ_ONLY`. The agent runs read-only tools without requesting approval. To require operator approval before a tool that creates or modifies resources runs, classify that tool explicitly as `MUTATIVE`. The console prompts you to classify each discovered tool. Programmatic callers must set `toolDetails` themselves.
++ Tools without a stored classification default to `READ_ONLY`. If you register or update an MCP server association programmatically, through an AWS SDK, the AWS CLI, or a direct API call, and you do not supply `toolDetails`, AWS Ops Agent treats every tool on that association as `READ_ONLY`. The agent runs read-only tools without requesting approval. To require operator approval before a tool that creates or modifies resources runs, classify that tool explicitly as `MUTATIVE`. The console prompts you to classify each discovered tool. Programmatic callers must set `toolDetails` themselves.
 + Tool names are 1–128 characters. You can classify up to 500 tools per association.
 
 For more information about connecting and allowlisting MCP tools, see [Connecting MCP Servers](configuring-integrations-and-knowledge-connecting-mcp-servers.md).
@@ -344,14 +344,14 @@ For more information about connecting and allowlisting MCP tools, see [Connectin
 ### Native integrations (Datadog, Grafana)
 <a name="native-integrations-datadog-grafana"></a>
 
-For native integrations such as Datadog and Grafana, classifications are fixed by AWS DevOps Agent. You do not supply classifications. You cannot override these classifications. Instead, you opt specific mutating tools in through `enabledElevatedTools`, a list of tool entries.
-+ Only tools that AWS DevOps Agent classifies as `MUTATIVE` can be enabled.
+For native integrations such as Datadog and Grafana, classifications are fixed by AWS Ops Agent. You do not supply classifications. You cannot override these classifications. Instead, you opt specific mutating tools in through `enabledElevatedTools`, a list of tool entries.
++ Only tools that AWS Ops Agent classifies as `MUTATIVE` can be enabled.
 + Tools classified as `DESTRUCTIVE` (for example, `grafana_delete_alert_rule`) can never be enabled.
 
 ### Source control and ticketing providers
 <a name="source-control-and-ticketing-providers"></a>
 
-GitHub, GitLab, Azure DevOps, ServiceNow, and PagerDuty are native integrations: AWS DevOps Agent assigns fixed classifications to their tools and you cannot override them. Their mutating tools follow the same model as every directed action: they require directed actions to be enabled on the agent space and per-action operator approval in chat.
+GitHub, GitLab, Azure DevOps, ServiceNow, and PagerDuty are native integrations: AWS Ops Agent assigns fixed classifications to their tools and you cannot override them. Their mutating tools follow the same model as every directed action: they require directed actions to be enabled on the agent space and per-action operator approval in chat.
 
 These providers have no per-tool selection; you do not use `enabledElevatedTools`. When directed actions are enabled on the agent space and the provider is connected, all of that provider's mutating tools are available. Enabling directed actions on the agent space is the on/off control for these providers, not a per-tool picker.
 
@@ -373,20 +373,20 @@ Directed actions are human-in-the-loop. When the agent determines that an operat
 
 1. If approved, the agent performs the operation. Each approval covers only the specific tool, operation, and resource requested. It remains valid for a bounded time window and cannot be reused for a different operation or resource.
 
-In chat, AWS DevOps Agent requests operator approval before it performs a directed action, and the action does not run until an operator approves it. A directed action is not performed without approval.
+In chat, AWS Ops Agent requests operator approval before it performs a directed action, and the action does not run until an operator approves it. A directed action is not performed without approval.
 
 **Note**  
-** This approval requirement applies to directed actions. Other AWS DevOps Agent features that operate outside the directed-actions flow may follow a different approval process.
+** This approval requirement applies to directed actions. Other AWS Ops Agent features that operate outside the directed-actions flow may follow a different approval process.
 
 Approvals and the resulting actions are attributable to the approving operator in AWS CloudTrail.
 
 ### The approval flow in the API
 <a name="the-approval-flow-in-the-api"></a>
-+ `SendMessage` streams an approval request. The request identifies the tool, operation, and target resource, with interrupt identifiers for resuming. As a running example, suppose an operator works in an AI assistant such as Claude. The operator asks it to purge the dead-letter queue `arn:aws:sqs:us-east-1:111122223333:my-app-dlq`. Claude calls `SendMessage` on AWS DevOps Agent, and the response stream carries an approval request identifying the tool `use_aws`, the operation `sqs:PurgeQueue`, and the queue ARN, along with `toolUseId`, `interruptId`, and `approvalId` identifiers.
++ `SendMessage` streams an approval request. The request identifies the tool, operation, and target resource, with interrupt identifiers for resuming. As a running example, suppose an operator works in an AI assistant such as Claude. The operator asks it to purge the dead-letter queue `arn:aws:sqs:us-east-1:111122223333:my-app-dlq`. Claude calls `SendMessage` on AWS Ops Agent, and the response stream carries an approval request identifying the tool `use_aws`, the operation `sqs:PurgeQueue`, and the queue ARN, along with `toolUseId`, `interruptId`, and `approvalId` identifiers.
 + The operator records the decision with `UpdateApprovalAction`. The operator approves with a finalized scope or rejects with an optional reason. Here Claude surfaces the request to the operator, then calls `UpdateApprovalAction` with `action: APPROVED` and a `finalPattern` of tool `use_aws`, with `argumentPins` pinning `operation` to `sqs:PurgeQueue` and `resource_arn` to the queue ARN.
 + The finalized scope can narrow the request, but it can never widen it.
 + The operator marks an approval single-use, or sets a reuse window of up to 4 hours. A queue purge is a one-time operation, so the operator marks this approval single-use (`singleUse: true`, no `ttlSeconds`).
-+ The client resumes the paused conversation by calling `SendMessage` again with the decision attached. In this example, Claude sets `userActionResponse` to `APPROVAL_ACTION` and supplies `approvalAction` with the `toolUseId`, `interruptId`, `approvalId`, and the `APPROVED` decision. AWS DevOps Agent then purges the queue.
++ The client resumes the paused conversation by calling `SendMessage` again with the decision attached. In this example, Claude sets `userActionResponse` to `APPROVAL_ACTION` and supplies `approvalAction` with the `toolUseId`, `interruptId`, `approvalId`, and the `APPROVED` decision. AWS Ops Agent then purges the queue.
 + The approval lifecycle is `PENDING`, then `APPROVED` (redeemable) or `REJECTED` (terminal). An `APPROVED` approval becomes `REDEEMED` after it is consumed, and it can be `REVOKED` before use. Here the request is `PENDING` while the operator decides, `APPROVED` after the decision, and `REDEEMED` after the agent purges the queue.
 
 Any agent consumer can drive this flow the same way, whether an AI assistant such as Claude, a Slack bot, or a custom operations client: Call `SendMessage`, surface the approval request to an operator, record the decision with `UpdateApprovalAction`, and resume the conversation with `SendMessage`.
@@ -396,13 +396,13 @@ Any agent consumer can drive this flow the same way, whether an AI assistant suc
 + **Role validation status** – Monitor `agentElevatedRoleArnStatus` on your AWS associations (through `GetAssociation` or `ListAssociations`) to confirm elevated roles remain in the `valid` state.
 + **AWS CloudTrail** – Directed actions performed in your AWS accounts appear in CloudTrail. The assumed-role session carries a source identity that attributes the action to the approving operator. You can trace every directed action back to the human who approved it.
 
-## Troubleshooting elevated role registration for AWS DevOps Agent directed actions
-<a name="troubleshooting-elevated-role-registration-for-aws-devops-agent-directed-actions"></a>
+## Troubleshooting elevated role registration for AWS Ops Agent directed actions
+<a name="troubleshooting-elevated-role-registration-for-aws-ops-agent-directed-actions"></a>
 
 **A registered role stays in `pending-confirmation`.** This applies to source (secondary) accounts, where validation is asynchronous. Validation normally completes within a few minutes. If the status does not transition, verify the role exists, and re-register the role ARN to trigger validation again.
 
 **The role status is `invalid`.** The trust policy validation failed. Check that:
-+ The trust policy names the AWS DevOps Agent service principal.
++ The trust policy names the AWS Ops Agent service principal.
 + The trust policy allows all required STS actions (`sts:AssumeRole`, `sts:SetSourceIdentity`, and `sts:TagSession`), not just `sts:AssumeRole`.
 + The `aws:SourceAccount` condition matches the account that owns the agent space.
 + The Region in the `aws:SourceArn` condition matches the agent space's Region (or uses a Region wildcard).

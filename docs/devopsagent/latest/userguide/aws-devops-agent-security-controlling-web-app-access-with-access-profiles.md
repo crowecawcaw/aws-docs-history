@@ -2,9 +2,9 @@
 
 # Controlling web app access with access profiles
 
-Access profiles control what each person can do in the [web app](about-aws-devops-agent-what-is-a-devops-agent-web-app.md) for an Agent Space. Each profile assigns an AWS Identity and Access Management (IAM) role to a set of AWS IAM Identity Center groups and users. When a person signs in to the web app, AWS DevOps Agent uses the IAM role from their [highest matching profile](#how-aws-devops-agent-chooses-a-profile).
+Access profiles control what each person can do in the [web app](about-aws-devops-agent-what-is-a-devops-agent-web-app.md) for an Agent Space. Each profile assigns an AWS Identity and Access Management (IAM) role to a set of AWS IAM Identity Center groups and users. When a person signs in to the web app, AWS Ops Agent uses the IAM role from their [highest matching profile](#how-aws-devops-agent-chooses-a-profile).
 
-This topic explains how access profiles work, how AWS DevOps Agent chooses a profile, and how to create, edit, reorder, and delete profiles.
+This topic explains how access profiles work, how AWS Ops Agent chooses a profile, and how to create, edit, reorder, and delete profiles.
 
 Use access profiles to give different teams different levels of access. For example, on-call engineers can run investigations and approve actions, and other teams can only view investigations.
 
@@ -21,11 +21,11 @@ Before you create access profiles, make sure that you have the following:
 ### Required permissions to set an access profile's IAM role
 <a name="required-permissions-to-set-an-access-profiles-iam-role"></a>
 
-When you set or change the IAM role of an access profile, AWS DevOps Agent checks that the calling principal can pass an IAM role. The principal is the IAM user or role that makes the request. If the principal doesn't have `iam:PassRole`, AWS DevOps Agent denies the request with an HTTP 403 `AccessDeniedException` that names `iam:PassRole`. AWS DevOps Agent denies the request even when the principal already has full access to AWS DevOps Agent, for example, `aidevops:*`. The `AIDevOpsAgentFullAccess` managed policy doesn't include `iam:PassRole`. Add it to your identity policy before you set the IAM role of an access profile.
+When you set or change the IAM role of an access profile, AWS Ops Agent checks that the calling principal can pass an IAM role. The principal is the IAM user or role that makes the request. If the principal doesn't have `iam:PassRole`, AWS Ops Agent denies the request with an HTTP 403 `AccessDeniedException` that names `iam:PassRole`. AWS Ops Agent denies the request even when the principal already has full access to AWS Ops Agent, for example, `aidevops:*`. The `AIDevOpsAgentFullAccess` managed policy doesn't include `iam:PassRole`. Add it to your identity policy before you set the IAM role of an access profile.
 
 **Example – Minimum IAM policy for setting an access profile's IAM role**
 
-The following JSON policy lets you set one role, `MyAccessProfileRole`, as the IAM role of an access profile. The `iam:PassedToService` condition limits the permission to AWS DevOps Agent. Replace `111122223333` with your AWS account ID and `MyAccessProfileRole` with the name of your role.
+The following JSON policy lets you set one role, `MyAccessProfileRole`, as the IAM role of an access profile. The `iam:PassedToService` condition limits the permission to AWS Ops Agent. Replace `111122223333` with your AWS account ID and `MyAccessProfileRole` with the name of your role.
 
 ```
 {
@@ -61,37 +61,37 @@ An access profile has the following parts.
 | Name and description | The name and description identify the access profile in the console. | 
 | Members | The IAM Identity Center groups and users that the access profile applies to. You match an access profile when it's assigned to you directly or to a group that you belong to. | 
 | IAM role | The IAM role defines what members can do in the web app. An access profile without a role grants no permissions until you set a role. | 
-| Precedence | The position of the access profile in the list. AWS DevOps Agent checks access profiles higher in the list first. | 
+| Precedence | The position of the access profile in the list. AWS Ops Agent checks access profiles higher in the list first. | 
 
-### How AWS DevOps Agent chooses a profile
-<a name="how-aws-devops-agent-chooses-a-profile"></a>
+### How AWS Ops Agent chooses a profile
+<a name="how-aws-ops-agent-chooses-a-profile"></a>
 
-A person can match more than one access profile, for example, through membership in several groups. When AWS DevOps Agent issues web app credentials to a person, it checks the access profiles that the person matches, in order of precedence:
+A person can match more than one access profile, for example, through membership in several groups. When AWS Ops Agent issues web app credentials to a person, it checks the access profiles that the person matches, in order of precedence:
 
-1. If the highest matching access profile has an IAM role, AWS DevOps Agent uses that role.
+1. If the highest matching access profile has an IAM role, AWS Ops Agent uses that role.
 
-1. If that access profile has no IAM role, AWS DevOps Agent skips it and checks the next matching access profile.
+1. If that access profile has no IAM role, AWS Ops Agent skips it and checks the next matching access profile.
 
-1. AWS DevOps Agent continues until it finds a matching access profile with an IAM role. If no matching access profile has one, the AWS default profile applies.
+1. AWS Ops Agent continues until it finds a matching access profile with an IAM role. If no matching access profile has one, the AWS default profile applies.
 
-The web app session uses only the role of the access profile that AWS DevOps Agent chooses. AWS DevOps Agent doesn't combine the roles of several access profiles.
+The web app session uses only the role of the access profile that AWS Ops Agent chooses. AWS Ops Agent doesn't combine the roles of several access profiles.
 
 ### Limits on profile permissions
 <a name="limits-on-profile-permissions"></a>
 
-AWS DevOps Agent applies the following limits to access profiles.
+AWS Ops Agent applies the following limits to access profiles.
 
 
 | Limit | Description | 
 | --- | --- | 
 | Who access profiles apply to | Access profiles apply only to people who sign in through IAM Identity Center. People who sign in with admin access (IAM) or an external identity provider keep the web app role on the Access tab. | 
-| Maximum permissions | Every web app session, with or without access profiles, can use only the actions that the [AIDevOpsOperatorAppAccessPolicy](aws-devops-agent-security-devops-agent-iam-permissions.html#aidevopsoperatorappaccesspolicy) managed policy allows. AWS DevOps Agent applies this policy as a session policy. A role with broader permissions, such as administrator access, still gets only these actions. An access profile's IAM role can narrow these permissions, but it can't add to them. AWS DevOps Agent limits its own role the same way. For more information, see [Understanding permission guardrails](aws-devops-agent-security-limiting-agent-access-in-an-aws-account.html#understanding-permission-guardrails). | 
-| Access management | A web app session that uses an access profile's IAM role can't create, change, reorder, or delete access profiles or their members. It also can't change the web app configuration of the Agent Space. Manage these in the AWS DevOps Agent console. | 
+| Maximum permissions | Every web app session, with or without access profiles, can use only the actions that the [AIDevOpsOperatorAppAccessPolicy](aws-devops-agent-security-devops-agent-iam-permissions.html#aidevopsoperatorappaccesspolicy) managed policy allows. AWS Ops Agent applies this policy as a session policy. A role with broader permissions, such as administrator access, still gets only these actions. An access profile's IAM role can narrow these permissions, but it can't add to them. AWS Ops Agent limits its own role the same way. For more information, see [Understanding permission guardrails](aws-devops-agent-security-limiting-agent-access-in-an-aws-account.html#understanding-permission-guardrails). | 
+| Access management | A web app session that uses an access profile's IAM role can't create, change, reorder, or delete access profiles or their members. It also can't change the web app configuration of the Agent Space. Manage these in the AWS Ops Agent console. | 
 
 ### What a profile can control
 <a name="what-a-profile-can-control"></a>
 
-You control access one action at a time. Members of an access profile can use a feature in the web app only if the access profile's role allows every action that the feature needs. For the list of actions, see [AWS DevOps Agent IAM permissions](aws-devops-agent-security-devops-agent-iam-permissions.html).
+You control access one action at a time. Members of an access profile can use a feature in the web app only if the access profile's role allows every action that the feature needs. For the list of actions, see [AWS Ops Agent IAM permissions](aws-devops-agent-security-devops-agent-iam-permissions.html).
 
 When you design an access profile's role, keep in mind how asset actions apply. Skills, AGENTS.md files, custom agents, and memory stores are all assets. Asset actions, such as `aidevops:UpdateAsset`, apply to every asset in the Agent Space. A role can't allow an action for one type of asset, or for one agent's assets, and deny it for others.
 
@@ -100,7 +100,7 @@ The web app shows the same pages to every member. If you try an action that your
 ### Access tokens and access profiles
 <a name="access-tokens-and-access-profiles"></a>
 
-Access tokens belong to the Agent Space, not to a person. With an access token, Model Context Protocol (MCP) and Agent2Agent (A2A) clients, such as automation and integrations, can connect to AWS DevOps Agent without signing in to the web app.
+Access tokens belong to the Agent Space, not to a person. With an access token, Model Context Protocol (MCP) and Agent2Agent (A2A) clients, such as automation and integrations, can connect to AWS Ops Agent without signing in to the web app.
 
 Each token uses the web app role on the **Access** tab, limited to the scope that you choose when you create it. A token keeps the same access for its lifetime, even if your own access changes later.
 
@@ -109,7 +109,7 @@ Creating a token grants access, so treat `aidevops:CreateAccessToken` as an admi
 ### The AWS default profile
 <a name="the-aws-default-profile"></a>
 
-AWS DevOps Agent creates an access profile named **AWS default** for every Agent Space, including Agent Spaces that you created before access profiles were available. Its members are **Any principal**, so it applies to every person who signs in to the web app. AWS DevOps Agent always checks it last.
+AWS Ops Agent creates an access profile named **AWS default** for every Agent Space, including Agent Spaces that you created before access profiles were available. Its members are **Any principal**, so it applies to every person who signs in to the web app. AWS Ops Agent always checks it last.
 
 The AWS default profile represents the web app permissions that you configured when you set up the web app. People receive the web app role on the **Access** tab, as if you hadn't created any access profiles. Until you create your own access profiles, nothing changes for the people who use the web app.
 
@@ -122,7 +122,7 @@ Access profiles control what people can do after they sign in, not who can sign 
 ### When changes take effect
 <a name="when-changes-take-effect"></a>
 
-AWS DevOps Agent checks a member's access profiles and group memberships each time the web app receives new credentials. Changes to access profiles, members, or precedence take effect the next time the web app receives new credentials. When a member reloads the page, changes take effect immediately, and removed access can take up to 2 minutes. Otherwise, changes take effect within an hour. Members don't need to sign out.
+AWS Ops Agent checks a member's access profiles and group memberships each time the web app receives new credentials. Changes to access profiles, members, or precedence take effect the next time the web app receives new credentials. When a member reloads the page, changes take effect immediately, and removed access can take up to 2 minutes. Otherwise, changes take effect within an hour. Members don't need to sign out.
 
 ### Access profile quotas
 <a name="access-profile-quotas"></a>
@@ -139,7 +139,7 @@ The following quota applies to access profiles.
 
 To view the access profiles for an Agent Space, use the following procedure.
 
-1. Open the [Agent Spaces page](https://console.aws.amazon.com/aidevops/home#/agent-spaces) in the AWS DevOps Agent console and choose your Agent Space.
+1. Open the [Agent Spaces page](https://console.aws.amazon.com/aidevops/home#/agent-spaces) in the AWS Ops Agent console and choose your Agent Space.
 
 1. Choose the **Access profiles** tab.
 
@@ -157,8 +157,8 @@ The **Choose permissions** page offers the following options for the IAM role.
 
 | Option | Description | 
 | --- | --- | 
-| Operator | Members can run investigations and approve actions, but can't change configuration. AWS DevOps Agent creates the role for you with the [AIDevOpsOperatorAppAccessPolicy](aws-devops-agent-security-devops-agent-iam-permissions.html#aidevopsoperatorappaccesspolicy) managed policy. If the Agent Space uses a customer managed key, the role also gets permission to use the key. You can use the same role for access profiles in other Agent Spaces. | 
-| Use an existing role | Use a role that already has the permissions that you want. The role must be in the same AWS account as the Agent Space, and its trust policy must allow AWS DevOps Agent to assume it. The list shows only roles that trust AWS DevOps Agent. | 
+| Operator | Members can run investigations and approve actions, but can't change configuration. AWS Ops Agent creates the role for you with the [AIDevOpsOperatorAppAccessPolicy](aws-devops-agent-security-devops-agent-iam-permissions.html#aidevopsoperatorappaccesspolicy) managed policy. If the Agent Space uses a customer managed key, the role also gets permission to use the key. You can use the same role for access profiles in other Agent Spaces. | 
+| Use an existing role | Use a role that already has the permissions that you want. The role must be in the same AWS account as the Agent Space, and its trust policy must allow AWS Ops Agent to assume it. The list shows only roles that trust AWS Ops Agent. | 
 | Create a role yourself | Create a role in the IAM console by following the steps shown, and then enter its ARN. | 
 | No role | The access profile grants no permissions until you set a role. Until then, its members get their next matching access profile. | 
 
@@ -174,7 +174,7 @@ The **Choose permissions** page offers the following options for the IAM role.
 
 1. On the **Review and create** page, review your choices, and then choose **Create profile**.
 
-AWS DevOps Agent checks the role when you create the access profile. If the check fails with an `AccessDeniedException` that names `iam:PassRole`, add the permission in [Required permissions to set an access profile's IAM role](#required-permissions-to-set-an-access-profiles-iam-role), and then try again.
+AWS Ops Agent checks the role when you create the access profile. If the check fails with an `AccessDeniedException` that names `iam:PassRole`, add the permission in [Required permissions to set an access profile's IAM role](#required-permissions-to-set-an-access-profiles-iam-role), and then try again.
 
 ## Editing an access profile
 <a name="editing-an-access-profile"></a>
@@ -192,7 +192,7 @@ To change the details, members, IAM role, or precedence of an access profile, us
 ## Changing precedence
 <a name="changing-precedence"></a>
 
-To control which access profile AWS DevOps Agent checks first, use the following procedure.
+To control which access profile AWS Ops Agent checks first, use the following procedure.
 
 1. On the **Access profiles** tab, move access profiles to their new positions in the list.
 

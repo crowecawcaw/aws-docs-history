@@ -2,9 +2,7 @@
 
 # Reviewing code changes
 
-**Preview:** Code Change Risk Analysis is in preview and is subject to change.
-
-Code Change Risk Analysis evaluates your code changes for cross-repository dependency risks, internal standards compliance, access-control correctness, and risks to your production environments. It can also perform automatic verification testing, which builds, runs, and tests your code changes in a verification environment that AWS DevOps Agent manages. For an overview of the capability, see [Code Change Risk Analysis](working-with-devops-agent-code-change-risk-analysis-index.md).
+Code Change Risk Analysis evaluates your code changes for cross-repository dependency risks, internal standards compliance, access-control correctness, and risks to your production environments. It can also perform automatic verification testing, which builds, runs, and tests your code changes in a verification environment that AWS Ops Agent manages. For an overview of the capability, see [Code Change Risk Analysis](working-with-devops-agent-code-change-risk-analysis-index.md).
 
 ## Getting started
 <a name="getting-started"></a>
@@ -17,8 +15,8 @@ To use Code Change Risk Analysis, complete the following setup steps.
 Code review and automated testing capabilities must be enabled on your connected GitHub or GitLab repositories before they can trigger.
 
 The **Code Review and Automated Testing** section in your pipeline provider integration settings provides two per-repository capabilities:
-+ **Auto trigger change review** — When enabled, DevOps Agent automatically runs Code Change Risk Analysis each time a pull request or merge request is opened or updated. Review findings appear as inline comments on the PR/MR.
-+ **Automatic verification testing** — When enabled, DevOps Agent builds, runs, and tests your code changes in a managed verification environment during code reviews. This provides functional validation beyond static analysis. For more information, see [Automatic verification testing](#automatic-verification-testing).
++ **Auto trigger change review** — When enabled, Ops Agent automatically runs Code Change Risk Analysis each time a pull request or merge request is opened or updated. Review findings appear as inline comments on the PR/MR.
++ **Automatic verification testing** — When enabled, Ops Agent builds, runs, and tests your code changes in a managed verification environment during code reviews. This provides functional validation beyond static analysis. For more information, see [Automatic verification testing](#automatic-verification-testing).
 
 You can enable or disable each capability independently per repository, allowing you to use change reviews without verification testing or vice versa.
 
@@ -29,7 +27,7 @@ You can enable or disable each capability independently per repository, allowing
 #### Controlling when automated reviews trigger
 <a name="controlling-when-automated-reviews-trigger"></a>
 
-By default, when **Auto trigger change review** is enabled, DevOps Agent runs Code Change Risk Analysis on every applicable pull request or merge request event, on any target branch. You can narrow this by adding trigger filters in the **Advanced settings** of the connection flow.
+By default, when **Auto trigger change review** is enabled, Ops Agent runs Code Change Risk Analysis on every applicable pull request or merge request event, on any target branch. You can narrow this by adding trigger filters in the **Advanced settings** of the connection flow.
 
 With trigger filters, you can scope automated reviews by:
 + **Target branches** (required) — One or more branch names or patterns (regular expressions). The review triggers only when the pull request or merge request's target (base) branch matches. For example, `main` limits reviews to changes targeting the `main` branch, and `release/.*` matches any branch under `release/`.
@@ -57,7 +55,7 @@ You can create an environment before connecting a repository or project, or crea
 
 1. Create a private connection that can reach the VPC, subnet, and security group for your internal build services. For instructions, see [Connecting to privately hosted tools](configuring-integrations-and-knowledge-connecting-to-privately-hosted-tools.md).
 
-1. Open the AWS DevOps Agent console and navigate to your Agent Space.
+1. Open the AWS Ops Agent console and navigate to your Agent Space.
 
 1. Start creating the environment using one of the following options:
    + To create the environment before connecting a repository or project, choose the **Environments** tab, and then choose **Add environment**.
@@ -65,7 +63,7 @@ You can create an environment before connecting a repository or project, or crea
 
 1. Enter an **Environment name** and select the **Private connection** that reaches your internal build services.
 
-1. Under **Configure runtime role**, choose how to configure the IAM role for the environment. You can have the console create a role, select an existing role, or follow the instructions to create one manually. If you use an existing or manually created role, make sure that it trusts AWS DevOps Agent and has the `AIDevOpsReleaseManagementVPCPolicy` AWS managed policy attached.
+1. Under **Configure runtime role**, choose how to configure the IAM role for the environment. You can have the console create a role, select an existing role, or follow the instructions to create one manually. If you use an existing or manually created role, make sure that it trusts AWS Ops Agent and has the `AIDevOpsReleaseManagementVPCPolicy` AWS managed policy attached.
 
 1. Choose **Save** to create the environment.
 
@@ -98,9 +96,9 @@ You can set the review depth for each branch in a repository. Each review runs a
 
 To run reviews at verification testing depth, enable **Automatic verification testing** for the repository. Otherwise, reviews run static code analysis, and the report explains why.
 
-When you request a review through AWS DevOps Agent chat or the AWS DevOps Agent Model Context Protocol (MCP) server, you can specify the review depth for that review. A depth in the request takes precedence over the repository's configuration file. For more information about the MCP server, see [Connecting to the DevOps Agent MCP server](connecting-to-devops-agent-remote-servers-connecting-to-the-devops-agent-mcp-server.md).
+When you request a review through AWS Ops Agent chat or the AWS Ops Agent Model Context Protocol (MCP) server, you can specify the review depth for that review. A depth in the request takes precedence over the repository's configuration file. For more information about the MCP server, see [Connecting to the Ops Agent MCP server](connecting-to-devops-agent-remote-servers-connecting-to-the-devops-agent-mcp-server.md).
 
-For pricing, see [AWS DevOps Agent pricing](https://aws.amazon.com/devops-agent/pricing/).
+For pricing, see [AWS Ops Agent pricing](https://aws.amazon.com/devops-agent/pricing/).
 
 ### Setting review depth by branch
 <a name="setting-review-depth-by-branch"></a>
@@ -126,26 +124,26 @@ reviews:
 + `target_branch` and `source_branch` – A branch name or pattern, or a list of them. A list matches if any entry matches. Patterns follow [GitHub Actions branch filter syntax](https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions#filter-pattern-cheat-sheet) : `*` matches any characters except `/`, and `**` matches any characters. Negation with `!` isn't supported.
 + `version` (optional) – The file format version. The only supported value is `1`.
 
-If you don't add a `.aws-code-review.yaml` file or specify a depth in your request, AWS DevOps Agent chooses the depth for each change.
+If you don't add a `.aws-code-review.yaml` file or specify a depth in your request, AWS Ops Agent chooses the depth for each change.
 
 #### Which copy of the file applies
 <a name="which-copy-of-the-file-applies"></a>
 
-For a pull request or merge request, AWS DevOps Agent reads `.aws-code-review.yaml` from the **target branch**. It doesn't read the file from the branch being merged. This has the following effects:
+For a pull request or merge request, AWS Ops Agent reads `.aws-code-review.yaml` from the **target branch**. It doesn't read the file from the branch being merged. This has the following effects:
 + A pull request can't change the depth it is reviewed at. Changes to the file take effect after they merge into the target branch.
 + Each target branch needs its own copy of the file. For example, pull requests into `develop` use the file on `develop`, even if `main` has a different one.
 + You can keep the same file on every branch. Overrides on `target_branch` select the depth for each one.
 
-For a review of a branch or commit that you request in chat, AWS DevOps Agent reads the file from the base branch if you name one. Otherwise, it reads the file from the reviewed branch or commit. Overrides on `target_branch` match only when you name a base branch.
+For a review of a branch or commit that you request in chat, AWS Ops Agent reads the file from the base branch if you name one. Otherwise, it reads the file from the reviewed branch or commit. Overrides on `target_branch` match only when you name a base branch.
 
 When a review covers several repositories, the deepest depth that any repository requests applies.
 
-If AWS DevOps Agent can't use the file, for example because it isn't valid YAML or sets an unsupported value, the review still runs. The agent chooses the depth and records the problem in the review's execution journal. If a rule has an unknown condition, the agent skips that rule and checks the remaining rules.
+If AWS Ops Agent can't use the file, for example because it isn't valid YAML or sets an unsupported value, the review still runs. The agent chooses the depth and records the problem in the review's execution journal. If a rule has an unknown condition, the agent skips that rule and checks the remaining rules.
 
 ## Performing a code review
 <a name="performing-a-code-review"></a>
 
-You can request a code review on-demand through DevOps Agent chat:
+You can request a code review on-demand through Ops Agent chat:
 + "Review branch feature/payments on repo payment-service for release risks"
 + "Review commit abc123 on repo infrastructure for production risks"
 + "What release risks exist in the latest changes to repo order-service?"
@@ -184,7 +182,7 @@ When automated PR/MR reviews are enabled, the agent reviews every new pull reque
 
 By default, reviews trigger on all applicable events for all target branches. You can scope automated triggers to specific events (for example, only when a pull request or merge request becomes ready for review) and target branches by configuring trigger filters. For more information, see [Controlling when automated reviews trigger](#controlling-when-automated-reviews-trigger).
 
-Findings appear as inline comments on the affected lines of code. DevOps Agent does not post an overall summary comment. You can configure whether findings block merges (required status check) or are advisory only.
+Findings appear as inline comments on the affected lines of code. Ops Agent does not post an overall summary comment. You can configure whether findings block merges (required status check) or are advisory only.
 
 Each review posts a commit status named `aws-devops-agent/code-change-risk-analysis`. Reviews before November 17, 2026 posted `aws-devops-agent/release-readiness-review`; if you require that status check, update it to the new name. The status fails only when the recommended action is BLOCK; all other recommended actions pass. If a review fails, times out, or is canceled, the status passes and a comment asks you to review the change manually.
 
@@ -193,21 +191,21 @@ When you push new commits, the review focuses on what changed since the previous
 #### Public repository limitation
 <a name="public-repository-limitation"></a>
 
-Automated PR/MR code review triggers are only available for private repositories. DevOps Agent does not automatically review pull requests or merge requests on public repositories.
+Automated PR/MR code review triggers are only available for private repositories. Ops Agent does not automatically review pull requests or merge requests on public repositories.
 
 Because anyone can open a pull request against a public repository — including unknown external contributors — automatically triggering reviews on those PRs could consume resources without repository owner awareness or process untrusted content. Restricting automated triggers to private repositories ensures that only trusted collaborators initiate the review workflow.
 
-If you use a public repository, you can still run Code Change Risk Analysis by requesting it through DevOps Agent chat or through coding agent integrations (Kiro Power, Claude Code plugin, or AWS Transform custom).
+If you use a public repository, you can still run Code Change Risk Analysis by requesting it through Ops Agent chat or through coding agent integrations (Kiro Power, Claude Code plugin, or AWS Transform custom).
 
 ## Automatic verification testing
 <a name="automatic-verification-testing"></a>
 
-When a review that includes verification testing starts, DevOps Agent creates an AWS-managed verification environment and clones your code into it. The environment runs on dedicated compute resources with network restrictions that limit access to trusted services for build, artifact storage, and retrieval.
+When a review that includes verification testing starts, Ops Agent creates an AWS-managed verification environment and clones your code into it. The environment runs on dedicated compute resources with network restrictions that limit access to trusted services for build, artifact storage, and retrieval.
 
-DevOps Agent reads your application's code and project files to determine the required build tools and dependencies, then installs them in the verification environment. After successfully building your application, the agent generates a testing plan and runs it to identify functional risks — such as edge cases that might result in failures or unexpected behavior.
+Ops Agent reads your application's code and project files to determine the required build tools and dependencies, then installs them in the verification environment. After successfully building your application, the agent generates a testing plan and runs it to identify functional risks — such as edge cases that might result in failures or unexpected behavior.
 
 **Important**  
-** During verification testing, AWS DevOps Agent downloads the repositories that are referenced in your repository's README files and AGENTS.md files. To control which destinations the verification environment can reach, connect the verification environment to a VPC and control outbound traffic through your VPC routing. For instructions, see [Step 2: Configure Release Management environments for private VPC access (optional)](#step-2-configure-release-management-environments-for-private-vpc-access-optional).
+** During verification testing, AWS Ops Agent downloads the repositories that are referenced in your repository's README files and AGENTS.md files. To control which destinations the verification environment can reach, connect the verification environment to a VPC and control outbound traffic through your VPC routing. For instructions, see [Step 2: Configure Release Management environments for private VPC access (optional)](#step-2-configure-release-management-environments-for-private-vpc-access-optional).
 
 Findings from verification testing are included in the final report alongside standards, dependency, and access-control findings.
 
@@ -263,7 +261,7 @@ The verification testing environment has outbound network access restricted to a
 ### Encrypting verification environments with a customer managed key
 <a name="encrypting-verification-environments-with-a-customer-managed-key"></a>
 
-Verification environments support customer managed keys in AWS Key Management Service (AWS KMS). For information about creating a customer managed key and setting its key policy, see [Encryption at rest for AWS DevOps Agent](aws-devops-agent-security-encryption-at-rest-for-devops-agent.md).
+Verification environments support customer managed keys in AWS Key Management Service (AWS KMS). For information about creating a customer managed key and setting its key policy, see [Encryption at rest for AWS Ops Agent](aws-devops-agent-security-encryption-at-rest-for-devops-agent.md).
 
 ## Production context in code reviews
 <a name="production-context-in-code-reviews"></a>
@@ -289,12 +287,12 @@ For more information about how security responsibilities are shared between AWS 
 ## Reviewing code review results
 <a name="reviewing-code-review-results"></a>
 
-Each code review produces a report accessible in the **Changes** page of the DevOps Agent web app. Reports include:
+Each code review produces a report accessible in the **Changes** page of the Ops Agent web app. Reports include:
 + **Finding categories** — Policy violations, dependency risks, access-control issues, and test coverage gaps
 + **Severity levels** — Blocking (must fix before merge), Warning (should address), and Informational (awareness only)
 + **Execution journal** — The full trace of evaluation steps and tools used by the agent, providing transparency into how conclusions were reached
 
-You can also ask follow-up questions in DevOps Agent chat: "Why did the review flag the IAM change in line 42?" or "What repositories depend on the API endpoint I modified?"
+You can also ask follow-up questions in Ops Agent chat: "Why did the review flag the IAM change in line 42?" or "What repositories depend on the API endpoint I modified?"
 
 ## Integrate with Kiro IDE and CLI
 <a name="integrate-with-kiro-ide-and-cli"></a>
@@ -325,7 +323,7 @@ To use Code Change Risk Analysis in Claude Code:
 
 To use Code Change Risk Analysis in [AWS Transform custom](https://docs.aws.amazon.com/transform/latest/userguide/custom.html) :
 
-1. Download the AWS DevOps Agent release readiness code review skill from the [AWS Transform custom samples repository](https://github.com/aws-samples/aws-transform-custom-samples/tree/main/client-side-skills/devops-agent-release-readiness-code-review) on GitHub.
+1. Download the AWS Ops Agent release readiness code review skill from the [AWS Transform custom samples repository](https://github.com/aws-samples/aws-transform-custom-samples/tree/main/client-side-skills/devops-agent-release-readiness-code-review) on GitHub.
 
 1. Install the skill into your AWS Transform environment following the instructions in the repository README.
 
@@ -347,10 +345,10 @@ Prerequisites: GitLab project connected to your Agent Space with automated revie
 + Reviews appear as inline comments on merge request diffs
 + Blocking findings set the `aws-devops-agent/code-change-risk-analysis` commit status to failed
 
-## Using code reviews in DevOps Agent chat
-<a name="using-code-reviews-in-devops-agent-chat"></a>
+## Using code reviews in Ops Agent chat
+<a name="using-code-reviews-in-ops-agent-chat"></a>
 
-From DevOps Agent chat, you can:
+From Ops Agent chat, you can:
 + Request reviews of any branch, commit, or repository scope
 + Choose the review depth for a review: "Run a quick static review of branch feature/payments on repo payment-service" or "Review branch feature/payments on repo payment-service with verification testing." If you don't specify a depth, the review uses the repository's [review depth configuration](#configuring-review-depth).
 + Ask what the agent knows about your project's dependencies: "Which code bases interact with the service in the payments repo?"

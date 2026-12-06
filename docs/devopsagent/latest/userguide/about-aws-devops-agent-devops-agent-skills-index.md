@@ -1,37 +1,37 @@
 
 
-# DevOps Agent Skills
+# Ops Agent Skills
 
-AWS DevOps Agent Skills are modular instruction sets that extend the agent's capabilities with specialized domain knowledge and investigation methodologies tailored to your infrastructure and operational workflows.
+AWS Ops Agent Skills are modular instruction sets that extend the agent's capabilities with specialized domain knowledge and investigation methodologies tailored to your infrastructure and operational workflows.
 
 ## What are Skills
 <a name="what-are-skills"></a>
 
-Skills are self-contained directories containing Markdown instructions that provide specialized capabilities to AWS DevOps Agent. AWS DevOps Agent supports a subset of the [Agent Skills specification](https://agentskills.io/) —an open standard for packaging agent instructions and resources—supporting only non-executable documents: Markdown instructions, PDFs, images, and data files.
+Skills are self-contained directories containing Markdown instructions that provide specialized capabilities to AWS Ops Agent. AWS Ops Agent supports a subset of the [Agent Skills specification](https://agentskills.io/) —an open standard for packaging agent instructions and resources—supporting only non-executable documents: Markdown instructions, PDFs, images, and data files.
 
 **Note**  
 ** When you enable Sandbox (preview), a skill can also include executable code that the agent runs in the sandbox environment. For more information, see [Set up a Sandbox](configuring-integrations-and-knowledge-sandbox.md#skills-in-the-sandbox).
 
-Every skill requires a SKILL.md file containing instructions you want to provide for your AWS DevOps Agent. In addition to the required SKILL.md file, skills can include:
+Every skill requires a SKILL.md file containing instructions you want to provide for your AWS Ops Agent. In addition to the required SKILL.md file, skills can include:
 + **Investigation workflows** for specific scenarios or infrastructure types.
 + **Reference materials** including architecture patterns and operational procedures.
-+ **Agent type targeting** – Skills can be targeted to specific agent types (Generic, On-demand, Incident Triage, Incident RCA, Incident Mitigation, Incident UI, Evaluation, Release testing) to reduce context consumption and improve agent focus.
++ **Agent type targeting** – Skills can be targeted to specific agent types (Generic, On-demand, Incident Triage, Incident RCA, Incident Mitigation, Incident UI, Evaluation) to reduce context consumption and improve agent focus.
 
 ## Why use Skills
 <a name="why-use-skills"></a>
 
-Skills transform AWS DevOps Agent from a general-purpose assistant into a specialist for your infrastructure and operational workflows. Unlike one-time instructions provided in a chat message, Skills are reusable capabilities that load automatically when relevant to tasks performed by AWS DevOps Agent.
+Skills transform AWS Ops Agent from a general-purpose assistant into a specialist for your infrastructure and operational workflows. Unlike one-time instructions provided in a chat message, Skills are reusable capabilities that load automatically when relevant to tasks performed by AWS Ops Agent.
 
 **Key benefits:**
-+ **Specialize your agent** – Tailor AWS DevOps Agent with investigation procedures, best practices, and organizational knowledge specific to your infrastructure and operational patterns.
-+ **Reduce repetition** – Create investigation workflows once and AWS DevOps Agent uses them automatically across all relevant investigations, eliminating the need to provide the same guidance repeatedly.
-+ **Compose capabilities** – Combine multiple Skills to build end-to-end investigation workflows. AWS DevOps Agent reads multiple skills during execution, such as a skill to retrieve deployments from your custom CI/CD pipeline and a skill to search your code repositories.
-+ **Amplify custom tools** – Create skills that guide AWS DevOps Agent in using your custom MCP server tools effectively. Skills can document when to invoke specific tools, what parameters to use for different scenarios, and how to interpret results to accomplish workflows specific to your infrastructure.
++ **Specialize your agent** – Tailor AWS Ops Agent with investigation procedures, best practices, and organizational knowledge specific to your infrastructure and operational patterns.
++ **Reduce repetition** – Create investigation workflows once and AWS Ops Agent uses them automatically across all relevant investigations, eliminating the need to provide the same guidance repeatedly.
++ **Compose capabilities** – Combine multiple Skills to build end-to-end investigation workflows. AWS Ops Agent reads multiple skills during execution, such as a skill to retrieve deployments from your custom CI/CD pipeline and a skill to search your code repositories.
++ **Amplify custom tools** – Create skills that guide AWS Ops Agent in using your custom MCP server tools effectively. Skills can document when to invoke specific tools, what parameters to use for different scenarios, and how to interpret results to accomplish workflows specific to your infrastructure.
 
 ## How Skills work
 <a name="how-skills-work"></a>
 
-When AWS DevOps Agent encounters a relevant task, it loads the appropriate skills and follows the instructions to guide its investigation. For example, a "Database Performance Investigation" skill might include step-by-step procedures for analyzing RDS throttling issues, enabling the agent to systematically check alarm status, analyze connection metrics, and identify slow queries.
+When AWS Ops Agent encounters a relevant task, it loads the appropriate skills and follows the instructions to guide its investigation. For example, a "Database Performance Investigation" skill might include step-by-step procedures for analyzing RDS throttling issues, enabling the agent to systematically check alarm status, analyze connection metrics, and identify slow queries.
 
 ## Skill structure
 <a name="skill-structure"></a>
@@ -57,7 +57,7 @@ The `SKILL.md` is the only mandatory file. It contains the core instructions wri
 ### Frontmatter
 <a name="frontmatter"></a>
 
-Frontmatter is the metadata block at the top of a `SKILL.md` file, enclosed between `---` delimiters. It contains the `name` and `description` fields that AWS DevOps Agent uses to determine when to activate the Skill during an investigation or task.
+Frontmatter is the metadata block at the top of a `SKILL.md` file, enclosed between `---` delimiters. It contains the `name` and `description` fields that AWS Ops Agent uses to determine when to activate the Skill during an investigation or task.
 
 ```
 ---
@@ -71,7 +71,7 @@ description: Investigation procedures for RDS performance issues including
 
 **name** – A unique identifier for the Skill. Use lowercase letters, numbers, and hyphens only (maximum 64 characters). Must not start or end with a hyphen.
 
-**description** – A detailed explanation of when and why AWS DevOps Agent should use this Skill. AWS DevOps Agent evaluates this field to decide whether the Skill is relevant to the current task. A vague or missing description can cause the agent to skip the Skill entirely, even if the instructions are well-written.
+**description** – A detailed explanation of when and why AWS Ops Agent should use this Skill. AWS Ops Agent evaluates this field to decide whether the Skill is relevant to the current task. A vague or missing description can cause the agent to skip the Skill entirely, even if the instructions are well-written.
 
 **Important** – Write the description from the agent's perspective. Include the specific scenarios, services, error types, or symptoms that should trigger the Skill. For example, "Use this skill when investigating database latency, connection errors, or query timeouts for Amazon RDS instances" is more effective than "RDS skill".
 
@@ -160,7 +160,7 @@ Provide a summary with:
 ## Example: Incident filtering skill
 <a name="example-incident-filtering-skill"></a>
 
-Skills targeted to the **Incident Triage** agent type can define criteria for automatically skipping incidents. Use this to filter incidents that don't require investigation. When a new incident matches the skip criteria, AWS DevOps Agent marks it as **Skipped**. The system provides a reason explaining why it was filtered.
+Skills targeted to the **Incident Triage** agent type can define criteria for automatically skipping incidents. Use this to filter incidents that don't require investigation. When a new incident matches the skip criteria, AWS Ops Agent marks it as **Skipped**. The system provides a reason explaining why it was filtered.
 
 The following example shows a skill that skips low-priority incidents during scheduled maintenance:
 
@@ -203,7 +203,7 @@ To manage skills programmatically through the AWS CLI or AWS SDKs, see [Managing
 ### Creating a skill in the UI
 <a name="creating-a-skill-in-the-ui"></a>
 
-Skills created in the AWS DevOps Agent Operator Web App contain a name, description, and instructions in a single SKILL.md file.
+Skills created in the AWS Ops Agent Operator Web App contain a name, description, and instructions in a single SKILL.md file.
 
 **To create a skill in the UI:**
 + Navigate to the **Knowledge** page in your Agent Space Operator Web App and choose the **Skills** tab.
@@ -213,7 +213,7 @@ Skills created in the AWS DevOps Agent Operator Web App contain a name, descript
   + **Name** – Lowercase letters, numbers, and hyphens only (maximum 64 characters). Must not start or end with a hyphen. Example: `rds-throttling-investigation`
   + **Description** – Brief explanation of when to use this skill (minimum 100 characters recommended, maximum 1,024 characters). This helps the agent determine when to activate the skill.
   + **Status** – Set to Active (default) or Inactive. Inactive skills are not used by the agent.
-  + **Agent Type** – Select one or more agent types that can use this skill. **Generic** is selected by default and makes the skill available to all agent types. To target specific agents, deselect Generic and choose from: **On-demand**, **Incident Triage**, **Incident RCA**, **Incident Mitigation**, **Incident UI**, **Evaluation**, or **Release testing**.
+  + **Agent Type** – Select one or more agent types that can use this skill. **Generic** is selected by default and makes the skill available to all agent types. To target specific agents, deselect Generic and choose from: **On-demand**, **Incident Triage**, **Incident RCA**, **Incident Mitigation**, **Incident UI**, or **Evaluation**.
   + **Instructions** – Step-by-step procedures in Markdown format. Be specific and actionable.
 + Choose "Create" to save the skill.
 
@@ -245,7 +245,7 @@ my-skill.zip
 
 **SKILL.md frontmatter requirements:**
 
-Skills uploaded as zip files must include frontmatter in SKILL.md with `name` and `description` fields. AWS DevOps Agent uses these fields to determine when to activate the Skill. For details on writing effective frontmatter, see the Frontmatter section earlier in this topic.
+Skills uploaded as zip files must include frontmatter in SKILL.md with `name` and `description` fields. AWS Ops Agent uses these fields to determine when to activate the Skill. For details on writing effective frontmatter, see the Frontmatter section earlier in this topic.
 
 ```
 ---
@@ -270,7 +270,7 @@ description: Comprehensive RDS performance investigation procedures
 + Choose **Add skill**.
 + Select **Upload skill** from the modal.
 + Drag and drop your .zip file or choose to browse (ZIP files only, maximum 6 MB).
-+ Select one or more agent types that can use this skill (**Generic** is selected by default and applies to all agent types; deselect to target **On-demand**, **Incident Triage**, **Incident RCA**, **Incident Mitigation**, **Incident UI**, **Evaluation**, or **Release testing** specifically).
++ Select one or more agent types that can use this skill (**Generic** is selected by default and applies to all agent types; deselect to target **On-demand**, **Incident Triage**, **Incident RCA**, **Incident Mitigation**, **Incident UI**, or **Evaluation** specifically).
 + Review the zip file requirements and validation results.
 + Choose "Upload" to add the skill to your Agent Space.
 
@@ -286,7 +286,7 @@ Use clear, descriptive names like "rds-throttling-investigation" rather than gen
 ### Importing a skill from a repository
 <a name="importing-a-skill-from-a-repository"></a>
 
-You can import skills directly from a GitHub repository directory. AWS DevOps Agent fetches the skill content from the repository, extracts the name and description from the SKILL.md frontmatter, and creates the skill in your Agent Space. This allows you to manage skills in version control and import them with a single action.
+You can import skills directly from a GitHub repository directory. AWS Ops Agent fetches the skill content from the repository, extracts the name and description from the SKILL.md frontmatter, and creates the skill in your Agent Space. This allows you to manage skills in version control and import them with a single action.
 
 **Prerequisites:**
 + A GitHub account associated with your Agent Space. To connect a GitHub account, see [Connecting to GitHub](connecting-to-cicd-pipelines-connecting-github.md). Any GitHub account connection enables importing from public repositories. For private repositories, the associated account must have read access to the repository. GitHub Enterprise Server and GitHub Enterprise Cloud with data residency connections are also supported.
@@ -314,7 +314,7 @@ my-skill/
 + Set the lifecycle status (Active or Inactive).
 + Choose **Import skill**.
 
-AWS DevOps Agent fetches the directory contents, reads the SKILL.md frontmatter to extract the skill name and description, and imports all files into your Agent Space.
+AWS Ops Agent fetches the directory contents, reads the SKILL.md frontmatter to extract the skill name and description, and imports all files into your Agent Space.
 
 **Viewing imported skills:**
 
@@ -329,7 +329,7 @@ Imported skills appear in the Custom Skills list with a link to the source repos
 When you update the skill files in your repository, you can sync the imported skill to pull the latest changes:
 + Open the imported skill in the detail view.
 + Choose **Sync**.
-+ AWS DevOps Agent re-fetches the directory contents from the source repository and updates the skill content.
++ AWS Ops Agent re-fetches the directory contents from the source repository and updates the skill content.
 
 You can also sync from the skills list view by choosing **Sync** on the imported skill row.
 
@@ -345,7 +345,7 @@ You can also sync from the skills list view by choosing **Sync** on the imported
 ## Community tools
 <a name="community-tools"></a>
 
-The [AWS DevOps Agent Tools repository](https://github.com/aws/tools-for-devops-agent) on the GitHub website contains community-contributed skills, custom agents, and MCP servers you can use as-is or as a starting point for writing your own. The repository is maintained by the AWS DevOps Agent service team. All contributions go through the same security review bar before being added, so you get rapid delivery of new capabilities with the assurance that each tool meets AWS quality standards. To browse what's available, see the [community skills gallery](https://aws.github.io/tools-for-devops-agent/skills/) on the GitHub website.
+The [AWS DevOps Agent Tools repository](https://github.com/aws/tools-for-devops-agent) on the GitHub website contains community-contributed skills, custom agents, and MCP servers you can use as-is or as a starting point for writing your own. The repository is maintained by the AWS Ops Agent service team. All contributions go through the same security review bar before being added, so you get rapid delivery of new capabilities with the assurance that each tool meets AWS quality standards. To browse what's available, see the [community skills gallery](https://aws.github.io/tools-for-devops-agent/skills/) on the GitHub website.
 
 Some partner-managed connectors recommend skills from this repository, which you can install when you add the connector to an Agent Space. For more information, see [Recommended skills](configuring-integrations-and-knowledge-using-partner-managed-connectors.md#recommended-skills).
 
@@ -370,13 +370,13 @@ The repository also includes community custom agents and deployable MCP servers.
 ## Managing Skills
 <a name="managing-skills"></a>
 
-AWS DevOps Agent provides comprehensive skill management capabilities through the Operator Web App:
+AWS Ops Agent provides comprehensive skill management capabilities through the Operator Web App:
 
 **Listing skills** – View all Skills in your Agent Space. The **Knowledge** page **Skills** tab displays skill name, Active or Inactive status, creation date, last updated date, and available actions.
 
 **Viewing skills** – Choose any skill to see its detail view. Skills created in the UI display editable content. You can modify the name, description, or instructions, and then choose **Save changes**. Skills uploaded as zip files display a file tree showing SKILL.md and any additional directories like references/ and assets/. Choose a file in the tree to view or edit it. Skills imported from a repository display their files in read-only mode. Skills that you added from the Skills Catalog open in their own tab instead, which shows the skill's current version in the catalog. For more information, see [Viewing catalog skills](devops-agent-skills-skills-catalog.md#viewing-catalog-skills).
 
-**Selecting agents for a skill** – Configure which agent types can use each skill when creating or editing it. In the Agent Type dropdown, select one or more agent types using the checkboxes: **Generic** (default — applies to all agent types), **On-demand** (conversational queries), **Incident Triage** (initial incident assessment), **Incident RCA** (root cause analysis), **Incident Mitigation** (automated incident response), **Incident UI** (the investigation summary and the [Slack card and replies](connecting-to-ticketing-and-chat-connecting-slack.md#customizing-the-card-and-replies)), **Evaluation** (proactive recommendations), or **Release testing** (automated UI and API testing). Generic is selected by default and makes the skill available to all agent types. Skills targeted to specific agents reduce context consumption and improve agent focus. You can't change the agent types of a skill that you added from the Skills Catalog.
+**Selecting agents for a skill** – Configure which agent types can use each skill when creating or editing it. In the Agent Type dropdown, select one or more agent types using the checkboxes: **Generic** (default — applies to all agent types), **On-demand** (conversational queries), **Incident Triage** (initial incident assessment), **Incident RCA** (root cause analysis), **Incident Mitigation** (automated incident response), **Incident UI** (the investigation summary and the [Slack card and replies](connecting-to-ticketing-and-chat-connecting-slack.md#customizing-the-card-and-replies)), or **Evaluation** (proactive recommendations). Generic is selected by default and makes the skill available to all agent types. Skills targeted to specific agents reduce context consumption and improve agent focus. You can't change the agent types of a skill that you added from the Skills Catalog.
 
 **Activating and deactivating skills** – Temporarily disable skills without deleting them. On the **Skills** tab, turn off the toggle on the skill's row. The agent stops loading the skill for new investigations, and its content and configuration stay as they are. In-progress investigations continue using the skill. Turn the toggle back on to make the skill immediately available again. To activate or deactivate skills programmatically, see [Activating and deactivating skills](about-aws-devops-agent-managing-assets.md#activating-and-deactivating-skills) on the Managing assets page.
 

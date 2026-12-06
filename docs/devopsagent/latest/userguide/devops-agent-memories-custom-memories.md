@@ -2,7 +2,7 @@
 
 # Custom memories
 
-You can create your own memory stores for the knowledge that matters to a team, a service, or a recurring problem. For example, a store can hold the procedures your team follows for a routine task, your runbooks and postmortems, or the context behind a report you produce every week. Agents use a custom store the same way they use a managed store. They read the store's description during a task, and when the store matches, they open the memories they need. For more information about how agents read memories, see [DevOps Agent Memories](about-aws-devops-agent-devops-agent-memories-index.md).
+You can create your own memory stores for the knowledge that matters to a team, a service, or a recurring problem. For example, a store can hold the procedures your team follows for a routine task, your runbooks and postmortems, or the context behind a report you produce every week. Agents use a custom store the same way they use a managed store. They read the store's description during a task, and when the store matches, they open the memories they need. For more information about how agents read memories, see [Ops Agent Memories](about-aws-devops-agent-devops-agent-memories-index.md).
 
 Custom stores count toward the same limits as managed stores. For more information about the limits on memory stores and memories, see [Quotas](quotas.md).
 
@@ -13,7 +13,7 @@ Give each store a name and a description. Agents use the description to decide w
 
 **To create a memory store (console):**
 
-1. On the **Knowledge** page in the DevOps Agent web app, choose the **Memories** tab.
+1. On the **Knowledge** page in the Ops Agent web app, choose the **Memories** tab.
 
 1. Choose **Add store**.
 
@@ -21,7 +21,7 @@ Give each store a name and a description. Agents use the description to decide w
 
 **To create a memory store (Chat):**
 
-Ask AWS DevOps Agent. For example:
+Ask AWS Ops Agent. For example:
 + "Create a memory store named payments-runbook that holds standing guidance for investigating the payments service."
 + "Create a memory store named operational-procedures that holds the standard runbooks for our routine maintenance tasks."
 + "Create a memory store named weekly-report-context with the sections, sources, and format our weekly operations report should follow."
@@ -77,7 +77,7 @@ The payments API retries a declined card once before it returns an error.
 Escalate sustained 5xx errors to the payments on-call engineer.
 ```
 
-A *claim* is one fact in the memory, with a note on where it came from. Agents use claims to cite a memory's facts, and the learning agent uses them to keep facts current one at a time. When you include claims, give each one an `id`, its `text`, and a `provenance` list. When you upload a file, AWS DevOps Agent records your upload as each claim's source.
+A *claim* is one fact in the memory, with a note on where it came from. Agents use claims to cite a memory's facts, and the learning agent uses them to keep facts current one at a time. When you include claims, give each one an `id`, its `text`, and a `provenance` list. When you upload a file, AWS Ops Agent records your upload as each claim's source.
 
 **To upload memory files:**
 
@@ -144,7 +144,7 @@ You can delete a custom memory store that you no longer need. You can't delete a
 + **In Chat:** Chat doesn't delete a store that still contains memories. It asks you to delete the memories first. Delete the memories, and then delete the store.
 + **In the console:** Deleting a store also deletes every memory in it. You can't undo this, so confirm that you chose the right store.
 
-To delete a store in Chat, ask AWS DevOps Agent. For example:
+To delete a store in Chat, ask AWS Ops Agent. For example:
 
 ```
 Delete the network-quirks memory store.
