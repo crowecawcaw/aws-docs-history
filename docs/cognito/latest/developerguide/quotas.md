@@ -115,7 +115,7 @@ If you expect traffic from a large number of users signing in during a time-boun
 **Cache JWTs**  
 Reuse access tokens until they expire. For an example framework with token caching in an API Gateway, see [Managing user pool token expiration and caching](amazon-cognito-user-pools-using-tokens-caching-tokens.md). Instead of generating API requests to query user information, cache ID tokens until they expire, and read user attributes from the cache.
 
-For more information about working with API request rates in AWS, see [Managing and monitoring API throttling in your workloads](https://aws.amazon.com/blogs/mt/managing-monitoring-api-throttling-in-workloads/). For information about optimizing Amazon Cognito operations that add costs to your AWS bill, see [Managing costs](tracking-cost.md#tracking-cost-managing).
+For more information about working with API request rates in AWS, see [Managing and monitoring API throttling in your workloads](https://aws.amazon.com/blogs/mt/managing-monitoring-api-throttling-in-workloads/). For information about optimizing Amazon Cognito operations that add costs to your AWS bill, see [Managing Amazon Cognito costs](tracking-cost-managing.md).
 
 ### Track quota usage
 <a name="track-quota-usage"></a>

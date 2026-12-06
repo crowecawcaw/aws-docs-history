@@ -9,7 +9,7 @@ Monitoring is an important part of maintaining the reliability, availability, an
 + **Amazon CloudWatch Logs Insights** – With CloudWatch Logs Insights, you can configure CloudTrail to send events to CloudWatch for monitoring Amazon Cognito CloudTrail log files.
 
 **Topics**
-+ [Monitoring and managing costs](tracking-cost.md)
++ [Monitoring Amazon Cognito costs](tracking-cost.md)
 + [Exporting logs from Amazon Cognito user pools](exporting-quotas-and-usage.md)
 + [Tracking quotas and usage in CloudWatch and Service Quotas](tracking-quotas-and-usage-in-cloud-watch-and-service-quotas.md)
 + [Amazon Cognito logging in AWS CloudTrail](logging-using-cloudtrail.md)

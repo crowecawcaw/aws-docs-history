@@ -57,6 +57,10 @@ Amazon Cognito doesn't currently issue or evaluate the RFC 8693 `may_act` claim,
 ### Accepted subject and actor tokens
 <a name="cognito-user-pools-token-exchange-token-sources"></a>
 
+Amazon Cognito accepts a subject token or actor token from more than one source, and validates each one differently depending on where it came from.
+
+If you use a token that Amazon Cognito issued, it must belong to the user pool of the app client that you use to perform the exchange. Amazon Cognito rejects a token from a different user pool, for either the subject token or the actor token.
+
 A subject token or actor token can be a token that Amazon Cognito issued, or a token from an external identity provider (IdP) that is already registered on your user pool, either OIDC or SAML 2.0. When you present a token from a registered external IdP, you also provide the name of the provider so that Amazon Cognito validates the token against the correct provider configuration.
 
 A subject or actor that you resolve through a registered external IdP must already exist as a linked user in your user pool. Token exchange doesn't create a new user. If no linked user exists, the exchange fails. Amazon Cognito issues access tokens and ID tokens as output. It can't issue SAML tokens.
@@ -84,7 +88,7 @@ To perform a token exchange, complete the following steps.
 + Token exchange is enabled for your account. If the feature isn't enabled, the operation returns an `OperationNotEnabledException`.
 + Any audience or resource value that you request corresponds to a resource server that is registered in your user pool. For more information, see [Scopes, M2M, and resource servers](cognito-user-pools-define-resource-servers.md).
 + To exchange a token from a registered external IdP, the IdP is registered on your user pool, the subject or actor is already a linked user, and you supply the provider name with the token.
-+ To exchange a token through the token endpoint, your user pool has a domain. To call `GetDerivedToken` with the SDK, no domain is required.
++ To exchange a token through the token endpoint, your user pool has a Managed Login domain. A classic hosted UI domain doesn't support token exchange. To call `GetDerivedToken` with the SDK, there is no Managed Login domain requirement.
 
 ### Exchange a token with the token endpoint
 <a name="cognito-user-pools-token-exchange-endpoint"></a>

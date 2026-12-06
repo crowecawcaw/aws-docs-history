@@ -51,7 +51,7 @@ Threat protection logs granular details of users' authentication requests to you
 <a name="cognito-user-pool-threat-protection-considerations"></a>
 
 **Threat protection options differ between authentication flows**  
-Amazon Cognito supports both adaptive authentication and compromised-credentials detection with the authentication flows `USER_PASSWORD_AUTH` and `ADMIN_USER_PASSWORD_AUTH`. You can enable only adaptive authentication for `USER_SRP_AUTH`. You can't use threat protection with federated sign-in.
+Amazon Cognito supports both adaptive authentication and compromised-credentials detection with the authentication flows `USER_PASSWORD_AUTH` and `ADMIN_USER_PASSWORD_AUTH`. You can enable only adaptive authentication for `USER_SRP_AUTH`.
 
 **Always-block IPs contribute to request quotas**  
 Blocked requests from IP addresses on an **Always block** exception list in your user pool contribute to the [request rate quotas](https://docs.aws.amazon.com/cognito/latest/developerguide/quotas.html#category_operations) for your user pools.
@@ -61,6 +61,9 @@ Some malicious traffic has the characteristic of a high volume of requests, like
 
 **Threat protection doesn't affect M2M requests**  
 Client credentials grants are intended for machine-to-machine (M2M) authorization with no connection to user accounts. Threat protection only monitors user accounts and passwords in your user pool. To implement security features with your M2M activity, consider the capabilities of AWS WAF for monitoring request rates and content. For more information, see [Associate an AWS WAF web ACL with a user pool](user-pool-waf.md).
+
+**Threat protection doesn't evaluate federated sign-in**  
+Threat protection evaluates sign-ins only for local users in your user pool. It doesn't evaluate sign-ins through external identity providers, such as social, SAML, or OIDC providers, because those users authenticate with their identity provider. You can turn on threat protection in a user pool that has federated users, and it continues to protect your local users.
 
 ## Turning on threat protection in user pools
 <a name="cognito-user-pool-threat-protection-activating"></a>
