@@ -333,3 +333,105 @@ Ensure the **SecurityConfiguration** Id from the previous step is passed, so tha
 The process for job submission is the same for both non Lake Formation and Lake Formation jobs. For more information, see [Submit a job run with `StartJobRun`](https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/emr-eks-jobs-submit.html).
 
 The Spark Driver, Executor and Event Logs of the System Driver are stored in AWS Service Account’s S3 Bucket for debugging. We recommend configuring a customer-managed KMS Key in the Job Run to encrypt all logs stored in the AWS service bucket. For more information about enabling log encryption, see [Encrypting Amazon EMR on EKS logs](https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/security_iam_fgac-logging-kms.html).
+
+## FGAC with simplified trusted identity propagation
+<a name="security_iam_fgac-lf-enable-simplified-tip"></a>
+
+With Amazon EMR on EKS release 8.2 and higher, you can use fine-grained access control with simplified trusted identity propagation. A system role carries a trusted session tag to AWS Lake Formation, instead of the OAuth scope that the earlier version used. For an overview, see [Simplified trusted identity propagation](emr-eks-tip-simplified.md).
+
+**Warning**  
+Before you opt your IAM Identity Center instance in to simplified trusted identity propagation, recreate any virtual cluster workloads that use AWS Lake Formation fine-grained access control with trusted identity propagation on release 8.2 or higher, and set up the trusted session tag. Workloads on earlier releases lose access to AWS Lake Formation data as soon as the instance is opted in.
+
+To use fine-grained access control with simplified trusted identity propagation, set up the system role in place of the query engine role, and keep the other steps. Step 2, Step 5, and Step 6 are unchanged.
+
+1. Set up the AWS Lake Formation authorized session tag value, as described in [Step 1: Set up Lake Formation-based column, row, or cell-level permissions](#security_iam_fgac-lf-enable-permissions). Use `EMR on EKS Engine` as the session tag value.
+
+1. Configure the system role. Attach the following IAM permissions policy to the system role.
+
+   ```json
+   {
+     "Version": "2012-10-17",
+     "Statement": [
+       {
+         "Sid": "TagSessionAccessForSystemDriver",
+         "Effect": "Allow",
+         "Action": [ "sts:TagSession" ],
+         "Resource": [ "arn:aws:iam::*:role/JobExecutionRole" ],
+         "Condition": {
+           "StringLike": { "aws:RequestTag/LakeFormationAuthorizedCaller": "EMR on EKS Engine" }
+         }
+       },
+       {
+         "Sid": "AssumeJobRoleAccess",
+         "Effect": "Allow",
+         "Action": [ "sts:AssumeRole" ],
+         "Resource": [ "arn:aws:iam::*:role/JobExecutionRole" ]
+       },
+       {
+         "Sid": "CreateCertificateAccessForTLS",
+         "Effect": "Allow",
+         "Action": [ "emr-containers:CreateCertificate" ],
+         "Resource": [ "*" ]
+       }
+     ]
+   }
+   ```
+
+   Configure the trust policy of the system role to trust the Kubernetes system namespace.
+
+   ```
+   aws emr-containers update-role-trust-policy \
+       --cluster-name {{eks cluster}} \
+       --namespace {{eks system namespace}} \
+       --role-name {{system_role_name}}
+   ```
+
+1. Configure the trust policy of each job execution role to let the system role assume it and tag the session. The session tag value `EMR on EKS Engine` must match the `authorizedSessionTagValue` in the security configuration and the value that you set in AWS Lake Formation. Matching is exact, including case.
+
+   ```json
+   {
+     "Version": "2012-10-17",
+     "Statement": [
+       {
+         "Sid": "TagSessionTrustForSystemDriver",
+         "Effect": "Allow",
+         "Principal": { "AWS": "arn:aws:iam::123456789012:role/SystemRole" },
+         "Action": [ "sts:TagSession" ],
+         "Condition": {
+           "StringLike": { "aws:RequestTag/LakeFormationAuthorizedCaller": "EMR on EKS Engine" }
+         }
+       },
+       {
+         "Sid": "AssumeRoleTrust",
+         "Effect": "Allow",
+         "Principal": { "AWS": "arn:aws:iam::123456789012:role/SystemRole" },
+         "Action": "sts:AssumeRole"
+       }
+     ]
+   }
+   ```
+
+1. Create a security configuration that names the system role and the AWS Lake Formation configuration. If you set both a system role and a query engine role (`queryEngineRoleArn`), Amazon EMR on EKS uses the system role.
+
+   ```
+   aws emr-containers create-security-configuration \
+       --name '{{security-configuration-name}}' \
+       --security-configuration-data '{
+           "authenticationConfiguration": {
+               "iamConfiguration": {
+                   "systemRole": "{{system-role-ARN}}"
+               }
+           },
+           "authorizationConfiguration": {
+               "lakeFormationConfiguration": {
+                   "authorizedSessionTagValue": "EMR on EKS Engine",
+                   "secureNamespaceInfo": {
+                       "clusterId": "{{eks-cluster-name}}",
+                       "namespace": "{{system-namespace-name}}"
+                   }
+               }
+           }
+       }'
+   ```
+
+Then create a virtual cluster with this security configuration and submit a job, as described in [Step 5: Create a virtual cluster](#security_iam_fgac-lf-virtual-cluster) and [Step 6: Submit a Job in the FGAC Enabled VirtualCluster](#security_iam_fgac-enabled-cluster).

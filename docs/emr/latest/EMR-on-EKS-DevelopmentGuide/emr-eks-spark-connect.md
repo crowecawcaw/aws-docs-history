@@ -99,6 +99,29 @@ aws emr-containers create-security-configuration \
 
 The `namespace` in the security configuration is the *system namespace* where Spark Connect infrastructure components run. This is separate from the user namespace specified when creating the virtual cluster.
 
+To use simplified trusted identity propagation with a Spark Connect endpoint on Amazon EMR on EKS release 8.2 and higher, create the security configuration with a system role instead. The `identityCenterConfiguration` object applies to the earlier version of trusted identity propagation. For more information, see [Simplified trusted identity propagation](emr-eks-tip-simplified.md).
+
+```bash
+aws emr-containers create-security-configuration \
+  --name "{{security-config-name}}" \
+  --security-configuration-data '{
+    "authenticationConfiguration": {
+      "iamConfiguration": {
+        "systemRole": "{{system-role-ARN}}"
+      }
+    }
+  }' \
+  --container-provider '{
+    "type": "EKS",
+    "id": "{{eks-cluster-name}}",
+    "info": {
+      "eksInfo": {
+        "namespace": "{{system-namespace}}"
+      }
+    }
+  }'
+```
+
 ## Create a virtual cluster with Spark Connect enabled
 <a name="emr-eks-spark-connect-create-vc"></a>
 
@@ -319,7 +342,7 @@ Consider the following when running interactive workloads through Spark Connect 
 + The PySpark version installed locally must match the Apache Spark version on your endpoint (Spark 3.5.8 for `emr-7.14.0`, Spark 4.1.1 for `emr-spark-8.1.0`). A version mismatch causes connection errors or unexpected behavior.
 + The Spark Connect endpoint type is `SPARK_CONNECT`. This is different from Livy interactive endpoints (type `JUPYTER_ENTERPRISE_GATEWAY`).
 + The `sessionIdleTimeoutInMinutes` parameter controls how long an idle session persists before automatic termination. Default is 60 minutes.
-+ Spark Connect endpoints don't support Trusted Identity Propagation.
++ Simplified trusted identity propagation is supported for Spark Connect endpoints on Amazon EMR on EKS release 8.2 and higher. The earlier version of trusted identity propagation does not support Spark Connect endpoints. For more information, see [Simplified trusted identity propagation](emr-eks-tip-simplified.md).
 + Spark Connect endpoints don't support Lake Formation fine-grained access control (FGAC) yet. To enforce access control, use the IAM execution role associated with the endpoint.
 + Spark Connect endpoints use a Network Load Balancer (NLB) to route gRPC traffic. The NLB is created when the first Spark Connect endpoint is created and is only deleted when the last session-enabled virtual cluster is deleted. Amazon EMR on EKS also runs a single Envoy router (in the `spark-connect-router` namespace, one per EKS cluster) that routes gRPC traffic to endpoints; it is created with the first Spark Connect endpoint and terminated when the last session-enabled virtual cluster is deleted. You are responsible for NLB costs and the EKS compute consumed by the Envoy router while they exist, in addition to EKS compute resources consumed by the Spark driver and executors during your session.
 + Python UDFs (`@udf`, `spark.udf.register`) require the local Python minor version to match the remote worker version, or they fail with `PYTHON_VERSION_MISMATCH`. Built-in SQL functions and DataFrame operations do not require a Python version match.

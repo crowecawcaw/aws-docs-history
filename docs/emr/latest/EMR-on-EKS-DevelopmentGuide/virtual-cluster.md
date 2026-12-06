@@ -93,14 +93,17 @@ aws emr-containers delete-virtual-cluster --id {{123456}}
 ## Virtual cluster states
 <a name="virtual-cluster-states"></a>
 
-The following table describes the four possible states of a virtual cluster.
+A virtual cluster can be in one of the following states. A virtual cluster that you create with a security configuration that includes a system role is created asynchronously, and moves from `SUBMITTED` through `BOOTSTRAPPING` to `RUNNING`. If creation fails, the virtual cluster moves to `TERMINATED_WITH_ERRORS`, and Amazon EMR on EKS returns `stateDetails` and `failureReason` with the cause. Amazon EMR on EKS creates any other virtual cluster as before.
 
 
 | `State` | Description | 
 | --- | --- | 
-| `RUNNING` | Virtual cluster is in RUNNING state.  | 
-| `TERMINATING` | The requested termination of the virtual cluster is in progress. | 
+| `SUBMITTED` | For a virtual cluster that you create with a security configuration that includes a system role, Amazon EMR on EKS accepted the request to create the virtual cluster, and creation hasn't started yet. | 
+| `BOOTSTRAPPING` | For a virtual cluster that you create with a security configuration that includes a system role, Amazon EMR on EKS is provisioning the virtual cluster. | 
+| `RUNNING` | The virtual cluster is ready and running. | 
+| `TERMINATING` | The requested termination of the virtual cluster is in progress, or the virtual cluster is being cleaned up after its creation failed. | 
 | `TERMINATED` | The requested termination is complete. | 
+| `TERMINATED_WITH_ERRORS` | Creation of a virtual cluster that you create with a security configuration that includes a system role failed. For the cause, see stateDetails and failureReason. | 
 | `ARRESTED` | The requested termination failed because of insufficient permissions. | 
 
 ## Concurrent job limits for virtual clusters

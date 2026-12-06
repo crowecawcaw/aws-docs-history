@@ -15,6 +15,8 @@ This page describes the requirements to run a Spark job in Amazon EMR on EKS wit
 + [Using S3 Access Grants with Amazon EMR](https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-access-grants.html)
 + [Using S3 Access Grants with EMR Serverless](https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/access-grants.html)
 
+Simplified trusted identity propagation also works with Amazon S3 Access Grants. When Amazon EMR on EKS propagates a user's identity, S3 Access Grants authorizes access as the individual user. For more information, see [Simplified trusted identity propagation](emr-eks-tip-simplified.md).
+
 ## Launch an Amazon EMR on EKS cluster with S3 Access Grants for data management
 <a name="access-grants-launch"></a>
 

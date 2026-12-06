@@ -15,6 +15,7 @@ This documentation helps you understand how to apply the shared responsibility m
 + [Data protection](data-protection.md)
 + [Identity and Access Management](security-iam.md)
 + [Using Amazon EMR on EKS with AWS Lake Formation for fine-grained access control](security_iam_fgac-lf.md)
++ [Simplified trusted identity propagation](emr-eks-tip-simplified.md)
 + [Logging and monitoring](security-logging-monitoring.md)
 + [Using Amazon S3 Access Grants with Amazon EMR on EKS](access-grants.md)
 + [Compliance validation for Amazon EMR on EKS](compliance.md)

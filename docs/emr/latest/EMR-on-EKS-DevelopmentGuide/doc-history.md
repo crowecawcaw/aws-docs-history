@@ -7,6 +7,7 @@ The following table describes the important changes to the documentation since t
 
 | Change | Description | Date | 
 | --- | --- | --- | 
+| Simplified trusted identity propagation | Added [Simplified trusted identity propagation](emr-eks-tip-simplified.md), the recommended way to propagate a workforce user's identity through Amazon EMR on EKS to downstream AWS services, and updated related security, Spark Connect, and virtual cluster topics. | November 29, 2026 | 
 | Added emr-spark-8.0.0 release information | Added emr-spark-8.0.0 (Apache Spark 4.0.2) release information. First GA release of Spark 4.x on EMR on EKS. | May 2026 | 
 | Added EMR 7.13.0 release information | Added EMR 7.13.0 release information with Python 3.11 default for PySpark and application upgrades | April 2026 | 
 | Added EMR 7.12.0 release information | Added EMR 7.12.0 release information with Iceberg Materialized Views and Hudi Full Table Access | November 2025 | 
