@@ -22,7 +22,7 @@ Following are the media optimization options available.
 <a name="media-optimized-rtc"></a>
 
 In this mode, third-party UC and VoIP applications are executed on the remote WorkSpace, while their media framework is offloaded to the supported client for direct communication. The following UC applications use this approach on Amazon WorkSpaces:
-+ [Zoom meetings](https://support.zoom.us/hc/en-us/articles/10372235268749-Using-Zoom-for-Amazon-WorkSpaces) on the Zoom website
++ [Zoom meetings](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0066757) on the Zoom website. Zoom media offloading works with Windows and macOS clients. For more information, see [Zoom media offloading on Windows and macOS clients](#zoom-media-optimized-rtc).
 + [Cisco Webex meetings](https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cloudCollaboration/wbxt/vdi/wbx-vdi-deployment-guide.html) on the Cisco website
 + [Microsoft Teams 2.0](https://learn.microsoft.com/en-us/microsoftteams/vdi-2) on the Microsoft website
 
@@ -91,7 +91,7 @@ The SDK, which includes publicly available options like the DCV Extension SDK an
 
 
 Amazon WorkSpaces currently supports following applications with Media Optimized RTC mode:
-+ [Zoom meetings](https://support.zoom.us/hc/en-us/articles/10372235268749-Using-Zoom-for-Amazon-WorkSpaces) on the Zoom website (for PCoIP and DCV WorkSpaces)
++ [Zoom meetings](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0066757) on the Zoom website (for PCoIP and DCV WorkSpaces on Windows clients, and DCV WorkSpaces on macOS clients). For more information, see [Zoom media offloading on Windows and macOS clients](#zoom-media-optimized-rtc).
 + [Cisco Webex meetings](https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cloudCollaboration/wbxt/vdi/wbx-vdi-deployment-guide.html) on the Cisco website (for DCV WorkSpaces only)
 + [Microsoft Teams 2.0](https://learn.microsoft.com/en-us/microsoftteams/vdi-2) on the Microsoft website (for DCV WorkSpaces only)
 
@@ -105,6 +105,117 @@ While Media Optimized RTC mode enhances call performance and minimizes WorkSpace
 + Usage of client-side extensions might not be suitable for scenarios like Bring Your Own Device (BYOD) or shared kiosks.
 
 If Media Optimized RTC mode proves unsuitable for your environment or certain users are unable to install the client extension, configuring In-session Optimized RTC mode as a fallback option is recommended.
+
+### Zoom media offloading on Windows and macOS clients
+<a name="zoom-media-optimized-rtc"></a>
+
+To offload Zoom media processing from the WorkSpace, run the Zoom Virtual Desktop Infrastructure (VDI) client inside the WorkSpace, and install the Zoom VDI plugin on the computer that you use to connect to the WorkSpace. The plugin runs locally on that computer and handles the meeting audio and video, so this traffic doesn't pass through the WorkSpace streaming session. Installing the plugin in the WorkSpace has no effect.
+
+#### Supported clients
+<a name="zoom-client-support"></a>
+
+Zoom media offloading works with the following WorkSpaces client applications. Use the Zoom setup guide for the platform that you use to connect to your WorkSpaces.
+
+
+| Client platform | Supported WorkSpaces protocols | Minimum WorkSpaces client version | Zoom setup guide | Zoom VDI plugin | 
+| --- | --- | --- | --- | --- | 
+| Windows | DCV and PCoIP | Version 5.22.1 or later. | [Using Zoom for Amazon WorkSpaces](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0066757) on the Zoom website | Version 5.17.10 or later for DCV. Version 5.12.6 or later for PCoIP. The Zoom VDI client in the WorkSpace must be the same version. | 
+| macOS | DCV | Version 5.22.1 or later. | [Zoom VDI for macOS](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0082954) on the Zoom website | Use the Zoom VDI plugin package for macOS that matches the Zoom VDI client in the WorkSpace. The plugin must not be newer than the client in the WorkSpace. | 
+| Linux, web client, iPad, Android, Chromebook, zero clients | Not applicable | Not applicable | Zoom runs in In-session Optimized RTC mode. For more information, see [Option 2: In-Session Optimized Real-Time Communication (In-session Optimized RTC)](#in-session-optimized-rtc). | Not applicable | 
+
+The minimum client version is the earliest WorkSpaces client version that is supported under the end of life policy. Earlier Windows and macOS client versions are no longer supported. For more information, see [End of life policy for WorkSpaces client applications](workspaces-eol.md).
+
+Zoom publishes plugin and client releases independently of WorkSpaces. For the latest supported plugin versions, see the Zoom setup guide for your platform.
+
+#### Setting up Zoom media offloading
+<a name="zoom-media-offloading-setup"></a>
+
+The Group Policy and registry steps require administrator permissions. If you don't have them, ask your administrator to complete those steps.
+
+To prepare the WorkSpace, complete the following steps.
+
+**To prepare the WorkSpace for Zoom media offloading**
+
+1. Open the Group Policy Management console.
+
+1. For DCV WorkSpaces, enable the **Extensions** Group Policy setting. For instructions on enabling this setting, see [Configure extensions for DCV](group_policy.md#extensions).
+
+1. For DCV WorkSpaces, disable the **Automatic reconnect** Group Policy setting. For instructions on disabling this setting, see [Set the session resume timeout for DCV](group_policy.md#gp_auto_resume_wsp).
+
+1. For PCoIP WorkSpaces, create the registry key on the WorkSpace. For instructions on creating the registry key, see [Create the registry key on a Windows WorkSpaces host](group_policy.md#zoom-integ-create-registry-key).
+
+To install the Zoom components and start Zoom, complete the following steps.
+
+**To install the Zoom components**
+
+1. In the WorkSpace, install the Zoom VDI client (`ZoomInstallerVDI.msi`).
+
+1. On your local computer, install the Zoom VDI plugin for your platform. For plugin versions, see [Supported clients](#zoom-client-support). On macOS, install the **Zoom VDI Plugin Management** component with the plugin.
+
+1. Restart the WorkSpace, and then reconnect. The restart takes a few minutes. Disconnecting and reconnecting without a restart might leave the plugin disconnected. Plugin connection and pairing can take a few moments after you reconnect. If **VDI plugin status** doesn't show **Connected** after that, see [Verifying that media offloading is active](#zoom-verify-offloading).
+
+1. In the WorkSpace, close any regular Zoom client, and then start the Zoom VDI client.
+
+#### Pairing a macOS client with the WorkSpace
+<a name="zoom-macos-pairing"></a>
+
+On Windows, the plugin connects automatically when you connect to the WorkSpace. On macOS, the plugin pairs with the Zoom VDI client in the WorkSpace by using a QR code or a six-digit code.
+
+To grant the required permissions on macOS, open **Zoom VDI Plugin Management** on the Mac, choose the **Permissions** tab, and grant the permissions that it requests. Pairing doesn't work unless you grant both of the following permissions:
++ **Accessibility**
++ **Screen Recording**
+
+If prompted, also open **System Settings**, choose **Privacy & Security**, choose **Accessibility**, and turn on `ZoomVDI` and `ZoomMediaPluginHost.app`. You need an administrator account on the Mac to install the plugin.
+
+To pair with a QR code, complete the following steps.
+
+**To pair with a QR code**
+
+1. Open your Zoom account settings, and turn on **QR Pairing Code for Zoom VDI Plugin**. You do this only once. Your Zoom account administrator might need to turn on this setting.
+
+1. Connect to your WorkSpace from the WorkSpaces macOS client, and then sign in to the Zoom VDI client in the WorkSpace. A QR code appears in the WorkSpace window.
+
+1. The plugin on the Mac scans the code and shows a pairing dialog. Choose **Approve**. To skip this step next time, select **Always approve this device**.
+
+If the QR code doesn't appear within about 10 seconds, maximize the WorkSpace window or switch it to full screen, and try again. Alternatively, pair with the six-digit code that the WorkSpace displays. On the Mac, choose **Pair** in the Zoom VDI pairing widget, or open **Zoom VDI Plugin Management**, choose **Virtual Desktops**, and enter the code.
+
+#### Verifying that media offloading is active
+<a name="zoom-verify-offloading"></a>
+
+To verify that media offloading is active, complete the following steps.
+
+**To verify that media offloading is active**
+
+1. In the Zoom VDI client in the WorkSpace, choose **Settings**, and then choose **Statistics**.
+
+1. Choose the **VDI** tab.
+
+1. Confirm that **VDI plugin status** shows **Connected**. On macOS, a green dot also appears in the Zoom VDI client after pairing succeeds.
+
+If there is no **VDI** tab, you are using a regular Zoom client. Close it and open the Zoom VDI client.
+
+If **VDI plugin status** doesn't show **Connected**, or the green dot doesn't appear on macOS, complete the following steps to restore the connection between the plugin and the Zoom VDI client.
+
+1. Restart the WorkSpace. The restart takes a few minutes.
+
+1. Confirm that the plugin and the Zoom VDI client are the same version.
+
+1. Confirm that you granted the Accessibility and Screen Recording permissions on macOS.
+
+#### Platform limits
+<a name="zoom-offloading-limits"></a>
+
+The following table lists the limits of Zoom media offloading.
+
+
+| Limit | Client platform | Details | 
+| --- | --- | --- | 
+| Plugin on the local computer | Windows and macOS | You must install the Zoom VDI plugin on the local computer. Zoom media offloading is available only from clients that have the plugin. Clients without a plugin, such as the web client and mobile clients, use In-session Optimized RTC mode. | 
+| Plugin version | Windows and macOS | The Zoom VDI plugin must be the same version as, or an older version than, the Zoom VDI client in the WorkSpace. When you update, you must update the client in the WorkSpace first. | 
+| Monitors and connections | macOS | Zoom media offloading supports a single monitor and one WorkSpace connection at a time. | 
+| Permissions | macOS | The plugin must have the Accessibility and Screen Recording permissions. Pairing succeeds only when you grant both. | 
+
+For more information about other Zoom VDI limits in macOS, see the [Zoom VDI for macOS](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0082954) guide on the Zoom website.
 
 ### Configure In-session Optimized RTC
 <a name="configure-in-session-optimized-rtc"></a>

@@ -145,7 +145,7 @@ If you plan to use Graphics WorkSpaces with BYOL, create an AWS Support ticket. 
 **Note**  
 This step only applies to custom VM images that are going to be imported. If you are importing a Windows ISO, you can skip this step.
 
-If you are importing a customized virtual machine image, we recommend you run the WorkSpaces Image Checker tool to ensure your VM is compatible with WorkSpaces. The Image Checker tool runs a series of tests and can help fix compatibility issues.
+If you are importing a customized virtual machine image, we recommend you run the WorkSpaces Image Compatibility Checker tool to ensure your VM is compatible with WorkSpaces. The Image Compatibility Checker tool runs a series of tests and can help fix compatibility issues.
 
 **To download the Image Compatibility Checker script**
 
@@ -217,11 +217,11 @@ Perform these steps to run the Image Compatibility Checker script.
 
 1. <a name="step_begin_tests"></a>In the **WorkSpaces Image Validation** dialog box, choose **Run Tests**.
 
-1. <a name="step_resolve_issues"></a>After each test is completed, you can view the status of the test. For any test with a status of **FAILED**, choose **Info** to display information about how to resolve the issue that caused the failure. If any tests display a status of **WARNING**, choose the **Fix All Warnings** button.
+1. <a name="step_resolve_issues"></a>After each test is completed, you can view the status of the test. For any test with a status of **FAILED**, choose **Info** to display information about how to resolve the issue that caused the failure. If any tests display a status of **WARNING**, choose the **Fix Warnings** button.
 
 1. If applicable, resolve any issues that cause test failures and warnings, and repeat [Step 7](#step_begin_tests) and [Step 8](#step_resolve_issues) until the VM passes all tests. All failures and warnings must be resolved before you export the VM.
 
-1. The BYOL script checker generates two log files, `WorkSpacesImageCompatabilityCheckLog{{YYYY-MM-DD_HHmmss}}.txt` and `ImageInfo.text`. These files are located in the directory that contains the Image Compatibility Checker script files.
+1. The BYOL script checker generates two log files, `WorkSpacesImageCompatibilityCheckLog{{yyyy-MM-dd_hhmmss}}.txt` and `ImageInfo.txt`. These files are located in the directory that contains the Image Compatibility Checker script files.
 **Tip**  
 Do not delete these files. If an issue occurs, they might be helpful in troubleshooting.
 
@@ -415,15 +415,15 @@ We recommend doing the following before you begin creating an image for BYOL Wor
 Remove unnecessary startup applications.
 Remove or disable unnecessary scheduled tasks. Open the start menu, choose Scheduled tasks, select the tasks you want to disable and then choose Disable.
 
-1. Run image checker after the reboot by entering the following command.
+1. Run the Image Compatibility Checker after the reboot by entering the following PowerShell command.
 
    ```
-   C:\Program Files\Amazon\ImageChecker.exe
+   & "C:\Program Files\Amazon\ImageCompatibilityChecker\ImageCompatibilityChecker.exe"
    ```
 
-1. Resolve any errors found by the image checker. For more information, see Tips for resolving issues detected by the Image Checker.
+1. Resolve any errors found by the Image Compatibility Checker. For more information, see [Tips for resolving issues detected by the Image Compatibility Checker](create-custom-bundle.md#image_checker_tips).
 
-1. After all tests have passed the image checker, go back to the WorkSpaces console.
+1. When no Image Compatibility Checker tests have a status of **FAILED**, go back to the WorkSpaces console.
 
 1. In the navigation pane, under WorkSpaces, choose Personal. Choose the BYOL personal WorkSpaces, then choose Actions, Create image.
 
