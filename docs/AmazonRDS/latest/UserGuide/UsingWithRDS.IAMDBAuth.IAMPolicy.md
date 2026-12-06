@@ -65,7 +65,7 @@ The example policy includes a single statement with the following elements:
 
     If you are using Amazon Aurora, specify a `DbClusterResourceId` instead of a `DbiResourceId`. For more information, see [ Creating and using an IAM policy for IAM database access](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.IAMDBAuth.IAMPolicy.html) in the *Amazon Aurora User Guide*.
 **Note**  
-If you are connecting to a database through RDS Proxy, specify the proxy resource ID, such as `prx-ABCDEFGHIJKL01234`. For information about using IAM database authentication with RDS Proxy, see [Connecting to a database using IAM authentication](rds-proxy-connecting.md#rds-proxy-connecting-iam).
+If you are connecting through RDS Proxy, specify the proxy resource ID, such as `prx-ABCDEFGHIJKL01234`. This is the last segment of `DBProxyArn` and differs from the proxy name. Retrieve it with `aws rds describe-db-proxies`. For information about using IAM database authentication with RDS Proxy, see [Connecting to a database using IAM authentication](rds-proxy-connecting.md#rds-proxy-connecting-iam).
   + `{{db-user-name}}` is the name of the database account to associate with IAM authentication. In the example policy, the database account is `db_user`.
 
 You can construct other ARNs to support various access patterns. The following policy allows access to two different database accounts in a DB instance.

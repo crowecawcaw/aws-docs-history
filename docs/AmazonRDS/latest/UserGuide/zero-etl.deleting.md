@@ -2,7 +2,7 @@
 
 # Deleting Amazon RDS zero-ETL integrations
 
-When you delete a zero-ETL integration, Amazon RDS removes it from the source database. Your transactional data isn't deleted from Amazon RDS or the analytics destination, but Amazon RDS doesn't send new data to Amazon Redshift or Amazon SageMaker.
+When you delete a zero-ETL integration, Amazon RDS removes it from the source database. Your transactional data is not deleted from Amazon RDS or the analytics destination, but Amazon RDS does not send new data to Amazon Redshift or Amazon SageMaker.
 
 You can only delete an integration when it has a status of `Active`, `Failed`, `Syncing`, or `Needs attention`.
 

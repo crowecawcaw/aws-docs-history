@@ -66,7 +66,7 @@ Before you create an RDS for Oracle replica, note the following requirements and
   + You must use Oracle Database 19c or higher with the Enterprise Edition.
   + Your primary CDB instance must be in an `ACTIVE` lifecycle.
   + You can't convert a non-CDB primary instance to a CDB instance and convert its replicas in the same operation. Instead, delete the non-CDB replicas, convert the primary DB instance to a CDB, and then create new replicas
-+ Make sure that a logon trigger on a primary DB instance permits access to the `RDS_DATAGUARD` user and to any user whose `AUTHENTICATED_IDENTITY` value is `RDS_DATAGUARD` or `rdsdb`. Also, the trigger must not set the current schema for the `RDS_DATAGUARD` user.
++ Make sure that you configure a logon trigger on a primary DB instance to permit access to all AWS managed accounts. Also, the trigger must not set the current schema for the `RDS_DATAGUARD` user. For more information about the full list of accounts and the recommended exclusion pattern, see [Excluding AWS managed accounts from logon triggers](Oracle.Concepts.Privileges.md#Oracle.Concepts.Privileges.managed-accounts.logon-triggers).
 + To avoid blocking connections from the Data Guard broker process, don't enable restricted sessions. For more information about restricted sessions, see [Enabling and disabling restricted sessions](Appendix.Oracle.CommonDBATasks.RestrictedSession.md).
 
 ## Multi-tenant configuration limitations for RDS for Oracle replicas
@@ -87,13 +87,15 @@ Before you create an RDS for Oracle replica, consider the following:
   + For read-only replicas: You can either use parameter group settings to control default file locations, or manually move files after they're created.
   + For mounted replicas: Manual changes to datafile locations in the primary database require recreating the mounted replica to reflect those changes. To avoid this, we recommend using parameter group settings to manage default file locations.
 + If your DB instance is a source for one or more cross-Region replicas, the source DB retains its archived redo log files until they are applied on all cross-Region replicas. The archived redo logs might result in increased storage consumption.
-+ To avoid disrupting RDS automation, system triggers must permit specific users to log on to the primary and replica database. [System triggers](https://docs.oracle.com/en/database/oracle/oracle-database/19/lnpls/plsql-triggers.html#GUID-FE23FCE8-DE36-41EF-80A9-6B4B49E80E5B) include DDL, logon, and database role triggers. We recommend that you add code to your triggers to exclude the users listed in the following sample code:
++ To avoid disrupting RDS automation, permit all AWS managed accounts to log on to the primary and replica database in system triggers. [System triggers](https://docs.oracle.com/en/database/oracle/oracle-database/19/lnpls/plsql-triggers.html#GUID-FE23FCE8-DE36-41EF-80A9-6B4B49E80E5B) include DDL, logon, and database role triggers. We recommend that you add code to your triggers to exclude the users listed in the following sample code:
 
   ```
   -- Determine who the user is
   SELECT SYS_CONTEXT('USERENV','AUTHENTICATED_IDENTITY') INTO CURRENT_USER FROM DUAL;
   -- The following users should always be able to login to either the Primary or Replica
-  IF CURRENT_USER IN ('{{master_user}}', 'SYS', 'SYSTEM', 'RDS_DATAGUARD', 'rdsdb') THEN
+  IF CURRENT_USER IN ('{{admin-user}}', 'SYS', 'SYSTEM',
+                     'RDSADMIN', 'OPS$RDSDB', 'RDSZEROETLADMIN', 'RDSADMIN$LIMITED',
+                     'RDS_DATAGUARD', 'RDSSEC', 'RDSPERFMON', 'RDSDBSNMP', 'rdsdb') THEN
   RETURN;
   END IF;
   ```

@@ -2,33 +2,84 @@
 
 # Viewing and managing custom engine versions
 
-To view all your RDS for SQL Server Developer Edition CEVs, use the `describe-db-engine-versions` command with `--engine sqlserver-dev-ee` for Enterprise Edition capabilities, or `--engine sqlserver-dev-se` for Standard Edition capabilities (SQL Server 2025 only).
+You can view all your RDS for SQL Server Developer Edition custom engine versions (CEVs), or the details of a specific CEV. Use `sqlserver-dev-ee` for Enterprise Edition capabilities or `sqlserver-dev-se` for Standard Edition capabilities (SQL Server 2025 only).
 
-```
-# Developer Edition (Enterprise Edition capabilities)
+## Console
+<a name="sqlserver-dev-edition.managing.CON"></a>
+
+**To view your CEVs**
+
+1. Sign in to the AWS Management Console and open the Amazon RDS console at [https://console.aws.amazon.com/rds/](https://console.aws.amazon.com/rds/).
+
+1. In the navigation pane, choose **Custom engine versions**.
+
+1. Review the list. For each CEV, the list shows the **Version Name**, **Engine**, **Engine media type**, **Status**, and **Created at** values.
+
+## AWS CLI
+<a name="sqlserver-dev-edition.managing.CLI"></a>
+
+To list all your CEVs, use the [describe-db-engine-versions](https://docs.aws.amazon.com/cli/latest/reference/rds/describe-db-engine-versions.html) command with `--include-all`, which also returns CEVs that aren't available, such as CEVs that are being validated.
+
+For Developer Edition (Enterprise Edition capabilities):
+
+```bash
 aws rds describe-db-engine-versions \
---engine sqlserver-dev-ee \
---include-all \
---region us-west-2
+    --engine sqlserver-dev-ee \
+    --include-all \
+    --region us-west-2
+```
 
-# Developer Edition (Standard Edition capabilities, SQL Server 2025 only)
+For Developer Edition (Standard Edition capabilities):
+
+```bash
 aws rds describe-db-engine-versions \
---engine sqlserver-dev-se \
---include-all \
---region us-west-2
+    --engine sqlserver-dev-se \
+    --include-all \
+    --region us-west-2
 ```
 
-To view the details of a specific CEV, use the following command:
+To view the details of a specific CEV, also specify `--engine-version`.
 
-```
+```bash
 aws rds describe-db-engine-versions \
---engine sqlserver-dev-ee \
---engine-version {{17.00.4045.5.my-dev-cev}} \
---region us-west-2
+    --engine sqlserver-dev-ee \
+    --engine-version {{17.00.4075.5.my-dev-cev}} \
+    --include-all \
+    --region us-west-2
 ```
 
-**Note**  
-This command only returns CEVs with an `available` status. To view CEVs in validating or other states, include the `--include-all` flag. Replace `sqlserver-dev-ee` with `sqlserver-dev-se` when viewing Standard Edition capabilities CEVs.
+## PowerShell
+<a name="sqlserver-dev-edition.managing.PS"></a>
+
+To list all your CEVs, use the [Get-RDSDBEngineVersion](https://docs.aws.amazon.com/powershell/latest/reference/items/Get-RDSDBEngineVersion.html) cmdlet with `-IncludeAll $true`, which also returns CEVs that aren't available, such as CEVs that are being validated.
+
+For Developer Edition (Enterprise Edition capabilities):
+
+```powershell
+Get-RDSDBEngineVersion `
+    -Engine sqlserver-dev-ee `
+    -IncludeAll $true `
+    -Region us-west-2
+```
+
+For Developer Edition (Standard Edition capabilities):
+
+```powershell
+Get-RDSDBEngineVersion `
+    -Engine sqlserver-dev-se `
+    -IncludeAll $true `
+    -Region us-west-2
+```
+
+To view the details of a specific CEV, also specify `-EngineVersion`.
+
+```powershell
+Get-RDSDBEngineVersion `
+    -Engine sqlserver-dev-ee `
+    -EngineVersion {{17.00.4075.5.my-dev-cev}} `
+    -IncludeAll $true `
+    -Region us-west-2
+```
 
 ## Deleting custom engine versions
 <a name="sqlserver-dev-deleting-cevs"></a>
@@ -41,27 +92,63 @@ Before deleting a CEV, make sure it isn't being used by any of the following:
 **Note**  
 You can't delete a CEV if there are any resources associated with it.
 
-To delete a custom engine version, use the [ delete-custom-db-engine-version](https://docs.aws.amazon.com/cli/latest/reference/rds/delete-custom-db-engine-version.html) command.
-+ `--engine`: Specify `sqlserver-dev-ee` (Enterprise Edition capabilities) or `sqlserver-dev-se` (Standard Edition capabilities, SQL Server 2025 only)
-+ `--engine-version`: The exact CEV version identifier to delete
-+ `--region`: AWS Region where the CEV exists
+While the CEV is being deleted, its status is `deleting`. After the deletion completes, the CEV no longer appears in the list.
 
-```
+### Console
+<a name="sqlserver-dev-deleting-cevs.CON"></a>
+
+**To delete a CEV**
+
+1. Sign in to the AWS Management Console and open the Amazon RDS console at [https://console.aws.amazon.com/rds/](https://console.aws.amazon.com/rds/).
+
+1. In the navigation pane, choose **Custom engine versions**.
+
+1. Choose the CEV that you want to delete.
+
+1. For **Actions**, choose **Delete**.
+
+1. To confirm, enter **delete me**, and then choose **Delete**.
+
+### AWS CLI
+<a name="sqlserver-dev-deleting-cevs.CLI"></a>
+
+Use the [delete-custom-db-engine-version](https://docs.aws.amazon.com/cli/latest/reference/rds/delete-custom-db-engine-version.html) command.
+
+```bash
 aws rds delete-custom-db-engine-version \
---engine sqlserver-dev-ee \
---engine-version {{17.00.4045.5.my-dev-cev}} \
---region us-west-2
+    --engine sqlserver-dev-ee \
+    --engine-version {{17.00.4075.5.my-dev-cev}} \
+    --region us-west-2
 ```
 
-To monitor the CEV deletion process, use the `describe-db-engine-versions` command and specify your RDS for SQL Server CEV engine version
+To monitor the deletion, use the `describe-db-engine-versions` command with `--include-all`.
 
-```
+```bash
 aws rds describe-db-engine-versions \
---engine sqlserver-dev-ee \
---engine-version {{17.00.4045.5.my-dev-cev}} \
---region us-west-2
+    --engine sqlserver-dev-ee \
+    --engine-version {{17.00.4075.5.my-dev-cev}} \
+    --include-all \
+    --region us-west-2
 ```
 
-Status Values:
-+ `deleting`: CEV deletion in progress
-+ No results returned: CEV successfully deleted
+### PowerShell
+<a name="sqlserver-dev-deleting-cevs.PS"></a>
+
+Use the [Remove-RDSCustomDBEngineVersion](https://docs.aws.amazon.com/powershell/latest/reference/items/Remove-RDSCustomDBEngineVersion.html) cmdlet.
+
+```powershell
+Remove-RDSCustomDBEngineVersion `
+    -Engine sqlserver-dev-ee `
+    -EngineVersion {{17.00.4075.5.my-dev-cev}} `
+    -Region us-west-2
+```
+
+To monitor the deletion, use the `Get-RDSDBEngineVersion` cmdlet with `-IncludeAll $true`.
+
+```powershell
+Get-RDSDBEngineVersion `
+    -Engine sqlserver-dev-ee `
+    -EngineVersion {{17.00.4075.5.my-dev-cev}} `
+    -IncludeAll $true `
+    -Region us-west-2
+```

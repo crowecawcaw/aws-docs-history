@@ -7,6 +7,7 @@ When you create an Amazon RDS for Oracle DB instance, the default master user ha
 **Topics**
 + [Limitations for Oracle DBA privileges](#Oracle.Concepts.dba-limitations)
 + [How to manage privileges on SYS objects](#Oracle.Concepts.Privileges.SYS-objects)
++ [AWS managed database accounts and roles in RDS for Oracle](#Oracle.Concepts.Privileges.managed-accounts)
 
 ## Limitations for Oracle DBA privileges
 <a name="Oracle.Concepts.dba-limitations"></a>
@@ -30,3 +31,57 @@ You can manage privileges on `SYS` objects by using the `rdsadmin.rdsadmin_util`
 + [Granting SELECT or EXECUTE privileges to SYS objects](Appendix.Oracle.CommonDBATasks.TransferPrivileges.md)
 + [Revoking SELECT or EXECUTE privileges on SYS objects](Appendix.Oracle.CommonDBATasks.RevokePrivileges.md)
 + [Granting privileges to non-master users](Appendix.Oracle.CommonDBATasks.PermissionsNonMasters.md)
+
+## AWS managed database accounts and roles in RDS for Oracle
+<a name="Oracle.Concepts.Privileges.managed-accounts"></a>
+
+RDS for Oracle creates and uses several database accounts and roles to perform automated management tasks. These accounts and roles are reserved for RDS for Oracle. Don't use them for your applications or workloads.
+
+Don't lock, drop, or rename these accounts, or change their passwords. Don't modify the privileges or grants of these accounts and roles. Changes like these might prevent RDS for Oracle from managing your DB instance, which can affect its availability.
+
+The following are AWS managed accounts:
++ `RDSADMIN`
++ `RDS_DATAGUARD`
++ `RDSSEC`
++ `RDSPERFMON`
++ `RDSDBSNMP`
++ `OPS$RDSDB`
++ `RDSZEROETLADMIN`
++ `RDSADMIN$LIMITED`
+
+Not all of these accounts are present in every DB instance. Their presence depends on the features and options enabled for the instance.
+
+The following are AWS managed roles:
++ `OPS_RDSDB_READ_ONLY`
++ `OPS_RDSDB_READ_WRITE`
+
+### Excluding AWS managed accounts from logon triggers
+<a name="Oracle.Concepts.Privileges.managed-accounts.logon-triggers"></a>
+
+If you create an `AFTER LOGON ON DATABASE` trigger, allow all AWS managed accounts to connect without restriction. Blocking these accounts can prevent Amazon RDS automation from running and may affect the availability of your DB instance.
+
+Add a guard at the top of your trigger that returns immediately for all AWS managed accounts. The following example shows the recommended pattern using the `USER` function:
+
+```sql
+CREATE OR REPLACE TRIGGER my_logon_trigger
+  AFTER LOGON ON DATABASE
+DECLARE
+  v_user VARCHAR2(100);
+BEGIN
+  v_user := USER;
+
+  -- Allow AWS managed accounts to connect.
+  IF v_user IN ('{{admin-user}}', 'SYS', 'SYSTEM',
+                'RDSADMIN', 'OPS$RDSDB', 'RDSZEROETLADMIN', 'RDSADMIN$LIMITED',
+                'RDS_DATAGUARD', 'RDSSEC', 'RDSPERFMON', 'RDSDBSNMP') THEN
+    RETURN;
+  END IF;
+
+  -- Your custom trigger logic here.
+EXCEPTION
+  WHEN OTHERS THEN
+    DBMS_OUTPUT.PUT_LINE(SQLERRM);
+    RAISE;
+END;
+/
+```

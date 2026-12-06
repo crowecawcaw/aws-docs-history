@@ -2,20 +2,20 @@
 
 # Getting started with Amazon RDS zero-ETL integrations
 
-Before you create a zero-ETL integration, configure your RDS database and your data warehouse with the required parameters and permissions. During setup, you'll complete the following steps:
+Before you create a zero-ETL integration, configure your RDS database and your data warehouse with the required parameters and permissions. During setup, you will complete the following steps:
 
 1. [Create a custom DB parameter group](#zero-etl.parameters).
 
 1. [Create a source database](#zero-etl.create-cluster).
 
-1. [Create a target data warehouse for Amazon Redshift](#zero-etl-setting-up.data-warehouse) or [ Create a target Amazon SageMaker Lakehouse](#zero-etl-setting-up.sagemaker).
+1. [Create a target data warehouse for Amazon Redshift](#zero-etl-setting-up.data-warehouse) or [Create a target Amazon SageMaker Lakehouse](#zero-etl-setting-up.sagemaker).
 
 After you complete these tasks, continue to [Creating Amazon RDS zero-ETL integrations with Amazon Redshift](zero-etl.creating.md) or [Creating Amazon RDS zero-ETL integrations with an Amazon SageMaker lakehouse](zero-etl.creating-smlh.md).
 
 **Tip**  
-You can have RDS complete these setup steps for you while you're creating the integration, rather than performing them manually. To immediately start creating an integration, see [Creating Amazon RDS zero-ETL integrations with Amazon Redshift](zero-etl.creating.md).
+You can have RDS complete these setup steps for you while you are creating the integration, rather than performing them manually. To immediately start creating an integration, see the Creating topic for your target: [Creating Amazon RDS zero-ETL integrations with Amazon Redshift](zero-etl.creating.md), [Creating Amazon RDS zero-ETL integrations with an Amazon SageMaker lakehouse](zero-etl.creating-smlh.md).
 
-For Step 3, you can choose to create either a target data warehouse (Step 3a) or a target lakehouse (Step 3b) depending on your needs:
+For Step 3, choose the target that fits your needs: a target data warehouse (Step 3a) or a target lakehouse (Step 3b):
 + Choose a data warehouse if you need traditional data warehousing capabilities with SQL-based analytics.
 + Choose an Amazon SageMaker Lakehouse if you need machine learning capabilities and want to use lakehouse features for data science and ML workflows.
 
@@ -58,14 +58,14 @@ No parameter changes are required for RDS for Oracle.
 ## Step 2: Select or create a source database
 <a name="zero-etl.create-cluster"></a>
 
-After you create a custom DB parameter group, choose or create an RDS DB instance . This database will be the source of data replication to the target data warehouse. For instructions to create a Single-AZ or Multi-AZ DB instance, see [Creating an Amazon RDS DB instance](USER_CreateDBInstance.md). For instructions to create a Multi-AZ DB cluster (RDS for MySQL only), see [Creating a Multi-AZ DB cluster for Amazon RDS](create-multi-az-db-cluster.md). 
+After you create a custom DB parameter group, choose or create an RDS DB instance. This database will be the source of data replication to your target data warehouse or lakehouse. For instructions to create a Single-AZ or Multi-AZ DB instance, see [Creating an Amazon RDS DB instance](USER_CreateDBInstance.md). For instructions to create a Multi-AZ DB cluster (RDS for MySQL only), see [Creating a Multi-AZ DB cluster for Amazon RDS](create-multi-az-db-cluster.md). 
 
 The database must be running a supported DB engine version. For a list of supported versions, see [Supported Regions and DB engines for Amazon RDS zero-ETL integrations](Concepts.RDS_Fea_Regions_DB-eng.Feature.ZeroETL.md).
 
-When you create the database, under **Additional configuration**, change the default **DB parameter group** to the custom parameter group that you created in the previous step.
+When you create the database, under **Additional configuration**, for **DB parameter group**, choose the custom parameter group that you created in Step 1.
 
 **Note**  
-If you associate the parameter group with the database *after* the database is already created, you must reboot the database to apply the changes before you can create a zero-ETL integration. For instructions, see [Rebooting a DB instance](USER_RebootInstance.md) or [Rebooting a Multi-AZ DB cluster and reader DB instances for Amazon RDS](multi-az-db-clusters-concepts-rebooting.md).
+If you associate the parameter group with the database *after* the database is already created, you must reboot the database to apply the changes before you can create the integration. For instructions, see [Rebooting a DB instance](USER_RebootInstance.md) or [Rebooting a Multi-AZ DB cluster and reader DB instances for Amazon RDS](multi-az-db-clusters-concepts-rebooting.md).
 
 In addition, make sure that automated backups are enabled on the database. For more information, see [Enabling automated backups](USER_WorkingWithAutomatedBackups.Enabling.md).
 
@@ -87,7 +87,7 @@ To enable case sensitivity, perform the following steps depending on your data w
 + **Provisioned cluster** – To enable case sensitivity on a provisioned cluster, create a custom parameter group with the `enable_case_sensitive_identifier` parameter enabled. Then, associate the parameter group with the cluster. For instructions, see [Managing parameter groups using the console](https://docs.aws.amazon.com/redshift/latest/mgmt/managing-parameter-groups-console.html) or [Configuring parameter values using the AWS CLI](https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-parameter-groups.html#configure-parameters-using-the-clil). 
 **Note**  
 Remember to reboot the cluster after you associate the custom parameter group with it.
-+ **Serverless workgroup** – To enable case sensitivity on a Redshift Serverless workgroup, you must use the AWS CLI. The Amazon Redshift console doesn't currently support modifying Redshift Serverless parameter values. Send the following [update-workgroup](https://docs.aws.amazon.com/cli/latest/reference/redshift-serverless/update-workgroup.html) request:
++ **Serverless workgroup** – To enable case sensitivity on a Redshift Serverless workgroup, you must use the AWS CLI. The Amazon Redshift console does not currently support modifying Redshift Serverless parameter values. Send the following [update-workgroup](https://docs.aws.amazon.com/cli/latest/reference/redshift-serverless/update-workgroup.html) request:
 
   ```
   aws redshift-serverless update-workgroup \
@@ -95,7 +95,7 @@ Remember to reboot the cluster after you associate the custom parameter group wi
     --config-parameters parameterKey=enable_case_sensitive_identifier,parameterValue=true
   ```
 
-  You don't need to reboot a workgroup after you modify its parameter values.
+  You do not need to reboot a workgroup after you modify its parameter values.
 
 ### Configure authorization for the data warehouse
 <a name="zero-etl.setup-auth"></a>
@@ -455,4 +455,4 @@ The Glue data transfer role must have the following trust relationship.
 ## Next steps
 <a name="zero-etl.setup-next"></a>
 
-With a source RDS database and either an Amazon Redshift target data warehouse or Amazon SageMaker Lakehouse, you can create a zero-ETL integration and replicate data. For instructions, see [Creating Amazon RDS zero-ETL integrations with Amazon Redshift](zero-etl.creating.md).
+With a source RDS database and a target data warehouse or lakehouse, you can create the integration and replicate data. For instructions, see [Creating Amazon RDS zero-ETL integrations with Amazon Redshift](zero-etl.creating.md) or [Creating Amazon RDS zero-ETL integrations with an Amazon SageMaker lakehouse](zero-etl.creating-smlh.md).

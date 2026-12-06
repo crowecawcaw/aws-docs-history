@@ -177,7 +177,9 @@ Multi-AZ with DBM – 50
 
   If you set `max worker threads` to 1500 on the same DB instance, the database limit based on worker threads is 1500 / 3 = 500. In this case, the instance supports 500 databases.
 
-  For DB instances that don't use Always On AGs, Amazon RDS temporarily raises worker threads while a backup runs.
+  Raising `max worker threads` increases memory use. Each worker thread can use up to 2 MB of memory for its stack, and this memory is outside the `max server memory (mb)` setting. Before you raise `max worker threads`, make sure that your DB instance class has enough memory for your workload. For more information, see [Stack sizes](https://learn.microsoft.com/en-us/sql/relational-databases/memory-management-architecture-guide#stack-sizes) in the Memory management architecture guide on the Microsoft Learn website.
+
+  A backup needs worker threads for each database. On Single-AZ DB instances, except read replicas, if the number of worker threads is too low for the number of databases, Amazon RDS temporarily raises `max worker threads` during the backup.
 + The following ports are reserved for Amazon RDS, and you can't use them when you create a DB instance: `1234, 1434, 3260, 3343, 3389, 47001,` and `49152-49156`.
 + Client connections from IP addresses within the range 169.254.0.0/16 are not permitted. This is the Automatic Private IP Addressing Range (APIPA), which is used for local-link addressing.
 + SQL Server Standard Edition uses only a subset of the available processors if the DB instance has more processors than the software limits (24 cores, 4 sockets, and 128GB RAM). Examples of this are the db.m5.24xlarge and db.r5.24xlarge instance classes.

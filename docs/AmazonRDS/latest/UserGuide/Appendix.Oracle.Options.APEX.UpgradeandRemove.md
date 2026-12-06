@@ -19,7 +19,7 @@ To upgrade Oracle APEX with your DB instance, do the following:
 + Add the upgraded versions of the `APEX` and `APEX-DEV` options to the new option group. Be sure to include any other options that your DB instance uses. For more information, see [Option group considerations](USER_UpgradeDBInstance.Oracle.OGPG.md#USER_UpgradeDBInstance.Oracle.OGPG.OG). 
 + When you upgrade your DB instance, specify the new option group for your upgraded DB instance. 
 
-After you upgrade your version of Oracle APEX, the Oracle APEX schema for the previous version might still exist in your database. If you don't need it anymore, you can drop the old Oracle APEX schema from your database after you upgrade. 
+After you upgrade your version of Oracle APEX, the Oracle APEX schema for the previous version might still exist in your database. You can't drop Oracle APEX schemas yourself. To remove the old schema, contact Support. 
 
 If you upgrade the Oracle APEX version and RESTful services were not configured in the previous Oracle APEX version, we recommend that you configure RESTful services. For more information, see [Configuring RESTful services for Oracle APEX](Appendix.Oracle.Options.APEX.settingUp.md#Appendix.Oracle.Options.APEX.ConfigureRESTful).
 

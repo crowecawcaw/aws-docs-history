@@ -40,10 +40,10 @@ You must obtain the SQL Server Developer Edition installation media from Microso
 
 1. Download the latest supported CU executable file and save it to your machine.
 
-1. Example files: `SQLServer2025-KB5125471-x64.exe` (CU10 for SQL Server 2025). See the supported versions table below for the required CU file name for each SQL Server version.
+1. For the required CU file name for each SQL Server version, see the following table.
 
 **Important**  
-RDS for SQL Server only supports specific Cumulative Update (CU) versions. You must use the exact version listed in the table below. Do not use newer CU versions even if available from Microsoft, as they may not be compatible with RDS.
+RDS for SQL Server only supports specific Cumulative Update (CU) versions. You must use the exact version listed in the following table. Do not use newer CU versions even if available from Microsoft, as they may not be compatible with RDS.
 
 Alternatively, you can also download the required Cumulative Update (CU) file directly from the following:
 
@@ -68,3 +68,61 @@ The following table lists the supported SQL Server Developer Edition version and
 | SQL Server 2019 | `CU32 GDR` | [KB5102335](https://support.microsoft.com/en-us/servicing/sql/sql-server-2019/general-distribution-release/kb5102335-july) | `SQLServer2019-KB5102335-x64.exe` | 
 | SQL Server 2019 | `CU32 GDR` | [KB5090407](https://support.microsoft.com/en-us/servicing/sql/sql-server-2019/cumulative-update/kb5090407-description-of-the-security-update-for-sql-server-2019-cu32-may-12-2026) | `SQLServer2019-KB5090407-x64.exe` | 
 | SQL Server 2019 | `CU32 GDR` | [KB5068404](https://support.microsoft.com/en-us/topic/kb5068404-description-of-the-security-update-for-sql-server-2019-cu32-november-11-2025-c203bfbf-036e-46d2-bc10-6c01200dc48a) | `SQLServer2019-KB5068404-x64.exe` | 
+
+### Upload installation media to Amazon S3
+<a name="sqlserver-dev-prepare-upload"></a>
+
+Upload the ISO file and the cumulative update file to the same folder in an Amazon S3 bucket. The bucket must be in the same AWS Region and account where you plan to create the CEV.
+
+#### Console
+<a name="sqlserver-dev-prepare-upload.CON"></a>
+
+1. Sign in to the AWS Management Console and open the Amazon S3 console at [https://console.aws.amazon.com/s3/](https://console.aws.amazon.com/s3/).
+
+1. In the navigation pane, choose **Buckets**, and then choose the bucket for your installation media.
+
+1. Choose **Upload**.
+
+1. Choose **Add files**, and then select the ISO file and the cumulative update file.
+
+1. Choose **Upload**.
+
+The Amazon S3 console supports uploading files up to 160 GB.
+
+#### AWS CLI
+<a name="sqlserver-dev-prepare-upload.CLI"></a>
+
+Use the [aws s3 cp](https://docs.aws.amazon.com/cli/latest/reference/s3/cp.html) command to upload the files.
+
+Run these commands on the computer that has the installation media. To sign in with your console credentials, use the [aws login](https://docs.aws.amazon.com/cli/latest/reference/login/index.html) command.
+
+```bash
+aws s3 cp {{SQLServer2025-x64-ENU-EntDev.iso}} \
+    s3://{{amzn-s3-demo-bucket}}/{{sqlserver-dev-media}}/ \
+    --region us-west-2
+
+aws s3 cp {{SQLServer2025-KB5104822-x64.exe}} \
+    s3://{{amzn-s3-demo-bucket}}/{{sqlserver-dev-media}}/ \
+    --region us-west-2
+```
+
+#### PowerShell
+<a name="sqlserver-dev-prepare-upload.PS"></a>
+
+Use the [Write-S3Object](https://docs.aws.amazon.com/powershell/latest/reference/items/Write-S3Object.html) cmdlet to upload the files.
+
+Run these cmdlets on the computer that has the installation media. To sign in with your console credentials, use the [Invoke-AWSLogin](https://docs.aws.amazon.com/powershell/latest/reference/items/Invoke-AWSLogin.html) cmdlet.
+
+```powershell
+Write-S3Object `
+    -BucketName {{amzn-s3-demo-bucket}} `
+    -Key {{sqlserver-dev-media}}/{{SQLServer2025-x64-ENU-EntDev.iso}} `
+    -File {{SQLServer2025-x64-ENU-EntDev.iso}} `
+    -Region us-west-2
+
+Write-S3Object `
+    -BucketName {{amzn-s3-demo-bucket}} `
+    -Key {{sqlserver-dev-media}}/{{SQLServer2025-KB5104822-x64.exe}} `
+    -File {{SQLServer2025-KB5104822-x64.exe}} `
+    -Region us-west-2
+```

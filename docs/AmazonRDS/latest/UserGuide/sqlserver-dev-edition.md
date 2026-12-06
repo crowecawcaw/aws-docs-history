@@ -69,17 +69,17 @@ Before using SQL Server Developer Edition on RDS for SQL Server, ensure you have
 + You must obtain the installation binaries directly from Microsoft and ensure compliance with Microsoft's licensing terms.
 + You must have access to use the following resources to create a Developer Edition DB instance:
   + AWS account with `AmazonRDSFullAccess` and `s3:GetObject` permissions.
-+ An Amazon S3 bucket is required for storing installation media. You will need an ISO and cumulative update file to upload to the Amazon S3 bucket as part of CEV creation. For more information, see [Uploading installation media to an Amazon S3 bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/upload-objects.html).
++ An Amazon S3 bucket is required for storing installation media. You will need an ISO and cumulative update file to upload to the Amazon S3 bucket as part of CEV creation. For more information, see [Upload installation media to Amazon S3](sqlserver-dev-edition.preparing.md#sqlserver-dev-prepare-upload).
 + All installation media files must reside within the same Amazon S3 bucket and the same folder path within that Amazon S3 bucket in the same Region where the custom engine version is created.
 
 ### Supported versions
 <a name="sqlserver-dev-edition.supported-versions"></a>
 
-Developer Edition on RDS for SQL Server supports the following versions:
-+ SQL Server 2025 CU5 (17.00.4045.5) – Developer Edition (Enterprise Edition capabilities)
-+ SQL Server 2025 CU5 (17.00.4045.5) – Developer Edition (Standard Edition capabilities)
-+ SQL Server 2022 CU 21 (16.00.4215.2)
-+ SQL Server 2019 CU 32 GDR (15.00.4455.2)
+Amazon RDS adds support for newer cumulative updates (CUs) over time. Developer Edition on RDS for SQL Server supports the following versions. For the supported CUs for each version, see the table in [Prepare SQL Server Developer Edition installation media](sqlserver-dev-edition.preparing.md#sqlserver-dev-prepare-media), or use the commands later in this section.
++ SQL Server 2025 – Developer Edition (Enterprise Edition capabilities)
++ SQL Server 2025 – Developer Edition (Standard Edition capabilities)
++ SQL Server 2022
++ SQL Server 2019
 
 **Note**  
 Starting with SQL Server 2025, Amazon RDS supports two Developer Edition engine types:  
@@ -88,57 +88,86 @@ Starting with SQL Server 2025, Amazon RDS supports two Developer Edition engine 
 For 2025 SQL Server, Multi-AZ is supported only for Enterprise Developer Edition (`sqlserver-dev-ee`) and not for Standard Developer Edition (`sqlserver-dev-se`).  
 For more information about SQL Server Developer Edition variants, see [Editions and supported features of SQL Server 2025](https://learn.microsoft.com/en-us/sql/sql-server/editions-and-components-of-sql-server-2025?view=sql-server-ver17) in the Microsoft documentation.
 
-To list all supported engine versions for Developer Edition (Enterprise Edition capabilities) CEV creation, use the following AWS CLI command:
+Engine versions with the status `requires-custom-engine-version` are the templates that you can use to create a CEV. They show which SQL Server versions you can import.
 
-```
-aws rds describe-db-engine-versions --engine sqlserver-dev-ee --output json --query "{DBEngineVersions: DBEngineVersions[?Status=='requires-custom-engine-version'].{Engine: Engine, EngineVersion: EngineVersion, Status: Status, DBEngineDescription: DBEngineDescription, DBEngineVersionDescription: DBEngineVersionDescription}}"
-```
+List the supported engine versions by using the [AWS CLI](https://aws.amazon.com/cli/), [AWS Tools for PowerShell](https://aws.amazon.com/powershell/), or the [Amazon RDS API](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/Welcome.html). The AWS CLI and AWS Tools for PowerShell come preinstalled in [AWS CloudShell](https://aws.amazon.com/cloudshell/).
 
-The command returns output similar to the following example:
+#### AWS CLI
+<a name="sqlserver-dev-edition.supported-versions.CLI"></a>
 
-```
-{
-    "DBEngineVersions": [
-        {
-            "Engine": "sqlserver-dev-ee",
-            "EngineVersion": "{{16.00.4215.2.v1}}",
-            "Status": "requires-custom-engine-version",
-            "DBEngineDescription": "Microsoft SQL Server Enterprise Developer Edition",
-            "DBEngineVersionDescription": "SQL Server 2022 16.00.4215.2.v1"
-        }
-    ]
-}
+To list the supported engine versions, use the [describe-db-engine-versions](https://docs.aws.amazon.com/cli/latest/reference/rds/describe-db-engine-versions.html) command.
+
+For Developer Edition (Enterprise Edition capabilities):
+
+```bash
+aws rds describe-db-engine-versions \
+    --engine sqlserver-dev-ee \
+    --query "DBEngineVersions[?Status=='requires-custom-engine-version'].{DBEngineDescription:DBEngineDescription,DBEngineVersionDescription:DBEngineVersionDescription,DBParameterGroupFamily:DBParameterGroupFamily}" \
+    --output table
 ```
 
-To list all supported engine versions for Developer Edition (Standard Edition capabilities) CEV creation, use the following AWS CLI command:
+For Developer Edition (Standard Edition capabilities):
 
-```
-aws rds describe-db-engine-versions --engine sqlserver-dev-se --output json --query "{DBEngineVersions: DBEngineVersions[?Status=='requires-custom-engine-version'].{Engine: Engine, EngineVersion: EngineVersion, Status: Status, DBEngineDescription: DBEngineDescription, DBEngineVersionDescription: DBEngineVersionDescription}}"
-```
-
-The command returns output similar to the following example:
-
-```
-{
-    "DBEngineVersions": [
-        {
-            "Engine": "sqlserver-dev-se",
-            "EngineVersion": "{{17.00.4045.5.v1}}",
-            "Status": "requires-custom-engine-version",
-            "DBEngineDescription": "Microsoft SQL Server Standard Developer Edition",
-            "DBEngineVersionDescription": "SQL Server 2025 17.00.4045.5.v1"
-        }
-    ]
-}
+```bash
+aws rds describe-db-engine-versions \
+    --engine sqlserver-dev-se \
+    --query "DBEngineVersions[?Status=='requires-custom-engine-version'].{DBEngineDescription:DBEngineDescription,DBEngineVersionDescription:DBEngineVersionDescription,DBParameterGroupFamily:DBParameterGroupFamily}" \
+    --output table
 ```
 
-The engine version status as `requires_custom_engine_version` identifies template engine versions that are supported. These templates show which SQL Server versions you can import.
+The command returns output similar to the following example, which shows the first few versions for Enterprise Edition capabilities:
+
+```
+----------------------------------------------------------------------------------------------------------------------
+|                                              DescribeDBEngineVersions                                              |
++-----------------------------------------------------+-----------------------------------+--------------------------+
+|                 DBEngineDescription                 |     DBEngineVersionDescription    |  DBParameterGroupFamily  |
++-----------------------------------------------------+-----------------------------------+--------------------------+
+|  Microsoft SQL Server Enterprise Developer Edition  |  SQL Server 2019 15.00.4455.2.v1  |  sqlserver-dev-ee-15.0   |
+|  Microsoft SQL Server Enterprise Developer Edition  |  SQL Server 2022 16.00.4215.2.v1  |  sqlserver-dev-ee-16.0   |
+|  Microsoft SQL Server Enterprise Developer Edition  |  SQL Server 2025 17.00.4045.5.v1  |  sqlserver-dev-ee-17.0   |
+|  ...                                                |  ...                              |  ...                     |
++-----------------------------------------------------+-----------------------------------+--------------------------+
+```
+
+#### PowerShell
+<a name="sqlserver-dev-edition.supported-versions.PS"></a>
+
+To list the supported engine versions, use the [Get-RDSDBEngineVersion](https://docs.aws.amazon.com/powershell/latest/reference/items/Get-RDSDBEngineVersion.html) cmdlet.
+
+For Developer Edition (Enterprise Edition capabilities):
+
+```powershell
+Get-RDSDBEngineVersion -Engine sqlserver-dev-ee |
+    Where-Object Status -eq 'requires-custom-engine-version' |
+    Select-Object DBEngineDescription, DBEngineVersionDescription, DBParameterGroupFamily
+```
+
+For Developer Edition (Standard Edition capabilities):
+
+```powershell
+Get-RDSDBEngineVersion -Engine sqlserver-dev-se |
+    Where-Object Status -eq 'requires-custom-engine-version' |
+    Select-Object DBEngineDescription, DBEngineVersionDescription, DBParameterGroupFamily
+```
+
+The cmdlet returns output similar to the following example, which shows the first few versions for Enterprise Edition capabilities:
+
+```
+DBEngineDescription                               DBEngineVersionDescription      DBParameterGroupFamily
+-------------------                               --------------------------      ----------------------
+Microsoft SQL Server Enterprise Developer Edition SQL Server 2019 15.00.4455.2.v1 sqlserver-dev-ee-15.0
+Microsoft SQL Server Enterprise Developer Edition SQL Server 2022 16.00.4215.2.v1 sqlserver-dev-ee-16.0
+Microsoft SQL Server Enterprise Developer Edition SQL Server 2025 17.00.4045.5.v1 sqlserver-dev-ee-17.0
+...
+```
 
 ## Limitations
 <a name="sqlserver-dev-edition.limitations"></a>
 
 The following limitations apply to SQL Server Developer Edition on Amazon RDS:
-+ Supported instance classes vary by SQL Server version. For the current list, see [DB instance class support for Microsoft SQL Server](SQLServer.Concepts.General.InstanceClasses.md), or use the [describe-orderable-db-instance-options](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/rds/describe-orderable-db-instance-options.html) AWS CLI command.
++ Supported instance classes vary by SQL Server version. For the current list, see [DB instance class support for Microsoft SQL Server](SQLServer.Concepts.General.InstanceClasses.md), or use the [describe-orderable-db-instance-options](https://docs.aws.amazon.com/cli/latest/reference/rds/describe-orderable-db-instance-options.html) AWS CLI command or the [Get-RDSOrderableDBInstanceOption](https://docs.aws.amazon.com/powershell/latest/reference/items/Get-RDSOrderableDBInstanceOption.html) AWS Tools for PowerShell cmdlet.
 + Amazon RDS doesn't support read replicas for this edition.
++ For SQL Server 2025, Multi-AZ is available only for Developer Edition (Enterprise Edition capabilities) (`sqlserver-dev-ee`).
 + You must provide and manage your own SQL Server installation media.
 + You can't share custom engine versions for SQL Server Developer Edition (`sqlserver-dev-ee` and `sqlserver-dev-se`) across Regions or accounts.

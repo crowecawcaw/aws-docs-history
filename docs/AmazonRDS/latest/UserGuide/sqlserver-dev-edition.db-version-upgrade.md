@@ -2,7 +2,7 @@
 
 # Applying database version upgrades
 
-RDS for SQL Server Developer Edition supports both minor and major version upgrades using Custom Engine Versions (CEVs). Upgrading requires creating a new CEV with the latest Cumulative Update (CU) and applying it to your instance. Database version upgrades for SQL Server Developer Edition involve the following steps:
+RDS for SQL Server Developer Edition supports both minor and major version upgrades using custom engine versions (CEVs). Upgrading requires creating a new CEV with the latest Cumulative Update (CU) and applying it to your instance. Database version upgrades for SQL Server Developer Edition involve the following steps:
 
 ## Understanding major and minor versions
 <a name="sqlserver-dev-edition.db-version-upgrade.major-minor"></a>
@@ -35,97 +35,120 @@ Before performing a version upgrade, review the following resources to understan
 ## Verify current engine version and identify target version
 <a name="sqlserver-dev-edition.db-version-upgrade.verify"></a>
 
-Use the `describe-db-engine-versions` AWS CLI command to view supported versions and determine valid upgrade targets for your current engine version. This helps you distinguish between major and minor upgrade paths before applying changes. Identify the target database engine version from Amazon RDS supported versions. For information about what SQL Server versions are available on Amazon RDS, see [Working with SQL Server Developer Edition on RDS for SQL Server](sqlserver-dev-edition.md).
+Identify the engine version that you want to upgrade to. For the SQL Server versions that are available on Amazon RDS, see [Supported versions](sqlserver-dev-edition.md#sqlserver-dev-edition.supported-versions).
 
-```
-aws rds describe-db-engine-versions \
-  --engine sqlserver-dev-ee \
-  --engine-version "16.00.4215.2.my-cev" \
-  --query "DBEngineVersions[0].ValidUpgradeTarget[*].{EngineVersion:EngineVersion,IsMajorVersionUpgrade:IsMajorVersionUpgrade}" \
-  --output table
-```
-
-```
----------------------------------------------------------
-|              DescribeDBEngineVersions                  |
-+----------------------------+--------------------------+
-|       EngineVersion        |  IsMajorVersionUpgrade   |
-+----------------------------+--------------------------+
-|  16.00.4255.1.my-target-cev|  False                   |
-|  17.00.4055.5.my-target-cev|  True                    |
-+----------------------------+--------------------------+
-```
-
-In this output:
-+ `IsMajorVersionUpgrade: False` indicates a minor version upgrade
-+ `IsMajorVersionUpgrade: True` indicates a major version upgrade
+An engine version is a valid upgrade target only after you create a CEV for it in the same account and AWS Region. Create the CEV first, and then confirm that it's a valid upgrade target.
 
 ## Create a new custom engine version
 <a name="sqlserver-dev-edition.db-version-upgrade.create-cev"></a>
 
-Obtain and upload the required installation media (ISO and CU), then create a new CEV. For detailed instructions on creating a CEV, see [Creating a Custom Engine Version for RDS for SQL Server Developer Edition](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/sqlserver-dev-edition.creating-cev.html).
+Obtain and upload the installation media for the target version, and then create a new CEV. For more information, see [Creating a custom engine version for RDS for SQL Server](sqlserver-dev-edition.creating-cev.md).
 
-Run `describe-db-engine-versions` to confirm valid upgrade paths for your CEV:
+After the new CEV is available, confirm that it's a valid upgrade target for your current CEV.
 
-```
+### AWS CLI
+<a name="sqlserver-dev-edition.db-version-upgrade.create-cev.CLI"></a>
+
+Use the [describe-db-engine-versions](https://docs.aws.amazon.com/cli/latest/reference/rds/describe-db-engine-versions.html) command.
+
+```bash
 aws rds describe-db-engine-versions \
-  --engine sqlserver-dev-ee \
-  --engine-version "16.00.4215.2.my-cev" \
-  --query "DBEngineVersions[0].ValidUpgradeTarget[*].{EngineVersion:EngineVersion,IsMajorVersionUpgrade:IsMajorVersionUpgrade}" \
-  --output table
+    --engine sqlserver-dev-ee \
+    --engine-version {{17.00.4075.5.my-dev-cev}} \
+    --include-all \
+    --region us-west-2 \
+    --query "DBEngineVersions[0].ValidUpgradeTarget[*].{EngineVersion:EngineVersion,IsMajorVersionUpgrade:IsMajorVersionUpgrade}" \
+    --output table
 ```
 
-Example output:
+The command returns output similar to the following example:
 
 ```
----------------------------------------------------------
-|              DescribeDBEngineVersions                  |
-+----------------------------+--------------------------+
-|       EngineVersion        |  IsMajorVersionUpgrade   |
-+----------------------------+--------------------------+
-|  17.00.4055.5.my-target-cev|  True                    |
-+----------------------------+--------------------------+
+--------------------------------------------------------
+|               DescribeDBEngineVersions               |
++----------------------------+-------------------------+
+|        EngineVersion       |  IsMajorVersionUpgrade  |
++----------------------------+-------------------------+
+|  17.00.5005.3.my-target-cev|  False                  |
++----------------------------+-------------------------+
 ```
+
+### PowerShell
+<a name="sqlserver-dev-edition.db-version-upgrade.create-cev.PS"></a>
+
+Use the [Get-RDSDBEngineVersion](https://docs.aws.amazon.com/powershell/latest/reference/items/Get-RDSDBEngineVersion.html) cmdlet.
+
+```powershell
+(Get-RDSDBEngineVersion `
+    -Engine sqlserver-dev-ee `
+    -EngineVersion {{17.00.4075.5.my-dev-cev}} `
+    -IncludeAll $true `
+    -Region us-west-2).ValidUpgradeTarget |
+    Select-Object EngineVersion, IsMajorVersionUpgrade
+```
+
+The cmdlet returns output similar to the following example:
+
+```
+EngineVersion              IsMajorVersionUpgrade
+-------------              ---------------------
+17.00.5005.3.my-target-cev                 False
+```
+
+In this output, `IsMajorVersionUpgrade` is `False` for a minor version upgrade and `True` for a major version upgrade. If your new CEV isn't listed, verify that its status is `available`.
 
 ## Apply the version upgrade
 <a name="sqlserver-dev-edition.db-version-upgrade.apply"></a>
 
-### Using the AWS CLI
-<a name="sqlserver-dev-edition.db-version-upgrade.apply.cli"></a>
+Apply the upgrade by modifying the DB instance to use the new CEV. By default, the upgrade happens during the next maintenance window. A major version upgrade also requires that you explicitly allow it.
 
-Apply the version upgrade using the Amazon RDS [modify-db-instance](https://docs.aws.amazon.com/cli/latest/reference/rds/modify-db-instance.html) command with the new CEV:
-
-```
-aws rds modify-db-instance \
---db-instance-identifier <instance-id> \
---engine-version <new-cev-version> \
---allow-major-version-upgrade ## required only for major version upgrades \
---no-apply-immediately ## use --apply-immediately for immediate update
-```
-
-**Note**  
-`--no-apply-immediately` (the default) to apply the changes during the next maintenance window.
-
-**Important**  
-The `--allow-major-version-upgrade` parameter is required for major version upgrades.
-
-### Using the AWS Management Console
+### Console
 <a name="sqlserver-dev-edition.db-version-upgrade.apply.console"></a>
 
-To upgrade the engine version of a DB instance using the Console:
+**To upgrade the engine version of a DB instance**
 
 1. Sign in to the AWS Management Console and open the Amazon RDS console at [https://console.aws.amazon.com/rds/](https://console.aws.amazon.com/rds/).
 
 1. In the navigation pane, choose **Databases**, and then choose the DB instance that you want to upgrade.
 
-1. Choose **Modify**. The Modify DB Instance page appears.
+1. Choose **Modify**.
 
-1. For **DB engine version**, choose the new target version (your new CEV) from the dropdown list.
+1. Under **Settings**, for **DB engine version**, choose the new CEV.
 
-1. Choose **Continue** and review the summary of modifications.
+1. Choose **Continue**.
 
-1. Choose when to apply the changes: 
-   + Select **Apply immediately** to start the upgrade now.
-   + Select **Apply during the next scheduled maintenance window** to apply the changes during the next scheduled maintenance window.
+1. Under **Summary of modifications**, verify the new **Engine version**.
 
-1. Choose **Modify DB Instance** to save your changes.
+1. For **When to apply modifications**, choose **Apply during the next scheduled maintenance window** or **Apply immediately**.
+
+1. Choose **Modify DB instance**.
+
+### AWS CLI
+<a name="sqlserver-dev-edition.db-version-upgrade.apply.cli"></a>
+
+Use the [modify-db-instance](https://docs.aws.amazon.com/cli/latest/reference/rds/modify-db-instance.html) command. The following example applies a minor version upgrade immediately.
+
+```bash
+aws rds modify-db-instance \
+    --db-instance-identifier {{my-dev-sqlserver}} \
+    --engine-version {{17.00.5005.3.my-target-cev}} \
+    --apply-immediately \
+    --region us-west-2
+```
+
+To apply the upgrade during the next maintenance window, omit `--apply-immediately`. For a major version upgrade, also include `--allow-major-version-upgrade`.
+
+### PowerShell
+<a name="sqlserver-dev-edition.db-version-upgrade.apply.PS"></a>
+
+Use the [Edit-RDSDBInstance](https://docs.aws.amazon.com/powershell/latest/reference/items/Edit-RDSDBInstance.html) cmdlet. The following example applies a minor version upgrade immediately.
+
+```powershell
+Edit-RDSDBInstance `
+    -DBInstanceIdentifier {{my-dev-sqlserver}} `
+    -EngineVersion {{17.00.5005.3.my-target-cev}} `
+    -ApplyImmediately $true `
+    -Region us-west-2
+```
+
+To apply the upgrade during the next maintenance window, omit `-ApplyImmediately`. For a major version upgrade, also include `-AllowMajorVersionUpgrade $true`.

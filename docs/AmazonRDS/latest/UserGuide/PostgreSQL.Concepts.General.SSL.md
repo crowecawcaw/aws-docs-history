@@ -5,7 +5,8 @@
 Amazon RDS supports Secure Socket Layer (SSL) encryption for PostgreSQL DB instances. Using SSL, you can encrypt a PostgreSQL connection between your applications and your PostgreSQL DB instances. By default, RDS for PostgreSQL uses and expects all clients to connect using SSL/TLS, but you can also require it. RDS for PostgreSQL supports Transport Layer Security (TLS) versions 1.1 and 1.2. RDS for PostgreSQL 16 and later supports TLS version 1.3.
 
 **Note**  
-RDS for PostgreSQL 15 and earlier versions don't support the Extended Master Secret (EMS) extension for TLS 1.2. Clients that require EMS can't connect to these versions. For example, clients in Federal Information Processing Standard (FIPS) mode on Red Hat Enterprise Linux 9.2 and later require EMS for TLS 1.2. RDS for PostgreSQL 16 and later supports EMS. If your clients require EMS, use RDS for PostgreSQL 16 or later.
+RDS for PostgreSQL 15 and earlier versions don't support the Extended Master Secret (EMS) extension for TLS 1.2. Clients that require EMS can't connect to these versions. For example, clients in Federal Information Processing Standard (FIPS) mode on Red Hat Enterprise Linux 9.2 and later require EMS for TLS 1.2. RDS for PostgreSQL 16 and later supports EMS. If your clients require EMS, use RDS for PostgreSQL 16 or later.  
+A future minor version of RDS for PostgreSQL major versions 15 and earlier will support EMS and TLS version 1.3. After you upgrade to that version or higher, some legacy cipher suites are no longer available as a side effect of this change. For the list of these cipher suites, see [Legacy cipher suites that will no longer be available in RDS for PostgreSQL 15 and earlier](#PostgreSQL.Concepts.General.SSL.Ciphers.Legacy).
 
 For general information about SSL support and PostgreSQL databases, see [SSL support](https://www.postgresql.org/docs/11/libpq-ssl.html) in the PostgreSQL documentation. For information about using an SSL connection over JDBC, see [Configuring the client](https://jdbc.postgresql.org/documentation/head/ssl-client.html) in the PostgreSQL documentation.
 
@@ -199,6 +200,32 @@ Ciphers may have different names depending on the context:
 For TLS v1.3, OpenSSL and IANA names are the same.
 
 To ensure database connections use SSL, set the `rds.force_ssl parameter` to 1 in your parameter group. For more information about parameters and parameter groups, see [Parameter groups for Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithParamGroups.html). 
+
+### Legacy cipher suites that will no longer be available in RDS for PostgreSQL 15 and earlier
+<a name="PostgreSQL.Concepts.General.SSL.Ciphers.Legacy"></a>
+
+A future minor version of RDS for PostgreSQL major versions 15 and earlier will support EMS and TLS version 1.3. After you upgrade to that version or higher, the following legacy cipher suites are no longer available. Clients that support only these cipher suites can't connect using SSL.
++ `AES256-SHA256`
++ `CAMELLIA128-SHA`
++ `CAMELLIA256-SHA`
++ `DHE-RSA-AES128-GCM-SHA256`
++ `DHE-RSA-AES128-SHA`
++ `DHE-RSA-AES128-SHA256`
++ `DHE-RSA-AES256-GCM-SHA384`
++ `DHE-RSA-AES256-SHA`
++ `DHE-RSA-AES256-SHA256`
++ `DHE-RSA-CAMELLIA128-SHA`
++ `DHE-RSA-CAMELLIA256-SHA`
++ `ECDH-ECDSA-AES128-GCM-SHA256`
++ `ECDH-ECDSA-AES128-SHA`
++ `ECDH-ECDSA-AES128-SHA256`
++ `ECDH-ECDSA-AES256-GCM-SHA384`
++ `ECDH-ECDSA-AES256-SHA`
++ `ECDH-ECDSA-AES256-SHA384`
++ `ECDHE-ECDSA-AES128-SHA256`
++ `ECDHE-ECDSA-AES256-SHA384`
+
+To check which cipher suite a connection uses, see [Determining the SSL connection status](#PostgreSQL.Concepts.General.SSL.Status).
 
 ## TLS key-exchange groups in RDS for PostgreSQL
 <a name="PostgreSQL.Concepts.General.SSL.Groups"></a>

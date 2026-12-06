@@ -188,9 +188,12 @@ Following is a list of parameters that control the `pg_cron` extension behavior.
 | --- | --- | 
 | cron.database\_name | The database in which `pg_cron` metadata is kept. | 
 | cron.host | The hostname to connect to PostgreSQL. You can't modify this value. | 
+| cron.launch\_active\_jobs | Controls whether active jobs launch. Values are `on` or `off`. The default is `on`. | 
+| cron.log\_min\_messages | The minimum message severity level that `pg_cron` logs. The default is `WARNING`. | 
 | cron.log\_run | Log every job that runs in the `job_run_details` table. Values are `on` or `off`. For more information, see [Tables for scheduling jobs and capturing status](#PostgreSQL_pg_cron.tables). | 
 | cron.log\_statement | Log all cron statements before running them. Values are `on` or `off`. | 
 | cron.max\_running\_jobs | The maximum number of jobs that can run concurrently. | 
+| cron.timezone | The time zone that `pg_cron` uses to interpret job schedules. The default is `GMT`. | 
 | cron.use\_background\_workers | Use background workers instead of client sessions. You can't modify this value. | 
 
 Use the following SQL command to display these parameters and their values.

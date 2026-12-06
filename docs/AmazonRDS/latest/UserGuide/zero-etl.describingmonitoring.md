@@ -29,9 +29,9 @@ You can view Amazon RDS zero-ETL integrations using the AWS Management Console, 
 An integration can have the following statuses:
 + `Creating` – The integration is being created.
 + `Active` – The integration is sending transactional data to the target data warehouse.
-+ `Syncing` – The integration has encountered a recoverable error and is reseeding data. Affected tables aren't available for querying until they finish resyncing.
++ `Syncing` – The integration has encountered a recoverable error and is reseeding data. Affected tables are not available for querying until they finish resyncing.
 + `Needs attention` – The integration encountered an event or error that requires manual intervention to resolve it. To fix the issue, follow the instructions in the error message on the integration details page.
-+ `Failed` – The integration encountered an unrecoverable event or error that can't be fixed. You must delete and recreate the integration.
++ `Failed` – The integration encountered an unrecoverable event or error that cannot be fixed. You must delete and recreate the integration.
 + `Deleting` – The integration is being deleted.
 
 ### AWS CLI
@@ -69,7 +69,7 @@ You can query the following system views and tables to get information about you
 + [SYS\_INTEGRATION\_TABLE\_STATE\_CHANGE](https://docs.aws.amazon.com/redshift/latest/dg/r_SYS_INTEGRATION_TABLE_STATE_CHANGE.html) – Displays table state change logs for an integration.
 + [SYS\_INTEGRATION\_ACTIVITY](https://docs.aws.amazon.com/redshift/latest/dg/r_SYS_INTEGRATION_ACTIVITY.html) – Provides information about completed integration runs.
 
-All integration-related Amazon CloudWatch metrics originate from Amazon Redshift. For more information, see [Metrics for zero-ETL integrations](https://docs.aws.amazon.com/redshift/latest/mgmt/zero-etl-using.monitoring.html) in the *Amazon Redshift Management Guide*. Currently, Amazon RDS doesn't publish any integration metrics to CloudWatch.
+All integration-related Amazon CloudWatch metrics originate from Amazon Redshift. For more information, see [Metrics for zero-ETL integrations](https://docs.aws.amazon.com/redshift/latest/mgmt/zero-etl-using.monitoring.html) in the *Amazon Redshift Management Guide*. Currently, Amazon RDS does not publish any integration metrics to CloudWatch.
 
 ## Monitoring integrations with Amazon EventBridge for Amazon Redshift
 <a name="zero-etl.eventbridge"></a>

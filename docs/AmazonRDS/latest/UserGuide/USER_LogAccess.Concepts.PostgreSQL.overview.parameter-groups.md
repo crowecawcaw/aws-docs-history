@@ -29,6 +29,10 @@ In the following topics, you can find information about how to set various param
 
 The `rds.log_retention_period` parameter specifies how long your RDS for PostgreSQL DB instance keeps its log files. The default setting is 3 days (4,320 minutes), but you can set this value to anywhere from 1 day (1,440 minutes) to 7 days (10,080 minutes). Be sure that your RDS for PostgreSQL DB instance has sufficient storage to hold the log files for the period of time.
 
+Amazon RDS deletes PostgreSQL log files when they reach the end of the retention period, even if it hasn't published them to CloudWatch Logs yet. If you publish PostgreSQL logs to CloudWatch Logs, you receive [RDS-EVENT-0610](USER_Events.Messages.md#RDS-EVENT-0610) for each unpublished file that Amazon RDS deletes. Because the retention period is at least 1 day, this event means that publishing fell behind by more than the retention period or stopped. Amazon RDS doesn't publish CSV or JSON log files to CloudWatch Logs, and it publishes `pg_upgrade` log files only if you publish the `upgrade` log type. Amazon RDS deletes these files at the end of the retention period too.
+
+To help publishing keep up, log only the events that you need. For example, adjust `log_statement` and `log_min_duration_statement`, or limit the audited statement classes with `pgaudit.log`.
+
 We recommend that you have your logs routinely published to Amazon CloudWatch Logs so that you can view and analyze system data long after the logs have been removed from your RDS for PostgreSQL DB instance. For more information, see [Publishing PostgreSQL logs to Amazon CloudWatch Logs](USER_LogAccess.Concepts.PostgreSQL.md#USER_LogAccess.Concepts.PostgreSQL.PublishtoCloudWatchLogs).  
 
 ## Setting log file rotation

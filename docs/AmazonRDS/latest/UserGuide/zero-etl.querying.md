@@ -33,7 +33,7 @@ First, connect to the source database using the MySQL client of your choice. For
 Then, create a table and insert a row of sample data.
 
 **Important**  
-Make sure that the table has a primary key. Otherwise, it can't be replicated to the target data warehouse.
+Make sure that the table has a primary key. Otherwise, it cannot be replicated to the target data warehouse.
 
 **RDS for MySQL**
 
@@ -81,7 +81,7 @@ SQL> INSERT INTO {{books_table}} VALUES (1, 'The Shining', 'Stephen King', 1977,
 ## Querying your Amazon RDS data in Amazon Redshift
 <a name="zero-etl.query-data-redshift"></a>
 
-After you add data to the RDS database, it's replicated into the destination database and is ready to be queried.
+After you add data to the RDS database, it is replicated into the destination database and is ready to be queried.
 
 **To query the replicated data**
 
@@ -116,10 +116,10 @@ For case-sensitivity, use double quotes (" ") for schema, table, and column name
 
 The following tables show the mappings of RDS for MySQL, RDS for PostgreSQL, and RDS for Oracle data types to corresponding destination data types. *Amazon RDS currently supports only these data types for zero-ETL integrations.*
 
-If a table in your source database includes an unsupported data type, the table goes out of sync and isn't consumable by the destination target. Streaming from the source to the target continues, but the table with the unsupported data type isn't available. To fix the table and make it available in the target destination, you must manually revert the breaking change and then refresh the integration by running `[ALTER DATABASE...INTEGRATION REFRESH](https://docs.aws.amazon.com/redshift/latest/dg/r_ALTER_DATABASE.html)`.
+If a table in your source database includes an unsupported data type, the table goes out of sync and is not consumable by the destination target. Streaming from the source to the target continues, but the table with the unsupported data type is not available. To fix the table and make it available in the target destination, you must manually revert the breaking change and then refresh the integration by running `[ALTER DATABASE...INTEGRATION REFRESH](https://docs.aws.amazon.com/redshift/latest/dg/r_ALTER_DATABASE.html)`.
 
 **Note**  
-You can't refresh zero-ETL integrations with an Amazon SageMaker lakehouse. Instead, delete and try to create the integration again.
+You cannot refresh zero-ETL integrations with an Amazon SageMaker lakehouse. Instead, delete and try to create the integration again.
 
 **Topics**
 + [RDS for MySQL](#zero-etl.data-type-mapping-mysql)
@@ -168,12 +168,12 @@ You can't refresh zero-ETL integrations with an Amazon SageMaker lakehouse. Inst
 ### RDS for PostgreSQL
 <a name="zero-etl.data-type-mapping-postgres"></a>
 
-Zero-ETL integrations for RDS for PostgreSQL don't support custom data types or data types created by extensions. This includes enum types that you create with `CREATE TYPE ... AS ENUM`, and arrays of such types. If a table contains a column with an unsupported data type, Amazon Redshift doesn't replicate the table, and the table state is `Failed`. To replicate the rest of your data, exclude the table by using a data filter. For more information, see [Data filtering for Amazon RDS zero-ETL integrations](zero-etl.filtering.md).
+Zero-ETL integrations for RDS for PostgreSQL do not support custom data types or data types created by extensions. This includes enum types that you create with `CREATE TYPE ... AS ENUM`, and arrays of such types. If a table contains a column with an unsupported data type, Amazon Redshift does not replicate the table, and the table state is `Failed`. To replicate the rest of your data, exclude the table by using a data filter. For more information, see [Data filtering for Amazon RDS zero-ETL integrations](zero-etl.filtering.md).
 
 
 | RDS for PostgreSQL data type | Amazon Redshift data type | Description | Limitations | 
 | --- | --- | --- | --- | 
-| array | SUPER | Semistructured data or documents as values | Arrays of unsupported data types, such as enum types, aren't supported | 
+| array | SUPER | Semistructured data or documents as values | Arrays of unsupported data types, such as enum types, are not supported | 
 | bigint | BIGINT | Signed eight-byte integer | None | 
 | bigserial | BIGINT | Signed eight-byte integer | None | 
 | bit varying(n) | VARBYTE(n) | Variable-length binary value up to 16,777,216 bytes | None | 
@@ -301,7 +301,7 @@ The following table shows the system responses for database DDL operations.
 | --- | --- | 
 | CREATE DATABASE | No operation | 
 | DROP DATABASE | Amazon Redshift drops all the data in the target Redshift database. | 
-| RENAME DATABASE | Amazon Redshift drops all the data in the original target database and resynchronize the data in the new target database. If the new database doesn't exist, you must manually create it. For instructions, see [Create a destination database in Amazon Redshift](https://docs.aws.amazon.com/redshift/latest/mgmt/zero-etl-using.creating-db.html#zero-etl-using.create-db). | 
+| RENAME DATABASE | Amazon Redshift drops all the data in the original target database and resynchronize the data in the new target database. If the new database does not exist, you must manually create it. For instructions, see [Create a destination database in Amazon Redshift](https://docs.aws.amazon.com/redshift/latest/mgmt/zero-etl-using.creating-db.html#zero-etl-using.create-db). | 
 
 ### Schema operations
 <a name="zero-etl.ddl-postgres-schema"></a>
@@ -323,12 +323,12 @@ The following table shows the system responses for table DDL operations.
 
 | DDL operation | Redshift system response | 
 | --- | --- | 
-| CREATE TABLE | Amazon Redshift creates the table.<br />Some operations cause table creation to fail, such as creating a table without a primary key or performing declarative partitioning. For more information, see [Limitations](zero-etl.md#zero-etl.reqs-lims) and [Troubleshooting Amazon RDS zero-ETL integrations](zero-etl.troubleshooting.md). | 
+| CREATE TABLE | Amazon Redshift creates the table.<br />Some operations cause table creation to fail, such as creating a table without a primary key or performing declarative partitioning. For more information, see [Limitations for Amazon RDS zero-ETL integrations](zero-etl.reqs-lims.md) and [Troubleshooting Amazon RDS zero-ETL integrations](zero-etl.troubleshooting.md). | 
 | DROP TABLE | Amazon Redshift drops the table. | 
 | TRUNCATE TABLE | Amazon Redshift truncates the table. | 
 | ALTER TABLE (RENAME...) | Amazon Redshift renames the table or column. | 
 | ALTER TABLE (SET SCHEMA) | Amazon Redshift drops the table in the original schema and resynchronizes the table in the new schema. | 
 | ALTER TABLE (ADD PRIMARY KEY) | Amazon Redshift adds a primary key and resynchronizes the table. | 
 | ALTER TABLE (ADD COLUMN) | Amazon Redshift adds a column to the table. | 
-| ALTER TABLE (DROP COLUMN) | Amazon Redshift drops the column if it's not a primary key column. Otherwise, it resynchronizes the table. | 
+| ALTER TABLE (DROP COLUMN) | Amazon Redshift drops the column if it is not a primary key column. Otherwise, it resynchronizes the table. | 
 | ALTER TABLE (SET LOGGED/UNLOGGED) | If you change the table to logged, Amazon Redshift resynchronizes the table. If you change the table to unlogged, Amazon Redshift drops the table. | 

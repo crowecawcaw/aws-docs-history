@@ -38,6 +38,7 @@ RDS supports configuring the following option settings for SQL Server Audit.
 | S3\_BUCKET\_ARN | A valid ARN in the format arn:aws:s3:::{{amzn-s3-demo-bucket}} or arn:aws:s3:::{{amzn-s3-demo-bucket}}/key-prefix | The ARN for the S3 bucket where you want to store your audit logs. | 
 | ENABLE\_COMPRESSION | true or false | Controls audit log compression. By default, compression is enabled (set to true). | 
 | RETENTION\_TIME | 0 to 840 | The retention time (in hours) that SQL Server audit records are kept on your RDS instance. By default, retention is disabled. | 
+| PUBLISH\_TO\_CLOUDWATCH | true or false | Specifies whether RDS streams SQL Server Audit logs to Amazon CloudWatch Logs. The value true turns streaming on and false turns it off. | 
 
 ## Using SQL Server Audit with Multi-AZ instances
 <a name="Appendix.SQLServer.Options.Audit.Multi-AZ"></a>

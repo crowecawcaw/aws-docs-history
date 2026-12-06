@@ -67,10 +67,23 @@ You can grant a specific user access to the proxy by modifying the IAM policy. A
 "Resource": "arn:aws:rds-db:us-east-2:1234567890:dbuser:prx-ABCDEFGHIJKL01234/db_user"
 ```
 
+**Important**  
+For IAM authentication through RDS Proxy, the `rds-db:connect` resource ARN must reference the proxy, not the underlying DB instance or cluster. Use the proxy resource ID, which is the last segment of `DBProxyArn` and begins with `prx-`. The proxy name isn't valid here, even though it's the identifier used by the console, the AWS CLI, and CloudFormation outputs.  
+To find the resource ID, take the final segment of `DBProxyArn`:  
+
+```
+aws rds describe-db-proxies --db-proxy-name my-proxy \
+  --query "DBProxies[*].DBProxyArn" --output text
+```
+
+```
+arn:aws:rds:us-east-2:111122223333:db-proxy:prx-ABCDEFGHIJKL01234
+```
+
 **Tip**  
 When configuring IAM authentication for RDS Proxy connections, follow these important guidelines to avoid connection issues:  
 Do not grant the `rds_iam` role while maintaining general password authentication for the same database user or role.
-Remember that while clients connect to RDS Proxy using IAM authentication, RDS Proxy always connects to the database using password authentication through Secrets Manager.
+Remember that while clients connect to RDS Proxy using IAM authentication, RDS Proxy connects to the database using password authentication through Secrets Manager, unless you use end-to-end IAM authentication.
 If you experience frequent connection terminations and reconnections, remove any existing `rds_iam` grants from the user or role and use only password authentication.
 Ensure your password policy satisfies SCRAM-SHA-256 safe character requirements.
 Mixing IAM and password authentication methods for the same database user can cause connection instability.

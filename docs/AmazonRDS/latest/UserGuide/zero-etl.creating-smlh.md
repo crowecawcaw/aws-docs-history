@@ -69,7 +69,7 @@ Glue catalog – `arn:aws:glue:{region}:{account-id}:catalog/{{catalog-name}}`
 ### Choosing a target AWS Glue managed catalog in a different account
 <a name="zero-etl.create-permissions-cross-account-smlh"></a>
 
-If you plan to specify a target AWS Glue managed catalog that's in another AWS account, you must create a role that allows users in the current account to access resources in the target account. For more information, see [Providing access to an IAM user in another AWS account that you own](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_aws-accounts.html).
+If you plan to specify a target AWS Glue managed catalog that is in another AWS account, you must create a role that allows users in the current account to access resources in the target account. For more information, see [Providing access to an IAM user in another AWS account that you own](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_aws-accounts.html).
 
 The role must have the following permissions, which allow the user to view available AWS Glue catalogs in the target account.
 
@@ -153,7 +153,7 @@ By default, RDS for MySQL immediately purges binary log files. Because zero-ETL 
 
 1. For **Source**, select the RDS database where the data will originate from.
 **Note**  
-RDS notifies you if the DB parameters aren't configured correctly. If you receive this message, you can either choose **Fix it for me**, or configure them manually. For instructions to fix them manually, see [Step 1: Create a custom DB parameter group](zero-etl.setting-up.md#zero-etl.parameters).  
+RDS notifies you if the DB parameters are not configured correctly. If you receive this message, you can either choose **Fix it for me**, or configure them manually. For instructions to fix them manually, see [Step 1: Create a custom DB parameter group](zero-etl.setting-up.md#zero-etl.parameters).  
 Modifying DB parameters requires a reboot. Before you can create the integration, the reboot must be complete and the new parameter values must be successfully applied to the database.
 
 1. Once your source database is successfully configured, choose **Next**.
@@ -216,7 +216,7 @@ Modifying DB parameters requires a reboot. Before you can create the integration
 
    1. You must grant the target IAM role describe permissions for the target AWS Glue managed catalog with the Lake Formation administrator role created in [Step 3b: Create an AWS Glue catalog for Amazon SageMaker Lakehouse zero-ETL integration](zero-etl.setting-up.md#zero-etl-setting-up.sagemaker).
 **Note**  
-RDS notifies you if the resource policy or configuration settings for the specified AWS Glue managed catalog aren't configured correctly. If you receive this message, you can either choose **Fix it for me**, or configure them manually.  
+RDS notifies you if the resource policy or configuration settings for the specified AWS Glue managed catalog are not configured correctly. If you receive this message, you can either choose **Fix it for me**, or configure them manually.  
 If your selected source and target are in different AWS accounts, then Amazon RDS cannot fix these settings for you. You must navigate to the other account and fix them manually in SageMaker Unified Studio.
 
 1. Once your target AWS Glue managed catalog is configured correctly, choose **Next**.
@@ -238,7 +238,7 @@ This reduces the overall number of pairs that you can add from 8 to 6, and contr
 
    If creation fails, see [Troubleshooting Amazon RDS zero-ETL integrations](zero-etl.troubleshooting.md) for troubleshooting steps.
 
-The integration has a status of `Creating` while it's being created, and the target Amazon SageMaker lakehouse has a status of `Modifying`. During this time, you can't query the catalog or make any configuration changes on it.
+The integration has a status of `Creating` while it is being created, and the target Amazon SageMaker lakehouse has a status of `Modifying`. During this time, you cannot query the catalog or make any configuration changes on it.
 
 When the integration is successfully created, the status of the integration and the target Amazon SageMaker lakehouse both change to `Active`.
 
@@ -382,3 +382,11 @@ For more information, see [Creating a key policy](https://docs.aws.amazon.com/km
 <a name="zero-etl.create-next-smlh"></a>
 
 After you successfully create a zero-ETL integration with Amazon SageMaker, you can start adding data to the source RDS database and querying it in your Amazon SageMaker lakehouse. The data will be automatically replicated and made available for analytics and machine learning workloads.
+
+For related tasks, see the following:
++ For data filtering, see [Data filtering for Amazon RDS zero-ETL integrations](zero-etl.filtering.md).
++ For adding data and querying it, see [Adding data to a source RDS database and querying it](zero-etl.querying.md).
++ For viewing and monitoring your integration, see [Viewing and monitoring Amazon RDS zero-ETL integrations](zero-etl.describingmonitoring.md).
++ For modifying your integration, see [Modifying Amazon RDS zero-ETL integrations](zero-etl.modifying.md).
++ For deleting your integration, see [Deleting Amazon RDS zero-ETL integrations](zero-etl.deleting.md).
++ For troubleshooting, see [Troubleshooting Amazon RDS zero-ETL integrations](zero-etl.troubleshooting.md).
