@@ -20,6 +20,8 @@ Amazon MSK Provisioned clusters offer a wide range of features and capabilities 
 + [Security in Amazon MSK](security.md)
 + [Amazon MSK logging](msk-logging.md)
 + [Metadata management](metadata-management.md)
++ [Discover resources in Glue Data Catalog](msk-glue-data-catalog-discovery.md)
++ [Amazon MSK system tables](msk-system-tables.md)
 + [Topic Operations](msk-topic-operations-information.md)
 + [Amazon MSK resources](resources.md)
 + [Apache Kafka versions](kafka-versions.md)
