@@ -38,6 +38,8 @@ Some or all of the data in this table can also be found in the SYS monitoring vi
 | protocol\_version | integer | The internal protocol version that the Amazon Redshift driver uses when establishing its connection with the server. The protocol versions is negotiated between the driver and server. The version describes the features available. Valid values include: + 0 (BASE\_SERVER\_PROTOCOL\_VERSION) <br />+ 1 (EXTENDED\_RESULT\_METADATA\_SERVER\_PROTOCOL\_VERSION) – To save a round trip per query, the server sends extra result set metadata information. <br />+ 2 (BINARY\_PROTOCOL\_VERSION) – Depending on the data type of the result set, the server sends data in binary format. <br />+ 3 (EXTENDED2\_RESULT\_METADATA\_SERVER\_PROTOCOL\_VERSION) – The server sends case sensitivity (collation) information of a column.  | 
 | sessionid | character(36)  | The globally unique identifier for the current session. The session ID persists through node failure restarts. | 
 | compression | character(16)  | The compression algorithm in use for the connection. | 
+| sslgroup | character(64) | The TLS key exchange group negotiated for the connection, for example X25519MLKEM768 or P-256. | 
+| associated\_identity | character(128) | An audit-only identity that came with the sign-in but isn't the identity that the session runs as. For a trusted identity propagation sign-in, this is the IAM principal that carried the credential. For an IAM sign-in, this is the subject that was presented but not used. Empty when there is none. This column is never used for authentication or authorization. | 
 
 ## Sample queries
 <a name="r_STL_CONNECTION_LOG-sample-queries2"></a>
@@ -98,4 +100,19 @@ os_version                      |  driver_version              | protocol_versio
 Linux 4.15.0-101-generic x86_64 | Redshift JDBC Driver 2.0.0.0 | 2
 Linux 4.15.0-101-generic x86_64 | Redshift JDBC Driver 2.0.0.0 | 2 
 Linux 4.15.0-101-generic x86_64 | Redshift JDBC Driver 2.0.0.0 | 2
+```
+
+The following example shows the IAM principal that carried each trusted identity propagation sign-in.
+
+```
+select recordtime, username, authmethod, associated_identity
+from stl_connection_log
+where event = 'authenticated'
+and authmethod = 'IAM TIP'
+order by recordtime desc;
+
+recordtime                 | username          | authmethod | associated_identity
+---------------------------+-------------------+------------+---------------------
+2026-11-18 01:42:10.876130 | alice@example.com | IAM TIP    | IAMR:Analyst
+(1 row)
 ```

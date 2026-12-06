@@ -4,7 +4,7 @@
 
 # CREATE USER
 
-Creates a new database user. Database users can retrieve data, run commands, and perform other actions in a database, depending on their privileges and roles. You must be a database superuser to run this command.
+Creates a new database user. Database users can retrieve data, run commands, and perform other actions in a database, depending on their privileges and roles. To run this command, you must be a database superuser or have the CREATE USER privilege.
 
 ## Required privileges
 <a name="r_CREATE_USER-privileges"></a>
@@ -20,6 +20,7 @@ Following are required privileges for CREATE USER:
 CREATE USER name [ WITH ]
 PASSWORD { 'password' | 'md5hash' | 'sha256hash' | DISABLE }
 [ option [ ... ] ]
+[ FEDERATION { WITH GROUPS | WITHOUT GROUPS } ]
 
 where option can be:
 
@@ -32,6 +33,8 @@ CREATEDB | NOCREATEDB
 | SESSION TIMEOUT limit
 | EXTERNALID external_id
 ```
+
+`FEDERATION` must be the final clause. Specify it no more than once. You can't combine `FEDERATION` with `EXTERNALID`.
 
 ## Parameters
 <a name="r_CREATE_USER-parameters"></a>
@@ -132,7 +135,7 @@ CREATEDB \| NOCREATEDB
 The CREATEDB option allows the new user to create databases. The default is NOCREATEDB.
 
 CREATEUSER \| NOCREATEUSER   
-The CREATEUSER option creates a superuser with all database privileges, including CREATE USER. The default is NOCREATEUSER. For more information, see [Superusers](r_superusers.md).
+The CREATEUSER option creates a superuser with all database privileges, including CREATE USER. The default is NOCREATEUSER. Only a superuser can create a federated superuser. For more information, see [Superusers](r_superusers.md).
 
 SYSLOG ACCESS { RESTRICTED \| UNRESTRICTED }  <a name="create-user-syslog-access"></a>
 A clause that specifies the level of access the user has to the Amazon Redshift system tables and views.   
@@ -160,6 +163,12 @@ To view information about active user sessions, including the start time, user n
 EXTERNALID *external\_id*  
 The identifier for the user, which is associated with an identity provider. The user must have their password disabled. For more information, see [Native identity provider (IdP) federation for Amazon Redshift](https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-iam-access-control-native-idp.html).
 
+FEDERATION { WITH GROUPS \| WITHOUT GROUPS }  
+Associates the user with the trusted identity propagation for IAM subject that exactly matches the user name, including case, and stores the association.  
+`FEDERATION WITH GROUPS` enables IAM Identity Center group roles in every identity federation mode. At sign-in, Amazon Redshift adds existing roles whose names exactly match the person's IAM Identity Center groups. Trusted identity propagation for IAM doesn't create roles.  
+`FEDERATION WITHOUT GROUPS` uses group roles only when the resource mode is **Federate users and groups**.  
+If an AWSIDC identity provider is registered, it controls token sign-ins instead of this association.
+
 ### Usage notes
 <a name="create_user-usage-notes"></a>
 
@@ -172,6 +181,18 @@ create user iam_superuser password 'md5A1234567890123456780123456789012' createu
 ```
 
 The case of a *username* enclosed in double quotation marks is always preserved regardless of the setting of the `enable_case_sensitive_identifier` configuration option. For more information, see [enable\_case\_sensitive\_identifier](r_enable_case_sensitive_identifier.md).
+
+For a user associated with trusted identity propagation for IAM, the user name is the identity. It must exactly match the subject that your identity provider sends, including case. Unquoted names are converted to lowercase, so quote names that contain uppercase letters or characters such as `@` or `-`. The name must be valid UTF-8, no longer than 120 bytes, and contain no colon, control character, or leading or trailing whitespace. You can't use a namespaced name, a data-sharing pseudo-user, or an identity already assigned to another user.
+
+The `PASSWORD` clause remains required. `PASSWORD DISABLE` is optional, so the user can retain and use a password. A federated superuser must retain a password because `CREATEUSER` can't be combined with `PASSWORD DISABLE`.
+
+Run a CREATE USER statement that contains `FEDERATION` outside a transaction block or stored procedure.
+
+Password sessions can receive IAM Identity Center group roles when the user or effective resource mode enables groups. Superusers and users that hold reserved system roles don't receive these group roles in password sessions. Password sessions on a resource with a registered AWSIDC identity provider don't receive group roles.
+
+Group roles exist only for the session and don't appear as stored grants in [SVV\_USER\_GRANTS](r_SVV_USER_GRANTS.md). When a session runs as this user through trusted identity propagation for IAM, roles in the `RedshiftDbRoles` session tag aren't added.
+
+For more information, see [Workforce identity with trusted identity propagation for IAM](https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-iam-access-control-tip.html).
 
 ## Examples
 <a name="r_CREATE_USER-examples"></a>
@@ -232,4 +253,28 @@ The following example creates a user named `bob`. The namespace is `myco_aad`. T
 
 ```
 CREATE USER myco_aad:bob EXTERNALID "ABC123" PASSWORD DISABLE;
+```
+
+The following example creates a user, stores an association with the matching trusted identity propagation for IAM subject, and enables matching IAM Identity Center group roles in every identity federation mode.
+
+```
+CREATE USER "alice@example.com"
+PASSWORD DISABLE
+FEDERATION WITH GROUPS;
+```
+
+The following example stores the association without enabling group roles in every identity federation mode.
+
+```
+CREATE USER "bob@example.com"
+PASSWORD DISABLE
+FEDERATION WITHOUT GROUPS;
+```
+
+A federated user can retain a password and other user options.
+
+```
+CREATE USER "carol@example.com" PASSWORD 'EXAMPLEPassw0rd1'
+CONNECTION LIMIT 10 SESSION TIMEOUT 3600
+FEDERATION WITHOUT GROUPS;
 ```

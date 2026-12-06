@@ -8,17 +8,54 @@ Amazon Redshift federated permissions simplifies permissions management across m
 
  When you register an Redshift warehouse namespace or cluster with Amazon Redshift federated permissions, all databases from registered warehouse namespaces or clusters are automatically mounted in every warehouse, providing seamless data discovery without manual configuration. 
 
-You define permissions on database objects using familiar Redshift SQL commands, specifying global identities through AWS Identity and Access Management (IAM) or AWS IAM Identity Center. These permissions are stored along with the warehouse data and enforced consistently regardless of which warehouse executes the query.
+You define permissions on database objects using familiar Redshift SQL commands, specifying global identities through AWS Identity and Access Management (IAM), AWS IAM Identity Center, or a person carried through trusted identity propagation for IAM. These permissions are stored with the warehouse data and enforced consistently regardless of which warehouse executes the query.
 
 ## Key concepts
 <a name="federated-permissions-concepts"></a>
 + **Redshift warehouse with federated permissions**: The producer warehouse that is registered with Amazon Redshift multi-warehouse and where data and Redshift permissions are stored.
 + **Consuming Redshift warehouse**: Any warehouse that queries data from remote warehouse. Consuming warehouse can optionally be enabled for Redshift federated permissions.
-+ **Global identity**: IAM and IAM Identity Center provides global identity across all warehouses enabled for Redshift federated permissions. Users authenticate once through their existing identity provider and receive consistent access based on their global identity, regardless of which warehouse they connect to.
++ **Global identity**: IAM, IAM Identity Center, and trusted identity propagation for IAM provide global identities across warehouses enabled for Redshift federated permissions. Users authenticate once through their identity provider and receive consistent access based on their global identity, regardless of which warehouse they connect to.
 + **Auto-mounting**: All warehouses enabled for Redshift federated permissions are automatically visible in all warehouses within your account. This auto-mounting capability enables catalog and database discovery for cross-warehouse analytics.
-+ **Identity propagation**: When you execute a cross-warehouse query, Redshift propagates your global identity (IAM role or IAM Identity Center user) to the remote warehouse.
++ **Identity propagation**: When you run a cross-warehouse query, Redshift propagates your global identity, whether it is an IAM role, an IAM Identity Center user, or a person carried through trusted identity propagation for IAM, to the remote warehouse.
 + **Authorization across warehouses**: The remote warehouse enabled Redshift federated permissions validates your permissions for cross-warehouse queries and are enforced in the consuming warehouses.
 + **Fine grained access control**: Policies for Row Level Security (RLS), Column Level Policies (CLP), and Dynamic Data Masking (DDM) that can be enforced across warehouses.
+
+## Trusted identity propagation for IAM with federated permissions
+<a name="federated-permissions-iam-tip"></a>
+
+When a session carries a user's identity to another warehouse, the warehouse that stores the permissions applies the same user-mapping rules as a direct trusted identity propagation for IAM sign-in. Fine-grained controls evaluate the database user that the warehouse selects for the person.
+
+### Mapping on the warehouse that stores permissions
+<a name="federated-permissions-iam-tip-mapping"></a>
++ **Persistently federated user** – A user created with an `IAMTIP:` marker, or federated through [CREATE USER](r_CREATE_USER.md) or [ALTER USER](r_ALTER_USER.md), runs as the person in every identity federation mode.
++ **Existing user that can't be mapped** – A same-named user owned by another identity provider is never used for the person. The request uses the IAM role user if one exists and is otherwise rejected.
++ **Existing unbound same-named user** – Under **Federate users** and **Federate users and groups**, the request uses that user without recording a persistent association. Under **Default**, the request uses the IAM role user if one exists and is otherwise rejected.
++ **No same-named user** – Under **Default**, the request uses the IAM role user when it exists. Otherwise, in every mode including **Default**, Redshift creates the person user and stores `IAMTIP:{{subject}}` as its external identity. The forwarded request then runs as that person.
++ **Registered AWSIDC provider** – A warehouse with a registered AWSIDC identity provider uses that provider's namespace-prefixed user and group mapping instead of trusted identity propagation for IAM associations and account or resource federation modes.
+
+### Roles
+<a name="federated-permissions-iam-tip-roles"></a>
+
+Group roles come from existing roles on the warehouse that stores permissions whose names exactly match the person's IAM Identity Center groups. Forwarded sessions don't add system roles from groups. Redshift ignores `RedshiftDbRoles` when the request runs as the person and applies it only when the request falls back to an IAM role user.
+
+### Downstream AWS credentials
+<a name="federated-permissions-iam-tip-credentials"></a>
++ `IAM_ROLE 'SESSION'` uses the session's own credentials.
++ When a statement uses an explicit IAM role, Redshift attaches the user's identity when it assumes the role. The statement fails if Redshift can't attach that identity.
+
+### Grant limitations
+<a name="federated-permissions-iam-tip-grants"></a>
+
+Grants to a propagated identity resolve an existing user or role by name and never create the grantee. DEBUG and other grant forms that require a namespaced `{{prefix}}:{{name}}` identity don't support trusted identity propagation for IAM subjects.
+
+The following example grants schema access to an existing person user and table access to an existing role that matches an IAM Identity Center group.
+
+```sql
+GRANT USAGE ON SCHEMA sales TO "alice@example.com";
+GRANT SELECT ON ALL TABLES IN SCHEMA sales TO ROLE finance_analysts;
+```
+
+For more information about signing in with trusted identity propagation for IAM, see [Workforce identity with trusted identity propagation for IAM](https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-iam-access-control-tip.html).
 
 ## Benefits
 <a name="federated-permissions-benefits"></a>

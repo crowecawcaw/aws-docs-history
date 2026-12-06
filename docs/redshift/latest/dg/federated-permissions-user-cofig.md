@@ -4,7 +4,7 @@
 
 # Federated user configuration
 
-With Amazon Redshift federated permissions, users authenticated with IAM or IAM Identity Center (IdC) credentials can get a consistent experience across all their Amazon Redshift warehouses.
+With Amazon Redshift federated permissions, users authenticated with IAM or IAM Identity Center (IdC) credentials, and people carried through trusted identity propagation for IAM, can get a consistent experience across all their Amazon Redshift warehouses.
 
 When a user connects to any Redshift cluster, their configuration parameters—such as date format, search path, and time zone preferences—are automatically applied to their session. This ensures that the same user experience is maintained across all clusters, without requiring manual reconfiguration, providing a seamless and personalized experience.
 
@@ -17,7 +17,7 @@ Now, when Alex connects to a **shared** or **auto-mounted** database on another 
 ## User Configs that are consistent across Amazon Redshift Warehouses
 <a name="federated-user-config-settings"></a>
 
-The following **user-level [configurations](https://docs.aws.amazon.com/redshift/latest/dg/cm_chap_ConfigurationRef.html)** are automatically synchronized across Redshift clusters for users authenticated with **IAM** or **AWS IAM Identity Center (IdC)** credentials:
+The following **user-level [configurations](https://docs.aws.amazon.com/redshift/latest/dg/cm_chap_ConfigurationRef.html)** are automatically synchronized across Redshift clusters for users authenticated with **IAM** or **AWS IAM Identity Center (IdC)** credentials and for people carried through trusted identity propagation for IAM:
 + [datestyle](https://docs.aws.amazon.com/redshift/latest/dg/r_datestyle.html)
 + [enable\_case\_sensitive\_identifier](https://docs.aws.amazon.com/redshift/latest/dg/r_enable_case_sensitive_identifier.html)
 + [extra\_float\_digits](https://docs.aws.amazon.com/redshift/latest/dg/r_extra_float_digits.html)

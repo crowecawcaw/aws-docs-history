@@ -8,6 +8,9 @@ Amazon Redshift integrates with Amazon S3 table buckets, so you can access S3 ta
 
 This topic describes how to get started with Amazon S3 Tables and Redshift and access S3 Tables objects using Amazon Redshift.
 
+**Note**  
+This topic also applies when you query Amazon S3 Tables with Amazon Redshift Serverless with express configuration, which reads Amazon S3 Tables registered in the AWS Glue Data Catalog. For the authentication and data access model that applies to the express configuration, see [Data access and permissions for the express configuration](https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-express-permissions.html) in the *Amazon Redshift Management Guide*.
+
 ## Prerequisites
 <a name="querying-s3Tables-prerequisites"></a>
 

@@ -4,6 +4,9 @@
 
 # Onboarding
 
+**Note**  
+Remote Redshift Managed Storage (RMS) that you register through Amazon Redshift federated permissions is also queryable from Amazon Redshift Serverless with express configuration, where the regional endpoint is the consumer. The producer-side `GRANT` statements that you run here apply to the express configuration as well. The IAM identity that runs the query maps to a provider-prefixed database user (`IAMR:{{role-name}}` or `IAM:{{user-name}}`), and you grant to that name on the producer. For more information, see [Data access and permissions](https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-express-permissions.html) in the *Amazon Redshift Management Guide*.
+
 ## Redshift cluster registration
 <a name="federated-permissions-onboarding-cluster-registration"></a>
 

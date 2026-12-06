@@ -14,6 +14,8 @@ Following are required privileges for ALTER USER:
 + Users with the ALTER USER privilege
 + Current user who wants to change their own password
 
+The exception that lets the current user change their own password doesn't grant authority to change federation.
+
 ## Syntax
 <a name="r_ALTER_USER-synopsis"></a>
 
@@ -35,7 +37,12 @@ CREATEDB | NOCREATEDB
 | EXTERNALID external_id
 | NOLOGIN
 | LOGIN PASSWORD { 'password' | 'md5hash' | 'sha256hash' }
+
+ALTER USER username FEDERATION { WITH GROUPS | WITHOUT GROUPS }
+ALTER USER username RESET FEDERATION
 ```
+
+The `FEDERATION` and `RESET FEDERATION` forms are standalone. Don't specify `SET`, `WITH`, or additional ALTER USER options in these forms.
 
 ## Parameters
 <a name="r_ALTER_USER-parameters"></a>
@@ -116,6 +123,17 @@ LOGIN PASSWORD { '*password*' \| '*md5hash*' \| '*sha256hash*' }
 Unlocks the specified user and sets a new password. You must specify PASSWORD when you use LOGIN. When you unlock a user, Amazon Redshift resets that user's failed-login counter.   
 To unlock a user, you must be a superuser or a user with the ALTER USER privilege. As with NOLOGIN, this applies only to password-based users. This option is available only when user lockout security is enabled for the cluster.
 
+FEDERATION { WITH GROUPS \| WITHOUT GROUPS }  
+Associates the user with the matching trusted identity propagation for IAM subject and stores the association. `WITH GROUPS` enables existing roles whose names exactly match the person's IAM Identity Center groups in every identity federation mode. `WITHOUT GROUPS` uses those roles only when the resource mode is **Federate users and groups**.  
+Repeating the current setting has no effect. Switching settings changes only group behavior and preserves the identity, password, grants, roles, and object ownership. A registered AWSIDC identity provider controls token sign-ins instead of this association.  
+You can't use this option for a namespaced user, data-sharing user, invalid subject, or user owned by another identity provider. Superusers can be federated.
+
+RESET FEDERATION  
+Removes the stored trusted identity propagation for IAM association without changing the password, grants, roles, or object ownership.  
+Under **Default**, the next sign-in uses the IAM role user when one exists and is otherwise rejected. Under **Federate users** or **Federate users and groups**, the next sign-in can use the same-named user for the session without storing an association.  
+To stop per-user groups while preserving the association, use `FEDERATION WITHOUT GROUPS` instead.  
+You can't use RESET for a namespaced user, data-sharing user, or user associated with another identity provider.
+
 ## Usage notes
 <a name="r_ALTER_USER_usage_notes"></a>
 + **Attempting to alter rdsdb** – You can't alter the user named `rdsdb`.
@@ -133,6 +151,13 @@ To unlock a user, you must be a superuser or a user with the ALTER USER privileg
   ```
 
   Only superusers and users with the ALTER USER privilege can set these configuration options. For information on row-level security, see [Row-level security](t_rls.md). For information on dynamic data masking, see [Dynamic data masking](t_ddm.md). 
++ **Federation behavior** – Renaming a federated user updates the association to the new name and preserves its group setting. The old subject is evaluated independently at its next sign-in and can create a separate user.
+
+  Run `FEDERATION` and `RESET FEDERATION` outside a transaction block or stored procedure. After a user is federated, later ALTER USER and DROP USER operations for that user also require top-level execution.
+
+  The database identity of an open session doesn't change. A session that signed in with group roles can receive group membership changes at the next refresh, about every 20 minutes. A session that connected without group roles must reconnect before it can gain them.
+
+  For more information, see [Workforce identity with trusted identity propagation for IAM](https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-iam-access-control-tip.html).
 
 ## Examples
 <a name="r_ALTER_USER-examples"></a>
@@ -190,6 +215,20 @@ The following example unlocks the user `data_analyst` and sets a new password. U
 
 ```
 ALTER USER data_analyst LOGIN PASSWORD 'NewStr0ngP@ssword';
+```
+
+The following example associates a user with the matching trusted identity propagation for IAM subject, changes the association to enable matching IAM Identity Center group roles in every mode, and then removes the stored association.
+
+```
+ALTER USER "alice@example.com" FEDERATION WITHOUT GROUPS;
+ALTER USER "alice@example.com" FEDERATION WITH GROUPS;
+ALTER USER "alice@example.com" RESET FEDERATION;
+```
+
+Renaming a federated user preserves the association and group setting.
+
+```
+ALTER USER "alice@example.com" RENAME TO "alice.smith@example.com";
 ```
 
 The following example sets the maximum number of database connections that the user `bob` is allowed to have open.

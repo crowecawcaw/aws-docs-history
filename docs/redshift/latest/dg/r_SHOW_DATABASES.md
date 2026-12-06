@@ -33,11 +33,23 @@ SHOW DATABASES FROM DATA CATALOG
 [ LIMIT row_limit ]
 ```
 
+To show the databases within a specific catalog, such as with Amazon Redshift Serverless with express configuration:
+
+```
+SHOW DATABASES FROM CATALOG {{catalog_name}}
+[ LIKE '<expression>' ]
+[ LIMIT row_limit ]
+```
+
 ## Parameters
 <a name="r_SHOW_DATABASES-parameters"></a>
 
 ACCOUNT '<id1>', '<id2>', ...   
 The AWS Glue Data Catalog accounts from which to list databases. Omitting this parameter indicates that Amazon Redshift should show the databases from the account that owns the cluster.
+
+FROM CATALOG {{catalog\_name}}  
+Lists the databases directly within the specified catalog. Find catalog names with [SHOW CATALOGS](r_SHOW_CATALOGS.md). Enclose a catalog name that contains special characters in double quotation marks, for example `"sales-namespace"`. This differs from FROM DATA CATALOG, which lists AWS Glue Data Catalog databases from a specified account.  
+For this form, the result columns are database\_name, database\_type, id, and catalog\_name.
 
 LIKE '<expression>'  
 Filters the list of databases to those that match the expression that you specify. This parameter supports patterns that use the wildcard characters % (percent) and \_ (underscore).
@@ -127,4 +139,14 @@ database_name  | database_owner | database_type        | database_acl | paramete
 ---------------+----------------+----------------------+--------------+------------+--------------------
 awsdatacatalog | 1              | auto mounted catalog | NULL         | UNKNOWN    | UNKNOWN
 dev            | 1              | local                | NULL         | NULL       | Snapshot Isolation
+```
+
+The following examples display the databases within a specific catalog.
+
+```
+SHOW DATABASES FROM CATALOG s3tablescatalog;
+```
+
+```
+SHOW DATABASES FROM CATALOG "sales-namespace" LIKE 'db1%';
 ```

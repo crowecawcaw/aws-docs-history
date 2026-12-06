@@ -12,6 +12,8 @@ SVV\_ROLE\_GRANTS is visible to the following users:
 
 Other users can only see identities they have access to or own.
 
+SVV\_ROLE\_GRANTS shows stored role-to-role relationships. A role that Amazon Redshift adds only to the current session doesn't create a row in this view. If a session role has stored parent-role relationships, the session can see those stored relationships according to the existing visibility rules.
+
 ## Table columns
 <a name="r_SVV_ROLE_GRANTS-table-columns"></a>
 

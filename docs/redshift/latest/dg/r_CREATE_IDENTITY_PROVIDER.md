@@ -49,7 +49,8 @@ Enables or disables the auto-create role feature. If the value is TRUE, Amazon R
 +  If `AUTO_CREATE_ROLES` isn't provided and the identity provider is AWSIDC, the value is set to FALSE. 
 +  If `AUTO_CREATE_ROLES` isn't provided and the identity provider is Azure, the value is set to TRUE. 
 To include groups, specify `INCLUDE`. The default is empty, which means include all groups if `AUTO_CREATE_ROLES` is on.  
-To exclude groups, specify `EXCLUDE`. The default is empty, which means do not exclude any groups if `AUTO_CREATE_ROLES` is on.
+To exclude groups, specify `EXCLUDE`. The default is empty, which means do not exclude any groups if `AUTO_CREATE_ROLES` is on.  
+`AUTO_CREATE_ROLES` applies only to sign-ins through the identity provider. It doesn't create roles for sign-ins with trusted identity propagation for IAM, even when an AWSIDC provider uses `AUTO_CREATE_ROLES TRUE`. These sign-ins use existing roles associated with the person's IAM Identity Center groups.
 
  *filter\_pattern*   
 A valid UTF-8 character expression with a pattern to match group names. The LIKE option performs a case-sensitive match that supports the following pattern-matching metacharacters:  
@@ -74,6 +75,29 @@ If *filter\_pattern* does not contain metacharacters, then the pattern only repr
   ```
   _ % ^ * + ? { } , $
   ```
+
+## AWSIDC identity providers and trusted identity propagation for IAM
+<a name="r_CREATE_IDENTITY_PROVIDER-awsidc-tip"></a>
+
+### When an AWSIDC identity provider is registered
+<a name="r_CREATE_IDENTITY_PROVIDER-awsidc-tip-registered"></a>
+
+When a cluster or workgroup has an Amazon Redshift IAM Identity Center application registered as an identity provider with `TYPE AWSIDC`, that identity provider controls every sign-in with trusted identity propagation for IAM credentials. This applies whether or not the credential names an IAM Identity Center identity store. The sign-in follows the same user and group behavior as a sign-in through the registered Amazon Redshift IAM Identity Center application.
++ Amazon Redshift maps the person to the user in the identity provider namespace, such as `awsidc:alice@example.com`. If the namespaced user doesn't exist, Amazon Redshift creates it according to the application's user-creation behavior.
++ A non-prefixed user with the same name isn't used. Account, cluster, namespace, and user-level identity federation settings don't apply while the AWSIDC provider is registered. A `FEDERATION` setting on a non-prefixed user is ignored for these sign-ins.
++ The provider configuration selects the IAM Identity Center identity store used to resolve the person and group membership. The session uses the same namespace-prefixed roles and group associations as a sign-in through the provider. Trusted identity propagation for IAM doesn't create roles.
++ Password sign-ins don't receive IAM Identity Center group roles from the registered application.
++ The sign-in is rejected if the provider is disabled or unreadable, the identity store is invalid, or Amazon Redshift can't resolve the person or complete group membership.
+
+### When you drop the AWSIDC identity provider
+<a name="r_CREATE_IDENTITY_PROVIDER-awsidc-tip-drop"></a>
+
+Dropping the AWSIDC identity provider removes the registered Amazon Redshift IAM Identity Center integration. If users or roles belong to the identity provider, the command fails unless you specify `CASCADE`. With `CASCADE`, the command also drops the users and roles in the provider namespace. Before dropping the provider, review dependencies, object ownership, grants, and workloads that use those namespace-prefixed users and roles.
++ Existing non-prefixed users aren't used as substitutes while the provider is registered.
++ After the provider is removed, future trusted identity propagation for IAM sign-ins no longer use the namespace-prefixed AWSIDC mapping. They follow the configured account, cluster, or namespace identity federation mode.
++ Dropping the provider doesn't migrate grants or ownership from a namespace-prefixed user or role to a non-prefixed identity.
+
+For command syntax and dependency handling, see [DROP IDENTITY PROVIDER](r_DROP_IDENTITY_PROVIDER.md).
 
 ## Examples
 <a name="r_CREATE_IDENTITY_PROVIDER-examples"></a>

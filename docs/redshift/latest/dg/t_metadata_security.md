@@ -37,3 +37,6 @@ GRANT ROLE operator to sample_user;
 ```
 
 If you’re using roles to control metadata security, you have access to all of the system views and functions that come with role-based access control. For example, you can query the [ SVV\_ROLES](https://docs.aws.amazon.com/redshift/latest/dg/r_SVV_ROLES.html) view to see all roles. To see if a user is a member of a role or group, use the [USER\_IS\_MEMBER\_OF ](https://docs.aws.amazon.com/redshift/latest/dg/r_USER_IS_MEMBER_OF.html) function. For a full list of SVV views, see [ SVV metadata views](https://docs.aws.amazon.com/redshift/latest/dg/svv_views.html). For a list of system information functions, see [ System information functions](https://docs.aws.amazon.com/redshift/latest/dg/r_System_information_functions.html).
+
+**Note**  
+Metadata security controls what users see when they query metadata in Amazon Redshift. It doesn't apply to Metadata Discovery. If Metadata Discovery is turned on for your AWS account, Amazon Redshift publishes the metadata of your databases, schemas, tables, and views to the AWS Glue Data Catalog whether or not metadata security is on. The permissions that you set in AWS Glue control who can see the published metadata. For more information, see [Metadata Discovery](https://docs.aws.amazon.com/redshift/latest/mgmt/metadata-discovery.html) in the *Amazon Redshift Management Guide*.

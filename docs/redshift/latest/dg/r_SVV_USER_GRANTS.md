@@ -12,6 +12,24 @@ SVV\_USER\_GRANTS is visible to the following users:
 
 Other users can only see roles that are explicitly granted to them.
 
+SVV\_USER\_GRANTS shows user-to-role grants stored in the database. It doesn't show roles that Amazon Redshift adds only to the current session.
+
+Session roles can include roles whose names match IAM Identity Center groups. They can also include roles from the `RedshiftDbRoles` session tag when the session runs as an IAM database user, such as `IAM:` or `IAMR:`. When trusted identity propagation for IAM runs the session as the person, Amazon Redshift ignores `RedshiftDbRoles`.
+
+The following query shows a stored grant for `alice@example.com`.
+
+```
+SELECT user_name, role_name
+FROM svv_user_grants
+WHERE user_name = 'alice@example.com';
+
+user_name          | role_name
+-------------------+-----------
+alice@example.com  | reporting
+```
+
+To list roles that apply only to the current session, use [PG\_GET\_SESSION\_ROLES](PG_GET_SESSION_ROLES.md).
+
 ## Table columns
 <a name="sub-r_SVV_USER_GRANTS-table-columns"></a>
 
