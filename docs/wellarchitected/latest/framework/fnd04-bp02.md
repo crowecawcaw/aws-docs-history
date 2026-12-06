@@ -41,6 +41,8 @@
 
  *Shadow IT* (the use of cloud services by teams outside formal governance processes) is a common risk to inventory accuracy. Set up processes to find and bring shadow IT resources into your central inventory. Work with IT, finance, and business units to understand why teams picked alternative solutions. Then bring those resources under governance without disrupting the value they provide. Integration with existing ITSM and CMDB systems keeps cloud and on-premises inventory consistent. 
 
+ Those mechanisms index an AI agent as a resource. For example, an Amazon Bedrock AgentCore runtime is an ARN-bearing, taggable [resource type AWS Resource Explorer can search](https://docs.aws.amazon.com/resource-explorer/latest/userguide/supported-resource-types.html). What the mechanisms do not have is the semantic inventory that governs your agent portfolio, such as the agent's business purpose, its owning team, the models and tools it is allowed to reach, and what tools or resources depend on it. As teams across your accounts put agents into production independently, extend the central inventory to cover the agents themselves and those attributes, which assists with finding duplicate agents and retiring agents without breaking consumer workloads. [AWS Agent Registry](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry.html) provides such a catalog, and the [AWS Well-Architected Agentic AI Lens](https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/) provides detailed portfolio-governance practices in AGENTOPS03-BP04. 
+
 ### Implementation steps
 <a name="implementation-steps"></a>
 

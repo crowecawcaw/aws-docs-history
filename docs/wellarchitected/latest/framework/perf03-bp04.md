@@ -39,6 +39,10 @@
 
  If your data store distributes data across nodes, choose the distribution key from your most frequent joins. An even distribution avoids skew but can force rows to move between nodes for each join. A key-based distribution keeps matching rows together and avoids that movement, but a key with few distinct values creates skew. In Amazon Redshift, see [distribution styles](https://docs.aws.amazon.com/redshift/latest/dg/c_choosing_dist_sort.html), and check the query plan and skew before you adopt a key. 
 
+ A columnar file format determines how each object is read. A table format determines how a set of objects is presented as one queryable table. For analytical data on Amazon S3, evaluate [Apache Iceberg](https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-iceberg-how-it-works.html), and [Amazon S3 Tables](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables.html) with managed table maintenance. Column statistics held in table metadata let a query skip files instead of listing a prefix to find them. Readers get snapshot isolation. Writers switch the table from one metadata file to the next atomically, so a reader isn't affected by concurrent writes until it refreshes. You can also change the schema and partition layout without rewriting existing data. 
+
+ Small files are the main aspect to watch. Compaction merges many small files into fewer, larger ones that are faster to read. Its maintenance, such as the vacuuming, reindexing, and statistics refresh, can fall behind the rate at which new small files arrive. This matters most for workloads that write many small objects, such as streaming or frequent micro-batch ingestion. Before you commit to a layout, measure query latency against your real file sizes, and confirm that compaction keeps up with your ingest rate. 
+
 ### Implementation steps
 <a name="implementation-steps"></a>
 

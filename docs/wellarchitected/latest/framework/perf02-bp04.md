@@ -38,6 +38,10 @@
 
  On AWS, [Amazon EC2 Auto Scaling](https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html) manages instance capacity. [Application Auto Scaling](https://docs.aws.amazon.com/autoscaling/application/userguide/what-is-application-auto-scaling.html) scales services beyond Amazon EC2, such as Amazon ECS tasks, and [Karpenter](https://karpenter.sh/) scales Kubernetes clusters. 
 
+ [Amazon EKS Auto Mode](https://docs.aws.amazon.com/eks/latest/best-practices/automode.html) runs the provisioner for you, which removes the effort of operating Karpenter but also moves part of the consolidation policy outside your control. Auto Mode includes two built-in node pools: system and general-purpose. You can [turn them on or off](https://docs.aws.amazon.com/eks/latest/userguide/create-node-pool.html), but you can't change their settings. The general-purpose pool has no *taints* (rules placed on Kubernetes nodes), so any pod without a node preference can be scheduled onto it. 
+
+ Before you rely on consolidation in production, make sure you have adequate visibility. The controllers that make these decisions run in the control plane, and their logs have no destination until you set up [Auto Mode managed component log delivery](https://docs.aws.amazon.com/eks/latest/userguide/auto-managed-component-logs.html) for the compute automatic scaling component and pick a destination. This is separate from control plane logging. Then review every setting that can stop consolidation, such as pod disruption budgets, do-not-disrupt annotations, and your node pool's consolidationPolicy, consolidateAfter, disruption budgets, and CPU and memory limits. One restrictive value can charge for idle capacity while your health signals look normal. Node pool limits are easy to overlook. They aren't service quotas, but they cap scaling in the same way. Once a pool reaches its CPU or memory limit, it stops adding nodes until the limit is raised. 
+
 ### Implementation steps
 <a name="implementation-steps"></a>
 

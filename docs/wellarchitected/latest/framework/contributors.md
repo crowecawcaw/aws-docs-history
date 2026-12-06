@@ -89,7 +89,7 @@
 +  Mahmoud Matouk, Former AWS employee 
 +  Michael Fischer, Former AWS employee 
 +  Monica Alcalde Angel, Former AWS employee 
-+  Seth Eliot, Former AWS employee 
++  Samantha Eliot, Former Global Reliability Lead at AWS 
 
 ### Performance efficiency
 <a name="contributors-workloads-performance-efficiency"></a>

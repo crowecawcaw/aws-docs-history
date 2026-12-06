@@ -10,9 +10,9 @@
 
  The AWS Well-Architected Framework documents a set of foundational questions that help you to understand if a specific architecture aligns well with cloud best practices. The framework provides a consistent approach to evaluating systems against the qualities you expect from modern cloud-based systems, and the remediation that would be required to achieve those qualities. As AWS continues to evolve, and we continue to learn more from working with our customers, we will continue to refine the definition of well-architected. 
 
- This framework is intended for those in technology roles, such as chief technology officers (CTOs), architects, developers, and operations team members. It describes AWS best practices and strategies to use when designing and operating a cloud workload, and provides links to further implementation details and architectural patterns. For more information, see [AWSAWS Well-Architected Documentation](https://docs.aws.amazon.com/wellarchitected).
+ This framework is intended for those in technology roles, such as chief technology officers (CTOs), architects, developers, and operations team members. It describes AWS best practices and strategies to use when designing and operating a cloud workload, and provides links to further implementation details and architectural patterns. For more information, see the [AWS Well-Architected](https://aws.amazon.com/architecture/well-architected/?ref=wellarchitected-wp). 
 
- AWS also provides services for reviewing your workloads. For more detail, see [What is AWS Well-Architected?](https://docs.aws.amazon.com/wellarchitected/latest/userguide/well-architected.html) 
+ AWS also provides services for reviewing your workloads, either manually (AWS Well-Architected Tool) or automatically (AWS Well-Architected Agent). For more detail, see [What is AWS Well-Architected?](https://docs.aws.amazon.com/wellarchitected/latest/userguide/well-architected.html) 
 
 ## Architecture
 <a name="on-architecture"></a>
@@ -62,18 +62,3 @@
 +  Track improvements over time by conducting reviews at milestones and comparing results across review cycles. 
 
  Technology leaders carrying out Well-Architected reviews across workloads gain visibility into the risks in their technology portfolio and can identify where investment in shared capabilities will have the greatest impact. 
-
-## Lens availability
-<a name="custom-lens-availability"></a>
-
- Custom lenses extend the best practice guidance provided by AWS Well-Architected Tool. AWS WA Tool allows you to create your own [custom lenses](https://docs.aws.amazon.com/wellarchitected/latest/userguide/lenses-custom.html), or to use lenses created by others that have been shared with you. 
-
-There are two custom lenses provided for the AWS Well-Architected Framework.
-
-**Note**  
- The Cloud Foundations custom lens contains the best practices in the [Foundations](reliability.md#foundations) section.   
- The Cloud Workloads custom lens contains the updated Well-Architected Framework pillars. 
-+  [Well-Architected Cloud Foundations](https://github.com/aws-samples/sample-well-architected-custom-lens/blob/main/well-architected-framework/cloud-foundations.json) 
-+  [Well-Architected Cloud Workloads](https://github.com/aws-samples/sample-well-architected-custom-lens/blob/main/well-architected-framework/well-architected-framework.json) 
-
-To begin reviewing your workloads, download and import either custom lens into AWS Well-Architected Tool from the public [AWS Well-Architected custom lens GitHub repository](https://github.com/aws-samples/sample-well-architected-custom-lens).

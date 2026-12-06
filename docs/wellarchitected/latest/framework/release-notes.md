@@ -7,7 +7,7 @@
 ## Framework update (11-16-2026)
 <a name="fw-11-16-2026-update"></a>
 
-For a detailed overview of the exact changes in each pillar, see [Announcing updates to the AWS Well-Architected Framework](https://aws.amazon.com/blogs/architecture/announcing-updates-to-the-aws-well-architected-framework-3/).
+ For a detailed overview of the exact changes in each pillar, see [Announcing updates to the AWS Well-Architected Framework](https://aws.amazon.com/blogs/architecture/announcing-updates-to-the-aws-well-architected-framework-3/). 
 
 ### Content consolidation
 <a name="release-notes-consolidation"></a>
@@ -40,7 +40,7 @@ For a detailed overview of the exact changes in each pillar, see [Announcing upd
  The following table describes earlier updates to the framework. 
 
  **Previous framework versions:** 
-+  [2024-11-06 (v13)](https://docs.aws.amazon.com/wellarchitected/2024-11-06/framework/welcome.html) 
++  [2024-11-06 (v13)](https://docs.aws.amazon.com/wellarchitected/2025-02-25/framework/welcome.html) 
 +  [2024-06-27 (v12)](https://docs.aws.amazon.com/wellarchitected/2024-06-27/framework/welcome.html) 
 +  [2023-10-03 (v11)](https://docs.aws.amazon.com/wellarchitected/2023-10-03/framework/welcome.html) 
 +  [2023-04-10 (v10)](https://docs.aws.amazon.com/wellarchitected/2023-04-10/framework/welcome.html) 

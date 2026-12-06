@@ -27,8 +27,8 @@
 <a name="conclusion-what-to-do-next"></a>
 
  To continue improving your architectures, take the following next steps. 
-+  Review a workload against the pillars using the [AWS Well-Architected Tool](https://aws.amazon.com/well-architected-tool/), and evaluate your environment against Well-Architected Foundations before spinning up more workloads on it. 
-+  Prioritize improvements that move multiple pillars at once. Automation, for example, improves operational excellence, security, and cost efficiency simultaneously. 
++  Review a workload against the pillars using the [Custom lenses for workloads in AWS Well-Architected Tool](https://docs.aws.amazon.com/wellarchitected/latest/userguide/lenses-custom.html), or evaluate your environment against WA Cloud Foundations before spinning up more workloads on it. Utilize Custom Lenses from the [AWS Well-Architected custom lens repository on the GitHub website](https://github.com/aws-samples/sample-well-architected-custom-lens/tree/main/well-architected-framework) to run the review against the latest best practices guidance: [cloud-foundations.json on the GitHub website](https://github.com/aws-samples/sample-well-architected-custom-lens/blob/main/well-architected-framework/cloud-foundations.json) for WA Cloud Foundations, and [well-architected-framework.json](https://github.com/aws-samples/sample-well-architected-custom-lens/blob/main/well-architected-framework/well-architected-framework.json) for the six pillars of WA Cloud Workloads. 
++  Prioritize improvements that move multiple pillars at once. Automating certain practices, for example, can improve operational excellence, security, and cost efficiency simultaneously. 
 +  Adopt an iterative cadence. Set a review rhythm, capture what you learn from each event and each improvement, and revisit trade-offs as your business needs change. 
 +  Bring finance, security, and operations into architecture conversations from the start. 
 +  Engage your AWS account team, or use the [AWS Contact Us](https://aws.amazon.com/contact-us/) page, when you want expert input on the trade-offs specific to your workload. 

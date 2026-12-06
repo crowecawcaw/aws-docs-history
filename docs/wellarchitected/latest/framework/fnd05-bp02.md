@@ -27,7 +27,7 @@
 ## Implementation guidance
 <a name="implementation-guidance"></a>
 
- Emergency access processes are a safety net when your organization's daily systems are unavailable. The architectural principle is isolation, meaning that your emergency access path must not depend on the same components as your primary access path. This includes the identity provider itself, the infrastructure hosting it, the network paths to reach it, and the configuration data that supports it. 
+ Emergency access processes are a safety net when your organization's daily systems are unavailable. The architectural principle is independence, meaning that your emergency access path must not depend on the same components as your primary access path. This includes the identity provider itself, the infrastructure hosting it, the network paths to reach it, and the configuration data that supports it. 
 
  Design emergency access processes around specific failure modes. A failure in your identity provider infrastructure requires a different response than a misconfigured SAML federation in AWS. When you define processes for specific scenarios, you reduce the risk of misuse because users understand when each process applies. Specific processes are also more straightforward to test. You can validate that each process addresses its intended failure mode without relying on components that should be unavailable in that scenario. 
 
