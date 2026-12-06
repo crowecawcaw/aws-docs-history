@@ -21,6 +21,7 @@ aws rds describe-db-engine-versions --engine aurora-postgresql --query '*[].[Eng
 For a list of AWS Regions, see [ Aurora PostgreSQL Region availability](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.RegionsAndAvailabilityZones.html#Aurora.Overview.Availability.PostgreSQL) in the *Amazon Aurora User Guide*.
 
 **Topics**
++ [PostgreSQL 19 versions](#aurorapostgresql-versions-version19)
 + [PostgreSQL 18 versions](#aurorapostgresql-versions-version18)
 + [PostgreSQL 17 versions](#aurorapostgresql-versions-version17)
 + [PostgreSQL 16 versions (includes some deprecated versions)](#aurorapostgresql-versions-version16)
@@ -31,6 +32,75 @@ For a list of AWS Regions, see [ Aurora PostgreSQL Region availability](https://
 + [PostgreSQL 11 versions (includes some deprecated versions)](#AuroraPostgreSQL.versions-version11)
 + [PostgreSQL 10 versions (Deprecated)](#AuroraPostgreSQL.versions-version10)
 + [PostgreSQL 9.6 versions (Deprecated)](#AuroraPostgreSQL.versions-version96)
+
+## PostgreSQL 19 versions
+<a name="aurorapostgresql-versions-version19"></a>
+
+**Topics**
++ [PostgreSQL 19 Beta 4](#AuroraPostgreSQL.Updates.190X)
+
+### PostgreSQL 19 Beta 4
+<a name="AuroraPostgreSQL.Updates.190X"></a>
+
+This release of Aurora PostgreSQL is compatible with PostgreSQL 19 beta 4. A patch for 19.0 will be available shortly as a patch release. For more information about the improvements in PostgreSQL 19, see [PostgreSQL release 19](https://www.postgresql.org/docs/19/release-19.html).
+
+To learn more on how to work with Database preview environment, see [Working with the database preview environment](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/working-with-the-apg-database-preview-environment.html).
+
+**Topics**
++ [Aurora PostgreSQL 19 Beta 4 in the Amazon RDS Preview environment, December 2, 2026](#AuroraPostgreSQL.Updates.19Beta4Preview)
+
+#### Aurora PostgreSQL 19 Beta 4 in the Amazon RDS Preview environment, December 2, 2026
+<a name="AuroraPostgreSQL.Updates.19Beta4Preview"></a>
+
+****  
+***This is preview documentation for Amazon Aurora PostgreSQL version 19 Beta 4. It is subject to change. ***
+
+**Features that are supported for Aurora PostgreSQL 19 Beta 4 Preview**
++ Serverless V2
++ Provisioned Instance Classes: r6g, r7g, r7i, r8g, x2g, t3 and t4g
+
+**Features that are not supported for Aurora PostgreSQL 19 Beta 4 Preview**
++ Major Version Upgrades i.e. MVU
++ RDS PostgreSQL to Aurora PostgreSQL Inbound replication
++ No new minors will be released in preview region i.e. Aurora PostgreSQL 19.1 will not be released in preview region
++ Amazon RDS Blue/Green deployment
++ Cross-Region snapshot copy
++ Global DB
++ Database Activity Streams (DAS), RDS Proxy and Data Migration Service (DMS)
++ Auto Scaling Read Replicas
++ AWS Bedrock
++ RDS Export
++ Database Insights
++ Custom Endpoints
++ Snapshot Copy
++ Aurora Zero-ETL Integrations
++ Babelfish for Aurora PostgreSQL
+
+**New features**
++ Added the `REPACK` command, which unifies and replaces `VACUUM FULL` and `CLUSTER`. `REPACK (CONCURRENTLY)` rebuilds a table without taking an access-exclusive lock.
++ The `worker` I/O method can now scale its background workers automatically, controlled by `io_min_workers`, `io_max_workers`, `io_worker_idle_timeout`, and `io_worker_launch_interval`.
++ Autovacuum can now vacuum a table's indexes in parallel (`autovacuum_max_parallel_workers`, `autovacuum_parallel_workers`). Autovacuum also prioritizes tables using a scoring system, which is visible in the new `pg_stat_autovacuum_scores` view.
++ Added SQL features: `IGNORE NULLS`/`RESPECT NULLS` for window functions, `INSERT ... ON CONFLICT DO SELECT ... RETURNING`, and JSON output from `COPY TO`.
++ Added new monitoring views `pg_stat_lock` and `pg_stat_recovery`, plus an `IO` option for `EXPLAIN ANALYZE`. `log_lock_waits` is now enabled by default.
++ Added the `pg_plan_advice` and `pg_stash_advice` modules for controlling planner decisions.
+
+**New extensions**
++ Added `pg_textsearch` version 1.4.0.
++ Extension `pg_cron` version 1.6.8 will be available.
+
+**General enhancements**
++ Improved query planning, including converting more `NOT IN` and `LEFT JOIN` patterns to anti joins, performing some aggregation before joins, and additional expression simplification.
++ Improved performance of foreign key constraint checks.
++ Faster `COPY FROM` for text and CSV input (SIMD), faster sorting (radix sort), and parallel TID Range Scans.
++ The default TOAST compression method is now `lz4` instead of `pglz`.
+
+**Unsupported features in the preview version of Aurora PostgreSQL 19 Beta 4**
++ `io_method` values other than `worker`.
++ Logical decoding on Aurora Read Replicas.
++ Failover control within a database cluster.
++ `pg_createsubscriber` on Aurora Read Replicas.
++ Aurora PostgreSQL query plan management.
++ Aurora PostgreSQL in-Region and global write forwarding.
 
 ## PostgreSQL 18 versions
 <a name="aurorapostgresql-versions-version18"></a>
