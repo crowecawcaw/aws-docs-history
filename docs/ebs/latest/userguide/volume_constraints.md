@@ -27,7 +27,7 @@ The following table summarizes the theoretical and implemented storage capacitie
 
 \*\* [What are the file and system size limits for Red Hat Enterprise Linux?](https://access.redhat.com/solutions/1532)
 
-† `io2` Block Express volumes support up to 64 TiB for GPT partitions. For more information, see [Provisioned IOPS SSD (`io2`) Block Express volumes](provisioned-iops.md#io2-block-express).
+† `io2` and `io2a` volumes support up to 64 TiB for GPT partitions. For more information, see [Amazon EBS Provisioned IOPS SSD volumes](provisioned-iops.md).
 
 ## Service limitations
 <a name="aws_limits"></a>
@@ -136,7 +136,7 @@ The following table provides example operating systems and the corresponding phy
 ### Non-default block sizes
 <a name="block-size-additional"></a>
 
-The industry default size for logical data blocks is currently 4 KiB. Because certain workloads benefit from a smaller or larger block size, file systems support non-default block sizes that can be specified during formatting. Scenarios in which non-default block sizes should be used (such as optimizations) are outside the scope of this topic, but the choice of block size has consequences for the storage capacity of the volume. The following table shows theoretical storage capacity as a function of block size. However, note that the EBS-imposed limit on volume size (64 TiB for io2 Block Express) is currently equal to the maximum size enabled by 16-KiB data blocks.
+The industry default size for logical data blocks is currently 4 KiB. Because certain workloads benefit from a smaller or larger block size, file systems support non-default block sizes that can be specified during formatting. Scenarios in which non-default block sizes should be used (such as optimizations) are outside the scope of this topic, but the choice of block size has consequences for the storage capacity of the volume. The following table shows theoretical storage capacity as a function of block size. However, note that the EBS-imposed limit on volume size (64 TiB for `io2` volumes) is currently equal to the maximum size enabled by 16-KiB data blocks.
 
 
 | Block size | Max volume size | 

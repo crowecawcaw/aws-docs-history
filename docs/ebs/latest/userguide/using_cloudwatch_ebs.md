@@ -12,6 +12,7 @@ You can get the data using either the CloudWatch API or the Amazon EC2 console. 
 
 **Topics**
 + [Metrics for Amazon EBS volumes](#ebs-volume-metrics)
++ [Metrics for Multi-AZ volumes](#ebs-maz-metrics)
 + [Metrics for Amazon EBS snapshots](#ebs-snapshot-metrics)
 + [Metrics for Nitro instances](#ebs-metrics-for-nitro)
 + [Metrics for fast snapshot restore](#fast-snapshot-restore-metrics)
@@ -20,16 +21,20 @@ You can get the data using either the CloudWatch API or the Amazon EC2 console. 
 ## Metrics for Amazon EBS volumes
 <a name="ebs-volume-metrics"></a>
 
-The `AWS/EBS` namespace includes the following metrics for EBS volumes that are attached to all instance types. All Amazon EBS volume types automatically send 1-minute metrics to CloudWatch, but only when the volume is attached to an instance.
+The `AWS/EBS` namespace includes the following metrics for EBS volumes that are attached to all instance types. Amazon EBS automatically sends metrics for all volume types to Amazon CloudWatch at 1-minute intervals while the volume is attached to an instance. The exception is `VolumeConsumedBytes`, which Amazon EBS sends at 1-hour intervals, regardless of whether the volume is attached.
 
 To get information about the available disk space from the operating system on an instance, see [View free disk space](ebs-describing-volumes.md#ebs-view-free-disk-space-lin).
 
 **Note**  
 Some metrics have differences on instances that are built on the Nitro System. For a list of these instance types, see [Instances built on the Nitro System](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html).
 
+**Note**  
+CloudWatch metrics that include application write I/O will also include TRIM I/O. For TRIM-specific statistics, see [Amazon EBS detailed performance statistics](nvme-detailed-performance-stats.md). For more information about TRIM, see [Amazon EBS volumes TRIM support](ebs-trim.md).
+
 
 | Metric | Description | Units | Dimensions | Meaningful statistics | 
 | --- | --- | --- | --- | --- | 
+| VolumeConsumedBytes\+ | Reports the peak total number of bytes written on the volume in an hour. Available for all volume types. Measured at 512 KiB block granularity.<br />Use this metric to understand storage usage on all volume types and billing on Adaptive Volumes (`gp3a` and `io2a`). If your volume is enabled for TRIM, this metric might report a smaller value after TRIM is issued by your application. | Bytes | `VolumeId` |  +  `Minimum` \| `Maximum`   | 
 | VolumeAvgIOPS\* | Supported for all EBS volume types attached to Nitro instances. Not published for volumes attached to Amazon ECS and AWS Fargate tasks.<br />The average read and write IOPS driven to the volume in a minute. If no operations were driven to the volume within the last minute, then value for the metric is zero (`0`). For more information, see [Monitor I/O characteristics using CloudWatch](ebs-io-characteristics.md#ebs-io-metrics).<br />For Multi-Attach enabled volumes, use the `InstanceId` dimension to view average IOPS for a specific volume-instance attachement. | Ops/s | `VolumeId` \| `InstanceId` |  +  `Sum` <br />+  `Average` <br />+  `Minimum` \| `Maximum`   | 
 | VolumeAvgThroughput\* | Supported for all EBS volume types attached to Nitro instances. Not published for volumes attached to Amazon ECS and AWS Fargate tasks.<br />The average read and write throughput driven to the volume in a minute. If no operations were driven to the volume within the last minute, then value for the metric is zero (`0`). For more information, see [Monitor I/O characteristics using CloudWatch](ebs-io-characteristics.md#ebs-io-metrics).<br />For Multi-Attach enabled volumes, use the `InstanceId` dimension to view average throughput for a specific volume-instance attachement.. | KiB/s | `VolumeId` \| `InstanceId` |  +  `Sum` <br />+  `Average` <br />+  `Minimum` \| `Maximum`   | 
 | VolumeAvgReadLatency\* | Supported for all volume types attached to Nitro instances. Not published for volumes attached to Amazon ECS and AWS Fargate tasks.<br />The average time taken to complete read operations in a minute. Use this metric to monitor the average I/O latency of the EBS volumes attached to your Amazon EC2 instances. The average is calculated based on I/O operations that completed in the last minute. If no operations completed within the last minute, then value for the metric is zero.<br />For Multi-Attach enabled volumes, use the `InstanceId` dimension to view average latency for a specific volume-instance attachement. | Milliseconds | `VolumeId` \| `InstanceId` | `Minimum` \| `Maximum` | 
@@ -47,9 +52,25 @@ Some metrics have differences on instances that are built on the Nitro System. F
 | VolumeStalledIOCheck\* |  For Nitro instances only. Not published for volumes attached to Amazon ECS and AWS Fargate tasks. <br />Reports whether a volume has passed or failed a *stalled IO check* in the last minute.This metric can be either `0` (passed) or `1` (failed). For more information, see [Monitor I/O characteristics using CloudWatch](ebs-io-characteristics.md#ebs-io-metrics). | None | `VolumeId` \| `InstanceId` |  +  Sum <br />+  Average <br />+  Minimum <br />+  Maximum   | 
 | VolumeThroughputPercentage |  Provisioned IOPS SSD volumes only. Not supported with Multi-Attach enabled volumes. <br />The percentage of I/O operations per second (IOPS) delivered of the total IOPS provisioned for an Amazon EBS volume. Provisioned IOPS SSD volumes deliver their provisioned performance 99.9 percent of the time. During a write, if there are no other pending I/O requests in a minute, the metric value will be 100 percent. Also, a volume's I/O performance may become degraded temporarily due to an action you have taken (for example, creating a snapshot of a volume during peak usage, running the volume on a non-EBS-optimized instance, or accessing data on the volume for the first time). | Percent | `VolumeId` |  +  `Average` <br />+  `Minimum` \| `Maximum`   | 
 | VolumeConsumedReadWriteOps |  Provisioned IOPS SSD volumes only. <br />The total amount of read and write operations (normalized to 256K capacity units) consumed in a specified period of time. I/O operations that are smaller than 256K each count as 1 consumed IOPS. I/O operations that are larger than 256K are counted in 256K capacity units. For example, a 1024K I/O would count as 4 consumed IOPS. | Count | `VolumeId` |  +  `Average` <br />+  `Sum` <br />+  `Minimum` \| `Maximum`   | 
-| BurstBalance |  `gp2`, `st1`, and `sc1` volumes only. <br />Provides information about the percentage of I/O credits (for `gp2`) or throughput credits (for `st1` and `sc1`) remaining in the burst bucket. Data is reported to CloudWatch only when the volume is active. If the volume is not attached, no data is reported. If the baseline performance of the volume exceeds the maximum burst performance, credits are never spent. For other instances, the reported burst balance is 100%. For more information, see [`gp2` volume performance](general-purpose.md#gp2-performance). | Percent | `VolumeId` |  +  `Average` <br />+  `Sum` — not relevant for volumes attached to Nitro instances. <br />+  `Minimum` \| `Maximum`   | 
+| BurstBalance |  `gp2`, `st1`, and `sc1` volumes only. <br />Provides information about the percentage of I/O credits (for `gp2`) or throughput credits (for `st1` and `sc1`) remaining in the burst bucket. Data is reported to CloudWatch only when the volume is active. If the volume is not attached, no data is reported. If the baseline performance of the volume exceeds the maximum burst performance, credits are never spent. For other instances, the reported burst balance is 100%. For more information, see [`gp2` volume performance](general-purpose.md#gp2-performance).<br />Because Amazon EBS treats TRIM as a write I/O operation, TRIM consumes burst credits on volumes that use a burst bucket (`gp2`, `st1`, and `sc1`), so `BurstBalance` reflects TRIM activity on those volume types. | Percent | `VolumeId` |  +  `Average` <br />+  `Sum` — not relevant for volumes attached to Nitro instances. <br />+  `Minimum` \| `Maximum`   | 
 
 \* You can't use these metrics in Outposts, Local Zones, or Wavelength Zones.
+
+\+ There may be a delay before these metrics are published to CloudWatch.
+
+## Metrics for Multi-AZ volumes
+<a name="ebs-maz-metrics"></a>
+
+The `AWS/EBS` namespace includes the following status metrics for multi-AZ volumes. Amazon EBS sends these metrics to CloudWatch so that you can monitor data replication and failover readiness for a multi-AZ volume.
+
+
+| Metric | Description | Units | Dimensions | Meaningful statistics | 
+| --- | --- | --- | --- | --- | 
+| VolumeReplicationDataState | The state of data replication between the active and standby replicas of a multi-AZ volume. This metric uses the following values:+  `0` (in-sync) <br />+  `1` (catching-up) <br />+  `2` (out-of-sync) <br />The `insufficient-data` state has no numeric value. It appears as a missing datapoint on CloudWatch rather than as a number. | None | `VolumeId` | `Maximum` | 
+| VolumeFailoverReadiness | Indicates whether the volume is ready to fail over to its standby Availability Zone. This metric uses the following values:+  `0` (ready) <br />+  `1` (not-ready) <br />The `insufficient-data` state has no numeric value. It appears as a missing datapoint on CloudWatch rather than as a number. | None | `VolumeId` | `Maximum` | 
+
+**Note**  
+The catch-up progress and total bytes (`CatchupProgress` and `CatchupTotalBytes`) are not CloudWatch metrics. They are available only from the [DescribeVolumeStatus](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeVolumeStatus.html) API. For more information about monitoring multi-AZ volumes, see [Monitor Multi-AZ volumes](ebs-multi-az-volumes.md#ebs-maz-monitor).
 
 ## Metrics for Amazon EBS snapshots
 <a name="ebs-snapshot-metrics"></a>
@@ -109,5 +130,6 @@ After you create a volume, you can view the volume's monitoring graphs in the Am
 | Average write size (KiB/op) | `Avg(VolumeWriteBytes) / 1024`<br />For Nitro-based instances, the following formula derives Average Write Size using [CloudWatch Metric Math](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/using-metric-math.html):<br />`(Sum(VolumeWriteBytes) / Sum(VolumeWriteOps)) / 1024`<br />The `VolumeWriteBytes` and `VolumeWriteOps` metrics are available in the EBS CloudWatch console. | 
 | Average read latency (ms/op) | `Avg(VolumeTotalReadTime) × 1000`<br />For Nitro-based instances, the following formula derives Average Read Latency using [CloudWatch Metric Math](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/using-metric-math.html):<br />`(Sum(VolumeTotalReadTime) / Sum(VolumeReadOps)) × 1000`<br />The `VolumeTotalReadTime` and `VolumeReadOps` metrics are available in the EBS CloudWatch console. | 
 | Average write latency (ms/op) | `Avg(VolumeTotalWriteTime) × 1000`<br />For Nitro-based instances, the following formula derives Average Write Latency using [CloudWatch Metric Math](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/using-metric-math.html):<br />`(Sum(VolumeTotalWriteTime) / Sum(VolumeWriteOps)) * 1000`<br />The `VolumeTotalWriteTime` and `VolumeWriteOps` metrics are available in the EBS CloudWatch console. | 
+| Volume Consumed Size (GiB) | `VolumeConsumedBytes / (1024^3)`<br />Represents the peak total amount of data written on the volume in an hour. | 
 
 For the average latency graphs and average size graphs, the average is calculated over the total number of operations (read or write, whichever is applicable to the graph) that completed during the period.

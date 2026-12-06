@@ -12,6 +12,7 @@ For more information, see [ What Is Amazon EventBridge?](https://docs.aws.amazon
 + [EBS volume events](#volume-events)
 + [EBS volume initialization event](#volume-initialization-events)
 + [EBS volume modification events](#volume-modification-events)
++ [EBS multi-AZ volume failover event](#ebs-volume-failover-events)
 + [EBS snapshot events](#snapshot-events)
 + [EBS Snapshots Archive events](#snapshot-archive-events)
 + [EBS fast snapshot restore events](#fast-snapshot-restore-events)
@@ -314,6 +315,121 @@ Amazon EBS sends `modifyVolume` events to EventBridge when a volume is modified.
    }
 }
 ```
+
+## EBS multi-AZ volume failover event
+<a name="ebs-volume-failover-events"></a>
+
+Amazon EBS sends an `EBS Failover Notification` event to EventBridge when a failover of a multi-AZ volume completes or stalls. You can use this event to trigger automated responses, such as notifying your operations team or logging failover history. For more information about multi-AZ volume failover, see [Failover](ebs-multi-az-volumes.md#ebs-maz-failover).
+
+The event's `status` is `completed` when the failover finished successfully and the active and standby Availability Zones have swapped. The status is `stalled` if the failover hasn't completed within 2 minutes. A `stalled` status doesn't mean the failover stopped. Amazon EBS keeps trying, so a failover that reported `stalled` can later report `completed`. To confirm the final result, use `DescribeVolumes`.
+
+**Example: single-volume failover**  
+The following is an example of an `EBS Failover Notification` event for a single-volume failover, which you initiate by `VolumeId`. A single-volume failover event does not include the `instanceId` field.
+
+```json
+{
+   "version": "0",
+   "id": "{{01234567-0123-0123-0123-012345678901}}",
+   "detail-type": "EBS Failover Notification",
+   "source": "aws.ec2",
+   "account": "{{123456789012}}",
+   "time": "{{yyyy-mm-ddThh:mm:ssZ}}",
+   "region": "{{us-east-1}}",
+   "resources": [
+      "arn:aws:ec2:{{us-east-1}}:{{123456789012}}:volume/vol-{{01234567890abcdef0}}"
+   ],
+   "detail": {
+      "status": "completed",
+      "startTime": "{{yyyy-mm-ddThh:mm:ss.ssssssZ}}",
+      "endTime": "{{yyyy-mm-ddThh:mm:ss.ssssssZ}}",
+      "volumeFailovers": [
+         {
+            "volumeId": "vol-{{01234567890abcdef0}}",
+            "sourceAvailabilityZone": "us-east-1d",
+            "sourceActiveAvailabilityZoneId": "use1-az1",
+            "sourceStandbyAvailabilityZones": [ { "availabilityZone": "us-east-1b", "availabilityZoneId": "use1-az4" } ],
+            "targetAvailabilityZone": "us-east-1b",
+            "targetActiveAvailabilityZoneId": "use1-az4",
+            "targetStandbyAvailabilityZones": [ { "availabilityZone": "us-east-1d", "availabilityZoneId": "use1-az1" } ]
+         }
+      ],
+      "event": "failover"
+   }
+}
+```
+
+**Example: instance-level failover**  
+The following is an example of an `EBS Failover Notification` event emitted after an instance-level failover of two multi-AZ volumes completes. An instance-level failover event includes the `instanceId` of the instance that triggered the failover.
+
+```json
+{
+   "version": "0",
+   "id": "{{01234567-0123-0123-0123-012345678901}}",
+   "detail-type": "EBS Failover Notification",
+   "source": "aws.ec2",
+   "account": "{{123456789012}}",
+   "time": "{{yyyy-mm-ddThh:mm:ssZ}}",
+   "region": "{{us-east-1}}",
+   "resources": [
+      "arn:aws:ec2:{{us-east-1}}:{{123456789012}}:volume/vol-{{01234567890abcdef0}}",
+      "arn:aws:ec2:{{us-east-1}}:{{123456789012}}:volume/vol-{{0abcdef1234567890}}"
+   ],
+   "detail": {
+      "status": "completed",
+      "instanceId": "{{i-0123456789abcdef0}}",
+      "startTime": "{{yyyy-mm-ddThh:mm:ss.ssssssZ}}",
+      "endTime": "{{yyyy-mm-ddThh:mm:ss.ssssssZ}}",
+      "volumeFailovers": [
+         {
+            "volumeId": "vol-{{01234567890abcdef0}}",
+            "sourceAvailabilityZone": "us-east-1a",
+            "sourceActiveAvailabilityZoneId": "use1-az2",
+            "sourceStandbyAvailabilityZones": [ { "availabilityZone": "us-east-1b", "availabilityZoneId": "use1-az4" } ],
+            "targetAvailabilityZone": "us-east-1b",
+            "targetActiveAvailabilityZoneId": "use1-az4",
+            "targetStandbyAvailabilityZones": [ { "availabilityZone": "us-east-1a", "availabilityZoneId": "use1-az2" } ]
+         },
+         {
+            "volumeId": "vol-{{0abcdef1234567890}}",
+            "sourceAvailabilityZone": "us-east-1a",
+            "sourceActiveAvailabilityZoneId": "use1-az2",
+            "sourceStandbyAvailabilityZones": [ { "availabilityZone": "us-east-1b", "availabilityZoneId": "use1-az4" } ],
+            "targetAvailabilityZone": "us-east-1b",
+            "targetActiveAvailabilityZoneId": "use1-az4",
+            "targetStandbyAvailabilityZones": [ { "availabilityZone": "us-east-1a", "availabilityZoneId": "use1-az2" } ]
+         }
+      ],
+      "event": "failover"
+   }
+}
+```
+
+`status`  
+`completed` when the failover finished successfully and the Availability Zones have swapped. `stalled` if the failover hasn't completed within 2 minutes. A `stalled` failover can still complete later, so confirm the final result with `DescribeVolumes`.
+
+`instanceId`  
+The instance that triggered the failover. Present for an instance-level failover.
+
+`startTime` / `endTime`  
+`startTime` is when the failover started. `endTime` is when the failover completed, and is present only when `status` is `completed`. A `stalled` event does not include `endTime`.
+
+`volumeFailovers`  
+One entry per volume. Each entry describes the Availability Zones before the failover (the source) and after the failover (the target). For each Availability Zone, the event reports both the Availability Zone name and the matching Availability Zone ID; the name and the ID identify the same Availability Zone.    
+`sourceAvailabilityZone`  
+The name of the active Availability Zone before the failover.  
+`sourceActiveAvailabilityZoneId`  
+The Availability Zone ID of the active Availability Zone before the failover.  
+`sourceStandbyAvailabilityZones`  
+The standby Availability Zone or Zones before the failover, each with its Availability Zone name and ID.  
+`targetAvailabilityZone`  
+The name of the active Availability Zone after the failover.  
+`targetActiveAvailabilityZoneId`  
+The Availability Zone ID of the active Availability Zone after the failover.  
+`targetStandbyAvailabilityZones`  
+The standby Availability Zone or Zones after the failover, each with its Availability Zone name and ID.
+
+`event`  
+The event type. For a failover notification, the value is `failover`.
 
 ## EBS snapshot events
 <a name="snapshot-events"></a>

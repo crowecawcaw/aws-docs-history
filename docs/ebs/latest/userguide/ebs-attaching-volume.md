@@ -22,6 +22,7 @@ For information about adding EBS volumes to your instance at launch, see [instan
   + For the instances that support multiple EBS cards, If you do not specify the EBS card index, your volume will be attached to EBS card index `0`.
   + When configuring your EC2 instances for high-performance workloads, it is essential to balance EBS volumes across EBS cards based on performance requirements, to avoid running into performance limits on any of the EBS cards.
   + The volume attachment limit for an instance type is spread equally across each EBS card. For example, on an EC2 instance that supports `128` volume attachments with 2 EBS cards, each EBS card can support up to `64` volume attachments. If you exceed the EBS card attachment limit, the request fails with the `CardAttachmentLimitExceeded` error.
++ Each attachment of a volume has its own `TrimState`, which reflects the volume's `TrimOnAttach` value when that attachment was made and doesn't change for the life of the attachment. For more information, see [Amazon EBS volumes TRIM support](ebs-trim.md).
 
 ------
 #### [ Console ]

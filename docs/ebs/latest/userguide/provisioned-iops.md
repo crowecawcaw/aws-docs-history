@@ -5,19 +5,48 @@
 Provisioned IOPS SSD volumes are backed by solid-state drives (SSDs). They are the highest performance Amazon EBS storage volumes designed for critical, IOPS-intensive, and throughput-intensive workloads that require low latency. Provisioned IOPS SSD volumes deliver their provisioned IOPS performance 99.9 percent of the time.
 
 **Topics**
-+ [Provisioned IOPS SSD (`io2`) Block Express volumes](#io2-block-express)
++ [Provisioned IOPS Adaptive SSD (io2a) volumes](#io2a-ebs-volume-type)
++ [Provisioned IOPS SSD (`io2`) volumes](#io2-block-express)
 + [Provisioned IOPS SSD (`io1`) volumes](#EBSVolumeTypes_piops)
 
-## Provisioned IOPS SSD (`io2`) Block Express volumes
+## Provisioned IOPS Adaptive SSD (io2a) volumes
+<a name="io2a-ebs-volume-type"></a>
+
+Provisioned IOPS Adaptive SSD (`io2a`) volumes charge only for the storage that you use, not the provisioned volume size. This lets you size a volume for future growth without paying for unused storage. It also means that you don't need to constantly grow your volume using Elastic Volumes as the data grows, or shrink it through complex copy operations. Just like `io2` volumes, you can provision and scale IOPS independent of the volume size.
+
+`io2a` volumes have the same architecture, performance, and durability as `io2` volumes. They're built on the Block Express architecture, the next generation of Amazon EBS storage server architecture. They communicate with [Nitro-based instances](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html) by using the Scalable Reliable Datagram (SRD) networking protocol, which minimizes I/O delay and latency variation.
+
+They support volume sizes up to 64 TiB, provisioned IOPS up to 256,000 at an IOPS:GiB ratio of 1,000:1, throughput up to 4,000 MiB/s, and a minimum of 100 provisioned IOPS. Throughput scales proportionally at a rate of 0.256 MiB/s per provisioned IOPS. Maximum throughput can be achieved at 16,000 IOPS or higher.
+
+The following graph illustrates the throughput characteristics of `io2a` volumes. The horizontal axis shows the provisioned IOPS and the vertical axis shows the throughput in MiB/s. Throughput increases as you provision more IOPS, scaling up to the maximum throughput of 4,000 MiB/s.
+
+![Throughput limits for io2a volumes](https://docs.aws.amazon.com/ebs/latest/userguide/images/io2_bx.png)
+
+
+`io2a` volumes are designed to provide 99.999 percent volume durability with an annual failure rate (AFR) no higher than 0.001 percent, which translates to a single volume failure per 100,000 running volumes over a one-year period. When attached to Nitro-based instances, `io2a` volumes provide average latency under 500 microseconds for a 16 KiB I/O size. `io2a` volumes deliver better outlier latency compared to General Purpose volumes, reducing the frequency of I/Os exceeding 800 microseconds by over 10 times. With the highest durability and lowest latency, `io2a` volumes are ideal for running performance-intensive, mission-critical workloads, such as Oracle, SAP HANA, Microsoft SQL Server, and SAS Analytics. `io2a` volumes support Amazon EBS Multi-Attach with I/O fencing on up to 16 Nitro-based instances.
+
+**Billing model**  
+`io2a` volumes differ from `io2` volumes in their billing model: storage is billed based on the amount of data stored on the volume (used storage), not the provisioned volume size. `io2a` volumes bill across two tiers based on used storage, so the per-GiB storage rate drops for larger volumes, while IOPS and throughput are billed based on the values that you provision. As a result, `io2a` volumes are always cheaper than `io2` volumes for the same volume configuration.
+
+**Note**  
+You cannot configure `io2a` volumes as Multi-AZ volumes. If you need to configure Multi-AZ volumes, use `io2` volumes instead.
+
+You can change an `io2` volume to `io2a` by using Elastic Volumes. Once the modification is completed, the billing model changes and it doesn't interrupt your Amazon EC2 instance. For more information, see [Modify an Amazon EBS volume using Elastic Volumes operations](ebs-modify-volume.md).
+
+When you modify a volume from `io2` to `io2a`, the TrimOnAttach property is set to enabled by default, unless you override it. However, the change takes effect only after a one-time detach and reattach of the volume. Once TRIM is enabled on the volume and your operating system issues TRIM for deleted data, Amazon EBS can exclude deleted blocks from your bill. For more information, see [Amazon EBS volumes TRIM support](ebs-trim.md).
+
+For more information about pricing, see [Amazon EBS Pricing](https://aws.amazon.com/ebs/pricing/).
+
+## Provisioned IOPS SSD (`io2`) volumes
 <a name="io2-block-express"></a>
 
-`io2` Block Express volumes are built on the next generation of Amazon EBS storage server architecture. It has been built for the purpose of meeting the performance requirements of the most demanding I/O intensive applications that run on [ instances built on the Nitro System](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html). With the highest durability and lowest latency, Block Express is ideal for running performance-intensive, mission-critical workloads, such as Oracle, SAP HANA, Microsoft SQL Server, and SAS Analytics.
+`io2` volumes are built on the Block Express architecture, the next generation of Amazon EBS storage server architecture. This architecture is built for the purpose of meeting the performance requirements of the most demanding I/O intensive applications that run on [ instances built on the Nitro System](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html). With the highest durability and lowest latency, `io2` volumes are ideal for running performance-intensive, mission-critical workloads, such as Oracle, SAP HANA, Microsoft SQL Server, and SAS Analytics.
 
-Block Express architecture increases performance and scale of `io2` volumes. Block Express servers communicate with [ Nitro-based instances](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html) using the Scalable Reliable Datagram (SRD) networking protocol. This interface is implemented in the Nitro Card dedicated for Amazon EBS I/O function on the host hardware of the instance. It minimizes I/O delay and latency variation (network jitter), which provides faster and more consistent performance for your applications.
+The Block Express architecture increases the performance and scale of `io2` volumes. Block Express servers communicate with [ Nitro-based instances](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html) using the Scalable Reliable Datagram (SRD) networking protocol. This interface is implemented in the Nitro Card dedicated for Amazon EBS I/O function on the host hardware of the instance. It minimizes I/O delay and latency variation (network jitter), which provides faster and more consistent performance for your applications.
 
-`io2` Block Express volumes are designed to provide 99.999 percent volume durability with an annual failure rate (AFR) no higher than 0.001 percent, which translates to a single volume failure per 100,000 running volumes over a one-year period. `io2` Block Express volumes are suited for workloads that benefit from a single volume that provides consistent sub-millisecond latency, and supports higher IOPS and throughput than gp3 volumes.
+`io2` volumes are designed to provide 99.999 percent volume durability with an annual failure rate (AFR) no higher than 0.001 percent, which translates to a single volume failure per 100,000 running volumes over a one-year period. `io2` and `io2a` volumes are suited for workloads that benefit from a single volume that provides consistent sub-millisecond latency, and supports higher IOPS and throughput than gp3 volumes.
 
-When attached to [ Nitro-based instances](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html), `io2` Block Express volumes are designed to deliver an average latency of under 500 microseconds for 16KiB I/O operations. `io2` Block Express volumes also deliver better outlier latency compared to General Purpose volumes, reducing the frequency of I/Os exceeding 800 microseconds by over 10 times.
+When attached to [ Nitro-based instances](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html), `io2` volumes are designed to deliver an average latency of under 500 microseconds for 16KiB I/O operations. `io2` volumes also deliver better outlier latency compared to General Purpose volumes, reducing the frequency of I/Os exceeding 800 microseconds by over 10 times.
 
 **Topics**
 + [Considerations](#io2-bx-considerations)
@@ -25,14 +54,14 @@ When attached to [ Nitro-based instances](https://docs.aws.amazon.com/ec2/latest
 
 ### Considerations
 <a name="io2-bx-considerations"></a>
-+ `io2` Block Express volumes are available in all AWS Regions, including the AWS GovCloud (US) Regions and China Regions.
-+ As of **April 30, 2025**, all new and previously created `io2` volumes are `io2` Block Express volumes.
++ `io2` volumes are available in all AWS Regions, including the AWS GovCloud (US) Regions and China Regions.
++ As of **April 30, 2025**, all new and previously created `io2` volumes are built on the Block Express architecture.
 + [ Nitro-based instances](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html) support volumes provisioned with up to 256,000 IOPS. Other instance types can be attached to volumes provisioned with up to 64,000 IOPS, but can achieve up to 32,000 IOPS.
 
 ### Performance
 <a name="io2-bx-perf"></a>
 
-`io2` Block Express volumes have the following characteristics:
+`io2` volumes have the following characteristics:
 + Average latency under 500 microseconds for 16KiB I/O size. Better outlier latency compared to General Purpose volumes, reducing the frequency of I/Os exceeding 800 microseconds by over 10 times.
 + Storage capacity up to 64 TiB (65,536 GiB).
 + Provisioned IOPS up to 256,000, with an IOPS:GiB ratio of 1,000:1. Maximum IOPS can be provisioned with volumes 256 GiB and larger (1,000 IOPS × 256 GiB = 256,000 IOPS).
@@ -40,7 +69,7 @@ When attached to [ Nitro-based instances](https://docs.aws.amazon.com/ec2/latest
 You can achieve up to 256,000 IOPS with [ Nitro-based instances](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html). On other instances, you can achieve up to 32,000 IOPS.
 + Volume throughput up to 4,000 MiB/s. Throughput scales proportionally at a rate of 0.256 MiB/s per provisioned IOPS. Maximum throughput can be achieved at 16,000 IOPS or higher.
 
-![Throughput limits for io2 Block Express volumes](https://docs.aws.amazon.com/ebs/latest/userguide/images/io2_bx.png)
+![Throughput limits for io2 volumes](https://docs.aws.amazon.com/ebs/latest/userguide/images/io2_bx.png)
 
 
 ## Provisioned IOPS SSD (`io1`) volumes

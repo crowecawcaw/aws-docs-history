@@ -31,11 +31,44 @@ The Amazon EBS NVMe block device vends the following statistics:
 | ec2\_instance\_ebs\_performance\_exceeded\_iops | Total time demand exceeded EC2 instance's IOPS performance | Counter | The total time, in microseconds, that the EBS volume exceeded the attached Amazon EC2 instance's maximum IOPS performance. | 
 | ec2\_instance\_ebs\_performance\_exceeded\_tp | Total time demand exceeded EC2 instance's throughput performance | Counter | The total time, in microseconds, that the EBS volume exceeded the attached Amazon EC2 instance's maximum throughput performance. | 
 | volume\_queue\_length | Volume queue length | Point in time | The number of read and write operations waiting to be completed. | 
+| trim\_ops | Total TRIM operations | Counter | The total number of completed TRIM operations. This value resets when the volume is attached to an EC2 instance (including when you reattach it to the same or a different instance). Use this statistic to understand how your operating system is issuing TRIM commands. | 
 | read\_io\_latency\_histogram | Read I/O histogram | Histogram \* | The number of read operations completed within each latency bin, in microseconds.  | 
 | write\_io\_latency\_histogram | Write I/O histogram | Histogram \* | The number of write operations completed within each latency bin, in microseconds.  | 
+| volume\_attachment\_health\_check | Volume attachment health check | Point in time | The health of the volume's attachment to the instance, reported for all Amazon EBS volumes, where 0 indicates a healthy attachment. | 
 
 **Note**  
 \* Histogram statistics represent only I/O operations that have completed successfully. Stalled or impaired I/O operations are not included, but will be evident in the `volume_queue_length` statistics, which is presented as a point-in-time statistic.
+
+**Note**  
+The statistics that include write I/O operations do not include TRIM operations.
+
+## Multi-AZ volume status fields
+<a name="nvme-maz-status-fields"></a>
+
+The Amazon EBS NVMe block device also vends status fields for multi-AZ volumes. The device provides these fields on NVMe log page `0xD1` (decimal `209`), which is separate from the performance-statistics log page described in the preceding section. The fields report the data replication state and the failover readiness.
+
+You must read these status fields from the NVMe controller device, for example `/dev/nvme1`, and not from the namespace device, for example `/dev/nvme1n1`. If you try to read the page from the namespace device, the read fails with a `No such device or address` error.
+
+The tools described in [Accessing the statistics](#nvme-stat-access) use the `stats` subcommand on the namespace device to read performance statistics. To read the multi-AZ status fields, use the `health` subcommand on the controller device instead. For example, on Linux:
+
+```bash
+sudo ebsnvme health /dev/nvme{{N}}
+```
+
+where `/dev/nvme{{N}}` is the controller device for the volume (for example, `/dev/nvme1`, not `/dev/nvme1n1`).
+
+The Amazon EBS NVMe block device vends the following status fields:
+
+
+| Field | Description | 
+| --- | --- | 
+| replication\_data\_state | The state of data replication between the active and standby replicas of a multi-AZ volume. The device reports this field as a numeric value, where 0 indicates in-sync, 1 indicates catching-up, and 2 indicates out-of-sync. | 
+| failover\_readiness | Whether the volume is ready to fail over to its standby Availability Zone. The device reports this field as a numeric value, where 0 indicates ready and 1 indicates not-ready. | 
+
+**Note**  
+The `CatchupProgress` and `CatchupTotalBytes` fields are not vended by the NVMe device. These fields are available only from the [DescribeVolumeStatus](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeVolumeStatus.html) API.
+
+For more information about monitoring multi-AZ volumes, see [Monitor Multi-AZ volumes](ebs-multi-az-volumes.md#ebs-maz-monitor).
 
 ## Accessing the statistics
 <a name="nvme-stat-access"></a>

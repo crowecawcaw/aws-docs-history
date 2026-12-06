@@ -47,3 +47,12 @@ The diagram assumes that you own **Vol 1** and **Snap A**, and that **Vol 2** is
 
 
 For more information about how data is managed when you delete a snapshot, see [Delete an Amazon EBS snapshot](ebs-deleting-snapshot.md).
+
+## TRIM and snapshot size
+<a name="snapshots-trim-reclamation"></a>
+
+When the guest operating system issues TRIM, Amazon EBS excludes the deallocated blocks from snapshots that you take afterward. This reduces snapshot size and snapshot storage cost.
+
+TRIM affects only snapshots that you take after the operating system issues TRIM. Existing snapshots are immutable and are not changed. Over time, as snapshots taken after TRIM become the majority of your snapshot history, the storage cost of your older snapshots declines.
+
+For more information, see [Amazon EBS volumes TRIM support](ebs-trim.md).

@@ -17,23 +17,44 @@ For more information about pricing, see [Amazon EBS Pricing](https://aws.amazon.
 ## Solid state drive (SSD) volumes
 <a name="vol-type-ssd"></a>
 
-SSD-backed volumes are optimized for transactional workloads involving frequent read/write operations with small I/O size, where the dominant performance attribute is IOPS. SSD-backed volume types include **General Purpose SSD** and **Provisioned IOPS SSD **. The following is a summary of the use cases and characteristics of SSD-backed volumes.
+SSD-backed volumes are optimized for transactional workloads involving frequent read/write operations with small I/O size, where the dominant performance attribute is IOPS. SSD-backed volume types include **General Purpose SSD** (`gp3`, `gp3a`, and `gp2`) and **Provisioned IOPS SSD** (`io2a`, `io2`, and `io1`). Both volume type categories offer **Amazon EBS Adaptive Volumes** (`gp3a` and `io2a`), which charge only for the storage you use. You can provision volume sizes for future storage growth while paying only for the storage you actually use. For more information, see [Amazon EBS Adaptive Volumes](#ebs-adaptive-volumes).
+
+### Amazon EBS Adaptive Volumes
+<a name="ebs-adaptive-volumes"></a>
+
+Amazon EBS Adaptive Volumes are SSD-backed volumes that charge only for the data you store, not for the full provisioned volume size. They're available in both the General Purpose SSD and Provisioned IOPS SSD categories, as General Purpose Adaptive SSD (`gp3a`) and Provisioned IOPS Adaptive SSD (`io2a`) volumes. You can set a volume size for the peak storage you need but pay only for the storage you use at any point in time. When you delete data and your operating system issues TRIM, Adaptive Volumes release the unused space and you no longer pay for the deleted data. Thus, your storage bill adjusts automatically as you add or delete data. Adaptive Volumes are a good fit for workloads whose storage needs fluctuate, are hard to predict, or would otherwise need large storage headroom. Examples include growing databases, log and analytics data, and development and test environments. You provision and pay for IOPS and throughput separately from storage, so you can scale performance independently of the volume size.
+
+To monitor used storage, use the `VolumeConsumedBytes` Amazon CloudWatch metric. For more information, see [Amazon CloudWatch metrics for Amazon EBS](using_cloudwatch_ebs.md). TRIM is enabled by default on `gp3a` and `io2a` volumes. For more information, see [Amazon EBS volumes TRIM support](ebs-trim.md).
+
+For more information about Adaptive Volumes, see [General Purpose Adaptive SSD (gp3a) volumes](general-purpose.md#gp3a-ebs-volume-type) and [Provisioned IOPS Adaptive SSD (io2a) volumes](provisioned-iops.md#io2a-ebs-volume-type).
+
+**Considerations**  
+Amazon EBS Adaptive Volumes have the following considerations:
++ With Adaptive Volumes, you will now see improved predictability across the following three data services: volume initialization, Elastic Volume modification, and snapshot creation. The time to complete each operation scales with how much data the operation moves, so identical data service operations are designed to complete in about the same time. This allows you to predict how long an operation takes and plan around it. While system load still influences timing, it is no longer the main variable. `io2a` delivers faster data services operations than `gp3a`. If you're migrating from `gp3` or `io2`, test against your workloads first to confirm it fits your data services needs.
++ Adaptive Volumes are available in all commercial AWS Regions and the AWS GovCloud (US) Regions.
++ Adaptive Volumes are not available in the Middle East (UAE) and Middle East (Bahrain) Regions. Adaptive Volumes are also not available in the AWS European Sovereign Cloud (Germany) Region, the Amazon Web Services China (Beijing) Region, operated by Sinnet, and the Amazon Web Services China (Ningxia) Region, operated by NWCD.
++ Adaptive Volumes are not supported on Outposts, Local Zones, or Wavelength.
++ You cannot configure Adaptive Volumes (`gp3a` and `io2a`) as Multi-AZ volumes.
++ You must still choose a provisioned size when you create an Adaptive Volume. The size sets the volume's maximum storage capacity, and it's the size that your operating system, file system, and applications see. You pay only for the storage that you use. Choose a size that covers your expected peak usage and your desired headroom. It is not recommended to always choose the maximum size allowed for the volume type. The size you choose also counts toward your Adaptive Volumes storage quota, so oversized volumes can use up your quota. If you need to increase your provisioned size in the future, you can do so by using Elastic Volumes. For more information, see [Quotas for Amazon EBS](ebs-resource-quotas.md).
+
+The following is a summary of the use cases and characteristics of SSD-backed volumes.
 
 
 <table>
 <thead>
-  <tr><th></th><th colspan="2"><a href="general-purpose.md">Amazon EBS General Purpose SSD volumes</a></th><th colspan="2"><a href="provisioned-iops.md">Amazon EBS Provisioned IOPS SSD volumes</a></th></tr>
+  <tr><th></th><th colspan="3"><a href="general-purpose.md">Amazon EBS General Purpose SSD volumes</a></th><th colspan="3"><a href="provisioned-iops.md">Amazon EBS Provisioned IOPS SSD volumes</a></th></tr>
 </thead>
 <tbody>
-  <tr><td><b>Volume type</b></td><td><code>gp3</code> <sup>6</sup></td><td><code>gp2</code></td><td><code>io2</code> Block Express</td><td><code>io1</code></td></tr>
-  <tr><td><b>Durability</b></td><td colspan="2">99.8% - 99.9% durability (0.1% - 0.2% annual failure rate)</td><td>99.999% durability (0.001% annual failure rate)</td><td>99.8% - 99.9% durability (0.1% - 0.2% annual failure rate)</td></tr>
-  <tr><td><b>Use cases</b></td><td colspan="2"> <ul><li>Transactional workloads</li><li>Virtual desktops</li><li>Medium-sized, single-instance databases</li><li>Low-latency interactive applications</li><li>Boot volumes</li><li>Development and test environments</li></ul> </td><td>Workloads that require:<ul><li> Consistent sub-millisecond latency with average latency under 500 microseconds <sup>5</sup> </li><li> Sustained IOPS performance </li><li> More than 80,000 IOPS or 2,000 MiB/s of throughput </li></ul></td><td> <ul><li> Workloads that require sustained IOPS performance or more than 16,000 IOPS </li><li> I/O-intensive database workloads </li></ul> </td></tr>
-  <tr><td><b>Volume size</b></td><td>1 GiB - 64 TiB </td><td>1 GiB - 16 TiB </td><td>4 GiB - 64 TiB </td><td>4 GiB - 16 TiB </td></tr>
-  <tr><td><b>Max IOPS</b></td><td>80,000 <sup>3</sup> (25.6 KiB I/O <sup>4</sup>)</td><td>16,000 (16 KiB I/O <sup>4</sup>)</td><td>256,000 <sup>3</sup> (16 KiB I/O <sup>4</sup>) </td><td>64,000 (16 KiB I/O <sup>4</sup>)</td></tr>
-  <tr><td><b>Max throughput</b></td><td>2,000 MiB/s</td><td>250 MiB/s <sup>1</sup></td><td>4,000 MiB/s</td><td>1,000 MiB/s <sup>2</sup></td></tr>
-  <tr><td><b>Amazon EBS Multi-attach</b></td><td colspan="2">Not supported</td><td colspan="2">Supported</td></tr>
-  <tr><td><b>NVMe reservations</b></td><td colspan="2">Not supported</td><td>Supported</td><td>Supported</td></tr>
-  <tr><td><b>Boot volume</b></td><td colspan="4">Supported</td></tr>
+  <tr><td><b>Volume type</b></td><td><code>gp3a</code></td><td><code>gp3</code> <sup>6</sup></td><td><code>gp2</code></td><td><code>io2a</code></td><td><code>io2</code></td><td><code>io1</code></td></tr>
+  <tr><td><b>Durability</b></td><td colspan="3">99.8% - 99.9% durability (0.1% - 0.2% annual failure rate)</td><td colspan="2">99.999% durability (0.001% annual failure rate)</td><td>99.8% - 99.9% durability (0.1% - 0.2% annual failure rate)</td></tr>
+  <tr><td><b>Use cases</b></td><td> <ul><li>Medium-sized, single-instance databases</li><li>Low-latency interactive applications</li><li>Development and test environments</li></ul> </td><td colspan="2"> <ul><li>Virtual desktops</li><li>Boot volumes</li></ul> </td><td colspan="2">Workloads that require:<ul><li> Consistent sub-millisecond latency with average latency under 500 microseconds <sup>5</sup> </li><li> Sustained IOPS performance </li><li> More than 80,000 IOPS or 2,000 MiB/s of throughput </li></ul></td><td> <ul><li> Workloads that require sustained IOPS performance or more than 16,000 IOPS </li><li> I/O-intensive database workloads </li></ul> </td></tr>
+  <tr><td><b>Volume size</b></td><td colspan="2">1 GiB - 64 TiB </td><td>1 GiB - 16 TiB </td><td colspan="2">4 GiB - 64 TiB </td><td>4 GiB - 16 TiB </td></tr>
+  <tr><td><b>Max IOPS</b></td><td colspan="2">80,000 <sup>3</sup> (25.6 KiB I/O <sup>4</sup>)</td><td>16,000 (16 KiB I/O <sup>4</sup>)</td><td colspan="2">256,000 <sup>3</sup> (16 KiB I/O <sup>4</sup>) </td><td>64,000 (16 KiB I/O <sup>4</sup>)</td></tr>
+  <tr><td><b>Max throughput</b></td><td colspan="2">2,000 MiB/s</td><td>250 MiB/s <sup>1</sup></td><td colspan="2">4,000 MiB/s</td><td>1,000 MiB/s <sup>2</sup></td></tr>
+  <tr><td><b>Amazon EBS Multi-attach</b></td><td colspan="3">Not supported</td><td colspan="3">Supported</td></tr>
+  <tr><td><b>TRIM</b></td><td colspan="6">Supported</td></tr>
+  <tr><td><b>NVMe reservations</b></td><td colspan="3">Not supported</td><td colspan="3">Supported</td></tr>
+  <tr><td><b>Boot volume</b></td><td colspan="6">Supported</td></tr>
 </tbody>
 </table>
 
@@ -46,13 +67,43 @@ SSD-backed volumes are optimized for transactional workloads involving frequent 
 
 <sup>4</sup> Represents the required I/O size to reach maximum IOPS within the volume's throughput limit.
 
-<sup>5</sup> `io2` Block Express volumes are designed to deliver an average latency of under 500 microseconds for 16KiB I/O operations.
+<sup>5</sup> `io2` and `io2a` volumes are designed to deliver an average latency of under 500 microseconds for 16KiB I/O operations.
 
 <sup>6</sup> On Outposts, gp3 volumes support sizes up to 16 TiB, IOPS up to 16,000, and throughput up to 1,000 MiB/s.
 
 For more information about the SSD-backed volume types, see the following:
 + [Amazon EBS General Purpose SSD volumes](general-purpose.md)
 + [Amazon EBS Provisioned IOPS SSD volumes](provisioned-iops.md)
+
+### Multi-AZ volumes
+<a name="vol-type-maz"></a>
+
+You can configure General Purpose SSD (gp3) and Provisioned IOPS SSD (io2) volumes as multi-AZ volumes for high availability and durability across two Availability Zones. The following table summarizes the characteristics of multi-AZ volumes.
+
+
+<table>
+<thead>
+  <tr><th></th><th>gp3 Multi-AZ</th><th>io2 Multi-AZ</th></tr>
+</thead>
+<tbody>
+  <tr><td><b>Durability</b></td><td>99.9999% (6 nines)</td><td>99.99999999% (10 nines)</td></tr>
+  <tr><td><b>Latency</b></td><td>Single-digit millisecond <sup>1</sup></td><td>Sub-millisecond reads; writes add inter-AZ round trip <sup>1</sup></td></tr>
+  <tr><td><b>Max IOPS</b></td><td>80,000 <sup>2</sup></td><td>256,000 <sup>2</sup></td></tr>
+  <tr><td><b>Max throughput</b></td><td>2,000 MiB/s</td><td>4,000 MiB/s</td></tr>
+  <tr><td><b>Volume size</b></td><td>1 GiB - 64 TiB</td><td>4 GiB - 64 TiB</td></tr>
+  <tr><td><b>Use case</b></td><td colspan="2">Workloads that need high availability and durability across Availability Zones</td></tr>
+  <tr><td><b>Multi-Attach</b></td><td colspan="2">Not supported</td></tr>
+  <tr><td><b>NVMe reservations</b></td><td colspan="2">Not supported</td></tr>
+  <tr><td><b>Boot volume</b></td><td colspan="2">Supported</td></tr>
+</tbody>
+</table>
+
+
+<sup>1</sup> Read latency is comparable to the single-AZ equivalent. Because each write is synchronously replicated to the standby Availability Zone, the write latency of a multi-AZ volume is approximately the write latency of an equivalent single-AZ volume plus the network round trip between the active and standby Availability Zones and a small amount of replication overhead. To estimate the network round trip, use the inter-Availability Zone latency metric in [Infrastructure performance](https://docs.aws.amazon.com/network-manager/latest/infrastructure-performance/how-nmip-works.html) in the AWS Network Manager User Guide, which provides the P50 (median) round trip. Because this is a median, actual write latency can be higher. Before you use multi-AZ in production, benchmark it with a representative workload, and design your application to tolerate write latency above your benchmark results.
+
+<sup>2</sup> A multi-AZ volume has a single provisioned IOPS value that applies to both reads and writes. Reads can reach the provisioned IOPS shown in the table. Because of the higher write latency, the maximum achievable write IOPS is approximately your application's queue depth divided by the multi-AZ write latency, and can't exceed the provisioned IOPS. We recommend that you benchmark with a representative workload to determine the achievable write IOPS for your configuration.
+
+For more information, see [Amazon EBS Multi-AZ volumes](ebs-multi-az-volumes.md).
 
 ## Hard disk drive (HDD) volumes
 <a name="vol-type-hdd"></a>
@@ -71,6 +122,7 @@ HDD-backed volumes are optimized for large streaming workloads where the dominan
   <tr><td><b>Volume size</b></td><td colspan="2">125 GiB - 16 TiB</td></tr>
   <tr><td><b>Max IOPS per volume</b> (1 MiB I/O)</td><td>500</td><td>250</td></tr>
   <tr><td><b>Max throughput per volume</b></td><td>500 MiB/s</td><td>250 MiB/s</td></tr>
+  <tr><td><b>TRIM</b></td><td colspan="2">Supported</td></tr>
   <tr><td><b>Amazon EBS Multi-attach</b></td><td colspan="2">Not supported</td></tr>
   <tr><td><b>Boot volume</b></td><td colspan="2">Not supported</td></tr>
 </tbody>
@@ -97,4 +149,5 @@ The following table describes previous-generation EBS volume types.
 | Volume size | 1 GiB-1 TiB | 
 | Max IOPS per volume | 40–200 | 
 | Max throughput per volume | 40–90 MiB/s | 
+| TRIM | Supported | 
 | Boot volume | Supported | 

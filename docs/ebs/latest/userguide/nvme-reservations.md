@@ -2,7 +2,7 @@
 
 # Use NVMe reservations with Multi-Attach enabled Amazon EBS volumes
 
-Multi-Attach enabled `io1` and `io2` volumes support NVMe reservations, which is a set of industry-standard storage fencing protocols. These protocols enable you to create and manage reservations that control and coordinate access from multiple instances to a shared volume. Shared storage applications use reservations to make sure that data remains consistent.
+Multi-Attach enabled `io1`, `io2`, and `io2a` volumes support NVMe reservations, which is a set of industry-standard storage fencing protocols. These protocols enable you to create and manage reservations that control and coordinate access from multiple instances to a shared volume. Shared storage applications use reservations to make sure that data remains consistent.
 
 **Topics**
 + [Requirements](#nvme-reservations-reqs)
@@ -13,7 +13,7 @@ Multi-Attach enabled `io1` and `io2` volumes support NVMe reservations, which is
 ## Requirements
 <a name="nvme-reservations-reqs"></a>
 
-NVMe reservations is supported with Multi-Attach enabled `io1` and `io2` volumes. Multi-Attach enabled volumes can be attached only to instances built on the Nitro system.
+NVMe reservations is supported with Multi-Attach enabled `io1`, `io2`, and `io2a` volumes. Multi-Attach enabled volumes can be attached only to instances built on the Nitro system.
 
 NVMe reservations is supported with the following operating systems:
 + SUSE Linux Enterprise 12 SP3 and later

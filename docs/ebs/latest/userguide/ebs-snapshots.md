@@ -4,6 +4,8 @@
 
 You can back up the data on your Amazon EBS volumes by making point-in-time copies, known as *Amazon EBS snapshots*. A snapshot is an **incremental backup**, which means that we save only the blocks on the volume that have changed since the most recent snapshot. This minimizes the time required to create the snapshot and saves on storage costs by not duplicating data.
 
+When TRIM is enabled on a volume, snapshots that you take afterward don't include the blocks that your operating system has trimmed. Because these snapshots store less data, your snapshot storage costs can go down over time. For more information, see [Amazon EBS volumes TRIM support](ebs-trim.md).
+
 **Important**  
 AWS does not automatically back up the data stored on your EBS volumes. For data resiliency and disaster recovery, it is your responsibility to create EBS snapshots on a regular basis, or to set up automatic snapshot creation by using [Automate backups with Amazon Data Lifecycle Manager](snapshot-lifecycle.md) or [AWS Backup](https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html).
 

@@ -28,4 +28,5 @@ Your AWS account has the following quotas related to Amazon Data Lifecycle Manag
 | Custom lifecycle policies per Region | 100 | 
 | Default policies for EBS snapshots per Region | 1 | 
 | Default policies for EBS-backed AMIs per Region | 1 | 
+| MultiAvailabilityZone policies per Region | 1 | 
 | Tags per resource | 45 | 

@@ -2,23 +2,60 @@
 
 # Amazon EBS General Purpose SSD volumes
 
-General Purpose SSD (gp2 and gp3) volumes are backed by solid-state drives (SSDs). They balance price and performance for a wide variety of transactional workloads. These include virtual desktops, medium-sized single instance databases, latency sensitive interactive applications, development and test environments, and boot volumes. We recommend these volumes for most workloads.
+General Purpose (`gp3` and `gp2`) and General Purpose Adaptive (`gp3a`) volumes are backed by solid-state drives (SSD). They balance price and performance for a wide variety of transactional workloads. We recommend these volumes for most workloads.
 
 Amazon EBS offers the following types of General Purpose SSD volumes:
 
 **Topics**
++ [General Purpose Adaptive SSD (gp3a) volumes](#gp3a-ebs-volume-type)
 + [General Purpose SSD (gp3) volumes](#gp3-ebs-volume-type)
 + [General Purpose SSD (gp2) volumes](#EBSVolumeTypes_gp2)
+
+## General Purpose Adaptive SSD (gp3a) volumes
+<a name="gp3a-ebs-volume-type"></a>
+
+General Purpose Adaptive Volumes (`gp3a`) are suited for a wide variety of general purpose workloads and charge only for the storage that you use, not the provisioned volume size. This lets you size a volume for future growth without paying for unused storage. It also means that you don't need to constantly grow your volume using Elastic Volumes as the data grows, or shrink it through complex copy operations. You can provision and scale IOPS and throughput independent of the volume size. `gp3a` volumes are a companion to `gp3` volumes. They're designed for long-running workloads that have cyclical storage patterns, or whose storage growth is hard to predict. To choose between them, consider your application, your typical storage utilization, and your performance requirements. For more information, see [How to choose between gp3a and gp3 volumes](#choose-gp3a-gp3).
+
+**Billing model**  
+`gp3a` volumes are billed for the storage that you use, in two tiers. When the used storage on a volume passes 500 GiB, the per-GiB rate drops, so `gp3a` volumes become more cost-effective as they grow. Unlike `gp3` volumes, `gp3a` volumes don't include baseline IOPS or throughput, which are billed separately, based on the values that you provision. For more information, see [Amazon EBS Pricing](https://aws.amazon.com/ebs/pricing/).
+
+**Durability and Latency**  
+`gp3a` volumes provide single-digit millisecond latency and 99.8 percent to 99.9 percent volume durability with an annual failure rate (AFR) no higher than 0.2 percent, which translates to a maximum of two volume failures per 1,000 running volumes over a one-year period. AWS designs `gp3a` volumes to deliver their provisioned performance 99 percent of the time. These characteristics are the same as for `gp3` volumes.
+
+**Tip**  
+For latency-sensitive workloads, we recommend that you use `io2a` volumes. `io2a` volumes are designed to deliver an average latency of under 500 microseconds for 16KiB I/O operations. `io2a` volumes also deliver better outlier latency compared to General Purpose volumes, reducing the frequency of I/Os exceeding 800 microseconds by over 10 times. For more information, see [Provisioned IOPS Adaptive SSD (io2a) volumes](provisioned-iops.md#io2a-ebs-volume-type).
+
+**Volume specifications**  
+`gp3a` volumes support the same specifications as `gp3` volumes: volume sizes up to 64 TiB, up to 80,000 IOPS, and up to 2,000 MiB/s of throughput.
+
+`gp3a` volumes differ from `gp3` volumes in the following ways:
++ Storage is billed based on the amount of data stored on the volume (used storage), not the provisioned volume size.
++ Unlike `gp3` volumes, `gp3a` volumes do not include baseline IOPS or throughput with the price of storage. You provision IOPS and throughput separately and are billed for the values that you provision. `gp3a` volumes have a minimum of 1,000 provisioned IOPS and 125 MiB/s provisioned throughput.
++ `gp3a` volumes are not available as Multi-AZ volumes. If you need a Multi-AZ volume, use a `gp3` volume instead.
+
+**Migrate to gp3a from gp3**  
+You can change a `gp3` volume to `gp3a` by using Elastic Volumes. Once the modification is completed, the billing model changes and it doesn't interrupt your Amazon EC2 instance. For more information, see [Modify an Amazon EBS volume using Elastic Volumes operations](ebs-modify-volume.md).
+
+When you modify a volume from `gp3` to `gp3a`, the TrimOnAttach property is set to enabled by default, unless you override it. However, the change takes effect only after a one-time detach and reattach of the volume. Once TRIM is enabled on the volume and your operating system issues TRIM for deleted data, Amazon EBS can exclude deleted blocks from your bill. For more information, see [Amazon EBS volumes TRIM support](ebs-trim.md).
+
+### How to choose between gp3a and gp3 volumes
+<a name="choose-gp3a-gp3"></a>
+
+Use the following guidelines:
++ Volumes smaller than 250 GiB provisioned size: use `gp3`. For more information, see [General Purpose SSD (gp3) volumes](#gp3-ebs-volume-type).
++ Volumes larger than 1.5 TiB provisioned size: use `gp3a`.
++ Volumes with more than 250 GiB of unused space typically: use `gp3a`.
++ All other volumes: use `gp3`.
++ For more detailed recommendations for which volumes would be more cost-effective on `gp3a` across your account, use AWS Compute Optimizer. For more information, see [Viewing Amazon EBS volume recommendations](https://docs.aws.amazon.com/compute-optimizer/latest/ug/view-ebs-recommendations.html) in the [AWS Compute Optimizer User Guide](https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html).
 
 ## General Purpose SSD (gp3) volumes
 <a name="gp3-ebs-volume-type"></a>
 
-General Purpose SSD (gp3) volumes are the latest generation of General Purpose SSD volumes, and the lowest cost SSD volume offered by Amazon EBS. This volume type helps to provide the right balance of price and performance for most applications. It also helps you to scale volume performance independently of volume size. This means that you can provision the required performance without needing to provision additional block storage capacity. Additionally, gp3 volumes offer a 20 percent lower price per GiB than General Purpose SSD (gp2) volumes.
+General Purpose SSD (gp3) volumes help to provide the right balance of price and performance for most applications. You can scale volume performance independently of volume size, so you can provision the performance you need without adding storage capacity. Additionally, gp3 volumes offer a 20 percent lower price per GiB than General Purpose SSD (gp2) volumes.
+
+Use `gp3` volumes for small volumes, ephemeral workloads, and boot volumes. For larger volumes, or for long-running workloads with cyclical or hard-to-predict storage growth, consider `gp3a` volumes instead. For more information, see [General Purpose Adaptive SSD (gp3a) volumes](#gp3a-ebs-volume-type).
 
 gp3 volumes provide single-digit millisecond latency and 99.8 percent to 99.9 percent volume durability with an annual failure rate (AFR) no higher than 0.2 percent, which translates to a maximum of two volume failures per 1,000 running volumes over a one-year period. AWS designs gp3 volumes to deliver their provisioned performance 99 percent of the time.
-
-**Tip**  
-For latency-sensitive workloads, we recommend that you use io2 Block Express volumes. `io2` Block Express volumes are designed to deliver an average latency of under 500 microseconds for 16KiB I/O operations. `io2` Block Express volumes also deliver better outlier latency compared to General Purpose volumes, reducing the frequency of I/Os exceeding 800 microseconds by over 10 times. For more information, see [Provisioned IOPS SSD (`io2`) Block Express volumes](provisioned-iops.md#io2-block-express).
 
 **Topics**
 + [gp3 volume performance](#gp3-performance)

@@ -39,3 +39,12 @@ It returns only block indexes and tokens that have data written to them.
 
 **Can I get a history of the API calls made by the EBS direct APIs on my account for security analysis and operational troubleshooting purposes?**  
 Yes. To receive a history of EBS direct APIs API calls made on your account, turn on AWS CloudTrail in the AWS Management Console. For more information, see [Log EBS direct APIs calls using AWS CloudTrail](logging-ebs-apis-using-cloudtrail.md).
+
+**If a block was fully trimmed between two snapshots, what does ListChangedBlocks show?**  
+A fully trimmed block is present in one snapshot but not the other. A null block token is returned for the snapshot in which the block is not present.
+
+**How are fully trimmed blocks represented in ListSnapshotBlocks?**  
+Fully trimmed blocks are not returned as part of ListSnapshotBlocks. They are treated identically to a block that never contained data.
+
+**Can I remove a block from a snapshot that was started with StartSnapshot with a parent snapshot set?**  
+EBS direct APIs do not support removing inherited blocks.

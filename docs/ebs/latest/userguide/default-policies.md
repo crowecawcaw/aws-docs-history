@@ -100,7 +100,7 @@ Use the [ create-lifecycle-policy](https://docs.aws.amazon.com/cli/latest/refere
   {{--copy-tags | --no-copy-tags}} \
   {{--extend-deletion | --no-extend-deletion}} \
   --cross-region-copy-targets TargetRegion={{destination_region_code}} \
-  --exclusions ExcludeBootVolumes={{true | false}}, ExcludeTags=[{Key={{tag_key}},Value={{tag_value}}}], ExcludeVolumeTypes="{{standard | gp2 | gp3 | io1 | io2 | st1 | sc1}}"
+  --exclusions ExcludeBootVolumes={{true | false}},ExcludeTags=[{Key={{tag_key}},Value={{tag_value}}}],ExcludeVolumeTypes="{{standard | gp2 | gp3 | io1 | io2 | st1 | sc1}}"
   ```
 
   For example, to create a default policy for EBS snapshots that targets all volumes in the Region, uses the default IAM role, runs daily (default), and retains snapshots for 7 days (default), you need to specify the following parameters:

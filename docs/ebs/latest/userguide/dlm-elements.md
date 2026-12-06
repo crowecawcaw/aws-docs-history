@@ -41,7 +41,7 @@ Amazon Data Lifecycle Manager supports the following custom policies:
 + EBS-backed AMI policy — Targets instances and automates the creation, retention, and deregistration of EBS-backed AMIs.
 + Cross-account copy event policy — Automates cross-Region copy actions for snapshots that are shared with you.
 
-For more information, see [Amazon Data Lifecycle Manager default policies vs custom policies](policy-differences.md).
+For more information, see [Amazon Data Lifecycle Manager default, custom, and MultiAvailabilityZone policies](policy-differences.md).
 
 ## Policy schedules (*custom policies only*)
 <a name="dlm-lifecycle-schedule"></a>

@@ -9,6 +9,9 @@ Empty volumes deliver their maximum performance immediately after creation and d
 
 The default volume initialization rate fluctuates throughout the initialization process, which could make completion times unpredictable. To minimize the performance impacts associated with volume initialization, you could use the following options:
 
+**Note**  
+With Adaptive Volumes (`gp3a` and `io2a`), volume initialization is more predictable. The time to complete initialization scales with how much data is moved, so operations that move the same amount of data complete in about the same time, which lets you plan around them. System load still influences timing, but it is no longer the main variable. `io2a` volumes initialize faster than `gp3a` volumes. If you are migrating from `gp3` or `io2`, test against your workload first to confirm that it meets your needs.
+
 **Topics**
 + [Use an Amazon EBS Provisioned Rate for Volume Initialization](#volume-initialization-rate)
 + [Use a snapshot that is enabled for fast snapshot restore](#volume-initialization-fsr)

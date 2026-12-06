@@ -133,6 +133,11 @@ Keep the following in mind when making **paginated requests** to list the change
   + Snapshot 2 — incremental snapshot with only one changed block with block index `2000`.
 
   Listing the changed blocks for these snapshots with `StartingBlockIndex = 0` and `MaxResults = 100`, the response skips block indexes `0` - `1999` and includes block index `2000`. The response will not include empty `ChangedBlocks` arrays.
++ Fully trimmed blocks are represented in `ListChangedBlocks`. For example:
+  + Snapshot 1 — full snapshot with 1000 blocks with block indexes `3000` - `3999`.
+  + Snapshot 2 — incremental snapshot in which block index `3000` was fully trimmed between snapshot 1 and snapshot 2.
+
+  When you list the changed blocks for these snapshots with `StartingBlockIndex = 0` and `MaxResults = 100`, the response skips block indexes `0` - `2999` and includes block index `3000`. The response does not include empty `ChangedBlocks` arrays. Block index `3000` has a `FirstBlockToken` but no `SecondBlockToken` in the response.
 
 ------
 #### [ AWS CLI ]

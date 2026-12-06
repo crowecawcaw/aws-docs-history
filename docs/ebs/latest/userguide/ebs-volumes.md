@@ -8,7 +8,9 @@ You can use EBS volumes as primary storage for data that requires frequent updat
 
 You can attach multiple EBS volumes to a single instance. The volume and instance must be in the same Availability Zone. Depending on the volume and instance types, you can use [Multi-Attach](ebs-volumes-multi.md) to mount a volume to multiple instances at the same time.
 
-Amazon EBS provides the following volume types: General Purpose SSD (`gp2` and `gp3`), Provisioned IOPS SSD (`io1` and `io2`), Throughput Optimized HDD (`st1`), Cold HDD (`sc1`), and Magnetic (`standard`). They differ in performance characteristics and price, allowing you to tailor your storage performance and cost to the needs of your applications. For more information, see [Amazon EBS volume types](ebs-volume-types.md).
+By default, an Amazon EBS volume stores your data in a single Availability Zone. You can also create multi-AZ volumes, which Amazon EBS synchronously replicates across two Availability Zones. You can fail over to the standby Availability Zone for scheduled maintenance or in response to an unexpected Availability Zone disruption.
+
+Amazon EBS provides the following volume types: General Purpose SSD (`gp3a`, `gp3`, and `gp2`), Provisioned IOPS SSD (`io2a`, `io2`, and `io1`), Throughput Optimized HDD (`st1`), Cold HDD (`sc1`), and Magnetic (`standard`). They differ in performance characteristics and price, allowing you to tailor your storage performance and cost to the needs of your applications. EBS Adaptive Volumes (`gp3a` and `io2a`) charge only for the storage that you use, not for the full size that you provision. For more information, see [Amazon EBS volume types](ebs-volume-types.md).
 
 Your account has a limit on the total storage available to you. For more information about these limits, and how to request an increase in your limits, see [Amazon EBS endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/ebs-service.html#limits_ebs).
 
@@ -21,6 +23,7 @@ For more information about pricing, see [Amazon EBS Pricing](https://aws.amazon.
 + [Amazon EBS volume types](ebs-volume-types.md)
 + [Amazon EBS volume constraints](volume_constraints.md)
 + [Amazon EBS volumes and NVMe](nvme-ebs-volumes.md)
++ [Amazon EBS volumes TRIM support](ebs-trim.md)
 + [Amazon EBS volume lifecycle](ebs-volume-lifecycle.md)
 + [Replace an Amazon EBS volume using a snapshot](ebs-restoring-volume.md)
 + [Amazon EBS volume status checks](monitoring-volume-checks.md)

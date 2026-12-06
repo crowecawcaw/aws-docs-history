@@ -103,6 +103,7 @@ Cross-account copies never reuse the source account's KMS key by default. If you
 + If you delete the source volume while the copy operation is in progress, the copy operation still completes.
 + Tags assigned to the source volume aren't assigned to the volume copy.
 + You can't create copies from volumes on Outposts or in Wavelength Zones.
++ If you copy a `gp2`, `gp3`, `io1`, `io2`, `sc1`, or `st1` volume to an Adaptive Volume (`gp3a` or `io2a`), `TrimOnAttach` is set to enabled. Copying a volume follows the same behavior as modifying a volume.
 
 ## Pricing
 <a name="copy-volume-pricing"></a>

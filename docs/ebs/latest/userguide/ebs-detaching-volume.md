@@ -11,10 +11,13 @@ You need to detach an Amazon Elastic Block Store (Amazon EBS) volume from an ins
 
 ## Considerations
 <a name="considerations"></a>
+
+Keep the following in mind when you detach a volume:
 + You can detach an Amazon EBS volume from an instance explicitly or by terminating the instance. However, if the instance is running, you must first unmount the volume from the instance.
 + If an EBS volume is the root device of an instance, you must stop the instance before you can detach the volume.
 + You can reattach a volume that you detached (without unmounting it), but it might not get the same mount point. If there were writes to the volume in progress when it was detached, the data on the volume might be out of sync.
 + After you detach a volume, you are still charged for volume storage as long as the storage amount exceeds the limit of the AWS Free Tier. You must delete a volume to avoid incurring further charges. For more information, see [Delete an Amazon EBS volume](ebs-deleting-volume.md).
++ When you detach a multi-AZ volume, you must specify the ID of the instance to detach from (the `InstanceId` parameter of `DetachVolume`).
 
 ## Unmount and detach a volume
 <a name="umount-detach-volume"></a>

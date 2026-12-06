@@ -3,7 +3,7 @@
 # Amazon EBS I/O characteristics and monitoring
 
 On a given volume configuration, certain I/O characteristics drive the performance behavior for your EBS volumes.
-+ SSD-backed volumes, General Purpose SSD (`gp2` and `gp3`) and Provisioned IOPS SSD (`io1` and `io2`), deliver consistent performance whether an I/O operation is random or sequential.
++ SSD-backed volumes, General Purpose SSD (`gp2`, `gp3`, and `gp3a`) and Provisioned IOPS SSD (`io1`, `io2`, and `io2a`), deliver consistent performance whether an I/O operation is random or sequential.
 + HDD-backed volumes, Throughput Optimized HDD (`st1`) and Cold HDD (`sc1`), deliver optimal performance only when I/O operations are large and sequential.
 
 To understand how SSD and HDD volumes will perform in your application, it is important to know the connection between demand on the volume, the quantity of IOPS available to it, the time it takes for an I/O operation to complete, and the volume's throughput limits.
@@ -39,7 +39,7 @@ When small I/O operations are physically sequential, Amazon EBS attempts to merg
 
 
 
-Consequently, when you create an SSD-backed volume supporting 3,000 IOPS (either by provisioning an `io1` or `io2` volume with 3,000 IOPS, by sizing a `gp2` volume at 1,000 GiB, or by using a `gp3` volume), and you attach it to an EBS-optimized instance that can provide sufficient bandwidth, you can transfer up to 3,000 I/Os of data per second, with throughput determined by I/O size.
+Consequently, when you create an SSD-backed volume supporting 3,000 IOPS (either by provisioning an `io1`, `io2`, or `io2a` volume with 3,000 IOPS, by sizing a `gp2` volume at 1,000 GiB, or by using a `gp3a` or `gp3` volume), and you attach it to an EBS-optimized instance that can provide sufficient bandwidth, you can transfer up to 3,000 I/Os of data per second, with throughput determined by I/O size.
 
 ## Volume queue length and latency
 <a name="ebs-io-volume-queue"></a>
@@ -68,6 +68,8 @@ Whatever your EBS volume type, if you are not experiencing the IOPS or throughpu
 
 You can monitor these I/O characteristics with each volume's [CloudWatch volume metrics](using_cloudwatch_ebs.md#ebs-volume-metrics).
 
+TRIM I/O is included in the write-derived CloudWatch metrics for your volume. For more information, see [Amazon CloudWatch metrics for Amazon EBS](using_cloudwatch_ebs.md).
+
 **Monitor for stalled I/O**  
 `VolumeStalledIOCheck` monitors the status of your EBS volumes to determine when your volumes are impaired. The metric is a binary value that will return a `0` (pass) or a `1` (fail) status based on whether or not the EBS volume can complete I/O operations. 
 
@@ -79,7 +81,7 @@ You can monitor the average latency for read and write operations for an Amazon 
 If your I/O latency is higher than you require, make sure that your application is not attempting to drive more IOPS or throughput than you have provisioned for your volume. You can use the `VolumeAvgIOPS` and `VolumeAvgThroughput` metrics to monitor the average IOPS and throughput driven to your volume in a minute and then compare that with the volume's provisioned IOPS and throughput. If the volume does not drive any operations during the minute, the metrics will report a value of zero (`0`). If bursts of high IOPS or throughput occurred for a shorter time than the minute interval then the volume experiences micro-bursting, but the average IOPS and throughput metrics may report that you are driving lower performance than your volume's provisioned IOPS or througput limits. To identify whether your volume experiences performance bursts in a given minute, you can use the `VolumeIOPSExceededCheck` and `VolumeThroughputExceededCheck` metrics. You can monitor these metrics to determine whether your workload consistently attempted to drive IOPS or throughput that is greater than your volume's provisioned performance in a given minute. If the driven IOPS for any second within the minute consistently exceeds your volume's provisioned IOPS performance, the `VolumeIOPSExceededCheck` metric returns `1`. If the driven throughput for any second within the minute consistently exceeds your volume's provisioned throughput performance, the `VolumeThroughputExceededCheck` metric returns `1`. If driven IOPS and throughput is within your volume's provisioned performance, the metrics return `0`.
 
 If your application requires a greater number of IOPS than your volume can provide, you should consider using one of the following:
-+ A `gp3`, `io2`, or `io1` volume that is provisioned with enough IOPS to achieve the required latency
++ A `gp3a`, `gp3`, `io2`, or `io1` volume that is provisioned with enough IOPS to achieve the required latency
 + A larger `gp2` volume that provides enough baseline IOPS performance
 
 HDD-backed `st1` and `sc1` volumes are designed to perform best with workloads that take advantage of the 1,024 KiB maximum I/O size. To determine your volume's average I/O size, divide `VolumeWriteBytes` by `VolumeWriteOps`. The same calculation applies to read operations. If average I/O size is below 64 KiB, increasing the size of the I/O operations sent to an `st1` or `sc1` volume should improve performance.
