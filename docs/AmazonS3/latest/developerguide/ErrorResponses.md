@@ -412,6 +412,10 @@ The following table lists Amazon S3 error codes.
   - **Description:** The specified multipart upload does not exist. The upload ID might not be valid, or the multipart upload might have been aborted or completed.
   - **HTTP status code:** 404 Not Found
 
+- **`NoSuchPart`**
+  - **Description:** The specified multipart upload part does not exist. Either the part has not been uploaded, or the part number exceeds the number of parts in the completed object.
+  - **HTTP status code:** 404 Not Found
+
 - **`NoSuchVersion` **
   - **Description:** The version ID specified in the request does not match an existing version.
   - **HTTP status code:** 404 Not Found
