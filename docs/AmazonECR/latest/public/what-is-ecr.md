@@ -2,7 +2,7 @@
 
 # What Is Amazon Elastic Container Registry Public?
 
-Amazon Elastic Container Registry Public is a managed AWS container image registry service that is secure, scalable, and reliable. Amazon ECR supports public image repositories with resource-based permissions using AWS IAM so that specific users can access your public repositories to push images. Developers can use their preferred CLI to push and manage Docker images, Open Container Initiative (OCI) images, and OCI compatible artifacts. Your images are publicly available to pull, either anonymously or using an Amazon ECR Public authentication token.
+Amazon Elastic Container Registry Public is a managed AWS container image registry service that is secure, scalable, and reliable. Amazon ECR supports public image repositories with resource-based permissions using AWS IAM so that specific users can access your public repositories to push images. Developers can use their preferred CLI to push and manage Docker images, Open Container Initiative (OCI) images, and OCI compatible artifacts. Images in free repositories are publicly available to pull, either anonymously or using an Amazon ECR Public authentication token. Images in premium repositories are available only to buyers who are entitled to an associated AWS Marketplace product.
 
 **Note**  
 Amazon ECR supports private container image repositories as well. For more information, see [What is Amazon ECR](https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html) in the *Amazon Elastic Container Registry User Guide*.
@@ -21,10 +21,16 @@ Registry
 A public registry is provided to each AWS account; you can create public image repositories in your public registry and store images in them. For more information, see [Amazon ECR public registries](public-registries.md).
 
 Authorization token  
-Your client must authenticate to a public registry as an AWS user before it can push images to a public repository. For image pulls, Amazon ECR Public accepts both anonymous pulls and pulls using an authentication token. For more information, see [Registry authentication in Amazon ECR public](public-registry-auth.md).
+Your client must authenticate to a public registry as an AWS user before it can push images to a public repository. For image pulls from free repositories, Amazon ECR Public accepts both anonymous pulls and pulls using an authentication token. Pulls from premium repositories must be authenticated. For more information, see [Registry authentication in Amazon ECR public](public-registry-auth.md).
 
 Repository  
 An Amazon ECR image repository contains your Docker images, Open Container Initiative (OCI) images, and OCI compatible artifacts. For more information, see [Amazon ECR public repositories](public-repositories.md).
+
+Free repository  
+A free repository is the default type of public repository. Anyone can pull images from a free repository, either anonymously or with an authentication token. For more information, see [Repository types](public-repository-types.md).
+
+Premium repository  
+A premium repository contains paid content that you sell through AWS Marketplace. Only buyers who are entitled to an associated AWS Marketplace product can pull images from a premium repository. For more information, see [Repository types](public-repository-types.md).
 
 Repository policy  
 You can control access to your repositories and the images within them with repository policies. For more information, see [Public repository policies in Amazon ECR Public](public-repository-policies.md).

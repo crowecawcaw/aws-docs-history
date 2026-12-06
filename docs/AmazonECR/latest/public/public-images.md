@@ -15,4 +15,5 @@ Amazon ECR requires that users have permission to make calls to the `ecr-public:
 + [Pushing a Helm chart to a public repository in Amazon ECR public](push-oci-artifact.md)
 + [Pulling an image from the Amazon ECR Public Gallery](docker-pull-ecr-image.md)
 + [Deleting an image in a public repository in Amazon ECR public](public-image-delete.md)
++ [Review scan findings for your premium images](public-premium-scanning.md)
 + [Container image manifest formats in Amazon ECR public](image-manifest-formats.md)

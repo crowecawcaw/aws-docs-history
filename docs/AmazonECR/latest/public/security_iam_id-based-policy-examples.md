@@ -13,6 +13,8 @@ For details about actions and resource types defined by Amazon ECR, including th
 + [Using the Amazon ECR console](#security_iam_id-based-policy-examples-console)
 + [Allow users to view their own permissions](#security_iam_id-based-policy-examples-view-own-permissions)
 + [Accessing an Amazon ECR public repository](#security_iam_id-based-policy-examples-access-one-bucket)
++ [Required IAM permissions for pulling premium images](#public-premium-pull-iam)
++ [Viewing your premium subscriptions in the Amazon ECR Public Gallery](#public-premium-gallery-iam)
 
 ## Policy best practices
 <a name="security_iam_service-with-iam-policy-best-practices"></a>
@@ -122,3 +124,74 @@ In this example, you want to grant an IAM user in your AWS account access to one
 ```
 
 ------
+
+## Required IAM permissions for pulling premium images
+<a name="public-premium-pull-iam"></a>
+
+The principal that pulls a premium image must be allowed the `ecr-public:GetPremiumImage` action on the entitled repository ARN of the repository, in addition to the `ecr-public:GetAuthorizationToken` and `sts:GetServiceBearerToken` actions. With these permissions, you can control which principals in your account can pull premium content. For example, you can allow only your CI/CD role to pull.
+
+The following identity-based policy allows a principal to pull from any premium repository published by the registry alias {{example-publisher}}.
+
+```json
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Action": "ecr-public:GetPremiumImage",
+            "Resource": "arn:aws:ecr-public:::entitled-repository/{{example-publisher}}/*"
+        },
+        {
+            "Effect": "Allow",
+            "Action": [
+                "ecr-public:GetAuthorizationToken",
+                "sts:GetServiceBearerToken"
+            ],
+            "Resource": "*"
+        }
+    ]
+}
+```
+
+**Note**  
+Policies on the entitled repository ARN are evaluated only in the buyer's account. Publisher repository policies and tags don't affect buyer pulls.
+
+## Viewing your premium subscriptions in the Amazon ECR Public Gallery
+<a name="public-premium-gallery-iam"></a>
+
+When you sign in to the Amazon ECR Public Gallery, it shows your AWS Marketplace subscriptions, agreements, and the premium repositories that you're entitled to. To support this signed-in view, the role that you sign in with needs permissions for the following actions:
++ `ecr-public:DescribeEntitledRepositories`
++ `aws-marketplace:ViewSubscriptions`
++ `aws-marketplace:SearchAgreements`
++ `aws-marketplace:GetAgreementTerms`
++ `aws-marketplace:GetProduct`
++ `aws-marketplace:ListPurchaseOptions`
++ `aws-marketplace:GetOfferTerms`
+
+**Important**  
+If your role doesn't have these permissions, you can't see your subscriptions in the Amazon ECR Public Gallery.
+
+The following identity-based policy grants these permissions.
+
+```json
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Action": [
+                "ecr-public:DescribeEntitledRepositories",
+                "aws-marketplace:ViewSubscriptions",
+                "aws-marketplace:SearchAgreements",
+                "aws-marketplace:GetAgreementTerms",
+                "aws-marketplace:GetProduct",
+                "aws-marketplace:ListPurchaseOptions",
+                "aws-marketplace:GetOfferTerms"
+            ],
+            "Resource": "*"
+        }
+    ]
+}
+```
+
+To pull premium images, the role also needs the permissions in [Required IAM permissions for pulling premium images](#public-premium-pull-iam).

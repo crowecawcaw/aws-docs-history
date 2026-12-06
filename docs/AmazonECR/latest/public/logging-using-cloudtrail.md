@@ -21,6 +21,8 @@ For an ongoing record of events in your AWS account, including events for Amazon
 
 All Amazon ECR Public API actions are logged by CloudTrail and are documented in the [Amazon ECR Public API Reference](https://docs.aws.amazon.com/AmazonECRPublic/latest/APIReference/Welcome.html). When you perform common tasks, sections are generated in the CloudTrail log files for each API action that is part of that task. For example, when you create a repository, `GetAuthorizationToken` and `CreateRepository` sections are generated in the CloudTrail log files. When you push an image to a repository, `InitiateLayerUpload`, `UploadLayerPart`, `CompleteLayerUpload`, and `PutImage` sections are generated. For examples of these common tasks, see [CloudTrail log entry examples](#cloudtrail-examples).
 
+When a buyer pulls an image from a premium repository, Amazon ECR Public delivers a `GetPremiumImage` event to the buyer's account for each authenticated pull request, including the request for the image manifest and the request for each image layer. The event identifies the repository by its entitled repository ARN, which contains the publisher's registry alias and repository name. For more information about entitled repository ARNs, see [Required IAM permissions for pulling premium images](security_iam_id-based-policy-examples.md#public-premium-pull-iam). Amazon ECR Public delivers premium pull events to the US East (N. Virginia) Region, regardless of where the pull originates. For an example, see [Example: Premium image pull action](#cloudtrail-examples-premium-pull).
+
 Every event or log entry contains information about who generated the request. The identity information helps you determine the following:
 + Whether the request was made with root or IAM user credentials
 + Whether the request was made with temporary security credentials for a role or federated user
@@ -47,6 +49,7 @@ These examples have been formatted for improved readability. In a CloudTrail log
 **Topics**
 + [Example: Create repository action](#cloudtrail-examples-create-repository)
 + [Example: Image push action](#cloudtrail-examples-push-image)
++ [Example: Premium image pull action](#cloudtrail-examples-premium-pull)
 
 #### Example: Create repository action
 <a name="cloudtrail-examples-create-repository"></a>
@@ -155,5 +158,51 @@ When pushing an image, you will also see `InitiateLayerUpload`, `UploadLayerPart
 	}],
 	"eventType": "AwsApiCall",
 	"recipientAccountId": "123456789012"
+}
+```
+
+#### Example: Premium image pull action
+<a name="cloudtrail-examples-premium-pull"></a>
+
+The following example shows a CloudTrail log entry in a buyer's account for a pull from a premium repository, which uses the `GetPremiumImage` action. The `resources` element contains the entitled repository ARN of the premium repository.
+
+```JSON
+{
+    "eventVersion": "1.11",
+    "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLEID:ci-pipeline",
+        "arn": "arn:aws:sts::123456789012:assumed-role/ci-role/ci-pipeline",
+        "accountId": "123456789012",
+        "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+    },
+    "eventTime": "2026-12-01T17:39:03Z",
+    "eventSource": "ecr-public.amazonaws.com",
+    "eventName": "GetPremiumImage",
+    "awsRegion": "us-east-1",
+    "sourceIPAddress": "203.0.113.10",
+    "userAgent": "docker/25.0.14",
+    "requestParameters": {
+        "registryAliasName": "example-publisher",
+        "repositoryName": "my-premium-app",
+        "imageIds": [
+            {
+                "imageTag": "latest"
+            }
+        ]
+    },
+    "responseElements": null,
+    "requestID": "6c546ada-54ff-48be-8d86-53f00EXAMPLE",
+    "eventID": "d1a31cd8-55a9-4f31-a72f-2d97bEXAMPLE",
+    "readOnly": true,
+    "resources": [
+        {
+            "ARN": "arn:aws:ecr-public:::entitled-repository/example-publisher/my-premium-app"
+        }
+    ],
+    "eventType": "AwsApiCall",
+    "managementEvent": true,
+    "recipientAccountId": "123456789012",
+    "eventCategory": "Management"
 }
 ```

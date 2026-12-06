@@ -42,3 +42,32 @@ Amazon ECR Public also supports creating and pushing Docker manifest lists which
    ```
 
 1. (Optional) Apply any additional tags to your image and push those tags to Amazon ECR Public by repeating [Step 4](#image-tag-step) and [Step 5](#image-push-step). You can apply up to 1000 tags per image in Amazon ECR Public.
+
+## Pushing an image to a premium repository
+<a name="public-premium-push"></a>
+
+You push to a premium repository in the same way that you push to a free repository. The only difference is the registry endpoint, which is `ecr-premium.aws.com` instead of `public.ecr.aws`.
+
+**To push an image to a premium repository**
+
+1. Authenticate your Docker client to the premium endpoint.
+
+   ```
+   aws ecr-public get-login-password --region us-east-1 | docker login --username AWS --password-stdin ecr-premium.aws.com
+   ```
+
+1. Tag your image with the premium registry URI.
+
+   ```
+   docker tag {{e9ae3c220b23}} ecr-premium.aws.com/{{registry_alias}}/{{my-premium-app:image-tag}}
+   ```
+
+1. Push the image.
+
+   ```
+   docker push ecr-premium.aws.com/{{registry_alias}}/{{my-premium-app:image-tag}}
+   ```
+
+Amazon ECR Public automatically scans every image that you push to a premium repository. For more information, see [Review scan findings for your premium images](public-premium-scanning.md).
+
+Pushing an existing tag moves the tag to the new image. The previous image remains available by digest. Buyers often pull by tag, so make sure that the content you push to an existing tag is ready for production use.

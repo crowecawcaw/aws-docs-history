@@ -72,6 +72,20 @@ To specify all public repositories that belong to a specific account, use the wi
 "Resource": "arn:aws:ecr-public::{{123456789012}}:repository/*"
 ```
 
+An Amazon ECR Public premium repository has two ARN formats. Publishers use the following ARN, which uses the `premium-repository` resource type, to manage the repository and to push images:
+
+```JSON
+arn:${Partition}:ecr-public::${Account}:premium-repository/${Repository-name}
+```
+
+Buyers use the entitled repository ARN, which uses the `entitled-repository` resource type and doesn't contain an account ID, with the `ecr-public:GetPremiumImage` action to control which principals can pull premium images:
+
+```JSON
+arn:${Partition}:ecr-public:::entitled-repository/${Registry-alias}/${Repository-name}
+```
+
+For more information, see [Required IAM permissions for pulling premium images](security_iam_id-based-policy-examples.md#public-premium-pull-iam).
+
 To specify multiple resources in a single statement, separate the ARNs with commas. 
 
 ```JSON
