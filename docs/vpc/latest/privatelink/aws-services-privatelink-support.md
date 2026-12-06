@@ -233,6 +233,9 @@ Choose the link in the **AWS service** column to see the documentation for servi
 - **AWS Connector Service**
   - com.amazonaws.{{region}}.awsconnector
 
+- ** [AWS Context](https://docs.aws.amazon.com/context/latest/userguide/automation-vpc-endpoints.html) **
+  - com.amazonaws.{{region}}.context
+
 - ** [AWS Control Catalog](https://docs.aws.amazon.com/controlcatalog/latest/userguide/vpc-interface-endpoints.html) **
   - com.amazonaws.{{region}}.controlcatalog
 
