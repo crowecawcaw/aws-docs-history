@@ -45,7 +45,7 @@ When you create a Notify configuration, your display name is automatically revie
 If your display name is rejected, the configuration status is set to `REJECTED` and the `RejectionReason` field provides details. If you believe the rejection was made in error, you can create a support case in the [AWS Support Center](https://console.aws.amazon.com/support/home) to appeal the decision.
 
 **Using a display name owned by another organization**  
-If you are sending messages on behalf of another organization and want to use their brand name as your display name, you must provide a letter of authorization (LOA) from the brand owner. Download the [brand verification LOA template](samples/Notify_Brand_Verification_LetterOfAuthorization.zip), have the brand owner complete and sign it, and attach it to your support case or registration. The LOA must be dated within the last 30 days.
+If you are sending messages on behalf of another organization and want to use their brand name as your display name, you must provide a letter of authorization (LOA) from the brand owner. Download the [brand verification LOA template](/sms-voice/latest/userguide/samples/Notify_Brand_Verification_LetterOfAuthorization.zip), have the brand owner complete and sign it, and attach it to your support case or registration. The LOA must be dated within the last 30 days.
 
 **Opting out of AI-assisted review**  
 If you prefer not to have your display name evaluated via AI-assisted review, you can create a support case in the AWS Support Center and request that a Notify configuration be created manually on your behalf instead.

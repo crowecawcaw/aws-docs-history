@@ -13,15 +13,18 @@ The UK approval process is more complex than it is for most other countries. Pla
 The United Kingdom launch registration uses a custom form with additional fields beyond the standard baseline. The registration form collects the following information:
 + **Brand information** — Auto-populated from your testing agent configuration.
 + **Use case selection** — Select the use case category for your RCS messaging.
-+ **Company name** — Your registered company name as it appears on Companies House.
++ **Company name** — Your registered company name as it appears on your official company registration (Companies House for UK companies).
 + **Industry** — The industry sector your company operates in.
-+ **Registered company address** — Your company's registered address as listed on Companies House.
-+ **Company registration number** — Your Companies House registration number.
++ **Registered company address** — Your company's registered address as shown on your official company registration (Companies House for UK companies). This field accepts up to 65 characters.
++ **Company registration number** — The registration number from your official company registration. For UK companies, enter your Companies House registration number. If your company is registered outside the United Kingdom, enter the registration number from your country's official company registry.
++ **Traffic origin** — Choose **LOCAL** if your message traffic originates from within the United Kingdom. Choose **INTERNATIONAL** if it originates from outside the United Kingdom. This field refers to where your message traffic originates, not where your company is registered.
 + **Screen recording** — A screen recording that demonstrates your RCS messaging experience. For detailed video requirements, see [Launch video requirements](rcs-compliance-video.md).
 + **Privacy policy and terms of service** — URLs to your privacy policy and terms of service pages.
 
 **Note**  
-Your company name and address must exactly match your Companies House registration. Discrepancies cause delays in the approval process.
+Your company name and address must exactly match your official company registration. Discrepancies cause delays in the approval process.
+
+Companies registered outside the United Kingdom can register. A UK entity is not required. Enter the company name, registered address, and registration number from your official company registration in the country where it is registered.
 
 ## Multi-step carrier approval (out-of-band requirement)
 <a name="rcs-country-launch-gb-out-of-band"></a>
@@ -34,13 +37,14 @@ In addition to the console registration, you must complete a multi-step out-of-b
 
 After you submit your registration in the AWS End User Messaging console, you must send a proactive brand approval email to Three and Vodafone. This email authorizes these carriers to enable RCS messaging for your brand.
 
-Send the email to `wholesaleorders@vodafone.com`. This address covers both Vodafone and Three.
+Send one email to `wholesalercs@vodafonethree.com`. This address covers both Vodafone and Three.
 
 CC both `aws-end-user-messaging-rcs-approvals@amazon.com` and `rcs_registrations@infobip.com` on all emails you send as part of this process.
 
 Use the following email template:
 
 ```
+To: wholesalercs@vodafonethree.com
 Subject: [Agent Name] RBM Brand approval
 CC: aws-end-user-messaging-rcs-approvals@amazon.com, rcs_registrations@infobip.com
 

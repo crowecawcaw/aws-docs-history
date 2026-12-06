@@ -22,7 +22,7 @@ If you already created a registration when requesting the origination identity t
    Choose **Next**.
 
 1. In the **Sri Lanka specific info** section, enter the following:
-   + For **Letter of authorization (LOA)**, you are required to download, complete, and attach the [letter of authorization](samples/SriLanka_SenderId_LetterOfAuthorization.zip). This document is also referred to as a NOC (No Objection Certificate), it requires a wet signature or a digital signature via Adobe or DocuSign, and must be printed on customers company letterhead. Valid upload file types are PDF, PNG, and JPEG with a maximum file size of 500KB.
+   + For **Letter of authorization (LOA)**, you are required to download, complete, and attach the [letter of authorization](/sms-voice/latest/userguide/samples/SriLanka_SenderId_LetterOfAuthorization.zip). This document is also referred to as a NOC (No Objection Certificate), it requires a wet signature or a digital signature via Adobe or DocuSign, and must be printed on customers company letterhead. Valid upload file types are PDF, PNG, and JPEG with a maximum file size of 500KB.
    + For **Acknowledgement of a single use case**, transactional and promotional content is must be sent using seperate Sri Lanka sender IDs. Choose **Yes**, to acknowledge that the use case description you provided describes all messages to be sent by this sender ID.
 
    Choose **Next**.

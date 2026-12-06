@@ -33,7 +33,7 @@ Complete the following form to register your sender ID in the United Kingdom. If
 1. In the **Sender ID info** section, enter the following:
    + For **Sender ID**, enter the sender ID to request. For more information on sender ID formatting rules, see [Considerations for a sender ID](sender-id.md#sender-id-considerations)
    + For **Letter of authorization image – optional**: Information provided must be that of the end company. If you are registering on behalf of a company they are required to authorize AWS and the LOA should not include or reference your company information.
-     + Download the template for the [LOA](samples/AWS_Protected_Sender_ID_Letter-of-Authorisation_UK.zip).
+     + Download the template for the [LOA](/sms-voice/latest/userguide/samples/AWS_Protected_Sender_ID_Letter-of-Authorisation_UK.zip).
      + Clearly specify the sender ID requested and have other details such as website and sample message templates filled in correctly with no missing details. The casing of the Sender ID must match what is registered with MEF. 
 
        Complete all highlighted fields.

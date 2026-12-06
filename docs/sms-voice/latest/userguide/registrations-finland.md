@@ -26,7 +26,7 @@ If you already created a registration when requesting the origination identity t
 1. In the **Sender ID info** section, enter the following:
    + For **Sender ID**, enter the sender ID to request. The sender ID must be between 3 and 11 alphanumeric characters. For more information on sender ID formatting rules, see [Considerations for a sender ID](sender-id.md#sender-id-considerations)
    + Select **This sender ID is protected with Traficom** if applicable.
-   + (Optional) To download the Sender ID Protection letter of authorization, choose [Sender ID Protection letter of authorization](samples/Finland_SenderId_SenderIdProtection_LOA.zip), then complete and attach it.
+   + (Optional) To download the Sender ID Protection letter of authorization, choose [Sender ID Protection letter of authorization](/sms-voice/latest/userguide/samples/Finland_SenderId_SenderIdProtection_LOA.zip), then complete and attach it.
    + (Optional) Attach your **Traficom certificate**.
 
    Choose **Next**.

@@ -22,7 +22,7 @@ If you already created a registration when requesting the origination identity t
    Choose **Next**.
 
 1. In the **Thailand specific info** section, enter the following:
-   + For **Letter of authorization (LOA)**, you are required to download, complete, and attach the [letter of authorization (LOA)](samples/Thailand_SenderId_LetterOfAuthorization.zip). Your LOA must be signed by an authorized signatory of the company and stamped from the end brand with the company's letterhead. Valid upload file types are PDF, PNG, and JPEG with a maximum file size of 500KB. 
+   + For **Letter of authorization (LOA)**, you are required to download, complete, and attach the [letter of authorization (LOA)](/sms-voice/latest/userguide/samples/Thailand_SenderId_LetterOfAuthorization.zip). Your LOA must be signed by an authorized signatory of the company and stamped from the end brand with the company's letterhead. Valid upload file types are PDF, PNG, and JPEG with a maximum file size of 500KB. 
 
    Choose **Next**.
 

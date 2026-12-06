@@ -35,7 +35,7 @@ After you submit your registration in the AWS End User Messaging console, you mu
 
 Download the Brand Verification Letter template, fill in the required fields, sign it, and send it by email to the German RCS approval authority.
 
-Download the Brand Verification Letter template: [Germany\_RCS\_BrandVerificationLetter.zip](samples/Germany_RCS_BrandVerificationLetter.zip)
+Download the Brand Verification Letter template: [Germany\_RCS\_BrandVerificationLetter.zip](/sms-voice/latest/userguide/samples/Germany_RCS_BrandVerificationLetter.zip)
 
 The Brand Verification Letter is a bilingual (English/German) form (.docx) with the following fields to fill in:
 + **BRAND OWNER / MARKENINHABER** — Your company name (the brand owner).

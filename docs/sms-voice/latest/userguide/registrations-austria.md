@@ -49,7 +49,7 @@ If you already created a registration when requesting the origination identity, 
    Choose **Next**.
 
 1. In the **Letter of authorization** section:
-   + Download, complete, and attach the [letter of authorization](samples/Austria_SenderId_LetterOfAuthorization.zip). Valid upload file types are PDF, PNG, and JPEG with a maximum file size of 500KB.
+   + Download, complete, and attach the [letter of authorization](/sms-voice/latest/userguide/samples/Austria_SenderId_LetterOfAuthorization.zip). Valid upload file types are PDF, PNG, and JPEG with a maximum file size of 500KB.
 
    Choose **Next**.
 
@@ -80,7 +80,7 @@ This means RTR rejected or deleted your sender ID registration. RTR does not sha
 
 Letter of authorization invalid  
 The console shows the denial reason for an invalid letter of authorization (`LETTER_OF_AUTHORIZATION_INVALID`).  
-This happens when your letter of authorization does not use the official Austria template that you can download on this page ([letter of authorization](samples/Austria_SenderId_LetterOfAuthorization.zip)), you did not complete every field (you left sample placeholder values in), or it does not match the sender ID or company on the registration.  
+This happens when your letter of authorization does not use the official Austria template that you can download on this page ([letter of authorization](/sms-voice/latest/userguide/samples/Austria_SenderId_LetterOfAuthorization.zip)), you did not complete every field (you left sample placeholder values in), or it does not match the sender ID or company on the registration.  
 **What to do:** Download the template from this page, complete every field for the actual sender ID owner, and sign it. Upload the completed template in the **Letter of authorization** field, then resubmit.
 
 Missing required document  

@@ -39,7 +39,7 @@ Before you request and register your sender ID you must obtain a Singapore Uniqu
 1. In the **Sender ID info** section, enter the following:
    + For **Sender ID**, enter the sender ID to request. For more information on sender ID formatting rules, see [Considerations for a sender ID](sender-id.md#sender-id-considerations)
    + For **Are you registering on behalf of another brand/entity?** if yes then choose True. If you are not the end user sending the messages you are considered a "Representative" of the other brand/entity.
-   + For **Letter of authorization image – optional**, if you checked the box as **Registering on behalf of another brand/entity?** , upload an image of the complete Letter of Authorization (LOA). The supported file type is PNG and the maximum file size is 400KB. A template for the LOA can be [downloaded](samples/Singapore_Sender_ID_Registration_LOA_Template.zip) for your convenience. 
+   + For **Letter of authorization image – optional**, if you checked the box as **Registering on behalf of another brand/entity?** , upload an image of the complete Letter of Authorization (LOA). The supported file type is PNG and the maximum file size is 400KB. A template for the LOA can be [downloaded](/sms-voice/latest/userguide/samples/Singapore_Sender_ID_Registration_LOA_Template.zip) for your convenience. 
    + For **Sender ID connection – optional** you can add more details about the connection between the requested sender ID and company name.
 
    Choose **Next**.

@@ -25,7 +25,7 @@ If you already created a registration when requesting the origination identity t
    Choose **Next**.
 
 1. In the **Turkey specific info** section, enter the following:
-   + For **Letter of authorization**, you are required to download, complete, and attach the [letter of authorization (LOA)](samples/Turkey_SenderId_LetterOfAuthorization.zip). This document is also referred to as a NOC (No Objection Certificate). Valid upload file types are PDF, PNG, and JPEG with a maximum file size of 500 KB. 
+   + For **Letter of authorization**, you are required to download, complete, and attach the [letter of authorization (LOA)](/sms-voice/latest/userguide/samples/Turkey_SenderId_LetterOfAuthorization.zip). This document is also referred to as a NOC (No Objection Certificate). Valid upload file types are PDF, PNG, and JPEG with a maximum file size of 500 KB. 
    + For **Business License**, provide a copy of your company's registration documentation, whether your company is local to Turkey or international. Valid upload file types are PDF, PNG, and JPEG with a maximum file size of 500 KB.
    + For **Trademark License (optional)**, if the sender ID that you use differs from your official registered company name, you can provide a trademark license as proof of brand rights. Valid upload file types are PDF, PNG, and JPEG with a maximum file size of 500 KB.
    + For **Acknowledgement of transactional content**, promotional content is disallowed for Turkey sender IDs. Choose **Yes** to acknowledge that this sender ID will only be used for sending transactional messages.

@@ -45,7 +45,7 @@ Although the Bizfile and LOA fields are marked as optional in the registration f
 
 Download the LOA template, complete the required fields, and upload it as part of your Singapore RCS registration. The template has the aggregator (Infobip) and representative (AWS) details pre-filled — you only need to fill in your company information.
 
-Download the LOA template: [Singapore\_RCS\_LOA\_Template.zip](samples/Singapore_RCS_LOA_Template.zip)
+Download the LOA template: [Singapore\_RCS\_LOA\_Template.zip](/sms-voice/latest/userguide/samples/Singapore_RCS_LOA_Template.zip)
 
 Complete the following fields in the template:
 

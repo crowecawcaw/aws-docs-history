@@ -11,7 +11,7 @@ If you have protected your Sender ID with MEF you are required to register your 
 
 **Important**  
 If your Sender ID is protected by MEF then a completed Letter of Authorization (LOA) is required. The information provided must be of the end company. If you are registering on behalf of a company they are required to authorize AWS and the LOA should not include or reference your company information.  
-Download the template for the [LOA](samples/AWS_Protected_Sender_ID_Letter-of-Authorisation_UK.zip).
+Download the template for the [LOA](/sms-voice/latest/userguide/samples/AWS_Protected_Sender_ID_Letter-of-Authorisation_UK.zip).
 Clearly specify the sender ID requested and have other details such as website and sample message templates filled in correctly with no missing details. The casing of the Sender ID must match what is registered with MEF.   
 Complete all highlighted fields.
 The LOA must be dated within the last 30 days.

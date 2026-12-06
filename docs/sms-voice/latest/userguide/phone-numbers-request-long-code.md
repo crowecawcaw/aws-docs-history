@@ -17,7 +17,6 @@ You can request a long code for the following countries through the AWS End User
 + Chile (CL)
 + Denmark (DK)
 + Finland (FI)
-+ Germany (DE)
 + Hong Kong (HK)
 + Hungary (HU)
 + Italy (IT)
