@@ -11,6 +11,8 @@ Note that requests to Amazon S3 come from a private IPv4 address for Athena, not
 **Note**  
 Athena workgroups that use IAM Identity Center authentication require that S3 Access Grants be configured to use trusted identity propagation identities. For more information, see [S3 Access Grants and directory identities](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-directory-ids.html) in the *Amazon Simple Storage Service User Guide*.
 
+DuckDB workgroups store query results in managed query results by default. If you set a query result location for a DuckDB workgroup, Athena writes the results to your Amazon S3 bucket, and the principal's IAM policies and the bucket policy on that location control access to them, as on other workgroups. The principal that runs the query needs permission to write to the query result location, and principals that read the results need permission to read from it. If the location uses SSE-KMS, they also need the AWS KMS permissions described in [Permissions to encrypted data in Amazon S3](encryption.md#permissions-for-encrypting-and-decrypting-data). S3 Access Grants for query results aren't supported on DuckDB workgroups, so grant access to the query result location with IAM or bucket policies. For more information, see [DuckDB considerations and limitations](duckdb-considerations-limitations.md).
+
 **Topics**
 + [Identity-based policies](#s3-permissions-identity-based-policies)
 + [Bucket resource policies](#s3-permissions-bucket-resource-policies)

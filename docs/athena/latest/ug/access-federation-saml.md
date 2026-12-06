@@ -9,7 +9,7 @@ To authenticate users in this scenario, use the JDBC or ODBC driver with SAML.2.
 For more information about SAML 2.0 support on AWS, see [About SAML 2.0 federation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html) in the *IAM User Guide*. 
 
 **Note**  
-Federated access to the Athena API is supported for a particular type of identity provider (IdP), the Active Directory Federation Service (ADFS 3.0), which is part of Windows Server. Federated access is not compatible with the IAM Identity Center trusted identity propagation feature. Access is established through the versions of JDBC or ODBC drivers that support SAML 2.0. For information, see [Connect to Amazon Athena with JDBC](connect-with-jdbc.md) and [Connect to Amazon Athena with ODBC](connect-with-odbc.md).
+Federated access to the Athena API is supported for a particular type of identity provider (IdP), the Active Directory Federation Service (ADFS 3.0), which is part of Windows Server. Federated access to the Athena API is not compatible with trusted identity propagation with IAM Identity Center in IAM Identity Center enabled workgroups. For an overview of identity propagation across Athena workgroup types, see [Identity propagation with Athena workgroups](security-identity-propagation-workgroups.md). Access is established through the versions of JDBC or ODBC drivers that support SAML 2.0. For information, see [Connect to Amazon Athena with JDBC](connect-with-jdbc.md) and [Connect to Amazon Athena with ODBC](connect-with-odbc.md).
 
 **Topics**
 + [Before you begin](#access-federation-before-you-begin)

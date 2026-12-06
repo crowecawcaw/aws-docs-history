@@ -6,7 +6,6 @@ We highly recommended that you use the [latest version](odbc-v2-driver.md) of th
 
 ## Windows
 <a name="odbc-v2-driver-download-windows-previous"></a>
-+ [2.5.0.0](https://aws-analytics-downloads-us-east-1.s3.us-east-1.amazonaws.com/athena/ODBC/v2.5.0.0/Windows/AmazonAthenaODBC-2.5.0.0-windows-amd64.msi)
 + [2.4.0.0](https://aws-analytics-downloads-us-east-1.s3.us-east-1.amazonaws.com/athena/ODBC/v2.4.0.0/Windows/AmazonAthenaODBC-2.4.0.0-windows-amd64.msi)
 + [2.2.0.1](https://aws-analytics-downloads-us-east-1.s3.us-east-1.amazonaws.com/athena/ODBC/v2.2.0.1/Windows/AmazonAthenaODBC-2.2.0.1-windows-amd64.msi)
 + [2.2.0.0](https://aws-analytics-downloads-us-east-1.s3.us-east-1.amazonaws.com/athena/ODBC/v2.2.0.0/Windows/AmazonAthenaODBC-2.2.0.0-windows-amd64.msi)
@@ -24,7 +23,6 @@ We highly recommended that you use the [latest version](odbc-v2-driver.md) of th
 
 ## Linux
 <a name="odbc-v2-driver-download-linux-previous"></a>
-+ [2.5.0.0](https://aws-analytics-downloads-us-east-1.s3.us-east-1.amazonaws.com/athena/ODBC/v2.5.0.0/Linux/AmazonAthenaODBC-2.5.0.0-x86_64.rpm)
 + [2.4.0.0](https://aws-analytics-downloads-us-east-1.s3.us-east-1.amazonaws.com/athena/ODBC/v2.4.0.0/Linux/AmazonAthenaODBC-2.4.0.0-x86_64.rpm)
 + [2.2.0.1](https://aws-analytics-downloads-us-east-1.s3.us-east-1.amazonaws.com/athena/ODBC/v2.2.0.1/Linux/AmazonAthenaODBC-2.2.0.1-x86_64.rpm)
 + [2.2.0.0](https://aws-analytics-downloads-us-east-1.s3.us-east-1.amazonaws.com/athena/ODBC/v2.2.0.0/Linux/AmazonAthenaODBC-2.2.0.0-x86_64.rpm)
@@ -38,7 +36,6 @@ We highly recommended that you use the [latest version](odbc-v2-driver.md) of th
 
 ## macOS
 <a name="odbc-v2-driver-download-macos-previous"></a>
-+ [2.5.0.0](https://aws-analytics-downloads-us-east-1.s3.us-east-1.amazonaws.com/athena/ODBC/v2.5.0.0/Mac/AmazonAthenaODBC-2.5.0.0-macos11-universal.pkg)
 + [2.4.0.0](https://aws-analytics-downloads-us-east-1.s3.us-east-1.amazonaws.com/athena/ODBC/v2.4.0.0/Mac/AmazonAthenaODBC-2.4.0.0-macos11-universal.pkg)
 + [2.2.0.1](https://aws-analytics-downloads-us-east-1.s3.us-east-1.amazonaws.com/athena/ODBC/v2.2.0.1/Mac/AmazonAthenaODBC-2.2.0.1-macos11-universal.pkg)
 + [2.2.0.0](https://aws-analytics-downloads-us-east-1.s3.us-east-1.amazonaws.com/athena/ODBC/v2.2.0.0/Mac/AmazonAthenaODBC-2.2.0.0-macos11-universal.pkg)

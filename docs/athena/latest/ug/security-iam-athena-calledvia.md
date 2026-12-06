@@ -24,7 +24,7 @@ By specifying a service principal name for the `aws:CalledVia` context key, you 
 You can use the `aws:CalledVia` context key to ensure that callers only have access to a resource (like a Lambda function) if they call the resource from Athena.
 
 **Note**  
-The `aws:CalledVia` context key is not compatible with the trusted identity propagation feature.
+The `aws:CalledVia` context key is not compatible with trusted identity propagation with IAM Identity Center in IAM Identity Center enabled workgroups. For an overview of identity propagation across Athena workgroup types, see [Identity propagation with Athena workgroups](security-identity-propagation-workgroups.md).
 
 ## Add a CalledVia context key for access to Lambda functions
 <a name="security-iam-athena-calledvia-example-policy-to-add-an-optional-calledvia-context-key-for-fine-grained-access-to-a-lambda-function"></a>

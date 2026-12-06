@@ -40,4 +40,4 @@ Athena supports only symmetric keys for reading and writing data.
 ## Encrypt Athena query results when you use JDBC or ODBC
 <a name="encrypting-query-results-stored-in-s3-jdbc-odbc"></a>
 
-If you connect using a JDBC or ODBC driver, you configure driver options to specify the type of encryption to use and the Amazon S3 staging directory location. To configure a JDBC or ODBC driver to encrypt your query results using any of the encryption protocols that Athena supports, see [Connect to Amazon Athena with ODBC and JDBC drivers](athena-bi-tools-jdbc-odbc.md).
+If you connect using a JDBC or ODBC driver, you configure driver options to specify the type of encryption to use and the Amazon S3 staging directory location. To configure a JDBC or ODBC driver to encrypt your query results using any of the encryption protocols that Athena supports, see [Use Athena drivers and extensions](athena-bi-tools-jdbc-odbc.md).

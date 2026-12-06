@@ -335,6 +335,17 @@ See also [HIVE\_TOO\_MANY\_OPEN\_PARTITIONS](#troubleshooting-athena-ctas-hive-t
 ## Permissions
 <a name="troubleshooting-athena-permissions"></a>
 
+### Access denied error when reading results with GetQueryResultStream
+<a name="troubleshooting-athena-access-denied-getqueryresultstream"></a>
+
+An access denied error from `GetQueryResultStream`, or from a JDBC or ODBC driver version 4.0.0 or later on a DuckDB workgroup, can occur for the following reasons:
++ The principal's IAM policies don't allow `athena:GetQueryResultStream` on the workgroup. This action is separate from `athena:GetQueryResults` and `athena:GetQueryResultsStream`, so a policy that allows only those actions doesn't allow it. For a comparison of the actions, see [Result streaming actions](policy-actions.md#security-jdbc-odbc-access-result-streaming-actions).
++ The workgroup encrypts managed query results with a customer managed key, and the principal isn't allowed `kms:Decrypt` on that key. Both the principal's IAM policies and the key policy must allow it. The key policy must also allow the `encryption.athena.amazonaws.com` service principal, as described in [Set up an AWS KMS key policy for managed query results](managed-results.md#managed-query-results-set-up). For more information, see [How Athena uses customer managed key to encrypt results](encrypting-managed-results.md#encrypting-managed-results-how-ate-uses-cmk).
++ For a JDBC or ODBC driver, the principal's IAM policies don't allow `athena:GetWorkGroup` on the workgroup. The drivers call it.
++ A service control policy, permissions boundary, or session policy denies the action, or the policy's workgroup ARN names a different Region, account, or workgroup than the one that ran the query.
+
+For an example policy that allows the action on one workgroup, see [Example workgroup policies](example-policies-workgroup.md).
+
 ### Access denied error when querying Amazon S3
 <a name="troubleshooting-athena-access-denied-error-when-querying-amazon-s3"></a>
 

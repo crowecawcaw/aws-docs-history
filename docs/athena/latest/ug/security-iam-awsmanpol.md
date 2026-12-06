@@ -49,6 +49,7 @@ The `AmazonAthenaFullAccess` policy is grouped into the following sets of permis
 + **`lakeformation`** – Allows principals to request temporary credentials to access data in a data lake location that is registered with Lake Formation. For more information, see [Underlying data access control](https://docs.aws.amazon.com/lake-formation/latest/dg/access-control-underlying-data.html) in the *AWS Lake Formation Developer Guide*.
 + **`datazone`** – Allows principals to list Amazon DataZone projects, domains, and environments. For information about using DataZone in Athena, see [Use Amazon DataZone in Athena](datazone-using.md).
 + **`pricing`** – Provides access to AWS Billing and Cost Management. For more information, see [GetProducts](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_pricing_GetProducts.html) in the *AWS Billing and Cost Management API Reference*.
++ **`iam`** – Allows principals to create the Athena service-linked role, `AWSServiceRoleForAmazonAthena`. The policy limits this permission to that role and to the `ops.athena.amazonaws.com` service principal, so principals can't use it to create other roles. Athena uses the role to publish query metrics to CloudWatch for DuckDB queries, and session metrics to CloudWatch for Apache Spark version 3.5 sessions. Athena creates the role if it doesn't exist when you create a workgroup that uses either engine, when you update a workgroup to use DuckDB, or when you run a query with an engine version override to DuckDB from a workgroup that uses Athena engine version 3.
 
 To view the permissions for this policy, see [AmazonAthenaFullAccess](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AmazonAthenaFullAccess.html) in the AWS Managed Policy Reference.
 
@@ -79,6 +80,7 @@ View details about updates to AWS managed policies for Athena since this service
 
 | Change | Description | Date | 
 | --- | --- | --- | 
+| [AmazonAthenaFullAccess](#amazonathenafullaccess-managed-policy) – Update to existing policy | Allows principals to create the AWSServiceRoleForAmazonAthena service-linked role, which Athena uses to publish DuckDB query metrics and Apache Spark version 3.5 session metrics to CloudWatch. | November 25, 2026 | 
 | [AWSQuicksightAthenaAccess](#awsquicksightathenaaccess-managed-policy) – Updates to existing policies | The glue:GetCatalog and glue:GetCatalogs permissions were added to enable Athena users to access to SageMaker AI Lakehouse catalogs. | January 02, 2025 | 
 | [AmazonAthenaFullAccess](#amazonathenafullaccess-managed-policy) – Update to existing policy | The glue:GetCatalog and glue:GetCatalogs permissions were added to enable Athena users to access to SageMaker AI Lakehouse catalogs. | January 02, 2025 | 
 | [AmazonAthenaFullAccess](#amazonathenafullaccess-managed-policy) – Update to existing policy | Enables Athena to use the publicly documented AWS Glue `GetCatalogImportStatus` API to retrieve catalog import status. | June 18, 2024 | 

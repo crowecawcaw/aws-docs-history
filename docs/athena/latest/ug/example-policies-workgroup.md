@@ -26,6 +26,7 @@ For a complete list of Amazon Athena actions, see the API action names in the [A
 +  [Example policy for running and stopping queries in a specific workgroup](#example7-run-queries-access) 
 +  [Example policy for working with named queries in a specific workgroup](#example8-named-queries-access) 
 +  [Example policy for working with Spark notebooks](#example9-spark-workgroup) 
++  [Example policy for running queries and streaming results in an DuckDB workgroup](#example10-duckdb-result-stream) 
 
 **Example policy for full access to all workgroups**  
 The following policy allows full access to all workgroup resources that might exist in the account. We recommend that you use this policy for those users in your account that must administer and manage workgroups for all other users.    
@@ -320,3 +321,44 @@ Use a policy like the following to work with Spark notebooks in Athena.
     ]
 }
 ```
+
+**Example policy for running queries and streaming results in a DuckDB workgroup**  
+Use a policy like the following for a principal that runs queries in one DuckDB workgroup and reads the results from managed query results with `GetQueryResults` or `GetQueryResultStream`, for example through the JDBC or ODBC driver version 4.0.0 or later. The policy allows these Athena actions only on the workgroup {{my-duckdb-workgroup}}. The `athena:GetWorkGroup` action is included because the JDBC and ODBC drivers call it. Tools that browse databases and tables through the drivers also need the Athena data catalog metadata actions, such as `athena:ListDatabases` and `athena:GetTableMetadata`, on the data catalog.  
+The `UseManagedQueryResultsKey` statement is needed only if the workgroup encrypts managed query results with a AWS KMS customer managed key. It allows only that one key. The key policy must also allow the principal to use the key. Because these permissions apply to everything that the key encrypts, consider using a separate key for each workgroup whose results need separate access. For more information, see [How Athena uses customer managed key to encrypt results](encrypting-managed-results.md#encrypting-managed-results-how-ate-uses-cmk).  
+The principal also needs permissions for the AWS Glue Data Catalog and the Amazon S3 data that its queries read and write. For more information, see [IAM permissions for DuckDB](duckdb-permissions.md#athena-duckdb-permissions-iam-permissions).  
+This policy doesn't include `iam:CreateServiceLinkedRole`, because running queries in an existing DuckDB workgroup doesn't create the Athena service-linked role. Principals that create DuckDB workgroups, switch a workgroup to DuckDB, or run queries on DuckDB from an engine version 3 workgroup need it if the role doesn't exist yet. For more information, see [Athena service-linked role](duckdb-permissions.md#athena-duckdb-permissions-service-linked-role).  
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "RunQueriesAndStreamResultsInWorkgroup",
+      "Effect": "Allow",
+      "Action": [
+        "athena:StartQueryExecution",
+        "athena:StopQueryExecution",
+        "athena:GetQueryExecution",
+        "athena:GetQueryResults",
+        "athena:GetQueryResultStream",
+        "athena:GetWorkGroup"
+      ],
+      "Resource": "arn:aws:athena:us-east-1:111122223333:workgroup/{{my-duckdb-workgroup}}"
+    },
+    {
+      "Sid": "UseManagedQueryResultsKey",
+      "Effect": "Allow",
+      "Action": [
+        "kms:Decrypt",
+        "kms:GenerateDataKey",
+        "kms:DescribeKey"
+      ],
+      "Resource": "arn:aws:kms:us-east-1:111122223333:key/{{key-id}}"
+    }
+  ]
+}
+```
+In this policy, replace the following placeholders:  
++ `{{my-duckdb-workgroup}}` – the name of your DuckDB workgroup.
++ `{{key-id}}` – the ID of the AWS KMS customer managed key that the workgroup uses to encrypt managed query results.
++ The Region (`us-east-1`) and account ID (`111122223333`) – your workgroup's Region and your AWS account ID.

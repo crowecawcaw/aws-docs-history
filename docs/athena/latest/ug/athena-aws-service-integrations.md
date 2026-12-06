@@ -82,7 +82,7 @@ Reference topic: [Actions for Amazon Athena](https://docs.aws.amazon.com/IAM/lat
 You can use Athena API actions in IAM permission policies. For more information, see [Actions for Amazon Athena](https://docs.aws.amazon.com/IAM/latest/UserGuide/list_amazonathena.html) and [Identity and access management in Athena](security-iam-athena.md).
 
 **AWS Quick**  
-Reference topic: [Connect to Amazon Athena with ODBC and JDBC drivers](athena-bi-tools-jdbc-odbc.md)  
+Reference topic: [Use Athena drivers and extensions](athena-bi-tools-jdbc-odbc.md)  
 Athena integrates with AWS Quick for easy data visualization. You can use Athena to generate reports or to explore data with business intelligence tools or SQL clients connected with a JDBC or an ODBC driver. For more information about Quick, see [What is AWS Quick](https://docs.aws.amazon.com/quicksight/latest/user/welcome.html) in the *AWS Quick User Guide*. For information about using JDBC and ODBC drivers with Athena, see [Connecting to Amazon Athena with ODBC and JDBC Drivers](athena-bi-tools-jdbc-odbc.md).
 
 **Amazon S3 Inventory**  

@@ -1,8 +1,8 @@
 
 
-# Use Athena SQL
+# Use Athena v3
 
-You can use Athena SQL to query your data in-place in Amazon S3 using the [AWS Glue Data Catalog](data-sources-glue.md), [an external Hive metastore](connect-to-data-source-hive.md), or [federated queries](federated-queries.md) using a variety of [prebuilt connectors](connectors-available.md) to other data sources.
+You can use Athena engine version 3 to query your data in-place in Amazon S3 using the [AWS Glue Data Catalog](data-sources-glue.md), [an external Hive metastore](connect-to-data-source-hive.md), or [federated queries](federated-queries.md) using a variety of [prebuilt connectors](connectors-available.md) to other data sources.
 
 You can also:
 + Connect to business intelligence tools and other applications using [Athena's JDBC and ODBC drivers](https://docs.aws.amazon.com/athena/latest/ug/athena-bi-tools-jdbc-odbc.html). 
@@ -17,7 +17,6 @@ You can also:
 + [Understanding tables, databases, and data catalogs in Athena](understanding-tables-databases-and-the-data-catalog.md)
 + [Get started](getting-started.md)
 + [Connect to data sources](work-with-data-stores.md)
-+ [Connect to Amazon Athena with ODBC and JDBC drivers](athena-bi-tools-jdbc-odbc.md)
 + [Create databases and tables](work-with-data.md)
 + [Create a table from query results (CTAS)](ctas.md)
 + [Use SerDes](serde-reference.md)

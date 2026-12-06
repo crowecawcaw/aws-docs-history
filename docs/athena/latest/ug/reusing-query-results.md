@@ -39,7 +39,7 @@ When using the query result reuse feature, keep in mind the following points:
 + Potentially stale results can be returned. Athena does not check for changes in source data until the maximum reuse age that you specify has been reached.
 + If multiple results are available for reuse, Athena uses the latest result.
 + Queries that use non-deterministic operators or functions like `rand()` or `shuffle()` do not use cached results. For example, `LIMIT` without `ORDER BY` is non-deterministic and not cached, but `LIMIT` with `ORDER BY` is deterministic and is cached.
-+ To use the query result reuse feature with JDBC, the minimum required driver version is 2.0.34.1000. For ODBC, the minimum required driver version is 1.1.19.1002. For driver download information, see [Connect to Amazon Athena with ODBC and JDBC drivers](athena-bi-tools-jdbc-odbc.md).
++ To use the query result reuse feature with JDBC, the minimum required driver version is 2.0.34.1000. For ODBC, the minimum required driver version is 1.1.19.1002. For driver download information, see [Use Athena drivers and extensions](athena-bi-tools-jdbc-odbc.md).
 + Query result reuse is not supported for queries that use more than one data catalog. 
 +  Query result reuse is not supported for queries that include more than 20 tables.
 + For query strings under 100 KB in size, differences in comments and white space are ignored, and `INNER JOIN` and `JOIN` are treated as equivalents for the purposes of reusing results. Query strings larger than 100 KB must be an exact match to reuse results.

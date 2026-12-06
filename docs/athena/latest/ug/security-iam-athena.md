@@ -26,6 +26,7 @@ The following topics provide more information about permissions for specific are
 + [Access to workgroups and tags](workgroups-access.md)
 + [Use IAM policies to control workgroup access](workgroups-iam-policy.md)
 + [IAM Identity Center enabled workgroups](workgroups-identity-center.md)
++ [Identity propagation with workgroups](security-identity-propagation-workgroups.md)
 + [Configure minimum encryption](workgroups-minimum-encryption.md)
 + [Configure access to prepared statements](security-iam-athena-prepared-statements.md)
 + [Use CalledVia context keys](security-iam-athena-calledvia.md)

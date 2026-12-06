@@ -21,6 +21,7 @@ For more information about running the Java code examples in this section, see t
 These samples use constants (for example, `ATHENA_SAMPLE_QUERY`) for strings, which are defined in an `ExampleConstants.java` class declaration. Replace these constants with your own strings or defined constants.
 
 **Topics**
++ [SDK and CLI request format](sdk-request-format.md)
 + [Constants](constants.md)
 + [Create a client to access Athena](create-a-client-to-access-athena.md)
 + [Start query execution](start-query-execution.md)

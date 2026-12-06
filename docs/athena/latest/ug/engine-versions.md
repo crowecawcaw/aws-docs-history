@@ -6,6 +6,7 @@ Athena occasionally releases a new engine version to provide improved performanc
 
 Engine versioning is configured per [workgroup](workgroups-manage-queries-control-costs.md). You can use workgroups to control which query engine your queries use and whether to let Athena automatically upgrade your workgroups. The query engine that is in use is shown in the query editor, on the workgroup details page, and is available through the Athena APIs.
 + By default, workgroups are configured to auto upgrade. When a workgroup is set to auto upgrade, Athena upgrades the workgroup for you unless it finds incompatibilities.
++ Automatic upgrade doesn't move a workgroup to DuckDB. To use DuckDB, choose it as the workgroup's engine version, or run individual queries on it. For more information, see [Workgroups and query controls](duckdb-workgroups.md).
 + If you configure a workgroup to use a given version, Athena will not change the version of the workgroup. 
 
 In both cases, Athena upgrades your workgroups when a version is no longer available. Athena notifies you through [AWS Health Dashboard](https://aws.amazon.com/premiumsupport/technology/personal-health-dashboard/) regarding when an engine version will no longer be offered. Your Health Dashboard notifies you about events that can affect your AWS services or account. For more information about AWS Health Dashboard, see [Getting started with the AWS Health Dashboard](https://docs.aws.amazon.com/health/latest/ug/getting-started-phd.html).

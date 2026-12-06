@@ -6,11 +6,11 @@
 
 With [IAM Identity Center](https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html), you can manage sign-in security for your workforce identities, also known as workforce users. IAM Identity Center provides one place where you can create or connect workforce users and centrally manage their access across all their AWS accounts and applications. You can use multi-account permissions to assign these users access to AWS accounts. You can use application assignments to assign your users access to IAM Identity Center enabled applications, cloud applications, and customer Security Assertion Markup Language (SAML 2.0) applications. For more information, see [Trusted identity propagation across applications](https://docs.aws.amazon.com/singlesignon/latest/userguide/trustedidentitypropagation.html) in the *AWS IAM Identity Center User Guide*.
 
-Athena SQL support for trusted identity propagation is available in both EMR Studio and SageMaker Unified Studio. Each platform provides specific interfaces for using TIP with Athena. 
+Athena SQL support for trusted identity propagation is available in both EMR Studio and SageMaker Unified Studio. Each platform provides specific interfaces for using trusted identity propagation with Athena.
 
 When using Athena SQL in EMR Studio with IAM Identity Center identities, you have two workgroup options:
-+ **Regular WorkGroups** – No user/group assignments needed.
-+ **IAM Identity Center enabled workgroups** – Requires assigning users/groups through IAM Identity Center console or API.
++ **IAM workgroups** – No user or group assignments needed.
++ **IAM Identity Center enabled workgroups** – Require assigning users or groups through the IAM Identity Center console or API.
 
 For both options, you can run queries using the Athena SQL interface in EMR Studio with IAM Identity Center enabled. 
 
@@ -19,7 +19,7 @@ For both options, you can run queries using the Athena SQL interface in EMR Stud
 
 When you use Trusted identity propagation with Amazon Athena, consider the following points:
 + You cannot change the authentication method for the workgroup after the workgroup is created.
-  + Existing Athena SQL workgroups cannot be modified to support IAM Identity Center enabled workgroups. Existing Athena SQL workgroups can propagate identity to downstream services.
+  + Existing Athena SQL workgroups cannot be modified to support IAM Identity Center enabled workgroups. For how identity propagation works across Athena workgroup types, see [Identity propagation with Athena workgroups](security-identity-propagation-workgroups.md).
   + IAM Identity Center enabled workgroups cannot be modified to support resource-level IAM permissions or identity based IAM policies.
 + To access Trusted identity propagation enabled workgroups, IAM Identity Center users must be assigned to the `IdentityCenterApplicationArn` that is returned by the response of the Athena [GetWorkGroup](https://docs.aws.amazon.com/athena/latest/APIReference/API_GetWorkGroup.html) API action.
 + Amazon S3 Access Grants must be configured to use Trusted identity propagation identities. For more information, see [S3 Access Grants and corporate directory identities](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-directory-ids.html) in the *Amazon S3 User Guide*.
@@ -30,32 +30,10 @@ When you use Trusted identity propagation with Amazon Athena, consider the follo
 + Trusted identity propagation is not compatible with the following Athena features.
   + `aws:CalledVia` context keys for IAM Identity Center enabled workgroups.
   + Athena for Spark workgroups.
-  + Federated access to the Athena API.
+  + Federated access to the Athena API, for IAM Identity Center enabled workgroups.
   + Federated access to Athena using Lake Formation and the Athena JDBC and ODBC drivers.
-+ You can use Trusted identity propagation with Athena only in the following AWS Regions: 
-  + `us-east-2` – US East (Ohio)
-  + `us-east-1` – US East (N. Virginia)
-  + `us-west-1` – US West (N. California)
-  + `us-west-2` – US West (Oregon)
-  + `af-south-1` – Africa (Cape Town)
-  + `ap-east-1` – Asia Pacific (Hong Kong)
-  + `ap-southeast-3` – Asia Pacific (Jakarta)
-  + `ap-south-1` – Asia Pacific (Mumbai)
-  + `ap-northeast-3` – Asia Pacific (Osaka)
-  + `ap-northeast-2` – Asia Pacific (Seoul)
-  + `ap-southeast-1` – Asia Pacific (Singapore)
-  + `ap-southeast-2` – Asia Pacific (Sydney)
-  + `ap-northeast-1` – Asia Pacific (Tokyo)
-  + `ca-central-1` – Canada (Central)
-  + `eu-central-1` – Europe (Frankfurt)
-  + `eu-central-2` – Europe (Zurich)
-  + `eu-west-1` – Europe (Ireland)
-  + `eu-west-2` – Europe (London)
-  + `eu-south-1` – Europe (Milan)
-  + `eu-west-3` – Europe (Paris)
-  + `eu-north-1` – Europe (Stockholm)
-  + `me-south-1` – Middle East (Bahrain)
-  + `sa-east-1` – South America (São Paulo)
+
+  For an overview of how identity propagation differs across Athena workgroup types, see [Identity propagation with Athena workgroups](security-identity-propagation-workgroups.md).
 
 ## Required permissions
 <a name="workgroups-identity-center-required-permissions"></a>

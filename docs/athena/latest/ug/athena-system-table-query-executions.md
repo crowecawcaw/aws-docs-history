@@ -9,7 +9,15 @@ Query metadata is written when a query reaches a final state (`SUCCEEDED`, `FAIL
 ## Table location
 <a name="athena-system-table-query-executions-location"></a>
 
-System tables are queried like any other S3 Tables. Here is an example of a query using the fully qualified name of the `query_executions` table:
+Athena stores the `query_executions` table in the `metadata` namespace of an S3 Tables bucket named `aws-athena` in your account and Region, organized as follows:
+
+```
+aws-athena/                          # S3 Tables bucket (one per account per Region)
+  +-- metadata/                      # Namespace
+      +-- query_executions/           # Table
+```
+
+You can query the table like any other S3 table. The following SQL query uses its fully qualified name:
 
 ```sql
 SELECT * FROM "s3tablescatalog/aws-athena"."metadata"."query_executions" LIMIT 10
@@ -40,7 +48,7 @@ The following table describes the columns in the `query_executions` system table
 | statement\_type\_enum | string | High-level statement type: DDL, DML, or UTILITY. | 
 | statement\_subtype\_enum | string | Specific statement kind: SELECT, CREATE\_TABLE\_AS\_SELECT, INSERT, UNLOAD, CREATE\_TABLE, DROP\_TABLE, and others. | 
 | data\_scanned\_size | long | Bytes of source data scanned. Used to calculate cost in Athena engine version 3. Zero for DDL, cached results, and queries that failed before scanning. | 
-| dpu\_count | double | DPUs allocated for queries that run in capacity reservations (Athena engine version 3). NULL otherwise. | 
+| dpu\_count | double | DPUs allocated for queries that run in capacity reservations (Athena engine version 3). NULL for queries that run on DuckDB and for queries that don't run in capacity reservations. | 
 | total\_execution\_duration | long | Total wall-clock time from submission to completion, in milliseconds. | 
 | engine\_execution\_duration | long | Time the query engine spent executing, in milliseconds. Excludes queue, planning, and service processing time. | 
 | query\_planning\_duration | long | Time spent planning query execution, in milliseconds. High values indicate too many partitions or complex queries. | 

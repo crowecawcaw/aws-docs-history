@@ -10,4 +10,6 @@ You should allow only encrypted connections over HTTPS (TLS) using the [`aws:Sec
 
 Query results that stream to JDBC or ODBC clients are encrypted using TLS. For information about the latest versions of the JDBC and ODBC drivers and their documentation, see [Connect to Amazon Athena with JDBC](connect-with-jdbc.md) and [Connect to Amazon Athena with ODBC](connect-with-odbc.md).
 
+When you read managed query results with `GetQueryResultStream`, Athena returns them as a zstd-compressed Apache Arrow IPC stream encrypted in transit with TLS. For information about the permissions that this operation requires, see [IAM permissions for DuckDB](duckdb-permissions.md#athena-duckdb-permissions-iam-permissions). For the TLS versions and cipher suites that clients must support, see [Infrastructure security in Athena](security-infrastructure.md).
+
 For Athena federated data source connectors, support for encryption in transit using TLS depends on the individual connector. For information, see the documentation for the individual [data source connectors](connectors-available.md).

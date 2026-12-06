@@ -19,10 +19,25 @@ Describes Amazon Athena features, improvements, and bug fixes by release date.
 ## Athena release notes for 2026
 <a name="release-notes-2026"></a>
 
-### November 20, 2026
-<a name="release-note-2026-11-20"></a>
+### December 1, 2026
+<a name="release-note-2026-12-01"></a>
 
-AWS releases Amazon Athena ODBC driver version 2.6.0.0. This release adds support for all ODBC interval C types and fixes interval reads, metadata sizes, and SQLSTATEs to follow the ODBC specification. Some interval reads return different results. Review the interval read changes in the release notes before you upgrade. This driver version is available in all AWS Regions where Athena is supported. For more information about this version of the driver, see [Amazon Athena ODBC 2.x release notes](odbc-v2-driver-release-notes.md). To download the ODBC 2.x driver, see [ODBC 2.x driver download](odbc-v2-driver.md#odbc-v2-driver-download).
+Published on 2026-12-01
+
+**Amazon Athena, powered by DuckDB (Preview)** is now available. Athena can run your SQL queries on DuckDB, the open-source analytical database, with queries that are fast, low cost, scalable, and interoperable with open standards. For more information, see [Use Amazon Athena, powered by DuckDB](use-duckdb.md).
+
+This release includes the following features.
++ **DuckDB's SQL dialect** – Write queries in DuckDB's SQL dialect, with features such as `GROUP BY ALL`, `QUALIFY`, and `PIVOT`. For more information, see [SQL reference](duckdb-sql-reference.md).
++ **Distributed query processing** – Athena automatically scales each query based on query complexity and data size. Simpler queries run on a single worker, and Athena distributes larger, more complex queries across many workers. For more information, see [How DuckDB works on Athena](duckdb-how-it-works.md).
++ **Athena extension for DuckDB** – Run queries on Athena from a local DuckDB client, and join the results with local data. When you connect to Athena, your existing data is available to query. For more information, see [Connect to Athena with the DuckDB extension](connect-with-duckdb-extension.md).
++ **Apache Arrow result streaming** – The new `GetQueryResultStream` API streams query results in Apache Arrow format, so that applications and agents read results as they arrive with no conversion step. For more information, see [Work with query results](duckdb-query-results.md).
++ **ADBC driver** – The new Athena Arrow Database Connectivity (ADBC) driver returns results in Apache Arrow format to ADBC-compatible applications and tools. For more information, see [Connect to Amazon Athena with ADBC](connect-with-adbc.md).
++ **JDBC and ODBC drivers** – The new Athena JDBC 4.x and ODBC 4.x drivers support DuckDB workgroups. For more information, see [Use Athena drivers and extensions](athena-bi-tools-jdbc-odbc.md).
++ **Apache Iceberg v3 tables** – Query Apache Iceberg v3 tables, including Amazon S3 Tables. Iceberg v3 support includes deletion vectors, the `VARIANT` data type, row lineage, default column values, and nanosecond timestamps. For more information, see [Table formats, file formats, and SerDes in DuckDB](duckdb-data-formats.md).
++ **Migration from Athena engine version 3** – The migration agent finds queries that need changes, explains why, and helps you rewrite them in DuckDB's SQL dialect. You can use it from the Athena console, the Athena API, or a Model Context Protocol (MCP) server. For more information, see [Migrate from Athena engine version 3 to DuckDB](duckdb-migration-agent.md).
++ **Trusted identity propagation** – Athena now supports trusted identity propagation with IAM federation and the IAM Identity Center simplified experience, requiring no additional configuration in Athena workgroups, on both DuckDB and Athena engine version 3. For more information, see [Use IAM Identity Center enabled Athena workgroups](workgroups-identity-center.md).
+
+The preview is available in the US East (N. Virginia), US East (Ohio), US West (Oregon), Europe (Ireland), and Asia Pacific (Tokyo) Regions. To get started, create a DuckDB workgroup or switch an existing one, and then run queries from the Athena console, the AWS CLI and SDKs, SageMaker Unified Studio, the Athena extension for DuckDB, or the ADBC, JDBC, and ODBC drivers.
 
 ### November 6, 2026
 <a name="release-note-2026-11-06"></a>

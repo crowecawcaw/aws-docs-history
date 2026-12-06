@@ -2,6 +2,8 @@
 
 # Use Trusted identity propagation with Amazon Athena drivers
 
+This topic describes how to use trusted identity propagation with IAM Identity Center with the Amazon Athena JDBC and ODBC drivers and with IAM workgroups. For an overview of how identity propagation differs across Athena workgroup types, see [Identity propagation with Athena workgroups](security-identity-propagation-workgroups.md). For trusted identity propagation with IAM federation, see [Trusted identity propagation for IAM federation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation.html) in the *IAM User Guide*.
+
 Trusted identity propagation provides a new authentication option for organizations that want to centralize data permissions management and authorize requests based on their IdP identity across service boundaries. With IAM Identity Center, you can configure an existing IdP to manage users and groups and use AWS Lake Formation to define fine-grained access control permissions on catalog resources for these IdP identities. Athena supports identity propagation when querying data to audit data access by IdP identities to help your organization meet their regulatory and compliance requirements.
 
 You can now connect to Athena using Java Database Connectivity (JDBC) or Open Database Connectivity (ODBC) drivers with single sign-on capabilities through IAM Identity Center. When you access Athena from tools like PowerBI, Tableau, or DBeaver, your identity and permissions automatically propagate to Athena through IAM Identity Center. This means your individual data access permissions are enforced directly when querying data, without requiring separate authentication steps or credential management.

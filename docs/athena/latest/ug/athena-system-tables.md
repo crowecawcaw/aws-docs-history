@@ -4,7 +4,7 @@
 
 With *system tables for Amazon Athena*, your usage data is automatically stored in tables that you can query for observability, cost analysis, auditing, and governance. Athena system tables are stored as fully managed [Amazon S3 Tables](https://aws.amazon.com/s3/features/tables/), using [Apache Iceberg](https://aws.amazon.com/what-is/apache-iceberg/) format, allowing you to query them with Athena, [DuckDB](https://duckdb.org), [Amazon Redshift](https://aws.amazon.com/redshift/), or any other engine that is compatible with Apache Iceberg. You can also use AI agent skills to get insights from your system table data by asking questions in natural language, without writing SQL. For more information, see [System table skills for AWS Agent Toolkit](https://github.com/aws/agent-toolkit-for-aws/tree/main/skills/specialized-skills/system-table-skills) on the GitHub website.
 
-When you enable this feature, it covers all workgroups in your account, including workgroups that you create after you enable it. As new system tables become available, they are included automatically. Athena manages the tables for you, including schema definition, partitioning, compaction, and snapshot maintenance, so there is no infrastructure to build or maintain. You control how long data is retained by configuring record expiration through S3 Tables.
+When you enable this feature, it covers all workgroups in your account, including workgroups that you create after you enable it. As new system tables that Athena creates become available, they are included automatically. The `work_groups` table (Preview) is created by the AWS Glue Data Catalog and is enabled separately. For more information, see [work\_groups (Preview)](athena-system-table-work-groups.md). Athena manages the tables that it creates for you, including schema definition, partitioning, compaction, and snapshot maintenance, so there is no infrastructure to build or maintain. You control how long data is retained by configuring record expiration through S3 Tables.
 
 This feature supports the following:
 + **Analyze usage without extract, transform, and load (ETL)**. Search, filter, aggregate, and join across your usage data directly, without building or maintaining custom pipelines.
@@ -24,26 +24,29 @@ This feature supports the following:
 + [Billing](#athena-system-tables-billing)
 + [Considerations and limitations](#athena-system-tables-considerations)
 + [query\_executions](athena-system-table-query-executions.md)
++ [work\_groups (Preview)](athena-system-table-work-groups.md)
 
 ## How it works
 <a name="athena-system-tables-how-it-works"></a>
 
 After you enable system tables through the [Athena console](https://console.aws.amazon.com/athena/), the [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html), or SDK, Athena writes usage data from all workgroups in your account and Region to Apache Iceberg tables stored in S3 Tables. Data is delivered in batches at a fixed frequency.
 
-System tables reside in your account, but Athena manages them, including the following:
+The `work_groups` table (Preview) is created and managed by the AWS Glue Data Catalog metadata export, not by Athena. For more information, see [Export metadata to S3 Tables](https://docs.aws.amazon.com/glue/latest/dg/catalog-export-s3-tables.html) in the *AWS Glue Developer Guide*.
+
+The system tables that Athena creates reside in your account, and Athena manages them, including the following:
 + Creating the S3 Tables bucket, namespace, and tables in your account.
 + Defining and evolving the table schemas.
 + Writing data in Apache Iceberg format.
 + Compacting data and maintaining snapshots, using the built-in S3 Tables compaction feature.
 
-Because Athena manages system tables, you cannot insert, update, or delete individual rows. You control read access to the tables and manage data retention through S3 Tables record expiration.
+System table data is immutable. You cannot insert, update, or delete individual rows. You control read access to the tables, and you manage data retention for the tables that Athena creates through S3 Tables record expiration.
 
-Only completed activity is delivered. In-flight activity is not written. Once a row has been written to a system table, it will not be updated. The delivered data is immutable.
+For the tables that Athena creates, only completed activity is delivered. In-flight activity is not written. Once a row has been written to a system table, it will not be updated.
 
 ### Storage location
 <a name="athena-system-tables-storage-location"></a>
 
-Athena stores your system table data in an S3 Tables bucket named `aws-athena` in your account and Region. The data is organized as follows:
+Athena stores the `query_executions` table in an S3 Tables bucket named `aws-athena` in your account and Region. The data is organized as follows:
 
 ```
 aws-athena/                          # S3 Tables bucket (one per account per Region)
@@ -51,10 +54,24 @@ aws-athena/                          # S3 Tables bucket (one per account per Reg
       +-- query_executions/           # Table
 ```
 
-You can query a system table using its fully qualified name, like this:
+You can query the `query_executions` table using its fully qualified name, like this:
 
 ```sql
 SELECT * FROM "s3tablescatalog/aws-athena"."metadata"."query_executions"
+```
+
+The AWS Glue Data Catalog stores the `work_groups` table (Preview) in an S3 Tables bucket named `aws-catalog` in your account and Region. The data is organized as follows:
+
+```
+aws-catalog/                         # S3 Tables bucket (one per account per Region)
+  +-- athena/                        # Namespace
+      +-- work_groups/                # Table (Preview)
+```
+
+You can query the `work_groups` table using its fully qualified name, like this:
+
+```sql
+SELECT * FROM "s3tablescatalog/aws-catalog"."athena"."work_groups"
 ```
 
 ## Supported system tables
@@ -62,11 +79,14 @@ SELECT * FROM "s3tablescatalog/aws-athena"."metadata"."query_executions"
 
 The following system tables are available:
 + [query\_executions](athena-system-table-query-executions.md)
++ [work\_groups (Preview)](athena-system-table-work-groups.md) (Preview), created by the AWS Glue Data Catalog.
 
 ## Enabling system tables
 <a name="athena-system-tables-enabling"></a>
 
 Athena system tables are an opt-in feature managed at the account and Region level. When you enable system tables, Athena provisions an S3 Tables bucket and namespace in your account, and usage data is published for all your current and future resources.
+
+This section applies to system tables that Athena creates, such as `query_executions`. To enable the `work_groups` table (Preview), see [Export metadata to S3 Tables](https://docs.aws.amazon.com/glue/latest/dg/catalog-export-s3-tables.html) in the *AWS Glue Developer Guide*.
 
 ### Using the console
 <a name="athena-system-tables-enabling-console"></a>
@@ -362,6 +382,8 @@ You govern access to system table data. Athena does not apply read permissions o
 
 ## Delivery and lifecycle behavior
 <a name="athena-system-tables-lifecycle"></a>
+
+The following behavior applies to the system tables that Athena creates, such as `query_executions`. The `work_groups` table (Preview) is delivered by the AWS Glue Data Catalog metadata export instead.
 + **Delivery frequency**. Data is delivered in batches at a fixed frequency.
 + **Exactly-once delivery**. Each record appears exactly once. Re-enabling the feature does not create duplicates.
 + **Enable, disable, re-enable**. While system tables are disabled (through the console or `DeleteSystemTableConfiguration`), no data is captured for that period. Re-enabling (through the console or `CreateSystemTableConfiguration`) resumes delivery going forward. The gap period is not backfilled.
@@ -389,5 +411,6 @@ You govern access to system table data. Athena does not apply read permissions o
 <a name="athena-system-tables-considerations"></a>
 + Athena system tables are supported within a single AWS account and a single AWS Region. Cross-account and cross-Region consolidation is not supported.
 + Delivered data is immutable. You cannot insert, update, or delete individual rows.
-+ No default retention is set. You must configure record expiration through S3 Tables to manage storage costs.
++ For the tables that Athena creates, no default retention is set. You must configure record expiration through S3 Tables to manage storage costs.
 + Querying system tables requires integrating the S3 Tables bucket with AWS Glue Data Catalog.
++ The `work_groups` table is in Preview and covers DuckDB workgroups only.
