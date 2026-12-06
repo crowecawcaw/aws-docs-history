@@ -42,7 +42,7 @@ When you return to the legacy experience:
 + **The change affects new sign-in sessions only.** Sessions vended while the simplified experience was enabled, and existing user sign-ins that are already using the simplified experience, continue to use it until they end. Legacy behavior applies only to fresh sign-in sessions created after you switch back.
 + Those new sessions enforce OAuth scopes again.
 + IAM Identity Center keeps the application registrations, user and group assignments, and OAuth scopes that you configured before you turned on the simplified experience. They apply again when you switch back.
-+ You lose access to capabilities available only through the simplified experience (identity propagation for IAM roles created from permission sets, and newer service features that only support the simplified experience) until you turn it on again. 
++ You lose access to capabilities available only through the simplified experience (identity propagation for IAM roles created from permission sets, and newer service features that only support the simplified experience) until you turn it on again. For the services that support the simplified experience, see [Analytics and storage services that support the simplified experience](simplified-tip-overview.md#simplified-tip-supported-services).
 
 For the AWS managed applications that support the legacy experience of trusted identity propagation, see the trusted identity propagation column in [AWS managed applications that you can use with IAM Identity Center](awsapps-that-work-with-identity-center.md).
 

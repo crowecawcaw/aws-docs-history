@@ -13,7 +13,7 @@ Before you can get started with this tutorial, you'll need to complete the follo
 
 1. [Provision the users and groups from your source of identities into IAM Identity Center](tutorials.md).
 
-1. [Confirm that user background sessions are enabled](user-background-sessions.md) in the IAM Identity Center console. By default, user background sessions are enabled and the session duration is set to 7 days. You can change this duration.
+1. [Confirm that user background sessions are enabled](user-background-sessions.md) in the IAM Identity Center console. For new IAM Identity Center instances, user background sessions are turned on by default and the session duration is set to 7 days. For other instances, turn on user background sessions. You can change this duration.
 
 To set up trusted identity propagation from SageMaker Studio, the SageMaker Studio administrator must perform the following steps. 
 

@@ -22,6 +22,10 @@ To use trusted identity propagation, ensure your environment meets the following
   + Connect your existing identity provider to IAM Identity Center and provision your users and groups into IAM Identity Center. For more information, see [IAM Identity Center identity source tutorials](tutorials.md).
 + In the legacy experience, connect the AWS managed applications and services in your trusted identity propagation use case to IAM Identity Center. To use trusted identity propagation, AWS managed applications must be connected to IAM Identity Center.
 
+  In contrast, the simplified experience only requires an IAM Identity Center integration for the customer managed or AWS managed entry point applications that users sign in to.
+
+  For more details, see [Prerequisites and considerations for the simplified experience](simplified-tip-prerequisites.md).
+
 ## Considerations
 <a name="trustedidentitypropagation-considerations"></a>
 

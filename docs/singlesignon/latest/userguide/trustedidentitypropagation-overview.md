@@ -22,7 +22,7 @@ With trusted identity propagation, you can grant and audit access to AWS resourc
 ## Getting started
 <a name="tip-get-started"></a>
 
-As of November 23, 2026, you can turn on the simplified experience for trusted identity propagation. The simplified experience reduces the configuration setup for identity propagation. You no longer need to configure OAuth scopes or add the `sts:SetContext` permission to role trust policies. The same identity context, including the username sourced from your identity provider, is carried on every IAM Identity Center federation access path. You can use the username in IAM policy conditions and in AWS CloudTrail searches. This identity context is now available across more than 250 AWS services. For details, see [Simplified experience for trusted identity propagation](simplified-tip-overview.md).
+As of November 23, 2026, you can turn on the simplified experience for trusted identity propagation. The simplified experience reduces the configuration setup for identity propagation. You no longer need to configure OAuth scopes or add the `sts:SetContext` permission to role trust policies. The same identity context, including the username sourced from your identity provider, is carried on every IAM Identity Center federation access path. You can use the username in IAM policy conditions and in AWS CloudTrail searches. For details, see [Simplified experience for trusted identity propagation](simplified-tip-overview.md).
 
 ## How trusted identity propagation works
 <a name="how-tip-works"></a>
