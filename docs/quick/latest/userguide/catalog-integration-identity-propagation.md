@@ -16,4 +16,4 @@ If you do not enable identity propagation, you can manage data permissions manua
 
 The following identity propagation methods are available:
 + **AWS Glue Data Catalog** – Trusted identity propagation through AWS IAM Identity Center and Lake Formation. For setup instructions, see [Setting up trusted identity propagation for AWS Glue Data Catalog](catalog-integration-glue-tip.md).
-+ **Databricks Unity Catalog** – OAuth 3LO (three-legged OAuth) with end-user identities. For setup instructions, see [Setting up identity enforcement with Databricks 3LO](catalog-integration-databricks-3lo.md).
++ **Databricks Unity Catalog** – OAuth 3LO (three-legged OAuth) with end-user identities. For setup instructions, see [Connecting to Databricks using 3LO](catalog-integration-databricks-3lo.md).

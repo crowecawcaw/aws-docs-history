@@ -5,7 +5,7 @@
 With the Google Calendar connector, you can access Google Calendar directly in AWS Quick through natural language. You can create and update events, check availability, manage calendars, and organize attendees without leaving AWS Quick.
 
 AWS Quick supports multiple authentication methods for Google Calendar. Choose the method that best fits your organization's security requirements.
-+ **Default OAuth app** – Uses an AWS-managed OAuth application. No additional credentials are needed. You authenticate directly with your Google account.
++ **Default OAuth app** – Uses an OAuth application managed by AWS. No additional credentials are needed. You authenticate directly with your Google account.
 + **Custom OAuth app** – Uses a customer-managed OAuth client created in the Google Cloud Console. This option gives your organization full control over the OAuth configuration.
 
 For more information about the authentication methods that AWS Quick supports, see [Authentication methods](quick-action-auth.md).
@@ -21,12 +21,12 @@ Make sure that you have the following before you set up the integration.
 ## Configuring Google Cloud
 <a name="google-calendar-source-setup"></a>
 
-If you are using **Default OAuth app** authentication, skip this section and go to [Setting up the connector in AWS Quick](#google-calendar-quicksuite-setup).
+If you are using **Default OAuth app** authentication, skip this section and see [Setting up the connector in AWS Quick](#google-calendar-quicksuite-setup).
 
 For Custom OAuth app authentication, complete the following steps in the Google Cloud Console before you configure AWS Quick. When you enable the API in step 3, search for and enable the **Google Calendar API**.
 
 ### Create an OAuth client in Google Cloud Console
-<a name="w2aac47c25c30d113c13b7"></a>
+<a name="w2aac47c25c30d125c13b7"></a>
 
 Create an OAuth client in the Google Cloud Console to get the client credentials that you need for AWS Quick. For more information, see [Using OAuth 2.0 to Access Google APIs](https://developers.google.com/identity/protocols/oauth2) on the Google website.
 
@@ -76,27 +76,29 @@ The `openid` and `email` scopes are automatically included in the OAuth consent 
 ## Setting up the connector in AWS Quick
 <a name="google-calendar-quicksuite-setup"></a>
 
-### Connect from the Available tab
+### Connect from Browse all
 <a name="google-calendar-quick-connect"></a>
 
-If you want to use Default OAuth app authentication, you can connect directly from the **Available** tab without additional configuration.
+If you want to use Default OAuth app authentication, you can connect directly from **Browse all** without additional configuration.
 
-1. In the AWS Quick console, choose **Connectors**.
+1. In the AWS Quick console, choose **Customize**, and then choose the **Connectors** tab.
 
-1. On the **Available** tab, find **Google Calendar** and choose **Connect**.
+1. Choose **Browse all**.
+
+1. Find **Google Calendar**, and then choose the add icon (**\+**).
 
 1. Complete the Google sign-in flow and grant the requested permissions.
 
-To configure a connector with Custom OAuth app instead, use the **Create for your team** tab as described below.
+To configure a connector with Custom OAuth app instead, create a cloud connector, as described in the following section.
 
-### Create from the Create for your team tab
+### Create a cloud connector
 <a name="google-calendar-full-setup"></a>
 
 After you complete any required Google Cloud configuration, create the connector in AWS Quick.
 
-1. In the AWS Quick console, choose **Connectors**.
+1. In the AWS Quick console, choose **Customize**, and then choose the **Connectors** tab.
 
-1. Choose the **Create for your team** tab.
+1. Choose **Create**, and then choose **Cloud connector**.
 
 1. Find and choose **Google Calendar**.
 **Note**  
@@ -107,20 +109,25 @@ If a Google Calendar connector already exists, a dialog appears with your existi
 1. For **Connection type**, choose **Public network**.
 
 1. For **OAuth Configuration**, choose one of the following authentication methods and configure the required fields.
+   + For **Default OAuth app**:
 
-   1. For **Default OAuth app**:
-
-      No additional credentials are needed. Choose **Next** to continue.
-
-   1. For **Custom OAuth app**, configure the following fields:
-      + **Base URL** (Optional) – The Google Calendar API base URL. Example: `https://www.googleapis.com/calendar`
-      + **Client ID** – The client ID from your Google Cloud OAuth client.
-      + **Client secret** – The client secret from your Google Cloud OAuth client.
-      + **Token URL** – The token endpoint. Example: `https://oauth2.googleapis.com/token`
-      + **Authorization URL** – The authorization endpoint. Example: `https://accounts.google.com/o/oauth2/v2/auth`
-      + **Redirect URL** – Pre-filled with the AWS Quick callback URL.
+     No additional credentials are needed. Choose **Next** to continue.
+   + For **Custom OAuth app**, configure the following fields:
+     + **Base URL** (Optional) – The Google Calendar API base URL. Example: `https://www.googleapis.com/calendar`
+     + **Client ID** – The client ID from your Google Cloud OAuth client.
+     + **Client secret** – The client secret from your Google Cloud OAuth client.
+     + **Token URL** – The token endpoint. Example: `https://oauth2.googleapis.com/token`
+     + **Authorization URL** – The authorization endpoint. Example: `https://accounts.google.com/o/oauth2/v2/auth`
+     + **Redirect URL** – Pre-filled with the AWS Quick callback URL.
 
 1. Choose **Next**.
+
+To finish, authorize and publish the connector as described in the following section.
+
+### Authorize and publish the connector
+<a name="google-calendar-full-setup-publish"></a>
+
+After you choose **Next**, an authorization window opens if your authentication method requires you to sign in.
 
 1. If you chose **Default OAuth app** or **Custom OAuth app**, a Google authorization window opens. Review the requested permissions and choose **Allow**.
 
@@ -168,7 +175,7 @@ The actions that you can use depend on the calendars accessible to the authentic
 To edit, share, or delete your connector, see [Managing existing integrations](integration-workflows.md#managing-existing-integrations).
 
 ### Common Google authentication issues
-<a name="w2aac47c25c30d113c19b5"></a>
+<a name="w2aac47c25c30d125c19b5"></a>
 + **Sign-in fails (Default OAuth app or Custom OAuth app)** – Verify that your Google account is active and that you can sign in to [the Google website](https://accounts.google.com) directly. For Custom OAuth app, confirm that the redirect URI in your Google Cloud OAuth client matches the AWS Quick callback URL.
 + **App blocked by administrator** – If your Google Workspace administrator restricts third-party app access, you might see an error when you attempt to sign in. Contact your Google Workspace administrator to allow the AWS Quick app.
 + **Invalid client credentials (Custom OAuth app)** – Verify that the Client ID and Client secret match the values in your Google Cloud OAuth client.
@@ -176,6 +183,7 @@ To edit, share, or delete your connector, see [Managing existing integrations](i
 + **Permissions revoked** – If you previously revoked AWS Quick access from your Google Account permissions settings, you need to re-authenticate by editing the connector and signing in again.
 + **Google API rate limiting** – Google might limit requests during high usage periods. If actions fail, retry after a few minutes.
 
-### Google Calendar-specific issues
+### Google Calendar API isn't enabled
 <a name="google-calendar-troubleshooting-service"></a>
-+ **Google Calendar API not enabled** – Verify that the Google Calendar API is enabled in your Google Cloud project under **APIs & Services**, **Library**.
+
+If actions fail, verify that the Google Calendar API is enabled in your Google Cloud project under **APIs & Services**, **Library**.

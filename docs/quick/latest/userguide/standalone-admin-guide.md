@@ -7,7 +7,7 @@ This section covers administration for AWS Quick Free, Plus, and Max accounts th
 **Topics**
 + [AWS Quick plans and pricing](standalone-plans.md)
 + [Upgrading your AWS Quick plan](standalone-upgrade.md)
-+ [Managing a AWS Quick Free or Plus account](standalone-admin.md)
++ [Managing a AWS Quick Free, Plus, or Max account](standalone-admin.md)
 + [Managing users in a AWS Quick Free or Plus account](standalone-users.md)
 + [Managing assets in a AWS Quick Free or Plus account](standalone-assets.md)
 + [Plan and billing for AWS Quick Free, Plus, and Max accounts](standalone-billing.md)

@@ -39,8 +39,8 @@ Secure authentication method for automated workflows. Requires OAuth configurati
 **Required parameters:**  
 + **Client ID** - SAP OAuth Client ID
 + **Client Secret** - SAP OAuth Client Secret
-+ **Token URL** - OAuth token endpoint (e.g., `https://hostname:port/sap/bc/sec/oauth2/token?sap-client=100`)
-+ **Domain URL** - SAP system API endpoint (e.g., `https://hostname:port/sap/opu/odata/sap/API_BUSINESS_PARTNER`)
++ **Token URL** - OAuth token endpoint (for example, `https://hostname:port/sap/bc/sec/oauth2/token?sap-client=100`)
++ **Domain URL** - SAP system API endpoint (for example, `https://hostname:port/sap/opu/odata/sap/API_BUSINESS_PARTNER`)
 
 **Basic Authentication**  
 Username and password authentication for direct SAP system access.  
@@ -60,7 +60,7 @@ Before using SAP workload integrations, ensure your SAP system is properly confi
 For OAuth 2.0 authentication:
 + Configure the OAuth authorization server with appropriate scopes
 + Verify OAuth is enabled for the service using transaction code `/IWFND/MAINT_SERVICE`
-+ Refer to SAP documentation for detailed OAuth 2.0 configuration: [OAuth 2.0 Configuration Guide](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fd0fc52fd22b45f29d274a7f8236e768/cdb122d5b0784c77bf1bcce17f730e74.html)
++ Refer to SAP documentation for detailed OAuth 2.0 configuration: [OAuth 2.0 Configuration Guide](https://help.sap.com/docs/ABAP_PLATFORM_NEW/fd0fc52fd22b45f29d274a7f8236e768/cdb122d5b0784c77bf1bcce17f730e74.html) on the SAP Help Portal
 
 #### SAP API activation
 <a name="sap-api-activation"></a>
@@ -68,7 +68,7 @@ For OAuth 2.0 authentication:
 Ensure the required SAP API services are active:
 + Activate the specific API service for your chosen SAP connector
 + Verify API service status in your SAP system
-+ Refer to SAP documentation for API activation: [SAP API Service Activation Guide](https://help.sap.com/doc/saphelp_nw75/7.5.5/en-US/1b/023c1cad774eeb8b85b25c86d94f87/frameset.htm)
++ Refer to SAP documentation for API activation: [SAP API Service Activation Guide](https://help.sap.com/doc/saphelp_nw75/7.5.5/en-US/1b/023c1cad774eeb8b85b25c86d94f87/frameset.htm) on the SAP Help Portal
 
 ### Available SAP workload integration types
 <a name="sap-integration-types"></a>
@@ -109,9 +109,9 @@ Prepare SAP user authentication credentials and ensure proper system access perm
 
 After preparing your SAP system configuration and authentication credentials, the setup process is similar for all SAP integration types. Choose between OAuth 2.0 or Basic Authentication based on your security requirements.
 
-1. In the AWS Quick console, choose **Connectors**.
+1. In the AWS Quick console, choose **Customize**, and then choose the **Connectors** tab.
 
-1. Choose the **Create for your team** tab.
+1. Choose **Create**, and then choose **Cloud connector**.
 
 1. Select one of the available SAP connectors:
    + **SAP Bill of Materials**
@@ -120,34 +120,26 @@ After preparing your SAP system configuration and authentication credentials, th
    + **SAP Physical Inventory Documents**
    + **SAP Product Master**
 
-1. Click **Add** (plus "\+" button).
-
-1. Fill in the name and description for your SAP integration.
+1. Choose the add icon (**\+**), and then fill in the name and description for your SAP integration.
 
 1. Choose the connection type for your integration.
 
 1. Configure authentication using one of the supported methods:
+   + <a name="sap-oauth-configuration"></a>**OAuth 2.0 configuration**
 
-   1. <a name="sap-oauth-configuration"></a>**OAuth 2.0 configuration**
+     For OAuth 2.0 authentication, provide:
+     + **Client ID** - Your SAP OAuth Client ID
+     + **Client Secret** - Your SAP OAuth Client Secret
+     + **Token URL** - OAuth token endpoint URL
+     + **Domain URL** - SAP system API endpoint URL
+   + <a name="sap-basic-auth-configuration"></a>**Basic Authentication configuration**
 
-      For OAuth 2.0 authentication, provide:
-      + **Client ID** - Your SAP OAuth Client ID
-      + **Client Secret** - Your SAP OAuth Client Secret
-      + **Token URL** - OAuth token endpoint URL
-      + **Domain URL** - SAP system API endpoint URL
+     For Basic Authentication, provide:
+     + **Username** - Your SAP system username
+     + **Password** - Your SAP system password
+     + **Domain URL** - SAP system API endpoint URL
 
-   1. <a name="sap-basic-auth-configuration"></a>**Basic Authentication configuration**
-
-      For Basic Authentication, provide:
-      + **Username** - Your SAP system username
-      + **Password** - Your SAP system password
-      + **Domain URL** - SAP system API endpoint URL
-
-1. Select **Create and continue**.
-
-1. Choose users to share the integration with.
-
-1. Click **Next**.
+1. Choose **Create and continue**. Choose users to share the integration with, and then choose **Next**.
 
 ### Expected results
 <a name="sap-integrations-setup-results"></a>
@@ -255,7 +247,7 @@ After you create your SAP workload integration, you can manage it through severa
 
 Follow these steps to modify your SAP workload integration settings.
 
-1. In the AWS Quick console, choose **Connectors**.
+1. In the AWS Quick console, choose **Customize**, and then choose the **Connectors** tab.
 
 1. Choose your SAP workload connector from the connector list.
 
@@ -364,14 +356,14 @@ Invalid parameter formats
 **Symptoms:** Data validation errors, invalid field length messages, or parameter format exceptions.  
 **Resolution:**  
 + Review action parameters and ensure they match expected SAP data formats
-+ Check field lengths match SAP system requirements (e.g., BusinessPartner max 10 characters)
++ Check field lengths match SAP system requirements (for example, BusinessPartner max 10 characters)
 + Verify data types are correct for the specific SAP module
 + Ensure all required fields are provided for the operation
 
 Query parameter errors  
 **Symptoms:** Query syntax errors, unsupported parameter messages, or malformed request errors.  
 **Resolution:**  
-+ Verify parameters use correct syntax (e.g., `$filter`, `$top`, `$skip`)
++ Verify parameters use correct syntax (for example, `$filter`, `$top`, `$skip`)
 + Check that the parameter values are properly formatted
 + Ensure the SAP API supports the specific parameters being used
 + Refer to SAP API documentation for supported query options

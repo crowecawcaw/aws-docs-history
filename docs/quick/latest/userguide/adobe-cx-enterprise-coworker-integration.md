@@ -26,7 +26,7 @@ If you configure custom OAuth settings, use the AWS Quick callback URL as the re
 
 Create the connector in AWS Quick after you verify your Adobe access.
 
-1. In the AWS Quick console, choose **Connectors**. Choose the **Create for your team** tab, find **Model Context Protocol**, and choose **New connection**.
+1. In the AWS Quick console, choose **Customize**, and then choose the **Connectors** tab. Choose **Create**, choose **Cloud connector**, find **Model Context Protocol**, and then choose **New connection**.
 
 1. For **Name**, enter a descriptive name such as `Adobe CX Enterprise Coworker`. For **MCP server endpoint**, enter `https://mcp.coworker.experience.adobe.io`. For **Connection type** and **Auth server connection type**, choose **Public network**.
 

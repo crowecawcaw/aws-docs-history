@@ -18,11 +18,14 @@ If your users already sign in to Quick on the web through your identity provider
 
 This option takes more setup than the default. You register an OpenID Connect (OIDC) application in your identity provider, and each user's email address in your identity provider must exactly match their email address in Quick. For more information, see [How sign-in works with a dedicated identity provider](#desktop-enterprise-how-it-works).
 
+If your Quick account uses IAM federation, desktop sessions with this option use an IAM role that you create in your account. To pass each user's identity to supported AWS services, also configure trusted identity propagation on your OIDC identity provider. For steps, see [Setting up role-based sign-in for an IAM-federated account](desktop-enterprise-iam-federation.md).
+
 ## Additional prerequisites
 <a name="desktop-enterprise-advanced-idp-prerequisites"></a>
 
 In addition to the prerequisites in [Prerequisites](desktop-enterprise-setup.md#desktop-enterprise-prerequisites), verify that you have the following:
 + Access to your identity provider with permissions to create OIDC application registrations.
++ If your Quick account uses IAM federation: permissions to create an IAM OIDC identity provider and an IAM role in the AWS account that owns Quick, and to configure trusted identity propagation on that identity provider.
 
 ## How sign-in works with a dedicated identity provider
 <a name="desktop-enterprise-how-it-works"></a>
@@ -32,6 +35,8 @@ When you use a dedicated identity provider configuration, the AWS Quick desktop 
 To identify the configured identity provider, your browser must have an active AWS Quick web session. If no session exists, the browser prompts you to sign in to AWS Quick before the application redirects to your IdP.
 
 AWS Quick validates the token and maps the user to an identity in your account. The email address in your IdP must exactly match the email address of the user in AWS Quick, and your IdP must not mark the email address as unverified.
+
+For an IAM-federated account, AWS Quick then uses the ID token to assume your IAM role with AWS Security Token Service (AWS STS) `AssumeRoleWithWebIdentity`, and issues the desktop session from that role. If trusted identity propagation is configured on your OIDC identity provider, the session also carries the user's identity.
 
 **Note**  
 If you sign in for the first time, the browser checks for an active AWS Quick web session. If no session exists, the browser opens the AWS Quick sign-in page instead of redirecting to your IdP. Sign in to AWS Quick in the browser to continue. The desktop application then completes sign-in through your configured identity provider.
@@ -70,7 +75,7 @@ Setting up a dedicated identity provider configuration involves the same three s
 
 1. **Create an OIDC application in your identity provider.** Register a public OIDC client and record its Client ID and OIDC endpoints. The steps and endpoint formats are specific to your identity provider.
 
-1. **Add the desktop connector with your identity provider configuration.** In the AWS Quick console, go to **Inbound connectors**, choose the **Quick Desktop** tab, and then choose **Add desktop connector**. Choose **Configure Identity Provider**, and enter the Client ID and OIDC endpoints from Step 1.
+1. **Add the desktop connector with your identity provider configuration.** In the AWS Quick console, go to **Inbound connectors**, choose the **Quick Desktop** tab, and then choose **Add desktop connector**. Choose **Configure Identity Provider**, and enter the Client ID and OIDC endpoints from Step 1. If your account uses IAM federation, also enter the ARN of the IAM role that desktop sessions use. For steps to create it, see [Setting up role-based sign-in for an IAM-federated account](desktop-enterprise-iam-federation.md).
 
 1. **Download, verify, and distribute the desktop application.** Download and install the application, choose **Continue with SSO** to confirm that authentication succeeds, and then direct your users to download and sign in.
 
@@ -91,3 +96,4 @@ If you have problems during setup or sign-in, see [Troubleshooting enterprise si
 + [Set up enterprise sign-in with Google Workspace for AWS Quick on desktop](desktop-enterprise-google-workspace.md)
 + [Set up enterprise sign-in with Okta for AWS Quick on desktop](desktop-enterprise-okta.md)
 + [Set up enterprise sign-in with Ping Identity for AWS Quick on desktop](desktop-enterprise-ping-identity.md)
++ [Setting up role-based sign-in for an IAM-federated account](desktop-enterprise-iam-federation.md)

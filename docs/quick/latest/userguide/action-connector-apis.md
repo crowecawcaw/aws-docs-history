@@ -23,7 +23,7 @@ The APIs handle the complex authentication flows, credential management, and per
 ## Authentication methods
 <a name="action-connector-apis-authentication"></a>
 
-Connector APIs support the same authentication methods as the rest of AWS Quick, including managed (default) OAuth, custom OAuth app, service-to-service OAuth, API key, Basic authentication, and no authentication. For a description of each method and when to use it, see [Authentication methods](quick-action-auth.md). For select MCP servers, connector APIs also support OAuth with Dynamic Client Registration (DCR).
+Connector APIs support the same authentication methods as the rest of AWS Quick, including managed (default) OAuth, custom OAuth app, service-to-service OAuth, API key, Basic authentication, and no authentication. For a description of each method and when to use it, see [Authentication methods](quick-action-auth.md). For select MCP servers, connector APIs also support OAuth with Dynamic Client Registration (DCR) or Client ID Metadata Documents (CIMD).
 
 ## Permissions and access control
 <a name="qbs-action-connector-apis-permissions"></a>

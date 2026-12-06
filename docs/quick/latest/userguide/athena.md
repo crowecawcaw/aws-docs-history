@@ -78,6 +78,9 @@ When administrators configure Quick, Athena, Amazon S3 Access Grants, and AWS La
 
 Trusted identity propagation with Athena only works when permissions are managed through Lake Formation. User permissions to data reside in Lake Formation.
 
+**Note**  
+Trusted identity propagation with Amazon Athena supports two distinct identity routes. The IAM Identity Center route is described in this section. The IAM federation route is described in [Using the IAM federation route for trusted identity propagation with Amazon Athena](#athena-trusted-identity-propagation-iam-federation). For an overview of trusted identity propagation, see [Trusted identity propagation in AWS Quick](trusted-identity-propagation.md).
+
 ### Prerequisites
 <a name="athena-trusted-identity-propagation-prerequisites"></a>
 
@@ -85,7 +88,7 @@ Before you get started, make sure that you have the following required prerequis
 
 **Important**  
 As you complete the following prerequisites, note that your IAM Identity Center instance, Athena workgroup, Lake Formation and Amazon S3 Access Grants must all be deployed in the same AWS Region.
-+ Configure your Quick account with IAM Identity Center. Trusted identity propagation is only supported for Quick accounts that are integrated with IAM Identity Center. For more information, see [Configure your AWS Quick account with IAM Identity Center](setting-up-sso.md#sec-identity-management-identity-center).
++ Configure your Quick account with IAM Identity Center. This IAM Identity Center route to trusted identity propagation requires a Quick account that is integrated with IAM Identity Center. For more information, see [Configure your AWS Quick account with IAM Identity Center](setting-up-sso.md#sec-identity-management-identity-center).
 **Note**  
 To create Athena data sources, you must be an IAM Identity Center user (author) in a Quick account that uses IAM Identity Center.
 + An Athena workgroup that is enabled with IAM Identity Center. The Athena workgroup that you use must be using the same IAM Identity Center instance as the Quick account. For more information about configuring an Athena workgroup, see [Creating an IAM Identity Center enabled Athena workgroup.](https://docs.aws.amazon.com/athena/latest/ug/workgroups-identity-center.html#workgroups-identity-center-creating-an-identity-center-enabled-athena-workgroup) in the *Amazon Athena User Guide*. 
@@ -197,3 +200,79 @@ The following list contains some important considerations when using trusted ide
 + When using Athena data sources that use trusted identity propagation, we recommend any fine tuned access control is done in Lake Formation. However, If you elect to use Quick’s scope down policy feature, scope down policies will be evaluated against the end user.
 + The following features are disabled for data sources and data sets that use trusted identity propagation: SPICE datasets, Custom SQL on data sources, threshold alerts, email reports, Q Topics, stories, scenarios, CSV, Excel, and PDF exports, anomaly detection.
 + If you experience high latency or timeouts, it may be because of a combination of high number of IAM Identity Center groups, Athena databases, tables, and Lake Formation rules. We recommend trying to use only the necessary number of those resources.
+
+### Using the IAM federation route for trusted identity propagation with Amazon Athena
+<a name="athena-trusted-identity-propagation-iam-federation"></a>
+
+In addition to the IAM Identity Center route described earlier in this section, Quick supports trusted identity propagation to Amazon Athena through the IAM federation identity route. In this route, an external identity provider federates to Quick through IAM federation, and Quick propagates the end user's identity to Athena. The two identity routes are distinct. For an overview of trusted identity propagation, see [Trusted identity propagation in AWS Quick](trusted-identity-propagation.md).
+
+This route reuses the Amazon Athena service setup and query-results prerequisites that the IAM Identity Center route uses. Complete the Athena connection authorization in [Authorizing connections to Amazon Athena](athena.md), and the query-results and AWS Lake Formation prerequisites in [Prerequisites](#athena-trusted-identity-propagation-prerequisites). Permissions to data are still managed with AWS Lake Formation.
+
+**Note**  
+Before you use this route, note the following:  
+Set up IAM federation and trusted identity propagation on your identity provider first (context provider and federation role). See [Step 6 (recommended): Configure trusted identity propagation](external-identity-providers-setting-up-saml.md#external-identity-providers-tip) and [Trusted identity propagation in AWS Quick](trusted-identity-propagation.md).
+Use the same AWS Regions documented for trusted identity propagation with Athena in Quick. See [URLs, endpoints, and IP addresses](regions.md#regions-qs).
+Data permissions are enforced in AWS Lake Formation against the end user and the groups the user belongs to. Do fine-tuned access control in Lake Formation.
+The same dataset restrictions as the IAM Identity Center route apply: DirectQuery datasets only. SPICE datasets and Custom SQL on data sources are not supported. For the full list of disabled features, see [Key callouts, considerations, and limits](#athena-trusted-identity-propagation-callouts-considerations).
+
+#### Configure data access for Athena
+<a name="athena-tip-iam-federation-configure"></a>
+
+Before you create or convert a data source, complete the following setup on the AWS side for this route. This setup covers SAML federation and same-account access.
+
+In AWS Quick, choose **Manage account**, choose **AWS resources**, and grant Athena. If your queries also use Amazon Redshift, grant Amazon Redshift as well.
+
+Configure an Athena workgroup for this route:
++ Create an Athena engine version 3 workgroup for IAM trusted identity propagation. Do not use an IAM Identity Center workgroup.
++ Make the workgroup customer managed, not Athena managed.
++ Configure the catalog and the Amazon S3 results location.
++ Enforce the workgroup settings.
++ Configure encryption and the expected bucket owner.
++ Block public access to the results bucket.
+
+Configure AWS Lake Formation permissions for the data:
++ Register the data locations and catalog resources that your queries use.
++ Grant each user the required catalog and database `DESCRIBE` permissions and the table and column `SELECT` permissions. Match the human principal to the propagated subject.
++ Do not substitute the shared execution role for the human principal.
++ Check for broad grants that could bypass the intended restrictions.
++ Do not add direct source-Amazon S3 access that bypasses Lake Formation.
+
+#### Create a new Athena data source with trusted identity propagation
+<a name="athena-tip-iam-federation-new"></a>
+
+On the IAM federation route, you can create a new Athena data source that uses trusted identity propagation.
+
+**To create a new Athena data source with trusted identity propagation**
+
+1. In AWS Quick, start creating a new data source. For more information about connecting to data in AWS Quick, see [Creating datasets](https://docs.aws.amazon.com/quicksight/latest/user/creating-data-sets.html).
+
+1. Choose Amazon Athena as the data source.
+
+1. Select the **Trusted Identity Propagation** check box.
+
+1. Choose **Create data source**.
+
+#### Turn on trusted identity propagation for an existing Athena connection
+<a name="athena-tip-iam-federation-convert"></a>
+
+You can also turn on trusted identity propagation for an existing Athena connection.
+
+**To turn on trusted identity propagation for an existing Athena connection**
+
+1. Open the existing Athena connection.
+
+1. Choose **Edit data source**.
+
+1. Select the **Trusted Identity Propagation** check box.
+
+1. Save the data source.
+
+#### Feature support
+<a name="athena-tip-iam-federation-support"></a>
+
+The IAM federation route for trusted identity propagation with Athena supports the following Quick features:
++ Dashboard consumption
++ Chat against datasets and topics (Q&A)
++ Flows and Automate
+
+Apps are not supported today.

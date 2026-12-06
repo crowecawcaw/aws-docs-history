@@ -228,7 +228,7 @@ The base64url-encoded thumbprint is different from the hexadecimal thumbprint sh
 ### Register the application
 <a name="onedrive-kb-admin-entra-register"></a>
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com/) on the Microsoft website.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com/) on the Microsoft Entra website.
 
 1. In the left navigation, expand **Entra ID** and choose **App registrations**.
 

@@ -34,7 +34,7 @@ For more information about the Checkmarx MCP Server, see [Checkmarx MCP Server](
 
 After you configure Checkmarx, create the connector in AWS Quick.
 
-1. In the AWS Quick console, choose **Connectors**, and then choose **Model Context Protocol** to start a new custom MCP connector.
+1. In the AWS Quick console, choose **Customize**, and then choose the **Connectors** tab. Choose **Create**, choose **Cloud connector**, and then choose **Model Context Protocol** to start a new custom MCP connector.
 
 1. For **Name**, enter a descriptive name. For **MCP Server URL**, enter the Checkmarx MCP Server URL for your tenant.
 

@@ -17,9 +17,9 @@ Create, update, and manage incidents, alerts, schedules, and escalation policies
 
 Follow these steps to connect AWS Quick to your PagerDuty system.
 
-1. In the AWS Quick console, choose **Connectors**.
+1. In the AWS Quick console, choose **Customize**, and then choose the **Connectors** tab.
 
-1. Choose the **Create for your team** tab.
+1. Choose **Create**, and then choose **Cloud connector**.
 
 1. Find and choose **PagerDuty**.
 
@@ -33,11 +33,7 @@ Follow these steps to connect AWS Quick to your PagerDuty system.
 
 1. Fill in the connection settings based on your selected authentication method (either user or service).
 
-1. Select **Create and continue**.
-
-1. Choose users to share the integration with.
-
-1. Click **Next**.
+1. Choose **Create and continue**. Choose users to share the integration with, and then choose **Next**.
 
 ### What happens next
 <a name="pagerduty-integration-setup-results"></a>

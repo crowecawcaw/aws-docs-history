@@ -33,6 +33,7 @@ To learn more about working with Topics, continue to the following sections.
 + [Creating Quick Sight Topics](topics-create.md)
 + [Defining relationships between datasets in a Topic](topics-relationships.md)
 + [Adding custom instructions to a Topic](topics-custom-instructions.md)
++ [Evaluate and enrich a Topic](evaluate-and-enrich-a-topic.md)
 + [Using Topics in Quick Sight analysis](topics-in-analysis.md)
 + [Using Topics in AWS Quick chat](topics-in-chat.md)
 + [Sharing Quick Sight Topics](topics-sharing.md)

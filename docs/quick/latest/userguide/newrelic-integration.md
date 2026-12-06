@@ -4,20 +4,20 @@
 
 With the New Relic connector, you can access the New Relic observability platform directly in AWS Quick through natural language. You can investigate incidents, analyze application performance, query telemetry data, and generate reports without leaving AWS Quick.
 
-New Relic is available as a built-in connector in AWS Quick. To set up this integration, complete the following two steps. First, prepare your New Relic account with the required access. Then, create the integration in AWS Quick and authenticate with your New Relic credentials. This integration uses OAuth 2.0 user authentication. For information about the authentication methods that AWS Quick supports, see [Authentication methods](quick-action-auth.md).
+New Relic is available as a built-in connector in AWS Quick. This integration uses OAuth 2.0 user authentication. For information about the authentication methods that AWS Quick supports, see [Authentication methods](quick-action-auth.md).
 
 ## Prerequisites
 <a name="newrelic-integration-prerequisites"></a>
 
 Before you set up the integration, make sure that you have the following resources and access.
-+ An active New Relic account with the required permissions and access. For information about account requirements and access configuration, see [New Relic AI MCP](https://docs.newrelic.com/docs/agentic-ai/mcp/overview/) in the New Relic documentation.
++ An active New Relic account with the required permissions and access. For information about account requirements and access configuration, see [New Relic AI MCP](https://docs.newrelic.com/docs/agentic-ai/mcp/overview/) on the New Relic website.
 + For information about subscription requirements, see [Set up integrations in the console](integration-console-setup-process.md).
 
 ## Verify your New Relic account
 <a name="newrelic-account-setup"></a>
 
 Before you configure AWS Quick, verify that your New Relic account meets the following requirements.
-+ Your New Relic account is active and you can sign in to [login.newrelic.com](https://login.newrelic.com).
++ Your New Relic account is active and you can sign in to [login.newrelic.com](https://login.newrelic.com) on the New Relic website.
 + The entities and data that you want to query are accessible to your account.
 
 ## Set up the integration in AWS Quick
@@ -25,9 +25,9 @@ Before you configure AWS Quick, verify that your New Relic account meets the fol
 
 After you verify your New Relic account access, create the integration in AWS Quick.
 
-1. In the AWS Quick console, choose **Connectors**.
+1. In the AWS Quick console, choose **Customize**, and then choose the **Connectors** tab.
 
-1. Choose the **Create for your team** tab.
+1. Choose **Create**, and then choose **Cloud connector**.
 
 1. Find and choose **New Relic**.
 
@@ -40,9 +40,7 @@ After you verify your New Relic account access, create the integration in AWS Qu
 
 1. On the integration detail page, choose **Sign in** and authenticate with your New Relic account credentials. This step authorizes AWS Quick to access New Relic on behalf of the authenticated user.
 
-1. (Optional) Choose the users to share the integration with.
-
-1. Choose **Done**.
+1. (Optional) Choose the users to share the integration with, and then choose **Done**.
 
 The integration appears in the **Existing actions** panel with a status of **Available**.
 
@@ -92,7 +90,12 @@ The actions that you can use depend on the permissions that are configured in yo
 
 To edit, share, or delete your integration, see [Managing existing integrations](integration-workflows.md#managing-existing-integrations).
 
-### Authentication issues
+### Sign-in fails
 <a name="newrelic-troubleshooting-auth"></a>
-+ **Sign-in fails** – Verify that your New Relic account is active and that you can sign in to [login.newrelic.com](https://login.newrelic.com) directly. If your organization uses single sign-on (SSO), confirm that your identity provider is configured correctly.
-+ **MCP server access denied** – Verify that your user has the required permissions to access the New Relic MCP server. For information about access requirements, see [New Relic AI MCP](https://docs.newrelic.com/docs/agentic-ai/mcp/overview/) in the New Relic documentation.
+
+Verify that your New Relic account is active and that you can sign in directly to [login.newrelic.com](https://login.newrelic.com) on the New Relic website. If your organization uses single sign-on (SSO), confirm that your identity provider is configured correctly.
+
+### MCP server access denied
+<a name="newrelic-troubleshooting-auth-mcp-server-access-denied"></a>
+
+Verify that your user has the required permissions to access the New Relic MCP server. For information about access requirements, see [New Relic AI MCP](https://docs.newrelic.com/docs/agentic-ai/mcp/overview/) on the New Relic website.

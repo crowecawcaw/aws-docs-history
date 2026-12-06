@@ -13,6 +13,7 @@ AWS Quick supports integrations with various third-party applications and servic
 | Adobe CX Enterprise Coworker | Yes | No | 
 | Airtable | Yes | No | 
 | Amazon S3 | Yes | Yes | 
+| Amplitude | Yes | No | 
 | Asana | Yes | No | 
 | Atlassian Confluence Cloud | Yes | Yes | 
 | Atlassian Jira Cloud | Yes | No | 
@@ -24,8 +25,11 @@ AWS Quick supports integrations with various third-party applications and servic
 | Cisco Webex Meetings | Yes | No | 
 | Cisco Webex Video Messaging | Yes | No | 
 | Cisco Workspaces | Yes | No | 
+| Clio | Yes | No | 
+| Docusign | Yes | No | 
 | Dropbox | Yes | No | 
 | Dun & Bradstreet | Yes | No | 
+| Epiq AI | Yes | No | 
 | Figma | Yes | No | 
 | GitHub | Yes | No | 
 | Gong | Yes | No | 
@@ -38,11 +42,16 @@ AWS Quick supports integrations with various third-party applications and servic
 | Google Meet | Yes | No | 
 | Google Sheets | Yes | No | 
 | Google Slides | Yes | No | 
+| Harvey AI | Yes | No | 
 | HG Insights | Yes | No | 
 | HubSpot | Yes | No | 
 | HuggingFace | Yes | No | 
+| Informatica Catalog Discovery | Yes | No | 
+| Informatica Data Exploration Agent | Yes | No | 
 | Intercom | Yes | No | 
+| Legora | Yes | No | 
 | Linear | Yes | No | 
+| Luminance | Yes | No | 
 | Meta ads | Yes | No | 
 | Microsoft OneDrive | Yes | Yes | 
 | Microsoft OneNote | Yes | No | 
@@ -52,6 +61,7 @@ AWS Quick supports integrations with various third-party applications and servic
 | Model Context Protocol (MCP) | Yes | No | 
 | Monday.com | Yes | No | 
 | Moodys GenAI Ready Data | Yes | No | 
+| NetDocuments | Yes | No | 
 | New Relic | Yes | No | 
 | Notion | Yes | No | 
 | OpenAPI Specification | Yes | No | 
@@ -69,6 +79,7 @@ AWS Quick supports integrations with various third-party applications and servic
 | Slack | Yes | No | 
 | Smartsheet | Yes | No | 
 | Snowflake Cortex Agent | Yes | No | 
+| Tableau | Yes | No | 
 | Visier Agent | Yes | No | 
 | Verisk Underwriting Intelligence | Yes | No | 
 | Web Crawler | No | Yes | 

@@ -49,29 +49,31 @@ For more information, see [Create an app](https://developers.facebook.com/docs/d
 ## Setting up the connector in AWS Quick
 <a name="meta-ads-quicksuite-setup"></a>
 
-You can connect from the **Available** tab with Default OAuth app authentication, or create a connector for your team with either authentication method.
+You can connect from **Browse all** with Default OAuth app authentication, or create a cloud connector with either authentication method.
 
-### Connect from the Available tab
+### Connect from Browse all
 <a name="meta-ads-quick-connect"></a>
 
-To use Default OAuth app authentication, you can connect directly from the **Available** tab without additional configuration.
+To use Default OAuth app authentication, you can connect directly from **Browse all** without additional configuration.
 
 1. In the AWS Quick console, choose **Customize**, and then choose **Connectors**.
 
-1. On the **Available** tab, find **Meta ads** and choose **Connect**.
+1. Choose **Browse all**.
+
+1. Find **Meta ads**, and then choose the add icon (**\+**).
 
 1. Sign in with Facebook. Choose the Pages, businesses, Instagram accounts, and ad accounts that AWS Quick can access. Grant the requested permissions, and then choose **Continue**.
 
-To configure a connector with Custom OAuth app instead, use the **Create for your team** tab, as described in the following section.
+To configure a connector with Custom OAuth app instead, create a cloud connector, as described in the following section.
 
 ### Create a connector for your team
 <a name="meta-ads-full-setup"></a>
 
-Use the **Create for your team** tab to create a connector with either authentication method.
+Create a cloud connector to use either authentication method.
 
 1. In the AWS Quick console, choose **Customize**, and then choose **Connectors**.
 
-1. On the **Create for your team** tab, find and choose **Meta ads**.
+1. Choose **Create**, choose **Cloud connector**, and then find and choose **Meta ads**.
 
 1. For **Name**, enter a name for your connector.
 
@@ -80,15 +82,13 @@ Use the **Create for your team** tab to create a connector with either authentic
 1. For **Connection type**, choose **Public network**.
 
 1. For **OAuth Configuration**, choose one of the following authentication methods and configure the required fields:
-
-   1. For **Default OAuth app**, no additional credentials are needed.
-
-   1. For **Custom OAuth app**, configure the following fields:
-      + **Client ID** – The App ID from your Meta app.
-      + **Client secret** – The App secret from your Meta app.
-      + **Token URL** – The token endpoint. Default: `https://graph.facebook.com/v23.0/oauth/access_token`
-      + **Authorization URL** – The authorization endpoint. Default: `https://www.facebook.com/v23.0/dialog/oauth`
-      + **Redirect URL** – Prefilled with the AWS Quick callback URL. Make sure that this exact URL is in your Meta app's **Valid OAuth Redirect URIs**. If it's missing or differs, for example in the Region, Facebook rejects the sign-in with a redirect URI error.
+   + For **Default OAuth app**, no additional credentials are needed.
+   + For **Custom OAuth app**, configure the following fields:
+     + **Client ID** – The App ID from your Meta app.
+     + **Client secret** – The App secret from your Meta app.
+     + **Token URL** – The token endpoint. Default: `https://graph.facebook.com/v23.0/oauth/access_token`
+     + **Authorization URL** – The authorization endpoint. Default: `https://www.facebook.com/v23.0/dialog/oauth`
+     + **Redirect URL** – Prefilled with the AWS Quick callback URL. Make sure that this exact URL is in your Meta app's **Valid OAuth Redirect URIs**. If it's missing or differs, for example in the Region, Facebook rejects the sign-in with a redirect URI error.
 
 1. Choose **Next**.
 

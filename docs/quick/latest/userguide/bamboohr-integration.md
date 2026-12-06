@@ -9,17 +9,16 @@ Connect AWS Quick to your BambooHR system to manage employee data, time-off requ
 
 With BambooHR integration, you can perform actions within your BambooHR systems through the BambooHR API.
 
-**Connector**  
-Create, update, and manage employee records, time-off requests, and other HR processes through the BambooHR API.
+With the connector, you can create, update, and manage employee records, time-off requests, and other HR processes through the BambooHR API.
 
 ## Set up BambooHR integration
 <a name="bamboohr-integration-setup"></a>
 
 Follow these steps to connect AWS Quick to your BambooHR system.
 
-1. In the AWS Quick console, choose **Connectors**.
+1. In the AWS Quick console, choose **Customize**, and then choose the **Connectors** tab.
 
-1. Choose the **Create for your team** tab.
+1. Choose **Create**, and then choose **Cloud connector**.
 
 1. Find and choose **BambooHR**.
 
@@ -52,11 +51,7 @@ Additional scopes may be required depending on the specific BambooHR actions you
      + **API Key** - Your BambooHR API key.
      + **Email** - Email address associated with the API key.
 
-1. Select **Create and continue**.
-
-1. Select users to share the integration with.
-
-1. Click **Next**.
+1. Choose **Create and continue**. Select users to share the integration with, and then choose **Next**.
 
 ## Manage BambooHR integration
 <a name="bamboohr-integration-management"></a>
@@ -68,7 +63,7 @@ You can perform these management tasks for your BambooHR integration:
 
 To modify your BambooHR integration settings:
 
-1. In the AWS Quick console, choose **Connectors**.
+1. In the AWS Quick console, choose **Customize**, and then choose the **Connectors** tab.
 
 1. Choose **BambooHR** from the connector list.
 
@@ -112,14 +107,22 @@ After you complete the setup, your BambooHR integration appears in the integrati
 
 If you encounter issues with your BambooHR integration, try these solutions:
 
-Authentication failures  
+### Authentication failures
+<a name="bamboohr-troubleshoot-auth-failures"></a>
+
 Verify that your BambooHR credentials are correct and that the API key or OAuth application has the necessary permissions.
 
-Connection timeouts  
+### Connection timeouts
+<a name="bamboohr-troubleshoot-connection-timeouts"></a>
+
 Check that your BambooHR instance URL is correct and accessible from AWS Quick.
 
-Permission errors  
+### Permission errors
+<a name="bamboohr-troubleshoot-permission-errors"></a>
+
 Ensure that the authenticated user or API key has the required permissions to perform the requested HR operations in BambooHR.
 
-Action execution failures  
+### Action execution failures
+<a name="bamboohr-troubleshoot-action-failures"></a>
+
 Review the action parameters and ensure they match the expected format for BambooHR API calls.

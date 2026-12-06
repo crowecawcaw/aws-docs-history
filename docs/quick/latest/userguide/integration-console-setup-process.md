@@ -37,9 +37,9 @@ Google Drive supports knowledge base creation through user-managed or admin-mana
 
 Google Drive also supports connectors for performing file operations directly from .
 
-1. In the console, choose **Connectors**.
+1. In the console, choose **Customize**, and then choose the **Connectors** tab.
 
-1. Choose the **Create for your team** tab.
+1. Choose **Create**, and then choose **Cloud connector**.
 
 1. Find and choose **Google Drive**.
 
@@ -49,27 +49,27 @@ Google Drive also supports connectors for performing file operations directly fr
 
 1. Review the available actions and choose **Publish**.
 
-### Available connectors tab
+### Browse all connectors
 <a name="available-connectors-tab"></a>
 
-The **Available** tab on the Connectors page shows connectors that use managed OAuth and are ready to use without additional configuration. Users can connect directly by choosing **Connect** on the connector card.
+**Browse all** on the **Connectors** tab shows connectors that are ready to use without additional configuration, such as connectors that use managed OAuth, Dynamic Client Registration (DCR), or Client ID Metadata Documents (CIMD). Users can connect directly by choosing the add icon on the connector card.
 
-1. In the console, choose **Connectors**.
+1. In the console, choose **Customize**, and then choose the **Connectors** tab.
 
-1. On the **Available** tab, find the connector you want to use.
+1. Choose **Browse all**.
 
-1. Choose **Connect**.
+1. Find the connector that you want to use, and then choose the add icon (**\+**).
 
 1. Complete the sign-in flow for the application.
 
 ### Working with existing connectors
 <a name="existing-integration-reuse"></a>
 
-When you choose a connector on the **Create for your team** tab that already exists, the console displays your existing connectors before offering to create a new one.
+When you create a cloud connector for an application that you've already connected, the console displays your existing connectors before offering to create a new one.
 
-1. In the console, choose **Connectors**.
+1. In the console, choose **Customize**, and then choose the **Connectors** tab.
 
-1. Choose the **Create for your team** tab.
+1. Choose **Create**, and then choose **Cloud connector**.
 
 1. Choose a connector that you've configured before.
 

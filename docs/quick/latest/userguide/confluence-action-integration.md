@@ -11,7 +11,7 @@ To set up this integration, you first create an OAuth 2.0 (3LO) app in the Atlas
 
 Make sure you have the following before you set up the integration.
 + Atlassian Confluence Cloud.
-+ Access to the [Atlassian Developer Console](https://developer.atlassian.com/console/myapps/) to create or manage an OAuth app.
++ Access to the [Atlassian Developer Console](https://developer.atlassian.com/console/myapps/) on the Atlassian website to create or manage an OAuth app.
 + For subscription requirements, see [Set up integrations in the console](integration-console-setup-process.md).
 
 ## Configure the Atlassian Developer Console
@@ -21,7 +21,7 @@ If you plan to use user authentication (3LO), create an OAuth 2.0 app in the Atl
 
 If you plan to use service authentication (API Key) only, you can skip this section and proceed to [Prepare authentication](#confluence-action-auth-setup).
 
-For more information about OAuth 2.0 (3LO) apps, see [OAuth 2.0 (3LO) apps](https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/) in the Atlassian developer documentation.
+For more information about OAuth 2.0 (3LO) apps, see [OAuth 2.0 (3LO) apps](https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/) on the Atlassian website.
 
 ### Create an OAuth 2.0 (3LO) app
 <a name="atlassian-oauth-app"></a>
@@ -121,12 +121,24 @@ Confluence Cloud connectors support two authentication methods. Gather the requi
 
 **User authentication (3LO)**  
 If you completed the Atlassian Developer Console setup in the previous section, you should have the following values ready. Enter these when you configure the integration in AWS Quick.  
-+ **Base URL** – Your Confluence instance URL for API calls. This is not the same URL that users log into. It resembles the following: `https://api.atlassian.com/ex/confluence/{{yourInstanceId}}`. To find your instance ID, navigate to `https://{{your-domain}}.atlassian.net/_edge/tenant_info`.
-+ **Client ID** – From the Settings page of your Atlassian OAuth app.
-+ **Client secret** – From the Settings page of your Atlassian OAuth app.
-+ **Token URL** – `https://auth.atlassian.com/oauth/token`
-+ **Authorization URL** – `https://auth.atlassian.com/authorize`
-+ **Redirect URL** – `https://{{region}}.quicksight.aws.amazon.com/sn/oauthcallback`
+
+
+**Confluence Cloud user authentication (3LO) fields**  
+
+<table>
+<thead>
+  <tr><th>Field</th><th>Description</th></tr>
+</thead>
+<tbody>
+  <tr><td><b>Base URL</b></td><td>Your Confluence instance URL for API calls. This is not the same URL that users log into. It resembles the following: <code>https://api.atlassian.com/ex/confluence/yourInstanceId</code>. To find your instance ID, navigate to <code>https://your-domain.atlassian.net/_edge/tenant_info</code>.</td></tr>
+  <tr><td><b>Client ID</b></td><td>From the Settings page of your Atlassian OAuth app.</td></tr>
+  <tr><td><b>Client secret</b></td><td>From the Settings page of your Atlassian OAuth app.</td></tr>
+  <tr><td><b>Token URL</b></td><td><code>https://auth.atlassian.com/oauth/token</code></td></tr>
+  <tr><td><b>Authorization URL</b></td><td><code>https://auth.atlassian.com/authorize</code></td></tr>
+  <tr><td><b>Redirect URL</b></td><td><code>https://region.quicksight.aws.amazon.com/sn/oauthcallback</code></td></tr>
+</tbody>
+</table>
+
 
 **Service authentication (API Key)**  
 Gather the following information from your Confluence Cloud administrator:  
@@ -139,13 +151,11 @@ Gather the following information from your Confluence Cloud administrator:
 
 After you prepare your authentication credentials, create the integration in AWS Quick.
 
-1. In the AWS Quick console, choose **Connectors**.
+1. In the AWS Quick console, choose **Customize**, and then choose the **Connectors** tab.
 
-1. Choose the **Create for your team** tab.
+1. Choose **Create**, and then choose **Cloud connector**.
 
-1. Find and choose **Atlassian Confluence Cloud**.
-
-1. On the **Integration type** page, select **Perform actions in Atlassian Confluence Cloud** and choose **Next**.
+1. Find and choose **Atlassian Confluence Cloud**. On the **Integration type** page, select **Perform actions in Atlassian Confluence Cloud**, and then choose **Next**.
 
 1. In the **Create integration** form, fill in the following fields:
    + **Name** – Descriptive name for your Confluence integration.
@@ -153,19 +163,17 @@ After you prepare your authentication credentials, create the integration in AWS
    + **Connection type** – Choose **Public network**.
 
 1. Under **Authentication settings**, choose your authentication method and fill in the required fields:
-
-   1. For **User authentication**, configure the following fields:
-      + **Base URL** – Your Confluence instance URL for API calls, in the format `https://api.atlassian.com/ex/confluence/{{yourInstanceId}}`. To find your instance ID, navigate to `https://{{your-domain}}.atlassian.net/_edge/tenant_info`.
-      + **Client ID** – Client ID from the Settings page of your Atlassian OAuth app.
-      + **Client secret** – Secret from the Settings page of your Atlassian OAuth app.
-      + **Token URL** – `https://auth.atlassian.com/oauth/token`
-      + **Authorization URL** – `https://auth.atlassian.com/authorize`
-      + **Redirect URL** – This field is pre-populated with your AWS Quick callback URL.
-
-   1. For **Service authentication**, configure the following fields:
-      + **API Key** – Confluence API token.
-      + **Base URL** – Your Confluence instance URL for API calls.
-      + **Email** – Associated user account email.
+   + For **User authentication**, configure the following fields:
+     + **Base URL** – Your Confluence instance URL for API calls, in the format `https://api.atlassian.com/ex/confluence/{{yourInstanceId}}`. To find your instance ID, navigate to `https://{{your-domain}}.atlassian.net/_edge/tenant_info`.
+     + **Client ID** – Client ID from the Settings page of your Atlassian OAuth app.
+     + **Client secret** – Secret from the Settings page of your Atlassian OAuth app.
+     + **Token URL** – `https://auth.atlassian.com/oauth/token`
+     + **Authorization URL** – `https://auth.atlassian.com/authorize`
+     + **Redirect URL** – This field is pre-populated with your AWS Quick callback URL.
+   + For **Service authentication**, configure the following fields:
+     + **API Key** – Confluence API token.
+     + **Base URL** – Your Confluence instance URL for API calls.
+     + **Email** – Associated user account email.
 
 1. Choose **Create and continue**.
 
@@ -191,13 +199,27 @@ After you set up the integration, the following actions are available.
 
 To edit, share, or delete your integration, see [Managing existing integrations](integration-workflows.md#managing-existing-integrations).
 
-### Authentication issues
+### Incorrect app configuration
 <a name="confluence-action-troubleshooting-auth"></a>
-+ **Incorrect app configuration** – Verify the OAuth app in the Atlassian Developer Console includes the required scopes and that the redirect URI matches your AWS Quick configuration.
-+ **Expired API token** – If using service authentication, check that the API token has not expired and generate a new one if needed.
-+ **Incorrect Base URL** – The Base URL for API calls is not the same as the Confluence Cloud login URL. Verify you are using the API URL format: `https://api.atlassian.com/ex/confluence/{{yourInstanceId}}`. To find your instance ID, navigate to `https://{{your-domain}}.atlassian.net/_edge/tenant_info`.
 
-### Common error messages
+Verify the OAuth app in the Atlassian Developer Console includes the required scopes and that the redirect URI matches your AWS Quick configuration.
+
+### Expired API token
+<a name="confluence-action-troubleshooting-auth-expired-api-token"></a>
+
+If using service authentication, check that the API token has not expired and generate a new one if needed.
+
+### Incorrect Base URL
+<a name="confluence-action-troubleshooting-auth-incorrect-base-url"></a>
+
+The Base URL for API calls is not the same as the Confluence Cloud login URL. Verify you are using the API URL format: `https://api.atlassian.com/ex/confluence/{{yourInstanceId}}`. To find your instance ID, navigate to `https://{{your-domain}}.atlassian.net/_edge/tenant_info`.
+
+### Access denied. You do not have permission to perform this action
 <a name="confluence-action-troubleshooting-errors"></a>
-+ **`Access denied. You do not have permission to perform this action`** – The authenticated user does not have the required permissions in Confluence Cloud. Contact your Confluence Cloud administrator to verify and grant appropriate permissions.
-+ **`OAuth 2.0 authorization failed`** – Verify the client ID, client secret, and OAuth scopes are configured correctly in both the Atlassian Developer Console and AWS Quick.
+
+The authenticated user does not have the required permissions in Confluence Cloud. Contact your Confluence Cloud administrator to verify and grant appropriate permissions.
+
+### OAuth 2.0 authorization failed
+<a name="confluence-action-troubleshooting-errors-oauth-2-0-authorization-failed"></a>
+
+Verify the client ID, client secret, and OAuth scopes are configured correctly in both the Atlassian Developer Console and AWS Quick.

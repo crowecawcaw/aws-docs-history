@@ -5,7 +5,7 @@
 Use the Microsoft SharePoint connector to manage lists, items, files, and Excel workbooks directly in AWS Quick through natural language.
 
 AWS Quick supports multiple authentication methods for Microsoft SharePoint. Choose the method that best fits your organization's security requirements.
-+ **Default OAuth app** – Uses an AWS-managed OAuth application. No additional credentials are needed. Users authenticate directly with their Microsoft account.
++ **Default OAuth app** – Uses an OAuth application managed by AWS. No additional credentials are needed. Users authenticate directly with their Microsoft account.
 + **Custom OAuth app** – Uses a customer-managed application registered in Microsoft Entra. This option gives your organization full control over the OAuth configuration. Users authenticate on behalf of a signed-in user (delegated permissions).
 + **Service-to-Service OAuth** – Uses client credentials for server-to-server authentication without user interaction (application permissions). Suitable for automated workflows.
 
@@ -16,7 +16,7 @@ For more information about the authentication methods that AWS Quick supports, s
 
 Make sure you have the following before you set up the integration.
 + A Microsoft 365 account with SharePoint access.
-+ For **Custom OAuth app** or **Service-to-Service OAuth**: Access to the [Microsoft Entra admin center](https://entra.microsoft.com/) on the Microsoft website with at least Application Developer permissions.
++ For **Custom OAuth app** or **Service-to-Service OAuth**: Access to the [Microsoft Entra admin center](https://entra.microsoft.com/) on the Microsoft Entra website with at least Application Developer permissions.
 + For subscription requirements, see [Set up integrations in the console](integration-console-setup-process.md).
 
 ## Configure Microsoft Entra
@@ -26,7 +26,7 @@ If you are using **Default OAuth app** authentication, skip this section and pro
 
 Before you configure AWS Quick, create an app registration in Microsoft Entra. Complete all of the following steps in Entra before moving to the AWS Quick console.
 
-For more information about app registrations, see [Register an application with the Microsoft identity platform](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app) in the Microsoft documentation.
+For more information about app registrations, see [Register an application with the Microsoft identity platform](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app) on the Microsoft Learn website.
 
 ### Register the application
 <a name="entra-app-registration"></a>
@@ -68,7 +68,7 @@ Copy the secret **Value**, not the Secret ID. The Value is the longer string use
 ### Configure API permissions
 <a name="sharepoint-entra-api-permissions"></a>
 
-Microsoft Graph supports two permission types for this integration. Delegated permissions allow the app to act on behalf of a signed-in user. Application permissions allow the app to act without a signed-in user. For more information, see [Overview of Microsoft Graph permissions](https://learn.microsoft.com/en-us/graph/permissions-overview) in the Microsoft documentation.
+Microsoft Graph supports two permission types for this integration. Delegated permissions allow the app to act on behalf of a signed-in user. Application permissions allow the app to act without a signed-in user. For more information, see [Overview of Microsoft Graph permissions](https://learn.microsoft.com/en-us/graph/permissions-overview) on the Microsoft Learn website.
 
 1. From your app registration, choose **API permissions**.
 
@@ -80,7 +80,7 @@ Microsoft Graph supports two permission types for this integration. Delegated pe
 
 **For user authentication (delegated permissions):**
 
-Add the following as Delegated permissions in your Entra app registration. For the full permissions reference, see [Microsoft Graph permissions reference](https://learn.microsoft.com/en-us/graph/permissions-reference) in the Microsoft documentation.
+Add the following as Delegated permissions in your Entra app registration. For the full permissions reference, see [Microsoft Graph permissions reference](https://learn.microsoft.com/en-us/graph/permissions-reference) on the Microsoft Learn website.
 
 
 **SharePoint action integration – delegated permissions**  
@@ -91,6 +91,8 @@ Add the following as Delegated permissions in your Entra app registration. For t
 | Sites.ReadWrite.All | Allows the application to edit or delete documents and list items in all site collections on behalf of the signed-in user. | 
 | User.Read | Allows the app to read the signed-in user's profile. | 
 | offline\_access | Allows the app to refresh access tokens without requiring the user to sign in again. This reduces how often users need to re-authenticate. | 
+| openid | Allows users to sign in to the app with their work or school accounts, and allows the app to see basic user profile information. | 
+| email | Allows the app to read the signed-in user's primary email address. | 
 
 **For service authentication (application permissions):**
 
@@ -123,61 +125,65 @@ Before leaving the Microsoft Entra admin center, confirm you have the following 
 ## Setting up the connector in AWS Quick
 <a name="sharepoint-action-integration-setup"></a>
 
-### Connect from the Available tab
+### Connect from Browse all
 <a name="sharepoint-action-quick-connect"></a>
 
-If you want to use Default OAuth app authentication, you can connect directly from the **Available** tab without additional configuration.
+If you want to use Default OAuth app authentication, you can connect directly from **Browse all** without additional configuration.
 
-1. In the AWS Quick console, choose **Connectors**.
+1. In the AWS Quick console, choose **Customize**, and then choose the **Connectors** tab.
 
-1. On the **Available** tab, find **SharePoint** and choose **Connect**.
+1. Choose **Browse all**.
+
+1. Find **SharePoint**, and then choose the add icon (**\+**).
 
 1. Complete the Microsoft sign-in flow and grant the requested permissions.
 
-To configure a connector with Custom OAuth app or Service-to-Service OAuth instead, use the **Create for your team** tab as described below.
+To configure a connector with Custom OAuth app or Service-to-Service OAuth instead, create a cloud connector, as described in the following section.
 
-### Create from the Create for your team tab
+### Create a cloud connector
 <a name="sharepoint-action-full-setup"></a>
 
 After you complete any required Entra configuration, create the connector in AWS Quick.
 
-1. In the AWS Quick console, choose **Connectors**.
+1. In the AWS Quick console, choose **Customize**, and then choose the **Connectors** tab.
 
-1. Choose the **Create for your team** tab.
+1. Choose **Create**, and then choose **Cloud connector**.
 
-1. Find and choose **Microsoft SharePoint**.
+1. Find and choose **Microsoft SharePoint**. On the **Integration type** page, select **Perform actions in Microsoft SharePoint Online**, and then choose **Next**.
 **Note**  
 If a Microsoft SharePoint connector already exists, a dialog appears with your existing connectors. To use an existing connector, choose it. To create a new one, choose **No, create new**.
-
-1. On the **Integration type** page, select **Perform actions in Microsoft SharePoint Online** and choose **Next**.
 
 1. Enter a **Name** for your connector. Optionally, choose **\+ Add Description** to add a description.
 
 1. For **Connection type**, choose **Public network**.
 
 1. For **OAuth Configuration**, choose one of the following authentication methods and configure the required fields.
+   + For **Default OAuth app**:
 
-   1. For **Default OAuth app**:
-
-      No additional credentials are needed. Choose **Next** to continue.
-
-   1. For **Custom OAuth app** (user authentication with delegated permissions), configure the following fields:
-      + **Base URL** (Optional) – The Microsoft Graph API base URL. Example: `https://graph.microsoft.com/v1.0`
-      + **Client ID** – The Application (client) ID from your Entra app registration.
-      + **Client secret** – The client secret value from your Entra app registration.
-      + **Token URL** – The token endpoint. Example: `https://login.microsoftonline.com/{{{tenant-id}}}/oauth2/v2.0/token`
-      + **Authorization URL** – The authorization endpoint. Example: `https://login.microsoftonline.com/{{{tenant-id}}}/oauth2/v2.0/authorize`
-      + **Redirect URL** – Pre-filled with the AWS Quick callback URL.
-
-   1. For **Service-to-Service OAuth** (service authentication with application permissions), configure the following fields:
-      + **Base URL** (Optional) – The Microsoft Graph API base URL. Example: `https://graph.microsoft.com/v1.0`
-      + **Client ID** – The Application (client) ID from your Entra app registration.
-      + **Client secret** – The client secret value from your Entra app registration.
-      + **Token URL** – The token endpoint. Example: `https://login.microsoftonline.com/{{{tenant-id}}}/oauth2/v2.0/token`
+     No additional credentials are needed. Choose **Next** to continue.
+   + For **Custom OAuth app** (user authentication with delegated permissions), configure the following fields:
+     + **Base URL** (Optional) – The Microsoft Graph API base URL. Example: `https://graph.microsoft.com/v1.0`
+     + **Client ID** – The Application (client) ID from your Entra app registration.
+     + **Client secret** – The client secret value from your Entra app registration.
+     + **Token URL** – The token endpoint. Example: `https://login.microsoftonline.com/{{{tenant-id}}}/oauth2/v2.0/token`
+     + **Authorization URL** – The authorization endpoint. Example: `https://login.microsoftonline.com/{{{tenant-id}}}/oauth2/v2.0/authorize`
+     + **Redirect URL** – Pre-filled with the AWS Quick callback URL.
+   + For **Service-to-Service OAuth** (service authentication with application permissions), configure the following fields:
+     + **Base URL** (Optional) – The Microsoft Graph API base URL. Example: `https://graph.microsoft.com/v1.0`
+     + **Client ID** – The Application (client) ID from your Entra app registration.
+     + **Client secret** – The client secret value from your Entra app registration.
+     + **Token URL** – The token endpoint. Example: `https://login.microsoftonline.com/{{{tenant-id}}}/oauth2/v2.0/token`
 **Note**  
 The scope for the client credentials token request (`https://graph.microsoft.com/.default`) is set automatically by AWS Quick. You do not need to configure it manually.
 
 1. Choose **Next**.
+
+To finish, authorize and publish the connector as described in the following section.
+
+### Authorize and publish the connector
+<a name="sharepoint-action-full-setup-publish"></a>
+
+After you choose **Next**, an authorization window opens if your authentication method requires you to sign in.
 
 1. If you chose **Default OAuth app** or **Custom OAuth app**, a Microsoft authorization window opens. Review the requested permissions and choose **Accept**.
 
@@ -238,7 +244,7 @@ To edit, share, or delete your integration, see [Managing existing integrations]
 ## Admin consent for Microsoft 365
 <a name="sharepoint-action-admin-consent"></a>
 
-When you use the **Default OAuth app** authentication method, AWS Quick uses an AWS-managed application to access Microsoft SharePoint on behalf of the signed-in user. Most users can complete setup without any extra steps. However, if your Microsoft 365 tenant restricts third-party app access, a Microsoft 365 administrator must grant one-time consent before users can connect.
+When you use the **Default OAuth app** authentication method, AWS Quick uses an application managed by AWS to access Microsoft SharePoint on behalf of the signed-in user. Most users can complete setup without any extra steps. However, if your Microsoft 365 tenant restricts third-party app access, a Microsoft 365 administrator must grant one-time consent before users can connect.
 
 If you see an error when you sign in during connector setup, your organization might restrict third-party app access. Share the following information with your Microsoft 365 administrator:
 + **What to do:** Grant admin consent for the AWS Quick Microsoft SharePoint integration application.
@@ -246,9 +252,9 @@ If you see an error when you sign in during connector setup, your organization m
 
 An administrator can grant consent in one of the following ways:
 + **Through the consent dialog** – A Global Administrator or Privileged Role Administrator initiates the connector setup flow. In the Microsoft sign-in dialog, they select the **Consent on behalf of your organization** check box and choose **Accept**.
-+ **Through the Microsoft Entra admin center** – Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com/) on the Microsoft website. Choose **Enterprise applications**, locate the AWS Quick application, choose **Permissions**, and choose **Grant admin consent for {{Your Organization}}**.
++ **Through the Microsoft Entra admin center** – Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com/) on the Microsoft Entra website. Choose **Enterprise applications**, locate the AWS Quick application, choose **Permissions**, and choose **Grant admin consent for {{Your Organization}}**.
 
 After consent is granted, any user in your organization can connect without being prompted for individual consent.
 
 **Note**  
-To check whether your tenant restricts user consent, go to the Microsoft Entra admin center and choose **Enterprise applications**, **Consent and permissions**, **User consent settings**. If the setting is **Do not allow user consent**, an administrator must grant consent before users can use the connector.
+To check whether your tenant restricts user consent, open the Microsoft Entra admin center and choose **Enterprise applications**, **Consent and permissions**, **User consent settings**. If the setting is **Do not allow user consent**, an administrator must grant consent before users can use the connector.

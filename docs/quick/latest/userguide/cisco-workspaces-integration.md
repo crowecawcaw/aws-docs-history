@@ -33,7 +33,7 @@ Prepare the Webex side before you create the connector in AWS Quick.
 
 After you configure Cisco Workspaces, create the connector in AWS Quick.
 
-1. In the AWS Quick console, choose **Connectors**, and then choose **Model Context Protocol** to start a new custom MCP connector.
+1. In the AWS Quick console, choose **Customize**, and then choose the **Connectors** tab. Choose **Create**, choose **Cloud connector**, and then choose **Model Context Protocol** to start a new custom MCP connector.
 
 1. For **Name**, enter a descriptive name. For **MCP Server URL**, enter `https://mcp.webexapis.com/mcp/workspaces`.
 

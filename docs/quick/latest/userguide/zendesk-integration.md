@@ -73,9 +73,9 @@ For more information, see [Managing API token access to the Zendesk API](https:/
 
 After you verify your Zendesk account access, create the connector in AWS Quick.
 
-1. In the AWS Quick console, choose **Connectors**.
+1. In the AWS Quick console, choose **Customize**, and then choose the **Connectors** tab.
 
-1. Choose the **Create for your team** tab.
+1. Choose **Create**, and then choose **Cloud connector**.
 
 1. Choose **Zendesk Suite** from the options available. 
 
@@ -99,6 +99,15 @@ After you verify your Zendesk account access, create the connector in AWS Quick.
 
 1. Choose **Next**.
 
+The connector appears on the **Connectors** tab with a status of **Connected**.
+
+To finish, authorize and publish the connector as described in the following section.
+
+## Authorize and publish the connector
+<a name="zendesk-integration-setup-publish"></a>
+
+After you choose **Next**, an authorization window opens if your authentication method requires you to sign in.
+
 1. Review the actions for Zendesk Suite and choose **Next**.
 
 1. Specify who can access the connector:
@@ -107,8 +116,6 @@ After you verify your Zendesk account access, create the connector in AWS Quick.
    + To share with all users, toggle **Everyone in your organization**.
 
 1. Choose **Publish**.
-
-The connector appears in the **Available** panel with a status of **Connected**.
 
 ## Available actions
 <a name="zendesk-integration-actions"></a>
@@ -134,7 +141,12 @@ The actions that you can use depend on the permissions that are configured in yo
 
 To edit, share, or delete your connector, see [Managing existing integrations](integration-workflows.md#managing-existing-integrations).
 
-### Authentication issues
+### Sign-in fails
 <a name="zendesk-troubleshooting-auth"></a>
-+ **Sign-in fails** – Verify that your Zendesk account is active and that you can sign in to the [Zendesk sign-in page](https://www.zendesk.com/login/) on the Zendesk website. If your organization uses single sign-on (SSO), confirm that your identity provider is configured correctly.
-+ **Access denied** – Confirm that your Zendesk user has an admin role with permissions to access tickets and support data. For API key connections, verify that the API token is valid and the associated email address is correct.
+
+Verify that your Zendesk account is active and that you can sign in to the [Zendesk sign-in page](https://www.zendesk.com/login/) on the Zendesk website. If your organization uses single sign-on (SSO), confirm that your identity provider is configured correctly.
+
+### Access denied
+<a name="zendesk-troubleshooting-auth-access-denied"></a>
+
+Confirm that your Zendesk user has an admin role with permissions to access tickets and support data. For API key connections, verify that the API token is valid and the associated email address is correct.

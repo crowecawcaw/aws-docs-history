@@ -59,7 +59,7 @@ To set up a custom OAuth app, complete the following steps:
 
 Service-to-Service OAuth uses client credentials for server-to-server authentication without user interaction. This method is suitable for automated workflows and shared connectors where tools run under a service account.
 
-For select remotely hosted MCP servers, AWS Quick also supports OAuth with Dynamic Client Registration (DCR), which registers the client with the server automatically. For more information, see [MCP servers](integrations-connectors.md#connectors-mcp-servers).
+For select remotely hosted MCP servers, AWS Quick also supports OAuth with Dynamic Client Registration (DCR), which registers the client with the server automatically, and Client ID Metadata Documents (CIMD), which identify the client to the server with a published metadata document. For more information, see [MCP servers](integrations-connectors.md#connectors-mcp-servers).
 
 Service-to-Service OAuth requires the following information:
 + Client ID

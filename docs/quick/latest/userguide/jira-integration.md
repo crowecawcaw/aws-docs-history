@@ -11,7 +11,7 @@ Setting up this integration involves two steps. First, you create an OAuth 2.0 (
 
 Make sure you have the following before you set up the integration.
 + Atlassian Jira Cloud.
-+ Access to the [Atlassian Developer Console](https://developer.atlassian.com/console/myapps/) to create or manage an OAuth app.
++ Access to the [Atlassian Developer Console](https://developer.atlassian.com/console/myapps/) on the Atlassian website to create or manage an OAuth app.
 + For subscription requirements, see [Set up integrations in the console](integration-console-setup-process.md).
 
 ## Configure the Atlassian Developer Console
@@ -21,7 +21,7 @@ If you plan to use user authentication (3LO), create an OAuth 2.0 app in the Atl
 
 If you plan to use service authentication (API Key) only, you can skip this section and proceed to [Set up the integration in AWS Quick](#jira-integration-setup).
 
-For more information about OAuth 2.0 (3LO) apps, see [OAuth 2.0 (3LO) apps](https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/) in the Atlassian developer documentation.
+For more information about OAuth 2.0 (3LO) apps, see [OAuth 2.0 (3LO) apps](https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/) on the Atlassian website.
 
 ### Create an OAuth 2.0 (3LO) app
 <a name="atlassian-oauth-app"></a>
@@ -127,9 +127,9 @@ Before you leave the Atlassian Developer Console, confirm that you have the foll
 
 After you prepare your authentication credentials, create the integration in AWS Quick.
 
-1. In the AWS Quick console, choose **Connectors**.
+1. In the AWS Quick console, choose **Customize**, and then choose the **Connectors** tab.
 
-1. Choose the **Create for your team** tab.
+1. Choose **Create**, and then choose **Cloud connector**.
 
 1. Find and choose **Atlassian Jira Cloud**.
 
@@ -139,19 +139,17 @@ After you prepare your authentication credentials, create the integration in AWS
    + **Connection type** – Choose **Public network**.
 
 1. Under **Authentication settings**, choose your authentication method and fill in the required fields:
-
-   1. For **User authentication**, configure the following fields:
-      + **Base URL** – Your Jira instance URL for API calls. This is not the same URL that users log into. It resembles the following: `https://api.atlassian.com/ex/jira/{{yourInstanceId}}`. To find your instance ID, navigate to `https://{{your-domain}}.atlassian.net/_edge/tenant_info`.
-      + **Client ID** – Client ID from the Settings page of your Atlassian OAuth app.
-      + **Client secret** – Secret from the Settings page of your Atlassian OAuth app.
-      + **Token URL** – `https://auth.atlassian.com/oauth/token`
-      + **Authorization URL** – `https://auth.atlassian.com/authorize`
-      + **Redirect URL** – This field is pre-populated with your AWS Quick callback URL.
-
-   1. For **Service authentication**, configure the following fields:
-      + **API Key** – Jira API token.
-      + **Base URL** – Your Jira instance URL for API calls.
-      + **Email** – Associated user account email.
+   + For **User authentication**, configure the following fields:
+     + **Base URL** – Your Jira instance URL for API calls. This is not the same URL that users log into. It resembles the following: `https://api.atlassian.com/ex/jira/{{yourInstanceId}}`. To find your instance ID, navigate to `https://{{your-domain}}.atlassian.net/_edge/tenant_info`.
+     + **Client ID** – Client ID from the Settings page of your Atlassian OAuth app.
+     + **Client secret** – Secret from the Settings page of your Atlassian OAuth app.
+     + **Token URL** – `https://auth.atlassian.com/oauth/token`
+     + **Authorization URL** – `https://auth.atlassian.com/authorize`
+     + **Redirect URL** – This field is pre-populated with your AWS Quick callback URL.
+   + For **Service authentication**, configure the following fields:
+     + **API Key** – Jira API token.
+     + **Base URL** – Your Jira instance URL for API calls.
+     + **Email** – Associated user account email.
 
 1. Choose **Create and continue**.
 
@@ -208,13 +206,27 @@ The actions you can use depend on the permissions configured in your Jira Cloud 
 
 To edit, share, or delete your integration, see [Managing existing integrations](integration-workflows.md#managing-existing-integrations).
 
-### Authentication issues
+### Incorrect app configuration
 <a name="jira-troubleshooting-auth"></a>
-+ **Incorrect app configuration** – Verify the OAuth app in the Atlassian Developer Console includes the required scopes and that the redirect URI matches your AWS Quick configuration.
-+ **Expired or revoked API token** – If using service authentication, check that the API token has not expired or been revoked. Due to a known Jira Cloud behavior ([JRACLOUD-82932](https://jira.atlassian.com/browse/JRACLOUD-82932)), the integration may appear to connect successfully even with invalid tokens.
-+ **Incorrect Base URL** – The Base URL for API calls is not the same as the Jira Cloud login URL. Verify you are using the API URL format: `https://api.atlassian.com/ex/jira/{{yourInstanceId}}`. To find your instance ID, navigate to `https://{{your-domain}}.atlassian.net/_edge/tenant_info`.
 
-### Common error messages
+Verify the OAuth app in the Atlassian Developer Console includes the required scopes and that the redirect URI matches your AWS Quick configuration.
+
+### Expired or revoked API token
+<a name="jira-troubleshooting-auth-expired-or-revoked-api-token"></a>
+
+If using service authentication, check that the API token has not expired or been revoked. Due to a known Jira Cloud behavior ([JRACLOUD-82932](https://jira.atlassian.com/browse/JRACLOUD-82932) on the Atlassian Jira website), the integration may appear to connect successfully even with invalid tokens.
+
+### Incorrect Base URL
+<a name="jira-troubleshooting-auth-incorrect-base-url"></a>
+
+The Base URL for API calls is not the same as the Jira Cloud login URL. Verify you are using the API URL format: `https://api.atlassian.com/ex/jira/{{yourInstanceId}}`. To find your instance ID, navigate to `https://{{your-domain}}.atlassian.net/_edge/tenant_info`.
+
+### Access denied. You do not have permission to perform this action
 <a name="jira-troubleshooting-errors"></a>
-+ **`Access denied. You do not have permission to perform this action`** – The authenticated user does not have the required permissions in Jira Cloud. Contact your Jira Cloud administrator to verify and grant appropriate permissions.
-+ **`OAuth 2.0 authorization failed`** – Verify the client ID, client secret, and OAuth scopes are configured correctly in both the Atlassian Developer Console and AWS Quick.
+
+The authenticated user does not have the required permissions in Jira Cloud. Contact your Jira Cloud administrator to verify and grant appropriate permissions.
+
+### OAuth 2.0 authorization failed
+<a name="jira-troubleshooting-errors-oauth-2-0-authorization-failed"></a>
+
+Verify the client ID, client secret, and OAuth scopes are configured correctly in both the Atlassian Developer Console and AWS Quick.

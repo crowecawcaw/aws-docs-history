@@ -49,6 +49,11 @@ View current session usage by selecting your profile. The session limit is a ser
 + Remote: verify the URL and that the server is running, verify any authentication header, and check network and firewall settings.
 + Imported: verify the configuration file path and that the source application is installed.
 
+## Kiro asks you to sign in
+<a name="desktop-ts-kiro-sign-in"></a>
+
+Quick couldn't use your sign-in for Kiro. Ask your administrator to check the setup. For more information, see [Setting up Kiro to use AWS Quick sign-in](desktop-kiro-sign-in.md).
+
 ## Exporting diagnostics
 <a name="desktop-ts-diagnostics"></a>
 

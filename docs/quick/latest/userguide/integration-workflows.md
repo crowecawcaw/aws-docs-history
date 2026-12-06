@@ -28,9 +28,9 @@ After you choose **Create**, the data sync starts automatically.
 
 Connectors enable you to perform actions in external applications directly from AWS Quick.
 
-1. In the AWS Quick console, choose **Connectors**.
+1. In the AWS Quick console, choose **Customize**, and then choose the **Connectors** tab.
 
-1. Choose the **Create for your team** tab.
+1. Choose **Create**, and then choose **Cloud connector**.
 
 1. Find and choose the application you want to connect to (for example, **Google Drive**, **Atlassian Confluence Cloud**, or **Slack**).
 
@@ -62,7 +62,7 @@ For knowledge bases:
 
 For connectors:
 
-1. In the AWS Quick console, choose **Connectors**.
+1. In the AWS Quick console, choose **Customize**, and then choose the **Connectors** tab.
 
 1. Choose the connector you want to edit.
 
@@ -85,7 +85,7 @@ For knowledge bases:
 
 For connectors:
 
-1. In the AWS Quick console, choose **Connectors**.
+1. In the AWS Quick console, choose **Customize**, and then choose the **Connectors** tab.
 
 1. Choose the connector you want to delete.
 

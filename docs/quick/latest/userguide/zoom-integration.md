@@ -5,7 +5,7 @@
 With the Zoom connector, you can access the Zoom platform directly in AWS Quick through natural language. You can create and manage meetings, access recordings and meeting summaries, view webinar details, and search contacts without leaving AWS Quick.
 
 AWS Quick supports multiple authentication methods for Zoom. Choose the method that best fits your organization's security requirements.
-+ **Default OAuth app** – Uses an AWS-managed OAuth application. No additional credentials are needed. Users authenticate directly with their Zoom account.
++ **Default OAuth app** – Uses an OAuth application managed by AWS. No additional credentials are needed. Users authenticate directly with their Zoom account.
 + **Custom OAuth app** – Uses a customer-managed OAuth application registered in the Zoom App Marketplace. This option gives your organization full control over the OAuth configuration.
 
 For more information about the authentication methods that AWS Quick supports, see [Authentication methods](quick-action-auth.md).
@@ -80,27 +80,29 @@ Additional scopes for whiteboard and marketplace features are also requested. Th
 ## Setting up the connector in AWS Quick
 <a name="zoom-quicksuite-setup"></a>
 
-### Connect from the Available tab
+### Connect from Browse all
 <a name="zoom-quick-connect"></a>
 
-If you want to use Default OAuth app authentication, you can connect directly from the **Available** tab without additional configuration.
+If you want to use Default OAuth app authentication, you can connect directly from **Browse all** without additional configuration.
 
-1. In the AWS Quick console, choose **Connectors**.
+1. In the AWS Quick console, choose **Customize**, and then choose the **Connectors** tab.
 
-1. On the **Available** tab, find **Zoom** and choose **Connect**.
+1. Choose **Browse all**.
+
+1. Find **Zoom**, and then choose the add icon (**\+**).
 
 1. Complete the Zoom sign-in flow and grant the requested permissions.
 
-To configure a connector with Custom OAuth app instead, use the **Create for your team** tab as described below.
+To configure a connector with Custom OAuth app instead, create a cloud connector, as described in the following section.
 
-### Create from the Create for your team tab
+### Create a cloud connector
 <a name="zoom-full-setup"></a>
 
 After you complete any required Zoom configuration, create the connector in AWS Quick.
 
-1. In the AWS Quick console, choose **Connectors**.
+1. In the AWS Quick console, choose **Customize**, and then choose the **Connectors** tab.
 
-1. Choose the **Create for your team** tab.
+1. Choose **Create**, and then choose **Cloud connector**.
 
 1. Find and choose **Zoom**.
 **Note**  
@@ -111,20 +113,25 @@ If a Zoom connector already exists, a dialog appears with your existing connecto
 1. For **Connection type**, choose **Public network**.
 
 1. For **OAuth Configuration**, choose one of the following authentication methods and configure the required fields.
+   + For **Default OAuth app**:
 
-   1. For **Default OAuth app**:
-
-      No additional credentials are needed. Choose **Next** to continue.
-
-   1. For **Custom OAuth app**, configure the following fields:
-      + **Base URL** (Optional) – The Zoom API base URL. Example: `https://api.zoom.us`
-      + **Client ID** – The client ID from your Zoom app.
-      + **Client secret** – The client secret from your Zoom app.
-      + **Token URL** – The token endpoint. Example: `https://zoom.us/oauth/token`
-      + **Authorization URL** – The authorization endpoint. Example: `https://zoom.us/oauth/authorize`
-      + **Redirect URL** – Pre-filled with the AWS Quick callback URL.
+     No additional credentials are needed. Choose **Next** to continue.
+   + For **Custom OAuth app**, configure the following fields:
+     + **Base URL** (Optional) – The Zoom API base URL. Example: `https://api.zoom.us`
+     + **Client ID** – The client ID from your Zoom app.
+     + **Client secret** – The client secret from your Zoom app.
+     + **Token URL** – The token endpoint. Example: `https://zoom.us/oauth/token`
+     + **Authorization URL** – The authorization endpoint. Example: `https://zoom.us/oauth/authorize`
+     + **Redirect URL** – Pre-filled with the AWS Quick callback URL.
 
 1. Choose **Next**.
+
+To finish, authorize and publish the connector as described in the following section.
+
+### Authorize and publish the connector
+<a name="zoom-full-setup-publish"></a>
+
+After you choose **Next**, an authorization window opens if your authentication method requires you to sign in.
 
 1. If you chose **Default OAuth app** or **Custom OAuth app**, a Zoom authorization window opens. Review the requested permissions and choose **Allow**.
 
@@ -172,8 +179,17 @@ The actions that you can use depend on the permissions configured for your Zoom 
 
 To edit, share, or delete your connector, see [Managing existing integrations](integration-workflows.md#managing-existing-integrations).
 
-### Authentication issues
+### Sign-in fails
 <a name="zoom-troubleshooting-auth"></a>
-+ **Sign-in fails (Default OAuth app or Custom OAuth app)** – Verify that your Zoom account is active and that you can sign in to [zoom.us](https://zoom.us) on the Zoom website directly. For Custom OAuth app, confirm that the redirect URI in your Zoom app matches the AWS Quick callback URL.
-+ **Invalid client credentials (Custom OAuth app)** – Verify that the Client ID and Client secret match the values in your Zoom app. You can view your credentials from the app settings in the Zoom App Marketplace.
-+ **Insufficient permissions** – Verify that the scopes configured for your Zoom app include the permissions required for the actions that you want to use. See [Recommended scopes](#zoom-oauth-scopes).
+
+For Default OAuth app or Custom OAuth app, verify that your Zoom account is active and that you can sign in directly to [Zoom](https://zoom.us) on the Zoom website. For Custom OAuth app, confirm that the redirect URI in your Zoom app matches the AWS Quick callback URL.
+
+### Invalid client credentials
+<a name="zoom-troubleshooting-credentials"></a>
+
+For Custom OAuth app, verify that the Client ID and Client secret match the values in your Zoom app. You can view your credentials from the app settings in the Zoom App Marketplace.
+
+### Insufficient permissions
+<a name="zoom-troubleshooting-permissions"></a>
+
+Verify that the scopes configured for your Zoom app include the permissions required for the actions that you want to use. For more information, see [Recommended scopes](#zoom-oauth-scopes).

@@ -5,7 +5,7 @@
 With the Microsoft OneNote connector, you can manage notebooks, sections, and pages from your Microsoft 365 account directly in AWS Quick through natural language. The connector uses Microsoft Graph for OneNote operations.
 
 AWS Quick supports two authentication methods for Microsoft OneNote. Choose the method that best fits your organization's security requirements.
-+ **Default OAuth app** – Uses an AWS-managed OAuth application. No additional credentials are needed. Users authenticate directly with their Microsoft 365 account.
++ **Default OAuth app** – Uses an OAuth application managed by AWS. No additional credentials are needed. Users authenticate directly with their Microsoft 365 account.
 + **Custom OAuth app** – Uses a customer-managed application registered in Microsoft Entra ID. This option gives your organization full control over the OAuth configuration.
 
 For more information about the authentication methods that AWS Quick supports, see [Authentication methods](quick-action-auth.md).
@@ -23,9 +23,9 @@ Make sure that you have the following before you set up the integration.
 
 If you are using **Default OAuth app** authentication, skip this section and proceed to [Setting up the connector in AWS Quick](#microsoft-onenote-quicksuite-setup).
 
-For Custom OAuth app authentication, register an application in the [Microsoft Entra admin center](https://entra.microsoft.com/) and configure Microsoft Graph delegated permissions for OneNote. Add the AWS Quick callback URL `https://{{{region}}}.quicksight.aws.amazon.com/sn/oauthcallback` as a redirect URI. Replace {{{region}}} with your AWS Region (for example, `us-east-1`). For step-by-step instructions, see [Authentication and authorization basics](https://learn.microsoft.com/en-us/graph/auth/auth-concepts) in the Microsoft Graph documentation. Record the Application (client) ID and a client secret value — you need them when you configure AWS Quick.
+For Custom OAuth app authentication, register an application in the [Microsoft Entra admin center](https://entra.microsoft.com/) and configure Microsoft Graph delegated permissions for OneNote. Add the AWS Quick callback URL `https://{{{region}}}.quicksight.aws.amazon.com/sn/oauthcallback` as a redirect URI. Replace {{{region}}} with your AWS Region (for example, `us-east-1`). For step-by-step instructions, see [Authentication and authorization basics](https://learn.microsoft.com/en-us/graph/auth/auth-concepts) on the Microsoft Learn website. Record the Application (client) ID and a client secret value — you need them when you configure AWS Quick.
 
-Add the following as Delegated permissions in your Entra app registration. For the full permissions reference, see [Microsoft Graph permissions reference](https://learn.microsoft.com/en-us/graph/permissions-reference) in the Microsoft documentation.
+Add the following as Delegated permissions in your Entra app registration. For the full permissions reference, see [Microsoft Graph permissions reference](https://learn.microsoft.com/en-us/graph/permissions-reference) on the Microsoft Learn website.
 
 
 **OneNote action integration – delegated permissions**  
@@ -47,25 +47,27 @@ Add the following as Delegated permissions in your Entra app registration. For t
 ## Setting up the connector in AWS Quick
 <a name="microsoft-onenote-quicksuite-setup"></a>
 
-### Connect from the Available tab
+### Connect from Browse all
 <a name="microsoft-onenote-quick-connect"></a>
 
-If you want to use Default OAuth app authentication, you can connect directly from the **Available** tab without additional configuration.
+If you want to use Default OAuth app authentication, you can connect directly from **Browse all** without additional configuration.
 
-1. In the AWS Quick console, choose **Connectors**.
+1. In the AWS Quick console, choose **Customize**, and then choose the **Connectors** tab.
 
-1. On the **Available** tab, find **OneNote** and choose **Connect**.
+1. Choose **Browse all**.
+
+1. Find **OneNote**, and then choose the add icon (**\+**).
 
 1. Complete the Microsoft sign-in flow and grant the requested permissions.
 
-To configure a connector with Custom OAuth app instead, use the **Create for your team** tab as described below.
+To configure a connector with Custom OAuth app instead, create a cloud connector, as described in the following section.
 
-### Create from the Create for your team tab
+### Create a cloud connector
 <a name="microsoft-onenote-full-setup"></a>
 
-1. In the AWS Quick console, choose **Connectors**.
+1. In the AWS Quick console, choose **Customize**, and then choose the **Connectors** tab.
 
-1. Choose the **Create for your team** tab.
+1. Choose **Create**, and then choose **Cloud connector**.
 
 1. Find and choose **OneNote**.
 
@@ -74,23 +76,28 @@ To configure a connector with Custom OAuth app instead, use the **Create for you
 1. For **Connection type**, choose **Public network**.
 
 1. For **OAuth Configuration**, choose one of the following authentication methods and configure the required fields.
+   + For **Default OAuth app**:
 
-   1. For **Default OAuth app**:
-
-      No additional credentials are needed. Choose **Next** to continue.
-
-   1. For **Custom OAuth app**, configure the following fields:
-      + **Base URL** (Optional) – The Microsoft Graph base URL. Example: `https://graph.microsoft.com/v1.0`
-      + **Client ID** – The Application (client) ID from your Microsoft Entra ID app registration.
-      + **Public OAuth client** (Optional) – Select this option if your Microsoft Entra ID app is configured as a public client (no client secret).
-      + **Client secret** – The client secret value from your Microsoft Entra ID app registration.
-      + **Token URL** – The Microsoft identity platform token endpoint. Example: `https://login.microsoftonline.com/common/oauth2/v2.0/token`
-      + **Authorization URL** – The Microsoft identity platform authorization endpoint. Example: `https://login.microsoftonline.com/common/oauth2/v2.0/authorize`
-      + **Redirect URL** – Pre-filled with the AWS Quick callback URL.
+     No additional credentials are needed. Choose **Next** to continue.
+   + For **Custom OAuth app**, configure the following fields:
+     + **Base URL** (Optional) – The Microsoft Graph base URL. Example: `https://graph.microsoft.com/v1.0`
+     + **Client ID** – The Application (client) ID from your Microsoft Entra ID app registration.
+     + **Public OAuth client** (Optional) – Select this option if your Microsoft Entra ID app is configured as a public client (no client secret).
+     + **Client secret** – The client secret value from your Microsoft Entra ID app registration.
+     + **Token URL** – The Microsoft identity platform token endpoint. Example: `https://login.microsoftonline.com/common/oauth2/v2.0/token`
+     + **Authorization URL** – The Microsoft identity platform authorization endpoint. Example: `https://login.microsoftonline.com/common/oauth2/v2.0/authorize`
+     + **Redirect URL** – Pre-filled with the AWS Quick callback URL.
 **Note**  
 For tenant-specific authentication, replace `common` in the Token URL and Authorization URL with your Microsoft Entra ID tenant ID.
 
 1. Choose **Next**.
+
+To finish, authorize and publish the connector as described in the following section.
+
+### Authorize and publish the connector
+<a name="microsoft-onenote-full-setup-publish"></a>
+
+After you choose **Next**, an authorization window opens if your authentication method requires you to sign in.
 
 1. A Microsoft sign-in window opens. Review the requested permissions and choose **Accept**.
 
@@ -103,15 +110,24 @@ For tenant-specific authentication, replace `common` in the Token URL and Author
 ## Available actions
 <a name="microsoft-onenote-actions"></a>
 
-After you set up the connector, the actions exposed by OneNote are available. To see the current set of actions for your connector, go to the connector's **Available actions** view in the AWS Quick console.
+After you set up the connector, the actions exposed by OneNote are available. To see the current set of actions for your connector, open the connector's **Available actions** view in the AWS Quick console.
 
 ## Managing and troubleshooting
 <a name="microsoft-onenote-troubleshooting"></a>
 
 To edit, share, or delete your connector, see [Managing existing integrations](integration-workflows.md#managing-existing-integrations).
 
-### Authentication issues
+### Sign-in fails
 <a name="microsoft-onenote-troubleshooting-auth"></a>
-+ **Sign-in fails (Default OAuth app or Custom OAuth app)** – Verify that your Microsoft 365 account is active and that you can sign in to OneNote on the web directly. For Custom OAuth app, confirm that the redirect URI in your Microsoft Entra ID app matches the AWS Quick callback URL.
-+ **Insufficient permissions** – Verify that the Microsoft Graph permissions configured on your Microsoft Entra ID app include the OneNote scopes required for the operations you want to use, and that admin consent has been granted if required.
-+ **Invalid client credentials (Custom OAuth app)** – Verify that the Client ID and Client secret match the values in your Microsoft Entra ID app registration. Confirm that the client secret has not expired.
+
+This issue applies to Default OAuth app or Custom OAuth app. Verify that your Microsoft 365 account is active and that you can sign in to OneNote on the web directly. For Custom OAuth app, confirm that the redirect URI in your Microsoft Entra ID app matches the AWS Quick callback URL.
+
+### Insufficient permissions
+<a name="microsoft-onenote-troubleshooting-auth-insufficient-permissions"></a>
+
+Verify that the Microsoft Graph permissions configured on your Microsoft Entra ID app include the OneNote scopes required for the operations you want to use, and that admin consent has been granted if required.
+
+### Invalid client credentials
+<a name="microsoft-onenote-troubleshooting-auth-invalid-client-credentials"></a>
+
+This issue applies to Custom OAuth app. Verify that the Client ID and Client secret match the values in your Microsoft Entra ID app registration. Confirm that the client secret has not expired.

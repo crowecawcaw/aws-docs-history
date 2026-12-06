@@ -89,11 +89,11 @@ New tools that are discovered during an MCP sync are disabled by default, so a c
 ## MCP servers
 <a name="connectors-mcp-servers"></a>
 
-AWS Quick supports the Model Context Protocol (MCP), an open standard that extends Quick with custom tools and integrations. When you connect an MCP server, its tools become available in your chat conversations and scheduled runs, for example a server that provides database query tools.
+AWS Quick supports the Model Context Protocol (MCP), an open standard that extends Quick with custom tools and integrations. When you connect an MCP server, its tools become available in your chat conversations and scheduled runs, for example a server that provides database query tools. To use AWS Quick as an MCP server from Kiro CLI, see [Connecting to AWS Quick from Kiro CLI (preview)](kiro-cli-connect.md).
 
-An MCP server that you add on your own machine is a local connector that belongs to you, which is a capability of the AWS Quick desktop application. The desktop application stores its configuration on your computer, and only you can use it. To share an MCP server across the web, mobile, and desktop applications, its owner sets it up as a cloud connector instead. For more information, see [Model Context Protocol (MCP) integration](mcp-integration.md). A cloud connector runs from your AWS Quick account, supports OAuth with Dynamic Client Registration (DCR), and stores its tokens in the account's token vault.
+An MCP server that you add on your own machine is a local connector that belongs to you, which is a capability of the AWS Quick desktop application. The desktop application stores its configuration on your computer, and only you can use it. To share an MCP server across the web, mobile, and desktop applications, its owner sets it up as a cloud connector instead. For more information, see [Model Context Protocol (MCP) integration](mcp-integration.md). A cloud connector runs from your AWS Quick account, supports OAuth with Dynamic Client Registration (DCR) and Client ID Metadata Documents (CIMD), and stores its tokens in the account's token vault.
 
-How a local MCP server communicates depends on where the server runs. A server that runs as a command on your computer communicates over standard input and output (stdio). A server at a URL communicates over Streamable HTTP, and Quick falls back to HTTP with server-sent events (SSE) when the server doesn't support Streamable HTTP. Local connectors don't support OAuth or DCR, because the desktop application doesn't store or renew tokens for them. To authenticate to a URL server, add a header, such as an API key, and store its value as a secret.
+How a local MCP server communicates depends on where the server runs. A server that runs as a command on your computer communicates over standard input and output (stdio). A server at a URL communicates over Streamable HTTP, and Quick falls back to HTTP with server-sent events (SSE) when the server doesn't support Streamable HTTP. Local connectors don't support OAuth, DCR, or CIMD, because the desktop application doesn't store or renew tokens for them. To authenticate to a URL server, add a header, such as an API key, and store its value as a secret.
 
 To add a local MCP server in the desktop application, choose **Create**, and then choose **Local connector**. A dialog offers three connection types. You can also paste a standard MCP server JSON configuration to populate the form.
 
@@ -136,17 +136,28 @@ After you add servers, they appear in the MCP servers section, where you can sea
 
 Coding agents are external AI coding tools that AWS Quick delegates development tasks to, using the Agent Client Protocol (ACP). Coding agents are a capability of the AWS Quick desktop application. When a coding agent is enabled, you ask Quick to send work to it, for example "refactor this module," and Quick reports the results back.
 
+**Note**  
+Coding agents aren't available in the AWS Quick mobile app. A coding agent uses the local agent that is installed on your computer.
+
 **To add a coding agent in the desktop application**
 
 1. Choose **Customize**, and then choose the **Connectors** tab.
 
 1. Choose **Create**, and then choose **Coding agent**.
 
-1. Configure the agent, and then save your changes.
+1. On the **Built-in** tab, choose Kiro.
 
-You add a coding agent from a preset, which is a one-click add for a supported agent that you edit afterward, or with a custom configuration. A custom agent is configured with a name, the launch command and arguments, an optional description, and optional advanced settings.
-+ **Environment variables** are values that the agent needs at launch.
-+ **Override path** sets where the agent runs. When it is empty, the agent runs in the current conversation's workspace. An absolute path supports mounted, external-volume, or remote setups.
+   You don't need to enter a launch command.
+**Note**  
+Kiro must be installed on your computer.
+
+1. For the connection settings, review the values.
+
+1. Choose **Save**.
+
+For an agent that is not listed, choose **Create your own** and enter the command that starts it. A custom launch configuration includes a name, command and arguments, an optional description, and optional advanced settings.
++ For a custom launch configuration, **Environment variables** supply values that the agent needs at launch.
++ For a custom launch configuration, **Override path** sets where the agent runs. When empty, the agent runs in the current conversation's workspace. An absolute path supports mounted, external-volume, or remote setups.
 + **MCP server forwarding** sets which MCP servers are forwarded to the agent: None (the default), All enabled, or specific servers that you choose.
 
 For Kiro, you can set each tool to **Off**, **Ask**, or **Auto**, or choose a preset of **Read-only**, **Supervised**, or **Trust all**. Under **Allowed paths**, you list folders where Kiro can edit files without asking. You can also choose Kiro's model and test the connection before you save. Claude Code doesn't support ACP permission enforcement, so it runs with full access.

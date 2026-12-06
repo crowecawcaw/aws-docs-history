@@ -19,7 +19,7 @@ Limit profiles govern two resource types: index storage and agent hours. Underst
 ### Index storage
 <a name="index-storage"></a>
 
-Index capacity is measured by the original (raw) file size of documents at their source location before any processing by Quick. Supported source locations include Amazon S3, SharePoint, and Confluence. For full details on how index capacity is allocated, pooled, and purchased, see [Index capacity](https://docs.aws.amazon.com/quick/latest/userguide/manage-unstructured-data-capacity.html).
+Index capacity is measured by the original (raw) file size of documents at their source location before any processing by Quick. Supported source locations include Amazon S3, SharePoint, and Confluence. For full details on how index capacity is allocated, pooled, and purchased, see [Index capacity](manage-data-capacity.md).
 
 Index storage allocation is based on user count and subscription tier and is pooled at the payer-account level. Because the pool is shared, a single heavy user can consume capacity that would otherwise be available to other users. With limit profiles, you can cap individual consumption so that no single user exhausts the shared pool.
 

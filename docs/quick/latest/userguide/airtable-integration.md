@@ -5,7 +5,7 @@
 With the Airtable connector, you can access the Airtable platform directly in AWS Quick through natural language. You can create and update records, manage bases and tables, filter views, and perform relational data operations without leaving AWS Quick.
 
 AWS Quick supports multiple authentication methods for Airtable. Choose the method that best fits your organization's security requirements.
-+ **Default OAuth app** – Uses an AWS-managed OAuth application. No additional credentials are needed. Users authenticate directly with their Airtable account.
++ **Default OAuth app** – Uses an OAuth application managed by AWS. No additional credentials are needed. Users authenticate directly with their Airtable account.
 + **Custom OAuth app** – Uses a customer-managed OAuth application registered in Airtable. This option gives your organization full control over the OAuth configuration.
 + **API Key** – Uses an Airtable personal access token for authentication. Suitable for individual use or testing.
 
@@ -84,27 +84,29 @@ When you register an OAuth integration or create a personal access token, config
 ## Setting up the connector in AWS Quick
 <a name="airtable-quicksuite-setup"></a>
 
-### Connect from the Available tab
+### Connect from Browse all
 <a name="airtable-quick-connect"></a>
 
-If you want to use Default OAuth app authentication, you can connect directly from the **Available** tab without additional configuration.
+If you want to use Default OAuth app authentication, you can connect directly from **Browse all** without additional configuration.
 
-1. In the AWS Quick console, choose **Connectors**.
+1. In the AWS Quick console, choose **Customize**, and then choose the **Connectors** tab.
 
-1. On the **Available** tab, find **Airtable** and choose **Connect**.
+1. Choose **Browse all**.
+
+1. Find **Airtable**, and then choose the add icon (**\+**).
 
 1. Complete the Airtable sign-in flow and grant the requested permissions.
 
-To configure a connector with Custom OAuth app or API Key instead, use the **Create for your team** tab as described below.
+To configure a connector with Custom OAuth app or API Key instead, create a cloud connector, as described in the following section.
 
-### Create from the Create for your team tab
+### Create a cloud connector
 <a name="airtable-full-setup"></a>
 
 After you complete any required Airtable configuration, create the connector in AWS Quick.
 
-1. In the AWS Quick console, choose **Connectors**.
+1. In the AWS Quick console, choose **Customize**, and then choose the **Connectors** tab.
 
-1. Choose the **Create for your team** tab.
+1. Choose **Create**, and then choose **Cloud connector**.
 
 1. Find and choose **Airtable**.
 **Note**  
@@ -115,25 +117,29 @@ If an Airtable connector already exists, a dialog appears with your existing con
 1. For **Connection type**, choose **Public network**.
 
 1. For **OAuth Configuration**, choose one of the following authentication methods and configure the required fields.
+   + For **Default OAuth app**:
 
-   1. For **Default OAuth app**:
-
-      No additional credentials are needed. Choose **Next** to continue.
-
-   1. For **Custom OAuth app**, configure the following fields:
-      + **Base URL** (Optional) – The Airtable API base URL. Example: `https://api.airtable.com`
-      + **Client ID** – The client ID from your Airtable OAuth integration.
-      + **Client secret** – The client secret from your Airtable OAuth integration.
-      + **Token URL** – The token endpoint. Example: `https://airtable.com/oauth2/v1/token`
-      + **Authorization URL** – The authorization endpoint. Example: `https://airtable.com/oauth2/v1/authorize`
-      + **Redirect URL** – Pre-filled with the AWS Quick callback URL.
-
-   1. For **API Key**, configure the following fields:
-      + **Base URL** (Optional) – The Airtable API base URL. Example: `https://api.airtable.com`
-      + **API Key** – Your Airtable personal access token.
-      + **Email** (Optional) – The email address associated with your Airtable account.
+     No additional credentials are needed. Choose **Next** to continue.
+   + For **Custom OAuth app**, configure the following fields:
+     + **Base URL** (Optional) – The Airtable API base URL. Example: `https://api.airtable.com`
+     + **Client ID** – The client ID from your Airtable OAuth integration.
+     + **Client secret** – The client secret from your Airtable OAuth integration.
+     + **Token URL** – The token endpoint. Example: `https://airtable.com/oauth2/v1/token`
+     + **Authorization URL** – The authorization endpoint. Example: `https://airtable.com/oauth2/v1/authorize`
+     + **Redirect URL** – Pre-filled with the AWS Quick callback URL.
+   + For **API Key**, configure the following fields:
+     + **Base URL** (Optional) – The Airtable API base URL. Example: `https://api.airtable.com`
+     + **API Key** – Your Airtable personal access token.
+     + **Email** (Optional) – The email address associated with your Airtable account.
 
 1. Choose **Next**.
+
+To finish, authorize and publish the connector as described in the following section.
+
+### Authorize and publish the connector
+<a name="airtable-full-setup-publish"></a>
+
+After you choose **Next**, an authorization window opens if your authentication method requires you to sign in.
 
 1. If you chose **Default OAuth app** or **Custom OAuth app**, an Airtable authorization window opens. Review the requested permissions, choose the bases and workspaces to grant access to, and choose **Grant access**.
 
@@ -179,9 +185,22 @@ The actions that you can use depend on the bases and workspaces accessible to th
 
 To edit, share, or delete your connector, see [Managing existing integrations](integration-workflows.md#managing-existing-integrations).
 
-### Authentication issues
+### Sign-in fails
 <a name="airtable-troubleshooting-auth"></a>
-+ **Sign-in fails (Default OAuth app or Custom OAuth app)** – Verify that your Airtable account is active and that you can sign in to [airtable.com](https://airtable.com) on the Airtable website directly. For Custom OAuth app, confirm that the redirect URL in your Airtable OAuth integration matches the AWS Quick callback URL.
-+ **Invalid client credentials (Custom OAuth app)** – Verify that the Client ID and Client secret match the values in your Airtable OAuth integration. If you regenerated the client secret, update the value in AWS Quick.
-+ **API Key rejected** – Verify that your personal access token is active and has the required scopes. Tokens can be revoked or expired in the Airtable Builder Hub.
-+ **Insufficient permissions** – Verify that the scopes configured for your authentication method include the permissions required for the actions that you want to use. See [Recommended scopes](#airtable-oauth-scopes).
+
+For Default OAuth app or Custom OAuth app, verify that your Airtable account is active and that you can sign in directly to the [Airtable website](https://airtable.com). For Custom OAuth app, confirm that the redirect URL in your Airtable OAuth integration matches the AWS Quick callback URL.
+
+### Invalid client credentials
+<a name="airtable-troubleshoot-credentials"></a>
+
+For Custom OAuth app, verify that the Client ID and Client secret match the values in your Airtable OAuth integration. If you regenerated the client secret, update the value in AWS Quick.
+
+### API Key rejected
+<a name="airtable-troubleshoot-api-key"></a>
+
+Verify that your personal access token is active and has the required scopes. Tokens can be revoked or expired in the Airtable Builder Hub.
+
+### Insufficient permissions
+<a name="airtable-troubleshoot-permissions"></a>
+
+Verify that the scopes configured for your authentication method include the permissions required for the actions that you want to use. See [Recommended scopes](#airtable-oauth-scopes).

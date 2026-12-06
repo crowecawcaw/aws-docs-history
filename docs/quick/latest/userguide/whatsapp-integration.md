@@ -18,14 +18,14 @@ Make sure that you have the following before you set up the integration.
 ## Configuring Meta for Developers
 <a name="whatsapp-source-setup"></a>
 
-For Custom OAuth app authentication, register an app in [Meta for Developers](https://developers.facebook.com/) on the Meta website and add the WhatsApp Business product. Configure your phone number and message templates, and add the AWS Quick callback URL `https://{{{region}}}.quicksight.aws.amazon.com/sn/oauthcallback` as a valid OAuth redirect URI. Replace {{{region}}} with your AWS Region (for example, `us-east-1`). For step-by-step instructions, see [WhatsApp Cloud API](https://developers.facebook.com/docs/whatsapp/cloud-api) in the Meta for Developers documentation. Record the App ID (Client ID) and App Secret (Client Secret) — you need them when you configure AWS Quick.
+For Custom OAuth app authentication, register an app on the [Meta for Developers](https://developers.facebook.com/) website and add the WhatsApp Business product. Configure your phone number and message templates, and add the AWS Quick callback URL `https://{{{region}}}.quicksight.aws.amazon.com/sn/oauthcallback` as a valid OAuth redirect URI. Replace {{{region}}} with your AWS Region (for example, `us-east-1`). For step-by-step instructions, see [WhatsApp Cloud API](https://developers.facebook.com/docs/whatsapp/cloud-api) on the Meta for Developers website. Record the App ID (Client ID) and App Secret (Client Secret) — you need them when you configure AWS Quick.
 
 ## Setting up the connector in AWS Quick
 <a name="whatsapp-quicksuite-setup"></a>
 
-1. In the AWS Quick console, choose **Connectors**.
+1. In the AWS Quick console, choose **Customize**, and then choose the **Connectors** tab.
 
-1. Choose the **Create for your team** tab.
+1. Choose **Create**, and then choose **Cloud connector**.
 
 1. Find and choose **WhatsApp**.
 
@@ -43,6 +43,13 @@ For Custom OAuth app authentication, register an app in [Meta for Developers](ht
    + **Redirect URL** – Pre-filled with the AWS Quick callback URL.
 
 1. Choose **Next**.
+
+To finish, authorize and publish the connector as described in the following section.
+
+## Authorize and publish the connector
+<a name="whatsapp-quicksuite-setup-publish"></a>
+
+After you choose **Next**, an authorization window opens if your authentication method requires you to sign in.
 
 1. A Meta authorization window opens. Review the requested permissions and choose **Continue**.
 
@@ -62,8 +69,17 @@ After you set up the connector, the actions exposed by WhatsApp are available. T
 
 To edit, share, or delete your connector, see [Managing existing integrations](integration-workflows.md#managing-existing-integrations).
 
-### Authentication issues
+### Sign-in fails
 <a name="whatsapp-troubleshooting-auth"></a>
-+ **Sign-in fails** – Verify that your Meta for Developers app is active and that the WhatsApp Business product is configured. Confirm that the OAuth redirect URI in your Meta app matches the AWS Quick callback URL.
-+ **Invalid client credentials** – Verify that the App ID (Client ID) and App Secret (Client Secret) match the values in your Meta for Developers app.
-+ **Phone number or template errors** – Verify that the phone number is registered and that any message templates you reference are approved in the WhatsApp Business Platform.
+
+Verify that your Meta for Developers app is active and that the WhatsApp Business product is configured. Confirm that the OAuth redirect URI in your Meta app matches the AWS Quick callback URL.
+
+### Invalid client credentials
+<a name="whatsapp-troubleshooting-auth-invalid-client-credentials"></a>
+
+Verify that the App ID (Client ID) and App Secret (Client Secret) match the values in your Meta for Developers app.
+
+### Phone number or template errors
+<a name="whatsapp-troubleshooting-auth-phone-number-or-template-errors"></a>
+
+Verify that the phone number is registered and that any message templates you reference are approved in the WhatsApp Business Platform.

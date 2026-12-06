@@ -2,166 +2,127 @@
 
 # ServiceNow integration
 
-Use the ServiceNow integration to perform actions within your ServiceNow instances, including managing incidents, problems, change requests, knowledge base articles, and attachments. This integration uses the ServiceNow REST API. For more information, see [REST API](https://docs.servicenow.com/bundle/xanadu-api-reference/page/build/applications/concept/api-rest.html) in the ServiceNow documentation.
+Use the ServiceNow connector to work with incidents, change requests, cases, problems, and other ServiceNow records in AWS Quick. The connector uses a ServiceNow Model Context Protocol (MCP) server that you configure in the ServiceNow MCP Server Console. The tools available in AWS Quick are the tools that you add to that MCP server, such as REST API tools and Now Assist skills for incident and case summarization.
 
-Setting up this integration involves two steps. First, you configure an OAuth application in your ServiceNow instance. Then, you create the integration in AWS Quick and connect it to your ServiceNow app. For information about the authentication methods that AWS Quick supports, see [Authentication methods](quick-action-auth.md).
+The connector uses user authentication with a custom OAuth client (authorization code flow). Each user signs in with their own ServiceNow account, and tools run with that user's ServiceNow permissions. For more information about the authentication methods that AWS Quick supports, see [Authentication methods](quick-action-auth.md).
+
+**Existing ServiceNow connectors**  
+ServiceNow connectors that you created earlier with the ServiceNow REST API continue to work. To create a new ServiceNow connector, use the MCP-based setup described in this topic.
+
+Setting up the connector involves two parts. First, you configure an MCP server and an OAuth client in ServiceNow. Then, you create the connector in AWS Quick.
 
 ## Before you begin
 <a name="servicenow-integration-prerequisites"></a>
 
-Before you set up the integration, verify that you have the following.
-+ A ServiceNow instance. This integration is validated against the Xanadu release.
-+ A ServiceNow user account with permissions to create OAuth applications (`admin` role required).
-+ For service authentication (client credentials), your instance must be running the Washington DC release or later.
+Before you set up the connector, verify that you have the following:
++ A ServiceNow instance with the MCP Server plugin active and the MCP Server Console available.
++ A ServiceNow administrator account with access to the MCP Server Console and permission to create OAuth inbound integrations.
 + For subscription requirements, see [Set up integrations in the console](integration-console-setup-process.md).
 
-## Configure ServiceNow OAuth
+## Configuring ServiceNow
 <a name="servicenow-oauth-setup"></a>
 
-Before you configure AWS Quick, create an OAuth application endpoint in your ServiceNow instance. Complete all of the following steps in ServiceNow before moving to the AWS Quick console.
+In ServiceNow, you choose or create an MCP server, add the tools that you want AWS Quick to use, and set up an OAuth client for AWS Quick. ServiceNow documents these steps, and they can change between ServiceNow releases. For instructions, see [Connect an MCP client to an MCP server](https://www.servicenow.com/docs/r/intelligent-experiences/connect-mcp-server-client.html) on the ServiceNow website.
 
-For more information, see [Create an endpoint for clients to access the instance](https://www.servicenow.com/docs/bundle/xanadu-platform-security/page/administer/security/task/t_CreateEndpointforExternalClients.html) in the ServiceNow documentation.
+When you set up the OAuth client, use the following settings. AWS Quick requires these settings to connect.
 
-### Register the OAuth application
-<a name="servicenow-oauth-app-registration"></a>
 
-To register the OAuth application, complete the following steps.
+**Required ServiceNow OAuth client settings**  
 
-1. In your ServiceNow instance, navigate to **All** > **System OAuth** > **Application Registry** and choose **New**.
+| Setting | Value | 
+| --- | --- | 
+| Provider name | AWS Quick. ServiceNow then includes the AWS Quick redirect URLs for all Regions, so you don't need to add them manually. | 
+| Grant type | Authorization code. Don't use client credentials. | 
+| Token format | JWT. This setting is under Advanced options. | 
+| Auth scopes | None. Leave the auth scopes empty. | 
 
-1. Choose **Create an OAuth API endpoint for external clients**.
+**Token format and auth scopes**  
+If the token format isn't JWT, or if you add auth scopes to the OAuth client, the connection or tool calls from AWS Quick fail.
 
-1. Complete the form:
-   + **Name** – A descriptive name for the OAuth application.
-   + **Redirect URL** – `https://{{{region}}}.quicksight.aws.amazon.com/sn/oauthcallback`
+After you finish the ServiceNow setup, record the following values. You need them when you create the connector in AWS Quick.
++ The server URL from the MCP server record in MCP Server Console. The URL uses the format `https://{{instance}}.service-now.com/sncapps/mcp-server/mcp/{{server-name}}`.
++ The client ID and client secret from the OAuth client record.
 
-     Replace {{{region}}} with your AWS Region (for example, `us-east-1`).
+AWS Quick supports up to 100 tools for each connector. If your MCP server exposes more tools, remove the tools that you don't need.
 
-1. Choose **Submit**.
-
-1. Reopen the application registry entry and choose the lock icon next to **Client Secret** to reveal the value.
-
-1. Copy the **Client ID** and **Client Secret** values. You need these when you configure the integration in AWS Quick.
-
-### Additional steps for service authentication (client credentials)
-<a name="servicenow-oauth-client-credentials"></a>
-
-If you plan to use service authentication, complete these additional steps after registering the OAuth application. The client credentials grant type was introduced in the ServiceNow Washington DC release. For more information, see [Up Your OAuth2.0 Game: Inbound Client Credentials with Washington DC](https://www.servicenow.com/community/developer-blog/up-your-oauth2-0-game-inbound-client-credentials-with-washington/ba-p/2816891) in the ServiceNow Community.
-
-1. Enable the client credentials grant type. Navigate to `sys_properties.list` using the filter navigator and create a new system property with the following values:
-   + **Name** – `glide.oauth.inbound.client.credential.grant_type.enabled`
-   + **Type** – `true | false`
-   + **Value** – `true`
-
-1. Verify that the following plugins are installed (navigate to **Admin** > **Application Manager**):
-   + OAuth 2.0 (`com.snc.platform.security.oauth`)
-   + REST API Provider (`com.glide.rest`)
-   + Authentication scope (`com.glide.auth.scope`)
-   + REST API Auth Scope Plugin (`com.glide.rest.auth.scope`)
-
-1. Return to your OAuth application in **System OAuth** > **Application Registry**. Add the **OAuth Application User** field to the form if it isn't visible (use **Configure** > **Form Builder** to add it).
-
-1. Set the **OAuth Application User** to an appropriately permissioned user, such as a user with the System Administrator role.
-
-**Important**  
-With service authentication, all actions execute as the configured OAuth application user. Any AWS Quick user with access to this integration can perform actions using that account's permissions. Configure the account permissions to match your organization's security requirements.
-
-## Set up the integration in AWS Quick
+## Setting up the connector in AWS Quick
 <a name="servicenow-action-integration-setup"></a>
 
-After you complete the ServiceNow OAuth configuration, create the integration in AWS Quick.
+After you configure ServiceNow, create the connector in AWS Quick.
 
-1. In the AWS Quick console, choose **Connectors**.
+1. In the AWS Quick console, choose **Customize**, and then choose the **Connectors** tab.
 
-1. Choose the **Create for your team** tab.
+1. Choose **Create**, choose **Cloud connector**, and then choose **Model Context Protocol**. If a dialog lists your existing MCP connectors, choose **No, create new**.
 
-1. Find and choose **ServiceNow**.
+1. On the **Connect** step, enter the following values, and then choose **Next**:
+   + **Name** – A descriptive name, such as **ServiceNow**.
+   + (Optional) **Description** – The purpose of the connector. To add one, choose **\+ Add description**.
+   + **MCP server endpoint** – The server URL of your ServiceNow MCP server.
+   + **Connection type** – **Public network**.
 
-1. Enter the integration details:
-   + **Name** – Descriptive name for your ServiceNow integration.
-   + **Description** (Optional) – Purpose of the integration.
+1. On the **Authenticate** step, confirm that the method is user authentication with **Custom user based OAuth**, and then enter the following values:
+   + **Client ID** – The client ID from your ServiceNow OAuth client.
+   + **Client Secret** – The client secret from your ServiceNow OAuth client.
+   + **Authorization URL** – `https://{{instance}}.service-now.com/oauth_auth.do`
+   + **Token URL** – `https://{{instance}}.service-now.com/oauth_token.do`
+   + **Redirect URL** – Pre-filled with the AWS Quick callback URL for your Region.
 
-1. Choose your connection type and fill in the connection settings:
+1. Continue to the next step. When ServiceNow opens, sign in and approve access. ServiceNow then returns you to AWS Quick.
 
-   1. For **User authentication (OAuth)**, configure the following fields:
-      + **Base URL** – `https://{{{your-instance}}}.service-now.com`
-      + **Client ID** – Client ID from your ServiceNow OAuth application.
-      + **Client Secret** – Client secret from your ServiceNow OAuth application.
-      + **Token URL** – `https://{{{your-instance}}}.service-now.com/oauth_token.do`
-      + **Auth URL** – `https://{{{your-instance}}}.service-now.com/oauth_auth.do`
-      + **Redirect URL** – `https://{{{region}}}.quicksight.aws.amazon.com/sn/oauthcallback`
-
-   1. For **Service authentication (client credentials)**, configure the following fields:
-      + **Authentication type** – Service-to-service OAuth
-      + **Base URL** – `https://{{{your-instance}}}.service-now.com`
-      + **Client ID** – Client ID from your ServiceNow OAuth application.
-      + **Client Secret** – Client secret from your ServiceNow OAuth application.
-      + **Token URL** – `https://{{{your-instance}}}.service-now.com/oauth_token.do`
-
-1. Choose **Create and continue**.
-
-1. Choose users to share the integration with.
-
-1. Choose **Next**.
-
-For user authentication, navigate to **Connectors** > your ServiceNow connector name, and choose **Sign in** to complete the OAuth authorization flow.
+1. On the **Manage Write Permissions** and **Manage Read Permissions** steps, choose the tools to turn on. On the **Publish** step, choose who can use the connector, and then choose **Publish**.
 
 ## Available actions
 <a name="servicenow-integration-actions"></a>
 
-After you set up the integration, the following actions are available.
+The tools available in AWS Quick depend on the tools that you add to your ServiceNow MCP server. The following table shows examples.
 
 
-**ServiceNow available actions**  
+**Example ServiceNow MCP tools**  
 
-| Category | Action | Description | 
-| --- | --- | --- | 
-| Incidents | List Incidents | Retrieve existing incidents. | 
-| Incidents | Create Incident | Create an incident record to document a deviation from an expected standard of operation. | 
-| Incidents | View Incident | Retrieve the details of a specific incident. | 
-| Incidents | Update Incident | Update an incident record. | 
-| Incidents | Delete Incident | Delete an incident. | 
-| Problems | List Problems | Retrieve existing problems. | 
-| Problems | Create Problem | Create a new problem record. | 
-| Problems | View Problem | Retrieve the details of a specific problem record. | 
-| Problems | Update Problem | Update a problem record. | 
-| Problems | Delete Problem | Delete a problem. | 
-| Change requests | List Change Requests | Retrieve all change requests. | 
-| Change requests | Create Change Request | Create a change request to implement a controlled process for modifying approved and supported configuration items (CIs). | 
-| Change requests | View Change Request | Retrieve detailed information about a specific change request. | 
-| Change requests | Update Change Request | Modify a change request. | 
-| Change requests | Delete Change Request | Delete a change request. | 
-| Knowledge base articles | Create Knowledge Base Article | Create a knowledge base article. Requires the Knowledge API (sn\_km\_api) plugin. | 
-| Knowledge base articles | Update Knowledge Base Article | Modify a knowledge base article. | 
-| Knowledge base articles | Delete Knowledge Base Article | Delete a knowledge base article. | 
-| Attachments | Retrieve Attachments Metadata | Retrieve metadata for attachment files. | 
-| Attachments | Retrieve Attachment Metadata | Retrieve metadata for a specific attachment file. | 
-| Attachments | Retrieve Attachment Content | Retrieve the binary file attachment content. | 
-| Attachments | Upload Binary Attachment | Upload a binary file as an attachment to a specified record. | 
-| Attachments | Upload Multipart Form Attachment | Upload a multipart file attachment. | 
-| Attachments | Delete Attachment | Delete an attachment. | 
-| Users | List Users | List all user records. | 
-| System | List Choices | Retrieve choice list values from the sys\_choice table. | 
+| Tool | Description | 
+| --- | --- | 
+| look\_up\_incident\_records | Look up incident records by using structured parameters. | 
+| look\_up\_case\_records | Look up customer service case records. | 
+| lookup\_change | Look up a change request by number or sys\_id. | 
+| incident\_summarization | Summarize an incident by using Now Assist. | 
+| create\_change\_request | Create a change request. | 
+| update\_record | Update an incident or a change request. | 
 
-**Note**  
-The specific actions available depend on the permissions configured in your ServiceNow instance and the authentication method used.
+Before AWS Quick creates or updates a ServiceNow record, it asks you to review and confirm the action.
 
-## Limitations
-<a name="servicenow-integration-limitations"></a>
+For example, you can ask the following:
++ **Show me the 5 most recent open incidents.**
++ **Summarize the most recent open P1 incident and look up any related change requests.**
++ **What change requests are scheduled this week?**
 
-This integration interacts with ServiceNow through the REST API, which does not enforce UI policies, UI actions, or client scripts. These rules only apply in the ServiceNow browser interface. Server-side business rules, ACLs, and data policies are enforced. For more information, see [REST API](https://docs.servicenow.com/bundle/xanadu-api-reference/page/integrate/inbound-rest/concept/c_RESTAPI.html) in the ServiceNow documentation.
-
-## Manage and troubleshoot
+## Troubleshooting
 <a name="servicenow-integration-troubleshooting"></a>
 
-To edit, share, or delete your integration, see [Managing existing integrations](integration-workflows.md#managing-existing-integrations).
+To edit, share, or delete your connector, see [Managing existing integrations](integration-workflows.md#managing-existing-integrations).
 
-### Authentication issues
+The following issues can occur when you set up or use the connector.
+
+### ServiceNow sign-in fails or returns a redirect error
 <a name="servicenow-troubleshooting-auth"></a>
-+ **OAuth authorization fails** – Verify that the Client ID and Client Secret match the values in your ServiceNow Application Registry. Confirm the Redirect URL in ServiceNow matches the URL in your AWS Quick configuration exactly.
-+ **Service authentication fails** – Verify that the `glide.oauth.inbound.client.credential.grant_type.enabled` system property is set to `true`. Confirm the **OAuth Application User** field is populated on the application registry record.
 
-### Common error messages
+Confirm that the provider name of the OAuth client is **AWS Quick** and that the grant type is authorization code. Also confirm that the authorization URL and token URL use your ServiceNow instance name, and that the client ID and client secret match the OAuth client record.
+
+### The connection or tool calls fail after sign-in
+<a name="servicenow-troubleshooting-token"></a>
+
+Confirm that the token format of the OAuth client is JWT and that the OAuth client has no auth scopes.
+
+### The connector can't reach the MCP server
+<a name="servicenow-troubleshooting-endpoint"></a>
+
+Verify that the MCP server endpoint matches the server URL on the MCP server record in MCP Server Console, and that the MCP server is active.
+
+### Expected tools are missing
+<a name="servicenow-troubleshooting-tools"></a>
+
+The connector shows only the tools on your ServiceNow MCP server. Add the tools in MCP Server Console, and keep the total at 100 tools or fewer.
+
+### Actions return permission errors
 <a name="servicenow-troubleshooting-errors"></a>
-+ **Actions return permission errors** – Verify that the ServiceNow user or OAuth application user has the required roles to access the target tables (for example, `itil` role for incident management).
-+ **Connection timeout or unreachable instance** – Verify the Base URL uses the correct ServiceNow instance name. Confirm the ServiceNow instance is accessible and not in maintenance mode.
+
+Tools run with the permissions of the signed-in ServiceNow user. Verify that the user has the roles required to access the target tables (for example, the `itil` role for incident management).

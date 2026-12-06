@@ -73,13 +73,11 @@ When your account uses the Quick-managed service role, linking the registry is t
 
 After an administrator links a registry, you can create a connector from it.
 
-1. Open the **Connectors** page.
+1. In the AWS Quick console, choose **Customize**, and then choose the **Connectors** tab.
 
-1. Choose the **Create for your team** tab. Registry-sourced connectors appear on this tab, not on the **Available** tab.
+1. Choose **Create**, and then choose **Cloud connector**. Registry-sourced connectors appear here, not in **Browse all**.
 
-1. Find the MCP connector sourced from the registry by searching or browsing. Each connector comes pre-populated with its MCP server URL, name, and description.
-
-1. Choose the connector to begin setup.
+1. Find the MCP connector sourced from the registry by searching or browsing, and then choose it to begin setup. Each connector comes pre-populated with its MCP server URL, name, and description.
 
 1. Complete the **Authenticate** step by configuring or signing in with the required credentials, such as OAuth. The Agent Registry does not store authentication credentials, so each user provides or authenticates with their own credentials.
 
@@ -106,16 +104,28 @@ To edit, share, or delete a connector that you created from the Agent Registry, 
 
 ## Troubleshooting
 <a name="aws-agent-registry-troubleshooting"></a>
-+ **Registries do not appear on the AWS Agent Registry page** – Confirm that the administrator's IAM identity has the `agent-registry:ListRegistries` permission. Also confirm that the registry uses AWS IAM authorization (registries that use JWT authorization are not listed), is in the `READY` status, and is in the same AWS account and Region as your Quick account.
-+ **The Connectors page cannot load registry records** – If your account uses a customer-managed service role, confirm that the role has the required `agent-registry` permissions for the connected registry. Quick displays the role ARN and the required permissions so that you know what to add. For the policy, see [IAM policy reference](#aws-agent-registry-policy-reference).
-+ **A record is Approved but no connector card appears** – Quick reads the MCP server endpoint only from `descriptors.mcpServer.data.remotes[].url`. Verify that the field is populated:
 
-  ```
-  aws agent-registry-control get-registry-record \
-    --registry-id <registry-id> --record-id <record-id> --region <region>
-  ```
+### Registries do not appear on the AWS Agent Registry page
+<a name="aws-agent-registry-troubleshooting-registries-do-not-appear-on-the-aws-agen"></a>
 
-  If the descriptor has no `data`, or `data` contains no `remotes[].url`, the record is not surfaced as a connector. A record can reach Approved status in this state. Populate `descriptors.mcpServer.data` with the MCP server definition, including `remotes[].url`. If you set data through the API rather than the console, you must also supply `dataSchemaVersion`, or the request fails with `ValidationException: Schema validation failed`.
+Confirm that the administrator's IAM identity has the `agent-registry:ListRegistries` permission. Also confirm that the registry uses AWS IAM authorization (registries that use JWT authorization are not listed), is in the `READY` status, and is in the same AWS account and Region as your Quick account.
+
+### The Connectors page cannot load registry records
+<a name="aws-agent-registry-troubleshooting-the-connectors-page-cannot-load-registry"></a>
+
+If your account uses a customer-managed service role, confirm that the role has the required `agent-registry` permissions for the connected registry. Quick displays the role ARN and the required permissions so that you know what to add. For the policy, see [IAM policy reference](#aws-agent-registry-policy-reference).
+
+### A record is Approved but no connector card appears
+<a name="aws-agent-registry-troubleshooting-a-record-is-approved-but-no-connector-ca"></a>
+
+Quick reads the MCP server endpoint only from `descriptors.mcpServer.data.remotes[].url`. Verify that the field is populated:
+
+```
+aws agent-registry-control get-registry-record \
+  --registry-id <registry-id> --record-id <record-id> --region <region>
+```
+
+If the descriptor has no `data`, or `data` contains no `remotes[].url`, the record is not surfaced as a connector. A record can reach Approved status in this state. Populate `descriptors.mcpServer.data` with the MCP server definition, including `remotes[].url`. If you set data through the API rather than the console, you must also supply `dataSchemaVersion`, or the request fails with `ValidationException: Schema validation failed`.
 
 ## Limitations
 <a name="aws-agent-registry-limitations"></a>

@@ -5,7 +5,7 @@
 With the Box connector, you can access Box AI features, manage files and folders, and organize content in hubs directly in AWS Quick through natural language.
 
 AWS Quick supports the following authentication methods for Box Agent.
-+ **Default OAuth app** – Uses an AWS-managed OAuth application. No additional credentials are needed. You authenticate directly with your Box account.
++ **Default OAuth app** – Uses an OAuth application managed by AWS. No additional credentials are needed. You authenticate directly with your Box account.
 + **Custom OAuth app** – Uses a customer-managed OAuth 2.0 application registered in the Box Developer Console. This option gives your organization full control over the OAuth configuration.
 
 For more information about the authentication methods that AWS Quick supports, see [Authentication methods](quick-action-auth.md).
@@ -15,33 +15,35 @@ For more information about the authentication methods that AWS Quick supports, s
 
 Make sure that you have the following before you set up the integration.
 + A Box account with access to files and folders.
-+ For **Custom OAuth app**: Access to the Box Developer Console to create a custom app. For more information, see [OAuth 2.0 setup](https://developer.box.com/guides/authentication/oauth2/oauth2-setup) in the Box documentation.
++ For **Custom OAuth app**: Access to the Box Developer Console to create a custom app. For more information, see [OAuth 2.0 setup](https://developer.box.com/guides/authentication/oauth2/oauth2-setup) on the Box website.
 + For AWS Quick subscription requirements, see [Set up integrations in the console](integration-console-setup-process.md).
 
 ## Setting up the connector in AWS Quick
 <a name="box-action-quicksuite-setup"></a>
 
-### Connect from the Available tab
+### Connect from Browse all
 <a name="box-action-quick-connect"></a>
 
-If you want to use Default OAuth app authentication, you can connect directly from the **Available** tab without additional configuration.
+If you want to use Default OAuth app authentication, you can connect directly from **Browse all** without additional configuration.
 
-1. In the AWS Quick console, choose **Connectors**.
+1. In the AWS Quick console, choose **Customize**, and then choose the **Connectors** tab.
 
-1. On the **Available** tab, find **Box Agent** and choose **Connect**.
+1. Choose **Browse all**.
+
+1. Find **Box Agent**, and then choose the add icon (**\+**).
 
 1. Complete the Box sign-in flow and grant the requested permissions.
 
-To configure a connector with Custom OAuth app instead, use the **Create for your team** tab as described below.
+To configure a connector with Custom OAuth app instead, create a cloud connector, as described in the following section.
 
-### Create from the Create for your team tab
+### Create a cloud connector
 <a name="box-action-full-setup"></a>
 
-If you use Custom OAuth app authentication, create a custom app in the Box Developer Console before configuring AWS Quick. For setup instructions, see [OAuth 2.0 setup](https://developer.box.com/guides/authentication/oauth2/oauth2-setup) in the Box documentation.
+If you use Custom OAuth app authentication, create a custom app in the Box Developer Console before configuring AWS Quick. For setup instructions, see [OAuth 2.0 setup](https://developer.box.com/guides/authentication/oauth2/oauth2-setup) on the Box website.
 
-1. In the AWS Quick console, choose **Connectors**.
+1. In the AWS Quick console, choose **Customize**, and then choose the **Connectors** tab.
 
-1. Choose the **Create for your team** tab.
+1. Choose **Create**, and then choose **Cloud connector**.
 
 1. Find and choose **Box Agent**.
 **Note**  
@@ -52,17 +54,22 @@ If a Box Agent connector already exists, a dialog appears with your existing con
 1. For **Connection type**, choose **Public network**.
 
 1. For **OAuth Configuration**, choose one of the following:
+   + For **Default OAuth app**:
 
-   1. For **Default OAuth app**:
-
-      No additional credentials are needed. Choose **Next** to continue.
-
-   1. For **Custom OAuth app**, configure the following fields:
-      + **Base URL** (Optional) – The Box API base URL. Example: `https://mcp.box.com`
-      + **Client ID** – The client ID from your Box app.
-      + **Client secret** – The client secret from your Box app.
+     No additional credentials are needed. Choose **Next** to continue.
+   + For **Custom OAuth app**, configure the following fields:
+     + **Base URL** (Optional) – The Box API base URL. Example: `https://mcp.box.com`
+     + **Client ID** – The client ID from your Box app.
+     + **Client secret** – The client secret from your Box app.
 
 1. Choose **Next**.
+
+To finish, authorize and publish the connector as described in the following section.
+
+### Authorize and publish the connector
+<a name="box-action-full-setup-publish"></a>
+
+After you choose **Next**, an authorization window opens if your authentication method requires you to sign in.
 
 1. A Box authorization window opens. Review the requested permissions and choose **Grant access to Box**.
 
@@ -113,6 +120,18 @@ After you set up the connector, the following actions are available.
 <a name="box-action-troubleshooting"></a>
 
 For instructions on editing, sharing, or deleting your connector, see [Managing existing integrations](integration-workflows.md#managing-existing-integrations).
-+ **Authentication popup fails** – Verify that your browser allows popups from the AWS Quick console domain.
-+ **Invalid client credentials (Custom OAuth app)** – Verify that the Client ID and Client secret match the values in your Box Developer Console app.
-+ **Insufficient permissions** – Verify that your Box account has access to the files, folders, or hubs you are trying to access.
+
+### Authentication popup fails
+<a name="box-action-troubleshooting-auth-popup"></a>
+
+Verify that your browser allows popups from the AWS Quick console domain.
+
+### Invalid client credentials (Custom OAuth app)
+<a name="box-action-troubleshooting-invalid-credentials"></a>
+
+Verify that the Client ID and Client secret match the values in your Box Developer Console app.
+
+### Insufficient permissions
+<a name="box-action-troubleshooting-insufficient-permissions"></a>
+
+Verify that your Box account has access to the files, folders, or hubs you are trying to access.

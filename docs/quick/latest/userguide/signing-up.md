@@ -31,6 +31,8 @@ Your data is encrypted by default using AWS-managed keys. Admins can adjust sett
    + **Single-Sign On Only**
    + **Active Directory**
 
+   Use IAM Identity Center to centrally manage workforce users, groups, and access. You can't change the authentication method after you create your account.
+
 1. Review the choices that you made, then choose **Create account**.
 
 1. Upon completion, your Quick account is created. To open Quick, choose **Go to Quick**.

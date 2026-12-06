@@ -5,7 +5,7 @@
 With the Google Sheets connector, you can access Google Sheets directly in AWS Quick through natural language. You can create and edit spreadsheets, read and write cell ranges, format cells, and search for data without leaving AWS Quick.
 
 AWS Quick supports multiple authentication methods for Google Sheets. Choose the method that best fits your organization's security requirements.
-+ **Default OAuth app** – Uses an AWS-managed OAuth application. No additional credentials are needed. You authenticate directly with your Google account.
++ **Default OAuth app** – Uses an OAuth application managed by AWS. No additional credentials are needed. You authenticate directly with your Google account.
 + **Custom OAuth app** – Uses a customer-managed OAuth client created in the Google Cloud Console. This option gives your organization full control over the OAuth configuration.
 
 For more information about the authentication methods that AWS Quick supports, see [Authentication methods](quick-action-auth.md).
@@ -26,7 +26,7 @@ If you use **Default OAuth app** authentication, skip this section and see [Sett
 For Custom OAuth app authentication, complete the following steps in the Google Cloud Console before you configure AWS Quick. When you enable the API in step 3, search for and enable the **Google Sheets API**.
 
 ### Create an OAuth client in Google Cloud Console
-<a name="w2aac47c25c30d133c13b7"></a>
+<a name="w2aac47c25c30d145c13b7"></a>
 
 Create an OAuth client in the Google Cloud Console to get the client credentials that you need for AWS Quick. For more information, see [Using OAuth 2.0 to Access Google APIs](https://developers.google.com/identity/protocols/oauth2) on the Google website.
 
@@ -78,27 +78,29 @@ The `openid` and `email` scopes are automatically included in the OAuth consent 
 ## Setting up the connector in AWS Quick
 <a name="google-sheets-quicksuite-setup"></a>
 
-### Connect from the Available tab
+### Connect from Browse all
 <a name="google-sheets-quick-connect"></a>
 
-If you want to use Default OAuth app authentication, you can connect directly from the **Available** tab without additional configuration.
+If you want to use Default OAuth app authentication, you can connect directly from **Browse all** without additional configuration.
 
-1. In the AWS Quick console, choose **Connectors**.
+1. In the AWS Quick console, choose **Customize**, and then choose the **Connectors** tab.
 
-1. On the **Available** tab, find **Google Sheets** and choose **Connect**.
+1. Choose **Browse all**.
+
+1. Find **Google Sheets**, and then choose the add icon (**\+**).
 
 1. Complete the Google sign-in flow and grant the requested permissions.
 
-To configure a connector with Custom OAuth app instead, use the **Create for your team** tab as described below.
+To configure a connector with Custom OAuth app instead, create a cloud connector, as described in the following section.
 
-### Create from the Create for your team tab
+### Create a cloud connector
 <a name="google-sheets-full-setup"></a>
 
 After you complete any required Google Cloud configuration, create the connector in AWS Quick.
 
-1. In the AWS Quick console, choose **Connectors**.
+1. In the AWS Quick console, choose **Customize**, and then choose the **Connectors** tab.
 
-1. Choose the **Create for your team** tab.
+1. Choose **Create**, and then choose **Cloud connector**.
 
 1. Find and choose **Google Sheets**.
 **Note**  
@@ -109,20 +111,25 @@ If a Google Sheets connector already exists, a dialog appears with your existing
 1. For **Connection type**, choose **Public network**.
 
 1. For **OAuth Configuration**, choose one of the following authentication methods and configure the required fields.
+   + For **Default OAuth app**:
 
-   1. For **Default OAuth app**:
-
-      No additional credentials are needed. Choose **Next** to continue.
-
-   1. For **Custom OAuth app**, configure the following fields:
-      + **Base URL** (Optional) – The Google Sheets API base URL. For example: `https://sheets.googleapis.com`
-      + **Client ID** – The client ID from your Google Cloud OAuth client.
-      + **Client secret** – The client secret from your Google Cloud OAuth client.
-      + **Token URL** – The token endpoint. For example: `https://oauth2.googleapis.com/token`
-      + **Authorization URL** – The authorization endpoint. For example: `https://accounts.google.com/o/oauth2/v2/auth`
-      + **Redirect URL** – Pre-filled with the AWS Quick callback URL.
+     No additional credentials are needed. Choose **Next** to continue.
+   + For **Custom OAuth app**, configure the following fields:
+     + **Base URL** (Optional) – The Google Sheets API base URL. For example: `https://sheets.googleapis.com`
+     + **Client ID** – The client ID from your Google Cloud OAuth client.
+     + **Client secret** – The client secret from your Google Cloud OAuth client.
+     + **Token URL** – The token endpoint. For example: `https://oauth2.googleapis.com/token`
+     + **Authorization URL** – The authorization endpoint. For example: `https://accounts.google.com/o/oauth2/v2/auth`
+     + **Redirect URL** – Pre-filled with the AWS Quick callback URL.
 
 1. Choose **Next**.
+
+To finish, authorize and publish the connector as described in the following section.
+
+### Authorize and publish the connector
+<a name="google-sheets-full-setup-publish"></a>
+
+After you choose **Next**, an authorization window opens if your authentication method requires you to sign in.
 
 1. If you chose **Default OAuth app** or **Custom OAuth app**, a Google authorization window opens. Review the requested permissions and choose **Allow**.
 
@@ -142,25 +149,25 @@ After you set up the connector, the following actions are available.
 
 | Category | Action | Description | 
 | --- | --- | --- | 
-| Values | Get Values | Reads values from a cell range. | 
-| Values | Batch Get Value | Reads values from multiple cell ranges in a single request. | 
-| Values | Get Values By Filter | Reads values using a data filter. | 
-| Values | Update Values | Writes values to a cell range. | 
-| Values | Batch Update Value | Writes values to multiple cell ranges in a single request. | 
-| Values | Append Values | Appends values after the last row of data in a range. | 
-| Values | Delete Values | Clears values from a cell range. | 
-| Values | Update Text | Finds and replaces text across a spreadsheet. | 
-| Rows | Create Row | Creates a new row in a spreadsheet. | 
-| Rows | Put Rows | Upserts rows in a spreadsheet. | 
-| Rows | Get Spreadsheet Row | Looks up a row by matching criteria. | 
-| Spreadsheets | Create Spreadsheet | Creates a new spreadsheet. | 
-| Spreadsheets | Get Spreadsheet Info | Retrieves metadata for a spreadsheet. | 
-| Spreadsheets | Search Spreadsheets | Searches for spreadsheets. | 
-| Sheets | Create Sheet | Adds a new sheet to a spreadsheet. | 
-| Sheets | List Sheet Names | Lists sheet names in a spreadsheet. | 
-| Sheets | Update Sheet Properties | Updates sheet properties such as name or visibility. | 
-| Formatting | Update Cell Format | Formats cells in a range. | 
-| Formatting | Update Conditional Format Rules | Creates or updates conditional formatting rules. | 
+| Values | Get values | Reads values from a cell range. | 
+| Values | Batch get value | Reads values from multiple cell ranges in a single request. | 
+| Values | Get values by filter | Reads values using a data filter. | 
+| Values | Update values | Writes values to a cell range. | 
+| Values | Batch update value | Writes values to multiple cell ranges in a single request. | 
+| Values | Append values | Appends values after the last row of data in a range. | 
+| Values | Delete values | Clears values from a cell range. | 
+| Values | Update text | Finds and replaces text across a spreadsheet. | 
+| Rows | Create row | Creates a new row in a spreadsheet. | 
+| Rows | Put rows | Upserts rows in a spreadsheet. | 
+| Rows | Get spreadsheet row | Looks up a row by matching criteria. | 
+| Spreadsheets | Create spreadsheet | Creates a new spreadsheet. | 
+| Spreadsheets | Get spreadsheet info | Retrieves metadata for a spreadsheet. | 
+| Spreadsheets | Search spreadsheets | Searches for spreadsheets. | 
+| Sheets | Create sheet | Adds a new sheet to a spreadsheet. | 
+| Sheets | List sheet names | Lists sheet names in a spreadsheet. | 
+| Sheets | Update sheet properties | Updates sheet properties such as name or visibility. | 
+| Formatting | Update cell format | Formats cells in a range. | 
+| Formatting | Update conditional format rules | Creates or updates conditional formatting rules. | 
 
 **Note**  
 The actions that you can use depend on the spreadsheets accessible to the authenticated user.
@@ -171,7 +178,7 @@ The actions that you can use depend on the spreadsheets accessible to the authen
 To edit, share, or delete your connector, see [Managing existing integrations](integration-workflows.md#managing-existing-integrations).
 
 ### Common Google authentication issues
-<a name="w2aac47c25c30d133c19b5"></a>
+<a name="w2aac47c25c30d145c19b5"></a>
 + **Sign-in fails (Default OAuth app or Custom OAuth app)** – Verify that your Google account is active and that you can sign in to [the Google website](https://accounts.google.com) directly. For Custom OAuth app, confirm that the redirect URI in your Google Cloud OAuth client matches the AWS Quick callback URL.
 + **App blocked by administrator** – If your Google Workspace administrator restricts third-party app access, you might see an error when you attempt to sign in. Contact your Google Workspace administrator to allow the AWS Quick app.
 + **Invalid client credentials (Custom OAuth app)** – Verify that the Client ID and Client secret match the values in your Google Cloud OAuth client.
@@ -179,6 +186,7 @@ To edit, share, or delete your connector, see [Managing existing integrations](i
 + **Permissions revoked** – If you previously revoked AWS Quick access from your Google Account permissions settings, you need to re-authenticate by editing the connector and signing in again.
 + **Google API rate limiting** – Google might limit requests during high usage periods. If actions fail, retry after a few minutes.
 
-### Google Sheets-specific issues
+### Google Sheets API isn't enabled
 <a name="google-sheets-troubleshooting-service"></a>
-+ **Google Sheets API not enabled** – Verify that the Google Sheets API is enabled in your Google Cloud project under **APIs & Services**, **Library**.
+
+If actions fail, verify that the Google Sheets API is enabled in your Google Cloud project under **APIs & Services**, **Library**.

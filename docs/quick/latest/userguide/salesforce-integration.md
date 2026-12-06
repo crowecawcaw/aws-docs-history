@@ -25,7 +25,7 @@ Before you set up the Salesforce integration, make sure you have the following:
 + A Salesforce organization with System Administrator access.
 + AWS Quick Author role or higher.
 + Your AWS Quick instance URL (for example, `https://us-east-1.quicksight.aws.amazon.com`).
-+ For Managed OAuth: The [AWS Quick Salesforce package](https://appexchange.salesforce.com/appxListingDetail?listingId=a0NKX000001VQgP2AW) installed from Salesforce AppExchange.
++ For Managed OAuth: The [AWS Quick Salesforce package](https://appexchange.salesforce.com/appxListingDetail?listingId=a0NKX000001VQgP2AW) on the Salesforce AppExchange website.
 + The `headless-360` MCP server activated in your Salesforce organization. This is required for all authentication flows. For activation steps, see [Activate the MCP server](#salesforce-activate-mcp).
 
 ## Activate the MCP server
@@ -53,7 +53,7 @@ Managed OAuth is the simplest setup option. It uses an AWS managed OAuth applica
 
 1. Sign in to your Salesforce organization as a System Administrator.
 
-1. Go to the AWS Quick Salesforce package listing on Salesforce AppExchange (linked in the prerequisites).
+1. Open the AWS Quick Salesforce package listing on Salesforce AppExchange (linked in the prerequisites).
 
 1. Choose **Get It Now** and follow the installation prompts to install the package in your Salesforce organization.
 
@@ -218,9 +218,9 @@ If the response contains the error `no client credentials user enabled`, the Run
 ### Navigate to Connectors
 <a name="salesforce-navigate-connectors"></a>
 
-1. Open AWS Quick and choose **Connectors**.
+1. In the AWS Quick console, choose **Customize**, and then choose the **Connectors** tab.
 
-1. Choose the **Create for your team** tab.
+1. Choose **Create**, and then choose **Cloud connector**.
 
 1. Find and choose **Salesforce**.
 
@@ -339,17 +339,47 @@ Salesforce integration supports action execution only. Data access and knowledge
 <a name="salesforce-integration-troubleshooting"></a>
 
 To edit, share, or delete your connector, see [Managing existing integrations](integration-workflows.md#managing-existing-integrations).
-+ **`URL no longer exists` error**. Verify that you are using the correct Salesforce domain in the Token URL and Authorization URL. Do not use legacy endpoints.
-+ **OAuth validation fails (user authentication)**. Verify that PKCE is enabled on the ECA and that the Callback URL exactly matches your AWS Quick instance URL with `/sn/oauthcallback` appended.
-+ **Missing scopes error**. Go back to the ECA configuration in Salesforce and ensure all required OAuth scopes are in the **Selected** list, not still in **Available**.
-+ ****Connected App** option is unavailable**. This is expected after Salesforce Spring '26. Use an External Client App instead. ECAs are the supported replacement.
 
-**Service authentication (2LO) issues**
-+ **`no client credentials user enabled` error**. The client credentials flow is not enabled on the **Policies** tab, or no Run As user is assigned. Navigate to the External Client App, choose the **Policies** tab, choose **Edit**, select **Enable Client Credentials Flow**, assign a Run As user, and save. For more information, see [Enable client credentials and set the Run As user](#salesforce-2lo-policies).
-+ **`One or more parameters are invalid` error in AWS Quick**. This error typically indicates one of the following issues:
-  + The **Authorization URL** field contains a value. Leave this field blank for service authentication.
-  + The **Scopes** field uses commas instead of spaces. Use space-separated short-form scope names only.
-  + The **Client ID** or **Client Secret** contains leading or trailing whitespace.
-  + The **Token URL** contains a trailing slash.
-+ **`request not supported on this domain` error**. Use your Salesforce runtime domain (`{{your-domain}}.my.salesforce.com`), not the setup domain (`*.salesforce-setup.com`).
-+ **PKCE errors with service authentication**. PKCE is incompatible with the client credentials flow. Clear the **Require Proof Key for Code Exchange (PKCE)** option in the External Client App's security settings. For more information, see [Enable security settings](#salesforce-security-settings).
+### `URL no longer exists` error
+<a name="salesforce-troubleshooting-url"></a>
+
+Verify that you are using the correct Salesforce domain in the Token URL and Authorization URL. Do not use legacy endpoints.
+
+### OAuth validation fails for user authentication
+<a name="salesforce-troubleshooting-oauth"></a>
+
+Verify that PKCE is enabled on the ECA and that the Callback URL exactly matches your AWS Quick instance URL with `/sn/oauthcallback` appended.
+
+### Missing scopes error
+<a name="salesforce-troubleshooting-scopes"></a>
+
+Return to the ECA configuration in Salesforce and make sure that all required OAuth scopes are in the **Selected** list, not still in **Available**.
+
+### **Connected App** option is unavailable
+<a name="salesforce-troubleshooting-connected-app"></a>
+
+This is expected after Salesforce Spring '26. Use an External Client App instead. ECAs are the supported replacement.
+
+### `no client credentials user enabled` error
+<a name="salesforce-troubleshooting-2lo-user"></a>
+
+This error occurs with service authentication (2LO). The client credentials flow is not enabled on the **Policies** tab, or no Run As user is assigned. Open the External Client App, choose the **Policies** tab, choose **Edit**, select **Enable Client Credentials Flow**, assign a Run As user, and save. For more information, see [Enable client credentials and set the Run As user](#salesforce-2lo-policies).
+
+### `One or more parameters are invalid` error in AWS Quick
+<a name="salesforce-troubleshooting-2lo-parameters"></a>
+
+This error occurs with service authentication (2LO). It typically indicates one of the following issues:
++ The **Authorization URL** field contains a value. Leave this field blank for service authentication.
++ The **Scopes** field uses commas instead of spaces. Use space-separated short-form scope names only.
++ The **Client ID** or **Client Secret** contains leading or trailing whitespace.
++ The **Token URL** contains a trailing slash.
+
+### `request not supported on this domain` error
+<a name="salesforce-troubleshooting-2lo-domain"></a>
+
+This error occurs with service authentication (2LO). Use your Salesforce runtime domain (`{{your-domain}}.my.salesforce.com`), not the setup domain (`*.salesforce-setup.com`).
+
+### PKCE errors with service authentication
+<a name="salesforce-troubleshooting-2lo-pkce"></a>
+
+PKCE is incompatible with the client credentials flow. Clear the **Require Proof Key for Code Exchange (PKCE)** option in the External Client App's security settings. For more information, see [Enable security settings](#salesforce-security-settings).

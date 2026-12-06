@@ -4,9 +4,13 @@
 
 Access your HubSpot CRM data directly from AWS Quick using natural language. With the HubSpot connector, you can retrieve and list contacts, companies, deals, and tickets without leaving AWS Quick.
 
-HubSpot is available as a built-in connector in AWS Quick. To set up this integration, complete the following two steps. First, prepare your HubSpot account with the required access. Then, create the connector in AWS Quick and authenticate with your HubSpot credentials.
+HubSpot is available as a built-in connector in AWS Quick.
 
-This connector supports Custom OAuth app authentication. For information about the authentication methods that AWS Quick supports, see [Authentication methods](quick-action-auth.md).
+AWS Quick supports the following authentication methods for HubSpot:
++ Managed OAuth – Uses an OAuth app that AWS Quick manages for you. No additional credentials are needed. Users sign in with their HubSpot account. To use this method, connect from **Browse all**.
++ Custom OAuth app – Uses an MCP Auth app that you create in HubSpot. This option gives your organization full control over the OAuth configuration. To use this method, create a cloud connector.
+
+For information about the authentication methods that AWS Quick supports, see [Authentication methods](quick-action-auth.md).
 
 ## Prerequisites
 <a name="hubspot-integration-prerequisites"></a>
@@ -26,7 +30,9 @@ Before you configure AWS Quick, verify that your HubSpot account meets the follo
 ## Configuring your HubSpot account
 <a name="hubspot-configure-account"></a>
 
-The Custom OAuth app authentication method in AWS Quick requires a MCP Auth app configured in your HubSpot developer settings.
+If you use managed OAuth, skip this section and proceed to [Connect from Browse all](#hubspot-quick-connect).
+
+The Custom OAuth app authentication method in AWS Quick requires a Model Context Protocol (MCP) Auth app configured in your HubSpot developer settings.
 
 ### To configure a MCP Auth App
 <a name="hubspot-configure-oauth"></a>
@@ -43,21 +49,36 @@ The Custom OAuth app authentication method in AWS Quick requires a MCP Auth app 
    + **Redirect URL** – Enter `https://{{region}}.quicksight.aws.amazon.com/sn/oauthcallback`. Replace {{region}} with your AWS Region, for example, `us-east-1`.
 
 1. Choose **Create**. HubSpot creates the app and generates a client ID and client secret.
-**Important**  
+**Note**  
 Record the client secret and client ID.
 
 The client ID and client secret serve as the Client ID and Client Secret when you configure the connector in AWS Quick with the Custom OAuth app authentication method.
 
 For more information, see [HubSpot MCP server](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server) on the HubSpot website.
 
-## Setting up the integration in AWS Quick
+## Connect from Browse all
+<a name="hubspot-quick-connect"></a>
+
+To use managed OAuth, connect directly from **Browse all**. You don't need to create an app in HubSpot first.
+
+1. In the AWS Quick console, choose **Customize**, and then choose the **Connectors** tab.
+
+1. Choose **Browse all**.
+
+1. Find **HubSpot**, and then choose the add icon (**\+**).
+
+1. Complete the HubSpot sign-in flow and grant the requested permissions.
+
+To use a custom OAuth app instead, create a cloud connector, as described in [Create a cloud connector](#hubspot-integration-setup).
+
+## Create a cloud connector
 <a name="hubspot-integration-setup"></a>
 
-After you verify your HubSpot account access, create the connector in AWS Quick.
+To use a custom OAuth app, create a cloud connector after you configure your HubSpot MCP Auth app.
 
-1. In the AWS Quick console, choose **Connectors**.
+1. In the AWS Quick console, choose **Customize**, and then choose the **Connectors** tab.
 
-1. Choose the **Create for your team** tab.
+1. Choose **Create**, and then choose **Cloud connector**.
 
 1. Choose **HubSpot** from the options available. 
 
@@ -81,9 +102,9 @@ After you verify your HubSpot account access, create the connector in AWS Quick.
    + To keep it private, leave the field blank.
    + To share with all users, toggle **Everyone in your organization**.
 
-1. Choose **Publish**.
+   Choose **Publish**.
 
-The connector appears in the **Available** panel with a status of **Connected**.
+The connector appears on the **Connectors** tab with a status of **Connected**.
 
 ## Using available actions
 <a name="hubspot-integration-actions"></a>
@@ -103,14 +124,19 @@ After you set up the connector, you can use the following read-only actions to a
 | Search properties | Searches across properties. | 
 
 **Note**  
-This connector supports read-only actions. The actions that you can use depend on the scopes configured in your HubSpot app.
+This connector supports read-only actions. The actions that you can use depend on your HubSpot permissions and, for a custom OAuth app, the scopes configured in your HubSpot app.
 
 ## Troubleshooting
 <a name="hubspot-integration-troubleshooting"></a>
 
 To edit, share, or delete your connector, see [Managing existing integrations](integration-workflows.md#managing-existing-integrations).
 
-### Resolving authentication issues
+### Sign-in fails
 <a name="hubspot-troubleshooting-auth"></a>
-+ **Sign-in fails** – Verify that your HubSpot account is active and that you can sign in to the [HubSpot sign-in page](https://app.hubspot.com/login) on the HubSpot website. If your organization uses single sign-on (SSO), confirm that your identity provider is configured correctly.
-+ **Access denied** – Confirm that your HubSpot user has an admin role with permissions to access CRM data. Verify that the client ID and client secret from your app are correct and that the required read scopes are configured.
+
+Verify that your HubSpot account is active and that you can sign in to the [HubSpot sign-in page](https://app.hubspot.com/login) on the HubSpot website. If your organization uses single sign-on (SSO), confirm that your identity provider is configured correctly.
+
+### Access denied
+<a name="hubspot-troubleshooting-auth-access-denied"></a>
+
+Confirm that your HubSpot user has an admin role with permissions to access CRM data. If you use a custom OAuth app, also verify that the client ID and client secret from your app are correct and that the required read scopes are configured.

@@ -5,7 +5,7 @@
 With the QuickBooks connector, you can access QuickBooks Online directly in AWS Quick through natural language. You can manage invoices, customers, vendors, accounts, and generate financial reports without leaving AWS Quick.
 
 AWS Quick supports multiple authentication methods for QuickBooks. Choose the method that best fits your organization's security requirements.
-+ **Default OAuth app** – Uses an AWS-managed OAuth application. No additional credentials are needed. Users authenticate directly with their Intuit account.
++ **Default OAuth app** – Uses an OAuth application managed by AWS. No additional credentials are needed. Users authenticate directly with their Intuit account.
 + **Custom OAuth app** – Uses a customer-managed application registered in the Intuit Developer portal. This option gives your organization full control over the OAuth configuration.
 
 For more information about the authentication methods that AWS Quick supports, see [Authentication methods](quick-action-auth.md).
@@ -74,27 +74,29 @@ The `openid`, `email`, `profile`, `phone`, and `address` scopes are used for use
 ## Setting up the connector in AWS Quick
 <a name="quickbooks-quicksuite-setup"></a>
 
-### Connect from the Available tab
+### Connect from Browse all
 <a name="quickbooks-quick-connect"></a>
 
-If you want to use Default OAuth app authentication, you can connect directly from the **Available** tab without additional configuration.
+If you want to use Default OAuth app authentication, you can connect directly from **Browse all** without additional configuration.
 
-1. In the AWS Quick console, choose **Connectors**.
+1. In the AWS Quick console, choose **Customize**, and then choose the **Connectors** tab.
 
-1. On the **Available** tab, find **QuickBooks** and choose **Connect**.
+1. Choose **Browse all**.
+
+1. Find **QuickBooks**, and then choose the add icon (**\+**).
 
 1. Complete the QuickBooks sign-in flow and grant the requested permissions.
 
-To configure a connector with Custom OAuth app instead, use the **Create for your team** tab as described below.
+To configure a connector with Custom OAuth app instead, create a cloud connector, as described in the following section.
 
-### Create from the Create for your team tab
+### Create a cloud connector
 <a name="quickbooks-full-setup"></a>
 
 After you complete any required QuickBooks configuration, create the connector in AWS Quick.
 
-1. In the AWS Quick console, choose **Connectors**.
+1. In the AWS Quick console, choose **Customize**, and then choose the **Connectors** tab.
 
-1. Choose the **Create for your team** tab.
+1. Choose **Create**, and then choose **Cloud connector**.
 
 1. Find and choose **QuickBooks**.
 **Note**  
@@ -105,20 +107,25 @@ If a QuickBooks connector already exists, a dialog appears with your existing co
 1. For **Connection type**, choose **Public network**.
 
 1. For **OAuth Configuration**, choose one of the following authentication methods and configure the required fields.
+   + For **Default OAuth app**:
 
-   1. For **Default OAuth app**:
-
-      No additional credentials are needed. Choose **Next** to continue.
-
-   1. For **Custom OAuth app**, configure the following fields:
-      + **Base URL** (Optional) – The QuickBooks API base URL. Example: `https://quickbooks.api.intuit.com`
-      + **Client ID** – The client ID from your Intuit Developer app.
-      + **Client secret** – The client secret from your Intuit Developer app.
-      + **Token URL** – The token endpoint. Example: `https://oauth.platform.intuit.com/oauth2/v1/tokens/bearer`
-      + **Authorization URL** – The authorization endpoint. Example: `https://appcenter.intuit.com/connect/oauth2`
-      + **Redirect URL** – Pre-filled with the AWS Quick callback URL.
+     No additional credentials are needed. Choose **Next** to continue.
+   + For **Custom OAuth app**, configure the following fields:
+     + **Base URL** (Optional) – The QuickBooks API base URL. Example: `https://quickbooks.api.intuit.com`
+     + **Client ID** – The client ID from your Intuit Developer app.
+     + **Client secret** – The client secret from your Intuit Developer app.
+     + **Token URL** – The token endpoint. Example: `https://oauth.platform.intuit.com/oauth2/v1/tokens/bearer`
+     + **Authorization URL** – The authorization endpoint. Example: `https://appcenter.intuit.com/connect/oauth2`
+     + **Redirect URL** – Pre-filled with the AWS Quick callback URL.
 
 1. Choose **Next**.
+
+To finish, authorize and publish the connector as described in the following section.
+
+### Authorize and publish the connector
+<a name="quickbooks-full-setup-publish"></a>
+
+After you choose **Next**, an authorization window opens if your authentication method requires you to sign in.
 
 1. If you chose **Default OAuth app** or **Custom OAuth app**, an Intuit authorization window opens. Review the requested permissions and choose **Connect**.
 
@@ -168,8 +175,17 @@ The actions that you can use depend on the company data accessible to the authen
 
 To edit, share, or delete your connector, see [Managing existing integrations](integration-workflows.md#managing-existing-integrations).
 
-### Authentication issues
+### Sign-in fails
 <a name="quickbooks-troubleshooting-auth"></a>
-+ **Sign-in fails (Default OAuth app or Custom OAuth app)** – Verify that your Intuit account is active and that you can sign in to [quickbooks.intuit.com](https://quickbooks.intuit.com) on the Intuit website directly. For Custom OAuth app, confirm that the redirect URI in your Intuit Developer app matches the AWS Quick callback URL.
-+ **Invalid client credentials (Custom OAuth app)** – Verify that the Client ID and Client secret match the values in your Intuit Developer app. You can view your credentials from the app settings in the Intuit Developer portal.
-+ **Insufficient permissions** – Verify that the scopes configured for your Intuit Developer app include the permissions required for the actions that you want to use. See [Recommended scopes](#quickbooks-oauth-scopes).
+
+For Default OAuth app or Custom OAuth app, verify that your Intuit account is active and that you can sign in directly to the [QuickBooks sign-in page](https://quickbooks.intuit.com) on the QuickBooks website. For Custom OAuth app, confirm that the redirect URI in your Intuit Developer app matches the AWS Quick callback URL.
+
+### Invalid client credentials
+<a name="quickbooks-troubleshooting-credentials"></a>
+
+For Custom OAuth app, verify that the Client ID and Client secret match the values in your Intuit Developer app. You can view your credentials from the app settings in the Intuit Developer portal.
+
+### Insufficient permissions
+<a name="quickbooks-troubleshooting-permissions"></a>
+
+Verify that the scopes configured for your Intuit Developer app include the permissions required for the actions that you want to use. For more information, see [Recommended scopes](#quickbooks-oauth-scopes).

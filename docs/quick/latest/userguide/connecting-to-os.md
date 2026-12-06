@@ -122,6 +122,7 @@ After you have an OpenSearch Service dataset available, you can add it to a Quic
 <a name="limitations-for-es"></a>
 
 The following limitations apply to using OpenSearch Service datasets:
++ To create a dataset with the native connector, use an OpenSearch 1.x or 2.x domain, such as OpenSearch 2.19. The connector does not support dataset creation on OpenSearch 3.x. On OpenSearch 3.5, the connection can validate, but choosing a table can return a SQL exception.
 + OpenSearch Service datasets support a subset of the visual types, sort options, and filter options.
 + To enable autorefresh on a published dashboard that uses OpenSearch Service data, the OpenSearch Service dataset needs to use a direct query.
 + Multiple subquery operations aren't supported. To avoid errors during visualization, don't add multiple fields to a field well, use one or two fields per visualization, and avoid using the **Color** field well.

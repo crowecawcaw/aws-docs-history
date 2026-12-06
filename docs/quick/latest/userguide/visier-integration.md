@@ -10,7 +10,7 @@ Visier Agent uses Custom OAuth app authentication. For more information about th
 <a name="visier-integration-prerequisites"></a>
 
 Make sure that you have the following before you set up the integration.
-+ An active Visier account with API access and Visier Agent enabled. For information about enabling Visier Agent and configuring authentication, see [Visier MCP Server documentation](https://docs.visier.com/developer/agents/mcp/mcp-server-set-up.htm).
++ An active Visier account with API access and Visier Agent enabled. For information about enabling Visier Agent and configuring authentication, see [Visier MCP Server documentation](https://docs.visier.com/developer/agents/mcp/mcp-server-set-up.htm) on the Visier website.
 + Appropriate data access scopes configured in your Visier account for the workforce data you want to query.
 + OAuth credentials (Client ID and Client Secret) from your Visier administrator.
 + For AWS Quick subscription requirements, see [Set up integrations in the console](integration-console-setup-process.md).
@@ -35,9 +35,9 @@ Before you configure AWS Quick, complete the following steps in your Visier admi
 ## Setting up the connector in AWS Quick
 <a name="visier-quicksuite-setup"></a>
 
-1. In the AWS Quick console, choose **Connectors**.
+1. In the AWS Quick console, choose **Customize**, and then choose the **Connectors** tab.
 
-1. Choose the **Create for your team** tab.
+1. Choose **Create**, and then choose **Cloud connector**.
 
 1. Find and choose **Visier Agent**.
 
@@ -55,6 +55,13 @@ Before you configure AWS Quick, complete the following steps in your Visier admi
    + **Redirect URL** – Pre-filled with the AWS Quick callback URL.
 
 1. Choose **Next**.
+
+To finish, authorize and publish the connector as described in the following section.
+
+## Authorize and publish the connector
+<a name="visier-quicksuite-setup-publish"></a>
+
+After you choose **Next**, an authorization window opens if your authentication method requires you to sign in.
 
 1. In the Visier sign-in popup that appears, enter your Visier credentials and choose **Sign in** to authorize AWS Quick to access Visier on your behalf.
 
@@ -91,9 +98,22 @@ After you set up the connector, you can use the following actions. Visier Agent 
 
 To edit, share, or delete your connector, see [Managing existing integrations](integration-workflows.md#managing-existing-integrations).
 
-### Authentication issues
+### MCP server connection fails
 <a name="visier-troubleshooting-auth"></a>
-+ **MCP server connection fails** – Verify that you enabled the Visier Agent capability in your Visier admin console under **Settings**, **API & Integrations**. Confirm that you entered the Base URL, Token URL, and Authorization URL correctly in AWS Quick.
-+ **Invalid client credentials** – Verify that the Client ID and Client secret match the values from your Visier admin console. Confirm that the redirect URI in your Visier OAuth client matches the AWS Quick callback URL.
-+ **Data access errors** – Verify that the data access scopes configured in your Visier account include the workforce data you are trying to query. Contact your Visier administrator to review your account permissions.
-+ **No tools discovered** – If AWS Quick does not discover any tools after you create the connector, confirm that Visier Agent is active and that your authentication credentials have not expired.
+
+Verify that you enabled the Visier Agent capability in your Visier admin console under **Settings**, **API & Integrations**. Confirm that you entered the Base URL, Token URL, and Authorization URL correctly in AWS Quick.
+
+### Invalid client credentials
+<a name="visier-troubleshooting-auth-invalid-client-credentials"></a>
+
+Verify that the Client ID and Client secret match the values from your Visier admin console. Confirm that the redirect URI in your Visier OAuth client matches the AWS Quick callback URL.
+
+### Data access errors
+<a name="visier-troubleshooting-auth-data-access-errors"></a>
+
+Verify that the data access scopes configured in your Visier account include the workforce data you are trying to query. Contact your Visier administrator to review your account permissions.
+
+### No tools discovered
+<a name="visier-troubleshooting-auth-no-tools-discovered"></a>
+
+If AWS Quick does not discover any tools after you create the connector, confirm that Visier Agent is active and that your authentication credentials have not expired.

@@ -10,7 +10,7 @@ With OpenAPI Specification integration, you can create custom integrations based
 OpenAPI Specification integration provides schema-based connectivity to help you work with custom APIs.
 
 **Connector**  
-Perform actions based on OpenAPI specifications. Execute API calls, manage resources, and interact with custom services through dynamically generated actions based on the provided schema.
+Performs actions based on OpenAPI specifications, including API calls, resource management, and interaction with custom services through actions generated from the provided schema.
 
 **Schema-based configuration**  
 Import OpenAPI specifications to automatically generate available actions and actions. Support for JSON schema validation and parameter mapping.
@@ -35,7 +35,7 @@ Before setting up the integration in AWS Quick, prepare your OpenAPI specificati
 Your OpenAPI specification must meet these basic requirements.
 + **OpenAPI version** - Version 3.0.0 or higher is required.
 + **File format** - JSON format only (application/json).
-+ **File size limit** - Maximum 1MB for the entire OpenAPI specification.
++ **File size limit** - Maximum 1 MB for the entire OpenAPI specification.
 + **Operation limit** - Minimum 1 and maximum 100 API operations per connector.
 
 ### Required schema fields
@@ -77,15 +77,27 @@ Unsupported authentication schemes in the OpenAPI specification will be ignored,
 
 After preparing your OpenAPI specification and authentication credentials, follow these steps to create your OpenAPI Specification integration.
 
-1. In the AWS Quick console, choose **Connectors**.
+1. In the AWS Quick console, choose **Customize**, and then choose the **Connectors** tab.
 
-1. Choose the **Create for your team** tab.
+1. Choose **Create**, and then choose **Cloud connector**.
 
 1. Find and choose **OpenAPI Specification**.
 
 1. On the Add Schema page, select **Import Schema** and choose a schema to import.
 
 1. Select **Next**.
+
+### Expected results
+<a name="openapi-integration-setup-results"></a>
+
+After successful setup, your OpenAPI Specification integration appears in the integrations list with dynamically generated actions based on your schema. The integration is available for use in AWS Quick workflows, automations, and AI agents, with tasks corresponding to the endpoints defined in your OpenAPI specification.
+
+To finish, authorize and publish the connector as described in the following section.
+
+### Authorize and publish the connector
+<a name="openapi-integration-setup-publish"></a>
+
+After you choose **Next**, an authorization window opens if your authentication method requires you to sign in.
 
 1. Fill in the integration details including name and description.
 
@@ -96,11 +108,6 @@ After preparing your OpenAPI specification and authentication credentials, follo
 1. Choose users to share the integration with.
 
 1. Click **Next**.
-
-### Expected results
-<a name="openapi-integration-setup-results"></a>
-
-After successful setup, your OpenAPI Specification integration appears in the integrations list with dynamically generated actions based on your schema. The integration is available for use in AWS Quick workflows, automations, and AI agents, with tasks corresponding to the endpoints defined in your OpenAPI specification.
 
 ## Format and pattern requirements
 <a name="openapi-integration-format-requirements"></a>
@@ -149,15 +156,19 @@ Structure your parameters for optimal usability.
 
 We support custom OpenAPI extensions to enhance the user experience.
 
-**x-amzn-form-display-name**  
-Use at the parameter level to override the default field name displayed in confirmation forms. Currently supported for request body parameters only.  
+### x-amzn-form-display-name
+<a name="openapi-integration-x-amzn-form-display-name"></a>
+
+Use at the parameter level to override the default field name displayed in confirmation forms. Currently supported for request body parameters only.
 
 ```
 "x-amzn-form-display-name": "User Name"
 ```
 
-**x-amzn-operation-type**  
-Define whether an operation should be treated as "read" or "write". By default, GET methods are "read" operations and all other HTTP methods are "write" operations.  
+### x-amzn-operation-type
+<a name="openapi-integration-x-amzn-operation-type"></a>
+
+Define whether an operation should be treated as "read" or "write". By default, GET methods are "read" operations and all other HTTP methods are "write" operations.
 
 ```
 "x-amzn-operation-type": "read"
@@ -167,7 +178,7 @@ Define whether an operation should be treated as "read" or "write". By default, 
 <a name="openapi-integration-validation-process"></a>
 
 When you upload an OpenAPI specification, we perform comprehensive validation.
-+ **File size validation** - Ensures the specification doesn't exceed 1MB.
++ **File size validation** - Ensures the specification doesn't exceed 1 MB.
 + **Operation count validation** - Verifies between 1-100 operations are defined.
 + **Schema structure validation** - Checks for required fields and proper formatting.
 + **Security scheme validation** - Validates supported authentication methods.
@@ -218,14 +229,22 @@ Follow these steps to permanently remove your OpenAPI integration.
 
 Use these troubleshooting tips to resolve common OpenAPI Specification integration issues.
 
-Schema validation errors  
+### Schema validation errors
+<a name="openapi-integration-schema-validation-errors"></a>
+
 Ensure your OpenAPI specification follows the correct format and includes all required fields. Use an OpenAPI validator to check your schema before importing.
 
-No tasks generated  
+### No tasks generated
+<a name="openapi-integration-no-tasks-generated"></a>
+
 Verify that your OpenAPI specification includes path definitions with HTTP methods and operation IDs. Actions are generated based on the operations defined in your schema.
 
-Authentication failures  
+### Authentication failures
+<a name="openapi-integration-authentication-failures"></a>
+
 Check that the authentication scheme defined in your OpenAPI specification matches the actual API requirements and that credentials are properly configured.
 
-Action execution failures  
+### Action execution failures
+<a name="openapi-integration-action-execution-failures"></a>
+
 Review the action parameters and ensure they match the parameter definitions in your OpenAPI specification, including required fields and data types.

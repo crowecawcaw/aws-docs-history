@@ -15,6 +15,7 @@
 The following topics describe how to set up identity and access for Quick.
 + [Using IAM Identity Center](setting-up-sso.md)
 + [IAM federation](iam-federation.md)
++ [Trusted identity propagation in AWS Quick](trusted-identity-propagation.md)
 + [Using Active Directory with AWS Quick Enterprise edition](aws-directory-service.md)
 + [Setting up IdP federation using IAM and AWS Quick](external-identity-providers-setting-up-saml.md)
 + [Using multi-factor authentication (MFA) with AWS Quick](using-multi-factor-authentication-mfa.md)
@@ -69,5 +70,6 @@ If you have the AWS Quick admin role, you can perform actions that do not requir
 + [Using IAM](iam.md)
 + [Using IAM Identity Center](setting-up-sso.md)
 + [IAM federation](iam-federation.md)
++ [Trusted identity propagation in AWS Quick](trusted-identity-propagation.md)
 + [Using Active Directory with AWS Quick Enterprise edition](aws-directory-service.md)
 + [Using multi-factor authentication (MFA) with AWS Quick](using-multi-factor-authentication-mfa.md)

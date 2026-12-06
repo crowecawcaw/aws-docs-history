@@ -22,9 +22,9 @@ For Custom OAuth app authentication, create a custom app in your Shopify store a
 ## Setting up the connector in AWS Quick
 <a name="shopify-quicksuite-setup"></a>
 
-1. In the AWS Quick console, choose **Connectors**.
+1. In the AWS Quick console, choose **Customize**, and then choose the **Connectors** tab.
 
-1. Choose the **Create for your team** tab.
+1. Choose **Create**, and then choose **Cloud connector**.
 
 1. Find and choose **Shopify**.
 
@@ -42,6 +42,13 @@ For Custom OAuth app authentication, create a custom app in your Shopify store a
    + **Redirect URL** – Pre-filled with the AWS Quick callback URL.
 
 1. Choose **Next**.
+
+To finish, authorize and publish the connector as described in the following section.
+
+## Authorize and publish the connector
+<a name="shopify-quicksuite-setup-publish"></a>
+
+After you choose **Next**, an authorization window opens if your authentication method requires you to sign in.
 
 1. A Shopify authorization window opens. Review the requested permissions and choose **Install app** or the equivalent button.
 
@@ -61,8 +68,17 @@ After you set up the connector, the actions exposed by Shopify are available. To
 
 To edit, share, or delete your connector, see [Managing existing integrations](integration-workflows.md#managing-existing-integrations).
 
-### Authentication issues
+### Sign-in fails
 <a name="shopify-troubleshooting-auth"></a>
-+ **Sign-in fails** – Verify that you can sign in to your Shopify store admin directly. Confirm that the allowed redirection URL in your Shopify custom app matches the AWS Quick callback URL.
-+ **Invalid client credentials** – Verify that the Client ID (API key) and Client Secret (API secret key) match the values in your Shopify custom app.
-+ **Insufficient permissions** – Verify that the Admin API access scopes configured on your Shopify custom app match the operations you want to use.
+
+Verify that you can sign in to your Shopify store admin directly. Confirm that the allowed redirection URL in your Shopify custom app matches the AWS Quick callback URL.
+
+### Invalid client credentials
+<a name="shopify-troubleshooting-auth-invalid-client-credentials"></a>
+
+Verify that the Client ID (API key) and Client Secret (API secret key) match the values in your Shopify custom app.
+
+### Insufficient permissions
+<a name="shopify-troubleshooting-auth-insufficient-permissions"></a>
+
+Verify that the Admin API access scopes configured on your Shopify custom app match the operations you want to use.

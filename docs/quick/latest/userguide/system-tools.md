@@ -42,9 +42,9 @@ Quick stores your permission choices and applies them whenever an agent acts on 
 <a name="system-tools-web-available"></a>
 
 The built-in system tools include:
-+ Web Search: find current information from the internet through search and fetch URL operations, with citations. These requests run in the AWS Quick agent runtime and reach the internet from AWS-managed infrastructure. Fetch URL can return a cached copy of a page.
++ Web Search: find current information from the internet through search and fetch URL operations, with citations. These requests run in the AWS Quick agent runtime and reach the internet from AWS managed infrastructure. Fetch URL can return a cached copy of a page.
 + File operations: download files from URLs. Downloads from URLs run in the AWS Quick agent runtime, which retrieves the file and makes it available in your conversation.
-+ Browser Automation: launch a browser, navigate, interact with elements, fill forms, take screenshots, and extract text. Remote managed browser automation runs a browser in the AWS Quick agent runtime and reaches the internet from AWS-managed infrastructure.
++ Browser Automation: launch a browser, navigate, interact with elements, fill forms, take screenshots, and extract text. Remote managed browser automation runs a browser in the AWS Quick agent runtime and reaches the internet from AWS managed infrastructure.
 + Image Generation: generate and edit images with Amazon Nova Canvas, including remove background, variations, and outpaint (extending an image beyond its original boundaries).
 + Engram Builder: analyze your writing across messages and conversations to build a personality profile (an engram), so Quick can write in your style. Operations: get, list, save, and delete engrams.
 + Knowledge and memory: query and build the knowledge graph, and recall learned patterns.

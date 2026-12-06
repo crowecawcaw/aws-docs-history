@@ -6,9 +6,9 @@ AWS Quick offers two ways to get started, depending on your needs:
 + **Get started quickly** – If you're an individual or small team and don't have an AWS account, see [Signing up at aws.com/quick](https://docs.aws.amazon.com/quicksuite/latest/userguide/standalone-signup.html).
 + **Use Quick with your organization's AWS account** – If your organization already uses AWS services, see [Signing up through the AWS Console](https://docs.aws.amazon.com/quicksuite/latest/userguide/signing-up.html).
 
-**Free and Plus accounts:** Sign up at [https://aws.com/quick](https://aws.com/quick) using an email address. AWS Quick creates an account for you automatically using your email or social login credentials. Choose from Free, Free Trial Plus, or Paid Plus plan tiers. No AWS account or technical configuration is required.
+**Free, Plus, and Max accounts:** Sign up at [https://aws.com/quick](https://aws.com/quick) using an email address. AWS Quick creates an account for you automatically using your email or social login credentials. Choose from the Free, Plus, or Max plan. New accounts receive 30 days of Plus at no cost. No AWS account or technical configuration is required.
 
-**AWS Console accounts:** If your organization uses AWS, you can provision AWS Quick through the AWS Management Console. This path uses IAM Identity Center for authentication and integrates with your existing AWS billing and governance.
+**AWS Console accounts:** If your organization uses AWS, you can provision AWS Quick through the AWS Management Console. This path supports IAM Identity Center and other authentication methods and integrates with your existing AWS billing and governance.
 
 If your IAM Identity Center instance is replicated to multiple AWS Regions, you can create your Quick Enterprise subscription in an active additional Region. For more information, see [Set up AWS Quick with IAM Identity Center multi-Region](setting-up-sso.md#idc-multi-region).
 

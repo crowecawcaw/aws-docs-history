@@ -26,7 +26,7 @@ To add a local connector, open the desktop application, go to **Customize**, and
 ## Import
 <a name="local-connectors-import"></a>
 
-**Import** loads MCP server configurations from an existing configuration file. This is useful when you already have MCP servers configured for another tool and want to reuse that configuration. When you enter a configuration file path, AWS Quick scans the file, detects the MCP servers defined in it, and detects the tools installed on your system.
+**Import** loads MCP server configurations from an existing configuration file. This is useful when you already have MCP servers configured for another tool and want to reuse that configuration. When you enter a configuration file path, AWS Quick scans the file, detects the MCP servers defined in it, and detects the tools installed on your system. When you import a configuration, you add these servers to AWS Quick as local connectors. You don't make them available to a coding agent. To forward MCP servers to a coding agent, see [Coding agents](coding-agents.md). To use AWS Quick as an MCP server from Kiro CLI, see [Connecting to AWS Quick from Kiro CLI (preview)](kiro-cli-connect.md).
 
 
 **Import connection fields**  

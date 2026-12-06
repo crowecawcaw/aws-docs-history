@@ -87,4 +87,4 @@ If you're signing in as an IAM user, you're redirected to signin.aws.amazon.com 
 If your sign-in process happens automatically and you need to use a different account, use a private or incognito browser window. Doing this prevents the browser from reusing cached settings.
 
 **Note**  
-If you're not sure which type of account you have: if you signed up at [aws.com/quick](https://aws.com/quick) and use an email/password to sign in, you have a Free or Plus account. If you sign in through the AWS Management Console or your organization's single sign-on portal, you have an AWS Console account.
+If you're not sure which type of account you have: if you signed up at [aws.com/quick](https://aws.com/quick) and use an email/password to sign in, you have a Free, Plus, or Max account. If you sign in through the AWS Management Console or your organization's single sign-on portal, you have an AWS Console account.

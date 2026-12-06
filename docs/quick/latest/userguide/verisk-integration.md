@@ -42,7 +42,7 @@ For more information, see [Verisk Underwriting Intelligence](https://www.verisk.
 
 After you configure your Verisk account, create the connector in AWS Quick.
 
-1. In the AWS Quick console, choose **Connectors**. On the **Create for your team** tab, choose **Verisk Underwriting Intelligence**.
+1. In the AWS Quick console, choose **Customize**, and then choose the **Connectors** tab. Choose **Create**, choose **Cloud connector**, and then choose **Verisk Underwriting Intelligence**.
 
 1. For **Name**, enter a descriptive name for your connector. For **Connection type**, choose **Public network**.
 
@@ -55,7 +55,7 @@ After you configure your Verisk account, create the connector in AWS Quick.
 
 1. Choose **Next**, review the actions, specify who can access the connector, and then choose **Publish**.
 
-The connector appears in the **Available** panel with a status of **Connected**.
+The connector appears on the **Connectors** tab with a status of **Connected**.
 
 ## Using available actions
 <a name="verisk-integration-actions"></a>
@@ -80,8 +80,17 @@ This connector supports read-only actions. You can access the ISO products and j
 
 To edit, share, or delete your connector, see [Managing existing integrations](integration-workflows.md#managing-existing-integrations).
 
-### Resolving authentication issues
+### Sign-in fails
 <a name="verisk-troubleshooting-auth"></a>
-+ **Sign-in fails** – Verify that your Verisk account is active and that you can sign in to Verisk directly. Confirm that the redirect URI in your Verisk OAuth app matches the AWS Quick callback URL.
-+ **Invalid client credentials** – Verify that the Client ID and Client Secret match the values in your Verisk OAuth app.
-+ **Missing data or access errors** – Verify that your Verisk subscription includes the ISO products that you are trying to access. The connector inherits your existing Verisk entitlements.
+
+Verify that your Verisk account is active and that you can sign in to Verisk directly. Confirm that the redirect URI in your Verisk OAuth app matches the AWS Quick callback URL.
+
+### Invalid client credentials
+<a name="verisk-troubleshooting-auth-invalid-client-credentials"></a>
+
+Verify that the Client ID and Client Secret match the values in your Verisk OAuth app.
+
+### Missing data or access errors
+<a name="verisk-troubleshooting-auth-missing-data-or-access-errors"></a>
+
+Verify that your Verisk subscription includes the ISO products that you are trying to access. The connector inherits your existing Verisk entitlements.

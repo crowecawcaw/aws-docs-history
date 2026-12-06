@@ -1,29 +1,43 @@
 
 
-# Setting up identity enforcement with Databricks 3LO
+# Connecting to Databricks using 3LO
 
-Quick supports three-legged OAuth (3LO) with end-user identities for Databricks. When enabled, 3LO enforces per-user data permissions based on Databricks Unity Catalog access control lists (ACLs). Each end user sees only the data that their Databricks permissions allow.
+Quick supports three-legged OAuth (3LO) with end-user identities for Databricks. When you enable 3LO with trusted identity propagation, Quick enforces per-user data permissions based on Databricks Unity Catalog access control lists (ACLs). Each end user sees only the data that their Databricks permissions allow.
 
 **Important**  
-Identity enforcement works only for DirectQuery datasets. If a dataset is switched to SPICE or has transformations applied, identity enforcement does not apply.
+End-user identity enforcement requires a DirectQuery dataset. SPICE datasets do not support this per-user enforcement.
+
+## Databricks administrator setup: Creating an app connection
+<a name="catalog-integration-databricks-3lo-databricks-admin"></a>
+
+Before a Quick administrator configures the OAuth client application, a Databricks account administrator creates an app connection in Databricks. This app connection supplies the client ID and client secret.
+
+1. Sign in to the Databricks account console as an account administrator. Choose **Settings**, choose **App connections**, and then choose **Add connection**.
+
+1. Enter the connection name and complete the app-connection settings, including **Redirect URLs** and **Access scopes**. Register the Quick OAuth callback URL for your account's Region.
+
+1. Configure the token-lifetime settings if needed, generate the client secret, and then save the connection.
+
+1. Securely retain the client ID and client secret for the Quick configuration. The client secret is shown only once.
+
+For more information, see [Enable or disable OAuth token authentication](https://docs.databricks.com/aws/en/integrations/enable-disable-oauth) in the Databricks documentation.
 
 ## Administrator setup: Client application configuration
 <a name="catalog-integration-databricks-3lo-admin"></a>
 
-The Quick account administrator must configure a client application before authors can create 3LO data sources. Complete the following steps:
+The Quick account administrator configures the OAuth client application before authors can create 3LO data sources. The Databricks app connection supplies this configuration. Complete the following steps:
 
 1. In the Quick console, choose **Manage Account**. Under **Security**, choose **Manage OAuth Client Applications**.
 
 1. Choose **Add OAuth client application** and provide the following information:
    + Config ID
    + OAuth client application name
-   + Authentication type
    + Client ID
    + Client secret
    + Token endpoint URL
    + Authorization endpoint URL
    + OAuth scopes
-   + VPC connection ARN (optional)
+   + VPC connection ARN (if applicable)
    + Data source type (select **DATABRICKS**)
 
 1. Choose **Add** to save the client application.
@@ -31,28 +45,31 @@ The Quick account administrator must configure a client application before autho
 ## Author setup: Creating a 3LO data source
 <a name="catalog-integration-databricks-3lo-author"></a>
 
-After the administrator configures the client application, authors can create a Databricks data source with 3LO authentication.
+After the administrator configures the client application, an author (builder) creates a Databricks data source that uses 3LO authentication.
 
 1. Navigate to the **Create Data Source** page.
 
-1. Select **Databricks**.
+1. Choose **Databricks**.
 
-1. Choose **3LO** as the authentication method.
+1. For the authentication type, select **3LO**.
 
-1. Enter the required connection information.
+1. Enter the required connection details, and enter the email address associated with your Databricks account.
 
-1. Enter your username (the email address associated with your Databricks account).
-
-1. Select the option to enforce trusted identity enforcement (TIP). This ensures that permissions defined in Databricks, including table-level access and data filters, are enforced for end users.
+1. Select the **Trusted Identity Propagation** check box. This option enforces the permissions that are defined in Databricks for end users, including table-level access, Unity Catalog row filters, and column masks. In the UI, Unity Catalog row filters and column masks appear under the **data filters** label.
 **Important**  
-You must select this option if end-user identities must be propagated. Without it, all users share the author's Databricks permissions.
+Select this check box to propagate end-user identities. Without trusted identity propagation (TIP), all consumers use the author's embedded Databricks permissions.
 
 1. Choose **Create data source**.
 
-After the data source is created, use the standard Quick workflow or the agentic experience (**Explore Data**) to create datasets, topics, and dashboards.
+After you create the data source, create a DirectQuery dataset from it. End-user identity enforcement requires a DirectQuery dataset. You can then use the standard Quick workflow or the agentic experience (**Explore Data**) to create topics and dashboards.
 
 ## End-user experience: Enforcing data permissions
 <a name="catalog-integration-databricks-3lo-enduser"></a>
+
+Before a consumer can view Databricks data under their own identity, they need the following in Databricks:
++ Membership in the Databricks workspace
++ `CAN USE` permission on the connected SQL warehouse
++ The relevant `USE CATALOG`, `USE SCHEMA`, and `SELECT` privileges
 
 To enforce per-user data permissions for dashboard consumers, complete the following steps:
 
@@ -64,8 +81,12 @@ To enforce per-user data permissions for dashboard consumers, complete the follo
 
 1. When the end user accesses the dashboard, they see only the data that their Databricks permissions allow.
 
+This per-user enforcement applies across Chat, dashboards, Flows, and Apps for Databricks data sources.
+
+**Note**  
+When the Databricks refresh token expires, the user is presented with another sign-in page and enters their credentials again.
+
 ## Important considerations
 <a name="catalog-integration-databricks-3lo-notes"></a>
-+ Identity enforcement works only for DirectQuery datasets.
-+ The agentic catalog experience (discover, create, inherit) works with both PAT and 3LO authentication. Identity enforcement through 3LO is optional and additive. It is not a prerequisite for the agentic flow.
-+ If you do not opt for 3LO, you can use PAT and manually manage data permissions by using row-level security (RLS) and column-level security (CLS) rules in Quick.
++ End-user identity enforcement requires a DirectQuery dataset. SPICE datasets do not support this per-user enforcement.
++ Agentic catalog discovery is separate from end-user identity enforcement. The agentic catalog experience (discover, create, inherit) works with both PAT and 3LO authentication, and trusted identity propagation (TIP) is not required for it.

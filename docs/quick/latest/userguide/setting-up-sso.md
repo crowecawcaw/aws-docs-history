@@ -42,6 +42,8 @@ When you integrate your AWS Quick account with IAM Identity Center, AWS Quick ac
 
 To learn more how to sign up for an AWS Quick account with IAM Identity Center, see [Signing up for an AWS Quick subscription](https://docs.aws.amazon.com/quicksight/latest/user/signing-up.html).
 
+With IAM Identity Center, you can also pass each signed-in user's identity to supported AWS services, so those services can apply that user's own permissions and record the user in AWS CloudTrail. For more information, see [Trusted identity propagation in AWS Quick](trusted-identity-propagation.md).
+
 ### Set up AWS Quick with IAM Identity Center multi-Region
 <a name="idc-multi-region"></a>
 

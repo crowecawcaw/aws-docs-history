@@ -93,7 +93,7 @@ aws quicksight create-data-source
 ## Run queries with Amazon Redshift data sources
 <a name="datasource-run-as-role-redshift"></a>
 
-Connect your Amazon Redshift data with the run-as role to enhance your data security with fine-grained access policies. You can create a run-as role for Amazon Redshift data sources that use a public network or a VPC connection. You specify the connection type that you want to use in the **Edit Amazon Redshift data source** dialog box. The run-as role is not supported for Amazon Redshift Serverless data sources.
+Connect your Amazon Redshift data with the run-as role to enhance your data security with fine-grained access policies. You can create a run-as role for Amazon Redshift data sources that use a public network or a VPC connection. You specify the connection type that you want to use in the **Edit Amazon Redshift data source** dialog box. The run-as role is not supported for Amazon Redshift Serverless data sources. Data sources for Amazon Redshift Serverless with express configuration use the IAM role for your Quick account instead of a run-as role. For more information, see [Connecting to Amazon Redshift Serverless with express configuration](enabling-access-redshift.md#redshift-serverless-express).
 
 To get started, you need a custom IAM role, which we demonstrate in the following example. The following commands create a sample new role and attach policies that grant permissions to Quick.
 

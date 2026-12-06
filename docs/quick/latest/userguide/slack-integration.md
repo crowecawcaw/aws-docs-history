@@ -5,7 +5,7 @@
 With the Slack connector, you can access the Slack platform directly in AWS Quick through natural language. You can send messages, manage channels, search content, and interact with users and user groups without leaving AWS Quick.
 
 AWS Quick supports multiple authentication methods for Slack. Choose the method that best fits your organization's security requirements.
-+ **Default OAuth app** – Uses an AWS-managed OAuth application. No additional credentials are needed. You authenticate directly with your Slack workspace.
++ **Default OAuth app** – Uses an OAuth application managed by AWS. No additional credentials are needed. You authenticate directly with your Slack workspace.
 + **Custom OAuth app** – Uses a customer-managed Slack app. This option gives your organization full control over the OAuth configuration.
 + **Bearer Token** – Uses a Slack bot token for authentication. This method is suitable for bot-level access to a workspace.
 
@@ -23,7 +23,7 @@ Make sure that you have the following before you set up the integration.
 ## Configuring Slack
 <a name="slack-source-setup"></a>
 
-If you are using **Default OAuth app** authentication, skip this section and go to [Setting up the connector in AWS Quick](#slack-quicksuite-setup).
+If you are using **Default OAuth app** authentication, skip this section and proceed to [Setting up the connector in AWS Quick](#slack-quicksuite-setup).
 
 For Custom OAuth app or Bearer Token authentication, complete the applicable steps in Slack before you configure AWS Quick.
 
@@ -32,7 +32,7 @@ For Custom OAuth app or Bearer Token authentication, complete the applicable ste
 
 Create a Slack app to get the client credentials or bot token that you need for AWS Quick.
 
-1. Go to the [Slack API dashboard](https://api.slack.com/apps) on the Slack website and choose **Create New App**.
+1. Open the [Slack API dashboard](https://api.slack.com/apps) on the Slack website, and then choose **Create New App**.
 
 1. Choose **From scratch**.
 
@@ -110,27 +110,29 @@ Not all scopes are available for both User Token Scopes and Bot Token Scopes. So
 ## Setting up the connector in AWS Quick
 <a name="slack-quicksuite-setup"></a>
 
-### Connect from the Available tab
+### Connect from Browse all
 <a name="slack-quick-connect"></a>
 
-If you want to use Default OAuth app authentication, you can connect directly from the **Available** tab without additional configuration.
+If you want to use Default OAuth app authentication, you can connect directly from **Browse all** without additional configuration.
 
-1. In the AWS Quick console, choose **Connectors**.
+1. In the AWS Quick console, choose **Customize**, and then choose the **Connectors** tab.
 
-1. On the **Available** tab, find **Slack** and choose **Connect**.
+1. Choose **Browse all**.
+
+1. Find **Slack**, and then choose the add icon (**\+**).
 
 1. Complete the Slack sign-in flow and grant the requested permissions.
 
-To configure a connector with Custom OAuth app or Bearer Token instead, use the **Create for your team** tab as described below.
+To configure a connector with Custom OAuth app or Bearer Token instead, create a cloud connector, as described in the following section.
 
-### Create from the Create for your team tab
+### Create a cloud connector
 <a name="slack-full-setup"></a>
 
 After you complete any required Slack configuration, create the connector in AWS Quick.
 
-1. In the AWS Quick console, choose **Connectors**.
+1. In the AWS Quick console, choose **Customize**, and then choose the **Connectors** tab.
 
-1. Choose the **Create for your team** tab.
+1. Choose **Create**, and then choose **Cloud connector**.
 
 1. Find and choose **Slack**.
 **Note**  
@@ -141,24 +143,28 @@ If a Slack connector already exists, a dialog appears with your existing connect
 1. For **Connection type**, choose **Public network**.
 
 1. For **OAuth Configuration**, choose one of the following authentication methods and configure the required fields.
+   + For **Default OAuth app**:
 
-   1. For **Default OAuth app**:
-
-      No additional credentials are needed. Choose **Next** to continue.
-
-   1. For **Custom OAuth app**, configure the following fields:
-      + **Base URL** (Optional) – The Slack API base URL. Example: `https://slack.com/api`
-      + **Client ID** – The client ID from your Slack app.
-      + **Client secret** – The client secret from your Slack app.
-      + **Token URL** – The token endpoint. Example: `https://slack.com/api/oauth.v2.access`
-      + **Authorization URL** – The authorization endpoint. Example: `https://slack.com/oauth/v2/authorize`
-      + **Redirect URL** – Pre-filled with the AWS Quick callback URL.
-
-   1. For **Bearer Token**, configure the following fields:
-      + **Base URL** (Optional) – The Slack API base URL. Example: `https://slack.com/api`
-      + **Bot token** – Your Slack bot token (starts with `xoxb-`).
+     No additional credentials are needed. Choose **Next** to continue.
+   + For **Custom OAuth app**, configure the following fields:
+     + **Base URL** (Optional) – The Slack API base URL. Example: `https://slack.com/api`
+     + **Client ID** – The client ID from your Slack app.
+     + **Client secret** – The client secret from your Slack app.
+     + **Token URL** – The token endpoint. Example: `https://slack.com/api/oauth.v2.access`
+     + **Authorization URL** – The authorization endpoint. Example: `https://slack.com/oauth/v2/authorize`
+     + **Redirect URL** – Pre-filled with the AWS Quick callback URL.
+   + For **Bearer Token**, configure the following fields:
+     + **Base URL** (Optional) – The Slack API base URL. Example: `https://slack.com/api`
+     + **Bot token** – Your Slack bot token (starts with `xoxb-`).
 
 1. Choose **Next**.
+
+To finish, authorize and publish the connector as described in the following section.
+
+### Authorize and publish the connector
+<a name="slack-full-setup-publish"></a>
+
+After you choose **Next**, an authorization window opens if your authentication method requires you to sign in.
 
 1. If you chose **Default OAuth app** or **Custom OAuth app**, a Slack authorization window opens. Review the requested permissions, select your workspace, and choose **Allow**.
 
@@ -226,10 +232,27 @@ The actions that you can use depend on the scopes configured for your Slack app 
 
 To edit, share, or delete your connector, see [Managing existing integrations](integration-workflows.md#managing-existing-integrations).
 
-### Authentication issues
+### Sign-in fails
 <a name="slack-troubleshooting-auth"></a>
-+ **Sign-in fails (Default OAuth app or Custom OAuth app)** – Verify that your Slack workspace is active and that you can sign in to [the Slack website](https://slack.com) directly. For Custom OAuth app, confirm that the redirect URL in your Slack app matches the AWS Quick callback URL.
-+ **Invalid client credentials (Custom OAuth app)** – Verify that the Client ID and Client secret match the values in your Slack app's Basic Information section.
-+ **Bearer Token rejected** – Verify that your bot token is active and starts with `xoxb-`. Tokens can be revoked from the Slack API dashboard.
-+ **Insufficient permissions** – Verify that the scopes configured for your Slack app include the permissions required for the actions that you want to use. See [Recommended scopes](#slack-oauth-scopes).
-+ **Channel not found or not in channel** – Verify that the bot has been added to the channel. Invite the bot to the channel before attempting to post messages or read history.
+
+For Default OAuth app or Custom OAuth app, verify that your Slack workspace is active and that you can sign in directly to the [Slack](https://slack.com) website. For Custom OAuth app, confirm that the redirect URL in your Slack app matches the AWS Quick callback URL.
+
+### Invalid client credentials
+<a name="slack-troubleshooting-credentials"></a>
+
+For Custom OAuth app, verify that the Client ID and Client secret match the values in the Basic Information section of your Slack app.
+
+### Bearer token rejected
+<a name="slack-troubleshooting-bearer"></a>
+
+Verify that your bot token is active and starts with `xoxb-`. Check the Slack API dashboard to confirm that the token hasn't been revoked.
+
+### Insufficient permissions
+<a name="slack-troubleshooting-permissions"></a>
+
+Verify that the scopes configured for your Slack app include the permissions required for the actions that you want to use. For more information, see [Recommended scopes](#slack-oauth-scopes).
+
+### Channel not found, or the bot isn't in the channel
+<a name="slack-troubleshooting-channel"></a>
+
+Verify that the bot has been added to the channel. Invite the bot to the channel before you post messages or read history.

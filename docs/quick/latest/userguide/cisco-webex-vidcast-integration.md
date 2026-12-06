@@ -23,14 +23,14 @@ Make sure that you have the following before you set up the integration.
 ## Configuring Cisco Webex
 <a name="cisco-webex-vidcast-source-setup"></a>
 
-For Custom OAuth app or Service-to-Service OAuth authentication, create an integration in the [Webex Developer portal](https://developer.webex.com/) on the Cisco website and add the AWS Quick callback URL `https://{{{region}}}.quicksight.aws.amazon.com/sn/oauthcallback` as a redirect URI. Replace {{{region}}} with your AWS Region (for example, `us-east-1`). For step-by-step instructions, see [Vidcast MCP Server](https://developer.webex.com/mcp/docs/vidcast-mcp-server) in the Webex developer documentation. Record the Client ID and Client Secret — you need them when you configure AWS Quick. For API Key authentication, generate a Webex personal access token or API key with the required scopes.
+For Custom OAuth app or Service-to-Service OAuth authentication, create an integration in the [Webex Developer portal](https://developer.webex.com/) on the Cisco website and add the AWS Quick callback URL `https://{{{region}}}.quicksight.aws.amazon.com/sn/oauthcallback` as a redirect URI. Replace {{{region}}} with your AWS Region (for example, `us-east-1`). For step-by-step instructions, see [Vidcast MCP Server](https://developer.webex.com/mcp/docs/vidcast-mcp-server) on the Webex developer website. Record the Client ID and Client Secret — you need them when you configure AWS Quick. For API Key authentication, generate a Webex personal access token or API key with the required scopes.
 
 ## Setting up the connector in AWS Quick
 <a name="cisco-webex-vidcast-quicksuite-setup"></a>
 
-1. In the AWS Quick console, choose **Connectors**.
+1. In the AWS Quick console, choose **Customize**, and then choose the **Connectors** tab.
 
-1. Choose the **Create for your team** tab.
+1. Choose **Create**, and then choose **Cloud connector**.
 
 1. Find and choose **Cisco Webex Video Messaging**.
 
@@ -39,28 +39,32 @@ For Custom OAuth app or Service-to-Service OAuth authentication, create an integ
 1. For **Connection type**, choose **Public network**.
 
 1. For **OAuth Configuration**, choose one of the following authentication methods and configure the required fields.
-
-   1. For **Custom OAuth app**, configure the following fields:
-      + **Base URL** – The Webex Video Messaging MCP base URL. Default: `https://mcp.webexapis.com/mcp/vidcast`
-      + **Client ID** – The client ID from your Webex Developer portal integration.
-      + **Public OAuth client** (Optional) – Select this option if your Webex integration is configured as a public client (no client secret).
-      + **Client secret** – The client secret from your Webex Developer portal integration.
-      + **Token URL** – The token endpoint. Default: `https://webexapis.com/v1/access_token`
-      + **Authorization URL** – The authorization endpoint. Default: `https://webexapis.com/v1/authorize`
-      + **Redirect URL** – Pre-filled with the AWS Quick callback URL.
-
-   1. For **Service-to-Service OAuth**, configure the following fields:
-      + **Base URL** – The Webex Video Messaging MCP base URL. Default: `https://mcp.webexapis.com/mcp/vidcast`
-      + **Client ID** – The client ID from your Webex Service App.
-      + **Client secret** – The client secret from your Webex Service App.
-      + **Token URL** – The token endpoint. Default: `https://webexapis.com/v1/access_token`
-
-   1. For **API Key**, configure the following fields:
-      + **Base URL** – The Webex Video Messaging MCP base URL. Default: `https://mcp.webexapis.com/mcp/vidcast`
-      + **API Key** – The Webex API key or personal access token.
-      + **Email** (Optional) – The email address associated with the API key.
+   + For **Custom OAuth app**, configure the following fields:
+     + **Base URL** – The Webex Video Messaging MCP base URL. Default: `https://mcp.webexapis.com/mcp/vidcast`
+     + **Client ID** – The client ID from your Webex Developer portal integration.
+     + **Public OAuth client** (Optional) – Select this option if your Webex integration is configured as a public client (no client secret).
+     + **Client secret** – The client secret from your Webex Developer portal integration.
+     + **Token URL** – The token endpoint. Default: `https://webexapis.com/v1/access_token`
+     + **Authorization URL** – The authorization endpoint. Default: `https://webexapis.com/v1/authorize`
+     + **Redirect URL** – Pre-filled with the AWS Quick callback URL.
+   + For **Service-to-Service OAuth**, configure the following fields:
+     + **Base URL** – The Webex Video Messaging MCP base URL. Default: `https://mcp.webexapis.com/mcp/vidcast`
+     + **Client ID** – The client ID from your Webex Service App.
+     + **Client secret** – The client secret from your Webex Service App.
+     + **Token URL** – The token endpoint. Default: `https://webexapis.com/v1/access_token`
+   + For **API Key**, configure the following fields:
+     + **Base URL** – The Webex Video Messaging MCP base URL. Default: `https://mcp.webexapis.com/mcp/vidcast`
+     + **API Key** – The Webex API key or personal access token.
+     + **Email** (Optional) – The email address associated with the API key.
 
 1. Choose **Next**.
+
+To finish, authorize and publish the connector as described in the following section.
+
+## Authorize and publish the connector
+<a name="cisco-webex-vidcast-quicksuite-setup-publish"></a>
+
+After you choose **Next**, an authorization window opens if your authentication method requires you to sign in.
 
 1. If you chose **Custom OAuth app**, a Webex authorization window opens. Review the requested permissions and choose **Accept**.
 
@@ -80,8 +84,17 @@ After you set up the connector, the actions exposed by Cisco Webex Video Messagi
 
 To edit, share, or delete your connector, see [Managing existing integrations](integration-workflows.md#managing-existing-integrations).
 
-### Authentication issues
+### Sign-in fails
 <a name="cisco-webex-vidcast-troubleshooting-auth"></a>
-+ **Sign-in fails (Custom OAuth app)** – Verify that your Cisco Webex account is active and that you can sign in to Webex directly. Confirm that the redirect URI in your Webex Developer portal integration matches the AWS Quick callback URL.
-+ **Invalid client credentials** – Verify that the Client ID and Client secret match the values in your Webex Developer portal integration or Service App.
-+ **API Key authentication fails** – Verify that the API key has not been revoked and that it has the required scopes for Webex Video Messaging operations.
+
+This issue applies to Custom OAuth app. Verify that your Cisco Webex account is active and that you can sign in to Webex directly. Confirm that the redirect URI in your Webex Developer portal integration matches the AWS Quick callback URL.
+
+### Invalid client credentials
+<a name="cisco-webex-vidcast-troubleshooting-auth-invalid-client-credentials"></a>
+
+Verify that the Client ID and Client secret match the values in your Webex Developer portal integration or Service App.
+
+### API Key authentication fails
+<a name="cisco-webex-vidcast-troubleshooting-auth-api-key-authentication-fails"></a>
+
+Verify that the API key has not been revoked and that it has the required scopes for Webex Video Messaging operations.

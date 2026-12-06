@@ -17,6 +17,8 @@ If you are not an administrator, you can sign up for Quick using a link provided
 1. **Account configuration**
 
    Enter your Account name, Email, Region, and Authentication method.
+
+   You can't change the authentication method after the account is created.
    + For authentication, AWS Quick supports Pro license integration with start URL format: https://amzn.awsapps.com/start
    + Default Region is us-east-1
 

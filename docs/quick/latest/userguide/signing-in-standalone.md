@@ -1,10 +1,10 @@
 
 
-# Signing in to a AWS Quick Free or Plus account
+# Signing in to a AWS Quick Free, Plus, or Max account
 
 If you created your AWS Quick account at [aws.com/quick](https://aws.com/quick), follow these steps to sign in.
 
-**To sign in to a AWS Quick Free or Plus account**
+**To sign in to a AWS Quick Free, Plus, or Max account**
 
 1. Navigate to the [sign-in page](https://profile.aws.amazon.com/#/discovery/quicksight?autologin=true).
 

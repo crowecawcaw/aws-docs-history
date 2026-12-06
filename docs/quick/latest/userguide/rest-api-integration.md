@@ -9,7 +9,7 @@ With REST API Connection integration in AWS Quick, you can perform actions with 
 
 With REST API Connection integration, you can perform actions with custom REST APIs and web services through the connector.
 
-**Connector**  
+Connector  
 Perform HTTP requests, retrieve data, and interact with APIs using flexible authentication options.
 
 **Note**  
@@ -28,7 +28,7 @@ Before you set up REST API integration, make sure you have the following:
 
 Before configuring the integration in AWS Quick, prepare your REST API endpoint and authentication credentials. REST API Connection integration supports multiple authentication methods. Choose the method that matches your API requirements:
 
-**User authentication (OAuth)**  
+User authentication (OAuth)  
 Gather the following information from your API provider:  
 + **Base URL** - REST API base URL.
 + **Client ID** - OAuth application client ID.
@@ -37,7 +37,7 @@ Gather the following information from your API provider:
 + **Auth URL** - OAuth authorization endpoint.
 + **Redirect URL** - OAuth redirect URI.
 
-**Service authentication (Service-to-service OAuth)**  
+Service authentication (Service-to-service OAuth)  
 Gather the following information from your API provider:  
 + **Authentication type** - OAuth 2.0 client credentials grant flow for service-to-service authentication.
 + **Base URL** - REST API base URL.
@@ -59,9 +59,9 @@ You can use custom headers and parameters for flexible authentication and API in
 
 After you have prepared your API endpoint and authentication credentials, follow these steps to create your REST API integration:
 
-1. In the AWS Quick console, choose **Connectors**.
+1. In the AWS Quick console, choose **Customize**, and then choose the **Connectors** tab.
 
-1. Choose the **Create for your team** tab.
+1. Choose **Create**, and then choose **Cloud connector**.
 
 1. Find and choose **REST API Connection**.
 
@@ -76,6 +76,13 @@ After you have prepared your API endpoint and authentication credentials, follow
 1. Fill in the connection settings based on your selected authentication method (either user or service).
 
 1. Select **Next**.
+
+To finish, authorize and publish the connector as described in the following section.
+
+## Authorize and publish the connector
+<a name="rest-api-integration-setup-publish"></a>
+
+After you choose **Next**, an authorization window opens if your authentication method requires you to sign in.
 
 1. Review the actions that are available.
 
