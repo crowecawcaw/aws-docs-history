@@ -180,6 +180,7 @@ The following advanced event selector fields are required to log network activit
   + `partnercentral-marketing.amazonaws.com`
   + `partnercentral-prm.amazonaws.com`
   + `personalize.amazonaws.com`
+  + `pi.amazonaws.com`
   + `pricelist.amazonaws.com`
   + `qbusiness.amazonaws.com`
   + `quicksight.amazonaws.com`

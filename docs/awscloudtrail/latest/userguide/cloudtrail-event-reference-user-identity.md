@@ -7,7 +7,7 @@ AWS Identity and Access Management (IAM) provides different types of identities.
 **Contents**
 + [Examples](#cloudtrail-event-reference-user-identity-examples)
 + [Fields](#cloudtrail-event-reference-user-identity-fields)
-+ [Trusted identity propagation](#cloudtrail-event-reference-user-identity-tip)
++ [Trusted identity propagation and workload identity](#cloudtrail-event-reference-user-identity-tip)
   + [`onBehalfOf` fields](#cloudtrail-event-reference-user-identity-tip-onbehalfof)
   + [`transactionContext` fields](#cloudtrail-event-reference-user-identity-tip-transactioncontext)
   + [Which account receives these events](#cloudtrail-event-reference-user-identity-tip-accounts)
@@ -136,7 +136,7 @@ The `invokedByDelegate` field contains the AWS account ID of the product provide
 
 **`userIdentity` for a request made with an IAM federation session that carries trusted identity propagation context**
 
-The following example shows a `userIdentity` element for a request made with a role session that carries trusted identity propagation (TIP) context. The session was created with `AssumeRoleWithWebIdentity` through an IAM OIDC identity provider. The `onBehalfOf` element identifies the propagated user and the identity provider. The `transactionContext` element contains the runtime claims that the identity provider supplied. These fields appear only if trusted identity propagation is configured for the IAM identity provider, and only for requests to AWS services that support TIP. For descriptions of these fields, see [Trusted identity propagation](#cloudtrail-event-reference-user-identity-tip).
+The following example shows a `userIdentity` element for a request made with a role session that carries trusted identity propagation (TIP) context. The session was created with `AssumeRoleWithWebIdentity` through an IAM OIDC identity provider. The `onBehalfOf` element identifies the propagated user and the identity provider. The `transactionContext` element contains the runtime claims that the identity provider supplied. These fields appear only if trusted identity propagation is configured for the IAM identity provider, and only for requests to AWS services that support TIP. For descriptions of these fields, see [Trusted identity propagation and workload identity](#cloudtrail-event-reference-user-identity-tip).
 
 ```JSON
 "userIdentity": {
@@ -313,6 +313,76 @@ The following example shows a `userIdentity` element for a request made with the
 }
 ```
 
+**Preview release**  
+Agent and workload identity is in preview release for AWS Identity and Access Management (IAM) and is subject to change.
+
+**`userIdentity` for a request made with a workload's role session**
+
+The following example shows an `s3:GetObject` request made with a workload's role session. The role session was created from an organization-level workload identity template, so the `onBehalfOf` element includes `workloadIdentityTemplateArn` and `issuedFor`.
+
+```JSON
+"userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAREPORTROLE0001:report-agent-session",
+    "arn": "arn:aws:sts::777788889999:assumed-role/AnalyticsReportRole/report-agent-session",
+    "accountId": "777788889999",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE",
+    "sessionContext": {
+        "sessionIssuer": {
+            "type": "Role",
+            "arn": "arn:aws:iam::777788889999:role/AnalyticsReportRole",
+            "accountId": "777788889999",
+            "userName": "AnalyticsReportRole"
+        },
+        "attributes": {
+            "creationDate": "2026-10-18T03:04:12Z",
+            "mfaAuthenticated": "false"
+        }
+    },
+    "onBehalfOf": {
+        "subject": "spiffe://corp.example.com/analytics/report-agent",
+        "subjectType": "workload",
+        "issuer": "arn:aws:iam::o-a1b2c3d4e5:workload-identity-provider/payments-prod",
+        "workloadIdentityTemplateArn": "arn:aws:iam::o-a1b2c3d4e5:workload-identity-template/eks-prod-1",
+        "issuedFor": "444455556666"
+    }
+}
+```
+
+**`userIdentity` for a request that an AWS service makes on behalf of a workload's role session**
+
+The following example shows a request that a service, here Athena, makes to Amazon S3 under a forward access session derived from the workload's role session. `invokedBy` names the calling service, and `onBehalfOf` carries the same workload identity.
+
+```JSON
+"userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAREPORTROLE0001:report-agent-session",
+    "arn": "arn:aws:sts::777788889999:assumed-role/AnalyticsReportRole/report-agent-session",
+    "accountId": "777788889999",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE",
+    "sessionContext": {
+        "sessionIssuer": {
+            "type": "Role",
+            "arn": "arn:aws:iam::777788889999:role/AnalyticsReportRole",
+            "accountId": "777788889999",
+            "userName": "AnalyticsReportRole"
+        },
+        "attributes": {
+            "creationDate": "2026-10-18T03:04:12Z",
+            "mfaAuthenticated": "false"
+        }
+    },
+    "invokedBy": "athena.amazonaws.com",
+    "onBehalfOf": {
+        "subject": "spiffe://corp.example.com/analytics/report-agent",
+        "subjectType": "workload",
+        "issuer": "arn:aws:iam::o-a1b2c3d4e5:workload-identity-provider/payments-prod",
+        "workloadIdentityTemplateArn": "arn:aws:iam::o-a1b2c3d4e5:workload-identity-template/eks-prod-1",
+        "issuedFor": "444455556666"
+    }
+}
+```
+
 ## Fields
 <a name="cloudtrail-event-reference-user-identity-fields"></a>
 
@@ -451,10 +521,10 @@ For more information and a JSON example of delegated access in CloudTrail events
 **Optional:** True
 
 **`onBehalfOf`**  
-If the request was made on behalf of another identity, `onBehalfOf` provides information about the human user or workload on whose behalf the call was made. This includes requests made by an IAM Identity Center caller or an AWS Builder ID user. It also includes requests made with credentials that carry trusted identity propagation (TIP) context. This element has the following attributes:  
-+ `userId` – The ID of the IAM Identity Center user or AWS Builder ID user on whose behalf the call was made.
-+ `identityStoreArn` – The ARN of the identity store. For IAM Identity Center users, this is the ARN of the organization's identity store. For AWS Builder ID users, the value is `arn:aws:identitystore::aws:identitystore/builderid`.
-For requests made with trusted identity propagation (TIP) context, `onBehalfOf` can contain additional attributes. For more information, see [Trusted identity propagation](#cloudtrail-event-reference-user-identity-tip).
+If the request was made on behalf of another identity, `onBehalfOf` provides information about the human user or workload on whose behalf the call was made. This includes requests made by an IAM Identity Center caller or an AWS Builder ID user. It also includes requests made with credentials that carry trusted identity propagation (TIP) context, and requests made with a workload's role session. This element has the following attributes:  
++ `userId` – The ID of the IAM Identity Center user or AWS Builder ID user on whose behalf the call was made. A workload's role session doesn't include `userId`.
++ `identityStoreArn` – The ARN of the identity store. For IAM Identity Center users, this is the ARN of the organization's identity store. For AWS Builder ID users, the value is `arn:aws:identitystore::aws:identitystore/builderid`. A workload's role session doesn't include `identityStoreArn`.
+For requests made with trusted identity propagation (TIP) context or with a workload's role session, `onBehalfOf` can contain additional attributes. For more information, see [Trusted identity propagation and workload identity](#cloudtrail-event-reference-user-identity-tip).
 **Optional:** True
 
 **`transactionContext`**  
@@ -473,7 +543,7 @@ If the request was made in scope of an AWS service, such as Lambda or Amazon ECS
 The credential ID for the request. This is only set when the caller uses a bearer token, such as an IAM Identity Center authorized access token.  
 **Optional:** True
 
-## Trusted identity propagation
+## Trusted identity propagation and workload identity
 <a name="cloudtrail-event-reference-user-identity-tip"></a>
 
 When a request is made with credentials that carry trusted identity propagation (TIP) context, the `userIdentity` element can contain additional information about the human user or workload on whose behalf the call was made. TIP context comes from one of three paths:
@@ -481,17 +551,30 @@ When a request is made with credentials that carry trusted identity propagation 
 + **IAM Identity Center** – Sessions that come through IAM Identity Center when you have configured the simplified experience for trusted identity propagation. For more information, see [Trusted identity propagation overview](https://docs.aws.amazon.com/singlesignon/latest/userguide/trustedidentitypropagation-overview.html) in the *IAM Identity Center User Guide*.
 + **IAM Roles Anywhere** – Sessions created through IAM Roles Anywhere, where the TIP context comes from an external X.509 certificate. For more information, see [Trusted identity propagation with IAM Roles Anywhere](https://docs.aws.amazon.com/rolesanywhere/latest/userguide/trusted-identity-propagation.html) in the *IAM User Guide*.
 
+**IAM agent and workload identity** – Agent and workload identity is a separate feature from TIP, but role sessions that carry an agent and workload identity use the same `onBehalfOf` attributes and `aws:OriginIdentity` condition keys. A role session carries either TIP context or an agent and workload identity, not both. For more information, see [Agent and workload identity](https://docs.aws.amazon.com/IAM/latest/UserGuide/agent-workload-identity.html) in the *IAM User Guide*.
+
+**Preview release**  
+Agent and workload identity is in preview release for AWS Identity and Access Management (IAM) and is subject to change.
+
 ### `onBehalfOf` fields
 <a name="cloudtrail-event-reference-user-identity-tip-onbehalfof"></a>
 
-When a request is made with credentials that carry trusted identity propagation (TIP) context, the `onBehalfOf` element can contain additional attributes. These attributes identify the human user or workload on whose behalf the call was made. The `subject`, `subjectType`, `issuer`, and `federatedProviderArn` attributes appear for IAM federation sessions only if trusted identity propagation is configured for the IAM identity provider, and `identityCenterInstanceArn` appears when the identity provider is also linked to an IAM Identity Center instance. For IAM Roles Anywhere sessions, the `subject`, `issuer`, and `federatedProviderArn` attributes appear only if trusted identity propagation is turned on for the profile. `subjectType` appears only if the profile also declares a subject type. For IAM Identity Center sessions, the `subject`, `subjectType`, `issuer`, and `identityCenterInstanceArn` attributes appear only if you have configured the simplified experience for trusted identity propagation. These attributes also appear only for requests to AWS services that support TIP. `onBehalfOf` can appear with any `userIdentity` type.
+When a request is made with credentials that carry trusted identity propagation (TIP) context, or with a workload's role session, the `onBehalfOf` element can contain additional attributes. These attributes identify the human user or workload on whose behalf the call was made, and they can appear with any `userIdentity` type.
++ **IAM federation** – `subject`, `subjectType`, `issuer`, and `federatedProviderArn` appear only if TIP is configured for the IAM identity provider. `identityCenterInstanceArn` appears when the identity provider is also linked to an IAM Identity Center instance.
++ **IAM Roles Anywhere** – `subject`, `issuer`, and `federatedProviderArn` appear only if TIP is turned on for the profile. `subjectType` appears only if the profile also declares a subject type.
++ **IAM Identity Center** – `subject`, `subjectType`, `issuer`, and `identityCenterInstanceArn` appear only if you have configured the simplified experience for TIP.
++ **IAM agent and workload identity** – `subject`, `subjectType`, and `issuer` appear. `workloadIdentityTemplateArn` and `issuedFor` also appear for sessions created from an organization-level workload identity template.
+
+For TIP sessions, these attributes appear only for requests to AWS services that support TIP. If an event for a workload's role session doesn't include `onBehalfOf`, match the session's access key ID to the `AssumeRole` event that created the session.
 
 The `onBehalfOf` element can contain the following additional attributes:
 + `subject` – The identifier of the human user or workload on whose behalf the call was made, as asserted by the trusted identity source, such as an identity provider for IAM federation, or an X.509 certificate for IAM Roles Anywhere.
-+ `subjectType` – The type of the subject. Valid values are `user` and `workload`.
-+ `issuer` – The issuer from which the TIP context originated. For OIDC federation, the issuer is the `iss` claim of the OIDC token without the `https://` prefix, for example `idp.example.com`. For SAML federation, the issuer is a lowercase hexadecimal SHA-384 hash. AWS computes the hash from the DER-encoded public key that verified the signature of the SAML assertion. The hash identifies the signing key, not the `Issuer` element of the SAML assertion. For IAM Roles Anywhere, the issuer is a lowercase hexadecimal SHA-384 hash of the DER-encoded CA certificate of the trust anchor that the certificate chain validated to.
++ `subjectType` – The type of the subject. Valid values are `user` and `workload`. For a workload's role session, the value is always `workload`.
++ `issuer` – The issuer from which the TIP context originated. For OIDC federation, the issuer is the `iss` claim of the OIDC token without the `https://` prefix, for example `idp.example.com`. For SAML federation, the issuer is a lowercase hexadecimal SHA-384 hash. AWS computes the hash from the DER-encoded public key that verified the signature of the SAML assertion. The hash identifies the signing key, not the `Issuer` element of the SAML assertion. For IAM Roles Anywhere, the issuer is a lowercase hexadecimal SHA-384 hash of the DER-encoded CA certificate of the trust anchor that the certificate chain validated to. For a workload's role session, the issuer is the ARN of the workload identity provider, for example `arn:aws:iam::111122223333:workload-identity-provider/payments-prod`. The account segment of this ARN can be an organization ID (`o-...`) instead of an account ID.
 + `identityCenterInstanceArn` – The ARN of the IAM Identity Center instance, for example `arn:aws:sso:::instance/ssoins-1234567890abcdef`. Present for IAM Identity Center sessions, and for IAM federation sessions when your identity provider is linked to an IAM Identity Center instance. Matches the `aws:IdentityCenterInstanceArn` condition key.
 + `federatedProviderArn` – The ARN of the provider resource that established the TIP identity. For IAM federation, this is the IAM SAML or OIDC provider ARN. For IAM Roles Anywhere, this is the ARN of the trust anchor that authenticated the session's certificate. IAM Identity Center sessions don't include `federatedProviderArn`.
++ `workloadIdentityTemplateArn` – The ARN of the workload identity template that you created the session from. Present only for a workload's role session that you created from an organization-level workload identity template. For example, `arn:aws:iam::111122223333:workload-identity-template/eks-prod-1`. The account segment can be an organization ID (for example, `o-a1b2c3d4e5`). Matches the `aws:OriginIdentity/WorkloadIdentityTemplateArn` condition key.
++ `issuedFor` – The 12-digit ID of the member account where you used the organization-level workload identity template. Present only for a workload's role session that you created from an organization-level workload identity template.
 
 ### `transactionContext` fields
 <a name="cloudtrail-event-reference-user-identity-tip-transactioncontext"></a>
@@ -505,6 +588,7 @@ For information about which account receives events that contain these attribute
 + IAM federation: [Logging TIP activity with AWS CloudTrail](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_cloudtrail.html) in the *IAM User Guide*.
 + IAM Identity Center: [Trusted identity propagation overview](https://docs.aws.amazon.com/singlesignon/latest/userguide/trustedidentitypropagation-overview.html) in the *IAM Identity Center User Guide*.
 + IAM Roles Anywhere: [Trusted identity propagation with IAM Roles Anywhere](https://docs.aws.amazon.com/rolesanywhere/latest/userguide/trusted-identity-propagation.html) in the *IAM User Guide*.
++ IAM agent and workload identity: [Logging and monitoring agent and workload identity](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-logging-monitoring.html) in the *IAM User Guide*.
 
 ### Where to view trusted identity propagation data
 <a name="cloudtrail-event-reference-user-identity-tip-view"></a>
@@ -517,7 +601,7 @@ If trusted identity propagation is configured for your IAM identity provider, or
 ### Examples
 <a name="cloudtrail-event-reference-user-identity-tip-examples"></a>
 
-For examples of `userIdentity` elements for requests that carry trusted identity propagation context, see [Examples](#cloudtrail-event-reference-user-identity-examples).
+For examples of `userIdentity` elements for requests that carry trusted identity propagation context or that use a workload's role session, see [Examples](#cloudtrail-event-reference-user-identity-examples).
 
 ## Values for AWS STS APIs with SAML and web identity federation
 <a name="STS-API-SAML-WIF"></a>

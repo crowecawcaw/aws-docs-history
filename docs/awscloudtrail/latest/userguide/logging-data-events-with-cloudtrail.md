@@ -57,27 +57,18 @@ The events that are logged by your trails are available in Amazon EventBridge. F
 + [Logging data events with the AWS SDKs](#logging-data-events-with-the-AWS-SDKs)
 + [Logging CloudTrail S3 data events for data governance, security, and compliance](logging-s3-data-events-governance.md)
   + [Amazon S3 resource types for data events](logging-s3-data-events-governance.md#logging-s3-data-events-resource-types)
-    + [Identify who performed an action](logging-s3-data-events-governance.md#logging-s3-data-events-identify-actor)
-  + [Data governance: know who uses your data and how it changes](logging-s3-data-events-governance.md#logging-s3-data-events-data-governance)
-  + [Security: detect and investigate threats](logging-s3-data-events-governance.md#logging-s3-data-events-security)
-    + [Investigate authentication failures](logging-s3-data-events-governance.md#logging-s3-data-events-investigate-authn-failures)
-    + [Determine whether a person or a lifecycle rule deleted an object](logging-s3-data-events-governance.md#logging-s3-data-events-who-deleted-object)
-  + [Compliance: prove your controls work](logging-s3-data-events-governance.md#logging-s3-data-events-compliance)
-    + [Verify that CloudTrail S3 data event logging is turned on](logging-s3-data-events-governance.md#logging-s3-data-events-verify-logging)
-  + [Logging and excluding Amazon S3 lifecycle and authentication failure events (upcoming)](logging-s3-data-events-governance.md#logging-s3-lifecycle-authn-events)
+    + [Identifying who performed an action](logging-s3-data-events-governance.md#logging-s3-data-events-identify-actor)
+  + [Governing your data](logging-s3-data-events-governance.md#logging-s3-data-events-data-governance)
+  + [Securing data and investigating threats](logging-s3-data-events-governance.md#logging-s3-data-events-security)
+    + [Investigating authentication failures](logging-s3-data-events-governance.md#logging-s3-data-events-investigate-authn-failures)
+    + [Determining whether a person or a lifecycle rule deleted an object](logging-s3-data-events-governance.md#logging-s3-data-events-who-deleted-object)
+  + [Proving controls work for compliance](logging-s3-data-events-governance.md#logging-s3-data-events-compliance)
+    + [Verifying that CloudTrail S3 data event logging is turned on](logging-s3-data-events-governance.md#logging-s3-data-events-verify-logging)
+  + [Amazon S3 lifecycle and authentication failure events](logging-s3-data-events-governance.md#logging-s3-lifecycle-authn-events)
     + [Amazon S3 lifecycle events](logging-s3-data-events-governance.md#logging-s3-lifecycle-events)
     + [Considerations](logging-s3-data-events-governance.md#logging-s3-lifecycle-authn-considerations)
-    + [Examples: Log Amazon S3 lifecycle and authentication failure events](logging-s3-data-events-governance.md#logging-s3-lifecycle-authn-examples-log)
-      + [Example 1: Log all CloudTrail S3 data events, including lifecycle and authentication failure events](logging-s3-data-events-governance.md#logging-s3-example-log-all)
-      + [Example 2: Log only lifecycle events](logging-s3-data-events-governance.md#logging-s3-example-log-lifecycle-only)
-      + [Example 3: Log only authentication failure events](logging-s3-data-events-governance.md#logging-s3-example-log-authn-only)
-      + [Example 4: Log lifecycle events for a specific bucket](logging-s3-data-events-governance.md#logging-s3-example-log-lifecycle-one-bucket)
-    + [Examples: Exclude Amazon S3 lifecycle and authentication failure events](logging-s3-data-events-governance.md#logging-s3-lifecycle-authn-examples-exclude)
-      + [Example 5: Exclude lifecycle events](logging-s3-data-events-governance.md#logging-s3-example-exclude-lifecycle)
-      + [Example 6: Exclude authentication failure events](logging-s3-data-events-governance.md#logging-s3-example-exclude-authn)
-      + [Example 7: Exclude both lifecycle and authentication failure events](logging-s3-data-events-governance.md#logging-s3-example-exclude-both)
-      + [Example 8: Exclude lifecycle storage class transitions only](logging-s3-data-events-governance.md#logging-s3-example-exclude-transitions)
-      + [Exclude lifecycle events by using the console](logging-s3-data-events-governance.md#logging-s3-example-exclude-lifecycle-console)
+    + [Logging Amazon S3 lifecycle and authentication failure events](logging-s3-data-events-governance.md#logging-s3-lifecycle-authn-examples-log)
+    + [Excluding Amazon S3 lifecycle and authentication failure events](logging-s3-data-events-governance.md#logging-s3-lifecycle-authn-examples-exclude)
 + [Suppressing recursive events with recursive logging](cloudtrail-trail-recursive-logging.md)
   + [What is recursive logging?](cloudtrail-trail-recursive-logging.md#cloudtrail-recursive-logging-overview)
   + [How recursive logging suppression works](cloudtrail-trail-recursive-logging.md#cloudtrail-recursive-logging-how-it-works)
@@ -125,6 +116,8 @@ For event data stores, you can use only advanced event selectors to include data
 | AWS Backup | AWS Backup Search Data API activity on search jobs. | AWS Backup Search Data APIs | `AWS::Backup::SearchJob` | 
 | Amazon Bedrock | Bedrock API activity on advanced optimize prompt jobs. | AdvancedOptimizePromptJob | `AWS::Bedrock::AdvancedOptimizePromptJob` | 
 | Amazon Bedrock | Amazon Bedrock API activity on an agent alias. For more information, see [Amazon Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html#service-name-data-events-cloudtrail). | Bedrock agent alias | `AWS::Bedrock::AgentAlias` | 
+| Amazon Bedrock | Amazon Bedrock API activity on Claude Managed Agents memory stores. | Claude Managed Agents memory store | `AWS::Bedrock::AnthropicMemoryStore` | 
+| Amazon Bedrock | Data events for Claude Managed Agents sessions in Amazon Bedrock: reading and sending a session's events, and reading and archiving its threads. | Claude Managed Agents session | `AWS::Bedrock::AnthropicSession` | 
 | Amazon Bedrock | Amazon Bedrock API activity on async invocations. | Bedrock async invoke | `AWS::Bedrock::AsyncInvoke` | 
 | Amazon Bedrock | Amazon Bedrock API activity on an automated reasoning policy. | Bedrock Automated Reasoning Policy | `AWS::Bedrock::AutomatedReasoningPolicy` | 
 | Amazon Bedrock | Amazon Bedrock API activity on an automated reasoning policy version. | Bedrock Automated Reasoning Policy Version | `AWS::Bedrock::AutomatedReasoningPolicyVersion` | 
@@ -138,6 +131,7 @@ For event data stores, you can use only advanced event selectors to include data
 | Amazon Bedrock | Amazon Bedrock API activity on inline agents. | Bedrock Invoke Inline-Agent | `AWS::Bedrock::InlineAgent` | 
 | Amazon Bedrock | Amazon Bedrock API activity on a knowledge base. For more information, see [Amazon Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html#service-name-data-events-cloudtrail). | Bedrock knowledge base | `AWS::Bedrock::KnowledgeBase` | 
 | Amazon Bedrock | Amazon Bedrock API activity on models. | Bedrock model | `AWS::Bedrock::Model` | 
+| Amazon Bedrock | Data events for Bedrock Managed Agents sessions in Amazon Bedrock: reading a session's events, items, turns and sub-agents, and sending events into a session. | Bedrock Managed Agents session | `AWS::Bedrock::OpenAISession` | 
 | Amazon Bedrock | Amazon Bedrock API activity on projects. | Bedrock project | `AWS::Bedrock::Project` | 
 | Amazon Bedrock | Amazon Bedrock API activity on prompts. | Bedrock prompt | `AWS::Bedrock::PromptVersion` | 
 | Amazon Bedrock | Amazon Bedrock API activity on sessions. | Bedrock session | `AWS::Bedrock::Session` | 
@@ -302,6 +296,7 @@ For event data stores, you can use only advanced event selectors to include data
 | QuickSight Task | API activity on `AWS::QuickSight::Task` resources. | QuickSight Task | `AWS::QuickSight::Task` | 
 | Amazon RDS | Amazon RDS API activity on a DB Cluster. For more information, see [Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/logging-using-cloudtrail-data-api.html#logging-using-cloudtrail-data-api.including-excluding-cloudtrail-events). | RDS Data API - DB Cluster | `AWS::RDS::DBCluster` | 
 | Amazon Redshift | Redshift API activity on clusters. | Redshift Cluster | `AWS::Redshift::Cluster` | 
+| Amazon Redshift Serverless | Express Configuration for Redshift Serverless. | Redshift Serverless express configuration | `AWS::RedshiftServerless::ExpressConfiguration` | 
 | AWS Resource Explorer managed-view | API activity on `AWS::ResourceExplorer2::ManagedView` resources. | AWS Resource Explorer managed-view | `AWS::ResourceExplorer2::ManagedView` | 
 | AWS Resource Explorer view | API activity on `AWS::ResourceExplorer2::View` resources. | AWS Resource Explorer view | `AWS::ResourceExplorer2::View` | 
 | Amazon CloudWatch RUM | Amazon CloudWatch RUM API activity on app monitors. | RUM app monitor | `AWS::RUM::AppMonitor` | 

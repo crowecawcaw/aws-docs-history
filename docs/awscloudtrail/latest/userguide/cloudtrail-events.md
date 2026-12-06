@@ -178,6 +178,8 @@ For event data stores, you can use only advanced event selectors to include data
 | AWS Backup | AWS Backup Search Data API activity on search jobs. | AWS Backup Search Data APIs | `AWS::Backup::SearchJob` | 
 | Amazon Bedrock | Bedrock API activity on advanced optimize prompt jobs. | AdvancedOptimizePromptJob | `AWS::Bedrock::AdvancedOptimizePromptJob` | 
 | Amazon Bedrock | Amazon Bedrock API activity on an agent alias. For more information, see [Amazon Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html#service-name-data-events-cloudtrail). | Bedrock agent alias | `AWS::Bedrock::AgentAlias` | 
+| Amazon Bedrock | Amazon Bedrock API activity on Claude Managed Agents memory stores. | Claude Managed Agents memory store | `AWS::Bedrock::AnthropicMemoryStore` | 
+| Amazon Bedrock | Data events for Claude Managed Agents sessions in Amazon Bedrock: reading and sending a session's events, and reading and archiving its threads. | Claude Managed Agents session | `AWS::Bedrock::AnthropicSession` | 
 | Amazon Bedrock | Amazon Bedrock API activity on async invocations. | Bedrock async invoke | `AWS::Bedrock::AsyncInvoke` | 
 | Amazon Bedrock | Amazon Bedrock API activity on an automated reasoning policy. | Bedrock Automated Reasoning Policy | `AWS::Bedrock::AutomatedReasoningPolicy` | 
 | Amazon Bedrock | Amazon Bedrock API activity on an automated reasoning policy version. | Bedrock Automated Reasoning Policy Version | `AWS::Bedrock::AutomatedReasoningPolicyVersion` | 
@@ -191,6 +193,7 @@ For event data stores, you can use only advanced event selectors to include data
 | Amazon Bedrock | Amazon Bedrock API activity on inline agents. | Bedrock Invoke Inline-Agent | `AWS::Bedrock::InlineAgent` | 
 | Amazon Bedrock | Amazon Bedrock API activity on a knowledge base. For more information, see [Amazon Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html#service-name-data-events-cloudtrail). | Bedrock knowledge base | `AWS::Bedrock::KnowledgeBase` | 
 | Amazon Bedrock | Amazon Bedrock API activity on models. | Bedrock model | `AWS::Bedrock::Model` | 
+| Amazon Bedrock | Data events for Bedrock Managed Agents sessions in Amazon Bedrock: reading a session's events, items, turns and sub-agents, and sending events into a session. | Bedrock Managed Agents session | `AWS::Bedrock::OpenAISession` | 
 | Amazon Bedrock | Amazon Bedrock API activity on projects. | Bedrock project | `AWS::Bedrock::Project` | 
 | Amazon Bedrock | Amazon Bedrock API activity on prompts. | Bedrock prompt | `AWS::Bedrock::PromptVersion` | 
 | Amazon Bedrock | Amazon Bedrock API activity on sessions. | Bedrock session | `AWS::Bedrock::Session` | 
@@ -355,6 +358,7 @@ For event data stores, you can use only advanced event selectors to include data
 | QuickSight Task | API activity on `AWS::QuickSight::Task` resources. | QuickSight Task | `AWS::QuickSight::Task` | 
 | Amazon RDS | Amazon RDS API activity on a DB Cluster. For more information, see [Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/logging-using-cloudtrail-data-api.html#logging-using-cloudtrail-data-api.including-excluding-cloudtrail-events). | RDS Data API - DB Cluster | `AWS::RDS::DBCluster` | 
 | Amazon Redshift | Redshift API activity on clusters. | Redshift Cluster | `AWS::Redshift::Cluster` | 
+| Amazon Redshift Serverless | Express Configuration for Redshift Serverless. | Redshift Serverless express configuration | `AWS::RedshiftServerless::ExpressConfiguration` | 
 | AWS Resource Explorer managed-view | API activity on `AWS::ResourceExplorer2::ManagedView` resources. | AWS Resource Explorer managed-view | `AWS::ResourceExplorer2::ManagedView` | 
 | AWS Resource Explorer view | API activity on `AWS::ResourceExplorer2::View` resources. | AWS Resource Explorer view | `AWS::ResourceExplorer2::View` | 
 | Amazon CloudWatch RUM | Amazon CloudWatch RUM API activity on app monitors. | RUM app monitor | `AWS::RUM::AppMonitor` | 
