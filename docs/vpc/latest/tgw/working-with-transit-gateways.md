@@ -9,6 +9,7 @@ You can work with transit gateways using the Amazon VPC console or the AWS CLI. 
 + [Transit gateways](tgw-transit-gateways.md)
 + [VPC attachments](tgw-vpc-attachments.md)
 + [Network function attachments](tgw-nf-fw.md)
++ [SSE connect attachments](tgw-sse-connect.md)
 + [VPN attachments](tgw-vpn-attachments.md)
 + [VPN Concentrator attachments](tgw-vpn-concentrator-attachments.md)
 + [Client VPN attachments](tgw-client-vpn-attachments.md)
