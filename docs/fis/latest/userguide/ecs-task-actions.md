@@ -30,7 +30,8 @@
   + aws:ecs:task-network-blackhole-port
   + aws:ecs:task-network-latency
   + aws:ecs:task-network-packet-loss
-+ If you enabled Amazon ECS Exec, you must disable it before you can use these actions.
++ To use these actions with the root (default) SSM agent container image, first disable Amazon ECS Exec. With the AWS FIS non-root SSM agent container image, these actions can run in the same task as Amazon ECS Exec when the sidecar container drops all Linux capabilities. To do this, set `linuxParameters.capabilities.drop` to `["ALL"]` in the task definition. Note that this prevents `aws ecs execute-command` from running in the sidecar container itself, but exec into your application containers is unaffected.
++ With the AWS FIS non-root SSM agent container image, the aws:ecs:task-kill-process action can stop only a limited set of processes. It can stop only processes that run as uid `61555` (the `ssmagent` user). If you try to stop a process owned by another user, the action returns an `Operation not permitted` error. This happens because a non-root process without the `CAP_KILL` capability can signal only processes of its own uid. To stop processes that run as other users, use the root (default) SSM agent container image, which does not work with Amazon ECS Exec.
 + The SSM document execution might have Status Cancelled even if the experiment has State Completed. When executing Amazon ECS actions, the customer-provided duration is used both for the action duration in the experiment and the Amazon EC2 Systems Manager (SSM) document duration. After the action is initiated, it takes some time for the SSM document to start running. Consequently, by the time the specified action duration is reached, the SSM document may still have a few seconds remaining to complete its execution. When the experiment action duration is reached, the action is stopped, and the SSM document execution is cancelled. The fault injection was successful. 
 
 ## Requirements
@@ -98,8 +99,13 @@
   "enableFaultInjection": true,
   ```
 + When using the `aws:ecs:task-network-blackhole-port`,`aws:ecs:task-network-latency`, or `aws:ecs:task-network-packet-loss` actions on Fargate tasks, the action must have the `useEcsFaultInjectionEndpoints` parameter set to `true`. 
++ When you use the AWS FIS non-root SSM agent container image, set the `useEcsFaultInjectionEndpoints` parameter to `true`. This requirement applies to both Fargate and Amazon ECS (EC2) launch types. The non-root agent runs without the `NET_ADMIN` Linux capability. On EC2, it cannot use the in-container traffic-control (tc) path. The agent must use the Amazon ECS fault injection endpoints for both launch types. 
 + When using the `aws:ecs:task-kill-process`, `aws:ecs:task-network-blackhole-port`, `aws:ecs:task-network-latency`, or `aws:ecs:task-network-packet-loss` actions, the Amazon ECS task definition must have `pidMode` set to `task`.
 + When using the `aws:ecs:task-network-blackhole-port`, `aws:ecs:task-network-latency`, or `aws:ecs:task-network-packet-loss` actions on tasks with EC2 launch type, the [networking option in the task definition](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-networking.html) must be set to `awsvpc` or `host`. 
+
+**Note**  
+If you use the AWS FIS non-root SSM agent container image, add `ssm:DeleteActivation` and `ssm:DeregisterManagedInstance` to the Amazon ECS task IAM role instead. Do not add them to the managed instance role. The non-root image sets `ShareCreds:false`. With this setting, the SSM agent keeps the managed instance role credentials out of a shared credentials file. The entrypoint cleanup then runs `aws ssm delete-activation` and `aws ssm deregister-managed-instance` with the Amazon ECS task IAM role.  
+If the task role lacks these permissions, every stopped task leaves a managed instance behind in the `ConnectionLost` state. For more information about image URIs, see [Non-root container images](#ecs-task-container-images).
 
 ## Reference version of the script
 <a name="ecs-task-reference"></a>
