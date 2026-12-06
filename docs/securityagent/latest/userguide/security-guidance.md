@@ -13,13 +13,13 @@ For deployment validation, AWS Security Agent transforms penetration testing fro
 
 AWS Security Agent provides comprehensive security capabilities spanning the entire development lifecycle.
 
-## Continuum for design security review
-<a name="_continuum_for_design_security_review"></a>
+## Design security review
+<a name="_design_security_review"></a>
 
 AWS Security Agent (now part of AWS Continuum) provides on-demand security feedback on design documents and assesses compliance with organizational security requirements before code is written. Security teams upload design documents through the web application, where the agent analyzes them against your security requirements and surfaces findings with remediation guidance. This accelerates hours-long manual reviews into focused analysis, enabling teams to address security concerns when remediation is most efficient.
 
-## Continuum for code security review
-<a name="_continuum_for_code_security_review"></a>
+## Code security review
+<a name="_code_security_review"></a>
 
 AWS Security Agent (now part of AWS Continuum) analyzes pull requests or uploaded code for organizational security requirements and common security issues like missing input validation and SQL injection risks. The agent provides remediation guidance directly within your code repository platform. Security teams configure which repositories to monitor, scaling evaluation across all codebases while maintaining oversight on critical issues.
 

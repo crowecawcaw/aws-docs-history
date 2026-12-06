@@ -2,7 +2,7 @@
 
 # Pricing and billing
 
-With AWS Security Agent, you pay for penetration testing in *task hours*. Task hours measure the time the agent spends reasoning and acting, not the time you wait for a run to finish. This topic explains what accrues task hours so that you can predict and track what a penetration test costs.
+With AWS Security Agent, you pay for penetration testing and threat modeling in *task hours*. Task hours measure the time the agent spends reasoning and acting, not the time you wait for a run to finish. This topic explains what accrues task hours so that you can predict and track what a penetration test costs.
 
 For current rates and worked billing examples, see [AWS Security Agent pricing](https://aws.amazon.com/security-agent/pricing/).
 
@@ -14,14 +14,12 @@ The following table describes which capabilities AWS Security Agent bills for.
 
 | Capability | How AWS Security Agent charges you | 
 | --- | --- | 
-| Continuum for penetration testing | AWS Security Agent meters each task hour by the second of task time, except for continuous pentest runs while continuous pentesting is in preview | 
-| Continuum for code review | No charge while in preview | 
-| Continuum for design review | No charge while in preview | 
-| Continuum for threat modeling | No charge while in preview | 
+| Continuum for penetration testing | AWS Security Agent meters each task hour by the second of task time | 
+| Code review | No charge while in preview | 
+| Design review | No charge while in preview | 
+| Threat modeling | AWS Security Agent meters each task hour by the second of task time | 
 
-AWS Security Agent bills penetration testing for each second of task time. It converts the total to hours on your bill, so you pay for partial hours.
-
-While continuous pentesting is in preview, AWS doesn’t charge for continuous pentest runs, however you start them. You still pay for the other AWS resources you use, such as hosting the application you test. For more information, see [Run penetration tests from your CI/CD pipeline](cicd-pentest.md).
+AWS Security Agent bills penetration testing, including continuous pentest runs, and threat modeling for each second of task time. It converts the total to hours on your bill, so you pay for partial hours. You still pay for the other AWS resources you use, such as hosting the application you test. For more information, see [Run penetration tests from your CI/CD pipeline](cicd-pentest.md).
 
 ## What counts as a task hour
 <a name="_what_counts_as_a_task_hour"></a>
@@ -75,7 +73,7 @@ A job’s task hours reflect the total cumulative work done by AWS Security Agen
 ### Which capabilities does AWS Security Agent charge for?
 <a name="_which_capabilities_does_aws_security_agent_charge_for"></a>
 
-Penetration testing. AWS doesn’t charge for continuous pentest runs while continuous pentesting is in preview, or for code reviews, design reviews, or threat models while those capabilities are in preview. Quotas still apply to the capabilities that are in preview. For more information, see [Service Quotas](quotas.md).
+Penetration testing, including continuous pentest runs, and threat modeling. AWS doesn’t charge for code reviews or design reviews while those capabilities are in preview. Quotas still apply to the capabilities that are in preview. For more information, see [Service Quotas](quotas.md).
 
 ### Does reaching a quota stop my charges?
 <a name="_does_reaching_a_quota_stop_my_charges"></a>
@@ -90,4 +88,4 @@ Yes. After you create a penetration test, you can request an estimate of the tas
 ### If I stop a run before it finishes, am I charged?
 <a name="_if_i_stop_a_run_before_it_finishes_am_i_charged"></a>
 
-Yes, the task hours that accrue until the job stops are charged. Continuous pentest runs are an exception. AWS doesn’t charge for them while continuous pentesting is in preview.
+Yes, the task hours that accrue until the job stops are charged.

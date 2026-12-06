@@ -8,10 +8,10 @@ GitHub integration serves multiple purposes:
 
 **Note**  
 This page covers cloud-hosted GitHub (github.com) and cloud-hosted GitHub Enterprise. For self-hosted GitHub Enterprise Server, see [Connect AWS Security Agent to GitHub Enterprise](connect-github-enterprise.md).
-+  **Continuum for code review** - Automatically analyze the code changes in each pull request against your organizational security requirements, and run on-demand full-repository scans
-+  **Continuum for threat modeling** - Provide application understanding by analyzing source code, data flows, and architecture
-+  **Continuum for penetration testing context** - Provide application understanding for penetration testing by analyzing source code
-+  **Continuum for automated remediation** - Submit pull requests with fixes for vulnerabilities discovered during security assessments
++  **Code review** - Automatically analyze the code changes in each pull request against your organizational security requirements, and run on-demand full-repository scans
++  **Threat modeling** - Provide application understanding by analyzing source code, data flows, and architecture
++  **Penetration testing context** - Provide application understanding for penetration testing by analyzing source code
++  **Automated remediation** - Submit pull requests with fixes for vulnerabilities discovered during security assessments
 
 Connecting GitHub to AWS Security Agent requires authorizing the AWS Security Agent GitHub App for your GitHub organization or user account, then registering the connection in the AWS Console. When you authorize the app, you choose the permission level that the GitHub App requests: **Read and write** or **Read-only**. For more information, see [Authorize and register the AWS Security Agent GitHub App](#connect-github-app-permissions).
 

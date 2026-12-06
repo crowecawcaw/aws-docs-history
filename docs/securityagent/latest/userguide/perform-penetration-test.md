@@ -2,6 +2,9 @@
 
 # Create a penetration test
 
+**Note**  
+You can also run penetration tests in the AWS Continuum console. For more information, see [Penetration testing](https://docs.aws.amazon.com/continuum/latest/userguide/penetration-testing.html) in the [*AWS Continuum User Guide*](https://docs.aws.amazon.com/continuum/latest/userguide/what-is-continuum.html).
+
 Set up automated penetration testing for your web applications by configuring test scope, target domains, and AWS resource access. Penetration tests help identify security vulnerabilities in running applications by simulating real-world attack scenarios against your verified domains.
 
 AWS Security Agent performs comprehensive security testing against your web applications based on configured scope and permissions, providing detailed findings about exploitable vulnerabilities before attackers can discover them.

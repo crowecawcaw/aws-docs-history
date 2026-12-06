@@ -68,8 +68,8 @@ Penetration tests use a configuration-and-run model that supports iterative secu
 
 This model supports continuous security validation as you develop and deploy improvements.
 
-### Continuum for design reviews: One-off assessments with cloning
-<a name="_continuum_for_design_reviews_one_off_assessments_with_cloning"></a>
+### Design reviews: One-off assessments with cloning
+<a name="_design_reviews_one_off_assessments_with_cloning"></a>
 
 Design reviews are independent assessments that don’t follow a reusable configuration model:
 +  **Single assessment** - Each design review analyzes uploaded documents once against your organization’s security requirements
@@ -78,8 +78,8 @@ Design reviews are independent assessments that don’t follow a reusable config
 
 This model supports point-in-time architectural security assessments.
 
-### Continuum for code reviews: Reusable configurations with on-demand scans and automatic PR analysis
-<a name="_continuum_for_code_reviews_reusable_configurations_with_on_demand_scans_and_automatic_pr_analysis"></a>
+### Code reviews: Reusable configurations with on-demand scans and automatic PR analysis
+<a name="_code_reviews_reusable_configurations_with_on_demand_scans_and_automatic_pr_analysis"></a>
 
 Code reviews provide two modes of operation for securing your source code:
 +  **Full code reviews (web application)** - Create code review configurations that select GitHub repositories or S3 sources, then run comprehensive scans on demand. Each run performs static analysis across your full source code and generates findings with remediation guidance. You can re-run the same code review configuration as your code evolves.
@@ -87,8 +87,8 @@ Code reviews provide two modes of operation for securing your source code:
 
 Both modes use your configured code review settings (security vulnerabilities, custom requirements, or both) and support automated code remediation through pull requests.
 
-### Continuum for threat models: Reusable configurations with on-demand runs
-<a name="_continuum_for_threat_models_reusable_configurations_with_on_demand_runs"></a>
+### Threat models: Reusable configurations with on-demand runs
+<a name="_threat_models_reusable_configurations_with_on_demand_runs"></a>
 
 Threat models use a configuration-and-run model that supports iterative assessment of your architecture:
 +  **Create once, run many times** – Define a threat model by selecting source code as sources, uploading design documents as scope docs, or both. Run it on demand and re-run it as your code and design evolve.

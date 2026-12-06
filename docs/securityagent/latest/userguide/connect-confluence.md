@@ -5,9 +5,9 @@
 Connect your AWS Security Agent to Confluence Cloud to provide documentation context for security assessments. You can also use this connection to publish AWS Security Agent assessment results back to your Confluence site. Confluence serves as a documentation source that provides threat models, architecture documents, API specifications, and other materials that enhance the quality of security reviews. Before you begin, review [How integrations work with Agent Spaces](about-integrations.md) to understand how a registration is reused across Agent Spaces.
 
 Confluence integration serves multiple purposes:
-+  **Continuum for report publishing** – Create and update Confluence pages with the reports that AWS Security Agent generates from penetration tests, code reviews, and threat models
-+  **Continuum for penetration testing context** – Provide application documentation for deeper understanding during penetration testing
-+  **Continuum for threat modeling** – Provide existing threat models and system documentation for threat analysis
++  **Report publishing** – Create and update Confluence pages with the reports that AWS Security Agent generates from penetration tests, code reviews, and threat models
++  **Penetration testing context** – Provide application documentation for deeper understanding during penetration testing
++  **Threat modeling** – Provide existing threat models and system documentation for threat analysis
 
 Connecting Confluence to AWS Security Agent requires installing the AWS Security Agent Forge app on your Atlassian site and completing the OAuth authorization flow.
 

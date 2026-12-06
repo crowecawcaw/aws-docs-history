@@ -35,5 +35,6 @@ Configuration quotas limit the number of resources and settings you can configur
 | Enabled security requirements | Per account per region | 150 | No | 
 | Pentest projects | Per account per region | 1,000 | Yes | 
 | Concurrent pentest runs | Per account per region | 5 | Yes | 
+| Concurrent threat model runs | Per account per region | 5 | Yes | 
 | Code review projects | Per account per region | 1,000 | Yes | 
 | Concurrent code review runs | Per account per region | 5 | Yes | 

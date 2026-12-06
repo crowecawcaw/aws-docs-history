@@ -2,10 +2,6 @@
 
 # Tutorial: Gate a Bitbucket Pipelines deployment with a scoped penetration test
 
-**Public preview**  
-CI/CD pipeline integration is in preview and is subject to change.  
-While it is in preview, AWS doesn’t charge for continuous pentest runs, however you start them. You still pay for the other AWS resources you use, such as hosting the application you test. Other penetration tests are metered as usual. For more information, see [Pricing and billing](pricing.md).
-
 This tutorial walks through a complete, reproducible setup that runs a continuous, scoped AWS Security Agent penetration test as a **post-deployment gate** in Bitbucket Pipelines. You deploy an intentionally vulnerable sample application to a staging environment, then let AWS Security Agent test the deployed change and block promotion to production when it finds a vulnerability.
 
 **Note**  

@@ -6,6 +6,9 @@ Create code reviews in the AWS Security Agent web application to scan your sourc
 
 Unlike pull request-based code review which analyzes individual code changes (see [Review code security findings in pull requests](review-code-findings-github.md)), on-demand code reviews scan your full source code to identify security vulnerabilities and validate compliance with your organization’s security requirements.
 
+**Note**  
+You can also find and fix security vulnerabilities in your code with the code vulnerabilities feature in AWS Continuum. For more information, see [Code vulnerabilities](https://docs.aws.amazon.com/continuum/latest/userguide/code-vulnerabilities.html) in the [*AWS Continuum User Guide*](https://docs.aws.amazon.com/continuum/latest/userguide/what-is-continuum.html).
+
 In this procedure, you’ll create a code review by selecting source code inputs, configuring permissions, and running the review.
 
 ## Prerequisites

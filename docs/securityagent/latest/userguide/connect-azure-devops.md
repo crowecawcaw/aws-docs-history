@@ -5,10 +5,10 @@
 Connect your AWS Security Agent to Azure DevOps repositories to enable code review, threat modeling, penetration testing, and automated remediation capabilities. Before you begin, review [How integrations work with Agent Spaces](about-integrations.md) to understand how a registration is reused across Agent Spaces and shared across capabilities.
 
 Azure DevOps integration serves multiple purposes:
-+  **Continuum for code review** – Automatically analyze the code changes in each pull request against your organizational security requirements, and run on-demand full-repository scans
-+  **Continuum for threat modeling** – Provide application understanding by analyzing source code, data flows, and architecture
-+  **Continuum for penetration testing context** – Provide application understanding for penetration testing
-+  **Continuum for automated remediation** – Submit pull requests with fixes for vulnerabilities discovered during security assessments
++  **Code review** – Automatically analyze the code changes in each pull request against your organizational security requirements, and run on-demand full-repository scans
++  **Threat modeling** – Provide application understanding by analyzing source code, data flows, and architecture
++  **Penetration testing context** – Provide application understanding for penetration testing
++  **Automated remediation** – Submit pull requests with fixes for vulnerabilities discovered during security assessments
 
 AWS Security Agent authenticates to Azure DevOps as a Microsoft Entra service principal (a non-human identity managed in your Microsoft Entra tenant). You authorize the AWS Security Agent application, which appears as **AWS Continuum for Azure DevOps** in Microsoft Entra and Azure DevOps, in your Microsoft Entra tenant, add its service principal to your Azure DevOps organization, and grant it the Azure DevOps permissions the agent needs.
 
