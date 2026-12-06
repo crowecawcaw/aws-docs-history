@@ -32,6 +32,8 @@ You can choose from the following runtime drivers:
 + `grid:r595` – For more information about NVIDIA vGPU software 20, see [NVIDIA vGPU software 20](https://docs.nvidia.com/vgpu/20.0/index.html) on the NVIDIA website (Production Branch).
 + `grid:r580` – For more information about NVIDIA vGPU software 19, see [NVIDIA vGPU software 19](https://docs.nvidia.com/vgpu/19.0/index.html) on the NVIDIA website (Long-Term Support).
 
+Some software needs a minimum driver. For example, NVIDIA Isaac Sim 6.2, including the copy in NVIDIA Isaac Lab 3.0, needs `latest` or `grid:r595` and doesn't run with `grid:r580`. For more information, see [NVIDIA Isaac Sim](nvidia-isaac-sim.md).
+
 Deadline Cloud uses `latest` as the default runtime driver for all accelerators. If you specify a runtime driver for some accelerators, you must specify one for all of them. Mixing explicit values with blank values returns an error.
 
 **RTX PRO 4500 supports only the latest driver**  

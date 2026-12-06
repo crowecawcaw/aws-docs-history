@@ -67,6 +67,9 @@ Conda provides packages from *channels*. A channel is a location where packages 
   + `maya-vray=2025.7`
   + `maya-vray=2026.7`
   + `maya-vray=2027.7`
++ ComfyUI
+  + `comfy=0.45`
+  + `comfy=0.46`
 + Foundry Nuke
   + `nuke=15`
   + `nuke=16`
@@ -80,6 +83,10 @@ Conda provides packages from *channels*. A channel is a location where packages 
 + Maxon Redshift for Maya
   + `maya-redshift=2025.4`
   + `maya-redshift=2026.8`
++ NVIDIA Isaac Lab
+  + `isaaclab=3.0`
++ NVIDIA Isaac Sim
+  + `isaacsim=6.2`
 + SideFX Houdini
   + `houdini=19.5`
   + `houdini=20.0`
@@ -138,3 +145,9 @@ When you submit a job to a queue with the default conda environment, the environ
 When you use an integrated submitter to send a job to Deadline Cloud from your DCC, the submitter populates the value of the `CondaPackages` parameter based on the DCC application and submitter. For example, if you are using Blender the `CondaPackage` parameter is set to `blender=3.6.* blender-openjd=0.4.*`.
 
 We recommend you pin any submissions to only the versions listed in the table above, for example blender=3.6. Pinning to the major.minor version is recommended because patch releases affect the available packages. For example, when we release Blender 3.6.17, we will no longer distribute Blender 3.6.16. Any submissions pinned to blender=3.6.16 will fail. If you pin to blender=3.6, then you will get the latest distributed patch version and jobs will not be impacted. By default, the DCC submitters pin to the current versions listed in the table above, excluding the patch number, such as blender=3.6.
+
+Packages without a submitter, such as NVIDIA Isaac Lab, use the same parameters in your own job template. For example, the following values install Isaac Lab 3.0, the equivalent of `conda create -c deadline-cloud-v2 isaaclab=3.0`, for a job that runs on a fleet with NVIDIA GPUs:
++ `CondaChannels`: `deadline-cloud-v2`
++ `CondaPackages`: `isaaclab=3.0`
+
+For more information, see [NVIDIA Isaac Lab](nvidia-isaac-lab.md).

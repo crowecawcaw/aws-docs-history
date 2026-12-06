@@ -39,6 +39,7 @@ With the installer, you can install the following submitters:
 | [Autodesk VRED](autodesk-vred.md) | 2025 - 2026 | Included | Not included | Not included | 
 | [Blender](blender.md) | 3.6 - 5.2 | Included | Included | Included | 
 | [Chaos V-Ray for Maya](autodesk-maya.md) | 6 - 7 | Included | Included | Included | 
+| [ComfyUI](comfyui.md) | 0.45 or later | Included | Included | Included | 
 | [Foundry Nuke](foundry-nuke.md) | 15 - 17 | Included | Included | Included | 
 | [Maxon Cinema 4D](maxon-cinema-4d.md) | 2024 - 2026 | Included | Not included | Included | 
 | [Maxon Redshift for Maya](autodesk-maya.md) | 2025-2026 | Included | Included | Included | 

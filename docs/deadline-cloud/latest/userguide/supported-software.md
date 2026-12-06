@@ -28,10 +28,13 @@ The following table summarizes support for each application. Select an applicati
 | [Autodesk VRED](autodesk-vred.md) | 2025 - 2026 | Windows | Linux | No | 
 | [Blender](blender.md) | 3.6 - 5.2 | Windows, macOS, Linux | Linux | Not needed | 
 | [Chaos V-Ray for Maya](autodesk-maya.md) | 6 - 7 | Windows, macOS, Linux | Linux | Yes | 
+| [ComfyUI](comfyui.md) | 0.45 or later | Windows, macOS, Linux | Linux | Not needed | 
 | [Foundry Nuke](foundry-nuke.md) | 15 - 17 | Windows, macOS, Linux | Linux | Yes | 
 | [KeyShot Studio](keyshot.md) | 2023 - 2025 | Windows, macOS | No | No | 
 | [Maxon Cinema 4D](maxon-cinema-4d.md) | 2024 - 2026 | Windows, macOS | Windows, Linux | Yes | 
 | [Maxon Redshift for Maya](autodesk-maya.md) | 2025-2026 | Windows, macOS, Linux | Linux | Yes | 
+| [NVIDIA Isaac Lab](nvidia-isaac-lab.md) | 3.0 (Isaac Sim 6.2) | No | Linux | Not needed | 
+| [NVIDIA Isaac Sim](nvidia-isaac-sim.md) | 6.2 | No | Linux | Not needed | 
 | [SideFX Houdini](sidefx-houdini.md) | 19.5 - 22.0 | Windows, macOS, Linux | Linux | Yes | 
 | [Unreal Engine](epic-unreal-engine.md) | 5.4 - 5.8 | Windows | Windows | Not needed | 
 
