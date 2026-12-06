@@ -7,6 +7,7 @@ The following table describes the important changes to the Amazon Data Firehose 
 
 | Change | Description | Date Changed | 
 | --- | --- | --- | 
+| New system tables | You can now find your Firehose streams in AWS Glue Data Catalog and query an inventory of them with SQL. See [Amazon Data Firehose system tables](firehose-system-tables.md). | November 29, 2026 | 
 | Removal of Database as a source (public preview) | Database as a source (public preview) is now removed.  | September 24, 2025 | 
 | Added support for Glue multi-catalog hierarchy | This simplifies the Firehose integration with Amazon S3 Tables without the need of resource links between the default data catalog and S3TablesCatalog. See [Setting up a Firehose stream to Amazon S3 tables](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-integrating-firehose.html#firehose-stream-tables). | May 14, 2025 | 
 | Added Database as a source (public preview) | You can now replicate database changes to Apache Iceberg Tables in Amazon S3.  | November 15, 2024 | 
