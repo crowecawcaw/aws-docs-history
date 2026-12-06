@@ -12,6 +12,7 @@ The following X86 DLAMIs support SOCI:
 + [Deep Learning Base OSS Nvidia Driver GPU AMI (Ubuntu 24.04)](aws-deep-learning-x86-base-gpu-ami-ubuntu-24-04.md)
 + [Deep Learning Base OSS Nvidia Driver GPU AMI (Ubuntu 22.04)](aws-deep-learning-x86-base-gpu-ami-ubuntu-22-04.md)
 + [Deep Learning Base AMI with Single CUDA (Amazon Linux 2023)](aws-deep-learning-x86-base-with-single-cuda-ami-amazon-linux-2023.md)
++ [Deep Learning Base AMI with Single CUDA (Ubuntu 26.04)](aws-deep-learning-x86-base-with-single-cuda-ami-ubuntu-26-04.md)
 + [Deep Learning Base AMI with Single CUDA (Ubuntu 24.04)](aws-deep-learning-x86-base-with-single-cuda-ami-ubuntu-24-04.md)
 + [Deep Learning Base AMI with Single CUDA (Ubuntu 22.04)](aws-deep-learning-x86-base-with-single-cuda-ami-ubuntu-22-04.md)
 
@@ -23,5 +24,7 @@ The following ARM64 DLAMIs support SOCI:
 + [Deep Learning ARM64 Base OSS Nvidia Driver GPU AMI (Ubuntu 24.04)](aws-deep-learning-arm64-base-gpu-ami-ubuntu-24-04.md)
 + [Deep Learning ARM64 Base OSS Nvidia Driver GPU AMI (Ubuntu 22.04)](aws-deep-learning-arm64-base-gpu-ami-ubuntu-22-04.md)
 + [Deep Learning ARM64 Base AMI with Single CUDA (Amazon Linux 2023)](aws-deep-learning-arm64-base-with-single-cuda-ami-amazon-linux-2023.md)
++ [Deep Learning ARM64 Base AMI with Single CUDA (Ubuntu 26.04)](aws-deep-learning-arm64-base-with-single-cuda-ami-ubuntu-26-04.md)
++ [Deep Learning ARM64 Base AMI with Single CUDA and 64k Kernel (Ubuntu 26.04)](aws-deep-learning-arm64-base-with-single-cuda-and-64k-kernel-ami-ubuntu-26-04.md)
 + [Deep Learning ARM64 Base AMI with Single CUDA (Ubuntu 24.04)](aws-deep-learning-arm64-base-with-single-cuda-ami-ubuntu-24-04.md)
 + [Deep Learning ARM64 Base AMI with Single CUDA (Ubuntu 22.04)](aws-deep-learning-arm64-base-with-single-cuda-ami-ubuntu-22-04.md)
