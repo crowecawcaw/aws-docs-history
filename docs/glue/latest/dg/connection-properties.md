@@ -7,6 +7,7 @@ This topic includes information about properties for AWS Glue connections.
 **Topics**
 + [Required connection properties](#connection-properties-required)
 + [Amazon DocumentDB connection](#connection-properties-documentdb)
++ [DynamoDB connection](#connection-properties-dynamodb)
 + [OpenSearch Service connection](#connection-properties-opensearch)
 + [Amazon Redshift connection](#connection-properties-redshift)
 + [Google BigQuery connection](#connection-properties-bigquery)
@@ -86,6 +87,20 @@ Choose the subnet within the VPC that contains your data store. The AWS Glue con
 **Security groups**  
 Choose the security groups that are associated with your data store. AWS Glue requires one or more security groups with an inbound source rule that allows AWS Glue to connect. The AWS Glue console lists all security groups that are granted inbound access to your VPC. AWS Glue associates these security groups with the elastic network interface that is attached to your VPC subnet.
 
+## DynamoDB connection
+<a name="connection-properties-dynamodb"></a>
+
+An Amazon DynamoDB (DynamoDB) connection has no connection properties such as host or port, and it doesn't use a Amazon VPC.
+
+**Authentication**
+
+The DynamoDB connection supports the following authentication type:
++ **IAM** – Authenticates with IAM role-based access. No secret is stored.
+
+**Supported services**
+
+You can create a DynamoDB connection with `IAM` authentication and use it with AWS Context and Amazon Athena queries. AWS Glue jobs don't need a connection to read from or write to DynamoDB. For more information, see [DynamoDB connections](aws-glue-programming-etl-connect-dynamodb-home.md).
+
 ## OpenSearch Service connection
 <a name="connection-properties-opensearch"></a>
 
@@ -142,6 +157,9 @@ The following properties are used to set up an Amazon Redshift connection.
 The Amazon Redshift connection supports the following authentication types:
 + **BASIC** – Authenticates with a username and password stored in AWS Secrets Manager.
 + **IAM** – Authenticates with IAM role-based access.
+
+**Note**  
+For Amazon Redshift connections, `IAM` authentication is supported with AWS Context and AWS Glue jobs. Amazon Athena doesn't support it yet. If you use a connection that has `IAM` authentication in an Amazon Athena query, the query might fail. To query the same cluster from Amazon Athena, use a connection that has `BASIC` authentication.
 
 Use the following properties when configuring a connection to an Amazon Redshift endpoint hosted in Amazon VPC:
 
@@ -291,13 +309,20 @@ The following properties are used to set up a PostgreSQL unified connection.
 **JDBC\_PARAMS**  
 (Optional, STRING) Additional JDBC parameters for the connection.
 
+**DB\_USER**  
+(Optional, STRING) The database user you connect as when your authentication type is `IAM`, exactly as named in the database. You must grant this user the `rds_iam` role. Enter a value that isn't blank, contains no control characters, and has at most 63 characters. You must provide it when your authentication type is `IAM`.
+
 **CATALOG\_CASING\_FILTER**  
 (Optional, STRING) Controls how entity names are processed and which names are accepted from the external source. This property applies only when the connection is used with Data Catalog APIs and catalog federation. It does not apply to AWS Glue ETL jobs or other connection-related APIs. The default value is `LOWERCASE_ONLY`. Allowed values: `LOWERCASE_ONLY`, `UPPERCASE_ONLY`.
 
 **Authentication**
 
-The PostgreSQL connection supports the following authentication type:
+The PostgreSQL connection supports the following authentication types:
 + **BASIC** – Authenticates with a username and password stored in AWS Secrets Manager.
++ **IAM** – Authenticates with your IAM identity instead of a stored secret. Use it for PostgreSQL databases on Amazon Relational Database Service, Amazon Aurora, and Amazon RDS Proxy that enable IAM database authentication. Set `DB_USER` to the database user you connect as. Your IAM permissions must allow `rds-db:connect` for that database user.
+
+**Note**  
+For PostgreSQL connections, `IAM` authentication is supported with AWS Context only. AWS Glue jobs and Amazon Athena don't support it yet. If you use a connection that has `IAM` authentication with a AWS Glue job or an Amazon Athena query, the job or query might fail. To read the same database from a AWS Glue job or an Amazon Athena query, use a connection that has `BASIC` authentication.
 
 Use the following properties when configuring a connection to a PostgreSQL endpoint hosted in Amazon VPC:
 

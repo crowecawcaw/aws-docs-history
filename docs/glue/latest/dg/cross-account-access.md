@@ -126,9 +126,9 @@ To determine if Lake Formation cross-account grants exist, use the `glue:GetReso
 
    Sign in as an AWS Identity and Access Management (IAM) administrative user who has the `glue:PutResourcePolicy` permission.
 
-1. In the navigation pane, choose **Settings**.
+1. In the navigation pane, under **Data Catalog**, choose **Catalog settings**.
 
-1. On the **Data catalog settings** page, under **Permissions**, paste a resource policy into the text area. Then choose **Save**.
+1. On the **Catalog settings** page, on the **Permissions** tab, paste a resource policy into the text area. Then choose **Save**.
 
    If the console displays a alert stating that the permissions in the policy will be in addition to any permissions granted using Lake Formation, choose **Proceed**.
 

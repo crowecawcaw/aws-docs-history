@@ -1,6 +1,6 @@
 
 
-# Considerations and limitations for AWS Glue ETL Trusted Identity Propagation integration
+# Considerations and limitations for the legacy experience for TIP in AWS Glue ETL
 
 **Important**  
  By default sessions are not private which means one IdC user can access another IdC user's session. You can use [tagOnCreate](https://docs.aws.amazon.com/glue/latest/dg/glue-is-security.html#glue-is-tagoncreate) to make your sessions private. For example, the session can be tagged with an owner tag and the value of it as IDC User Id and then on the policy, you can use a global condition key like [`identitystore:UserId`](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-identity-store-user-id) to validate against the owner tag in the client principal/runtime role policy for all session API operations to ensure that one IdC User isn't able to access another IdC user's session. 
@@ -9,7 +9,7 @@ Consider the following points when you use IAM Identity Center Trusted Identity 
 + Trusted Identity Propagation through Identity Center is supported on AWS Glue 5.0 and higher, and only with AWS Glue interactive sessions. 
 + AWS Glue data catalog is covered under Lake Formation identity center integration.
 + Trusted Identity Propagation is limited to interactive sessions in AWS Glue, excluding other data processing entities like jobs, triggers, workflows, and ML tasks. All AWS Glue APIs, however, record user identities in AWS CloudTrail for auditing.
-+ AWS Glue currently supports integration with IAM Identity Center exclusively through API and CLI interfaces, not via the console. 
++ AWS Glue currently supports integration with IAM Identity Center exclusively through API and CLI interfaces, not through the console. 
 + Once an application is enabled on AWS Glue side, make sure to create 5.0 sessions with IdC Credentials but don't create a 4.0 session with IdC credentials.
 + Trusted Identity Propagation with AWS Glue is supported in the following AWS Regions:
   + af-south-1 – Africa (Cape Town)

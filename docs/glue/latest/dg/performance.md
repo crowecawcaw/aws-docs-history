@@ -28,7 +28,7 @@ Generally, performance tuning is performed in the following workflow:
 1. Repeat steps 2-4 until you achieve the intended target.
 
 ## Tuning strategies for your job type
-<a name="w2aac97c17"></a>
+<a name="w2aad101c17"></a>
 
 **Spark jobs**–follow the guidance in [Best practices for performance tuning AWS Glue for Apache Spark jobs](https://docs.aws.amazon.com/prescriptive-guidance/latest/tuning-aws-glue-for-apache-spark/introduction.html) on AWS Prescriptive Guidance.
 

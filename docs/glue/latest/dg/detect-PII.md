@@ -42,7 +42,7 @@
  For a full list of managed sensitive data types, see [Managed data types](https://docs.aws.amazon.com/glue/latest/dg/sensitive-data-managed-data-types.html). 
 
 ### Choose from all available PII patterns
-<a name="w2aac33c23c21c11"></a>
+<a name="w2aac37c23c21c11"></a>
 
  If you choose **All available PII patterns**, select entities pre-defined by AWS. You can select one, more than one, or all entities. 
 
@@ -50,7 +50,7 @@
 
 
 ### Select categories
-<a name="w2aac33c23c21c15"></a>
+<a name="w2aac37c23c21c15"></a>
 
  If you chose **Select categories** as the PII patterns to detect, you can select from the options in the drop-down menu. Note that some entities can belong to more than one category. For example, *Person's name* is an entity that belongs to the *Universal* and *HIPAA* categories. 
 +  Universal (examples: Email, Credit Card) 
@@ -97,7 +97,7 @@
 + Venezuela
 
 ### Select specific patterns
-<a name="w2aac33c23c21c19"></a>
+<a name="w2aac37c23c21c19"></a>
 
  If you choose **Select specific patterns** as the PII patterns to detect, you can search or browse from a list of patterns you've already created, or create a new detection entity pattern. 
 

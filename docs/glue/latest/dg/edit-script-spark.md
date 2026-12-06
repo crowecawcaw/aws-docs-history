@@ -9,7 +9,7 @@ AWS Glue ETL scripts can be coded in Python or Scala. Python scripts use a langu
  For information about defining and editing scripts in AWS Glue, see [AWS Glue programming guide](edit-script.md).
 
 ## Additional libraries or files
-<a name="w2aac37c11c12c13b9"></a>
+<a name="w2aac41c11c12c13b9"></a>
 
 If your script requires additional libraries or files, you can specify them as follows:
 

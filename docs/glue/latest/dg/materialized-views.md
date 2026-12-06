@@ -6,6 +6,8 @@ AWS Glue version 5.1 and later supports creating and managing Apache Iceberg mat
 
 When you create a materialized view using Spark in AWS Glue, the view definition and metadata are stored in the AWS Glue Data Catalog. The precomputed results are stored as Apache Iceberg tables in Amazon S3 Tables buckets or Amazon S3 general purpose buckets within your account. The AWS Glue Data Catalog automatically monitors source tables and refreshes materialized views using managed compute infrastructure.
 
+With AWS Glue 6.1, incremental refresh is extended to materialized views that project, filter, and join data (not only those that aggregate). You can change a materialized view's definition in place with CREATE OR REPLACE MATERIALIZED VIEW, build materialized views on source tables governed by AWS Lake Formation fine-grained access control, and back Spark Declarative Pipelines materialized views with AWS Glue Iceberg materialized views so they refresh incrementally. The sections that follow describe these capabilities.
+
 **Topics**
 + [How materialized views work with AWS Glue](#materialized-views-how-they-work)
 + [Prerequisites](#materialized-views-prerequisites)
@@ -13,6 +15,9 @@ When you create a materialized view using Spark in AWS Glue, the view definition
 + [Creating materialized views](#materialized-views-creating)
 + [Querying materialized views](#materialized-views-querying)
 + [Refreshing materialized views](#materialized-views-refreshing)
++ [Changing a materialized view definition](#materialized-views-changing-definition)
++ [Materialized views on AWS Lake Formation fine-grained access control source tables](#materialized-views-lf-fgac)
++ [Materialized views in Spark Declarative Pipelines](#materialized-views-spark-declarative-pipelines)
 + [Managing materialized views](#materialized-views-managing)
 + [Permissions for materialized views](#materialized-views-permissions)
 + [Monitoring materialized view operations](#materialized-views-monitoring)
@@ -33,13 +38,15 @@ The AWS Glue Data Catalog handles all operational aspects of materialized view m
 
 You can query materialized views from AWS Glue using the same Spark SQL interfaces you use for regular tables. The precomputed data is also accessible from other services including Amazon Athena and Amazon Redshift.
 
+Incremental refresh keeps a materialized view current by merging only the rows that changed since the last refresh, instead of recomputing the whole result. Materialized views that aggregate (`SUM`, `COUNT`) are maintained by updating the affected groups. Materialized views that project, filter, or inner-join data are maintained by tracking the source row that produced each materialized view row. On Apache Iceberg format version 3 source tables, this tracking uses row lineage, which stays valid across compaction. When a materialized view or a change does not qualify for incremental refresh, AWS Glue performs a full refresh instead, so the result is always correct.
+
 ## Prerequisites
 <a name="materialized-views-prerequisites"></a>
 
 To use materialized views with AWS Glue, you need:
 + An AWS account
-+ AWS Glue version 5.1 or later
-+ Source tables registered in the AWS Glue Data Catalog. Apache Iceberg source tables are supported on AWS Glue version 5.1 and later. Apache Hive (non-Iceberg) source tables with a PARQUET, ORC, CSV, or JSON provider are supported on AWS Glue version 6.0 and later.
++ AWS Glue version 5.1 or later. Incremental refresh of non-aggregate materialized views and the other AWS Glue 6.1 capabilities described in this topic require AWS Glue 6.1.
++ Source tables registered in the AWS Glue Data Catalog. Apache Iceberg source tables are supported on AWS Glue version 5.1 and later. Apache Hive (non-Iceberg) source tables with a PARQUET, ORC, CSV, or JSON provider are supported on AWS Glue version 6.0 and later. For incremental refresh of non-aggregate materialized views, Apache Iceberg format version 3 source tables are recommended.
 + An S3 Tables bucket or S3 general purpose bucket for storing materialized view data
 + An IAM role with permissions to access AWS Glue Data Catalog and Amazon S3
 + Permissions configured using one of the following models:
@@ -168,8 +175,11 @@ To enable incremental refresh optimization, add the following configuration prop
 
 ```
 --conf spark.sql.optimizer.incrementalMVRefresh.enabled=true
---conf spark.sql.optimizer.incrementalMVRefresh.deltaThresholdCheckEnabled=false
 ```
+
+On AWS Glue 6.1 and later, when incremental refresh is enabled, it covers both aggregate and non-aggregate materialized views. To restrict incremental refresh to aggregate materialized views only, set `spark.sql.optimizer.incrementalMVRefresh.nonAggregate.enabled=false`.
+
+By default, AWS Glue checks how much data changed before each refresh, and runs a full refresh instead when an incremental refresh is likely to be slower. Setting `spark.sql.optimizer.incrementalMVRefresh.deltaThresholdCheckEnabled=false` turns off these checks, so the refresh runs incrementally even when a full refresh would be faster. We recommend keeping the default.
 
 ### Configuration parameters
 <a name="materialized-views-configuration-parameters"></a>
@@ -180,6 +190,7 @@ The following configuration parameters control materialized view behavior:
 + `spark.sql.optimizer.answerQueriesWithMVs.enabled` – Enables automatic query rewrite to use materialized views. Set to true to activate this optimization.
 + `spark.sql.materializedViews.metadataCache.enabled` – Enables caching of materialized view metadata for query optimization. Set to true to improve query rewrite performance.
 + `spark.sql.optimizer.incrementalMVRefresh.enabled` – Enables incremental refresh optimization. Set to true to process only changed data during refresh operations.
++ `spark.sql.optimizer.incrementalMVRefresh.nonAggregate.enabled` – Default `true`. Allows incremental refresh for materialized views with no aggregation (projection, filter, inner join). Set to `false` to use incremental refresh for aggregate materialized views only. Has no effect unless `spark.sql.optimizer.incrementalMVRefresh.enabled` is `true`. Available on AWS Glue version 6.1 and later.
 + `spark.sql.materializedView.v1SourceTables.enabled` – Allows Apache Hive (non-Iceberg) tables with a PARQUET, ORC, CSV, or JSON provider in the AWS Glue Data Catalog to be used as source tables for a materialized view. Set to true to create materialized views over Hive source tables. Available on AWS Glue version 6.0 and later.
 + `spark.sql.materializedView.v1ETagVersioning.enabled` – Set to true to detect changes in Apache Hive (non-Iceberg) source tables by comparing the ETags of the source data files. This is required to refresh a materialized view that references Hive source tables. Available on AWS Glue version 6.0 and later.
 + `spark.sql.optimizer.answerQueriesWithMVs.decimalAggregateCheckEnabled` – Controls validation of decimal aggregate operations in query rewrite. Set to false to disable certain decimal overflow checks.
@@ -187,7 +198,7 @@ The following configuration parameters control materialized view behavior:
 ## Creating materialized views
 <a name="materialized-views-creating"></a>
 
-You create materialized views using the CREATE MATERIALIZED VIEW SQL statement in AWS Glue jobs or notebooks. The view definition specifies the transformation logic as a SQL query that references one or more source tables.
+You create materialized views using the CREATE MATERIALIZED VIEW SQL statement in AWS Glue jobs or notebooks. The view definition specifies the transformation logic as a SQL query that references one or more source tables. Use fully qualified table names with the three-part naming convention in the view definition.
 
 ### Creating a basic materialized view in AWS Glue jobs
 <a name="materialized-views-creating-basic-glue-jobs"></a>
@@ -214,6 +225,32 @@ spark.sql("""
     GROUP BY customer_name
 """)
 ```
+
+### Creating a non-aggregate materialized view
+<a name="materialized-views-creating-non-aggregate"></a>
+
+With AWS Glue 6.1, incremental refresh covers materialized views that project, filter, and inner-join data, not only those that aggregate. You can build a transformation stage that cleans and conforms raw data into a derived table as a materialized view, so each refresh merges only the rows that changed instead of recomputing the whole table.
+
+Incremental refresh of a non-aggregate materialized view works on Apache Iceberg format version 2 and format version 3 source tables. Format version 3 is recommended, because its row lineage stays valid across compaction. The following example creates a non-aggregate materialized view over two Iceberg source tables:
+
+```
+spark.sql("""
+    CREATE MATERIALIZED VIEW completed_orders
+    AS
+    SELECT o.order_id, o.customer_name, c.region, o.amount
+    FROM glue_catalog.sales.orders o
+    JOIN glue_catalog.sales.customers c ON o.customer_id = c.customer_id
+    WHERE o.status = 'complete'
+""")
+```
+
+Incremental refresh of non-aggregate materialized views tracks individual rows. Every materialized view row traces back to the source row that produced it. On format version 3 source tables this uses Iceberg row lineage. On format version 2 source tables it uses the row's data file and position. For an inner join, rows are tracked from all source tables, and a materialized view row is removed when any contributing source row is deleted.
+
+Non-aggregate materialized views have the following limitations:
++ On format version 2 source tables, a compaction or other rewrite of a source table since the last refresh causes the next refresh to be full. Format version 3 source tables don't have this limitation once row lineage is populated for all rows. A table upgraded from format version 2 doesn't add row lineage to its existing rows, so the limitation still applies until those rows are rewritten.
++ Joins refresh incrementally for inner joins without join hints. By default, if more than one source table changed since the last refresh, the refresh falls back to full.
++ On a cluster that enforces AWS Lake Formation fine-grained access control, non-aggregate materialized views always refresh in full. For more information, see [Materialized views on AWS Lake Formation fine-grained access control source tables](#materialized-views-lf-fgac).
++ The `spark.sql.optimizer.incrementalMVRefresh.nonAggregate.enabled` parameter (default `true`) controls incremental refresh for non-aggregate materialized views. It has no effect unless `spark.sql.optimizer.incrementalMVRefresh.enabled` is `true`.
 
 ### Creating a materialized view with automatic refresh
 <a name="materialized-views-creating-automatic-refresh"></a>
@@ -337,7 +374,7 @@ Note that automatic query rewrite requires time for the Spark metadata cache to 
 ## Refreshing materialized views
 <a name="materialized-views-refreshing"></a>
 
-You can refresh materialized views using two methods: full refresh or incremental refresh. Full refresh recomputes the entire materialized view from all base table data, while incremental refresh processes only the data that has changed since the last refresh.
+You can refresh materialized views using two methods: full refresh or incremental refresh. Full refresh recomputes the entire materialized view from all base table data, while incremental refresh processes only the data that has changed since the last refresh. Incremental refresh covers aggregate materialized views (`SUM`, `COUNT`) and, on AWS Glue 6.1, non-aggregate materialized views (projection, filter, inner join).
 
 ### Manual full refresh in AWS Glue jobs
 <a name="materialized-views-manual-full-refresh-glue-jobs"></a>
@@ -365,7 +402,7 @@ result = spark.sql("SELECT * FROM customer_orders")
 result.show()
 ```
 
-The AWS Glue Data Catalog automatically determines whether incremental refresh is applicable based on the view definition and the amount of changed data. If incremental refresh is not possible, the operation falls back to full refresh.
+The AWS Glue Data Catalog automatically determines whether incremental refresh is applicable based on the view definition and the amount of changed data. If incremental refresh is not possible, the operation falls back to full refresh. A refresh that falls back to full records a reason in the Spark event log, for example too many rows or data files changed, more than one source table changed, an expired source snapshot, or an explicit full-refresh request. For more information, see [Considerations and limitations](#materialized-views-considerations-limitations).
 
 ### Refreshing in AWS Glue Studio notebooks
 <a name="materialized-views-refreshing-glue-studio-notebooks"></a>
@@ -405,6 +442,75 @@ Search for the following message in the AWS Glue job logs:
 DEBUG RefreshMaterializedViewExec: Executed Incremental Refresh
 ```
 
+You can also run `DESCRIBE TABLE EXTENDED customer_orders` and inspect `lastRefreshType` (`INCREMENTAL` or `FULL`).
+
+## Changing a materialized view definition
+<a name="materialized-views-changing-definition"></a>
+
+With AWS Glue 6.1, you can change a materialized view's definition in place with CREATE OR REPLACE MATERIALIZED VIEW, without dropping it. This updates the SQL and runs a full refresh that recomputes the data from the new definition. The materialized view keeps its name and grants.
+
+```
+spark.sql("""
+    CREATE OR REPLACE MATERIALIZED VIEW customer_orders
+    AS
+    SELECT
+        customer_name,
+        channel,
+        COUNT(*) as order_count,
+        SUM(amount) as total_amount
+    FROM glue_catalog.sales.orders
+    GROUP BY customer_name, channel
+""")
+```
+
+Use CREATE OR REPLACE MATERIALIZED VIEW to include a column that a source table added, to add a join or change an aggregation, or to re-expand `SELECT *` after a source widened.
+
+Changing a definition has the following limitations:
++ CREATE OR REPLACE MATERIALIZED VIEW runs a full refresh. It is not an incremental operation.
++ A materialized view defined with an explicit column list keeps working with no action when a source adds a column, but it doesn't include the new column until you restate it with CREATE OR REPLACE MATERIALIZED VIEW.
++ `OR REPLACE` can't be combined with `IF NOT EXISTS`.
++ Use ALTER MATERIALIZED VIEW only for operational changes such as the refresh schedule, not for definition changes.
+
+## Materialized views on AWS Lake Formation fine-grained access control source tables
+<a name="materialized-views-lf-fgac"></a>
+
+With AWS Glue 6.1, on a cluster that enforces AWS Lake Formation fine-grained access control (FGAC), you can create, read, refresh, and drop materialized views directly on governed source tables. The materialized view contains only the rows and columns that the user who ran CREATE or REFRESH is permitted to see. AWS Lake Formation applies the same row filters and column masks that it applies to a direct read. On an incremental refresh, the change data read for the refresh has the same row filters and column masks applied as a full read.
+
+
+| Operation | Supported | 
+| --- | --- | 
+| Create, read, full refresh, drop | Yes | 
+| Incremental refresh | Aggregate materialized views (SUM or COUNT) over a single Iceberg source table, with no joins | 
+| Automatic query rewrite | No | 
+
+Materialized views on FGAC source tables have the following limitations:
++ On an FGAC cluster, incremental refresh is supported only for aggregate materialized views (`SUM` or `COUNT`) over a single Iceberg source table. If the row filters and column masks can't be applied to the change data read, the refresh falls back to a full refresh.
++ The following conditions always cause a full refresh on an FGAC cluster:
+  + Non-aggregate materialized views (projections, filters, and joins with no `GROUP BY`), even when no source table has a row filter or column mask.
+  + Materialized views with a join, including an aggregation over a join.
+  + Materialized views over Apache Hive (non-Iceberg) source tables.
+  + A base table whose fine-grained access control policy changed since the last refresh. The next refresh is full, under the current policy.
++ Apache Iceberg format version 3 materialized views can't be created or refreshed on an FGAC cluster. Create FGAC materialized views with Iceberg format version 2.
++ A materialized view contains only what the user who ran CREATE or REFRESH can see. Whoever runs a full refresh determines the contents. A user with a different policy replaces the contents with their own view, so run refreshes as a consistent principal.
++ Permissions on a materialized view are set separately from permissions on its base tables. Grant access on the materialized view directly.
++ Automatic query rewrite is turned off on FGAC clusters.
+
+## Materialized views in Spark Declarative Pipelines
+<a name="materialized-views-spark-declarative-pipelines"></a>
+
+In a Spark Declarative Pipeline (SDP), you declare the datasets you want and the SQL that defines each one, and the pipeline resolves the dependency graph and runs it. By default, a materialized view in an SDP pipeline is a plain Iceberg table that the pipeline rebuilds in full on every run. For more information about SDP, see [Spark Declarative Pipelines](spark-declarative-pipelines.md).
+
+With AWS Glue 6.1, you can route an SDP materialized view to a AWS Glue Iceberg materialized view. The declared view is then backed by a materialized view that records its sources and the snapshot it last read. When `spark.sql.optimizer.incrementalMVRefresh.enabled` is `true`, a pipeline run can skip a materialized view whose definition and sources didn't change, and can merge only the delta when a source changed and the change is eligible for incremental refresh. A changed definition, a requested full refresh, or a change that isn't eligible refreshes the materialized view in full. The incremental refresh limitations in this topic apply. When it is `false` (the default), each run fully recomputes the materialized view. Set the routing mode with `spark.sql.pipelines.materializedView.implWithGlueIcebergMVMode` in the pipeline spec:
+
+
+| Mode | When AWS Glue can back the materialized view | When AWS Glue can't | 
+| --- | --- | --- | 
+| GLUE\_ICEBERG\_MV\_PREFERRED | AWS Glue Iceberg materialized view | Plain AWS Glue Iceberg table, reason logged | 
+| GLUE\_ICEBERG\_MV\_ONLY | AWS Glue Iceberg materialized view | Pipeline run fails | 
+| NO\_GLUE\_ICEBERG\_MV (default) | Plain AWS Glue Iceberg table | Plain AWS Glue Iceberg table | 
+
+A routed materialized view's sources and the materialized view itself must be Iceberg tables in a AWS Glue catalog in the same Region and account. A routed materialized view is a managed artifact of the pipeline. It refreshes only when the pipeline runs, and it doesn't support standalone REFRESH, scheduled automatic refresh, or automatic query rewrite. For a full walkthrough, see [Spark Declarative Pipelines with Iceberg materialized views](sdp-iceberg-materialized-views.md).
+
 ## Managing materialized views
 <a name="materialized-views-managing"></a>
 
@@ -439,6 +545,8 @@ spark.sql("""
     DROP SCHEDULE
 """)
 ```
+
+The schedule interval can be at most 90 days. The minimum is 10 minutes on AWS Glue 6.0 and later, and one hour on earlier versions. Use ALTER MATERIALIZED VIEW for the refresh schedule. To change the view definition, use CREATE OR REPLACE MATERIALIZED VIEW. For more information, see [Changing a materialized view definition](#materialized-views-changing-definition).
 
 ### Dropping a materialized view
 <a name="materialized-views-dropping"></a>
@@ -482,7 +590,7 @@ When you create a materialized view, the definer role's ARN is stored in the vie
 **If using AWS Lake Formation:**
 
 The definer role must have the following AWS Lake Formation permissions:
-+ On source tables – SELECT or ALL permissions without row, column, or cell filters
++ On source tables – SELECT or ALL permissions without row, column, or cell filters. For fine-grained access control source tables, see [Materialized views on AWS Lake Formation fine-grained access control source tables](#materialized-views-lf-fgac).
 + On the target database – CREATE\_TABLE permission
 + On the AWS Glue Data Catalog – GetTable and CreateTable API permissions
 
@@ -857,21 +965,34 @@ Schema evolution is not supported for a system-managed materialized view. To cha
 <a name="materialized-views-considerations-limitations"></a>
 
 Consider the following when using materialized views with AWS Glue:
-+ Materialized views require AWS Glue version 5.1 or later.
-+ Source tables must be Apache Iceberg or Apache Hive tables registered in the AWS Glue Data Catalog. Apache Hudi and Linux Foundation Delta Lake tables are not supported at launch.
++ Materialized views require AWS Glue version 5.1 or later. The AWS Glue 6.1 capabilities described in this topic require AWS Glue 6.1. These are incremental refresh of non-aggregate materialized views, CREATE OR REPLACE MATERIALIZED VIEW, AWS Lake Formation fine-grained access control source tables, and Spark Declarative Pipelines routing.
++ Source tables must be Apache Iceberg or Apache Hive tables registered in the AWS Glue Data Catalog. Apache Hudi and Linux Foundation Delta Lake tables are not supported.
 + Source tables must reside in the same Region and account as the materialized view.
 + Materialized views cannot reference AWS Glue Data Catalog views, multi-dialect views, or other materialized views as source tables.
-+ The view definer role must have full read access on all source tables. For customers using IAM policies, this means GetTables permission on the AWS Glue catalog and read access to underlying S3 locations. For customers using AWS Lake Formation, this means SELECT or ALL permission without row, column, or cell filters applied.
++ The view definer role must have full read access on all source tables. For customers using IAM policies, this means GetTables permission on the AWS Glue catalog and read access to underlying S3 locations. For customers using AWS Lake Formation, this means SELECT or ALL permission. Fine-grained access control on source tables is supported as described in [Materialized views on AWS Lake Formation fine-grained access control source tables](#materialized-views-lf-fgac).
 + Materialized views are eventually consistent with source tables. During the refresh window, queries may return stale data. Execute manual refresh for immediate consistency.
-+ The minimum automatic refresh interval depends on your AWS Glue version. In AWS Glue versions earlier than 6.0, the minimum automatic refresh interval is one hour. In AWS Glue 6.0 and later, the minimum automatic refresh interval is 10 minutes. This applies to all materialized views, including system-managed materialized views.
-+ Incremental refresh supports a restricted subset of SQL operations. The view definition must be a single SELECT-FROM-WHERE-GROUP BY-HAVING block and cannot contain set operations, subqueries, the DISTINCT keyword in SELECT or aggregate functions, window functions, or joins other than INNER JOIN.
++ The automatic refresh interval can be at most 90 days. The minimum is 10 minutes on AWS Glue 6.0 and later, and one hour on earlier versions. This applies to all materialized views, including system-managed materialized views.
++ Incremental refresh of aggregations covers `SUM` and `COUNT`. `AVG`, `MIN`, `MAX`, and `DISTINCT` aggregates refresh in full.
++ Outer, cross, semi, and anti joins; `UNION` and other set operations; subqueries (including `IN (SELECT ...)`); `DISTINCT`; window functions; and `LIMIT` or `ORDER BY` always refresh in full. This applies to aggregate and non-aggregate materialized views.
++ Incremental refresh of non-aggregate materialized views (projection, filter, inner join) works on Apache Iceberg format version 2 and format version 3 source tables. On format version 2, a compaction or rewrite of a source table since the last refresh forces a full refresh, so format version 3 is recommended.
++ A materialized view over Apache Hive (non-Iceberg) source tables refreshes in full by default. A materialized view that mixes Hive and Iceberg source tables always refreshes in full.
++ An eligible materialized view still falls back to a full refresh in cases such as the following. The reason is recorded in the Spark event log.
+  + Too many rows or data files changed in a source table.
+  + More than one source table changed.
+  + A format version 2 source table was compacted or rewritten.
+  + A AWS Lake Formation policy on a source table changed.
+  + A source snapshot expired.
+  + The session time zone changed since create.
+  + A full refresh is requested.
+  + The materialized view's integrity check fails.
++ A materialized view records the Spark version, the `spark.sql.ansi.enabled` setting, and the session time zone it was computed with. Refreshing with a different Spark version, including a different patch version, or a different ANSI setting is blocked, and query rewrite doesn't use the materialized view. To refresh, use the same Spark version and ANSI setting, or drop and re-create the materialized view. Refreshing from a different time zone runs in full.
 + Incremental refresh does not support user-defined functions or certain built-in functions. Only a subset of Spark SQL built-in functions are supported.
-+ Query automatic rewrite only considers materialized views whose definitions belong to a restricted SQL subset similar to incremental refresh restrictions.
++ Automatic query rewrite only considers materialized views whose definitions belong to a restricted SQL subset. It applies to SELECT statements only (not DML or DDL), and it isn't available on AWS Lake Formation fine-grained access control clusters.
 + Identifiers containing special characters other than alphanumeric characters and underscores are not supported in CREATE MATERIALIZED VIEW queries. This applies to all identifier types including catalog/namespace/table names, column and struct field names, CTEs, and aliases.
-+ Materialized view columns starting with the \_\_ivm prefix are reserved for system use. Amazon reserves the right to modify or remove these columns in future releases.
++ Materialized view columns whose names start with `__ivm_` are reserved for system use. When incremental refresh is enabled, the materialized view table contains these columns, and other readers such as Amazon Athena can see them. Don't query or change them. Amazon reserves the right to modify or remove these columns in future releases.
 + The SORT BY, LIMIT, OFFSET, CLUSTER BY, and ORDER BY clauses are not supported in materialized view definitions.
 + Cross-Region and cross-account source tables are not supported.
++ Don't write to a materialized view table directly. Direct writes break the integrity check and force a full refresh or recreation.
 + Tables referenced in the view query must use three-part naming convention (e.g., glue\_catalog.my\_db.my\_table) because automatic refresh does not use default catalog and database settings.
 + Full refresh operations override the entire table and make previous snapshots unavailable.
 + Non-deterministic functions such as rand() or current\_timestamp() are not supported in materialized view definitions.
-+ AWS Lake Formation fine-grained access control (row-level security, column-level security, cell-level security) on materialized views is not currently supported.

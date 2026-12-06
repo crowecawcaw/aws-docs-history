@@ -63,7 +63,7 @@ When you enable Data Catalog encryption at rest, the following resource types ar
 ## Enabling encryption
 <a name="enable-encryption"></a>
 
- You can enable encryption for your AWS Glue Data Catalog objects in the **Data Catalog settings** in the AWS Glue console or by using the AWS CLI. 
+You can enable encryption for your AWS Glue Data Catalog objects in the **Catalog settings** in the AWS Glue console or by using the AWS CLI.
 
 ------
 #### [ Console ]
@@ -72,148 +72,166 @@ When you enable Data Catalog encryption at rest, the following resource types ar
 
 1. Sign in to the AWS Management Console and open the AWS Glue console at [https://console.aws.amazon.com/glue/](https://console.aws.amazon.com/glue/).
 
-1. Choose **Data Catalog** in the navigation pane. 
+1. In the navigation pane, under **Data Catalog**, choose **Catalog settings**.
 
-1. On the **Data Catalog settings** page, select the **Metadata encryption** check box, and choose an AWS KMS key. 
+1. On the **Catalog settings** page, choose the **Encryption** tab.
 
-   When you enable encryption, if you don’t specify a customer managed key, the encryption settings use an AWS managed KMS key. 
+1. Under **Encryption options**, select the **Metadata encryption** check box.
 
-1. (Optional) When you use a customer managed key to encrypt your Data Catalog, the Data Catalog provides an option to register an IAM role to encrypt and decrypt resources. You need to grant your IAM role permissions that AWS Glue can assume on your behalf. This includes AWS KMS permissions to encrypt and decrypt data.
+1. For **Key type**, choose one of the following options:
 
-   When you create a new resource in the Data Catalog, AWS Glue assumes the IAM role that's provided to encrypt the data. Similarly, when a consumer accesses the resource, AWS Glue assumes the IAM role to decrypt data. If you register an IAM role with the required permissions, the calling principal no longer requires permissions to access the key and decrypt the data. 
+   1. **Customer managed key**: Required for semantic search and business context. AWS Glue also encrypts the search index with this key.
+
+      1. For **AWS KMS key for metadata encryption**, choose an AWS KMS key or enter an ARN. To create a key, choose **Create an AWS KMS key**.
+
+      1. (Optional) When you use a customer managed key to encrypt your Data Catalog, the Data Catalog provides an option to register an IAM role to encrypt and decrypt resources. You need to grant your IAM role permissions that AWS Glue can assume on your behalf. This includes AWS KMS permissions to encrypt and decrypt data.
+
+         When you create a new resource in the Data Catalog, AWS Glue assumes the IAM role that's provided to encrypt the data. Similarly, when a consumer accesses the resource, AWS Glue assumes the IAM role to decrypt data. If you register an IAM role with the required permissions, the calling principal no longer requires permissions to access the key and decrypt the data. 
 **Important**  
-You can delegate KMS operations to an IAM role only when you use a customer managed key to encrypt the Data Catalog resources. KMS role delegation feature doesn't support using AWS managed keys for encrypting Data Catalog resources at this time.
+You can delegate KMS operations to an IAM role only when you use a customer managed key.
 **Warning**  
 When you enable an IAM role to delegate KMS operations, you can no longer access the Data Catalog resources that were encrypted previously with an AWS managed key. 
 
-   1. To enable an IAM role that AWS Glue can assume to encrypt and decrypt data on your behalf, select the **Delegate KMS operations to an IAM role** option. 
+         1. To enable an IAM role that AWS Glue can assume to encrypt and decrypt data on your behalf, select the **Delegate KMS operations to an IAM role** option. 
 
-   1. Next, choose an IAM role.
+         1. For **IAM role**, choose an IAM role.
 
-      To create an IAM role, see [Create an IAM role for AWS Glue](https://docs.aws.amazon.com/glue/latest/dg/create-an-iam-role.html).
+            To create an IAM role, choose **Create new IAM role**, or see [Create an IAM role for AWS Glue](https://docs.aws.amazon.com/glue/latest/dg/create-an-iam-role.html).
 
-      The IAM role that AWS Glue assumes to access the Data Catalog must have the permissions to encrypt and decrypt metadata in the Data Catalog. You can create an IAM role, and attach the following inline policies: 
-      + Add the following policy to include AWS KMS permissions to encrypt and decrypt the Data Catalog.
-
-------
-#### [ JSON ]
-
-****  
-
-        ```json
-        {
-          "Version":"2012-10-17",		 	 	 
-          "Statement": [
-            {
-              "Effect": "Allow",
-              "Action": [
-                "kms:Decrypt",
-                "kms:Encrypt",
-                "kms:GenerateDataKey"
-              ],
-              "Resource": "arn:aws:kms:{{us-east-1}}:{{111122223333}}:key/{{<key-id>}}"
-            }
-          ]
-        }
-        ```
-
-------
-      + Next, add the following trust policy to the role for AWS Glue service to assume the IAM role.
+            The IAM role that AWS Glue assumes to access the Data Catalog must have the permissions to encrypt and decrypt metadata in the Data Catalog. You can create an IAM role, and attach the following inline policies: 
+            + Add the following policy to include AWS KMS permissions to encrypt and decrypt the Data Catalog.
 
 ------
 #### [ JSON ]
 
 ****  
 
-        ```json
-        {
-          "Version":"2012-10-17",		 	 	 
-          "Statement": [
-            {
-              "Sid": "",
-              "Effect": "Allow",
-              "Principal": {
-                "Service": "glue.amazonaws.com"
-              },
-              "Action": "sts:AssumeRole"
-            }
-          ]
-        }
-        ```
+              ```json
+              {
+                "Version":"2012-10-17",		 	 	 
+                "Statement": [
+                  {
+                    "Effect": "Allow",
+                    "Action": [
+                      "kms:Decrypt",
+                      "kms:Encrypt",
+                      "kms:GenerateDataKey"
+                    ],
+                    "Resource": "arn:aws:kms:{{us-east-1}}:{{111122223333}}:key/{{<key-id>}}"
+                  }
+                ]
+              }
+              ```
 
 ------
-      + Next, add the `iam:PassRole` permission to the IAM role.
+            + Next, add the following trust policy to the role for AWS Glue service to assume the IAM role.
 
 ------
 #### [ JSON ]
 
 ****  
 
-        ```json
-        {
-          "Version":"2012-10-17",		 	 	 
-          "Statement": [
-            {
-              "Effect": "Allow",
-              "Action": [
-                "iam:PassRole"
-              ],
-              "Resource": [
-                "arn:aws:iam::{{111122223333}}:role/{{<encryption-role-name>}}"
-              ]
-            }
-          ]
-        }
-        ```
+              ```json
+              {
+                "Version":"2012-10-17",		 	 	 
+                "Statement": [
+                  {
+                    "Sid": "",
+                    "Effect": "Allow",
+                    "Principal": {
+                      "Service": "glue.amazonaws.com"
+                    },
+                    "Action": "sts:AssumeRole"
+                  }
+                ]
+              }
+              ```
+
+------
+            + Next, add the `iam:PassRole` permission to the IAM role.
+
+------
+#### [ JSON ]
+
+****  
+
+              ```json
+              {
+                "Version":"2012-10-17",		 	 	 
+                "Statement": [
+                  {
+                    "Effect": "Allow",
+                    "Action": [
+                      "iam:PassRole"
+                    ],
+                    "Resource": [
+                      "arn:aws:iam::{{111122223333}}:role/{{<encryption-role-name>}}"
+                    ]
+                  }
+                ]
+              }
+              ```
 
 ------
 
-   When you enable encryption, if you haven't specified an IAM role for AWS Glue to assume, the principal accessing the Data Catalog must have permissions to perform the following AWS KMS actions on the KMS key:
-   + `kms:DescribeKey`
-   + `kms:Decrypt`
-   + `kms:Encrypt`
-   + `kms:GenerateDataKey`
-   + `kms:CreateGrant`
+      1. When you enable encryption, if you haven't specified an IAM role for AWS Glue to assume, the principal accessing the Data Catalog must have permissions to perform the following AWS KMS actions on the KMS key:
+         + `kms:DescribeKey`
+         + `kms:Decrypt`
+         + `kms:Encrypt`
+         + `kms:GenerateDataKey`
+         + `kms:CreateGrant`
 
-   The following policy grants the principal the required permissions. The `kms:CreateGrant` action allows AWS Glue to encrypt and re-encrypt Data Catalog metadata and the search index in the background after the AWS KMS request completes. AWS Glue scopes the grant to the `glue_catalog_id` encryption context.
+         The following policy grants the principal the required permissions. The `kms:CreateGrant` action allows AWS Glue to encrypt and re-encrypt Data Catalog metadata and the search index in the background after the AWS KMS request completes. AWS Glue scopes the grant to the `glue_catalog_id` encryption context.
 
-   ```json
-   {
-       "Version": "2012-10-17",
-       "Statement": [
-           {
-               "Effect": "Allow",
-               "Action": "kms:DescribeKey",
-               "Resource": "arn:aws:kms:{{us-east-1}}:{{123456789012}}:key/{{1234abcd-12ab-34cd-56ef-1234567890ab}}"
-           },
-           {
-               "Effect": "Allow",
-               "Action": [
-                   "kms:Decrypt",
-                   "kms:Encrypt",
-                   "kms:GenerateDataKey"
-               ],
-               "Resource": "arn:aws:kms:{{us-east-1}}:{{123456789012}}:key/{{1234abcd-12ab-34cd-56ef-1234567890ab}}"
-           },
-           {
-               "Effect": "Allow",
-               "Action": "kms:CreateGrant",
-               "Resource": "arn:aws:kms:{{us-east-1}}:{{123456789012}}:key/{{1234abcd-12ab-34cd-56ef-1234567890ab}}",
-               "Condition": {
-                   "StringEquals": {
-                       "kms:EncryptionContext:glue_catalog_id": "{{123456789012}}"
-                   },
-                   "StringLike": {
-                       "kms:CallerAccount": "{{123456789012}}"
-                   },
-                   "Bool": {
-                       "kms:GrantIsForAWSResource": "true"
-                   }
-               }
-           }
-       ]
-   }
-   ```
+         ```json
+         {
+             "Version": "2012-10-17",
+             "Statement": [
+                 {
+                     "Effect": "Allow",
+                     "Action": "kms:DescribeKey",
+                     "Resource": "arn:aws:kms:{{us-east-1}}:{{123456789012}}:key/{{1234abcd-12ab-34cd-56ef-1234567890ab}}"
+                 },
+                 {
+                     "Effect": "Allow",
+                     "Action": [
+                         "kms:Decrypt",
+                         "kms:Encrypt",
+                         "kms:GenerateDataKey"
+                     ],
+                     "Resource": "arn:aws:kms:{{us-east-1}}:{{123456789012}}:key/{{1234abcd-12ab-34cd-56ef-1234567890ab}}"
+                 },
+                 {
+                     "Effect": "Allow",
+                     "Action": "kms:CreateGrant",
+                     "Resource": "arn:aws:kms:{{us-east-1}}:{{123456789012}}:key/{{1234abcd-12ab-34cd-56ef-1234567890ab}}",
+                     "Condition": {
+                         "StringEquals": {
+                             "kms:EncryptionContext:glue_catalog_id": "{{123456789012}}"
+                         },
+                         "StringLike": {
+                             "kms:CallerAccount": "{{123456789012}}"
+                         },
+                         "Bool": {
+                             "kms:GrantIsForAWSResource": "true"
+                         }
+                     }
+                 }
+             ]
+         }
+         ```
+
+   1. **AWS managed key (aws/glue)**: Semantic search and business context for assets in the catalog are not available with this key.
+
+      1. Select **I acknowledge that semantic search and business context will not be available**.
+
+        The AWS managed key (`aws/glue`) does not support search index encryption. After you save, semantic search and business context are not available until you switch to a customer managed key.
+
+   For more information, see [Encrypting semantic search and business context](#encrypt-context-search).
+
+1. Choose **Save**.
+
+After you save, the **Search index and business context encryption** section shows the encryption status and the AWS KMS key.
 
 ------
 #### [ AWS CLI ]
@@ -242,44 +260,38 @@ When you enable an IAM role to delegate KMS operations, you can no longer access
 | --- |
 |   The AWS KMS key must remain available in the AWS KMS key store for any objects that are encrypted with it in the Data Catalog. If you remove the key, the objects can no longer be decrypted. You might want this in some scenarios to prevent access to Data Catalog metadata.   | 
 
-## Encrypting Catalog assets with AWS KMS customer managed key
+## Encrypting semantic search and business context
 <a name="encrypt-context-search"></a>
 
-Supported catalog resources are automatically registered in your AWS Glue Data Catalog as assets. You add business context to these assets, which enables you to semantically search and filter on this metadata in AWS Glue. When you enable metadata encryption with a customer managed key, AWS Glue also encrypts the search index for your Data Catalog with your KMS key. No additional steps are required — AWS Glue enables search index encryption automatically as part of metadata encryption.
-
-If you previously enabled Data Catalog encryption with a customer managed key and your existing policy includes only `kms:Decrypt`, `kms:Encrypt`, and `kms:GenerateDataKey`, you must add the following permissions to support catalog assets and semantic search:
-+ `kms:DescribeKey` — required for key validation.
-+ `kms:CreateGrant` — allows AWS Glue to encrypt and re-encrypt the search index in the background. AWS Glue scopes the grant to the `glue_catalog_id` encryption context.
-
-For the full policy that includes these permissions, see [Enabling encryption](#enable-encryption). If you are setting up encryption for the first time, the policy in that section already includes all required permissions.
+If your Data Catalog is encrypted with a customer managed key, AWS Glue encrypts your assets, business context, and search index with the same key. To do this, AWS Glue needs access to your key. Until you give it access, assets, business context, and search aren't available. To make assets available in your catalog so that you can search them and add business context, see [Enabling auto-discovery in AWS Glue Data Catalog](catalog-auto-discovery.md).
 
 **Important**  
-Semantic search over Data Catalog assets does not support the AWS managed key (`aws/glue`). If your Data Catalog metadata is encrypted with `aws/glue`, search over that catalog is not available until you change the configuration to use a customer managed key or remove the configuration.
+If your Data Catalog is encrypted with the AWS managed key (`aws/glue`), you can't search assets or add business context to them. To do this, switch to a customer managed key or remove your encryption settings.
 
-Enabling metadata encryption is an asynchronous operation. AWS Glue accepts your request and then completes the encryption setup, including encryption of the existing search index. Enabling encryption for the first time could take some time depending on the size of your Data Catalog. During this time, the business context and search APIs return an error until the status is `Enabled`.
+**Setting up encryption**
 
-The following table describes the different encryption statuses for the Data Catalog asset metadata:
+How you give AWS Glue access to your key depends on whether your catalog already uses a customer managed key:
++ **If you're setting up a customer managed key now:** enable auto-discovery, and then set your customer managed key in your Data Catalog encryption settings by using `PutDataCatalogEncryptionSettings`.
++ **If your Data Catalog already uses a customer managed key:** enable auto-discovery, make sure that your policy includes `kms:DescribeKey` and `kms:CreateGrant`, and then save your Data Catalog encryption settings again. Older policies might not include these permissions.
+
+In both cases, AWS Glue validates the key and creates a KMS grant that lets AWS Glue use your key to encrypt your catalog data as it changes, without further action from you.
+
+AWS Glue finishes setting up encryption in the background, including encrypting your existing assets, business context, and search index. The first setup can take a while, depending on how many assets you have. Until the status is **Enabled**, the business context and search APIs return an error.
+
+**Permissions**
+
+AWS Glue makes its AWS KMS calls on behalf of the user or role that calls `PutDataCatalogEncryptionSettings`, or with your IAM service role if you configured one. That user, role, or service role needs the following permissions on the key:
 
 
-| Status | Description | 
+| Task | Permissions | 
 | --- | --- | 
-| Enabling | AWS Glue is setting up encryption. When you enable encryption for the first time, search is not available until setup completes. When you change from one customer managed key to another, search remains available. | 
-| Enabled | Encryption is complete. Your Data Catalog metadata is searchable. | 
-| Enabled (with errors) | Encryption is complete, and search is available, but AWS Glue could not process some metadata. The console displays the error messages. To retry the failed items, save your encryption settings again after fixing the errors. | 
-| Failed | Encryption could not be completed, and search is not available. Review the error message, correct the configuration, and save your encryption settings again with a customer managed key. | 
-| Disabling | AWS Glue is disabling encryption from the search index with your KMS key. | 
-| Disabled | Your Data Catalog metadata and search index are no longer encrypted with your KMS key. Business context and search APIs continue to work. | 
+| Set up encryption | `kms:DescribeKey` to validate the key, and `kms:CreateGrant` to create the grant. AWS Glue scopes the grant to the `glue_catalog_id` encryption context. | 
+| Change or remove the key, or disable auto-discovery | `kms:Decrypt` on the key that currently protects your data, in addition to the setup permissions | 
+| Add business context and search | `kms:Decrypt`, `kms:Encrypt`, and `kms:GenerateDataKey`, from the identity policy in [Enabling encryption](#enable-encryption). If you delegated AWS KMS operations to an IAM service role, the service role needs these permissions instead. | 
 
-When you change your Data Catalog encryption from one customer managed key to another, AWS Glue re-encrypts the search index with the new key. Search remains available while re-encryption is in progress. When you disable metadata encryption, AWS Glue removes your KMS key from the search index and the status changes to `Disabled`.
+For the full identity policy, see [Enabling encryption](#enable-encryption). If you're setting up encryption for the first time, that policy already includes all the required permissions.
 
-**Warning**  
-Do not disable, delete, or revoke access to the previous KMS key until the encryption status returns to `Enabled` (or `Disabled`, if you disabled encryption). If AWS Glue loses access to the previous key before the operation completes, it cannot decrypt the search index, the status changes to `Failed`, and search over your Data Catalog is not available.
-
-The principal that enables or changes metadata encryption must have the `kms:CreateGrant` permission described in [Enabling encryption](#enable-encryption). AWS Glue uses the `glue_catalog_id` encryption context (the value is your `catalogId`) in AWS KMS operations for the search index, consistent with [AWS Glue encryption context](#encryption-context). The AWS KMS calls that AWS Glue makes for the search index are recorded in AWS CloudTrail.
-
-The principal that accesses business context and search must also have access to the KMS key. If you have delegated AWS KMS operations to an IAM service role, the service role must have access to the KMS key instead.
-
-In addition to the identity policy, you must also add the following statement to your KMS key policy to allow AWS Glue to create grants for search index encryption. The `kms:GrantIsForAWSResource` condition limits the grant to AWS Glue, and the `glue_catalog_id` encryption context scopes it to your Data Catalog. To use the statement, replace the {{user input placeholders}} with your own information.
+You must also add the following statement to your key policy so that AWS Glue can create grants. The `kms:GrantIsForAWSResource` condition limits the grant to AWS Glue, and the `glue_catalog_id` encryption context scopes it to your Data Catalog. To use the statement, replace the {{user input placeholders}} with your own information.
 
 ```json
 {
@@ -304,12 +316,44 @@ In addition to the identity policy, you must also add the following statement to
 }
 ```
 
+AWS Glue uses the `glue_catalog_id` encryption context, with your catalog ID as the value, in every AWS KMS operation for this data, consistent with [AWS Glue encryption context](#encryption-context). AWS CloudTrail records these calls.
+
+**Encryption statuses**
+
+AWS Glue reports one encryption status for your assets, business context, and search index. The following table describes each status.
+
+
+| Status | Description | 
+| --- | --- | 
+| Not enabled | No customer managed key is configured, and encryption setup hasn't started. | 
+| Enabling | AWS Glue is setting up encryption or re-encrypting your assets, business context, and search index with a new key. During the first setup, assets, business context, and search aren't available until setup completes. During a key change, they remain available. | 
+| Enabled | Encryption is complete. If AWS Glue couldn't process some items, or a key change didn't complete, the response includes errors that describe what's incomplete. To retry, fix the errors and then save your encryption settings again. | 
+| Failed | AWS Glue couldn't set up encryption, for example because the key is the AWS managed key (`aws/glue`) or AWS Glue couldn't create a grant. Assets, business context, and search aren't available. Review the error message, correct the configuration, and then save your encryption settings again with a customer managed key. | 
+| Disabling | AWS Glue is removing your KMS key from your assets, business context, and search index. If removal fails, the status remains Disabling and the response includes errors. | 
+| Disabled | Your assets, business context, and search index are no longer encrypted with your KMS key. Assets, business context, and search continue to work. | 
+
+**Changing or removing the key, or disabling auto-discovery**
+
+Before AWS Glue moves your data off a key, it checks that the user or role making the change can decrypt with that key (`kms:Decrypt`). This makes sure that AWS Glue can still read your data before it re-encrypts it. The following table shows what happens when the check passes or fails.
+
+
+| What you do | If the check passes | If the check fails | 
+| --- | --- | --- | 
+| Change to another customer managed key | The change is applied to your Data Catalog resources, and AWS Glue also re-encrypts your assets, business context, and search index with the new key. AWS Glue then retires the grant on the previous key. Assets, business context, and search stay available while this happens. | The change is applied only to your Data Catalog resources, such as databases and tables. However, AWS Glue doesn't re-encrypt your assets, business context, and search index from the previous key. They stay on the previous key and aren't available until a user or role with `kms:Decrypt` permission on the previous key saves the encryption settings again. | 
+| Remove the key | The change is applied to your Data Catalog resources, and AWS Glue also re-encrypts your assets, business context, and search index with an AWS owned key. AWS Glue then retires the grant on your key. Assets, business context, and search stay available while this happens. | Your Data Catalog resources no longer use the key. However, your assets, business context, and search index stay encrypted with the key, and you can still search for assets and add business context. To finish removing the key, a user or role with `kms:Decrypt` permission on the key must save the encryption settings again. | 
+| Disable auto-discovery | Your assets, business context, and search index move off your key to an AWS owned key, and AWS Glue stops using your key. | Auto-discovery isn't disabled, and nothing changes. The call returns `AccessDeniedException`. Check that the key is enabled and that the caller, or your IAM service role if you configured one, has `kms:Decrypt` permission on the key. Then try again. | 
+
+**Warning**  
+Don't disable, delete, or revoke access to the previous key until the key change completes. If AWS Glue loses access to it first, it can't decrypt your assets, business context, and search index until access is restored.
+
 ## Monitoring your KMS keys for AWS Glue
 <a name="monitoring-keys"></a>
 
  When you use KMS keys with your Data Catalog resources, you can use AWS CloudTrail or Amazon CloudWatch Logs to track requests that AWS Glue sends to AWS KMS. AWS CloudTrail monitors and records KMS operations that AWS Glue calls to access data that’s encrypted by your KMS keys.
 
- The following examples are AWS CloudTrail events for the `Decrypt`, `GenerateDataKey`, `CreateGrant`, and `RetireGrant` operations. When you enable encryption with a customer managed key, AWS Glue creates a AWS KMS grant scoped to the `glue_catalog_id` encryption context so that it can encrypt and re-encrypt Data Catalog metadata in the background, and retires the grant when AWS Glue no longer needs it. 
+The following examples are AWS CloudTrail events for the `Decrypt`, `GenerateDataKey`, `CreateGrant`, and `RetireGrant` operations. When you enable auto-discovery and configure a customer managed key, AWS Glue creates an AWS KMS grant scoped to the `glue_catalog_id` encryption context. The grant lets AWS Glue encrypt and re-encrypt your assets, business context, and search index in the background. AWS Glue retires the grant when you change or remove the key, or disable auto-discovery.
+
+When you change or remove the key, or disable auto-discovery, you also see a `Decrypt` event made on your behalf. In this event, `userIdentity` is the calling principal with `invokedBy` set to `glue.amazonaws.com`, `requestParameters.dryRun` is `true`, and `errorCode` is `DryRunOperationException` with the message "The request would have succeeded, but the DryRun option is set." This event is the check that confirms the caller can use the key before AWS Glue re-encrypts this data. The check doesn't decrypt anything. If the caller doesn't have `kms:Decrypt`, the event shows `errorCode` as `AccessDenied`, and this data remains encrypted with your current key.
 
 ------
 #### [ Decrypt ]
@@ -544,6 +588,61 @@ AWS Glue retires the grant when AWS Glue no longer needs it, for example when yo
     "managementEvent": true,
     "recipientAccountId": "111122223333",
     "sharedEventID": "b46377d7-b3c3-4bfd-a257-722bd3f3411d",
+    "eventCategory": "Management"
+}
+```
+
+------
+#### [ Decrypt (permission check before a key change or disabling auto-discovery) ]
+
+```
+{
+    "eventVersion": "1.11",
+    "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLE:example-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/CatalogAdminRole/example-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+            "sessionIssuer": {
+                "type": "Role",
+                "principalId": "AROAEXAMPLE",
+                "arn": "arn:aws:iam::111122223333:role/CatalogAdminRole",
+                "accountId": "111122223333",
+                "userName": "CatalogAdminRole"
+            }
+        },
+        "invokedBy": "glue.amazonaws.com"
+    },
+    "eventTime": "2026-11-16T22:05:04Z",
+    "eventSource": "kms.amazonaws.com",
+    "eventName": "Decrypt",
+    "awsRegion": "us-west-2",
+    "sourceIPAddress": "glue.amazonaws.com",
+    "userAgent": "glue.amazonaws.com",
+    "errorCode": "DryRunOperationException",
+    "errorMessage": "The request would have succeeded, but the DryRun option is set.",
+    "requestParameters": {
+        "dryRunModifiers": ["IGNORE_CIPHERTEXT"],
+        "dryRun": true,
+        "keyId": "arn:aws:kms:us-west-2:111122223333:key/{{<key-id>}}",
+        "encryptionContext": {
+            "glue_catalog_id": "111122223333"
+        },
+        "encryptionAlgorithm": "SYMMETRIC_DEFAULT"
+    },
+    "responseElements": null,
+    "readOnly": true,
+    "resources": [
+        {
+            "accountId": "AWS Internal",
+            "type": "AWS::KMS::Key",
+            "ARN": "arn:aws:kms:us-west-2:111122223333:key/{{<key-id>}}"
+        }
+    ],
+    "eventType": "AwsApiCall",
+    "managementEvent": true,
+    "recipientAccountId": "111122223333",
     "eventCategory": "Management"
 }
 ```

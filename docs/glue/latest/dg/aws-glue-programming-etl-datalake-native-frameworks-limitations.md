@@ -19,7 +19,7 @@ Consider the following limitations before you use data lake frameworks with AWS 
 + `ALTER TABLE … RENAME TO` is not available for Apache Iceberg 0.13.1 for AWS Glue 3.0.
 
 ## Limitations for data lake format tables managed by Lake Formation permissions
-<a name="w2aac67c11c24c11c31c17b7"></a>
+<a name="w2aac71c11c24c11c31c17b7"></a>
 
 The data lake formats are integrated with AWS Glue ETL via Lake Formation permissions. Creating a DynamicFrame using `create_dynamic_frame` is not supported. For more information, see the following examples:
 + [Example: Read and write Iceberg table with Lake Formation permission control](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-etl-format-iceberg.html#aws-glue-programming-etl-format-iceberg-read-write-lake-formation-tables)

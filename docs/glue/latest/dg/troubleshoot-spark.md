@@ -15,7 +15,7 @@
  For your failed Spark jobs, Generative AI Troubleshooting analyzes the job metadata and the precise metrics and logs associated with the error signature of your job to generate a root cause analysis, and recommends specific solutions and best practices to help address job failures. 
 
 ## Setting up Generative AI Troubleshooting for Apache Spark for your jobs
-<a name="w2aac37c11c12c33c13"></a>
+<a name="w2aac41c11c12c33c13"></a>
 
 ### Configuring IAM permissions
 <a name="troubleshoot-spark-iam-permissions"></a>

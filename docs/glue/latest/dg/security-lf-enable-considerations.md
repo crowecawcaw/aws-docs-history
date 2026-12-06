@@ -17,12 +17,15 @@ Consider the following considerations and limitations when you use Lake Formatio
   + Write with Lake Formation granted permissions
   + Access control for nested columns
 + AWS Glue blocks functionalities that might undermine the complete isolation of system driver, including the following:
-  + UDTs, HiveUDFs, and any user-defined function that involves custom classes
+  + User-defined types (UDTs)
+  + Hive UDFs and other user-defined functions that use custom classes, unless they are Lake Formation-governed Hive UDFs or GenericUDFs declared in `--lakeformation-artifacts` (AWS Glue 6.1 and higher). For more information, see [Using Lake Formation-governed UDFs in AWS Glue](lake-formation-governed-udfs.md).
   + Custom data sources
   + Supply of additional jars for Spark extension, connector, or metastore
   + `ANALYZE TABLE` command
++ A job run or session can declare up to 10 governed UDFs, in the same AWS Region and partition as the job.
++ Revoking Lake Formation permissions on a governed UDF doesn't stop job runs or sessions that already loaded it. For more information, see [Using Lake Formation-governed UDFs in AWS Glue](lake-formation-governed-udfs.md).
 + To enforce access controls, `EXPLAIN PLAN` and DDL operations such as `DESCRIBE TABLE` don't expose restricted information.
-+ AWS Glue restricts access to system driver Spark logs on Lake Formation-enabled applications. Since the system driver runs with more access, events and logs that the system driver generates can include sensitive information. To prevent unauthorized users or code from accessing this sensitive data, AWS Glue disabled access to system driver logs. For troubleshooting, contact AWS support.
++ AWS Glue restricts access to system driver Spark logs on Lake Formation-enabled applications. Since the system driver runs with more access, events and logs that the system driver generates can include sensitive information, including output from governed UDFs. To access system logs for troubleshooting, see [Debugging fine-grained access control (FGAC) jobs and sessions](debugging-fgac-jobs-sessions.md).
 + If you registered a table location with Lake Formation, the data access path goes through the Lake Formation stored credentials regardless of the IAM permission for the AWS Glue job runtime role. If you misconfigure the role registered with table location, jobs submitted that use the role with S3 IAM permission to the table location will fail.
 + Writing to a Lake Formation table uses IAM permission rather than Lake Formation granted permissions. If your job runtime role has the necessary S3 permissions, you can use it to run write operations.
 

@@ -43,6 +43,7 @@
 +  **BASIC** – Most database connection types and existing AWS Glue connection types support basic authentication, which is a username and password. Previously, the naming of the keys in SecretsManager were connector specific and, for example, may have been user, username, userName, opensearch.net.http.auth.user, etc. This is where unified connections standardized basic authentication connection types on USERNAME and PASSWORD keys. 
 +  **OAUTH2** – The majority of newly launched SaaS connection types support OAuth2 protocol. 
 +  **CUSTOM** – A few connection types have some other authentication mechanism such as Google BigQuery where users are expected to provide the JSON which they get from Google BigQuery. 
++  **IAM** – For some connection types, such as Amazon Redshift, PostgreSQL, and Amazon DynamoDB, you can authenticate with your AWS Identity and Access Management (IAM) identity instead of a stored username and password. Connections that use IAM authentication don't store credentials in AWS Secrets Manager. The services that support a connection with IAM authentication depend on the connection type. For details, see the section for each connection type in [AWS Glue connection properties](connection-properties.md). 
 
 ## Considerations
 <a name="using-connectors-unified-connections-considerations"></a>

@@ -227,7 +227,7 @@ glueContext.write_dynamic_frame.from_jdbc_conf(
 ------
 
 ## Amazon Redshift connection option reference
-<a name="w2aac67c11c24b8c21c15"></a>
+<a name="w2aac71c11c24b8c21c15"></a>
 
 The basic connection options used for all AWS Glue JDBC connections to set up information like `url`, `user` and `password` are consistent across all JDBC types. For more information about standard JDBC parameters, see [JDBC connection option reference](aws-glue-programming-etl-connect-jdbc-home.md#aws-glue-programming-etl-connect-jdbc).
 

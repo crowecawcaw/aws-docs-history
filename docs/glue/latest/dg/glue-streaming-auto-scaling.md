@@ -27,7 +27,7 @@ To enable Auto Scaling From the AWS CLI for your job run, run `start-job-run` wi
     "Arguments": {
         "--enable-auto-scaling": "true"
     },
-    "WorkerType": "G.2X", // G.1X, G.2X, G.4X, G.8X, G.12X, G.16X, R.1X, R.2X, R.4X, and R.8X are supported for Auto Scaling Jobs
+    "WorkerType": "G.2X", // For streaming jobs with Auto Scaling, the supported worker types are G.1X and G.2X. On Glue 6.0 or later, the Graviton (arm64) worker types G.1X.GRAVITON and G.2X.GRAVITON are also supported.
     "NumberOfWorkers": 20, // represents Maximum number of workers
     ...other job run configurations...
 }

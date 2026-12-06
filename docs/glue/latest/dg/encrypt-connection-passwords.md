@@ -12,8 +12,8 @@ On the AWS Glue console, you can turn on this option on the **Data catalog setti
 
 1. Choose **Settings** in the navigation pane. 
 
-1. On the **Data catalog settings** page, select **Encrypt connection passwords**, and choose an AWS KMS key.
+1. On the **Catalog settings** page, select **Encrypt connection passwords**, and choose an AWS KMS key.
 **Important**  
-AWS Glue supports only symmetric customer master keys (CMKs). The **AWS KMS key** list displays only symmetric keys. However, if you select **Choose a AWS KMS key ARN**, the console lets you enter an ARN for any key type. Ensure that you enter only ARNs for symmetric keys.
+AWS Glue supports only symmetric encryption KMS keys. If you enter a key ARN, make sure that the ARN is for a symmetric encryption KMS key.
 
    For more information, see [Data Catalog settings](console-data-catalog-settings.md).

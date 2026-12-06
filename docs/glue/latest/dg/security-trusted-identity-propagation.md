@@ -1,49 +1,41 @@
 
 
-# Trusted Identity Propagation with AWS Glue ETL
+# Trusted identity propagation with AWS Glue ETL
 
-With IAM Identity Center, you can connect to identity providers (IdPs) and centrally manage access for users and groups across AWS analytics services. You can integrate identity providers such as Okta, Ping, and Microsoft Entra ID (formerly Azure Active Directory) with IAM Identity Center for users in your organization to access data using a single-sign on experience. IAM Identity Center also supports connecting additional third-party identity providers. 
+Trusted identity propagation (TIP) carries the identity of the user who runs a AWS Glue Spark ETL job or interactive session through AWS Glue to downstream services such as AWS Lake Formation, Amazon S3 Access Grants, and Amazon Redshift. Those services then authorize and audit access as the individual user rather than as a shared execution role. Trusted identity propagation is available with AWS Glue 5.0 and later. 
 
-With AWS Glue 5.0 and higher, you can propagate user-identities from IAM Identity Center to AWS Glue interactive sessions. AWS Glue Interactive Sessions will further propagate supplied identity to downstream services such as Amazon S3 Access Grants, AWS Lake Formation, and Amazon Redshift, enabling secure data access via user identity in these downstream services. 
+Users reach AWS Glue through one of two identity sources: IAM Identity Center, or IAM federation with a SAML or OIDC identity provider. This section describes trusted identity propagation for each source. 
 
 ## Overview
 <a name="security-trusted-identity-propagation-overview"></a>
 
- [Identity Center](https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html) is the recommended approach for workforce authentication and authorization on AWS for organizations of any size and type. With Identity Center, you can create and manage user identities in AWS, or connect your existing identity source, including Microsoft Active Directory, Okta, Ping Identity, JumpCloud, Google Workspace, and Microsoft Entra ID (formerly Azure AD). 
+Trusted identity propagation lets administrators of connected AWS services grant and audit access to service data based on each user's identity and attributes, such as group membership. AWS Glue propagates each user's identity from interactive sessions and Spark ETL jobs to downstream services such as AWS Lake Formation, Amazon S3 Access Grants, and Amazon Redshift. Those services then authorize and audit access as the individual user rather than as a shared execution role. 
 
-[ Trusted identity propagation](https://docs.aws.amazon.com/singlesignon/latest/userguide/trustedidentitypropagation-overview.html) is an IAM Identity Center feature that administrators of connected AWS services can use to grant and audit access to service data. Access to this data is based on user attributes such as group associations. Setting up trusted identity propagation requires collaboration between the administrators of connected AWS services and the IAM Identity Center administrators. 
+The two identity sources work as follows:
++ **IAM Identity Center** – Users sign in through IAM Identity Center. For this source, AWS Glue supports two experiences: the simplified experience for trusted identity propagation, which is recommended, and the legacy experience. For more information, see [Trusted identity propagation with IAM Identity Center](security-tip-idc.md).
++ **IAM federation** – Users federate into AWS through a SAML or OIDC identity provider. An IAM administrator configures trusted identity propagation on the identity provider. For this source, IAM Identity Center is optional and is used only for group-based access. For more information, see [Trusted identity propagation with IAM federation](security-tip-federation.md) and [Trusted identity propagation for IAM federation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip.html).
 
 ## Features and benefits
 <a name="security-trusted-identity-propagation-features"></a>
 
-The AWS Glue interactive sessions integration with IAM Identity Center [ Trusted identity propagation ](https://docs.aws.amazon.com/singlesignon/latest/userguide/trustedidentitypropagation-overview.html) provides the following benefits:
-+ The ability to enforce table-level authorization and fine grained access control with Identity Center identities on Lake Formation managed AWS Glue data catalog tables.
-+ The ability to enforce authorization with Identity Center identities on Amazon Redshift clusters.
-+ Enables end to end tracking of user actions for auditing.
-+ The ability to enforce Amazon S3 prefix-level authorization with Identity Center identities on Amazon S3 Access Grants-managed Amazon S3 prefixes.
+The AWS Glue interactive sessions and jobs integration with [ trusted identity propagation ](https://docs.aws.amazon.com/singlesignon/latest/userguide/trustedidentitypropagation-overview.html) provides the following benefits. The simplified experience for TIP applies per-user fine-grained access control and auditing to both interactive sessions and jobs, and supports either IAM Identity Center or IAM federation:
++ The ability to enforce table-level authorization and fine-grained access control with propagated user identities on Lake Formation managed AWS Glue data catalog tables.
++ The ability to enforce authorization with propagated user identities on Amazon Redshift clusters.
++ The ability to track user actions from end to end for auditing.
++ The ability to enforce Amazon S3 prefix-level authorization with propagated user identities on Amazon S3 Access Grants-managed Amazon S3 prefixes.
++ The ability to apply per-user fine-grained access control and auditing to both AWS Glue interactive sessions and jobs with the simplified experience for TIP.
 
 ## Use cases
 <a name="security-trusted-identity-propagation-use-cases"></a>
 
 **Interactive Data Exploration and Analysis**  
- Data engineers use their corporate identities to seamlessly access and analyze data across multiple AWS accounts. Through SageMaker Studio, they launch interactive Spark sessions via AWS Glue ETL, connecting to various data sources including Amazon S3 and the AWS Glue Data Catalog. As engineers explore datasets, Spark enforces fine-grained access controls defined in Lake Formation based on their identities, ensuring they can only view authorized data. All queries and data transformations are logged with the user's identity, creating a clear audit trail. This streamlined approach enables rapid prototyping of new analytics products while maintaining strict data governance across client environments. 
+ Data engineers use their corporate identities to seamlessly access and analyze data across multiple AWS accounts. Through SageMaker Studio, they launch interactive Spark sessions through AWS Glue ETL, connecting to various data sources including Amazon S3 and the AWS Glue Data Catalog. As engineers explore datasets, Spark enforces fine-grained access controls defined in Lake Formation based on their identities, ensuring they can only view authorized data. All queries and data transformations are logged with the user's identity, creating a clear audit trail. This streamlined approach enables rapid prototyping of new analytics products while maintaining strict data governance across client environments. 
 
 **Data Preparation and Feature Engineering**  
  Data scientists from multiple research teams collaborate on complex projects using a unified data platform. They log into SageMaker Studio with their corporate credentials, immediately accessing a vast, shared data lake that spans multiple AWS accounts. As they begin feature engineering for new machine learning models, Spark sessions launched through AWS Glue ETL enforce Lake Formation's column and row-level security policies based on their propagated identities. Scientists can efficiently prepare data and engineer features using familiar tools, while compliance teams have assurance that every data interaction is automatically tracked and audited. This secure, collaborative environment accelerates research pipelines while maintaining the strict data protection standards required in regulated industries. 
 
-## How it works
-<a name="security-trusted-identity-propagation-how-it-works"></a>
-
-![Architecture diagram showing AWS Glue Interactive Sessions workflow. A user logs into client-facing applications (SageMaker Unified Studio, or custom applications) through IAM Identity Center. The user's identity is propagated to AWS Glue Interactive Sessions, which connects to access control services including IAM Identity Center, AWS Lake Formation, AWS Glue Data Catalog, and Amazon S3 Access Grant, before finally accessing S3 Storage.](https://docs.aws.amazon.com/glue/latest/dg/images/GlueISSMAI.png)
-
-
- A user logs into client-facing applications (SageMaker AI, or custom applications) using their corporate identity through IAM Identity Center. This identity is then propagated through the entire data access pipeline. 
-
- The authenticated user launches AWS AWS Glue Interactive Sessions, which serve as the compute engine for data processing. These sessions maintain the user's identity context throughout the workflow. 
-
- AWS Lake Formation and the AWS Glue Data Catalog work together to enforce fine-grained access controls. Lake Formation applies security policies based on the user's propagated identity, while Amazon S3 Access Grant provides additional permission layers, ensuring users can only access data they're authorized to view. 
-
- Finally, the system connects to Amazon S3 Storage where the actual data resides. All access is governed by the combined security policies, maintaining data governance while enabling interactive data exploration and analysis. This architecture enables secure, identity-based data access across multiple AWS services while maintaining a seamless user experience for data scientists and engineers working with large datasets. 
+**User-started job processing**  
+ A user can start an AWS Glue Spark ETL job run directly or through SageMaker Unified Studio. In both cases, AWS Glue propagates the user's corporate identity to downstream services such as Lake Formation, the AWS Glue Data Catalog, and Amazon S3 Access Grants. The job reads and writes only the data that the user is authorized to access. AWS Glue records every action the job takes under the user's identity, creating a complete audit trail. Job runs that a schedule or a trigger starts do not carry a user identity; they run with the execution role. 
 
 ## Integrations
 <a name="security-trusted-identity-propagation-integrations"></a>
@@ -55,14 +47,16 @@ The following AWS managed client-facing applications support trusted identity pr
 + [Sagemaker Unified Studio](https://aws.amazon.com/sagemaker/unified-studio/)
 + [Amazon SageMaker AI](https://aws.amazon.com/sagemaker-ai/)
 
+With the simplified experience for trusted identity propagation, SageMaker Unified Studio can also drive AWS Glue jobs, not only interactive sessions. For more information, see [Simplified experience for trusted identity propagation (recommended)](security-tip-simplified.md).
+
 **Sagemaker Unified Studio**  
 To use trusted identity propagation with Sagemaker Unified Studio:
 
 1. Set up Sagemaker Unified Studio project with trusted identity propagation enabled as the client-facing development environment. 
 
-1. Set up [ Lake Formation](https://docs.aws.amazon.com/en_us/singlesignon/latest/userguide/tip-tutorial-lf.html) to enable fine-grained access control for AWS Glue tables based on the user or group in IAM Identity Center.
+1. Set up [ Lake Formation](https://docs.aws.amazon.com/singlesignon/latest/userguide/tip-tutorial-lf.html) to enable fine-grained access control for AWS Glue tables based on the user or group in IAM Identity Center.
 
-1. [Set up Amazon S3 Access Grants ](https://docs.aws.amazon.com/en_us/singlesignon/latest/userguide/tip-tutorial-s3.html) to enable temporary access to the underlying data locations in Amazon S3.
+1. [Set up Amazon S3 Access Grants ](https://docs.aws.amazon.com/singlesignon/latest/userguide/tip-tutorial-s3.html) to enable temporary access to the underlying data locations in Amazon S3.
 
 1. Open Sagemaker Unified Studio JupyterLab IDE space and select AWS Glue as compute for notebook execution.
 

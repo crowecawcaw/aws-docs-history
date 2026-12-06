@@ -11,7 +11,7 @@ Admins should create usage profiles and then assign them to the various users. W
 
  Once a parameter is configured, all other parameters are optional. Parameters that can be customized for jobs or interactive sessions are: 
 +  **Number of workers** – restrict the number of workers to avoid excessive use of compute resources. You can set a default, minimum, and maximum value. The minimum is 1. 
-+  **Worker type** – restrict the relevant worker types for your workloads. You can set a default type and allow worker types for a user profile. 
++  **Worker type** – restrict the relevant worker types for your workloads. You can set a default type and allow worker types for a user profile. On AWS Glue version 6.0 or later, you can also set or allow worker types that run on the arm64 architecture using AWS Graviton workers, which use a `.GRAVITON` suffix (for example, `G.1X.GRAVITON`). 
 +  **Timeout** – define the maximum time a job or interactive session can run and consume resources before it is terminated. Set up timeout values to avoid long-running jobs.
 
   You can set a default, minimum, and maximum value in minutes. The minimum is 1 (minute). While the AWS Glue default time out is 2880 minutes, you can set any default value in the usage profile.

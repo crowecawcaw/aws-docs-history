@@ -4,6 +4,8 @@
 
 User background sessions enable long-running analytics and machine learning workloads to continue even after the user has logged off from their notebook interface. This capability is implemented through AWS Glue's trusted identity propagation feature. The following page explains the configuration options and behaviors for user background sessions. 
 
+This page describes user background sessions for the legacy experience for TIP. For background sessions with the simplified experience for TIP, which require no configuration, see [Background sessions](security-tip-simplified-using.md#security-tip-simplified-background-sessions). 
+
 **Note**  
 User background sessions apply to AWS Glue interactive sessions initiated through notebook interfaces like SageMaker Unified Studio. Enabling or disabling this feature affects only new interactive sessions; existing active sessions are not impacted. 
 

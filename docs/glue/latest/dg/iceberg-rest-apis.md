@@ -52,7 +52,7 @@ For more information, see [Lake Formation permissions reference](https://docs.aw
 + You can specify only a single-level namespace in the REST path parameter. For more in formation, see the [Namespace path parameter](connect-glu-iceberg-rest.md#ns-path-param) section.
 
 ## UpdateNamespaceProperties
-<a name="w2aac20c31c16c25c13"></a>
+<a name="w2aac20c37c16c25c13"></a>
 
 
 **General information**  

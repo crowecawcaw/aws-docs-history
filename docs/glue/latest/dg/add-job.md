@@ -35,6 +35,7 @@ AWS Glue version determines the versions of Apache Spark and Python that are ava
   <tr><th>AWS Glue version</th><th>Supported Spark and Python versions</th></tr>
 </thead>
 <tbody>
+  <tr><td>6.1</td><td> <ul><li> Spark 4.1.3 </li><li> Python 3.14 </li></ul> </td></tr>
   <tr><td>6.0</td><td> <ul><li> Spark 4.1.1 </li><li> Python 3.13 </li></ul> </td></tr>
   <tr><td>5.1</td><td> <ul><li> Spark 3.5.6 </li><li> Python 3.11 </li></ul> </td></tr>
   <tr><td>5.0</td><td> <ul><li> Spark 3.5.4 </li><li> Python 3.11 </li></ul> </td></tr>
@@ -63,6 +64,7 @@ The resources available on AWS Glue workers are measured in DPUs. A DPU is a rel
 + **R.2X** – When you choose this type, you also provide a value for **Number of workers**. Each worker maps to 2 DPU with memory-optimized configuration. We recommend this worker type for memory-intensive workloads that frequently encounter out-of-memory errors or require high memory-to-CPU ratios. 
 + **R.4X** – When you choose this type, you also provide a value for **Number of workers**. Each worker maps to 4 DPU with memory-optimized configuration. We recommend this worker type for large memory-intensive workloads that frequently encounter out-of-memory errors or require high memory-to-CPU ratios. 
 + **R.8X** – When you choose this type, you also provide a value for **Number of workers**. Each worker maps to 8 DPU with memory-optimized configuration. We recommend this worker type for very large memory-intensive workloads that frequently encounter out-of-memory errors or require high memory-to-CPU ratios. 
++ **AWS Graviton (arm64) workers** – On AWS Glue version 6.0 or later, the G and R worker types can also run on the arm64 architecture using AWS Graviton workers by adding a `.GRAVITON` suffix to the worker type (for example, `G.2X.GRAVITON`). For more information, see [AWS Graviton (arm64) workers](worker-types.md#graviton-worker-types). 
 **Worker Type Specifications**  
 The following table provides detailed specifications for all available G worker types:  
 

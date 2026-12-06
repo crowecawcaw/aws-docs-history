@@ -32,7 +32,7 @@
  You can use the `detect()` API to identify AWS Managed PII types and custom entity types. A new column is automatically created with the detection result. The `classifyColumns()` API returns a map where keys are column names and values are list of detected entity types. `SampleFraction` indicates the fraction of the data to sample when scanning for PII entities whereas `ThresholdFraction` indicates the fraction of the data that must be met in order for a column to be identified as PII data. 
 
 ### Row-level detection
-<a name="w2aac67c11c24c19b9c11"></a>
+<a name="w2aac71c11c24c19b9c11"></a>
 
  In the example, the job is performing the following actions using the `detect()` and `classifyColumns()` APIs: 
 +  reading data from an Amazon S3 bucket and turns it into a dynamicFrame 
@@ -69,7 +69,7 @@
 ```
 
 ### Row-level detection with fine-grained actions
-<a name="w2aac67c11c24c19b9c15"></a>
+<a name="w2aac71c11c24c19b9c15"></a>
 
  In the example, the job is performing the following actions using the `detect()` APIs: 
 +  reading data from an Amazon S3 bucket and turns it into a dynamicFrame 
@@ -145,7 +145,7 @@ object GlueApp {
 ```
 
 ### Column-level detection
-<a name="w2aac67c11c24c19b9c19"></a>
+<a name="w2aac71c11c24c19b9c19"></a>
 
  In the example, the job is performing the following actions using the `classifyColumns()`APIs: 
 +  reading data from an Amazon S3 bucket and turns it into a dynamicFrame 

@@ -101,15 +101,19 @@ The following example workflow highlights the options to configure when you use 
 
 ------
 
-1. On the AWS Glue console, choose **Settings** in the navigation pane.
+1. On the AWS Glue console, in the navigation pane, under **Data Catalog**, choose **Catalog settings**.
 
-   1. On the **Data catalog settings** page, encrypt your Data Catalog by selecting **Metadata encryption**. This option encrypts all the objects in the Data Catalog with the AWS KMS key that you choose.
+   1. On the **Catalog settings** page, choose the **Encryption** tab.
 
-   1.  For **AWS KMS key**, choose **aws/glue**. You can also choose a AWS KMS key that you created.
+   1. Under **Encryption options**, encrypt your Data Catalog by selecting **Metadata encryption**. This option encrypts all the objects in the Data Catalog with the AWS KMS key that you choose.
+
+   1. For **Key type**, choose **Customer managed key** or **AWS managed key (aws/glue)**. Semantic search and business context require a customer managed key. If you choose a customer managed key, for **AWS KMS key for metadata encryption**, choose an AWS KMS key that you created.
+
+   1. Choose **Save**.
 **Important**  
-AWS Glue supports only symmetric customer master keys (CMKs). The **AWS KMS key** list displays only symmetric keys. However, if you select **Choose a AWS KMS key ARN**, the console lets you enter an ARN for any key type. Ensure that you enter only ARNs for symmetric keys.
+AWS Glue supports only symmetric encryption KMS keys. If you enter a key ARN, make sure that the ARN is for a symmetric encryption KMS key.
 
-   When encryption is enabled, the client that is accessing the Data Catalog must have AWS KMS permissions. 
+   When encryption is enabled, the client that is accessing the Data Catalog must have AWS KMS permissions. For more information, see [Enabling encryption](encrypt-glue-data-catalog.md#enable-encryption).
 
 1. In the navigation pane, choose **Security configurations**. A security configuration is a set of security properties that can be used to configure AWS Glue processes. Then choose **Add security configuration**. In the configuration, choose any of the following options: 
 
@@ -117,7 +121,7 @@ AWS Glue supports only symmetric customer master keys (CMKs). The **AWS KMS key*
 
    1. Select **CloudWatch logs encryption**, and choose a CMK. (Ensure that the user has permission to use this key). For more information, see [Encrypt Log Data in CloudWatch Logs Using AWS KMS](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/encrypt-log-data-kms.html) in the *AWS Key Management Service Developer Guide*.
 **Important**  
-AWS Glue supports only symmetric customer master keys (CMKs). The **AWS KMS key** list displays only symmetric keys. However, if you select **Choose a AWS KMS key ARN**, the console lets you enter an ARN for any key type. Ensure that you enter only ARNs for symmetric keys.
+AWS Glue supports only symmetric encryption KMS keys. If you enter a key ARN, make sure that the ARN is for a symmetric encryption KMS key.
 
    1. Choose **Advanced properties**, and select **Job bookmark encryption**. For the **AWS KMS key**, choose **aws/glue** (ensure that the user has permission to use this key). This enables encryption of job bookmarks written to Amazon S3 with the AWS Glue AWS KMS key.
 

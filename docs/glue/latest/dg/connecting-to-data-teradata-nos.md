@@ -55,7 +55,7 @@ To connect to Teradata NOS from AWS Glue, you will need to create and store your
 <a name="reading-from-teradata-nos-tables"></a>
 
 ### Prerequisites:
-<a name="w2aac67c11c24b8c41c17b3"></a>
+<a name="w2aac71c11c24b8c41c17b3"></a>
 +  A Teradata table you would like to read from. You will need the table name, {{tableName}}. 
 +  The Teradata environment has write access to the Amazon S3 path specified by `staging_fs_url` option, {{stagingFsUrl}}. 
 +  The IAM role associated with AWS Glue job has write access to the Amazon S3 location specified by `staging_fs_url` option. 

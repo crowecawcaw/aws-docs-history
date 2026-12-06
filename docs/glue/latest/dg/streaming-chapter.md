@@ -82,7 +82,7 @@ AWS Glue Streaming supports a variety of data targets such as:
 ## Enabling real-time mode for streaming jobs
 <a name="glue-streaming-real-time-mode"></a>
 
- Real-time mode (RTM) is a new execution model for Spark Structured Streaming available in AWS Glue 6.0. RTM reduces end-to-end latency from seconds or minutes to sub-second. Real-time mode applies only to Spark Structured Streaming jobs. It does not apply to legacy Spark Streaming (DStreams) or other job types. 
+ Real-time mode (RTM) is a new execution model for Spark Structured Streaming available in AWS Glue 6.0 and later. RTM reduces end-to-end latency from seconds or minutes to sub-second. Real-time mode applies only to Spark Structured Streaming jobs. It does not apply to legacy Spark Streaming (DStreams) or other job types. 
 
  RTM uses `Trigger.RealTime`. Tasks run continuously within a batch window (default 5 minutes) and process records as they arrive, rather than accumulating data across intervals. This differs from the default micro-batch model, where `forEachBatch`/`Trigger.ProcessingTime` polls, processes, commits, and restarts tasks each interval. 
 
@@ -93,11 +93,11 @@ RTM requires an explicit opt-in through a job argument. If there are not enough 
 <a name="glue-streaming-rtm-prerequisites"></a>
 
 Before you enable real-time mode, confirm that your job meets the following requirements:
-+ AWS Glue version 6.0
++ AWS Glue version 6.0 and later
 + Job must use Spark Structured Streaming. Real-time mode does not apply to legacy Spark Streaming (DStreams) or other job types.
 + Job type must be Spark Streaming (`gluestreaming` command)
 + Job language must be Scala (`--job-language scala`). PySpark RTM support is not available until Spark 4.2.
-+ Kafka source only. Amazon Kinesis is not supported for RTM in AWS Glue 6.0.
++ Kafka source only. Amazon Kinesis is not supported for RTM in AWS Glue 6.0 and later.
 + Stateless operations only (select, filter, project, map). Stateful operations such as aggregations, joins, deduplication, and windowed operations are not supported.
 + Output mode must be Update. Append mode is not supported with RTM.
 + Auto-scaling is not compatible with real-time mode. Do not enable auto-scaling for RTM jobs. Configure a fixed number of workers sufficient to cover all Kafka partitions in your source topic.
@@ -147,7 +147,7 @@ You enable real-time mode by setting the `--enable-real-time-mode` job argument 
 
 1. Choose the **Job details** tab.
 
-1. For **Glue version**, choose **Glue 6.0**. For **Type**, choose **Spark Streaming**.
+1. For **Glue version**, choose **Glue 6.0** or later. For **Type**, choose **Spark Streaming**.
 
 1. Scroll to the **Job parameters** section.
 
@@ -274,7 +274,7 @@ No auto-scaling
 Do not enable auto-scaling for real-time mode jobs. Auto-scaling is not compatible with RTM and introduces latency that counteracts the low-latency benefits. Provision a fixed number of workers equal to or greater than the number of Kafka partitions in your source topic.
 
 Kafka only  
-Amazon Kinesis source does not support RTM in AWS Glue 6.0.
+Amazon Kinesis source does not support RTM in AWS Glue 6.0 and later.
 
 Scala only  
 PySpark is not supported for RTM until Spark 4.2.

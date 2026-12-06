@@ -362,3 +362,4 @@ The API uses the following regular expressions to define what is valid content f
 + Custom string pattern \#80 – "`ja-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}`"
 + Custom string pattern \#81 – "`[a-z0-9]([a-z0-9_]*[a-z0-9])?`"
 + Custom string pattern \#82 – "`^[a-zA-Z0-9_-]+$`"
++ Custom string pattern \#83 – "`^[a-z0-9]+$`"

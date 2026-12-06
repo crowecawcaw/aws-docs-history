@@ -23,6 +23,8 @@ The Schema registry allows disparate systems to share a schema for serialization
 + [Quotas of the Schema Registry](#schema-registry-quotas)
 + [How the schema registry works](schema-registry-works.md)
 + [Getting started with schema registry](schema-registry-gs.md)
++ [Discovering AWS Glue Schema Registry assets in AWS Glue Data Catalog](schema-registry-discovery.md)
++ [AWS Glue Schema Registry system tables](schema-registry-system-tables.md)
 
 ## Schemas
 <a name="schema-registry-schemas"></a>

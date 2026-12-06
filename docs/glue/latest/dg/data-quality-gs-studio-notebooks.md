@@ -11,7 +11,7 @@ The dataset that you use in this example consists of Medicare Provider payment d
 After downloading the data, we modified the dataset to introduce a couple of erroneous records at the end of the file. This modified file is located in a public Amazon S3 bucket at `s3://awsglue-datasets/examples/medicare/Medicare_Hospital_Provider.csv`. 
 
 ## Prerequisites
-<a name="w2aac49c54c14"></a>
+<a name="w2aac53c54c14"></a>
 +  AWS Glue role with Amazon S3 permission to write to your destination Amazon S3 bucket 
 +  A new notebook (see [Getting started with notebooks in AWS Glue Studio](https://docs.aws.amazon.com/glue/latest/ug/notebook-getting-started.html)) 
 

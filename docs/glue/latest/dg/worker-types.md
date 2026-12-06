@@ -14,6 +14,8 @@ AWS Glue offers two main categories of worker types:
 + **G Worker Types**: General-purpose compute workers optimized for standard ETL workloads
 + **R Worker Types**: Memory-optimized workers designed for memory-intensive Spark applications
 
+On AWS Glue version 6.0 or later, the G and R worker types can also run on the arm64 architecture using **AWS Graviton workers**. For more information, see [AWS Graviton (arm64) workers](#graviton-worker-types).
+
 ### Data Processing Units (DPUs)
 <a name="data-processing-units"></a>
 
@@ -84,6 +86,22 @@ The resources available on AWS Glue workers are measured in DPUs. A DPU is a rel
 + Wait a few minutes and then submit your job again.
 + Submit a new job with a reduced number of workers.
 + Submit a new job using a different worker type or size.
+
+## AWS Graviton (arm64) workers
+<a name="graviton-worker-types"></a>
+
+On AWS Glue version 6.0 or later, you can run Spark jobs on the arm64 architecture using AWS Graviton workers. The G and R worker types run on either x86 or AWS Graviton (arm64) workers. To use Graviton, add a `.GRAVITON` suffix to the worker type (for example, `G.1X.GRAVITON`); the worker provides the same DPU, vCPU, memory, and disk resources as the same worker type on x86.
+
+The following worker types are available on AWS Graviton workers:
++ **G worker types**: `G.1X.GRAVITON`, `G.2X.GRAVITON`, `G.4X.GRAVITON`, `G.8X.GRAVITON`, `G.12X.GRAVITON`, and `G.16X.GRAVITON`
++ **R worker types**: `R.1X.GRAVITON`, `R.2X.GRAVITON`, `R.4X.GRAVITON`, and `R.8X.GRAVITON`
+
+As with the standard worker types, streaming jobs support only the smaller worker types. On Graviton, streaming jobs support `G.1X.GRAVITON` and `G.2X.GRAVITON`; the larger G worker types and all R worker types on Graviton are for AWS Glue Spark (batch) jobs.
+
+**Note**  
+The `.GRAVITON` suffix is required to run on the arm64 architecture. Without it, a worker type (for example, `R.1X`) runs on the x86 architecture. Before you run on Graviton, make sure any native libraries your job depends on are compatible with the arm64 architecture.
+
+AWS Graviton workers are supported on AWS Glue version 6.0 or later. Availability can vary by AWS Region and account.
 
 ## Worker type specifications table
 <a name="worker-type-specifications"></a>

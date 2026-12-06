@@ -29,9 +29,9 @@ The following is a high-level overview of how AWS Glue gets access to data prote
 
 1. AWS Glue sends the job to a user driver and runs the job in the user profile. The user driver runs a lean version of Spark that has no ability to launch tasks, request executors, access S3 or the Glue Catalog. It builds a job plan.
 
-1. AWS Glue sets up a second driver called the system driver and runs it in the system profile (with a privileged identity). AWS Glue sets up an encrypted TLS channel between the two drivers for communication. The user driver uses the channel to send the job plans to the system driver. The system driver does not run user-submitted code. It runs full Spark and communicates with S3, and the Data Catalog for data access. It request executors and compiles the Job Plan into a sequence of execution stages. 
+1. AWS Glue sets up a second driver called the system driver and runs it in the system profile (with a privileged identity). AWS Glue sets up an encrypted TLS channel between the two drivers for communication. The user driver uses the channel to send the job plans to the system driver. The system driver does not run code supplied directly in the submitted job. It runs full Spark and communicates with S3, and the Data Catalog for data access. It request executors and compiles the Job Plan into a sequence of execution stages. 
 
-1. AWS Glue then runs the stages on executors with the user driver or system driver. User code in any stage is run exclusively on user profile executors.
+1. AWS Glue then runs the stages on executors with the user driver or system driver. Code that your job calls directly, including a direct Spark SQL call to a governed UDF, runs on user profile executors. For more information, see [Using Lake Formation-governed UDFs in AWS Glue](lake-formation-governed-udfs.md).
 
 1. Stages that read data from Data Catalog tables protected by AWS Lake Formation or those that apply security filters are delegated to system executors.
 
@@ -115,6 +115,8 @@ The following is an example policy of how to provide IAM permissions to access a
 ```
 
 ------
+
+If the job declares Lake Formation-governed UDFs, also allow `glue:GetUserDefinedFunction` and `lakeformation:GetTemporaryGlueFunctionCredentials`, which the user driver uses to download the UDF's JARs. For more information, see [Using Lake Formation-governed UDFs in AWS Glue](lake-formation-governed-udfs.md).
 
 ## Setting up Lake Formation permissions for job runtime role
 <a name="security-lf-enable-set-up-grants-for-role"></a>

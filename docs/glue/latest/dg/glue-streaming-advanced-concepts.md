@@ -7,7 +7,7 @@
  In this topic, we will explore advanced streaming concepts and capabilities of AWS Glue Streaming. 
 
 ## Time considerations when processing streams
-<a name="w2aac41c27b9"></a>
+<a name="w2aac45c27b9"></a>
 
  There are four notions of time when processing streams: 
 
@@ -114,7 +114,7 @@
  Based on the above aggregation, you can see the 10 minute window sliding every 5 minutes,summed by transaction amount. The anomaly is detected in the 17:10 - 17:20 window where there is an outlier, which is a transaction for $150 in Australia. AWS Glue can detect this anomaly and push an alarm-event with the offending key to an SNS topic using boto3. Further a Lambda function can subscribe to this topic and take action. 
 
 #### Process data in a sliding window
-<a name="w2aac41c27c13c15c17"></a>
+<a name="w2aac45c27c13c15c17"></a>
 
  The `group-by` clause and the window function is used to implement the sliding window as shown below. 
 
@@ -145,7 +145,7 @@ grouped_df = parsed_df \
  The first check-in occurred at event\_time=17:02. The aggregation event-time-window will start at 17:02. This aggregation will continue as long as we receive events within 15 minute duration. In the above example, the last event we received was at 17:15 and then for the next 15 minutes there were no events. As a result, Spark closed that event-time-window at 17:15\+15min = 17:30 and set it as 17:02 - 17:30. It started a new event-time-window at 17:47 when it received a new check-in data event. 
 
 #### Process data in a session window
-<a name="w2aac41c27c13c19c13"></a>
+<a name="w2aac45c27c13c19c13"></a>
 
  The `group-by` clause and the window function is used to implement the sliding window. 
 
@@ -186,7 +186,7 @@ Watermark Boundary = Max(Event Time) - Watermark Threshold
 ```
 
 ### Using watermarks in AWS Glue
-<a name="w2aac41c27c17c19"></a>
+<a name="w2aac45c27c17c19"></a>
 
  Spark will not emit or write the data to the external sink until the watermark boundary is passed. To implement a watermark in AWS Glue, see the example below. 
 

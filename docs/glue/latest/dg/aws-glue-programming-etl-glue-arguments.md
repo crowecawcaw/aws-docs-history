@@ -12,7 +12,7 @@ When creating a AWS Glue job, you set some standard fields, such as `Role` and `
 
 
 ## Setting job parameters
-<a name="w2aac37c11b8c11"></a>
+<a name="w2aac41c11b8c11"></a>
 
 You can configure a job through the console on the **Job details** tab, under the **Job Parameters** heading. You can also configure a job through the AWS CLI by setting `DefaultArguments` or `NonOverridableArguments` on a job, or setting `Arguments` on a job run. Arguments set on the job will be passed in every time the job is run, while arguments set on the job run will only be passed in for that individual run. 
 
@@ -23,7 +23,7 @@ $ aws glue start-job-run --job-name "CSV to CSV" --arguments='--scriptLocation="
 ```
 
 ## Accessing job parameters
-<a name="w2aac37c11b8c13"></a>
+<a name="w2aac41c11b8c13"></a>
 
 When writing AWS Glue scripts, you may want to access job parameter values to alter the behavior of your own code. We provide helper methods to do so in our libraries. These methods resolve job run parameter values that override job parameter values. When resolving parameters set in multiple places, job `NonOverridableArguments` will override job run `Arguments`, which will override job `DefaultArguments`.
 
@@ -143,7 +143,8 @@ For more information, see [Using the EMRFS S3-optimized Committer](https://docs.
 When set to `true`, turns on the feature to use the Spark UI to monitor and debug AWS Glue ETL jobs.
 
 **`--executor-cores`**  
-Number of spark tasks that can run in parallel. This option is supported on AWS Glue 3.0\+. The value should not exceed 2x the number of vCPUs on the worker type, which is 8 on `G.1X`, 16 on `G.2X`, 32 on `G.4X`, 64 on `G.8X`, 96 on `G.12X`, 128 on `G.16X`, and 8 on `R.1X`, 16 on `R.2X`, 32 on `R.4X`, 64 on `R.8X`. You should exercise caution while updating this configuration as it could impact job performance because increased task parallelism causes memory, disk pressure as well as it could throttle the source and target systems (for example: it would cause more concurrent connections on Amazon RDS).
+Number of spark tasks that can run in parallel. This option is supported on AWS Glue 3.0\+. The value should not exceed 2x the number of vCPUs on the worker type, which is 8 on `G.1X`, 16 on `G.2X`, 32 on `G.4X`, 64 on `G.8X`, 96 on `G.12X`, 128 on `G.16X`, and 8 on `R.1X`, 16 on `R.2X`, 32 on `R.4X`, 64 on `R.8X`. On AWS Glue version 6.0 or later, the same worker types on AWS Graviton workers (for example, `G.1X.GRAVITON`) have the same vCPU counts as on x86, so the same limit applies.  
+Exercise caution when you update this configuration, because it can affect job performance. Increased task parallelism causes memory and disk pressure, and it can throttle the source and target systems (for example, by increasing the number of concurrent connections on Amazon RDS).
 
 **`--extra-files`**  
 The Amazon S3 paths to additional files, such as configuration files that AWS Glue copies to the working directory of your script on the driver node before running it. Multiple values must be complete paths separated by a comma (`,`). The value can be individual files or directory locations. This option is not supported for Python Shell job types.
@@ -196,6 +197,10 @@ This parameter is supported in AWS Glue 6.0 and later. For more information, see
 A value that you increment to invalidate the virtual environment cache that [--python-virtual-env-storage-prefix](#python-virtual-env-storage-prefix) maintains. The default value is `0`.  
 This parameter is supported in AWS Glue 6.0 and later.
 
+**`--scaling-profile`**  
+Turns the managed scaling profile on or off. Set the value to `balanced` to turn the managed scaling profile on, or `disabled` to turn it off. The value is not case-sensitive.  
+This parameter is supported only for Spark ETL (`glueetl`) jobs on AWS Glue version 6.0 and later. For more information, see [Using the managed scaling profile for AWS Glue](scaling-profile.md).
+
 **`--scriptLocation`**  
 The Amazon Simple Storage Service (Amazon S3) location where your ETL script is located (in the form `s3://path/to/my/script.py`). This parameter overrides a script location set in the `JobCommand` object.
 
@@ -235,7 +240,7 @@ AWS Glue uses the following arguments internally and you should never use them:
 
 
 ## 
-<a name="w2aac37c11b8c17"></a>
+<a name="w2aac41c11b8c17"></a>
 
  AWS Glue supports bootstrapping an environment with Python's `site` module using `sitecustomize` to perform site-specific customizations. Bootstrapping your own initilization functions is recommended for advanced use cases only and is supported on a best-effort basis on AWS Glue 4.0. 
 

@@ -42,7 +42,7 @@ The following AWS Glue versions have reached end of support and will no longer b
 
 AWS strongly recommends that you migrate your jobs to supported versions.
 
-For information on migrating your Spark jobs to the latest AWS Glue version, see [Migrating AWS Glue for Spark jobs to AWS Glue version 6.0](migrating-version-60.md). 
+For information on migrating your Spark jobs to the latest AWS Glue version, see [Migrating AWS Glue for Spark jobs to AWS Glue version 6.1](migrating-version-61.md). 
 
 For migrating your Python shell jobs to the latest AWS Glue version:
 + In the console, choose `Python 3 (Glue Version 6.0)`.

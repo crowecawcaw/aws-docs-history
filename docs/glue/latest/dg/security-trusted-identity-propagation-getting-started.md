@@ -1,8 +1,11 @@
 
 
-# Getting started with trusted identity propagation in AWS Glue ETL
+# Getting started with the legacy experience for TIP in AWS Glue ETL
 
 This section helps you configure AWS Glue application with interactive sessions to integrate with IAM Identity Center and enable [Trusted identity propagation](https://docs.aws.amazon.com/singlesignon/latest/userguide/trustedidentitypropagation-overview.html). 
+
+**Note**  
+We recommend the simplified experience for TIP, which does not require a AWS Glue managed IAM Identity Center application, OAuth scopes, or the `sts:SetContext` permission on your execution role. For more information, see [Getting started with the simplified experience for TIP](security-tip-simplified.md#security-tip-simplified-getting-started). The following sections describe the legacy setup.
 
 ## Prerequisites
 <a name="security-trusted-identity-propagation-prerequisites"></a>

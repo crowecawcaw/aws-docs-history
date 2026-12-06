@@ -288,7 +288,7 @@ df = glueContext.create_data_frame.from_catalog(
 To access AWS Lake Formation registered tables from interactive Spark sessions in AWS Glue Studio notebooks, you must use compatibility permission mode. Use the `%%configure` magic command to set up your Spark configuration before starting your interactive session. This configuration must be the first command in your notebook, as it cannot be applied after the session has started. Choose the configuration based on your table type:
 
 #### For Hive tables
-<a name="w2aac88c20b7c21b3b5"></a>
+<a name="w2aac92c20b7c21b3b5"></a>
 
 ```
 %%configure
@@ -301,7 +301,7 @@ To access AWS Lake Formation registered tables from interactive Spark sessions i
 ```
 
 #### For Iceberg tables
-<a name="w2aac88c20b7c21b3b7"></a>
+<a name="w2aac92c20b7c21b3b7"></a>
 
 ```
 %%configure

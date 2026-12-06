@@ -2,7 +2,7 @@
 
 # Spark Declarative Pipelines
 
-Spark Declarative Pipelines (SDP) is a declarative framework for building batch and streaming data pipelines in AWS Glue 6.0. With SDP, you define what your data should look like using SQL or Python, and the framework automatically determines the execution plan, resolves dependencies between datasets, and runs independent branches in parallel.
+Spark Declarative Pipelines (SDP) is a declarative framework for building batch and streaming data pipelines in AWS Glue version 6.0 and later. With SDP, you define what your data should look like using SQL or Python, and the framework automatically determines the execution plan, resolves dependencies between datasets, and runs independent branches in parallel.
 
 SDP simplifies pipeline development by eliminating imperative boilerplate code for reading, writing, catalog registration, and execution ordering. You focus on business transformations while the framework handles the pipeline infrastructure.
 
@@ -27,19 +27,20 @@ Streaming table
 Processes only new data since the last run. Maintains state across job executions using checkpoints. Use streaming tables for ingestion, event streams, IoT data, change data capture, and append-only sources.
 
 Materialized view  
-Fully recomputes the dataset on every run. The output always reflects the current state of source data. Use materialized views for aggregations, joins, summary analytics, and reports.
+Recomputes the dataset on each run so that the output reflects the current state of source data. Use materialized views for aggregations, joins, summary analytics, and reports.
 
 Temporary view  
 Session-scoped and not persisted or cataloged. Use temporary views for intermediate transformations and staging logic.
 
 **Important**  
-Materialized views always perform a full recompute in the current version. They do not support incremental refresh. Use streaming tables for incremental workloads.
+On AWS Glue 6.0, materialized views always perform a full recompute and do not support incremental refresh. Use streaming tables for incremental workloads.  
+On AWS Glue version 6.1 and later, a materialized view backed by a AWS Glue Iceberg materialized view can be refreshed incrementally. For more information, see [Spark Declarative Pipelines with Iceberg materialized views](sdp-iceberg-materialized-views.md).
 
 ## Prerequisites
 <a name="spark-declarative-pipelines-prerequisites"></a>
 
 To use SDP, you need the following:
-+ AWS Glue version 6.0
++ AWS Glue version 6.0 or later
 + An Amazon S3 location for pipeline storage (checkpoints, metadata)
 + For Data Catalog integration (optional): set `--enable-glue-datacatalog` to `true`. Alternatively, you can configure catalog settings directly through Spark configuration.
 + For persistent table storage: either set `spark.sql.warehouse.dir` to an Amazon S3 path, or set the `database:` field in the pipeline YAML and ensure the AWS Glue database has a `LocationUri` configured to an Amazon S3 path
@@ -199,7 +200,7 @@ Controls which datasets are refreshed:
 Default (no run-mode flag)  
 Runs all datasets. Materialized views fully recompute; streaming tables process only new data since the last checkpoint.  
 `--refresh <dataset>`  
-Refreshes only the specified dataset. Streaming tables process new data incrementally; materialized views fully recompute.  
+Refreshes only the specified dataset. Streaming tables process new data incrementally. Materialized views are fully recomputed unless they are backed by a AWS Glue Iceberg materialized view with incremental refresh enabled.  
 `--full-refresh <dataset>`  
 Resets and recomputes only the specified dataset. For streaming tables, this resets the checkpoint and reprocesses all data.  
 `--full-refresh-all`  
@@ -275,11 +276,50 @@ def from_bronze():
     return spark.readStream.table("bronze")
 ```
 
+## Writing to batch connectors with glue-batch-sink
+<a name="spark-declarative-pipelines-batch-connectors"></a>
+
+On AWS Glue version 6.1 and later, a Spark Declarative Pipeline can write to *batch* connectors — such as Amazon Redshift, Amazon RDS and other JDBC databases — through the `glue-batch-sink` sink. A Spark Declarative Pipeline runs each sink as a streaming append. The `glue-batch-sink` sink bridges each streaming micro-batch to the batch writer of the connector that you name, so that connectors that support only batch writes can be used as pipeline sinks.
+
+`glue-batch-sink` is included in the AWS Glue 6.1 job classpath by default. You do not add `--extra-jars` for it.
+
+**Defining a batch-connector sink**  
+Define a sink with `format="glue-batch-sink"`. Set `delegateFormat` to the batch connector to write with, and pass that connector's own options through in the same `options` map. Attach a flow to the sink to supply the rows to write:
+
+```python
+dp.create_sink(
+    name="redshift_sink",
+    format="glue-batch-sink",
+    options={
+        "delegateFormat": "io.github.spark_redshift_community.spark.redshift",
+        # The delegate connector's own options pass through unchanged:
+        "url": "jdbc:redshift://<cluster>:5439/<database>",
+        "dbtable": "public.sales_summary",
+        "tempdir": "s3://amzn-s3-demo-bucket/redshift-temp/",
+        "aws_iam_role": "arn:aws:iam::111122223333:role/<redshift-copy-role>"
+    }
+)
+
+@dp.append_flow(target="redshift_sink")
+def to_redshift():
+    return spark.readStream.table("sales_enriched")
+```
+
+To write with a generic JDBC connector instead, set `delegateFormat` to `jdbc` and pass the JDBC options through the same `options` map, such as `url`, `dbtable`, `user`, `password`, and — if the driver is not discovered automatically — `driver`. Optional JDBC write options such as `numPartitions`, `isolationLevel`, `batchsize`, and `truncate` also pass through. `partitionBy` does not apply to JDBC targets.
+
+**Write mode and partitioning**  
+The sink writes in append `mode` by default. You can also set `partitionBy` to partition the written data. AWS Glue supplies the `checkpointLocation` for the pipeline, so you do not set it yourself.
+
+**Note**  
+AWS Glue records the last committed micro-batch for the sink in the pipeline checkpoint, which makes replays idempotent on a best-effort basis. The delegate write and the committed-batch marker are not committed atomically, so if a run fails between them, a replay can write the same batch again to a non-transactional target such as a JDBC database. Use a target that supports idempotent or transactional writes if exactly-once delivery matters.
+
 ## Considerations and limitations
 <a name="spark-declarative-pipelines-considerations"></a>
 
 Consider the following when you use SDP:
-+ **Materialized views always fully recompute**. Incremental refresh is not supported. Use streaming tables for incremental workloads.
++ **Materialized views fully recompute on AWS Glue 6.0**. On AWS Glue 6.0, every materialized-view refresh is a full recompute; incremental refresh is not supported. Use streaming tables for incremental workloads.
+
+  On AWS Glue version 6.1 and later, a materialized view backed by an AWS Glue Iceberg materialized view supports incremental refresh. For more information, see [Spark Declarative Pipelines with Iceberg materialized views](sdp-iceberg-materialized-views.md).
 + **Streaming table Python API**. Use `dp.create_streaming_table()` with `@dp.append_flow(target=...)`.
 + **Cross-run incremental processing for streaming tables**. Streaming tables support cross-run incremental processing only when their data and checkpoint state persist on Amazon S3. Hive or AWS Glue-managed (non-Iceberg) tables require the database `LocationUri` to be set to an Amazon S3 path, while Apache Iceberg tables manage their table metadata themselves.
 + **Database LocationUri required for Hive or AWS Glue-managed (non-Iceberg) tables**. Iceberg tables that use the Data Catalog with `catalog-impl=GlueCatalog` do not require one. For details, see [Prerequisites](#spark-declarative-pipelines-prerequisites).

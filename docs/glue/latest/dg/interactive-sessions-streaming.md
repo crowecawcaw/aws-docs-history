@@ -8,7 +8,7 @@
  Use the AWS Glue interactive sessions configuration magic, `%streaming`, to define the job you are running and initialize a streaming interactive session. 
 
 ## Sampling input stream for interactive development
-<a name="w2aac29c31b7"></a>
+<a name="w2aac33c31b7"></a>
 
  One tool we have derived to help enhance the interactive experience in AWS Glue interactive sessions is the addition of a new method under `GlueContext` to obtain a snapshot of a stream in a static DynamicFrame. `GlueContext` allows you to inspect, interact and implement your workflow. 
 

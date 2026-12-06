@@ -3,7 +3,7 @@
 # Configuring AWS Glue interactive sessions for Jupyter and AWS Glue Studio notebooks
 
 ## Introduction to Jupyter Magics
-<a name="w2aac29c20b3"></a>
+<a name="w2aac33c20b3"></a>
 
  Jupyter Magics are commands that can be run at the beginning of a cell or as a whole cell body. Magics start with `%` for line-magics and `%%` for cell-magics. Line-magics such as `%region` and `%connections` can be run with multiple magics in a cell, or with code included in the cell body like the following example. 
 
@@ -122,7 +122,7 @@ select * from rds_tables.sales_table
 
 | Name | Type | Description | 
 | --- | --- | --- | 
-| %worker\_type | String | Standard, G.1X, G.2X, G.4X, G.8X, G.12X, G.16X, R.1X, R.2X, R.4X, or R.8X. number\_of\_workers must be set too. The default worker\_type is G.1X. | 
+| %worker\_type | String | Standard, G.1X, G.2X, G.4X, G.8X, G.12X, G.16X, R.1X, R.2X, R.4X, or R.8X. On AWS Glue version 6.0 or later, the G and R worker types can also run on the arm64 architecture on AWS Graviton workers by adding a .GRAVITON suffix (for example, G.2X.GRAVITON). number\_of\_workers must be set too. The default worker\_type is G.1X. | 
 | %connections | List | Specify a comma-separated list of connections to use in the session. <br /> Example: <pre>%connections my_rds_connection<br />                    dy_f = glue_context.create_dynamic_frame.from_catalog(database='rds_tables', table_name='sales_table')</pre> | 
 | %extra\_py\_files | List | Comma separated list of additional Python files from Amazon S3. | 
 | %extra\_jars | List | Comma-separated list of additional jars to include in the cluster. | 
