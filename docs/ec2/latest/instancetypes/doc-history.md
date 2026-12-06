@@ -6,6 +6,13 @@ The following table describes the instance type releases for Amazon EC2.
 
 | Change | Description | Date | 
 | --- |--- |--- |
+| [X9g and X9gd instances](doc-history.md) | New memory optimized X9g and X9gd instances. | December 1, 2026 | 
+| [P7n-VeraRubin instances](doc-history.md) | New accelerated computing P7n-VeraRubin instances. | December 1, 2026 | 
+| [P7-VeraRubin instances](doc-history.md) | New accelerated computing P7-VeraRubin instances. | December 1, 2026 | 
+| [P7-Rubin instances](doc-history.md) | New accelerated computing P7-Rubin instances. | December 1, 2026 | 
+| [I9ge instances](doc-history.md) | New storage optimized I9ge instances. | December 1, 2026 | 
+| [I9g instances](doc-history.md) | New storage optimized I9g instances. | December 1, 2026 | 
+| [U8inh-48tb instances](doc-history.md) | New memory optimized U8inh-48tb instances. | November 29, 2026 | 
 | [Trn3 instances](doc-history.md) | New accelerated computing Trn3 instances. | November 23, 2026 | 
 | [T9g instances](doc-history.md) | New general purpose T9g instances. | November 19, 2026 | 
 | [T8i instances](doc-history.md) | New general purpose T8i instances. | September 15, 2026 | 

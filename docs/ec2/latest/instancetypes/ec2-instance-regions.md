@@ -14,10 +14,10 @@ An Amazon EC2 instance is tied to the zone in which it was launched. The ID of a
 <a name="instance-types-us-east-1"></a>
 
 The following instance types are available in US East (N. Virginia).
-+ **General Purpose:** M1 \| M2 \| M3 \| M4 \| M5 \| M5a \| M5ad \| M5d \| M5dn \| M5n \| M5zn \| M6a \| M6g \| M6gd \| M6i \| M6id \| M6idn \| M6in \| M7a \| M7g \| M7gd \| M7i \| M7i-flex \| M8a \| M8azn \| M8g \| M8gb \| M8gd \| M8gn \| M8i \| M8id \| M8i-flex \| M8in \| M8idn \| M8ine \| M8ib \| M8idb \| M9g \| M9gd \| Mac1 \| Mac2 \| Mac2-m1ultra \| Mac2-m2 \| Mac2-m2pro \| Mac-m3ultra \| Mac-m4 \| Mac-m4pro \| Mac-m4max \| T1 \| T2 \| T3 \| T3a \| T4g \| T8i
++ **General Purpose:** M1 \| M2 \| M3 \| M4 \| M5 \| M5a \| M5ad \| M5d \| M5dn \| M5n \| M5zn \| M6a \| M6g \| M6gd \| M6i \| M6id \| M6idn \| M6in \| M7a \| M7g \| M7gd \| M7i \| M7i-flex \| M8a \| M8azn \| M8g \| M8gb \| M8gd \| M8gn \| M8i \| M8id \| M8i-flex \| M8in \| M8idn \| M8ine \| M8ib \| M8idb \| M9g \| M9gd \| Mac1 \| Mac2 \| Mac2-m1ultra \| Mac2-m2 \| Mac2-m2pro \| Mac-m3ultra \| Mac-m4 \| Mac-m4pro \| Mac-m4max \| T1 \| T2 \| T3 \| T3a \| T4g \| T8i \| T9g
 + **Compute Optimized:** C1 \| C3 \| C4 \| C5 \| C5a \| C5ad \| C5d \| C5n \| C6a \| C6g \| C6gd \| C6gn \| C6i \| C6id \| C6in \| C7a \| C7g \| C7gd \| C7gn \| C7i \| C7i-flex \| C8a \| C8g \| C8gb \| C8gd \| C8gn \| C8i \| C8id \| C8i-flex \| C8in \| C8ine \| C8ib \| C9g \| C9gd
-+ **Memory Optimized:** R3 \| R4 \| R5 \| R5a \| R5ad \| R5b \| R5d \| R5dn \| R5n \| R6a \| R6g \| R6gd \| R6i \| R6id \| R6idn \| R6in \| R7a \| R7g \| R7gd \| R7i \| R7iz \| R8a \| R8g \| R8gb \| R8gd \| R8gn \| R8i \| R8id \| R8i-flex \| R8in \| R8idn \| R8ib \| R8idb \| R9g \| R9gd \| U-3tb1 \| U-6tb1 \| U7i-6tb \| U7i-8tb \| U7i-12tb \| U7in-16tb \| U7in-24tb \| U7in-32tb \| X1 \| X1e \| X2gd \| X2idn \| X2iedn \| X2iezn \| X8g \| X8i \| z1d
-+ **Storage Optimized:** D2 \| D3 \| D3en \| H1 \| I2 \| I3 \| I3en \| I4g \| I4i \| I7i \| I7ie \| I8g \| I8ge \| Im4gn \| Is4gen
++ **Memory Optimized:** R3 \| R4 \| R5 \| R5a \| R5ad \| R5b \| R5d \| R5dn \| R5n \| R6a \| R6g \| R6gd \| R6i \| R6id \| R6idn \| R6in \| R7a \| R7g \| R7gd \| R7i \| R7iz \| R8a \| R8g \| R8gb \| R8gd \| R8gn \| R8i \| R8id \| R8i-flex \| R8in \| R8idn \| R8ib \| R8idb \| R9g \| R9gd \| U-3tb1 \| U-6tb1 \| U7i-6tb \| U7i-8tb \| U7i-12tb \| U7in-16tb \| U7in-24tb \| U7in-32tb \| X1 \| X1e \| X2gd \| X2idn \| X2iedn \| X2iezn \| X8g \| X8i \| X9g \| X9gd \| z1d
++ **Storage Optimized:** D2 \| D3 \| D3en \| H1 \| I2 \| I3 \| I3en \| I4g \| I4i \| I7i \| I7ie \| I8g \| I8ge \| I9g \| I9ge \| Im4gn \| Is4gen
 + **Accelerated Computing:** F2 \| G4dn \| G5 \| G5g \| G6 \| G6e \| G6f \| Gr6 \| Gr6f \| G7 \| G7e \| Inf1 \| Inf2 \| P3dn \| P4d \| P4de \| P5 \| P5en \| P6-B200 \| P6-B300 \| Trn1 \| Trn1n \| VT1
 + **High Performance Computing:** Hpc7g
 + **Previous Generation:** C1 \| C3 \| C4 \| I2 \| M1 \| M2 \| M3 \| M4 \| P3dn \| R3 \| R4 \| T1
@@ -26,11 +26,11 @@ The following instance types are available in US East (N. Virginia).
 <a name="instance-types-us-east-2"></a>
 
 The following instance types are available in US East (Ohio).
-+ **General Purpose:** M4 \| M5 \| M5a \| M5ad \| M5d \| M5dn \| M5n \| M5zn \| M6a \| M6g \| M6gd \| M6i \| M6id \| M6idn \| M6in \| M7a \| M7g \| M7gd \| M7i \| M7i-flex \| M8a \| M8azn \| M8g \| M8gd \| M8i \| M8id \| M8i-flex \| M8in \| M8idn \| M8ib \| M8idb \| M9g \| M9gd \| Mac1 \| Mac2 \| Mac2-m2 \| Mac2-m2pro \| Mac-m4 \| Mac-m4pro \| T2 \| T3 \| T3a \| T4g \| T8i
++ **General Purpose:** M4 \| M5 \| M5a \| M5ad \| M5d \| M5dn \| M5n \| M5zn \| M6a \| M6g \| M6gd \| M6i \| M6id \| M6idn \| M6in \| M7a \| M7g \| M7gd \| M7i \| M7i-flex \| M8a \| M8azn \| M8g \| M8gd \| M8i \| M8id \| M8i-flex \| M8in \| M8idn \| M8ib \| M8idb \| M9g \| M9gd \| Mac1 \| Mac2 \| Mac2-m2 \| Mac2-m2pro \| Mac-m4 \| Mac-m4pro \| T2 \| T3 \| T3a \| T4g \| T8i \| T9g
 + **Compute Optimized:** C4 \| C5 \| C5a \| C5ad \| C5d \| C5n \| C6a \| C6g \| C6gd \| C6gn \| C6i \| C6id \| C6in \| C7a \| C7g \| C7gd \| C7gn \| C7i \| C7i-flex \| C8a \| C8g \| C8gb \| C8gd \| C8gn \| C8i \| C8id \| C8i-flex \| C8in \| C9g \| C9gd
 + **Memory Optimized:** R3 \| R4 \| R5 \| R5a \| R5ad \| R5b \| R5d \| R5dn \| R5n \| R6a \| R6g \| R6gd \| R6i \| R6id \| R6idn \| R6in \| R7a \| R7g \| R7gd \| R7i \| R7iz \| R8a \| R8g \| R8gd \| R8i \| R8id \| R8i-flex \| R8in \| R8idn \| R8ib \| R8idb \| R9g \| R9gd \| U-3tb1 \| U-6tb1 \| U7i-6tb \| U7i-8tb \| U7i-12tb \| U7in-16tb \| U7in-24tb \| X1 \| X1e \| X2gd \| X2idn \| X2iedn \| X8g \| X8i \| z1d
 + **Storage Optimized:** D2 \| D3 \| H1 \| I2 \| I3 \| I3en \| I4g \| I4i \| I7i \| I7ie \| I8g \| I8ge \| Im4gn \| Is4gen
-+ **Accelerated Computing:** G4dn \| G5 \| G6 \| G6e \| G6f \| Gr6 \| Gr6f \| G7 \| G7e \| Inf1 \| Inf2 \| P4d \| P5 \| P5e \| P5en \| P6-B200 \| Trn1 \| Trn1n \| Trn2
++ **Accelerated Computing:** G4dn \| G5 \| G6 \| G6e \| G6f \| Gr6 \| Gr6f \| G7 \| G7e \| Inf1 \| Inf2 \| P4d \| P5 \| P5e \| P5en \| P6-B200 \| Trn1 \| Trn1n \| Trn2 \| Trn3
 + **High Performance Computing:** Hpc6a \| Hpc6id \| Hpc7a \| Hpc8a
 + **Previous Generation:** C4 \| I2 \| M4 \| R3 \| R4
 
@@ -38,7 +38,7 @@ The following instance types are available in US East (Ohio).
 <a name="instance-types-us-west-1"></a>
 
 The following instance types are available in US West (N. California).
-+ **General Purpose:** M1 \| M2 \| M3 \| M4 \| M5 \| M5a \| M5ad \| M5d \| M5zn \| M6a \| M6g \| M6gd \| M6i \| M6id \| M6idn \| M6in \| M7g \| M7gd \| M7i \| M7i-flex \| M8g \| M8gd \| M8i \| M8i-flex \| T1 \| T2 \| T3 \| T3a \| T4g \| T8i
++ **General Purpose:** M1 \| M2 \| M3 \| M4 \| M5 \| M5a \| M5ad \| M5d \| M5zn \| M6a \| M6g \| M6gd \| M6i \| M6id \| M6idn \| M6in \| M7g \| M7gd \| M7i \| M7i-flex \| M8g \| M8gd \| M8i \| M8i-flex \| M9g \| T1 \| T2 \| T3 \| T3a \| T4g \| T8i \| T9g
 + **Compute Optimized:** C1 \| C3 \| C4 \| C5 \| C5a \| C5d \| C5n \| C6a \| C6g \| C6gd \| C6gn \| C6i \| C6in \| C7a \| C7g \| C7gd \| C7i \| C7i-flex \| C8g \| C8gb \| C8gn \| C8i \| C8i-flex
 + **Memory Optimized:** R3 \| R4 \| R5 \| R5a \| R5ad \| R5d \| R5n \| R6a \| R6g \| R6gd \| R6i \| R7g \| R7gd \| R7i \| R8g \| R8gd \| R8i \| R8i-flex \| R8in \| R8ib \| X2idn \| X2iedn \| z1d
 + **Storage Optimized:** D2 \| I2 \| I3 \| I3en \| I4i \| I7i \| I7ie
@@ -49,11 +49,11 @@ The following instance types are available in US West (N. California).
 <a name="instance-types-us-west-2"></a>
 
 The following instance types are available in US West (Oregon).
-+ **General Purpose:** M1 \| M2 \| M3 \| M4 \| M5 \| M5a \| M5ad \| M5d \| M5dn \| M5n \| M5zn \| M6a \| M6g \| M6gd \| M6i \| M6id \| M6idn \| M6in \| M7a \| M7g \| M7gd \| M7i \| M7i-flex \| M8a \| M8azn \| M8g \| M8gb \| M8gd \| M8gn \| M8i \| M8id \| M8i-flex \| M8in \| M8idn \| M8ine \| M8ib \| M8idb \| M9g \| M9gd \| Mac1 \| Mac2 \| Mac2-m1ultra \| Mac2-m2 \| Mac2-m2pro \| Mac-m3ultra \| Mac-m4 \| Mac-m4pro \| Mac-m4max \| T1 \| T2 \| T3 \| T3a \| T4g \| T8i
++ **General Purpose:** M1 \| M2 \| M3 \| M4 \| M5 \| M5a \| M5ad \| M5d \| M5dn \| M5n \| M5zn \| M6a \| M6g \| M6gd \| M6i \| M6id \| M6idn \| M6in \| M7a \| M7g \| M7gd \| M7i \| M7i-flex \| M8a \| M8azn \| M8g \| M8gb \| M8gd \| M8gn \| M8i \| M8id \| M8i-flex \| M8in \| M8idn \| M8ine \| M8ib \| M8idb \| M9g \| M9gd \| Mac1 \| Mac2 \| Mac2-m1ultra \| Mac2-m2 \| Mac2-m2pro \| Mac-m3ultra \| Mac-m4 \| Mac-m4pro \| Mac-m4max \| T1 \| T2 \| T3 \| T3a \| T4g \| T8i \| T9g
 + **Compute Optimized:** C1 \| C3 \| C4 \| C5 \| C5a \| C5ad \| C5d \| C5n \| C6a \| C6g \| C6gd \| C6gn \| C6i \| C6id \| C6in \| C7a \| C7g \| C7gd \| C7gn \| C7i \| C7i-flex \| C8a \| C8g \| C8gb \| C8gd \| C8gn \| C8i \| C8id \| C8i-flex \| C8in \| C8ine \| C8ib \| C9g \| C9gd
-+ **Memory Optimized:** R3 \| R4 \| R5 \| R5a \| R5ad \| R5b \| R5d \| R5dn \| R5n \| R6a \| R6g \| R6gd \| R6i \| R6id \| R6idn \| R6in \| R7a \| R7g \| R7gd \| R7i \| R7iz \| R8a \| R8g \| R8gb \| R8gd \| R8gn \| R8i \| R8id \| R8i-flex \| R8in \| R8idn \| R8ib \| R8idb \| R9g \| R9gd \| U-3tb1 \| U-6tb1 \| U7i-6tb \| U7i-8tb \| U7i-12tb \| U7in-16tb \| U7in-24tb \| U7in-32tb \| X1 \| X1e \| X2gd \| X2idn \| X2iedn \| X2iezn \| X8g \| X8aedz \| X8i \| z1d
-+ **Storage Optimized:** D2 \| D3 \| D3en \| H1 \| I2 \| I3 \| I3en \| I4g \| I4i \| I7i \| I7ie \| I8g \| I8ge \| Im4gn \| Is4gen
-+ **Accelerated Computing:** DL2q \| F2 \| G4dn \| G5 \| G5g \| G6 \| G6e \| G6f \| Gr6 \| Gr6f \| G7 \| G7e \| Inf1 \| Inf2 \| P3dn \| P4d \| P4de \| P5 \| P5e \| P5en \| P6-B200 \| P6-B300 \| Trn1 \| Trn1n \| Trn2 \| VT1
++ **Memory Optimized:** R3 \| R4 \| R5 \| R5a \| R5ad \| R5b \| R5d \| R5dn \| R5n \| R6a \| R6g \| R6gd \| R6i \| R6id \| R6idn \| R6in \| R7a \| R7g \| R7gd \| R7i \| R7iz \| R8a \| R8g \| R8gb \| R8gd \| R8gn \| R8i \| R8id \| R8i-flex \| R8in \| R8idn \| R8ib \| R8idb \| R9g \| R9gd \| U-3tb1 \| U-6tb1 \| U7i-6tb \| U7i-8tb \| U7i-12tb \| U7in-16tb \| U7in-24tb \| U7in-32tb \| X1 \| X1e \| X2gd \| X2idn \| X2iedn \| X2iezn \| X8g \| X8aedz \| X8i \| X9g \| X9gd \| z1d
++ **Storage Optimized:** D2 \| D3 \| D3en \| H1 \| I2 \| I3 \| I3en \| I4g \| I4i \| I7i \| I7ie \| I8g \| I8ge \| I9g \| I9ge \| Im4gn \| Is4gen
++ **Accelerated Computing:** DL2q \| F2 \| G4dn \| G5 \| G5g \| G6 \| G6e \| G6f \| Gr6 \| Gr6f \| G7 \| G7e \| Inf1 \| Inf2 \| P3dn \| P4d \| P4de \| P5 \| P5e \| P5en \| P6-B200 \| P6-B300 \| P7-Rubin \| Trn1 \| Trn1n \| Trn2 \| VT1
 + **Previous Generation:** C1 \| C3 \| C4 \| I2 \| M1 \| M2 \| M3 \| M4 \| P3dn \| R3 \| R4 \| T1
 
 ## Africa (Cape Town) — `af-south-1`
@@ -100,11 +100,11 @@ The following instance types are available in Asia Pacific (Jakarta).
 <a name="instance-types-ap-southeast-5"></a>
 
 The following instance types are available in Asia Pacific (Malaysia).
-+ **General Purpose:** M6g \| M6gd \| M6i \| M6id \| M7g \| M7gd \| M7i \| M7i-flex \| M8g \| M8gd \| M8i \| M8id \| M8i-flex \| M9g \| M9gd \| T3 \| T4g \| T8i
++ **General Purpose:** M6g \| M6gd \| M6i \| M6id \| M7g \| M7gd \| M7i \| M7i-flex \| M8g \| M8gd \| M8i \| M8id \| M8i-flex \| M9g \| M9gd \| T3 \| T4g \| T8i \| T9g
 + **Compute Optimized:** C6g \| C6gn \| C6i \| C6id \| C6in \| C7g \| C7gd \| C7i \| C7i-flex \| C8g \| C8gd \| C8gn \| C8i \| C8i-flex \| C8in \| C9g \| C9gd
 + **Memory Optimized:** R6g \| R6i \| R6id \| R7g \| R7gd \| R7i \| R8g \| R8gd \| R8i \| R8id \| R8i-flex \| U7i-6tb \| U7i-8tb \| X2idn \| X2iedn \| X8i
 + **Storage Optimized:** I3en \| I4i \| I7i \| I7ie \| I8ge
-+ **Accelerated Computing:** G6 \| Gr6 \| G7e
++ **Accelerated Computing:** G6 \| Gr6 \| G7e \| P6-B300
 
 ## Asia Pacific (Melbourne) — `ap-southeast-4`
 <a name="instance-types-ap-southeast-4"></a>
@@ -133,7 +133,7 @@ The following instance types are available in Asia Pacific (Mumbai).
 The following instance types are available in Asia Pacific (New Zealand).
 + **General Purpose:** M6g \| M6gd \| M6i \| M6id \| M7g \| M7gd \| M7i \| M7i-flex \| M8i \| M8i-flex \| T3 \| T4g
 + **Compute Optimized:** C6g \| C6gn \| C6i \| C6id \| C7g \| C7i \| C7i-flex \| C8g \| C8gd \| C8i \| C8i-flex
-+ **Memory Optimized:** R6g \| R6i \| R6id \| R7g \| R7gd \| R7i \| R8g \| R8i \| R8i-flex
++ **Memory Optimized:** R6g \| R6i \| R6id \| R7g \| R7gd \| R7i \| R8g \| R8i \| R8i-flex \| X8i
 + **Storage Optimized:** I3en \| I4i
 
 ## Asia Pacific (Osaka) — `ap-northeast-3`
@@ -151,7 +151,7 @@ The following instance types are available in Asia Pacific (Osaka).
 <a name="instance-types-ap-northeast-2"></a>
 
 The following instance types are available in Asia Pacific (Seoul).
-+ **General Purpose:** M4 \| M5 \| M5a \| M5ad \| M5d \| M5zn \| M6g \| M6gd \| M6i \| M6id \| M6idn \| M6in \| M7g \| M7gd \| M7i \| M7i-flex \| M8g \| M8i \| M8i-flex \| Mac1 \| T2 \| T3 \| T3a \| T4g \| T8i
++ **General Purpose:** M4 \| M5 \| M5a \| M5ad \| M5d \| M5zn \| M6g \| M6gd \| M6i \| M6id \| M6idn \| M6in \| M7g \| M7gd \| M7i \| M7i-flex \| M8g \| M8i \| M8i-flex \| M9g \| M9gd \| Mac1 \| T2 \| T3 \| T3a \| T4g \| T8i
 + **Compute Optimized:** C4 \| C5 \| C5a \| C5d \| C5n \| C6g \| C6gd \| C6gn \| C6i \| C6id \| C6in \| C7g \| C7gd \| C7i \| C7i-flex \| C8g \| C8gd \| C8gn \| C8i \| C8i-flex \| C9g \| C9gd
 + **Memory Optimized:** R3 \| R4 \| R5 \| R5a \| R5ad \| R5b \| R5d \| R5dn \| R5n \| R6g \| R6gd \| R6i \| R6id \| R7g \| R7gd \| R7i \| R8g \| R8gd \| R8i \| R8i-flex \| U-6tb1 \| U7i-6tb \| U7i-8tb \| U7i-12tb \| U7in-16tb \| U7in-24tb \| X1 \| X1e \| X2idn \| X2iedn \| X8aedz \| X8i \| z1d
 + **Storage Optimized:** D2 \| I2 \| I3 \| I3en \| I4i \| I7i \| I7ie \| I8g \| I8ge
@@ -162,7 +162,7 @@ The following instance types are available in Asia Pacific (Seoul).
 <a name="instance-types-ap-southeast-1"></a>
 
 The following instance types are available in Asia Pacific (Singapore).
-+ **General Purpose:** M1 \| M2 \| M3 \| M4 \| M5 \| M5a \| M5ad \| M5d \| M5dn \| M5n \| M5zn \| M6a \| M6g \| M6gd \| M6i \| M6id \| M6idn \| M6in \| M7g \| M7gd \| M7i \| M7i-flex \| M8g \| M8gd \| M8i \| M8i-flex \| M9g \| M9gd \| Mac1 \| Mac2 \| T1 \| T2 \| T3 \| T3a \| T4g \| T8i
++ **General Purpose:** M1 \| M2 \| M3 \| M4 \| M5 \| M5a \| M5ad \| M5d \| M5dn \| M5n \| M5zn \| M6a \| M6g \| M6gd \| M6i \| M6id \| M6idn \| M6in \| M7g \| M7gd \| M7i \| M7i-flex \| M8g \| M8gd \| M8i \| M8i-flex \| M9g \| M9gd \| Mac1 \| Mac2 \| T1 \| T2 \| T3 \| T3a \| T4g \| T8i \| T9g
 + **Compute Optimized:** C1 \| C3 \| C4 \| C5 \| C5a \| C5ad \| C5d \| C5n \| C6a \| C6g \| C6gd \| C6gn \| C6i \| C6id \| C6in \| C7a \| C7g \| C7gd \| C7i \| C7i-flex \| C8g \| C8gd \| C8gn \| C8i \| C8i-flex \| C8in \| C9g \| C9gd
 + **Memory Optimized:** R3 \| R4 \| R5 \| R5a \| R5ad \| R5b \| R5d \| R5dn \| R5n \| R6a \| R6g \| R6gd \| R6i \| R6id \| R6idn \| R6in \| R7g \| R7gd \| R7i \| R8g \| R8gd \| R8i \| R8i-flex \| U-3tb1 \| U-6tb1 \| U7i-6tb \| U7i-8tb \| U7i-12tb \| U7in-16tb \| X1 \| X1e \| X2idn \| X2iedn \| X8i \| z1d
 + **Storage Optimized:** D2 \| D3 \| D3en \| I2 \| I3 \| I3en \| I4g \| I4i \| I7i \| I7ie \| I8g \| I8ge \| Im4gn \| Is4gen
@@ -174,8 +174,8 @@ The following instance types are available in Asia Pacific (Singapore).
 <a name="instance-types-ap-southeast-2"></a>
 
 The following instance types are available in Asia Pacific (Sydney).
-+ **General Purpose:** M1 \| M2 \| M3 \| M4 \| M5 \| M5a \| M5ad \| M5d \| M5zn \| M6a \| M6g \| M6gd \| M6i \| M6id \| M6idn \| M6in \| M7a \| M7g \| M7gd \| M7i \| M7i-flex \| M8g \| M8gd \| M8i \| M8id \| M8i-flex \| M9g \| M9gd \| Mac1 \| Mac2-m2 \| Mac2-m2pro \| Mac-m4 \| T1 \| T2 \| T3 \| T3a \| T4g \| T8i
-+ **Compute Optimized:** C1 \| C3 \| C4 \| C5 \| C5a \| C5ad \| C5d \| C5n \| C6a \| C6g \| C6gd \| C6gn \| C6i \| C6id \| C6in \| C7g \| C7gd \| C7i \| C7i-flex \| C8g \| C8gd \| C8gn \| C8i \| C8id \| C8i-flex \| C8in
++ **General Purpose:** M1 \| M2 \| M3 \| M4 \| M5 \| M5a \| M5ad \| M5d \| M5zn \| M6a \| M6g \| M6gd \| M6i \| M6id \| M6idn \| M6in \| M7a \| M7g \| M7gd \| M7i \| M7i-flex \| M8g \| M8gd \| M8i \| M8id \| M8i-flex \| M9g \| M9gd \| Mac1 \| Mac2-m2 \| Mac2-m2pro \| Mac-m4 \| T1 \| T2 \| T3 \| T3a \| T4g \| T8i \| T9g
++ **Compute Optimized:** C1 \| C3 \| C4 \| C5 \| C5a \| C5ad \| C5d \| C5n \| C6a \| C6g \| C6gd \| C6gn \| C6i \| C6id \| C6in \| C7g \| C7gd \| C7i \| C7i-flex \| C8g \| C8gd \| C8gn \| C8i \| C8id \| C8i-flex \| C8in \| C9g
 + **Memory Optimized:** R3 \| R4 \| R5 \| R5a \| R5ad \| R5b \| R5d \| R5dn \| R5n \| R6a \| R6g \| R6gd \| R6i \| R6id \| R6idn \| R6in \| R7g \| R7gd \| R7i \| R8g \| R8gd \| R8i \| R8id \| R8i-flex \| U-3tb1 \| U-6tb1 \| U7i-6tb \| U7i-12tb \| U7in-16tb \| X1 \| X1e \| X2idn \| X2iedn \| X8g \| X8i \| z1d
 + **Storage Optimized:** D2 \| D3 \| D3en \| I2 \| I3 \| I3en \| I4g \| I4i \| I7i \| I7ie \| I8g \| I8ge \| Im4gn \| Is4gen
 + **Accelerated Computing:** F2 \| G4dn \| G5 \| G6 \| G6f \| Gr6 \| Gr6f \| G7 \| Inf1 \| Inf2 \| P4d \| P5 \| P5e \| Trn1
@@ -205,11 +205,11 @@ The following instance types are available in Asia Pacific (Thailand).
 <a name="instance-types-ap-northeast-1"></a>
 
 The following instance types are available in Asia Pacific (Tokyo).
-+ **General Purpose:** M1 \| M2 \| M3 \| M4 \| M5 \| M5a \| M5ad \| M5d \| M5dn \| M5n \| M5zn \| M6a \| M6g \| M6gd \| M6i \| M6id \| M6idn \| M6in \| M7a \| M7g \| M7gd \| M7i \| M7i-flex \| M8a \| M8azn \| M8g \| M8gd \| M8i \| M8id \| M8i-flex \| M8in \| M8idn \| M8ib \| M8idb \| M9g \| M9gd \| Mac1 \| T1 \| T2 \| T3 \| T3a \| T4g \| T8i
++ **General Purpose:** M1 \| M2 \| M3 \| M4 \| M5 \| M5a \| M5ad \| M5d \| M5dn \| M5n \| M5zn \| M6a \| M6g \| M6gd \| M6i \| M6id \| M6idn \| M6in \| M7a \| M7g \| M7gd \| M7i \| M7i-flex \| M8a \| M8azn \| M8g \| M8gd \| M8i \| M8id \| M8i-flex \| M8in \| M8idn \| M8ib \| M8idb \| M9g \| M9gd \| Mac1 \| T1 \| T2 \| T3 \| T3a \| T4g \| T8i \| T9g
 + **Compute Optimized:** C1 \| C3 \| C4 \| C5 \| C5a \| C5d \| C5n \| C6a \| C6g \| C6gd \| C6gn \| C6i \| C6id \| C6in \| C7a \| C7g \| C7gd \| C7gn \| C7i \| C7i-flex \| C8a \| C8g \| C8gd \| C8gn \| C8i \| C8id \| C8i-flex \| C8in \| C8ine \| C9g \| C9gd
 + **Memory Optimized:** R3 \| R4 \| R5 \| R5a \| R5ad \| R5b \| R5d \| R5dn \| R5n \| R6a \| R6g \| R6gd \| R6i \| R6id \| R6idn \| R6in \| R7a \| R7g \| R7gd \| R7i \| R7iz \| R8a \| R8g \| R8gd \| R8i \| R8id \| R8i-flex \| R8in \| R8idn \| R8ib \| R8idb \| U-3tb1 \| U-6tb1 \| U7i-6tb \| X1 \| X1e \| X2idn \| X2iedn \| X2iezn \| X8aedz \| X8i \| z1d
 + **Storage Optimized:** D2 \| D3 \| D3en \| I2 \| I3 \| I3en \| I4i \| I7i \| I7ie \| I8g \| I8ge \| Im4gn \| Is4gen
-+ **Accelerated Computing:** F2 \| G4dn \| G5 \| G5g \| G6 \| G6e \| G6f \| Gr6 \| Gr6f \| G7e \| Inf1 \| Inf2 \| P3dn \| P4d \| P4de \| P5 \| P5en \| Trn2 \| VT1
++ **Accelerated Computing:** F2 \| G4dn \| G5 \| G5g \| G6 \| G6e \| G6f \| Gr6 \| Gr6f \| G7e \| Inf1 \| Inf2 \| P3dn \| P4d \| P4de \| P5 \| P5en \| P6-B300 \| Trn2 \| VT1
 + **High Performance Computing:** Hpc7g \| Hpc8a
 + **Previous Generation:** C1 \| C3 \| C4 \| I2 \| M1 \| M2 \| M3 \| M4 \| P3dn \| R3 \| R4 \| T1
 
@@ -217,7 +217,7 @@ The following instance types are available in Asia Pacific (Tokyo).
 <a name="instance-types-ca-central-1"></a>
 
 The following instance types are available in Canada (Central).
-+ **General Purpose:** M4 \| M5 \| M5a \| M5ad \| M5d \| M6a \| M6g \| M6gd \| M6i \| M6id \| M6idn \| M6in \| M7g \| M7i \| M7i-flex \| M8g \| M8gd \| M8i \| M8id \| M8i-flex \| Mac2-m2 \| T2 \| T3 \| T3a \| T4g \| T8i
++ **General Purpose:** M4 \| M5 \| M5a \| M5ad \| M5d \| M6a \| M6g \| M6gd \| M6i \| M6id \| M6idn \| M6in \| M7g \| M7i \| M7i-flex \| M8g \| M8gd \| M8i \| M8id \| M8i-flex \| M9g \| Mac2-m2 \| T2 \| T3 \| T3a \| T4g \| T8i \| T9g
 + **Compute Optimized:** C4 \| C5 \| C5a \| C5d \| C5n \| C6a \| C6g \| C6gd \| C6gn \| C6i \| C6id \| C6in \| C7g \| C7gd \| C7i \| C7i-flex \| C8g \| C8gd \| C8gn \| C8i \| C8id \| C8i-flex
 + **Memory Optimized:** R4 \| R5 \| R5a \| R5ad \| R5b \| R5d \| R5n \| R6a \| R6g \| R6gd \| R6i \| R6idn \| R6in \| R7g \| R7gd \| R7i \| R8a \| R8g \| R8gd \| R8i \| R8id \| R8i-flex \| U-3tb1 \| U-6tb1 \| U7i-6tb \| X1 \| X1e \| X2idn \| X2iedn
 + **Storage Optimized:** D2 \| D3 \| I3 \| I3en \| I4g \| I4i \| I7i \| I7ie \| I8g \| I8ge \| Im4gn \| Is4gen
@@ -259,7 +259,7 @@ The following instance types are available in China (Ningxia).
 <a name="instance-types-eu-central-1"></a>
 
 The following instance types are available in Europe (Frankfurt).
-+ **General Purpose:** M3 \| M4 \| M5 \| M5a \| M5ad \| M5d \| M5dn \| M5n \| M5zn \| M6a \| M6g \| M6gd \| M6i \| M6id \| M6idn \| M6in \| M7a \| M7g \| M7gd \| M7i \| M7i-flex \| M8a \| M8azn \| M8g \| M8gd \| M8i \| M8id \| M8i-flex \| M9g \| M9gd \| Mac1 \| Mac2-m2 \| Mac-m4 \| T2 \| T3 \| T3a \| T4g \| T8i
++ **General Purpose:** M3 \| M4 \| M5 \| M5a \| M5ad \| M5d \| M5dn \| M5n \| M5zn \| M6a \| M6g \| M6gd \| M6i \| M6id \| M6idn \| M6in \| M7a \| M7g \| M7gd \| M7i \| M7i-flex \| M8a \| M8azn \| M8g \| M8gd \| M8i \| M8id \| M8i-flex \| M9g \| M9gd \| Mac1 \| Mac2-m2 \| Mac-m4 \| T2 \| T3 \| T3a \| T4g \| T8i \| T9g
 + **Compute Optimized:** C3 \| C4 \| C5 \| C5a \| C5ad \| C5d \| C5n \| C6a \| C6g \| C6gd \| C6gn \| C6i \| C6id \| C6in \| C7a \| C7g \| C7gd \| C7i \| C7i-flex \| C8a \| C8g \| C8gb \| C8gd \| C8gn \| C8i \| C8id \| C8i-flex \| C8in \| C8ine \| C9g \| C9gd
 + **Memory Optimized:** R3 \| R4 \| R5 \| R5a \| R5ad \| R5b \| R5d \| R5dn \| R5n \| R6a \| R6g \| R6gd \| R6i \| R6id \| R6idn \| R6in \| R7a \| R7g \| R7gd \| R7i \| R7iz \| R8a \| R8g \| R8gd \| R8i \| R8id \| R8i-flex \| R8in \| R8idn \| R8ib \| R8idb \| R9g \| R9gd \| U-3tb1 \| U-6tb1 \| U7i-6tb \| U7i-8tb \| U7i-12tb \| U7in-16tb \| U7in-24tb \| X1 \| X1e \| X2idn \| X2iedn \| X8g \| X8i \| z1d
 + **Storage Optimized:** D2 \| D3 \| D3en \| I2 \| I3 \| I3en \| I4i \| I7i \| I7ie \| I8g \| I8ge \| Im4gn \| Is4gen
@@ -271,7 +271,7 @@ The following instance types are available in Europe (Frankfurt).
 
 The following instance types are available in Europe (Ireland).
 + **General Purpose:** M1 \| M2 \| M3 \| M4 \| M5 \| M5a \| M5ad \| M5d \| M5dn \| M5n \| M5zn \| M6a \| M6g \| M6gd \| M6i \| M6id \| M6idn \| M6in \| M7a \| M7g \| M7gd \| M7i \| M7i-flex \| M8a \| M8azn \| M8g \| M8gb \| M8gd \| M8gn \| M8i \| M8id \| M8i-flex \| M8in \| M8idn \| M8ib \| M8idb \| M9g \| M9gd \| Mac1 \| Mac2 \| Mac-m4 \| T1 \| T2 \| T3 \| T3a \| T4g \| T8i
-+ **Compute Optimized:** C1 \| C3 \| C4 \| C5 \| C5a \| C5ad \| C5d \| C5n \| C6a \| C6g \| C6gd \| C6gn \| C6i \| C6id \| C6in \| C7a \| C7g \| C7gd \| C7gn \| C7i \| C7i-flex \| C8a \| C8g \| C8gb \| C8gd \| C8gn \| C8i \| C8i-flex \| C8in
++ **Compute Optimized:** C1 \| C3 \| C4 \| C5 \| C5a \| C5ad \| C5d \| C5n \| C6a \| C6g \| C6gd \| C6gn \| C6i \| C6id \| C6in \| C7a \| C7g \| C7gd \| C7gn \| C7i \| C7i-flex \| C8a \| C8g \| C8gb \| C8gd \| C8gn \| C8i \| C8i-flex \| C8in \| C8ine \| C9g \| C9gd
 + **Memory Optimized:** R3 \| R4 \| R5 \| R5a \| R5ad \| R5b \| R5d \| R5dn \| R5n \| R6a \| R6g \| R6gd \| R6i \| R6id \| R6idn \| R6in \| R7a \| R7g \| R7gd \| R7i \| R7iz \| R8a \| R8g \| R8gd \| R8i \| R8id \| R8i-flex \| R8in \| R8idn \| R8ib \| R8idb \| U-3tb1 \| U-6tb1 \| U7i-6tb \| U7i-8tb \| U7i-12tb \| U7in-16tb \| U7in-24tb \| X1 \| X1e \| X2gd \| X2idn \| X2iedn \| X2iezn \| X8g \| X8aedz \| X8i \| z1d
 + **Storage Optimized:** D2 \| D3 \| D3en \| H1 \| I2 \| I3 \| I3en \| I4g \| I4i \| I7i \| I7ie \| I8g \| I8ge \| Im4gn \| Is4gen
 + **Accelerated Computing:** G4dn \| G5 \| Inf1 \| Inf2 \| P3dn \| P4d \| VT1
@@ -315,8 +315,8 @@ The following instance types are available in Europe (Paris).
 <a name="instance-types-eu-south-2"></a>
 
 The following instance types are available in Europe (Spain).
-+ **General Purpose:** M5 \| M5d \| M6g \| M6gd \| M6id \| M6idn \| M6in \| M7a \| M7g \| M7gd \| M7i \| M7i-flex \| M8a \| M8g \| M8gd \| M8i \| M8id \| M8i-flex \| M8in \| M8idn \| M8ib \| M8idb \| M9g \| M9gd \| T3 \| T4g
-+ **Compute Optimized:** C5 \| C5d \| C6g \| C6gd \| C6in \| C7a \| C7g \| C7gd \| C7i \| C7i-flex \| C8a \| C8g \| C8gd \| C8gn \| C8i \| C8id \| C8i-flex \| C8in
++ **General Purpose:** M5 \| M5d \| M6g \| M6gd \| M6id \| M6idn \| M6in \| M7a \| M7g \| M7gd \| M7i \| M7i-flex \| M8a \| M8g \| M8gd \| M8i \| M8id \| M8i-flex \| M8in \| M8idn \| M8ib \| M8idb \| M9g \| M9gd \| T3 \| T4g \| T9g
++ **Compute Optimized:** C5 \| C5d \| C6g \| C6gd \| C6in \| C7a \| C7g \| C7gd \| C7i \| C7i-flex \| C8a \| C8g \| C8gd \| C8gn \| C8i \| C8id \| C8i-flex \| C8in \| C9g \| C9gd
 + **Memory Optimized:** R5 \| R5d \| R6g \| R6gd \| R6id \| R7a \| R7g \| R7gd \| R7i \| R8a \| R8g \| R8gd \| R8i \| R8id \| R8i-flex \| R8in \| R8idn \| R8ib \| R8idb \| U-6tb1 \| U7i-12tb \| X2idn \| X2iedn \| X8i
 + **Storage Optimized:** I3 \| I3en \| I4i \| I7i \| I7ie \| I8g \| Im4gn
 + **Accelerated Computing:** G5 \| G5g \| G6 \| G6e \| G6f \| Gr6 \| Gr6f \| G7 \| G7e \| P5en
@@ -346,8 +346,8 @@ The following instance types are available in Europe (Zurich).
 <a name="instance-types-il-central-1"></a>
 
 The following instance types are available in Israel (Tel Aviv).
-+ **General Purpose:** M5 \| M5d \| M6g \| M6gd \| M6i \| M6id \| M7g \| M7i \| T3 \| T3a \| T4g
-+ **Compute Optimized:** C5 \| C5d \| C6g \| C6gn \| C6i \| C6id \| C6in \| C7g \| C7i \| C8g
++ **General Purpose:** M5 \| M5d \| M6g \| M6gd \| M6i \| M6id \| M7g \| M7i \| M8g \| T3 \| T3a \| T4g
++ **Compute Optimized:** C5 \| C5d \| C6g \| C6gn \| C6i \| C6id \| C6in \| C7g \| C7i \| C8g \| C8gn
 + **Memory Optimized:** R5 \| R5d \| R6g \| R6i \| R6id \| R7g \| R7gd \| R8i \| U-6tb1 \| X2idn
 + **Storage Optimized:** D3 \| I3 \| I3en \| I4i \| I7i
 + **Accelerated Computing:** G5 \| P4de
@@ -385,8 +385,8 @@ The following instance types are available in Middle East (UAE).
 <a name="instance-types-sa-east-1"></a>
 
 The following instance types are available in South America (Sao Paulo).
-+ **General Purpose:** M1 \| M2 \| M3 \| M4 \| M5 \| M5a \| M5ad \| M5d \| M5zn \| M6a \| M6g \| M6gd \| M6i \| M6id \| M6idn \| M6in \| M7g \| M7gd \| M7i \| M7i-flex \| M8g \| M8gd \| M8i \| M8i-flex \| T1 \| T2 \| T3 \| T3a \| T4g \| T8i
-+ **Compute Optimized:** C1 \| C3 \| C4 \| C5 \| C5a \| C5ad \| C5d \| C5n \| C6a \| C6g \| C6gd \| C6gn \| C6i \| C6id \| C6in \| C7g \| C7gd \| C7i \| C7i-flex \| C8g \| C8gd \| C8gn \| C8i \| C8i-flex
++ **General Purpose:** M1 \| M2 \| M3 \| M4 \| M5 \| M5a \| M5ad \| M5d \| M5zn \| M6a \| M6g \| M6gd \| M6i \| M6id \| M6idn \| M6in \| M7g \| M7gd \| M7i \| M7i-flex \| M8g \| M8gd \| M8i \| M8i-flex \| M9g \| T1 \| T2 \| T3 \| T3a \| T4g \| T8i \| T9g
++ **Compute Optimized:** C1 \| C3 \| C4 \| C5 \| C5a \| C5ad \| C5d \| C5n \| C6a \| C6g \| C6gd \| C6gn \| C6i \| C6id \| C6in \| C7g \| C7gd \| C7i \| C7i-flex \| C8g \| C8gd \| C8gn \| C8i \| C8i-flex \| C9g
 + **Memory Optimized:** R3 \| R4 \| R5 \| R5a \| R5ad \| R5b \| R5d \| R5n \| R6g \| R6gd \| R6i \| R7g \| R7gd \| R7i \| R8g \| R8gd \| R8i \| R8i-flex \| U-3tb1 \| U-6tb1 \| U7i-6tb \| U7i-8tb \| U7i-12tb \| U7in-16tb \| U7in-24tb \| X1 \| X1e \| X2idn \| X2iedn \| X8i
 + **Storage Optimized:** I3 \| I3en \| I4g \| I4i \| I7i \| I7ie \| I8g
 + **Accelerated Computing:** G4dn \| G5 \| G6 \| G6f \| Gr6 \| Gr6f \| G7 \| Inf1 \| Inf2 \| P4d \| P5 \| P5e \| P6-B300 \| Trn2

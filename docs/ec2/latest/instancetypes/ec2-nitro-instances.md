@@ -69,12 +69,16 @@ See the [Nitro instance requirements](#nitro-requirements) section for the minim
 The following virtualized instances are built on the Nitro System:
 
 ------
+#### [ Nitro v7 ]
++ **Accelerated Computing**: P7-VeraRubin \| P7n-VeraRubin
+
+------
 #### [ Nitro v6 ]
 + **General Purpose**: M8a \| M8azn \| M8gb \| M8gn \| M8i \| M8id \| M8i-flex \| M8in \| M8idn \| M8ine \| M8ib \| M8idb \| M9g \| M9gd \| T8i \| T9g
 + **Compute Optimized**: C8a \| C8gb \| C8gn \| C8i \| C8id \| C8i-flex \| C8in \| C8ine \| C8ib \| C9g \| C9gd
-+ **Memory Optimized**: R8a \| R8gb \| R8gn \| R8i \| R8id \| R8i-flex \| R8in \| R8idn \| R8ib \| R8idb \| R9g \| R9gd \| X8aedz \| X8i
-+ **Storage Optimized**: I8ge
-+ **Accelerated Computing**: G7 \| G7e \| P6-B200 \| P6-B300 \| Trn3
++ **Memory Optimized**: R8a \| R8gb \| R8gn \| R8i \| R8id \| R8i-flex \| R8in \| R8idn \| R8ib \| R8idb \| R9g \| R9gd \| U8inh-48tb \| X8aedz \| X8i \| X9g \| X9gd
++ **Storage Optimized**: I8ge \| I9g \| I9ge
++ **Accelerated Computing**: G7 \| G7e \| P6-B200 \| P6-B300 \| P7-Rubin \| Trn3
 + **High Performance Computing**: Hpc8a
 
 ------
@@ -123,8 +127,8 @@ The following bare metal instances are built on the Nitro System:
 #### [ Nitro v6 ]
 + **General Purpose**: M8a \| M8azn \| M8gb \| M8gn \| M8i \| M8id \| M8in \| M8idn \| M8ib \| M8idb \| M9g \| M9gd
 + **Compute Optimized**: C8a \| C8gb \| C8gn \| C8i \| C8id \| C8in \| C8ib \| C9g \| C9gd
-+ **Memory Optimized**: R8a \| R8gb \| R8gn \| R8i \| R8id \| R8in \| R8idn \| R8ib \| R8idb \| R9g \| R9gd \| X8aedz \| X8i
-+ **Storage Optimized**: I8ge
++ **Memory Optimized**: R8a \| R8gb \| R8gn \| R8i \| R8id \| R8in \| R8idn \| R8ib \| R8idb \| R9g \| R9gd \| X8aedz \| X8i \| X9g \| X9gd
++ **Storage Optimized**: I8ge \| I9g \| I9ge
 
 ------
 #### [ Nitro v5 ]

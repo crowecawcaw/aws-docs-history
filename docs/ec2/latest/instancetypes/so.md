@@ -36,6 +36,8 @@ For pricing information, see [Amazon EC2 On-Demand Pricing](https://aws.amazon.c
 | I7ie | i7ie.large \| i7ie.xlarge \| i7ie.2xlarge \| i7ie.3xlarge \| i7ie.6xlarge \| i7ie.12xlarge \| i7ie.18xlarge \| i7ie.24xlarge \| i7ie.48xlarge \| i7ie.metal-24xl \| i7ie.metal-48xl | 
 | I8g | i8g.large \| i8g.xlarge \| i8g.2xlarge \| i8g.4xlarge \| i8g.8xlarge \| i8g.12xlarge \| i8g.16xlarge \| i8g.24xlarge \| i8g.48xlarge \| i8g.metal-24xl \| i8g.metal-48xl | 
 | I8ge | i8ge.large \| i8ge.xlarge \| i8ge.2xlarge \| i8ge.3xlarge \| i8ge.6xlarge \| i8ge.12xlarge \| i8ge.18xlarge \| i8ge.24xlarge \| i8ge.48xlarge \| i8ge.metal-24xl \| i8ge.metal-48xl | 
+| I9g | i9g.large \| i9g.xlarge \| i9g.2xlarge \| i9g.4xlarge \| i9g.8xlarge \| i9g.12xlarge \| i9g.16xlarge \| i9g.24xlarge \| i9g.48xlarge \| i9g.metal-48xl | 
+| I9ge | i9ge.large \| i9ge.xlarge \| i9ge.2xlarge \| i9ge.3xlarge \| i9ge.6xlarge \| i9ge.12xlarge \| i9ge.18xlarge \| i9ge.24xlarge \| i9ge.48xlarge \| i9ge.metal-48xl | 
 | Im4gn | im4gn.large \| im4gn.xlarge \| im4gn.2xlarge \| im4gn.4xlarge \| im4gn.8xlarge \| im4gn.16xlarge | 
 | Is4gen | is4gen.medium \| is4gen.large \| is4gen.xlarge \| is4gen.2xlarge \| is4gen.4xlarge \| is4gen.8xlarge | 
 
@@ -57,6 +59,8 @@ For pricing information, see [Amazon EC2 On-Demand Pricing](https://aws.amazon.c
 | I7ie | [Nitro v5](ec2-nitro-instances.md) | Intel (x86\_64) | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | Windows \| Linux | 
 | I8g | [Nitro v5](ec2-nitro-instances.md) | AWS Graviton (arm64) | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | Linux | 
 | I8ge | [Nitro v6](ec2-nitro-instances.md) | AWS Graviton (arm64) | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | Linux | 
+| I9g | [Nitro v6](ec2-nitro-instances.md) | AWS Graviton (arm64) | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | Linux | 
+| I9ge | [Nitro v6](ec2-nitro-instances.md) | AWS Graviton (arm64) | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | Linux | 
 | Im4gn | [Nitro v4](ec2-nitro-instances.md) | AWS Graviton (arm64) | ✗ No | ✓ Yes | ✓ Yes | ✓ Yes | Linux | 
 | Is4gen | [Nitro v4](ec2-nitro-instances.md) | AWS Graviton (arm64) | ✗ No | ✗ No | ✓ Yes | ✓ Yes | Linux | 
 
@@ -177,6 +181,28 @@ For pricing information, see [Amazon EC2 On-Demand Pricing](https://aws.amazon.c
   <tr><td>i8ge.48xlarge</td><td>1536.00</td><td>AWS Graviton4 Processor</td><td>192</td><td>192</td><td>1</td><td>✗ No</td><td>✗ No</td></tr>
   <tr><td>i8ge.metal-24xl</td><td>768.00</td><td>AWS Graviton4 Processor</td><td>96</td><td>96</td><td>1</td><td>✗ No</td><td>✗ No</td></tr>
   <tr><td>i8ge.metal-48xl</td><td>1536.00</td><td>AWS Graviton4 Processor</td><td>192</td><td>192</td><td>1</td><td>✗ No</td><td>✗ No</td></tr>
+  <tr><td colspan="8"><b>I9g</b></td></tr>
+  <tr><td>i9g.large</td><td>16.00</td><td>AWS Graviton5</td><td>2</td><td>2</td><td>1</td><td>✗ No</td><td>✗ No</td></tr>
+  <tr><td>i9g.xlarge</td><td>32.00</td><td>AWS Graviton5</td><td>4</td><td>4</td><td>1</td><td>✗ No</td><td>✗ No</td></tr>
+  <tr><td>i9g.2xlarge</td><td>64.00</td><td>AWS Graviton5</td><td>8</td><td>8</td><td>1</td><td>✗ No</td><td>✗ No</td></tr>
+  <tr><td>i9g.4xlarge</td><td>128.00</td><td>AWS Graviton5</td><td>16</td><td>16</td><td>1</td><td>✗ No</td><td>✗ No</td></tr>
+  <tr><td>i9g.8xlarge</td><td>256.00</td><td>AWS Graviton5</td><td>32</td><td>32</td><td>1</td><td>✗ No</td><td>✗ No</td></tr>
+  <tr><td>i9g.12xlarge</td><td>384.00</td><td>AWS Graviton5</td><td>48</td><td>48</td><td>1</td><td>✗ No</td><td>✗ No</td></tr>
+  <tr><td>i9g.16xlarge</td><td>512.00</td><td>AWS Graviton5</td><td>64</td><td>64</td><td>1</td><td>✗ No</td><td>✗ No</td></tr>
+  <tr><td>i9g.24xlarge</td><td>768.00</td><td>AWS Graviton5</td><td>96</td><td>96</td><td>1</td><td>✗ No</td><td>✗ No</td></tr>
+  <tr><td>i9g.48xlarge</td><td>1536.00</td><td>AWS Graviton5</td><td>192</td><td>192</td><td>1</td><td>✗ No</td><td>✗ No</td></tr>
+  <tr><td>i9g.metal-48xl</td><td>1536.00</td><td>AWS Graviton5</td><td>192</td><td>192</td><td>1</td><td>✗ No</td><td>✗ No</td></tr>
+  <tr><td colspan="8"><b>I9ge</b></td></tr>
+  <tr><td>i9ge.large</td><td>16.00</td><td>AWS Graviton5</td><td>2</td><td>2</td><td>1</td><td>✗ No</td><td>✗ No</td></tr>
+  <tr><td>i9ge.xlarge</td><td>32.00</td><td>AWS Graviton5</td><td>4</td><td>4</td><td>1</td><td>✗ No</td><td>✗ No</td></tr>
+  <tr><td>i9ge.2xlarge</td><td>64.00</td><td>AWS Graviton5</td><td>8</td><td>8</td><td>1</td><td>✗ No</td><td>✗ No</td></tr>
+  <tr><td>i9ge.3xlarge</td><td>96.00</td><td>AWS Graviton5</td><td>12</td><td>12</td><td>1</td><td>✗ No</td><td>✗ No</td></tr>
+  <tr><td>i9ge.6xlarge</td><td>192.00</td><td>AWS Graviton5</td><td>24</td><td>24</td><td>1</td><td>✗ No</td><td>✗ No</td></tr>
+  <tr><td>i9ge.12xlarge</td><td>384.00</td><td>AWS Graviton5</td><td>48</td><td>48</td><td>1</td><td>✗ No</td><td>✗ No</td></tr>
+  <tr><td>i9ge.18xlarge</td><td>576.00</td><td>AWS Graviton5</td><td>72</td><td>72</td><td>1</td><td>✗ No</td><td>✗ No</td></tr>
+  <tr><td>i9ge.24xlarge</td><td>768.00</td><td>AWS Graviton5</td><td>96</td><td>96</td><td>1</td><td>✗ No</td><td>✗ No</td></tr>
+  <tr><td>i9ge.48xlarge</td><td>1536.00</td><td>AWS Graviton5</td><td>192</td><td>192</td><td>1</td><td>✗ No</td><td>✗ No</td></tr>
+  <tr><td>i9ge.metal-48xl</td><td>1536.00</td><td>AWS Graviton5</td><td>192</td><td>192</td><td>1</td><td>✗ No</td><td>✗ No</td></tr>
   <tr><td colspan="8"><b>Im4gn</b></td></tr>
   <tr><td>im4gn.large</td><td>8.00</td><td>AWS Graviton2 Processor</td><td>2</td><td>2</td><td>1</td><td>✗ No</td><td>✗ No</td></tr>
   <tr><td>im4gn.xlarge</td><td>16.00</td><td>AWS Graviton2 Processor</td><td>4</td><td>4</td><td>1</td><td>✗ No</td><td>✗ No</td></tr>
@@ -309,6 +335,28 @@ For pricing information, see [Amazon EC2 On-Demand Pricing](https://aws.amazon.c
   <tr><td>i8ge.48xlarge</td><td>180 Gigabit</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>32 / 128</td><td>2</td><td>24</td><td>50</td><td>✓ Yes</td></tr>
   <tr><td>i8ge.metal-24xl <sup>3</sup></td><td>150 Gigabit</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td><td>16</td><td>1</td><td>16</td><td>50</td><td>✓ Yes</td></tr>
   <tr><td>i8ge.metal-48xl <sup>3</sup></td><td>180 Gigabit</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>32</td><td>2</td><td>24</td><td>50</td><td>✓ Yes</td></tr>
+  <tr><td colspan="10"><b>I9g</b></td></tr>
+  <tr><td>i9g.large <sup>1</sup> <sup>3</sup></td><td>2.1 / 25.0</td><td>✗ No</td><td>✓ Yes</td><td>✗ No</td><td>2</td><td>1</td><td>3</td><td>10</td><td>✓ Yes</td></tr>
+  <tr><td>i9g.xlarge <sup>1</sup> <sup>3</sup></td><td>4.2 / 25.0</td><td>✗ No</td><td>✓ Yes</td><td>✗ No</td><td>4</td><td>1</td><td>4</td><td>15</td><td>✓ Yes</td></tr>
+  <tr><td>i9g.2xlarge <sup>1</sup> <sup>3</sup></td><td>8.4 / 25.0</td><td>✗ No</td><td>✓ Yes</td><td>✗ No</td><td>8</td><td>1</td><td>4</td><td>15</td><td>✓ Yes</td></tr>
+  <tr><td>i9g.4xlarge <sup>1</sup> <sup>3</sup></td><td>15.0 / 25.0</td><td>✗ No</td><td>✓ Yes</td><td>✗ No</td><td>8</td><td>1</td><td>8</td><td>30</td><td>✓ Yes</td></tr>
+  <tr><td>i9g.8xlarge <sup>3</sup></td><td>50 Gigabit</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td><td>8</td><td>1</td><td>8</td><td>30</td><td>✓ Yes</td></tr>
+  <tr><td>i9g.12xlarge <sup>3</sup></td><td>75 Gigabit</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td><td>16</td><td>1</td><td>12</td><td>30</td><td>✓ Yes</td></tr>
+  <tr><td>i9g.16xlarge <sup>3</sup></td><td>100 Gigabit</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td><td>16</td><td>1</td><td>15</td><td>50</td><td>✓ Yes</td></tr>
+  <tr><td>i9g.24xlarge <sup>3</sup></td><td>150 Gigabit</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td><td>16</td><td>1</td><td>15</td><td>50</td><td>✓ Yes</td></tr>
+  <tr><td>i9g.48xlarge <sup>3</sup></td><td>300 Gigabit</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>32</td><td>2</td><td>24</td><td>50</td><td>✓ Yes</td></tr>
+  <tr><td>i9g.metal-48xl <sup>3</sup></td><td>300 Gigabit</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>32</td><td>2</td><td>24</td><td>50</td><td>✓ Yes</td></tr>
+  <tr><td colspan="10"><b>I9ge</b></td></tr>
+  <tr><td>i9ge.large <sup>1</sup> <sup>3</sup></td><td>2.1 / 25.0</td><td>✗ No</td><td>✓ Yes</td><td>✗ No</td><td>2</td><td>1</td><td>3</td><td>10</td><td>✓ Yes</td></tr>
+  <tr><td>i9ge.xlarge <sup>1</sup> <sup>3</sup></td><td>4.2 / 25.0</td><td>✗ No</td><td>✓ Yes</td><td>✗ No</td><td>4</td><td>1</td><td>4</td><td>15</td><td>✓ Yes</td></tr>
+  <tr><td>i9ge.2xlarge <sup>1</sup> <sup>3</sup></td><td>8.4 / 25.0</td><td>✗ No</td><td>✓ Yes</td><td>✗ No</td><td>8</td><td>1</td><td>4</td><td>15</td><td>✓ Yes</td></tr>
+  <tr><td>i9ge.3xlarge <sup>1</sup> <sup>3</sup></td><td>12.5 / 25.0</td><td>✗ No</td><td>✓ Yes</td><td>✗ No</td><td>8</td><td>1</td><td>6</td><td>30</td><td>✓ Yes</td></tr>
+  <tr><td>i9ge.6xlarge <sup>3</sup></td><td>37.5 Gigabit</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td><td>8</td><td>1</td><td>10</td><td>30</td><td>✓ Yes</td></tr>
+  <tr><td>i9ge.12xlarge <sup>3</sup></td><td>75 Gigabit</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td><td>16</td><td>1</td><td>12</td><td>30</td><td>✓ Yes</td></tr>
+  <tr><td>i9ge.18xlarge <sup>3</sup></td><td>112.5 Gigabit</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td><td>16</td><td>1</td><td>16</td><td>50</td><td>✓ Yes</td></tr>
+  <tr><td>i9ge.24xlarge <sup>3</sup></td><td>150 Gigabit</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td><td>16</td><td>1</td><td>16</td><td>50</td><td>✓ Yes</td></tr>
+  <tr><td>i9ge.48xlarge <sup>3</sup></td><td>300 Gigabit</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>32</td><td>2</td><td>24</td><td>50</td><td>✓ Yes</td></tr>
+  <tr><td>i9ge.metal-48xl <sup>3</sup></td><td>300 Gigabit</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>32</td><td>2</td><td>24</td><td>50</td><td>✓ Yes</td></tr>
   <tr><td colspan="10"><b>Im4gn</b></td></tr>
   <tr><td>im4gn.large <sup>1</sup> <sup>3</sup></td><td>3.125 / 25.0</td><td>✗ No</td><td>✓ Yes</td><td>✗ No</td><td>2</td><td>1</td><td>3</td><td>10</td><td>✓ Yes</td></tr>
   <tr><td>im4gn.xlarge <sup>1</sup> <sup>3</sup></td><td>6.25 / 25.0</td><td>✗ No</td><td>✓ Yes</td><td>✗ No</td><td>4</td><td>1</td><td>4</td><td>15</td><td>✓ Yes</td></tr>
@@ -452,6 +500,28 @@ We recommend that you choose an EBS–optimized instance type that provides more
   <tr><td>i8ge.48xlarge</td><td>60000.00</td><td>7500.00</td><td>240000.00</td><td>✓ Yes</td><td>✗ No</td><td>128 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
   <tr><td>i8ge.metal-24xl</td><td>30000.00</td><td>3750.00</td><td>120000.00</td><td>✓ Yes</td><td>✗ No</td><td>39 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
   <tr><td>i8ge.metal-48xl</td><td>60000.00</td><td>7500.00</td><td>240000.00</td><td>✓ Yes</td><td>✗ No</td><td>79 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
+  <tr><td colspan="7"><b>I9g</b></td></tr>
+  <tr><td>i9g.large <sup>1</sup></td><td>625.00 / 10000.00</td><td>78.12 / 1250.00</td><td>2500.00 / 40000.00</td><td>✓ Yes</td><td>✗ No</td><td>32 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
+  <tr><td>i9g.xlarge <sup>1</sup></td><td>1250.00 / 10000.00</td><td>156.25 / 1250.00</td><td>5000.00 / 40000.00</td><td>✓ Yes</td><td>✗ No</td><td>32 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
+  <tr><td>i9g.2xlarge <sup>1</sup></td><td>2500.00 / 10000.00</td><td>312.50 / 1250.00</td><td>10000.00 / 40000.00</td><td>✓ Yes</td><td>✗ No</td><td>32 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
+  <tr><td>i9g.4xlarge <sup>1</sup></td><td>5000.00 / 10000.00</td><td>625.00 / 1250.00</td><td>20000.00 / 40000.00</td><td>✓ Yes</td><td>✗ No</td><td>32 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
+  <tr><td>i9g.8xlarge</td><td>10000.00</td><td>1250.00</td><td>40000.00</td><td>✓ Yes</td><td>✗ No</td><td>32 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
+  <tr><td>i9g.12xlarge</td><td>15000.00</td><td>1875.00</td><td>60000.00</td><td>✓ Yes</td><td>✗ No</td><td>32 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
+  <tr><td>i9g.16xlarge</td><td>20000.00</td><td>2500.00</td><td>80000.00</td><td>✓ Yes</td><td>✗ No</td><td>48 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
+  <tr><td>i9g.24xlarge</td><td>30000.00</td><td>3750.00</td><td>120000.00</td><td>✓ Yes</td><td>✗ No</td><td>64 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
+  <tr><td>i9g.48xlarge</td><td>60000.00</td><td>7500.00</td><td>240000.00</td><td>✓ Yes</td><td>✗ No</td><td>128 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
+  <tr><td>i9g.metal-48xl</td><td>60000.00</td><td>7500.00</td><td>240000.00</td><td>✓ Yes</td><td>✗ No</td><td>79 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
+  <tr><td colspan="7"><b>I9ge</b></td></tr>
+  <tr><td>i9ge.large <sup>1</sup></td><td>625.00 / 10000.00</td><td>78.12 / 1250.00</td><td>2500.00 / 40000.00</td><td>✓ Yes</td><td>✗ No</td><td>32 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
+  <tr><td>i9ge.xlarge <sup>1</sup></td><td>1250.00 / 10000.00</td><td>156.25 / 1250.00</td><td>5000.00 / 40000.00</td><td>✓ Yes</td><td>✗ No</td><td>32 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
+  <tr><td>i9ge.2xlarge <sup>1</sup></td><td>2500.00 / 10000.00</td><td>312.50 / 1250.00</td><td>10000.00 / 40000.00</td><td>✓ Yes</td><td>✗ No</td><td>32 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
+  <tr><td>i9ge.3xlarge <sup>1</sup></td><td>3750.00 / 10000.00</td><td>468.75 / 1250.00</td><td>15000.00 / 40000.00</td><td>✓ Yes</td><td>✗ No</td><td>32 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
+  <tr><td>i9ge.6xlarge <sup>1</sup></td><td>7500.00 / 10000.00</td><td>937.50 / 1250.00</td><td>30000.00 / 40000.00</td><td>✓ Yes</td><td>✗ No</td><td>32 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
+  <tr><td>i9ge.12xlarge</td><td>15000.00</td><td>1875.00</td><td>60000.00</td><td>✓ Yes</td><td>✗ No</td><td>32 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
+  <tr><td>i9ge.18xlarge</td><td>22500.00</td><td>2812.50</td><td>90000.00</td><td>✓ Yes</td><td>✗ No</td><td>48 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
+  <tr><td>i9ge.24xlarge</td><td>30000.00</td><td>3750.00</td><td>120000.00</td><td>✓ Yes</td><td>✗ No</td><td>64 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
+  <tr><td>i9ge.48xlarge</td><td>60000.00</td><td>7500.00</td><td>240000.00</td><td>✓ Yes</td><td>✗ No</td><td>128 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
+  <tr><td>i9ge.metal-48xl</td><td>60000.00</td><td>7500.00</td><td>240000.00</td><td>✓ Yes</td><td>✗ No</td><td>79 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
   <tr><td colspan="7"><b>Im4gn</b></td></tr>
   <tr><td>im4gn.large <sup>1</sup></td><td>1250.00 / 10000.00</td><td>156.25 / 1250.00</td><td>5000.00 / 40000.00</td><td>✓ Yes</td><td>✗ No</td><td>Up to 26 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#shared-limit">Shared limit</a>)</td></tr>
   <tr><td>im4gn.xlarge <sup>1</sup></td><td>2500.00 / 10000.00</td><td>312.50 / 1250.00</td><td>10000.00 / 40000.00</td><td>✓ Yes</td><td>✗ No</td><td>Up to 26 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#shared-limit">Shared limit</a>)</td></tr>
@@ -589,6 +659,28 @@ The following table shows the instance store volume configuration for supported 
   <tr><td>i8ge.48xlarge</td><td>16 x 7500 GB</td><td>NVMe SSD</td><td>5,200,000 / 4,160,000</td><td> </td><td>✓ Yes</td></tr>
   <tr><td>i8ge.metal-24xl</td><td>8 x 7500 GB</td><td>NVMe SSD</td><td>2,600,000 / 2,080,000</td><td> </td><td>✓ Yes</td></tr>
   <tr><td>i8ge.metal-48xl</td><td>16 x 7500 GB</td><td>NVMe SSD</td><td>5,200,000 / 4,160,000</td><td> </td><td>✓ Yes</td></tr>
+  <tr><td colspan="6"><b>I9g</b></td></tr>
+  <tr><td>i9g.large</td><td>1 x 468 GB</td><td>NVMe SSD</td><td>133,333 / 91,667</td><td> </td><td>✓ Yes</td></tr>
+  <tr><td>i9g.xlarge</td><td>1 x 937 GB</td><td>NVMe SSD</td><td>266,667 / 183,333</td><td> </td><td>✓ Yes</td></tr>
+  <tr><td>i9g.2xlarge</td><td>1 x 1875 GB</td><td>NVMe SSD</td><td>533,333 / 366,667</td><td> </td><td>✓ Yes</td></tr>
+  <tr><td>i9g.4xlarge</td><td>2 x 1875 GB</td><td>NVMe SSD</td><td>1,066,666 / 733,332</td><td> </td><td>✓ Yes</td></tr>
+  <tr><td>i9g.8xlarge</td><td>4 x 1875 GB</td><td>NVMe SSD</td><td>2,133,332 / 1,466,664</td><td> </td><td>✓ Yes</td></tr>
+  <tr><td>i9g.12xlarge</td><td>2 x 5625 GB</td><td>NVMe SSD</td><td>3,200,000 / 2,200,000</td><td> </td><td>✓ Yes</td></tr>
+  <tr><td>i9g.16xlarge</td><td>8 x 1875 GB</td><td>NVMe SSD</td><td>4,266,664 / 2,933,328</td><td> </td><td>✓ Yes</td></tr>
+  <tr><td>i9g.24xlarge</td><td>4 x 5625 GB</td><td>NVMe SSD</td><td>6,400,000 / 4,400,000</td><td> </td><td>✓ Yes</td></tr>
+  <tr><td>i9g.48xlarge</td><td>8 x 5625 GB</td><td>NVMe SSD</td><td>12,800,000 / 8,800,000</td><td> </td><td>✓ Yes</td></tr>
+  <tr><td>i9g.metal-48xl</td><td>8 x 5625 GB</td><td>NVMe SSD</td><td>12,800,000 / 8,800,000</td><td> </td><td>✓ Yes</td></tr>
+  <tr><td colspan="6"><b>I9ge</b></td></tr>
+  <tr><td>i9ge.large</td><td>1 x 1250 GB</td><td>NVMe SSD</td><td>133,333 / 66,667</td><td> </td><td>✓ Yes</td></tr>
+  <tr><td>i9ge.xlarge</td><td>1 x 2500 GB</td><td>NVMe SSD</td><td>266,667 / 133,333</td><td> </td><td>✓ Yes</td></tr>
+  <tr><td>i9ge.2xlarge</td><td>2 x 2500 GB</td><td>NVMe SSD</td><td>533,332 / 266,666</td><td> </td><td>✓ Yes</td></tr>
+  <tr><td>i9ge.3xlarge</td><td>1 x 7500 GB</td><td>NVMe SSD</td><td>800,000 / 400,000</td><td> </td><td>✓ Yes</td></tr>
+  <tr><td>i9ge.6xlarge</td><td>2 x 7500 GB</td><td>NVMe SSD</td><td>1,600,000 / 800,000</td><td> </td><td>✓ Yes</td></tr>
+  <tr><td>i9ge.12xlarge</td><td>4 x 7500 GB</td><td>NVMe SSD</td><td>3,200,000 / 1,600,000</td><td> </td><td>✓ Yes</td></tr>
+  <tr><td>i9ge.18xlarge</td><td>6 x 7500 GB</td><td>NVMe SSD</td><td>4,800,000 / 2,400,000</td><td> </td><td>✓ Yes</td></tr>
+  <tr><td>i9ge.24xlarge</td><td>8 x 7500 GB</td><td>NVMe SSD</td><td>6,400,000 / 3,200,000</td><td> </td><td>✓ Yes</td></tr>
+  <tr><td>i9ge.48xlarge</td><td>8 x 15000 GB</td><td>NVMe SSD</td><td>12,800,000 / 6,400,000</td><td> </td><td>✓ Yes</td></tr>
+  <tr><td>i9ge.metal-48xl</td><td>8 x 15000 GB</td><td>NVMe SSD</td><td>12,800,000 / 6,400,000</td><td> </td><td>✓ Yes</td></tr>
   <tr><td colspan="6"><b>Im4gn</b></td></tr>
   <tr><td>im4gn.large</td><td>1 x 937 GB</td><td>NVMe SSD</td><td>31,250 / 25,000</td><td> </td><td>✓ Yes</td></tr>
   <tr><td>im4gn.xlarge</td><td>1 x 1875 GB</td><td>NVMe SSD</td><td>62,500 / 50,000</td><td> </td><td>✓ Yes</td></tr>
@@ -725,6 +817,28 @@ The following table shows the instance store volume configuration for supported 
   <tr><td>i8ge.48xlarge</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td></tr>
   <tr><td>i8ge.metal-24xl</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✗ No</td></tr>
   <tr><td>i8ge.metal-48xl</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✗ No</td></tr>
+  <tr><td colspan="7"><b>I9g</b></td></tr>
+  <tr><td>i9g.large</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td></tr>
+  <tr><td>i9g.xlarge</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td></tr>
+  <tr><td>i9g.2xlarge</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td></tr>
+  <tr><td>i9g.4xlarge</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td></tr>
+  <tr><td>i9g.8xlarge</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td></tr>
+  <tr><td>i9g.12xlarge</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td></tr>
+  <tr><td>i9g.16xlarge</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td></tr>
+  <tr><td>i9g.24xlarge</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td></tr>
+  <tr><td>i9g.48xlarge</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td></tr>
+  <tr><td>i9g.metal-48xl</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✗ No</td></tr>
+  <tr><td colspan="7"><b>I9ge</b></td></tr>
+  <tr><td>i9ge.large</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td></tr>
+  <tr><td>i9ge.xlarge</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td></tr>
+  <tr><td>i9ge.2xlarge</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td></tr>
+  <tr><td>i9ge.3xlarge</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td></tr>
+  <tr><td>i9ge.6xlarge</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td></tr>
+  <tr><td>i9ge.12xlarge</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td></tr>
+  <tr><td>i9ge.18xlarge</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td></tr>
+  <tr><td>i9ge.24xlarge</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td></tr>
+  <tr><td>i9ge.48xlarge</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td></tr>
+  <tr><td>i9ge.metal-48xl</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✗ No</td></tr>
   <tr><td colspan="7"><b>Im4gn</b></td></tr>
   <tr><td>im4gn.large</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✗ No</td></tr>
   <tr><td>im4gn.xlarge</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✗ No</td></tr>

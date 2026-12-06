@@ -48,6 +48,9 @@ For pricing information, see [Amazon EC2 On-Demand Pricing](https://aws.amazon.c
 | P6-B200 | p6-b200.48xlarge | 
 | P6-B300 | p6-b300.48xlarge | 
 | P6e-GB200 | p6e-gb200.36xlarge | 
+| P7-Rubin | p7-rubin.48xlarge | 
+| P7-VeraRubin | p7-verarubin.88xlarge | 
+| P7n-VeraRubin | p7n-verarubin.88xlarge | 
 | Trn1 | trn1.2xlarge \| trn1.32xlarge | 
 | Trn1n | trn1n.32xlarge | 
 | Trn2 | trn2.3xlarge \| trn2.48xlarge | 
@@ -85,6 +88,9 @@ For pricing information, see [Amazon EC2 On-Demand Pricing](https://aws.amazon.c
 | P6-B200 | [Nitro v6](ec2-nitro-instances.md) | Intel (x86\_64) | ✗ No | ✗ No | ✓ Yes | ✗ No | Linux | 
 | P6-B300 | [Nitro v6](ec2-nitro-instances.md) | Intel (x86\_64) | ✗ No | ✗ No | ✓ Yes | ✗ No | Linux | 
 | P6e-GB200 | [Nitro v5](ec2-nitro-instances.md) | NVIDIA Grace (arm64) | ✗ No | ✗ No | ✗ No | ✗ No | Linux | 
+| P7-Rubin | [Nitro v6](ec2-nitro-instances.md) | Intel (x86\_64) | ✗ No | ✗ No | ✗ No | ✗ No | Linux | 
+| P7-VeraRubin | [Nitro v7](ec2-nitro-instances.md) | NVIDIA Vera (arm64) | ✗ No | ✗ No | ✗ No | ✗ No | Linux | 
+| P7n-VeraRubin | [Nitro v7](ec2-nitro-instances.md) | NVIDIA Vera (arm64) | ✗ No | ✗ No | ✗ No | ✗ No | Linux | 
 | Trn1 | [Nitro v4](ec2-nitro-instances.md) | Intel (x86\_64) | ✗ No | ✓ Yes | ✓ Yes | ✗ No | Linux | 
 | Trn1n | [Nitro v4](ec2-nitro-instances.md) | Intel (x86\_64) | ✗ No | ✗ No | ✓ Yes | ✗ No | Linux | 
 | Trn2 | [Nitro v5](ec2-nitro-instances.md) | Intel (x86\_64) | ✗ No | ✗ No | ✓ Yes | ✗ No | Linux | 
@@ -211,6 +217,12 @@ For pricing information, see [Amazon EC2 On-Demand Pricing](https://aws.amazon.c
   <tr><td>p6-b300.48xlarge</td><td>4096.00</td><td>Intel Xeon Emerald Rapids</td><td>192</td><td>96</td><td>2</td><td>8 x NVIDIA B300 GPU</td><td>2148 GiB (8 x 268 GiB)</td></tr>
   <tr><td colspan="8"><b>P6e-GB200</b></td></tr>
   <tr><td>p6e-gb200.36xlarge</td><td>960.00</td><td>Nvidia Grace CPU</td><td>144</td><td>144</td><td>1</td><td>4 x NVIDIA B200 GPU</td><td>740 GiB (4 x 185 GiB)</td></tr>
+  <tr><td colspan="8"><b>P7-Rubin</b></td></tr>
+  <tr><td>p7-rubin.48xlarge</td><td>3072.00</td><td>Intel Xeon Granite Rapids</td><td>192</td><td>192</td><td>1</td><td>8 x NVIDIA Rubin GPU</td><td>2,016 GB (8 x 252 GB)</td></tr>
+  <tr><td colspan="8"><b>P7-VeraRubin</b></td></tr>
+  <tr><td>p7-verarubin.88xlarge</td><td>1438.00</td><td>Nvidia Vera CPU</td><td>352</td><td>176</td><td>2</td><td>4 x NVIDIA Rubin GPU</td><td>1,152 GB (4 x 288 GB)</td></tr>
+  <tr><td colspan="8"><b>P7n-VeraRubin</b></td></tr>
+  <tr><td>p7n-verarubin.88xlarge</td><td>1438.00</td><td>Nvidia Vera CPU</td><td>352</td><td>176</td><td>2</td><td>4 x NVIDIA Rubin GPU</td><td>1,152 GB (4 x 288 GB)</td></tr>
   <tr><td colspan="8"><b>Trn1</b></td></tr>
   <tr><td>trn1.2xlarge</td><td>32.00</td><td>Intel Xeon Ice Lake 8375C</td><td>8</td><td>4</td><td>2</td><td>1 x AWS Trainium accelerators</td><td>32 GiB (1 x 32 GiB)</td></tr>
   <tr><td>trn1.32xlarge</td><td>512.00</td><td>Intel Xeon Ice Lake 8375C</td><td>128</td><td>64</td><td>2</td><td>16 x AWS Trainium accelerators</td><td>512 GiB (16 x 32 GiB)</td></tr>
@@ -347,6 +359,12 @@ For pricing information, see [Amazon EC2 On-Demand Pricing](https://aws.amazon.c
   <tr><td>p6-b300.48xlarge <sup>2</sup></td><td>6400 Gigabit</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>32</td><td>17</td><td>68</td><td>50</td><td>✓ Yes</td></tr>
   <tr><td colspan="10"><b>P6e-GB200</b></td></tr>
   <tr><td>p6e-gb200.36xlarge <sup>2</sup></td><td>3200 Gigabit</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>32</td><td>17</td><td>39</td><td>50</td><td>✓ Yes</td></tr>
+  <tr><td colspan="10"><b>P7-Rubin</b></td></tr>
+  <tr><td>p7-rubin.48xlarge <sup>2</sup></td><td>6400 Gigabit</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>32</td><td>18</td><td>32</td><td>50</td><td>✓ Yes</td></tr>
+  <tr><td colspan="10"><b>P7-VeraRubin</b></td></tr>
+  <tr><td>p7-verarubin.88xlarge <sup>2</sup></td><td>600 Gigabit</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>32</td><td>2</td><td>8</td><td>50</td><td>✓ Yes</td></tr>
+  <tr><td colspan="10"><b>P7n-VeraRubin</b></td></tr>
+  <tr><td>p7n-verarubin.88xlarge <sup>2</sup></td><td>6400 Gigabit</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>32</td><td>10</td><td>16</td><td>50</td><td>✓ Yes</td></tr>
   <tr><td colspan="10"><b>Trn1</b></td></tr>
   <tr><td>trn1.2xlarge <sup>1</sup> <sup>2</sup></td><td>3.125 / 12.5</td><td>✗ No</td><td>✓ Yes</td><td>✗ No</td><td>8</td><td>1</td><td>4</td><td>15</td><td>✓ Yes</td></tr>
   <tr><td>trn1.32xlarge <sup>2</sup></td><td>8x 100 Gigabit</td><td>✓ Yes</td><td>✓ Yes</td><td>✗ No</td><td>32</td><td>8</td><td>40</td><td>50</td><td>✓ Yes</td></tr>
@@ -493,6 +511,12 @@ We recommend that you choose an EBS–optimized instance type that provides more
   <tr><td>p6-b300.48xlarge</td><td>100000.00</td><td>12500.00</td><td>400000.00</td><td>✓ Yes</td><td>✗ No</td><td>64 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
   <tr><td colspan="7"><b>P6e-GB200</b></td></tr>
   <tr><td>p6e-gb200.36xlarge</td><td>60000.00</td><td>7500.00</td><td>240000.00</td><td>✓ Yes</td><td>✗ No</td><td>64 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
+  <tr><td colspan="7"><b>P7-Rubin</b></td></tr>
+  <tr><td>p7-rubin.48xlarge</td><td>80000.00</td><td>10000.00</td><td>400000.00</td><td>✓ Yes</td><td>✗ No</td><td>64 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
+  <tr><td colspan="7"><b>P7-VeraRubin</b></td></tr>
+  <tr><td>p7-verarubin.88xlarge</td><td>80000.00</td><td>10000.00</td><td>400000.00</td><td>✓ Yes</td><td>✗ No</td><td>32 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
+  <tr><td colspan="7"><b>P7n-VeraRubin</b></td></tr>
+  <tr><td>p7n-verarubin.88xlarge</td><td>80000.00</td><td>10000.00</td><td>400000.00</td><td>✓ Yes</td><td>✗ No</td><td>32 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
   <tr><td colspan="7"><b>Trn1</b></td></tr>
   <tr><td>trn1.2xlarge <sup>1</sup></td><td>5000.00 / 20000.00</td><td>625.00 / 2500.00</td><td>16250.00 / 65000.00</td><td>✓ Yes</td><td>✗ No</td><td>Up to 25 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#shared-limit">Shared limit</a>)</td></tr>
   <tr><td>trn1.32xlarge</td><td>80000.00</td><td>10000.00</td><td>260000.00</td><td>✓ Yes</td><td>✗ No</td><td>Up to 28 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#shared-limit">Shared limit</a>)</td></tr>
@@ -615,6 +639,12 @@ The following table shows the instance store volume configuration for supported 
   <tr><td>p6-b300.48xlarge</td><td>8 x 3800 GB</td><td>NVMe SSD</td><td>4,400,000 / 2,200,000</td><td> </td><td>✓ Yes</td></tr>
   <tr><td colspan="6"><b>P6e-GB200</b></td></tr>
   <tr><td>p6e-gb200.36xlarge</td><td>3 x 7500 GB</td><td>NVMe SSD</td><td>2,550,000 / 2,400,000</td><td> </td><td>✓ Yes</td></tr>
+  <tr><td colspan="6"><b>P7-Rubin</b></td></tr>
+  <tr><td>p7-rubin.48xlarge</td><td>4 x 7600 GB</td><td>NVMe SSD</td><td>7,600,000 / 1,560,000</td><td> </td><td>✓ Yes</td></tr>
+  <tr><td colspan="6"><b>P7-VeraRubin</b></td></tr>
+  <tr><td>p7-verarubin.88xlarge</td><td>4 x 7600 GB</td><td>NVMe SSD</td><td>6,800,000 / 6,000,000</td><td> </td><td>✓ Yes</td></tr>
+  <tr><td colspan="6"><b>P7n-VeraRubin</b></td></tr>
+  <tr><td>p7n-verarubin.88xlarge</td><td>4 x 7600 GB</td><td>NVMe SSD</td><td>6,800,000 / 6,000,000</td><td> </td><td>✓ Yes</td></tr>
   <tr><td colspan="6"><b>Trn1</b></td></tr>
   <tr><td>trn1.2xlarge</td><td>1 x 474 GB</td><td>NVMe SSD</td><td>107,500 / 45,000</td><td> </td><td>✓ Yes</td></tr>
   <tr><td>trn1.32xlarge</td><td>4 x 1900 GB</td><td>NVMe SSD</td><td>1,720,000 / 720,000</td><td> </td><td>✓ Yes</td></tr>
@@ -751,6 +781,12 @@ The following table shows the instance store volume configuration for supported 
   <tr><td>p6-b300.48xlarge</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td></tr>
   <tr><td colspan="7"><b>P6e-GB200</b></td></tr>
   <tr><td>p6e-gb200.36xlarge</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✗ No</td></tr>
+  <tr><td colspan="7"><b>P7-Rubin</b></td></tr>
+  <tr><td>p7-rubin.48xlarge</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td></tr>
+  <tr><td colspan="7"><b>P7-VeraRubin</b></td></tr>
+  <tr><td>p7-verarubin.88xlarge</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✗ No</td></tr>
+  <tr><td colspan="7"><b>P7n-VeraRubin</b></td></tr>
+  <tr><td>p7n-verarubin.88xlarge</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✗ No</td></tr>
   <tr><td colspan="7"><b>Trn1</b></td></tr>
   <tr><td>trn1.2xlarge</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>✗ No</td><td>✗ No</td><td>✗ No</td></tr>
   <tr><td>trn1.32xlarge</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>✗ No</td><td>✗ No</td><td>✗ No</td></tr>
