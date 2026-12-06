@@ -12,6 +12,7 @@ This chapter provides step-by-step instructions on how to work with MediaConvert
 + [Exporting and importing jobs](exporting-and-importing-jobs.md)
 + [Viewing your job history](viewing-job-history.md)
 + [Canceling a job](canceling-a-job.md)
++ [Searching for jobs](advanced-job-search.md)
 + [Tutorial: Configuring job settings](setting-up-a-job.md)
 + [Example job settings JSONs](example-job-settings.md)
 + [Input settings](specifying-inputs.md)

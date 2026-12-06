@@ -21,6 +21,9 @@ The following table shows the video input codecs and containers that MediaConver
 **Note**  
 For HLS inputs, your package must conform to the requirements listed in [HLS input requirements](using-hls-inputs.md#hls-input-package-requirements).
 
+**Note**  
+SMIL inputs aren't compatible with Accelerated transcoding. To use Accelerated transcoding, provide the individual MP4 rendition files as direct inputs instead.
+
 **Video outputs supported with Accelerated transcoding**  
 The following table shows the video output codecs and containers that MediaConvert supports with Accelerated transcoding.
 

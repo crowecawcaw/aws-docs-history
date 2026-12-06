@@ -11,10 +11,10 @@ For quick reference tables that show which input formats MediaConvert supports, 
 For quick reference tables that show which output formats MediaConvert supports, see [Supported output formats](reference-codecs-containers.md).
 
 **Containers**  
- [3G2](#container-3g2-3gp) \| [3GP](#container-3g2-3gp) \| [ASF](#container-asf-wmv-wma) \| [AVI](#container-avi) \| [CMAF](#container-cmaf) \| [DASH](#container-dash) \| [F4V](#container-flash) \| [FLV](#container-flash) \| [GIF](#container-gif) \| [HLS](#container-hls) \| [IMF](#container-imf) \| [Matroska](#container-matroska) \| [MOV](#container-mov) \| [MP3](#container-mp3) \| [MP4](#container-mp4) \| [MPEG-1](#container-mpeg-1) \| [MPEG-PS](#container-mpeg-ps) \| [MPEG-TS](#container-mpeg-ts) \| [MSS](#container-mss) \| [MXF](#container-mxf) \| [OGG](#container-ogg) \| [WAV](#container-wav) \| [WebM](#container-webm) \| [WMA](#container-asf-wmv-wma) \| [WMV](#container-asf-wmv-wma) \| [Y4M](#container-y4m) \| [No container](#container-none) 
+ [3G2](#container-3g2-3gp) \| [3GP](#container-3g2-3gp) \| [ASF](#container-asf-wmv-wma) \| [AVI](#container-avi) \| [CMAF](#container-cmaf) \| [DASH](#container-dash) \| [F4V](#container-flash) \| [FLV](#container-flash) \| [GIF](#container-gif) \| [HLS](#container-hls) \| [IMF](#container-imf) \| [Matroska](#container-matroska) \| [MOV](#container-mov) \| [MP3](#container-mp3) \| [MP4](#container-mp4) \| [MPEG-1](#container-mpeg-1) \| [MPEG-PS](#container-mpeg-ps) \| [MPEG-TS](#container-mpeg-ts) \| [MSS](#container-mss) \| [MXF](#container-mxf) \| [OGG](#container-ogg) \| [SMIL](#container-smil) \| [WAV](#container-wav) \| [WebM](#container-webm) \| [WMA](#container-asf-wmv-wma) \| [WMV](#container-asf-wmv-wma) \| [Y4M](#container-y4m) \| [No container](#container-none) 
 
 **Codecs**  
- [AAC](#codec-aac) \| [AIFF](#codec-aiff) \| [AMR-NB](#codec-amr) \| [AMR-WB](#codec-amr) \| [Apple ProRes](#codec-apple-prores) \| [AV1](#codec-av1) \| [AVC (H.264)](#codec-avc) \| [AVC-Intra](#codec-avc-intra) \| [Canopus HQ](#codec-canopus-hq) \| [Dolby Atmos](#codec-atmos) \| [Dolby Digital (AC3)](#codec-ac3) \| [Dolby Digital Plus (EAC3)](#codec-eac3) \| [Dolby E](#codec-dolby-e) \| [DV/DVCPRO](#codec-dv-dvcpro) \| [DV25](#codec-dv25-dv50) \| [DV50](#codec-dv25-dv50) \| [DVCPro HD](#codec-dvcpro-hd) \| [DivX/Xvid](#codec-divx) \| [FLAC](#codec-flac) \| [GIF](#codec-gif) \| [GSM](#codec-gsm) \| [H.261](#codec-h261) \| [H.262](#codec-h262) \| [H.263](#codec-h263) \| [HEVC (H.265)](#codec-hevc) \| [J2K](#codec-j2k) \| [MJPEG](#codec-mjpeg) \| [MP3](#codec-mp3) \| [MPEG-1](#codec-mpeg1) \| [MPEG-2](#codec-mpeg2) \| [MPEG-4 Part 2](#codec-mpeg-4-part-2) \| [MPEG Audio](#codec-mpeg-audio) \| [Opus](#codec-opus-vorbis) \| [Panasonic P2](#codec-p2) \| [PCM](#codec-pcm) \| [QuickTime RLE](#codec-quicktime-rle) \| [Sony XDCAM](#codec-xdcam) \| [Sony XDCAM MPEG-4 Proxy](#codec-xdcam-mp4) \| [VC-1](#codec-vc1) \| [VC-3](#codec-vc3) \| [Vorbis](#codec-opus-vorbis) \| [VP8](#codec-vp8) \| [VP9](#codec-vp9) \| [WMA](#codec-wma) \| [WMA2](#codec-wma) \| [WMA Pro](#codec-wma-pro) \| [XAVC](#codec-xavc) 
+ [AAC](#codec-aac) \| [AIFF](#codec-aiff) \| [AMR-NB](#codec-amr) \| [AMR-WB](#codec-amr) \| [Apple ProRes](#codec-apple-prores) \| [AV1](#codec-av1) \| [AVC (H.264)](#codec-avc) \| [AVC-Intra](#codec-avc-intra) \| [Canopus HQ](#codec-canopus-hq) \| [Dolby Atmos](#codec-atmos) \| [Dolby Digital (AC3)](#codec-ac3) \| [Dolby Digital Plus (EAC3)](#codec-eac3) \| [Dolby E](#codec-dolby-e) \| [DV/DVCPRO](#codec-dv-dvcpro) \| [DV25](#codec-dv25-dv50) \| [DV50](#codec-dv25-dv50) \| [DVCPro HD](#codec-dvcpro-hd) \| [DivX/Xvid](#codec-divx) \| [FLAC](#codec-flac) \| [GIF](#codec-gif) \| [GSM](#codec-gsm) \| [H.262](#codec-h262) \| [H.263](#codec-h263) \| [HEVC (H.265)](#codec-hevc) \| [J2K](#codec-j2k) \| [MJPEG](#codec-mjpeg) \| [MP3](#codec-mp3) \| [MPEG-1](#codec-mpeg1) \| [MPEG-2](#codec-mpeg2) \| [MPEG-4 Part 2](#codec-mpeg-4-part-2) \| [MPEG Audio](#codec-mpeg-audio) \| [Opus](#codec-opus-vorbis) \| [Panasonic P2](#codec-p2) \| [PCM](#codec-pcm) \| [QuickTime RLE](#codec-quicktime-rle) \| [Sony XDCAM](#codec-xdcam) \| [Sony XDCAM MPEG-4 Proxy](#codec-xdcam-mp4) \| [VC-1](#codec-vc1) \| [VC-3](#codec-vc3) \| [Vorbis](#codec-opus-vorbis) \| [VP8](#codec-vp8) \| [VP9](#codec-vp9) \| [WMA](#codec-wma) \| [WMA2](#codec-wma) \| [WMA Pro](#codec-wma-pro) \| [XAVC](#codec-xavc) 
 
 **Topics**
 + [Supported containers](#containers)
@@ -190,7 +190,7 @@ For information about using IMF inputs to create Dolby Vision outputs, see [Dolb
   <tr><th>Container</th><th>Input / Output</th><th>Supported video codec</th><th>Supported audio codec</th></tr>
 </thead>
 <tbody>
-  <tr><td rowspan="5">MOV</td><td>Input</td><td><a href="#codec-apple-prores">Apple ProRes</a><br /><a href="#codec-avc">AVC (H.264)</a><br /><a href="#codec-avc-intra">AVC-Intra</a><br /><a href="#codec-divx">DivX/Xvid</a><br /><a href="#codec-dv-dvcpro">DV/DVCPRO</a><br /><a href="#codec-h261">H.261</a><br /><a href="#codec-h262">H.262</a><br /><a href="#codec-h263">H.263</a><br /><a href="#codec-hevc">HEVC (H.265)</a><br /><a href="#codec-j2k">JPEG 2000 (J2K)</a><br /><a href="#codec-mjpeg">MJPEG</a><br /><a href="#codec-mpeg2">MPEG-2</a><br /><a href="#codec-mpeg-4-part-2">MPEG-4 part 2</a><br /><a href="#codec-quicktime-rle">QuickTime RLE</a><br />Uncompressed</td><td><a href="#codec-aac">AAC</a><br /><a href="#container-mp3">MP3</a><br /><a href="#codec-pcm">PCM</a></td></tr>
+  <tr><td rowspan="5">MOV</td><td>Input</td><td><a href="#codec-apple-prores">Apple ProRes</a><br /><a href="#codec-avc">AVC (H.264)</a><br /><a href="#codec-avc-intra">AVC-Intra</a><br /><a href="#codec-divx">DivX/Xvid</a><br /><a href="#codec-dv-dvcpro">DV/DVCPRO</a><br /><a href="#codec-h262">H.262</a><br /><a href="#codec-h263">H.263</a><br /><a href="#codec-hevc">HEVC (H.265)</a><br /><a href="#codec-j2k">JPEG 2000 (J2K)</a><br /><a href="#codec-mjpeg">MJPEG</a><br /><a href="#codec-mpeg2">MPEG-2</a><br /><a href="#codec-mpeg-4-part-2">MPEG-4 part 2</a><br /><a href="#codec-quicktime-rle">QuickTime RLE</a><br />Uncompressed</td><td><a href="#codec-aac">AAC</a><br /><a href="#container-mp3">MP3</a><br /><a href="#codec-pcm">PCM</a></td></tr>
   <tr><td rowspan="2">Output</td><td><a href="#codec-avc">AVC (H.264)</a><br /><a href="#codec-mpeg2">MPEG-2</a></td><td><a href="#codec-aac">AAC</a><br /><a href="#codec-ac3">Dolby Digital (AC3)</a><br /><a href="#codec-eac3">Dolby Digital Plus (EAC3)</a><br /><a href="#codec-pcm">WAV</a></td></tr>
   <tr><td><a href="#codec-apple-prores">Apple ProRes</a></td><td><a href="#codec-aiff">AIFF</a></td></tr>
   <tr><td>Audio-only input</td><td><i>Not applicable</i></td><td><a href="#codec-pcm">PCM</a></td></tr>
@@ -224,7 +224,7 @@ MediaConvert does not read ID3 metadata or tags from MP3 inputs.
   <tr><th>Container</th><th>Input / Output</th><th>Supported video codec</th><th>Supported audio codec</th></tr>
 </thead>
 <tbody>
-  <tr><td rowspan="4">MP4</td><td>Input</td><td><a href="#codec-av1">AV1</a><br /><a href="#codec-avc">AVC (H.264)</a><br /><a href="#codec-avc-intra">AVC-Intra</a><br /><a href="#codec-divx">DivX/Xvid</a><br /><a href="#codec-h261">H.261</a><br /><a href="#codec-h262">H.262</a><br /><a href="#codec-h263">H.263</a><br /><a href="#codec-hevc">HEVC (H.265)</a><br /><a href="#codec-j2k">JPEG 2000 (J2K)</a><br /><a href="#codec-mpeg2">MPEG-2</a><br /><a href="#codec-mpeg-4-part-2">MPEG-4 part 2</a><br /><a href="#codec-vc1">VC-1</a><br /><a href="#codec-vp9">VP9</a><br />Uncompressed</td><td><a href="#codec-aac">AAC</a><br /><a href="#codec-ac3">Dolby Digital (AC3)</a><br /><a href="#codec-eac3">Dolby Digital Plus (EAC3)</a><br /><a href="#codec-flac">FLAC</a><br /><a href="#codec-pcm">PCM</a><br /><a href="#codec-wma">WMA</a><br /><a href="#codec-wma">WMA2</a></td></tr>
+  <tr><td rowspan="4">MP4</td><td>Input</td><td><a href="#codec-av1">AV1</a><br /><a href="#codec-avc">AVC (H.264)</a><br /><a href="#codec-avc-intra">AVC-Intra</a><br /><a href="#codec-divx">DivX/Xvid</a><br /><a href="#codec-h262">H.262</a><br /><a href="#codec-h263">H.263</a><br /><a href="#codec-hevc">HEVC (H.265)</a><br /><a href="#codec-j2k">JPEG 2000 (J2K)</a><br /><a href="#codec-mpeg2">MPEG-2</a><br /><a href="#codec-mpeg-4-part-2">MPEG-4 part 2</a><br /><a href="#codec-vc1">VC-1</a><br /><a href="#codec-vp9">VP9</a><br />Uncompressed</td><td><a href="#codec-aac">AAC</a><br /><a href="#codec-ac3">Dolby Digital (AC3)</a><br /><a href="#codec-eac3">Dolby Digital Plus (EAC3)</a><br /><a href="#codec-flac">FLAC</a><br /><a href="#codec-pcm">PCM</a><br /><a href="#codec-wma">WMA</a><br /><a href="#codec-wma">WMA2</a></td></tr>
   <tr><td>Output</td><td><a href="#codec-av1">AV1</a><br /><a href="#codec-avc">AVC (H.264)</a><br /><a href="#codec-hevc">HEVC (H.265)</a></td><td><a href="#codec-aac">AAC</a><br /><a href="#codec-ac3">Dolby Digital (AC3)</a><br /><a href="#codec-eac3">Dolby Digital Plus (EAC3)</a></td></tr>
   <tr><td>Audio-only input</td><td><i>Not applicable</i></td><td><a href="#codec-aac">AAC</a><br /><a href="#codec-flac">FLAC</a></td></tr>
   <tr><td>Audio-only output</td><td><i>Not applicable</i></td><td><a href="#codec-aac">AAC</a><br /><a href="#codec-ac3">Dolby Digital (AC3)</a><br /><a href="#codec-eac3">Dolby Digital Plus (EAC3)</a></td></tr>
@@ -326,6 +326,23 @@ For information about using MXF inputs to create Dolby Vision outputs, see [Dolb
 </tbody>
 </table>
 
+
+**SMIL (Synchronized Multimedia Integration Language)**  
+
+
+<table>
+<thead>
+  <tr><th>Container</th><th>Input / Output</th><th>Supported video codec</th><th>Supported audio codec</th></tr>
+</thead>
+<tbody>
+  <tr><td rowspan="4">SMIL</td><td>Input</td><td><a href="#codec-av1">AV1</a><br /><a href="#codec-avc">AVC (H.264)</a><br /><a href="#codec-avc-intra">AVC-Intra</a><br /><a href="#codec-divx">DivX/Xvid</a><br /><a href="#codec-h262">H.262</a><br /><a href="#codec-h263">H.263</a><br /><a href="#codec-hevc">HEVC (H.265)</a><br /><a href="#codec-j2k">JPEG 2000 (J2K)</a><br /><a href="#codec-mpeg2">MPEG-2</a><br /><a href="#codec-mpeg-4-part-2">MPEG-4 Part 2</a><br /><a href="#codec-vc1">VC-1</a><br /><a href="#codec-vp9">VP9</a><br />Uncompressed</td><td><a href="#codec-aac">AAC</a><br /><a href="#codec-ac3">Dolby Digital (AC3)</a><br /><a href="#codec-eac3">Dolby Digital Plus (EAC3)</a><br /><a href="#codec-flac">FLAC</a><br /><a href="#codec-pcm">PCM</a><br /><a href="#codec-wma">WMA</a><br /><a href="#codec-wma">WMA2</a></td></tr>
+  <tr><td>Output</td><td><i>Not supported</i></td><td><i>Not supported</i></td></tr>
+  <tr><td>Audio-only input</td><td><i>Not applicable</i></td><td><a href="#codec-aac">AAC</a><br /><a href="#codec-flac">FLAC</a></td></tr>
+  <tr><td>Audio-only output</td><td><i>Not applicable</i></td><td><i>Not applicable</i></td></tr>
+</tbody>
+</table>
+
+SMIL is an input-only manifest format. Each rendition in the SMIL manifest must be an MP4 file. For more information about SMIL input requirements and supported features, see the SMIL input requirements topic in the supported input formats section.
 
 **WAV (Waveform Audio File Format)**  
 
@@ -668,20 +685,6 @@ You can also passthrough DV/DVCPRO inputs to MXF and MOV output containers. For 
 <tbody>
   <tr><td rowspan="2">GIF</td><td>Input</td><td><a href="#container-gif">GIF</a></td></tr>
   <tr><td>Output</td><td><a href="#container-none">No container</a></td></tr>
-</tbody>
-</table>
-
-
-**H.261**  
-
-
-<table>
-<thead>
-  <tr><th>Video codec</th><th>Input / Output</th><th>Supported container</th></tr>
-</thead>
-<tbody>
-  <tr><td rowspan="2">H.261</td><td>Input</td><td><a href="#container-mov">MOV</a><br /><a href="#container-mp4">MP4</a></td></tr>
-  <tr><td>Output</td><td><i>Not supported</i></td></tr>
 </tbody>
 </table>
 

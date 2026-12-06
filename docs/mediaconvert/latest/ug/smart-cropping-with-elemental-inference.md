@@ -24,3 +24,11 @@ To enable **Smart cropping** in a MediaConvert job, perform the following steps:
 1.  In the output video encoding settings, expand **Scaling**. Then, for **Scaling behavior**, select **Smart Cropping using Elemental Inference**. 
 
 For details about setting up a MediaConvert job, see [Tutorial: Configuring job settings](setting-up-a-job.md). 
+
+## Supported Elemental Inference Smart cropping parameters
+<a name="smart-cropping-supported-parameters"></a>
+
+When you configure a source feed, you can include the following optional Elemental Inference Smart cropping parameters:
++ **Template groups**
+
+ For more information, see the [CroppingConfig](https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_CroppingConfig.html) documentation in the Elemental Inference API reference. 

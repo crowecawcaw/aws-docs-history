@@ -8,7 +8,7 @@ A `UsageType` is a string with a value such as `PDX-P-AVC-HD-MHQ-60-NTM`, `SYD-D
 
 Normalized transcoding minutes are a calculated combination of output minutes and features used. They are MediaConvert’s standardized unit for measuring service and feature usage. This means that as you use more features, your transcoding jobs contribute more towards meeting monthly shared discount thresholds. For more detailed information about NTM and monthly shared discount thresholds, see [MediaConvert Pricing](https://aws.amazon.com/mediaconvert/pricing/) and the [MediaConvert FAQs](https://aws.amazon.com/mediaconvert/faqs/#billing).
 
-The below table maps the short billing AWS Region code to the conventional AWS Region code and name. For example, the usage named `PDX-P-AVC-HD-MHQ-60-NTM` indicates a job ran in us-west-2 (PDX). It also indicates professional tier billing (P), AVC video codec encoding (AVC), multi-pass HQ quality tuning level (MHQ), between 60 and 119 frames per second (60), and normalized transcoding minutes (NTM).
+The below table maps the short billing AWS Region code to the conventional AWS Region code and name. For example, the usage named `PDX-P-AVC-HD-MHQ-60-NTM` indicates a job ran in us-west-2 (PDX). It also indicates professional tier billing (P), AVC video codec encoding (AVC), multi-pass HQ quality tuning level (MHQ), between 60 and 119 frames per second (60), and normalized transcoding minutes (NTM). Your usage may include `NA` in one or more places to indicate a corresponding feature or setting is not applicable.
 
 For more information, see [Regions and Availability Zones](https://aws.amazon.com/about-aws/global-infrastructure/regions_az/).
 
@@ -66,6 +66,7 @@ The following table lists usage types that appear in your billing and usage repo
 | M | Multi-pass quality tuning level | 
 | MHQ | Multi-pass HQ quality tuning level | 
 | MP2 | MPEG-2 video codec | 
+| NA | Not applicable | 
 | NEXGUARD | NexGuard watermarking | 
 | NIELSEN\_SID\_TIC | Nielsen watermarking | 
 | NTM | Normalized transcoding minute | 
