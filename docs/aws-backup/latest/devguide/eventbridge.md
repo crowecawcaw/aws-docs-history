@@ -12,6 +12,10 @@ Some events report `status: COMPLETED` whereas other events report `state: COMPL
 
 You can alternatively use the AWS Backup notification API to track AWS Backup events with Amazon Simple Notification Service (Amazon SNS). However, EventBridge tracks more changes than the notification API does, including changes to backup vaults, copy job state, Region settings, and the number of cold or warm recovery points.
 
+Most AWS Backup events use the source `aws.backup`. The backup job, copy job, restore job, and recovery point events also apply to the on-premises and self-managed resources that AWS Backup protects. AWS Backup also emits log backup events on this source for on-premises and self-managed databases. Log backup events report the status of transaction log capture: Log Backup Pending, Log Backup Capturing, Log Backup Not Capturing, and Log Backup Unknown. AWS Backup also emits a Log Backup Range Break event when it detects a gap in the log chain. For more information about transaction log backups, see [Transaction log backups and point-in-time recovery for SQL Server](backup-onprem-sqlserver.md#backup-onprem-sqlserver-logbackups) and [Transaction log backups and point-in-time recovery for Oracle](backup-onprem-oracle.md#backup-onprem-oracle-logbackups).
+
+AWS Backup sends a separate set of events for on-premises and self-managed resources that a backup appliance protects. These events use the source `aws.backup-external` and cover the resource provider and resource target lifecycle, including synchronization, migration, deletion, and backup agent upgrade and compliance. For a list of these events, see [AWS Backup `aws.backup-external` events](#aws-backup-external-events-table).
+
 **Topics**
 + [Backup Job events](#aws-backup-events-backup-job)
 + [Backup Plan events](#aws-backup-events-backup-plan)
@@ -23,6 +27,11 @@ You can alternatively use the AWS Backup notification API to track AWS Backup ev
 + [Recovery point indexing events](#aws-backup-recovery-point-indexing)
 + [Malware scan Job events](#aws-backup-events-malware-scan-job)
 + [Backup access point events](#aws-backup-events-access-point)
++ [Log Backup Job events](#aws-backup-events-log-backup)
++ [Resource provider events](#aws-backup-external-events-resource-provider)
++ [Resource target events](#aws-backup-external-events-resource-target)
++ [Resource provider agent upgrade events](#aws-backup-external-events-agent-upgrade)
++ [Resource provider agent compliance events](#aws-backup-external-events-agent-compliance)
 
 ## Backup Job events
 <a name="aws-backup-events-backup-job"></a>
@@ -1231,3 +1240,886 @@ The following are example events.
   }
 }
 ```
+
+## Log Backup Job events
+<a name="aws-backup-events-log-backup"></a>
+
+The following are example events.
+
+### Log Backup Pending
+<a name="log-backup-pending"></a>
+
+```json
+{
+  "version": "0",
+  "id": "a0fd85ed-6c8f-f0a4-9da0-d741d81f4a7e",
+  "detail-type": "Log Backup Pending",
+  "source": "aws.backup",
+  "account": "123456789012",
+  "time": "2026-11-19T04:53:23Z",
+  "region": "us-east-1",
+  "resources": [
+    "arn:aws:backup-external:us-east-1:123456789012:resource-target:oracledb-database/6afe7c288c762500f8d2ad4f7",
+    "arn:aws:backup:us-east-1:123456789012:recovery-point:change-log:oracledb-database/6afe80b3c9a201d6da40635a2"
+  ],
+  "detail": {
+    "backupJobId": "67740078-C2A3-E0FD-75C1-E41ED5F5C926",
+    "backupVaultArn": "arn:aws:backup:us-east-1:123456789012:backup-vault:1775e2a4-28de-4f96-95a1-91f591f5827c",
+    "resourceArn": "arn:aws:backup-external:us-east-1:123456789012:resource-target:oracledb-database/6afe7c288c762500f8d2ad4f7",
+    "resourceType": "BackupExternal-ORACLEDB_DATABASE",
+    "recoveryPointArn": "arn:aws:backup:us-east-1:123456789012:recovery-point:change-log:oracledb-database/6afe80b3c9a201d6da40635a2"
+  }
+}
+```
+
+### Log Backup Capturing
+<a name="log-backup-capturing"></a>
+
+```json
+{
+  "version": "0",
+  "id": "64ccd44b-07fc-46ed-3f69-159046e46c4b",
+  "detail-type": "Log Backup Capturing",
+  "source": "aws.backup",
+  "account": "123456789012",
+  "time": "2026-11-19T06:06:23Z",
+  "region": "us-east-1",
+  "resources": [
+    "arn:aws:backup-external:us-east-1:123456789012:resource-target:oracledb-database/6af770d71b7eaeea354d752e6",
+    "arn:aws:backup:us-east-1:123456789012:recovery-point:change-log:oracledb-database/6af77bc5122fadb2b8a5e4e79"
+  ],
+  "detail": {
+    "backupJobId": "4834B761-7949-DE5F-3993-113630C2FFD2",
+    "backupVaultArn": "arn:aws:backup:us-east-1:123456789012:backup-vault:4987c538-0cea-4f6d-b2a4-9e265cb14853",
+    "resourceArn": "arn:aws:backup-external:us-east-1:123456789012:resource-target:oracledb-database/6af770d71b7eaeea354d752e6",
+    "resourceType": "BackupExternal-ORACLEDB_DATABASE",
+    "recoveryPointArn": "arn:aws:backup:us-east-1:123456789012:recovery-point:change-log:oracledb-database/6af77bc5122fadb2b8a5e4e79"
+  }
+}
+```
+
+### Log Backup Not Capturing
+<a name="log-backup-not-capturing"></a>
+
+```json
+{
+  "version": "0",
+  "id": "b7fce9ff-7c4c-b360-93cd-5f7a4a335422",
+  "detail-type": "Log Backup Not Capturing",
+  "source": "aws.backup",
+  "account": "123456789012",
+  "time": "2026-11-18T21:07:11Z",
+  "region": "us-east-1",
+  "resources": [
+    "arn:aws:backup-external:us-east-1:123456789012:resource-target:mssql-database/6af77157c2ebe0b8fe1935e77",
+    "arn:aws:backup:us-east-1:123456789012:recovery-point:change-log:mssql-database/6af77bb8a4b67e8f8404e2185"
+  ],
+  "detail": {
+    "backupJobId": "D2A80853-8509-2150-4C06-8F08ECBE3BE4",
+    "backupVaultArn": "arn:aws:backup:us-east-1:123456789012:backup-vault:4987c538-0cea-4f6d-b2a4-9e265cb14853",
+    "resourceArn": "arn:aws:backup-external:us-east-1:123456789012:resource-target:mssql-database/6af77157c2ebe0b8fe1935e77",
+    "resourceType": "BackupExternal-MSSQL_DATABASE",
+    "recoveryPointArn": "arn:aws:backup:us-east-1:123456789012:recovery-point:change-log:mssql-database/6af77bb8a4b67e8f8404e2185",
+    "statusMessage": "[1-1-4] Discovered a break in the logchain for following databases: MSSQLSERVER/YourDatabase, on Host 192.0.2.10. Please make sure there is no other product backing up these databases."
+  }
+}
+```
+
+### Log Backup Unknown
+<a name="log-backup-unknown"></a>
+
+```json
+{
+  "version": "0",
+  "id": "f3e6a284-875c-3340-4bf8-5102fa7e6382",
+  "detail-type": "Log Backup Unknown",
+  "source": "aws.backup",
+  "account": "123456789012",
+  "time": "2026-11-19T06:06:30Z",
+  "region": "us-east-1",
+  "resources": [
+    "arn:aws:backup-external:us-east-1:123456789012:resource-target:oracledb-database/6ae79df7b3bdc6a33be8f394c",
+    "arn:aws:backup:us-east-1:123456789012:recovery-point:change-log:oracledb-database/6ae7a9ba3747b854095539aec"
+  ],
+  "detail": {
+    "backupJobId": "E15FAFFC-0107-0F2D-B2AE-A52469E374EB",
+    "backupVaultArn": "arn:aws:backup:us-east-1:123456789012:backup-vault:4df0a01f-d777-403b-8d50-56981b7176c8",
+    "resourceArn": "arn:aws:backup-external:us-east-1:123456789012:resource-target:oracledb-database/6ae79df7b3bdc6a33be8f394c",
+    "resourceType": "BackupExternal-ORACLEDB_DATABASE",
+    "recoveryPointArn": "arn:aws:backup:us-east-1:123456789012:recovery-point:change-log:oracledb-database/6ae7a9ba3747b854095539aec",
+    "statusMessage": "Backup of 0 objects out of 1 objects failed, check task logs for details"
+  }
+}
+```
+
+### Log Backup Range Break
+<a name="log-backup-range-break"></a>
+
+```json
+{
+  "version": "0",
+  "id": "ffe6a5ca-de34-086d-94a9-e5866870c4e4",
+  "detail-type": "Log Backup Range Break",
+  "source": "aws.backup",
+  "account": "123456789012",
+  "time": "2026-11-18T21:21:51Z",
+  "region": "us-east-1",
+  "resources": [
+    "arn:aws:backup-external:us-east-1:123456789012:resource-target:mssql-database/6af77157c2ebe0b8fe1935e77",
+    "arn:aws:backup:us-east-1:123456789012:recovery-point:change-log:mssql-database/6af77bb8a4b67e8f8404e2185"
+  ],
+  "detail": {
+    "recoveryPointArn": "arn:aws:backup:us-east-1:123456789012:recovery-point:change-log:mssql-database/6af77bb8a4b67e8f8404e2185",
+    "backupJobId": "D2A80853-8509-2150-4C06-8F08ECBE3BE4",
+    "backupVaultArn": "arn:aws:backup:us-east-1:123456789012:backup-vault:4987c538-0cea-4f6d-b2a4-9e265cb14853",
+    "logBreakStartAt": "2026-11-18T20:51:33Z",
+    "resourceArn": "arn:aws:backup-external:us-east-1:123456789012:resource-target:mssql-database/6af77157c2ebe0b8fe1935e77",
+    "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:4987c538-0cea-4f6d-b2a4-9e265cb14853",
+    "resourceType": "MSSQL_DATABASE"
+  }
+}
+```
+
+The following events use the source `aws.backup-external`.
+
+## Resource provider events
+<a name="aws-backup-external-events-resource-provider"></a>
+
+The following are example events.
+
+### Resource Provider Syncing
+<a name="resource-provider-syncing"></a>
+
+```json
+{
+  "version": "0",
+  "id": "5ca962d2-3a60-a26a-d936-f1ed12c75d09",
+  "detail-type": "Resource Provider Syncing",
+  "source": "aws.backup-external",
+  "account": "123456789012",
+  "time": "2026-11-19T06:34:29Z",
+  "region": "us-east-1",
+  "resources": [
+    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:vmware-esxi/6afe986b85e70c89adbcbeb37"
+  ],
+  "detail": {
+    "version": "1.0.0",
+    "metadata": {
+      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:vmware-esxi/6afe986b85e70c89adbcbeb37",
+      "resourceProviderType": "VMWARE_ESXI",
+      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:d0bf474f-b4b5-4e17-9d4e-6c7206762fc4"
+    },
+    "data": {}
+  }
+}
+```
+
+### Resource Provider Sync Completed
+<a name="resource-provider-sync-completed"></a>
+
+```json
+{
+  "version": "0",
+  "id": "abb5fcaf-c326-ecc6-c8f1-d759046068d3",
+  "detail-type": "Resource Provider Sync Completed",
+  "source": "aws.backup-external",
+  "account": "123456789012",
+  "time": "2026-11-19T06:37:43Z",
+  "region": "us-east-1",
+  "resources": [
+    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:vmware-esxi/6afe986b85e70c89adbcbeb37"
+  ],
+  "detail": {
+    "version": "1.0.0",
+    "metadata": {
+      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:vmware-esxi/6afe986b85e70c89adbcbeb37",
+      "resourceProviderType": "VMWARE_ESXI",
+      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:d0bf474f-b4b5-4e17-9d4e-6c7206762fc4"
+    },
+    "data": {}
+  }
+}
+```
+
+### Resource Provider Sync Failed
+<a name="resource-provider-sync-failed"></a>
+
+```json
+{
+  "version": "0",
+  "id": "abfb158f-e63f-5685-c3e0-119ab24a6014",
+  "detail-type": "Resource Provider Sync Failed",
+  "source": "aws.backup-external",
+  "account": "123456789012",
+  "time": "2026-11-19T06:33:58Z",
+  "region": "us-east-1",
+  "resources": [
+    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:mssql-server/6afdf9cf1c4f496682ad8a22e"
+  ],
+  "detail": {
+    "version": "1.0.0",
+    "metadata": {
+      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:mssql-server/6afdf9cf1c4f496682ad8a22e",
+      "resourceProviderType": "MSSQL_SERVER",
+      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:73b55a45-1c96-4b56-a39a-1e7a4afc1c66"
+    },
+    "data": {
+      "statusMessage": "Resource sync timed out"
+    }
+  }
+}
+```
+
+### Resource Provider Migrating
+<a name="resource-provider-migrating"></a>
+
+```json
+{
+  "version": "0",
+  "id": "91ad09e8-b0b1-ca6e-b458-e074f8c82045",
+  "detail-type": "Resource Provider Migrating",
+  "source": "aws.backup-external",
+  "account": "123456789012",
+  "time": "2026-11-08T22:30:25Z",
+  "region": "us-east-1",
+  "resources": [
+    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:vmware-esxi/6af0f742d5697c62bf7e44b54"
+  ],
+  "detail": {
+    "version": "1.0.0",
+    "metadata": {
+      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:vmware-esxi/6af0f742d5697c62bf7e44b54",
+      "resourceProviderType": "VMWARE_ESXI",
+      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:e1c32640-31dd-41a0-914a-80839b997956"
+    },
+    "data": {}
+  }
+}
+```
+
+### Resource Provider Migration Completed
+<a name="resource-provider-migration-completed"></a>
+
+```json
+{
+  "version": "0",
+  "id": "9d435963-bea0-7e8b-8fc6-c635e3f94bc3",
+  "detail-type": "Resource Provider Migration Completed",
+  "source": "aws.backup-external",
+  "account": "123456789012",
+  "time": "2026-11-08T22:30:55Z",
+  "region": "us-east-1",
+  "resources": [
+    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:vmware-esxi/6af0f742d5697c62bf7e44b54"
+  ],
+  "detail": {
+    "version": "1.0.0",
+    "metadata": {
+      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:vmware-esxi/6af0f742d5697c62bf7e44b54",
+      "resourceProviderType": "VMWARE_ESXI",
+      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:a4d2138b-2042-4f03-b94d-04fa9a90610b"
+    },
+    "data": {}
+  }
+}
+```
+
+### Resource Provider Migration Failed
+<a name="resource-provider-migration-failed"></a>
+
+```json
+{
+  "version": "0",
+  "id": "00000000-0000-0000-0000-123456789012",
+  "detail-type": "Resource Provider Migration Failed",
+  "source": "aws.backup-external",
+  "account": "123456789012",
+  "time": "2026-11-19T06:33:58Z",
+  "region": "us-east-1",
+  "resources": [
+    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:mssql-server/6afdf9cf1c4f496682ad8a22e"
+  ],
+  "detail": {
+    "version": "1.0.0",
+    "metadata": {
+      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:mssql-server/6afdf9cf1c4f496682ad8a22e",
+      "resourceProviderType": "MSSQL_SERVER",
+      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:73b55a45-1c96-4b56-a39a-1e7a4afc1c66"
+    },
+    "data": {
+      "statusMessage": "Source appliance did not respond to the release request in time."
+    }
+  }
+}
+```
+
+### Resource Provider Deleting
+<a name="resource-provider-deleting"></a>
+
+```json
+{
+  "version": "0",
+  "id": "97424ffa-e2eb-c68d-1fce-99b8a80ab018",
+  "detail-type": "Resource Provider Deleting",
+  "source": "aws.backup-external",
+  "account": "123456789012",
+  "time": "2026-11-19T06:33:15Z",
+  "region": "us-east-1",
+  "resources": [
+    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-cluster/6afe7062f9b9f0a40b38e5caf"
+  ],
+  "detail": {
+    "version": "1.0.0",
+    "metadata": {
+      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-cluster/6afe7062f9b9f0a40b38e5caf",
+      "resourceProviderType": "ORACLEDB_CLUSTER",
+      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:d0bf474f-b4b5-4e17-9d4e-6c7206762fc4"
+    },
+    "data": {}
+  }
+}
+```
+
+### Resource Provider Deletion Completed
+<a name="resource-provider-deletion-completed"></a>
+
+```json
+{
+  "version": "0",
+  "id": "570d945d-49fa-fc6f-4666-4d2fedae9978",
+  "detail-type": "Resource Provider Deletion Completed",
+  "source": "aws.backup-external",
+  "account": "123456789012",
+  "time": "2026-11-19T06:37:57Z",
+  "region": "us-east-1",
+  "resources": [
+    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-cluster/6afe7062f9b9f0a40b38e5caf"
+  ],
+  "detail": {
+    "version": "1.0.0",
+    "metadata": {
+      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-cluster/6afe7062f9b9f0a40b38e5caf",
+      "resourceProviderType": "ORACLEDB_CLUSTER",
+      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:d0bf474f-b4b5-4e17-9d4e-6c7206762fc4"
+    },
+    "data": {}
+  }
+}
+```
+
+### Resource Provider Deletion Failed
+<a name="resource-provider-deletion-failed"></a>
+
+```json
+{
+  "version": "0",
+  "id": "20419266-dbc7-3888-17c4-246452e15f1b",
+  "detail-type": "Resource Provider Deletion Failed",
+  "source": "aws.backup-external",
+  "account": "123456789012",
+  "time": "2026-11-07T14:59:44Z",
+  "region": "us-east-1",
+  "resources": [
+    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:server-host/6aef217feb52bb6a3a5b7e17d"
+  ],
+  "detail": {
+    "version": "1.0.0",
+    "metadata": {
+      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:server-host/6aef217feb52bb6a3a5b7e17d",
+      "resourceProviderType": "SERVER_HOST",
+      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:4471700e-0582-4a6b-81a4-3ad161471504"
+    },
+    "data": {
+      "statusMessage": "Resource deletion failed, check provider for detailed message"
+    }
+  }
+}
+```
+
+## Resource target events
+<a name="aws-backup-external-events-resource-target"></a>
+
+The following are example events.
+
+### Resource Target Created
+<a name="resource-target-created"></a>
+
+```json
+{
+  "version": "0",
+  "id": "0ccf5f55-45a5-d472-cd69-cfa102538ad5",
+  "detail-type": "Resource Target Created",
+  "source": "aws.backup-external",
+  "account": "123456789012",
+  "time": "2026-11-19T06:37:23Z",
+  "region": "us-east-1",
+  "resources": [
+    "arn:aws:backup-external:us-east-1:123456789012:resource-target:vmware-vm/6afe99042fcc23938be302138"
+  ],
+  "detail": {
+    "version": "1.0.0",
+    "metadata": {
+      "resourceTargetArn": "arn:aws:backup-external:us-east-1:123456789012:resource-target:vmware-vm/6afe99042fcc23938be302138",
+      "resourceTargetType": "VMWARE_VM",
+      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:vmware-esxi/6afe986b85e70c89adbcbeb37",
+      "resourceProviderType": "VMWARE_ESXI",
+      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:d0bf474f-b4b5-4e17-9d4e-6c7206762fc4"
+    },
+    "data": {}
+  }
+}
+```
+
+### Resource Target Available
+<a name="resource-target-available"></a>
+
+```json
+{
+  "version": "0",
+  "id": "81446e8b-580a-e7ce-64c4-8f65920f06ce",
+  "detail-type": "Resource Target Available",
+  "source": "aws.backup-external",
+  "account": "123456789012",
+  "time": "2026-11-19T06:37:23Z",
+  "region": "us-east-1",
+  "resources": [
+    "arn:aws:backup-external:us-east-1:123456789012:resource-target:vmware-vm/6afe99042fcc23938be302138"
+  ],
+  "detail": {
+    "version": "1.0.0",
+    "metadata": {
+      "resourceTargetArn": "arn:aws:backup-external:us-east-1:123456789012:resource-target:vmware-vm/6afe99042fcc23938be302138",
+      "resourceTargetType": "VMWARE_VM",
+      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:vmware-esxi/6afe986b85e70c89adbcbeb37",
+      "resourceProviderType": "VMWARE_ESXI",
+      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:d0bf474f-b4b5-4e17-9d4e-6c7206762fc4"
+    },
+    "data": {}
+  }
+}
+```
+
+### Resource Target Unavailable
+<a name="resource-target-unavailable"></a>
+
+```json
+{
+  "version": "0",
+  "id": "9f0f1650-0879-ec62-9028-d19f17a164e7",
+  "detail-type": "Resource Target Unavailable",
+  "source": "aws.backup-external",
+  "account": "123456789012",
+  "time": "2026-11-07T04:54:16Z",
+  "region": "us-east-1",
+  "resources": [
+    "arn:aws:backup-external:us-east-1:123456789012:resource-target:mssql-database/6aee069b266c8d424437bdc4e"
+  ],
+  "detail": {
+    "version": "1.0.0",
+    "metadata": {
+      "resourceTargetArn": "arn:aws:backup-external:us-east-1:123456789012:resource-target:mssql-database/6aee069b266c8d424437bdc4e",
+      "resourceTargetType": "MSSQL_DATABASE",
+      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:mssql-server/6aee03e3541f1f4163ec7d664",
+      "resourceProviderType": "MSSQL_SERVER",
+      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:4df0a01f-d777-403b-8d50-56981b7176c8"
+    },
+    "data": {
+      "statusMessage": "Could not connect to the source. Verify that the source is powered on and reachable from the appliance on the ports its resource type requires."
+    }
+  }
+}
+```
+
+### Resource Target Deleting
+<a name="resource-target-deleting"></a>
+
+```json
+{
+  "version": "0",
+  "id": "54537cac-0046-f447-ee8e-2c0f2d440d93",
+  "detail-type": "Resource Target Deleting",
+  "source": "aws.backup-external",
+  "account": "123456789012",
+  "time": "2026-11-19T06:33:25Z",
+  "region": "us-east-1",
+  "resources": [
+    "arn:aws:backup-external:us-east-1:123456789012:resource-target:oracledb-database/6afe70b148da197d816bb9110"
+  ],
+  "detail": {
+    "version": "1.0.0",
+    "metadata": {
+      "resourceTargetArn": "arn:aws:backup-external:us-east-1:123456789012:resource-target:oracledb-database/6afe70b148da197d816bb9110",
+      "resourceTargetType": "ORACLEDB_DATABASE",
+      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-cluster/6afe7062f9b9f0a40b38e5caf",
+      "resourceProviderType": "ORACLEDB_CLUSTER",
+      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:d0bf474f-b4b5-4e17-9d4e-6c7206762fc4"
+    },
+    "data": {}
+  }
+}
+```
+
+### Resource Target Deleted
+<a name="resource-target-deleted"></a>
+
+```json
+{
+  "version": "0",
+  "id": "23877fed-5ae6-a5a2-5835-1dc4471e0c9a",
+  "detail-type": "Resource Target Deleted",
+  "source": "aws.backup-external",
+  "account": "123456789012",
+  "time": "2026-11-19T06:37:46Z",
+  "region": "us-east-1",
+  "resources": [
+    "arn:aws:backup-external:us-east-1:123456789012:resource-target:oracledb-database/6afe70b148da197d816bb9110"
+  ],
+  "detail": {
+    "version": "1.0.0",
+    "metadata": {
+      "resourceTargetArn": "arn:aws:backup-external:us-east-1:123456789012:resource-target:oracledb-database/6afe70b148da197d816bb9110",
+      "resourceTargetType": "ORACLEDB_DATABASE",
+      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-cluster/6afe7062f9b9f0a40b38e5caf",
+      "resourceProviderType": "ORACLEDB_CLUSTER",
+      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:d0bf474f-b4b5-4e17-9d4e-6c7206762fc4"
+    },
+    "data": {
+      "deleteInitiatedBy": "API"
+    }
+  }
+}
+```
+
+### Resource Target Migrating
+<a name="resource-target-migrating"></a>
+
+```json
+{
+  "version": "0",
+  "id": "0b81ccdf-a6b5-03e9-2ca5-c6ece7b93753",
+  "detail-type": "Resource Target Migrating",
+  "source": "aws.backup-external",
+  "account": "123456789012",
+  "time": "2026-11-08T22:30:25Z",
+  "region": "us-east-1",
+  "resources": [
+    "arn:aws:backup-external:us-east-1:123456789012:resource-target:vmware-vm/6af0f77b46351d774d20e76e6"
+  ],
+  "detail": {
+    "version": "1.0.0",
+    "metadata": {
+      "resourceTargetArn": "arn:aws:backup-external:us-east-1:123456789012:resource-target:vmware-vm/6af0f77b46351d774d20e76e6",
+      "resourceTargetType": "VMWARE_VM",
+      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:vmware-esxi/6af0f742d5697c62bf7e44b54",
+      "resourceProviderType": "VMWARE_ESXI",
+      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:e1c32640-31dd-41a0-914a-80839b997956"
+    },
+    "data": {
+      "statusMessage": "Resource target in the process of being migrated to another appliance"
+    }
+  }
+}
+```
+
+### Resource Target Not Found
+<a name="resource-target-not-found"></a>
+
+```json
+{
+  "version": "0",
+  "id": "c759b175-dd57-6633-a4a9-1bed2ab6b61e",
+  "detail-type": "Resource Target Not Found",
+  "source": "aws.backup-external",
+  "account": "123456789012",
+  "time": "2026-11-07T09:17:18Z",
+  "region": "us-east-1",
+  "resources": [
+    "arn:aws:backup-external:us-east-1:123456789012:resource-target:vmware-vm/6aeb9e1d980424559e0793b4f"
+  ],
+  "detail": {
+    "version": "1.0.0",
+    "metadata": {
+      "resourceTargetArn": "arn:aws:backup-external:us-east-1:123456789012:resource-target:vmware-vm/6aeb9e1d980424559e0793b4f",
+      "resourceTargetType": "VMWARE_VM",
+      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:vmware-esxi/6aeb9d30ef93e6f7570bfadc0",
+      "resourceProviderType": "VMWARE_ESXI",
+      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:4df0a01f-d777-403b-8d50-56981b7176c8"
+    },
+    "data": {
+      "statusMessage": "The backup source reported an error. Verify that the source is online and accepting connections, then retry."
+    }
+  }
+}
+```
+
+## Resource provider agent upgrade events
+<a name="aws-backup-external-events-agent-upgrade"></a>
+
+The following are example events.
+
+### Resource Provider Agent Upgrade Pending
+<a name="resource-provider-agent-upgrade-pending"></a>
+
+```json
+{
+  "version": "0",
+  "id": "e97a1571-30a0-55d6-ffe9-9478990095fc",
+  "detail-type": "Resource Provider Agent Upgrade Pending",
+  "source": "aws.backup-external",
+  "account": "123456789012",
+  "time": "2026-11-19T03:27:30Z",
+  "region": "us-east-1",
+  "resources": [
+    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-server/6afe6b89f9e020ada9959ad30"
+  ],
+  "detail": {
+    "version": "1.0.0",
+    "metadata": {
+      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-server/6afe6b89f9e020ada9959ad30",
+      "resourceProviderType": "ORACLEDB_SERVER",
+      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:ebde3e07-f1a7-4c0c-9a61-ebe19d56e6a1"
+    },
+    "data": {
+      "agentVersionCurrent": "7.5.0.0_20261111_release",
+      "agentVersionLatest": "7.5.0.0_20261113_release",
+      "agentUpgradeStatusCode": "APPLIANCE_FAILED_UNKNOWN_RESOURCE",
+      "agentUpgradeStatusMessage": "Root source was not found for agent upgrade"
+    }
+  }
+}
+```
+
+### Resource Provider Agent Upgrade Running
+<a name="resource-provider-agent-upgrade-running"></a>
+
+```json
+{
+  "version": "0",
+  "id": "431fd376-090c-5557-9cae-40a4b99a72e3",
+  "detail-type": "Resource Provider Agent Upgrade Running",
+  "source": "aws.backup-external",
+  "account": "123456789012",
+  "time": "2026-11-19T03:27:51Z",
+  "region": "us-east-1",
+  "resources": [
+    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-server/6afe6b89f9e020ada9959ad30"
+  ],
+  "detail": {
+    "version": "1.0.0",
+    "metadata": {
+      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-server/6afe6b89f9e020ada9959ad30",
+      "resourceProviderType": "ORACLEDB_SERVER",
+      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:ebde3e07-f1a7-4c0c-9a61-ebe19d56e6a1"
+    },
+    "data": {
+      "agentVersionCurrent": "7.5.0.0_20261111_release",
+      "agentVersionLatest": "7.5.0.0_20261113_release",
+      "agentUpgradeStatusCode": "APPLIANCE_FAILED_UNKNOWN_RESOURCE",
+      "agentUpgradeStatusMessage": "Root source was not found for agent upgrade"
+    }
+  }
+}
+```
+
+### Resource Provider Agent Upgrade Completed
+<a name="resource-provider-agent-upgrade-completed"></a>
+
+```json
+{
+  "version": "0",
+  "id": "563631fb-4e82-7b29-3e34-6800cb8f87ed",
+  "detail-type": "Resource Provider Agent Upgrade Completed",
+  "source": "aws.backup-external",
+  "account": "123456789012",
+  "time": "2026-11-19T03:31:21Z",
+  "region": "us-east-1",
+  "resources": [
+    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-server/6afe6b89f9e020ada9959ad30"
+  ],
+  "detail": {
+    "version": "1.0.0",
+    "metadata": {
+      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-server/6afe6b89f9e020ada9959ad30",
+      "resourceProviderType": "ORACLEDB_SERVER",
+      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:ebde3e07-f1a7-4c0c-9a61-ebe19d56e6a1"
+    },
+    "data": {
+      "agentVersionCurrent": "7.5.0.0_20261113_release",
+      "agentVersionLatest": "7.5.0.0_20261113_release",
+      "agentUpgradeStatusCode": "APPLIANCE_FAILED_UNKNOWN_RESOURCE",
+      "agentUpgradeStatusMessage": "Root source was not found for agent upgrade"
+    }
+  }
+}
+```
+
+### Resource Provider Agent Upgrade Failed
+<a name="resource-provider-agent-upgrade-failed"></a>
+
+```json
+{
+  "version": "0",
+  "id": "6fc1d455-2778-ea9c-d94f-399a1ec07a14",
+  "detail-type": "Resource Provider Agent Upgrade Failed",
+  "source": "aws.backup-external",
+  "account": "123456789012",
+  "time": "2026-11-03T20:58:44Z",
+  "region": "us-east-1",
+  "resources": [
+    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:server-host/6aea48cf3348079925f590b23"
+  ],
+  "detail": {
+    "version": "1.0.0",
+    "metadata": {
+      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:server-host/6aea48cf3348079925f590b23",
+      "resourceProviderType": "SERVER_HOST",
+      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:4df0a01f-d777-403b-8d50-56981b7176c8"
+    },
+    "data": {
+      "agentUpgradeStatusCode": "APPLIANCE_FAILED_UNKNOWN_RESOURCE",
+      "agentUpgradeStatusMessage": "Root source was not found for agent upgrade",
+      "agentVersionCurrent": "7.5.0.0_20261111_release",
+      "agentVersionLatest": "7.5.0.0_20261113_release"
+    }
+  }
+}
+```
+
+## Resource provider agent compliance events
+<a name="aws-backup-external-events-agent-compliance"></a>
+
+The following are example events.
+
+### Resource Provider Agent Up To Date
+<a name="resource-provider-agent-up-to-date"></a>
+
+```json
+{
+  "version": "0",
+  "id": "19be8829-7325-89ff-d2ad-52992c818dc5",
+  "detail-type": "Resource Provider Agent Up To Date",
+  "source": "aws.backup-external",
+  "account": "123456789012",
+  "time": "2026-11-19T06:05:31Z",
+  "region": "us-east-1",
+  "resources": [
+    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-server/6afe91177d6e9bba88f66652e"
+  ],
+  "detail": {
+    "version": "1.0.0",
+    "metadata": {
+      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-server/6afe91177d6e9bba88f66652e",
+      "resourceProviderType": "ORACLEDB_SERVER",
+      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:d0bf474f-b4b5-4e17-9d4e-6c7206762fc4"
+    },
+    "data": {
+      "agentVersionCurrent": "7.5.0.0_20261113_release",
+      "agentVersionLatest": "7.5.0.0_20261113_release"
+    }
+  }
+}
+```
+
+### Resource Provider Agent Non Compliant
+<a name="resource-provider-agent-non-compliant"></a>
+
+```json
+{
+  "version": "0",
+  "id": "00000000-0000-0000-0000-123456789012",
+  "detail-type": "Resource Provider Agent Non Compliant",
+  "source": "aws.backup-external",
+  "account": "123456789012",
+  "time": "2026-11-19T06:05:31Z",
+  "region": "us-east-1",
+  "resources": [
+    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-server/6afe91177d6e9bba88f66652e"
+  ],
+  "detail": {
+    "version": "1.0.0",
+    "metadata": {
+      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-server/6afe91177d6e9bba88f66652e",
+      "resourceProviderType": "ORACLEDB_SERVER",
+      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:d0bf474f-b4b5-4e17-9d4e-6c7206762fc4"
+    },
+    "data": {
+      "agentVersionCurrent": "7.4.0.0_20260601_release",
+      "agentVersionLatest": "7.5.0.0_20261113_release"
+    }
+  }
+}
+```
+
+### Resource Provider Agent Upgrade Available
+<a name="resource-provider-agent-upgrade-available"></a>
+
+```json
+{
+  "version": "0",
+  "id": "a75e3b94-f971-a4e0-8a14-0abb2dae6ece",
+  "detail-type": "Resource Provider Agent Upgrade Available",
+  "source": "aws.backup-external",
+  "account": "123456789012",
+  "time": "2026-11-19T03:25:38Z",
+  "region": "us-east-1",
+  "resources": [
+    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-server/6afe6b89f9e020ada9959ad30"
+  ],
+  "detail": {
+    "version": "1.0.0",
+    "metadata": {
+      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-server/6afe6b89f9e020ada9959ad30",
+      "resourceProviderType": "ORACLEDB_SERVER",
+      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:ebde3e07-f1a7-4c0c-9a61-ebe19d56e6a1"
+    },
+    "data": {
+      "agentVersionCurrent": "7.5.0.0_20261111_release",
+      "agentVersionLatest": "7.5.0.0_20261113_release"
+    }
+  }
+}
+```
+
+
+**AWS Backup `aws.backup-external` events**  
+<a name="aws-backup-external-events-table"></a>
+
+- **Resource provider events**
+  - **Event type:**
+    - Resource Provider Syncing
+    - Resource Provider Sync Completed
+    - Resource Provider Sync Failed
+    - Resource Provider Migrating
+    - Resource Provider Migration Completed
+    - Resource Provider Migration Failed
+    - Resource Provider Deleting
+    - Resource Provider Deletion Completed
+    - Resource Provider Deletion Failed
+  - **Event details:** + resources<br />+ detail: version metadata: resourceProviderArn, resourceProviderType, applianceArn data: statusMessage 
+
+- **Resource target events**
+  - **Event type:**
+    - Resource Target Created
+    - Resource Target Available
+    - Resource Target Unavailable
+    - Resource Target Deleting
+    - Resource Target Deleted
+    - Resource Target Migrating
+    - Resource Target Not Found
+  - **Event details:** + resources<br />+ detail: version metadata: resourceTargetArn, resourceTargetType, resourceProviderArn, resourceProviderType, applianceArn data: statusMessage (Resource Target Deleted also carries deleteInitiatedBy, which is either `API` or `SYNC_AUTO_PRUNE`) 
+
+- **Resource provider agent upgrade events**
+  - **Event type:**
+    - Resource Provider Agent Upgrade Pending
+    - Resource Provider Agent Upgrade Running
+    - Resource Provider Agent Upgrade Completed
+    - Resource Provider Agent Upgrade Failed
+  - **Event details:** + resources<br />+ detail: version metadata: resourceProviderArn, resourceProviderType, applianceArn data: agentUpgradeStatusCode, agentUpgradeStatusMessage, agentVersionCurrent, agentVersionLatest 
+
+- **Resource provider agent compliance events**
+  - **Event type:**
+    - Resource Provider Agent Up To Date
+    - Resource Provider Agent Non Compliant
+    - Resource Provider Agent Upgrade Available
+  - **Event details:** + resources<br />+ detail: version metadata: resourceProviderArn, resourceProviderType, applianceArn data: agentVersionCurrent, agentVersionLatest 
+

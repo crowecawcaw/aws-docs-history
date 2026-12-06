@@ -15,6 +15,7 @@ The following quotas apply when working with AWS Backup.
 + [AWS Backup gateway quotas](#backup-gateway-quotas-table)
 + [Amazon EKS quotas](#backup-eks-quotas-table)
 + [Logically air-gapped vault quotas](#lag-vault-quotas-table)
++ [On-premises and self-managed resource quotas](#aws-backup-appliance-quotas-table)
 + [Related quotas](#backup-related-quotas)
 
 ## Backup
@@ -184,6 +185,20 @@ The following quotas apply per source account and per copy destination Region. T
 | Neptune | 20 | No | 
 | Storage Gateway | 20 | No | 
 | FSx | 5 | No | 
+
+## On-premises and self-managed resource quotas
+<a name="aws-backup-appliance-quotas-table"></a>
+
+The following quotas apply when you protect on-premises and self-managed resources with a backup appliance. They include appliance, resource provider, and resource target quotas.
+
+
+| Name | Default | Adjustable | 
+| --- | --- | --- | 
+| Nodes per appliance | Minimum 3 (node fault tolerance 1) or 6 (node fault tolerance 2), maximum 24. An appliance becomes AVAILABLE after the minimum number of nodes are verified. | No | 
+| Resource providers per appliance | 1,000 across all resource types | Yes | 
+| Resource providers per account | 10,000 across all resource types | Yes | 
+| Resource targets per appliance | 1,000 across all resource types | Yes | 
+| Resource targets per account | 10,000 across all resource types | Yes | 
 
 ## Related quotas
 <a name="backup-related-quotas"></a>

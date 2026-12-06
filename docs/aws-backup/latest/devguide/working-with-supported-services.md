@@ -9,8 +9,9 @@ To configure AWS Backup to centrally manage data protection for all your support
 See [Assigning resources](assigning-resources.md) for information on choosing which services (resource types) you want to back up.
 
 **Topics**
++ [Working with on-premises and self-managed resources](#working-with-onprem)
 + [Working with Amazon S3 data](#working-with-s3)
-+ [Working with VMware virtual machines](#working-with-vms)
++ [Working with VMware virtual machines (Backup Gateway)](#working-with-vms)
 + [Working with Amazon DynamoDB](#working-with-ddb)
 + [Working with Amazon FSx file systems](#working-with-fsx)
 + [Working with Amazon EC2](#working-with-ec2)
@@ -31,6 +32,11 @@ See [Assigning resources](assigning-resources.md) for information on choosing wh
 + [Working with Amazon GuardDuty](#working-with-guardduty)
 + [How AWS services back up their own resources](#services-backup)
 
+## Working with on-premises and self-managed resources
+<a name="working-with-onprem"></a>
+
+AWS Backup protects VMware virtual machines, NAS file shares, SQL Server and Oracle databases, and Linux and Windows server resources that run in your data center or that you manage yourself on Amazon EC2. You protect them through a backup appliance. To learn more, see [On-premises and self-managed resources](backup-onprem.md).
+
 ## Working with Amazon S3 data
 <a name="working-with-s3"></a>
 
@@ -40,7 +46,7 @@ AWS Backup offers fully-managed backup and restore for Amazon S3 backups. To lea
 
 For detailed information about S3 data, see the [Amazon S3 documentation](https://docs.aws.amazon.com/s3/).
 
-## Working with VMware virtual machines
+## Working with VMware virtual machines (Backup Gateway)
 <a name="working-with-vms"></a>
 
 AWS Backup supports centralized and automated data protection for on-premises VMware virtual machines (VMs) along with VMs in the VMware Cloud™ (VMC) on AWS. You can back up from your on premises and VMC virtual machines to AWS Backup. Then, you can restore from AWS Backup to either on premises or VMC.

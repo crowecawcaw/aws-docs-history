@@ -52,6 +52,8 @@ When you enable continuous backups in a rule, the summary reminds you that PITR 
 + Amazon RDS databases
 + SAP HANA databases
 + Amazon S3 buckets
++ SQL Server databases
++ Oracle databases
 
 ### Cold tier storage support
 <a name="cold-tier-compatibility"></a>
@@ -61,7 +63,12 @@ When you configure cold tier transitions, the summary shows which services suppo
 + Amazon Elastic File System file systems
 + SAP HANA databases
 + Amazon Timestream databases
-+ VMware virtual machines
++ VMware virtual machines (Backup Gateway)
++ VMware virtual machines (backup appliance)
++ NAS file shares
++ SQL Server databases
++ Oracle databases
++ Linux and Windows servers
 
 ## Accessing backup plan summaries
 <a name="accessing-backup-plan-summaries"></a>

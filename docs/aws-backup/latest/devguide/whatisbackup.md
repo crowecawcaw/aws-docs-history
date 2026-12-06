@@ -6,6 +6,8 @@ AWS Backup is a fully-managed service that makes it easy to centralize and autom
 
 AWS Backup does not govern backups you take in your AWS environment outside of AWS Backup. Therefore, if you want a centralized, end-to-end solution for business and regulatory compliance requirements, start using AWS Backup today.
 
+You can also use AWS Backup to protect on-premises and self-managed resources, including VMware virtual machines, NAS file shares, SQL Server and Oracle databases (self-managed), and Linux and Windows servers. You deploy a backup appliance in your environment and manage those backups from the same console, backup plans, and vaults that you use for your AWS resources.
+
 ## Feature overview
 <a name="feature-overview"></a>
 
@@ -139,8 +141,15 @@ The following are AWS resources and third-party applications that you can back u
 | [CloudFormation](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacks.html) | CloudFormation stacks | 
 | [ SAP HANA databases](https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-saphana.html) | SAP HANA databases on Amazon EC2 instances | 
 | [Amazon Elastic Kubernetes Service (Amazon EKS)](https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html) | Amazon EKS clusters and persistent storage backups | 
+| [On-premises and self-managed resources](backup-onprem.md) | VMware virtual machines | 
+| [On-premises and self-managed resources](backup-onprem.md) | NAS file shares | 
+| [On-premises and self-managed resources](backup-onprem.md) | SQL Server databases | 
+| [On-premises and self-managed resources](backup-onprem.md) | Oracle databases | 
+| [On-premises and self-managed resources](backup-onprem.md) | Linux and Windows servers | 
 
 ## Pricing
 <a name="pricing"></a>
 
-With AWS Backup, you pay for backup storage, data restored, restore testing, cross-Region data transfer, and AWS Backup Audit Manager. For more information, see [AWS Backup Pricing](https://aws.amazon.com/backup/pricing/).
+With AWS Backup, you pay for backup storage, data restored, restore testing, cross-Region data transfer, backup appliance management, local backup snapshots, log backups, and AWS Backup Audit Manager. For more information, see [AWS Backup Pricing](https://aws.amazon.com/backup/pricing/).
+
+Rates vary by AWS Region. For current per-Region rates, see [AWS Backup pricing](https://aws.amazon.com/backup/pricing/).

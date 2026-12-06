@@ -11,6 +11,9 @@ Then, in each backup plan, specify in the [console](assigning-resources-console.
 
 For example, you can opt in to all services which AWS Backup supports, then include only Amazon S3 buckets and Aurora clusters in a backup plan.
 
+**Note**  
+Resource providers, such as a vCenter, a NAS, or a database host, are not themselves backed up. The protectable resources are the discovered child resources, such as virtual machines, shares, and databases. Tag-based selection targets those child resources.
+
 **Topics**
 + [Opt in to services, then assign resources](#w2aac13c19b3)
 + [AWS Backup service opt-in](#backup-service-optin)

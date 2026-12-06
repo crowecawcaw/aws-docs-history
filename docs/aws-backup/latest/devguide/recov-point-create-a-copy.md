@@ -4,6 +4,8 @@
 
 You can copy backups to multiple AWS accounts or AWS Regions on demand or automatically as part of a scheduled backup plan for most resource types, though backups in cold storage or archive tiers cannot be copied. See [Feature availability by resource](backup-feature-availability.md#features-by-resource) and [Encryption for a backup copy to a different account or AWS Region](encryption.md#copy-encryption) for details.
 
+On-premises and self-managed backups reach a cloud vault, and therefore a cross-Region or cross-account copy, only through a copy from the local vault. These backups cannot back up directly to a cloud vault or a logically air-gapped (LAG) vault. For more information, see [Copy backups from a local vault to the cloud](copy-local-vault-cloud.md).
+
 **Note**  
 If a resource type does not support cross-Region or cross-account copy in AWS Backup, then copy operations for that resource type are not supported in any scenario, including same-Region and same-account copies to a different vault. To determine which resource types support copy operations, see the Cross-Region backup and Cross-account backup columns in [Feature availability by resource](backup-feature-availability.md#features-by-resource). If the underlying AWS service provides its own native copy or replication feature, refer to that service's documentation.
 
@@ -44,3 +46,4 @@ If copy jobs continue to queue in `CREATED` status for the same resource, reduce
 + [Creating backup copies across AWS Regions](cross-region-backup.md)
 + [Creating backup copies across AWS accounts](create-cross-account-backup.md)
 + [Copy tags onto backups](tags-on-backups.md)
++ [Copy backups from a local vault to the cloud](copy-local-vault-cloud.md)

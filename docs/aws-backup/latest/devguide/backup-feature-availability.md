@@ -22,6 +22,8 @@ AWS Backup offers the following features for its supported AWS services, as well
 + [Automated backup audits and reports with AWS Backup Audit Manager](https://docs.aws.amazon.com/aws-backup/latest/devguide/aws-backup-audit-manager.html)
 + [Write-once, read-many (WORM) with AWS Backup Vault Lock](https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html)
 
+For on-premises and self-managed resources, Vault Lock and legal holds apply only to recovery points copied to a cloud vault. [Local vaults](local-backup-vault.md) don't support them.
+
 ## Feature availability by resource
 <a name="features-by-resource"></a>
 
@@ -54,12 +56,17 @@ If a resource type does not have a checkmark in the Cross-Region backup or Cross
 | Amazon Redshift Serverless |  |  |  |  |  |  |  | ✓ |  |  |  |  |  |  | 
 | Amazon Timestream | ✓ | ✓ |  | ✓ |  | ✓ | ✓ |  |  | ✓ |  |  |  |  | 
 | Windows VSS | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  | ✓ |  |  |  |  | 
-| Virtual machines | ✓ | ✓ | ✓ | ✓ |  | ✓ | ✓ | ✓ |  | ✓ |  |  |  |  | 
+| VMware virtual machines (Backup Gateway) | ✓ | ✓ | ✓ | ✓ |  | ✓ | ✓ | ✓ |  | ✓ |  |  |  |  | 
 | AWS CloudFormation | ✓ 5 |  | ✓ | ✓ 5 |  |  | ✓ |  |  |  |  |  |  |  | 
 | Amazon DynamoDB |  |  | ✓ |  |  |  |  |  | ✓ |  |  |  |  |  | 
 | DynamoDB with [AWS Backup advanced features](advanced-ddb-backup.md) | ✓ | ✓ | ✓ | ✓ |  | ✓ | ✓ |  | ✓ | ✓ |  |  |  |  | 
 | SAP HANA databases on Amazon EC2 instances | ✓ | ✓ |  | ✓ 6 | ✓ | ✓ | ✓ |  |  |  |  |  |  |  | 
 | Amazon EKS10 | ✓ | ✓ |  |  |  | ✓ |  | ✓ |  | ✓11 |  |  |  |  | 
+| VMware virtual machines 15 | ✓ | ✓ |  | ✓ |  | ✓ | ✓ | ✓ |  | ✓ |  |  |  |  | 
+| NAS file shares 15 | ✓ | ✓ |  | ✓ |  | ✓ | ✓ | ✓ |  | ✓ |  |  |  |  | 
+| SQL Server databases 15 | ✓ | ✓ |  | ✓ | ✓ 16 | ✓ | ✓ |  |  | ✓ |  |  |  |  | 
+| Oracle databases 15 | ✓ | ✓ |  | ✓ | ✓ 16 | ✓ | ✓ |  |  | ✓ |  |  |  |  | 
+| Linux and Windows servers 15 | ✓ | ✓ |  | ✓ |  | ✓ | ✓ | ✓ |  | ✓ |  |  |  |  | 
 
 Some resource types have both continuous backup capability and cross-Region and cross-account copy available. When a cross-Region or cross-account copy of a continuous backup is made, the copied recovery point (backup) becomes a snapshot (periodic) backup. PITR (Point-in-Time Restore) is not available for these copies.
 + Amazon RDS and Amazon S3 support cross-account and cross-Region copy from incremental backups. Amazon RDS also supports simultaneous cross-Region and cross-account snapshot copying in a single action.
@@ -90,6 +97,10 @@ Some resource types have both continuous backup capability and cross-Region and 
 <sup>13</sup> AWS Backup does not support continuous backups or point-in-time recovery for Amazon RDS Multi-AZ clusters.
 
 <sup>14</sup> Amazon EBS backups in a logically air-gapped vault can transition to the archive tier (Amazon EBS Snapshots Archive).
+
+<sup>15</sup> For on-premises and self-managed resources, features apply to recovery points copied to a cloud vault, not to recovery points in a local vault, unless noted otherwise. Restores, including item-level restore, run only from a local vault. To restore a cloud copy, first copy it back to the local vault. For more information, see [Local vault](local-backup-vault.md).
+
+<sup>16</sup> Continuous backup and point-in-time restore are available for recovery points in a local vault only.
 
 ## Feature availability by AWS Region
 <a name="features-by-region"></a>
@@ -176,47 +187,47 @@ AWS Backup is available for these resource types in all Regions in which AWS Bac
 AWS Backup cannot be deployed or operated locally on AWS Outposts infrastructure. All backup operations and storage are performed in the associated AWS Region, and local backup retention on Outposts is not supported.
 
 
-| Region and service | [Aurora DSQL](backup-aurora.md) | [Amazon FSx](restoring-fsx.md) | [Amazon RDS Multi-AZ](rds-backup.md#rds-multiaz) | [SAP HANA on EC2 instances](backup-saphana.md) | [Amazon S3](s3-backups.md) | [Storage Gateway](working-with-gateways.md) | [Amazon Timestream](timestream-backup.md) | [VMware](backing-up-vms.md) and [Backup gateway](working-with-gateways.md) | [Amazon EKS](eks-backups.md) | [Amazon Neptune](creating-a-backup.md) | [Amazon DocumentDB](creating-a-backup.md) | [Amazon Redshift Serverless](redshift-serverless-backups.md) | 
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | 
-| US East (N. Virginia) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 
-| US East (Ohio) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 
-| US West (N. California) |  | ✓ |  | ✓ | ✓ | ✓ |  | ✓ | ✓ | ✓ |  | ✓ | 
-| US West (Oregon) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 
-| Africa (Cape Town) |  | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ | ✓ | ✓ | ✓ | ✓ | 
-| Asia Pacific (Hong Kong) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ | ✓ | ✓ | ✓ | ✓ | 
-| Asia Pacific (Hyderabad) |  | ✓ | ✓ |  | ✓ | ✓ |  |  | ✓ |  | ✓ | ✓ | 
-| Asia Pacific (Jakarta) |  | ✓ | ✓ |  | ✓ | ✓ |  |  | ✓ | ✓ | ✓ | ✓ | 
-| Asia Pacific (Malaysia) |  | ✓ | ✓ |  | ✓ | ✓ |  |  | ✓ | ✓ | ✓ | ✓ | 
-| Asia Pacific (Melbourne) | ✓ | Windows; Lustre; ONTAP | ✓ |  | ✓ | ✓ |  |  | ✓ | ✓ | ✓ | ✓ | 
-| Asia Pacific (Mumbai) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 
-| Asia Pacific (New Zealand) |  | ✓ |  |  | ✓ | ✓ |  |  | ✓ |  | ✓ | ✓ | 
-| Asia Pacific (Osaka) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ | ✓ | ✓ | ✓ | ✓ | 
-| Asia Pacific (Seoul) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ | ✓ | ✓ | ✓ | ✓ | 
-| Asia Pacific (Singapore) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ | ✓ | ✓ | ✓ | ✓ | 
-| Asia Pacific (Sydney) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 
-| Asia Pacific (Taipei) |  | ✓ |  |  | ✓ | ✓ |  |  | ✓ |  |  | ✓ | 
-| Asia Pacific (Thailand) |  | ✓ |  |  | ✓ | ✓ |  |  | ✓ |  | ✓ | ✓ | 
-| Asia Pacific (Tokyo) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 
-| Canada (Central) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ | ✓ | ✓ | ✓ | ✓ | 
-| Canada West (Calgary) | ✓ | ✓ | ✓ |  | ✓ | ✓ |  |  | ✓ | ✓ |  |  | 
-| China (Beijing) |  | Windows; Lustre | ✓ |  | ✓ 1 | ✓ |  |  |  | ✓ | ✓ | ✓ | 
-| China (Ningxia) |  | Windows; Lustre | ✓ |  | ✓ 1 | ✓ |  |  |  | ✓ | ✓ | ✓ | 
-| Europe (Frankfurt) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 
-| Europe (Ireland) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 
-| Europe (London) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ | ✓ | ✓ | ✓ | ✓ | 
-| Europe (Milan) |  | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ | ✓ |  | ✓ | ✓ | 
-| Europe (Paris) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ | ✓ | ✓ | ✓ | ✓ | 
-| Europe (Spain) | ✓ | ✓ | ✓ |  | ✓ | ✓ |  |  | ✓ | ✓ | ✓ | ✓ | 
-| Europe (Stockholm) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ | ✓ | ✓ | ✓ | ✓ | 
-| Europe (Zurich) |  | ✓ | ✓ |  | ✓ | ✓ |  |  | ✓ | ✓ | ✓ | ✓ | 
-| Israel (Tel Aviv) |  | ✓ | ✓ |  | ✓ | ✓ |  |  | ✓ | ✓ | ✓ | ✓ | 
-| Mexico (Central) |  | ✓ |  |  | ✓ | ✓ |  |  | ✓ |  | ✓ | ✓ | 
-| Middle East (Bahrain) |  | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ | ✓ | ✓ |  |  | 
-| Middle East (UAE) |  | ✓ | ✓ |  | ✓ | ✓ |  |  | ✓ | ✓ | ✓ | ✓ | 
-| South America (São Paulo) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ | ✓ | ✓ | ✓ | ✓ | 
-| AWS GovCloud (US-West) |  | Windows; Lustre; ONTAP |  |  | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  | 
-| AWS GovCloud (US-East) |  | Windows; Lustre; ONTAP |  |  | ✓ | ✓ |  | ✓ | ✓ | ✓ |  |  | 
-| AWS European Sovereign Cloud (Germany) |  |  |  |  | ✓ |  |  |  | ✓ |  |  |  | 
+| Region and service | [VMware virtual machines](backup-onprem-vmware.md) | [NAS file shares](backup-onprem-nas.md) | [SQL Server databases](backup-onprem-sqlserver.md) | [Oracle databases](backup-onprem-oracle.md) | [Linux and Windows servers](backup-onprem-servers.md) | [Aurora DSQL](backup-aurora.md) | [Amazon FSx](restoring-fsx.md) | [Amazon RDS Multi-AZ](rds-backup.md#rds-multiaz) | [SAP HANA on EC2 instances](backup-saphana.md) | [Amazon S3](s3-backups.md) | [Storage Gateway](working-with-gateways.md) | [Amazon Timestream](timestream-backup.md) | [VMware virtual machines](backing-up-vms.md) ([Backup Gateway](working-with-gateways.md)) | [Amazon EKS](eks-backups.md) | [Amazon Neptune](creating-a-backup.md) | [Amazon DocumentDB](creating-a-backup.md) | [Amazon Redshift Serverless](redshift-serverless-backups.md) | 
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | 
+| US East (N. Virginia) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 
+| US East (Ohio) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 
+| US West (N. California) | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |  | ✓ | ✓ | ✓ |  | ✓ | ✓ | ✓ |  | ✓ | 
+| US West (Oregon) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 
+| Africa (Cape Town) | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ | ✓ | ✓ | ✓ | ✓ | 
+| Asia Pacific (Hong Kong) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ | ✓ | ✓ | ✓ | ✓ | 
+| Asia Pacific (Hyderabad) | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ | ✓ |  | ✓ | ✓ |  |  | ✓ |  | ✓ | ✓ | 
+| Asia Pacific (Jakarta) | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ | ✓ |  | ✓ | ✓ |  |  | ✓ | ✓ | ✓ | ✓ | 
+| Asia Pacific (Malaysia) | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ | ✓ |  | ✓ | ✓ |  |  | ✓ | ✓ | ✓ | ✓ | 
+| Asia Pacific (Melbourne) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Windows; Lustre; ONTAP | ✓ |  | ✓ | ✓ |  |  | ✓ | ✓ | ✓ | ✓ | 
+| Asia Pacific (Mumbai) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 
+| Asia Pacific (New Zealand) | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |  |  | ✓ | ✓ |  |  | ✓ |  | ✓ | ✓ | 
+| Asia Pacific (Osaka) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ | ✓ | ✓ | ✓ | ✓ | 
+| Asia Pacific (Seoul) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ | ✓ | ✓ | ✓ | ✓ | 
+| Asia Pacific (Singapore) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ | ✓ | ✓ | ✓ | ✓ | 
+| Asia Pacific (Sydney) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 
+| Asia Pacific (Taipei) | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |  |  | ✓ | ✓ |  |  | ✓ |  |  | ✓ | 
+| Asia Pacific (Thailand) | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |  |  | ✓ | ✓ |  |  | ✓ |  | ✓ | ✓ | 
+| Asia Pacific (Tokyo) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 
+| Canada (Central) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ | ✓ | ✓ | ✓ | ✓ | 
+| Canada West (Calgary) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ | ✓ |  |  | ✓ | ✓ |  |  | 
+| China (Beijing) |  |  |  |  |  |  | Windows; Lustre | ✓ |  | ✓ 1 | ✓ |  |  |  | ✓ | ✓ | ✓ | 
+| China (Ningxia) |  |  |  |  |  |  | Windows; Lustre | ✓ |  | ✓ 1 | ✓ |  |  |  | ✓ | ✓ | ✓ | 
+| Europe (Frankfurt) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 
+| Europe (Ireland) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 
+| Europe (London) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ | ✓ | ✓ | ✓ | ✓ | 
+| Europe (Milan) | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ | ✓ |  | ✓ | ✓ | 
+| Europe (Paris) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ | ✓ | ✓ | ✓ | ✓ | 
+| Europe (Spain) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ | ✓ |  |  | ✓ | ✓ | ✓ | ✓ | 
+| Europe (Stockholm) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ | ✓ | ✓ | ✓ | ✓ | 
+| Europe (Zurich) | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ | ✓ |  | ✓ | ✓ |  |  | ✓ | ✓ | ✓ | ✓ | 
+| Israel (Tel Aviv) | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ | ✓ |  | ✓ | ✓ |  |  | ✓ | ✓ | ✓ | ✓ | 
+| Mexico (Central) | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |  |  | ✓ | ✓ |  |  | ✓ |  | ✓ | ✓ | 
+| Middle East (Bahrain) |  |  |  |  |  |  | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ | ✓ | ✓ |  |  | 
+| Middle East (UAE) |  |  |  |  |  |  | ✓ | ✓ |  | ✓ | ✓ |  |  | ✓ | ✓ | ✓ | ✓ | 
+| South America (São Paulo) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ | ✓ | ✓ | ✓ | ✓ | 
+| AWS GovCloud (US-West) |  |  |  |  |  |  | Windows; Lustre; ONTAP |  |  | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  | 
+| AWS GovCloud (US-East) |  |  |  |  |  |  | Windows; Lustre; ONTAP |  |  | ✓ | ✓ |  | ✓ | ✓ | ✓ |  |  | 
+| AWS European Sovereign Cloud (Germany) |  |  |  |  |  |  |  |  |  | ✓ |  |  |  | ✓ |  |  |  | 
 
 A check under Amazon FSx indicates that FSx for Windows File Server, FSx for Lustre, FSx for ONTAP, and FSx for OpenZFS are all supported in that Region by AWS Backup; otherwise, the supported configurations will be listed.
 

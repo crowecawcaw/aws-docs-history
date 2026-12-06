@@ -99,6 +99,10 @@ If you use AWS CLI, this is set using the parameter [`DeleteAfterDays`](https://
 
 Backups are maintained in a storage tier. Each tier incurs a different cost for storage and for restore, as outlined by [AWS Backup pricing](https://aws.amazon.com/backup/pricing/). Every backup is created and is stored in warm storage. Depending on how long you choose to store your backup, you may wish to transition your backup to a lower-cost tier called cold storage. [Feature availability by resource](backup-feature-availability.md#features-by-resource) displays which resources have this optional feature.
 
+Local vaults do not support cold storage or lifecycle transitions. To apply lifecycle rules, copy the recovery point to a cloud vault.
+
+For recovery points in a local vault, the backup rule's local backup settings control retention. `DeleteAfterDays` sets how long AWS Backup keeps each local recovery point, and `DeleteAfterNextBackup` deletes the previous local recovery point when the next scheduled backup completes. If the rule copies the recovery point to its target vault, AWS Backup waits for that copy to complete first. For more information, see [Local backup settings for on-premises and self-managed resources](#plan-local-backup-settings).
+
 
 
 ------
@@ -142,7 +146,12 @@ Cold storage is currently available for the following resource types:
 | Amazon EFS | Incremental | 
 | SAP HANA databases running on Amazon EC2 instances | Incremental | 
 | Amazon Timestream | Incremental | 
-| VMware virtual machines | Incremental | 
+| VMware virtual machines (Backup Gateway) | Incremental | 
+| VMware virtual machines (backup appliance) | Incremental | 
+| NAS file shares | Incremental | 
+| SQL Server databases | Incremental | 
+| Oracle databases | Incremental | 
+| Linux and Windows servers | Incremental | 
 
 Once you have enabled transition to cold storage through the console or command line, the following conditions are true for backups in cold storage (or archive):
 + Backups transitioned must be stored in cold storage for a minimum of 90 days, in addition to the time in warm storage. AWS Backup requires the retention to be set for 90 days longer than the “transition to cold after days” setting. You can't change the “transition to cold after days” setting after a backup has been transitioned to cold.
@@ -239,3 +248,20 @@ To configure malware scanning for your backup plan:
    + The scan type (incremental or full scan)
 
 For more information about the managed policies, see [AWSBackupGuardDutyRolePolicyForScans](security-iam-awsmanpol.md#AWSBackupGuardDutyRolePolicyForScans) and [AWSBackupServiceRolePolicyForScans](security-iam-awsmanpol.md#AWSBackupServiceRolePolicyForScans).
+
+## Local backup settings for on-premises and self-managed resources
+<a name="plan-local-backup-settings"></a>
+
+When a backup rule protects on-premises or self-managed resources, AWS Backup stores each recovery point in the local vault of the resource's backup appliance. By default, the rule also copies the recovery point to the rule's target vault and has delete-after-next-backup enabled. You control this with the rule's local backup settings (`LocalBackupConfiguration` in the API):
++ `DeleteAfterDays` (required) – the number of days to keep recovery points in the local vault.
++ `BackupToLocalVaultOnly` – set to true to keep recovery points only in the local vault. The default is false, which also copies each recovery point to the rule's target vault.
++ `DeleteAfterNextBackup` – set to true to delete the previous local recovery point when the next scheduled backup completes. If the rule copies the recovery point to its target vault, AWS Backup waits for that copy to complete first. On-demand backups don't trigger this delete.
+
+If you omit the local backup settings, AWS Backup uses these defaults: it copies each recovery point to the rule's target vault, deletes the previous local recovery point when the next scheduled backup completes, and keeps local recovery points for no longer than the retention in the rule's [Lifecycle](#backup-lifecycle) setting. Cold storage settings don't apply to the local vault.
+
+When a rule enables continuous backups, `DeleteAfterDays` applies to both local snapshots and local log backups. `DeleteAfterNextBackup` does not apply to local log backups.
+
+**Note**  
+Copies in the rule's target vault are billed as cloud backup storage. If the target vault is a logically air-gapped vault or a vault locked in compliance mode, you can't delete those copies before their retention period ends.
+
+For more information, see [Local backup settings in a backup plan](backup-onprem-how-it-works.md#backup-onprem-local-backup-settings).

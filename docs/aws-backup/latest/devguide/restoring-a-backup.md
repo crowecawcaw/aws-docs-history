@@ -7,6 +7,8 @@
 
 For console restore instructions and links to documentation for each AWS Backup-supported resource type, see the links at the bottom of this page.
 
+For on-premises and self-managed resources, see the per-workload restore pages that follow.
+
 To restore a backup programmatically, use the [StartRestoreJob](https://docs.aws.amazon.com/aws-backup/latest/APIReference/API_StartRestoreJob.html) API operation.
 
 The configuration values ("restore metadata") that you need to restore your resource varies depending on the resource that you want to restore. To get the configuration metadata that your backup was created with, you can call [GetRecoveryPointRestoreMetadata](https://docs.aws.amazon.com/aws-backup/latest/APIReference/API_GetRecoveryPointRestoreMetadata.html). Restore metadata examples are also available in the links at the bottom of this page.
@@ -22,6 +24,8 @@ AWS Backup does not provide any service-level agreements (SLAs) for a restore ti
 <a name="non-destructive-restores"></a>
 
 When you use AWS Backup to restore a backup, it creates a new resource with the backup that you are restoring. This is to protect your existing resources from being destroyed by your restore activity.
+
+Restores of on-premises and self-managed resources are always non-destructive. AWS Backup skips or renames conflicting items and never overwrites existing data.
 
 **Important**  
 The following resource types perform destructive restores that overwrite existing data:  
@@ -173,3 +177,4 @@ You can view the status of a restore job on the **Jobs** page of the AWS Backup 
 + [Restore a Storage Gateway volume](restoring-storage-gateway.md)
 + [Restore an Amazon Timestream table](timestream-restore.md)
 + [Restore a virtual machine using AWS Backup](restoring-vm.md)
++ [On-premises and self-managed resource restore](restoring-onprem.md)

@@ -4,6 +4,8 @@
 
 AWS Backup is integrated with [AWS CloudTrail](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html) a service that provides a record of actions taken by a user, role, or an AWS service service. CloudTrail captures all API calls for AWS Backup as events. The calls captured include calls from the AWS Backup console and code calls to the AWS Backup API operations. Using the information collected by CloudTrail, you can determine the request that was made to AWS Backup, the IP address from which the request was made, when it was made, and additional details.
 
+API calls for backup appliances, resource providers and resource targets are recorded with the event source `backup-external.amazonaws.com`. For details, see [Backup appliance events in CloudTrail](#logging-backup-appliance-events).
+
 Every event or log entry contains information about who generated the request. The identity information helps you determine the following:
 + Whether the request was made with root user or user credentials.
 + Whether the request was made on behalf of an IAM Identity Center user.
@@ -59,6 +61,42 @@ AWS Backup generates these CloudTrail events when it performs backups, restores,
 + `ScanJobCreated`
 + `ScanJobFailed`
 + `ScanJobStarted`
++ `LogBackupPending`
++ `LogBackupCapturing`
++ `LogBackupNotCapturing`
++ `LogBackupUnknown`
++ `LogBackupRangeBreak`
+
+## Backup appliance events in CloudTrail
+<a name="logging-backup-appliance-events"></a>
+
+CloudTrail records API calls and service events for backup appliances, resource providers and resource targets with the event source `backup-external.amazonaws.com`. These are management events. Resources in these events have the types `AWS::BackupExternal::Appliance` and `AWS::BackupExternal::Node`.
+
+CloudTrail doesn't record the activation token. In `CreateAppliance` and `GetActivationCredentials` events, the token value is hidden.
+
+**API operations**
++ Appliances: `CreateAppliance`, `GetAppliance`, `ListAppliances`, `UpdateAppliance`, `DeleteAppliance`, `GetActivationCredentials`, `AppliancePlatform`
++ Sizing: `GetApplianceSizingRecommendation`
++ Nodes and disks: `GetNode`, `ListNodes`, `VerifyNodes`, `DeleteNode`, `ListDisks`, `AssociateDisk`
++ Agents: `GetAgentDownload`, `GetAgentUpgradeSettings`, `PutAgentUpgradeSettings`
++ Resource providers: `CreateResourceProvider`, `GetResourceProvider`, `ListResourceProviders`, `UpdateResourceProvider`, `DeleteResourceProvider`, `StartResourceProviderSync`, `StartResourceProviderMigration`, `StartResourceProviderAgentUpgrade`
++ Resource targets: `GetResourceTarget`, `ListResourceTargets`, `UpdateResourceTarget`, `DeleteResourceTarget`
++ Tags: `TagResource`, `UntagResource`, `ListTags`
+
+`AppliancePlatform` events record calls that the appliance makes to AWS by using its appliance role. All of these calls are authorized by a single IAM action, `backup-external:AppliancePlatform`, so the appliance role's policy must allow it. The event's `userIdentity` shows the appliance role, and `requestParameters` includes the `applianceArn`. You don't need to act on these events. If they show `AccessDenied`, check that the appliance role allows `backup-external:AppliancePlatform`, for example by attaching the `AWSBackupServiceRolePolicyForBackupAppliance` managed policy. The appliance's health status is CRITICAL in this case, with a notification that the role is the cause.
+
+**Service events**
+
+AWS Backup generates the following events when an appliance, node, resource provider or resource target changes state. Events for failures include `errorCode` and `errorMessage`. The `serviceEventDetails` field includes the related ARNs, such as `applianceArn` and `resourceProviderArn`, and the `resourceProviderType`.
++ Appliance operations: `CreateApplianceStarted`, `CreateApplianceCompleted`, `CreateApplianceFailed`, `DeleteApplianceStarted`, `DeleteApplianceCompleted`, `DeleteApplianceFailed`, `UpdateApplianceConfigurationStarted`, `UpdateApplianceConfigurationCompleted`, `UpdateApplianceConfigurationFailed`
++ Appliance state: `ApplianceTransitionedToDisconnected`, `ApplianceTransitionedToSuspended`
++ Nodes: `NodeTransitionedToPendingVerification`, `NodeTransitionedToAvailable`, `NodeTransitionedToFailed`, `DeleteNodeStarted`, `DeleteNodeCompleted`, `DeleteNodeFailed`
++ Disks: `AssociateDiskStarted`, `AssociateDiskCompleted`, `AssociateDiskFailed`
++ Software updates: `NodePatchingStarted`, `NodePatchingCompleted`, `NodePatchingFailed`, `AppliancePatchingStarted`, `AppliancePatchingCompleted`, `AppliancePatchingFailed`
++ AWS Support actions on an appliance: `AwsBackupSupportActionOnApplianceStarted`, `AwsBackupSupportActionOnApplianceSucceeded`, `AwsBackupSupportActionOnApplianceFailed`, `AwsBackupSupportActionOnApplianceCancelled`
++ Resource providers: `ResourceProviderSyncing`, `ResourceProviderSyncCompleted`, `ResourceProviderSyncFailed`, `ResourceProviderMigrating`, `ResourceProviderMigrationCompleted`, `ResourceProviderMigrationFailed`, `ResourceProviderDeleting`, `ResourceProviderDeletionCompleted`, `ResourceProviderDeletionFailed`
++ Resource provider agents: `ResourceProviderAgentUpgradePending`, `ResourceProviderAgentUpgradeRunning`, `ResourceProviderAgentUpgradeCompleted`, `ResourceProviderAgentUpgradeFailed`, `ResourceProviderAgentUpToDate`, `ResourceProviderAgentUpgradeAvailable`, `ResourceProviderAgentNonCompliant`
++ Resource targets: `ResourceTargetCreated`, `ResourceTargetAvailable`, `ResourceTargetUnavailable`, `ResourceTargetNotFound`, `ResourceTargetDeleting`, `ResourceTargetMigrating`, `ResourceTargetDeleted`, `ResourceTargetTagsSynced`, `ResourceTargetTagSyncDropped`, `ResourceTargetTagSyncFailed`
 
 ## Understanding AWS Backup log file entries
 <a name="understanding-service-name-entries"></a>
@@ -212,6 +250,97 @@ The following example shows a CloudTrail log entry that demonstrates the `StartB
         "iamRoleArn": "arn:aws:iam::123456789012:role/AWSBackup",
         "resourceType": "EBS"
     }
+}
+```
+
+### Example: Backup appliance log file entries
+<a name="logging-appliance-example"></a>
+
+The following example shows a CloudTrail log entry for the `CreateAppliance` API call.
+
+```
+{
+    "eventVersion": "1.11",
+    "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLE:session-name",
+        "arn": "arn:aws:sts::123456789012:assumed-role/Admin/session-name",
+        "accountId": "123456789012",
+        "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+    },
+    "eventTime": "2026-09-23T03:18:44Z",
+    "eventSource": "backup-external.amazonaws.com",
+    "eventName": "CreateAppliance",
+    "awsRegion": "us-west-2",
+    "sourceIPAddress": "192.0.2.10",
+    "userAgent": "aws-cli/2.0",
+    "requestParameters": {
+        "applianceName": "my-appliance",
+        "environmentType": "EC2",
+        "applianceIamRoleArn": "arn:aws:iam::123456789012:role/ApplianceRole",
+        "nodeFaultTolerance": 1,
+        "networkConfiguration": {
+            "subnetGateway": "10.0.0.1",
+            "subnetMask": "255.255.224.0",
+            "dnsServers": ["10.0.0.2"],
+            "ntpServers": ["169.254.169.123"],
+            "domainName": "example.internal",
+            "searchDomains": []
+        },
+        "clientToken": "ffc44b6f-fc86-458d-b133-420785913e55"
+    },
+    "responseElements": {
+        "applianceArn": "arn:aws:backup-external:us-west-2:123456789012:appliance:f832c77e-1a16-4811-ae6a-25bc2f8b8cbf",
+        "createdAt": "2026-09-23T03:18:44Z",
+        "image": "ami-0abcdef1234567890",
+        "activationToken": "HIDDEN_DUE_TO_SECURITY_REASONS",
+        "activationTokenExpiresAt": "2026-09-23T05:18:42Z"
+    },
+    "requestID": "7167c612-c9b8-4df5-a2e3-287edec24136",
+    "eventID": "259d3c69-6f76-4d10-bb21-f228a39608a6",
+    "readOnly": false,
+    "resources": [
+        {
+            "accountId": "123456789012",
+            "type": "AWS::BackupExternal::Appliance",
+            "ARN": "arn:aws:backup-external:us-west-2:123456789012:appliance:f832c77e-1a16-4811-ae6a-25bc2f8b8cbf"
+        }
+    ],
+    "eventType": "AwsApiCall",
+    "managementEvent": true,
+    "recipientAccountId": "123456789012",
+    "eventCategory": "Management"
+}
+```
+
+The following example shows a CloudTrail log entry for the `ResourceProviderSyncCompleted` service event.
+
+```
+{
+    "eventVersion": "1.11",
+    "userIdentity": {
+        "accountId": "123456789012",
+        "invokedBy": "backup-external.amazonaws.com"
+    },
+    "eventTime": "2026-09-19T10:08:47Z",
+    "eventSource": "backup-external.amazonaws.com",
+    "eventName": "ResourceProviderSyncCompleted",
+    "awsRegion": "us-east-1",
+    "sourceIPAddress": "backup-external.amazonaws.com",
+    "userAgent": "backup-external.amazonaws.com",
+    "requestParameters": null,
+    "responseElements": null,
+    "eventID": "fe15746b-390b-44bb-bd62-110c57ba15a7",
+    "readOnly": false,
+    "eventType": "AwsServiceEvent",
+    "managementEvent": true,
+    "recipientAccountId": "123456789012",
+    "serviceEventDetails": {
+        "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:vmware-vcenter/0tlj3yyabph1tsmutrrq",
+        "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:4271e9d3-7f75-4c40-b919-111fb877cc0d",
+        "resourceProviderType": "VMWARE_VCENTER"
+    },
+    "eventCategory": "Management"
 }
 ```
 

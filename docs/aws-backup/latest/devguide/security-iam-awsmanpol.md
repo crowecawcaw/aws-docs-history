@@ -10,6 +10,8 @@ Managed policies are standalone identity-based policies that you can attach to m
 
 For more information, see [Managed policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html) in the *IAM User Guide*.
 
+When you register on-premises and self-managed resources, AWS Backup secures their connection credentials in a customer-owned AWS Secrets Manager (Secrets Manager) secret. You provide the secret ARN during registration. The appliance reads the secret directly, and the AWS Backup control plane cannot read it. Tag each secret with the key `aws-backup-external-appliance` and the value `true`. The appliance can read only tagged secrets. If the secret is in another account, its resource policy and the policy of the AWS KMS key that encrypts it must also allow the appliance IAM role. For details, see [Create the appliance IAM role](appliance-deploy.md#appliance-deploy-iam-role). Creating a local vault requires permissions including `backup:CreateLocalBackupVault` and `kms:DescribeKey`.
+
 ## AWS managed policies
 <a name="aws-managed-policies"></a>
 
@@ -29,6 +31,7 @@ AWS Backup provides the following AWS managed policies for common use cases. The
 + [AWSBackupServiceLinkedRolePolicyForBackup](#AWSBackupServiceLinkedRolePolicyForBackup)
 + [AWSBackupServiceLinkedRolePolicyForBackupTest](#AWSBackupServiceLinkedRolePolicyForBackupTest)
 + [AWSBackupServiceRolePolicyForBackup](#AWSBackupServiceRolePolicyForBackup)
++ [AWSBackupServiceRolePolicyForBackupAppliance](#AWSBackupServiceRolePolicyForBackupAppliance)
 + [AWSBackupServiceRolePolicyForItemRestores](#AWSBackupServiceRolePolicyForItemRestores)
 + [AWSBackupServiceRolePolicyForIndexing](#AWSBackupServiceRolePolicyForIndexing)
 + [AWSBackupServiceRolePolicyForRestores](#AWSBackupServiceRolePolicyForRestores)
@@ -132,6 +135,24 @@ To view the permissions for this policy, see [AWSBackupServiceLinkedRolePolicyFo
 Provides AWS Backup permissions to create backups of all supported resource types on your behalf.
 
 To view the permissions for this policy, see [AWSBackupServiceRolePolicyForBackup](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSBackupServiceRolePolicyForBackup.html) in the *AWS Managed Policy Reference*.
+
+### AWSBackupServiceRolePolicyForBackupAppliance
+<a name="AWSBackupServiceRolePolicyForBackupAppliance"></a>
+
+Provides AWS Backup appliances permission to discover, back up, and restore your on-premises and self-managed workloads, and to copy backups between the appliance and AWS.
+
+Attach this policy to the IAM role that your backup appliance uses. For how to create the role, see [Create the appliance IAM role](appliance-deploy.md#appliance-deploy-iam-role). It includes permissions to:
++ Call the AWS Backup operations that appliances use (`backup-external:AppliancePlatform`).
++ Transfer backup data between the appliance and AWS Backup storage (`backup-storage` actions).
++ Receive commands from the appliance's command queues in AWS Backup (`sqs` read and delete actions, limited to AWS Backup appliance queues).
++ Encrypt and decrypt backup data with the local vault's AWS KMS key (`kms:Decrypt` and `kms:GenerateDataKey`, limited to the local vault encryption context), and read key metadata (`kms:DescribeKey`).
++ Read resource credentials from Secrets Manager secrets tagged `aws-backup-external-appliance` = `true` (`secretsmanager:GetSecretValue`), and decrypt them through Secrets Manager. For how to tag the secrets, see [Create the appliance IAM role](appliance-deploy.md#appliance-deploy-iam-role).
++ Upload job reports to the `backup/` and `restore/` paths of an Amazon S3 bucket in the same account or organization, and use AWS KMS through Amazon S3 for those uploads.
++ Publish appliance metrics to CloudWatch in the `AWS/Backup/Appliance` namespace (`cloudwatch:PutMetricData`).
+
+Each time AWS Backup vends credentials to the appliance, it further scopes them with a session policy.
+
+To view the permissions for this policy, see [AWSBackupServiceRolePolicyForBackupAppliance](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSBackupServiceRolePolicyForBackupAppliance.html) in the *AWS Managed Policy Reference*.
 
 ### AWSBackupServiceRolePolicyForItemRestores
 <a name="AWSBackupServiceRolePolicyForItemRestores"></a>
@@ -670,6 +691,11 @@ View details about updates to AWS managed policies for AWS Backup since this ser
 
 | Change | Description | Date | 
 | --- | --- | --- | 
+| [AWSBackupServiceRolePolicyForBackupAppliance](#AWSBackupServiceRolePolicyForBackupAppliance) – New policy | AWS Backup added a new AWS managed policy that provides AWS Backup appliances permission to discover, back up, and restore your on-premises and self-managed workloads, and to copy backups between the appliance and AWS.<br />With this policy, the appliance can communicate with the AWS Backup control plane, transfer backup data to and from AWS Backup, receive commands from AWS Backup, use your vault's AWS KMS key, and upload backup and restore error reports to Amazon S3. It can read resource credentials only from Secrets Manager secrets that you tag with `aws-backup-external-appliance` = `true`. AWS Backup also uses the role to publish appliance metrics to CloudWatch.<br />For more information, see the managed policy [AWSBackupServiceRolePolicyForBackupAppliance](#AWSBackupServiceRolePolicyForBackupAppliance). | November 29, 2026 | 
+| [AWSBackupServiceRolePolicyForBackup](#AWSBackupServiceRolePolicyForBackup) – Update to an existing policy | AWS Backup added the following permissions to this policy:+  `backup-external:StartBackupJob` <br />+  `backup-external:StartCopyJob` <br />+  `backup-external:ListResourceTargets` <br />+  `backup-external:ListTags` <br />These permissions allow AWS Backup to start backup and copy jobs for your on-premises and self-managed workloads, and to read those resources and their tags. | November 29, 2026 | 
+| [AWSBackupServiceRolePolicyForRestores](#AWSBackupServiceRolePolicyForRestores) – Update to an existing policy | AWS Backup added the following permissions to this policy:+  `ec2:AttachVolume` <br />+  `ec2:DetachVolume` <br />+  `ec2:ModifyInstanceAttribute` <br />+  `backup-external:StartRestoreJob` <br />The Amazon EC2 permissions apply only to instances and volumes that have the `aws:backup:source-resource` tag.<br />The `backup-external:StartRestoreJob` permission allows AWS Backup to start restore jobs for your on-premises and self-managed workloads. | November 29, 2026 | 
+| [AWSBackupFullAccess](#AWSBackupFullAccess) – Update to an existing policy | AWS Backup added the following permission to this policy:+  `backup-external:*` <br />This permission allows backup administrators to set up and manage backup appliances and the on-premises and self-managed resources that they protect. | November 29, 2026 | 
+| [AWSBackupOperatorAccess](#AWSBackupOperatorAccess) – Update to an existing policy | AWS Backup added the following permissions to this policy:+  `backup-external:GetActivationCredentials` <br />+  `backup-external:GetAgentDownload` <br />+  `backup-external:GetAgentUpgradeSettings` <br />+  `backup-external:GetAppliance` <br />+  `backup-external:GetApplianceSizingRecommendation` <br />+  `backup-external:GetNode` <br />+  `backup-external:GetResourceProvider` <br />+  `backup-external:GetResourceTarget` <br />+  `backup-external:ListAppliances` <br />+  `backup-external:ListDisks` <br />+  `backup-external:ListNodes` <br />+  `backup-external:ListResourceProviders` <br />+  `backup-external:ListResourceTargets` <br />+  `backup-external:ListTags` <br />+  `backup-external:StartResourceProviderSync` <br />The read-only permissions allow backup operators to view backup appliances and the on-premises and self-managed resources that they protect, so that they can assign those resources to backup plans, back them up on demand, and restore them.<br />The `backup-external:StartResourceProviderSync` permission allows backup operators to start an on-demand discovery of resources for a resource provider that is already configured. Newly created resources then become available to back up without waiting for the next scheduled discovery. | November 29, 2026 | 
 | [AWSBackupFullAccess](#AWSBackupFullAccess) – Update to an existing policy | AWS Backup added the following permission to this policy:+  `s3:GetObject` <br />This permission allows AWS Backup to read the resource modifier file that you specify when you restore an Amazon EKS cluster. It is scoped to calls made through AWS Backup using the `aws:CalledVia` condition key. | November 12, 2026 | 
 | [AWSBackupOperatorAccess](#AWSBackupOperatorAccess) – Update to an existing policy | AWS Backup added the following permission to this policy:+  `s3:GetObject` <br />This permission allows AWS Backup to read the resource modifier file that you specify when you restore an Amazon EKS cluster. It is scoped to calls made through AWS Backup using the `aws:CalledVia` condition key. | November 12, 2026 | 
 | [AWSServiceRolePolicyForBackupRestoreTesting](#AWSServiceRolePolicyForBackupRestoreTesting) – Update to an existing policy | AWS Backup added the following permission to this policy:+  `redshift:DescribeTags` <br />This permission allows AWS Backup Restore Testing to view tags on Amazon Redshift resources. It was added to support onboarding Amazon Redshift to restore testing. | September 24, 2026 | 

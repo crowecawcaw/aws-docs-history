@@ -16,6 +16,12 @@ When deleting Aurora recovery points, consider:
 
 If this is selected for an Amazon Aurora recovery point, AWS Backup sets the retention period to 1 day. Aurora backups cannot be completely deleted until the source cluster has also been deleted.
 
+When stopping or deleting continuous backups of SQL Server database or Oracle database resources, consider:
++ Continuous backups of these resources are stored only in the local vault of the resource's backup appliance.
++ You can keep point-in-time recovery points for up to 35 days.
++ To stop the current log backup job, call `StopBackupJob` on it. If the continuous backup rule and the resource assignment are still in place, the next backup plan run starts a new log backup job.
++ To turn off log backups permanently, remove the continuous backup rule from your backup plan, or remove the database from the plan's resource assignment. The log recovery point stays available, and you can restore to points in time within its captured ranges until it expires.
+
 ## Transitioning continuous backups between backup plans
 <a name="pitr-transitioning-between-plans"></a>
 

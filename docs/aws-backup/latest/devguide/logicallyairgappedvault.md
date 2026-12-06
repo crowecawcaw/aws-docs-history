@@ -845,7 +845,7 @@ Example EventBridge rule event pattern that excludes AWS Backup operations:
 If you encounter errors during your workflow, consult the following example errors and suggested resolutions:
 
 ### `EC2 AMI copy job to logically air-gapped vault fails with permission error`
-<a name="w2aac15c13c31b5"></a>
+<a name="w2aac15c15c31b5"></a>
 
 **Error:** `Copy job fails with "You do not have permission to access the storage of this ami."`
 
@@ -857,7 +857,7 @@ This can similarly happen for copy jobs for other resources like Amazon FSx.
 **Resolution:** Update your EventBridge rule event pattern to exclude operations performed by AWS Backup. Specifically, exclude events where `userIdentity.invokedBy` is `backup.amazonaws.com` to ensure your auto-remediation logic does not revoke the temporary cross-account permissions that AWS Backup grants during the copy process.
 
 ### Copy job to a logically air-gapped vault fails with AccessDenied on `kms:CreateGrant`
-<a name="w2aac15c13c31b7"></a>
+<a name="w2aac15c15c31b7"></a>
 
 **Error:** `User: arn:aws:sts::{{account-id}}:assumed-role/{{role-name}}/AWSBackup-{{role-name}} is not authorized to perform: kms:CreateGrant on resource: arn:aws:kms:{{region}}:{{account-id}}:key/{{key-id}} because no resource-based policy allows the kms:CreateGrant action`
 
@@ -866,7 +866,7 @@ This can similarly happen for copy jobs for other resources like Amazon FSx.
 **Resolution:** Add the statements in [Key policy for CMK encrypted source resources](#key-policy-lag-source-resource) to the source key's policy, then retry the copy. For [primary backups](lag-vault-primary-backup.md), the temporary recovery point stays in your backup vault. You can copy it to the logically air-gapped vault manually, and AWS Backup deletes it after that copy completes.
 
 ### `AccessDeniedException`
-<a name="w2aac15c13c31b9"></a>
+<a name="w2aac15c15c31b9"></a>
 
 **Error:** `An error occured (AccessDeniedException) when calling the [command] operation: Insufficient privileges to perform this action."`
 
@@ -880,7 +880,7 @@ This can similarly happen for copy jobs for other resources like Amazon FSx.
 **Resolution:** Retry the command that returned the error, but include the parameter `--backup-vault-account-id` that specifies the account that owns the vault.
 
 ### `OperationNotPermittedException`
-<a name="w2aac15c13c31c11"></a>
+<a name="w2aac15c15c31c11"></a>
 
 **Error:** `OperationNotPermittedException` is returned after a `CreateResourceShare` call.
 
@@ -889,7 +889,7 @@ This can similarly happen for copy jobs for other resources like Amazon FSx.
 **Resolution:** Retry the operation, but specify an account as the value for `principals` instead of an organization or OU.
 
 ### Encryption key type not displayed
-<a name="w2aac15c13c31c13"></a>
+<a name="w2aac15c15c31c13"></a>
 
 **Issue:** The encryption key type is not visible when viewing a logically air-gapped vault or its recovery points.
 
@@ -905,7 +905,7 @@ This can similarly happen for copy jobs for other resources like Amazon FSx.
 + For shared vaults, verify that the vault is properly shared through AWS Resource Access Manager
 
 ### "FAILED" VaultState with AccessDeniedException in CloudTrail logs
-<a name="w2aac15c13c31c15"></a>
+<a name="w2aac15c15c31c15"></a>
 
 **Error in CloudTrail:** `"User: <assumed role> is not authorized to perform: kms:CreateGrant on this resource because the resource does not exist in this Region, no resource-based policies allow access, or a resource-based policy explicitly denies access"`
 
@@ -916,7 +916,7 @@ This can similarly happen for copy jobs for other resources like Amazon FSx.
 + Grant the permissions specified in the [Key policy for CMK encrypted logically air-gapped vault](#key-policy-lag-vault-creation) section, then retry the vault creation workflow.
 
 ### Restore access backup vault in "FAILED" state cannot be removed
-<a name="w2aac15c13c31c17"></a>
+<a name="w2aac15c15c31c17"></a>
 
 **Error: **A restore access backup vault is stuck in FAILED state. `RevokeRestoreAccessBackupVault` returns an error requiring the vault to be in AVAILABLE state, and `CreateRestoreAccessBackupVault` returns `LimitExceededException`.
 

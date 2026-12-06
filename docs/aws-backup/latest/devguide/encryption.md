@@ -2,6 +2,9 @@
 
 # Encryption for backups in AWS Backup
 
+**Note**  
+Local vaults support customer managed keys only. They don't support AWS managed keys (`aws/backup`) or AWS owned keys. The AWS KMS key is immutable after the local vault is created. To change the key, create a new local vault.
+
 ## Independent encryption
 <a name="independent-encryption"></a>
 

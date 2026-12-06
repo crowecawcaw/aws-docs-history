@@ -25,6 +25,20 @@ You will only be charged once a recovery point has been created in the destinati
 
 When you configure cross account and cross Region copies, you will see the following billing depending on which resources you copy. For fully managed resources, the source account will see the data transfer charges, and for non fully managed resources, the destination account will see the data transfer charges.
 
+## On-premises and self-managed resource billing
+<a name="onprem-selfmanaged-billing"></a>
+
+AWS Backup bills on-premises and self-managed protection across the following dimensions. Rates vary by AWS Region. For current rates, see [AWS Backup pricing](https://aws.amazon.com/backup/pricing/).
++ **Cloud backup storage** is billed per GB-month based on back-end terabytes (BETB), the bytes stored after deduplication, measured at their uncompressed size. There are four cloud backup storage dimensions: AWS Backup vault warm storage, AWS Backup vault cold storage, logically air-gapped (LAG) vault warm storage, and logically air-gapped vault cold storage.
++ **Local backup snapshots** are billed per local snapshot recovery point.
++ **Log backups** are billed per recovery-point-hour for as long as the log recovery point exists.
++ **Appliance management** is billed per appliance node per month.
++ **Cross-Region transfer** is billed per GB when you copy a recovery point to another AWS Region.
++ **Copy from a backup vault to an appliance** is billed per GB of data transferred.
++ **Local restore** from a recovery point in a local vault isn't charged. To restore a recovery point that's in a cloud vault, you first copy it to the appliance's local vault. That copy is billed per GB. For an appliance outside AWS, standard AWS data transfer out charges also apply.
+
+You pay directly for your own appliance storage disks and compute. AWS Backup does not charge a per-GB fee for locally stored bytes.
+
 ## Cost allocation tags
 <a name="cost-allocation-tags"></a>
 

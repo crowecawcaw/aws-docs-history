@@ -5,6 +5,7 @@
 **Topics**
 + [CloudWatch Dashboard](#cloudwatch-dashboard)
 + [Metrics with CloudWatch](#monitoring-metrics-with-cloudwatch)
++ [Backup appliance metrics](#cloudwatch-appliance-metrics)
 
 ## CloudWatch Dashboard
 <a name="cloudwatch-dashboard"></a>
@@ -55,6 +56,8 @@ The purpose of this documentation page is to provide you with the reference mate
 | Jobs | Number of backup, restore, and copy jobs across each state, including `CREATED`, `PENDING`, `RUNNING`, `ABORTED`, `COMPLETED`, `FAILED`, and `EXPIRED`.<br />Different job types have different available states. | Resource type, vault name.<br />The vault name of copy jobs is that of their destination vault. | Monitor the number of failed backup jobs within one or more specific backup vaults. When there are more than five failed jobs within 1 hour, send an email or SMS using Amazon SNS or open a ticket to the engineering team to investigate.<br />**Reporting criteria**: There is a nonzero value | 
 | Recovery points | Number of warm and cold recovery points across each state: MODIFIED, COMPLETED, PARTIAL, EXPIRED, DELETED. | Resource type, vault name. | Track the number of deleted recovery points for your Amazon EBS volumes, and separately track the number of warm and cold recovery points in each backup vault.<br />**Reporting criteria**: There is a nonzero value | 
 
+These job and recovery point metrics include jobs for on-premises and self-managed resources, the same as for AWS resources.
+
 **Note**  
 The job status of `Completed with issues` is specific to only the AWS Backup console; it cannot be tracked via CloudWatch.
 
@@ -85,3 +88,41 @@ The following table lists all the metrics available to you.
 | NumberOfRecoveryPointsCold | The number of recovery points that AWS Backup tiered to cold storage. | 
 
 More dimensions are available beyond those listed in the table. To view all the dimensions of a metric, type the name of that metric into the `AWS/Backup` namespace of the **Metrics** section of the CloudWatch console.
+
+## Backup appliance metrics
+<a name="cloudwatch-appliance-metrics"></a>
+
+AWS Backup publishes metrics for each backup appliance and its nodes to CloudWatch in your account, in the `AWS/Backup/Appliance` namespace. Metrics use one of these dimensions:
++ `ApplianceArn`: the metric covers the whole appliance.
++ `NodeArn`: the metric covers one node.
+
+An appliance that is disconnected or offline doesn't publish utilization metrics, and the most recent values become stale until it reconnects. Utilization metrics stop shortly after you delete an appliance.
+
+**Health metrics.** AWS Backup publishes the four health metrics together each time the health of an appliance or node changes. For what each health status means, see [Monitor appliance health](appliance-monitor.md). The metric for the current state is 1, and the other three are 0. To be notified of a problem, create an alarm on `HealthStatusCritical` or `HealthStatusWarning` greater than or equal to 1.
+
+
+| Metric | Dimension | Unit | Description | 
+| --- | --- | --- | --- | 
+| HealthStatusHealthy | ApplianceArn or NodeArn | Count | Whether the appliance or node is healthy. The value is 1 when it is healthy and 0 when it is not. | 
+| HealthStatusWarning | ApplianceArn or NodeArn | Count | Whether the appliance or node has a warning. The value is 1 when one or more issues need your attention but do not yet affect backup or restore jobs, and 0 otherwise. | 
+| HealthStatusCritical | ApplianceArn or NodeArn | Count | Whether the appliance or node is in a critical state. The value is 1 when an issue is affecting backup or restore jobs or the resource's connectivity, and 0 otherwise. | 
+| HealthStatusUnknown | ApplianceArn or NodeArn | Count | Whether the health of the appliance or node is unknown. The value is 1 while the resource is being created, deleted or disconnected, or while a node is being added or has failed, and 0 otherwise. | 
+
+**Utilization metrics.** AWS Backup publishes utilization metrics every 5 minutes.
+
+
+| Metric | Dimension | Unit | Description | 
+| --- | --- | --- | --- | 
+| CpuUtilization | ApplianceArn | Percent | The percentage of CPU capacity in use across the appliance. | 
+| MemoryUtilization | ApplianceArn | Percent | The percentage of memory in use across the appliance. | 
+| MetadataDiskCapacity | ApplianceArn | Bytes | The total metadata disk (SSD) capacity of the appliance, in bytes. | 
+| MetadataReservedCapacity | ApplianceArn | Bytes | The metadata disk (SSD) space the appliance has set aside, in bytes. This includes metadata already written and space reserved for future metadata, so it is above zero even on a new appliance. | 
+| DataDiskCapacity | ApplianceArn | Bytes | The total data disk capacity of the appliance, in bytes. Includes free space on the metadata disks, so it can exceed the total size of the data disks. | 
+| DataDiskUsage | ApplianceArn | Bytes | The data disk space in use across the appliance, in bytes. Compare it with DataDiskCapacity to see how much storage is left. | 
+| CpuUtilization | NodeArn | Percent | The percentage of CPU capacity in use on the node. | 
+| MemoryUtilization | NodeArn | Percent | The percentage of memory in use on the node. | 
+| MetadataDiskUsage | NodeArn | Bytes | The metadata disk (SSD) space used by metadata on the node, in bytes. Add this metric across all nodes for the appliance's total metadata in use. | 
+| DataDiskCapacity | NodeArn | Bytes | The total data disk capacity of the node, in bytes. Includes free space on the metadata disks, so it can exceed the total size of the data disks. | 
+| DataDiskUsage | NodeArn | Bytes | The data disk space in use on the node, in bytes. Compare it with the node's DataDiskCapacity to see how much storage is left on the node. | 
+| ReadIo | NodeArn | Count | The number of read I/O operations on the node's disks. | 
+| WriteIo | NodeArn | Count | The number of write I/O operations on the node's disks. | 

@@ -8,5 +8,7 @@ Continuous backups create a periodic backups in accordance with the frequency se
 
 AWS Backup does not support on-demand copies of continuous backups.
 
+**Copying continuous backups of SQL Server and Oracle databases.** For SQL Server database and Oracle database resources, continuous backups stay in the local vault of the resource's backup appliance. When AWS Backup copies one of these recovery points to a cloud vault, the copy is a snapshot (periodic) backup, and point-in-time recovery isn't available for it in the cloud vault. To run point-in-time recovery from a cloud copy, first copy it back to the local vault. For more information, see [Copy backups from a local vault to the cloud](copy-local-vault-cloud.md).
+
 **Note**  
 For database resources, ensure that your IAM role has the `rds:DeleteDBSnapshot` permission. AWS Backup temporarily creates a source snapshot during a point-in-time recovery (PITR) copy. After the copy completes, the service removes the snapshot. If the role lacks this permission, AWS Backup cannot remove the temporary snapshot. Instead, it creates an expired recovery point to prevent a snapshot leak. You must manually delete any expired recovery points that result from insufficient permissions.

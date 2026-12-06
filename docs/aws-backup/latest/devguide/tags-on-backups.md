@@ -14,3 +14,6 @@ For example, when you back up an Amazon EC2 volume, AWS Backup copies its group 
 + When an Amazon EC2 backup creates an image recovery point and a set of snapshots, AWS Backup copies tags to the resulting AMI. If AWS Backup can't copy the tags from the volumes associated with the Amazon EC2 instance to the resulting snapshots, the backup job fails.
 
 If you copy your backup to another AWS Region, AWS Backup copies all tags of the original backup to the destination AWS Region.
+
+**Note**  
+Tags that AWS Backup imports from a source hierarchy, such as VMware tags, become AWS tags on the protected resource.

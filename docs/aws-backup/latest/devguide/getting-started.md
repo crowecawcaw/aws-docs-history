@@ -4,6 +4,8 @@
 
 This tutorial shows you the generic steps for using AWS Backup features and functionality. As with any part of this technical documentation, you should follow along with the AWS Management Console in the other window.
 
+To get started protecting on-premises and self-managed resources, see [On-premises and self-managed resources](backup-onprem.md).
+
 ## Prerequisites
 <a name="gs-assumptions"></a>
 

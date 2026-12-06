@@ -4,6 +4,8 @@
 
 For some resources, AWS Backup supports continuous backups and point-in-time recovery (PITR) in addition to snapshot backups.
 
+For continuous backups and point-in-time recovery of self-managed SQL Server and Oracle databases, see the transaction log backup sections in [SQL Server database backups](backup-onprem-sqlserver.md) and [Oracle database backups](backup-onprem-oracle.md). Point-in-time recovery based on log backups for these databases is available from a local vault only.
+
 With **continuous backups**, you can restore your AWS Backup-supported resource by rewinding it back to a specific time that you choose, within 1 second of precision (going back a maximum of 35 days). Continuous backup works by first creating a full backup of your resource, and then constantly backing up your resource’s transaction logs. PITR works by accessing your full backup and replaying the transaction log to the time that you tell AWS Backup to recover.
 
 Alternatively, **snapshot backups** can be taken as frequently as every hour. Snapshot backups can be stored for up to a maximum of 100 years. Snapshots can be copied for full or incremental backups.
@@ -219,3 +221,14 @@ After you disable [ PITR (point-in-time restore)](https://docs.aws.amazon.com/aw
 A continuous recovery point with a status of `STOPPED` indicates that a continuous recovery point has been interrupted; that is, the logs transmitted from SAP HANA to AWS Backup that show the incremental changes to a database have a gap. The recovery points that occur within this timeframe gap have a status of `STOPPED.`.
 
 For issues you may encounter during restore jobs of continuous backups (recovery points), see the [ SAP HANA Restore troubleshooting](https://docs.aws.amazon.com/aws-backup/latest/devguide/saphana-restore.html#saphanarestoretroubleshooting) section of this guide.
+
+### Continuous backup support for on-premises and self-managed resource types
+<a name="point-in-time-recovery-onprem"></a>
+
+For self-managed SQL Server and Oracle databases, AWS Backup captures transaction logs with a log backup job. For setup and engine-specific behavior, see [SQL Server database backups](backup-onprem-sqlserver.md) and [Oracle database backups](backup-onprem-oracle.md).
+
+**Log backup jobs:** Each time a backup plan with a continuous backup rule runs, AWS Backup starts a snapshot backup job and a log backup job for each database. Log backup jobs are rotated each time the backup plan runs, and the new log backup job continues capturing log data for the resource.
+
+A log backup job stays in the `RUNNING` state while log backups are turned on. The status code of a log backup job shows whether logs are being captured. To view the status code and status message of a log backup job, call the `DescribeBackupJob` API and check the `JobStatusCode` field.
+
+To stop or turn off log backups, see [Stopping or deleting continuous backups](point-in-time-recovery-stopping.md).

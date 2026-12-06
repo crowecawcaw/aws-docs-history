@@ -2,13 +2,16 @@
 
 # Document history for AWS Backup
 + **API version: **November 19, 2025
-+ **Latest documentation update: **November 18, 2026
++ **Latest documentation update: **November 29, 2026
 
 The following table lists all AWS Backup launches since the launch of the service in January 2019 to present. For notifications about updates to this documentation you can subscribe to the RSS feed above.
 
 
 | Change | Description | Date | 
 | --- | --- | --- | 
+| Support for on-premises and self-managed resources | Added support for backing up on-premises and self-managed resources (VMware virtual machines, NAS file shares, SQL Server and Oracle databases, and Linux and Windows servers) using a backup appliance. | November 29, 2026 | 
+| Added a new AWS managed policy | AWS Backup added the [`AWSBackupServiceRolePolicyForBackupAppliance`](security-iam-awsmanpol.md#AWSBackupServiceRolePolicyForBackupAppliance) AWS managed policy.<br />For more information, see [Managed policies for AWS Backup](https://docs.aws.amazon.com/aws-backup/latest/devguide/security-iam-awsmanpol.html). | November 29, 2026 | 
+| Managed policy updates | AWS Backup added additional permissions to the following AWS managed policies:+  `AWSBackupFullAccess` <br />+  `AWSBackupOperatorAccess` <br />+  `AWSBackupServiceRolePolicyForBackup` <br />+  `AWSBackupServiceRolePolicyForRestores` <br />For more information, see [Managed policy updates for AWS Backup](security-iam-awsmanpol.md#policy-updates). | November 29, 2026 | 
 | Aurora DSQL multi-Region restore across continents | AWS Backup now supports restoring Aurora DSQL multi-Region clusters whose active peer Regions and witness Region are located on different continents. The same-continent-group restriction no longer applies. For more information, see [Restore an Aurora DSQL multi-Region cluster](https://docs.aws.amazon.com/aws-backup/latest/devguide/restore-auroradsql.html#restore-auroradsql-multiregion). | November 18, 2026 | 
 | Logically air-gapped vault support for Amazon RDS | AWS Backup now supports copying Amazon RDS DB instance backups to logically air-gapped vaults. See [Overview of logically air-gapped vaults](https://docs.aws.amazon.com/aws-backup/latest/devguide/logicallyairgappedvault.html#lag-overview). | November 16, 2026 | 
 | Logically air-gapped vault support for Amazon EBS cold storage | AWS Backup now supports transitioning EBS backups from warm to cold storage in logically air-gapped vaults. For more information, see [ Logically air-gapped vault](https://docs.aws.amazon.com/aws-backup/latest/devguide/logicallyairgappedvault.html), [ Amazon EBS Archive Tier for cold storage](https://docs.aws.amazon.com/aws-backup/latest/devguide/multi-volume-crash-consistent.html#ebs-archive-tier), and [ Lifecycle and storage tiers](https://docs.aws.amazon.com/aws-backup/latest/devguide/plan-options-and-configuration.html#backup-lifecycle). | November 12, 2026 | 
