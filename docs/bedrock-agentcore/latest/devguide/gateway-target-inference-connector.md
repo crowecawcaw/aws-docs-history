@@ -12,7 +12,7 @@ Connectors are recommended when you want to quickly add a supported model provid
 + [Invoking a connector inference target](#gateway-target-inference-connector-invoke)
 + [Listing available models](#gateway-target-inference-connector-list-models)
 + [Model-based routing](#gateway-target-inference-connector-routing)
-+ [Streaming](#gateway-target-inference-connector-streaming)
++ [Streaming responses](#gateway-target-inference-connector-streaming)
 + [Outbound authorization](#gateway-target-inference-connector-auth)
 
 ## Target configuration
@@ -222,10 +222,10 @@ The gateway routes inference requests based on the `model` field in the request 
 
 To customize or override the target that a model routes to, you can rewrite the `model` field in a request interceptor. For more information, see [Customize model routing with a request interceptor](gateway-interceptors-examples.html#gateway-interceptors-examples-model-routing).
 
-## Streaming
+## Streaming responses
 <a name="gateway-target-inference-connector-streaming"></a>
 
-Streaming follows the OpenAI SSE convention. Set `"stream": true` in the request body, and the gateway passes through the SSE stream from the provider without transformation:
+Streaming follows the OpenAI SSE convention. Set `"stream": true` in the request body, and the gateway passes through the SSE stream from the provider:
 
 ```python
 stream = client.chat.completions.create(
@@ -237,6 +237,12 @@ stream = client.chat.completions.create(
 for chunk in stream:
     print(chunk.choices[0].delta.content, end="")
 ```
+
+**Output policies on streamed responses**  
+If output policies apply to the target’s operation (its *action*), the gateway evaluates the response before you receive it:  
+An `interruptOutput` policy ends the stream when its condition is met, and a `redactOutput` policy masks each finding. The gateway releases the text about 1,024 characters at a time, starting after about 2,048 characters. An answer shorter than that arrives all at once when it is complete.
+A `suppressOutput` policy makes the gateway hold the whole response until it evaluates the response.
+For more information, see [Screen streamed responses with guardrails](policy-guardrails-streaming.md).
 
 ### Response stream limits
 <a name="gateway-target-inference-connector-streaming-limits"></a>

@@ -99,3 +99,7 @@ You cannot change authorization Type after a Registry has been created. Addition
 <a name="registry-auth-scope"></a>
 
 The authorization type you configure only affects the data plane APIs — SearchDiscoverableRegistryRecords, ListDiscoverableRegistryRecords, BatchGetDiscoverableRegistryRecord, and InvokeRegistryMcp. All control plane APIs (CreateRegistry, CreateRegistryRecord, UpdateRegistryRecordStatus, and others) always require IAM authorization, regardless of the registry’s authorization setting.
+
+Inbound authorization decides whether a caller can call the discovery APIs. If the registry has a record visibility configuration, the configuration then decides which approved records an authorized caller receives. On a JWT-authorized registry, a caller whose token meets every authorizer rule, including custom claims, can still receive only some records, or none.
+
+The authorization type also determines which caller fields a record visibility configuration can test. An IAM-authorized registry takes `iam:` fields, such as principal tags, and a JWT-authorized registry takes `jwt:` fields, such as token claims. You can’t change the type later, so decide which caller attributes your configuration tests before you create the registry. For more information, see [Field names and identity families](registry-record-visibility-fields.md#registry-record-visibility-field-names).

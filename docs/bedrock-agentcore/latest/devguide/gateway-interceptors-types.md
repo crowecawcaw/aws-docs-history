@@ -46,6 +46,18 @@ The following example shows the input payload structure that a request intercept
 **Note**  
 The `headers` field is only included if `passRequestHeaders` is set to `true` in the interceptor configuration. The `gatewayResponse` field is not present for request interceptors since the response has not been generated yet.
 
+For gateways with `AWS_IAM` inbound authorization, `gatewayRequest` in the request and response interceptor input for MCP requests also includes a `context` object. It holds the ARN of the IAM principal that signed the request. For an assumed role, this is the role ARN, not the session ARN:
+
+```json
+"context": {
+    "identity": {
+        "awsPrincipalArn": "arn:aws:iam::111122223333:role/MyCallerRole"
+    }
+}
+```
+
+For gateways with other inbound authorization types, and for HTTP targets, `gatewayRequest` doesn’t include `context`. To read the caller’s identity on a gateway with JWT inbound authorization, set `passRequestHeaders` to `true` and read the `Authorization` header.
+
 ### Request interceptor output payload example
 <a name="gateway-interceptors-types-request-output"></a>
 

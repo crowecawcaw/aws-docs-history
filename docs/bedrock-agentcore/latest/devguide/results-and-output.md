@@ -62,6 +62,40 @@ fields @timestamp, attributes.gen_ai.evaluation.score.value, attributes.gen_ai.e
 
 You can use CloudWatch Logs Insights to query and analyze your evaluation results, and CloudWatch Metrics to monitor evaluation trends over time.
 
+### Cost fields
+<a name="result-cost-fields"></a>
+
+Each result event from an online or batch evaluation can include an estimate of its cost. The following table lists the attributes that describe the estimated cost of a result.
+
+
+| Attribute | Description | 
+| --- | --- | 
+|  `aws.cost.total`  | The estimated cost of the result. | 
+|  `aws.cost.inference.token.input`  | The estimated cost of the input tokens that the judge model used for the result. | 
+|  `aws.cost.inference.token.output`  | The estimated cost of the output tokens that the judge model used for the result. | 
+|  `aws.cost.currency`  | The currency of the cost. The value is `USD`. | 
+
+The cost fields are estimates. For the amount that you’re charged, see your AWS bill. For more information about pricing, see [Amazon Bedrock AgentCore pricing](https://aws.amazon.com/bedrock/agentcore/pricing/) on the AWS website.
+
+The fields depend on the type of evaluator:
++  **Built-in evaluators** – `aws.cost.total` is the cost of the input and output tokens that the judge model used. The result also has the input and output token cost fields.
++  **Custom evaluators that use an LLM judge** – `aws.cost.total` is only the AgentCore charge for the evaluation. It doesn’t include the cost of the judge model that you choose. Amazon Bedrock bills you separately for that model. The result has no token cost fields. A multi-dimension evaluator writes the cost only on the event of its first dimension.
++  **Code-based evaluators** – The result has no cost fields.
+
+A result that returns an error has no cost fields. A token cost field is omitted when its cost is zero. If the cost can’t be estimated, the result has no cost fields.
+
+The following query shows how to add up the estimated cost of the results in a result log group in CloudWatch Logs Insights:
+
+```
+filter ispresent(attributes.aws.cost.total)
+| stats sum(attributes.aws.cost.total) as totalCost, count(*) as results by attributes.aws.cost.currency
+```
+
+The query uses these elements:
++  `ispresent(attributes.aws.cost.total)` – Keeps only the results that have a cost.
++  `sum(attributes.aws.cost.total)` – Adds up the estimated cost.
++  `attributes.aws.cost.currency` – Groups the totals by currency.
+
 ## Viewing results in CloudWatch Observability Console
 <a name="viewing-results-console"></a>
 

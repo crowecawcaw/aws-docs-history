@@ -107,6 +107,110 @@ Replace these placeholders:
 A gateway target needs its own permissions on top of these, and they differ by target type. For the permissions each type requires, see [Permissions to access AWS resources](gateway-prerequisites-permissions.md#gateway-service-role-permissions-resources).
 In production, replace the placeholders with specific resource IDs, such as `policy-engine/my_policy_engine-a1b2c3d4e5` in place of `policy-engine/<policy-engine-id>`, to follow least-privilege principles. Use a wildcard ( \* ) only where you intend to allow every resource of that type.
 
+### IAM permissions for guardrails and third-party guardrail providers
+<a name="policy-permissions-execution-guardrails"></a>
+
+To use guardrails in policies, including third-party guardrail providers, use the following permission policy for the Gateway Execution Role. It replaces the permission policy above.
+
+**Important**  
+Replace these placeholders:  
+ {{us-east-1}} with the AWS Region
+ {{123456789012}} with the AWS account ID
+ {{<gateway-name>}} with the gateway name
+ {{<policy-engine-id>}} with the policy engine ID
+
+```json
+{
+  "Version": "2012-10-17",		 	 	 
+  "Statement": [
+    {
+      "Sid": "EvaluatePoliciesForGateway",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock-agentcore:AuthorizeAction",
+        "bedrock-agentcore:PartiallyAuthorizeActions"
+      ],
+      "Resource": [
+        "arn:aws:bedrock-agentcore:us-east-1:123456789012:gateway/<gateway-name>-*",
+        "arn:aws:bedrock-agentcore:us-east-1:123456789012:policy-engine/<policy-engine-id>"
+      ]
+    },
+    {
+      "Sid": "GetPolicyEngineForValidation",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock-agentcore:GetPolicyEngine"
+      ],
+      "Resource": [
+        "arn:aws:bedrock-agentcore:us-east-1:123456789012:policy-engine/<policy-engine-id>"
+      ]
+    },
+    {
+      "Sid": "EvaluatePoliciesGuardrailsForGateway",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:InvokeGuardrailChecks"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "GetWorkloadAccessTokenForThirdPartyGuardrails",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock-agentcore:GetWorkloadAccessToken"
+      ],
+      "Resource": [
+        "arn:aws:bedrock-agentcore:us-east-1:123456789012:workload-identity-directory/default",
+        "arn:aws:bedrock-agentcore:us-east-1:123456789012:workload-identity-directory/default/workload-identity/*"
+      ]
+    },
+    {
+      "Sid": "GetResourceApiKeyForThirdPartyGuardrails",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock-agentcore:GetResourceApiKey"
+      ],
+      "Resource": [
+        "arn:aws:bedrock-agentcore:us-east-1:123456789012:token-vault/default",
+        "arn:aws:bedrock-agentcore:us-east-1:123456789012:token-vault/default/apikeycredentialprovider/*",
+        "arn:aws:bedrock-agentcore:us-east-1:123456789012:workload-identity-directory/default",
+        "arn:aws:bedrock-agentcore:us-east-1:123456789012:workload-identity-directory/default/workload-identity/*"
+      ]
+    },
+    {
+      "Sid": "GetManagedThirdPartyGuardrailApiKeySecrets",
+      "Effect": "Allow",
+      "Action": [
+        "secretsmanager:GetSecretValue"
+      ],
+      "Resource": "arn:aws:secretsmanager:us-east-1:123456789012:secret:bedrock-agentcore-identity!default/apikey/*"
+    },
+    {
+      "Sid": "GetTaggedExternalThirdPartyGuardrailApiKeySecrets",
+      "Effect": "Allow",
+      "Action": [
+        "secretsmanager:GetSecretValue"
+      ],
+      "Resource": "arn:aws:secretsmanager:us-east-1:123456789012:secret:*",
+      "Condition": {
+        "StringEquals": {
+          "secretsmanager:ResourceTag/BedrockAgentCoreThirdPartyGuardrailsSecret": "true"
+        }
+      }
+    }
+  ]
+}
+```
+
+The statements do the following:
++  `EvaluatePoliciesForGateway` and `GetPolicyEngineForValidation` let the gateway evaluate the policies of its policy engine.
++  `EvaluatePoliciesGuardrailsForGateway` lets Policy in AgentCore call Amazon Bedrock Guardrails checks.
++  `GetWorkloadAccessTokenForThirdPartyGuardrails` and `GetResourceApiKeyForThirdPartyGuardrails` let Policy in AgentCore get the provider API key from AgentCore Identity.
++  `GetManagedThirdPartyGuardrailApiKeySecrets` lets it read API keys that AgentCore Identity stores for you.
++  `GetTaggedExternalThirdPartyGuardrailApiKeySecrets` lets it read API keys that you store in your own Secrets Manager secrets. It applies only to secrets tagged `BedrockAgentCoreThirdPartyGuardrailsSecret` = `true`. If you don’t use your own secrets, you can omit this statement.
+
+For third-party providers, see [Register a third-party guardrail provider](policy-third-party-guardrails-setup.md). If the secret that holds the API key uses a customer managed AWS KMS key, also see [If the secret uses a customer managed key](policy-third-party-guardrails-setup.md#policy-3p-setup-permissions-kms).
+
 ### IAM permissions for temporal policies
 <a name="policy-permissions-session-temporal"></a>
 

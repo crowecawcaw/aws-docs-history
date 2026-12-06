@@ -92,6 +92,26 @@ The following custom policy allows an identity to manage rate limits on a gatewa
 }
 ```
 
+To create or update a gateway with a workload identity template, the identity that calls CreateGateway or UpdateGateway also needs permission to pass the template to AgentCore. The following example allows the identity to pass one template:
+
+```json
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Action": "iam:PassWorkloadIdentityTemplate",
+            "Resource": "arn:aws:iam::111122223333:workload-identity-template/<gateway-template-name>",
+            "Condition": {
+                "StringEquals": {
+                    "iam:PassedToService": "bedrock-agentcore.amazonaws.com"
+                }
+            }
+        }
+    ]
+}
+```
+
 ### Gateway access permissions (inbound authorization)
 <a name="gateway-access-permissions"></a>
 
@@ -306,3 +326,4 @@ For example, if your Smithy model target accesses a DynamoDB table, you can atta
  **Use conditions in policies**   
 + Add conditions to limit when and how permissions can be used
 + Consider using source IP restrictions for management operations
++ If your gateway has IAM Agent and workload identity (Preview) turned on, use the `aws:OriginIdentity/Subject` condition key in the policies of the resources that the gateway calls, so that only that gateway can access them even when other workloads share the same service role. For more information, see [Control access with agent and workload identity](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-control-access.html).

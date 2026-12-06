@@ -190,10 +190,16 @@ for event in response["body"]:
     # process each chunk as it arrives
 ```
 
+**Output policies on streamed responses**  
+If output policies apply to the target’s operation (its *action*), the gateway evaluates the response before you receive it:  
+An `interruptOutput` policy ends the stream when its condition is met, and a `redactOutput` policy masks each finding. The gateway releases the text about 1,024 characters at a time, starting after about 2,048 characters. An answer shorter than that arrives all at once when it is complete.
+A `suppressOutput` policy makes the gateway hold the whole response until it evaluates the response.
+For more information, see [Screen streamed responses with guardrails](policy-guardrails-streaming.md).
+
 ## Route an OpenAI or Anthropic client to a Bedrock Runtime target
 <a name="gateway-target-inference-invokemodel-reverse"></a>
 
-An OpenAI SDK or Anthropic SDK client can name an Amazon Bedrock model ID that a Bedrock Runtime target serves. The gateway calls the native `InvokeModel` API and returns the response in the client’s dialect, re-framing a streamed event-stream response back into SSE.
+An OpenAI SDK or Anthropic SDK client can name an Amazon Bedrock model ID that a Bedrock Runtime target serves. The gateway calls the native `InvokeModel` API and re-frames a streamed event-stream response into SSE. The response body keeps the format of the model, such as the Anthropic Messages format for an Anthropic Claude model. Errors that the gateway returns use the client’s dialect.
 
 ```python
 from openai import OpenAI

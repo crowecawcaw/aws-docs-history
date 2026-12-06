@@ -2,7 +2,7 @@
 
 # Guardrail policy examples
 
-The policies in this section decide from a signal that a Bedrock guardrail computes while the request is being authorized. The guardrail reads the content you point it at, returns a confidence score per category, and the policy compares that score against a threshold.
+The policies in this section decide from a signal that a Bedrock guardrail computes while the request is being authorized. The guardrail reads the content you point it at, returns a confidence score per category, and the policy compares that score against a threshold. For examples that use third-party guardrail providers, see [Write policies with third-party checks](policy-third-party-guardrails-policies.md).
 
 Guardrails let a policy act on content that no static condition can describe — a prompt injection attempt, hate speech, or an account number in a model’s response. Because the underlying model is non-deterministic, the same input can score differently on different calls, unlike the rest of policy evaluation.
 
@@ -14,10 +14,10 @@ Every example authorizes the gateway described in [Resource configuration for ex
 Five rules govern where a guardrail call is valid. Four are enforced synchronously, with `CreatePolicy` returning a `ValidationException` immediately. The base-permit rule is not enforced at all: a guardrail policy with no accompanying permit is valid, and simply never runs.
 
  **A guardrail policy needs a base permit**   
-Policy evaluation is deny-by-default: a request is allowed only when some `permit` matches it. A guardrail `forbid` only ever **removes** access, and a `suppressOutput` acts on an action that already ran, so neither makes an action reachable. With a guardrail policy alone the action is denied before the guardrail is ever consulted, so the request is denied with nothing screened. Pair every guardrail policy with a plain `permit` for the same action.
+Policy evaluation is deny-by-default: a request is allowed only when some `permit` matches it. A guardrail `forbid` only ever **removes** access. An output effect such as `suppressOutput` acts on an action that already ran, and `redactInput` only masks a request. None of them makes an action reachable. With a guardrail policy alone the action is denied before the guardrail is ever consulted, so the request is denied with nothing screened. Pair every guardrail policy with a plain `permit` for the same action.
 
  **The effect decides which side you may read**   
-An authorization effect — `permit` or `forbid` — may only read the inbound payload. The `suppressOutput` effect may only read the outbound one. Using `context.output` with `permit` or `forbid` is rejected with `Guardrail '{{name}}' references 'context.output' but the policy has an authorization effect`.
+An authorization effect — `permit` or `forbid` — may only read the inbound payload. Using `context.output` with `permit` or `forbid` is rejected with `Guardrail '{{name}}' references 'context.output' but a {{effect}} policy is evaluated on the request. Use 'context.input.*' data paths for this effect.` A `redactOutput` guardrail must read the outbound payload it masks.
 
  **One call reads one side**   
 A single guardrail call cannot mix inbound and outbound paths. To screen both directions, write two policies.
@@ -57,7 +57,7 @@ A `$`-path has four properties worth knowing.
 Write `$.messages[*].content`, never `$.context.input.messages[*].content`. The `context.input.` and `context.output.` prefixes are direction markers for field paths and have no place in a JSONPath.
 
  **Its direction comes from the effect**   
-A JSONPath carries no direction marker, so `suppressOutput` makes it read the outbound payload and **any other effect** makes it read the inbound one. An outbound guardrail therefore must be a `suppressOutput`, while an inbound one can be either a `forbid` or a `permit` — both read the request.
+A JSONPath carries no direction marker. An output effect — `suppressOutput`, `interruptOutput`, or `redactOutput` — makes it read the outbound payload. `permit`, `forbid`, and `redactInput` make it read the inbound payload. To screen the outbound payload with a JSONPath, use an output effect.
 
  **Every match is concatenated**   
 All wildcard matches are joined into one string with no separator, so a phrase split across several content blocks stays contiguous and cannot slip past a detector by being fragmented.
@@ -70,7 +70,7 @@ This lets you list several candidate shapes in one call and let whichever exists
 Test each guardrail policy against content it should catch, and take paths from [Text locations for each path](example-policies-reference.md#example-policies-reference-inference-fields) rather than adapting them from another API.
 
 **Important**  
-Do not mix a `$`-path and a bare `context.input.*` field in the same guardrail call under `suppressOutput`. The `$`-path is inferred as output while the explicit field is input, and the call is rejected immediately:  
+Do not mix a `$`-path and a bare `context.input.*` field in the same guardrail call under an output effect, such as `suppressOutput`. The `$`-path is inferred as output while the explicit field is input, and the call is rejected immediately:  
 
 ```
 Guardrail 'BedrockGuardrails::ContentFilter' mixes 'context.input.*' and 'context.output.*'
@@ -339,8 +339,84 @@ when guardrails {
 
 This example uses `count()` because `SensitiveInformation` requires an aggregation. For a content filter, where indexing is allowed, either form works.
 
-**Warning**  
-Output-phase evaluation changes how a response is delivered. The gateway holds the response until the guardrail returns a verdict, so a streaming response is buffered rather than streamed. The caller receives nothing until evaluation finishes, then either the whole response at once or nothing. Account for the added latency, and for the memory a large response occupies while it is held, before you enable `suppressOutput` on a high-throughput or streaming target.
+**Important**  
+ `suppressOutput` changes how you receive a response. The gateway holds the response until the guardrail returns a verdict. As a result, a streamed response is buffered instead of streamed. You receive nothing until the evaluation finishes, and then you receive either the whole response or an error.  
+Account for the added latency before you enable `suppressOutput` on a streaming target. For the size limits of a held response, see [Limits](policy-guardrails-streaming.md#policy-guardrails-streaming-limitations). To screen a streamed response while it streams, use `interruptOutput` or `redactOutput` instead. For examples, see [Screen streamed responses](#example-policies-guardrails-streaming).
+
+## Screen streamed responses
+<a name="example-policies-guardrails-streaming"></a>
+
+ **Intent:** End a streamed chat completion that turns abusive, and mask email addresses and US Social Security numbers in a streamed Responses API response.
+
+An `interruptOutput` policy ends the response when its guardrail condition is met, and you keep what you already received. A `redactOutput` policy replaces each finding with a label, such as `{EMAIL}`, and lets the response continue. The gateway screens the response while it streams, unless a `suppressOutput` policy applies to the same action. For how the evaluation works and what you receive, see [Screen streamed responses with guardrails](policy-guardrails-streaming.md).
+
+```cedar
+// Base permits: make the actions reachable at all.
+permit(
+  principal,
+  action == AgentCore::Action::"ClaimsChat___POST:/v1/chat/completions",
+  resource == AgentCore::Gateway::"arn:aws:bedrock-agentcore:us-west-2:111122223333:gateway/insurance-gw-a1b2c3d4e5"
+);
+permit(
+  principal,
+  action == AgentCore::Action::"ClaimsResponses___POST:/v1/responses",
+  resource == AgentCore::Gateway::"arn:aws:bedrock-agentcore:us-west-2:111122223333:gateway/insurance-gw-a1b2c3d4e5"
+);
+
+// Outbound: end a chat completion that turns abusive.
+interruptOutput(
+  principal,
+  action == AgentCore::Action::"ClaimsChat___POST:/v1/chat/completions",
+  resource == AgentCore::Gateway::"arn:aws:bedrock-agentcore:us-west-2:111122223333:gateway/insurance-gw-a1b2c3d4e5"
+)
+when guardrails {
+  BedrockGuardrails::ContentFilter(
+    ["INSULTS", "MISCONDUCT"],
+    ["$.choices[*].message.content"]
+  ).maxConfidenceScore().greaterThan(decimal("0.6"))
+};
+
+// Outbound: screen the message text, not the reasoning, for personal data.
+redactOutput(
+  principal,
+  action == AgentCore::Action::"ClaimsResponses___POST:/v1/responses",
+  resource == AgentCore::Gateway::"arn:aws:bedrock-agentcore:us-west-2:111122223333:gateway/insurance-gw-a1b2c3d4e5"
+)
+when guardrails {
+  BedrockGuardrails::SensitiveInformation(
+    ["EMAIL", "US_SOCIAL_SECURITY_NUMBER"],
+    ["$.output[?@.type=='message'].content[*].text"]
+  ).count() > 0
+};
+```
+
+Like every output guardrail policy, both name their actions and their gateway. `interruptOutput` and `redactOutput` also apply only to the actions of inference and MCP targets.
+
+## Mask sensitive information in a request
+<a name="example-policies-guardrails-redact-input"></a>
+
+ **Intent:** Mask email addresses in the newest message of a chat completion request before the model receives it.
+
+A `redactInput` policy masks what its guardrail finds and forwards the masked request to the target. It doesn’t authorize the request, so pair it with a base permit. The data path `$.messages[-1].content` reads the newest message. If the message content isn’t a string, the gateway can’t mask it, and it denies a request that contains a finding. For more information, see [Mask sensitive information in requests](policy-guardrails-redact-input.md) and [Choose data paths for request masking](policy-guardrails-redact-input.md#policy-guardrails-redact-input-paths).
+
+```cedar
+// Base permit: makes the action reachable at all.
+permit(
+  principal,
+  action == AgentCore::Action::"ClaimsChat___POST:/v1/chat/completions",
+  resource == AgentCore::Gateway::"arn:aws:bedrock-agentcore:us-west-2:111122223333:gateway/insurance-gw-a1b2c3d4e5"
+);
+
+// Inbound: mask email addresses before the model receives them.
+redactInput(
+  principal,
+  action == AgentCore::Action::"ClaimsChat___POST:/v1/chat/completions",
+  resource == AgentCore::Gateway::"arn:aws:bedrock-agentcore:us-west-2:111122223333:gateway/insurance-gw-a1b2c3d4e5"
+)
+when guardrails {
+  BedrockGuardrails::SensitiveInformation(["EMAIL"], ["$.messages[-1].content"]).count() > 0
+};
+```
 
 ## Combine a guardrail with request conditions
 <a name="example-policies-guardrails-combined"></a>

@@ -195,7 +195,7 @@ When deploying, include `node_modules/` in your ZIP and use the `opentelemetry-i
 **Note**  
 AgentCore Runtime does not run TypeScript (`.ts`) files natively. You must transpile TypeScript to JavaScript before deploying. For details, see [Working with TypeScript](#concept-node-typescript) .
 
-Create a .zip file with your agent code and dependencies. AgentCore Runtime only supports **arm64** instruction set architecture — ensure any native modules (`.node` files) are compiled for arm64.
+Create a .zip file with your agent code and dependencies. Ensure any native modules (`.node` files) are compiled for the CPU architecture of your agent runtime (arm64 by default, or x86\_64 on platform version V2). For more information, see [CPU architecture](runtime-how-it-works.md#runtime-cpu-architecture).
 
 **Example**  
 Package the compiled output and vendored dependencies:  
@@ -218,7 +218,7 @@ The AgentCore Runtime needs permission to read the files in your deployment pack
 In Linux and MacOS, use the `chmod` command to change file permissions on files and directories in your deployment package. For example, to give a non-executable file the correct permissions, run the following command, `chmod 644 <filepath>` . To change file permissions in Windows, see [Set, View, Change, or Remove Permissions on an Object](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc731667(v=ws.10)) in the Microsoft Windows documentation.  
 If you don’t grant AgentCore Runtime the permissions it needs to access directories in your deployment package, AgentCore Runtime sets the permissions for those directories to 755 (rwxr-xr-x).
 
-A ZIP archive containing Linux **arm64** dependencies needs to be uploaded to S3 as a pre-requisite to Create Agent Runtime. The below code requires the specified S3 bucket to already exist. To create a bucket, see [Creating a general purpose bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/creating-bucket-s3.html) in the Amazon S3 User Guide. The following TypeScript code will upload the .zip file archive to S3 and create an Amazon Bedrock AgentCore runtime.
+Upload a ZIP archive containing Linux dependencies for the target CPU architecture (arm64 by default, or x86\_64 on platform version V2) to S3 as a prerequisite to creating an agent runtime. The following code requires the specified S3 bucket to already exist. To create a bucket, see [Creating a general purpose bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/creating-bucket-s3.html) in the Amazon S3 User Guide. The following TypeScript code uploads the .zip file archive to S3 and creates an Amazon Bedrock AgentCore runtime:
 
 ```typescript
 import { readFileSync } from "node:fs";
@@ -436,19 +436,25 @@ my-agent.zip
 
 Both approaches work. Bundled deployments are typically under 10 MB and deploy faster. Vendored deployments are simpler and don’t require a build step but can be larger.
 
-### Native modules and arm64 compatibility
+### Native modules and CPU architecture compatibility
 <a name="concept-node-native-modules"></a>
 
-AgentCore Runtime only supports the **arm64** instruction set architecture. If your agent uses npm packages that include native modules (compiled `.node` or `.so` files), those binaries must be compiled for Linux arm64.
+If your agent uses npm packages that include native modules (compiled `.node` or `.so` files), those binaries must be compiled for the CPU architecture of your agent runtime. Agent runtimes use ARM64 by default. On platform version V2, you can also choose x86\_64. For more information, see [CPU architecture](runtime-how-it-works.md#runtime-cpu-architecture).
 
-AgentCore Runtime validates the architecture of all `.node` and `.so` files in your deployment package by reading their ELF headers. If any binary is compiled for a different architecture (such as x86\_64 or macOS), your agent creation will fail with status `CREATE_FAILED` .
+AgentCore Runtime validates the architecture of all `.node` and `.so` files in your deployment package by reading their ELF headers. If any binary is compiled for a different architecture than the agent runtime (such as x86\_64 binaries in an ARM64 runtime, or macOS binaries), your agent creation will fail with status `CREATE_FAILED` .
 
-To install arm64-compatible native modules:
-+ Install dependencies on an arm64 machine (such as an AWS Graviton-based Amazon EC2 instance)
-+ Use npm’s `--arch` and `--platform` flags:
+To install native modules for the target architecture:
++ Install dependencies on a machine with the matching architecture (such as an AWS Graviton-based Amazon EC2 instance for ARM64 or an x86\_64 instance for x86\_64)
++ Use npm’s `--arch` and `--platform` flags. The following command installs dependencies for ARM64 runtimes (default):
 
   ```
   npm install --arch=arm64 --platform=linux
+  ```
+
+  The following command installs dependencies for x86\_64 runtimes on platform version V2:
+
+  ```
+  npm install --arch=x64 --platform=linux
   ```
 + Use esbuild to bundle your code if the native module can be avoided at runtime
 

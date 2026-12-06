@@ -121,9 +121,20 @@ apikey_provider= identity_client.create_api_key_credential_provider({
 ## Creating a payment credential provider
 <a name="payment-credential-provider"></a>
 
-For services that use payment-processor credentials such as Coinbase CDP or Stripe Privy, AgentCore Identity securely stores the associated API keys, app secrets, and wallet/authorization secrets in Secrets Manager and surfaces only their ARNs to your agents. For information about payment credential provider limits, see [AgentCore Identity Service Quotas](bedrock-agentcore-limits.md#identity-service-limits).
+Some services use payment-processor credentials, such as Coinbase CDP, Stripe Privy, Stripe, PayPal, or Amazon Pay. AgentCore Identity stores their keys, secrets, and tokens in AWS Secrets Manager and returns only the secret ARNs, never the secret values. For information about payment credential provider limits, see [AgentCore Identity Service Quotas](bedrock-agentcore-limits.md#identity-service-limits).
 
-Payment credential providers support two vendors: `CoinbaseCDP` and `StripePrivy`. Supply exactly one configuration block under `providerConfigurationInput` that matches the `credentialProviderVendor` you choose. Alternatively, you can bring your own secret by providing a reference to a secret already stored in AWS Secrets Manager.
+Payment credential providers support the following vendors. Supply exactly one configuration block under `providerConfigurationInput` that matches the `credentialProviderVendor` you choose.
+
+
+|  `credentialProviderVendor`  | Configuration block | Secret fields | 
+| --- | --- | --- | 
+|  `CoinbaseCDP`  |  `coinbaseCdpConfiguration`  |  `apiKeySecret`, `walletSecret`  | 
+|  `StripePrivy`  |  `stripePrivyConfiguration`  |  `appSecret`, `authorizationPrivateKey`  | 
+|  `Stripe`  |  `stripeConfiguration`  |  `restrictedKey`  | 
+|  `PayPal`  |  `payPalConfiguration`  |  `clientSecret`  | 
+|  `AmazonPay`  |  `amazonPayConfiguration`  |  `authorizationToken`  | 
+
+For each secret field, pass the value inline, or pass a reference to a secret already stored in AWS Secrets Manager. The reference uses the `<field>Config` member, with `secretId` and `jsonKey`, and `<field>Source` set to `EXTERNAL`. The inline value and the reference are mutually exclusive. For Amazon Pay, Stripe, and PayPal examples, see [Set up a payment auth and connector for your payment service provider](payments-agentic-commerce-setup.md).
 
 **Example**  
 In an AgentCore project, add a Coinbase CDP payment credential and deploy the project. The secrets must be your base64-encoded Coinbase CDP keys, from a file or standard input:  

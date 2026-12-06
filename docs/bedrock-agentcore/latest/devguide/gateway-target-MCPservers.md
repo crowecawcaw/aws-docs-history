@@ -54,6 +54,7 @@ Amazon Bedrock AgentCore Runtime (see [Deploy MCP servers in AgentCore Runtime](
 Amazon API Gateway
 Lambda Function URLs
 Services that do not natively verify SigV4 signatures, such as Application Load Balancer or direct Amazon EC2 endpoints, are not compatible with IAM outbound authorization. If your MCP server is hosted behind one of these services, use OAuth or API key authorization instead.
++ JWT-SVID (Preview) – The gateway presents a short-lived JSON Web Token SPIFFE Verifiable Identity Document (JWT-SVID), valid for 5 minutes by default, that represents its workload identity, as a bearer token. You configure an `svidCredentialProvider` with the audience that your MCP server expects. The gateway must have [IAM Agent and workload identity](gateway-setup-workload-identity.md) turned on, and the gateway service role must allow `sts:GetWebIdentityToken`. Your MCP server validates the token by using your workload identity provider’s JSON Web Key Set (JWKS). For more information, see [Set up outbound authorization with JWT-SVID (Preview)](gateway-outbound-auth.md#gateway-outbound-auth-jwt-svid).
 
  **Configuration considerations for MCP server targets** 
 

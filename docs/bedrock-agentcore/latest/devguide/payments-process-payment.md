@@ -18,7 +18,7 @@ AgentCore payments supports the following payment types, which you select with t
 Choose the `paymentType` that matches the protocol the merchant used in its `402 Payment Required` response. For x402 request and response details, see [Pay an x402 payment request](#payments-process-payment-x402). For MPP request and response details, see [Pay an MPP challenge](#payments-process-payment-mpp). For AWS Billing, see [Pay with AWS Billing](#payments-process-payment-aws-billing).
 
 **Tip**  
-You can automate the steps on this page with the AgentCore Payments skill in the AWS agent toolkit. The skill is part of the **aws-agents** plugin and lets an AI coding agent create your Payment Manager, connector, and credential provider with the AgentCore CLI, create a payment instrument and session using the AgentCore SDK, and add a process payment tool to your agent. For details, see the [quickstart](payments-getting-started.md) and the [AWS agent toolkit on GitHub](https://github.com/aws/agent-toolkit-for-aws/tree/main).
+You can automate the steps on this page with the AgentCore payments skill in the AWS agent toolkit. The skill is part of the **aws-agents** plugin and lets an AI coding agent create your Payment Manager, connector, and credential provider with the AgentCore CLI, create a payment instrument and session using the AgentCore SDK, and add a process payment tool to your agent. For details, see the [quickstart](payments-getting-started.md) and the [AWS agent toolkit on GitHub](https://github.com/aws/agent-toolkit-for-aws/tree/main).
 
 Choose how to process a payment:
 
@@ -225,7 +225,7 @@ A `status` of `PROOF_GENERATED` indicates that the transaction was signed and th
 
 An x402 payload names a `scheme`. AgentCore payments supports the following schemes:
 +  `exact` — Pays a fixed amount specified in the merchant’s payload. This is the default scheme, and it requires no allowance handling.
-+  `upto` — Pays a metered amount up to a ceiling. This scheme settles through the Permit2 contract, so the payer wallet must have granted a Permit2 allowance. See [Permit2 allowance for upto payments](#payments-process-payment-x402-permit2).
++  `upto` — Pays a metered amount up to a maximum. This scheme settles through the Permit2 contract, so the payer wallet must have granted a Permit2 allowance. See [Permit2 allowance for upto payments](#payments-process-payment-x402-permit2).
 
 ### Permit2 allowance for upto payments
 <a name="payments-process-payment-x402-permit2"></a>
@@ -236,7 +236,7 @@ To handle this, set `permit2AllowanceLimit` to the maximum allowance in the asse
 
 Because `approve` sets, rather than adds to, the wallet’s allowance, set `permit2AllowanceLimit` only when the wallet needs approving (for example, its first `upto` payment) to avoid a redundant on-chain transaction. Omit the field to skip allowance handling entirely. This field applies only to the `upto` scheme; supplying it for the `exact` scheme is a validation error.
 
-The following example processes an `upto` payment and grants an allowance of 1 USDC to Permit2. For `upto`, `maxAmountRequired` carries the ceiling the merchant advertises in its `402` response, and `extra.facilitatorAddress` is the settlement facilitator from that same response.
+The following example processes an `upto` payment and grants an allowance of 1 USDC to Permit2. For `upto`, `maxAmountRequired` is the maximum amount that the merchant advertises in its `402` response, and `extra.facilitatorAddress` is the settlement facilitator from that same response.
 
 **Example**  
 

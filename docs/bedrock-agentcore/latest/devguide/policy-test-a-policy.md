@@ -172,7 +172,13 @@ ListPolicies returns `enforcementMode` in each policy summary, so you can see at
 ## Observe LOG\_ONLY results
 <a name="observe-log-only-results"></a>
 
-When a caller makes a tools/call request through the AgentCore Gateway, the gateway evaluates all policies — including `LOG_ONLY` policies — before returning the MCP response to the caller. The caller’s response is never affected by `LOG_ONLY` policies; those results are reported through observability only.
+When a caller makes a tools/call request through the AgentCore Gateway, the gateway evaluates all policies — including `LOG_ONLY` policies — before returning the MCP response to the caller. `LOG_ONLY` policies never deny, end, or mask your response. The gateway reports their results in traces and metrics.
+
+A `LOG_ONLY` output policy never ends, masks, or blocks a response, and a `LOG_ONLY` `redactInput` policy never masks a request. A `LOG_ONLY` output policy can still change how you receive a streamed response, in the following ways:
++ A `LOG_ONLY` `suppressOutput` policy makes the gateway hold the whole response, as an active one does.
++ A `LOG_ONLY` `interruptOutput` or `redactOutput` policy makes the text of a streamed inference response arrive in steps.
+
+For more information, see [Test interrupt and redact policies in LOG\_ONLY mode](policy-guardrails-streaming.md#policy-guardrails-streaming-log-only).
 
 You observe `LOG_ONLY` policy behavior through traces and Amazon CloudWatch metrics:
 

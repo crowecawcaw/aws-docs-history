@@ -1,13 +1,13 @@
 
 
-# Connect to runtime sessions through a session endpoint
+# Connecting to runtime sessions through a session endpoint
 
 With session endpoints, you can connect to application servers running inside an Amazon Bedrock AgentCore Runtime session. A session endpoint is an authenticated HTTPS URL that addresses one runtime session. Use it to:
-+ View a web preview.
-+ Call custom HTTP routes.
-+ Stream responses.
-+ Call a gRPC service.
-+ Open a WebSocket connection.
++ View a web preview
++ Call custom HTTP routes
++ Stream responses
++ Call a gRPC service
++ Open a WebSocket connection
 
 Configure `allowedPorts` to choose which container ports you can reach. Connect through the session endpoint URL that Runtime returns.
 
@@ -16,24 +16,24 @@ For each request, Runtime checks your credentials and access to the requested po
 To customize `InvokeAgentRuntime` without session endpoints, see [Configure your agent’s serving port and invocation path](runtime-configure-invocation.md).
 
 **Note**  
-Session endpoints and custom invocation settings support microVM runtimes. They don’t support Instances with capacity providers. Session endpoints use public HTTPS ingress. AWS PrivateLink ingress isn’t supported.
+Session endpoints and custom invocation settings support microVM runtimes. They don’t support Instances with capacity providers. Session endpoints use public HTTPS ingress and don’t support AWS PrivateLink ingress.
 
 ## Session endpoints and runtime endpoints
 <a name="runtime-session-endpoints-vs-runtime-endpoints"></a>
 
 A session endpoint is different from a [runtime endpoint](runtime-how-it-works.md#runtime-endpoints), which AgentCore Runtime already provides. They solve different problems:
-+  **Use a runtime endpoint to reach your agent.** A runtime endpoint, such as `DEFAULT`, controls which version of your agent callers reach. `InvokeAgentRuntime` calls resolve through it, so you can keep development and production on different versions and promote or roll back without changing callers.
-+  **Use a session endpoint to reach what your agent runs.** An agent often starts other applications in its session, such as a web preview of the app it’s building, a development server, or a service it’s testing. A session endpoint is an authenticated URL that opens those applications, on only the ports that you allow.
++  **Use a runtime endpoint to reach your agent** – A runtime endpoint, such as `DEFAULT`, controls which version of your agent callers reach. `InvokeAgentRuntime` calls resolve through it, so you can keep development and production on different versions and promote or roll back without changing callers.
++  **Use a session endpoint to reach what your agent runs** – An agent often starts other applications in its session, such as a web preview of the app it’s building, a development server, or a service it’s testing. A session endpoint is an authenticated URL that opens those applications, on only the ports that you allow.
 
 
-|  | Runtime endpoint | Session endpoint | 
+| Aspect | Runtime endpoint | Session endpoint | 
 | --- | --- | --- | 
-| What it is | Named pointer to an agent version, such as `DEFAULT` or `prod`, with its own ARN | HTTPS URL for one runtime session. It isn’t a separate resource. | 
+| What it is | Named pointer to an agent version, such as `DEFAULT` or `prod`, with its own Amazon Resource Name (ARN) | HTTPS URL for one runtime session. It isn’t a separate resource. | 
 | Typical use | Separate development and production, promote and roll back | Web previews, custom APIs, streaming, gRPC, and WebSocket connections | 
 | Created by |  `CreateAgentRuntime` (`DEFAULT`) and `CreateAgentRuntimeEndpoint`  | Runtime, when a session starts on a runtime with `allowedPorts`  | 
 | How you use it |  `InvokeAgentRuntime` with `qualifier`  | Send authenticated HTTPS requests to the returned URL | 
 | What it reaches | The agent’s serving port and invocation path | Any port in `allowedPorts`, with any method and path | 
-| Version | Chooses the version | Uses the session it belongs to, which was created through a runtime endpoint | 
+| Version | Chooses the version | Uses the session it belongs to, which a runtime endpoint created | 
 | Scope | All sessions that use the endpoint | One session | 
 | Lifetime | Until you delete it | Tied to the session’s lifecycle | 
 
@@ -41,6 +41,8 @@ Continue to send requests to your agent with `InvokeAgentRuntime`. When you invo
 
 ## How session endpoints work
 <a name="runtime-session-endpoints-how-it-works"></a>
+
+Session endpoints work as follows:
 
 1. Create a runtime with `allowedPorts` and an application that listens on those ports.
 
@@ -53,6 +55,8 @@ Continue to send requests to your agent with `InvokeAgentRuntime`. When you invo
 The proxy preserves the application’s HTTP method, path, query string, and request body. For example, `GET /preview/index.html` reaches that route on your server, and `POST /api/tasks` reaches `/api/tasks`. `protocolConfiguration.path` does not rewrite or prepend a path to session endpoint requests.
 
 The proxy doesn’t forward the session endpoint hostname. Your application receives an internal Runtime hostname in the `Host` header, and the request doesn’t include an `X-Forwarded-Host` header. The internal hostname can change, so don’t depend on its value.
+
+Design your application to account for this:
 + If your server validates the `Host` header, configure it to accept the requests that Runtime forwards. For example, set `server.allowedHosts` to `true` for the Vite dev server, or set `devServer.allowedHosts` to `'all'` for webpack-dev-server. Other frameworks have similar settings, such as `ALLOWED_HOSTS` in Django.
 + Use relative URLs for links, assets, and redirects. Absolute URLs that your application builds from the `Host` header point to the internal hostname, which clients can’t reach.
 
@@ -63,7 +67,7 @@ If your runtime has lifecycle hooks, requests to a hook’s route return HTTP `4
 
 The agent server must also satisfy the [Runtime service contract](runtime-service-contract.md).
 
-## Configure allowed ports
+## Configuring allowed ports
 <a name="runtime-session-endpoints-allowed-ports"></a>
 
 Set `allowedPorts` in the [CreateAgentRuntime](https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_CreateAgentRuntime.html) request. The list follows these rules:
@@ -77,7 +81,7 @@ Omit `allowedPorts` when creating a runtime if you don’t need session endpoint
 
 The example allows the default HTTP serving port `8080`, web application ports `8081`–`8086`, and gRPC port `10000`. The range counts as one entry.
 
-Replace the Region, image URI, and execution role ARN with your values. Use an AWS SDK version that supports `allowedPorts` and the serving port and invocation path settings.
+Use an AWS SDK version that supports `allowedPorts` and the serving port and invocation path settings. Replace the Region, image URI, and execution role ARN with your values:
 
 ```python
 import boto3
@@ -109,7 +113,7 @@ agent_runtime_arn = runtime["agentRuntimeArn"]
 
 You can also combine `allowedPorts` with a custom `protocolConfiguration.port` or `.path`. If you want to access the custom serving port through the session endpoint URL, include that port in `allowedPorts`.
 
-## Get the session endpoint URL
+## Getting the session endpoint URL
 <a name="runtime-session-endpoints-get-url"></a>
 
 After the runtime reaches `READY` status, invoke it to establish a session. For a runtime with session endpoints enabled, the response can include this header:
@@ -129,7 +133,7 @@ For the two WebSocket operations, read the header from the HTTP `101 Switching P
 
 The header is optional. Runtime omits it when session endpoints aren’t enabled or a session endpoint URL isn’t available. `CreateAgentRuntime` stores the configuration but does not return a session endpoint URL.
 
-The following IAM-authenticated example invokes the runtime and reads the URL. It uses `sessionEndpointUrl` when your SDK exposes it, and otherwise reads the raw header. You can read the URL before consuming the response body.
+You can read the URL before consuming the response body. The following IAM-authenticated example invokes the runtime and reads the URL. It uses `sessionEndpointUrl` when your SDK exposes it, and otherwise reads the raw header:
 
 ```python
 import json
@@ -160,14 +164,14 @@ finally:
 
 For an OAuth-configured runtime, send an authenticated HTTPS invocation and read the same response header. For instructions, see [Authenticate and authorize with Inbound Auth and Outbound Auth](runtime-oauth.md).
 
-Store the returned URL with the corresponding session ID. The opaque identifier in the URL is different from `runtimeSessionId`; use the URL returned by Runtime.
+Store the returned URL with the corresponding session ID. The opaque identifier in the URL is different from `runtimeSessionId`. Use the URL returned by Runtime.
 
-## Select the destination port and path
+## Selecting the destination port and path
 <a name="runtime-session-endpoints-select-port"></a>
 
-An unprefixed session endpoint URL uses the agent’s configured serving port. If `protocolConfiguration.port` is omitted, it uses the protocol default: `8080` for HTTP and AG-UI, `8000` for MCP, or `9000` for A2A.
+An unprefixed session endpoint URL uses the agent’s configured serving port. If you omit `protocolConfiguration.port`, it uses the protocol default: `8080` for HTTP and AG-UI, `8000` for MCP, or `9000` for A2A.
 
-To select another port, prefix the first hostname label with the port number and two hyphens (`--`). Keep the session endpoint identifier and the service domain from the returned URL.
+Keep the session endpoint identifier and the service domain from the returned URL. To select another port, prefix the first hostname label with the port number and two hyphens (`--`):
 
 ```text
 https://<session-endpoint-id>.<service-domain>/application/path
@@ -175,7 +179,7 @@ https://8081--<session-endpoint-id>.<service-domain>/application/path
 https://10000--<session-endpoint-id>.<service-domain>/package.Service/Method
 ```
 
-The first URL uses the serving port. The second selects port `8081`, and the third selects port `10000`. The client connects over TLS on port `443`; the hostname prefix selects the destination port inside the session.
+The first URL uses the serving port. The second selects port `8081`, and the third selects port `10000`. The client connects over TLS on port `443`. The hostname prefix selects the destination port inside the session.
 
 Every selected port must be in `allowedPorts`. This includes the serving port used by an unprefixed URL.
 
@@ -194,7 +198,7 @@ preview_url = urlunsplit(
 
 Append the path and query string that your application expects. Authenticate requests for web preview assets as well as requests for the initial page.
 
-## Authenticate requests
+## Authenticating requests
 <a name="runtime-session-endpoints-authentication"></a>
 
 Use the inbound authentication mode configured for your runtime. Each HTTP request, HTTP/2 stream, and WebSocket handshake requires authentication. Possession of a session endpoint URL does not grant access.
@@ -204,7 +208,7 @@ Use the inbound authentication mode configured for your runtime. Each HTTP reque
 
 IAM callers need `bedrock-agentcore:InvokeAgentRuntimeProxy` permission for the runtime and runtime endpoint. If you use `InvokeAgentRuntime` to obtain the URL, you also need `bedrock-agentcore:InvokeAgentRuntime` permission.
 
-The following policy grants those two actions for one runtime and its `DEFAULT` endpoint. Replace the resource ARNs with your runtime and endpoint ARNs. Attach the policy to the calling identity.
+Replace the resource ARNs with your runtime and endpoint ARNs, and attach the policy to the calling identity. The following policy grants those two actions for one runtime and its `DEFAULT` endpoint:
 
 ```json
 {
@@ -235,7 +239,7 @@ When you omit the header, sign without the application body and attach the body 
 
 The following example uses Boto3 credentials and `requests` to make a signed GET request to the preview URL without `X-Amz-Content-Sha256`. Install `boto3` and `requests` in your client environment and configure AWS credentials before running it.
 
-For requests without a body, such as this GET request, send `Content-Length: 0` so that the application server receives an explicitly empty body. The example sets the header before signing.
+For requests without a body, such as this GET request, send `Content-Length: 0` so that the application server receives an explicitly empty body. The following example sets the header before signing:
 
 ```python
 import boto3
@@ -273,7 +277,7 @@ If you follow an application redirect, sign a new request for the redirect desti
 
 For a runtime configured with an inbound OAuth authorizer, send a valid bearer token in the `Authorization` header. The token must satisfy the runtime’s authorizer configuration. For setup details, see [Authenticate and authorize with Inbound Auth and Outbound Auth](runtime-oauth.md).
 
-Set `PREVIEW_URL` to the URL for your application’s allowed port and `ACCESS_TOKEN` to your OAuth access token.
+Set `PREVIEW_URL` to the URL for your application’s allowed port and `ACCESS_TOKEN` to your OAuth access token:
 
 ```bash
 curl --request GET \
@@ -287,28 +291,23 @@ Runtime handles inbound authentication and filters service authentication header
 <a name="runtime-session-endpoints-protocols"></a>
 
 Use a client that supports the protocol exposed by your application server:
++  **HTTP/1.1** – Use HTTPS with the application’s HTTP method, path, query string, and payload. Responses can stream, including server-sent events (SSE).
++  **HTTP/2 and gRPC** – Connect to the session endpoint URL using TLS and HTTP/2. To select HTTP/2 over cleartext (`h2c`) for the application connection, set `X-Amzn-Bedrock-AgentCore-Runtime-Session-Target-Transport: h2c`. The application connection does not use TLS.
 
-HTTP/1.1  
-Use HTTPS with the application’s HTTP method, path, query string, and payload. Responses can be streamed, including server-sent events (SSE).
-
-HTTP/2 and gRPC  
-Connect to the session endpoint URL using TLS and HTTP/2. To select HTTP/2 over cleartext (`h2c`) for the application connection, set `X-Amzn-Bedrock-AgentCore-Runtime-Session-Target-Transport: h2c`. The application connection does not use TLS.  
-For gRPC, use the port-prefixed hostname for your gRPC server. Supply authentication with each RPC.
-
-WebSocket  
-Use `wss` with the session hostname, optional port prefix, and your application’s WebSocket path. Use a client that can supply authentication headers in its HTTP/1.1 upgrade request.
+  For gRPC, use the port-prefixed hostname for your gRPC server. Supply authentication with each RPC.
++  **WebSocket** – Use `wss` with the session hostname, optional port prefix, and your application’s WebSocket path. Use a client that can supply authentication headers in its HTTP/1.1 upgrade request.
 
 The target-transport header controls only the connection from Runtime to the application server. Your client connection to the session endpoint URL still uses TLS.
 
 Omit this header for an HTTP/1.1 application server or a WebSocket upgrade. When provided, the supported value is `h2c`.
 
-These connections use your application’s routes. For example, a WebSocket server on port `8081` with a `/live` route is addressed as follows:
+These connections use your application’s routes. For example, you address a WebSocket server on port `8081` with a `/live` route as follows:
 
 ```text
 wss://8081--<session-endpoint-id>.<service-domain>/live
 ```
 
-## Handle proxy errors
+## Handling proxy errors
 <a name="runtime-session-endpoints-errors"></a>
 
 Runtime relays application responses using the application’s status, body, and protocol. Platform proxy errors have an HTTP status, an empty body, and the following attribution header:
@@ -317,7 +316,7 @@ Runtime relays application responses using the application’s status, body, and
 X-Amzn-Bedrock-AgentCore-Runtime-Error
 ```
 
-Use the header to distinguish a platform error from an application response with the same HTTP status. Platform errors aren’t wrapped in MCP, A2A, or AG-UI response envelopes.
+Use the header to distinguish a platform error from an application response with the same HTTP status. Runtime doesn’t wrap platform errors in MCP, A2A, or AG-UI response envelopes.
 
 
 | HTTP status | Proxy error | What to check | 
@@ -333,14 +332,14 @@ Use the header to distinguish a platform error from an application response with
 |  `502`  |  `PortNotReachable`  | Check that the application is listening on the selected port and bound to `0.0.0.0`. | 
 |  `503`  |  `ServiceUnavailable`  | The service cannot currently accept or prepare the request. Use bounded backoff for requests that are safe to retry. | 
 
-An error after response headers have been sent, or after a WebSocket upgrade, can terminate the stream or connection. A second HTTP error response cannot replace a response that has already started.
+An error after Runtime sends response headers, or after a WebSocket upgrade, can terminate the stream or connection. A second HTTP error response cannot replace a response that has already started.
 
-## Log session endpoint requests in CloudTrail
+## Logging session endpoint requests in CloudTrail
 <a name="runtime-session-endpoints-cloudtrail"></a>
 
  AWS CloudTrail records session endpoint requests as data events with the event name `InvokeAgentRuntimeProxy` and the event source `bedrock-agentcore.amazonaws.com`. Like `InvokeAgentRuntime` events, these events use the `AWS::BedrockAgentCore::Runtime` resource type.
 
-Data events aren’t logged by default, and they don’t appear in CloudTrail **Event history**. To record session endpoint requests, create a trail or event data store and add an advanced event selector for the `AWS::BedrockAgentCore::Runtime` resource type. To log only session endpoint requests, also filter on the `InvokeAgentRuntimeProxy` event name.
+By default, CloudTrail doesn’t log data events, and they don’t appear in CloudTrail **Event history**. To record session endpoint requests, create a trail or event data store and add an advanced event selector for the `AWS::BedrockAgentCore::Runtime` resource type. To log only session endpoint requests, also filter on the `InvokeAgentRuntimeProxy` event name.
 
 **Important**  
 Additional charges apply for data events. A web preview can send many requests, one for each page, asset, and API call. For more information, see [AWS CloudTrail pricing](https://aws.amazon.com/cloudtrail/pricing/) on the AWS website.
@@ -352,7 +351,7 @@ Session endpoints address runtime sessions and follow the [session lifecycle set
 
 Compute replacement can interrupt active HTTP streams, gRPC calls, and WebSocket connections. Reconnect with authentication to the session endpoint URL while the session remains available.
 
-Reconnection creates a new connection. It doesn’t guarantee that application memory or an interrupted response is preserved. For persistence options, see [File system configurations for AgentCore Runtime](runtime-filesystem-configurations.md).
+Reconnection creates a new connection. It doesn’t guarantee that application memory or an interrupted response survives. For persistence options, see [File system configurations for AgentCore Runtime](runtime-filesystem-configurations.md).
 
 Retry only requests that your application can safely repeat. A failed connection doesn’t prove that the server didn’t execute a request.
 

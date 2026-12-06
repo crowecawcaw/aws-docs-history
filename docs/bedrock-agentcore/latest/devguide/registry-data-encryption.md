@@ -45,7 +45,11 @@ The following data is **not** encrypted with your customer managed key (it remai
 + Registry name and description
 + Record name, description, protocol, and external version. A record that synchronizes takes its name and description from what it synchronizes, such as an A2A agent card or a skill’s SKILL.md, so those values aren’t encrypted with your key either.
 + Registry and record identifiers (IDs, ARNs)
++ Quarantine status and quarantine reason
 + The SHA-256 checksum of a skill package (`sha256`)
++ Record visibility configuration document
+
+Because your customer managed key doesn’t protect the record visibility configuration document, don’t put sensitive information in its conditions. For more information, see [Data protection in AWS Agent Registry](registry-data-protection.md).
 
 ## Considerations
 <a name="registry-encryption-considerations"></a>
@@ -94,7 +98,9 @@ For the key policy permissions, see [Set customer managed key policy](registry-k
 ## KMS permissions used by each API operation
 <a name="registry-encryption-per-api"></a>
 
-The following table shows which KMS operations AWS Agent Registry calls for each API. For synchronous API calls (CreateRegistryRecord, GetRegistry, GetRegistryRecord, ListRegistryRecords, UpdateRegistry, UpdateRegistryRecord, SearchDiscoverableRegistryRecords, BatchGetDiscoverableRegistryRecord) that you sign with IAM credentials, your credentials are forwarded to AWS KMS through [Forward Access Sessions](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_forward_access_sessions.html) (FAS).
+The following table shows which KMS operations AWS Agent Registry calls for each API. For synchronous API calls (`CreateRegistryRecord`, `GetRegistry`, `GetRegistryRecord`, `ListRegistryRecords`, `UpdateRegistry`, `UpdateRegistryRecord`, `SearchDiscoverableRegistryRecords`, `ListDiscoverableRegistryRecords`, `BatchGetDiscoverableRegistryRecord`) that you sign with IAM credentials, your credentials are forwarded to AWS KMS through [Forward Access Sessions](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_forward_access_sessions.html) (FAS).
+
+When a discovery API or one of its MCP tools needs to decrypt, IAM callers decrypt with their own credentials. The caller’s identity policy and the key policy must allow `kms:Decrypt` on the key. A discovery request can need `kms:Decrypt` even when it returns no records, for example when a record visibility configuration hides every record that matches the request.
 
 
 | API operation | KMS operations | Notes | 
@@ -105,10 +111,12 @@ The following table shows which KMS operations AWS Agent Registry calls for each
 |  `CreateRegistryRecord`  |  `kms:GenerateDataKey`, `kms:Decrypt`  | Encrypts record descriptors and custom metadata. For a skill record that uploads a package or synchronizes a skill package, also makes a `GenerateDataKey` dry-run request with your credentials. Amazon S3 then calls `GenerateDataKey` under the registry’s grant to store the package. | 
 |  `GetRegistryRecord`  |  `kms:Decrypt`  | Decrypts record descriptors. For a skill record with a package, the decryption happens before the registry returns the download URL. | 
 |  `UpdateRegistryRecord`  |  `kms:Decrypt`, `kms:GenerateDataKey`  | Decrypts existing, encrypts updated descriptors. A package upload, a new skill package source, or `triggerSynchronization` of a skill package also makes the `GenerateDataKey` dry-run request. | 
-|  `BatchGetDiscoverableRegistryRecord`  |  `kms:Decrypt`  | Decrypts record descriptors. For a skill record with a package, the decryption happens before the registry returns the download URL. The batch get tool on the registry’s MCP endpoint does the same. | 
+|  `BatchGetDiscoverableRegistryRecord`  |  `kms:Decrypt`  | Decrypts record descriptors for the records it returns, with or without a record visibility configuration. Can also decrypt custom metadata to evaluate a record visibility configuration. For a skill record with a package, the decryption happens before the registry returns the download URL. The batch get tool on the registry’s MCP endpoint does the same. | 
 | Skill package download (presigned URL) | None for the caller | Amazon S3 calls `kms:Decrypt` under the registry’s grant. | 
 |  `ListRegistryRecords`  |  `kms:Decrypt`  | Decrypts schema and per-record custom metadata for compliance computation (only when the registry has a custom metadata schema). If KMS is unavailable, the compliance status field is omitted but the operation still succeeds. | 
-|  `SearchDiscoverableRegistryRecords`  |  `kms:Decrypt`  | Decrypts record descriptors for search results | 
+|  `SearchDiscoverableRegistryRecords`  |  `kms:Decrypt`  | Decrypts record descriptors for search results, with or without a record visibility configuration. Can also decrypt custom metadata to evaluate a record visibility configuration. | 
+|  `ListDiscoverableRegistryRecords`  |  `kms:Decrypt`, only when a record visibility configuration restricts which records the caller can see | Can decrypt custom metadata to evaluate the record visibility configuration. Without such a configuration, makes no KMS calls. | 
+|  `InvokeRegistryMcp` (`search_discoverable_registry_records`, `search_discoverable_registry_records_paginated`, `list_discoverable_registry_records`, and `batch_get_discoverable_registry_record` tools) | Same as the corresponding API | Each tool makes the same KMS calls as `SearchDiscoverableRegistryRecords`, `ListDiscoverableRegistryRecords`, or `BatchGetDiscoverableRegistryRecord`. | 
 |  `DeleteRegistryRecord`  | None | No KMS calls required. Deletes every stored version of the record’s skill package. | 
 |  `DeleteRegistry`  | None | No KMS calls required | 
 
@@ -138,8 +146,12 @@ If you disable or delete your customer managed KMS key, revoke the grant, or if 
 +  **UpdateRegistryRecord** — Fails. The service cannot decrypt or encrypt the record descriptors.
 +  **ListRegistryRecords** — **Succeeds** with degraded compliance status. When the registry has a custom metadata schema, the compliance status field is omitted from each record summary, but the summaries themselves are still returned.
 +  **SearchDiscoverableRegistryRecords** — Fails. The service cannot decrypt the record descriptors for search results.
++  **BatchGetDiscoverableRegistryRecord** — Can fail when the request needs the key, for example to decrypt the record descriptors for the records it returns.
++  **ListDiscoverableRegistryRecords** — Can fail when a record visibility configuration restricts which records the caller can see. Without such a configuration, List is unaffected, because it makes no KMS calls.
 +  **DeleteRegistry** — **Succeeds**. Deletion does not require access to the KMS key.
 +  **DeleteRegistryRecord** — **Succeeds**. Record deletion does not require KMS access.
+
+The MCP tools behave like their corresponding APIs. A discovery API request that fails this way returns HTTP 400 (`ValidationException`) with the error message from AWS KMS. An MCP tool returns the same message as a tool error, as described in [Tool results and errors](registry-mcp-endpoint.md#registry-mcp-record-visibility). For recovery steps, see [A KMS error on discovery](registry-troubleshooting.md#registry-troubleshooting-record-visibility-kms).
 
 For skill packages:
 +  **If you disable the key, schedule it for deletion, or deny a caller that signs requests with IAM credentials** — Package uploads, package synchronizations, and reads that return a download URL fail for that caller with a `ValidationException`. No new download URL is returned.

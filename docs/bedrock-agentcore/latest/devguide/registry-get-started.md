@@ -21,7 +21,7 @@ Create a registry with IAM authorization and manual approval.
 <a name="registry-get-started-step1-console"></a>
 
 #### Creating a registry with IAM-based authorization
-<a name="_creating_a_registry_with_iam_based_authorization"></a>
+<a name="registry-get-started-step1-console-iam"></a>
 
 **Example**  
 
@@ -66,7 +66,7 @@ This **Auto-approval** setting controls internal discovery only. Public discover
 1. Choose **Create registry**.
 
 #### Creating a registry with JWT-based authorization
-<a name="_creating_a_registry_with_jwt_based_authorization"></a>
+<a name="registry-get-started-step1-console-jwt"></a>
 
 Identity provider authorization uses JSON Web Tokens (JWT) to control access to the registry’s discoverable data-plane APIs and MCP endpoint. You can use Amazon Cognito to quickly set up authorization, or bring your own identity provider to enable OAuth 2.0.
 
@@ -153,6 +153,19 @@ The discovery URL cannot be changed after the registry is created.
 **Note**  
 \* At least one **JWT authorization configuration** field is required: allowed audiences, allowed clients, allowed scopes, or custom claims. If you configure more than one, AWS Agent Registry verifies all of them. \* The discovery URL cannot be changed after the registry is created. \* The authorization type (IAM or JWT) cannot be changed after the registry is created. \* A registry supports only one form of inbound authorization type at a time — IAM SigV4 or JWT Bearer Token. You cannot use both simultaneously. Search via IAM is only supported via IAM-based registry; and search via Oauth is only supported via Oauth based registry.
 
+#### (Optional) Turn on auto-detection
+<a name="_optional_turn_on_auto_detection"></a>
+
+Instead of adding records yourself in the next step, you can turn on auto-detection so that AWS Agent Registry finds them for you. In either [Creating a registry with IAM-based authorization](#registry-get-started-step1-console-iam) or [Creating a registry with JWT-based authorization](#registry-get-started-step1-console-jwt), expand the **Auto-detection** section before you choose **Create registry**. Turn on the **Enable auto-detection** toggle, and then select a **Scope**.
+
+Auto-detection discovers Amazon Bedrock AgentCore runtimes and gateways, Amazon EKS Deployments, Agent Spaces in AWS DevOps Agent, and AWS Quick Agents. An Amazon EKS Deployment is included only if you declare it with the `agent-registry.amazonaws.com/workload-type` label. For the full list and the record type each resource produces, see [Supported resource types for auto-detection](registry-auto-detection-resource-types.md).
+
+The **Scope** you choose determines which accounts auto-detection covers:
++  **Organization** – Covers every account in your organization, in this Region. This scope requires trusted access for AWS Agent Registry. Your account must also be the organization’s management account or a registered delegated administrator. For setup, see [Using AWS Agent Registry with AWS Organizations](registry-organizations.md).
++  **Account** – Covers this account only, in this Region. Doesn’t require an organization in AWS Organizations.
+
+You can’t change a registry’s auto-detection scope after you create the configuration. For what auto-detection does and how to work with the records it creates, see [Auto-detecting resources in AWS Agent Registry](registry-auto-detection.md).
+
 After creating the registry, the console navigates to the registry details page. The registry status is initially **Creating** . AWS Agent Registry assigns the registry an ARN, which you can find in the **Registry details** section. The registry status changes to **Ready** after provisioning is complete. You can add records to the registry when its status is **Ready**.
 
 ### AWS CLI
@@ -175,6 +188,18 @@ aws bedrock-agentcore-control create-registry \
 ```
 
 The registry status starts as CREATING and transitions to READY when provisioning completes.
+
+(Optional) The following command creates a registry with account-scoped auto-detection enabled instead:
+
+```bash
+aws agent-registry-control create-registry \
+  --name "MyFirstRegistry" \
+  --description "My first Agent Registry" \
+  --auto-detection-configuration '{"scope":"ACCOUNT","enabled":true}' \
+  --region us-east-1
+```
+
+For what auto-detection does and how to work with the records it creates, see [Auto-detecting resources in AWS Agent Registry](registry-auto-detection.md).
 
 ### AWS SDK
 <a name="registry-get-started-step1-sdk"></a>
@@ -685,6 +710,8 @@ print(f"Reason: {response['statusReason']}")
 
 The Record directory is the console page for browsing and searching approved records in a registry. When you select a registry on the Record directory page, the console automatically lists its approved records. From there you can page through the list, or use the search box to run a natural language query. Programmatically, use `ListDiscoverableRegistryRecords` to browse, `SearchDiscoverableRegistryRecords` to search, and `BatchGetDiscoverableRegistryRecord` to fetch full details for many records in one call.
 
+The registry in this tutorial has no record visibility configuration, so every caller with discovery permissions sees every approved record. To vary which approved records each caller discovers, see [Entitlement-based discovery in AWS Agent Registry](registry-record-visibility.md). For examples, see [Record visibility configuration examples](registry-record-visibility-examples.md).
+
 ### Console
 <a name="registry-get-started-step5-console"></a>
 
@@ -698,7 +725,7 @@ Console-based discovery is available only for registries that use **Use IAM** as
 
 1. In the navigation pane, choose **Record directory**.
 
-1. Under **Registry**, select the registry whose approved records you want to explore. The page automatically lists all approved records in that registry.
+1. Under **Registry**, select the registry whose approved records you want to explore. The page automatically lists the approved records that you can discover in that registry.
 
 1. (Optional) Toggle between **Card** and **Table** view in the top right of the page.
 
@@ -841,3 +868,4 @@ for err in batch_response['errors']:
 + Build catalog-style discovery experiences on top of `ListDiscoverableRegistryRecords` and `BatchGetDiscoverableRegistryRecord` 
 + Set up Amazon EventBridge notifications to automate your approval workflow
 + Add more records for your agents, servers, skills, and custom resources
++ Control which approved records each caller discovers with a [record visibility configuration](registry-record-visibility.md) 

@@ -5,7 +5,7 @@
 Complete the prerequisites on this page before you use AgentCore payments.
 
 **Tip**  
-You can automate the steps on this page with the AgentCore Payments skill in the AWS agent toolkit. The skill is part of the **aws-agents** plugin and lets an AI coding agent create your Payment Manager, connector, and credential provider with the AgentCore CLI, create a payment instrument and session using the AgentCore SDK, and add a process payment tool to your agent. For details, see the [quickstart](payments-getting-started.md) and the [AWS agent toolkit on GitHub](https://github.com/aws/agent-toolkit-for-aws/tree/main).
+For agents that pay for resources, you can automate the steps on this page with the AgentCore payments skill in the AWS agent toolkit. The skill is part of the **aws-agents** plugin and lets an AI coding agent create your Payment Manager, connector, and credential provider with the AgentCore CLI, create a payment instrument and session using the AgentCore SDK, and add a process payment tool to your agent. For details, see the [quickstart](payments-getting-started.md) and the [AWS agent toolkit on GitHub](https://github.com/aws/agent-toolkit-for-aws/tree/main).
 
 ## AWS account and credentials
 <a name="payments-prereq-account"></a>
@@ -30,21 +30,25 @@ To access your AWS credentials and configure them for use with SDKs, follow the 
 
 For more information on how to set up and use the AWS SDK, see [AWS Builder Tools](https://aws.amazon.com/developer/tools/).
 
-## Payment provider credentials
+## Wallet and payment service provider credentials
 <a name="payments-prereq-provider-credentials"></a>
 
-AgentCore payments connects to external payment providers for cryptocurrency wallet operations. To use a wallet provider, you must obtain credentials from at least one supported provider before creating a PaymentConnector. AWS Billing doesn’t use provider credentials; instead, it requires a service-linked role. For more information, see [AWS Billing service-linked role](#payments-prereq-aws-billing).
+AgentCore payments connects to external wallet and payment service providers. To use a stablecoin wallet provider or a payment service provider for agentic commerce, you must obtain credentials from at least one supported provider before creating a PaymentConnector. AWS Billing doesn’t use provider credentials; instead, it requires a service-linked role. For more information, see [AWS Billing service-linked role](#payments-prereq-aws-billing).
+
+After you obtain credentials from your provider, you store them in AgentCore Identity as a PaymentCredentialProvider. For instructions, see [Configure payment credential providers](resource-providers.md). For the complete request and response schema, see [CreatePaymentCredentialProvider](https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_CreatePaymentCredentialProvider.html) in the API Reference.
+
+For stablecoin wallets, see [Coinbase CDP credentials](#payments-prereq-coinbase) or [Privy credentials](#payments-prereq-privy). For Amazon Pay, Stripe, or PayPal, see [payment service provider credentials](#payments-prereq-agentic-commerce).
 
 ### Coinbase CDP credentials
 <a name="payments-prereq-coinbase"></a>
 
-If you plan to use Coinbase CDP as your payment provider for developer-managed wallets, obtain the following credentials from the [Coinbase Developer Platform](https://docs.cdp.coinbase.com/api-reference/v2/authentication). The [Coinbase AgentCore template on GitHub](https://github.com/coinbase/cdp-agentcore-template) provides a reference frontend for onramping funds and granting agent permissions.
+If you plan to use Coinbase CDP as your wallet provider for developer-managed wallets, obtain the following credentials from the [Coinbase Developer Platform](https://docs.cdp.coinbase.com/api-reference/v2/authentication). The [Coinbase AgentCore template on GitHub](https://github.com/coinbase/cdp-agentcore-template) provides a reference frontend for onramping funds and granting agent permissions.
 
 **Note**  
 Obtaining the credentials in this section applies to the Coinbase **manual** flow and to Stripe (Privy). If you use Coinbase **Quick create**, which is the recommended default for Coinbase, you can skip obtaining and generating Coinbase API keys. With Quick create, you authorize through Coinbase, and the service provisions the credential provider for you.
 
 **Note**  
-To use Coinbase as a payment provider, you must also subscribe to the **Coinbase Wallets for AgentCore Payments** listing in AWS Marketplace. This subscription is required for Coinbase regardless of whether you use Quick create or the manual flow. This requires the AWS managed policy [AWSMarketplaceManageSubscriptions](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSMarketplaceManageSubscriptions.html). With this subscription, your Coinbase wallet usage charges are consolidated into your monthly AWS bill based on Coinbase’s [pricing](https://docs.cdp.coinbase.com/wallets/pricing) on the Coinbase website. There are no additional charges or obligations for the subscription. For more information, see [Subscribe to Coinbase Wallets for AgentCore Payments in AWS Marketplace](payments-marketplace-subscription.md).
+To use Coinbase as a wallet provider, you must also subscribe to the **Coinbase Wallets for AgentCore payments** listing in AWS Marketplace. This subscription is required for Coinbase regardless of whether you use Quick create or the manual flow. This requires the AWS managed policy [AWSMarketplaceManageSubscriptions](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSMarketplaceManageSubscriptions.html). With this subscription, your Coinbase wallet usage charges are consolidated into your monthly AWS bill based on Coinbase’s [pricing](https://docs.cdp.coinbase.com/wallets/pricing) on the Coinbase website. There are no additional charges or obligations for the subscription. For more information, see [Subscribe to Coinbase Wallets for AgentCore payments in AWS Marketplace](payments-marketplace-subscription.md).
 
 1. Log in to the [Coinbase Developer Platform](https://portal.cdp.coinbase.com/) and create or log in to your account. Select a project.
 
@@ -168,7 +172,10 @@ To rotate credentials:
 **Note**  
 Plan for a brief overlap period where both old and new credentials are active. This prevents downtime during rotation.
 
-After you obtain credentials from your provider, you store them in AgentCore Identity as a PaymentCredentialProvider. For instructions, see [Configure payment credential providers](resource-providers.md). For the complete request and response schema, see [CreatePaymentCredentialProvider](https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_CreatePaymentCredentialProvider.html) in the API Reference.
+### Payment service provider credentials
+<a name="payments-prereq-agentic-commerce"></a>
+
+To accept payments for agentic commerce, you need an account with a payment service provider: Amazon Pay, Stripe, or PayPal. For the values that each payment service provider needs and where to find them, see [Set up Amazon Pay](payments-amazon-pay.md), [Set up Stripe](payments-stripe.md), or [Set up PayPal](payments-paypal.md).
 
 ### AWS Billing service-linked role
 <a name="payments-prereq-aws-billing"></a>

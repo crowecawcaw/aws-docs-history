@@ -19,7 +19,7 @@ The Amazon Bedrock AgentCore Runtime handles scaling, session management, securi
 
 An AgentCore Runtime is the foundational component that hosts your AI agent or tool code. It represents a containerized application that processes user inputs, maintains context, and executes actions using AI capabilities. When you create an agent, you define its behavior, capabilities, and the tools it can access. For example, a customer support agent might answer product questions, process returns, and escalate complex issues to human representatives.
 
-You can build and deploy agents to AgentCore Runtime using the [AgentCore CLI](develop-agents.md#agentcore-cli-configure-deploy) , the [AgentCore Python SDK](develop-agents.md#develop-agents-bedroock-agentcore-sdk) or directly through [AWS SDKs](develop-agents.md#develop-agents-bedrock-agentcore-aws-sdk) . With the AgentCore Python SDK, you can define your agent using [popular frameworks](using-any-agent-framework.md) like LangGraph, CrewAI, or Strands Agents. The SDK handles infrastructure complexities, allowing you to focus on the agent’s logic and capabilities.
+You can build and deploy agents to AgentCore Runtime using the [AgentCore CLI](develop-agents.md#agentcore-cli-configure-deploy) , the [AgentCore SDK for Python, TypeScript, or Rust](develop-agents.md#develop-agents-bedroock-agentcore-sdk) or directly through [AWS SDKs](develop-agents.md#develop-agents-bedrock-agentcore-aws-sdk) . With the AgentCore Python SDK, you can define your agent using [popular frameworks](using-any-agent-framework.md) like LangGraph, CrewAI, or Strands Agents. The SDK handles infrastructure complexities, allowing you to focus on the agent’s logic and capabilities.
 
 Each AgentCore Runtime:
 + Has a unique identity
@@ -107,26 +107,34 @@ V2 also supports lifecycle hooks, such as a build warmup hook that AgentCore Run
 ### Supported Regions
 <a name="runtime-platform-versions-regions"></a>
 
-V2 is available in the following AWS Regions:
-+ US East (N. Virginia), `us-east-1` 
-+ US East (Ohio), `us-east-2` 
-+ US West (Oregon), `us-west-2` 
-+ Canada (Central), `ca-central-1` 
-+ Europe (Frankfurt), `eu-central-1` 
-+ Europe (Ireland), `eu-west-1` 
-+ Europe (London), `eu-west-2` 
-+ Europe (Milan), `eu-south-1` 
-+ Europe (Paris), `eu-west-3` 
-+ Europe (Spain), `eu-south-2` 
-+ Europe (Stockholm), `eu-north-1` 
-+ Asia Pacific (Malaysia), `ap-southeast-5` 
-+ Asia Pacific (Mumbai), `ap-south-1` 
-+ Asia Pacific (Seoul), `ap-northeast-2` 
-+ Asia Pacific (Singapore), `ap-southeast-1` 
-+ Asia Pacific (Sydney), `ap-southeast-2` 
-+ Asia Pacific (Thailand), `ap-southeast-7` 
-+ Asia Pacific (Tokyo), `ap-northeast-1` 
-+ South America (São Paulo), `sa-east-1` 
+For the list of AWS Regions that support V2 and other AgentCore features, see [Supported AWS Regions](agentcore-regions.md).
+
+### CPU architecture
+<a name="runtime-cpu-architecture"></a>
+
+With AgentCore Runtime on microVMs, you can use ARM64 (Graviton) and x86\_64 CPU architectures. ARM64 is the default. On platform version V2, you can also choose x86\_64.
+
+To set the CPU architecture, include `cpuConfigurations` in the `CreateAgentRuntime` request. The CPU architecture is immutable after creation — you can’t change it with `UpdateAgentRuntime`. If you omit `cpuConfigurations`, the agent runtime uses ARM64.
+
+Your container images and direct code deployment packages must be compatible with the CPU architecture you choose. For example, if you choose x86\_64, your container image must be built for `linux/amd64` and any native binaries in your code package must be compiled for x86\_64.
+
+x86\_64 is available on platform version V2 only, in a subset of AWS Regions. For the list of Regions, see [Supported AWS Regions](agentcore-regions.md).
+
+The following example creates an agent runtime with x86\_64 architecture:
+
+```bash
+aws bedrock-agentcore-control create-agent-runtime \
+  --agent-runtime-name "my-agent" \
+  --role-arn "arn:aws:iam::111122223333:role/AgentExecutionRole" \
+  --agent-runtime-artifact '{
+    "containerConfiguration": {
+      "containerUri": "111122223333.dkr.ecr.us-west-2.amazonaws.com/my-agent:latest"
+    }
+  }' \
+  --network-configuration '{"networkMode": "PUBLIC"}' \
+  --platform-version V2 \
+  --cpu-configurations '[{"architecture": "X86_64"}]'
+```
 
 ### Enable V2
 <a name="runtime-enable-v2"></a>

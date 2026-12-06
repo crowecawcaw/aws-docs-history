@@ -2,7 +2,9 @@
 
 # Framework integrations for AgentCore payments
 
-AgentCore payments integrates with popular agent frameworks to provide automated payment processing. Each framework uses a different integration pattern:
+AgentCore payments integrates with popular agent frameworks to provide automated payment processing for agents that pay for resources. The integrations handle HTTP `402 Payment Required` responses. For agentic commerce payments, call the payment intent operations from your agent’s tools and your checkout backend instead. For more information, see [Accept payments for agentic commerce](payments-agentic-commerce.md).
+
+Each framework uses a different integration pattern:
 +  ** [Strands Agents](#payments-framework-strands) ** — Plugin-based integration using hooks
 +  ** [LangGraph](#payments-framework-langgraph) ** — Middleware-based integration that wraps tool calls
 

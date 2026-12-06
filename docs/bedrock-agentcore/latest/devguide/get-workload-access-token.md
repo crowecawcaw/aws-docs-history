@@ -68,7 +68,10 @@ If the agent’s caller does not have a JWT identifying the end user, request a 
 ### Code examples
 <a name="_code_examples"></a>
 
-The examples below illustrate using the AgentCore SDK to retrieve a workload access token using these two methods:
+The examples below illustrate using the AgentCore SDK for Python or Rust to retrieve a workload access token using these two methods:
+
+**Example**  
+The following Python example retrieves a workload access token with the `IdentityClient`:  
 
 ```
 from bedrock_agentcore.services.identity import IdentityClient
@@ -78,6 +81,42 @@ identity_client= IdentityClient(“us-east-1”)# Pattern 1 (recommended): Obtai
 workload_access_token= identity_client.get_workload_access_token(workload_name= “my-demo-agent”, user_token= “insert-jwt-here”)# Pattern 2: Obtain a token using a string representing the identity of the end user.
 # Use this when a JWT is not available. The platform does not verify this string.
 workload_access_token= identity_client.get_workload_access_token(workload_name= “my-demo-agent”, user_id= “insert-user-name-or-identifier”)
+```
+The following Rust example retrieves a workload access token with the client that `IdentityClient::data_plane` returns:  
+
+```rust
+use aws_config::BehaviorVersion;
+use bedrock_agentcore::{context::WorkloadAccessToken, identity::IdentityClient};
+
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let config = aws_config::load_defaults(BehaviorVersion::latest()).await;
+    let identity = IdentityClient::new(&config);
+
+    // Pattern 1 (recommended): Obtain a token using a JWT of the end user.
+    // AgentCore Identity validates the JWT signature, issuer, and expiry.
+    let output = identity
+        .data_plane()
+        .get_workload_access_token_for_jwt()
+        .workload_name("my-demo-agent")
+        .user_token("insert-jwt-here")
+        .send()
+        .await?;
+    let workload_access_token = WorkloadAccessToken::new(output.workload_access_token);
+
+    // Pattern 2: Obtain a token using a string that identifies the end user.
+    // Use this when a JWT is not available.
+    // The platform does not verify this string.
+    let output = identity
+        .data_plane()
+        .get_workload_access_token_for_user_id()
+        .workload_name("my-demo-agent")
+        .user_id("insert-user-name-or-identifier")
+        .send()
+        .await?;
+    let workload_access_token = WorkloadAccessToken::new(output.workload_access_token);
+    Ok(())
+}
 ```
 
 ## Security controls for `GetWorkloadAccessTokenForUserId` API

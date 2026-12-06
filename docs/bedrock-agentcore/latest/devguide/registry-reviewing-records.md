@@ -10,6 +10,8 @@
 
 As a curator, you review records in Pending Approval status against your organization’s standards for security, compliance, and metadata quality.
 
+If the registry has a record visibility configuration, approving a revision publishes its custom metadata, name, and type, which can change who discovers the record. Before you approve, compare the revision’s custom metadata with the currently approved revision’s. For more information, see [Control who can label and approve records](registry-record-visibility-security.md#registry-record-visibility-security-labels). If the change narrows who can discover the record, search can keep showing the previous revision to callers who lose access, until indexing completes. For details, see [Relabeled records narrow visibility once indexed](registry-record-visibility-configure.md#registry-record-visibility-configure-effect-relabel).
+
 ## View pending records
 <a name="registry-reviewing-view-pending"></a>
 

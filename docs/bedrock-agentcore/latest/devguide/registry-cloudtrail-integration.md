@@ -37,11 +37,13 @@ Supported management events:
 | ListRegistryRecords | Yes | 
 | SubmitRegistryRecordForApproval | No | 
 | UpdateRegistryRecordStatus | No | 
+| QuarantineRegisteredWorkload | No | 
+| UnquarantineRegisteredWorkload | No | 
 | CompleteRegistryRecordTokenAuth | No | 
 
  `CompleteRegistryRecordTokenAuth` is recorded when the AWS Agent Registry console completes a GitHub authorization for a skill record. For more information, see [Synchronize a skill from GitHub](registry-skill-sync-github.md).
 
-Customer free-text fields such as `name`, `description`, `statusReason`, and descriptor `data` are redacted to `HIDDEN_DUE_TO_SECURITY_REASONS`. The `clientToken` (an idempotency token, not a secret) is preserved in clear text.
+Customer free-text fields such as `name`, `description`, `statusReason`, the quarantine `reason`, and descriptor `data` are redacted to `HIDDEN_DUE_TO_SECURITY_REASONS`. The `clientToken` (an idempotency token, not a secret) is preserved in clear text.
 
 ### Sample management event — CreateRegistry
 <a name="registry-cloudtrail-sample-management"></a>
@@ -97,6 +99,44 @@ Customer free-text fields such as `name`, `description`, `statusReason`, and des
 }
 ```
 
+### Record visibility configuration fields in management events
+<a name="registry-cloudtrail-record-visibility"></a>
+
+ `CreateRegistry` and `UpdateRegistry` events record changes to the record visibility configuration. Wherever the configuration document appears in these events, it shows as `HIDDEN_DUE_TO_SECURITY_REASONS`. Revisions and the type of change stay visible:
++ A `CreateRegistry` event shows `recordVisibilityConfiguration` in `requestParameters` as `HIDDEN_DUE_TO_SECURITY_REASONS`.
++ An `UpdateRegistry` event shows the `put` or `delete` request and its optional `revision`. For a `put`, the `document` is redacted.
++ The `UpdateRegistry` response elements show `recordVisibilityConfigurationState`, with the current revision and any pending `PUT` or `DELETE` change. Every configuration document in it is redacted.
+
+The following excerpt shows the configuration fields of an `UpdateRegistry` event that replaces a configuration:
+
+```json
+{
+  "requestParameters": {
+    "registryId": "EXAMPLEregistry",
+    "recordVisibilityConfiguration": {
+      "put": {
+        "document": "HIDDEN_DUE_TO_SECURITY_REASONS",
+        "revision": "3"
+      }
+    }
+  },
+  "responseElements": {
+    "recordVisibilityConfigurationState": {
+      "current": {
+        "document": "HIDDEN_DUE_TO_SECURITY_REASONS",
+        "revision": "3"
+      },
+      "pending": {
+        "change": "PUT",
+        "document": "HIDDEN_DUE_TO_SECURITY_REASONS"
+      }
+    }
+  }
+}
+```
+
+When AWS Agent Registry rejects a configuration, the event records the validation error message. That message can include tag keys, claim names, or metadata keys, but not condition values. For more information, see [Data protection in AWS Agent Registry](registry-data-protection.md).
+
 ## Data events
 <a name="registry-cloudtrail-data-events"></a>
 
@@ -115,6 +155,8 @@ Supported data events (all readOnly):
 | ListDiscoverableRegistryRecords | List discoverable registry records in a registry | 
 | BatchGetDiscoverableRegistryRecord | Retrieve multiple discoverable registry records | 
 | InvokeRegistryMcp | Invoke the Model Context Protocol (MCP) endpoint for a registry | 
+
+Data events record the operation and its request context. They don’t capture which statements of the record visibility configuration applied, the configuration revision, or which records the configuration left out of a response. An MCP tool result with `isError` set to `true` has no JSON-RPC error member, so it doesn’t add an `errorCode` to the event.
 
 **Note**  
 The default setting for CloudTrail is to log only management events. Ensure that you have data events enabled for your account. Because a busy registry can generate a large number of events in a short amount of time, be mindful of how long you enable data event logging.

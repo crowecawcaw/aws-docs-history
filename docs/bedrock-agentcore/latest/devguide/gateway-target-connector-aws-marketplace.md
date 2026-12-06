@@ -48,7 +48,7 @@ The AWS Marketplace connector is a built-in **connector**. The Gateway handles s
 
 1.  **Endpoint** — Your agent calls `ListFulfillmentOptions` with the chosen `productId` and gets back the endpoint URL to call and its payment details.
 
-1.  **Pay** — Your agent calls the endpoint, receives the HTTP 402 payment challenge, and pays it with AgentCore payments.
+1.  **Pay** — Your agent calls the endpoint, receives the HTTP 402 payment challenge, and pays it with AgentCore Payments.
 
 ## Use cases
 <a name="gateway-target-connector-aws-marketplace-use-cases"></a>
@@ -265,4 +265,4 @@ When the call fails, the result has `isError` set to `true` and the `text` field
 
 The AWS Marketplace connector is available in all commercial AWS Regions where Amazon Bedrock AgentCore Gateway is available.
 
-AgentCore payments is available in fewer Regions. To pay for a product that your agent finds, call AgentCore payments in a Region where it’s available and where you created your payment manager, and set that Region explicitly in your agent code. If you don’t set it, the SDK uses your agent’s default Region, for example the AgentCore Runtime Region, and the payment fails if your payment manager isn’t in that Region. For the Regions that each AgentCore service supports, see [Supported AWS Regions](agentcore-regions.md).
+AgentCore Payments is available in fewer Regions. To pay for a product that your agent finds, call AgentCore Payments in a Region where it’s available and where you created your payment manager, and set that Region explicitly in your agent code. If you don’t set it, the SDK uses your agent’s default Region, for example the AgentCore Runtime Region, and the payment fails if your payment manager isn’t in that Region. For the Regions that each AgentCore service supports, see [Supported AWS Regions](agentcore-regions.md).

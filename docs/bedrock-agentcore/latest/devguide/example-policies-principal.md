@@ -240,3 +240,50 @@ permit(
   resource == AgentCore::Gateway::"arn:aws:bedrock-agentcore:us-west-2:111122223333:gateway/insurance-gw-a1b2c3d4e5"
 );
 ```
+
+### Match an agent by its workload identity (Preview)
+<a name="example-policies-principal-origin-identity"></a>
+
+**Note**  
+Agent and workload identity is in preview release for AWS Identity and Access Management (IAM) and is subject to change.
+
+ **Intent:** Allow only refund agents to approve claims, including when the refund agents share an IAM role with other agents.
+
+Several agents can share an IAM role, so `principal.id` does not always identify a single agent. With agent and workload identity in IAM for agents, an agent’s IAM session carries the agent’s workload identity as its origin identity. To match the origin identity, use `principal.originIdentity`. For its fields, see [Agent and workload identity in policies](policy-scope.md#policy-principal-origin-identity).
+
+In `like`, the `*` wildcard character matches any sequence of characters, including `/`. The pattern `refunds/*` therefore also matches `subject` values at deeper paths, such as `spiffe://example.com/agents/refunds/eu/agent-1`.
+
+```cedar
+permit(
+  principal is AgentCore::IamEntity,
+  action == AgentCore::Action::"InsuranceAPI___approve_claim",
+  resource == AgentCore::Gateway::"arn:aws:bedrock-agentcore:us-west-2:111122223333:gateway/insurance-gw-a1b2c3d4e5"
+)
+when {
+  principal has originIdentity &&
+  principal.originIdentity.subjectType == "workload" &&
+  principal.originIdentity.issuer == "arn:aws:iam::111122223333:workload-identity-provider/example" &&
+  principal.originIdentity.subject like "spiffe://example.com/agents/refunds/*"
+};
+```
+
+### Require an origin identity (Preview)
+<a name="example-policies-principal-require-origin-identity"></a>
+
+**Note**  
+Agent and workload identity is in preview release for AWS Identity and Access Management (IAM) and is subject to change.
+
+ **Intent:** Block IAM callers whose sessions carry no origin identity.
+
+A `forbid` whose `when` condition tests `principal has originIdentity` skips callers without the attribute. To block those callers, test the attribute in an `unless` condition instead.
+
+```cedar
+forbid(
+  principal is AgentCore::IamEntity,
+  action,
+  resource is AgentCore::Gateway
+)
+unless {
+  principal has originIdentity
+};
+```

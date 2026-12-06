@@ -28,6 +28,9 @@ Create → DRAFT → Submit → PENDING_APPROVAL → Approve → APPROVED
 +  **Deprecate** → Terminal from any status. Cannot be undone.
 +  **Wait for GitHub authorization** → A skill record that synchronizes from GitHub can wait in CREATE\_PENDING\_AUTH or UPDATE\_PENDING\_AUTH until a user approves access. See [Pending authorization statuses](#registry-pending-authorization).
 
+**Note**  
+Quarantine is tracked separately from `status`, in `quarantineStatus`. A quarantined record is hidden from the discovery APIs and the MCP endpoint whatever its status, and can’t be approved until it is unquarantined. For more information, see [Quarantining workloads](registry-quarantining-records.md).
+
 ## How edits affect status
 <a name="registry-edits-affect-status"></a>
 
@@ -35,14 +38,14 @@ Create → DRAFT → Submit → PENDING_APPROVAL → Approve → APPROVED
 | Current status | Effect of edit | 
 | --- | --- | 
 | DRAFT | Updated in place. Stays DRAFT. | 
-| PENDING\_APPROVAL | New DRAFT revision. Pending revision discarded. Not visible via the discovery APIs or MCP endpoint (never approved). | 
+| PENDING\_APPROVAL | New DRAFT revision. Pending revision discarded. If no earlier revision was approved, the record isn’t visible through the discovery APIs or MCP endpoint. Otherwise, the earlier approved revision stays discoverable. | 
 | APPROVED | New DRAFT revision. Approved revision stays discoverable until the new revision is approved. | 
 | REJECTED | New DRAFT revision. Must go through normal submit-and-approve flow again. | 
 | DEPRECATED | Deprecated Records cannot be edited; Deprecated is a Terminal state | 
 | CREATE\_PENDING\_AUTH, UPDATE\_PENDING\_AUTH | Refused with a `ConflictException`, unless the update synchronizes a GitHub source: `triggerSynchronization`, or a new or changed GitHub source. See [Pending authorization statuses](#registry-pending-authorization). | 
 
 **Note**  
-To temporarily hide an approved record from discovery without deprecating it, reject the record. Rejected records are not returned by the discovery APIs or the MCP endpoint. When you want to make the record discoverable again, edit and re-approve it to create a new approved revision.
+To temporarily hide an approved record from discovery without deprecating it, reject its approved revision when that revision is the latest one. Rejecting a newer revision that’s pending approval leaves the earlier approved revision discoverable. In that case, deprecate the record. Deprecation is final. For more information, see [Withdraw a record urgently](registry-record-visibility-configure.md#registry-record-visibility-configure-effect-withdraw). To make a rejected record discoverable again, you can approve the rejected revision again, or edit the record and approve the new revision.
 
 ## Dual-revision behavior
 <a name="registry-dual-revision"></a>
@@ -52,6 +55,8 @@ Editing an APPROVED record creates a new DRAFT revision while the approved revis
 +  **Management APIs (`GetRegistryRecord`, `ListRegistryRecords`)** — Return the latest revision (which may be DRAFT).
 
 Once a curator reviews and approves the edited revision, the discovery APIs and MCP endpoint start showing the new (approved) revision.
+
+If the registry has a record visibility configuration, the configuration evaluates the approved revision’s stored values, such as its name and custom metadata. Edits to a draft revision don’t change who discovers the record until you approve that revision. Search can reflect the approval after `BatchGetDiscoverableRegistryRecord` does, and so can List when a record visibility configuration restricts which records the caller can see. For more information, see [Eventual consistency in AWS Agent Registry search](registry-search-records.md#registry-search-eventual-consistency).
 
 ## Skill packages and synchronization
 <a name="registry-skill-package-revisions"></a>
@@ -94,6 +99,8 @@ For more information about the authorization flow, see [Synchronize a skill from
 | InvokeRegistryMcp | Only approved revisions | 
 | GetRegistryRecord | Latest revision (any status) | 
 | ListRegistryRecords | Latest revision (any status) | 
+
+If the registry has a record visibility configuration, `SearchDiscoverableRegistryRecords`, `ListDiscoverableRegistryRecords`, `BatchGetDiscoverableRegistryRecord`, and their MCP tools return only the approved revisions that the configuration allows for the caller. A record visibility configuration doesn’t filter `GetRegistryRecord` or `ListRegistryRecords`, which return records under IAM permissions alone. For more information, see [Restrict the read paths that a record visibility configuration doesn’t filter](registry-record-visibility-security.md#registry-record-visibility-security-paths).
 
 **Note**  
  `SearchDiscoverableRegistryRecords` was named `SearchRegistryRecords` in the `bedrock-agentcore` namespace. The `ListDiscoverableRegistryRecords` and `BatchGetDiscoverableRegistryRecord` APIs are only available in the `agent-registry` namespace.

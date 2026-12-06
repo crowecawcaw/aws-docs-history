@@ -130,6 +130,11 @@ record = client.get_registry_record(registryId='{{registryId}}', recordId='{{rec
 print(record['customMetadata'])
 ```
 
+## How values affect discovery
+<a name="registry-custom-metadata-values-discovery"></a>
+
+If the registry has a record visibility configuration, custom metadata values can act as visibility labels. The configuration evaluates the values on each record’s approved revision, so an edit changes who discovers the record only after its revision is approved. Whoever can set and approve these values can change who discovers the record. For more information, see [Control who can label and approve records](registry-record-visibility-security.md#registry-record-visibility-security-labels). If an approval narrows a record’s audience, search and list can keep showing the previous revision to callers who lose access, until indexing completes. For details, see [Relabeled records narrow visibility once indexed](registry-record-visibility-configure.md#registry-record-visibility-configure-effect-relabel).
+
 ## Constraints
 <a name="registry-custom-metadata-values-constraints"></a>
 
@@ -146,4 +151,5 @@ For limits on the schema itself, see [Schema rules and limits](registry-custom-m
 <a name="registry-custom-metadata-values-related"></a>
 +  [Define a custom metadata schema](registry-custom-metadata-schema.md) 
 +  [Create and manage records](registry-create-manage-records.md) 
++  [Entitlement-based discovery in AWS Agent Registry](registry-record-visibility.md) 
 +  [Supported record types and descriptors](registry-supported-record-types.md) 

@@ -23,7 +23,7 @@ AgentCore Gateway supports three elicitation modes defined by the MCP specificat
 | --- | --- | 
 |  **Form mode**  | The server sends a structured form with fields for the client to fill out. Used for collecting user confirmations, preferences, or input data. The request remains open while waiting for the response. | 
 |  **URL mode (request-based)**  | The server sends a URL that the user must visit to complete an action (typically authentication). The request remains open while waiting for the action to complete. | 
-|  **URL mode (exception-based)**  | The server throws a `URLElicitationRequiredError` containing a URL. The request closes, the user completes the action at the URL, and the client retries the original tool call. | 
+|  **URL mode (exception-based)**  | The server throws a `URLElicitationRequiredError` (JSON-RPC error `-32042`) containing a URL. The request closes, the user completes the action at the URL, and the client retries the original tool call. Version `2025-11-25` only. On version `2026-07-28` and later, use URL mode through an `input_required` result instead. For an example, see [URL mode example](#gateway-mcp-elicitation-examples-url). | 
 
 ## Capability negotiation
 <a name="gateway-mcp-elicitation-capability"></a>
@@ -65,13 +65,16 @@ The flow described here applies to version `2025-11-25` and earlier, where the s
 ## URL mode (exception-based) elicitation flow
 <a name="gateway-mcp-elicitation-url-exception-flow"></a>
 
+**Note**  
+This flow applies only to version `2025-11-25`. Version `2026-07-28` doesn’t allow the `-32042` error. If a target returns `-32042` when the gateway connects to it with version `2026-07-28`, the gateway turns it into a tool result with `isError` set to `true`, without the URL or the elicitation ID. On version `2026-07-28` and later, return an `input_required` result with mode `url` instead. For an example, see [URL mode example](#gateway-mcp-elicitation-examples-url). If a `2026-07-28` client calls a target that supports only `2025-11-25`, the gateway delivers the target’s URL elicitation to that client as an `input_required` result.
+
 1. Client sends a `tools/call` request with the `Mcp-Session-Id` header.
 
 1. Gateway forwards the tool call to the MCP server target.
 
 1. The target throws a `URLElicitationRequiredError` as a JSON-RPC error, containing the URL and an elicitation ID.
 
-1. Gateway forwards the `URLElicitationRequiredError` to the client, replacing the request `id`.
+1. Gateway forwards the `URLElicitationRequiredError` to the client, replacing the request `id`. The gateway keeps the error code, the URL, the elicitation ID, and the elicitation’s own `message`, but replaces the error message with a generic message. If `data` holds more than one elicitation, the gateway forwards only the first URL elicitation. Put any text that the user needs to see in the elicitation’s `message`, not in the error message.
 
 1. The client redirects the user to the provided URL to complete the action (typically OAuth authentication).
 

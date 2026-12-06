@@ -86,12 +86,12 @@ Returns paginated summaries of approved records in the registry. Summaries inclu
 content. Use batch_get_discoverable_registry_record to fetch full descriptors after identifying the records you need.
 
 Parameters:
-- maxResults: integer - Maximum number of results per page (1-100, default 20)
+- maxResults: integer - Maximum number of results per page (1-100, default 50)
 - nextToken: string - Pagination token from a previous response. Omit for the first page.
-- filters: array - Optional list of filter entries in the form {"name": "<field>", "values": ["<value>"]}. Supported
-  filter names: recordType (valid values: AGENT, MCP, SKILL, CUSTOM) and descriptorType (valid values: a2aAgentCard,
-  mcpServer, agentSkillsDefinition, custom). Duplicate filter names are rejected. If you specify multiple values for
-  a single filter, the values are joined by OR. If you specify multiple filters, the filters are joined by AND.
+- recordType: string - Optional record-type filter. Valid values: MCP, AGENT, CUSTOM, SKILL, GATEWAY.
+- descriptorType: string or array - Optional descriptor-type filter: one value, or an array of 1-10 values joined
+  by OR. Valid values: mcpServer, a2aAgentCard, agentSkillsDefinition, custom. If you specify both recordType and
+  descriptorType, records must match both.
 
 ---
 
@@ -125,7 +125,7 @@ Parameters:
 
 For a SKILL record whose approved revision has a skill package, each record in the `registryRecords` list of the `batch_get_discoverable_registry_record` result also contains `artifact`, with `downloadUrl` (a presigned URL that is valid for up to 5 minutes) and `sha256` (the package checksum to verify the download against). The `search_discoverable_registry_records_paginated`, `search_discoverable_registry_records`, and `list_discoverable_registry_records` tools don’t return `artifact`. For more information, see [Download a skill package](registry-skill-package-download.md).
 
-The `filter` parameter of `search_discoverable_registry_records_paginated` and `search_discoverable_registry_records` follows the same rules and limits as the `SearchDiscoverableRegistryRecords` API. See [Filter rules and limits](registry-search-records.md#registry-search-filter-rules). When a filter breaks these rules, the tool returns a result with `isError` set to `true` and the generic text `Error: Invalid request parameters` in its content. This text doesn’t name the rule that the filter broke.
+The `filter` parameter of `search_discoverable_registry_records_paginated` and `search_discoverable_registry_records` follows the same rules and limits as the `SearchDiscoverableRegistryRecords` API. See [Filter rules and limits](registry-search-records.md#registry-search-filter-rules).
 
 You can connect to registry from an existing MCP client, such as Kiro, Claude, etc.
 
@@ -151,13 +151,6 @@ A `nextToken` works only with the tool that returned it, and only with the same 
 
 If AWS Agent Registry becomes available in an AWS Region where semantic search isn’t available, the tool’s `searchType` parameter in that Region lists only `KEYWORD`, which is also the default there.
 
-When the tool can’t run the search with the arguments you passed, it returns a result with `isError` set to `true` and a message that explains how to correct the call:
-+  `nextToken is invalid or expired. Repeat the search without nextToken.` — The token has expired, or the arguments differ from the ones that returned it.
-+  `searchType must be one of HYBRID, SEMANTIC, KEYWORD` — The `searchType` value isn’t valid.
-+  `maxResults must be between 1 and 20 for searchType HYBRID` (or `SEMANTIC`) — The page size is above 20 for a `HYBRID` or `SEMANTIC` search.
-
-A `maxResults` that isn’t an integer from 1 to 50, for any search type, is refused before the search runs: the tool returns a JSON-RPC error with code `-32602` (invalid params) instead of a tool result.
-
 The following request lists the MCP records in a registry, 50 at a time, most recently updated first:
 
 ```json
@@ -176,6 +169,20 @@ The following request lists the MCP records in a registry, 50 at a time, most re
   }
 }
 ```
+
+## Tool results and errors
+<a name="registry-mcp-record-visibility"></a>
+
+A tool error arrives in a successful HTTP response, as a tool result with `isError` set to `true`. Check `isError` in every tool result, not only the HTTP status.
+
+If the registry has a record visibility configuration, the search, list, and batch-get tools apply it the same way as the corresponding APIs. Each tool returns only the approved records that the configuration allows for the caller. For more information, see [Entitlement-based discovery in AWS Agent Registry](registry-record-visibility.md).
+
+Keep the following in mind when you read tool results:
++ The search and list tools omit hidden records. A list page can be short or empty and still have a `nextToken`. Keep calling the tool with the token until no `nextToken` is returned. For the token rules, see [Response ordering and pagination](registry-browse-records.md#registry-browse-list-ordering).
++ The batch-get tool reports each hidden record as a `RESOURCE_NOT_FOUND` entry in its errors list, in a successful result.
++ The format of the result text depends on the tool, so don’t assume that every successful result is JSON.
+
+For tool errors that involve a record visibility configuration, and how to recover from them, see [Troubleshooting record visibility configurations](registry-troubleshooting.md#registry-troubleshooting-record-visibility).
 
 ## Connect to OAuth-based registry MCP endpoint from an existing MCP client
 <a name="registry-mcp-connect-oauth"></a>

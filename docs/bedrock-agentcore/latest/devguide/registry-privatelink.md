@@ -53,6 +53,8 @@ An endpoint policy specifies the following information:
 
 For more information, see [Control access to services using endpoint policies](https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-access.html) in the * AWS PrivateLink Guide*.
 
+An endpoint policy is a separate check from a registry’s record visibility configuration. The endpoint policy decides which calls can use the endpoint, and the record visibility configuration then decides which approved records an admitted caller receives. For more information, see [Entitlement-based discovery in AWS Agent Registry](registry-record-visibility.md).
+
 The following examples show endpoint policies for each AWS Agent Registry endpoint. Choose a tab to view the policy for the control plane, the data plane record-discovery operations, or the data plane MCP endpoint.
 
 **Example**  

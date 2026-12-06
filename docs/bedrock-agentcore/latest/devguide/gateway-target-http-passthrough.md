@@ -293,6 +293,7 @@ The following examples create a passthrough target that routes to different type
                "credentialProvider": {
                    "apiKeyCredentialProvider": {
                        "providerArn": "arn:aws:bedrock-agentcore:us-west-2:111122223333:token-vault/default/apikeycredentialprovider/my-api-key",
+                       "credentialLocation": "HEADER",
                        "credentialParameterName": "x-api-key"
                    }
                }
@@ -368,10 +369,12 @@ If a client sends a request with an unsupported HTTP method, the gateway returns
 <a name="gateway-target-http-passthrough-auth"></a>
 
 HTTP passthrough targets support the following outbound authorization types:
++  **No authorization** – Omit `credentialProviderConfigurations` to send requests to a target that doesn’t require authentication.
 +  **IAM (SigV4)** (`GATEWAY_IAM_ROLE`) – The gateway assumes the gateway service role to sign requests to the target.
 +  **OAuth** (`OAUTH`) – The gateway retrieves OAuth tokens from credential providers configured in the target through the Amazon Bedrock AgentCore identity service.
 +  **Caller IAM credentials** (`CALLER_IAM_CREDENTIALS`) – The gateway uses the IAM identity and permissions of the caller to sign requests to the target using SigV4. Only available for gateways with `AWS_IAM` or `AUTHENTICATE_ONLY` authorizer type.
 +  **Token passthrough** (`JWT_PASSTHROUGH`) – The gateway validates the inbound token and passes it through to the target without modification.
-+  **API key** (`API_KEY`) – The gateway retrieves an API key from a credential provider configured in the token vault and injects it into outbound requests as a specified request header.
++  **API key** (`API_KEY`) – The gateway retrieves an API key from a credential provider configured in the token vault and injects it into outbound requests as a specified request header. Passthrough targets support only `HEADER` for `credentialLocation`. If the target expects a prefix such as `Bearer`, set `credentialPrefix` without a trailing space. The gateway adds one space between the prefix and the key.
++  **JWT-SVID (Preview)** (`JWT_SVID`) – The gateway presents a short-lived JSON Web Token SPIFFE Verifiable Identity Document (JWT-SVID), valid for 5 minutes by default, that represents its workload identity, as a bearer token in the `Authorization` header of outbound requests. Use this to authenticate the gateway to a service mesh, your own APIs, or other services that validate JWTs, without storing API keys or OAuth credentials. The target validates the token by using your workload identity provider’s JSON Web Key Set (JWKS), and checks that the audience matches the one that you configured on the target. The gateway must have [IAM Agent and workload identity](gateway-setup-workload-identity.md) turned on, and the gateway service role must allow `sts:GetWebIdentityToken`. The gateway doesn’t exchange the JWT-SVID for another token; if your target accepts only tokens from its own authorization server, use OAuth instead.
 
-The AgentCore CLI supports `GATEWAY_IAM_ROLE`, `OAUTH`, and `JWT_PASSTHROUGH` for passthrough targets. Use the AWS CLI for `API_KEY` or `CALLER_IAM_CREDENTIALS`.
+The AgentCore CLI supports `GATEWAY_IAM_ROLE`, `OAUTH`, and `JWT_PASSTHROUGH` for passthrough targets. Use the AWS CLI for `API_KEY`, `CALLER_IAM_CREDENTIALS`, or `JWT_SVID`.

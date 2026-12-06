@@ -85,7 +85,7 @@ principal.getTag("scope") like "*refund:write*"
 ### IAM entity attributes
 <a name="policy-iam-attributes"></a>
 
-For IAM-authenticated gateways, the principal has an `id` attribute containing the caller’s IAM ARN. IAM principals do not support tags.
+For IAM-authenticated gateways, the principal has an `id` attribute containing the caller’s IAM ARN. IAM principals do not support tags. When the caller’s IAM session carries an origin identity, the principal also has an `originIdentity` attribute (Preview). For its fields, see [Agent and workload identity in policies](policy-scope.md#policy-principal-origin-identity).
 
 #### Principal entity format
 <a name="policy-iam-principal-format"></a>

@@ -30,6 +30,7 @@ In the `bedrock-agentcore` namespace, the actions listed below are covered by th
 |  `agent-registry:UpdateRegistry`  | Grants permission to update a registry | Write | 
 |  `agent-registry:DeleteRegistry`  | Grants permission to delete a registry | Write | 
 |  `agent-registry:ListRegistries`  | Grants permission to list registries | List | 
+|  `agent-registry:PutRecordVisibilityConfiguration`  | Grants permission to set, replace, or remove a registry’s record visibility configuration through `CreateRegistry` or `UpdateRegistry`. Permission only. | Permissions management | 
 
 
 | Action | Description | Access level | 
@@ -39,6 +40,8 @@ In the `bedrock-agentcore` namespace, the actions listed below are covered by th
 |  `bedrock-agentcore:UpdateRegistry`  | Grants permission to update a registry | Write | 
 |  `bedrock-agentcore:DeleteRegistry`  | Grants permission to delete a registry | Write | 
 |  `bedrock-agentcore:ListRegistries`  | Grants permission to list registries | List | 
+
+ `agent-registry:PutRecordVisibilityConfiguration` is a permission-only action with no API of its own. AWS Agent Registry checks it, in addition to `CreateRegistry` or `UpdateRegistry`, on any request that includes `recordVisibilityConfiguration`. Record visibility configurations are available only in the `agent-registry` namespace. For how the check evaluates registry tags, see [Prerequisites for a record visibility configuration](registry-record-visibility-configure.md#registry-record-visibility-configure-prereqs). For guidance on delegating configuration management, see [Delegate configuration management deliberately](registry-record-visibility-security.md#registry-record-visibility-security-manage).
 
 ## Registry record control plane actions
 <a name="registry-iam-record-control-plane"></a>
@@ -55,6 +58,8 @@ In the `bedrock-agentcore` namespace, the actions listed below are covered by th
 |  `agent-registry:ListRegistryRecords`  | Grants permission to list registry records | List | 
 |  `agent-registry:SubmitRegistryRecordForApproval`  | Grants permission to submit a registry record for approval | Write | 
 |  `agent-registry:UpdateRegistryRecordStatus`  | Grants permission to approve, reject, or deprecate a registry record | Write | 
+|  `agent-registry:QuarantineRegisteredWorkload`  | Grants permission to quarantine the agent runtime that an auto-detected registry record describes | Write | 
+|  `agent-registry:UnquarantineRegisteredWorkload`  | Grants permission to lift the quarantine on the agent runtime that an auto-detected registry record describes | Write | 
 |  `agent-registry:CompleteRegistryRecordTokenAuth`  | Grants permission to complete a user-delegated OAuth authorization that records in a registry are waiting on. The AWS Agent Registry console uses it to complete GitHub authorization for skill records; you don’t call it directly. Requires `bedrock-agentcore:CompleteResourceTokenAuth`. See [Permissions for a GitHub source](#registry-iam-skills-github). | Write | 
 
 
@@ -98,9 +103,11 @@ For invoking the registry MCP endpoint, you need both the search action and the 
 
 You can use an `Allow` or `Deny` statement to scope `agent-registry:GetDiscoverableRegistryRecord` to individual registry record ARNs. Only `BatchGetDiscoverableRegistryRecord` enforces that scope because it checks each requested record.
 
- AWS Agent Registry authorizes `SearchDiscoverableRegistryRecords` and `ListDiscoverableRegistryRecords` at the registry level only. These APIs don’t evaluate `GetDiscoverableRegistryRecord`. They ignore record-level `Allow` and `Deny` statements. A caller who can search or list a registry can discover every approved record in it. This includes records that you deny the caller through a `GetDiscoverableRegistryRecord` policy.
+ AWS Agent Registry authorizes `SearchDiscoverableRegistryRecords` and `ListDiscoverableRegistryRecords` at the registry level only. These APIs don’t evaluate `GetDiscoverableRegistryRecord`, so they ignore record-level `Allow` and `Deny` statements. The same applies to the search and list tools on the registry’s MCP endpoint. Without a record visibility configuration, a caller who can search or list a registry discovers every approved record in it, except quarantined records. This includes records that you deny the caller through a `GetDiscoverableRegistryRecord` policy.
 
-The same applies to the search and list tools on the registry’s MCP endpoint.
+To vary which approved records each caller discovers, add a record visibility configuration to the registry. For `BatchGetDiscoverableRegistryRecord`, both IAM and the record visibility configuration must then admit a record. A record that IAM denies returns `ACCESS_DENIED`, and a record that the configuration hides returns `RESOURCE_NOT_FOUND`. If IAM denies every requested record, a direct `BatchGetDiscoverableRegistryRecord` call fails with HTTP 403. In the same case, the MCP batch-get tool returns a tool error, with `isError` set to `true`. For the response format, see [the `BatchGetDiscoverableRegistryRecord` response](registry-browse-records.md#registry-browse-batch-get-response).
+
+A record visibility configuration grants no API permission, and it doesn’t filter `GetRegistryRecord` or `ListRegistryRecords`. For more information, see [Entitlement-based discovery in AWS Agent Registry](registry-record-visibility.md) and [Restrict the read paths that a record visibility configuration doesn’t filter](registry-record-visibility-security.md#registry-record-visibility-security-paths).
 
 Search and list never return skill packages. Only `GetRegistryRecord`, `BatchGetDiscoverableRegistryRecord`, and the batch get tool on the registry’s MCP endpoint return a skill package download URL. `GetRegistryRecord` is authorized on the record, and the other two authorize each record against `GetDiscoverableRegistryRecord`. A record-level `Deny` therefore also keeps the denied caller from getting that record’s package.
 

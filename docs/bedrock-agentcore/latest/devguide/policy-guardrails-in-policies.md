@@ -2,7 +2,7 @@
 
 # Guardrails in policies
 
-This section explains how to put guardrails in policies, so that a policy’s decision depends on whether request or response content holds unsafe material. The content check itself is performed by a *guardrail*, which Policy in AgentCore calls during evaluation. Today guardrails are backed by [Amazon Bedrock Guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html).
+This section explains how to put guardrails in policies, so that a policy’s decision depends on whether request or response content holds unsafe material. The content check itself is performed by a *guardrail*, which Policy in AgentCore calls during evaluation. Guardrails are backed by [Amazon Bedrock Guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html) or by a third-party guardrail provider that you register on your policy engine. For more information, see [Third-party guardrail providers](policy-third-party-guardrails.md).
 
 A guardrail condition names three things: the **guardrail type**, the **categories** that type should assess, and the **content** to assess. The guardrail returns a confidence score, and your policy decides what to do with it.
 
@@ -14,8 +14,12 @@ If you are new to guardrails in policies, start with [Getting started with guard
 + [Before you begin](#policy-guardrails-before-you-begin)
 + [Writing guardrails in policies](#defining-guardrails-in-policies)
 + [How guardrails work in a policy](#how-guardrails-works-with-policy)
++ [When a guardrail check fails](#guardrail-check-failures)
 + [Limitations](#guardrails-in-policy-limitations)
 + [Getting started with guardrails](policy-guardrails-getting-started.md)
++ [Third-party guardrail providers](policy-third-party-guardrails.md)
++ [Screen streamed responses with guardrails](policy-guardrails-streaming.md)
++ [Mask sensitive information in requests](policy-guardrails-redact-input.md)
 
 ## Building blocks of a guardrail condition
 <a name="guardrail-building-blocks"></a>
@@ -40,33 +44,33 @@ Scores can also be reduced across categories instead of compared one at a time. 
 ## Guardrails regional availability
 <a name="guardrails-regional-availability"></a>
 
-The following table shows which AWS Regions support guardrails in policies.
+The following table shows which AWS Regions support each kind of guardrail check. It also shows where you can use the `interruptOutput` and `redactOutput` effects, which screen streamed responses, and the `redactInput` effect, which masks requests. These effects are available in every Region where at least one kind of guardrail check is available. In Regions without Amazon Bedrock Guardrails, use a [third-party guardrail provider](policy-third-party-guardrails.md) check to mask content.
 
 
-| Region name | Guardrails in policies | 
-| --- | --- | 
-| US East (N. Virginia) | ✓ Yes | 
-| US East (Ohio) | ✓ Yes | 
-| US West (N. California) | No | 
-| US West (Oregon) | ✓ Yes | 
-| Asia Pacific (Hyderabad) | No | 
-| Asia Pacific (Malaysia) | No | 
-| Asia Pacific (Mumbai) | No | 
-| Asia Pacific (Seoul) | No | 
-| Asia Pacific (Singapore) | No | 
-| Asia Pacific (Sydney) | ✓ Yes | 
-| Asia Pacific (Thailand) | No | 
-| Asia Pacific (Tokyo) | ✓ Yes | 
-| Canada (Central) | No | 
-| Europe (Frankfurt) | No | 
-| Europe (Ireland) | No | 
-| Europe (London) | ✓ Yes | 
-| Europe (Milan) | No | 
-| Europe (Paris) | No | 
-| Europe (Spain) | No | 
-| Europe (Stockholm) | ✓ Yes | 
-| South America (São Paulo) | No | 
-|  AWS GovCloud (US-West) | No | 
+| Region name | Amazon Bedrock Guardrails | Third-party guardrail providers | Streamed responses and request masking | 
+| --- | --- | --- | --- | 
+| US East (N. Virginia) | ✓ Yes | ✓ Yes | ✓ Yes | 
+| US East (Ohio) | ✓ Yes | ✓ Yes | ✓ Yes | 
+| US West (N. California) | No | ✓ Yes | ✓ Yes | 
+| US West (Oregon) | ✓ Yes | ✓ Yes | ✓ Yes | 
+| Asia Pacific (Hyderabad) | No | ✓ Yes | ✓ Yes | 
+| Asia Pacific (Malaysia) | No | ✓ Yes | ✓ Yes | 
+| Asia Pacific (Mumbai) | No | ✓ Yes | ✓ Yes | 
+| Asia Pacific (Seoul) | No | ✓ Yes | ✓ Yes | 
+| Asia Pacific (Singapore) | No | ✓ Yes | ✓ Yes | 
+| Asia Pacific (Sydney) | ✓ Yes | ✓ Yes | ✓ Yes | 
+| Asia Pacific (Thailand) | No | ✓ Yes | ✓ Yes | 
+| Asia Pacific (Tokyo) | ✓ Yes | ✓ Yes | ✓ Yes | 
+| Canada (Central) | No | ✓ Yes | ✓ Yes | 
+| Europe (Frankfurt) | No | ✓ Yes | ✓ Yes | 
+| Europe (Ireland) | No | ✓ Yes | ✓ Yes | 
+| Europe (London) | ✓ Yes | ✓ Yes | ✓ Yes | 
+| Europe (Milan) | No | ✓ Yes | ✓ Yes | 
+| Europe (Paris) | No | ✓ Yes | ✓ Yes | 
+| Europe (Spain) | No | ✓ Yes | ✓ Yes | 
+| Europe (Stockholm) | ✓ Yes | ✓ Yes | ✓ Yes | 
+| South America (São Paulo) | No | ✓ Yes | ✓ Yes | 
+|  AWS GovCloud (US-West) | No | No | No | 
 
 ## Before you begin
 <a name="policy-guardrails-before-you-begin"></a>
@@ -117,7 +121,7 @@ Policy in AgentCore uses [forward access session (FAS)](https://docs.aws.amazon.
 
 
 **Note**  
-This table is the current list of guardrails and categories that Policy in AgentCore supports. A category outside it fails validation when you create the policy. In particular there is no `ACCOUNT_NUMBER` category — use `US_BANK_ACCOUNT_NUMBER` or `INTERNATIONAL_BANK_ACCOUNT_NUMBER`.
+This table is the current list of Amazon Bedrock Guardrails checks and categories that Policy in AgentCore supports. A category outside it fails validation when you create the policy. For the checks of third-party providers, see [Third-party guardrail reference](policy-third-party-guardrails-reference.md). In particular there is no `ACCOUNT_NUMBER` category — use `US_BANK_ACCOUNT_NUMBER` or `INTERNATIONAL_BANK_ACCOUNT_NUMBER`.
 
 ## Writing guardrails in policies
 <a name="defining-guardrails-in-policies"></a>
@@ -278,10 +282,49 @@ suppressOutput (principal, action == AgentCore::Action::"<TargetName>___POST:/in
 };
 ```
 
+To end a response when the guardrail is violated, use the `interruptOutput` effect. If the response streams, you keep the parts that you already received.
+
+```
+interruptOutput (principal, action == AgentCore::Action::"<TargetName>___POST:/v1/chat/completions", resource == AgentCore::Gateway::"<gateway-arn>") when guardrails {
+  BedrockGuardrails::ContentFilter(["INSULTS"], ["$.choices[*].message.content"])
+    .maxConfidenceScore().greaterThan(decimal("0.6"))
+};
+```
+
+To mask what a guardrail finds and deliver the rest of the response, use the `redactOutput` effect.
+
+```
+redactOutput (principal, action == AgentCore::Action::"<TargetName>___POST:/v1/messages", resource == AgentCore::Gateway::"<gateway-arn>") when guardrails {
+  BedrockGuardrails::SensitiveInformation(["EMAIL"], ["$.content[*].text"])
+    .count() > 0
+};
+```
+
+To mask sensitive information in a request before the gateway forwards it to the target, use the `redactInput` effect. A `redactInput` policy doesn’t authorize the request, so pair it with a `permit` policy for the same action.
+
+```
+redactInput (principal, action == AgentCore::Action::"<TargetName>___POST:/v1/chat/completions", resource == AgentCore::Gateway::"<gateway-arn>") when guardrails {
+  BedrockGuardrails::SensitiveInformation(["EMAIL"], ["$.messages[-1].content"])
+    .count() > 0
+};
+```
+
+ `interruptOutput`, `redactOutput`, and `redactInput` apply only to the actions of inference targets and MCP targets. For how they act on a response or a request, see [Screen streamed responses with guardrails](policy-guardrails-streaming.md) and [Mask sensitive information in requests](policy-guardrails-redact-input.md).
+
+The following table compares the effects that act on content.
+
+
+| Effect | Acts on | When the condition is met | Targets | 
+| --- | --- | --- | --- | 
+|  `suppressOutput`  | The response | Returns an error instead of the response. | All targets | 
+|  `interruptOutput`  | The response | Ends the response. A streamed response keeps the parts that you already received. | Inference and MCP targets | 
+|  `redactOutput`  | The response | Masks each detected value, such as an email address, and delivers the rest of the response. | Inference and MCP targets | 
+|  `redactInput`  | The request | Masks each detected value, such as an email address, and forwards the masked request to the target. | Inference and MCP targets | 
+
 **Important**  
 Two rules constrain which side of the request a guardrail may read, and both are enforced when you create the policy.  
-An authorization effect — `permit` or `forbid` — may read only `context.input.*` paths. The `suppressOutput` effect may read only `context.output.*` paths. Using `context.output` with `permit` or `forbid` is rejected with `Guardrail '<name>' references 'context.output' but the policy has an authorization effect`.
-A single guardrail call cannot mix `context.input.*` and `context.output.*` paths; every path in one call must be on the same side. To screen both a request and its response, write **two guardrail calls** in the same `suppressOutput` policy — one on each side. The restriction is per call, not per policy.
+An authorization effect — `permit` or `forbid` — may read only `context.input.*` paths. If you use `context.output` with `permit` or `forbid`, Policy in AgentCore rejects the policy with `Guardrail '<name>' references 'context.output' but a <effect> policy is evaluated on the request. Use 'context.input.*' data paths for this effect.` A `redactOutput` guardrail must read the response that it masks, and a `redactInput` guardrail must read the request that it masks.
+A single guardrail call cannot mix `context.input.*` and `context.output.*` paths; every path in one call must be on the same side. To screen both a request and its response, write **two guardrail calls** in the same `suppressOutput` policy — one on each side. The restriction is per call, not per policy. A `redactOutput` policy can’t read the request.
 Because a policy names a specific action, it must also name a specific gateway ARN with `resource ==`. Leaving the resource unconstrained is rejected. For more information, see [Resource specificity requirements](policy-scope.md#policy-resource-specificity).
 
 ### Passing context to your guardrail
@@ -302,7 +345,10 @@ Use this when the text is **inside** a list or an object, which a field path can
 You can give each call several data paths. Each path is extracted independently and sent to the guardrail as its own content block, so to have a list evaluated as distinct items, name the items with separate paths rather than one wildcard path.
 
 **Important**  
-A JSONPath carries no direction marker, so the policy’s effect determines its direction: `suppressOutput` reads the response, and any other effect reads the request. An output guardrail using a JSONPath must therefore be a `suppressOutput`, while an input one can be either a `forbid` or a `permit` — both read the request. Do not mix a JSONPath and a bare `context.input.*` field in the same call under `suppressOutput` — the two imply opposite directions and the request is rejected as a side conflict.  
+A JSONPath carries no direction marker, so the effect of your policy determines what the JSONPath reads:  
+With an output effect — `suppressOutput`, `interruptOutput`, or `redactOutput` — a JSONPath reads the response.
+With `permit`, `forbid`, or `redactInput`, a JSONPath reads the request.
+Don’t mix a JSONPath and a bare `context.input.*` field in the same call under an output effect. The two imply opposite directions, and Policy in AgentCore rejects the policy as a side conflict.  
 All matches of a single JSONPath are concatenated into one string, with no separating character between them. This is deliberate: a pattern split across two content blocks, such as the social security number `123-` followed by `45-6789`, stays contiguous and cannot slip past a detector that looks for the whole pattern. It also means text from adjacent matches runs together, so a path that sweeps up unrelated fields can produce a value no single field contained.  
 A path that matches nothing contributes nothing, as long as at least one other configured path does resolve. This lets you name several candidate shapes in one call, for payloads whose structure varies, and have whichever one exists be the path that is used.
 
@@ -402,7 +448,7 @@ AgentCore provides multiple mechanisms for testing guardrails before enforcing t
 ## How guardrails work in a policy
 <a name="how-guardrails-works-with-policy"></a>
 
-You can put a guardrail in a policy on any gateway target. Guardrails run on:
+You can put a guardrail in a policy on any gateway target. The `interruptOutput`, `redactOutput`, and `redactInput` effects apply only to inference and MCP targets. Guardrails run on:
 +  **MCP targets** — action `<TargetName>___<ToolName>`, reached through `POST /mcp` (JSON-RPC `tools/call`)
 +  **AgentCore Runtime targets** — action `<TargetName>___POST:/invocations` 
 +  **Inference targets** — one target per API shape, so one action per API:
@@ -426,15 +472,36 @@ When a call arrives at your gateway, the Policy Evaluator performs the following
 
 Note: Guardrails are non-deterministic, so the same input can result in different outputs. Policies are deterministic; the same evaluation context will always result in the same policy decision.
 
+## When a guardrail check fails
+<a name="guardrail-check-failures"></a>
+
+A guardrail check fails closed. If a check can’t return a result or the policy that contains the check can’t be evaluated, the request is denied. This applies to both Amazon Bedrock Guardrails checks and third-party checks.
+
+A check has no result when, for example:
++ The guardrail service or third-party provider can’t be reached, times out, or returns an error.
++ The gateway’s execution role doesn’t have the permissions that the check needs, such as `bedrock:InvokeGuardrailChecks`, or the permissions to read a third-party provider’s API key.
++ A third-party provider rejects the API key, or returns a result that’s missing a category that the policy names.
++ None of the check’s data paths resolves. For more information, see [Passing context to your guardrail](#passing-context-to-your-guardrail).
+
+Because checks fail closed, the availability and rate limits of the guardrail service or provider affect your gateway. For Amazon Bedrock Guardrails quotas, see [Quotas for Amazon Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/quotas.html). For a third-party provider’s limits, see the provider’s documentation.
+
+For a streamed response, a check that fails ends the response. For the error that you receive, see [What you receive when a response is interrupted](policy-guardrails-streaming.md#policy-guardrails-streaming-interrupt). For a request that a `redactInput` policy evaluates, see [When a request can’t be masked](policy-guardrails-redact-input.md#policy-guardrails-redact-input-denied).
+
+When a check in a `permit` or `forbid` policy fails, the gateway denies the request with the following message:
++ For an MCP tool call: `Tool Execution Denied: Policy Evaluation Internal Failure` 
++ For other targets: `Request Denied: Policy Evaluation Internal Failure` 
+
+When a check fails on a response that the gateway holds, such as a response that doesn’t stream, you receive an error with the reason `Output policy evaluation failed`. For the error format of each API, see [What you receive when a response is interrupted](policy-guardrails-streaming.md#policy-guardrails-streaming-interrupt).
+
 ## Limitations
 <a name="guardrails-in-policy-limitations"></a>
 +  **No support for regex or pattern matching** — guardrails use ML scoring, not regular expressions
 +  **A guardrail is required in a `when guardrails {…​}` block** — guardrails blocks must have at least one guardrail defined within
 +  **A guardrail call cannot read both sides of a request** — all data paths in one call must be either `context.input.*` or `context.output.*`. A `suppressOutput` policy can read both sides, but not from the same call
 +  **Guardrails are non-deterministic** — the same content can score differently on separate calls, so a request near your threshold may be allowed once and denied the next time
-+  ** `suppressOutput` requires a guardrail condition** — its condition must consist solely of guardrail checks. It does not support standard Cedar or `temporal {…​}` conditions
++  **Output effects require a guardrail condition** — the condition of a `suppressOutput`, `interruptOutput`, or `redactOutput` policy must consist solely of guardrail checks. It does not support standard Cedar or `temporal {…​}` conditions
 +  **A `$`-JSONPath data path is not validated at creation** — neither its syntax nor its fit to your schema is checked. If it is the only path and it resolves to nothing, the request is denied rather than screened, and the denial names the unresolved path. If another path does resolve, the unresolved check is skipped silently. See [Passing context to your guardrail](#passing-context-to-your-guardrail) 
 
 **Note**  
 Under an **authorization** effect — `permit` or `forbid` — you **can** combine a guardrail with ordinary Cedar conditions in one policy. `when guardrails { E }` is equivalent to a plain `when { E }` whose body calls a guardrail; the `guardrails` tag documents intent rather than restricting the policy. Put the guardrail call in `when` and the request or principal conditions in `unless`. A single policy can carry a guardrail call, a Cedar condition, and a temporal condition this way — see [Combine a guardrail with request conditions](example-policies-guardrails.md#example-policies-guardrails-combined) and [Combine temporal, guardrail, and request conditions](example-policies-temporal.md#example-policies-temporal-mixed).  
- `suppressOutput` is the exception: its condition must consist solely of guardrail checks. For more information, see [Writing guardrails in policies](#defining-guardrails-in-policies).
+The output effects — `suppressOutput`, `interruptOutput`, and `redactOutput` — are the exception: their condition must consist solely of guardrail checks. For more information, see [Writing guardrails in policies](#defining-guardrails-in-policies).

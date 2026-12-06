@@ -152,7 +152,7 @@ You can also test your server using the MCP Inspector as described in [Local tes
 
 You can deploy your MCP server to AgentCore Runtime in one of two ways:
 +  **Direct code deployment** : The AgentCore CLI packages your code and dependencies, uploads them to Amazon S3, and AgentCore Runtime runs your server. You don’t need to build a container image, and AgentCore Runtime manages the runtime environment. For more information, see [direct code deployment](runtime-get-started-code-deploy.md).
-+  **Container image** : You build an ARM64 container image, push it to Amazon ECR, and create the agent runtime with the AWS CLI or an AWS SDK. You control the runtime environment, such as the base image and system packages.
++  **Container image** : You build a container image for the target CPU architecture (ARM64 by default, or x86\_64 on platform version V2), push it to Amazon ECR, and create the agent runtime with the AWS CLI or an AWS SDK. You control the runtime environment, such as the base image and system packages.
 
 Before you deploy with either option, set up an Amazon Cognito user pool for inbound authentication as described in [Set up Cognito user pool for authentication](#runtime-mcp-appendix-a). The user pool provides the OAuth tokens that clients use to call your deployed server.
 
@@ -233,6 +233,9 @@ COPY my_mcp_server.py .
 EXPOSE 8000
 CMD ["python", "my_mcp_server.py"]
 ```
+
+**Note**  
+This example builds for ARM64, the default CPU architecture. To build for x86\_64, replace `linux/arm64` with `linux/amd64` and set `cpuConfigurations` to `X86_64` when you create the agent runtime. For more information, see [CPU architecture](runtime-how-it-works.md#runtime-cpu-architecture).
 
 Build the image for ARM64 and push it to Amazon ECR:
 

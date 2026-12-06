@@ -495,6 +495,9 @@ If you are using [file system configurations](runtime-filesystem-configurations.
 
 When you connect Amazon Bedrock AgentCore Runtime or a built-in tool to a Virtual Private Cloud (VPC), it does not have internet access by default. By default, these resources can communicate only with resources inside the same VPC. If your runtime or tool requires access to both VPC resources and the internet, you must configure your VPC accordingly.
 
+**Note**  
+A Runtime that you create with the AgentCore CLI option `--containment private-vpc` does not use a NAT gateway. It runs in Strands Box in a private VPC that has no NAT gateway and no internet gateway. Its calls to the hosts that you allow leave through its Box gateway. For more information, see [Run the Runtime in a private VPC](runtime-get-started-box.md#runtime-get-started-box-containment).
+
 #### Internet access architecture
 <a name="agentcore-internet-architecture"></a>
 

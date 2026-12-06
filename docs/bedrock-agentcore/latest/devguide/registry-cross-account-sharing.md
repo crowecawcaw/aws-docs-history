@@ -22,6 +22,7 @@ Cross-account sharing has the following key characteristics:
 + RAM creates and manages the resource-based policy on your behalf—you select a managed permission to control which actions it grants.
 + The managed permission you select determines what the consumer can do (discover, publish, or administer).
 + Control-plane registry mutations (`UpdateRegistry`, `DeleteRegistry`) always remain with the owner—they cannot be delegated through RAM.
++ If the registry has a record visibility configuration, AWS Agent Registry evaluates each shared-account caller against the owner’s single configuration, using that caller’s own attributes. Only the owner’s account can read or change the configuration. For more information, see [Record visibility configurations within authorization](registry-record-visibility-evaluation.md#registry-record-visibility-authorization-layering).
 
 ## Prerequisites
 <a name="registry-cross-account-prerequisites"></a>
@@ -145,6 +146,8 @@ This permission grants the following actions to the account that you share with:
 
 **Tip**  
 We recommend the **Consumer** permission for typical sharing scenarios where the consumer account’s agents need to discover and invoke tools.
+
+A record visibility configuration doesn’t filter `GetRegistryRecord` or `ListRegistryRecords`. The **ReadOnly**, **Publisher**, and **Admin** permissions grant these reads, so they expose records regardless of what the record visibility configuration allows. If a record visibility configuration restricts what a shared account discovers, share with the **Consumer** permission. For more information, see [Restrict the read paths that a record visibility configuration doesn’t filter](registry-record-visibility-security.md#registry-record-visibility-security-paths).
 
 **Note**  
 If the consumer account manages records with AWS CloudFormation (`AWS::AgentRegistry::Registry` or `AWS::AgentRegistry::RegistryRecord`), use the **Publisher** or **Admin** permission. The CloudFormation handlers call `agent-registry:ListTagsForResource` on their create, read, update, and delete paths, and the **Consumer** permission does not grant that action.
@@ -292,7 +295,7 @@ After you accept a sharing invitation, permissions might take a short time to pr
 ## Access a shared registry
 <a name="registry-cross-account-access"></a>
 
-After the share is active (either through accepting an invitation or automatic organization-level acceptance), the consumer calls AWS Agent Registry APIs using their own credentials against the owner’s registry ARN. The specific operations available depend on the managed permission attached to the share.
+After the share is active (either through accepting an invitation or automatic organization-level acceptance), the consumer calls AWS Agent Registry APIs using their own credentials against the owner’s registry ARN. The specific operations available depend on the managed permission attached to the share. If the registry has a record visibility configuration, the discovery calls return only the approved records that the configuration allows for the consumer’s caller.
 
  **Example: Discover records as a consumer** 
 
@@ -392,7 +395,7 @@ These condition keys are evaluated only on operations that reference a specific 
 +  `CreateRegistryRecord`—the record does not exist yet at creation time, so there is no stored creator or source account to compare against.
 +  `SearchDiscoverableRegistryRecords`, `ListRegistryRecords`, and `ListDiscoverableRegistryRecords`—these operations return summaries for all matching records regardless of condition-key restrictions. The keys apply to individual record-read and record-write operations, not to search or list enumeration.
 
-If you need to keep records from other accounts entirely out of a consumer’s view, do not grant the search and list actions in the shared permission.
+If you need to keep records from other accounts entirely out of a consumer’s view, do not grant the search and list actions in the shared permission. To vary which approved records a shared account discovers, use a record visibility configuration that tests the caller’s account ID. For an example, see [Allow specific accounts, including a shared account](registry-record-visibility-examples.md#registry-record-visibility-examples-account).
 
 ### Example: Restrict access to records the consumer created
 <a name="registry-cross-account-condition-keys-example-creator"></a>
@@ -507,3 +510,4 @@ When you remove an account from the resource share, or delete the share, that ac
 | Consumer can call `list-discoverable-registry-records` but `search` or `batch-get` returns 403 | A customer-managed RAM permission is attached that grants only `ListDiscoverableRegistryRecords` without `SearchDiscoverableRegistryRecords` or `GetDiscoverableRegistryRecord`. | Verify which permission is attached using `aws ram list-resource-share-permissions --resource-share-arn …​`. Switch to an AWS managed permission (all four include list, search, and get), or update the customer-managed permission to include the missing actions. | 
 | After stopping sharing, the consumer can still access the registry briefly | Resource-based policy propagation has a short delay. | Wait approximately 30 seconds and retry. Access revocation is eventually consistent. | 
 |  `ram:CreateResourceShare` returns `AccessDeniedException`  | The owner’s IAM role is missing RAM permissions. | Attach `ram:CreateResourceShare` and `agent-registry:PutResourcePolicy` to the owner’s IAM role. | 
+| Consumer’s discovery calls succeed but return fewer records than expected, or none | The owner’s record visibility configuration doesn’t allow those records for the consumer’s caller. | Ask the registry owner to check the record visibility configuration against the caller’s account ID and attributes. See [Record visibility configurations](registry-troubleshooting.md#registry-troubleshooting-record-visibility) in Troubleshooting. | 

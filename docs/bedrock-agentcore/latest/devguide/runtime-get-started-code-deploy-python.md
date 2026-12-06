@@ -81,7 +81,7 @@ Package and deploy your agent using one of the following methods:
 
    You can also run `agentcore` with no arguments to open the interactive terminal UI, then choose **deploy** to watch deployment progress. For local testing, see [Get started with AgentCore Runtime using the AgentCore CLI](runtime-get-started-cli.md).
 
-1. To download a wheel that’s compatible with AgentCore Runtime, you use the uv pip `--python-platform` option. AgentCore Runtime supports only the **arm64** architecture. Run the following command, and replace `3.13` in `--python-version` with your Python version.
+1. To download a wheel that’s compatible with AgentCore Runtime, use the uv pip `--python-platform` option. By default, agent runtimes use the **arm64** architecture. On platform version V2, if your agent runtime uses x86\_64, use `x86_64-manylinux2014` instead of `aarch64-manylinux2014`. For more information, see [CPU architecture](runtime-how-it-works.md#runtime-cpu-architecture). Run the following command, and replace `3.13` in `--python-version` with your Python version.
 
    ```
    uv pip install \
@@ -112,7 +112,7 @@ The maximum size for a .zip deployment package for AgentCore Runtime is 250 MB (
 **Note**  
 The AgentCore Runtime needs permission to read the files in your deployment package. In Linux permissions octal notation, AgentCore Runtime needs 644 permissions for non-executable files (rw-r—​r--) and 755 permissions (rwxr-xr-x) for directories and executable files. In Linux and MacOS, use the `chmod` command to change file permissions on files and directories in your deployment package. For example, to give a non-executable file the correct permissions, run `chmod 644 <filepath>`. To change file permissions in Windows, see [Set, View, Change, or Remove Permissions on an Object](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc731667(v=ws.10)) in the Microsoft Windows documentation. If you don’t grant AgentCore Runtime the permissions it needs to access directories in your deployment package, AgentCore Runtime sets the permissions for those directories to 755 (rwxr-xr-x).
 
-   A ZIP archive containing Linux **arm64** dependencies needs to be uploaded to S3 as a pre-requisite to Create Agent Runtime. The below code requires the specified S3 bucket to already exist. To create a bucket, see [create\_bucket](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/s3/client/create_bucket.html) in the Boto3 documentation. Following boto3 code will upload .zip file archive to a s3 and create Amazon Bedrock AgentCore runtime.
+   Upload a ZIP archive containing Linux dependencies for the target CPU architecture (arm64 by default, or x86\_64 on platform version V2) to S3 as a prerequisite to creating an agent runtime. The following code requires the specified S3 bucket to already exist. To create a bucket, see [create\_bucket](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/s3/client/create_bucket.html) in the Boto3 documentation. The following boto3 code uploads the .zip file archive to S3 and creates an Amazon Bedrock AgentCore runtime:
 
    ```python
    import boto3
@@ -333,7 +333,7 @@ We recommend that you don’t include ` pycache ` folders in your agent’s depl
 
 If your function uses only pure Python packages and modules, you can use the `uv pip install` command to install your dependencies on any local build machine and create your .zip file. Many popular Python libraries, including NumPy and Pandas, are not pure Python and contain code written in C or C. When you add libraries containing C/C code to your deployment package, you must build your package correctly to make it compatible with the AgentCore Runtime execution environment.
 
-Most packages available on the Python Package Index ( [PyPI](https://pypi.org/) ) are available as "wheels" (.whl files). A .whl file is a type of ZIP file which contains a built distribution with pre-compiled binaries for a particular operating system and instruction set architecture. To make your deployment package compatible with Amazon Bedrock AgentCore Runtime, you install the wheel for Linux operating systems and **arm64** instruction set architecture.
+Most packages available on the Python Package Index ( [PyPI](https://pypi.org/) ) are available as "wheels" (.whl files). A .whl file is a type of ZIP file which contains a built distribution with pre-compiled binaries for a particular operating system and instruction set architecture. To make your deployment package compatible with Amazon Bedrock AgentCore Runtime, you install the wheel for Linux operating systems and the instruction set architecture that matches your agent runtime’s CPU configuration (**arm64** by default, or **x86\_64** on platform version V2).
 
 Some packages may only be available as source distributions. For these packages, you need to compile and build the C/C\+\+ components yourself.
 
@@ -348,6 +348,6 @@ To see what distributions are available for your required package, do the follow
 ### Working with source distributions
 <a name="concept-source-distributions"></a>
 
-If your package is only available as a source distribution, you need to build the C/C\+\+ libraries yourself. To make your package compatible with the Amazon Bedrock AgentCore Runtime execution environment, you need to build it in an environment that uses the same Amazon Linux operating system with **arm64** instruction set. You can do this by building your package in an Amazon Elastic Compute Cloud (Amazon EC2) Linux instance.
+If your package is only available as a source distribution, build the C/C\+\+ libraries yourself. To make your package compatible with the Amazon Bedrock AgentCore Runtime execution environment, build it in a matching environment. Use the same Amazon Linux operating system and instruction set as your agent runtime (arm64 by default, or x86\_64 on platform version V2). You can build your package in an Amazon Elastic Compute Cloud (Amazon EC2) Linux instance with the matching architecture.
 
 To learn how to launch and connect to an Amazon EC2 Linux instance, see [Get started with Amazon EC2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EC2_GetStarted.html) in the *Amazon EC2 User Guide*.

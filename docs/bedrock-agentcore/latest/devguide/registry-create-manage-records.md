@@ -260,6 +260,8 @@ print(f"Status: {response['status']}")  # CREATING
 **Note**  
 In the `agent-registry` namespace, `name` is the unique key within a registry (`name` \+ `recordVersion` combined must be unique). Use `displayName` for the human-readable label. The `descriptors` structure is flat and keyed by primary descriptor type (`mcpServer`, `a2aAgentCard`, `agentSkillsDefinition`, `custom`); the previous `inlineContent`/`schemaVersion` fields are renamed to `data`/`dataSchemaVersion`.
 
+Because only `name` and `recordVersion` together are unique, several records can share a `name`, and a deleted record’s name can be reused. To select one specific record in a record visibility configuration, test its `recordId` instead. For more information, see [Record ID field](registry-record-visibility-fields.md#registry-record-visibility-record-id).
+
 To create a skill record with a skill package or with a source in Amazon S3 or GitHub, see [Upload a skill package](registry-skill-package-upload.md), [Synchronize a skill from Amazon S3](registry-skill-sync-s3.md), and [Synchronize a skill from GitHub](registry-skill-sync-github.md).
 
 ## List registry records
@@ -451,6 +453,8 @@ print(f"Version: {response['recordVersion']}")
 ## Update a registry record
 <a name="registry-update-record"></a>
 
+If the registry has a record visibility configuration, the configuration keeps evaluating the approved revision’s name and custom metadata while you edit. A change to these values affects who discovers the record only after the edited revision is approved. For more information, see [Dual-revision behavior](registry-record-lifecycle.md#registry-dual-revision).
+
 ### Console
 <a name="registry-update-record-console"></a>
 
@@ -591,6 +595,8 @@ To replace or remove a skill package, or to change or synchronize a skill’s so
 
 ## Submit a record for approval
 <a name="registry-submit-record"></a>
+
+If the registry has a record visibility configuration, approving a revision publishes its custom metadata values, which can change who discovers the record. With auto-approval, submitting a record publishes those values without review. For more information, see [Control who can label and approve records](registry-record-visibility-security.md#registry-record-visibility-security-labels).
 
 ### Console
 <a name="registry-submit-record-console"></a>

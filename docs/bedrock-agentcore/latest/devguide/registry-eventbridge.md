@@ -22,6 +22,12 @@
 |  `Registry Record State changed to Approved`  | Record transitions to `APPROVED`  | 
 |  `Registry Record State changed to Rejected`  | Record transitions to `REJECTED`  | 
 |  `Registry Record State changed to Deprecated`  | Record transitions to `DEPRECATED`  | 
+ **Registry-record quarantine events.** Emitted when a record reaches `QUARANTINED`. `Resources` is the full record ARN; `detail` contains `registryRecordId`, `registryId`, and `quarantineStatus`. The quarantine reason is not included. For more information, see [Quarantining workloads](registry-quarantining-records.md).  
+
+
+| Detail type | Trigger | 
+| --- | --- | 
+|  `Registry Record Quarantine Status changed to Quarantined`  | Record reaches `QUARANTINED`  | 
  **Registry events.** Emitted on registry provisioning and lifecycle transitions. `Resources` is the full registry ARN; `detail` contains `registryId` and `registryName` (present when the registry has a name).  
 
 

@@ -66,7 +66,11 @@ For workload identities created on your behalf by AgentCore Runtime or Gateway, 
 **Important**  
 Prior to your application calling the `CompleteResourceTokenAuth` API, your application must verify that the current user has an active, valid session with your application. By doing so your application can associate the intended user with the Authorization session. Furthermore, if you have a backend service that your application depends on, you can move the code that calls `CompleteResourceTokenAuth` API to your backend, and have your application forward the inbound identity provider OAuth token or `user_id` to your backend.
 
-   Sample application code:
+   Sample application code:  
+**Example**  
+
+------
+#### [ Python ]
 
    ```
    def _handle_3lo_callback(self, request: Request) -> JSONResponse:
@@ -100,6 +104,55 @@ Prior to your application calling the `CompleteResourceTokenAuth` API, your appl
    
        return JSONResponse(status_code=200, content={"message": "OAuth2 3LO flow completed successfully"})
    ```
+
+------
+#### [ Rust ]
+
+   The following handler is a route of an `axum` application whose state is an `IdentityClient`.
+
+   ```rust
+   use std::collections::HashMap;
+   
+   use aws_sdk_bedrockagentcore::types::UserIdentifier;
+   use axum::{
+       extract::{Query, State},
+       http::{HeaderMap, StatusCode},
+   };
+   use bedrock_agentcore::identity::IdentityClient;
+   
+   // Returns the user ID of the active session of your application, read from the
+   // session cookie of the browser.
+   fn validate_session_cookies(headers: &HeaderMap) -> Option<String> {
+       todo!("validate the session cookie in `headers` and return its user ID")
+   }
+   
+   async fn handle_3lo_callback(
+       State(identity): State<IdentityClient>,
+       Query(query): Query<HashMap<String, String>>,
+       headers: HeaderMap,
+   ) -> (StatusCode, &'static str) {
+       let Some(session_id) = query.get("session_id") else {
+           return (StatusCode::BAD_REQUEST, "missing session_id query parameter");
+       };
+       let Some(user_id) = validate_session_cookies(&headers) else {
+           return (StatusCode::UNAUTHORIZED, "no active session");
+       };
+   
+       let result = identity
+           .data_plane()
+           .complete_resource_token_auth()
+           .session_uri(session_id)
+           .user_identifier(UserIdentifier::UserId(user_id))
+           .send()
+           .await;
+       match result {
+           Ok(_) => (StatusCode::OK, "OAuth2 3LO flow completed successfully"),
+           Err(_) => (StatusCode::INTERNAL_SERVER_ERROR, "Internal Server Error"),
+       }
+   }
+   ```
+
+------
 
 1.  **Test** – Once you have completed the setup, you are ready to test the integration. Start by calling `GetResourceOauth2Token` and in your browser go to the Authorization URL that is returned. After completing the authorization at the OAuth 2.0 resource provider, you should see the browser redirect back to your application URL and invoke the `CompleteResourceTokenAuth` API. Once the application returns a valid response, your agent application will be able to retrieve the OAuth 2.0 access tokens that were originally requested for the user. These tokens can be fetched by calling the `GetResourceOauth2Token` API.
 

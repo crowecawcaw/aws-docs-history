@@ -37,6 +37,11 @@ A builder who is new to the registry doesn’t yet know what’s available and c
 
 A builder submits a new MCP server record to the registry. The submission triggers an Amazon EventBridge notification that kicks off the organization’s standard review pipeline. The automated pipeline checks that the server definition includes complete tool descriptions, that input schemas are properly defined, and that the server meets the organization’s security requirements. The review finds that several tool descriptions are missing required fields. The curator rejects the record with a detailed reason, and the builder receives feedback on what to fix before resubmitting.
 
+## Show different teams different tools from one registry
+<a name="registry-usecase-entitlement-discovery"></a>
+
+An organization keeps all of its MCP servers in one registry. A few servers call finance systems and must be visible only to the finance team. The administrator declares a `department` field in the registry’s custom metadata schema, and curators approve each finance server with `department` set to `finance`. A record visibility configuration then returns finance-labeled records only to callers whose `department` principal tag is `finance`. Builders in other departments search the same registry and don’t see the finance servers. For more information, see [Entitlement-based discovery in AWS Agent Registry](registry-record-visibility.md).
+
 ## Keep registry records synchronized with live servers
 <a name="registry-usecase-sync-records"></a>
 

@@ -42,6 +42,8 @@ This setting applies only to MCP targets. For HTTP and inference targets, see [S
 
 When response streaming is enabled and the client sends a request with `Accept: text/event-stream`, the gateway returns an SSE stream instead of a single JSON response. Events are delivered as they are received from the MCP server target.
 
+If output policies apply to the tool’s action, the gateway evaluates the tool result before it forwards the result. Other messages, such as progress notifications, pass through as they arrive. For more information, see [How the gateway screens an MCP tool response](policy-guardrails-streaming.md#policy-guardrails-streaming-mcp).
+
 The SSE stream can include the following event types:
 
 

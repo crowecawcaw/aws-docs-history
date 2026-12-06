@@ -1,6 +1,6 @@
 
 
-# Web Search Tool
+# Getting ranked web search results with the Web Search Tool connector
 
 AI agents are transforming how organizations interact with information, but they face a fundamental limitation: their knowledge is frozen at training time. When a user asks about today’s stock prices or a software release that shipped an hour ago, an agent relying solely on its training data cannot provide accurate answers.
 
@@ -15,24 +15,20 @@ To search the web directly from your code without a gateway, use [AgentCore Web 
 The following sections walk through the key capabilities, the architecture of the purpose-built web index, privacy guarantees, use cases, and how to set up Web Search Tool.
 
 **Topics**
-+ [Key capabilities](#gateway-target-connector-web-search-tool-key-capabilities)
-+ [Purpose-built web index](#gateway-target-connector-web-search-tool-web-index)
-+ [Private by design](#gateway-target-connector-web-search-tool-privacy)
-+ [How it works](#gateway-target-connector-web-search-tool-how-it-works)
-+ [Use cases](#gateway-target-connector-web-search-tool-use-cases)
-+ [Set up Web Search Tool](#gateway-target-connector-web-search-tool-setup)
-+ [Use with a harness](#gateway-target-connector-web-search-tool-harness)
-+ [Use Web Search Tool with Claude](#gateway-target-connector-web-search-tool-claude)
-+ [Configure domain filtering](#gateway-target-connector-web-search-tool-domain-filtering)
-+ [Configure the Gateway Service Role](#gateway-target-connector-web-search-tool-service-role)
-+ [Input schema](#gateway-target-connector-web-search-tool-input-schema)
-+ [Response format](#gateway-target-connector-web-search-tool-response-format)
-+ [Free monthly queries](#gateway-target-connector-web-search-tool-free-queries)
-+ [Availability](#gateway-target-connector-web-search-tool-availability)
-+ [Acceptable use](#gateway-target-connector-web-search-tool-acceptable-use)
++ [Overview](#gateway-target-connector-web-search-tool-overview)
++ [Setting up Web Search Tool](#gateway-target-connector-web-search-tool-setup)
++ [Web Search Tool reference](#gateway-target-connector-web-search-tool-reference)
++ [Availability and acceptable use](#gateway-target-connector-web-search-tool-availability-use)
 
-## Key capabilities
+## Overview
+<a name="gateway-target-connector-web-search-tool-overview"></a>
+
+The following sections describe what Web Search Tool does, how it keeps your data private, how it works, and when to use it.
+
+### Key capabilities
 <a name="gateway-target-connector-web-search-tool-key-capabilities"></a>
+
+The Web Search Tool connector provides these capabilities:
 +  **Up-to-date information access** — Retrieve current web results with titles, URLs, snippets, and publication dates to ground agent responses in up-to-date information.
 +  **Zero infrastructure management** — No third-party search APIs to provision or scaling to configure. The Gateway exposes web search as a standard MCP tool automatically.
 +  **Framework agnostic** — Works with Strands Agents, LangChain, LangGraph, CrewAI, or any MCP-compatible client through the standard Model Context Protocol.
@@ -41,7 +37,7 @@ The following sections walk through the key capabilities, the architecture of th
 +  **Knowledge graph for high-confidence facts** — Grounds entities and their relationships to provide factual answers rather than leaving the model to infer them from extracted page text.
 +  **Semantic snippet extraction** — Pulls semantically relevant passages from each web page, optimized for a model’s context window, rather than returning raw HTML or full pages.
 
-## Purpose-built web index
+### Purpose-built web index
 <a name="gateway-target-connector-web-search-tool-web-index"></a>
 
 Many solutions that add web search to an agent are wrappers over a third-party search engine. Web Search Tool on Amazon Bedrock AgentCore is different — it is backed by a web index that Amazon builds and operates directly.
@@ -58,7 +54,7 @@ Web Search Tool includes a built-in knowledge graph that grounds entities and th
  **Semantic snippet extraction optimized for model context**   
 Rather than handing the model a raw HTML dump or a full page, the tool performs semantically relevant snippet extraction. It pulls the passages from each web page that actually bear on the query and returns them in a form optimized for a model’s context window. The result is denser, more relevant context per token — the model sees the parts that matter and spends fewer tokens on boilerplate and navigation chrome, which helps improve the precision of cited answers.
 
-## Private by design
+### Private by design
 <a name="gateway-target-connector-web-search-tool-privacy"></a>
 
 For many enterprises, the question that stalls a web search rollout isn’t "does it work" — it’s "where do my users' queries go, and what happens to them?" Web Search Tool is built so those answers are straightforward.
@@ -66,10 +62,12 @@ For many enterprises, the question that stalls a web search rollout isn’t "doe
  **Queries never leave AWS **   
 When your agent issues a search, the query is served entirely within AWS infrastructure. Customer queries are not sent to a third-party search engine or routed outside AWS. The Gateway authenticates to the AWS-owned connector and routes the request internally, so the data path stays inside AWS end to end. For teams with data egress concerns, this removes an entire category of review.
 
-## How it works
+### How it works
 <a name="gateway-target-connector-web-search-tool-how-it-works"></a>
 
 The Web Search Tool is a built-in **connector**. The Gateway handles schema management, parameter governance, endpoint resolution, and service authentication.
+
+A Web Search Tool request moves through these stages:
 
 1.  **Gateway setup** — Create a Gateway and add a Web Search Tool target using `connectorId: "web-search"`. The Gateway snapshots the tool schema and provisions the integration.
 
@@ -81,24 +79,26 @@ The Web Search Tool is a built-in **connector**. The Gateway handles schema mana
 
 1.  **Grounded response** — Your agent uses the results to compose a response with cited sources.
 
-## Use cases
+### Use cases
 <a name="gateway-target-connector-web-search-tool-use-cases"></a>
+
+Common use cases include:
 +  **Up-to-date research** — Answer questions about current events, stock prices, or recent announcements by searching the web and synthesizing results with source citations.
 +  **Fact-checking** — Verify claims in documents by searching for primary sources and confirming or correcting figures using knowledge graph-backed factual answers.
 +  **Competitive intelligence** — Monitor competitor announcements, product launches, or pricing changes from public web sources.
 +  **Stale knowledge elimination** — Give agents access to information published after their training cutoff, such as new software releases, policy changes, or breaking developments.
 
-## Set up Web Search Tool
+## Setting up Web Search Tool
 <a name="gateway-target-connector-web-search-tool-setup"></a>
 
 For instructions on how to create a Gateway Target with the Web Search Tool connector configuration, including setup examples using the Python SDK and CLI, see [Set up Web Search Tool](gateway-add-target-api-target-config.md#gateway-add-target-api-connector-web-search-setup) in the target configuration guide.
 
-## Use with a harness
+### Using with a harness
 <a name="gateway-target-connector-web-search-tool-harness"></a>
 
 To give an [AgentCore harness](harness.md) web search capability, attach the gateway that you created in Set up Web Search Tool to the harness as an `agentcore_gateway` tool. The harness execution role requires the `bedrock-agentcore:InvokeGateway` permission on the gateway ARN. For the end-to-end walkthrough, see [Tools](harness-tools.md) in the harness documentation.
 
-## Use Web Search Tool with Claude
+### Using Web Search Tool with Claude
 <a name="gateway-target-connector-web-search-tool-claude"></a>
 
 Add Web Search Tool to Claude when you want Claude to answer with current, cited web results through a gateway in your own AWS account. Claude connects to the gateway as a custom connector.
@@ -181,7 +181,7 @@ Connector version `1.3.0` adds the tool annotations that Claude uses. Targets th
 
 The citation requirements in [Acceptable use](#gateway-target-connector-web-search-tool-acceptable-use) apply to answers that Claude shows to your users.
 
-## Configure domain filtering
+### Configuring domain filtering
 <a name="gateway-target-connector-web-search-tool-domain-filtering"></a>
 
 Web Search Tool supports 2 layers of filtering that compose on every request:
@@ -198,15 +198,20 @@ Request-level filters cannot override the target-level exclude list or expand re
 
 For configuration examples and details, see [Configure domain filtering](gateway-add-target-api-target-config.md#gateway-add-target-api-connector-web-search-domain-filtering) in the target configuration guide.
 
-## Configure the Gateway Service Role
+### Configuring the Gateway service role
 <a name="gateway-target-connector-web-search-tool-service-role"></a>
 
 The Gateway needs a service role that allows the AgentCore service to perform actions on your behalf. For the required IAM permissions and policy configuration, see [Configure the Gateway Service Role](gateway-add-target-api-target-config.md#gateway-add-target-api-connector-web-search-service-role) in the target configuration guide.
 
-## Input schema
+## Web Search Tool reference
+<a name="gateway-target-connector-web-search-tool-reference"></a>
+
+The following sections describe the Web Search Tool’s input schema and response format.
+
+### Input schema
 <a name="gateway-target-connector-web-search-tool-input-schema"></a>
 
-The Web Search Tool accepts the following input schema when invoked through `tools/call`. The `filters` field is available only when the target is pinned to connector version `1.2.0` or later. On earlier versions, the schema exposes only `query` and `maxResults`.
+The `filters` field is available only when the target is pinned to connector version `1.2.0` or later. On earlier versions, the schema exposes only `query` and `maxResults`. The Web Search Tool accepts the following input schema when invoked through `tools/call`:
 
 ```json
 {
@@ -274,7 +279,7 @@ The Web Search Tool accepts the following input schema when invoked through `too
 |  `filters.publishedDateFilter.from`  | string | No | Earliest publication date, ISO-8601 UTC. | 
 |  `filters.publishedDateFilter.to`  | string | No | Latest publication date, ISO-8601 UTC. | 
 
-## Response format
+### Response format
 <a name="gateway-target-connector-web-search-tool-response-format"></a>
 
 The Web Search Tool returns results in the following MCP-compliant format:
@@ -299,10 +304,17 @@ The Web Search Tool returns results in the following MCP-compliant format:
 |  `title`  | string | No | Title of the source webpage | 
 |  `publishedDate`  | string | No | Publication date of the result | 
 
-## Free monthly queries
+## Availability and acceptable use
+<a name="gateway-target-connector-web-search-tool-availability-use"></a>
+
+The following sections describe the free monthly query allowance, where Web Search Tool is available, and the requirements for using it.
+
+### Free monthly queries
 <a name="gateway-target-connector-web-search-tool-free-queries"></a>
 
 With web search, you get free queries every month. For more information about the number of free queries and the price after them, see [Amazon Bedrock AgentCore pricing](https://aws.amazon.com/bedrock/agentcore/pricing/).
+
+The following rules apply to the free queries:
 + The free queries apply automatically to every AWS account. You don’t need to turn anything on.
 + The Web Search Tool and the Web Search API share the free queries.
 + The free queries are shared across all AWS Regions where web search is available, except AWS GovCloud (US). For example, queries that your agents make in US East (N. Virginia) and Europe (Ireland) count against the same monthly amount.
@@ -314,7 +326,7 @@ To see your usage, open the [AWS Billing and Cost Management console](https://co
 
  AWS may limit free usage for any account to prevent fraud or abuse.
 
-## Availability
+### Availability
 <a name="gateway-target-connector-web-search-tool-availability"></a>
 
 The Web Search Tool connector is available in the following AWS Regions:
@@ -328,7 +340,7 @@ The Web Search Tool connector is available in the following AWS Regions:
 
 Because Amazon operates the full search stack, improvements to freshness, coverage, relevance, and snippet quality flow to your agents automatically through the same managed connector. No version upgrades or migrations are needed on your side.
 
-## Acceptable use
+### Acceptable use
 <a name="gateway-target-connector-web-search-tool-acceptable-use"></a>
 
 If you use Web Search Tool, you are responsible for your use, and any use by your end users, of content retrieved from Web Search Tool ("Search Results"). You must retain and display the source citations and links provided with each Search Result in any output you surface to your end users that uses the Search Result. You may not use Web Search Tool to (a) extract, store, or reproduce content from Search Results in bulk, or (b) build or populate a competing index or database.

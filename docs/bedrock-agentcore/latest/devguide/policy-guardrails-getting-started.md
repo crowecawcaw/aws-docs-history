@@ -404,6 +404,8 @@ Expected blocked result (`forbid` \+ `ACTIVE`):
 |  `permit`  | Allow only requests below the threshold | 
 |  `suppressOutput`  | Block the model’s response (output phase) when it exceeds the threshold | 
 
+This guide uses a runtime target. For the effects that apply only to inference and MCP targets, `interruptOutput`, `redactOutput`, and `redactInput`, see [Effects for guardrails](policy-guardrails-in-policies.md#effects-for-guardrails).
+
 ## Step 8: Clean up
 <a name="policy-guardrails-getting-started-cleanup"></a>
 

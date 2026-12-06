@@ -51,6 +51,6 @@ The following topics describe how to invoke your AgentCore gateway:
 + [Receive progress notifications from your AgentCore gateway](gateway-mcp-progress.md)
 + [Receive logging messages from your AgentCore gateway](gateway-mcp-logging.md)
 + [Use sampling with your AgentCore gateway](gateway-mcp-sampling.md)
-+ [Use tasks with your AgentCore gateway](gateway-mcp-tasks.md)
++ [Using tasks with your AgentCore gateway](gateway-mcp-tasks.md)
 + [Search for tools in your AgentCore gateway with a natural language query](gateway-using-mcp-semantic-search.md)
 + [Create an agent that uses your AgentCore gateway](gateway-agent-integration.md)

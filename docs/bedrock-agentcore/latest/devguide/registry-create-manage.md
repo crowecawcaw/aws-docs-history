@@ -53,6 +53,8 @@
 
 The registry status starts as **Creating** and transitions to **Ready** when provisioning completes.
 
+The console can’t set a record visibility configuration when it creates a registry. To add one, wait until the registry is **Ready**, and then define the configuration in the **Record visibility configuration** section of the registry details page. For instructions, see [Add or replace a configuration in the console](registry-record-visibility-configure.md#registry-record-visibility-configure-console).
+
 **Important**  
 Auto-approved records skip human review and become discoverable as soon as they’re submitted. If you enable auto-approval, use compensating controls such as the following:  
 Restrict who has permission to submit records, for example by limiting access to the `SubmitRegistryRecordForApproval` action.
@@ -145,6 +147,11 @@ aws bedrock-agentcore-control create-registry \
 
 **Note**  
 You can only set the `--encryption-configuration` parameter during registry creation. You cannot change the KMS key after the registry is created. If you omit this parameter, the registry uses an AWS owned key by default.
+
+#### Registry with a record visibility configuration
+<a name="_registry_with_a_record_visibility_configuration"></a>
+
+To create a registry with a record visibility configuration, add `--record-visibility-configuration file://configuration.json` to the `aws agent-registry-control create-registry` command. For the required permissions and an example, see [Add or replace a configuration](registry-record-visibility-configure.md#registry-record-visibility-configure-api).
 
 ### AWS SDK
 <a name="registry-create-sdk"></a>
@@ -253,6 +260,11 @@ response = client.create_registry(
 )
 print(response['registryArn'])
 ```
+
+#### Registry with a record visibility configuration
+<a name="_registry_with_a_record_visibility_configuration_2"></a>
+
+To create a registry with a record visibility configuration, pass the configuration document’s text as a string in `recordVisibilityConfiguration` to `create_registry` on the `agent-registry-control` client. For the required permissions and an example, see [Add or replace a configuration](registry-record-visibility-configure.md#registry-record-visibility-configure-api).
 
 ## List registries
 <a name="registry-list"></a>
@@ -415,6 +427,8 @@ aws bedrock-agentcore-control get-registry \
   --region us-east-1
 ```
 
+If the registry has a record visibility configuration, or a configuration change is pending, the response includes `recordVisibilityConfigurationState`. It shows the `current` configuration and its revision, and any `pending` change. Only the registry owner’s account receives `recordVisibilityConfigurationState`. For more information, see [Check the configuration state](registry-record-visibility-configure.md#registry-record-visibility-configure-state).
+
 ### AWS SDK
 <a name="registry-view-sdk"></a>
 
@@ -500,6 +514,8 @@ Turning on auto-approval removes human review for new records, so put compensati
 **Note**  
 The inbound authorization type (IAM or JWT) and the JWT discovery URL cannot be changed after the registry is created. For JWT-authorized registries, you can only update the authorizer configuration (allowed clients, audiences, scopes, custom claims).
 
+The **Edit registry** page doesn’t change the record visibility configuration. To define, edit, or remove the configuration, use the **Record visibility configuration** section of the registry details page. For instructions, see [Add or replace a configuration in the console](registry-record-visibility-configure.md#registry-record-visibility-configure-console).
+
 ### AWS CLI
 <a name="registry-update-cli"></a>
 
@@ -518,6 +534,8 @@ aws bedrock-agentcore-control update-registry \
   --description '{"optionalValue": "Updated description"}' \
   --region us-east-1
 ```
+
+To replace or remove a record visibility configuration, include `--record-visibility-configuration` in the `aws agent-registry-control update-registry` command. Omit it to keep the current configuration, except when you retry a failed configuration update. For the request format, permissions, and revision preconditions, see [Add or replace a configuration](registry-record-visibility-configure.md#registry-record-visibility-configure-api).
 
 ### AWS SDK
 <a name="registry-update-sdk"></a>

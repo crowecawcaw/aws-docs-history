@@ -265,7 +265,7 @@ The following example creates a rate limit with three dimension keys that limits
 ## Create a connection rate limit
 <a name="gateway-rate-limits-examples-connection"></a>
 
-The following example creates a connection rate limit per model. This limits the number of concurrent in-flight requests to each model, which is useful for protecting targets that have limited concurrency capacity.
+The following example creates a connection rate limit per model. This limits the requests started each second plus the requests still in flight for each model, which is useful for protecting targets that have limited concurrency capacity.
 
 **Example**  
 

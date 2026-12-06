@@ -62,6 +62,45 @@ Components:
 
 IAM principals have an `id` attribute containing the caller’s IAM ARN. You can use pattern matching on this attribute to implement account-based or role-based access control.
 
+### Agent and workload identity in policies (Preview)
+<a name="policy-principal-origin-identity"></a>
+
+**Note**  
+Agent and workload identity is in preview release for AWS Identity and Access Management (IAM) and is subject to change.
+
+An IAM principal has an `originIdentity` attribute when the caller’s IAM session carries an origin identity. The origin identity is the user or workload that the request originates from. For how an IAM session gets an origin identity, see [Agent and workload identity in IAM for agents (preview)](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/understanding-agent-identities.html#iam-workload-identity).
+
+The gateway passes the values of the session’s `aws:OriginIdentity/Subject`, `aws:OriginIdentity/SubjectType`, and `aws:OriginIdentity/Issuer` condition keys to the policy engine as the fields of `originIdentity`:
+
+ `subject`   
+The user or workload, such as `spiffe://example.com/agents/refunds/refund-agent`.
+
+ `subjectType`   
+ `user` or `workload`, in lowercase. Cedar string comparisons are case sensitive, and a comparison with `"WORKLOAD"` never matches.
+
+ `issuer`   
+The issuer of the identity, such as an IAM workload identity provider ARN or the issuer URL of a user’s identity provider.
+
+The attribute is absent for OAuth callers and for IAM callers whose sessions do not carry an origin identity. Therefore, test the attribute with `has` before you read one of its fields. Because a `subject` value is unique only within its `issuer`, match the `issuer` and `subject` fields together when you identify a workload:
+
+```cedar
+permit(
+  principal is AgentCore::IamEntity,
+  action == AgentCore::Action::"RefundTool___process_refund",
+  resource == AgentCore::Gateway::"arn:aws:bedrock-agentcore:us-west-2:123456789012:gateway/refund-gateway"
+)
+when {
+  principal has originIdentity &&
+  principal.originIdentity.subjectType == "workload" &&
+  principal.originIdentity.issuer == "arn:aws:iam::123456789012:workload-identity-provider/example" &&
+  principal.originIdentity.subject like "spiffe://example.com/agents/refunds/*"
+};
+```
+
+The policy engine does not normalize the case or format of `subject` and `issuer` before it compares them.
+
+The `id` attribute still contains the caller’s IAM ARN, and you can match the ARN and the origin identity independently.
+
 ## Action
 <a name="policy-action"></a>
 

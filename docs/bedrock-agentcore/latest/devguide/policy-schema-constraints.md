@@ -25,6 +25,7 @@ The principal type depends on the authentication method configured for your Agen
 + Used for IAM-authenticated gateways (AWS\_IAM authorizer)
 + Has an `id` attribute containing the caller’s IAM ARN
 + Use pattern matching on `principal.id` for access control
++ Has an optional `originIdentity` attribute when the caller’s IAM session carries an origin identity (Preview). For its fields, see [Agent and workload identity in policies](policy-scope.md#policy-principal-origin-identity).
 
 ## Resource Type
 <a name="policy-resource-type"></a>

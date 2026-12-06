@@ -91,6 +91,8 @@ agentcore create \
 
 The CDK application uploads the container source and uses AWS CodeBuild to build the image and push it to Amazon ECR during deployment. You need a running Docker, Podman, or Finch engine only when testing this container locally with `agentcore dev`.
 
+To run the agent in Strands Box, use a Box template such as `agent-python-strands-box-container`. For more information about Strands Box, see [Get started with Strands Box on AgentCore Runtime](runtime-get-started-box.md).
+
 ### Choose a Runtime model provider
 <a name="agentcore-get-started-cli-model-providers"></a>
 
@@ -274,7 +276,7 @@ Deep dives for the capabilities you can attach:
 +  [AgentCore Evaluations](evaluations.md) – automated assessment of how well your agents and tools perform tasks
 +  [AgentCore Optimization](optimization.md) – continuous agent improvement with Insights, recommendations, and A/B tests
 +  [AgentCore VPC](agentcore-vpc.md) – run agents inside your VPC
-+  [AgentCore Payments](payments.md) – microtransaction payments for agents via x402
++  [AgentCore payments](payments.md) – agent payments for paid resources over x402 and MPP, and agentic commerce payments through Amazon Pay, Stripe, and PayPal
 
 ## View logs and traces
 <a name="agentcore-get-started-cli-logs"></a>
@@ -323,6 +325,8 @@ agentcore deploy --yes
 ```
 
  `remove all` removes every resource from the project specification. The follow-up deploy detects the empty state and tears down the project’s deployed stack. The `--yes` option confirms the teardown without an interactive prompt.
+
+For a project that runs in Strands Box, also check for the log groups that the deploy keeps and, if you created the project with `--containment private-vpc`, the network resources that it keeps. For instructions, see [Clean up](runtime-get-started-box.md#runtime-get-started-box-clean-up) in the Strands Box tutorial.
 
 ## Next steps
 <a name="agentcore-get-started-cli-next-steps"></a>

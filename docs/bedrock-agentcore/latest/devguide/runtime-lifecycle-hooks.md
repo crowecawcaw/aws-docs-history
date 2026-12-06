@@ -237,6 +237,61 @@ const app = new BedrockAgentCoreApp({
 app.run()
 ```
 
+```rust
+use std::io::Read;
+
+use bedrock_agentcore::runtime::{BedrockAgentCoreApp, WarmupHook};
+use serde_json::{Value, json};
+
+type BoxError = Box<dyn std::error::Error + Send + Sync>;
+
+// Files that each session reads when it starts.
+const STARTUP_FILES: [&str; 2] = ["/app/models/tokenizer.json", "/app/config/agent.json"];
+
+fn load_shared_state() {
+    // Load what every session needs into memory, such as model weights and caches.
+}
+
+fn read_startup_files() -> std::io::Result<()> {
+    // Read the files that a session reads when it starts, so that new
+    // sessions can use them faster.
+    let mut buffer = vec![0; 1024 * 1024];
+    for path in STARTUP_FILES {
+        let mut file = std::fs::File::open(path)?;
+        while file.read(&mut buffer)? > 0 {}
+    }
+    Ok(())
+}
+
+// Runs for the warmup type `memory`. The app responds only after the work is done.
+async fn warm_memory() -> Result<(), BoxError> {
+    // Run the work on the blocking thread pool so that /ping keeps answering.
+    tokio::task::spawn_blocking(load_shared_state).await?;
+    Ok(())
+}
+
+// Runs for the warmup type `disk`.
+async fn warm_disk() -> Result<(), BoxError> {
+    tokio::task::spawn_blocking(read_startup_files).await??;
+    Ok(())
+}
+
+async fn invoke(payload: Value) -> Result<Value, std::convert::Infallible> {
+    // Per-request work runs here on every session.
+    Ok(json!({ "response": payload["prompt"] }))
+}
+
+#[tokio::main]
+async fn main() -> Result<(), bedrock_agentcore::Error> {
+    BedrockAgentCoreApp::builder()
+        .invocation(invoke)
+        .warmup_hook(WarmupHook::new("/warmup").memory(warm_memory).disk(warm_disk))
+        .build()?
+        .run()
+        .await
+}
+```
+
 The path that you give the SDK, and the port if you set one, must match `httpPost` in `hooksConfiguration`. If a handler fails, the warmup call fails, and so does the create or update.
 
 ## View hook logs

@@ -5,7 +5,7 @@
 **Migration Now Open**  
  AWS Agent Registry has launched under the new `agent-registry` namespace. Support for the public preview `bedrock-agentcore` namespace will be discontinued on October 30, 2026. For migration instructions, see [Comprehensive registry migration guide](registry-faq.md).
 
-As a consumer, you can search a registry’s approved records using the `SearchDiscoverableRegistryRecords` data-plane API. The API accepts a natural language query or exact terms, ranks records with the search type that you choose (keyword, semantic, or hybrid search, which combines the two), and returns results limited to records whose latest revision has status **Approved**. You can page through the results with `nextToken`. Records in **Draft**, **Pending approval**, **Rejected**, or **Deprecated** status are not returned. To browse the catalog without a query, use `ListDiscoverableRegistryRecords` and `BatchGetDiscoverableRegistryRecord` instead — see [Browse approved records](registry-browse-records.md).
+As a consumer, you can search a registry’s approved records using the `SearchDiscoverableRegistryRecords` data-plane API. The API accepts a natural language query or exact terms and ranks records with the search type that you choose (keyword, semantic, or hybrid search, which combines the two). It returns results from records that have an approved revision. Each result shows that approved revision. You can page through the results with `nextToken`. A newer revision in **Draft**, **Pending approval**, or **Rejected** status doesn’t replace the approved revision, and deprecated records aren’t returned. To browse the catalog without a query, use `ListDiscoverableRegistryRecords` and `BatchGetDiscoverableRegistryRecord` instead — see [Browse approved records](registry-browse-records.md).
 
 You can also invoke the discovery data-plane APIs through the registry’s MCP endpoint (`InvokeRegistryMcp`) using any MCP-compatible client. You can call `SearchDiscoverableRegistryRecords`, `ListDiscoverableRegistryRecords`, and `BatchGetDiscoverableRegistryRecord` directly as MCP tools. Its `search_discoverable_registry_records_paginated` tool takes the same search type and pagination options as the API. For more information, see [Search with a search type and page through results](registry-mcp-endpoint.md#registry-mcp-search-paginated).
 
@@ -114,6 +114,27 @@ Filters must follow these rules and limits:
 + To combine conditions with AND, list several fields in one object, such as `{"recordType": {"$eq": "MCP"}, "recordVersion": {"$eq": "1.0"}}`, or use `$and`.
 +  `$and` and `$or` take an array of 1–10 objects, and each object contains exactly one condition. An object with more than one field, or an empty object, returns a `ValidationException`. You can’t combine conditions with AND inside `$or`. To find records that match (A AND B) OR C, run separate searches.
 + A filter uses at most one logical operator. You can’t nest `$and` or `$or`, or mix a logical operator with field conditions at the top level.
+
+Filters and record visibility configurations spell custom metadata fields differently. A filter names a field with a dot, and a configuration names it with a slash. The following filter and the configuration test after it compare the same label:
+
+```json
+"filters": { "customMetadata.department": { "$eq": "finance" } }
+```
+
+```json
+"customMetadata/department": { "StringEquals": "finance" }
+```
+
+A configuration doesn’t accept the filter spelling `customMetadata.department`. If the registry has a record visibility configuration, Search returns a record only when it matches your filters and the configuration allows it for you. A filter never returns a record that the configuration hides.
+
+## Search results under a record visibility configuration
+<a name="registry-search-record-visibility"></a>
+
+If the registry has a record visibility configuration, Search omits the records that the configuration hides from you, without any indication that they exist. When the configuration hides every match, the response is successful and `registryRecords` is an empty list. A request that fails returns an error instead of an empty list. For failures and their recovery, see [Troubleshooting record visibility configurations](registry-troubleshooting.md#registry-troubleshooting-record-visibility).
+
+A response can contain fewer than `maxResults` records when a record visibility configuration restricts which records you can see. This can happen even when more records that you can see match your query.
+
+The search tools on the registry’s MCP endpoint apply the same visibility rules. For how to read their results, see [Tool results and errors](registry-mcp-endpoint.md#registry-mcp-record-visibility). To compare what each discovery API returns, see [What the caller receives](registry-record-visibility-evaluation.md#registry-record-visibility-response-outcomes).
 
 ## Console
 <a name="registry-search-console"></a>
@@ -240,15 +261,18 @@ curl -X POST "https://bedrock-agentcore.<region>.amazonaws.com/registry-records/
 
 During this time, you might observe the following behavior:
 + A `SearchDiscoverableRegistryRecords` query does not return a record that was just approved.
-+ A `ListDiscoverableRegistryRecords` or `BatchGetDiscoverableRegistryRecord` call does not include the record.
-+ The registry MCP endpoint ( `InvokeRegistryMcp` ) does not include a recently approved record in tool results.
++ When a record visibility configuration restricts which records the caller can see, a `ListDiscoverableRegistryRecords` call does not include the record.
++ The search tool on the registry MCP endpoint ( `InvokeRegistryMcp` ) does not include a recently approved record in tool results. The same applies to the list tool when a record visibility configuration restricts which records the caller can see.
++  `BatchGetDiscoverableRegistryRecord` can reflect a newly approved revision before Search does. The batch-get tool on the MCP endpoint behaves the same way.
 + In contrast, the control-plane APIs (`GetRegistryRecord` and `ListRegistryRecords`) return the newly approved record immediately after `UpdateRegistryRecordStatus` completes. Eventual consistency applies only to the discovery data-plane APIs and the registry MCP endpoint.
 
-Only records in **Approved** status are included in discoverable results. Records in Draft, Pending Approval, Rejected, or Deprecated status are never returned by the discoverable data-plane APIs or by `InvokeRegistryMcp`. You can verify a record’s current status by calling `GetRegistryRecord`, which always returns the latest revision regardless of indexing state.
+Discoverable results include only approved revisions. The discoverable data-plane APIs and `InvokeRegistryMcp` never return **Draft**, **Pending approval**, or **Rejected** revisions, or deprecated records. `GetRegistryRecord` returns the latest revision regardless of indexing state. Its status alone doesn’t tell you whether an earlier approved revision is still discoverable.
+
+Indexing also delays a newly approved revision whose custom metadata narrows who can discover the record under a record visibility configuration. For what callers see until then, see [Relabeled records narrow visibility once indexed](registry-record-visibility-configure.md#registry-record-visibility-configure-effect-relabel).
 
 To handle eventual consistency in your application, we recommend the following:
 + After approving a record, confirm it is discoverable by calling `SearchDiscoverableRegistryRecords` with a retry strategy that includes exponential backoff.
-+ Do not assume a record is missing from the registry if it does not appear in results immediately after approval. Call `GetRegistryRecord` to verify the record’s status.
++ Do not assume a record is missing from the registry if it does not appear in results immediately after approval. Call `GetRegistryRecord` to confirm that the approval succeeded. To check search visibility, run the search as that caller. To check whether the caller can retrieve a known record, call `BatchGetDiscoverableRegistryRecord` as that caller.
 + If you are integrating approval workflows through Amazon EventBridge and `UpdateRegistryRecordStatus`, add a brief delay before downstream systems query the discoverable APIs for the newly approved record.
 
 **Note**  
@@ -400,4 +424,4 @@ Filter values for `customMetadata.{fieldName}` are strings or native booleans. F
 ### Search returns only approved records
 <a name="registry-search-approved-only"></a>
 
-Only records in **Approved** status appear in search results and through the MCP endpoint. Records in Draft, Pending Approval, Rejected, or Deprecated status are not returned. If a recently approved record does not appear in results, see [Eventual consistency in AWS Agent Registry search](#registry-search-eventual-consistency).
+Only approved revisions appear in search results and through the MCP endpoint. Search and the MCP endpoint don’t return **Draft**, **Pending approval**, or **Rejected** revisions, or deprecated records. A newer unapproved revision doesn’t replace an approved one. If the registry has a record visibility configuration, results include only the approved records that the configuration allows for you. If a recently approved record does not appear in results, see [Eventual consistency in AWS Agent Registry search](#registry-search-eventual-consistency).

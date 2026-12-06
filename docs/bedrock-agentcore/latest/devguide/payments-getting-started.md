@@ -4,17 +4,20 @@
 
 This tutorial walks you through setting up AgentCore payments and processing your first microtransaction. By the end, your agent will pay for a resource using the x402 protocol on a test network.
 
+**Tip**  
+This quick start covers agents that pay for resources. To take payments from buyers through Amazon Pay, Stripe, or PayPal, see [Accept payments for agentic commerce](payments-agentic-commerce.md). To test that flow, see [Test a payment service provider integration in sandbox mode](payments-agentic-commerce-test-sandbox.md).
+
 You can set up payments in two ways:
-+  [Using the AgentCore Payments skill](#payments-getting-started-skill) — An automated setup experience that provisions all resources through a guided conversation with AI coding agents like Kiro, Claude Code, or Codex. The skill handles CLI commands, SDK scripts, and framework wiring for you.
++  [Using the AgentCore payments skill](#payments-getting-started-skill) — An automated setup experience that provisions all resources through a guided conversation with AI coding agents like Kiro, Claude Code, or Codex. The skill handles CLI commands, SDK scripts, and framework wiring for you.
 +  [Using CLI, SDK, or Boto3](#payments-getting-started-manual) — A step-by-step manual setup using the AgentCore CLI, AWS SDK, or AWS CLI directly.
 
 You can provide credentials in two ways when you create a Coinbase connector. With **Quick create** (recommended), you authorize through Coinbase and AgentCore payments provisions and stores the credentials for you — no keys to generate or paste. With **Manual**, you supply Coinbase API keys that you generated yourself. Stripe (Privy) uses the manual flow only. With Quick create, you skip Steps 1 and 2 of the manual setup.
 
-## Using the AgentCore Payments skill
+## Using the AgentCore payments skill
 <a name="payments-getting-started-skill"></a>
 
-The AgentCore Payments skill automates the entire setup process through an interactive, guided experience. It provisions the following resources:
-+  **PaymentCredentialProvider** — Stores payment provider credentials in AgentCore Identity.
+The AgentCore payments skill automates the entire setup process through an interactive, guided experience. It provisions the following resources:
++  **PaymentCredentialProvider** — Stores payment service provider credentials in AgentCore Identity.
 +  **Payment Manager** — The top-level resource that coordinates payment operations.
 +  **Payment Connector** — Links the manager to your credentials via the AgentCore CLI.
 +  **Payment Instrument** — A crypto wallet that your agent uses to pay merchants on behalf of a user.
@@ -28,7 +31,7 @@ The skill also wires payments into your agent with a framework-agnostic tool, so
 Before starting, make sure you have:
 +  ** AWS Account** with credentials configured (`aws configure`)
 +  **An AWS Region where AgentCore payments is available** — See [Supported AWS Regions](agentcore-regions.md).
-+  **A Coinbase AWS Marketplace subscription** (Coinbase only) — If you use Coinbase as your payment provider, you must subscribe to the [Coinbase Wallets for AgentCore Payments](https://aws.amazon.com/marketplace/pp/prodview-ia2zd5puqyi7g) listing in AWS Marketplace. With this subscription, your Coinbase wallet usage charges are consolidated into your monthly AWS bill based on Coinbase’s [pricing](https://docs.cdp.coinbase.com/wallets/pricing) on the Coinbase website. See [Subscribe to Coinbase Wallets for AgentCore Payments in AWS Marketplace](payments-marketplace-subscription.md).
++  **A Coinbase AWS Marketplace subscription** (Coinbase only) — If you use Coinbase as your wallet provider, you must subscribe to the [Coinbase Wallets for AgentCore payments](https://aws.amazon.com/marketplace/pp/prodview-ia2zd5puqyi7g) listing in AWS Marketplace. With this subscription, your Coinbase wallet usage charges are consolidated into your monthly AWS bill based on Coinbase’s [pricing](https://docs.cdp.coinbase.com/wallets/pricing) on the Coinbase website. See [Subscribe to Coinbase Wallets for AgentCore payments in AWS Marketplace](payments-marketplace-subscription.md).
 +  **Node.js 20.12 or later** installed (the skill installs the AgentCore CLI automatically)
 +  **An agent that accesses a paid endpoint** — The skill enables your agent to pay for x402-protected APIs. For testing, you can use the sandbox endpoint `https://sandbox.node4all.com/v1/x402-test`.
 +  **The [Agent Toolkit for AWS](https://github.com/aws/agent-toolkit-for-aws) `aws-agents` plugin** installed in your AI coding agent:  
@@ -86,7 +89,7 @@ The skill runs an automated process that provisions your payment infrastructure 
 1. Sets environment variables and runs a test payment against a paid endpoint
 
 If you use the **manual** flow (Coinbase manual or Stripe Privy), obtain credentials from your provider before adding the connector. With Coinbase **Quick create**, you skip this step. You authorize through Coinbase instead of entering API keys manually.
-+  **Coinbase CDP** (manual only) — API Key ID, API Key Secret, and Wallet Secret from the [Coinbase Developer Platform](https://docs.cdp.coinbase.com/api-reference/v2/authentication#1-create-client-api-key) website (with Delegated signing enabled). Coinbase also requires an active AWS Marketplace subscription to the **Coinbase Wallets for AgentCore Payments** listing. See [Subscribe to Coinbase Wallets for AgentCore Payments in AWS Marketplace](payments-marketplace-subscription.md).
++  **Coinbase CDP** (manual only) — API Key ID, API Key Secret, and Wallet Secret from the [Coinbase Developer Platform](https://docs.cdp.coinbase.com/api-reference/v2/authentication#1-create-client-api-key) website (with Delegated signing enabled). Coinbase also requires an active AWS Marketplace subscription to the **Coinbase Wallets for AgentCore payments** listing. See [Subscribe to Coinbase Wallets for AgentCore payments in AWS Marketplace](payments-marketplace-subscription.md).
 +  **Stripe Privy** — App ID, App Secret, Authorization ID, and Authorization Private Key from the [Privy dashboard](https://dashboard.privy.io/) website.
 
 A successful run shows the agent calling `x402_fetch`, detecting a `402`, settling payment via the AgentCore SDK, and the retry returning `200` with paid content.
@@ -102,7 +105,7 @@ This section walks you through each step manually using the AgentCore CLI, AWS C
 Before starting, make sure you have:
 +  ** AWS Account** with credentials configured (`aws configure`)
 +  **Python 3.10\+** installed
-+  **A Coinbase AWS Marketplace subscription** (Coinbase only) — If you use Coinbase as your payment provider, you must subscribe to the [Coinbase Wallets for AgentCore Payments](https://aws.amazon.com/marketplace/pp/prodview-ia2zd5puqyi7g) listing in AWS Marketplace. With this subscription, your Coinbase wallet usage charges are consolidated into your monthly AWS bill based on Coinbase’s [pricing](https://docs.cdp.coinbase.com/wallets/pricing) on the Coinbase website. See [Subscribe to Coinbase Wallets for AgentCore Payments in AWS Marketplace](payments-marketplace-subscription.md).
++  **A Coinbase AWS Marketplace subscription** (Coinbase only) — If you use Coinbase as your wallet provider, you must subscribe to the [Coinbase Wallets for AgentCore payments](https://aws.amazon.com/marketplace/pp/prodview-ia2zd5puqyi7g) listing in AWS Marketplace. With this subscription, your Coinbase wallet usage charges are consolidated into your monthly AWS bill based on Coinbase’s [pricing](https://docs.cdp.coinbase.com/wallets/pricing) on the Coinbase website. See [Subscribe to Coinbase Wallets for AgentCore payments in AWS Marketplace](payments-marketplace-subscription.md).
 +  **An AWS Region where AgentCore payments is available** — See [Supported AWS Regions](agentcore-regions.md).
 
 Install the required packages:
@@ -120,7 +123,7 @@ aws sts get-caller-identity
 **Tip**  
 If you have the AgentCore CLI installed (`npm install -g @aws/agentcore`), you can use it in Steps 3 and 6 and in the cleanup section. To look up payment resources, use `agentcore payment instrument get` and `agentcore payment session get`.
 
-### Step 1: Obtain payment provider credentials (manual flow)
+### Step 1: Obtain payment service provider credentials (manual flow)
 <a name="payments-getting-started-provider-credentials"></a>
 
 Steps 1 and 2 apply to the **manual** credential flow — Coinbase (manual) or Stripe (Privy).
@@ -128,7 +131,7 @@ Steps 1 and 2 apply to the **manual** credential flow — Coinbase (manual) or S
 **Note**  
  **Using Quick create for Coinbase (recommended).** Skip Steps 1 and 2 and see [Step 3](#payments-getting-started-step3). AgentCore payments provisions the Coinbase credentials for you after you authorize through Coinbase — you do not obtain or store any keys.
 
-AgentCore payments connects to an external payment provider for wallet operations. You need credentials from one of the supported providers before proceeding.
+AgentCore payments connects to an external wallet provider for wallet operations. You need credentials from one of the supported providers before proceeding.
 
 **Example**  
 
@@ -168,7 +171,7 @@ For full details including security best practices and credential rotation, see 
 ### Step 2: Store credentials in AgentCore Identity (manual flow)
 <a name="payments-getting-started-step2"></a>
 
-Store your payment provider credentials as a PaymentCredentialProvider. This keeps secrets in AWS Secrets Manager rather than in your application code. If you are using Coinbase **Quick create**, skip this step. AgentCore payments creates and stores the credential provider for you in Step 3.
+Store your payment service provider credentials as a PaymentCredentialProvider. This keeps secrets in AWS Secrets Manager rather than in your application code. If you are using Coinbase **Quick create**, skip this step. AgentCore payments creates and stores the credential provider for you in Step 3.
 
 **Example**  
 
@@ -223,7 +226,7 @@ With the AgentCore CLI, you add the credential provider with `agentcore add cred
 ### Step 3: Create a Payment Manager and Connector
 <a name="payments-getting-started-step3"></a>
 
-A Payment Manager is the top-level resource that coordinates payment operations. A Payment Connector links the manager to your payment provider credentials. Before creating these resources, set up the required IAM roles as described in [IAM roles for AgentCore payments](payments-iam-roles.md).
+A Payment Manager is the top-level resource that coordinates payment operations. A Payment Connector links the manager to your payment service provider credentials. Before creating these resources, set up the required IAM roles as described in [IAM roles for AgentCore payments](payments-iam-roles.md).
 
 First, create the **Payment Manager** (common to all providers):
 
@@ -233,11 +236,15 @@ First, create the **Payment Manager** (common to all providers):
 
 1. In the navigation pane, under **Connections**, choose **Payments**.
 
-1. Choose **Create Payment Manager**, enter a **Name**, and under **Permissions** choose **Create and use a new service role** (or select an existing role).
+1. Choose **Create payment manager**, and enter a **Name**.
 
-1. Under **Inbound Auth**, choose **Use IAM username**.
+1. Under **Permissions**, choose **Create and use a new service role**, or choose an existing role.
 
-1. Choose **Create Payment Manager**. You add the connector in the provider section below.
+1. Under **Inbound auth**, choose **Use IAM username**.
+
+1. Choose **Skip to review and create**.
+
+1. Choose **Create**. You add the connector in the provider section that follows.
 For the full console walkthrough including JWT authorization and custom claims, see [Create a Payment Manager and Connector](payments-create-manager.md).
 If you don’t have an AgentCore CLI project, install the CLI and create a project with a Runtime for Step 6. The Runtime must allow the two payment headers that Step 6 sends. For details, see [Pass custom headers to Amazon Bedrock AgentCore Runtime](runtime-header-allowlist.md):  
 
@@ -946,9 +953,9 @@ print("All payment resources deleted.")
 <a name="payments-getting-started-what-youve-built"></a>
 
 Through this tutorial, you created:
-+  **PaymentCredentialProvider** — Payment provider credentials stored in AgentCore Identity
++  **PaymentCredentialProvider** — Payment service provider credentials stored in AgentCore Identity
 +  **PaymentManager** — Top-level resource coordinating payment operations
-+  **PaymentConnector** — Integration between your manager and the external payment provider
++  **PaymentConnector** — Integration between your manager and the external wallet provider
 +  **PaymentInstrument** — An embedded crypto wallet, funded and authorized by the end user
 +  **PaymentSession** — A time-bounded, budget-limited payment context
 +  **Strands Agent** — An AI agent that handles x402 payments automatically

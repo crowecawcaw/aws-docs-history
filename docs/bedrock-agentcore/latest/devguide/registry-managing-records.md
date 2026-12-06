@@ -11,3 +11,4 @@ Registry records represent the individual resources published into a registry. E
 + [Synchronize records from external sources](registry-sync-records.md)
 + [Publish skill packages](registry-skill-packages.md)
 + [Set custom metadata values on a record](registry-custom-metadata-values.md)
++ [Quarantining workloads in AWS Agent Registry](registry-quarantining-records.md)

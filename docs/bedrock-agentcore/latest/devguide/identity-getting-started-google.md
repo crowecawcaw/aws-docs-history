@@ -22,7 +22,7 @@ Before you start, you need:
 + Python 3.10 or higher
 + The latest AWS CLI and `jq` installed
 +  AWS credentials and region configured ( `aws configure` )
-+ Basic understanding of Python programming
++ Basic understanding of Python or Rust programming
 
 **Important**  
 The `BedrockAgentCoreFullAccess` managed policy grants broad permissions including `GetWorkloadAccessTokenForUserId`, which allows callers to issue workload access tokens using any user identifier string without IdP token verification. This is suitable for development and testing. For production deployments, create custom IAM policies that follow the principle of least privilege and restrict permissions to only the specific actions required. If your application uses JWT-based authentication (recommended for production), you can explicitly deny `GetWorkloadAccessTokenForUserId` to ensure all user identification goes through the verified JWT path. For more information, see [Get workload access token](get-workload-access-token.md).
@@ -30,10 +30,17 @@ The `BedrockAgentCoreFullAccess` managed policy grants broad permissions includi
 ### Install the SDK
 <a name="identity-getting-started-install-sdk"></a>
 
-To get started, install the `bedrock-agentcore` package:
+To get started, install the AgentCore SDK for your language:
+
+**Example**  
 
 ```bash
 pip install bedrock-agentcore
+```
+
+```bash
+cargo add bedrock-agentcore aws-config
+cargo add tokio --features macros,rt-multi-thread
 ```
 
 ### Obtain Google Client ID and Client Secret
@@ -82,19 +89,31 @@ Obtain the `callbackUrl` from the [CreateOauth2CredentialProvider](https://docs.
 ## Step 2: Import Identity and Auth modules
 <a name="identity-getting-started-step2"></a>
 
-Add this import statement to your Python file:
+Add these imports to your agent code:
+
+**Example**  
 
 ```python
 from bedrock_agentcore.services.identity import IdentityClient
 from bedrock_agentcore.identity.auth import requires_access_token, requires_api_key
 ```
 
+```rust
+use aws_config::BehaviorVersion;
+use bedrock_agentcore::{
+    context::WorkloadAccessToken,
+    identity::{AuthFlow, AuthorizationUrl, IdentityClient},
+};
+```
+
 ## Step 3: Obtain an OAuth 2.0 access token
 <a name="identity-getting-started-step3"></a>
 
-Once you have the Google Credential Provider created in the previous step, add the `@requires_access_token` decorator to your agent code that requires a Google access token. Copy the authorization URL from your console output, then paste it in your browser and complete the consent flow with Google Drive.
+Once you have the Google Credential Provider created in the previous step, add the `@requires_access_token` decorator (Python) or an `oauth2_token` request (Rust) to your agent code that requires a Google access token. Copy the authorization URL from your console output, then paste it in your browser and complete the consent flow with Google Drive.
 
 The following code sample is intended to be integrated into your agent code to invoke an authorization workflow. This is not standalone code that can be copied and run independently.
+
+**Example**  
 
 ```python
 import asyncio
@@ -115,10 +134,60 @@ import asyncio
     callback_url='oauth2_callback_url_for_session_binding',
 )
 async def write_to_google_drive(*, access_token: str):
-    # Prints the access token obtained from Google
-    print(access_token)
+    # Confirms the authorization without displaying the access token
+    print("Google authorization succeeded")
 
 asyncio.run(write_to_google_drive(access_token=""))
+```
+The AgentCore SDK for Rust does not create a workload identity for a local run. Create one first, for example with `aws bedrock-agentcore-control create-workload-identity --name my-rust-agent`. The code gets a workload access token for that identity and a user ID that you choose, and gives it to the token request.  
+
+```rust
+use aws_config::BehaviorVersion;
+use bedrock_agentcore::{
+    context::WorkloadAccessToken,
+    identity::{AuthFlow, AuthorizationUrl, IdentityClient},
+};
+
+// Prints authorization URL to console
+async fn print_auth_url(url: AuthorizationUrl) -> Result<(), std::io::Error> {
+    println!("\nPlease copy and paste this URL in your browser:\n{}", url.expose());
+    Ok(())
+}
+
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let config = aws_config::load_defaults(BehaviorVersion::latest()).await;
+    let identity = IdentityClient::new(&config);
+
+    // Outside AgentCore Runtime, get a workload access token for your workload
+    // identity and a user ID of your choice
+    let output = identity
+        .data_plane()
+        .get_workload_access_token_for_user_id()
+        .workload_name("my-rust-agent")
+        .user_id("local-test-user")
+        .send()
+        .await?;
+
+    let _access_token = identity
+        // Uses the same credential provider name created above
+        // and the OAuth 2.0 Authorization Code flow
+        .oauth2_token("google-provider", AuthFlow::UserFederation)
+        .workload_access_token(WorkloadAccessToken::new(output.workload_access_token))
+        // Requires Google OAuth2 scope to access Google Drive
+        .scopes(["https://www.googleapis.com/auth/drive.metadata.readonly"])
+        .on_auth_url(print_auth_url)
+        // If false, uses the access token that AgentCore Identity already holds
+        .force_authentication(false)
+        // The callback URL to redirect to after the OAuth 2.0 token retrieval is complete
+        .callback_url("oauth2_callback_url_for_session_binding")
+        .send()
+        .await?;
+
+    // Confirms the authorization without displaying the access token
+    println!("Google authorization succeeded");
+    Ok(())
+}
 ```
 
 Behind the scenes, the `@requires_access_token` decorator runs through the following sequence:
@@ -138,18 +207,29 @@ Behind the scenes, the `@requires_access_token` decorator runs through the follo
 
 1. The [session binding flow](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/oauth2-authorization-url-session-binding.html) must be completed before the Google access token is returned to the caller by AgentCore Identity.
 
+The AgentCore SDK for Rust calls `GetResourceOauth2Token` only. On AgentCore Runtime it uses the workload access token of the invocation. In a local run, your code supplies the workload access token, as the Rust example shows.
+
 ## Step 4: Use OAuth2 Access Token to Invoke External Resource
 <a name="identity-getting-started-step4"></a>
 
 Once the agent obtains a Google access token with the steps above, it can use the access token to access Google Drive. Here is a full example that lists the names and IDs of the first 10 files that the user has access to.
 
-First, install the Google client library for Python:
+First, install the libraries that call Google Drive:
+
+**Example**  
 
 ```bash
 pip install --upgrade google-api-python-client google-auth-httplib2 google-auth-oauthlib
 ```
 
+```bash
+cargo add reqwest --features json
+cargo add serde --features derive
+```
+
 Then, copy the following code:
+
+**Example**  
 
 ```python
 import asyncio
@@ -206,11 +286,90 @@ if __name__ == "__main__":
         callback_url='oauth2_callback_url_for_session_binding',
     )
     async def read_from_google_drive(*, access_token: str):
-        print(access_token)  # You can see the access_token
         # Make API calls...
         main(access_token)
 
     asyncio.run(read_from_google_drive(access_token=""))
+```
+
+```rust
+use aws_config::BehaviorVersion;
+use bedrock_agentcore::{
+    context::WorkloadAccessToken,
+    identity::{AuthFlow, AuthorizationUrl, IdentityClient},
+};
+use serde::Deserialize;
+
+#[derive(Deserialize)]
+struct FileList {
+    #[serde(default)]
+    files: Vec<File>,
+}
+
+#[derive(Deserialize)]
+struct File {
+    id: String,
+    name: String,
+}
+
+/// Prints the names and ids of the first 10 files the user has access to,
+/// with the Drive v3 API.
+async fn list_files(access_token: &str) -> Result<(), reqwest::Error> {
+    let list: FileList = reqwest::Client::new()
+        .get("https://www.googleapis.com/drive/v3/files?pageSize=10&fields=files(id,name)")
+        .bearer_auth(access_token)
+        .send()
+        .await?
+        .error_for_status()?
+        .json()
+        .await?;
+
+    if list.files.is_empty() {
+        println!("No files found.");
+        return Ok(());
+    }
+    println!("Files:");
+    for file in list.files {
+        println!("{} ({})", file.name, file.id);
+    }
+    Ok(())
+}
+
+// Prints authorization URL to console
+async fn print_auth_url(url: AuthorizationUrl) -> Result<(), std::io::Error> {
+    println!("Copy and paste this authorization url to your browser {}", url.expose());
+    Ok(())
+}
+
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let config = aws_config::load_defaults(BehaviorVersion::latest()).await;
+    let identity = IdentityClient::new(&config);
+
+    let output = identity
+        .data_plane()
+        .get_workload_access_token_for_user_id()
+        .workload_name("my-rust-agent")
+        .user_id("local-test-user")
+        .send()
+        .await?;
+
+    let access_token = identity
+        // 3LO flow
+        .oauth2_token("google-provider", AuthFlow::UserFederation)
+        .workload_access_token(WorkloadAccessToken::new(output.workload_access_token))
+        // Google OAuth2 scopes
+        .scopes(["https://www.googleapis.com/auth/drive.metadata.readonly"])
+        .on_auth_url(print_auth_url)
+        .force_authentication(true)
+        .callback_url("oauth2_callback_url_for_session_binding")
+        .send()
+        .await?;
+
+    // Make API calls...
+    list_files(access_token.expose()).await?;
+    Ok(())
+}
 ```
 
 **Note**  

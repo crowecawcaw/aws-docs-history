@@ -13,7 +13,7 @@ The AgentCore Runtime service contract defines the standardized communication pr
 + [MCP protocol contract](runtime-mcp-protocol-contract.md)
 + [A2A protocol contract](runtime-a2a-protocol-contract.md)
 + [AG-UI protocol contract](runtime-agui-protocol-contract.md)
-+ [Configure your agent’s serving port and invocation path](runtime-configure-invocation.md)
++ [Configuring your agent’s serving port and invocation path](runtime-configure-invocation.md)
 + [Configure lifecycle hooks for AgentCore Runtime](runtime-lifecycle-hooks.md)
 
 ## Supported protocols

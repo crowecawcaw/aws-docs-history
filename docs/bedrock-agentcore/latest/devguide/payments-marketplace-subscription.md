@@ -1,11 +1,11 @@
 
 
-# Subscribe to Coinbase Wallets for AgentCore Payments in AWS Marketplace
+# Subscribe to Coinbase Wallets for AgentCore payments in AWS Marketplace
 
-To use Coinbase as a payment provider with AgentCore payments, you must subscribe to the **Coinbase Wallets for AgentCore Payments** listing in AWS Marketplace. With this subscription, your Coinbase wallet usage charges are consolidated into your monthly AWS bill based on Coinbase’s [pricing](https://docs.cdp.coinbase.com/wallets/pricing) on the Coinbase website. There are no additional charges or obligations for the subscription. The subscription is mandatory. Until an active subscription exists in your AWS account, AgentCore payments rejects Coinbase connector creation and Coinbase wallet operations with a `SubscriptionRequiredException` error. For more information about this error, see [AWS Marketplace subscription errors](payments-troubleshooting.md#payments-troubleshooting-subscription).
+To use Coinbase as a wallet provider with AgentCore payments, you must subscribe to the **Coinbase Wallets for AgentCore payments** listing in AWS Marketplace. With this subscription, your Coinbase wallet usage charges are consolidated into your monthly AWS bill based on Coinbase’s [pricing](https://docs.cdp.coinbase.com/wallets/pricing) on the Coinbase website. There are no additional charges or obligations for the subscription. The subscription is mandatory. Until an active subscription exists in your AWS account, AgentCore payments rejects Coinbase connector creation and Coinbase wallet operations with a `SubscriptionRequiredException` error. For more information about this error, see [AWS Marketplace subscription errors](payments-troubleshooting.md#payments-troubleshooting-subscription).
 
 **Note**  
-The AWS Marketplace subscription applies only to the Coinbase payment provider. Connectors that use other providers, such as Stripe (Privy), don’t require a Marketplace subscription.
+The AWS Marketplace subscription applies only to the Coinbase wallet provider. Connectors that use other providers, such as Stripe (Privy), don’t require a Marketplace subscription.
 
 You can subscribe from all AWS Regions where AgentCore payments is available. See [Supported AWS Regions](agentcore-regions.md).
 
@@ -16,7 +16,7 @@ When you subscribe to the listing, your Coinbase wallet usage is metered through
 
 The metering is done based on Coinbase’s [public pricing](https://docs.cdp.coinbase.com/wallets/pricing) on the Coinbase website. There are no additional charges beyond that. Your account also remains eligible for the Coinbase free tier described in the [pricing page](https://docs.cdp.coinbase.com/wallets/pricing) on the Coinbase website.
 
-For current pricing and terms, see the [Coinbase Wallets for AgentCore Payments](https://aws.amazon.com/marketplace/pp/prodview-ia2zd5puqyi7g) listing in AWS Marketplace.
+For current pricing and terms, see the [Coinbase Wallets for AgentCore payments](https://aws.amazon.com/marketplace/pp/prodview-ia2zd5puqyi7g) listing in AWS Marketplace.
 
 ## Required IAM permissions
 <a name="payments-marketplace-iam"></a>
@@ -32,7 +32,7 @@ You can subscribe either directly from the AWS Marketplace listing page or from 
 
 **Example**  
 
-1. Open the [Coinbase Wallets for AgentCore Payments](https://aws.amazon.com/marketplace/pp/prodview-ia2zd5puqyi7g) listing in AWS Marketplace.
+1. Open the [Coinbase Wallets for AgentCore payments](https://aws.amazon.com/marketplace/pp/prodview-ia2zd5puqyi7g) listing in AWS Marketplace.
 
 1. Choose **View purchase options**.
 
@@ -45,6 +45,6 @@ The Amazon Bedrock AgentCore console provides several entry points to subscribe:
 +  **Payments page** — In the navigation pane, under **Connections**, choose **Payments**. In the **How it works** section, under **Create payment manager with connectors**, choose **Subscribe on AWS Marketplace**.
 +  **Create Payment Manager wizard** — On the **Add payment connector** step, if you configure a Coinbase connector and your account is not subscribed, the console displays a **Subscribe to Coinbase to enable billing through AWS ** alert with a **Subscribe** button.
 +  **Create connector page** — If you create a Coinbase connector and your account is not subscribed, the page displays the same alert with a **Subscribe** button.
-Choosing **Subscribe** opens the **Coinbase Wallets for AgentCore Payments** offer from AWS Marketplace in the console, where you can review the product details, pricing, and terms and conditions. Choose **Subscribe** to complete the subscription. After the subscription is active, continue creating your Coinbase connector. See [Create a Payment Manager and Connector](payments-create-manager.md).
+Choosing **Subscribe** opens the **Coinbase Wallets for AgentCore payments** offer from AWS Marketplace in the console, where you can review the product details, pricing, and terms and conditions. Choose **Subscribe** to complete the subscription. After the subscription is active, continue creating your Coinbase connector. See [Create a Payment Manager and Connector](payments-create-manager.md).
 
 After the subscription is active, continue with [creating a Payment Manager and Connector](payments-create-manager.md).

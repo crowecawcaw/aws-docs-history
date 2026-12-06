@@ -195,6 +195,10 @@ You can’t make these changes:
 
 Existing records aren’t changed when you update the schema. A record that no longer matches it, for example because you made a field required, is reported as `NON_COMPLIANT` in `customMetadataSchemaComplianceStatus` and keeps its approval status. Update its custom metadata before you next submit it for approval.
 
+A schema change never changes stored values. A field that you add, or add to another record type, has no value on any revision approved before the change. Making a field required doesn’t add a value to an approved revision that lacks one, and a value that a revision already has stays present. So a field’s **Required** setting doesn’t tell you whether an approved revision has a value for it.
+
+A record visibility configuration evaluates each approved revision’s stored values. Unguarded `StringNotEquals`, `StringEqualsIfExists`, and `BoolIfExists` tests can match a revision that lacks the value. For more information, see [Missing record labels](registry-record-visibility-operators.md#registry-record-visibility-record-absence).
+
 ## Viewing the schema
 <a name="registry-custom-metadata-schema-view"></a>
 
@@ -248,9 +252,15 @@ The following table lists the schema limits.
 
 For limits on values, see [Constraints](registry-custom-metadata-values.md#registry-custom-metadata-values-constraints) in [Set custom metadata values on a record](registry-custom-metadata-values.md).
 
+## Using metadata fields in record visibility configurations
+<a name="registry-custom-metadata-schema-record-visibility"></a>
+
+A record visibility configuration can test a metadata field as a record label, such as `customMetadata/department`. A configuration can name a field only after the schema declares it, in the common attributes or in at least one record type’s fields. If one request sets both a schema and a configuration, AWS Agent Registry validates the schema first and then checks the configuration against it. Records of a type whose schema doesn’t declare the field have no value for it. For how a configuration names and compares metadata fields, see [Metadata fields in record visibility configurations](registry-record-visibility-fields.md#registry-record-visibility-custom-metadata). For how configuration operators treat a missing value, see [Missing record labels](registry-record-visibility-operators.md#registry-record-visibility-record-absence).
+
 ## Related information
 <a name="registry-custom-metadata-schema-related"></a>
 +  [Set custom metadata values on a record](registry-custom-metadata-values.md) 
 +  [Search for registry records](registry-search-records.md) — filter results by custom metadata values
 +  [Supported record types and descriptors](registry-supported-record-types.md) 
 +  [Create and manage registries](registry-create-manage.md) 
++  [Entitlement-based discovery in AWS Agent Registry](registry-record-visibility.md) — use metadata fields as record labels in a record visibility configuration

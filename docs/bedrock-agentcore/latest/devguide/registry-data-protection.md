@@ -11,7 +11,9 @@ For data protection purposes, we recommend that you protect AWS account credenti
 + Use AWS encryption solutions, along with all default security controls within AWS services.
 + Use advanced managed security services such as Amazon Macie, which assists in discovering and securing personal data that is stored in Amazon S3.
 
-We strongly recommend that you never put sensitive identifying information, such as your customers' account numbers, into free-form fields such as a **Name** field. This includes when you work with AWS Agent Registry or other AWS services using the console, API, AWS CLI, or AWS SDKs. Any data that you enter into AWS Agent Registry or other services might get picked up for inclusion in diagnostic logs. When you provide a URL to an external server, don’t include credentials information in the URL to validate your request to that server.
+We strongly recommend that you never put sensitive identifying information, such as your customers' account numbers, into free-form fields such as a **Name** field or a quarantine reason. This includes when you work with AWS Agent Registry or other AWS services using the console, API, AWS CLI, or AWS SDKs. Any data that you enter into AWS Agent Registry or other services might get picked up for inclusion in diagnostic logs. When you provide a URL to an external server, don’t include credentials information in the URL to validate your request to that server.
+
+Treat record visibility configuration conditions the same way as free-form fields. The names and values that a configuration tests are access-control settings, not protected customer content. Don’t put secrets or sensitive information in them, including tag keys, claim names, metadata keys, and condition values. A validation error can name a tested key, and AWS CloudTrail records the error message. For more information, see [Validation errors and paths](registry-record-visibility-language-reference.md#registry-record-visibility-validation-errors).
 
 ## Validate record metadata before you act on it
 <a name="registry-consumer-validation"></a>

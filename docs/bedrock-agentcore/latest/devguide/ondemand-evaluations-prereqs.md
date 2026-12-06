@@ -32,9 +32,7 @@ Your IAM user or role also needs the following permissions to run on-demand eval
             "Effect": "Allow",
             "Action": [
                 "bedrock:InvokeModel",
-                "bedrock:Converse",
-                "bedrock:InvokeModelWithResponseStream",
-                "bedrock:ConverseStream"
+                "bedrock:InvokeModelWithResponseStream"
             ],
             "Resource": [
                 "arn:aws:bedrock:*::foundation-model/*",

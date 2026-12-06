@@ -126,6 +126,7 @@ In addition to restricted headers mentioned above, headers provided in API keys 
 Additional validation rules apply to allowed headers:
 + Maximum of 10 request headers, 10 response headers, and 10 query parameters per target to prevent abuse and maintain performance
 + Header names must contain only alphanumeric characters, hyphens, and underscores (regex: `^[a-zA-Z0-9_-]+$` )
++ Headers that clients send to the gateway can’t contain underscores in their names. The gateway drops these headers before they reach the target.
 + Header values are limited to 4KB maximum to prevent memory exhaustion
 + Header values must contain only printable ASCII characters
 + Headers starting with `X-Amzn-` are prohibited (except for X-Amzn-Bedrock-AgentCore-Runtime-Custom-\* headers)

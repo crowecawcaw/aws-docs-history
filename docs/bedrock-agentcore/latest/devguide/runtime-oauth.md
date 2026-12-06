@@ -697,6 +697,8 @@ Create a tool with agent core SDK annotations as shown in the following example 
 
 The example uses the provider name `google-provider` from the AWS CLI tab. If you created the provider with the AgentCore CLI, set `provider_name` to `OAuthAgentProject_default_google-provider`.
 
+**Example**  
+
 ```
 import asyncio
 from bedrock_agentcore.identity.auth import requires_access_token, requires_api_key
@@ -711,11 +713,52 @@ from bedrock_agentcore.identity.auth import requires_access_token, requires_api_
     callback_url='insert_oauth2_callback_url_for_session_binding'
 )
 async def read_from_google_drive(*, access_token: str):
-    print(access_token) #You can see the access_token
     # Make API calls...
     main(access_token)
 
 asyncio.run(read_from_google_drive(access_token=""))
+```
+The agent requests the token inside an invocation, so the request uses the workload access token that AgentCore Runtime sent with it.  
+
+```rust
+use aws_config::BehaviorVersion;
+use bedrock_agentcore::{
+    identity::{AuthFlow, AuthorizationUrl, IdentityClient},
+    runtime::BedrockAgentCoreApp,
+};
+use serde_json::{Value, json};
+
+// Prints the authorization URL to the console
+async fn print_auth_url(url: AuthorizationUrl) -> Result<(), std::convert::Infallible> {
+    println!("Copy and paste this authorization url to your browser: {}", url.expose());
+    Ok(())
+}
+
+// Obtains an access token from the external application
+async fn read_from_google_drive(identity: &IdentityClient) -> Result<Value, bedrock_agentcore::Error> {
+    let access_token = identity
+        .oauth2_token("google-provider", AuthFlow::UserFederation) // 3LO flow
+        .scopes(["https://www.googleapis.com/auth/drive.metadata.readonly"]) // Google OAuth2 scopes
+        .on_auth_url(print_auth_url)
+        .force_authentication(true)
+        .callback_url("insert_oauth2_callback_url_for_session_binding")
+        .send()
+        .await?;
+    // Make API calls with access_token.expose()...
+    Ok(json!({ "access_token_length": access_token.expose().len() }))
+}
+
+#[tokio::main]
+async fn main() -> Result<(), bedrock_agentcore::Error> {
+    let config = aws_config::load_defaults(BehaviorVersion::latest()).await;
+    let identity = IdentityClient::new(&config);
+
+    let handle = move |_payload: Value| {
+        let identity = identity.clone();
+        async move { read_from_google_drive(&identity).await }
+    };
+    BedrockAgentCoreApp::builder().invocation(handle).build()?.run().await
+}
 ```
 
 **Note**  
@@ -762,7 +805,11 @@ cd ../..
 
  **Update your agent code** 
 
-In `app/OAuthAgent/main.py`, add `import json` and `import jwt` at the top of the file. Then add the header handling at the start of the existing `invoke` function inside `create_app()`, and keep the rest of the handler unchanged. You can skip validating the token signature here because AgentCore Runtime has already validated the token during inbound authorization.
+**Note**  
+You can skip validating the token signature here because AgentCore Runtime has already validated the token during inbound authorization.
+
+**Example**  
+In `app/OAuthAgent/main.py`, add `import json` and `import jwt` at the top of the file. Then add the header handling at the start of the existing `invoke` function inside `create_app()`, and keep the rest of the handler unchanged.  
 
 ```python
 import json
@@ -787,6 +834,37 @@ def create_app():
 
         log.info("Invoking agent.")
         # Keep the existing handler logic below this point.
+```
+If your agent is written in Rust, read the `Authorization` header from the request context. The example decodes the claims with the `base64` crate:  
+
+```rust
+use base64::{Engine, engine::general_purpose::URL_SAFE_NO_PAD};
+use bedrock_agentcore::{RequestContext, runtime::BedrockAgentCoreApp};
+use serde_json::{Value, json};
+
+// Decodes the claims of the JWT in the Authorization header without validating the signature.
+fn claims(ctx: &RequestContext) -> Option<Value> {
+    let auth_header = ctx.headers().get("Authorization")?.to_str().ok()?;
+    let token = auth_header.strip_prefix("Bearer ")?;
+    let payload = token.split('.').nth(1)?;
+    serde_json::from_slice(&URL_SAFE_NO_PAD.decode(payload).ok()?).ok()
+}
+
+async fn invoke(payload: Value, ctx: RequestContext) -> Result<Value, std::convert::Infallible> {
+    match claims(&ctx) {
+        Some(claims) => tracing::info!(%claims, "Claims"),
+        None => tracing::warn!("No valid JWT token in the Authorization header"),
+    }
+
+    tracing::info!("Invoking agent.");
+    // Keep the existing handler logic below this point.
+    Ok(json!({ "echo": payload }))
+}
+
+#[tokio::main]
+async fn main() -> Result<(), bedrock_agentcore::Error> {
+    BedrockAgentCoreApp::builder().invocation(invoke).build()?.run().await
+}
 ```
 
 ### Step 7.2: Deploy the updated agent

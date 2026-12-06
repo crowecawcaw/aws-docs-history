@@ -12,7 +12,7 @@ You can create a gateway in the following ways:
 +  **Amazon Bedrock AgentCore API** – You can directly invoke the [CreateGateway](https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_CreateGateway.html) API or through the help of a supported tool. If you use the API, you will add targets to your gateway in a separate step.
 
 **Note**  
-When you create a gateway, a [workload identity](identity-manage-agent-ids.md) is automatically created for the gateway.
+When you create a gateway, a [workload identity](identity-manage-agent-ids.md) is automatically created for the gateway. If you turn on IAM Agent and workload identity (Preview) from AWS Identity and Access Management (IAM), the gateway uses that identity instead, and no AgentCore Identity workload identity is created. For more information, see [Set up workload identity](gateway-setup-workload-identity.md).
 
  **Gateway features that can be set during creation** 
 
@@ -25,6 +25,7 @@ You can activate the following features of the gateway during creation:
 Note the following for semantic search: ** You can only enable semantic search when creating a gateway. After you’ve created a gateway, you can’t change its configuration to enable semantic search. ** For an identity to create a gateway with semantic search, ensure that it has permissions to use the `bedrock-agentcore:SynchronizeGatewayTargets` IAM action.
 +  **Policy engine configuration** – Attach a policy engine to control what actions agents can perform when calling tools through the gateway. Policy engines use Cedar policies to define authorization rules with enforcement modes for logging only or actively enforcing access decisions.
 +  **Gateway interceptors** – Allow you to run custom code during each invocation of your gateway. For more information, see [Using interceptors with Gateway](gateway-interceptors.md).
++  **IAM Agent and workload identity (Preview)** – Specify the Amazon Resource Name (ARN) of a workload identity template to give your gateway a verifiable identity from IAM. AgentCore attests the gateway’s name and ID, and IAM issues an identifier in a name space that you own. The gateway’s calls to AWS services carry this identity, so you can match it in IAM policies with the `aws:OriginIdentity/Subject` condition key and trace it in AWS CloudTrail. For more information, see [Control access with agent and workload identity](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-control-access.html).
 
 Select a topic to learn how to create a gateway using that method:
 

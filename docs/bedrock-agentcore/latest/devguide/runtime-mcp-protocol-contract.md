@@ -66,7 +66,7 @@ For more information about stateful MCP session management, see the [MCP session
 Whether you use direct code deployment or a container image, your MCP server must meet these requirements:
 +  **Host**: `0.0.0.0` 
 +  **Serving port**: `8000` by default, or the serving port in `protocolConfiguration.port` 
-+  **Architecture**: ARM64. If you deploy a container image, build it for ARM64. If you use direct code deployment, build any native binaries in your package for ARM64.
++  **Architecture**: Must match the CPU architecture of your agent runtime (ARM64 by default, or x86\_64 on platform version V2). If you deploy a container image, build it for the target architecture. If you use direct code deployment, build any native binaries in your package for the target architecture. For more information, see [CPU architecture](runtime-how-it-works.md#runtime-cpu-architecture).
 
 You can change the serving port and the `InvokeAgentRuntime` POST path with `protocolConfiguration`. See [Path requirements](#path-requirements-mcp) for the default paths. For configuration examples, see [Configure your agent’s serving port and invocation path](runtime-configure-invocation.md).
 

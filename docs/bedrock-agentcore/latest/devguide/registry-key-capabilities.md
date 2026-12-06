@@ -26,6 +26,11 @@ Restrict who has permission to submit records, for example by limiting access to
 Use [Amazon EventBridge events](registry-eventbridge.md) to trigger automated checks on submitted records, and deprecate records that fail them.
 Validate record metadata on the consumer side. For more information, see [Validate record metadata before you act on it](registry-data-protection.md#registry-consumer-validation).
 
+## Quarantine workloads
+<a name="registry-quarantine-agents"></a>
+
+When an auto-detected agent misbehaves, administrators can quarantine it from its registry record. AgentCore Runtime denies new invocations and stops live sessions, even when the agent runtime is in another account. The quarantine stays in place until someone with permission unquarantines the record. For more information, see [Quarantining workloads](registry-quarantining-records.md).
+
 ## Amazon EventBridge notifications
 <a name="registry-eventbridge-notifications"></a>
 
@@ -50,6 +55,11 @@ Each registry exposes an MCP-compatible endpoint that MCP clients can connect to
 
 Control plane operations (creating, updating, and managing registries and records) always use IAM authorization regardless of the registry’s search authorization setting.
 
+## Entitlement-based discovery (Preview)
+<a name="registry-capability-record-visibility"></a>
+
+Different teams often need to see different tools from the same registry. With entitlement-based discovery, you add an optional record visibility configuration to a registry. The configuration decides which approved records each caller discovers through search, list, batch-get, and MCP requests. It compares caller attributes, such as IAM principal tags or JWT claims, with record attributes, such as custom metadata. For more information, see [Entitlement-based discovery in AWS Agent Registry](registry-record-visibility.md).
+
 ## Record synchronization
 <a name="registry-record-synchronization"></a>
 
@@ -62,7 +72,16 @@ Skill records can synchronize their SKILL.md, or a full skill package, from an A
 
  AWS Agent Registry control plane API calls are logged in AWS CloudTrail, providing a complete audit trail of who did what and when. Control plane operations are logged as management events by default.
 
-## Organization-wide auto-detection
+## Auto-detection
 <a name="registry-capability-organizations"></a>
 
-If you use AWS Organizations, AWS Agent Registry can automatically discover and catalog supported resources across your member accounts, giving you a single, organization-wide catalog with no per-account setup. To enable auto-detection, you enable it on a registry from a delegated administrator account (recommended, following least-privilege best practices). AWS Agent Registry then creates a record for each discovered resource (Amazon Bedrock AgentCore Runtimes and Gateways). The catalog stays in sync as resources are created, updated, or deleted and as accounts join or leave the organization. Auto-detected records are clearly marked and linked back to the source resource they were detected from, and you can enrich them with your own descriptions and metadata. Detection is fully managed — there is nothing to install or configure in individual member accounts. For more information, see [Using AWS Agent Registry with AWS Organizations](registry-organizations.md).
+With AWS Agent Registry, you can automatically discover and catalog supported resources — agents, MCP servers, and gateways — in your AWS environment. With auto-detection, you get a catalog with no per-resource setup. For the supported resource types, see [Supported resource types for auto-detection](registry-auto-detection-resource-types.md).
+
+Auto-detection covers either a single account or, if you use AWS Organizations, every member account and the management account of your organization. AWS Agent Registry creates a record for each discovered resource and keeps the catalog in sync as resources change and as accounts join or leave the organization. Auto-detection marks each record as auto-detected and links it to its source resource. You can enrich these records with your own descriptions and metadata.
+
+Detection is fully managed, so you don’t install or configure anything in individual accounts. For setup steps, see [Auto-detecting resources in AWS Agent Registry](registry-auto-detection.md) and, for organization-wide setup, [Using AWS Agent Registry with AWS Organizations](registry-organizations.md).
+
+## Fleet cost and usage (Preview)
+<a name="registry-capability-cost-observability"></a>
+
+For an organization-scoped registry, the **Observability** tab shows the estimated cost, tokens, and sessions of the agents across your organization. You can break cost down by resource type, by agent, and by account, and see each session’s cost and the agents that called each other. A CloudWatch Logs centralization rule copies cost-stamped spans into the registry’s account, and the tab reads them. For more information, see [Viewing agent fleet cost and usage in AWS Agent Registry](registry-cost-observability.md).

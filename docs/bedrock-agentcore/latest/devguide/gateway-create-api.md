@@ -18,6 +18,7 @@ The remaining fields depend on your gateway configuration and whether you want t
 +  `clientToken` – A client token value to ensure that a request completes no more than once. If you don’t include this token, one is randomly generated for you. For more information, see [Ensuring idempotency](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html).
 +  `authorizerConfiguration` – If your authorizer type is `CUSTOM_JWT` , you must include this field to specify the gateway authorization and authentication parameters. For more information, see [The authorizer configuration](#gateway-create-api-authorizer-config).
 +  `kmsKeyArn` – To encrypt your gateway with a KMS key include the ARN of the key in this field. For more information, see [Encrypt your AgentCore gateway with a customer-managed KMS key](gateway-encryption.md).
++  `workloadIdentityTemplateArn` – (Preview) To turn on IAM Agent and workload identity for the gateway, include the ARN of a workload identity template in this field. For examples, see [Create a gateway with IAM Agent and workload identity (Preview)](#gateway-create-ex-iam-agent-workload-identity).
 +  `exceptionLevel` – To turn on debugging messages when invoking the gateway, set this value to `DEBUG` . For more information, see [Turn on debugging messages](gateway-debug-messages.md) . For examples of creating a gateway with this setting, see [Create a gateway with debugging messages](#gateway-create-ex-debug).
 +  `interceptorConfigurations` – To turn on custom code that is run when invoking your gateway, include this field. For more information, see [Using interceptors with Gateway](gateway-interceptors.md) . For examples of creating a gateway with interceptors, see [Create a gateway with interceptor configurations](#gateway-create-ex-basic-interceptors).
 +  `protocolConfiguration` – To include customizations for the gateway protocol, configure the settings in this field. For options in this configuration, see [GatewayProtocolConfiguration](https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_GatewayProtocolConfiguration.html).
@@ -683,3 +684,47 @@ You can create a gateway with a policy engine configuration. A policy engine is 
    ```
 
    The `gatewayUrl` in the response is the endpoint to use when you invoke the gateway.
+
+## Create a gateway with IAM Agent and workload identity (Preview)
+<a name="gateway-create-ex-iam-agent-workload-identity"></a>
+
+This section provides examples of creating a gateway with IAM Agent and workload identity. To turn it on, specify the ARN of a workload identity template in the `workloadIdentityTemplateArn` field. Create the workload identity provider and template before you create the gateway. For more information, see [Set up workload identity](gateway-setup-workload-identity.md). The identity that creates the gateway needs the `iam:PassWorkloadIdentityTemplate` permission for the template.
+
+Select one of the following methods:
+
+**Example**  
+
+1. Run the following AWS CLI command to create a gateway with IAM Agent and workload identity:
+
+   ```bash
+   aws bedrock-agentcore-control create-gateway \
+     --name my-gateway \
+     --role-arn arn:aws:iam::111122223333:role/my-gateway-service-role \
+     --protocol-type MCP \
+     --authorizer-type AWS_IAM \
+     --workload-identity-template-arn arn:aws:iam::111122223333:workload-identity-template/my-gateway-template
+   ```
+
+   Replace {{111122223333}} with your AWS account ID, {{my-gateway-service-role}} with the name of your gateway service role, and {{my-gateway-template}} with the name of your workload identity template. The `gatewayUrl` in the response is the endpoint to use when you invoke the gateway.
+
+1. The following Python code example creates a gateway with IAM Agent and workload identity:
+
+   ```python
+   import boto3
+   
+   # Initialize the AgentCore client
+   client = boto3.client('bedrock-agentcore-control')
+   
+   # Create a gateway
+   gateway = client.create_gateway(
+     name="my-gateway",
+     roleArn="arn:aws:iam::111122223333:role/my-gateway-service-role",
+     protocolType="MCP",
+     authorizerType="AWS_IAM",
+     workloadIdentityTemplateArn="arn:aws:iam::111122223333:workload-identity-template/my-gateway-template"
+   )
+   
+   print(f"Gateway URL: {gateway['gatewayUrl']}")
+   ```
+
+   Replace {{111122223333}} with your AWS account ID, {{my-gateway-service-role}} with the name of your gateway service role, and {{my-gateway-template}} with the name of your workload identity template.

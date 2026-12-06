@@ -7,7 +7,9 @@
 
  AWS Agent Registry uses AWS Identity and Access Management (IAM) [service-linked roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_terms-and-concepts.html#iam-term-service-linked-role). A service-linked role is a unique type of IAM role that is linked directly to AWS Agent Registry. Service-linked roles are predefined by AWS Agent Registry and include all the permissions that the service requires to call other AWS services on your behalf.
 
- AWS Agent Registry uses the service-linked role named **AWSServiceRoleForAgentRegistry**. This role provides the permissions necessary for AWS Agent Registry to discover resources across your organization’s member accounts (auto-detection), manage registry records on your behalf, set up AWS Config configuration recorders for resource tracking, and publish CloudWatch metrics. The role permissions policy associated with `AWSServiceRoleForAgentRegistry` is named [`AWSAgentRegistryServiceRolePolicy`](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSAgentRegistryServiceRolePolicy.html). For the complete policy document, see [AWSAgentRegistryServiceRolePolicy](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSAgentRegistryServiceRolePolicy.html) in the * AWS Managed Policy Reference Guide*.
+ AWS Agent Registry uses the service-linked role named `AWSServiceRoleForAgentRegistry`. This role provides the permissions necessary for AWS Agent Registry to discover resources across your organization’s member accounts (auto-detection) and manage registry records on your behalf. With this role, AWS Agent Registry can also set up AWS Config configuration recorders to track resources, read Amazon Elastic Kubernetes Service (Amazon EKS) and AgentCore Gateway metadata to identify the IAM workload identity template that each detected agent uses, and publish CloudWatch metrics.
+
+For the complete permissions policy associated with `AWSServiceRoleForAgentRegistry`, see [AWSAgentRegistryServiceRolePolicy](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSAgentRegistryServiceRolePolicy.html) in the * AWS Managed Policy Reference Guide*.
 
 ## Service-linked role permissions for AWS Agent Registry
 <a name="agent-registry-slr-permissions"></a>
@@ -17,16 +19,16 @@
 The `AWSServiceRoleForAgentRegistry` service-linked role trusts the following services to assume the role:
 +  `agent-registry.amazonaws.com` 
 
-The role permissions policy named [`AWSAgentRegistryServiceRolePolicy`](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSAgentRegistryServiceRolePolicy.html) allows AWS Agent Registry to complete the following actions:
+With the `AWSAgentRegistryServiceRolePolicy` role permissions policy, AWS Agent Registry can complete the following actions:
 
 ### AWS Organizations access
 <a name="agent-registry-slr-permissions-organizations"></a>
 
  AWS Agent Registry reads organization metadata to support auto-detection of resources across member accounts.
-+  `organizations:DescribeAccount` — Retrieve details about member accounts in your organization.
-+  `organizations:DescribeOrganization` — Retrieve information about the organization.
-+  `organizations:ListAccounts` — List all accounts in the organization.
-+  `organizations:ListDelegatedAdministrators` — Identify delegated administrators registered for auto-detection.
++  `organizations:DescribeAccount` – Retrieves details about member accounts in your organization.
++  `organizations:DescribeOrganization` – Retrieves information about the organization.
++  `organizations:ListAccounts` – Lists all accounts in the organization.
++  `organizations:ListDelegatedAdministrators` – Identifies delegated administrators registered for auto-detection.
 
 These actions apply to all resources (`*`).
 
@@ -34,7 +36,7 @@ These actions apply to all resources (`*`).
 <a name="agent-registry-slr-permissions-config-slr"></a>
 
  AWS Agent Registry creates the AWS Config service-linked role when setting up configuration recorders for resource tracking in member accounts.
-+  `iam:CreateServiceLinkedRole` — Create the `AWSServiceRoleForConfig` role.
++  `iam:CreateServiceLinkedRole` – Creates the `AWSServiceRoleForConfig` role.
 
 This action is restricted to the resource `arn:aws:iam::*:role/aws-service-role/config.amazonaws.com/AWSServiceRoleForConfig` and is conditioned on `iam:AWSServiceName` equaling `config.amazonaws.com`.
 
@@ -42,10 +44,10 @@ This action is restricted to the resource `arn:aws:iam::*:role/aws-service-role/
 <a name="agent-registry-slr-permissions-config-recorder"></a>
 
  AWS Agent Registry manages service-linked configuration recorders to track supported resources for auto-detection.
-+  `config:PutServiceLinkedConfigurationRecorder` — Create or update a configuration recorder for auto-detection.
-+  `config:DeleteServiceLinkedConfigurationRecorder` — Remove the configuration recorder when auto-detection is disabled.
-+  `config:DescribeConfigurationRecorders` — Describe configuration recorders (read access).
-+  `config:DescribeConfigurationRecorderStatus` — Check the status of configuration recorders.
++  `config:PutServiceLinkedConfigurationRecorder` – Creates or updates a configuration recorder for auto-detection.
++  `config:DeleteServiceLinkedConfigurationRecorder` – Removes the configuration recorder when auto-detection is disabled.
++  `config:DescribeConfigurationRecorders` – Describes configuration recorders (read access).
++  `config:DescribeConfigurationRecorderStatus` – Checks the status of configuration recorders.
 
 Write actions (`Put` and `Delete`) are conditioned on `config:ConfigurationRecorderServicePrincipal` equaling `agent-registry.amazonaws.com`, which means only recorders owned by AWS Agent Registry can be modified.
 
@@ -55,19 +57,57 @@ Read actions (`Describe`) are scoped to resources matching `arn:aws:config:*:*:c
 <a name="agent-registry-slr-permissions-registry-records"></a>
 
  AWS Agent Registry manages registry records as part of auto-detection — creating, updating, and removing records when resources are discovered, changed, or deleted in member accounts.
-+  `agent-registry:CreateRegistryRecord` — Create a record for a newly discovered resource.
-+  `agent-registry:DeleteRegistryRecord` — Remove a record when the source resource is deleted.
-+  `agent-registry:GetRegistryRecord` — Read a record to check its current state.
-+  `agent-registry:ListRegistryRecords` — List records in a registry.
-+  `agent-registry:UpdateRegistryRecord` — Update a record when the source resource changes.
++  `agent-registry:CreateRegistryRecord` – Creates a record for a newly discovered resource.
++  `agent-registry:DeleteRegistryRecord` – Removes a record when the source resource is deleted.
++  `agent-registry:GetRegistryRecord` – Reads a record to check its current state.
++  `agent-registry:ListRegistryRecords` – Lists records in a registry.
++  `agent-registry:UpdateRegistryRecord` – Updates a record when the source resource changes.
 
 These actions are scoped to `arn:aws:agent-registry:*:*:registry/*` and conditioned on `aws:ResourceAccount` matching `${aws:PrincipalAccount}`, which means the role can only manage records in registries owned by the same account.
+
+### Amazon EKS access
+<a name="agent-registry-slr-permissions-eks"></a>
+
+ AWS Agent Registry reads Amazon EKS metadata to keep records for labeled Deployments up to date and to identify the IAM workload identity template that each Deployment uses.
++  `eks:ListClusters` – Lists the clusters in the account, so that auto-detection can keep records in sync with the labeled Deployments in each cluster.
++  `eks:ListPodIdentityAssociations` – Finds the EKS Pod Identity association for a Deployment’s service account.
++  `eks:DescribePodIdentityAssociation` – Reads the workload identity template ARN of that association.
+
+ `eks:ListClusters` doesn’t support resource-level permissions, so it applies to all resources (`*`). It returns only the clusters in the same account.
+
+ `eks:ListPodIdentityAssociations` is scoped to `arn:aws:eks:*:*:cluster/*`.
+
+ `eks:DescribePodIdentityAssociation` is scoped to `arn:aws:eks:*:*:podidentityassociation/*/*`.
+
+Both Pod Identity actions are conditioned on `aws:ResourceAccount` matching `${aws:PrincipalAccount}`. This means the role can only read clusters and Pod Identity associations owned by the same account.
+
+These actions are read-only and don’t change your clusters or Pod Identity associations. AWS Agent Registry reads only metadata. From each Pod Identity association, it keeps only the workload identity template ARN, which it stores with the cluster ARN in the record’s provenance.
+
+### AgentCore Gateway access
+<a name="agent-registry-slr-permissions-gateway"></a>
+
+ AWS Agent Registry reads AgentCore Gateway metadata to identify the IAM workload identity template that each detected gateway uses.
++  `bedrock-agentcore:GetGateway` – Reads the workload identity template ARN of a gateway.
+
+This action is scoped to `arn:aws:bedrock-agentcore:*:*:gateway/*` and conditioned on `aws:ResourceAccount` matching `${aws:PrincipalAccount}`. This means the role can only read gateways owned by the same account.
+
+This action is read-only and doesn’t change your gateways. From the response, AWS Agent Registry keeps only the workload identity template ARN, which it stores in the record’s provenance.
+
+### AgentCore Runtime quarantine
+<a name="agent-registry-slr-permissions-runtime-quarantine"></a>
+
+ AWS Agent Registry quarantines and unquarantines agent runtimes when you call `QuarantineRegisteredWorkload` or `UnquarantineRegisteredWorkload`. It uses the service-linked role in the account that owns the agent runtime.
++  `bedrock-agentcore:QuarantineAgentRuntime`: Deny new invocations of the agent runtime and stop its live sessions.
++  `bedrock-agentcore:UnquarantineAgentRuntime`: Restore invocations of the agent runtime.
++  `bedrock-agentcore:GetAgentRuntime`: Read the agent runtime to track the quarantine status.
+
+These actions are scoped to `arn:aws:bedrock-agentcore:*:*:runtime/*` and conditioned on `aws:ResourceAccount` matching `${aws:PrincipalAccount}`, which means the role can only act on agent runtimes in its own account. Service control policies don’t apply to service-linked roles, so to control who can quarantine, restrict the `agent-registry` actions instead. For more information, see [Quarantine permissions](registry-quarantining-records.md#registry-quarantine-permissions).
 
 ### CloudWatch metrics
 <a name="agent-registry-slr-permissions-cloudwatch"></a>
 
  AWS Agent Registry publishes operational metrics to Amazon CloudWatch for monitoring.
-+  `cloudwatch:PutMetricData` — Publish metrics to CloudWatch.
++  `cloudwatch:PutMetricData` – Publishes metrics to CloudWatch.
 
 This action is conditioned on `cloudwatch:namespace` being either `AWS/AgentRegistry` or `AWS/Usage`, and on `aws:ResourceAccount` matching `${aws:PrincipalAccount}`. The role can only send metric data to these specific namespaces within the same account.
 
@@ -80,6 +120,9 @@ This action is conditioned on `cloudwatch:namespace` being either `AWS/AgentRegi
 | Read organization metadata |  `organizations:DescribeAccount`, `organizations:DescribeOrganization`, `organizations:ListAccounts`, `organizations:ListDelegatedAdministrators`  | 
 | Set up AWS Config |  `iam:CreateServiceLinkedRole` (for Config), `config:PutServiceLinkedConfigurationRecorder`, `config:DeleteServiceLinkedConfigurationRecorder`, `config:DescribeConfigurationRecorders`, `config:DescribeConfigurationRecorderStatus`  | 
 | Manage registry records |  `agent-registry:CreateRegistryRecord`, `agent-registry:DeleteRegistryRecord`, `agent-registry:GetRegistryRecord`, `agent-registry:ListRegistryRecords`, `agent-registry:UpdateRegistryRecord`  | 
+| Read Amazon EKS metadata |  `eks:ListClusters`, `eks:ListPodIdentityAssociations`, `eks:DescribePodIdentityAssociation`  | 
+| Read AgentCore Gateway metadata |  `bedrock-agentcore:GetGateway`  | 
+| Quarantine agent runtimes |  `bedrock-agentcore:QuarantineAgentRuntime`, `bedrock-agentcore:UnquarantineAgentRuntime`, `bedrock-agentcore:GetAgentRuntime`  | 
 | Publish metrics |  `cloudwatch:PutMetricData`  | 
 
 You must configure permissions to allow an IAM entity (such as a user, group, or role) to create, edit, or delete a service-linked role. For more information, see [Service-linked role permissions](https://docs.aws.amazon.com/IAM/latest/UserGuide/using-service-linked-roles.html#service-linked-role-permissions) in the *IAM User Guide*.

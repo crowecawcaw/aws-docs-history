@@ -36,10 +36,12 @@ For streaming chat completions requests (`/v1/chat/completions`), the gateway au
 ## Connection rate limits
 <a name="gateway-rate-limits-metrics-connections"></a>
 
-Connection rate limits control the number of concurrent in-flight requests allowed at any given time. Each request occupies a connection slot from acceptance until the response completes. If a new request arrives and the number of active connections has reached the configured limit, the request is rejected with an HTTP 429 response.
+Connection rate limits cap the requests started each second plus the requests still in flight, so long-running requests are limited by concurrency and short ones by rate. Each request occupies a connection slot from acceptance until the response completes. If a new request arrives after the configured limit has been reached, the request is rejected with an HTTP 429 response.
 +  **Supported periods:** `second` 
 +  **Supported target types:** All target types (MCP, HTTP, Inference)
-+  **Measurement:** Maximum concurrent in-flight requests
++  **Measurement:** Requests started each second plus requests still in flight, so long-running requests are limited by concurrency and short ones by rate
+
+Like the other metrics, connection limits are enforced approximately, and a burst of requests against a cold limit can be over-admitted. For more information, see [Enforcement accuracy and eventual consistency](gateway-rate-limits-enforcement.md#gateway-rate-limits-enforcement-accuracy). If a target must never receive more than a fixed number of concurrent requests, cap concurrency on the target itself, for example with Lambda reserved concurrency.
 
 ## Metric constraints
 <a name="gateway-rate-limits-metrics-constraints"></a>

@@ -57,13 +57,18 @@ Registry authorization has two types:
 
 You can attach tags to registries and registry records for cost allocation, access control, and organizational tracking. Each tag is a key-value pair, and both keys and values are strings you define. Tags do not affect the runtime behavior of a registry or a record — they exist as metadata that you and your organization can use to categorize resources across an AWS account.
 
+## Record visibility configuration
+<a name="registry-concept-record-visibility"></a>
+
+A record visibility configuration is an optional registry setting that decides which approved records each caller discovers through `SearchDiscoverableRegistryRecords`, `ListDiscoverableRegistryRecords`, `BatchGetDiscoverableRegistryRecord`, and the matching MCP tools. You define it with a configuration document, a single JSON object. The document’s `Allow` and `Deny` statements compare caller attributes, such as principal tags or JWT claims, with record attributes, such as custom metadata. Without a record visibility configuration, every authorized caller discovers every approved record that its permissions allow, except quarantined records. For more information, see [Entitlement-based discovery in AWS Agent Registry](registry-record-visibility.md).
+
 ## Key Personas
 <a name="registry-concept-personas"></a>
 
 Personas that use the Registry can vary from organization to organization. However, we have seen the following general personas that interact with the Registry, found commonly across organizations.
 
  **Administrator**   
-As an administrator, you own the registry infrastructure. You create and configure registries within the AWS account, decide how each registry is organized (by team, environment, or resource type), and choose the authorization method (IAM or JWT) that determines how consumers access the registry. You set up the approval workflow — deciding whether records require manual review or are auto-approved — and configure Amazon EventBridge integrations to connect the registry to your organization’s existing notification and review systems. You manage IAM permissions to control which publishers, curators, and consumers can access each registry. As the admin, you also have full access to create, update, and delete records, and can approve, reject, or deprecate records when needed.  
+As an administrator, you own the registry infrastructure. You create and configure registries within the AWS account, decide how each registry is organized (by team, environment, or resource type), and choose the authorization method (IAM or JWT) that determines how consumers access the registry. You set up the approval workflow — deciding whether records require manual review or are auto-approved — and configure Amazon EventBridge integrations to connect the registry to your organization’s existing notification and review systems. You manage IAM permissions to control which publishers, curators, and consumers can access each registry. Optionally, you add a record visibility configuration that decides which approved records each consumer discovers. As the admin, you also have full access to create, update, and delete records, and can approve, reject, or deprecate records when needed.  
 For public discovery, you also create and verify [Publishers](#registry-concept-publisher): you own the domains and DNS zones that back your organization’s public identifiers, prove ownership of the domain by adding the DNS challenge record that AWS Agent Registry returns, and manage that verification over its lifetime. A builder later associates approved records with a verified Publisher.
 
  **Publisher**   
@@ -78,7 +83,7 @@ As a consumer, you are a human or agent that needs to find and use resources. Yo
 +  **Browse** the catalog of approved records with a paginated list, optionally filtered by record type, and retrieve details for one or many records at a time (`ListDiscoverableRegistryRecords` and `GetDiscoverableRegistryRecord` / `BatchGetDiscoverableRegistryRecord`).
 +  **Connect** to the registry’s MCP endpoint from any MCP-compatible client to discover available tools programmatically (`InvokeRegistryMcp`).
 
-  As a consumer, you only see approved records, so you can trust that everything you find in the registry has been reviewed and meets the organization’s quality standards. You can authorize via IAM credentials or JWT tokens from a corporate identity provider, depending on how the registry is configured.
+  As a consumer, you only see approved records, so you can trust that everything you find in the registry has been reviewed and meets the organization’s quality standards. If the registry has a record visibility configuration, you see only the approved records that the configuration allows for you. You can authorize via IAM credentials or JWT tokens from a corporate identity provider, depending on how the registry is configured.
 
  **Client**   
 As a client, you are a human or agent in any organization who searches for publicly discoverable agents and resources. Using AWS-authenticated public search, you find records that other organizations have promoted to the public discovery plane under a verified Publisher. Unlike a consumer, who discovers records within a single organization’s registry, a client discovers records across organizational boundaries. For more information, see [Search publicly discoverable records](registry-public-search.md).

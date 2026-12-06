@@ -274,6 +274,9 @@ See [Behavior when a key becomes unavailable](registry-data-encryption.md#regist
 ## Auto-detection errors
 <a name="registry-troubleshooting-auto-detection"></a>
 
+**Note**  
+In the console, scope conflicts are caught before the request is sent. The **Scope** field shows an error that names and links to the registry already holding that scope, and **Create registry** or **Save** doesn’t submit. See [The scope you chose is already configured on another registry](#registry-troubleshooting-auto-detection-scope-taken).
+
 ### "Creating an organization-scoped registry requires the caller to be part of an AWS Organization."
 <a name="registry-troubleshooting-auto-detection-not-in-org"></a>
 
@@ -287,12 +290,49 @@ The organization doesn’t yet meet the auto-detection preconditions, or they ha
 ### "An organization-scoped registry already exists for this account."
 <a name="registry-troubleshooting-auto-detection-already-exists-account"></a>
 
-This account already owns an organization-scoped registry, and an account can have only one. Use the existing registry, or delete it before creating another. If you can’t find the registry in this account, see [Locating an existing organization-scoped registry](#registry-troubleshooting-auto-detection-find-existing).
+This account already owns an organization-scoped registry, and an account can have only one. Turning auto-detection off on the existing registry doesn’t clear this conflict, because the registry keeps its scope for as long as it has an auto-detection configuration.
+
+To resolve it, do one of the following:
+
+1. Use the existing registry instead of creating another one.
+
+1. Remove the existing registry’s auto-detection configuration. Turn auto-detection off first, because you can’t remove the configuration while `enabled` is `true`. The registry and its records remain.
+
+1. Delete the existing registry.
+
+If you can’t find the registry in this account, see [Locating an existing organization-scoped registry](#registry-troubleshooting-auto-detection-find-existing).
 
 ### "Another organization-scoped registry with active auto-detection already exists for this organization."
 <a name="registry-troubleshooting-auto-detection-already-exists-org"></a>
 
 Another account in your organization already owns an organization-scoped registry with active auto-detection, and an organization can have only one at a time. For security reasons, the error message does not name the account that owns the existing registry. To find it and choose how to resolve the conflict, see [Locating an existing organization-scoped registry](#registry-troubleshooting-auto-detection-find-existing).
+
+### "Auto-detection is already configured on *registry-name*."
+<a name="registry-troubleshooting-auto-detection-scope-taken"></a>
+
+This error means the auto-detection scope you chose is already in use by another registry that you own, so this registry can’t use the same scope.
+
+In the console, the **Scope** field reports the conflict and **Create registry** or **Save changes** doesn’t submit. The full message names the scope — account-scoped or organization-scoped — and links to the registry that holds it.
+
+ **Common cause** 
+
+Each account can configure one registry for organization scope and one registry for account scope in each Region. A registry holds its scope for as long as it has an auto-detection configuration. You see this conflict when another registry in the same account and Region already holds the scope you chose.
+
+ **Resolution** 
+
+Do one of the following:
+
+1. Use the registry that already holds the scope, instead of creating another one.
+
+1. Release the scope on the other registry by removing its auto-detection configuration. Turn auto-detection off first, because you can’t remove the configuration while `enabled` is `true`.
+
+Switching this registry to the other scope isn’t always an option. Organization scope requires the organization’s management account or a registered delegated administrator, so it isn’t available to every account. Decide which scope you need before you choose: see [Organization scope and account scope](registry-auto-detection.md#registry-auto-detection-scopes).
+
+Turning auto-detection off by itself doesn’t release the scope.
+
+If both scopes are already in use, the **Auto-detection** section names both registries. The **Enable auto-detection** toggle stays unavailable until you release one of them.
+
+The console detects conflicts only among registries it can list in your own account. An organization-scoped registry owned by another account in your organization isn’t visible to you. That conflict surfaces as an API error when you submit instead. See [the organization-scope conflict error](#registry-troubleshooting-auto-detection-already-exists-org).
 
 ### Locating an existing organization-scoped registry
 <a name="registry-troubleshooting-auto-detection-find-existing"></a>
@@ -320,8 +360,8 @@ The conflict only applies within the same Region — a registry in `us-east-1` d
 
 Once you locate the existing registry, choose one of the following paths:
 +  **Share and reuse it.** Have the owning account grant your account access using AWS RAM, and manage records in the shared registry instead of creating a new one. See [Sharing a registry across accounts with AWS RAM](registry-cross-account-sharing.md).
-+  **Free the slot without deleting.** The owning account sets `autoDetectionConfiguration.enabled` to `false` on the existing registry; after the update takes effect, retry `CreateRegistry`. See [Disable auto-detection on the registry](registry-organizations.md#registry-organizations-disable).
-+  **Delete the existing registry.** If it’s no longer needed, the owning account deletes it. See [Turning off auto-detection](registry-organizations.md#registry-organizations-turning-off) for the teardown order.
++  **Free the slot without deleting.** The owning account sets `autoDetectionConfiguration.enabled` to `false` on the existing registry; after the update takes effect, retry `CreateRegistry`. See [Turning off auto-detection](registry-auto-detection.md#registry-auto-detection-turning-off).
++  **Delete the existing registry.** If it’s no longer needed, the owning account deletes it. For information about the teardown order, see [Turning off auto-detection](registry-auto-detection.md#registry-auto-detection-turning-off).
 
 ### `CreateRegistry` fails even though trusted access is enabled and the delegated administrator is registered
 <a name="registry-troubleshooting-auto-detection-slr-missing"></a>
@@ -331,7 +371,21 @@ Confirm the management account has the AWS Agent Registry service-linked role (`
 ### The registry is `READY` but records aren’t appearing
 <a name="registry-troubleshooting-auto-detection-no-records"></a>
 
-Confirm the registry’s auto-detection status is `ACTIVE` (with `get-registry`) and that the member accounts contain supported resource types (AgentCore Runtimes or Gateways). Allow time for discovery to complete — on first setup, the initial discovery of preexisting resources can take up to 20 minutes.
+To find the cause, complete the following steps:
+
+1. Check that auto-detection is active. In the following AWS CLI command, replace `my-registry-id` with the ID or ARN of your registry. The command returns the registry’s details, including its `autoDetection.status`.
+
+   ```bash
+   aws agent-registry-control get-registry \
+     --registry-id my-registry-id \
+     --region us-east-1
+   ```
+
+   If the status is `INACTIVE`, see [Auto-detection status](registry-auto-detection.md#registry-auto-detection-status).
+
+1. Check that the member accounts contain supported resources. For the supported resource types, see [What auto-detection discovers](registry-organizations.md#registry-organizations-what-is-discovered).
+
+1. Allow time for discovery to complete. On first setup, discovering preexisting resources can take up to 20 minutes.
 
 ### Auto-detection status still shows "The registry’s delegated administrator account was deregistered" after a delegated administrator is re-registered
 <a name="registry-troubleshooting-auto-detection-da-deregistered-status"></a>
@@ -352,7 +406,7 @@ aws agent-registry-control update-registry \
   --region us-east-1
 ```
 
-For the full lifecycle, see [Turning off auto-detection](registry-organizations.md#registry-organizations-turning-off).
+For instructions on the full lifecycle, see [Turning off auto-detection](registry-auto-detection.md#registry-auto-detection-turning-off).
 
 ### "Registry cannot be deleted while auto-detection is enabled. Disable auto-detection first."
 <a name="registry-troubleshooting-auto-detection-delete-blocked"></a>
@@ -365,4 +419,157 @@ You must disable auto-detection before you can delete an organization-scoped reg
 
 1. Delete the registry.
 
-For more information, see [Disable auto-detection on the registry](registry-organizations.md#registry-organizations-disable).
+For more information, see [Turning off auto-detection](registry-auto-detection.md#registry-auto-detection-turning-off).
+
+## Quarantine errors
+<a name="registry-troubleshooting-quarantine"></a>
+
+For how quarantine works, see [Quarantining workloads](registry-quarantining-records.md).
+
+**Note**  
+In the console, most of these conditions are caught before the request is sent. The **Quarantine** or **Unquarantine** item in the **Manage** dropdown is unavailable and gives the reason. For the reasons and what to do about each, see [Quarantine a workload (Console)](registry-quarantining-records.md#registry-quarantine-quarantine-console).
+
+### "Only an agent record that auto-detection created from an AgentCore Runtime can be quarantined or unquarantined."
+<a name="registry-troubleshooting-quarantine-not-eligible"></a>
+
+You can quarantine only agent records that auto-detection created from an AgentCore Runtime. Records that you created yourself, or that were created from another resource type, can’t be quarantined.
+
+### "Auto-detection must be enabled for the registry to quarantine or unquarantine a record."
+<a name="registry-troubleshooting-quarantine-auto-detection-disabled"></a>
+
+Turn on auto-detection for the registry, then retry. For more information, see [Auto-detecting resources in AWS Agent Registry](registry-auto-detection.md).
+
+### "Cannot quarantine the registry record in <status> status."
+<a name="registry-troubleshooting-quarantine-invalid-status"></a>
+
+The record is already `QUARANTINING`, `QUARANTINED`, or `UNQUARANTINING`. A quarantine is placed only on a record that isn’t quarantined. Call `GetRegistryRecord` to check `quarantineStatus`.
+
+### "Cannot unquarantine the registry record in <status> status." or "Cannot unquarantine the registry record because it is not quarantined."
+<a name="registry-troubleshooting-unquarantine-invalid-status"></a>
+
+A quarantine can be lifted only after the record reaches `QUARANTINED`. Wait for an in-progress change to finish, then retry if the record is still quarantined.
+
+### "A quarantined record cannot be deleted. Unquarantine it first." or "A quarantined record cannot be approved. Unquarantine it first."
+<a name="registry-troubleshooting-quarantine-blocks-delete"></a>
+
+This is expected. A quarantined record can’t be deleted or approved. To approve it, complete these steps in order:
+
+1. Unquarantine the record.
+
+1. Wait until `GetRegistryRecord` no longer returns `quarantineStatus`.
+
+1. Retry the approval.
+
+An auto-detected record also can’t be deleted while auto-detection is on. After you unquarantine it, turn off auto-detection, then delete it. For more information, see [Deleting auto-detected records](registry-auto-detection.md#registry-auto-detection-delete-limitation).
+
+### "Unquarantine this registry’s records before disabling auto-detection."
+<a name="registry-troubleshooting-quarantine-keeps-auto-detection"></a>
+
+The registry that placed a quarantine keeps auto-detection on until the quarantine is lifted. To disable auto-detection, complete these steps in order:
+
+1. Unquarantine each record that this registry quarantined.
+
+1. Wait until `GetRegistryRecord` no longer returns `quarantineStatus` for those records.
+
+1. Disable auto-detection on the registry.
+
+## Record visibility configurations
+<a name="registry-troubleshooting-record-visibility"></a>
+
+Use the following sections when a discovery caller doesn’t see the records that you expect, or gets an error after you add a record visibility configuration. A hidden record and a failed request look different. Search and List omit a hidden record. When IAM authorizes a hidden record, BatchGet reports it as `RESOURCE_NOT_FOUND` in an HTTP 200 response. A failed request returns an error instead of records. For example, a throttled request returns HTTP 429 (`ThrottlingException`), which you retry with exponential backoff. For how a configuration selects records, see [Record visibility configuration evaluation](registry-record-visibility-evaluation.md).
+
+### A caller sees no records, or fewer records than expected
+<a name="registry-troubleshooting-record-visibility-no-records"></a>
+
+Search and List return an empty or short result, or BatchGet returns `RESOURCE_NOT_FOUND` for records that exist. A record visibility configuration runs after authorization, so the cause can be outside the configuration. Check the following, in order:
+
+1.  **API authorization** – An IAM caller needs the discovery actions in IAM, and an IAM caller from another account also needs a share that grants them. These failures return `AccessDeniedException`, not an empty result. In a BatchGet where IAM denies only some records, those records come back as `ACCESS_DENIED` entries instead. For the response format, see [the `BatchGetDiscoverableRegistryRecord` response](registry-browse-records.md#registry-browse-batch-get-response). For the IAM actions, see [IAM Permissions](registry-iam-permissions.md).
+
+1.  **Token acceptance** – On a registry that uses JSON Web Token (JWT) authorization, the authorizer checks the token before the configuration runs. A rejected token returns HTTP 400, 401, or 403. For more information, see [Set up a JWT manually with your own identity provider](registry-supported-auth-types.md#registry-jwt-manual).
+
+1.  **Quarantine** – A quarantined record isn’t discoverable, whatever the configuration. Before you change any statements, check the record’s `quarantineStatus` with `GetRegistryRecord`, as described in [Quarantine status](registry-quarantining-records.md#registry-quarantine-status).
+
+1.  **Which statements apply to the caller** – An `Allow` statement applies only to a caller that has every attribute it tests. Confirm that the caller presents each attribute that the configuration tests, with the value that it expects. Values are case-sensitive, and a misspelled but well-formed tag key, claim name, or value can pass validation. A claim that arrives as an array doesn’t match a scalar test such as `StringEquals`. An assumed role is evaluated as its IAM role ARN, including the path, not as its session ARN. The registry owner is evaluated like any other caller. For more information, see [Does a statement match?](registry-record-visibility-evaluation.md#registry-record-visibility-statement-match) and [Supported caller values](registry-record-visibility-fields.md#registry-record-visibility-claim-normalization).
+
+1.  **Labels on the approved revision** – The configuration evaluates each record’s approved revision. Values on a draft or pending revision don’t count until that revision is approved. Check that the approved revision carries the custom metadata values that the configuration tests.
+
+1.  **Propagation** – A configuration change takes effect within 30 seconds after the registry returns to `READY`. A new approval reaches Search after the record is indexed, and so does List when a record visibility configuration restricts which records the caller can see. Session tags and token claims are fixed when the session or token is issued, so a changed attribute needs a new session or token.
+
+Also check pagination. A List page can be empty and still include a `nextToken`. Keep calling until no `nextToken` is returned. For more information, see [Response ordering and pagination](registry-browse-records.md#registry-browse-list-ordering).
+
+### A caller sees a record that you expected the configuration to hide
+<a name="registry-troubleshooting-record-visibility-unexpected-record"></a>
+
+Check the following, in order:
+
+1.  **Tests that match missing values** – In an `Allow`, an unguarded `StringNotEquals` test and the `IfExists` operators match records that have no value for the field. A `Deny` with only positive tests never hides a record that lacks the field. For more information, see [Missing record labels](registry-record-visibility-operators.md#registry-record-visibility-record-absence) and [Unlabeled records and new values](registry-record-visibility-examples.md#registry-record-visibility-examples-unlabeled).
+
+1.  **A Deny that doesn’t apply to the caller** – A positive caller test in a `Deny` doesn’t match a caller who lacks the attribute. A scalar caller test doesn’t match a claim that arrives as an array. If a `Deny` references a caller value that the caller lacks, the whole statement doesn’t apply. For more information, see [Missing referenced values](registry-record-visibility-caller-references.md#registry-record-visibility-caller-references-missing).
+
+1.  **A broader Allow** – `Allow` statements combine, so any one statement that matches can grant the record. Look for a statement with `"resource": "*"` that applies to the caller.
+
+1.  **Attributes the caller can set** – A caller who can tag their own role or user, or set their own session tags, can choose any tag value. A user who can edit IdP attributes can change token claims. For more information, see [Prevent callers from setting their own principal tags](registry-record-visibility-security.md#registry-record-visibility-security-tags) and [Base JWT grants on claims your IdP administrators control](registry-record-visibility-security.md#registry-record-visibility-security-claims).
+
+1.  **Control-plane reads** – `GetRegistryRecord` and `ListRegistryRecords` return records under IAM alone, including through a share with the **ReadOnly**, **Publisher**, or **Admin** permission. For more information, see [Restrict the read paths that a record visibility configuration doesn’t filter](registry-record-visibility-security.md#registry-record-visibility-security-paths).
+
+1.  **An earlier result** – Your client might have cached an earlier response. A configuration change takes effect within 30 seconds after the registry returns to `READY`. After a relabel that narrows visibility, Search can return the previous approved revision until the new one is indexed. For more information, see [Relabeled records narrow visibility once indexed](registry-record-visibility-configure.md#registry-record-visibility-configure-effect-relabel).
+
+To withdraw a record from every caller, change its status with `UpdateRegistryRecordStatus`. Rejecting a newer revision that is pending approval leaves an older approved revision discoverable, so deprecate the record in that case. For more information, see [Withdraw a record urgently](registry-record-visibility-configure.md#registry-record-visibility-configure-effect-withdraw).
+
+### `ValidationException` when you set a record visibility configuration
+<a name="registry-troubleshooting-record-visibility-validation"></a>
+
+ `CreateRegistry` or `UpdateRegistry` rejects an invalid configuration document, and the registry doesn’t change. For an invalid document, the message starts with `recordVisibilityConfiguration is invalid:` and shows the location of each problem that it lists. Other request errors, such as a `put` and a `delete` together, or `NO_CONFIG` on a `delete`, have their own messages. Fix each listed problem. For the message format and an example, see [Validation errors and paths](registry-record-visibility-language-reference.md#registry-record-visibility-validation-errors).
+
+Common causes include the following:
++ The configuration names a custom metadata field that the registry’s schema doesn’t declare. Declare the field first, or in the same request.
++ The configuration uses an element that the language doesn’t define, such as `Statement` or `Condition`, or a quoted Boolean, such as `{"Bool": "true"}`. For more information, see [Document elements](registry-record-visibility-language-reference.md#registry-record-visibility-elements) and [Bool](registry-record-visibility-operators.md#registry-record-visibility-bool).
++ An `Allow` statement uses `StringNotEquals` on a caller field that can be missing, without `"Exists": true`.
++ The configuration has no `Allow` statement.
++ The `recordVisibilityConfiguration` member of an `UpdateRegistry` request contains neither or both of `put` and `delete`. The message is `recordVisibilityConfiguration must contain exactly one of put or delete.` For the request format, see [Add or replace a configuration](registry-record-visibility-configure.md#registry-record-visibility-configure-api).
+
+### `ConflictException` when you set or remove a record visibility configuration
+<a name="registry-troubleshooting-record-visibility-conflict"></a>
+
+The following table lists the causes.
+
+
+| Message | What to do | 
+| --- | --- | 
+|  `recordVisibilityConfiguration.put.revision does not match the record visibility configuration in force.`, or the matching `delete` message | Someone changed the configuration after you read it. Call `GetRegistry`, review the current configuration, and retry with its revision. If another writer removed the configuration, the response has no `current`. In that case, retry a `put` with `NO_CONFIG` as its revision, and don’t retry a `delete`, because no configuration remains to remove. For more information, see [Avoid overwriting concurrent changes](registry-record-visibility-configure.md#registry-record-visibility-configure-revisions). | 
+|  `Cannot update registry in <status> status.`  | If the status is `CREATING` or `UPDATING`, a create or update is in progress. Wait for it to finish, and then retry. If the update ends in `UPDATE_FAILED`, the registry accepts your retry. For a failed configuration change, see [Recover from a failed update](registry-record-visibility-configure.md#registry-record-visibility-configure-failed). A registry that is `CREATE_FAILED`, `DELETING`, or `DELETE_FAILED` doesn’t accept updates. | 
+|  `The registry has a pending record visibility configuration change from a failed update. Retry UpdateRegistry with recordVisibilityConfiguration.put or recordVisibilityConfiguration.delete to specify the intended configuration.`  | A retry after a failed update must state the intended configuration. Include `put` or `delete`. For more information, see [Recover from a failed update](registry-record-visibility-configure.md#registry-record-visibility-configure-failed). | 
+
+### "A caller attribute referenced by the record visibility configuration has more than 100 distinct values."
+<a name="registry-troubleshooting-record-visibility-reference-overflow"></a>
+
+A caller-value reference compares a record field with a caller attribute, such as a groups claim. When the caller’s attribute exceeds the distinct-values limit, the whole request fails with HTTP 400 (`ValidationException`). AWS Agent Registry doesn’t truncate the values or skip the statement. Reduce the values that the caller’s identity provider includes in that attribute, or reference a narrower attribute. For more information, see [Reference limits and overflow](registry-record-visibility-caller-references.md#registry-record-visibility-caller-references-overflow).
+
+### "A caller attribute with invalid Unicode cannot be evaluated."
+<a name="registry-troubleshooting-record-visibility-invalid-unicode"></a>
+
+A caller attribute that AWS Agent Registry reads, such as a principal tag or a token claim, contains invalid Unicode. AWS Agent Registry doesn’t treat the attribute as missing. The whole request fails with HTTP 400 (`ValidationException`). Correct the attribute where it’s issued, and then get a new session or token.
+
+### "The pagination token is invalid or expired." after a configuration change
+<a name="registry-troubleshooting-record-visibility-pagination"></a>
+
+Adding, changing, or removing a record visibility configuration can make a caller’s earlier List tokens stop working. A token that expires, or one sent with different filters, fails the same way. On the MCP endpoint, the list tool returns `Error: Invalid request parameters`, or JSON-RPC error `-32602` for a token that it can’t decode. Start the list again without a token. For more information, see [Response ordering and pagination](registry-browse-records.md#registry-browse-list-ordering). A paginated Search token can also stop working after the configuration changes. To repeat the search, see [Page through search results](registry-search-records.md#registry-search-pagination).
+
+### A KMS error on discovery after you add a record visibility configuration
+<a name="registry-troubleshooting-record-visibility-kms"></a>
+
+On a registry encrypted with a customer managed key, a discovery call fails with HTTP 400 (`ValidationException`) and the AWS KMS error message. The MCP tools return `Error:` followed by the same message. The request failed; the configuration didn’t hide the records. A record visibility configuration can add this requirement to List, and a request can need `kms:Decrypt` even when it returns no records.
++  **IAM callers** – Check that the caller’s identity policy and the key policy allow `kms:Decrypt` on the key.
++  **JWT callers** – Ask the registry administrator to check that the key is enabled and that the registry can use it.
+
+For the permissions that each discovery API needs, see [KMS permissions used by each API operation](registry-data-encryption.md#registry-encryption-per-api).
+
+### An `InternalServerException` on long searches under a large configuration
+<a name="registry-troubleshooting-record-visibility-combined-input"></a>
+
+A long search query, many filter conditions, and a complex record visibility configuration can together exceed what Search can process in one request, even when each one is valid on its own. The request then fails with HTTP 500 (`InternalServerException`). Shorten the query, use fewer filter conditions, or simplify the configuration.
+
+### An `InternalServerException` on Search, List, or BatchGet, whatever the query
+<a name="registry-troubleshooting-record-visibility-internal-error"></a>
+
+Under a record visibility configuration, a request fails with HTTP 500 (`InternalServerException`) even for short queries, and the MCP tools return `Error: Internal error`. AWS Agent Registry couldn’t read the record visibility configuration, or data that it needs to evaluate the configuration for a record. The whole request fails. The service doesn’t fall back to discovery without the configuration, and it doesn’t skip the record. Retry the request with exponential backoff. If the error persists, contact AWS Support with the request ID, the time of the request, the registry ARN, and the operation.

@@ -9,7 +9,7 @@ Use rate limits to accomplish the following goals:
 + Enforce per-caller quotas based on JWT claims or IAM identity
 + Block specific callers by setting a rate of zero
 + Control tokens per minute (TPM) for inference targets
-+ Limit concurrent connections to endpoints
++ Limit the requests started each second plus the requests still in flight to endpoints
 
 **Topics**
 + [How rate limits work](#gateway-rate-limits-how-they-work)

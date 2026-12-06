@@ -24,14 +24,15 @@
 
       1. To enable detailed debugging messages to be returned in the gateway response, select **Exception level debug** . You can disable debugging messages later. For more information, see [Turn on debugging messages](gateway-debug-messages.md).
 
-1. In the **Inbound Auth configurations** section, select one of the following options:
-   + To allow Amazon Cognito to create authorization resources for you, select **Quick create configurations with Cognito**.
-   + To use an authorization configuration that you have set up already, select **Use existing identity provider configurations** and then configure the following fields:
-     +  **Discovery URL** – Enter the discovery URL from your identity provider.
-     +  **Allowed audiences** – Enter the audience value that your gateway will accept. To add more audiences, choose **Add audience**.
-     +  **Allowed clients** – Enter the public identifier of the client that your gateway will accept. To add more clients, choose **Add client**.
-     +  **Allowed scopes** – Enter a list of permitted scopes that will be validated against the scope claim in the JWT token. The `allowedScopes` authorization field will be configured as a list of strings.
-     +  **Required custom claims** – Enter a list of required claims that will be validated against the claim name and value contained in the incoming JWT token. For details on configuring the authorizer, see [Configure inbound JWT authorizer](inbound-jwt-authorizer.md) 
+1. (Optional) To turn on [IAM Agent and workload identity](gateway-setup-workload-identity.md), in the **IAM Workload Identity - preview** section, choose **Enable Workload Identity**, and then do one of the following:
+
+   1. To let the AgentCore console create a workload identity provider and template for you, choose **Auto-configure setup**.
+
+      1. If your account can read an organization-level workload identity provider, the console uses the organization’s gateway template and creates nothing in your account.
+
+      1. Otherwise, the console uses the account-level provider named `default`, with the trust domain `<account-id>.aws.internal`, and the template `<account-id>-agentcore-gateway-account-provider-default`, which it creates from the default AgentCore Gateway template definition. For more information, see [Create workload identity templates](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-templates.html) in the *IAM User Guide*.
+
+   1. To use an existing provider and template, choose **Select an existing setup**, and then choose the **Provider** and **Template**.
 
 1. In the **Permissions** section, do the following:
 **Note**  
@@ -44,6 +45,15 @@ If role manager is enabled in your account, AgentCore attaches the role for you,
       + To use an existing service role, choose **Use an existing service role** and then select a role from the **Service role name** dropdown menu. Make sure that the service role that you choose has the necessary permissions. For more information, see [AgentCore Gateway service role permissions](gateway-prerequisites-permissions.md#gateway-service-role-permissions).
 
 1. (Optional) By default, your gateway is encrypted with an AWS managed key. To encrypt your gateway with a custom KMS key, expand the **KMS key** section, select **Customize encryption settings (advanced)** , and choose a customer managed key. For more information, see [Encrypt your AgentCore gateway with a customer-managed KMS key](gateway-encryption.md).
+
+1. In the **Inbound Auth configurations** section, select one of the following options:
+   + To allow Amazon Cognito to create authorization resources for you, select **Quick create configurations with Cognito**.
+   + To use an authorization configuration that you have set up already, select **Use existing identity provider configurations** and then configure the following fields:
+     +  **Discovery URL** – Enter the discovery URL from your identity provider.
+     +  **Allowed audiences** – Enter the audience value that your gateway will accept. To add more audiences, choose **Add audience**.
+     +  **Allowed clients** – Enter the public identifier of the client that your gateway will accept. To add more clients, choose **Add client**.
+     +  **Allowed scopes** – Enter a list of permitted scopes that will be validated against the scope claim in the JWT token. The `allowedScopes` authorization field will be configured as a list of strings.
+     +  **Required custom claims** – Enter a list of required claims that will be validated against the claim name and value contained in the incoming JWT token. For details on configuring the authorizer, see [Configure inbound JWT authorizer](inbound-jwt-authorizer.md) 
 
 1. In the **Target: ${target-name}** section, do the following:
 

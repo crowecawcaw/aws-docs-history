@@ -130,7 +130,7 @@ Rate limit changes (create, update, delete) propagate to the data plane within 3
 ## Enforcement accuracy and eventual consistency
 <a name="gateway-rate-limits-enforcement-accuracy"></a>
 
-Rate limit enforcement is **eventually consistent** rather than exact. Enforcement accuracy is approximate in the moments after a limit begins receiving traffic, and it improves as traffic continues. The accuracy you observe therefore depends on your traffic pattern.
+Rate limit enforcement is **distributed** and **eventually consistent** rather than exact. Enforcement accuracy is approximate in the moments after a limit begins receiving traffic, and it improves as traffic continues. The accuracy you observe therefore depends on your traffic pattern.
 
 The following behaviors are expected:
 +  **Cold limits over-admit at first.** A cold limit is one that is newly created or that has had no recent traffic. For a short initial period, the gateway might over-admit (allow more requests than the configured rate) before enforcement converges. Once a limit is under continuous traffic, accuracy improves and the observed throttle rate settles close to the configured rate.

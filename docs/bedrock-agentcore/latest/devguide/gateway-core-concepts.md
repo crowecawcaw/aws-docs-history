@@ -19,6 +19,21 @@ Each gateway must have an inbound authorization configuration to control client 
  **AgentCore Credential Provider**   
 When Gateway makes calls to your APIs or Lambda function it must use some credentials to access those functionalities. When you create a Smithy or Lambda target, Gateway uses the attached execution role to make calls to those targets. When you create an OpenAPI or MCP server target, you can attach an AgentCore credential provider which stores the API Key or OAuth credentials, configure IAM-based authorization with SigV4 signing, or use no authorization for publicly accessible endpoints.
 
+ **Workload Identity**   
+A workload identity represents your gateway as a distinct, recognizable identity when it accesses tools and other resources. A gateway can have two types of workload identity:  
++ AgentCore Identity workload identity – Created automatically for a gateway that doesn’t use IAM Agent and workload identity. You don’t need to configure it. For more information, see [Manage workload identities with AgentCore Identity](identity-manage-agent-ids.md).
++ IAM Agent and workload identity (Preview) – Turn it on by providing a workload identity template when you create the gateway. It replaces the AgentCore Identity workload identity. IAM issues the gateway a verifiable identifier in a name space that you own, based on the gateway’s name and ID. The gateway’s calls to AWS services carry this identity in their role session, and AWS CloudTrail records it. For more information, see [Set up workload identity](gateway-setup-workload-identity.md) and [IAM for agents](https://docs.aws.amazon.com/IAM/latest/UserGuide/iam-for-agents.html) in the *IAM User Guide*.
+
+**Important**  
+IAM Agent and workload identity is in preview release for AWS Identity and Access Management (IAM) and is subject to change.
+
+**Note**  
+If you turn on IAM Agent and workload identity, IAM builds the gateway’s identifier from the workload identity template. The identifier combines the provider’s trust domain, the template’s path prefix, and the template’s path pattern. IAM fills in the path pattern with facts that AgentCore attests about the gateway, such as its name and ID. The gateway’s service role sessions carry the identity as the following condition keys, which IAM and resource-based policies can match and CloudTrail records:  
+ `aws:OriginIdentity/Subject` – The gateway’s identifier.
+ `aws:OriginIdentity/Issuer` – The ARN of the workload identity provider.
+ `aws:OriginIdentity/SubjectType` – `workload`.
+ `aws:OriginIdentity/WorkloadIdentityTemplateArn` – The ARN of the template.
+
 ## Target types
 <a name="gateway-core-concepts-target-types"></a>
 

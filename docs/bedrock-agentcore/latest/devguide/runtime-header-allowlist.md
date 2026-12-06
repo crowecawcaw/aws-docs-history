@@ -77,6 +77,8 @@ cd ../..
 
 Create `app/MyHeaderAgent/main.py` to access the custom headers from the request context:
 
+**Example**  
+
 ```python
 import json
 from bedrock_agentcore.runtime import BedrockAgentCoreApp, RequestContext
@@ -102,8 +104,57 @@ def agent_invocation(payload, context: RequestContext):
 
 app.run()
 ```
-
 The `context.request_headers` property contains only the `Authorization` header and headers prefixed with `X-Amzn-Bedrock-AgentCore-Runtime-Custom-`. To read other allowlisted headers, such as `X-Custom-Signature`, use the headers of the underlying request, `context.request.headers`.
+If your agent is written in Rust, read the headers from the request context in the invocation handler:  
+
+```rust
+use bedrock_agentcore::{RequestContext, runtime::BedrockAgentCoreApp};
+use serde::Deserialize;
+use serde_json::{Value, json};
+use strands::Agent;
+use strands::models::bedrock::BedrockModel;
+
+const USER_ID: &str = "X-Amzn-Bedrock-AgentCore-Runtime-Custom-UserId";
+const SIGNATURE: &str = "X-Custom-Signature";
+
+#[derive(Deserialize)]
+struct Request {
+    #[serde(default)]
+    prompt: String,
+}
+
+#[tokio::main]
+async fn main() -> Result<(), bedrock_agentcore::Error> {
+    // One model for all invocations.
+    let model = BedrockModel::builder().model_id("global.anthropic.claude-sonnet-4-6").max_tokens(4096).build();
+
+    // Handler for agent invocation
+    let invoke = move |request: Request, ctx: RequestContext| {
+        let model = model.clone();
+        async move {
+            if request.prompt.trim().is_empty() {
+                return Ok(json!({ "error": "Invalid input: 'prompt' must be a non-empty string" }));
+            }
+            let mut agent = Agent::builder().model(model).printer(false).build()?;
+            let result = agent.invoke(request.prompt).await?;
+            agent.shutdown().await?;
+
+            // Access request headers here
+            let headers = ctx.request_headers();
+            let user_id = headers.get(USER_ID).and_then(|value| value.to_str().ok());
+            let signature = headers.get(SIGNATURE).and_then(|value| value.to_str().ok());
+            Ok::<Value, strands::Error>(json!({
+                "result": result.to_string(),
+                "user_id": user_id,
+                "has_signature": signature.is_some(),
+            }))
+        }
+    };
+
+    BedrockAgentCoreApp::builder().invocation(invoke).build()?.run().await
+}
+```
+ `RequestContext::request_headers` contains the headers of the request as the server received them, including the headers that the allowlist lets through, such as `X-Custom-Signature`. `RequestContext::headers` contains only the `Authorization` header, headers prefixed with `X-Amzn-Bedrock-AgentCore-Runtime-Custom-`, and the workload access token header. Forward only the headers of `RequestContext::headers` to other services.
 
 ## Step 2: Configure and deploy your agent with custom headers
 <a name="deploy-agentcore-runtime"></a>

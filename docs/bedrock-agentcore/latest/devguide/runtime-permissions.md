@@ -11,6 +11,7 @@ For information about using resource-based policies to control access to your Ag
 + [Use the AgentCore CLI](#runtime-permissions-cli)
 + [User permissions for Amazon Bedrock AgentCore Console](#runtime-permissions-console)
 + [Execution role for running an agent in AgentCore Runtime](#runtime-permissions-execution)
++ [Agent and workload identity for AgentCore Runtime (preview)](runtime-agent-workload-identity.md)
 
 ## Use Amazon Bedrock AgentCore
 <a name="runtime-permissions-use-agentcore"></a>

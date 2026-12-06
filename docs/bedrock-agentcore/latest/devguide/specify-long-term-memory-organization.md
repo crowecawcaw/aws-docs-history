@@ -57,6 +57,18 @@ AgentCore Memory stores each namespace in a normalized form, with one leading sl
 **Note**  
 If a namespace value in an IAM policy omits the leading or trailing slash (for example, `summaries/agent1` or `/summaries/agent1`), the policy will not match the namespace that AgentCore Memory acts on.
 
+## Handle condition keys that are absent from a request
+<a name="memory-condition-keys-absent"></a>
+
+AgentCore Memory adds a condition key to the request context only when the request includes the value that the key describes. For example, `bedrock-agentcore:namespace` is absent from a `GetMemoryRecord` request that does not specify a `namespace`. How a condition evaluates when its key is absent depends on the condition operator:
++ Operators that require a match, such as `StringEquals` and `StringLike`, evaluate to false.
++ Negated operators, such as `StringNotEquals`, evaluate to true.
++ Operators with the `IfExists` suffix evaluate to true.
+
+For example, a `Deny` statement with `StringLike` on `bedrock-agentcore:namespace` does not apply to a request that omits the namespace. To require that a request includes a key, deny requests where the `Null` condition for that key is `true`.
+
+For more information, see [IAM JSON policy elements: Condition operators](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html) in the *IAM User Guide*.
+
 ## Custom namespace variables
 <a name="specify-custom-namespace-variables"></a>
 

@@ -63,7 +63,7 @@ The JSON blocks in the following sections are **examples of individual policy st
 The key policy should grant permissions based on the [registry personas](registry-concepts.md#registry-concept-personas) in your organization:
 +  **Administrator** — Creates registries and manages encryption configuration. Needs `kms:DescribeKey`, `kms:CreateGrant`, and encrypt/decrypt permissions.
 +  **Publisher or Approver** — Creates and updates registry records (writes and reads record descriptors). Needs encrypt and decrypt permissions.
-+  **Consumer** — Reads registry records and search results (reads record descriptors). Needs decrypt permissions.
++  **Consumer that uses IAM credentials** — Reads registry records and search results (reads record descriptors). Needs decrypt permissions. `ListDiscoverableRegistryRecords` can also require them when a record visibility configuration restricts which records the consumer can see. For more information, see [KMS permissions used by each API operation](registry-data-encryption.md#registry-encryption-per-api).
 
 In addition to the persona statements, add the [Policy statement for the service-linked role](#registry-encryption-key-policy-slr) so that AWS Agent Registry can use the key on your behalf at runtime. If you share your registry with other accounts in your AWS Organization by using AWS Resource Access Manager (AWS RAM), also add the [Policy statement for organization access via AWS RAM](#registry-encryption-key-policy-ram).
 
@@ -201,7 +201,7 @@ Skill packages need no additional key policy statement. Amazon S3 uses your key 
   ]
 }
 ```
-+  **AllowRegistryConsumerDecrypt** — Allows consumers to decrypt record descriptors. Required for `GetRegistryRecord`, `BatchGetDiscoverableRegistryRecord`, and `SearchDiscoverableRegistryRecords`. A consumer that signs requests with IAM credentials also needs `kms:Decrypt` to receive a skill package’s download URL from `GetRegistryRecord`, `BatchGetDiscoverableRegistryRecord`, or the batch get tool on the registry’s MCP endpoint.
++  **AllowRegistryConsumerDecrypt** — Allows consumers to decrypt record descriptors. Required for `GetRegistryRecord`, `BatchGetDiscoverableRegistryRecord`, and `SearchDiscoverableRegistryRecords`. `ListDiscoverableRegistryRecords` can also require it when a record visibility configuration restricts which records the consumer can see. For more information, see [KMS permissions used by each API operation](registry-data-encryption.md#registry-encryption-per-api). A consumer that signs requests with IAM credentials also needs `kms:Decrypt` to receive a skill package’s download URL from `GetRegistryRecord`, `BatchGetDiscoverableRegistryRecord`, or the batch get tool on the registry’s MCP endpoint.
 
 ### Policy statement for the service-linked role
 <a name="registry-encryption-key-policy-slr"></a>

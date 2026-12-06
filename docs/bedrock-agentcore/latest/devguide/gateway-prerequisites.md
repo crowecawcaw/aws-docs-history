@@ -12,6 +12,8 @@ To interact with the AgentCore Gateway service, you’ll need to complete the fo
 
 1. Ensure you have the necessary permissions to perform AgentCore Gateway-related API operations and access AgentCore Gateway resources.
 
+1. (Optional) To create a gateway with IAM Agent and workload identity (Preview) from AWS Identity and Access Management (IAM), create a workload identity provider and a workload identity template in IAM before you create the gateway. If you create the gateway in the AgentCore console, you can let AgentCore create the provider and template for you instead. For more information, see [Set up workload identity](gateway-setup-workload-identity.md).
+
 1. Set up inbound authorization to authenticate requests made to your gateway.
 
 1. Set up at least one target for your gateway.
@@ -22,6 +24,7 @@ The following topics describe where you can find information about setting up th
 
 **Topics**
 + [Set up dependencies and credentials to create, maintain, and use gateway resources](gateway-setup-tools-credentials.md)
++ [Set up workload identity](gateway-setup-workload-identity.md)
 + [Set up permissions for AgentCore Gateway](gateway-prerequisites-permissions.md)
 + [Set up inbound authorization for your gateway](gateway-inbound-auth.md)
 + [Set up outbound authorization for your gateway](gateway-outbound-auth.md)

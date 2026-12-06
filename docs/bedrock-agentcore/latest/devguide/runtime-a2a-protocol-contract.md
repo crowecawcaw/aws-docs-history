@@ -28,7 +28,7 @@ Your A2A server must implement these specific protocol requirements:
 Your A2A server must be deployed as a containerized application meeting these specifications:
 +  **Host**: `0.0.0.0` 
 +  **Serving port**: `9000` by default, or the serving port in `protocolConfiguration.port` 
-+  **Platform**: ARM64 container - Required for compatibility with AWS Amazon Bedrock AgentCore runtime environment
++  **Platform**: Container must match the CPU architecture of your agent runtime (ARM64 by default, or x86\_64 on platform version V2). For more information, see [CPU architecture](runtime-how-it-works.md#runtime-cpu-architecture).
 
 You can change the serving port and the `InvokeAgentRuntime` POST path with `protocolConfiguration`. See [Path requirements](#path-requirements) for the default paths. For configuration examples, see [Configure your agent’s serving port and invocation path](runtime-configure-invocation.md).
 

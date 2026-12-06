@@ -122,6 +122,8 @@ The following Dockerfile installs snapshot-safe OpenSSL, Python, the AgentCore S
 
 ```dockerfile
 FROM --platform=linux/arm64 public.ecr.aws/amazonlinux/amazonlinux:2023
+# NOTE: This example builds for ARM64, the default CPU architecture.
+# To build for x86_64, replace linux/arm64 with linux/amd64.
 
 WORKDIR /app
 

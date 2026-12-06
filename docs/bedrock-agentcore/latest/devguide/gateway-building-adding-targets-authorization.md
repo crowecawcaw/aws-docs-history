@@ -12,6 +12,7 @@ To learn more about a credential provider configuration, select a topic:
 + [API key authorization](#gateway-building-adding-targets-authorization-api-key)
 + [Caller IAM credentials authorization](#gateway-building-adding-targets-authorization-caller-iam)
 + [JWT passthrough authorization](#gateway-building-adding-targets-authorization-jwt-passthrough)
++ [JWT-SVID authorization (Preview)](#gateway-building-adding-targets-authorization-jwt-svid)
 
 ## AgentCore Gateway service role (IAM) authorization
 <a name="gateway-building-adding-targets-authorization-service-role"></a>
@@ -179,4 +180,26 @@ If you want the gateway to pass the bearer token from the incoming request direc
 {
     "credentialProviderType": "JWT_PASSTHROUGH"
 }
+```
+
+## JWT-SVID authorization (Preview)
+<a name="gateway-building-adding-targets-authorization-jwt-svid"></a>
+
+JSON Web Token SPIFFE Verifiable Identity Document (JWT-SVID) outbound authorization lets the gateway authenticate to a target with its own identity instead of a stored credential. When the gateway calls the target, it requests a JWT-SVID for the audience configured on the target by calling the AWS Security Token Service (AWS STS) `GetWebIdentityToken` operation, and sends it in the `Authorization` header as a bearer token. The token’s subject (`sub`) is the gateway’s IAM Agent and workload identity, such as `spiffe://111122223333.aws.internal/us-west-2/bedrock-agentcore/gateway/my-gateway/my-gateway-a1b2c3d4e5`, and its audience (`aud`) is the value that you configured. For more information, see [Set up outbound authorization with JWT-SVID (Preview)](gateway-outbound-auth.md#gateway-outbound-auth-jwt-svid).
+
+**Note**  
+ `JWT_SVID` is available only for gateways that have [IAM Agent and workload identity (Preview)](gateway-setup-workload-identity.md) from AWS Identity and Access Management (IAM) turned on, and only for MCP server, OpenAPI, AgentCore Runtime, and HTTP passthrough targets. The gateway service role must allow `sts:GetWebIdentityToken`.
+
+The following example configures a target to use JWT-SVID authorization:
+
+```json
+   {
+       "credentialProviderType": "JWT_SVID",
+       "credentialProvider": {
+           "svidCredentialProvider": {
+               "audiences": ["https://my-service.example.com"],
+               "signingAlgorithm": "RS256"
+           }
+       }
+   }
 ```

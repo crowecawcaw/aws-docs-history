@@ -274,7 +274,7 @@ Amazon Bedrock AgentCore Gateway has the following service quotas. You can reque
 | Number of gateways per account | 1000 | Yes | 
 | Number of targets per gateway | 100 | Yes | 
 | Number of tools per target | 1000 | Yes | 
-| Timeout for a gateway invocation | 15 minutes | Yes | 
+| Timeout for a gateway invocation | 15 minutes | No | 
 | Maximum inline schema size | 1 MB | Yes | 
 | Maximum S3 payload schema size | 10 MB | Yes | 
 | Tool name character limit | 256 characters | Yes | 
@@ -289,8 +289,8 @@ Amazon Bedrock AgentCore Gateway has the following service quotas. You can reque
 | ListGatewayTargets API rate | 10 transactions per second | Yes | 
 | DeleteGatewayTarget API rate | 5 transactions per second | Yes | 
 | Concurrent target operations (total of Create/Update/DeleteTarget) on same gateway | 5 | Yes | 
-| tool-call/tool-list rate at gateway level | 200 transactions per second | Yes | 
-| tool-call/tool-list rate at account level | 200 transactions per second | Yes | 
+| tool-call/tool-list rate at gateway level | 2,000 transactions per second | Yes | 
+| tool-call/tool-list rate at account level | 2,000 transactions per second | Yes | 
 | tool-call/tool-list concurrent connections at gateway level | 10,000 concurrent connections | Yes | 
 | tool-call/tool-list concurrent connections at account level | 10,000 concurrent connections | Yes | 
 | Search-based tool-call rate | 25 transactions per minute | Yes | 
@@ -718,9 +718,30 @@ The following table describes the rate limits, in transactions per second (TPS),
 | ListRegistryRecords API rate | 10 TPS | Yes | Transactions per second per account | 
 | SubmitRegistryRecordForApproval API rate | 10 TPS | Yes | Transactions per second per account | 
 | UpdateRegistryRecordStatus API rate | 10 TPS | Yes | Transactions per second per account | 
+| QuarantineRegisteredWorkload API rate | 1 TPS | Yes | Transactions per second per account | 
+| UnquarantineRegisteredWorkload API rate | 1 TPS | Yes | Transactions per second per account | 
 | SearchDiscoverableRegistryRecords API rate | 10 TPS | Yes | Transactions per second per account. Applies to searches with `searchType` `HYBRID` or `SEMANTIC`. | 
 | SearchDiscoverableRegistryRecords API rate with `searchType` `KEYWORD`  | 50 TPS | Yes | Transactions per second per account. Applies to searches whose search type is `KEYWORD`. | 
 | InvokeRegistryMcp API rate | 10 TPS | Yes | Transactions per second per account. Applies to every MCP request except a `KEYWORD` search with the `search_discoverable_registry_records_paginated` tool. | 
 | InvokeRegistryMcp API rate for `KEYWORD` searches | 50 TPS | Yes | Transactions per second per account. Applies to `tools/call` requests of the `search_discoverable_registry_records_paginated` tool that run a `KEYWORD` search. | 
 | ListDiscoverableRegistryRecords API rate | 10 TPS | Yes | Transactions per second per account | 
 | BatchGetDiscoverableRegistryRecord API rate | 10 TPS | Yes | Transactions per second per account | 
+
+### Record visibility configuration limits
+<a name="registry-record-visibility-limits"></a>
+
+The following table lists the limits on a registry’s record visibility configuration. AWS Agent Registry checks the document limits when you set the configuration. It checks the distinct caller values per reference on each discovery request. For more information, see [Counting configuration limits](registry-record-visibility-language-reference.md#registry-record-visibility-limit-counting).
+
+
+| Quota | Default value | Adjustable | Notes | 
+| --- | --- | --- | --- | 
+| Record visibility configurations per registry | 1 | No | One configuration applies to every discovery caller of the registry. | 
+| Configuration document size | 20 KB | No | Counted in UTF-8 bytes, including whitespace. | 
+| Nesting depth | 16 levels | No | Objects and arrays. The root object is level 1. | 
+| Statements per configuration | 1–50 | No | At least one statement must be an `Allow` statement. | 
+| Fields per `principal` or `resource` object | 1–10 | No | Counted for each object separately. | 
+| Values per literal list | 1–25 | No | Counted before duplicate values are removed. | 
+| Resource conditions per configuration | 250 | No | Operator entries on record fields, across all statements. Caller (`principal`) tests don’t count. | 
+| Caller-value references per configuration | 25 | No | Every reference counts, including a repeated one. | 
+|  `sid` length | 1–128 characters | No | Characters in one `sid`. | 
+| Distinct caller values per reference | 100 | No | Checked on each discovery request. A request that exceeds it fails. | 

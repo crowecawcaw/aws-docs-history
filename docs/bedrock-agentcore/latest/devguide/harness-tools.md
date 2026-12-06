@@ -2,9 +2,10 @@
 
 # Tools
 
-Tools are declarative. You list what the agent can call; AgentCore handles invocation, credentials, and results. The harness supports five tool types and managed built-in tools.
+Tools are declarative. You list what the agent can call; AgentCore handles invocation, credentials, and results. The harness supports six tool types and managed built-in tools.
 +  ** [Model Context Protocol](https://modelcontextprotocol.io) (MCP) servers:** Connect to any remote MCP endpoint by URL. To authenticate, send request headers, or have the harness sign each request with Signature Version 4 (SigV4) using the harness execution role.
 +  ** [AgentCore Gateway](gateway.md):** Governed connectivity to APIs and MCP servers with inbound/outbound auth, access control, and [policy enforcement](policy.md). Reference a gateway ARN and every tool configured on that gateway becomes available. Use Gateway when you need a managed, policy-backed tool surface.
++  ** [Connections](connections.md) (Preview):** Tools from external services, such as GitHub, Atlassian, or Linear, that an administrator configured once with a connector and a shared credential. Attach a connection to give the agent the service’s tools without handling the credential or setting up a gateway. For more information, see [Connections](#harness-connections-tools).
 +  ** [AgentCore Browser](browser-tool.md):** Managed web browsing and automation.
 +  ** [AgentCore Code Interpreter](code-interpreter-tool.md):** Sandboxed Python/JavaScript/TypeScript code execution for data analysis and computation.
 +  **Inline functions:** Tool schemas that execute on the client side, not on the harness VM. The harness pauses when the tool is called and returns the call to your code, which decides what to do and sends a result back. This is the pattern for human-in-the-loop approvals and custom integrations.
@@ -185,6 +186,28 @@ agentcore add harness \
 agentcore deploy
 ```
 Use the SDK when you need to override the tools for one invocation without changing the deployed harness.
+
+## Connections
+<a name="harness-connections-tools"></a>
+
+**Preview release**  
+Connections for AgentCore harness are in public preview release for Amazon Bedrock AgentCore and are subject to change.
+
+A connection gives the agent the tools of an external service through an AWS-maintained connector. An administrator creates the connection and provides the shared credential, such as an API key or personal access token. You attach the connection to the harness as a tool. AgentCore handles the connector endpoint, the credential, the backing gateway, and tool synchronization. For the list of services, see [Supported connectors](connections-connectors.md).
+
+To attach connections in the console, do the following:
+
+1. In the navigation pane, under **Agents**, choose **My agents**.
+
+1. Choose **Create harness**, or choose an existing harness and then choose **Edit**.
+
+1. In the **Tools** section, turn on **Connections**.
+
+   The harness uses all of the connections in your account that are managed by your default gateway. The **Included connections** table lists each connection with its provider and tools.
+
+1. Choose **Create harness**, or **Save changes** if you’re editing a harness.
+
+On the harness **Configuration** tab, each attached connection appears in the **Tools** section with the type **Connection**. For the full administrator and developer workflows, see [How connections work](connections-how-it-works.md).
 
 ## Web search
 <a name="harness-web-search"></a>
@@ -400,6 +423,7 @@ The CLI stores the tool in the `tools` collection of `app/my_agent/harness.yaml`
 
 Learn more about each tool:
 +  [AgentCore Gateway](gateway.md) · [create a gateway](gateway-create.md) · [policies](policy.md) 
++  [Connections](connections.md) · [how connections work](connections-how-it-works.md) · [supported connectors](connections-connectors.md) 
 +  [AgentCore Browser](browser-tool.md) · [browser profiles](browser-profiles.md) · [session recording](browser-session-recording.md) 
 +  [AgentCore Code Interpreter](code-interpreter-tool.md) · [preinstalled libraries](code-interpreter-preinstalled-libraries.md) 
 

@@ -2,13 +2,13 @@
 
 # Understand the available interfaces for using Amazon Bedrock AgentCore
 
-Amazon Bedrock AgentCore supports various interfaces for developing and deploying your agent code. The simplest approach is to use the AgentCore Python SDK to create your agent code and use the AgentCore CLI to deploy your agent.
+Amazon Bedrock AgentCore supports various interfaces for developing and deploying your agent code. The simplest approach is to use the AgentCore SDK for Python, TypeScript, or Rust to create your agent code and use the AgentCore CLI to deploy your agent.
 
 To call the full set of AgentCore operations, use the AWS SDK.
 
 **Topics**
 + [AgentCore CLI](#agentcore-cli-configure-deploy)
-+ [AgentCore Python SDK](#develop-agents-bedroock-agentcore-sdk)
++ [AgentCore SDKs](#develop-agents-bedroock-agentcore-sdk)
 + [Amazon Bedrock AgentCore MCP server](#develop-agents-bedroock-agentcore-mcp-server)
 + [AWS SDK](#develop-agents-bedrock-agentcore-aws-sdk)
 + [Amazon Bedrock AgentCore console](#develop-agents-console)
@@ -42,17 +42,19 @@ To add AWS resources, permissions, or configuration beyond what `agentcore.json`
 
 For Runtime provider selection, see [Choose a Runtime model provider](agentcore-get-started-cli.md#agentcore-get-started-cli-model-providers). For cloud-backed Harness testing, see [Test a Harness with the Agent Inspector](harness-get-started.md#harness-development).
 
-## AgentCore Python SDK
+## AgentCore SDKs
 <a name="develop-agents-bedroock-agentcore-sdk"></a>
 
-The [AgentCore Python SDK](https://github.com/aws/bedrock-agentcore-sdk-python) provides Python primitives for agent development with built-in support for:
-+  *Runtime* : A lightweight wrapper over the AgentCore operations in the AWS SDK for writing agent code in Python.
-+  *Memory* : Persistent storage for conversation history and agent context
-+  *Tools* : Built-in clients for code interpretation and browser automation
-+  *Identity* : Secure authentication and access management
-+  *AgentCore Evaluations* : Automated assessment tools for measuring agent performance
+The AgentCore SDK for Python, TypeScript, or Rust provides primitives for agent development. Each SDK is a lightweight wrapper over the AgentCore operations in the AWS SDK for that language.
 
-The AgentCore Python SDK supports multiple frameworks, such as Strands Agents and LangGraph. If you are using other AWS services, you’ll need to use the AWS SDK to integrate those services into your agent, alongside your AgentCore Python SDK code.
+
+| SDK | Built-in support | Reference | 
+| --- | --- | --- | 
+|  [AgentCore Python SDK](https://github.com/aws/bedrock-agentcore-sdk-python)  | Runtime, Memory, Identity, Gateway, Policy, AgentCore Evaluations, configuration bundles, payments, and the built-in tools for code interpretation and browser automation |  [AgentCore Python SDK reference](agentcore-python-sdk-reference.md)  | 
+|  [AgentCore TypeScript SDK](https://github.com/aws/bedrock-agentcore-sdk-typescript)  | Runtime, Memory, Identity, and the built-in tools for code interpretation and browser automation |  [AgentCore TypeScript SDK reference](agentcore-typescript-sdk-reference.md)  | 
+|  [AgentCore Rust SDK](https://github.com/aws/bedrock-agentcore-sdk-rust)  | Runtime and Identity |  [AgentCore Rust SDK reference](agentcore-rust-sdk-reference.md)  | 
+
+The AgentCore Python SDK supports multiple frameworks, such as Strands Agents and LangGraph. If you are using other AWS services, you’ll need to use the AWS SDK to integrate those services into your agent, alongside your AgentCore SDK code.
 
 ## Amazon Bedrock AgentCore MCP server
 <a name="develop-agents-bedroock-agentcore-mcp-server"></a>
@@ -66,7 +68,7 @@ For more information, see [Amazon Bedrock AgentCore MCP Server: Vibe coding with
 ## AWS SDK
 <a name="develop-agents-bedrock-agentcore-aws-sdk"></a>
 
-You can use the AWS SDK to achieve the same results as the AgentCore Python SDK, and to call any other AgentCore operation. You’ll need to use the AWS SDK to interact with other AWS services such as AWS Lambda and Amazon S3. You also need the AWS SDK if you don’t use Python.
+You can use the AWS SDK to achieve the same results as the AgentCore SDK, and to call any other AgentCore operation, such as creating an AgentCore Runtime or adding an event to an AgentCore Memory. You’ll need to use the AWS SDK to interact with other AWS services such as AWS Lambda and Amazon S3. You also need the AWS SDK if you use a language that has no AgentCore SDK, or an AgentCore feature that the SDK for your language does not cover.
 
 To configure and deploy an agent, you use the [AgentCore control plane API](https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/Welcome.html) . For example, you can create an AgentCore Runtime or create an AgentCore Memory.
 

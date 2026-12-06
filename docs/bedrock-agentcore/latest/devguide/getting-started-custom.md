@@ -4,7 +4,7 @@
 
 You can create an AgentCore Runtime agent without the AgentCore CLI. Instead, you can use a combination of command line tools to configure and deploy your agent to an AgentCore Runtime. If you prefer a CLI-managed workflow, see [Get started with AgentCore Runtime using the AgentCore CLI](runtime-get-started-cli.md).
 
-This tutorial shows how to deploy a custom agent without using the AgentCore CLI. A custom agent is an agent built without using the AgentCore Python SDK. In this tutorial, the custom agent is built using FastAPI and Docker. The custom agent follows the [AgentCore Runtime requirements](runtime-service-contract.md) , using the default `/invocations` POST and `/ping` GET endpoints in a Docker container. To use a different serving port or invocation path, see [Configure your agent’s serving port and invocation path](runtime-configure-invocation.md). Amazon Bedrock AgentCore requires ARM64 architecture for all deployed agents.
+This tutorial shows how to deploy a custom agent without using the AgentCore CLI. A custom agent is an agent built without using the AgentCore SDK. In this tutorial, the custom agent is built using FastAPI and Docker. The custom agent follows the [AgentCore Runtime requirements](runtime-service-contract.md) , using the default `/invocations` POST and `/ping` GET endpoints in a Docker container. To use a different serving port or invocation path, see [Configure your agent’s serving port and invocation path](runtime-configure-invocation.md). AgentCore Runtime uses ARM64 architecture by default. On platform version V2, you can also choose x86\_64. For more information, see [CPU architecture](runtime-how-it-works.md#runtime-cpu-architecture).
 
 **Note**  
 You can also use this approach for agents that you build with the AgentCore Python SDK.
@@ -57,7 +57,7 @@ For installation instructions on other platforms, refer to the [uv documentation
 Your custom agent must fulfill these core requirements:
 +  **Invocation endpoint**: POST endpoint for agent interactions, at `/invocations` by default (required)
 +  **Ping endpoint**: GET endpoint at `/ping` for health checks (required)
-+  **Docker container**: ARM64 containerized deployment package
++  **Docker container**: Containerized deployment package matching your agent runtime’s CPU architecture (ARM64 by default, or x86\_64 on platform version V2)
 
 ## Project structure
 <a name="project-structure"></a>
@@ -69,7 +69,7 @@ Your project should have the following structure:
 ```
 my-custom-agent/
 ├── agent.py                 # FastAPI application
-├── Dockerfile               # ARM64 container configuration
+├── Dockerfile               # Container configuration
 ├── pyproject.toml           # Created by uv init
 └── uv.lock                  # Created automatically by uv
 ```
@@ -193,7 +193,7 @@ CMD ["uv", "run", "uvicorn", "agent:app", "--host", "0.0.0.0", "--port", "8080"]
 ```
 
 This Dockerfile:
-+ Uses an ARM64 Python base image (required by Amazon Bedrock AgentCore)
++ Uses an ARM64 Python base image (the default architecture for Amazon Bedrock AgentCore; on platform version V2, you can use `--platform=linux/amd64` for x86\_64)
 + Sets up the working directory
 + Copies the dependency files and installs dependencies
 + Copies the agent code
@@ -386,7 +386,7 @@ response = agent_core_client.stop_runtime_session(
 
 ## Amazon Bedrock AgentCore requirements summary
 <a name="bedrock-agentcore-runtime-requirements"></a>
-+  **Platform**: Must be `linux/arm64` 
++  **Platform**: Must match the CPU architecture of your agent runtime. Use `linux/arm64` for ARM64 runtimes (default) or `linux/amd64` for x86\_64 runtimes on platform version V2.
 +  **Endpoints**: This example uses `POST /invocations` and `GET /ping` 
 +  **ECR**: Images must be deployed to ECR
 +  **Serving port**: This example uses the default HTTP serving port `8080` 
@@ -399,7 +399,7 @@ response = agent_core_client.stop_runtime_session(
 In this guide, you’ve learned how to:
 + Set up a development environment for building custom agents
 + Create a FastAPI application that implements the required endpoints
-+ Containerize your agent for ARM64 architecture
++ Containerize your agent for the target CPU architecture
 + Test your agent locally
 + Deploy your agent to ECR
 + Create an agent runtime in Amazon Bedrock AgentCore

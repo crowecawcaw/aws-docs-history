@@ -1,21 +1,21 @@
 
 
-# Mount your own file systems in your container
+# Mounting your own file systems in your container
 
-Amazon Bedrock AgentCore Runtime hosts your agent containers. The managed and bring-your-own configurations described earlier mount storage for you. If you’d rather run your own mount client, your container can mount file systems itself at runtime: run a FUSE client over the FUSE (Filesystem in Userspace) device (`/dev/fuse`), loop-mount a disk image over the loopback devices (`/dev/loop*`), or mount an NFS file system such as Amazon S3 Files or Amazon EFS.
+Amazon Bedrock AgentCore Runtime hosts your agent containers. The managed and bring-your-own configurations described earlier mount storage for you. If you prefer to run your own mount client, your container can mount file systems itself at runtime: run a FUSE client over the FUSE (Filesystem in Userspace) device (`/dev/fuse`), loop-mount a disk image over the loopback devices (`/dev/loop*`), or mount a file system over Network File System (NFS), such as Amazon S3 Files or Amazon Elastic File System (Amazon EFS).
 
 **Note**  
 Running your own mount client is available only for agent runtimes on platform version V2. For more information, see [Platform versions](runtime-how-it-works.md#runtime-platform-versions).
 
 Your container can do the following:
-+ Mount an Amazon S3 bucket with Mountpoint and work with objects as local files.
-+ Scope each session to its own data in shared storage.
-+ Loop-mount a disk image for a full POSIX file system, with in-place random writes, atomic renames, and file locking.
-+ Mount an NFS file system with Amazon EFS or Amazon S3 Files to share it with other compute.
++ Mount an Amazon Simple Storage Service (Amazon S3) bucket with Mountpoint and work with objects as local files
++ Scope each session to its own data in shared storage
++ Loop-mount a disk image for a full POSIX file system, with in-place random writes, atomic renames, and file locking
++ Mount an NFS file system with Amazon EFS or Amazon S3 Files to share it with other compute
 
 The examples that follow show how to set up each option. Each one uses a different base image and installs different tools, so build the image for the mount type you use.
 
-## Mount an Amazon S3 bucket with Mountpoint
+## Mounting an Amazon S3 bucket with Mountpoint
 <a name="runtime-fuse-mounts-mountpoint"></a>
 
 Use Mountpoint for Amazon S3 to present an S3 bucket as a directory. You can read objects and write new files sequentially. For the full list of supported file operations, see [Mountpoint file system behavior](https://github.com/awslabs/mountpoint-s3/blob/main/doc/SEMANTICS.md) on the GitHub website. For a full POSIX file system, use a loopback mount (see [Full POSIX storage with a loopback mount](#runtime-fuse-mounts-loopback)). To have AgentCore Runtime run Mountpoint for you, without changes to your container image, see [Configure an Amazon S3 bucket mount](runtime-filesystem-configurations.md#configure-s3-bucket-mount).
@@ -71,10 +71,10 @@ if __name__ == "__main__":
 
 Mountpoint is one FUSE client. Because the container exposes `/dev/fuse`, you can run others, such as `s3fs-fuse` for in-place writes over Amazon S3 or JuiceFS for full POSIX semantics over object storage with a separate metadata engine. Install the client in your image and run it the same way as Mountpoint.
 
-## Scope each session to its own S3 prefix
+## Scoping each session to its own S3 prefix
 <a name="runtime-session-isolation-s3"></a>
 
-The earlier Mountpoint example grants the whole bucket. To restrict each session to only its own data, use the [session context keys](runtime-sessions.md#runtime-session-isolation) in the execution role policy. Store each session’s objects under a prefix named for its `runtimeSessionId`, such as `sessions/<runtimeSessionId>/`. To write under that prefix through a mount, pass `--prefix sessions/<runtimeSessionId>/` to `mount-s3` so the mount root maps to the session’s own prefix, rather than mounting the whole bucket at the root as the earlier example does. This execution role policy lets a session list, read, and write only its own prefix. Replace {{amzn-s3-demo-bucket}} with your bucket name.
+The earlier Mountpoint example grants the whole bucket. To restrict each session to only its own data, use the [session context keys](runtime-sessions.md#runtime-session-isolation) in the execution role policy. Store each session’s objects under a prefix named for its `runtimeSessionId`, such as `sessions/<runtimeSessionId>/`. To write under that prefix through a mount, pass `--prefix sessions/<runtimeSessionId>/` to `mount-s3` so the mount root maps to the session’s own prefix, rather than mounting the whole bucket at the root as the earlier example does. With this execution role policy, a session can list, read, and write only its own prefix. Replace {{amzn-s3-demo-bucket}} with your bucket name:
 
 ```json
 {
@@ -106,7 +106,7 @@ In this policy:
 +  {{amzn-s3-demo-bucket}} – Replace with the name of your bucket.
 +  `${aws:AgentCoreRuntimeSourceSid}` – Resolves automatically to the invoking session’s `runtimeSessionId`.
 
-When you invoke a session with `runtimeSessionId` `A`, it resolves the key to `A` and reaches only `sessions/A/`. A request for `sessions/B/` returns access denied. This works whether the session calls the S3 API directly or mounts the prefix with Mountpoint using the `--prefix` option. The `s3:ListBucket` statement lets a mount client list the prefix.
+When you invoke a session with `runtimeSessionId` `A`, it resolves the key to `A` and reaches only `sessions/A/`. A request for `sessions/B/` returns access denied. This works whether the session calls the S3 API directly or mounts the prefix with Mountpoint using the `--prefix` option. With the `s3:ListBucket` statement, a mount client can list the prefix.
 
 To scope by runtime instead of session, use `aws:AgentCoreRuntimeSourceArn` the same way.
 
@@ -142,14 +142,14 @@ except (subprocess.CalledProcessError, OSError) as e:
 
 Your container image must include the loopback and file system tools (for example, `util-linux` and `e2fsprogs`), and must run as `USER 0`.
 
-## Mount an NFS file system with Amazon EFS or Amazon S3 Files
+## Mounting an NFS file system with Amazon EFS or Amazon S3 Files
 <a name="runtime-fuse-mounts-nfs"></a>
 
-Amazon EFS and Amazon S3 Files present a shared file system over NFS. Mount either one from your container with the Amazon EFS utilities (`amazon-efs-utils`), which provide the `efs` and `s3files` mount types. Other compute can mount the same file system at the same time.
+ Amazon EFS and Amazon S3 Files present a shared file system over NFS. Mount either one from your container with the Amazon EFS utilities (`amazon-efs-utils`), which provide the `efs` and `s3files` mount types. Other compute can mount the same file system at the same time.
 
 An NFS mount has three requirements:
 + The container runs as `USER 0`, because the mount needs root.
-+ The runtime has VPC network access that can reach the file system’s mount target on TCP port 2049. Configure the runtime’s network mode for the VPC, subnets, and security group that reach the mount target.
++ The runtime has VPC network access that can reach the file system’s mount target on TCP port `2049`. Configure the runtime’s network mode for the VPC, subnets, and security group that reach the mount target.
 + The agent runtime execution role grants mount access. For S3 Files, attach the `AmazonS3FilesClientFullAccess` managed policy (or at minimum `s3files:ClientMount`).
 
 The following Dockerfile installs the mount helpers and the NFS client:

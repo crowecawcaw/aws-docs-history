@@ -2,7 +2,7 @@
 
 # Troubleshooting AgentCore payments
 
-This section provides solutions to common errors when using AWS Amazon Bedrock AgentCore payments.
+This section provides solutions to common errors when using Amazon Bedrock AgentCore Payments.
 
 ## Validation errors
 <a name="payments-troubleshooting-validation"></a>
@@ -21,7 +21,7 @@ When creating or updating payment resources, the service returns a `ValidationEx
 
 Field naming constraints are also enforced:
 + Payment manager names must start with a letter and contain only alphanumeric characters (max 48 characters).
-+ Payment connector names follow the same rules but also allow underscores.
++ Payment connector names follow the same rules, and can also contain underscores (`_`).
 + Descriptions allow alphanumeric characters and spaces (max 4096 characters).
 
 ## Permission errors
@@ -38,7 +38,7 @@ Field naming constraints are also enforced:
 ## AWS Marketplace subscription errors
 <a name="payments-troubleshooting-subscription"></a>
 
-When you use Coinbase as a payment provider, your account must have an active subscription to the **Coinbase Wallets for AgentCore Payments** listing in AWS Marketplace. If the subscription is missing, the service returns a `SubscriptionRequiredException` with an HTTP 403 status code.
+When you use Coinbase as a wallet provider, your account must have an active subscription to the **Coinbase Wallets for AgentCore payments** listing in AWS Marketplace. If the subscription is missing, the service returns a `SubscriptionRequiredException` with an HTTP 403 status code.
 
 This error is enforced in two places:
 + When you create a Coinbase payment connector with `CreatePaymentConnector`.
@@ -49,7 +49,7 @@ The exception includes a `subscriptionUrl` field with a link to the AWS Marketpl
 
 | Error message | Resolution | 
 | --- | --- | 
-|  `SubscriptionRequiredException` (HTTP 403) | Your account does not have an active AWS Marketplace subscription for Coinbase. To resolve:1.  Open the AWS Marketplace listing at the `subscriptionUrl` returned in the error, or go to the [Coinbase Wallets for AgentCore Payments](https://aws.amazon.com/marketplace/pp/prodview-ia2zd5puqyi7g) listing. <br />2.  Subscribe to the listing. The subscribing identity needs the `AWSMarketplaceManageSubscriptions` permissions. <br />3.  After the subscription is active, retry the operation. <br />For more information, see [Subscribe to Coinbase Wallets for AgentCore Payments in AWS Marketplace](payments-marketplace-subscription.md). | 
+|  `SubscriptionRequiredException` (HTTP 403) | Your account does not have an active AWS Marketplace subscription for Coinbase. To resolve:1.  Open the AWS Marketplace listing at the `subscriptionUrl` returned in the error, or go to the [Coinbase Wallets for AgentCore payments](https://aws.amazon.com/marketplace/pp/prodview-ia2zd5puqyi7g) listing. <br />2.  Subscribe to the listing. The subscribing identity needs the `AWSMarketplaceManageSubscriptions` permissions. <br />3.  After the subscription is active, retry the operation. <br />For more information, see [Subscribe to Coinbase Wallets for AgentCore payments in AWS Marketplace](payments-marketplace-subscription.md). | 
 
 ## Quick create authorization errors
 <a name="payments-troubleshooting-quick-create"></a>
@@ -96,7 +96,7 @@ The service returns `"Rate exceeded"` when the request rate exceeds the allowed 
 ## Payment processing errors
 <a name="payments-troubleshooting-processing"></a>
 
-If an external payment provider rejects the signing request, the service returns an `AccessDeniedException` or `ValidationException`. Payment processing also fails with a `SubscriptionRequiredException` if your account does not have an active AWS Marketplace subscription for Coinbase. The following table lists common errors and their resolutions.
+If an external wallet provider rejects the signing request, the service returns an `AccessDeniedException` or `ValidationException`. Payment processing also fails with a `SubscriptionRequiredException` if your account does not have an active AWS Marketplace subscription for Coinbase. The following table lists common errors and their resolutions.
 
 
 | Error message | Resolution | 
@@ -104,7 +104,7 @@ If an external payment provider rejects the signing request, the service returns
 |  `Delegated signing grant is not active for the end user wallet. Please redirect end user to the WalletHub to grant the permissions.`  | You haven’t granted the delegation permission that allows your agent to sign transactions on your behalf, or you previously revoked it. To resolve:1.  Retrieve the WalletHub URL from the `CreatePaymentInstrument` or `GetPaymentInstrument` response body (`paymentInstrument.paymentInstrumentDetails.embeddedCryptoWallet.redirectUrl`). <br />2.  Redirect the user to the WalletHub. <br />3.  Sign in and grant signing permissions to the agent. <br />For more information about a frontend implementation that handles the delegation grant flow, see the [Coinbase AgentCore template](https://github.com/coinbase/cdp-agentcore-template) on the GitHub website. For more information about funding the wallet, see [Funding the wallet](payments-how-it-works.md#payments-how-it-works-funding-wallet). | 
 |  `Delegated signing is not enabled for your Coinbase project. Please enable delegated signing in your Coinbase project policies.`  | Your Coinbase Developer Platform project does not have delegated signing configured. To resolve:1.  Sign in to the [Coinbase Developer Platform](https://docs.cdp.coinbase.com/api-reference/v2/authentication) on the Coinbase website. <br />2.  Navigate to your project’s **Policies** settings. <br />3.  Enable the **Delegated Signing** toggle. <br />You must complete this step before your agent can sign transactions on behalf of users. | 
 |  `Privy credentials are invalid. Please verify the credential configuration.`  | Your credential provider has invalid or expired Privy wallet authorization keys. To resolve:1.  Sign in to the [Privy Dashboard](https://docs.privy.io/authentication/overview#api-authentication) on the Privy website. <br />2.  Navigate to your app’s settings and verify the authorization keys are active. <br />3.  Update the credential provider in AgentCore Identity with the current keys. To do this, call `UpdatePaymentConnector` or update the secret in AWS Secrets Manager. <br />For more information about credential configuration, see the [Privy AgentCore SDK](https://github.com/privy-io/aws-agentcore-sdk) on the GitHub website. | 
-|  `SubscriptionRequiredException` (HTTP 403) | Your account does not have an active AWS Marketplace subscription for Coinbase. Processing a payment against a Coinbase wallet requires an active subscription, so this error can occur if the subscription was never created or was later cancelled. To resolve:1.  Subscribe to the [Coinbase Wallets for AgentCore Payments](https://aws.amazon.com/marketplace/pp/prodview-ia2zd5puqyi7g) listing, or open the AWS Marketplace listing at the `subscriptionUrl` returned in the error. <br />2.  After the subscription is active, retry the payment. <br />For more information, see [Subscribe to Coinbase Wallets for AgentCore Payments in AWS Marketplace](payments-marketplace-subscription.md) and [AWS Marketplace subscription errors](#payments-troubleshooting-subscription). | 
+|  `SubscriptionRequiredException` (HTTP 403) | Your account does not have an active AWS Marketplace subscription for Coinbase. Processing a payment against a Coinbase wallet requires an active subscription, so this error can occur if the subscription was never created or was later cancelled. To resolve:1.  Subscribe to the [Coinbase Wallets for AgentCore payments](https://aws.amazon.com/marketplace/pp/prodview-ia2zd5puqyi7g) listing, or open the AWS Marketplace listing at the `subscriptionUrl` returned in the error. <br />2.  After the subscription is active, retry the payment. <br />For more information, see [Subscribe to Coinbase Wallets for AgentCore payments in AWS Marketplace](payments-marketplace-subscription.md) and [AWS Marketplace subscription errors](#payments-troubleshooting-subscription). | 
 
 ## x402 payment request errors
 <a name="payments-troubleshooting-x402"></a>
@@ -131,7 +131,7 @@ When you process a payment with the x402 protocol, the service validates the pay
 |  `Payment scheme 'upto' is only supported on EVM networks. Received network: {network}`  | The `upto` scheme is supported only on EVM networks. Use a merchant endpoint on an EVM network for the `upto` scheme. | 
 |  `permit2AllowanceLimit is only supported for payment scheme 'upto'. Received scheme: {scheme}`  | You set `permit2AllowanceLimit` for a scheme other than `upto`. Set `permit2AllowanceLimit` only for the `upto` scheme. See [Permit2 allowance for upto payments](payments-process-payment.md#payments-process-payment-x402-permit2). | 
 |  `permit2AllowanceLimit must be a positive integer in the asset’s smallest denomination. Received: {value}`  | The `permit2AllowanceLimit` value is not a positive integer. Provide the allowance as a positive integer in the asset’s smallest denomination. For example, `1000000` grants 1 USDC at 6 decimals, and `115792089237316195423570985008687907853269984665640564039457584007913129639935` (the maximum `uint256` value) grants an unlimited allowance. | 
-| The payment provider rejected the Permit2 allowance transaction. | When `ProcessPayment` broadcasts the `approve` transaction for an `upto` payment, the wallet provider can reject it. For example, the provider can reject it if delegated signing is not granted, or if a prior transaction from the same wallet has not yet confirmed. To resolve:1.  Confirm the end user has granted the agent signing permission in the WalletHub. See the delegated-signing grant error earlier in this section and [Fund the wallet and grant agent permissions](payments-fund-wallet.md). <br />2.  If the wallet was just funded or used, wait a few seconds for the prior transaction to confirm, then retry with a new `clientToken`. <br />3.  If the wallet is already approved for Permit2, omit `permit2AllowanceLimit` on subsequent calls so that no new `approve` transaction is broadcast.  | 
+| The payment service provider rejected the Permit2 allowance transaction. | When `ProcessPayment` broadcasts the `approve` transaction for an `upto` payment, the wallet provider can reject it. For example, the provider can reject it if delegated signing is not granted, or if a prior transaction from the same wallet has not yet confirmed. To resolve:1.  Confirm the end user has granted the agent signing permission in the WalletHub. See the delegated-signing grant error earlier in this section and [Fund the wallet and grant agent permissions](payments-fund-wallet.md). <br />2.  If the wallet was just funded or used, wait a few seconds for the prior transaction to confirm, then retry with a new `clientToken`. <br />3.  If the wallet is already approved for Permit2, omit `permit2AllowanceLimit` on subsequent calls so that no new `approve` transaction is broadcast.  | 
 |  `Payment payTo address is required`  | The payload does not specify a `payTo` address. Forward the merchant’s payload verbatim. If the error persists, the merchant’s payload is malformed; contact the merchant. | 
 |  `Payment payTo address is invalid. Expected valid address format for the specified network. Received: {value}`  | The payload `payTo` address is not a valid address for the network. Forward the merchant’s payload verbatim; do not modify the `payTo` address. | 
 |  `Payment maxTimeoutSeconds is required`  | The payload does not specify `maxTimeoutSeconds`. Forward the merchant’s payload verbatim. If the error persists, the merchant’s payload is malformed; contact the merchant. | 
@@ -198,9 +198,80 @@ The following table lists common errors when you create an AWS Billing connector
 |  `awsBillingX402.payload.extra.quoteToken price must be greater than 0 USD.`  | The quote has no charge. Contact the seller. | 
 |  `awsBillingX402.payload.extra.quoteToken price exceeds the maximum allowed payment.`  | A single AWS Billing payment can’t exceed USD $10,000.00. | 
 |  `The product in quoteToken was not found in AWS Marketplace.`  | The product in the quote isn’t available in AWS Marketplace, or isn’t available to your account. Verify the seller and product, or contact the seller. | 
-|  `Failed to assume the payment manager’s role. Check that its trust policy allows AgentCore Payments.`  | Update the Payment Manager’s service role trust policy. See [Trust policy](payments-iam-roles.md#payments-iam-service-role-trust). | 
+|  `Failed to assume the payment manager’s role. Check that its trust policy allows AgentCore payments.`  | Update the Payment Manager’s service role trust policy. See [Trust policy](payments-iam-roles.md#payments-iam-service-role-trust). | 
 |  ` AWS Billing payment was throttled. Please try again.`  | Retry the request with exponential backoff, and use the same `clientToken`. | 
 |  ` AWS Billing payment failed. Please try again.`  | Retry with the same `clientToken`. If the error persists, contact AWS Support. | 
+
+## Agentic commerce payment errors
+<a name="payments-troubleshooting-checkout"></a>
+
+The payment intent operations return these errors when you take a payment through an Amazon Pay, Stripe, or PayPal connector. For the payment intent flow, see [Accept payments for agentic commerce](payments-agentic-commerce.md).
+
+### Credential and payment service provider errors
+<a name="payments-troubleshooting-checkout-credentials"></a>
+
+
+| Error message | Resolution | 
+| --- | --- | 
+|  `Failed to obtain resource payment token.`  | A `ValidationException`, `AccessDeniedException`, `ThrottlingException`, or `InternalServerException`. AgentCore payments couldn’t get your payment service provider credentials from AgentCore Identity. Check that the credential provider exists and that AgentCore payments can read its secret. For PayPal, also check that the credential provider `environment` matches your REST app. A `ThrottlingException` with this message is safe to retry. | 
+|  `The execution role is missing the required permission: <action>. …​`  | A `ValidationException`. The Payment Manager execution role can’t read the credential provider. Add the named action to the role’s identity-based policy. For more information, see [IAM roles for AgentCore payments](payments-iam-roles.md). | 
+|  `A payment connector configuration error occurred. Please verify connector credentials.`  | An `InternalServerException`. The payment service provider rejected your credentials, so a retry doesn’t help. Check that the key isn’t revoked or expired. For Amazon Pay, also check that the `environment` matches your merchant account, `LIVE` or `SANDBOX`. For the Stripe restricted key access list, see [Set up Stripe](payments-stripe.md). Then update the credential provider. | 
+|  `Payment partner reported a conflicting state.`  | A `ConflictException`. The payment service provider reported that the payment isn’t ready for this call. For `AuthorizePaymentIntent`, the buyer usually hasn’t finished checkout yet. Call `AuthorizePaymentIntent` only after your page receives the payment service provider’s confirmation. | 
+|  `You are not authorized to access this payment intent.`  | An `AccessDeniedException`. The user ID in the request doesn’t match the user ID that created the payment intent. For IAM authorization, send the same `X-Amzn-Bedrock-AgentCore-Payments-User-Id` header on every call for a payment intent. For `CUSTOM_JWT` authorization, the user ID comes from the token’s `sub` claim, so use a token for the same user. | 
+
+### Buyer approval errors
+<a name="payments-troubleshooting-checkout-approval"></a>
+
+
+| Error message | Resolution | 
+| --- | --- | 
+|  `Buyer approval must be confirmed for payment intent version: <version>`  |  `InitiatePaymentIntent` or `AuthorizePaymentIntent` returned a `ConflictException`, because the buyer hasn’t approved this version. Call `GetPaymentIntent` and check `buyerApprovalStatus`. For `BUYER_APPROVAL_REQUIRED`, `BUYER_APPROVAL_IN_PROGRESS`, or `BUYER_APPROVAL_EXPIRED`, create an approval URL and show the widget again. For `BUYER_APPROVAL_REJECTED`, start a new checkout instead. For more information, see [Get buyer approval for a payment intent](payments-buyer-approval.md). | 
+|  `The buyer approval for this payment intent is no longer valid. A new approval is required.`  | A `ConflictException`. The buyer approved more than 15 minutes ago, so the payment mandate expired. The status still reads `BUYER_APPROVAL_CONFIRMED`, so you can’t create a new approval URL for this payment intent. Create a new payment intent, and get buyer approval for it. | 
+|  `Buyer approval is already confirmed for this payment intent version.`  |  `CreateBuyerApprovalUrl` returned a `ConflictException`. The buyer already approved, so you don’t need a new URL. If the buyer approved less than 15 minutes ago, call `InitiatePaymentIntent`. Otherwise, create a new payment intent, and get buyer approval for it. | 
+|  `The clientToken was already used with different request parameters.`  |  `CreateBuyerApprovalUrl` returned a `ConflictException`. You reused a `clientToken` with a different request. Use a new `clientToken`, or resend the original parameters. | 
+|  `parentOrigin must use https (http is allowed only for localhost, 127.0.0.1 or [::1])`  | A `ValidationException` from `CreateBuyerApprovalUrl`. Pass the HTTPS origin of the page that embeds the widget, with no path, query, or trailing slash. | 
+
+### Payment intent creation errors
+<a name="payments-troubleshooting-checkout-create"></a>
+
+
+| Error message | Resolution | 
+| --- | --- | 
+|  `checkoutDetails.totalAmount.value must equal the line items (amount x quantity) …​`  | A `ValidationException`. The sum of `amount` × `quantity` across the line items, plus `shipping` and `tax`, minus `discount`, must equal `totalAmount`. Check that each line item `amount` is the price of one item. | 
+|  `checkoutDetails.totalAmount.value must be greater than zero`  | A `ValidationException`. Set `totalAmount` to a positive amount. | 
+|  `checkoutDetails.totalAmount.currency is not a supported currency`  | A `ValidationException`. Payment intents support `USD` and `EUR`. | 
+|  `A SETUP payment intent requires checkoutDetails.returnUrl for the hosted save.`  | A `ValidationException` from `InitiatePaymentIntent`. Create a new `SETUP` payment intent with `checkoutDetails.returnUrl` set. | 
+|  `A SETUP payment intent requires a userId to own the saved payment method.`  | A `ValidationException` from `InitiatePaymentIntent`. Create a new `SETUP` payment intent, and pass the buyer’s user ID in the `X-Amzn-Bedrock-AgentCore-Payments-User-Id` header. | 
+
+### Authorization errors
+<a name="payments-troubleshooting-checkout-authorize"></a>
+
+
+| Error message | Resolution | 
+| --- | --- | 
+|  `The payment partner is still processing this payment. Retry AuthorizePaymentIntent later.`  | A `ConflictException`. For a `FUTURE` payment, the provider is still processing the authorization hold. Wait, and then retry `AuthorizePaymentIntent` with the same `clientToken`. | 
+|  `Another authorization of this payment intent is in progress; retry the request.`  | A `ConflictException`. Another call is authorizing the same payment intent. Wait for it to finish, and then retry. | 
+|  `The payment could not be authorized. The buyer’s payment was not completed.`  | A `ValidationException`. The provider declined the payment, or the buyer didn’t complete it. Start a new checkout. | 
+|  `The Amazon Pay checkout session is canceled.`  | A `ValidationException`. The buyer canceled the checkout in Amazon Pay, and no funds moved. Start a new checkout. | 
+|  `The Amazon Pay checkout session does not belong to this payment intent.`  | A `ValidationException`. The `partnerCallbackResult` names a checkout session from another payment intent. Pass the `amazonCheckoutSessionId` that Amazon Pay returned for this payment intent. | 
+|  `The Amazon Pay checkout session is invalid or does not exist.`  | A `ValidationException`. Check that `partnerCallbackResult` is the `amazonCheckoutSessionId` value from the return URL. This error also occurs if you removed AgentCore payments from **MWS Authorizations** in Seller Central. In that case, authorize AgentCore payments again, and update the credential provider with the new token. For more information, see [Grant AgentCore payments access to your merchant account](payments-amazon-pay.md#payments-amazon-pay-grant-access). | 
+|  `The referenceId was already used for a completed or voided payment. Use a new referenceId.`  | A `ValidationException` from PayPal. Create a new payment intent with a different `checkoutDetails.referenceId`. | 
+| Stripe rejects the confirm call because `return_url` is missing. | This error comes from Stripe, not from AgentCore payments. AgentCore payments creates the Stripe payment intent with automatic payment methods turned on. When you confirm the payment, with `stripe.confirmPayment` or from your server, pass a `return_url`. For a sample, see [Complete checkout with your payment service provider](payments-agentic-commerce-checkout.md). | 
+
+### Capture and cancel errors
+<a name="payments-troubleshooting-checkout-capture"></a>
+
+
+| Error message | Resolution | 
+| --- | --- | 
+|  `Amazon Pay supports one final capture per charge.`  | A `ValidationException`. Omit `captureAmount` to capture the full authorized amount. Amazon Pay doesn’t support partial captures. | 
+|  `captureAmount exceeds the remaining authorized amount.`  | A `ValidationException`. Capture at most the amount that’s still authorized, or omit `captureAmount` to capture the rest. | 
+|  `captureAmount exceeds the payment intent’s remaining ceiling.`  | A `ValidationException` for a `SETUP` payment intent. The charge would take the total above `totalAmount`. Charge a smaller amount. | 
+|  `The SETUP payment intent’s ceiling is already fully charged.`  | A `ConflictException`. The charges already reached `totalAmount`. To charge more, create a new `SETUP` payment intent, and get buyer approval for it. | 
+|  `CapturePaymentIntent supports SETUP payment intents on the Stripe connector only.`  | A `ValidationException`. Use `SETUP` only with a Stripe connector. | 
+|  `Payment intent authorization is in progress; retry the request.`  | A `ConflictException` from `CancelPaymentIntent`. An authorization of the same payment intent is still running. Wait for it to finish, and then retry the cancel. | 
+|  `Payment intent has a capture in progress and cannot be cancelled.`  | A `ConflictException`. A capture is `CAPTURE_PENDING`. Call `GetPaymentIntent` later to see the final capture status. | 
+|  `Payment intent cannot be <operation> in state: <status> …​`  | A `ConflictException`. The operation isn’t valid for the current status, for example capturing an `INITIATED` payment intent. Call `GetPaymentIntent` to check the status, and then call the next operation in the flow. | 
 
 ## Server errors
 <a name="payments-troubleshooting-server"></a>

@@ -10,8 +10,8 @@ If your agents serve regulated industries or mission-critical workflows, you mig
 + [What AgentCore manages and what you own](#managed-vs-customer-owned)
 + [The architecture: warm standby](#architecture-warm-standby)
 + [Replicating AgentCore Memory across Regions](disaster-recovery-memory.md)
-+ [Operating disaster recovery: detection, response, and recovery](disaster-recovery-operate.md)
-+ [Validating disaster recovery: checklist, go-live ramp, and failback](disaster-recovery-validate.md)
++ [Operating disaster recovery for your AgentCore agent](disaster-recovery-operate.md)
++ [Validating disaster recovery checklist, go-live ramp, and failback](disaster-recovery-validate.md)
 
 ## What AgentCore manages and what you own
 <a name="managed-vs-customer-owned"></a>
@@ -30,7 +30,7 @@ Across Regions, you own the deployment, the health detection, the routing, and t
 |  **Policy in AgentCore**  |  [Checklist of what to re-create](disaster-recovery-validate.md#dr-checklist)  | An equivalent policy engine for every gateway that references one. | 
 |  **AgentCore Observability**  |  [Checklist of what to set up](disaster-recovery-validate.md#dr-checklist), and [alerts](disaster-recovery-operate.md#dr-alerts)  | Transaction Search, log delivery, trace destinations, and alarms in each Region. | 
 |  **AgentCore Built-in Tools**  |  [Quotas](#dr-service-limits) only | Custom Browser and Code Interpreter resources, and their session quotas, in the standby. | 
-|  **Other components**  | Not covered | AgentCore Evaluations, AgentCore payments, AgentCore harness, AgentCore optimization, AWS Agent Registry, Web Search Tool, and Web Answer. Plan their recovery separately. | 
+|  **Other components**  | Not covered | AgentCore Evaluations, AgentCore Payments, AgentCore harness, AgentCore optimization, AWS Agent Registry, Web Search Tool, and Web Answer. Plan their recovery separately. | 
 
 **Important**  
  **Cross-Region inference (CRI) is not disaster recovery.** For AgentCore Memory, Policy in AgentCore, and AgentCore Evaluations, [CRI](cross-region-inference.md) changes where an inference request is processed, not where data is stored, and it replicates no resource. For Policy in AgentCore, only natural language policy generation uses inference. Policy management and authorization decisions stay in the Region that you call. Under global CRI, policy generation and Evaluations inference requests might be processed outside that Region’s geography. See [Global cross-region inference for Policy in AgentCore](cross-region-inference.md#cross-region-inference-policy-global) and [Global cross-region inference for AgentCore Evaluations](cross-region-inference.md#cross-region-inference-evaluations-global).
@@ -70,7 +70,7 @@ Its parts work as follows:
 +  **Agent invoker.** Clients call AgentCore only through an invoker that you own. Each invoker sends requests to the Region named in the active-Region record: a small record that you update with a higher version number when you promote the standby. Invokers therefore switch within seconds instead of waiting for DNS caches to expire. See [Response: agent invoker layer](disaster-recovery-operate.md#response-agent-invoker-layer).
 +  **Canary.** A synthetic probe in each Region provides the external health signal for failover decisions. See [Detection: synthetic canary](disaster-recovery-operate.md#detection-synthetic-canary).
 +  **Memory replication.** You choose what to replicate: LTM changes stream to a Memory in the standby, STM turns are written to both Memories, or both. See [Replicating AgentCore Memory across Regions](disaster-recovery-memory.md).
-+  **Region pair.** AgentCore Memory, not Runtime, usually limits which Region pairs you can use. If you use Instances compute or AgentCore payments, they narrow the choice further, because they’re available in even fewer Regions.
++  **Region pair.** AgentCore Memory, not Runtime, usually limits which Region pairs you can use. If you use Instances compute or AgentCore Payments, they narrow the choice further, because they’re available in even fewer Regions.
 
  **Measuring RTO.** Measure RTO from the first failed canary probe to the standby serving production. That span includes detection, your decision to promote the standby, and the switch itself. The decision usually takes longest. If your RTO is shorter than the time you need to decide, automate the whole promotion runbook in order, with the Memory steps (stop copying Memory to the standby, and start capturing the standby’s writes for failback) before traffic moves. Give the automation a guard that an operator sets for a planned change and that expires on its own, so that a deployment can’t trigger a promotion and a forgotten guard can’t block one. Don’t trigger only the Region switch from an alarm. It moves DNS but not the active-Region record that invokers follow, so traffic doesn’t fail over.
 

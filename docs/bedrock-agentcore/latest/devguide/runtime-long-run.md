@@ -37,17 +37,28 @@ If you include `time_of_last_update`, do not set it to the current time on every
 ## Implementing asynchronous tasks
 <a name="runtime-long-run-implementing"></a>
 
-To get started, install the `bedrock-agentcore` package:
+To get started, install the AgentCore SDK for your language:
+
+**Example**  
 
 ```
 pip install bedrock-agentcore
+```
+
+```
+cargo add bedrock-agentcore
+cargo add tokio --features macros,rt-multi-thread,time
+cargo add serde --features derive
+cargo add serde_json
 ```
 
 AgentCore SDK provides following options for integration asynchronous processing.
 
 **Example**  
 
-1. To build interactive agents that perform asynchronous tasks, you need to call `add_async_task` when starting a task and `complete_async_task` when the task completes. The SDK handles task tracking and manages Ping status automatically.
+1. To build interactive agents that perform asynchronous tasks, you need to call `add_async_task` when starting a task and `complete_async_task` when the task completes. The SDK handles task tracking and manages Ping status automatically. In Rust, call `track` on the task registry of the request context and move the returned guard into the task. The task is complete when the guard is dropped.
+
+    **Python** 
 
    ```
    # Start tracking a task manually
@@ -59,7 +70,21 @@ AgentCore SDK provides following options for integration asynchronous processing
    app.complete_async_task(task_id)
    ```
 
+    **Rust** 
+
+   ```rust
+   // Start tracking a task. It stays active until the guard is dropped.
+   let guard = ctx.tasks().track("data_processing");
+   
+   tokio::spawn(async move {
+       let _guard = guard;
+       // Do work...
+   });
+   ```
+
 1. You can implement your own custom ping handler to manage the Runtime Session’s state. Your agent’s health is reported through the /ping endpoint:
+
+    **Python** 
 
    ```
    @app.ping
@@ -69,23 +94,34 @@ AgentCore SDK provides following options for integration asynchronous processing
        return PingStatus.HEALTHY
    ```
 
+    **Rust** 
+
+   ```rust
+   BedrockAgentCoreApp::builder()
+       .invocation(handle)
+       .ping(|| if system_busy() { PingStatus::HealthyBusy } else { PingStatus::Healthy })
+       .build()?
+       .run()
+       .await
+   ```
+
    Status values:
    + "Healthy": Ready for new work
    + "HealthyBusy": Processing background task
 
 **Important**  
-Ensure `@app.entrypoint` handler does not perform blocking operations, as this might also block the /ping health check endpoint. Use separate threads or async methods for blocking operations.
+Ensure the invocation handler (`@app.entrypoint` in Python, the function given to `invocation` in Rust) does not perform blocking operations, as this might also block the /ping health check endpoint. Use separate threads or async methods for blocking operations.
 
 ## Complete example
 <a name="runtime-long-run-complete-example"></a>
 
-First, install the required package:
+**Example**  
+First, install the required package:  
 
 ```
 pip install strands-agents
 ```
-
-Then, create a Python file with the following code:
+Then, create a Python file with the following code:  
 
 ```
 import threading
@@ -124,10 +160,90 @@ if __name__ == "__main__":
     print("Test: curl -X POST http://localhost:8080/invocations -H 'Content-Type: application/json' -d '{\"prompt\": \"start a 3 second task\"}'")
     app.run()
 ```
+First, add the required crates:  
+
+```bash
+cargo add bedrock-agentcore strands serde_json
+cargo add tokio --features macros,rt-multi-thread,time
+cargo add serde --features derive
+```
+Then, create a Rust binary with the following code:  
+
+```rust
+use std::sync::Arc;
+use std::time::Duration;
+
+use bedrock_agentcore::{RequestContext, runtime::BedrockAgentCoreApp};
+use serde::Deserialize;
+use serde_json::{Value, json};
+use strands::models::bedrock::BedrockModel;
+use strands::{Agent, ToolError, tools};
+
+#[derive(Deserialize)]
+struct Request {
+    #[serde(default = "default_prompt")]
+    prompt: String,
+}
+
+fn default_prompt() -> String {
+    "Start a 3 second background task".to_owned()
+}
+
+// The tools of one invocation. They carry the request context of the invocation.
+struct Background {
+    ctx: RequestContext,
+}
+
+#[tools]
+impl Background {
+    /// Start a simple background task that runs for the specified duration.
+    #[tool]
+    async fn start_background_task(
+        &self,
+        /// How long the task runs, in seconds.
+        duration: u64,
+    ) -> Result<String, ToolError> {
+        // Start tracking the async task. The agent reports HealthyBusy while the guard exists.
+        let guard = self.ctx.tasks().track("background_processing");
+        let task_id = guard.id();
+
+        // Run the task in the background and move the guard into it.
+        tokio::spawn(async move {
+            let _guard = guard;
+            tokio::time::sleep(Duration::from_secs(duration)).await; // Simulate work
+            // The guard is dropped here, which marks the task as complete.
+        });
+        Ok(format!("Started background task (ID: {task_id}) for {duration} seconds. Agent status is now BUSY."))
+    }
+}
+
+#[tokio::main]
+async fn main() -> Result<(), bedrock_agentcore::Error> {
+    // One model for all invocations.
+    let model = BedrockModel::builder().model_id("global.anthropic.claude-sonnet-4-6").max_tokens(4096).build();
+
+    // Main entrypoint - handles user messages.
+    let invoke = move |request: Request, ctx: RequestContext| {
+        let model = model.clone();
+        async move {
+            // Create agent with the tool
+            let background = Arc::new(Background { ctx });
+            let mut agent = Agent::builder().model(model).tools(background.tools()).printer(false).build()?;
+            let result = agent.invoke(request.prompt).await?;
+            agent.shutdown().await?;
+            Ok::<Value, strands::Error>(json!({ "message": result.to_string() }))
+        }
+    };
+
+    println!("Simple Async Strands Example");
+    println!("Test: curl -X POST http://localhost:8080/invocations -H 'Content-Type: application/json' -H 'X-Amzn-Bedrock-AgentCore-Runtime-Session-Id: local-session' -d '{{\"prompt\": \"start a 3 second task\"}}'");
+    BedrockAgentCoreApp::builder().invocation(invoke).build()?.run().await
+}
+```
 
 This example demonstrates:
 + Creating a background task that runs asynchronously
-+ Tracking the task’s status with `add_async_task` and `complete_async_task` 
++ Tracking the task’s status with `add_async_task` and `complete_async_task` in Python, or with a task guard in Rust
 + Responding immediately to the user while processing continues
 + Managing the agent’s health status automatically
 

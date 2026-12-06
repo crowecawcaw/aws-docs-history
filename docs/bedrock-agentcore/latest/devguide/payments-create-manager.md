@@ -7,20 +7,24 @@ A Payment Manager is the top-level resource that coordinates payment operations 
 This guide walks you through creating a Payment Manager and attaching a Payment Connector with the console, the AgentCore CLI, the AgentCore SDK, the AWS CLI, or the AWS SDK. For the complete request and response schemas, see [CreatePaymentManager](https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_CreatePaymentManager.html) and [CreatePaymentConnector](https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_CreatePaymentConnector.html) in the API Reference.
 
 **Tip**  
-You can automate the steps on this page with the AgentCore Payments skill in the AWS agent toolkit. The skill is part of the **aws-agents** plugin and lets an AI coding agent create your Payment Manager, connector, and credential provider with the AgentCore CLI, create a payment instrument and session using the AgentCore SDK, and add a process payment tool to your agent. For details, see the [quickstart](payments-getting-started.md) and the [AWS agent toolkit on GitHub](https://github.com/aws/agent-toolkit-for-aws/tree/main).
+For agents that pay for resources, you can automate the steps on this page with the AgentCore payments skill in the AWS agent toolkit. The skill is part of the **aws-agents** plugin and lets an AI coding agent create your Payment Manager, connector, and credential provider with the AgentCore CLI, create a payment instrument and session using the AgentCore SDK, and add a process payment tool to your agent. For details, see the [quickstart](payments-getting-started.md) and the [AWS agent toolkit on GitHub](https://github.com/aws/agent-toolkit-for-aws/tree/main).
 
 Before you begin, ensure you have:
 + Completed the [Prerequisites](payments-prerequisites.md) (account, credentials, provider keys).
 + Set up the required [IAM roles](payments-iam-roles.md) (administrator role and service role).
 
 **Important**  
-To create a Coinbase payment connector, your account must have an active AWS Marketplace subscription to the [Coinbase Wallets for AgentCore Payments](https://aws.amazon.com/marketplace/pp/prodview-ia2zd5puqyi7g) listing. With this subscription, your Coinbase wallet usage charges are consolidated into your monthly AWS bill based on Coinbase’s [pricing](https://docs.cdp.coinbase.com/wallets/pricing) on the Coinbase website. There are no additional charges or obligations for the subscription. If the subscription is missing, `CreatePaymentConnector` fails with a `SubscriptionRequiredException` (HTTP 403). This requirement applies only to Coinbase; other providers, such as Stripe (Privy), are not affected. For more information, see [Subscribe to Coinbase Wallets for AgentCore Payments in AWS Marketplace](payments-marketplace-subscription.md).
+To create a Coinbase payment connector, your account must have an active AWS Marketplace subscription to the [Coinbase Wallets for AgentCore payments](https://aws.amazon.com/marketplace/pp/prodview-ia2zd5puqyi7g) listing. With this subscription, your Coinbase wallet usage charges are consolidated into your monthly AWS bill based on Coinbase’s [pricing](https://docs.cdp.coinbase.com/wallets/pricing) on the Coinbase website. There are no additional charges or obligations for the subscription. If the subscription is missing, `CreatePaymentConnector` fails with a `SubscriptionRequiredException` (HTTP 403). This requirement applies only to Coinbase; other providers, such as Stripe (Privy), are not affected. For more information, see [Subscribe to Coinbase Wallets for AgentCore payments in AWS Marketplace](payments-marketplace-subscription.md).
 
 **Note**  
 To create an AWS Billing connector, your AWS account must have the AWS Marketplace service-linked role `AWSServiceRoleForMarketplaceAgenticCommerce`. For more information about this role, see [Service-linked role for Amazon Bedrock AgentCore payments](https://docs.aws.amazon.com/marketplace/latest/buyerguide/buyer-service-linked-role-agentic-commerce.html) in the * AWS Marketplace Buyer Guide*. The identity that creates the connector needs the `iam:GetRole` permission on the role. An AWS Billing connector doesn’t use a credential provider, so you don’t create a payment auth for it. A Payment Manager can have at most one AWS Billing connector. For more information, see [AWS Billing service-linked role](payments-prerequisites.md#payments-prereq-aws-billing).
 
 ## Create a Payment Manager
 <a name="payments-create-manager-create"></a>
+
+Each example uses `AgentCorePaymentsResourceRetrievalRole` as a placeholder for the Payment Manager execution role. For the permissions, see [IAM roles for AgentCore payments](payments-iam-roles.md).
+
+For `CUSTOM_JWT` authorization, set `discoveryUrl` and at least one of `allowedAudience`, `allowedClients`, `allowedScopes`, or `customClaims`. The AgentCore SDK examples set only `allowedClients`. The AWS CLI and AWS SDK examples show more fields. AgentCore payments checks the authorizer configuration before it creates any resource, so an invalid configuration fails right away with a `ValidationException`.
 
 **Example**  
 <a name="payments-setup-pm-console-step1"></a> **Step 1: Open the Payments page**   
@@ -29,19 +33,22 @@ To create an AWS Billing connector, your AWS account must have the AWS Marketpla
 
 1. In the navigation pane, under **Connections**, choose **Payments**.
 
-1. In the **Payment Managers** section, choose **Create Payment Manager**.
-<a name="payments-setup-pm-console-step2"></a> **Step 2: Configure Payment Manager details**   
+1. Choose **Create payment manager**.
+The console opens a wizard with three steps: **Define payment manager details**, **Add payment connector** (optional), and **Review and create**.  
+<a name="payments-setup-pm-console-step2"></a> **Step 2: Define payment manager details**   
 
-1. For **Name**, enter a name for your Payment Manager. The name must start with a letter. Valid characters are `a–z`, `A–Z`, `0–9`. The name can have up to 48 characters.
+1. Under **Payment manager details**, for **Name**, enter a name for your Payment Manager. The name must start with a letter. Valid characters are `a–z`, `A–Z`, `0–9`. The name can have up to 48 characters.
 
-1. (Optional) Choose **Description** to expand the section, and then enter a description to help identify this Payment Manager.
+1. (Optional) Expand **Additional settings**, and then enter a **Payment manager description**.
+
+1. (Optional) To encrypt the Payment Manager with your own AWS KMS key, select **Customize encryption settings (advanced)**. For more information, see [Encryption at rest for AgentCore payments](payments-encryption.md).
 <a name="payments-setup-pm-console-step3"></a> **Step 3: Configure permissions**   
-The **Permissions** section specifies the permissions for this Payment Manager and the AWS resources that the payment can access.  
+On the same page, the **Permissions** section specifies the permissions for this Payment Manager and the AWS resources that the payment can access.  
 For **IAM Permissions**, choose one of the following options:  
 +  **Create and use a new service role** — Amazon Bedrock AgentCore payments creates a new service role on your behalf. A default service role name is generated automatically. For more information, see [Service role permissions](payments-iam-roles.md#payments-iam-service-role).
 +  **Use an existing service role** — Use a service role that you have already created. If you choose this option, select a role from the dropdown list.
 <a name="payments-setup-pm-console-step4"></a> **Step 4: Configure inbound authorization**   
-Inbound authorization controls who can access this Payment Manager. In the **Inbound Auth** section, for **Inbound Auth type**, choose one of the following options:  
+Inbound authorization controls who can access this Payment Manager. In the **Inbound auth** section, choose one of the following options:  
  **To use IAM authorization:**   
 
 1. Choose **Use IAM username**. This uses the IAM username that you used to sign in to the AWS console.
@@ -60,19 +67,20 @@ Inbound authorization controls who can access this Payment Manager. In the **Inb
 
 1. For **Allowed audiences**, enter client IDs that are registered with identity providers or any arbitrary string in the JWT audience claim that the authorizer must verify. Choose **\+ Add audience** to add additional audiences.
 
-1. For **Allowed clients**, enter client IDs that are registered with identity providers or any arbitrary string in the JWT audience claim that the authorizer must verify. Choose **\+ Add client** to add additional clients.
+1. For **Allowed clients**, enter the client IDs that the authorizer accepts. The authorizer matches them against the token’s `client_id` claim. Choose **\+ Add client** to add additional clients.
 
 1. For **Allowed scopes**, enter the required scopes. Access is allowed only if the token contains at least one of the required scopes configured here. Choose **\+ Add scope** to add additional scopes.
 
 1. (Optional) For **Custom claims**, define rules that match specific claims in the incoming token against predefined values. For each rule, specify the claim **Name**, **String type**, **Operator**, and **Value**. Choose **\+ Add claim** to add additional claims.
+Choose **Next**. To create the Payment Manager without a connector, choose **Skip to review and create** instead.  
 <a name="payments-setup-pm-console-step5"></a> **Step 5: Add a payment connector (optional)**   
-Payment connectors store the credentials and configuration needed to connect with payment service providers. Adding a connector during creation is optional, but a connector is required for the service to process payments.  
+Each connector holds the credentials and configuration for one payment service provider, stored as a payment auth in AgentCore Identity. A connector is optional during creation, but the service needs one to process payments. You can add it later.  
 
-1. In the **Payment connector: New Connector** section, for **Name**, enter a name for the connector. Valid characters are `a–z`, `A–Z`, `0–9`, and `_` (underscore). The name can have up to 48 characters.
+1. In the **Payment connector: New Connector** section, for **Name**, enter a name for the connector. Valid characters are `a–z`, `A–Z`, `0–9`, and `_` (underscore). The name must start with a letter and can have up to 48 characters.
 
 1. (Optional) Choose **Description** to expand the section, and then enter a description for the connector.
 
-1. For **Payment type**, choose **Stablecoin wallets for paid external APIs & content** to use Coinbase or Stripe (Privy), or choose ** AWS billing for AWS Marketplace** to use AWS Billing.
+1. For **Payment type**, choose **Stablecoin wallets for paid external APIs & content** to use Coinbase or Stripe (Privy), or choose ** AWS billing for AWS Marketplace** to use AWS Billing. For Amazon Pay, Stripe, or PayPal, choose **Payment accounts for e-commerce** instead. For more information, see [Set up a payment service provider connector in the console](payments-agentic-commerce-setup.md#payments-agentic-commerce-setup-console).
 
    When you enable AWS Billing, agents can make AWS Marketplace purchases on your behalf, without your approval, up to the session spending limit. Charges appear on your AWS bill.
 
@@ -83,18 +91,16 @@ Payment connectors store the credentials and configuration needed to connect wit
 
 1. If you chose a stablecoin wallet payment type, in the **Payment auth** section, do one of the following:
    + To reuse a payment auth (payment credential provider) that you previously created in [AgentCore Identity](resource-providers.md#payment-credential-provider), choose an existing payment auth from the dropdown list.
-   + To create a payment auth, choose **create a new one**, and then see **Create payment auth**.
+   + To create a payment auth, choose **Create new**, and then see [Create payment auth](#payments-setup-pm-console-outbound-auth). If a payment auth that you just created doesn’t appear, choose **Refresh payment auths**.
 
 1. (Optional) To add additional connectors, choose **\+ Add connector** and repeat the steps above.
 
-1. (Optional) Decide how you will rotate this connector’s credentials. If you create the payment auth with Coinbase **Quick create**, the credentials are service-managed and you can rotate them on demand from the connector details page or with the `RotatePaymentConnectorCredentials` operation. If you provide your own credentials, you rotate them with the payment provider. For more information, see [Rotate service-managed connector credentials](payments-security-best-practices.md#payments-rotate-connector-credentials).
+1. (Optional) Decide how you will rotate this connector’s credentials. If you create the payment auth with Coinbase **Quick create**, the credentials are service-managed and you can rotate them on demand from the connector details page or with the `RotatePaymentConnectorCredentials` operation. If you provide your own credentials, you rotate them with the payment service provider. For more information, see [Rotate service-managed connector credentials](payments-security-best-practices.md#payments-rotate-connector-credentials).
 <a name="payments-setup-pm-console-outbound-auth"></a> **Create payment auth**   
-When you choose **create a new one** in the connector’s **Payment auth** section, the **Create payment auth** panel opens. In this panel, you configure a new payment auth — a payment credential provider that is stored in AgentCore Identity.  
-
-1. For **Payment auth name**, enter a name for the payment auth. Valid characters are `a–z`, `A–Z`, `0–9`, `_` (underscore), and `-` (hyphen).
-
-1. For **Payment provider**, select a payment provider from the dropdown. The available providers are **Coinbase** and **Stripe (Privy)**.
-If you choose **Coinbase**, choose how to provide the credentials for the payment auth:  
+When you choose **Create new** next to the connector’s **Payment auth** field, the **Create payment auth** panel opens. In this panel, you configure a new payment auth — a payment credential provider that is stored in AgentCore Identity.  
+For **Payment auth name**, enter a name. Valid characters are `a–z`, `A–Z`, `0–9`, underscore (`_`), and hyphen (`-`). The name can have up to 128 characters.  
+For **Payment provider**, choose **Coinbase (CDP)** or **Stripe (Privy)**. For Amazon Pay, Stripe, or PayPal, see [Set up a payment service provider connector in the console](payments-agentic-commerce-setup.md#payments-agentic-commerce-setup-console).  
+If you choose **Coinbase (CDP)**, choose how to provide the credentials for the payment auth:  
 +  **Quick create configurations - recommended** — Quick create allows you to link to your Coinbase CDP account and let AgentCore payments create the credentials for you without leaving the AgentCore console. It opens a window to sign up or sign in to your Coinbase CDP account. The service then provisions the Coinbase CDP API key and Wallet secret and stores them as a payment auth on your behalf. You do not generate or paste any keys.
 +  **Use existing configurations** — Provide Coinbase CDP credentials that you generated yourself in the [Coinbase Developer Platform](https://docs.cdp.coinbase.com/api-reference/v2/authentication#1-create-client-api-key).
  **Use Quick create**   
@@ -119,7 +125,7 @@ If you select **Use existing configurations**, complete the following fields und
 1. For **API key secret**, enter the private key used to authenticate and sign requests to Coinbase CDP.
 
 1. For **Wallet secret**, enter the asymmetric private key used to authenticate sensitive wallet write operations.
-If you select **Coinbase** as the provider, your account must have an active AWS Marketplace subscription to the [Coinbase Wallets for AgentCore Payments](https://aws.amazon.com/marketplace/pp/prodview-ia2zd5puqyi7g) listing. This is a one-time subscription for an AWS account. With this subscription, your Coinbase wallet usage charges are consolidated into your monthly AWS bill based on Coinbase’s [pricing](https://docs.cdp.coinbase.com/wallets/pricing) on the Coinbase website. Otherwise, connector creation fails with a `SubscriptionRequiredException` (HTTP 403). If you are not subscribed, the console displays a **Subscribe to Coinbase to enable billing through AWS ** alert with a **Subscribe** button that you can use to subscribe without leaving the wizard. For more information, see [Subscribe to Coinbase Wallets for AgentCore Payments in AWS Marketplace](payments-marketplace-subscription.md).
+If you select **Coinbase** as the provider, your account must have an active AWS Marketplace subscription to the [Coinbase Wallets for AgentCore payments](https://aws.amazon.com/marketplace/pp/prodview-ia2zd5puqyi7g) listing. This is a one-time subscription for an AWS account. With this subscription, your Coinbase wallet usage charges are consolidated into your monthly AWS bill based on Coinbase’s [pricing](https://docs.cdp.coinbase.com/wallets/pricing) on the Coinbase website. Otherwise, connector creation fails with a `SubscriptionRequiredException` (HTTP 403). If you are not subscribed, the console displays a **Subscribe to Coinbase to enable billing through AWS ** alert with a **Subscribe** button that you can use to subscribe without leaving the wizard. For more information, see [Subscribe to Coinbase Wallets for AgentCore payments in AWS Marketplace](payments-marketplace-subscription.md).
 If you choose **Stripe (Privy)**, complete the following fields under **Payment provider configurations**, and then choose **Create payment auth**:  
 
 1. For **App ID**, enter the unique identifier for your Privy account credentials.
@@ -129,19 +135,17 @@ If you choose **Stripe (Privy)**, complete the following fields under **Payment 
 1. For **Authorization ID**, enter the unique identifier for the authorization entity.
 
 1. For **Authorization private key**, enter the private key used to sign authorization requests.
-<a name="payments-setup-pm-console-step6"></a> **Step 6: Create the Payment Manager**   
+After the payment auth is created, the console selects it for the connector. Choose **Next**.  
+<a name="payments-setup-pm-console-step6"></a> **Step 6: Review and create**   
 
-1. Review your configuration, and then choose **Create Payment Manager**.
-After you choose **Create Payment Manager**, the console navigates to the Payment Manager details page. A success banner confirms that the Payment Manager was created and provides the following next steps:  
+1. Review the payment manager details and the payment connector details. To change a section, choose **Edit**.
 
-1. Set up payment instrument and session, optionally specify the budget.
-
-1. Integrate the Payment Manager into your agent framework.
-
-1. Discover paid MCP tools and endpoints.
-
-1. Enable log deliveries and traces to view metrics in the observability dashboard.
-The Payment Manager details page includes sections for **Payment connectors**, **Integration code templates**, **Inbound Auth**, **Observability** metrics, and **Log deliveries and tracing** configuration.
+1. Choose **Create**.
+After you choose **Create**, the console navigates to the Payment Manager details page. A success banner confirms that the Payment Manager was created and suggests the following next steps:  
++ Integrate the Payment Manager into your agent framework, and then set up payment sessions, spending budgets, or buyer approval based on your connectors.
++ Enable log deliveries and traces to view metrics in the observability dashboard.
+The Payment Manager details page includes the **Payment manager details**, the **Payment connectors** table, and **Integration code templates**. In **Integration code templates**, choose a **Payment type** to see sample code for the AgentCore SDK, Strands Agents, and LangGraph, and for discovering paid MCP tools and endpoints.  
+To add another connector later, open the Payment Manager, and in the **Payment connectors** section, choose **Add**.
 The AgentCore CLI can declare a Payment Manager and add a connector from an AgentCore project.  
 To use wizards, run `agentcore add payment-manager` in a terminal to open the payment manager wizard. Run `agentcore add credentials payment` to enter provider credentials in a wizard. Then run `agentcore add payment-connector` to add a Quick create connector or reuse a payment credential. Run `agentcore deploy` afterward.  
 To use flags instead, first add the Payment Manager:  
@@ -256,7 +260,7 @@ response = payment_client.create_payment_manager_with_connector(
     payment_manager_name="MyPaymentManager",
     payment_manager_description="Payment manager for my agent.",
     authorizer_type="AWS_IAM",
-    role_arn="arn:aws:iam::123456789012:role/MyPaymentRole",
+    role_arn="arn:aws:iam::123456789012:role/AgentCorePaymentsResourceRetrievalRole",
     payment_connector_config={
         "name": "CoinbaseConnector",
         "description": "Coinbase CDP connector",
@@ -298,7 +302,7 @@ manager = payment_client.create_payment_manager(
     name="CoinbasePaymentManagerJWT",
     description="Coinbase Payment Manager (JWT auth)",
     authorizer_type="CUSTOM_JWT",
-    role_arn="arn:aws:iam::123456789012:role/BedrockAgentCoreFullAccess",
+    role_arn="arn:aws:iam::123456789012:role/AgentCorePaymentsResourceRetrievalRole",
     authorizer_configuration={
         "customJWTAuthorizer": {
             "discoveryUrl": "https://cognito-idp.us-east-1.amazonaws.com/us-east-1_EXAMPLE/.well-known/openid-configuration",
@@ -346,7 +350,7 @@ response = payment_client.create_payment_manager_with_connector(
     payment_manager_name="StripePaymentManager",
     payment_manager_description="Stripe + Privy Payment Manager (IAM auth)",
     authorizer_type="AWS_IAM",
-    role_arn="arn:aws:iam::123456789012:role/BedrockAgentCoreFullAccess",
+    role_arn="arn:aws:iam::123456789012:role/AgentCorePaymentsResourceRetrievalRole",
     payment_connector_config={
         "name": "stripe_privy_connector",
         "description": "Stripe + Privy Connector",
@@ -381,7 +385,7 @@ manager = payment_client.create_payment_manager(
     name="StripePaymentManagerJWT",
     description="Stripe + Privy Payment Manager (JWT auth)",
     authorizer_type="CUSTOM_JWT",
-    role_arn="arn:aws:iam::123456789012:role/BedrockAgentCoreFullAccess",
+    role_arn="arn:aws:iam::123456789012:role/AgentCorePaymentsResourceRetrievalRole",
     authorizer_configuration={
         "customJWTAuthorizer": {
             "discoveryUrl": "https://cognito-idp.us-east-1.amazonaws.com/us-east-1_EXAMPLE/.well-known/openid-configuration",
@@ -697,7 +701,7 @@ A Payment Connector transitions through the following states. The `PENDING_AUTHE
 |  `UPDATING`  | A configuration change is being applied. | 
 |  `AUTHENTICATION_EXPIRED`  | Quick create only. The `authorizationUrl` expired (about 10 minutes) before authorization completed. Re-create the connector to get a fresh URL. | 
 |  `AUTHENTICATION_FAILED`  | Quick create only. Authorization through Coinbase did not complete successfully. | 
-|  `AWS_MARKETPLACE_SUBSCRIPTION_REQUIRED`  | Coinbase requires an active AWS Marketplace subscription. Subscribe to the **Coinbase Wallets for AgentCore Payments** listing and retry. | 
+|  `AWS_MARKETPLACE_SUBSCRIPTION_REQUIRED`  | Coinbase requires an active AWS Marketplace subscription. Subscribe to the **Coinbase Wallets for AgentCore payments** listing and retry. | 
 |  `CREATE_FAILED`  | Provisioning failure. | 
 |  `UPDATE_FAILED`  | Update operation failure. | 
 |  `DELETE_FAILED`  | Delete operation failure. | 
@@ -804,7 +808,7 @@ After creating your Payment Manager, you can:
 
 1.  **Set up payment instruments and sessions** — Configure payment instruments and sessions to start processing transactions. See [Create a payment instrument](payments-create-instrument.md).
 
-1.  **Integrate with your agent framework** — Use the integration code templates to connect the Payment Manager to your agentic workflow. See [Processing payments](payments-processing.md).
+1.  **Integrate with your agent framework** — Use the integration code templates to connect the Payment Manager to your agentic workflow. See [Pay for APIs and content with stablecoin wallets](payments-processing.md) or [Accept payments for agentic commerce](payments-agentic-commerce.md).
 
 1.  **Discover paid MCP tools and endpoints** — Connect to ready-to-use MCP servers with pay-per-use endpoints or bring your own merchant endpoints. See [Coinbase Bazaar via AgentCore Gateway](payments-connect-bazaar.md).
 

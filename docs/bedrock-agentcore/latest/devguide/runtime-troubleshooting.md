@@ -80,7 +80,7 @@ For session endpoint requests, these failures return HTTP `424` with `RuntimeCli
 
 Several factors can cause this:
 +  **Container issues:** Make sure your server listens on the configured serving port. It must handle POST requests at the invocation path.
-+  **ARM64 compatibility:** Your container must be ARM64 compatible
++  **Architecture compatibility:** Your container must match the CPU architecture of your agent runtime. Agent runtimes use ARM64 by default. On platform version V2, you can also choose x86\_64. For more information, see [CPU architecture](runtime-how-it-works.md#runtime-cpu-architecture).
 +  **Retry logic:** Review retry mechanisms for handling transient issues
 
 For HTTP, the default serving port is `8080` and the default invocation path is `/invocations`. For configuration details, see [Configure your agent’s serving port and invocation path](runtime-configure-invocation.md).
@@ -153,9 +153,9 @@ For more information, see [Session pinning](runtime-sessions.md#runtime-session-
 
  **When this occurs:** When building containers for Amazon Bedrock AgentCore deployment
 
- **Why this happens:** Building ARM64 containers on x86 systems without proper cross-platform setup
+ **Why this happens:** You are building containers for a different CPU architecture than your build machine. For example, you might build ARM64 containers on an x86\_64 system, or x86\_64 containers on an ARM64 system, without proper cross-platform setup.
 
- **Solution:** Build ARM64 compatible containers. You can consider using [buildx](https://github.com/docker/buildx) for cross-platform builds. Alternatively, you can use CodeBuild. For example code, see the [Amazon Bedrock AgentCore Samples](https://github.com/awslabs/amazon-bedrock-agentcore-samples/).
+ **Solution:** Build containers that match the CPU architecture of your agent runtime. Agent runtimes use ARM64 by default. On platform version V2, you can also choose x86\_64. Use `--platform linux/arm64` for ARM64 runtimes or `--platform linux/amd64` for x86\_64 runtimes. You can use [buildx on the GitHub website](https://github.com/docker/buildx) for cross-platform builds. Alternatively, you can use CodeBuild. For example code, see the [Amazon Bedrock AgentCore Samples on the GitHub website](https://github.com/awslabs/amazon-bedrock-agentcore-samples/).
 
 ## What are the requirements for Docker containers used with Amazon Bedrock AgentCore Runtime?
 <a name="troubleshoot-runtime-requirements"></a>
@@ -165,7 +165,7 @@ Review [Amazon Bedrock AgentCore Runtime requirements](https://docs.aws.amazon.c
 In summary, your Docker container must meet these requirements:
 +  **Serving port:** Listen on the configured serving port (`8080` by default for HTTP). To make additional application ports reachable through a session endpoint, configure [allowed ports](runtime-session-endpoints.md#runtime-session-endpoints-allowed-ports).
 +  **Endpoint:** Handle POST requests at the configured invocation path (`/invocations` by default for HTTP)
-+  **Architecture:** Must be ARM64 compatible
++  **Architecture:** Must match the CPU architecture of your agent runtime (ARM64 by default, or x86\_64 on platform version V2)
 +  **Response:** Should handle the expected payload format
 
 ## My long-running tool gets interrupted after 15 minutes
@@ -211,6 +211,8 @@ If you are using the Bedrock AgentCore SDK, upgrade to the latest version, where
 
  **Solution 1:** For agents using the Bedrock Amazon Bedrock AgentCore SDK, use `context.session_id` from your agent entrypoint
 
+**Example**  
+
 ```python
 @app.entrypoint
 def my_agent(payload, context):
@@ -225,6 +227,21 @@ def my_agent(payload, context):
         Tagging=f'SessionId={session_id}'
     )
     return result
+```
+In the invocation handler, call `session_id` on the request context:  
+
+```rust
+let session_id = ctx.session_id();
+
+// Use session_id for S3 object tagging/organization
+s3_client
+    .put_object()
+    .bucket("amzn-s3-demo-bucket")
+    .key(format!("agent-outputs/{session_id}/output.json"))
+    .body(ByteStream::from(serde_json::to_vec(&result)?))
+    .tagging(format!("SessionId={session_id}"))
+    .send()
+    .await?;
 ```
 
  **Solution 2:** For custom runtime HTTP servers

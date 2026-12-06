@@ -33,6 +33,9 @@ Amazon Bedrock AgentCore publishes the following invocation metrics by default t
 | ConfidenceScore | Score returned by Bedrock Guardrails for a policy evaluation. In the Bedrock Guardrails documentation this value is called a *severity score* for content filters and prompt attacks, and a *confidence score* for sensitive information filters. See [Bedrock Guardrails score definitions](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-use-invoke-guardrail-checks-scores.html). | None | 
 | ConfidenceThreshold | Score threshold configured by a guardrail condition | None | 
 | SuppressOutputs | Number of outputs suppressed by policies using the `suppressOutput` effect | Count | 
+| InterruptOutputs | Number of outputs ended by policies using the `interruptOutput` effect | Count | 
+| RedactOutputs | Number of outputs masked by policies using the `redactOutput` effect | Count | 
+| RedactInputs | Number of requests masked by policies using the `redactInput` effect | Count | 
 | LogOnlyMatches | Number of `LOG_ONLY` policy matches | Count | 
 | LogOnlyDecisionFlips | Number of `LOG_ONLY` policy matches that change the authorization decision when the policy is promoted to `ACTIVE`  | Count | 
 | LogOnlyEvalIncomplete | Number of requests for which `LOG_ONLY` policy evaluation was incomplete | Count | 

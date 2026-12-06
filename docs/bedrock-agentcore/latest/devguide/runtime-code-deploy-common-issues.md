@@ -59,13 +59,13 @@ Common issues and solutions when getting started with Amazon Bedrock AgentCore d
 
  **When this occurs:** During agent creation or update with incompatible code packages (wrong architecture, language version, or package format).
 
- **Why this happens:** The uploaded ZIP file contains binaries compiled for wrong architecture (ARM64 vs x86\_64), incompatible language version, or incorrect package structure that doesn’t match AgentCore Runtime requirements.
+ **Why this happens:** The uploaded ZIP file contains binaries compiled for the wrong architecture, incompatible language version, or incorrect package structure that doesn’t match AgentCore Runtime requirements.
 
  **Solution:** 
 
 To resolve this issue:
 
-1. Ensure code is compiled for arm64.
+1. Ensure code is compiled for the CPU architecture of your agent runtime. Agent runtimes use ARM64 by default. On platform version V2, you can choose x86\_64 by setting `cpuConfigurations` when you create the runtime. For more information, see [CPU architecture](runtime-how-it-works.md#runtime-cpu-architecture).
 
 1. Use compatible language version (check AgentCore Runtime supported versions).
 
@@ -78,19 +78,26 @@ To resolve this issue:
 + Import errors or "cannot execute binary file" messages in cloudwatch logs
 + Architecture mismatch errors when you do getAgentRuntimeEndpoint.
 
-## ARM64 Binary Incompatibility
-<a name="arm64-binary-incompatibility"></a>
+## Binary architecture incompatibility
+<a name="binary-architecture-incompatibility"></a>
 
- **When this occurs:** During agent creation when your ZIP contains native binaries compiled for a non-ARM64 architecture.
+ **When this occurs:** During agent creation when your ZIP contains native binaries compiled for a different architecture than your agent runtime’s CPU configuration.
 
- **Why this happens:** AgentCore Runtime only supports the arm64 instruction set architecture. The service scans all native binary files in your deployment package — `.so` files for Python and both `.so` and `.node` files for Node.js — and validates their ELF headers for ARM64 compatibility. If any binary is compiled for x86\_64, macOS (Mach-O), or another architecture, validation fails.
+ **Why this happens:** AgentCore Runtime validates that native binaries in your deployment package match the agent runtime’s CPU architecture. The service scans all native binary files — `.so` files for Python and both `.so` and `.node` files for Node.js — and validates their ELF headers. If any binary doesn’t match the target architecture (for example, x86\_64 binaries in an ARM64 runtime or ARM64 binaries in an x86\_64 runtime), validation fails. Agent runtimes use ARM64 by default. On platform version V2, you can choose x86\_64. For more information, see [CPU architecture](runtime-how-it-works.md#runtime-cpu-architecture).
 
  **Solution:** 
+
+For ARM64 runtimes (default), use the following approaches:
 +  **Python:** Use `uv pip install --python-platform aarch64-manylinux2014 --only-binary=:all:` to download arm64-compatible wheels.
-+  **Node.js:** Install native modules on an arm64 machine or use `npm install --arch=arm64 --platform=linux` .
++  **Node.js:** Install native modules on an arm64 machine or use `npm install --arch=arm64 --platform=linux`.
 + Alternatively, build your dependencies on an AWS Graviton-based Amazon EC2 instance to ensure arm64 compatibility.
 
- **Error indicator:** `"Your artifact contains binary files that are incompatible with Linux ARM64."` 
+For x86\_64 runtimes on platform version V2, use the following approaches:
++  **Python:** Use `uv pip install --python-platform x86_64-manylinux2014 --only-binary=:all:` to download x86\_64-compatible wheels.
++  **Node.js:** Install native modules on an x86\_64 machine or use `npm install --arch=x64 --platform=linux`.
++ Alternatively, build your dependencies on an x86\_64-based Amazon EC2 instance to ensure x86\_64 compatibility.
+
+ **Error indicator:** `"Your artifact contains binary files that are incompatible with Linux ARM64."` or `"Your artifact contains binary files that are incompatible with Linux X86_64."` 
 
 ## Missing Entry Point
 <a name="missing-entry-point"></a>

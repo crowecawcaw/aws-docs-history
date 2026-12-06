@@ -83,4 +83,4 @@ All authentication patterns benefit from AgentCore Identity’s core capabilitie
 + Consistent authentication interfaces across multiple resource types
 + Comprehensive audit logging for security and compliance
 + Fine-grained access controls based on identity and context
-+ Simplified integration through the AgentCore SDK
++ Simplified integration through the AgentCore SDK in your language of choice

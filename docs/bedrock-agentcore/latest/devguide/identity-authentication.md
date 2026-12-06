@@ -4,6 +4,8 @@
 
 AgentCore Identity enables developers to obtain OAuth tokens for either user-delegated access or machine-to-machine authentication based on the configured OAuth 2.0 credential providers. The service will orchestrate the authentication process between the user or application to the downstream authorization server, and it will retrieve and store the resulting token. Once the token is available in the AgentCore Identity vault, authorized agents can retrieve it and use it to authorize calls to resource servers. For example, the sample code below will retrieve a token to interact with Google Drive on behalf of an end user. For more information, see [Integrate with Google Drive using OAuth2](identity-getting-started-google.md) for the complete example.
 
+**Example**  
+
 ```
 # Injects Google Access Token
 @requires_access_token(
@@ -27,7 +29,36 @@ async def write_to_google_drive(*, access_token: str):
 # asyncio.run(write_to_google_drive())
 ```
 
+```rust
+use bedrock_agentcore::identity::{AuthFlow, AuthorizationUrl, IdentityClient};
+
+// Prints authorization URL to console
+async fn print_auth_url(url: AuthorizationUrl) -> Result<(), std::io::Error> {
+    println!("\nPlease copy and paste this URL in your browser:\n{}", url.expose());
+    Ok(())
+}
+
+async fn write_to_google_drive(identity: &IdentityClient) -> Result<(), bedrock_agentcore::Error> {
+    let access_token = identity
+        // Uses the same credential provider name created above
+        // and the OAuth 2.0 Authorization Code flow
+        .oauth2_token("google-provider", AuthFlow::UserFederation)
+        // Requires Google OAuth2 scope to access Google Drive
+        .scopes(["https://www.googleapis.com/auth/drive.metadata.readonly"])
+        .on_auth_url(print_auth_url)
+        // If false, uses the access token that AgentCore Identity already holds
+        .force_authentication(false)
+        .callback_url("insert_oauth2_callback_url_for_session_binding")
+        .send()
+        .await?;
+    // Use access_token.expose() to call Google Drive
+    Ok(())
+}
+```
+
 The process is similar to obtain a token for machine-to-machine calls, as shown in the following example:
+
+**Example**  
 
 ```
 import asyncio
@@ -44,6 +75,19 @@ async def need_token_2LO_async(*, access_token: str):
 
 # To invoke:
 # asyncio.run(need_token_2LO_async())
+```
+
+```rust
+use bedrock_agentcore::identity::{AuthFlow, IdentityClient};
+
+async fn need_token_2lo(identity: &IdentityClient) -> Result<(), bedrock_agentcore::Error> {
+    let access_token = identity
+        .oauth2_token("my-api-key-provider", AuthFlow::M2m) // replace with your own credential provider name
+        .send()
+        .await?;
+    // Use the access token. Read its value with access_token.expose().
+    Ok(())
+}
 ```
 
 **Topics**
@@ -86,6 +130,8 @@ For three-legged OAuth (3LO) flows, your agent needs to provide the authorizatio
 
  **Streaming response pattern** – For applications that support streaming responses, you can send the authorization URL as part of the response stream:
 
+**Example**  
+
 ```
 import asyncio
 from bedrock_agentcore.identity.auth import requires_access_token
@@ -113,7 +159,44 @@ def stream_to_caller(data):
     response_stream.send(json.dumps(data))
 ```
 
+```rust
+use bedrock_agentcore::identity::{AuthFlow, AuthorizationUrl, IdentityClient};
+use serde_json::{Value, json};
+use tokio::sync::mpsc;
+
+// `caller` is the sending half of your streaming mechanism.
+// Examples: WebSocket, Server-Sent Events, HTTP chunked response
+async fn agent_with_streaming_auth(
+    identity: &IdentityClient,
+    caller: mpsc::Sender<Value>,
+) -> Result<Value, bedrock_agentcore::Error> {
+    let access_token = identity
+        .oauth2_token("google-provider", AuthFlow::UserFederation)
+        .scopes(["https://www.googleapis.com/auth/drive.metadata.readonly"])
+        // Stream URL back to caller instead of printing
+        .on_auth_url(move |url: AuthorizationUrl| {
+            let caller = caller.clone();
+            async move {
+                let event = json!({
+                    "type": "authorization_required",
+                    "authorization_url": url.expose(),
+                    "message": "Please visit this URL to authorize access"
+                });
+                caller.send(event).await.map_err(|_| "the caller is gone")
+            }
+        })
+        .force_authentication(false)
+        .callback_url("insert_oauth2_callback_url_for_session_binding")
+        .send()
+        .await?;
+    // Agent logic continues after user completes authorization
+    Ok(json!({ "status": "success", "token_received": !access_token.expose().is_empty() }))
+}
+```
+
  **Callback pattern** – For applications using callbacks or webhooks, store the authorization URL and notify the caller:
+
+**Example**  
 
 ```
 import asyncio
@@ -146,7 +229,33 @@ def handle_auth_callback(authorization_url):
     })
 ```
 
+```rust
+use bedrock_agentcore::identity::{AuthFlow, AuthorizationUrl, IdentityClient};
+use serde_json::{Value, json};
+
+async fn handle_auth_callback(url: AuthorizationUrl) -> Result<(), std::io::Error> {
+    // Store url.expose() with the request ID and the status "pending_authorization".
+    // Then notify the calling application that the user has to authorize the request.
+    Ok(())
+}
+
+async fn agent_with_callback_auth(identity: &IdentityClient) -> Result<Value, bedrock_agentcore::Error> {
+    let access_token = identity
+        .oauth2_token("google-provider", AuthFlow::UserFederation)
+        .scopes(["https://www.googleapis.com/auth/drive.metadata.readonly"])
+        // Store URL and trigger callback
+        .on_auth_url(handle_auth_callback)
+        .force_authentication(false)
+        .callback_url("insert_oauth2_callback_url_for_session_binding")
+        .send()
+        .await?;
+    Ok(json!({ "status": "success", "data": "processed" }))
+}
+```
+
  **Polling pattern** – For applications that prefer polling, store the authorization URL in a retrievable location:
+
+**Example**  
 
 ```
 import asyncio
@@ -171,6 +280,30 @@ def store_auth_url_for_polling(authorization_url):
         "created_at": datetime.utcnow(),
         "status": "pending"
     }, ttl=300)  # 5 minute expiration
+```
+
+```rust
+use bedrock_agentcore::identity::{AuthFlow, AuthorizationUrl, IdentityClient};
+use serde_json::{Value, json};
+
+async fn store_auth_url_for_polling(url: AuthorizationUrl) -> Result<(), std::io::Error> {
+    // Store url.expose() in a database, cache, or session store under the session ID,
+    // with the status "pending" and a 5 minute expiration.
+    Ok(())
+}
+
+async fn agent_with_polling_auth(identity: &IdentityClient) -> Result<Value, bedrock_agentcore::Error> {
+    let access_token = identity
+        .oauth2_token("google-provider", AuthFlow::UserFederation)
+        .scopes(["https://www.googleapis.com/auth/drive.metadata.readonly"])
+        // Store URL for polling retrieval
+        .on_auth_url(store_auth_url_for_polling)
+        .force_authentication(false)
+        .callback_url("insert_oauth2_callback_url_for_session_binding")
+        .send()
+        .await?;
+    Ok(json!({ "status": "success", "data": "processed" }))
+}
 ```
 
 Choose the pattern that best fits your application architecture. Streaming responses provide the best user experience for real-time applications, while callback and polling patterns work well for asynchronous or batch processing scenarios.

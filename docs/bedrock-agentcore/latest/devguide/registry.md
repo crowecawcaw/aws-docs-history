@@ -19,7 +19,8 @@
 + [Discovering the registry](registry-searching.md)
 + [Public discovery](registry-public-discovery.md)
 + [Notifications (Amazon EventBridge)](registry-eventbridge.md)
-+ [Using AWS Agent Registry with AWS Organizations](registry-organizations.md)
++ [Auto-detecting resources in AWS Agent Registry](registry-auto-detection.md)
++ [Viewing agent fleet cost and usage in AWS Agent Registry](registry-cost-observability.md)
 + [Sharing a registry across accounts with AWS RAM](registry-cross-account-sharing.md)
 + [Log Registry API calls with AWS CloudTrail](registry-cloudtrail.md)
 + [VPC and AWS PrivateLink with AWS Agent Registry](registry-privatelink.md)
@@ -47,6 +48,7 @@ As organizations scale their use of AI agents and tools, discovering the right r
 +  **Catalog browsing** – Paginate through approved records with filters, or fetch details for many records at once, for building directory-style discovery experiences.
 +  **MCP-native access** – The Registry is available at a remote MCP endpoint that lets MCP-compatible clients interact with the registry directly using the Model Context Protocol.
 +  **Flexible authorization** – Choose between AWS IAM credentials or JSON Web Tokens (JWT) from your corporate identity provider to control who can search, browse, and invoke the registry’s MCP endpoint.
++  **Entitlement-based discovery (Preview)** – Add an optional record visibility configuration to a registry to decide which approved records each caller discovers. The configuration compares caller attributes, such as IAM principal tags or JWT claims, with record attributes, such as custom metadata.
 
 ## How it works
 <a name="registry-how-it-works"></a>
@@ -55,6 +57,8 @@ As organizations scale their use of AI agents and tools, discovering the right r
 +  **Registries** – A registry is a catalog that you create in your AWS account. Each registry has its own Name, Description, Authorization configuration (IAM or JWT), approval settings, and set of records. You can create a single organization wide registry, create registries organized by resource type (such as an agent registry, MCP server registry, or skill registry), by stage of development (production, QA, development), by team or business unit — whatever setup works best for you.
 +  **Registry records** – A record represents an individual resource published into a registry. Each record captures key metadata that describes the underlying resource — providing information about what it is, what it does, and how it can be found.
 +  **Publishers** – A Publisher is a verified public identifier (a domain) under which you publish approved records to the public discovery plane. For more information, see [Publishers](registry-publishers.md).
+
+A registry can also have an optional record visibility configuration. The configuration decides which of the registry’s approved records each discovery caller receives. For more information, see [Entitlement-based discovery in AWS Agent Registry](registry-record-visibility.md).
 
 ### Typical workflow
 <a name="registry-typical-workflow"></a>

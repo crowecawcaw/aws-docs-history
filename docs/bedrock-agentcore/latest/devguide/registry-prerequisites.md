@@ -250,6 +250,31 @@ For administrators who manage the full lifecycle of registries, records, and app
 }
 ```
 
+To set, replace, or remove a registry’s record visibility configuration, an administrator also needs `agent-registry:PutRecordVisibilityConfiguration`. It’s a permission-only action, available only in the `agent-registry` namespace. AWS Agent Registry checks this permission on each `CreateRegistry` or `UpdateRegistry` request that includes `recordVisibilityConfiguration`. On `CreateRegistry`, it checks the action on `registry/*`. On `UpdateRegistry`, it checks the action on the registry. The following policy grants the permission:
+
+```json
+{
+"Version": "2012-10-17",		 	 	 
+    "Statement":
+    [
+        {
+            "Sid": "AllowManagingRecordVisibilityConfigurations",
+            "Effect": "Allow",
+            "Action":
+            [
+                "agent-registry:PutRecordVisibilityConfiguration"
+            ],
+            "Resource":
+            [
+                "arn:aws:agent-registry:*:<account>:registry/*"
+            ]
+        }
+    ]
+}
+```
+
+For guidance on delegating this permission, see [Delegate configuration management deliberately](registry-record-visibility-security.md#registry-record-visibility-security-manage).
+
 ### Curator / Approver permissions
 <a name="registry-prereq-curator-permissions"></a>
 
@@ -702,6 +727,8 @@ For consumers who search for and use approved resources:
     ]
 }
 ```
+
+With these permissions, a consumer can call the discovery APIs. If the registry has a record visibility configuration, the configuration then decides which approved records the consumer receives. On a registry encrypted with a customer managed key, IAM consumers can also need `kms:Decrypt` on the key. For more information, see [Entitlement-based discovery in AWS Agent Registry](registry-record-visibility.md) and [KMS permissions used by each API operation](registry-data-encryption.md#registry-encryption-per-api).
 
 For example IAM policies, see [Identity and access management for Amazon Bedrock AgentCore](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/security-iam.html).
 
