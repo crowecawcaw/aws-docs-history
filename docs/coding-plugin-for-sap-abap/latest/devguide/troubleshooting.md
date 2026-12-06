@@ -34,6 +34,12 @@ A chat can stop because the agent is still working on a long turn, is waiting fo
 + If Kiro exits, the plug-in attempts to restart it (the tab shows **Reconnecting…​**).
 + A stopped turn shows **Response stopped**, with **Resend** and **Continue**.
 
+ **A reopened conversation never finishes loading in Windows**   
+In Windows, reopening a conversation can fail part of the way through. The conversation never finishes loading, its chat tab cannot be closed, or Eclipse’s menus disappear.  
+This happens when the chat’s Content Font does not include characters that the conversation uses. Examples are Japanese, Chinese, Korean, Thai, Hindi, and emoji, and with some fonts Arabic or Hebrew. Windows needs extra drawing resources to show that text, and it limits the drawing resources one program can use.  
+To fix it, open **Preferences**, **General**, **Appearance**, **Colors and Fonts**, and in the AWS Coding Plugin for SAP ABAP category choose **Content Font (Native Renderer)**. Choose a font that includes the characters of the language you chat in. For Japanese, for example, choose MS Gothic or BIZ UDGothic. Then restart Eclipse.  
+When the failure happens while a conversation is reopening, the chat panel may show this advice, and the plug-in writes it to Eclipse’s error log. When the same failure happens while you scroll or while a reply is streaming, it appears only in Eclipse’s error log.
+
 ## Additional help
 <a name="troubleshooting-additional-help"></a>
 

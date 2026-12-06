@@ -4,7 +4,7 @@
 
  AWS Coding Plugin for SAP ABAP ("Coding Plugin") is an Eclipse plug-in that adds agentic AI development, powered by Kiro, to the SAP ABAP Development Tools (ADT) environment you already use. It provides an AI chat panel, spec-driven development workflows, editor actions, and direct access to your SAP system through your existing ADT connection. For Kiro’s own behavior, including its security model, sign-in, and steering semantics, see the [Kiro documentation](https://kiro.dev/docs/) on the Kiro website.
 
-There is no charge for the plug-in. Using it consumes Kiro credits from your Kiro plan. See [Pricing](pricing.md). The plug-in reaches your SAP system through your own ADT connection, using your SAP user and authorizations. See [Security](security.md).
+There is no charge for the plug-in. Using it consumes Kiro credits from your Kiro plan. See [AWS Coding Plugin for SAP ABAP pricing](pricing.md). The plug-in reaches your SAP system through your own ADT connection, using your SAP user and authorizations. See [Security](security.md).
 
 ## Key features
 <a name="what-is-features"></a>

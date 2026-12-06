@@ -56,5 +56,5 @@ For when and how to collect diagnostics while troubleshooting, see [Troubleshoot
 
 The chat panel follows Eclipse’s own appearance settings, so it matches the rest of your IDE and changes live when you adjust them.
 +  **Theme.** The chat panel supports both light and dark themes. Choose a theme under **Preferences**, **General**, **Appearance**. The panel repaints to match.
-+  **Fonts and text size.** Set the chat text under **Preferences**, **General**, **Appearance**, **Colors and Fonts**, in the AWS Coding Plugin category. **Content Font** sets the transcript and input text (the size of headings scales with it). **Chrome Font** sets the tab strip, buttons, and status areas.
-+  **Colors.** The same AWS Coding Plugin category lets you override the chat card, code block, and accent colors. If you do not override them, the panel derives its colors from your current theme.
++  **Fonts and text size.** Set the chat text under **Preferences**, **General**, **Appearance**, **Colors and Fonts**, in the AWS Coding Plugin for SAP ABAP category. **Content Font** sets the transcript and input text (the size of headings scales with it). **Chrome Font** sets the tab strip, buttons, and status areas.
++  **Colors.** The same AWS Coding Plugin for SAP ABAP category lets you override the chat card, code block, and accent colors. If you do not override them, the panel derives its colors from your current theme.
