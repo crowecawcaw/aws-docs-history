@@ -68,7 +68,7 @@ The current Ethereum Node Runners blueprints allow you to deploy Ethereum nodes 
 
 1. Configure your application to use a standard Ethereum JSON-RPC provider and the new RPC endpoint.
 
-Example configuration:
+The following example shows the endpoint configuration before and after migration:
 
 ```
 # Before
@@ -77,7 +77,7 @@ ETH_RPC_URL=https://<node-id>.ethereum.managedblockchain.<region>.amazonaws.com/
 ETH_RPC_URL=http://<private-node-address-or-internal-alb>:8545
 ```
 
-Example with ethers:
+The following example uses the ethers library with the new endpoint:
 
 ```
 const provider = new ethers.JsonRpcProvider(process.env.ETH_RPC_URL);
@@ -170,7 +170,7 @@ The current Bitcoin Node Runner blueprint uses Bitcoin Core as its node client, 
 
 1. Remove SigV4 signing and use the Bitcoin Core rpcauth credentials through HTTP Basic authentication, or an alternative authentication setup of your choice.
 
-Example:
+The following example retrieves credentials and calls the new Bitcoin endpoint:
 
 ```
 BTC_RPC_AUTH=$(aws secretsmanager get-secret-value --secret-id bitcoin_rpc_credentials --query SecretString --output text --region "$AWS_REGION")
@@ -251,7 +251,7 @@ A Polygon PoS RPC node runs Heimdall for consensus and checkpoint processing wit
 
 1. Configure the application to use a standard EVM JSON-RPC provider.
 
-Example configuration:
+The following example shows the endpoint configuration before and after migration:
 
 ```
 # Before
@@ -260,7 +260,7 @@ POLYGON_RPC_URL=https://mainnet.polygon.managedblockchain.<region>.amazonaws.com
 POLYGON_RPC_URL=http://<private-node-address-or-internal-alb>:8545
 ```
 
-Example with ethers:
+The following example uses the ethers library with the new endpoint:
 
 ```
 const provider = new ethers.JsonRpcProvider(process.env.POLYGON_RPC_URL);
