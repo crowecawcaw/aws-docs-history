@@ -8,7 +8,7 @@
 | **AWS experience** | Beginner  | 
 | **Time to complete** | 35 minutes  | 
 | **Cost to complete** | Less than USD 0.10 if you complete the tutorial and delete the resources at the end | 
-| **Requires** |  +  AWS account with administrator-level access  <br />+  AWS profile [configured](https://docs.amplify.aws/react/start/account-setup/)  <br />+  [Node.js](https://nodejs.org/en/download) and [npm](https://www.npmjs.com/)  <br />+  A [GitHub](https://github.com/) account   Accounts created within the past 24 hours might not yet have access to the services required for this tutorial.  | 
+| **Requires** |  +  AWS account with administrator-level access  <br />+  AWS profile [configured](https://docs.amplify.aws/react/start/account-setup/)  <br />+  [Node.js](https://nodejs.org/en/download) and [npm](https://www.npmjs.com/)  <br />+  A [GitHub](https://github.com/) account  <br /> Accounts created within the past 24 hours might not yet have access to the services required for this tutorial.  | 
 | **Last updated** | September 10, 2026  | 
 
 ## Overview
