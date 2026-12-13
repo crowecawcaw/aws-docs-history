@@ -12,6 +12,8 @@ When selecting an AMI, consider the following requirements you might have for th
 + The provider (for example, Amazon Web Services).
 + Additional software (for example, SQL Server).
 
+If Amazon EC2 stamps AMIs with an organization path, you can identify and filter AMIs by the organization or organizational unit (OU) that produced them. For more information, see [Organization path on AMIs](ami-organization-path.md).
+
 ------
 #### [ Console ]
 

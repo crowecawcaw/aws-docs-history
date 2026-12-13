@@ -2,6 +2,9 @@
 
 # Troubleshoot impaired Windows instance with the EC2Rescue CLI
 
+**Note**  
+This topic describes EC2Rescue V1 (`EC2RescueCmd.exe`). For the EC2Rescue V2 PowerShell module, see [Troubleshoot impaired Windows instance with the EC2Rescue V2 PowerShell module](ec2rw-v2.md).
+
 The EC2Rescue for Windows Server command line interface (CLI) allows you to run an EC2Rescue for Windows Server plugin (referred as an "action") programmatically.
 
 The EC2Rescue for Windows Server tool has two execution modes:
@@ -107,12 +110,12 @@ EC2Rescue for Windows Server can detect and address issues with the following se
 |  Service group  | Available actions |  Description  | 
 | --- | --- | --- | 
 | all |  |  | 
-| system-time | 'RealTimeIsUniversal' | System Time+  **RealTimeisUniversal** ‐ Detects whether the `RealTimeisUniversal` registry key is enabled. If disabled, Windows system time drifts when the timezone is set to a value other than UTC.  | 
-| firewall |  +  `'Domain networks'` <br />+  `'Private networks'` <br />+  `'Guest or public networks'`   | Windows Firewall+  **Domain networks** ‐ Detects whether this Windows Firewall profile is enabled or disabled. <br />+  **Private networks** ‐ Detects whether this Windows Firewall profile is enabled or disabled. <br />+  **Guest or public networks** ‐ Detects whether this Windows Firewall profile is enabled or disabled.  | 
-| rdp |  +  `'Service Start'` <br />+  `'Remote Desktop Connections'` <br />+  `'TCP Port'`   | Remote Desktop+  **Service Start** ‐ Detects whether the Remote Desktop service is enabled. <br />+  **Remote Desktop Connections** ‐ Detects whether this is enabled. <br />+  **TCP Port** ‐ Detects which port the Remote Desktop service is listening on.  | 
-| ec2config |  +  `'Service Start'` <br />+  `'Ec2SetPassword'` <br />+  `'Ec2HandleUserData'`   | EC2Config+  **Service Start** ‐ Detects whether the EC2Config service is enabled. <br />+  **Ec2SetPassword** ‐ Generates a new administrator password. <br />+  **Ec2HandleUserData** ‐ Allows you to run a user data script on the next boot of the instance.  | 
+| system-time | 'RealTimeIsUniversal' | System Time<br />+  **RealTimeisUniversal** ‐ Detects whether the `RealTimeisUniversal` registry key is enabled. If disabled, Windows system time drifts when the timezone is set to a value other than UTC.  | 
+| firewall |  +  `'Domain networks'` <br />+  `'Private networks'` <br />+  `'Guest or public networks'`   | Windows Firewall<br />+  **Domain networks** ‐ Detects whether this Windows Firewall profile is enabled or disabled. <br />+  **Private networks** ‐ Detects whether this Windows Firewall profile is enabled or disabled. <br />+  **Guest or public networks** ‐ Detects whether this Windows Firewall profile is enabled or disabled.  | 
+| rdp |  +  `'Service Start'` <br />+  `'Remote Desktop Connections'` <br />+  `'TCP Port'`   | Remote Desktop<br />+  **Service Start** ‐ Detects whether the Remote Desktop service is enabled. <br />+  **Remote Desktop Connections** ‐ Detects whether this is enabled. <br />+  **TCP Port** ‐ Detects which port the Remote Desktop service is listening on.  | 
+| ec2config |  +  `'Service Start'` <br />+  `'Ec2SetPassword'` <br />+  `'Ec2HandleUserData'`   | EC2Config<br />+  **Service Start** ‐ Detects whether the EC2Config service is enabled. <br />+  **Ec2SetPassword** ‐ Generates a new administrator password. <br />+  **Ec2HandleUserData** ‐ Allows you to run a user data script on the next boot of the instance.  | 
 | ec2launch | 'Reset Administrator Password' | Generates a new Windows administrator password. | 
-| network | 'DHCP Service Startup' | Network Interface+  **DHCP Service Startup** ‐ Detects whether the DHCP service is enabled.  | 
+| network | 'DHCP Service Startup' | Network Interface<br />+  **DHCP Service Startup** ‐ Detects whether the DHCP service is enabled.  | 
 
 The following are the available options:
 + **/level:<level>** ‐ Optional attribute for the check level that the action should trigger. Allowed values are: `information`, `warning`, `error`, `all`. By default, it is set to `error`.

@@ -40,7 +40,9 @@ If you created your IAM role using the IAM console, the instance profile was cre
 You can attach an IAM role to an instance that is running or stopped. If the instance already has an IAM role attached, you must replace it with the new IAM role.
 
 ------
-#### [ Console ]<a name="attach-iam-role-console"></a>
+#### [ Console ]
+
+<a name="attach-iam-role-console"></a>
 
 **To attach an IAM role to an instance**
 
@@ -85,7 +87,9 @@ Register-EC2IamInstanceProfile `
 To replace the IAM role on an instance that already has an attached IAM role, the instance must be running. You can do this if you want to change the IAM role for an instance without detaching the existing one first. For example, you can do this to ensure that API actions performed by applications running on the instance are not interrupted.
 
 ------
-#### [ Console ]<a name="replace-iam-role-console"></a>
+#### [ Console ]
+
+<a name="replace-iam-role-console"></a>
 
 **To replace an IAM role for an instance**
 
@@ -102,7 +106,9 @@ To replace the IAM role on an instance that already has an attached IAM role, th
 1. Choose **Update IAM role**.
 
 ------
-#### [ AWS CLI ]<a name="replace-iam-role-cli"></a>
+#### [ AWS CLI ]
+
+<a name="replace-iam-role-cli"></a>
 
 **To replace an IAM role for an instance**
 
@@ -146,7 +152,9 @@ To replace the IAM role on an instance that already has an attached IAM role, th
 You can detach an IAM role from an instance that is running or stopped.
 
 ------
-#### [ Console ]<a name="detach-iam-role-console"></a>
+#### [ Console ]
+
+<a name="detach-iam-role-console"></a>
 
 **To detach an IAM role from an instance**
 
@@ -165,7 +173,9 @@ You can detach an IAM role from an instance that is running or stopped.
 1. When promoted for confirmation, enter **Detach**, and then choose **Detach**.
 
 ------
-#### [ AWS CLI ]<a name="detach-iam-role-cli"></a>
+#### [ AWS CLI ]
+
+<a name="detach-iam-role-cli"></a>
 
 **To detach an IAM role from an instance**
 

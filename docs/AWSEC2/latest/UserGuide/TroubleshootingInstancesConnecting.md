@@ -637,7 +637,9 @@ If you launched your original instance from an AWS Marketplace AMI and your volu
 
 1. Connect to the temporary instance.
 
-1. From the temporary instance, mount the volume that you attached to the instance so that you can access its file system. For example, if the device name is `/dev/sdf`, use the following commands to mount the volume as `/mnt/tempvol`.<a name="device-name"></a>
+1. From the temporary instance, mount the volume that you attached to the instance so that you can access its file system. For example, if the device name is `/dev/sdf`, use the following commands to mount the volume as `/mnt/tempvol`.
+
+   <a name="device-name"></a>
 **Note**  
 The device name might appear differently on your instance. For example, devices mounted as `/dev/sdf` might show up as `/dev/xvdf` on the instance. Some versions of Red Hat (or its variants, such as CentOS) might even increment the trailing letter by 4 characters, where `/dev/sd{{f}}` becomes `/dev/xvd{{k}}`.
 

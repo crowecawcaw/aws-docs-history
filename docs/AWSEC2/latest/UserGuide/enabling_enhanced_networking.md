@@ -17,7 +17,9 @@ The latest Ubuntu HVM AMIs include the kernel driver required for enhanced netwo
 If you launched your instance using an older AMI and it does not have enhanced networking enabled already, you can install the `linux-aws` kernel package to get the latest enhanced networking drivers and update the required attribute.
 
 **To install the `linux-aws` kernel package (Ubuntu 16.04 or later)**  
-Ubuntu 16.04 and 18.04 ship with the Ubuntu custom kernel (`linux-aws` kernel package). To use a different kernel, contact [Support](https://console.aws.amazon.com/support).<a name="ubuntu-enhanced-networking-ena-procedure"></a>
+Ubuntu 16.04 and 18.04 ship with the Ubuntu custom kernel (`linux-aws` kernel package). To use a different kernel, contact [Support](https://console.aws.amazon.com/support).
+
+<a name="ubuntu-enhanced-networking-ena-procedure"></a>
 
 **To install the `linux-aws` kernel package (Ubuntu Trusty 14.04)**
 
@@ -49,7 +51,9 @@ If during the update process you are prompted to install `grub`, use `/dev/xvda`
 
 1. (Optional) Create an AMI from the instance, as described in [Create an Amazon EBS-backed AMI](creating-an-ami-ebs.md). The AMI inherits the enhanced networking `enaSupport` attribute from the instance. Therefore, you can use this AMI to launch another instance with enhanced networking enabled by default.
 
-1. From your local computer, start the instance using the Amazon EC2 console or one of the following commands: [start-instances](https://docs.aws.amazon.com/cli/latest/reference/ec2/start-instances.html) (AWS CLI) or [Start-EC2Instance](https://docs.aws.amazon.com/powershell/latest/reference/items/Start-EC2Instance.html) (AWS Tools for Windows PowerShell).<a name="enhanced-networking-ena-instance-store-ubuntu"></a>
+1. From your local computer, start the instance using the Amazon EC2 console or one of the following commands: [start-instances](https://docs.aws.amazon.com/cli/latest/reference/ec2/start-instances.html) (AWS CLI) or [Start-EC2Instance](https://docs.aws.amazon.com/powershell/latest/reference/items/Start-EC2Instance.html) (AWS Tools for Windows PowerShell).
+
+<a name="enhanced-networking-ena-instance-store-ubuntu"></a>
 
 **To enable enhanced networking on Ubuntu (instance store-backed instances)**
 
@@ -139,7 +143,9 @@ The following procedure provides the general steps for enabling enhanced network
 
 1. (Optional) Connect to your instance and verify that the kernel driver is installed.
 
-   If you are unable to connect to your instance after enabling enhanced networking, see [Troubleshoot the ENA kernel driver on Linux](troubleshooting-ena.md).<a name="other-linux-enhanced-networking-ena-instance-store"></a>
+   If you are unable to connect to your instance after enabling enhanced networking, see [Troubleshoot the ENA kernel driver on Linux](troubleshooting-ena.md).
+
+<a name="other-linux-enhanced-networking-ena-instance-store"></a>
 
 **To enable enhanced networking on Linux (instance store–backed instances)**
 

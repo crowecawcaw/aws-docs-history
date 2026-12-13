@@ -75,6 +75,7 @@ Valid values are aliases that are defined by AWS, and AWS account IDs, as follow
 + `aws-marketplace` – An alias that identifies AMIs created by verified providers in the AWS Marketplace
 + `aws-backup-vault` – An alias that identifies backup AMIs that reside in logically air-gapped AWS Backup vault accounts. If you use the AWS Backup logically air-gapped vault feature, ensure this alias is included as an AMI provider.
 + AWS account IDs – One or more 12-digit AWS account IDs
++ Organization paths – An organization path, in [aws:PrincipalOrgPaths](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-principalorgpaths) format, that identifies AMIs created by that organization or organizational unit (OU). For example, `o-123/*` allows AMIs from an entire organization, and `o-123/r-xxx/ou-def/` allows AMIs from a specific OU. Amazon EC2 records the organization path on an AMI only when the organization has image organization path stamping turned on at the time the AMI is created. For more information, see [Organization path on AMIs](ami-organization-path.md).
 + `none` – Indicates that only AMIs created by your account can be discovered and used. Public or shared AMIs can't be discovered and used. When specified, no other criteria can be specified.
 
 `ImageNames`  

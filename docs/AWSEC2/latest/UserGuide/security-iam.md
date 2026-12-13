@@ -15,4 +15,5 @@ For best practices for securing your AWS resources using IAM, see [Security best
 + [Example policies to control access the Amazon EC2 API](ExamplePolicies_EC2.md)
 + [Example policies to control access to the Amazon EC2 console](iam-policies-ec2-console.md)
 + [AWS managed policies for Amazon EC2](security-iam-awsmanpol.md)
++ [Using service-linked roles for Amazon EC2 Organizations integration](using-service-linked-roles-ec2-organizations.md)
 + [IAM roles for Amazon EC2](iam-roles-for-amazon-ec2.md)

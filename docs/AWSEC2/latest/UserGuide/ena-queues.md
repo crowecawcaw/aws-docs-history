@@ -852,3 +852,138 @@ Edit-EC2NetworkInterfaceAttribute `
 ```
 
 ------
+
+### Change the instance type when you use configurable ENA queue allocation
+<a name="ena-queues-change-instance-type"></a>
+
+Before you change the instance type, make sure that the ENA queue counts of your network interfaces fit the new instance type.
+
+1. Stop the instance.
+
+1. Check the current queue count of each network interface. A network interface without an `EnaQueueCount` uses the default.
+
+------
+#### [ AWS CLI ]
+
+   ```json
+   aws ec2 describe-instances \
+     --instance-ids {{i-1234567890abcdef0}} \
+     --query 'Reservations[].Instances[].NetworkInterfaces[].{Id: NetworkInterfaceId, AttachmentId: Attachment.AttachmentId, Card: Attachment.NetworkCardIndex, Queues: Attachment.EnaQueueCount}' \
+     --output table
+   ```
+
+------
+#### [ PowerShell ]
+
+   ```powershell
+   (Get-EC2Instance -InstanceId {{i-1234567890abcdef0}}).Instances.NetworkInterfaces |
+     Select-Object @{N='Id';E={$_.NetworkInterfaceId}},
+       @{N='AttachmentId';E={$_.Attachment.AttachmentId}},
+       @{N='Card';E={$_.Attachment.NetworkCardIndex}},
+       @{N='Queues';E={$_.Attachment.EnaQueueCount}} |
+     Format-Table
+   ```
+
+------
+
+1. Check the limits of the new instance type.
+
+------
+#### [ AWS CLI ]
+
+   ```json
+   aws ec2 describe-instance-types \
+     --instance-types {{c6in.8xlarge}} \
+     --query 'InstanceTypes[].NetworkInfo.NetworkCards[].{Card: NetworkCardIndex, Default: DefaultEnaQueueCountPerInterface, MaxPerInterface: MaximumEnaQueueCountPerInterface, Pool: MaximumEnaQueueCount}' \
+     --output table
+   ```
+
+------
+#### [ PowerShell ]
+
+   ```powershell
+   (Get-EC2InstanceType -InstanceType {{c6in.8xlarge}}).NetworkInfo.NetworkCards |
+     Select-Object @{N='Card';E={$_.NetworkCardIndex}},
+       @{N='Default';E={$_.DefaultEnaQueueCountPerInterface}},
+       @{N='MaxPerInterface';E={$_.MaximumEnaQueueCountPerInterface}},
+       @{N='Pool';E={$_.MaximumEnaQueueCount}} |
+     Format-Table
+   ```
+
+------
+
+1. For each network card, check that the new instance type can hold your queue counts:
+   + Each queue count that you set is no more than the new instance type's `MaxPerInterface`.
+   + The total for the card is no more than the new instance type's `Pool`. To get the total, add the queue count of each network interface on the card. For a network interface without a queue count, use the new instance type's `Default`.
+
+1. If the queue counts don't fit, lower them, reset them to the default, or detach network interfaces that you don't need. If the new instance type doesn't support configurable ENA queue allocation, reset every network interface to the default first.
+
+   To lower the queue count of a network interface, use one of the following commands.
+
+------
+#### [ AWS CLI ]
+
+   ```json
+   aws ec2 modify-network-interface-attribute \
+     --network-interface-id eni-{{1234567890abcdef0}} \
+     --attachment AttachmentId=eni-attach-{{1234567890abcdef0}},EnaQueueCount=8
+   ```
+
+------
+#### [ PowerShell ]
+
+   ```powershell
+   Edit-EC2NetworkInterfaceAttribute `
+     -NetworkInterfaceId eni-{{1234567890abcdef0}} `
+     -Attachment_AttachmentId eni-attach-{{1234567890abcdef0}} `
+     -Attachment_EnaQueueCount 8
+   ```
+
+------
+
+   To reset a network interface to the default queue count, use one of the following commands.
+
+------
+#### [ AWS CLI ]
+
+   ```json
+   aws ec2 modify-network-interface-attribute \
+     --network-interface-id eni-{{1234567890abcdef0}} \
+     --attachment AttachmentId=eni-attach-{{1234567890abcdef0}},DefaultEnaQueueCount=true
+   ```
+
+------
+#### [ PowerShell ]
+
+   ```powershell
+   Edit-EC2NetworkInterfaceAttribute `
+     -NetworkInterfaceId eni-{{1234567890abcdef0}} `
+     -Attachment_AttachmentId eni-attach-{{1234567890abcdef0}} `
+     -Attachment_DefaultEnaQueueCount $true
+   ```
+
+------
+
+1. Change the instance type, and then start the instance.
+
+------
+#### [ AWS CLI ]
+
+   ```json
+   aws ec2 modify-instance-attribute \
+     --instance-id {{i-1234567890abcdef0}} \
+     --instance-type "{\"Value\": \"{{c6in.8xlarge}}\"}"
+   ```
+
+------
+#### [ PowerShell ]
+
+   ```powershell
+   Edit-EC2InstanceAttribute `
+     -InstanceId {{i-1234567890abcdef0}} `
+     -InstanceType {{c6in.8xlarge}}
+   ```
+
+------
+
+For example, an instance has 10 network interfaces, each set to 16 queues, for a total of 160 queues. If the new instance type has an ENA queue pool of 128 queues per network card, the instance type change fails with an error such as `The sum of ENA queue counts 160 for all interfaces on network card 0 would exceed the maximum allowed value of 128 for the new instance type`. To change the instance type, first lower each network interface to 8 queues (10 × 8 = 80).

@@ -90,405 +90,410 @@ All of the following instance types support EFA. Additionally, the tables indica
 #### [ Nitro v7 (EFA v5) ]
 
 
-| Instance type | RDMA read support | RDMA write support | Accelerator Data Transfer (ADT) | Accelerator Command Initiation (ACI) | 
-| --- |--- |--- |--- |--- |
-| Accelerated Computing | 
-| --- |
-| p7-verarubin.88xlarge | Yes | Yes | Yes | Yes | 
-| p7n-verarubin.88xlarge | Yes | Yes | Yes | Yes | 
+<table>
+<thead>
+  <tr><th>Instance type</th><th>RDMA read support</th><th>RDMA write support</th><th>Accelerator Data Transfer (ADT)</th><th>Accelerator Command Initiation (ACI)</th></tr>
+</thead>
+<tbody>
+  <tr><th colspan="5">Accelerated Computing</th></tr>
+  <tr><td>p7-verarubin.88xlarge</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>p7n-verarubin.88xlarge</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+</tbody>
+</table>
+
 
 ------
 #### [ Nitro v6 (EFA v4) ]
 
 
-| Instance type | RDMA read support | RDMA write support | Accelerator Data Transfer (ADT) | Accelerator Command Initiation (ACI) | 
-| --- |--- |--- |--- |--- |
-| General Purpose | 
-| --- |
-| m8a.48xlarge | Yes | Yes | No | No | 
-| m8a.metal-48xl | Yes | Yes | No | No | 
-| m8azn.24xlarge | Yes | Yes | No | No | 
-| m8azn.metal-24xl | Yes | Yes | No | No | 
-| m8gb.16xlarge | Yes | Yes | No | No | 
-| m8gb.24xlarge | Yes | Yes | No | No | 
-| m8gb.48xlarge | Yes | Yes | No | No | 
-| m8gb.metal-24xl | Yes | Yes | No | No | 
-| m8gb.metal-48xl | Yes | Yes | No | No | 
-| m8gn.16xlarge | Yes | Yes | No | No | 
-| m8gn.24xlarge | Yes | Yes | No | No | 
-| m8gn.48xlarge | Yes | Yes | No | No | 
-| m8gn.metal-24xl | Yes | Yes | No | No | 
-| m8gn.metal-48xl | Yes | Yes | No | No | 
-| m8i.48xlarge | Yes | Yes | No | No | 
-| m8i.96xlarge | Yes | Yes | No | No | 
-| m8i.metal-48xl | Yes | Yes | No | No | 
-| m8i.metal-96xl | Yes | Yes | No | No | 
-| m8id.48xlarge | Yes | Yes | No | No | 
-| m8id.96xlarge | Yes | Yes | No | No | 
-| m8id.metal-48xl | Yes | Yes | No | No | 
-| m8id.metal-96xl | Yes | Yes | No | No | 
-| m8in.48xlarge | Yes | Yes | No | No | 
-| m8in.96xlarge | Yes | Yes | No | No | 
-| m8in.metal-48xl | Yes | Yes | No | No | 
-| m8in.metal-96xl | Yes | Yes | No | No | 
-| m8idn.48xlarge | Yes | Yes | No | No | 
-| m8idn.96xlarge | Yes | Yes | No | No | 
-| m8idn.metal-48xl | Yes | Yes | No | No | 
-| m8idn.metal-96xl | Yes | Yes | No | No | 
-| m8ib.48xlarge | Yes | Yes | No | No | 
-| m8ib.96xlarge | Yes | Yes | No | No | 
-| m8ib.metal-48xl | Yes | Yes | No | No | 
-| m8ib.metal-96xl | Yes | Yes | No | No | 
-| m8idb.48xlarge | Yes | Yes | No | No | 
-| m8idb.96xlarge | Yes | Yes | No | No | 
-| m8idb.metal-48xl | Yes | Yes | No | No | 
-| m8idb.metal-96xl | Yes | Yes | No | No | 
-| m9g.48xlarge | Yes | Yes | No | No | 
-| m9g.metal-48xl | Yes | Yes | No | No | 
-| m9gd.48xlarge | Yes | Yes | No | No | 
-| m9gd.metal-48xl | Yes | Yes | No | No | 
-| Compute Optimized | 
-| --- |
-| c8a.48xlarge | Yes | Yes | No | No | 
-| c8a.metal-48xl | Yes | Yes | No | No | 
-| c8gb.16xlarge | Yes | Yes | No | No | 
-| c8gb.24xlarge | Yes | Yes | No | No | 
-| c8gb.48xlarge | Yes | Yes | No | No | 
-| c8gb.metal-24xl | Yes | Yes | No | No | 
-| c8gb.metal-48xl | Yes | Yes | No | No | 
-| c8gn.16xlarge | Yes | Yes | No | No | 
-| c8gn.24xlarge | Yes | Yes | No | No | 
-| c8gn.48xlarge | Yes | Yes | No | No | 
-| c8gn.metal-24xl | Yes | Yes | No | No | 
-| c8gn.metal-48xl | Yes | Yes | No | No | 
-| c8i.48xlarge | Yes | Yes | No | No | 
-| c8i.96xlarge | Yes | Yes | No | No | 
-| c8i.metal-48xl | Yes | Yes | No | No | 
-| c8i.metal-96xl | Yes | Yes | No | No | 
-| c8id.48xlarge | Yes | Yes | No | No | 
-| c8id.96xlarge | Yes | Yes | No | No | 
-| c8id.metal-48xl | Yes | Yes | No | No | 
-| c8id.metal-96xl | Yes | Yes | No | No | 
-| c8in.48xlarge | Yes | Yes | No | No | 
-| c8in.96xlarge | Yes | Yes | No | No | 
-| c8in.metal-48xl | Yes | Yes | No | No | 
-| c8in.metal-96xl | Yes | Yes | No | No | 
-| c8ib.48xlarge | Yes | Yes | No | No | 
-| c8ib.96xlarge | Yes | Yes | No | No | 
-| c8ib.metal-48xl | Yes | Yes | No | No | 
-| c8ib.metal-96xl | Yes | Yes | No | No | 
-| c9g.48xlarge | Yes | Yes | No | No | 
-| c9g.metal-48xl | Yes | Yes | No | No | 
-| c9gd.48xlarge | Yes | Yes | No | No | 
-| c9gd.metal-48xl | Yes | Yes | No | No | 
-| Memory Optimized | 
-| --- |
-| r8a.48xlarge | Yes | Yes | No | No | 
-| r8a.metal-48xl | Yes | Yes | No | No | 
-| r8gb.16xlarge | Yes | Yes | No | No | 
-| r8gb.24xlarge | Yes | Yes | No | No | 
-| r8gb.48xlarge | Yes | Yes | No | No | 
-| r8gb.metal-24xl | Yes | Yes | No | No | 
-| r8gb.metal-48xl | Yes | Yes | No | No | 
-| r8gn.16xlarge | Yes | Yes | No | No | 
-| r8gn.24xlarge | Yes | Yes | No | No | 
-| r8gn.48xlarge | Yes | Yes | No | No | 
-| r8gn.metal-24xl | Yes | Yes | No | No | 
-| r8gn.metal-48xl | Yes | Yes | No | No | 
-| r8i.48xlarge | Yes | Yes | No | No | 
-| r8i.96xlarge | Yes | Yes | No | No | 
-| r8i.metal-48xl | Yes | Yes | No | No | 
-| r8i.metal-96xl | Yes | Yes | No | No | 
-| r8id.48xlarge | Yes | Yes | No | No | 
-| r8id.96xlarge | Yes | Yes | No | No | 
-| r8id.metal-48xl | Yes | Yes | No | No | 
-| r8id.metal-96xl | Yes | Yes | No | No | 
-| r8in.48xlarge | Yes | Yes | No | No | 
-| r8in.96xlarge | Yes | Yes | No | No | 
-| r8in.metal-48xl | Yes | Yes | No | No | 
-| r8in.metal-96xl | Yes | Yes | No | No | 
-| r8idn.48xlarge | Yes | Yes | No | No | 
-| r8idn.96xlarge | Yes | Yes | No | No | 
-| r8idn.metal-48xl | Yes | Yes | No | No | 
-| r8idn.metal-96xl | Yes | Yes | No | No | 
-| r8ib.48xlarge | Yes | Yes | No | No | 
-| r8ib.96xlarge | Yes | Yes | No | No | 
-| r8ib.metal-48xl | Yes | Yes | No | No | 
-| r8ib.metal-96xl | Yes | Yes | No | No | 
-| r8idb.48xlarge | Yes | Yes | No | No | 
-| r8idb.96xlarge | Yes | Yes | No | No | 
-| r8idb.metal-48xl | Yes | Yes | No | No | 
-| r8idb.metal-96xl | Yes | Yes | No | No | 
-| r9g.48xlarge | Yes | Yes | No | No | 
-| r9g.metal-48xl | Yes | Yes | No | No | 
-| r9gd.48xlarge | Yes | Yes | No | No | 
-| r9gd.metal-48xl | Yes | Yes | No | No | 
-| u8inh-48tb.516xlarge | No | No | No | No | 
-| x8aedz.24xlarge | Yes | Yes | No | No | 
-| x8aedz.metal-24xl | Yes | Yes | No | No | 
-| x8i.48xlarge | Yes | Yes | No | No | 
-| x8i.64xlarge | Yes | Yes | No | No | 
-| x8i.96xlarge | Yes | Yes | No | No | 
-| x8i.metal-48xl | Yes | Yes | No | No | 
-| x8i.metal-96xl | Yes | Yes | No | No | 
-| x9g.48xlarge | Yes | Yes | No | No | 
-| x9g.metal-48xl | Yes | Yes | No | No | 
-| x9gd.48xlarge | Yes | Yes | No | No | 
-| x9gd.metal-48xl | Yes | Yes | No | No | 
-| Storage Optimized | 
-| --- |
-| i8ge.48xlarge | Yes | Yes | No | No | 
-| i8ge.metal-48xl | Yes | Yes | No | No | 
-| i9g.48xlarge | Yes | Yes | No | No | 
-| i9g.metal-48xl | Yes | Yes | No | No | 
-| i9ge.48xlarge | Yes | Yes | No | No | 
-| i9ge.metal-48xl | Yes | Yes | No | No | 
-| Accelerated Computing | 
-| --- |
-| g7.8xlarge | Yes | Yes | Yes | Yes | 
-| g7.12xlarge | Yes | Yes | Yes | Yes | 
-| g7.24xlarge | Yes | Yes | Yes | Yes | 
-| g7.48xlarge | Yes | Yes | Yes | Yes | 
-| g7e.8xlarge | Yes | Yes | No | No | 
-| g7e.12xlarge | Yes | Yes | Yes | Yes | 
-| g7e.24xlarge | Yes | Yes | Yes | Yes | 
-| g7e.48xlarge | Yes | Yes | Yes | Yes | 
-| p6-b200.48xlarge | Yes | Yes | Yes | Yes | 
-| p6-b300.48xlarge | Yes | Yes | Yes | Yes | 
-| p6e-gb200.36xlarge | Yes | Yes | Yes | No | 
-| p7-rubin.48xlarge | Yes | Yes | Yes | Yes | 
-| trn3.48xlarge | Yes | Yes | No | No | 
-| High Performance Computing | 
-| --- |
-| hpc8a.96xlarge | Yes | Yes | No | No | 
+<table>
+<thead>
+  <tr><th>Instance type</th><th>RDMA read support</th><th>RDMA write support</th><th>Accelerator Data Transfer (ADT)</th><th>Accelerator Command Initiation (ACI)</th></tr>
+</thead>
+<tbody>
+  <tr><th colspan="5">General Purpose</th></tr>
+  <tr><td>m8a.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m8a.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m8azn.24xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m8azn.metal-24xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m8gb.16xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m8gb.24xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m8gb.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m8gb.metal-24xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m8gb.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m8gn.16xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m8gn.24xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m8gn.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m8gn.metal-24xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m8gn.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m8i.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m8i.96xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m8i.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m8i.metal-96xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m8id.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m8id.96xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m8id.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m8id.metal-96xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m8in.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m8in.96xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m8in.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m8in.metal-96xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m8idn.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m8idn.96xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m8idn.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m8idn.metal-96xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m8ib.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m8ib.96xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m8ib.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m8ib.metal-96xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m8idb.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m8idb.96xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m8idb.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m8idb.metal-96xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m9g.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m9g.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m9gd.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m9gd.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><th colspan="5">Compute Optimized</th></tr>
+  <tr><td>c8a.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c8a.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c8gb.16xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c8gb.24xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c8gb.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c8gb.metal-24xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c8gb.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c8gn.16xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c8gn.24xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c8gn.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c8gn.metal-24xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c8gn.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c8i.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c8i.96xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c8i.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c8i.metal-96xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c8id.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c8id.96xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c8id.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c8id.metal-96xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c8in.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c8in.96xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c8in.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c8in.metal-96xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c8ib.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c8ib.96xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c8ib.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c8ib.metal-96xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c9g.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c9g.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c9gd.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c9gd.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><th colspan="5">Memory Optimized</th></tr>
+  <tr><td>r8a.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r8a.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r8gb.16xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r8gb.24xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r8gb.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r8gb.metal-24xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r8gb.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r8gn.16xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r8gn.24xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r8gn.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r8gn.metal-24xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r8gn.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r8i.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r8i.96xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r8i.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r8i.metal-96xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r8id.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r8id.96xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r8id.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r8id.metal-96xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r8in.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r8in.96xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r8in.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r8in.metal-96xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r8idn.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r8idn.96xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r8idn.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r8idn.metal-96xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r8ib.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r8ib.96xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r8ib.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r8ib.metal-96xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r8idb.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r8idb.96xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r8idb.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r8idb.metal-96xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r9g.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r9g.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r9gd.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r9gd.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>u8inh-48tb.516xlarge</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+  <tr><td>x8aedz.24xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>x8aedz.metal-24xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>x8i.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>x8i.64xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>x8i.96xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>x8i.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>x8i.metal-96xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>x9g.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>x9g.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>x9gd.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>x9gd.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><th colspan="5">Storage Optimized</th></tr>
+  <tr><td>i8ge.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>i8ge.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>i9g.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>i9g.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>i9ge.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>i9ge.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><th colspan="5">Accelerated Computing</th></tr>
+  <tr><td>g7.8xlarge</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>g7.12xlarge</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>g7.24xlarge</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>g7.48xlarge</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>g7e.8xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>g7e.12xlarge</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>g7e.24xlarge</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>g7e.48xlarge</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>p6-b200.48xlarge</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>p6-b300.48xlarge</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>p6e-gb200.36xlarge</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+  <tr><td>p7-rubin.48xlarge</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>trn3.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><th colspan="5">High Performance Computing</th></tr>
+  <tr><td>hpc8a.96xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+</tbody>
+</table>
+
 
 ------
 #### [ Nitro v5 (EFA v3) ]
 
 
-| Instance type | RDMA read support | RDMA write support | Accelerator Data Transfer (ADT) | Accelerator Command Initiation (ACI) | 
-| --- |--- |--- |--- |--- |
-| General Purpose | 
-| --- |
-| m8g.24xlarge | Yes | Yes | No | No | 
-| m8g.48xlarge | Yes | Yes | No | No | 
-| m8g.metal-24xl | Yes | Yes | No | No | 
-| m8g.metal-48xl | Yes | Yes | No | No | 
-| m8gd.24xlarge | Yes | Yes | No | No | 
-| m8gd.48xlarge | Yes | Yes | No | No | 
-| m8gd.metal-24xl | Yes | Yes | No | No | 
-| m8gd.metal-48xl | Yes | Yes | No | No | 
-| Compute Optimized | 
-| --- |
-| c7gn.16xlarge | Yes | No | No | No | 
-| c7gn.metal | Yes | No | No | No | 
-| c8g.24xlarge | Yes | Yes | No | No | 
-| c8g.48xlarge | Yes | Yes | No | No | 
-| c8g.metal-24xl | Yes | Yes | No | No | 
-| c8g.metal-48xl | Yes | Yes | No | No | 
-| c8gd.24xlarge | Yes | Yes | No | No | 
-| c8gd.48xlarge | Yes | Yes | No | No | 
-| c8gd.metal-24xl | Yes | Yes | No | No | 
-| c8gd.metal-48xl | Yes | Yes | No | No | 
-| Memory Optimized | 
-| --- |
-| r8g.24xlarge | Yes | Yes | No | No | 
-| r8g.48xlarge | Yes | Yes | No | No | 
-| r8g.metal-24xl | Yes | Yes | No | No | 
-| r8g.metal-48xl | Yes | Yes | No | No | 
-| r8gd.24xlarge | Yes | Yes | No | No | 
-| r8gd.48xlarge | Yes | Yes | No | No | 
-| r8gd.metal-24xl | Yes | Yes | No | No | 
-| r8gd.metal-48xl | Yes | Yes | No | No | 
-| x8g.24xlarge | Yes | Yes | No | No | 
-| x8g.48xlarge | Yes | Yes | No | No | 
-| x8g.metal-24xl | Yes | Yes | No | No | 
-| x8g.metal-48xl | Yes | Yes | No | No | 
-| Storage Optimized | 
-| --- |
-| i7ie.48xlarge | Yes | Yes | No | No | 
-| i7ie.metal-48xl | Yes | Yes | No | No | 
-| i8g.48xlarge | Yes | Yes | No | No | 
-| i8g.metal-48xl | Yes | Yes | No | No | 
-| Accelerated Computing | 
-| --- |
-| p5en.48xlarge | Yes | Yes | Yes | Yes | 
-| trn2.3xlarge | Yes | Yes | Yes | No | 
-| trn2.48xlarge | Yes | Yes | Yes | No | 
-| trn2u.48xlarge | Yes | Yes | Yes | No | 
-| High Performance Computing | 
-| --- |
-| hpc7g.4xlarge | Yes | No | No | No | 
-| hpc7g.8xlarge | Yes | No | No | No | 
-| hpc7g.16xlarge | Yes | No | No | No | 
+<table>
+<thead>
+  <tr><th>Instance type</th><th>RDMA read support</th><th>RDMA write support</th><th>Accelerator Data Transfer (ADT)</th><th>Accelerator Command Initiation (ACI)</th></tr>
+</thead>
+<tbody>
+  <tr><th colspan="5">General Purpose</th></tr>
+  <tr><td>m8g.24xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m8g.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m8g.metal-24xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m8g.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m8gd.24xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m8gd.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m8gd.metal-24xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m8gd.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><th colspan="5">Compute Optimized</th></tr>
+  <tr><td>c7gn.16xlarge</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
+  <tr><td>c7gn.metal</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
+  <tr><td>c8g.24xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c8g.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c8g.metal-24xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c8g.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c8gd.24xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c8gd.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c8gd.metal-24xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c8gd.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><th colspan="5">Memory Optimized</th></tr>
+  <tr><td>r8g.24xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r8g.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r8g.metal-24xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r8g.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r8gd.24xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r8gd.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r8gd.metal-24xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r8gd.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>x8g.24xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>x8g.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>x8g.metal-24xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>x8g.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><th colspan="5">Storage Optimized</th></tr>
+  <tr><td>i7ie.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>i7ie.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>i8g.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>i8g.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><th colspan="5">Accelerated Computing</th></tr>
+  <tr><td>p5en.48xlarge</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>trn2.3xlarge</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+  <tr><td>trn2.48xlarge</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+  <tr><td>trn2u.48xlarge</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+  <tr><th colspan="5">High Performance Computing</th></tr>
+  <tr><td>hpc7g.4xlarge</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
+  <tr><td>hpc7g.8xlarge</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
+  <tr><td>hpc7g.16xlarge</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
+</tbody>
+</table>
+
 
 ------
 #### [ Nitro v4 (EFA v2) ]
 
 
-| Instance type | RDMA read support | RDMA write support | Accelerator Data Transfer (ADT) | Accelerator Command Initiation (ACI) | 
-| --- |--- |--- |--- |--- |
-| General Purpose | 
-| --- |
-| m6a.48xlarge | Yes | Yes | No | No | 
-| m6a.metal | Yes | Yes | No | No | 
-| m6i.32xlarge | Yes | Yes | No | No | 
-| m6i.metal | Yes | Yes | No | No | 
-| m6id.32xlarge | Yes | Yes | No | No | 
-| m6id.metal | Yes | Yes | No | No | 
-| m6idn.32xlarge | Yes | Yes | No | No | 
-| m6idn.metal | Yes | Yes | No | No | 
-| m6in.32xlarge | Yes | Yes | No | No | 
-| m6in.metal | Yes | Yes | No | No | 
-| m7a.48xlarge | Yes | Yes | No | No | 
-| m7a.metal-48xl | Yes | Yes | No | No | 
-| m7g.16xlarge | Yes | Yes | No | No | 
-| m7g.metal | Yes | Yes | No | No | 
-| m7gd.16xlarge | Yes | Yes | No | No | 
-| m7gd.metal | Yes | Yes | No | No | 
-| m7i.48xlarge | Yes | Yes | No | No | 
-| m7i.metal-48xl | Yes | Yes | No | No | 
-| Compute Optimized | 
-| --- |
-| c6a.48xlarge | Yes | Yes | No | No | 
-| c6a.metal | Yes | Yes | No | No | 
-| c6gn.16xlarge | Yes | Yes | No | No | 
-| c6i.32xlarge | Yes | Yes | No | No | 
-| c6i.metal | Yes | Yes | No | No | 
-| c6id.32xlarge | Yes | Yes | No | No | 
-| c6id.metal | Yes | Yes | No | No | 
-| c6in.32xlarge | Yes | Yes | No | No | 
-| c6in.metal | Yes | Yes | No | No | 
-| c7a.48xlarge | Yes | Yes | No | No | 
-| c7a.metal-48xl | Yes | Yes | No | No | 
-| c7g.16xlarge | Yes | Yes | No | No | 
-| c7g.metal | Yes | Yes | No | No | 
-| c7gd.16xlarge | Yes | Yes | No | No | 
-| c7gd.metal | Yes | Yes | No | No | 
-| c7i.48xlarge | Yes | Yes | No | No | 
-| c7i.metal-48xl | Yes | Yes | No | No | 
-| Memory Optimized | 
-| --- |
-| r6a.48xlarge | Yes | Yes | No | No | 
-| r6a.metal | Yes | Yes | No | No | 
-| r6i.32xlarge | Yes | Yes | No | No | 
-| r6i.metal | Yes | Yes | No | No | 
-| r6id.32xlarge | Yes | Yes | No | No | 
-| r6id.metal | Yes | Yes | No | No | 
-| r6idn.32xlarge | Yes | Yes | No | No | 
-| r6idn.metal | Yes | Yes | No | No | 
-| r6in.32xlarge | Yes | Yes | No | No | 
-| r6in.metal | Yes | Yes | No | No | 
-| r7a.48xlarge | Yes | Yes | No | No | 
-| r7a.metal-48xl | Yes | Yes | No | No | 
-| r7g.16xlarge | Yes | Yes | No | No | 
-| r7g.metal | Yes | Yes | No | No | 
-| r7gd.16xlarge | Yes | Yes | No | No | 
-| r7gd.metal | Yes | Yes | No | No | 
-| r7i.48xlarge | Yes | Yes | No | No | 
-| r7i.metal-48xl | Yes | Yes | No | No | 
-| r7iz.32xlarge | Yes | Yes | No | No | 
-| r7iz.metal-32xl | Yes | Yes | No | No | 
-| u7i-6tb.112xlarge | Yes | Yes | No | No | 
-| u7i-8tb.112xlarge | Yes | Yes | No | No | 
-| u7i-12tb.224xlarge | Yes | Yes | No | No | 
-| u7in-16tb.224xlarge | Yes | Yes | No | No | 
-| u7in-24tb.224xlarge | Yes | Yes | No | No | 
-| u7in-32tb.224xlarge | Yes | Yes | No | No | 
-| u7inh-32tb.480xlarge | Yes | Yes | No | No | 
-| x2idn.32xlarge | Yes | Yes | No | No | 
-| x2idn.metal | Yes | Yes | No | No | 
-| x2iedn.32xlarge | Yes | Yes | No | No | 
-| x2iedn.metal | Yes | Yes | No | No | 
-| Storage Optimized | 
-| --- |
-| i4g.16xlarge | Yes | Yes | No | No | 
-| i4i.32xlarge | Yes | Yes | No | No | 
-| i4i.metal | Yes | Yes | No | No | 
-| i7i.24xlarge | Yes | Yes | No | No | 
-| i7i.48xlarge | Yes | Yes | No | No | 
-| i7i.metal-48xl | Yes | Yes | No | No | 
-| im4gn.16xlarge | Yes | Yes | No | No | 
-| Accelerated Computing | 
-| --- |
-| f2.48xlarge | Yes | Yes | No | No | 
-| g6.8xlarge | Yes | Yes | No | No | 
-| g6.12xlarge | Yes | Yes | No | No | 
-| g6.16xlarge | Yes | Yes | No | No | 
-| g6.24xlarge | Yes | Yes | No | No | 
-| g6.48xlarge | Yes | Yes | No | No | 
-| g6e.8xlarge | Yes | Yes | No | No | 
-| g6e.12xlarge | Yes | Yes | No | No | 
-| g6e.16xlarge | Yes | Yes | No | No | 
-| g6e.24xlarge | Yes | Yes | No | No | 
-| g6e.48xlarge | Yes | Yes | No | No | 
-| gr6.8xlarge | Yes | Yes | No | No | 
-| p5.4xlarge | Yes | Yes | No | No | 
-| p5.48xlarge | Yes | Yes | Yes | No | 
-| p5e.48xlarge | Yes | Yes | Yes | No | 
-| trn1.32xlarge | Yes | Yes | Yes | No | 
-| trn1n.32xlarge | Yes | Yes | Yes | No | 
-| High Performance Computing | 
-| --- |
-| hpc6a.48xlarge | Yes | Yes | No | No | 
-| hpc6id.32xlarge | Yes | Yes | No | No | 
-| hpc7a.12xlarge | Yes | Yes | No | No | 
-| hpc7a.24xlarge | Yes | Yes | No | No | 
-| hpc7a.48xlarge | Yes | Yes | No | No | 
-| hpc7a.96xlarge | Yes | Yes | No | No | 
+<table>
+<thead>
+  <tr><th>Instance type</th><th>RDMA read support</th><th>RDMA write support</th><th>Accelerator Data Transfer (ADT)</th><th>Accelerator Command Initiation (ACI)</th></tr>
+</thead>
+<tbody>
+  <tr><th colspan="5">General Purpose</th></tr>
+  <tr><td>m6a.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m6a.metal</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m6i.32xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m6i.metal</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m6id.32xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m6id.metal</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m6idn.32xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m6idn.metal</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m6in.32xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m6in.metal</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m7a.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m7a.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m7g.16xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m7g.metal</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m7gd.16xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m7gd.metal</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m7i.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>m7i.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><th colspan="5">Compute Optimized</th></tr>
+  <tr><td>c6a.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c6a.metal</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c6gn.16xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c6i.32xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c6i.metal</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c6id.32xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c6id.metal</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c6in.32xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c6in.metal</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c7a.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c7a.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c7g.16xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c7g.metal</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c7gd.16xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c7gd.metal</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c7i.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>c7i.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><th colspan="5">Memory Optimized</th></tr>
+  <tr><td>r6a.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r6a.metal</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r6i.32xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r6i.metal</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r6id.32xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r6id.metal</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r6idn.32xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r6idn.metal</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r6in.32xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r6in.metal</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r7a.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r7a.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r7g.16xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r7g.metal</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r7gd.16xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r7gd.metal</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r7i.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r7i.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r7iz.32xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>r7iz.metal-32xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>u7i-6tb.112xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>u7i-8tb.112xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>u7i-12tb.224xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>u7in-16tb.224xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>u7in-24tb.224xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>u7in-32tb.224xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>u7inh-32tb.480xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>x2idn.32xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>x2idn.metal</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>x2iedn.32xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>x2iedn.metal</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><th colspan="5">Storage Optimized</th></tr>
+  <tr><td>i4g.16xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>i4i.32xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>i4i.metal</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>i7i.24xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>i7i.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>i7i.metal-48xl</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>im4gn.16xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><th colspan="5">Accelerated Computing</th></tr>
+  <tr><td>f2.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>g6.8xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>g6.12xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>g6.16xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>g6.24xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>g6.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>g6e.8xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>g6e.12xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>g6e.16xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>g6e.24xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>g6e.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>gr6.8xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>p5.4xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>p5.48xlarge</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+  <tr><td>p5e.48xlarge</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+  <tr><td>trn1.32xlarge</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+  <tr><td>trn1n.32xlarge</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+  <tr><th colspan="5">High Performance Computing</th></tr>
+  <tr><td>hpc6a.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>hpc6id.32xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>hpc7a.12xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>hpc7a.24xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>hpc7a.48xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>hpc7a.96xlarge</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+</tbody>
+</table>
+
 
 ------
 #### [ Nitro v3 (EFA v1) ]
 
 
-| Instance type | RDMA read support | RDMA write support | Accelerator Data Transfer (ADT) | Accelerator Command Initiation (ACI) | 
-| --- |--- |--- |--- |--- |
-| General Purpose | 
-| --- |
-| m5dn.24xlarge | No | No | No | No | 
-| m5dn.metal | No | No | No | No | 
-| m5n.24xlarge | No | No | No | No | 
-| m5n.metal | No | No | No | No | 
-| m5zn.12xlarge | No | No | No | No | 
-| m5zn.metal | No | No | No | No | 
-| Compute Optimized | 
-| --- |
-| c5n.9xlarge | No | No | No | No | 
-| c5n.18xlarge | No | No | No | No | 
-| c5n.metal | No | No | No | No | 
-| Memory Optimized | 
-| --- |
-| r5dn.24xlarge | No | No | No | No | 
-| r5dn.metal | No | No | No | No | 
-| r5n.24xlarge | No | No | No | No | 
-| r5n.metal | No | No | No | No | 
-| x2iezn.12xlarge | No | No | No | No | 
-| x2iezn.metal | No | No | No | No | 
-| Storage Optimized | 
-| --- |
-| i3en.12xlarge | No | No | No | No | 
-| i3en.24xlarge | No | No | No | No | 
-| i3en.metal | No | No | No | No | 
-| Accelerated Computing | 
-| --- |
-| dl2q.24xlarge | No | No | No | No | 
-| g4dn.8xlarge | No | No | No | No | 
-| g4dn.12xlarge | No | No | No | No | 
-| g4dn.16xlarge | No | No | No | No | 
-| g4dn.metal | No | No | No | No | 
-| g5.8xlarge | No | No | No | No | 
-| g5.12xlarge | No | No | No | No | 
-| g5.16xlarge | No | No | No | No | 
-| g5.24xlarge | No | No | No | No | 
-| g5.48xlarge | No | No | No | No | 
-| inf1.24xlarge | No | No | No | No | 
-| p3dn.24xlarge | No | No | No | No | 
-| p4d.24xlarge | Yes | No | No | No | 
-| p4de.24xlarge | Yes | No | No | No | 
-| vt1.24xlarge | No | No | No | No | 
-| Previous Generation | 
-| --- |
-| p3dn.24xlarge | No | No | No | No | 
+<table>
+<thead>
+  <tr><th>Instance type</th><th>RDMA read support</th><th>RDMA write support</th><th>Accelerator Data Transfer (ADT)</th><th>Accelerator Command Initiation (ACI)</th></tr>
+</thead>
+<tbody>
+  <tr><th colspan="5">General Purpose</th></tr>
+  <tr><td>m5dn.24xlarge</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+  <tr><td>m5dn.metal</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+  <tr><td>m5n.24xlarge</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+  <tr><td>m5n.metal</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+  <tr><td>m5zn.12xlarge</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+  <tr><td>m5zn.metal</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+  <tr><th colspan="5">Compute Optimized</th></tr>
+  <tr><td>c5n.9xlarge</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+  <tr><td>c5n.18xlarge</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+  <tr><td>c5n.metal</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+  <tr><th colspan="5">Memory Optimized</th></tr>
+  <tr><td>r5dn.24xlarge</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+  <tr><td>r5dn.metal</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+  <tr><td>r5n.24xlarge</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+  <tr><td>r5n.metal</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+  <tr><td>x2iezn.12xlarge</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+  <tr><td>x2iezn.metal</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+  <tr><th colspan="5">Storage Optimized</th></tr>
+  <tr><td>i3en.12xlarge</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+  <tr><td>i3en.24xlarge</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+  <tr><td>i3en.metal</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+  <tr><th colspan="5">Accelerated Computing</th></tr>
+  <tr><td>dl2q.24xlarge</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+  <tr><td>g4dn.8xlarge</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+  <tr><td>g4dn.12xlarge</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+  <tr><td>g4dn.16xlarge</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+  <tr><td>g4dn.metal</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+  <tr><td>g5.8xlarge</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+  <tr><td>g5.12xlarge</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+  <tr><td>g5.16xlarge</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+  <tr><td>g5.24xlarge</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+  <tr><td>g5.48xlarge</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+  <tr><td>inf1.24xlarge</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+  <tr><td>p3dn.24xlarge</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+  <tr><td>p4d.24xlarge</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
+  <tr><td>p4de.24xlarge</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
+  <tr><td>vt1.24xlarge</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+  <tr><th colspan="5">Previous Generation</th></tr>
+  <tr><td>p3dn.24xlarge</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+</tbody>
+</table>
+
 
 ------
 

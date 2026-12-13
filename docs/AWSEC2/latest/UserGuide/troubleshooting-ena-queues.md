@@ -88,19 +88,29 @@ Specify a power of 2, such as 1, 2, 4, 8, 16, or 32, that is no more than the ma
 ### Description
 <a name="troubleshooting-ena-queues-instance-type-description"></a>
 
-You get the `InvalidParameterValue` error with one of the following messages when you change the instance type:
+You get the `InvalidInstanceAttributeValue` error with one of the following messages when you change the instance type:
 + `The sum of ENA queue counts 160 for all interfaces on network card 0 would exceed the maximum allowed value of 128 for the new instance type`
 + `The ENA queue count for an interface on network card 0 would exceed the maximum allowed value of 32 for the new instance type`
++ `New instance type does not support Flexible ENA Queues.`
 
 ### Cause
 <a name="troubleshooting-ena-queues-instance-type-cause"></a>
 
-You changed the instance type, and the queue counts on the network interfaces don't fit the new instance type. Either the total on a network card is more than the new pool, or one network interface has more queues than the new maximum per interface. Network interfaces without a queue count are counted at the new instance type's default.
+You changed the instance type, and the queue counts on the network interfaces don't fit the new instance type. One of the following is true:
++ The total on a network card is more than the new instance type's ENA queue pool. Network interfaces without a queue count are counted at the new instance type's default.
++ One network interface has more queues than the new instance type's maximum per interface.
++ You set queue counts on the network interfaces, and the new instance type doesn't support configurable ENA queue allocation.
 
 ### Solution
 <a name="troubleshooting-ena-queues-instance-type-solution"></a>
 
-With the instance stopped, lower the queue counts or detach network interfaces until they fit the new instance type's limits, then change the instance type. You can also choose an instance type with a larger ENA queue pool.
+With the instance stopped, do one of the following, then change the instance type:
++ Lower the queue counts until they fit the new instance type's limits.
++ Detach network interfaces that you don't need.
++ If the new instance type doesn't support configurable ENA queue allocation, reset every network interface to the default queue count (`DefaultEnaQueueCount=true`).
++ Choose an instance type with a larger ENA queue pool.
+
+For the full procedure, see [Change the instance type when you use configurable ENA queue allocation](ena-queues.md#ena-queues-change-instance-type).
 
 ## Instance type doesn't support configurable ENA queues
 <a name="troubleshooting-ena-queues-unsupported"></a>

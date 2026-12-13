@@ -119,6 +119,13 @@ The zonal `AWSServiceRoleForVirtualEdgeNetwork_{{zone-id}}` service-linked roles
 
 With this policy, AWS Virtual Edge Network can retrieve identity information for its service-linked roles.
 
+## AWS managed policy: AWSEC2OrganizationsServiceRolePolicy
+<a name="security-iam-awsmanpol-AWSEC2OrganizationsServiceRolePolicy"></a>
+
+This policy is attached to the service-linked role named **AWSServiceRoleForEC2Organizations** to allow Amazon EC2 to access AWS Organizations on your behalf and read the structure of your organization so that you can configure Amazon EC2 Organizations features. For more information, see [Using service-linked roles for Amazon EC2 Organizations integration](using-service-linked-roles-ec2-organizations.md).
+
+To view the permissions for this policy, see [AWSEC2OrganizationsServiceRolePolicy](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSEC2OrganizationsServiceRolePolicy.html) in the *AWS Managed Policy Reference*.
+
 ## Amazon EC2 updates to AWS managed policies
 <a name="security-iam-awsmanpol-updates"></a>
 
@@ -127,6 +134,7 @@ View details about updates to AWS managed policies for Amazon EC2 since this ser
 
 | Change | Description | Date | 
 | --- | --- | --- | 
+| [AWSEC2OrganizationsServiceRolePolicy](#security-iam-awsmanpol-AWSEC2OrganizationsServiceRolePolicy) – New policy | Amazon EC2 added this policy to allow Amazon EC2 to access AWS Organizations on your behalf and read the structure of your organization so that you can configure Amazon EC2 Organizations features. | December 9, 2026 | 
 | [VirtualEdgeNetworkServiceRolePolicy](#security-iam-awsmanpol-virtual-edge-network-service-role-policy) – New policy | Allows AWS Virtual Edge Network to retrieve identity information for its service-linked roles. | November 20, 2026 | 
 | [AWSEC2CapacityManagerServiceRolePolicy](#security-iam-awsmanpol-AWSEC2CapacityManagerServiceRolePolicy) – New policy | Amazon EC2 added this policy to allow you to manage capacity resources and integrate with AWS Organizations on your behalf. | October 15, 2025 | 
 | [AmazonEC2ImageReferencesAccessPolicy](#security-iam-awsmanpol-AmazonEC2ImageReferencesAccessPolicy) – New policy | Amazon EC2 added this policy to provide permission to scan all resources types supported by the EC2 DescribeImageReferences API. | August 26, 2025 | 

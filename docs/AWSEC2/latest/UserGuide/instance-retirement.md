@@ -33,7 +33,9 @@ If an instance is scheduled for retirement, the primary contact for the account 
 ### Check your instances
 <a name="identify-in-console-cli"></a>
 
-If you use an email account that you do not check regularly, you might miss an instance retirement notification. You can check whether any of your instances are scheduled for retirement at any time.<a name="identify-retiring-instances"></a>
+If you use an email account that you do not check regularly, you might miss an instance retirement notification. You can check whether any of your instances are scheduled for retirement at any time.
+
+<a name="identify-retiring-instances"></a>
 
 ------
 #### [ Console ]

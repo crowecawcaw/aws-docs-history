@@ -13,33 +13,35 @@ Therefore, do not rely on instance store volumes for valuable, long-term data. I
 There are some events that can result in your data not persisting throughout the lifetime of the instance. The following table indicates whether data on instance store volumes is persisted during specific events, for both virtualized and bare metal instances.
 
 
-| Event | What happens to your data? | 
-| --- |--- |
-| **User-initiated instance lifecycle events** | 
-| --- |
-| [The instance is rebooted](ec2-instance-reboot.md) | The data persists | 
-| [The instance is stopped](Stop_Start.md) | The data does not persist | 
-| [The instance is hibernated](Hibernate.md) | The data does not persist | 
-| [The instance is terminated](terminating-instances.md) | The data does not persist | 
-| [The instance type is changed](ec2-instance-resize.md) | The data does not persist \* | 
-| [An EBS-backed AMI is created from the instance](creating-an-ami-ebs.md) | The data does not persist in the created AMI \*\* | 
-| [An Amazon S3-backed AMI is created from the instance](creating-an-ami-instance-store.md) (Linux instances) | The data persists in the AMI bundle uploaded to Amazon S3 \*\*\* | 
-| **User-initiated OS events** | 
-| --- |
-| A shutdown is initiated | The data does not persist † | 
-| A restart is initiated | The data persists | 
-| **AWS scheduled events** | 
-| --- |
-| [Instance stop](schedevents_actions_retire.md) | The data does not persist | 
-| [Instance reboot](schedevents_actions_reboot.md) | The data persists | 
-| [System reboot](schedevents_actions_reboot.md) | The data persists | 
-| [Instance retirement](schedevents_actions_retire.md) | The data does not persist | 
-| **Unplanned events** | 
-| --- |
-| [Simplified automatic recovery](instance-configuration-recovery.md) | The data does not persist | 
-| [CloudWatch action based recovery](cloudwatch-recovery.md) | The data does not persist | 
-| The underlying disk fails | The data on the failed disk does not persist | 
-| Power failure | The data persists upon reboot | 
+<table>
+<thead>
+  <tr><th>Event</th><th>What happens to your data?</th></tr>
+</thead>
+<tbody>
+  <tr><th colspan="2"><b>User-initiated instance lifecycle events</b></th></tr>
+  <tr><td><a href="ec2-instance-reboot.md">The instance is rebooted</a></td><td>The data persists</td></tr>
+  <tr><td><a href="Stop_Start.md">The instance is stopped</a></td><td>The data does not persist</td></tr>
+  <tr><td><a href="Hibernate.md">The instance is hibernated</a></td><td>The data does not persist</td></tr>
+  <tr><td><a href="terminating-instances.md">The instance is terminated</a></td><td>The data does not persist</td></tr>
+  <tr><td><a href="ec2-instance-resize.md">The instance type is changed</a></td><td>The data does not persist *</td></tr>
+  <tr><td><a href="creating-an-ami-ebs.md">An EBS-backed AMI is created from the instance</a></td><td>The data does not persist in the created AMI **</td></tr>
+  <tr><td><a href="creating-an-ami-instance-store.md">An Amazon S3-backed AMI is created from the instance</a> (Linux instances)</td><td>The data persists in the AMI bundle uploaded to Amazon S3 ***</td></tr>
+  <tr><th colspan="2"><b>User-initiated OS events</b></th></tr>
+  <tr><td>A shutdown is initiated</td><td>The data does not persist †</td></tr>
+  <tr><td>A restart is initiated</td><td>The data persists</td></tr>
+  <tr><th colspan="2"><b>AWS scheduled events</b></th></tr>
+  <tr><td><a href="schedevents_actions_retire.md">Instance stop</a></td><td>The data does not persist</td></tr>
+  <tr><td><a href="schedevents_actions_reboot.md">Instance reboot</a></td><td>The data persists</td></tr>
+  <tr><td><a href="schedevents_actions_reboot.md">System reboot</a></td><td>The data persists</td></tr>
+  <tr><td><a href="schedevents_actions_retire.md">Instance retirement</a></td><td>The data does not persist</td></tr>
+  <tr><th colspan="2"><b>Unplanned events</b></th></tr>
+  <tr><td><a href="instance-configuration-recovery.md">Simplified automatic recovery</a></td><td>The data does not persist</td></tr>
+  <tr><td><a href="cloudwatch-recovery.md">CloudWatch action based recovery</a></td><td>The data does not persist</td></tr>
+  <tr><td>The underlying disk fails</td><td>The data on the failed disk does not persist</td></tr>
+  <tr><td>Power failure</td><td>The data persists upon reboot</td></tr>
+</tbody>
+</table>
+
 
 \* If the new instance type supports instance store, the instance gets the number of instance store volumes supported by the new instance type, but the data does not transfer to the new instance. If the new instance type does not support instance store, the instance does not get the instance store volumes.
 

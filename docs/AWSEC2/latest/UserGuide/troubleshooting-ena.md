@@ -35,7 +35,9 @@ If your instance becomes unreachable after enabling enhanced networking with ENA
 
 1. From your local computer, start the instance using the Amazon EC2 console, the [start-instances](https://docs.aws.amazon.com/cli/latest/reference/ec2/start-instances.html) command, or the [Start-EC2Instance](https://docs.aws.amazon.com/powershell/latest/reference/items/Start-EC2Instance.html) cmdlet.
 
-1. (Optional) Connect to your instance and try reinstalling the `ena` module with your current kernel version by following the steps in [Enable enhanced networking with ENA on your EC2 instances](enhanced-networking-ena.md).<a name="disable-enhanced-networking-ena-instance-store"></a>
+1. (Optional) Connect to your instance and try reinstalling the `ena` module with your current kernel version by following the steps in [Enable enhanced networking with ENA on your EC2 instances](enhanced-networking-ena.md).
+
+<a name="disable-enhanced-networking-ena-instance-store"></a>
 
 **To disable enhanced networking with ENA (instance store-backed instances)**
 

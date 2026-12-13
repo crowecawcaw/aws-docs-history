@@ -211,7 +211,9 @@ Before you begin, [check if enhanced networking is already enabled](#test-enhanc
 
 The Quick Start Ubuntu HVM AMIs include the necessary drivers for enhanced networking. If you have a version of `ixgbevf` earlier than 2.16.4, you can install the `linux-aws` kernel package to get the latest enhanced networking drivers.
 
-The following procedure provides the general steps for compiling the `ixgbevf` module on an Ubuntu instance.<a name="ubuntu-enhanced-networking-procedure"></a>
+The following procedure provides the general steps for compiling the `ixgbevf` module on an Ubuntu instance.
+
+<a name="ubuntu-enhanced-networking-procedure"></a>
 
 **To install the `linux-aws` kernel package**
 

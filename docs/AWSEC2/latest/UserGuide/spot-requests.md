@@ -13,7 +13,9 @@ This method is generally not recommended for launching Spot Instances because yo
 If you request multiple Spot Instances at one time, Amazon EC2 creates separate Spot Instance requests so that you can track the status of each request separately. For more information about tracking Spot Instance requests, see [Get the status of a Spot Instance request](spot-request-status.md).
 
 ------
-#### [ Console ]<a name="create-spot-instance-request-console-procedure"></a>
+#### [ Console ]
+
+<a name="create-spot-instance-request-console-procedure"></a>
 
 **To create a Spot Instance request**
 

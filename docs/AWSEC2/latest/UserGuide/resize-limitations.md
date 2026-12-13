@@ -33,5 +33,13 @@ EBS volumes are exposed as NVMe block devices on [Nitro-based instances](instanc
 The maximum number of Amazon EBS volumes that you can attach to an instance depends on the instance type and instance size. For more information, see [Amazon EBS volume limits for Amazon EC2 instances](volume_limits.md).  
 You can only change to an instance type or instance size that supports the same number or a larger number of volumes than is currently attached to the instance. If you change to an instance type or instance size that does not support the number of currently attached volumes, the request fails. For example, if you change from an `m7i.4xlarge` instance with 32 attached volumes to an `m6i.4xlarge`, which supports a maximum of 27 volumes, the request fails.
 
+**ENA queues**  
+On instance types that support configurable ENA queue allocation, the number of queues that your network interfaces can use has several limits:  
++ A queue count that you set can't be higher than the new instance type's maximum queues per network interface.
++ On each network card, the queues of all network interfaces together can't be more than the new instance type's ENA queue pool. A network interface without a queue count uses the new instance type's default number of queues.
++ If the new instance type doesn't support configurable ENA queue allocation, first reset every network interface to the default queue count.
+For example, if your instance has 10 network interfaces set to 16 queues each (160 queues), changing it to an instance type with an ENA queue pool of 128 queues per network card fails. To change it, first lower each network interface to 8 queues (10 × 8 = 80).  
+To check and change your queue counts before you change the instance type, see [Change the instance type when you use configurable ENA queue allocation](ena-queues.md#ena-queues-change-instance-type).
+
 **NitroTPM**  
 If you launched the instance using an AMI with [NitroTPM](nitrotpm.md) enabled and an instance type that supports NitroTPM, the instance launches with NitroTPM enabled. You can only change to an instance type that also supports NitroTPM.

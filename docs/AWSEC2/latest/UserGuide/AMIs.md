@@ -26,6 +26,7 @@ You can create an AMI from your Amazon EC2 instances and then use it to launch i
 + [Boot modes](ami-boot.md)
 + [AMI encryption](AMIEncryption.md)
 + [Shared AMIs](sharing-amis.md)
++ [Organization path on AMIs](ami-organization-path.md)
 + [Monitor AMI events](monitor-ami-events.md)
 + [Understand AMI billing](ami-billing-info.md)
 + [AMI quotas](ami-quotas.md)
