@@ -21,7 +21,6 @@ The following differences apply to AWS Management Console:
 + Unified Search only supports service and feature searches.
 + myApplications is unavailable.
 + Multi-session support is unavailable.
-+ User Experience Customization is unavailable.
 
 ## Export-controlled content
 <a name="console-itar"></a>

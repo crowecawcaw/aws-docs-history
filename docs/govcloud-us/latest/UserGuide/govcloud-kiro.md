@@ -15,9 +15,15 @@ The following differences apply to Kiro in AWS GovCloud (US) Region:
 + Autonomous Agent is not available.
 + Social or BuilderID Login: Authentication through social providers and AWS Builder ID is not available.
 + Data Storage for Service Improvement: Content collection for service improvement (prompts, responses, generated code) is disabled.
++ Zero Data Retention (ZDR): Kiro supports Zero Data Retention for the following models in AWS GovCloud (US):
+  + OpenAI GPT 5.6 Terra
+  + OpenAI GPT 5.6 Luna
+  + OpenAI GPT 5.4
+  + OpenAI GPT OSS
 + Cross-Region Inference (CRIS): For customers in AWS GovCloud (US-East) (us-gov-east-1), inference requests are processed using Amazon Bedrock in AWS GovCloud (US-West) (us-gov-west-1). Your content remains stored in the region where your Kiro profile was created. All cross-region communication is encrypted in transit using TLS 1.2 or higher.
 + Auto: Automated model selection is disabled at launch. Claude Sonnet 4.5 is the default foundation model in AWS GovCloud (US).
-+ Web Search is not available.
++ Kiro Web is not available.
++ Enterprise Management is not available.
 
 ## Documentation
 <a name="_documentation"></a>
