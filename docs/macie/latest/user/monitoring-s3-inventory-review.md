@@ -79,7 +79,9 @@ If automated sensitive data discovery is enabled, you can also use the details p
 
 1. At the top of the page, optionally choose refresh (![The refresh button, which is a button that displays an empty blue circle with an arrow.](https://docs.aws.amazon.com/macie/latest/user/images/btn-refresh-data.png)) to retrieve the latest bucket metadata from Amazon S3.
 
-1. Choose the bucket whose details you want to review. The details panel displays statistics and other information about the bucket.<a name="monitoring-s3-inventory-bucket-details"></a>
+1. Choose the bucket whose details you want to review. The details panel displays statistics and other information about the bucket.
+
+<a name="monitoring-s3-inventory-bucket-details"></a>
 
 In the details panel, statistics and information are organized into the following primary sections:
 

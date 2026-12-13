@@ -14,41 +14,42 @@ In the table:
 A dash (–) indicates that the account can’t perform the task.
 
 
-| 
-| 
-| **Task** | **Through AWS Organizations** | **By invitation** | 
-| --- |--- |--- |
-| **Administrator** | **Member** | **Administrator** | **Member** | 
-| --- |--- |--- |--- |
-| Enable Macie | Any | – | Self | Self | 
-| Review the organization's account inventory [1](#accounts-mgmt-relationships-note-inventory) | All | – | All | – | 
-| Add a member account | Any | – | Any | – | 
-| Review statistics and metadata for S3 buckets | All | Self | All | Self | 
-| Review policy findings | All | Self | All | Self | 
-| Suppress (archive) policy findings [2](#accounts-mgmt-relationships-note-suppress-policy) | All | – | All | – | 
-| Publish policy findings [3](#accounts-mgmt-relationships-note-publish-policy) | Self | Self | Self | Self | 
-| Configure a repository for sensitive data discovery results [4](#accounts-mgmt-relationships-note-sddr) | Self | Self | Self | Self | 
-| Create and use allow lists | Self | Self | Self | Self | 
-| Create and use custom data identifiers | Self | Self | Self | Self | 
-| Configure automated sensitive data discovery settings | All | – | All | – | 
-| Enable or disable automated sensitive data discovery | Any | – | Any | – | 
-| Review automated sensitive data discovery statistics, data, and results [5](#accounts-mgmt-relationships-note-asdd-sdfs) | All | Self | All | Self | 
-| Create and run sensitive data discovery jobs [6](#accounts-mgmt-relationships-note-jobs) | Any | Self | Any | Self | 
-| Review the details of sensitive data discovery jobs [7](#accounts-mgmt-relationships-note-job-details) | Self | Self | Self | Self | 
-| Review sensitive data findings [8](#accounts-mgmt-relationships-note-jobs-sdfs) | Self | Self | Self | Self | 
-| Suppress (archive) sensitive data findings [8](#accounts-mgmt-relationships-note-jobs-sdfs) | Self | Self | Self | Self | 
-| Publish sensitive data findings [8](#accounts-mgmt-relationships-note-jobs-sdfs) | Self | Self | Self | Self | 
-| Configure Macie to retrieve sensitive data samples for findings | Self | Self | Self | Self | 
-| Retrieve sensitive data samples for findings [9](#accounts-mgmt-relationships-note-sdsamples) | Self | Self | Self | Self | 
-| Configure publication destinations for findings | Self | Self | Self | Self | 
-| Set the publication frequency for findings | All | Self | All | Self | 
-| Create sample findings | Self | Self | Self | Self | 
-| Review account quotas and estimated usage costs | All | Self | All | Self | 
-| Suspend Macie [10](#accounts-mgmt-relationships-note-suspend) | Any | – | Any | Self | 
-| Disable Macie [11](#accounts-mgmt-relationships-note-disable) | Self | Self | Self | Self | 
-| Remove (disassociate) a member account | Any | – | Any | – | 
-| Disassociate from an administrator account | – | – | – | Self | 
-| Delete an association with another account [12](#accounts-mgmt-relationships-note-delete) | Any | – | Any | Self | 
+<table>
+<tbody>
+  <tr><th rowspan="2"><b>Task</b></th><th colspan="2"><b>Through AWS Organizations</b></th><th colspan="2"><b>By invitation</b></th></tr>
+  <tr><th><b>Administrator</b></th><th><b>Member</b></th><th><b>Administrator</b></th><th><b>Member</b></th></tr>
+  <tr><td>Enable Macie</td><td>Any</td><td>–</td><td>Self</td><td>Self</td></tr>
+  <tr><td>Review the organization's account inventory <sup><a href="#accounts-mgmt-relationships-note-inventory">1</a></sup></td><td>All</td><td>–</td><td>All</td><td>–</td></tr>
+  <tr><td>Add a member account</td><td>Any</td><td>–</td><td>Any</td><td>–</td></tr>
+  <tr><td>Review statistics and metadata for S3 buckets</td><td>All</td><td>Self</td><td>All</td><td>Self</td></tr>
+  <tr><td>Review policy findings</td><td>All</td><td>Self</td><td>All</td><td>Self</td></tr>
+  <tr><td>Suppress (archive) policy findings <sup><a href="#accounts-mgmt-relationships-note-suppress-policy">2</a></sup></td><td>All</td><td>–</td><td>All</td><td>–</td></tr>
+  <tr><td>Publish policy findings <sup><a href="#accounts-mgmt-relationships-note-publish-policy">3</a></sup></td><td>Self</td><td>Self</td><td>Self</td><td>Self</td></tr>
+  <tr><td>Configure a repository for sensitive data discovery results <sup><a href="#accounts-mgmt-relationships-note-sddr">4</a></sup></td><td>Self</td><td>Self</td><td>Self</td><td>Self</td></tr>
+  <tr><td>Create and use allow lists</td><td>Self</td><td>Self</td><td>Self</td><td>Self</td></tr>
+  <tr><td>Create and use custom data identifiers</td><td>Self</td><td>Self</td><td>Self</td><td>Self</td></tr>
+  <tr><td>Configure automated sensitive data discovery settings</td><td>All</td><td>–</td><td>All</td><td>–</td></tr>
+  <tr><td>Enable or disable automated sensitive data discovery</td><td>Any</td><td>–</td><td>Any</td><td>–</td></tr>
+  <tr><td>Review automated sensitive data discovery statistics, data, and results <sup><a href="#accounts-mgmt-relationships-note-asdd-sdfs">5</a></sup></td><td>All</td><td>Self</td><td>All</td><td>Self</td></tr>
+  <tr><td>Create and run sensitive data discovery jobs <sup><a href="#accounts-mgmt-relationships-note-jobs">6</a></sup></td><td>Any</td><td>Self</td><td>Any</td><td>Self</td></tr>
+  <tr><td>Review the details of sensitive data discovery jobs <sup><a href="#accounts-mgmt-relationships-note-job-details">7</a></sup></td><td>Self</td><td>Self</td><td>Self</td><td>Self</td></tr>
+  <tr><td>Review sensitive data findings <sup><a href="#accounts-mgmt-relationships-note-jobs-sdfs">8</a></sup></td><td>Self</td><td>Self</td><td>Self</td><td>Self</td></tr>
+  <tr><td>Suppress (archive) sensitive data findings <sup><a href="#accounts-mgmt-relationships-note-jobs-sdfs">8</a></sup></td><td>Self</td><td>Self</td><td>Self</td><td>Self</td></tr>
+  <tr><td>Publish sensitive data findings <sup><a href="#accounts-mgmt-relationships-note-jobs-sdfs">8</a></sup></td><td>Self</td><td>Self</td><td>Self</td><td>Self</td></tr>
+  <tr><td>Configure Macie to retrieve sensitive data samples for findings</td><td>Self</td><td>Self</td><td>Self</td><td>Self</td></tr>
+  <tr><td>Retrieve sensitive data samples for findings <sup><a href="#accounts-mgmt-relationships-note-sdsamples">9</a></sup></td><td>Self</td><td>Self</td><td>Self</td><td>Self</td></tr>
+  <tr><td>Configure publication destinations for findings</td><td>Self</td><td>Self</td><td>Self</td><td>Self</td></tr>
+  <tr><td>Set the publication frequency for findings</td><td>All</td><td>Self</td><td>All</td><td>Self</td></tr>
+  <tr><td>Create sample findings</td><td>Self</td><td>Self</td><td>Self</td><td>Self</td></tr>
+  <tr><td>Review account quotas and estimated usage costs</td><td>All</td><td>Self</td><td>All</td><td>Self</td></tr>
+  <tr><td>Suspend Macie <sup><a href="#accounts-mgmt-relationships-note-suspend">10</a></sup></td><td>Any</td><td>–</td><td>Any</td><td>Self</td></tr>
+  <tr><td>Disable Macie <sup><a href="#accounts-mgmt-relationships-note-disable">11</a></sup></td><td>Self</td><td>Self</td><td>Self</td><td>Self</td></tr>
+  <tr><td>Remove (disassociate) a member account</td><td>Any</td><td>–</td><td>Any</td><td>–</td></tr>
+  <tr><td>Disassociate from an administrator account</td><td>–</td><td>–</td><td>–</td><td>Self</td></tr>
+  <tr><td>Delete an association with another account <sup><a href="#accounts-mgmt-relationships-note-delete">12</a></sup></td><td>Any</td><td>–</td><td>Any</td><td>Self</td></tr>
+</tbody>
+</table>
+
 
 1. <a name="accounts-mgmt-relationships-note-inventory"></a>The administrator for an organization in AWS Organizations can review all accounts in the organization, including accounts that haven’t enabled Macie. The administrator for an invitation-based organization can review only those accounts that they add to their inventory.
 
