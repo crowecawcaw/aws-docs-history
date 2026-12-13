@@ -24,65 +24,68 @@ Some example label mappings are found in the following section. We recommend you
 If you use post-processing logic which filters only on the top-level category (L1) (such as `Explicit Nudity`, `Suggestive`, `Violence` etc), refer to the table below to update your code.
 
 
-| 
-| 
-| V6.1 L1 | V7 L1 | 
-| --- |--- |
-| Explicit Nudity | Explicit | 
-| Suggestive | Non-Explicit Nudity of Intimate parts and Kissing | 
-| Swimwear or Underwear | 
-| Violence | Violence | 
-| Visually Disturbing | Visually Disturbing | 
-| Rude Gestures | Rude Gestures | 
-| Drugs | Drugs & Tobacco | 
-| Tobacco | Drugs & Tobacco | 
-| Alcohol | Alcohol | 
-| Gambling | Gambling | 
-| Hate Symbols | Hate Symbols | 
+<table>
+<tbody>
+  <tr><th>V6.1 L1</th><th>V7 L1</th></tr>
+  <tr><td>Explicit Nudity</td><td>Explicit</td></tr>
+  <tr><td rowspan="2">Suggestive</td><td>Non-Explicit Nudity of Intimate parts and Kissing</td></tr>
+  <tr><td>Swimwear or Underwear</td></tr>
+  <tr><td>Violence</td><td>Violence</td></tr>
+  <tr><td>Visually Disturbing</td><td>Visually Disturbing</td></tr>
+  <tr><td>Rude Gestures</td><td>Rude Gestures</td></tr>
+  <tr><td>Drugs</td><td>Drugs &amp; Tobacco</td></tr>
+  <tr><td>Tobacco</td><td>Drugs &amp; Tobacco</td></tr>
+  <tr><td>Alcohol</td><td>Alcohol</td></tr>
+  <tr><td>Gambling</td><td>Gambling</td></tr>
+  <tr><td>Hate Symbols</td><td>Hate Symbols</td></tr>
+</tbody>
+</table>
+
 
 **L2 Mapping Schema**
 
 If you use post-processing logic that filters on both L1 and L2 categories (such as `Explicit Nudity / Nudity, Suggestive / Female Swimwear Or Underwear`, `Violence / Weapon Violence` etc.), refer to the table below to update your code.
 
 
-| 
-| 
-| V6.1 L1 | V6.1 L2 | V7 L1 | V7 L2 | V7 L3 | V7 ContentTypes | 
-| --- |--- |--- |--- |--- |--- |
-| Explicit Nudity | Nudity | Explicit | Explicit Nudity | Exposed Female Nipple <br />Exposed Buttocks or Anus | 
-| Graphic Male Nudity | Explicit | Explicit Nudity | Exposed Male Genitalia | 
-| Graphic Female Nudity | Explicit | Explicit Nudity | Exposed Female Genitalia | 
-| Sexual Activity | Explicit | Explicit Sexual Activity |  |  | 
-| Illustrated Explicit Nudity | Explicit | Explicit Nudity |  | Map to "Animated" and "Illustrated" | 
-| Illustrated Explicit Nudity | Explicit | Explicit Sexual Activity |  | Map to "Animated" and "Illustrated" | 
-| Adult Toys | Explicit | Sex Toys |  | 
-| Suggestive | Female Swimwear Or Underwear | Swimwear or Underwear | Female Swimwear or Underwear |  | 
-| Male Swimwear Or Underwear | Swimwear or Underwear | Male Swimwear or Underwear |  | 
-| Partial Nudity | Non-Explicit Nudity of Intimate parts and Kissing | Non-Explicit Nudity | Implied Nudity | 
-| Barechested Male | Non-Explicit Nudity of Intimate parts and Kissing | Non-Explicit Nudity | Exposed Male Nipple | 
-| Revealing Clothes | Non-Explicit Nudity of Intimate parts and Kissing | Non-Explicit Nudity |  | 
-| Non-Explicit Nudity of Intimate parts and Kissing | Obstructed Intimate Parts |  | 
-| Sexual Situations | Non-Explicit Nudity of Intimate parts and Kissing | Kissing on the Lips |  | 
-| Violence | Graphic Violence Or Gore | Violence | Graphic Violence | Blood & Gore | 
-| Physical Violence | Violence | Graphic Violence | Physical Violence | 
-| Weapon Violence | Violence | Graphic Violence | Weapon Violence | 
-| Weapons | Violence | Weapons |  | 
-| Self Injury | Violence | Graphic Violence | Self-Harm | 
-| Visually Disturbing | Emaciated Bodies | Visually Disturbing | Death and Emaciation | Emaciated Bodies | 
-| Corpses | Visually Disturbing | Death and Emaciation | Corpses | 
-| Hanging | Visually Disturbing | Death and Emaciation | Corpses | 
-| Air Crash | Visually Disturbing | Crashes | Air Crash | 
-| Explosions And Blasts | Violence | Graphic Violence | Explosions and Blasts | 
-| Rude Gestures | Middle Finger | Rude Gestures | Middle Finger |  | 
-| Drugs | Drug Products | Drugs & Tobacco | Products |  | 
-| Drug Use | Drugs & Tobacco | Drugs & Tobacco Paraphernalia & Use |  | 
-| Pills | Drugs & Tobacco | Products | Pills | 
-| Drug Paraphernalia | Drugs & Tobacco | Drugs & Tobacco Paraphernalia & Use |  | 
-| Tobacco | Tobacco Products | Drugs & Tobacco | Products |  | 
-| Smoking | Drugs & Tobacco | Drugs & Tobacco Paraphernalia & Use | Smoking | 
-| Alcohol | Drinking | Alcohol | Alcohol Use | Drinking | 
-| Alcoholic Beverages | Alcohol | Alcoholic Beverages |  | 
-| Gambling | Gambling | Gambling |  |  | 
-| Hate Symbols | Nazi Party | Hate Symbols | Nazi Party |  | 
-| White Supremacy | Hate Symbols | White Supremacy |  | 
-| Extremist | Hate Symbols | Extremist |  | 
+<table>
+<tbody>
+  <tr><th>V6.1 L1</th><th>V6.1 L2</th><th>V7 L1</th><th>V7 L2</th><th>V7 L3</th><th>V7 ContentTypes</th></tr>
+  <tr><td rowspan="7">Explicit Nudity</td><td>Nudity</td><td>Explicit</td><td>Explicit Nudity</td><td>Exposed Female Nipple <br />Exposed Buttocks or Anus</td></tr>
+  <tr><td>Graphic Male Nudity</td><td>Explicit</td><td>Explicit Nudity</td><td>Exposed Male Genitalia</td></tr>
+  <tr><td>Graphic Female Nudity</td><td>Explicit</td><td>Explicit Nudity</td><td>Exposed Female Genitalia</td></tr>
+  <tr><td>Sexual Activity</td><td>Explicit</td><td>Explicit Sexual Activity</td><td></td><td></td></tr>
+  <tr><td>Illustrated Explicit Nudity</td><td>Explicit</td><td>Explicit Nudity</td><td></td><td>Map to "Animated" and "Illustrated"</td></tr>
+  <tr><td>Illustrated Explicit Nudity</td><td>Explicit</td><td>Explicit Sexual Activity</td><td></td><td>Map to "Animated" and "Illustrated"</td></tr>
+  <tr><td>Adult Toys</td><td>Explicit</td><td>Sex Toys</td><td></td></tr>
+  <tr><td rowspan="7">Suggestive</td><td>Female Swimwear Or Underwear</td><td>Swimwear or Underwear</td><td>Female Swimwear or Underwear</td><td></td></tr>
+  <tr><td>Male Swimwear Or Underwear</td><td>Swimwear or Underwear</td><td>Male Swimwear or Underwear</td><td></td></tr>
+  <tr><td>Partial Nudity</td><td>Non-Explicit Nudity of Intimate parts and Kissing</td><td>Non-Explicit Nudity</td><td>Implied Nudity</td></tr>
+  <tr><td>Barechested Male</td><td>Non-Explicit Nudity of Intimate parts and Kissing</td><td>Non-Explicit Nudity</td><td>Exposed Male Nipple</td></tr>
+  <tr><td rowspan="2">Revealing Clothes</td><td>Non-Explicit Nudity of Intimate parts and Kissing</td><td>Non-Explicit Nudity</td><td></td></tr>
+  <tr><td>Non-Explicit Nudity of Intimate parts and Kissing</td><td>Obstructed Intimate Parts</td><td></td></tr>
+  <tr><td>Sexual Situations</td><td>Non-Explicit Nudity of Intimate parts and Kissing</td><td>Kissing on the Lips</td><td></td></tr>
+  <tr><td rowspan="5">Violence</td><td>Graphic Violence Or Gore</td><td>Violence</td><td>Graphic Violence</td><td>Blood &amp; Gore</td></tr>
+  <tr><td>Physical Violence</td><td>Violence</td><td>Graphic Violence</td><td>Physical Violence</td></tr>
+  <tr><td>Weapon Violence</td><td>Violence</td><td>Graphic Violence</td><td>Weapon Violence</td></tr>
+  <tr><td>Weapons</td><td>Violence</td><td>Weapons</td><td></td></tr>
+  <tr><td>Self Injury</td><td>Violence</td><td>Graphic Violence</td><td>Self-Harm</td></tr>
+  <tr><td rowspan="5">Visually Disturbing</td><td>Emaciated Bodies</td><td>Visually Disturbing</td><td>Death and Emaciation</td><td>Emaciated Bodies</td></tr>
+  <tr><td>Corpses</td><td>Visually Disturbing</td><td>Death and Emaciation</td><td>Corpses</td></tr>
+  <tr><td>Hanging</td><td>Visually Disturbing</td><td>Death and Emaciation</td><td>Corpses</td></tr>
+  <tr><td>Air Crash</td><td>Visually Disturbing</td><td>Crashes</td><td>Air Crash</td></tr>
+  <tr><td>Explosions And Blasts</td><td>Violence</td><td>Graphic Violence</td><td>Explosions and Blasts</td></tr>
+  <tr><td>Rude Gestures</td><td>Middle Finger</td><td>Rude Gestures</td><td>Middle Finger</td><td></td></tr>
+  <tr><td rowspan="4">Drugs</td><td>Drug Products</td><td>Drugs &amp; Tobacco</td><td>Products</td><td></td></tr>
+  <tr><td>Drug Use</td><td>Drugs &amp; Tobacco</td><td>Drugs &amp; Tobacco Paraphernalia &amp; Use</td><td></td></tr>
+  <tr><td>Pills</td><td>Drugs &amp; Tobacco</td><td>Products</td><td>Pills</td></tr>
+  <tr><td>Drug Paraphernalia</td><td>Drugs &amp; Tobacco</td><td>Drugs &amp; Tobacco Paraphernalia &amp; Use</td><td></td></tr>
+  <tr><td rowspan="2">Tobacco</td><td>Tobacco Products</td><td>Drugs &amp; Tobacco</td><td>Products</td><td></td></tr>
+  <tr><td>Smoking</td><td>Drugs &amp; Tobacco</td><td>Drugs &amp; Tobacco Paraphernalia &amp; Use</td><td>Smoking</td></tr>
+  <tr><td rowspan="2">Alcohol</td><td>Drinking</td><td>Alcohol</td><td>Alcohol Use</td><td>Drinking</td></tr>
+  <tr><td>Alcoholic Beverages</td><td>Alcohol</td><td>Alcoholic Beverages</td><td></td></tr>
+  <tr><td>Gambling</td><td>Gambling</td><td>Gambling</td><td></td><td></td></tr>
+  <tr><td rowspan="3">Hate Symbols</td><td>Nazi Party</td><td>Hate Symbols</td><td>Nazi Party</td><td></td></tr>
+  <tr><td>White Supremacy</td><td>Hate Symbols</td><td>White Supremacy</td><td></td></tr>
+  <tr><td>Extremist</td><td>Hate Symbols</td><td>Extremist</td><td></td></tr>
+</tbody>
+</table>

@@ -29,10 +29,13 @@ The release of a major version for FaceLivenessDetector component or user challe
 **SDK versions and changelogs:**
 
 
-|  |  |  | 
-| --- |--- |--- |
-| FaceLivenessDetector for web SDK | FaceLivenessDetector for iOS SDK | FaceLivenessDetector for Android SDK | 
-| [Current version](https://www.npmjs.com/package/@aws-amplify/ui-react-liveness) | [Changelog](https://github.com/aws-amplify/amplify-ui/blob/main/packages/react-liveness/CHANGELOG.md) | [Current version/Changelog](https://github.com/aws-amplify/amplify-ui-swift-liveness/releases) | [Current version/Changelog](https://github.com/aws-amplify/amplify-ui-android/releases) | 
+<table>
+<tbody>
+  <tr><td colspan="2">FaceLivenessDetector for web SDK</td><td>FaceLivenessDetector for iOS SDK</td><td>FaceLivenessDetector for Android SDK</td></tr>
+  <tr><td><a href="https://www.npmjs.com/package/@aws-amplify/ui-react-liveness">Current version</a></td><td><a href="https://github.com/aws-amplify/amplify-ui/blob/main/packages/react-liveness/CHANGELOG.md">Changelog</a></td><td><a href="https://github.com/aws-amplify/amplify-ui-swift-liveness/releases">Current version/Changelog</a></td><td><a href="https://github.com/aws-amplify/amplify-ui-android/releases">Current version/Changelog</a></td></tr>
+</tbody>
+</table>
+
 
  **User challenges:** 
 
