@@ -23,6 +23,6 @@ framerate conversion is typically used when producing content for devices that u
 
 | Location of Field on Web Interface | Location of Tag in XML | 
 | --- | --- | 
-| Stream – Video > Advanced > Framerate | stream\_assembly/video\_description/{{codec}}/framerate\_numerator<br />stream\_assembly/video\_description/{{codec}}/framerate\_denominator<br />where {{codec}} is one of the following:+ **h264\_settings**<br />+ **vc1\_settings**<br />+ **mpeg2\_settings**<br />+ **h265\_settings**<br />+ **prores\_settings** | 
-| Stream – Video > Advanced > Interpolated | stream\_assembly/video\_description/{{codec}}/interpolate\_frc<br />where {{codec}} is:+ **h264\_settings**<br />+ **vc1\_settings**<br />+ **mpeg2\_settings**<br />+  **h265\_settings**<br />+  **prores\_settings** | 
-| Stream – Video > Advanced > Slow PAL | stream\_assembly/video\_description/{{codec}}/slow\_pal<br />where {{codec}} is:+ **h264\_settings**<br />+  **vc1\_settings**<br />+ **mpeg2\_settings**<br />+ **h265\_settings**<br />+ **prores\_settings** | 
+| Stream – Video > Advanced > Framerate | stream\_assembly/video\_description/{{codec}}/framerate\_numerator<br />stream\_assembly/video\_description/{{codec}}/framerate\_denominator<br />where {{codec}} is one of the following:<br />+ **h264\_settings**<br />+ **vc1\_settings**<br />+ **mpeg2\_settings**<br />+ **h265\_settings**<br />+ **prores\_settings** | 
+| Stream – Video > Advanced > Interpolated | stream\_assembly/video\_description/{{codec}}/interpolate\_frc<br />where {{codec}} is:<br />+ **h264\_settings**<br />+ **vc1\_settings**<br />+ **mpeg2\_settings**<br />+  **h265\_settings**<br />+  **prores\_settings** | 
+| Stream – Video > Advanced > Slow PAL | stream\_assembly/video\_description/{{codec}}/slow\_pal<br />where {{codec}} is:<br />+ **h264\_settings**<br />+  **vc1\_settings**<br />+ **mpeg2\_settings**<br />+ **h265\_settings**<br />+ **prores\_settings** | 

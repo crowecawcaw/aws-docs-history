@@ -14,7 +14,9 @@ The input has embedded captions in English and Spanish. You want to produce HLS 
 ![Diagram showing input captions in Embedded English and French flowing to output captions and Output 1 HLS.](https://docs.aws.amazon.com/elemental-server/latest/ug/images/example-one-to-one-1.png)
 
 
-This example illustrates two important features of an embedded-to-embedded workflow. First, you do not create separate caption selectors; all of the languages are all automatically included. Secondly, if you are outputting to HLS, there is an opportunity to specify the languages and the order in which they appear.<a name="setup-2"></a>
+This example illustrates two important features of an embedded-to-embedded workflow. First, you do not create separate caption selectors; all of the languages are all automatically included. Secondly, if you are outputting to HLS, there is an opportunity to specify the languages and the order in which they appear.
+
+<a name="setup-2"></a>
 
 # To set up a job for this example
 <a name="setup-2"></a>

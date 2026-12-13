@@ -24,5 +24,5 @@ This is version 2.18 of the AWS Elemental Server documentation. This is the late
 
 | Location of Field on Web Interface | Location of Tag in XML | 
 | --- | --- | 
-| Streams – Video > Advanced > Passes | stream\_assembly/video\_description/{{codec}}/passes<br />where {{codec}} is one of the following:+  **h264\_settings** <br />+  **vc1\_settings** <br />+  **mpeg2\_settings** <br />+  **h265\_settings**  | 
-| Streams – Video > Advanced > Lookahead | stream\_assembly/video\_description/{{codec}}/look\_ahead\_rate\_control<br />where {{codec}} is one of the following:+  **h264\_settings** <br />+  **vc1\_settings** <br />+  **mpeg2\_settings** <br />+  **h265\_settings**  | 
+| Streams – Video > Advanced > Passes | stream\_assembly/video\_description/{{codec}}/passes<br />where {{codec}} is one of the following:<br />+  **h264\_settings** <br />+  **vc1\_settings** <br />+  **mpeg2\_settings** <br />+  **h265\_settings**  | 
+| Streams – Video > Advanced > Lookahead | stream\_assembly/video\_description/{{codec}}/look\_ahead\_rate\_control<br />where {{codec}} is one of the following:<br />+  **h264\_settings** <br />+  **vc1\_settings** <br />+  **mpeg2\_settings** <br />+  **h265\_settings**  | 

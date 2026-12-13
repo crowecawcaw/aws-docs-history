@@ -12,6 +12,8 @@ These examples show how to set up captions for streaming, adaptive bitrate (ABR)
 In this example, there are three video/audio streams – one for low-resolution video, one for medium, and one for high. There is one output captions (English and Spanish embedded) that is associated with all three video/audio streams.
 
 ![Diagram showing input captions flowing to output captions and three video streams with audio.](https://docs.aws.amazon.com/elemental-server/latest/ug/images/procedure-a-1.png)
+
+
 <a name="setup-with-procedure-a-captions"></a>
 
 # To set up a streaming output with captions that are not sidecar
@@ -55,7 +57,9 @@ Follow these steps if the captions are embedded in the video or are a captions o
 ## Example: ABR Package with Sidecar Output Captions
 <a name="setup-for-other-caption-formats"></a>
 
-For sidecar output formats, the setup is similar. The only real difference is that each stream may contain more than one captions tab – for example, one for English, one for Spanish, one for Portuguese.<a name="setup-with-procedure-b-captions"></a>
+For sidecar output formats, the setup is similar. The only real difference is that each stream may contain more than one captions tab – for example, one for English, one for Spanish, one for Portuguese.
+
+<a name="setup-with-procedure-b-captions"></a>
 
 # To set up a streaming output with sidecar captions
 <a name="setup-with-procedure-b-captions"></a>

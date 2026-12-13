@@ -12,6 +12,8 @@ The input is set up with one format of captions and two or more languages. You w
 The input has TTML captions in Spanish and Portuguese. You want to produce a DASH output and an MSS output. You want the DASH output to include the TTML captions in both Spanish and Portuguese and the MSS output to also include the TTML captions in both Spanish and Portuguese.
 
 ![Diagram showing input captions flowing to output captions, then to DASH and MSS outputs.](https://docs.aws.amazon.com/elemental-server/latest/ug/images/example-one-to-several-1.png)
+
+
 <a name="setup-3"></a>
 
 # To set up a job for this example

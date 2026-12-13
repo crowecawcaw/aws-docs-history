@@ -16,7 +16,9 @@ For example, the input has SRT captions in Czech and Polish. You want to produce
 
 This example illustrates an important feature of setting up streams. The two output captions are TTML and WebVTT. WebVTT cannot be associated with the DASH output, which means that the stream that holds the WebVTT captions cannot be associated with the DASH output. This means that you must create two separate streams – one for the video, audio and captions (TTML) for DASH, another for the video, audio and captions (WebVTT) for HLS.
 
-It looks like this means that the video is being encoded twice – an expensive operation. But that is not true. So long as the video and audio are set up to be identical in both streams, the encoder only encodes the video and audio once in the job. The source captions are, of course, processed twice.<a name="setup-4"></a>
+It looks like this means that the video is being encoded twice – an expensive operation. But that is not true. So long as the video and audio are set up to be identical in both streams, the encoder only encodes the video and audio once in the job. The source captions are, of course, processed twice.
+
+<a name="setup-4"></a>
 
 # To set up a job for this example
 <a name="setup-4"></a>

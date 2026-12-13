@@ -7,7 +7,9 @@ This is version 2.18 of the AWS Elemental Server documentation. This is the late
 The following lists show supported input and output captions types. The table at the end of this topic provides definitions for each of these captions types.
 
 **Note**  
-Support for an input format and support for an output format doesn't mean that AWS Elemental Server supports *conversion from* a particular input format to a particular output format. For that information, see the **Reference** tab of the documentation on the web interface of your appliance. To go to the documentation, choose the **Support** tab at the top of the interface.<a name="supported-caption-input"></a>
+Support for an input format and support for an output format doesn't mean that AWS Elemental Server supports *conversion from* a particular input format to a particular output format. For that information, see the **Reference** tab of the documentation on the web interface of your appliance. To go to the documentation, choose the **Support** tab at the top of the interface.
+
+<a name="supported-caption-input"></a>
 
 **Supported Input Caption Formats**
 + Ancillary data
@@ -20,7 +22,9 @@ Support for an input format and support for an output format doesn't mean that A
 + SCTE-27
 + SMI
 + SRT
-+ STL<a name="supported-caption-output"></a>
++ STL
+
+<a name="supported-caption-output"></a>
 
 **Supported Output Caption Formats**
 + Ancillary\+Embedded

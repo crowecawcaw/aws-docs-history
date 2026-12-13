@@ -9,7 +9,9 @@ The Extended Data Services (XDS or EDS) standard is part of EIA-608 and allows f
 If your content includes 608 XDS data, you can set up to include it or strip it from the output. 
 
 **Note**  
-The data is global – it is either included in every output and stream (even those streams that do not include captions) or it is excluded in every output and stream.<a name="extract-data-from-input-608-xds"></a>
+The data is global – it is either included in every output and stream (even those streams that do not include captions) or it is excluded in every output and stream.
+
+<a name="extract-data-from-input-608-xds"></a>
 
 # Extracting Data from Input
 <a name="extract-data-from-input-608-xds"></a>
@@ -22,7 +24,9 @@ The data is global – it is either included in every output and stream (even th
 
    You only need to create one Caption Selector for 608 XDS data, regardless of the number of outputs you are creating.
 
-1.  If you also want to extract regular captions, create more Caption Selectors according to the regular procedure as described in [Creating Input Captions Selectors](create-input-caption-selectors.md). <a name="including-data-in-output-608-xds"></a>
+1.  If you also want to extract regular captions, create more Caption Selectors according to the regular procedure as described in [Creating Input Captions Selectors](create-input-caption-selectors.md). 
+
+<a name="including-data-in-output-608-xds"></a>
 
 # Including Data in Output
 <a name="including-data-in-output-608-xds"></a>

@@ -12,6 +12,8 @@ The input is set up with one format of captions and two or more languages. You w
 The input has SRT captions in German and French. You want to convert the captions to TTML and include these captions in both languages in a DASH output. 
 
 ![Workflow diagram showing SRT German and French inputs converting to TTML outputs for DASH.](https://docs.aws.amazon.com/elemental-server/latest/ug/images/example-easy-workflow-1.png)
+
+
 <a name="setup-1"></a>
 
 # To set up a job for this example

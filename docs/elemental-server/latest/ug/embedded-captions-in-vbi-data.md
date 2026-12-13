@@ -7,7 +7,9 @@ This is version 2.18 of the AWS Elemental Server documentation. This is the late
 Read this section if all three of the following apply:
 + You are extracting embedded captions from the input and using embedded captions in the output.
 +  The input includes VBI data, and
-+  You want to include all that data in the output. <a name="captions-in-vbi-data"></a>
++  You want to include all that data in the output. 
+
+<a name="captions-in-vbi-data"></a>
 
 # Captions in VBI Data
 <a name="captions-in-vbi-data"></a>

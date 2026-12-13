@@ -28,7 +28,7 @@ These fields work with the Rate Control Mode field, which is discussed in [Encod
 
 | Location of Field on Web Interface | Location of Tag in XML | 
 | --- | --- | 
-| Streams – Video > Advanced > Bitrate | stream\_assembly/video\_description/{{codec}}/bitrate<br />where {{codec}} is one of the following:+  **h264\_settings** <br />+  **vc1\_settings** <br />+  **mpeg2\_settings** <br />+  **h265\_settings**  | 
-|  <br />Streams – Video > Advanced > Buffer Size | stream\_assembly/video\_description/{{codec}}/buf\_size<br />where {{codec}} is one of the following:+  **h264\_settings** <br />+  **vc1\_settings** <br />+  **mpeg2\_settings** <br />+  **h265\_settings**  | 
-| Streams – Video > Advanced > Max Bitrate | stream\_assembly/video\_description/{{codec}}/max\_bitrate<br />where {{codec}} is one of the following:+  **h264\_settings** <br />+  **vc1\_settings** <br />+  **mpeg2\_settings** <br />+  **h265\_settings**  | 
-| Streams – Video > Advanced > Initial Buffer Fill | stream\_assembly/video\_description/{{codec}}/buf\_fill\_pct<br />where {{codec}} is one of the following:+  **h264\_settings** <br />+  **vc1\_settings** <br />+  **mpeg2\_settings** <br />+  **h265\_settings**  | 
+| Streams – Video > Advanced > Bitrate | stream\_assembly/video\_description/{{codec}}/bitrate<br />where {{codec}} is one of the following:<br />+  **h264\_settings** <br />+  **vc1\_settings** <br />+  **mpeg2\_settings** <br />+  **h265\_settings**  | 
+|  <br />Streams – Video > Advanced > Buffer Size | stream\_assembly/video\_description/{{codec}}/buf\_size<br />where {{codec}} is one of the following:<br />+  **h264\_settings** <br />+  **vc1\_settings** <br />+  **mpeg2\_settings** <br />+  **h265\_settings**  | 
+| Streams – Video > Advanced > Max Bitrate | stream\_assembly/video\_description/{{codec}}/max\_bitrate<br />where {{codec}} is one of the following:<br />+  **h264\_settings** <br />+  **vc1\_settings** <br />+  **mpeg2\_settings** <br />+  **h265\_settings**  | 
+| Streams – Video > Advanced > Initial Buffer Fill | stream\_assembly/video\_description/{{codec}}/buf\_fill\_pct<br />where {{codec}} is one of the following:<br />+  **h264\_settings** <br />+  **vc1\_settings** <br />+  **mpeg2\_settings** <br />+  **h265\_settings**  | 
