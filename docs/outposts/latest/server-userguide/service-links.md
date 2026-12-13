@@ -20,7 +20,9 @@ Note the following:
 + The traffic that goes from an instance in Outposts to an instance in the Region has an MTU of 1300 bytes, which is lower than the required MTU of 1500 bytes due to packet overheads.
 
 ## Service link bandwidth recommendations
-<a name="sl-bandwidth-recommendations"></a><a name="region-bw-rec"></a>
+<a name="sl-bandwidth-recommendations"></a>
+
+<a name="region-bw-rec"></a>
 
 For an optimal experience and resiliency, AWS requires that you use redundant connectivity of at least 500 Mbps and a maximum of 175 ms round trip latency for the service link connection to the AWS Region. The maximum utilization for each Outposts server is 500 Mbps. To increase the connection speed, use multiple Outposts servers. For example, if you have three AWS Outposts servers, the maximum connection speed increases to 1.5 Gbps (1,500 Mbps). For more information, see [Service link traffic for servers](https://docs.aws.amazon.com/outposts/latest/server-userguide/local-server.html#lni-sl).
 
