@@ -55,8 +55,8 @@ The request requires the following parameters: `Tileset`, `X`, `Y`, and `Z` to i
 ## Understand the response
 <a name="tiles-understand-the-response"></a>
 
-The response includes headers such as `CacheControl`, `ContentType`, and `ETag`, and contains the map tile data as a binary blob in MVT format. These headers manage cache control, provide content format details, and version control for tiles.
-+ **`CacheControl`**: Controls client-side caching for the map tile.
+The response includes the `ContentType` header and contains the map tile data as a binary blob in Mapbox Vector Tile (MVT) format.
++ **`CacheControl`**: Not supported for this operation. The response doesn't include this header.
 + **`ContentType`**: Specifies the format of the tile data.
-+ **`ETag`**: Provides a version identifier for the tile.
++ **`ETag`**: Not supported for this operation. The response doesn't include this header.
 + **`Blob`**: Contains the vector tile data in MVT format.

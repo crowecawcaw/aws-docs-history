@@ -12,11 +12,11 @@ Amazon Location Service APIs have default quotas. You can increase quotas using 
 
 | API Name | Default | Max Adjustable Limit | More than Adjustable Max Limit | 
 | --- | --- | --- | --- | 
-| [Calculate routes](calculate-routes.md) | 20 | 40 | Request on [service quota console](https://console.aws.amazon.com/servicequotas/home#!/services/geo/quotas) or contact support team | 
-| [Calculate isolines](calculate-isolines.md) | 20 | 40 | Request on [service quota console](https://console.aws.amazon.com/servicequotas/home#!/services/geo/quotas) or contact support team | 
-| [Snap to Roads](snap-to-roads.md) | 20 | 40 | Request on [service quota console](https://console.aws.amazon.com/servicequotas/home#!/services/geo/quotas) or contact support team | 
-| [Calculate route matrix](calculate-route-matrix.md) | 5 | 10 | Request on [service quota console](https://console.aws.amazon.com/servicequotas/home#!/services/geo/quotas) or contact support team | 
-| [Optimize waypoints](actions-optimize-waypoints.md) | 5 | 10 | Request on [service quota console](https://console.aws.amazon.com/servicequotas/home#!/services/geo/quotas) or contact support team | 
+| [Calculate routes](calculate-routes.md) |  100  | 2x the default | Request on [service quota console](https://console.aws.amazon.com/servicequotas/home#!/services/geo/quotas) or contact support team | 
+| [Calculate isolines](calculate-isolines.md) |  20  | 2x the default | Request on [service quota console](https://console.aws.amazon.com/servicequotas/home#!/services/geo/quotas) or contact support team | 
+| [Snap to Roads](snap-to-roads.md) |  20  | 2x the default | Request on [service quota console](https://console.aws.amazon.com/servicequotas/home#!/services/geo/quotas) or contact support team | 
+| [Calculate route matrix](calculate-route-matrix.md) |  100  | 2x the default | Request on [service quota console](https://console.aws.amazon.com/servicequotas/home#!/services/geo/quotas) or contact support team | 
+| [Optimize waypoints](actions-optimize-waypoints.md) |  5  | 2x the default | Request on [service quota console](https://console.aws.amazon.com/servicequotas/home#!/services/geo/quotas) or contact support team | 
 
 ## Other Usage Limits
 <a name="other-usage-limits"></a>

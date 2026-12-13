@@ -13,17 +13,17 @@ For more information, see [GetStaticMap](https://docs.aws.amazon.com/location/la
 <a name="customizing-static-maps-position"></a>
 
 The position allows you to define the center and boundaries of the map. You can control the map's focus by setting the center coordinates, a bounding box, or using a zoom level to determine how much area to display. To learn how it works, see [How to get a static map of a specific position](get-static-map-specific-position.md).
-+ `Center`: Defines the center point of the map using longitude and latitude coordinates.
-+ `Radius`: Specifies the radius (distance from the center) that will be displayed on the static map.
++ **`Center`**: Defines the center point of the map using longitude and latitude coordinates.
++ **`Radius`**: Specifies the radius (distance from the center) that will be displayed on the static map.
 + `Bounding Box`: Defines a rectangular area of the map, set by providing the coordinates of the top-left and bottom-right corners.
-+ `Zoom`: Controls the zoom level of the map. Higher zoom levels show more detail in a smaller area, while lower zoom levels show less detail over a larger area.
++ **`Zoom`**: Controls the zoom level of the map. Higher zoom levels show more detail in a smaller area, while lower zoom levels show less detail over a larger area.
 
 ## Dimension and quality
 <a name="customizing-static-maps-dimension-quality"></a>
 
 You can customize the size and visual quality of the static map by defining its dimensions (height and width) and adding padding for better presentation of markers and other elements. To learn how it works, see [How to get a static map of a specific dimension](get-static-map-specific-dimension.md).
 + `Height and Width`: Specifies the size of the static map image by defining its height and width in pixels.
-+ `Padding`: Adds extra space around the edges of the map, allowing for better visualization when placing markers, lines, or shapes.
++ **`Padding`**: Adds extra space around the edges of the map, allowing for better visualization when placing markers, lines, or shapes.
 
 ## Scale
 <a name="customizing-static-maps-scale"></a>

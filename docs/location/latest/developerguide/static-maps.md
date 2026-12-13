@@ -23,17 +23,17 @@ For example requests, responses, cURL, and CLI commands for this API, see [How t
 <a name="static-maps-understanding-request"></a>
 
 The request includes optional URI parameters, like `BoundedPositions`, `BoundingBox`, and `Center`, among others, to define the visible area and overlays of the map. The parameters `Height` and `Width` are required for defining the image size. To learn more, see [Customize static maps](customizing-static-maps.md) and [Overlay on the static map](overlaying-static-map.md).
-+ `BoundedPositions`: Coordinates to encompass in the image.
-+ `BoundingBox`: Coordinates defining the south-west and north-east edges of the map.
-+ `Height`: Specifies the height of the image.
-+ `Width`: Specifies the width of the image.
-+ `GeoJsonOverlay`: A valid GeoJSON object for adding overlays.
++ **`BoundedPositions`**: Coordinates to encompass in the image.
++ **`BoundingBox`**: Coordinates defining the south-west and north-east edges of the map.
++ **`Height`**: Specifies the height of the image.
++ **`Width`**: Specifies the width of the image.
++ **`GeoJsonOverlay`**: A valid GeoJSON object for adding overlays.
 
 ## Understand the response
 <a name="static-maps-understanding-response"></a>
 
-The response contains headers like `CacheControl`, `ContentType`, and `ETag`, and returns the static map as a binary blob in either JPEG or PNG format. The headers provide metadata like cache control, content type, and version for static images.
-+ `CacheControl`: Specifies caching configurations for the map image.
-+ `ContentType`: Indicates the format of the map image (JPEG or PNG).
-+ `ETag`: An identifier for the version of the static map image.
-+ `Blob`: Represents the map image in either JPEG or PNG format.
+The response includes the `ContentType` header and returns the static map as a binary blob in either JPEG or PNG format.
++ **`CacheControl`**: Not supported for this operation. The response doesn't include this header.
++ **`ContentType`**: Indicates the format of the map image (JPEG or PNG).
++ **`ETag`**: Not supported for this operation. The response doesn't include this header.
++ **`Blob`**: Represents the map image in either JPEG or PNG format.

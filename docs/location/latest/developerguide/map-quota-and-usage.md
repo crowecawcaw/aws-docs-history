@@ -19,7 +19,7 @@ There are no direct charges for quota increase requests, but higher usage levels
 
 | API name | Default | Max adjustable limit | More than Adjustable Max limit | 
 | --- | --- | --- | --- | 
-| `GetTiles` | 2000 | 4000 | Request on [service quota console](https://console.aws.amazon.com/servicequotas/home#!/services/geo/quotas) or contact support team | 
+| `GetTiles` |  5,000  | 2x the default | Request on [service quota console](https://console.aws.amazon.com/servicequotas/home#!/services/geo/quotas) or contact support team | 
 
 ### Static map
 <a name="static-map-quota"></a>
@@ -27,7 +27,7 @@ There are no direct charges for quota increase requests, but higher usage levels
 
 | API name | Default | Max adjustable limit | More than Adjustable Max limit | 
 | --- | --- | --- | --- | 
-| `GetStaticMap` | 50 | 100 | Request on [service quota console](https://console.aws.amazon.com/servicequotas/home#!/services/geo/quotas) or contact support team | 
+| `GetStaticMap` |  500  | 2x the default | Request on [service quota console](https://console.aws.amazon.com/servicequotas/home#!/services/geo/quotas) or contact support team | 
 
 ## Usage limits
 <a name="other-usage-limits"></a>

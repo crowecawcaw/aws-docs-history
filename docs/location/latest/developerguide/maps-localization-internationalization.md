@@ -39,7 +39,7 @@ The following table lists the political view values that are currently available
 | `CYP` | Cyprus's view on Northern Cyprus | 
 | `EGY` | Egypt's view on Bir Tawil | 
 | `GEO` | Georgia's view on Abkhazia and South Ossetia | 
-| `GRC` | Greece's view on the Aegean Sea and Eastern Mediterranean | 
+| `GRC` | Greece's view on the Aegean Sea islands | 
 | `IND` | India's view on Gilgit-Baltistan | 
 | `ISR` | Israel's view on the West Bank and Gaza Strip | 
 | `KEN` | Kenya's view on the Ilemi Triangle | 

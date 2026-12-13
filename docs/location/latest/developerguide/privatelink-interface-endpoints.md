@@ -41,7 +41,9 @@ AWS PrivateLink for Amazon Location Service doesn't support the following:
 + Private and Hybrid Domain Name System (DNS) services
 
 Amazon VPC endpoints:
-+ Don't support [Amazon Location Service Maps API](https://docs.aws.amazon.com/location/latest/APIReference/API_Operations_Amazon_Location_Service_Maps_V2.html) operations, including: `GetGlyphs`, `GetSprites`, and `GetStyleDescriptor`
++ Partially support [Amazon Location Service Maps API](https://docs.aws.amazon.com/location/latest/APIReference/API_Operations_Amazon_Location_Service_Maps_V2.html) operations. You can call `GetTile` through a VPC endpoint, but not `GetGlyphs`, `GetSprites`, or `GetStyleDescriptor`. These three operations return static map assets (fonts, icons, and style definitions). To render maps in an application that uses a VPC endpoint, use one of the following approaches:
+  + **Bundle the assets with your application** – Package the fonts, icons, and style definitions with your client application. Your application then sends only `GetTile` requests, which go through the VPC endpoint.
+  + **Split traffic between the VPC endpoint and the public endpoint** – Send `GetTile` requests through the VPC endpoint, and send `GetGlyphs`, `GetSprites`, and `GetStyleDescriptor` requests to the public Amazon Location endpoint as unsigned requests. These three operations don't require authentication. This approach requires your application to have internet access to the public endpoint.
 + Don't support cross-region requests. Ensure that you create your endpoint in the same region where you plan to issue your API calls to Amazon Location Service.
 + Only support Amazon-provided DNS through Amazon Route 53. If you want to use your own DNS, use conditional DNS forwarding. For more information, see [DHCP Options Sets](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_DHCP_Options.html) in the *Amazon VPC User Guide*. 
 + Must allow incoming connections on port 443 from the private subnet of the VPC through the security group attached to the VPC endpoint
