@@ -30,7 +30,7 @@ Process events represent information associated with the processes running on Am
 | Process Environment Variable | The environment variable made available to the process. Only `LD_PRELOAD` and `LD_LIBRARY_PATH` get collected. | 
 | Process Present Working Directory (PWD) | Present working directory of the process. | 
 | Parent process | Process details of the parent process. A parent process is a process that created the observed process. | 
-| Command Line Arguments<br />Presently, this field is limited to specific agent versions corresponding to the resource type:+  Fargate (Amazon ECS only) with GuardDuty security agent v1.0.0 and above. <br />+  Amazon EC2 instances with GuardDuty security agent v1.0.0 and above. <br />+  Amazon EKS clusters with security agent v1.4.0 and above. <br />For more information, see [GuardDuty security agent release versions](runtime-monitoring-agent-release-history.md). | Command-line arguments provided at the time of process execution. This field might contain sensitive customer data.  | 
+| Command Line Arguments<br />Presently, this field is limited to specific agent versions corresponding to the resource type:<br />+  Fargate (Amazon ECS only) with GuardDuty security agent v1.0.0 and above. <br />+  Amazon EC2 instances with GuardDuty security agent v1.0.0 and above. <br />+  Amazon EKS clusters with security agent v1.4.0 and above. <br />For more information, see [GuardDuty security agent release versions](runtime-monitoring-agent-release-history.md). | Command-line arguments provided at the time of process execution. This field might contain sensitive customer data.  | 
 
 ## Container events
 <a name="eks-runtime-container-events"></a>

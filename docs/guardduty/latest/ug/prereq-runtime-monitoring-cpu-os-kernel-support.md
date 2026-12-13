@@ -22,7 +22,7 @@ The following table shows the OS distributions and kernel versions that have bee
 | Rocky Linux 9.5, 10.1 | 5.14, 6.12 | 
 | Alma Linux 9, 10 | 5.14, 6.12 | 
 | SUSE Linux Enterprise Server 16 | 6.12 | 
-| Bottlerocket | 5.4<sup>[4](#cok-kernel-5-10)</sup>, 5.10<sup>[4](#cok-kernel-5-10)</sup>, 5.15, 6.1, 6.18 | 
+| Bottlerocket | 5.4<sup>[4](#cok-kernel-5-10)</sup>, 5.10<sup>[4](#cok-kernel-5-10)</sup>, 5.15, 6.1, 6.12, 6.18 | 
 
 1. <a name="cok-graviton-2-support"></a>Runtime Monitoring doesn't support the first generation Graviton instance such as A1 instance types.
 

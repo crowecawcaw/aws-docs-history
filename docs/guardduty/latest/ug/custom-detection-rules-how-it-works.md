@@ -52,3 +52,8 @@ Redaction can also make a rule match one request but not another that had the sa
 
 **Note**  
 Custom Detection Rules are a detection capability, not a complete audit record. To confirm whether a specific API call occurred in your account, review the event in AWS CloudTrail. For more information, see [Viewing events with AWS CloudTrail Event history](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html).
+
+## Pricing
+<a name="custom-detection-rules-how-it-works-pricing"></a>
+
+Custom Detection Rules do not incur an additional charge. The rules evaluate events that GuardDuty already analyzes as part of foundational threat detection and the protection plans that you enable, such as Runtime Monitoring. Dry run mode emits Amazon CloudWatch metrics, and standard Amazon CloudWatch charges might apply. For more information, see [Amazon GuardDuty pricing](https://aws.amazon.com/guardduty/pricing/).

@@ -53,7 +53,7 @@ Delete an organization configuration
 Run [DeleteCustomDetectionRuleOrgConfiguration](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_DeleteCustomDetectionRuleOrgConfiguration.html) to remove the organization configuration. Because a rule can hold one configuration per mode, `mode` selects which one to remove; the other is left in place.
 
 **Note**  
-Deleting an organization configuration does not cascade-delete the existing member account associations. The rule stays enabled in the member accounts where GuardDuty already applied it.
+Deleting an organization configuration does not cascade-delete the existing member account associations. The rule stays enabled in the member accounts where GuardDuty already applied it. For information about turning off the rule in member accounts, see [Turning off a rule in member accounts](#custom-detection-rules-multi-account-turn-off).
 
 ------
 
@@ -120,4 +120,70 @@ for RULE in $(aws guardduty list-custom-detection-rules \
         --rule-id "$RULE" \
         --mode LIVE
 done
+```
+
+## Turning off a rule in member accounts
+<a name="custom-detection-rules-multi-account-turn-off"></a>
+
+When you delete an organization configuration, GuardDuty keeps the rule associations in member accounts so that their rule state is preserved. To turn off a rule in member accounts, move the rule to dry run mode across the organization. In dry run mode, the rule no longer generates findings, and the member account associations expire with the dry run configuration, 14 days after you create or last update it.
+
+**To turn off a rule in member accounts**
+
+1. If the rule has a live organization configuration, delete it. In the following command, replace {{rule-id}} with the ID of the rule.
+
+   ```
+   aws guardduty delete-custom-detection-rule-org-configuration \
+       --rule-id {{rule-id}} \
+       --mode LIVE
+   ```
+
+1. Create a dry run organization configuration that targets the entire organization. Omit both `--include-account-ids` and `--exclude-account-ids`. In the following command, replace {{rule-id}} with the ID of the rule.
+
+   ```
+   aws guardduty create-custom-detection-rule-org-configuration \
+       --rule-id {{rule-id}} \
+       --mode DRY_RUN
+   ```
+
+1. Check the status of the dry run organization configuration, and wait until it changes from `PROCESSING` to `ACTIVE`. This can take several minutes. In the following command, replace {{rule-id}} with the ID of the rule.
+
+   ```
+   aws guardduty get-custom-detection-rule-org-configuration \
+       --rule-id {{rule-id}} \
+       --mode DRY_RUN \
+       --query 'Configuration.Status'
+   ```
+
+1. (Optional) Update the dry run organization configuration to include only your own account. GuardDuty then removes the associations from all other member accounts right away. In the following command, replace {{rule-id}} with the ID of the rule, and {{administrator-account-id}} with the ID of the delegated GuardDuty administrator account.
+
+   ```
+   aws guardduty update-custom-detection-rule-org-configuration \
+       --rule-id {{rule-id}} \
+       --mode DRY_RUN \
+       --include-account-ids {{administrator-account-id}}
+   ```
+
+When the status is `ACTIVE`, the rule runs in dry run mode in every targeted member account and no longer generates findings. You don't need to delete the dry run configuration. It expires on its own.
+
+To turn off several rules, complete these steps for each rule. In the following AWS CLI loop, replace {{rule-id-1}} and {{rule-id-2}} with the IDs of the rules. For each rule, the loop deletes the live organization configuration and creates a whole-organization dry run configuration.
+
+```
+for RULE in {{rule-id-1}} {{rule-id-2}}; do
+    aws guardduty delete-custom-detection-rule-org-configuration \
+        --rule-id "$RULE" \
+        --mode LIVE
+    aws guardduty create-custom-detection-rule-org-configuration \
+        --rule-id "$RULE" \
+        --mode DRY_RUN
+done
+```
+
+**Tip**  
+To turn off a rule for specific member accounts only, update its organization configuration so that it no longer targets those accounts. If the configuration targets the entire organization, exclude those accounts. If it uses an include list, remove those accounts from the list. GuardDuty removes the associations from the accounts that the configuration no longer targets. In the following command, replace {{rule-id}} with the ID of the rule, and {{member-account-id}} with the ID of the member account to exclude.  
+
+```
+aws guardduty update-custom-detection-rule-org-configuration \
+    --rule-id {{rule-id}} \
+    --mode LIVE \
+    --exclude-account-ids {{member-account-id}}
 ```

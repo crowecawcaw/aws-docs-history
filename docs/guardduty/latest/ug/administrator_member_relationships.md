@@ -21,34 +21,35 @@ The following table details the relationship between GuardDuty administrator acc
 + **Cells with dash (–)** – Table cells with dash (–) indicate that the account can't perform the listed action.
 
 
-| 
-| 
-| **Action** | **Through AWS Organizations** | **By invitation** | 
-| --- |--- |--- |
-| **Delegated GuardDuty administrator account** | **Associated member account** | **GuardDuty administrator account** | **Associated member account** | 
-| --- |--- |--- |--- |
-| Enable GuardDuty | Any | – | Self | Self | 
-| Enable GuardDuty automatically for the entire organization (ALL, NEW, NONE) | All | – | – | – | 
-| View all Organizations member accounts regardless of GuardDuty status | Any | – | – | – | 
-| Generate sample findings | Self | Self | Self | Self | 
-| View all GuardDuty findings | Any | Self | Any | Self | 
-| Archive GuardDuty findings | Any | – | Any | – | 
-| Apply suppression rules | All | – | All | – | 
-| Create trusted IP list or threat lists | All | – | All | – | 
-| Update trusted IP list or threat lists | All | – | All | – | 
-| Delete trusted IP list or threat lists | All | – | All | – | 
-| Set EventBridge notification frequency | All | – | All | – | 
-| Set Amazon S3 location for exporting findings | All | Self | Self | Self | 
-| Enable one or more optional protection plans for the entire organization (`ALL`, `NEW`, `NONE`)<br />This doesn't include Malware Protection for S3. | All | – | – | – | 
-| Enable any GuardDuty protection plan for individual accounts<br />This doesn't include Malware Protection for EC2 and Malware Protection for S3. | Any | – | Any | – | 
-| Malware Protection for EC2 | Any | – | Self | – | 
-| Malware Protection for EC2 – On-demand malware scan | Any | Self | Self | Self | 
-| Malware Protection for S3 | – | Self | – | Self | 
-| Disassociate a member account | Any\+ | – | Any | – | 
-| Disassociate from an administrator account | – | – | – | Self | 
-| Delete a disassociated member account | Any | – | Any | – | 
-| Suspend GuardDuty | Any\* | – | Any\* | – | 
-| Disable GuardDuty | Any\* | – | Any\* | Self | 
+<table>
+<tbody>
+  <tr><th rowspan="2"><b>Action</b></th><th colspan="2"><b>Through AWS Organizations</b></th><th colspan="2"><b>By invitation</b></th></tr>
+  <tr><th><b>Delegated GuardDuty administrator account</b></th><th><b>Associated member account</b></th><th><b>GuardDuty administrator account</b></th><th><b>Associated member account</b></th></tr>
+  <tr><td>Enable GuardDuty</td><td>Any</td><td>–</td><td>Self</td><td>Self</td></tr>
+  <tr><td>Enable GuardDuty automatically for the entire organization (<code>ALL</code>, <code>NEW</code>, <code>NONE</code>)</td><td>All</td><td>–</td><td>–</td><td>–</td></tr>
+  <tr><td>View all Organizations member accounts regardless of GuardDuty status</td><td>Any</td><td>–</td><td>–</td><td>–</td></tr>
+  <tr><td>Generate sample findings</td><td>Self</td><td>Self</td><td>Self</td><td>Self</td></tr>
+  <tr><td>View all GuardDuty findings</td><td>Any</td><td>Self</td><td>Any</td><td>Self</td></tr>
+  <tr><td>Archive GuardDuty findings</td><td>Any</td><td>–</td><td>Any</td><td>–</td></tr>
+  <tr><td>Apply suppression rules</td><td>All</td><td>–</td><td>All</td><td>–</td></tr>
+  <tr><td>Create trusted IP list or threat lists</td><td>All</td><td>–</td><td>All</td><td>–</td></tr>
+  <tr><td>Update trusted IP list or threat lists</td><td>All</td><td>–</td><td>All</td><td>–</td></tr>
+  <tr><td>Delete trusted IP list or threat lists</td><td>All</td><td>–</td><td>All</td><td>–</td></tr>
+  <tr><td>Set EventBridge notification frequency</td><td>All</td><td>–</td><td>All</td><td>–</td></tr>
+  <tr><td>Set Amazon S3 location for exporting findings</td><td>All</td><td>Self</td><td>Self</td><td>Self</td></tr>
+  <tr><td>Enable one or more optional protection plans for the entire organization (<code>ALL</code>, <code>NEW</code>, <code>NONE</code>)<br />This doesn't include Malware Protection for S3.</td><td>All</td><td>–</td><td>–</td><td>–</td></tr>
+  <tr><td>Enable any GuardDuty protection plan for individual accounts<br />This doesn't include Malware Protection for EC2 and Malware Protection for S3.</td><td>Any</td><td>–</td><td>Any</td><td>–</td></tr>
+  <tr><td>Malware Protection for EC2</td><td>Any</td><td>–</td><td>Self</td><td>–</td></tr>
+  <tr><td>Malware Protection for EC2 – On-demand malware scan</td><td>Any</td><td>Self</td><td>Self</td><td>Self</td></tr>
+  <tr><td>Malware Protection for S3</td><td>–</td><td>Self</td><td>–</td><td>Self</td></tr>
+  <tr><td>Disassociate a member account</td><td>Any<sup>+</sup></td><td>–</td><td>Any</td><td>–</td></tr>
+  <tr><td>Disassociate from an administrator account</td><td>–</td><td>–</td><td>–</td><td>Self</td></tr>
+  <tr><td>Delete a disassociated member account</td><td>Any</td><td>–</td><td>Any</td><td>–</td></tr>
+  <tr><td>Suspend GuardDuty</td><td>Any<sup>*</sup></td><td>–</td><td>Any<sup>*</sup></td><td>–</td></tr>
+  <tr><td>Disable GuardDuty</td><td>Any<sup>*</sup></td><td>–</td><td>Any<sup>*</sup></td><td>Self</td></tr>
+</tbody>
+</table>
+
 
 <sup>\+</sup>Indicates that the delegated GuardDuty administrator account can take this action only if they have not set up the auto-enable preferences to `ALL` the organization members.
 
