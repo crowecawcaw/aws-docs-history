@@ -258,7 +258,9 @@ Here you locate the AWS account in which Nikki will administer Regions, and then
 ## Step 3: Configure and test your SAML connection
 <a name="step3-entra-saml"></a>
 
-In this step, you configure your SAML connection using the AWS IAM Identity Center enterprise application in Microsoft Entra ID together with the external IdP settings in IAM Identity Center.<a name="step3-1"></a>
+In this step, you configure your SAML connection using the AWS IAM Identity Center enterprise application in Microsoft Entra ID together with the external IdP settings in IAM Identity Center.
+
+<a name="step3-1"></a>
 
 ------
 #### [ Step 3.1 > ]
@@ -280,7 +282,9 @@ In this step, you will launch the **Change identity source** wizard from within 
 1. Leave this page open, and move to the next step (**`Step 3.2`**) to configure the AWS IAM Identity Center enterprise application in Microsoft Entra ID. Later, you'll return to this page to complete the process.
 
 ------
-#### [ Step 3.2 > ]<a name="step3-2"></a>
+#### [ Step 3.2 > ]
+
+<a name="step3-2"></a>
 
 **Step 3.2: Configure the AWS IAM Identity Center enterprise application in Microsoft Entra ID**
 
