@@ -120,7 +120,9 @@ These are the minimum permissions required for a Lambda function to interoperate
 
 1. On the **Attach permissions policies** page, select the check box next to **CodePipelineLambdaExecPolicy**, and then choose **Next: Tags**. Choose **Next: Review**.
 
-1. On the **Review** page, in **Role name**, enter the name, and then choose **Create role**.<a name="LambdaSample1"></a>
+1. On the **Review** page, in **Role name**, enter the name, and then choose **Create role**.
+
+<a name="LambdaSample1"></a>
 
 **To create the sample Lambda function to use with CodePipeline**
 

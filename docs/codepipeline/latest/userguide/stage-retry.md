@@ -38,7 +38,9 @@ You can manually retry a failed stage using the console or CLI.
 You can also configure a stage for retry automatically on failure as detailed in [Configure a stage for automatic retry on failure](#stage-retry-auto). 
 
 ### Retry a failed stage manually (console)
-<a name="stage-retry-console"></a><a name="proc-stage-retry-console"></a>
+<a name="stage-retry-console"></a>
+
+<a name="proc-stage-retry-console"></a>
 
 **To retry a failed stage or failed actions in a stage - console**
 

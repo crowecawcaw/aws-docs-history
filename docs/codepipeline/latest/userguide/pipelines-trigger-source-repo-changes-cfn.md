@@ -4,7 +4,9 @@
 
 
 
-To use CloudFormation to create a rule, update your template as shown here.<a name="proc-cfn-event-codecommit"></a>
+To use CloudFormation to create a rule, update your template as shown here.
+
+<a name="proc-cfn-event-codecommit"></a>
 
 **To update your pipeline CloudFormation template and create EventBridge rule**
 
@@ -242,7 +244,9 @@ To use CloudFormation to create a rule, update your template as shown here.<a na
 
 1. Upload the template, and then view the changes listed in CloudFormation. These are the changes to be made to the stack. You should see your new resources in the list. 
 
-1. Choose **Execute**.<a name="proc-cfn-flag-codecommit"></a>
+1. Choose **Execute**.
+
+<a name="proc-cfn-flag-codecommit"></a>
 
 **To edit your pipeline's PollForSourceChanges parameter**
 **Important**  

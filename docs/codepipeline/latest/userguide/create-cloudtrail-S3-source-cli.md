@@ -1,6 +1,7 @@
 
 
 # Create an EventBridge rule for an Amazon S3 source (CLI)
+
 <a name="proc-cli-event-s3-createtrail"></a>
 
 **To create an AWS CloudTrail trail and enable logging**
@@ -43,7 +44,9 @@ For more information, see [Creating a trail with the AWS command line interface]
 
    ```
    aws cloudtrail put-event-selectors --trail-name {{my-trail}} --event-selectors '[{ "ReadWriteType": "WriteOnly", "IncludeManagementEvents":false, "DataResources": [{ "Type": "AWS::S3::Object", "Values": ["arn:aws:s3:::amzn-s3-demo-source-bucket/myFolder/file.zip"] }] }]'
-   ```<a name="proc-cli-event-s3-createrule"></a>
+   ```
+
+<a name="proc-cli-event-s3-createrule"></a>
 
 **To create an EventBridge rule with Amazon S3 as the event source and CodePipeline as the target and apply the permissions policy**
 
@@ -157,7 +160,9 @@ For more information, see [Creating a trail with the AWS command line interface]
            }
        ]
    }
-   ```<a name="proc-cli-flag-s3"></a>
+   ```
+
+<a name="proc-cli-flag-s3"></a>
 
 **To edit your pipeline's PollForSourceChanges parameter**
 **Important**  

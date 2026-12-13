@@ -4,7 +4,9 @@
 
 Call the **put-rule** command, specifying:
 + A name that uniquely identifies the rule you are creating. This name must be unique across all of the pipelines you create with CodePipeline associated with your AWS account.
-+ The event pattern for the source and detail fields used by the rule. For more information, see [Amazon EventBridge and Event Patterns](http://docs.aws.amazon.com/eventbridge/latest/userguide/eb-events.html).<a name="proc-cli-event-codecommit"></a>
++ The event pattern for the source and detail fields used by the rule. For more information, see [Amazon EventBridge and Event Patterns](http://docs.aws.amazon.com/eventbridge/latest/userguide/eb-events.html).
+
+<a name="proc-cli-event-codecommit"></a>
 
 **To create an EventBridge rule with CodeCommit as the event source and CodePipeline as the target**
 
@@ -122,7 +124,9 @@ Call the **put-rule** command, specifying:
            }
        ]
    }
-   ```<a name="proc-cli-flag-codecommit"></a>
+   ```
+
+<a name="proc-cli-flag-codecommit"></a>
 
 **To edit your pipeline's PollForSourceChanges parameter**
 **Important**  

@@ -2,7 +2,9 @@
 
 # Create an EventBridge rule for an Amazon S3 source (CloudFormation template)
 
-To use CloudFormation to create a rule, update your template as shown here.<a name="proc-cfn-event-s3-createrule"></a>
+To use CloudFormation to create a rule, update your template as shown here.
+
+<a name="proc-cfn-event-s3-createrule"></a>
 
 **To create an EventBridge rule with Amazon S3 as the event source and CodePipeline as the target and apply the permissions policy**
 
@@ -273,7 +275,9 @@ To use CloudFormation to create a rule, update your template as shown here.<a na
 
 1. Upload your updated template, and then view the changes listed in CloudFormation. These are the changes that will be made to the stack. You should see your new resources in the list.
 
-1. Choose **Execute**.<a name="proc-cfn-flag-s3"></a>
+1. Choose **Execute**.
+
+<a name="proc-cfn-flag-s3"></a>
 
 **To edit your pipeline's PollForSourceChanges parameter**
 **Important**  
@@ -334,7 +338,9 @@ When you create a pipeline with this method, the `PollForSourceChanges` paramete
     }
   ```
 
-------<a name="proc-cfn-event-s3-createtrail"></a>
+------
+
+<a name="proc-cfn-event-s3-createtrail"></a>
 
 **To create a second template for your Amazon S3 pipeline's CloudTrail resources**
 + In a separate template, under `Resources`, use the `AWS::S3::Bucket`, `AWS::S3::BucketPolicy`, and `AWS::CloudTrail::Trail` CloudFormation resources to provide a simple bucket definition and trail for CloudTrail.

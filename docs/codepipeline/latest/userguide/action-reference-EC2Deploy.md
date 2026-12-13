@@ -199,7 +199,7 @@ The following permissions for logging are included in the above updates for the 
 To view logs in the console using the action details dialog page, the permission to view logs must be added to the console role. For more information, see the console permissions policy example in [Permissions required to view compute logs in the console](security-iam-permissions-console-logs.md).
 
 ### Service role policy permissions for CloudWatch logs
-<a name="w2aac56c13c21c11"></a>
+<a name="w2aac56c13c21b9"></a>
 
 When CodePipeline runs the action, CodePipeline creates a log group using the name of the pipeline as follows. This enables you to scope down permissions to log resources using the pipeline name.
 

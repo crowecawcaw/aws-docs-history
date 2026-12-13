@@ -90,7 +90,9 @@ To build an event-driven pipeline with Amazon S3, you edit the `PollForSourceCha
 
    ```
    aws events put-targets --rule EnabledS3SourceRule --targets Id=codepipeline-AppPipeline,Arn=arn:aws:codepipeline:us-west-2:80398EXAMPLE:TestPipeline
-   ```<a name="proc-cli-flag-s3"></a>
+   ```
+
+<a name="proc-cli-flag-s3"></a>
 
 **To edit your pipeline's PollForSourceChanges parameter**
 **Important**  

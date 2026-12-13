@@ -270,7 +270,9 @@ Follow these steps to edit a pipeline that is using polling (periodic checks) to
 
 To build an event-driven pipeline with CodeCommit, you edit the `PollForSourceChanges` parameter of your pipeline and then create the following resources:
 + EventBridge event
-+ IAM role to allow this event to start your pipeline<a name="proc-cli-flag-codecommit"></a>
++ IAM role to allow this event to start your pipeline
+
+<a name="proc-cli-flag-codecommit"></a>
 
 **To edit your pipeline's PollForSourceChanges parameter**
 **Important**  
@@ -320,7 +322,9 @@ Be sure to include `file://` before the file name. It is required in this comman
 
    This command returns the entire structure of the edited pipeline.
 **Note**  
-The **update-pipeline** command stops the pipeline. If a revision is being run through the pipeline when you run the **update-pipeline** command, that run is stopped. You must manually start the pipeline to run that revision through the updated pipeline. Use the **`start-pipeline-execution`** command to manually start your pipeline.<a name="proc-cli-event-codecommit"></a>
+The **update-pipeline** command stops the pipeline. If a revision is being run through the pipeline when you run the **update-pipeline** command, that run is stopped. You must manually start the pipeline to run that revision through the updated pipeline. Use the **`start-pipeline-execution`** command to manually start your pipeline.
+
+<a name="proc-cli-event-codecommit"></a>
 
 **To create an EventBridge rule with CodeCommit as the event source and CodePipeline as the target**
 
@@ -515,7 +519,9 @@ Resources:
     },
 ```
 
-------<a name="proc-cfn-event-codecommit"></a>
+------
+
+<a name="proc-cfn-event-codecommit"></a>
 
 **To update your pipeline CloudFormation template and create EventBridge rule**
 
@@ -753,7 +759,9 @@ Resources:
 
 1. Upload the template, and then view the changes listed in CloudFormation. These are the changes to be made to the stack. You should see your new resources in the list. 
 
-1. Choose **Execute**.<a name="proc-cfn-flag-codecommit"></a>
+1. Choose **Execute**.
+
+<a name="proc-cfn-flag-codecommit"></a>
 
 **To edit your pipeline's PollForSourceChanges parameter**
 **Important**  
@@ -1184,7 +1192,9 @@ To build an event-driven pipeline with Amazon S3, you edit the `PollForSourceCha
 
    ```
    aws events put-targets --rule EnabledS3SourceRule --targets Id=codepipeline-AppPipeline,Arn=arn:aws:codepipeline:us-west-2:80398EXAMPLE:TestPipeline
-   ```<a name="proc-cli-flag-s3"></a>
+   ```
+
+<a name="proc-cli-flag-s3"></a>
 
 **To edit your pipeline's PollForSourceChanges parameter**
 **Important**  
@@ -1529,7 +1539,9 @@ The `Configuration` property in the source stage called `PollForSourceChanges`. 
 
 1. Upload your updated template, and then view the changes listed in CloudFormation. These are the changes that will be made to the stack. You should see your new resources in the list.
 
-1. Choose **Execute**.<a name="proc-cfn-flag-s3"></a>
+1. Choose **Execute**.
+
+<a name="proc-cfn-flag-s3"></a>
 
 **To edit your pipeline's PollForSourceChanges parameter**
 **Important**  
@@ -1853,7 +1865,9 @@ Follow these steps to edit a pipeline that is using polling (periodic checks) to
 To build an event-driven pipeline with Amazon S3, you edit the `PollForSourceChanges` parameter of your pipeline and then create the following resources:
 + AWS CloudTrail trail, bucket, and bucket policy that Amazon S3 can use to log the events.
 + EventBridge event
-+ IAM role to allow the EventBridge event to start your pipeline<a name="proc-cli-event-s3-createtrail"></a>
++ IAM role to allow the EventBridge event to start your pipeline
+
+<a name="proc-cli-event-s3-createtrail"></a>
 
 **To create an AWS CloudTrail trail and enable logging**
 
@@ -1895,7 +1909,9 @@ For more information, see [Creating a trail with the AWS command line interface]
 
    ```
    aws cloudtrail put-event-selectors --trail-name {{my-trail}} --event-selectors '[{ "ReadWriteType": "WriteOnly", "IncludeManagementEvents":false, "DataResources": [{ "Type": "AWS::S3::Object", "Values": ["arn:aws:s3:::amzn-s3-demo-source-bucket/myFolder/file.zip"] }] }]'
-   ```<a name="proc-cli-event-s3-createrule"></a>
+   ```
+
+<a name="proc-cli-event-s3-createrule"></a>
 
 **To create an EventBridge rule with Amazon S3 as the event source and CodePipeline as the target and apply the permissions policy**
 
@@ -2009,7 +2025,9 @@ For more information, see [Creating a trail with the AWS command line interface]
            }
        ]
    }
-   ```<a name="proc-cli-flag-s3"></a>
+   ```
+
+<a name="proc-cli-flag-s3"></a>
 
 **To edit your pipeline's PollForSourceChanges parameter**
 **Important**  
@@ -2152,7 +2170,9 @@ The `Configuration` property in the source stage called `PollForSourceChanges`. 
 ...
 ```
 
-------<a name="proc-cfn-event-s3-createrule"></a>
+------
+
+<a name="proc-cfn-event-s3-createrule"></a>
 
 **To create an EventBridge rule with Amazon S3 as the event source and CodePipeline as the target and apply the permissions policy**
 
@@ -2423,7 +2443,9 @@ The `Configuration` property in the source stage called `PollForSourceChanges`. 
 
 1. Upload your updated template, and then view the changes listed in CloudFormation. These are the changes that will be made to the stack. You should see your new resources in the list.
 
-1. Choose **Execute**.<a name="proc-cfn-flag-s3"></a>
+1. Choose **Execute**.
+
+<a name="proc-cfn-flag-s3"></a>
 
 **To edit your pipeline's PollForSourceChanges parameter**
 **Important**  
@@ -2484,7 +2506,9 @@ When you create a pipeline with this method, the `PollForSourceChanges` paramete
     }
   ```
 
-------<a name="proc-cfn-event-s3-createtrail"></a>
+------
+
+<a name="proc-cfn-event-s3-createtrail"></a>
 
 **To create a second template for your Amazon S3 pipeline's CloudTrail resources**
 + In a separate template, under `Resources`, use the `AWS::S3::Bucket`, `AWS::S3::BucketPolicy`, and `AWS::CloudTrail::Trail` CloudFormation resources to provide a simple bucket definition and trail for CloudTrail.
@@ -3460,7 +3484,9 @@ When you use the console, the `PollForSourceChanges` parameter for your pipeline
 Follow these steps to edit a pipeline that is using periodic checks to use a webhook instead. If you want to create a pipeline, see [Create a pipeline, stages, and actions](pipelines-create.md).
 
 To build an event-driven pipeline, you edit the `PollForSourceChanges` parameter of your pipeline and then create the following resources manually:
-+ GitHub webhook and authorization parameters<a name="proc-cli-gh-webhook"></a>
++ GitHub webhook and authorization parameters
+
+<a name="proc-cli-gh-webhook"></a>
 
 **To create and register your webhook**
 **Note**  
@@ -3532,7 +3558,9 @@ When you use the CLI or CloudFormation to create a pipeline and add a webhook, y
 
    ```
    aws codepipeline register-webhook-with-third-party --webhook-name my-webhook
-   ```<a name="proc-cli-flag-github"></a>
+   ```
+
+<a name="proc-cli-flag-github"></a>
 
 **To edit your pipeline's PollForSourceChanges parameter**
 **Important**  
@@ -3686,7 +3714,9 @@ Resources:
 ...
 ```
 
-------<a name="proc-cfn-webhook-github"></a>
+------
+
+<a name="proc-cfn-webhook-github"></a>
 
 **To add parameters and create a webhook in your template**
 
@@ -3806,7 +3836,9 @@ The `TargetAction` you specify must match the `Name` property of the source acti
 
 1. Upload the template, and then view the changes listed in CloudFormation. These are the changes to be made to the stack. You should see your new resources in the list. 
 
-1. Choose **Execute**.<a name="proc-cfn-flag-github"></a>
+1. Choose **Execute**.
+
+<a name="proc-cfn-flag-github"></a>
 
 **To edit your pipeline's PollForSourceChanges parameter**
 **Important**  

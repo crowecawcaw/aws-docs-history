@@ -292,7 +292,9 @@ The `Configuration` property in the source stage called `PollForSourceChanges`. 
 
 1. Upload your updated template, and then view the changes listed in CloudFormation. These are the changes that will be made to the stack. You should see your new resources in the list.
 
-1. Choose **Execute**.<a name="proc-cfn-flag-s3"></a>
+1. Choose **Execute**.
+
+<a name="proc-cfn-flag-s3"></a>
 
 **To edit your pipeline's PollForSourceChanges parameter**
 **Important**  
