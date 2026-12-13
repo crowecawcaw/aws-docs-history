@@ -7,7 +7,9 @@ You can use the backup payment method feature to avoid delays to your AWS bill p
 ## Eligible payment methods
 <a name="manage-backuppaymentmethod-eligible"></a>
 
-Backup payment methods only support credit cards and SEPA bank accounts. Other payment methods cannot be used as a backup payment method.<a name="update-backuppaymentmethod-procedure"></a>
+Backup payment methods only support credit cards and SEPA bank accounts. Other payment methods cannot be used as a backup payment method.
+
+<a name="update-backuppaymentmethod-procedure"></a>
 
 **To enable your backup payment methods**
 
@@ -19,7 +21,9 @@ Backup payment methods only support credit cards and SEPA bank accounts. Other p
 
 1. Turn on **Backup payment method**.
 
-1. Choose **Save changes**.<a name="manage-backuppaymentmethod-procedure"></a>
+1. Choose **Save changes**.
+
+<a name="manage-backuppaymentmethod-procedure"></a>
 
 **To view your current backup payment method**
 
@@ -27,7 +31,9 @@ Backup payment methods only support credit cards and SEPA bank accounts. Other p
 
 1. In the navigation pane, choose **Payment Preferences**.
 
-Payment methods show **Backup payment method** along with the status `Enabled` if your backup payment method is enabled successfully.<a name="remove-backuppaymentmethod-procedure"></a>
+Payment methods show **Backup payment method** along with the status `Enabled` if your backup payment method is enabled successfully.
+
+<a name="remove-backuppaymentmethod-procedure"></a>
 
 **To remove your backup payment methods**
 

@@ -39,7 +39,9 @@ Use the [Tax Settings](https://console.aws.amazon.com/billing/home#/tax) page of
 ### Adding or editing a Permanent Account Number
 <a name="aispl-add-pan"></a>
 
-You can add your Permanent Account Number (PAN) to your account and edit it. <a name="aispl-add-pan-steps"></a>
+You can add your Permanent Account Number (PAN) to your account and edit it. 
+
+<a name="aispl-add-pan-steps"></a>
 
 **To add or edit a PAN**
 
@@ -54,7 +56,9 @@ You can add your Permanent Account Number (PAN) to your account and edit it. <a 
 ### Editing multiple Permanent Account Numbers
 <a name="aispl-edit-pan"></a>
 
-You can edit multiple Permanent Account Numbers (PANs) in your account. <a name="aispl-edit-pan-steps"></a>
+You can edit multiple Permanent Account Numbers (PANs) in your account. 
+
+<a name="aispl-edit-pan-steps"></a>
 
 **To edit multiple PAN numbers**
 
@@ -71,7 +75,9 @@ You can edit multiple Permanent Account Numbers (PANs) in your account. <a name=
 ### Editing multiple Goods and Services Tax numbers
 <a name="aispl-edit-gst"></a>
 
-You can edit multiple Goods and Services Tax numbers (GSTs) in your account. <a name="aispl-edit-gst-steps"></a>
+You can edit multiple Goods and Services Tax numbers (GSTs) in your account. 
+
+<a name="aispl-edit-gst-steps"></a>
 
 **To edit multiple GST numbers**
 
@@ -88,7 +94,9 @@ You can edit multiple Goods and Services Tax numbers (GSTs) in your account. <a 
 ### Viewing a tax invoice
 <a name="aispl-view-tax"></a>
 
-You can view your tax invoices in the console. <a name="aispl-view-tax-steps"></a>
+You can view your tax invoices in the console. 
+
+<a name="aispl-view-tax-steps"></a>
 
 **To view a tax invoice**
 
@@ -116,7 +124,9 @@ If you have an AWS India account with a credit or debit card as your default pay
 To change the SOR of your AWS account, you can edit this information using the following options:
 
 ------
-#### [ To change the SOR using billing information ]<a name="aispl-edit-SOR-steps"></a>
+#### [ To change the SOR using billing information ]
+
+<a name="aispl-edit-SOR-steps"></a>
 
 1. Sign in to the AWS Management Console and open the AWS Billing and Cost Management console at [https://console.aws.amazon.com/costmanagement/](https://console.aws.amazon.com/costmanagement/).
 
@@ -139,7 +149,9 @@ After a few minutes, your changes including the updated SOR appears on the **Pay
 ------
 #### [ To change the SOR using billing and tax information ]
 
-To move your account to a different SOR, you must update the tax registration number (TRN) associated with the account and provide a new, valid TRN. You can also delete the TRN associated with the account. The new SOR of your account automatically resolves based on the country of your new tax address, and your current billing address, in order of availability and priority. When your account’s SOR changes, you will receive a notification that your account is moving in or out of AWS India.<a name="aispl-edit-SOR-tax-steps"></a>
+To move your account to a different SOR, you must update the tax registration number (TRN) associated with the account and provide a new, valid TRN. You can also delete the TRN associated with the account. The new SOR of your account automatically resolves based on the country of your new tax address, and your current billing address, in order of availability and priority. When your account’s SOR changes, you will receive a notification that your account is moving in or out of AWS India.
+
+<a name="aispl-edit-SOR-tax-steps"></a>
 
 1. Sign in to the AWS Management Console and open the AWS Billing and Cost Management console at [https://console.aws.amazon.com/costmanagement/](https://console.aws.amazon.com/costmanagement/).
 

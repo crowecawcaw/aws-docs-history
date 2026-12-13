@@ -22,7 +22,9 @@ To learn more about the EU regulation, see the [European Commission’s website]
 ## Payment verification
 <a name="emea-payment-verification"></a>
 
-You can use the AWS Billing and Cost Management console to confirm that your payment requires verification or to reattempt any failed payments.<a name="emea-payment-verification-process"></a>
+You can use the AWS Billing and Cost Management console to confirm that your payment requires verification or to reattempt any failed payments.
+
+<a name="emea-payment-verification-process"></a>
 
 **To verify your payment**
 

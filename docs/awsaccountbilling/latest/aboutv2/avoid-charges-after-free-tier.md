@@ -12,7 +12,9 @@ As the expiration date of your AWS Free Tier eligibility approaches, shut down o
 Even if you aren't regularly signing in to your account, you might have active resources running. Use the following procedure to identify your account's active resources.
 
 **Note**  
-You can also use the `GetFreeTierUsage` API operation to get your free tier usage. For more information about the Free Tier API, see the [AWS Billing and Cost Management API Reference](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Operations_AWS_Free_Tier.html).<a name="identify-active-resources-billing"></a>
+You can also use the `GetFreeTierUsage` API operation to get your free tier usage. For more information about the Free Tier API, see the [AWS Billing and Cost Management API Reference](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Operations_AWS_Free_Tier.html).
+
+<a name="identify-active-resources-billing"></a>
 
 **To identify your active resources by using AWS Billing**
 
@@ -22,7 +24,9 @@ You can also use the `GetFreeTierUsage` API operation to get your free tier usag
 
 1. On the **Charges by service** tab, choose **Expand all**.
 
-1. Review the list to find the services with active resources and by AWS Region, and the charges for each resource.<a name="identify-active-resources"></a>
+1. Review the list to find the services with active resources and by AWS Region, and the charges for each resource.
+
+<a name="identify-active-resources"></a>
 
 **To identify your active resources by using AWS Cost Explorer**
 

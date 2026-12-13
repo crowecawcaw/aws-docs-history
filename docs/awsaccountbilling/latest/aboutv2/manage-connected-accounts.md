@@ -62,7 +62,9 @@ To add user-defined tags during account creation, your IAM administrator must al
 For more information about granting Billing permissions, see [Identity-based policy with AWS Billing](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/security_iam_id-based-policy-examples.html).
 
 ## Creating a connected account
-<a name="connected-accounts-creating"></a><a name="connected-accounts-starting-connection"></a>
+<a name="connected-accounts-creating"></a>
+
+<a name="connected-accounts-starting-connection"></a>
 
 **To start a connected account connection**
 
@@ -76,7 +78,9 @@ For more information about granting Billing permissions, see [Identity-based pol
 
 1. (Optional) Add tags to organize connected accounts and to specify IAM permissions.
 
-1. In the **Add connected account** dialog box, choose **Continue**.<a name="connected-accounts-completing-authorization"></a>
+1. In the **Add connected account** dialog box, choose **Continue**.
+
+<a name="connected-accounts-completing-authorization"></a>
 
 **To complete connected account authorization**
 

@@ -31,7 +31,9 @@ To activate Chinese yuan payments, submit information for identity verification.
 + Your uniform social credit code or organization code
 + Your business license image
 
-After you gathered the required information, follow the following procedure. This procedure outlines how to change your preferred currency to Chinese yuan and to set up China bank redirect payments.<a name="enable-cny-steps"></a>
+After you gathered the required information, follow the following procedure. This procedure outlines how to change your preferred currency to Chinese yuan and to set up China bank redirect payments.
+
+<a name="enable-cny-steps"></a>
 
 **To activate Chinese yuan payments and set up the China bank redirect payment method**
 
@@ -70,7 +72,9 @@ It can take up to one to three business days to verify your identity information
 After setting up the payment method, you can use China bank redirect to make payments on your invoices.
 
 **Note**  
-If you have a business account, the bank account name that you choose for a China bank redirect payment method must be the same as your company's legal name that you submitted when you set up your CNY payment. See step 6 in the [previous procedure](#company-account-name).<a name="pay-cny-steps"></a>
+If you have a business account, the bank account name that you choose for a China bank redirect payment method must be the same as your company's legal name that you submitted when you set up your CNY payment. See step 6 in the [previous procedure](#company-account-name).
+
+<a name="pay-cny-steps"></a>
 
 **To pay invoices using China bank redirect**
 
@@ -93,7 +97,9 @@ After you’re redirected, choose your bank from the dropdown menu and complete 
 ### Switching from China bank redirect to Pay by invoice
 <a name="cny-payment-to-invoice"></a>
 
-To change your default payment method to Pay by invoice, follow these steps.<a name="cny-payment-to-invoice-steps"></a>
+To change your default payment method to Pay by invoice, follow these steps.
+
+<a name="cny-payment-to-invoice-steps"></a>
 
 **To switch to the Pay by invoice method**
 
@@ -128,7 +134,9 @@ To change your preferred currency to CNY and add a credit card, you must have th
 + Business license number (if applicable)
 + Business license image (if applicable)
 
-After you have the required information, you can use the following procedure to change your preferred currency and add your first Chinese credit card.<a name="yuan-add-first-cc"></a>
+After you have the required information, you can use the following procedure to change your preferred currency and add your first Chinese credit card.
+
+<a name="yuan-add-first-cc"></a>
 
 **To add your first Chinese credit card**
 
@@ -161,7 +169,9 @@ It can take up to one business day to verify your customer information. AWS emai
 ### Switch from a Chinese yuan credit card to an international credit card
 <a name="yuan-cc-to-international"></a>
 
-To switch from a Chinese yuan credit card to an international credit card, change your preferred currency. You can use the following procedure to change your default payment method and preferred currency at the same time.<a name="yuan-switch-cc"></a>
+To switch from a Chinese yuan credit card to an international credit card, change your preferred currency. You can use the following procedure to change your default payment method and preferred currency at the same time.
+
+<a name="yuan-switch-cc"></a>
 
 **To change your default payment methods and currency**
 
@@ -176,7 +186,9 @@ To switch from a Chinese yuan credit card to an international credit card, chang
 ### Add a new Chinese yuan credit card
 <a name="yuan-cc-after-first-time"></a>
 
-Use the following procedure to add other Chinese yuan credit cards.<a name="yuan-additional-cc"></a>
+Use the following procedure to add other Chinese yuan credit cards.
+
+<a name="yuan-additional-cc"></a>
 
 **To add another Chinese credit card**
 

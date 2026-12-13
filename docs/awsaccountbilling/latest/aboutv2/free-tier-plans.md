@@ -9,7 +9,9 @@ The **Free account plan** ensures you won't incur any charges while you explore 
 After your free account plan expires, your account closes automatically, and you lose access to your resources and data. AWS retains your content for 90 days before permanently deleting your account and all associated resources. To maintain your account access, you can upgrade to a **Paid account plan** with pay-as-you-go pricing within 90 days. Any remaining credits from your free account plan are automatically applied to future AWS bills.  
 + Free account plans don't include access to AWS services and features that could possibly deplete your credits, or hardware purchases. Some service examples include Savings Plans, Reserved Instances, and certain AWS Marketplace offers that can incur charges. You can access these services by upgrading to the **Paid account plan**. For a list of eligible services on the free account plan, see [AWS Free Tier](https://aws.amazon.com/free/).
 + Free account plans are not eligible for other promotional credits and discounts.
-+ Free account plans will automatically upgrade to paid plan if you join AWS Organizations, set up an AWS Control Tower landing zone, join AWS Partner Network, create a Professional Services contract, enroll in an Enterprise Agreement with AWS, purchase an AWS Skill Builder Team subscription, or designate the AWS account as HIPAA or SEC compliant. For more information, see [terms and conditions](https://aws.amazon.com/free/terms).<a name="freeplan-upgrade"></a>
++ Free account plans will automatically upgrade to paid plan if you join AWS Organizations, set up an AWS Control Tower landing zone, join AWS Partner Network, create a Professional Services contract, enroll in an Enterprise Agreement with AWS, purchase an AWS Skill Builder Team subscription, or designate the AWS account as HIPAA or SEC compliant. For more information, see [terms and conditions](https://aws.amazon.com/free/terms).
+
+<a name="freeplan-upgrade"></a>
 
 **To upgrade your free plan**
 

@@ -23,7 +23,9 @@ If you use billing transfer, the bill transfer account controls the payment pref
 ## View your payment methods
 <a name="manage-view-credit"></a>
 
-You can use the console to view the payment methods that are associated with your account.<a name="view-credit"></a>
+You can use the console to view the payment methods that are associated with your account.
+
+<a name="view-credit"></a>
 
 **To view payment methods that are associated with your AWS account**
 
@@ -38,7 +40,9 @@ Payment methods that are associated with your AWS account are listed in the **Pa
 
 You can use the console to designate a default payment method for your AWS account. 
 
-If you receive invoices from more than one AWS service provider (seller of record or SOR), you can use payment profiles to assign a unique payment method for each one. For more information, see [Using payment profiles](manage-paymentprofiles.md).<a name="designate-default"></a>
+If you receive invoices from more than one AWS service provider (seller of record or SOR), you can use payment profiles to assign a unique payment method for each one. For more information, see [Using payment profiles](manage-paymentprofiles.md).
+
+<a name="designate-default"></a>
 
 **To designate a default payment method**
 
@@ -56,7 +60,9 @@ More information or actions might be required, depending on your payment method.
 ## Remove a payment method
 <a name="manage-remove-credit"></a>
 
-You can use the console to remove a payment method from your account.<a name="remove-credit"></a>
+You can use the console to remove a payment method from your account.
+
+<a name="remove-credit"></a>
 
 **To remove a payment method from your AWS account**
 
@@ -73,7 +79,9 @@ You can use the console to remove a payment method from your account.<a name="re
 ## Changing the currency to pay your bill
 <a name="manage-account-payment-change-currency"></a>
 
-To change the currency that you use to pay your bill, for example, from Danish kroner to South African rand, perform the following procedure. For a full list of currencies supported by AWS, see [What currencies does AWS currently support?](https://repost.aws/knowledge-center/supported-aws-currencies) in the *AWS Knowledge Center*.<a name="local-currency"></a>
+To change the currency that you use to pay your bill, for example, from Danish kroner to South African rand, perform the following procedure. For a full list of currencies supported by AWS, see [What currencies does AWS currently support?](https://repost.aws/knowledge-center/supported-aws-currencies) in the *AWS Knowledge Center*.
+
+<a name="local-currency"></a>
 
 **To change the local currency that's associated with your account**
 
@@ -98,7 +106,9 @@ Use additional billing contacts to contact another person about billing related 
 
 **Notes**  
 If you use credit or debit cards as your payment method, see [Adding or updating alternate contacts](billing-getting-started.md#manage-account-payment-alternate-contacts).
-If you have pay by invoice as your payment method, you can use the following procedure to add additional billing contacts to receive emails.<a name="local-currency"></a>
+If you have pay by invoice as your payment method, you can use the following procedure to add additional billing contacts to receive emails.
+
+<a name="local-currency"></a>
 
 **To add additional billing contacts to your account**
 

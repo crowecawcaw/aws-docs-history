@@ -2,7 +2,9 @@
 
 # Making payments with AWS Financing
 
-You can use your approved financing amount to pay for select invoices. To use your approved financing amount, the amount must be more than the invoice balance you're paying and active. Your approved finance amount is valid for 90 days. After this duration, you must reapply.<a name="payment-financing-payment-steps"></a>
+You can use your approved financing amount to pay for select invoices. To use your approved financing amount, the amount must be more than the invoice balance you're paying and active. Your approved finance amount is valid for 90 days. After this duration, you must reapply.
+
+<a name="payment-financing-payment-steps"></a>
 
 **To pay for select invoices using Financing**
 

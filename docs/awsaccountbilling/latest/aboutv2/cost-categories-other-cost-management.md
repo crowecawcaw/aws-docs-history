@@ -22,7 +22,9 @@ Create or edit associated cost categories by creating rules using supported dime
 ## Viewing associated cost categories
 <a name="cost-categories-other-cost-management-view"></a>
 
-You can view all of the resources associated to your . You have visibility into where and how cost categories are utilized as a grouping mechanism across services in the Billing and Cost Management console.<a name="view-cost-categories-associated"></a>
+You can view all of the resources associated to your . You have visibility into where and how cost categories are utilized as a grouping mechanism across services in the Billing and Cost Management console.
+
+<a name="view-cost-categories-associated"></a>
 
 **To view your cost category associated resources**
 

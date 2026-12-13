@@ -17,7 +17,9 @@ This is the total amount of unused funds that are currently available in your AW
 Your account might have unapplied funds or credit memos for various reasons, such as past overpayments, missing remittance advice, or billing adjustments. To use unapplied funds or credit memos towards your invoice payments or refund this amount, send the AWS remittance instructions using the email address in your invoice. You can also contact Support by following the instructions in [Contacting Support](billing-get-answers.md#billing-support). After you request to use your unapplied funds, you can pay the total outstanding balance excluding the unapplied funds amount.  
 **Total unapplied funds** do not include AWS Credits. For more information, see [Applying AWS credits](useconsolidatedbilling-credits.md).
 
-You can search and filter the **Payments due**, **Unapplied funds**, and **Transactions** tables described in the following procedures. Choose the gear icon to change the default columns and customize other table settings. Download items individually by choosing the appropriate ID, or choose **Download**, and then ** Download CSV** to download a CSV file of the table for reporting purposes.<a name="view-outstanding-invoices-procedure"></a>
+You can search and filter the **Payments due**, **Unapplied funds**, and **Transactions** tables described in the following procedures. Choose the gear icon to change the default columns and customize other table settings. Download items individually by choosing the appropriate ID, or choose **Download**, and then ** Download CSV** to download a CSV file of the table for reporting purposes.
+
+<a name="view-outstanding-invoices-procedure"></a>
 
 **To view remaining invoice payments**
 
@@ -33,7 +35,9 @@ You can search and filter the **Payments due**, **Unapplied funds**, and **Trans
    + **Due** – Outstanding invoices with an approaching due date.
    + **Past due** – Outstanding invoices with a payment that wasn't made by the due date.
    + **Scheduled ** – Invoices with an upcoming scheduled payment.
-   + **Processing ** – Invoices that a payment is currently being scheduled for.<a name="view-unapplied-funds-procedure"></a>
+   + **Processing ** – Invoices that a payment is currently being scheduled for.
+
+<a name="view-unapplied-funds-procedure"></a>
 
 **To view unapplied funds**
 
@@ -47,7 +51,9 @@ You can search and filter the **Payments due**, **Unapplied funds**, and **Trans
 
    If the status is **Unapplied**, the full amount is available to be applied to an invoice. 
 
-   If the status is **Partially applied**, some of the amount has been applied to a previous invoice.<a name="view-payment-history-procedure"></a>
+   If the status is **Partially applied**, some of the amount has been applied to a previous invoice.
+
+<a name="view-payment-history-procedure"></a>
 
 **To view payment history**
 
@@ -61,7 +67,9 @@ You can search and filter the **Payments due**, **Unapplied funds**, and **Trans
 
    For each invoice, you can view the payment method used and download the invoice PDF. You can select an invoice to complete a payment. To find specific records, you can filter and sort the table, including by purchase order. If you use transfer billing, the table also reflects your transfer billing activity.
 
-Each invoice, payment, and credit memo in the **Transactions** table has a details page that shows how payments and credits were applied. Use it to reconcile your account when one payment covers several invoices, or when you pay one invoice in several payments.<a name="view-transaction-details-procedure"></a>
+Each invoice, payment, and credit memo in the **Transactions** table has a details page that shows how payments and credits were applied. Use it to reconcile your account when one payment covers several invoices, or when you pay one invoice in several payments.
+
+<a name="view-transaction-details-procedure"></a>
 
 **To view transaction details**
 

@@ -8,7 +8,9 @@ Your purchase order dashboard on the Billing and Cost Management console shows y
 + **Balance** – The sum of all line item balances. This sum is updated whenever an invoice is associated.
 + **Effective** and **Expiration** – The start and end of your purchase order ID.
 + **Status** – The current status of your purchase order.
-+ **Updated on** – The most recent date you updated your purchase order.<a name="view-po-steps"></a>
++ **Updated on** – The most recent date you updated your purchase order.
+
+<a name="view-po-steps"></a>
 
 **To view your purchase orders**
 

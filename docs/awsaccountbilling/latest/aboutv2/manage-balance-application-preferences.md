@@ -51,7 +51,9 @@ Unapplied cash from a payment for an invoice belonging to one seller of record c
 ## Change your balance application preferences
 <a name="balance-app-prefs-changing"></a>
 
-Use the following procedure to change how your unapplied credit memos are automatically applied to your invoices and whether unapplied cash is applied to future invoices when they are issued.<a name="change-credit-memo-preference-procedure"></a>
+Use the following procedure to change how your unapplied credit memos are automatically applied to your invoices and whether unapplied cash is applied to future invoices when they are issued.
+
+<a name="change-credit-memo-preference-procedure"></a>
 
 **To change your balance application preferences**
 

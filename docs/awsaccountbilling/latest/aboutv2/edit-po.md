@@ -2,7 +2,9 @@
 
 # Editing your purchase orders
 
-You can edit your purchase order, line item information, and status using the Billing and Cost Management console. You can't change your purchase order ID in this process.<a name="edit-po-steps"></a>
+You can edit your purchase order, line item information, and status using the Billing and Cost Management console. You can't change your purchase order ID in this process.
+
+<a name="edit-po-steps"></a>
 
 **To edit a purchase order**
 
@@ -18,7 +20,9 @@ You can edit your purchase order, line item information, and status using the Bi
 
 1. Choose **Configure line items**.
 
-1. Choose **Submit purchase order**.<a name="update-contacts-steps"></a>
+1. Choose **Submit purchase order**.
+
+<a name="update-contacts-steps"></a>
 
 **To update contacts**
 
@@ -32,7 +36,9 @@ You can edit your purchase order, line item information, and status using the Bi
 
 1. Change the contacts information as needed.
 
-1. Choose **Save changes**.<a name="change-status-steps"></a>
+1. Choose **Save changes**.
+
+<a name="change-status-steps"></a>
 
 **To change the status of your purchase order**
 
@@ -51,7 +57,9 @@ You can edit your purchase order, line item information, and status using the Bi
 1. Choose **Change status**.
 
 **Note**  
-You can use a suspended purchase order for invoice association when it is past its expiration date and set to **Suspended-Expired** status. To do so, you must change the status to **Expired** and update the expiration month to make it **Active**. Be sure to update your line item end months accordingly.<a name="add-li-steps"></a>
+You can use a suspended purchase order for invoice association when it is past its expiration date and set to **Suspended-Expired** status. To do so, you must change the status to **Expired** and update the expiration month to make it **Active**. Be sure to update your line item end months accordingly.
+
+<a name="add-li-steps"></a>
 
 **To add a line item**
 
@@ -65,7 +73,9 @@ You can use a suspended purchase order for invoice association when it is past i
 
 1. Change the information as needed.
 
-1. Choose **Save line item**.<a name="edit-li-steps"></a>
+1. Choose **Save line item**.
+
+<a name="edit-li-steps"></a>
 
 **To edit a line item**
 
@@ -79,7 +89,9 @@ You can use a suspended purchase order for invoice association when it is past i
 
 1. Change the line item information as needed.
 
-1. Choose **Save line item**.<a name="delete-li-steps"></a>
+1. Choose **Save line item**.
+
+<a name="delete-li-steps"></a>
 
 **To delete a line item**
 
@@ -107,7 +119,9 @@ You can use a suspended purchase order for invoice association when it is past i
 
 1. Change your tag information as needed.
 
-1. Choose **Save changes**.<a name="edit-po-trn"></a>
+1. Choose **Save changes**.
+
+<a name="edit-po-trn"></a>
 
 **To remove the Tax Registration Number (TRN) from the purchase order configuration**
 

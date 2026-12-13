@@ -34,7 +34,9 @@ AWS supports Visa, Mastercard, American Express, and RuPay credit and debit card
 ## Use a credit or debit card to make a payment
 <a name="aispl-pay-bill-sec"></a>
 
-You can use the Billing and Cost Management console to pay your AWS India bills. Follow this procedure to make a payment with a credit or debit card.<a name="aispl-pay-bill"></a>
+You can use the Billing and Cost Management console to pay your AWS India bills. Follow this procedure to make a payment with a credit or debit card.
+
+<a name="aispl-pay-bill"></a>
 
 **To use a credit or debit card to make a payment**
 
@@ -132,7 +134,9 @@ Before you delete your credit or debit card, ensure that your AWS account has an
 ## Add a net banking account
 <a name="aispl-add-net-acc"></a>
 
-You can use the Billing and Cost Management console to add internet banking (net banking) accounts as your payment method. This payment option is available to all AWS India customers.<a name="aispl-add-net"></a>
+You can use the Billing and Cost Management console to add internet banking (net banking) accounts as your payment method. This payment option is available to all AWS India customers.
+
+<a name="aispl-add-net"></a>
 
 **To add a net banking account**
 
@@ -156,7 +160,9 @@ You can use the Billing and Cost Management console to add internet banking (net
 You can use the Billing and Cost Management console to pay your AWS India bills. Follow this procedure to make a payment with net banking.
 
 **Note**  
-Because of current AWS India regulations, you're redirected to your bank to authorize the charge with each AWS payment. You can't use net banking for automatic payments.<a name="aispl-pay-net"></a>
+Because of current AWS India regulations, you're redirected to your bank to authorize the charge with each AWS payment. You can't use net banking for automatic payments.
+
+<a name="aispl-pay-net"></a>
 
 **To use net banking to make a payment**
 
@@ -181,7 +187,9 @@ Because of current AWS India regulations, you're redirected to your bank to auth
 ## Remove a net banking account
 <a name="aispl-remove-net"></a>
 
-You can use the Billing and Cost Management console to remove a net banking account from your AWS account.<a name="aispl-remove-net-process"></a>
+You can use the Billing and Cost Management console to remove a net banking account from your AWS account.
+
+<a name="aispl-remove-net-process"></a>
 
 **To remove a net banking account**
 

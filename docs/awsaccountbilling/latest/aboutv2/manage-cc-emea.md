@@ -5,7 +5,9 @@
 You can use the [Payment preferences](https://console.aws.amazon.com/billing/home#/paymentpreferences) page of the AWS Billing and Cost Management console to perform the following credit card tasks:
 + [Add a credit card to your AWS Europe account](#add-credit-emea)
 + [Update your credit card](#update-cc-emea)
-+ [Confirm that your credit card is up to date](#check-credit-card-expiration-date-emea)<a name="add-credit-emea"></a>
++ [Confirm that your credit card is up to date](#check-credit-card-expiration-date-emea)
+
+<a name="add-credit-emea"></a>
 
 **To add a credit card to your AWS Europe account**
 
@@ -21,7 +23,9 @@ You can use the console to add a credit card to your account.
 
 1. For the credit card information fields, enter your card billing address.
 
-1. Choose **Continue**.<a name="update-cc-emea"></a>
+1. Choose **Continue**.
+
+<a name="update-cc-emea"></a>
 
 **To update your credit card**
 
@@ -35,7 +39,9 @@ You can update the name, address, or phone number that's associated with your cr
 
 1. Update the fields that you want to change.
 
-1. At the bottom on the page, choose **Update**.<a name="check-credit-card-expiration-date-emea"></a>
+1. At the bottom on the page, choose **Update**.
+
+<a name="check-credit-card-expiration-date-emea"></a>
 
 **To confirm that your credit card is up to date**
 

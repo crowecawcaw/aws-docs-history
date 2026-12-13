@@ -12,7 +12,9 @@ When you use billing transfer, the bill transfer account controls the tax settin
 Use the following steps to update or delete one or more tax registration numbers.
 
 **Note**  
-If a country isn't listed in the **Tax settings** page dropdown, AWS doesn't collect tax registration for that country at this time.<a name="edit-tax"></a>
+If a country isn't listed in the **Tax settings** page dropdown, AWS doesn't collect tax registration for that country at this time.
+
+<a name="edit-tax"></a>
 
 **To update tax registration numbers**
 
@@ -26,7 +28,9 @@ If a country isn't listed in the **Tax settings** page dropdown, AWS doesn't col
 
 1. Enter your updated information and choose **Update**.
 
-You can remove one or more tax registration numbers. <a name="remove-tax"></a>
+You can remove one or more tax registration numbers. 
+
+<a name="remove-tax"></a>
 
 **To delete tax registration numbers**
 
@@ -54,7 +58,9 @@ Tax registration information includes:
 + Business legal name
 + Tax address
 + Tax registration number
-+ Special exemptions <a name="enable-tax-inheritance"></a>
++ Special exemptions 
+
+<a name="enable-tax-inheritance"></a>
 
 **To turn on tax setting inheritance**
 
@@ -73,7 +79,9 @@ If your state is eligible, you can manage your US tax exemptions on the **Tax se
 
 **Note**  
 You must have IAM permissions to view the **Tax exemptions** tab on the **Tax settings** page in the Billing and Cost Management console.  
-For an example IAM policy, see [Allow IAM users to view US tax exemptions and create Support cases](billing-example-policies.md#example-awstaxexemption).<a name="manage-account-tax-awstaxexemption-process"></a>
+For an example IAM policy, see [Allow IAM users to view US tax exemptions and create Support cases](billing-example-policies.md#example-awstaxexemption).
+
+<a name="manage-account-tax-awstaxexemption-process"></a>
 
 **To upload or add your US tax exemption**
 

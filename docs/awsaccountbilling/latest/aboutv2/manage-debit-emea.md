@@ -101,7 +101,9 @@ Before you add your payment method, you need the following information:
 ## Update your direct debit account information
 <a name="update-your-direct-debit-account-information"></a>
 
-You can update the name, address, or phone number that's associated with your direct debit account.<a name="update-debit-emea"></a>
+You can update the name, address, or phone number that's associated with your direct debit account.
+
+<a name="update-debit-emea"></a>
 
 **To update your direct debit account information**
 

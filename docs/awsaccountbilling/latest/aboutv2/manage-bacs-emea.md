@@ -55,7 +55,9 @@ To remove direct debit payments from your account, see [Remove a payment method]
 ## Update your direct debit account information
 <a name="update-your-direct-debit-account-information-bacs"></a>
 
-You can update the name, address, or phone number that's associated with your Bacs direct debit account.<a name="update-debit-bacs"></a>
+You can update the name, address, or phone number that's associated with your Bacs direct debit account.
+
+<a name="update-debit-bacs"></a>
 
 **To update your Bacs direct debit account information**
 

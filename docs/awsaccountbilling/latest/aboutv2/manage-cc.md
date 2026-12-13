@@ -16,7 +16,9 @@ If you're paying with a Chinese yuan credit card, see [Use a Chinese yuan credit
 ## Add a credit card
 <a name="Add-cc"></a>
 
-You can use the Billing and Cost Management console to add a credit card to your account.<a name="add-credit"></a>
+You can use the Billing and Cost Management console to add a credit card to your account.
+
+<a name="add-credit"></a>
 
 **To add a credit card to your AWS account**
 
@@ -42,7 +44,9 @@ You can use the Billing and Cost Management console to add a credit card to your
 You can update the expiration date, name, address, and phone number that's associated with your credit card.
 
 **Note**  
-When you add or update your credit card, AWS charges any unpaid invoices from the previous month to the new card.<a name="update-cc"></a>
+When you add or update your credit card, AWS charges any unpaid invoices from the previous month to the new card.
+
+<a name="update-cc"></a>
 
 **To update a credit card**
 
@@ -61,7 +65,9 @@ When you add or update your credit card, AWS charges any unpaid invoices from th
 ## Troubleshoot unverified credit cards
 <a name="verify-cc"></a>
 
-To make a payment, you must have a valid, unexpired credit card on file.<a name="check-credit-card-expiration-date"></a>
+To make a payment, you must have a valid, unexpired credit card on file.
+
+<a name="check-credit-card-expiration-date"></a>
 
 **To confirm that your credit card information is up-to-date**
 

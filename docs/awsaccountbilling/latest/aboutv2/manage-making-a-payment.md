@@ -20,7 +20,9 @@ For example, if you accept a billing transfer invitation on November 15, the bil
 **Note**  
 If you pay by ACH direct debit, AWS provides you with your invoice and initiates the charge to your payment method within 10 days of the start of the month. It can take 3–5 days for your payment to succeed. For more information, see [Managing ACH direct debit](manage-ach-debit.md).
 
-Before making a payment, ensure that the payment method that you want to be automatically charged in the future is set as your default payment method. If you're using a credit card, confirm that your credit card isn't expired. For more information, see [Designate a default payment method](manage-payment-method.md#manage-designate-default) and [Managing credit cards](manage-cc.md).<a name="making-a-payment"></a>
+Before making a payment, ensure that the payment method that you want to be automatically charged in the future is set as your default payment method. If you're using a credit card, confirm that your credit card isn't expired. For more information, see [Designate a default payment method](manage-payment-method.md#manage-designate-default) and [Managing credit cards](manage-cc.md).
+
+<a name="making-a-payment"></a>
 
 **To make a payment**
 

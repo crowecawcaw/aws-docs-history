@@ -28,7 +28,9 @@ If your bank requires additional verification, you will be redirected to your ba
 
 You can use the AWS Billing console to confirm that your payment requires verification or to reattempt any failed payments.
 
-You will receive an email from AWS if your bank needs to verify your payments.<a name="emea-payment-verification-process"></a>
+You will receive an email from AWS if your bank needs to verify your payments.
+
+<a name="emea-payment-verification-process"></a>
 
 **To verify your payment**
 

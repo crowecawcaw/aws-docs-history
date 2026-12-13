@@ -122,7 +122,7 @@ See the following quotas and restrictions for payments.
 
 | Description | Quotas and restrictions | 
 | --- | --- | 
-| Tagging payment instruments. | This feature supports the following payment methods:+ Credit cards<br />+ Bank accounts (ACH)<br />This feature doesn't support the following payment methods:+ Advance pay<br />+ Net Banking<br />+ China bank redirect<br />+ PIX<br />+ United Payments Interface (UPI)<br />+ Pay by invoice | 
+| Tagging payment instruments. | This feature supports the following payment methods:<br />+ Credit cards<br />+ Bank accounts (ACH)<br />This feature doesn't support the following payment methods:<br />+ Advance pay<br />+ Net Banking<br />+ China bank redirect<br />+ PIX<br />+ United Payments Interface (UPI)<br />+ Pay by invoice | 
 
 ## AWS invoice configuration
 <a name="limits-invoicing"></a>

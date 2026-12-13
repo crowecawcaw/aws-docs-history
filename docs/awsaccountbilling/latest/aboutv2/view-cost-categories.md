@@ -13,7 +13,9 @@ From the cost categories dashboard in AWS Billing and Cost Management, you can v
 ## Navigating to your cost category details page
 <a name="view-cost-categories-details-navigate"></a>
 
-You can choose any cost category name in the Billing and Cost Management console to open a details page. The details page is also shown when you add or edit a cost category.<a name="view-cost-categories-steps"></a>
+You can choose any cost category name in the Billing and Cost Management console to open a details page. The details page is also shown when you add or edit a cost category.
+
+<a name="view-cost-categories-steps"></a>
 
 **To view your cost category details page**
 

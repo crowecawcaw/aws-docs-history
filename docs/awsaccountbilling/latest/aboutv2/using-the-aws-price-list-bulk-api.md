@@ -11,7 +11,9 @@ We recommend that you use the Price List Bulk API when you want to do the follow
 + Consume large amounts of product and pricing information for AWS services.
 + Consume product and pricing information with a high throughput for an AWS service, such as processing in bulk.
 
-Also, when the Price List Query API doesn't provide sufficient throughput and quotas for your use case, use the Price List Bulk API.<a name="using-the-aws-price-list-bulk-api-fetching-price-list-files"></a>
+Also, when the Price List Query API doesn't provide sufficient throughput and quotas for your use case, use the Price List Bulk API.
+
+<a name="using-the-aws-price-list-bulk-api-fetching-price-list-files"></a>
 
 We recommend that you use the AWS Price List Bulk API to find and download price list files programmatically. To get the URL of the price list files, see the following steps.
 

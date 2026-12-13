@@ -20,7 +20,9 @@ You can use the [Payment preferences](https://console.aws.amazon.com/billing/hom
 
 You can link your US bank account to your AWS account by signing in to your bank account. This verifies your ownership of the bank account immediately, so you do not need to manually enter your routing and account numbers.
 
-We work with Finicity, a Mastercard company, to connect to your bank and securely verify ownership of your bank account. An encrypted end-to-end connection protects your information during this one-time validation process. We only use your personal data to verify that you own the connected bank account.<a name="link-ach-bank-account-steps"></a>
+We work with Finicity, a Mastercard company, to connect to your bank and securely verify ownership of your bank account. An encrypted end-to-end connection protects your information during this one-time validation process. We only use your personal data to verify that you own the connected bank account.
+
+<a name="link-ach-bank-account-steps"></a>
 
 **To link your bank account**
 
@@ -66,7 +68,9 @@ Before you add a direct debit account, have the following information ready:
 + A US bank account routing number
 + The address that's associated with the bank account
 + (For a personal bank account) A US driver's license number or other state-issued ID number
-+ (For a business bank account) A Federal tax ID number<a name="manually-add-ach-bank-account-steps"></a>
++ (For a business bank account) A Federal tax ID number
+
+<a name="manually-add-ach-bank-account-steps"></a>
 
 **To manually add a direct debit account to your AWS account**
 
@@ -113,7 +117,9 @@ Before you add a direct debit account, have the following information ready:
 ## Update your direct debit account information
 <a name="update-ach-bank-account"></a>
 
-You can update the name, address, or phone number associated with your direct debit account.<a name="update-ach-bank-account-steps"></a>
+You can update the name, address, or phone number associated with your direct debit account.
+
+<a name="update-ach-bank-account-steps"></a>
 
 **To update your direct debit account information**
 

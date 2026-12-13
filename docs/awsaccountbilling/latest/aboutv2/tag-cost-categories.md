@@ -4,7 +4,9 @@
 
 Tagging cost categories is beneficial to control access to cost categories. For more information, see [Controlling access to AWS resources using tags](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_tags.html) in the *IAM User Guide*.
 
-You can tag your existing cost categories using the following procedure:<a name="tag-cost-categories-steps"></a>
+You can tag your existing cost categories using the following procedure:
+
+<a name="tag-cost-categories-steps"></a>
 
 **To tag a cost category**
 

@@ -2,7 +2,9 @@
 
 # Monitoring your finances and utilizations
 
-You can track your approved Financing amount, usage, and withdrawals in the Billing and Cost Management console. You can also view your signed loan documents, repayments made towards your financing amounts, and see your available outstanding balances.<a name="payment-financing-monitor-steps"></a>
+You can track your approved Financing amount, usage, and withdrawals in the Billing and Cost Management console. You can also view your signed loan documents, repayments made towards your financing amounts, and see your available outstanding balances.
+
+<a name="payment-financing-monitor-steps"></a>
 
 **To monitor your Financing and utilizations**
 

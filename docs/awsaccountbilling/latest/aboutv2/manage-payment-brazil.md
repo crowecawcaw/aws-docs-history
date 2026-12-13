@@ -8,7 +8,9 @@ To use PIX, you must be an Amazon Web Services Brazil customer and your AWS acco
 + Your invoices are generated in Brazilian real (BRL), with BRL set as the preferred currency.
 + You have a credit card set as the default payment.
 
-Registering a credit card is a requirement. However, if your credit card is a valid payment option, PIX isn't an available payment option. If your credit card payment fails, you can choose PIX as a payment method.<a name="payment-pix-steps"></a>
+Registering a credit card is a requirement. However, if your credit card is a valid payment option, PIX isn't an available payment option. If your credit card payment fails, you can choose PIX as a payment method.
+
+<a name="payment-pix-steps"></a>
 
 **To complete a transaction using PIX**
 

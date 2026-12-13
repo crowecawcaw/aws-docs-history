@@ -30,7 +30,9 @@ AWS Free Tier usage alerts cover AWS services with an active Free Tier offering 
 
 Your AWS Free Tier offerings depend on your plan type. **Paid plan** accounts might have `Short-term trial` and `Always Free` offerings active. If you go beyond the Free Tier free limit for a service or access paid features, your AWS Free Tier credits automatically apply to cover the eligible cost. After your AWS Free Tier credits expire or are fully used, you're charged at the standard AWS billing rates for usage beyond the free limits. **Free account plan** accounts only have `Always Free` offerings active.
 
-When you exceed the Free Tier limit for a service, AWS sends an email to the email address that you used to create your account (the AWS account root user). To change the email address for AWS Free Tier usage alerts, see the following procedure:<a name="customize-email"></a>
+When you exceed the Free Tier limit for a service, AWS sends an email to the email address that you used to create your account (the AWS account root user). To change the email address for AWS Free Tier usage alerts, see the following procedure:
+
+<a name="customize-email"></a>
 
 **To change the email address for AWS Free Tier usage alerts**
 
@@ -44,7 +46,9 @@ When you exceed the Free Tier limit for a service, AWS sends an email to the ema
 
 1. Choose **Update**.
 
-AWS Budgets usage alerts for 85 percent of the Free Tier limit are automatically activated for all individual AWS accounts, but not for a management account in an AWS Organizations. If you own a management account, you must opt in to get AWS Free Tier usage alerts. Use the following procedure to opt in or out of Free Tier usage alerts.<a name="opt-in-out"></a>
+AWS Budgets usage alerts for 85 percent of the Free Tier limit are automatically activated for all individual AWS accounts, but not for a management account in an AWS Organizations. If you own a management account, you must opt in to get AWS Free Tier usage alerts. Use the following procedure to opt in or out of Free Tier usage alerts.
+
+<a name="opt-in-out"></a>
 
 **To opt in or out of AWS Free Tier usage alerts**
 

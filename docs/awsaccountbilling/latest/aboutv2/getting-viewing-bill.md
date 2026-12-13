@@ -102,6 +102,61 @@ The **Taxes by service** tab shows the pre-tax, tax, and post-tax charges for ea
 **Tax Invoices and Supplemental Documents**  
 The **Tax Invoices and Supplemental Documents** section lists tax invoices and other supplemental documents for the selected billing period. Not all service providers issue tax invoices. The **Invoice ID** column shows the associated commercial invoice associated with that tax invoice. To view and download a PDF format for individual invoices, choose the **Document ID**.
 
+### Comparing Bills page data with Cost Explorer data
+<a name="bills-page-compare-cost-explorer"></a>
+
+The **Bills** page and Cost Explorer can show different amounts for the same charges. The following sections explain where you find each set of data and how each one presents your charges. Use them to reconcile the amounts on the **Bills** page with the amounts in Cost Explorer.
++ [Billing data](#billing-data)
++ [Cost Explorer data](#cost-explorer-data)
++ [Amortized costs](#amortized-costs-data)
++ [AWS service grouping](#service-grouping-data)
++ [Presentation of discounts, credits, refunds, and taxes](#presentation-discounts-credits-refunds-taxes-data)
+
+**Note**  
+If you sign in with a bill source account that uses billing transfer, you see the same differences between billing data and Cost Explorer data. The bill transfer account controls the cost data.
+
+#### Billing data
+<a name="billing-data"></a>
+
+Your billing data appears on the **Bills** and **Payments** pages of the Billing and Cost Management console. It also appears in the invoice that AWS issues to you.
+
+Billing data shows the actual invoiced charges for previous billing periods. It also shows the estimated charges that you've accrued for the current billing period, based on your month-to-date service usage. Your invoice shows the amount that you owe to AWS.
+
+#### Cost Explorer data
+<a name="cost-explorer-data"></a>
+
+Your Cost Explorer data appears in the following places:
++ The Billing and Cost Management home page
++ The pages for Cost Explorer, AWS Budgets, and AWS Cost Anomaly Detection
++ Your reports for coverage and usage
+
+Use Cost Explorer for deep-dive analysis and to identify savings opportunities. Cost Explorer data provides more granular dimensions, such as Availability Zone or operating system. Some Cost Explorer features can show your costs differently from billing data.
+
+#### Amortized costs
+<a name="amortized-costs-data"></a>
+
+Billing data always uses a *cash* basis. It shows the amount that AWS charges you each month. For example, if you purchase a one-year, All Upfront Savings Plan in September, AWS charges you the full cost in the September billing period. Your billing data then includes the full cost of that Savings Plan in September. This helps you understand, validate, and pay your AWS invoices on time.
+
+With Cost Explorer, you can also view *amortized* costs. Amortization spreads an upfront charge over the term of the agreement. In the previous example, the amortized view spreads the one-year, All Upfront Savings Plan evenly across the 12 months of the term. Use amortized costs to understand the effective daily costs of your reservations or Savings Plans.
+
+#### AWS service grouping
+<a name="service-grouping-data"></a>
+
+Billing data groups your charges into the AWS services that appear on your invoice. To help with deep-dive analysis, Cost Explorer groups some costs differently.
+
+For example, Cost Explorer splits Amazon Elastic Compute Cloud (Amazon EC2) costs into **EC2 - Instances** and **EC2 - Other**. This helps you compare compute costs with ancillary costs, such as Amazon Elastic Block Store volumes or NAT gateways. On the **Bills** page, Amazon EC2 costs appear as one service.
+
+In another example, Cost Explorer groups data transfer costs under the service that they're for. In billing data, data transfer costs appear as a single service named **Data Transfer**.
+
+#### Presentation of discounts, credits, refunds, and taxes
+<a name="presentation-discounts-credits-refunds-taxes-data"></a>
+
+Billing data on the **Bills** page excludes refunds, for example in the **Charges by service** tab. Cost Explorer data includes refunds. When AWS issues a refund, the refund can cause differences in other charge types.
+
+For example, AWS might refund a portion of your taxes. On the **Bills** page, the **Taxes by service** tab continues to show the full tax amount. Cost Explorer shows the tax amount after the refund.
+
+Some data isn't available to bill source accounts that use billing transfer. With a bill source account, you can't view credits, refunds, or taxes on the **Bills** page, in Cost Explorer, or in AWS Cost and Usage Reports.
+
 ## Downloading a PDF of your invoice
 <a name="downloading-pdf-invoices"></a>
 

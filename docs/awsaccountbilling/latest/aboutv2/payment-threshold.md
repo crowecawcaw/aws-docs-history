@@ -11,7 +11,9 @@ Accounts that aren't eligible don't show a Payment Threshold in the console. To 
 ## Where to find your Payment Threshold
 <a name="payment-threshold-where-to-find"></a>
 
-You can view your Payment Threshold in the console.<a name="find-payment-threshold"></a>
+You can view your Payment Threshold in the console.
+
+<a name="find-payment-threshold"></a>
 
 **To find your Payment Threshold**
 

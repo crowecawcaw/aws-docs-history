@@ -44,7 +44,9 @@ Dy default, regular accounts and the management account in AWS Organizations hav
 **Tip**  
 To request a backfill of your cost data in your AWS Cost and Usage Report, create a support case. In your support case, specify the report name and the billing period that you want backfilled. For more information, see [Contacting Support](billing-get-answers.md#billing-support).
 
-Use the following procedure to create a cost category. After you create a cost category, wait up to 24 hours for your usage records to be updated with the cost category values.<a name="create-cost-categories-steps"></a>
+Use the following procedure to create a cost category. After you create a cost category, wait up to 24 hours for your usage records to be updated with the cost category values.
+
+<a name="create-cost-categories-steps"></a>
 
 **To create a cost category**
 
