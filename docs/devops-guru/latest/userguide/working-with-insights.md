@@ -53,7 +53,9 @@ Amazon Redshift nodes
 
 Use the Amazon DevOps Guru console to view useful information in your insights to help you diagnose and address anomalous behavior. When DevOps Guru analyzes your resources and finds related Amazon CloudWatch metrics, AWS CloudTrail events, and operational data that indicate unusual behavior, it creates an insight that contains recommendations to address the issue and information about the related metrics and events. Use insight data with [Best practices in DevOps Guru](best-practices.md) to address operational problems detected by DevOps Guru. 
 
-To view an insight, follow the steps in [Viewing insights](#view-insights) to find one, then choose its name. The insight page contains the following details. <a name="insight-details-page-items"></a>
+To view an insight, follow the steps in [Viewing insights](#view-insights) to find one, then choose its name. The insight page contains the following details. 
+
+<a name="insight-details-page-items"></a>
 
 Insight overview  
 Use this section to get a high-level overview of the insight. You can see the status of the insight (*Ongoing* or *Closed*), how many CloudFormation stacks are affected, when the insight started, ended, and was last updated, and the related operations item if there is one.   
@@ -101,7 +103,9 @@ In **Recommendations**, you can view suggestions that might help you resolve the
 
 An insight is grouped at the *stack level* or the *account level*. If an insight is generated for a resource that is in an AWS CloudFormation stack, then it is a *stack level* insight. Otherwise, it is an *account level* insight.
 
-How a stack is grouped can depend on how you configured your resource analysis coverage in Amazon DevOps Guru.<a name="insight-grouping-by-resource-coverage"></a>
+How a stack is grouped can depend on how you configured your resource analysis coverage in Amazon DevOps Guru.
+
+<a name="insight-grouping-by-resource-coverage"></a>
 
 **If your coverage is defined by CloudFormation stacks**  
 All resources contained in the stacks you choose are analyzed, and all detected insights are grouped at the *stack level*.
