@@ -419,8 +419,8 @@ The following instance types are available in AWS GovCloud (US-West).
 <a name="instance-types-eusc-de-east-1"></a>
 
 The following instance types are available in AWS European Sovereign Cloud.
-+ **General Purpose:** M6g \| M6gd \| M6i \| M6id \| M7g \| M7gd \| M7i \| M7i-flex \| T3 \| T4g
-+ **Compute Optimized:** C6g \| C6gn \| C6i \| C6id \| C7g \| C7i \| C7i-flex
-+ **Memory Optimized:** R6g \| R6i \| R6id \| R7g \| R7gd \| R7i
++ **General Purpose:** M6g \| M6gd \| M6i \| M6id \| M7g \| M7gd \| M7i \| M7i-flex \| M8i \| M8i-flex \| T3 \| T4g
++ **Compute Optimized:** C6g \| C6gn \| C6i \| C6id \| C7g \| C7i \| C7i-flex \| C8i \| C8i-flex
++ **Memory Optimized:** R6g \| R6i \| R6id \| R7g \| R7gd \| R7i \| R8g \| R8gd \| R8i \| R8i-flex
 + **Storage Optimized:** I3en \| I4i
 + **Accelerated Computing:** G6
