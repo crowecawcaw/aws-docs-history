@@ -18,7 +18,9 @@
 ## Attaching the ReInventTicketApprovalAccess policy
 <a name="attach-policy"></a>
 
-You can attach the policy using IAM or AWS IAM Identity Center. Use the method that matches how you manage access to your account.<a name="attach-policy-iam"></a>
+You can attach the policy using IAM or AWS IAM Identity Center. Use the method that matches how you manage access to your account.
+
+<a name="attach-policy-iam"></a>
 
 **To use IAM**
 
@@ -36,7 +38,9 @@ This method applies to IAM users and roles.
 
 1. Search for `ReInventTicketApprovalAccess`, select the checkbox next to it, and choose **Next**.
 
-1. Choose **Add permissions**.<a name="attach-policy-identity-center"></a>
+1. Choose **Add permissions**.
+
+<a name="attach-policy-identity-center"></a>
 
 **To use IAM Identity Center**
 
