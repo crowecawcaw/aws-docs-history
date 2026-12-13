@@ -19,7 +19,9 @@ Use rightsizing recommendation preferences to tailor AWS Compute Optimizer recom
 This step is for the account manager or the delegated administrator of your organization. You can apply rightsizing recommendation preferences to all the accounts in your organization or to specific accounts.
 
 **Note**  
-If you're an individual AWS account holder, skip to [Step 2: Set regional scope](#rightsizing-preferences-regions).<a name="rightsizing-step-1"></a>
+If you're an individual AWS account holder, skip to [Step 2: Set regional scope](#rightsizing-preferences-regions).
+
+<a name="rightsizing-step-1"></a>
 
 **To set the preference level for your rightsizing recommendation preferences**
 
@@ -43,7 +45,9 @@ If you're an individual AWS account holder, skip to [Step 2: Set regional scope]
 ### Step 2: Set regional scope
 <a name="rightsizing-preferences-regions"></a>
 
-In this step you can specify the AWS Regions where you want Compute Optimizer to apply your rightsizing recommendation preferences. For example, if you select the US East (N. Virginia) Region and US East (Ohio) Region, we only apply the preferences to those Regions.<a name="rightsizing-step-2"></a>
+In this step you can specify the AWS Regions where you want Compute Optimizer to apply your rightsizing recommendation preferences. For example, if you select the US East (N. Virginia) Region and US East (Ohio) Region, we only apply the preferences to those Regions.
+
+<a name="rightsizing-step-2"></a>
 
 **To set the regional scope of your rightsizing recommendation preferences**
 
@@ -63,7 +67,9 @@ In this step you can specify the AWS Regions where you want Compute Optimizer to
 ### Step 3: Specify preferred EC2 instances
 <a name="rightsizing-preferences-preferred-resources-process"></a>
 
-Use the following procedure to specify your preferred instance types and sizes for member accounts of an organization or an individual AWS account holder.<a name="rightsizing-step-3"></a>
+Use the following procedure to specify your preferred instance types and sizes for member accounts of an organization or an individual AWS account holder.
+
+<a name="rightsizing-step-3"></a>
 
 **To set the instances you want in your recommendation output**
 
@@ -92,7 +98,9 @@ Use the following procedure to specify your preferred instance types and sizes f
 ### Step 4: Specify lookback period and metrics
 <a name="rightsizing-preferences-lookback-metrics-process"></a>
 
-Use the following procedure to specify the lookback period. You also set the CPU and memory utilization preferences that Compute Optimizer uses for your custom recommendations.<a name="rightsizing-step-4"></a>
+Use the following procedure to specify the lookback period. You also set the CPU and memory utilization preferences that Compute Optimizer uses for your custom recommendations.
+
+<a name="rightsizing-step-4"></a>
 
 **To set the lookback period, and CPU and memory preferences**
 

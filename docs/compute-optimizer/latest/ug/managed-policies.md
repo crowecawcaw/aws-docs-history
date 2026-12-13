@@ -48,105 +48,13 @@ This policy includes the following:
 + `autoscaling` – Grants read-only access to EC2 Auto Scaling groups.
 + `lambda` – Grants read-only access to AWS Lambda functions and their configurations.
 + `cloudwatch` – Grants read-only access to Amazon CloudWatch metric data for resource types that are supported by Compute Optimizer.
-+ `organizations` – Grants read-only access to member accounts of an AWS organization.
++ `organizations` – Grants read-only access to member accounts of an AWS organization, the organizational unit (OU) structure of your organization, the accounts in each OU, and the delegated administrator for Compute Optimizer.
 + `ecs` – Grants access to Amazon ECS services on Fargate.
 + `rds` – Grants read-only access to Amazon RDS instances and clusters.
++ `aco-automation` – Grants read-only access to Compute Optimizer Automation.
++ `pi` – Grants read-only access to Performance Insights metrics data that Compute Optimizer uses for recommendations.
 
-------
-#### [ JSON ]
-
-****  
-
-```json
-{
-	"Version":"2012-10-17",		 	 	 
-	"Statement": [
-		{
-			"Effect": "Allow",
-			"Action": [
-				"compute-optimizer:DescribeRecommendationExportJobs",
-				"compute-optimizer:GetEnrollmentStatus",
-				"compute-optimizer:GetEnrollmentStatusesForOrganization",
-				"compute-optimizer:GetRecommendationSummaries",
-				"compute-optimizer:GetEC2InstanceRecommendations",
-				"compute-optimizer:GetEC2RecommendationProjectedMetrics",
-				"compute-optimizer:GetAutoScalingGroupRecommendations",
-				"compute-optimizer:GetEBSVolumeRecommendations",
-				"compute-optimizer:GetLambdaFunctionRecommendations",
-				"compute-optimizer:GetRecommendationPreferences",
-				"compute-optimizer:GetEffectiveRecommendationPreferences",
-				"compute-optimizer:GetECSServiceRecommendations",
-				"compute-optimizer:GetECSServiceRecommendationProjectedMetrics",
-				"compute-optimizer:GetLicenseRecommendations",
-				"compute-optimizer:GetRDSDatabaseRecommendations",
-                                "compute-optimizer:GetRDSDatabaseRecommendationProjectedMetrics",
-                                "compute-optimizer:GetIdleRecommendations",
-				"ec2:DescribeInstances",
-				"ec2:DescribeVolumes",
-				"ecs:ListServices",
-				"ecs:ListClusters",
-				"autoscaling:DescribeAutoScalingGroups",
-				"autoscaling:DescribeAutoScalingInstances",
-				"lambda:ListFunctions",
-				"lambda:ListProvisionedConcurrencyConfigs",
-				"cloudwatch:GetMetricData",
-				"organizations:ListAccounts",
-				"organizations:DescribeOrganization",
-				"organizations:DescribeAccount",
-				"rds:DescribeDBInstances",
-                                "rds:DescribeDBClusters"
-			],
-			"Resource": "*"
-		}
-	]
-}
-```
-
-------
-
-------
-#### [ JSON ]
-
-****  
-
-```json
-{
-    "Version":"2012-10-17",		 	 	 
-    "Statement": [
-        {
-            "Effect": "Allow",
-            "Action": [
-                "compute-optimizer:DescribeRecommendationExportJobs",
-                "compute-optimizer:GetEnrollmentStatus",
-                "compute-optimizer:GetEnrollmentStatusesForOrganization",
-                "compute-optimizer:GetRecommendationSummaries",
-                "compute-optimizer:GetEC2InstanceRecommendations",
-                "compute-optimizer:GetEC2RecommendationProjectedMetrics",
-                "compute-optimizer:GetAutoScalingGroupRecommendations",
-                "compute-optimizer:GetEBSVolumeRecommendations",
-                "compute-optimizer:GetLambdaFunctionRecommendations",
-                "compute-optimizer:GetECSServiceRecommendations",
-		"compute-optimizer:GetECSServiceRecommendationProjectedMetrics",
-				"compute-optimizer:GetLicenseRecommendations",
-                "ec2:DescribeInstances",
-                "ec2:DescribeVolumes",
-                "ecs:ListServices",
-		"ecs:ListClusters",
-                "autoscaling:DescribeAutoScalingGroups",
-                "lambda:ListFunctions",
-                "lambda:ListProvisionedConcurrencyConfigs",
-                "cloudwatch:GetMetricData",
-                "organizations:ListAccounts",
-                "organizations:DescribeOrganization",
-                "organizations:DescribeAccount"
-            ],
-            "Resource": "*"
-        }
-    ]
-}
-```
-
-------
+To view the permissions for this policy, see [ComputeOptimizerReadOnlyAccess](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/ComputeOptimizerReadOnlyAccess.html) in the *AWS Managed Policy Reference*.
 
 **Note**  
 The following policy statement only grants read-only access to Compute Optimizer for a management account of an organization to view org-level recommendations. If you're the delegated administrator and you want to view org-level recommendations, see [ Policies to grant access to Compute Optimizer for a management account of an organization](https://docs.aws.amazon.com/compute-optimizer/latest/ug/security-iam.html#organization-account-access).
@@ -180,6 +88,7 @@ View details about updates to AWS managed policies for Compute Optimizer since t
 
 | Change | Description | Date | 
 | --- | --- | --- | 
+| Edit to the `ComputeOptimizerReadOnlyAccess` managed policy | Added read-only actions for Compute Optimizer Automation and organizational units (OUs). Added the `aco-automation:GetAutomationEvent`, `aco-automation:GetAutomationRule`, `aco-automation:GetEnrollmentConfiguration`, `aco-automation:ListAccounts`, `aco-automation:ListAutomationEventSteps`, `aco-automation:ListAutomationEventSummaries`, `aco-automation:ListAutomationEvents`, `aco-automation:ListAutomationRulePreview`, `aco-automation:ListAutomationRulePreviewSummaries`, `aco-automation:ListAutomationRules`, `aco-automation:ListOrganizationEnrollmentConfigurations`, `aco-automation:ListOrganizationalUnits`, `aco-automation:ListRecommendedActionSummaries`, `aco-automation:ListRecommendedActions`, and `aco-automation:ListTagsForResource` actions. Added the `organizations:DescribeOrganizationalUnit`, `organizations:ListAccountsForParent`, `organizations:ListDelegatedAdministrators`, `organizations:ListOrganizationalUnitsForParent`, and `organizations:ListRoots` actions. Added the `pi:GetResourceMetrics` action so that you can view the Performance Insights metrics data that Compute Optimizer uses for recommendations. | December 8, 2026 | 
 | Edit to the `ComputeOptimizerServiceRolePolicy` managed policy | Added the `organizations:ListParents`, `organizations:ListChildren`, and `organizations:DescribeOrganizationalUnit` actions. These actions allow Compute Optimizer to get the organizational unit structure of your organization. | November 6, 2026 | 
 | Added new `ComputeOptimizerAutomationServiceRolePolicy` managed policy | Added a new `ComputeOptimizerAutomationServiceRolePolicy` service-linked role policy. | November 19, 2025 | 
 | Edit to the `ComputeOptimizerServiceRolePolicy` managed policy | Added the `cloudwatch:DescribeAlarms`, `autoscaling:DescribePolicies`, and `autoscaling:DescribeScheduledActions` actions to the `ComputeOptimizerServiceRolePolicy` managed policy. | January 9, 2025 | 
