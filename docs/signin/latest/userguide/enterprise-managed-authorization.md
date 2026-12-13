@@ -199,7 +199,7 @@ Codex adds an identifier to the callback URL. To get the full redirect URI, run 
 ### Claude
 <a name="ema-step4-claude"></a>
 
-An administrator of your Claude organization adds the MCP server as a custom connector.
+Requires a Claude Team or Enterprise plan and administrator access to your Claude organization.
 
 Choose one of the following identity sources:
 + For IdP-managed, your IdP issues the ID-JAG. We recommend choosing this option if your IdP supports it.
@@ -217,7 +217,7 @@ Choose one of the following sign-in modes. In either mode, make sure that the cl
 
 1. For **Authentication**, choose **Sign in when needed**. For **OAuth client**, choose **Use your own OAuth client**, enter the client ID for your mode, and leave the client secret blank.
 
-1. Open the connector, and on the **Configuration** tab choose **Set up** next to **Managed authorization**. Choose the identity source. For Claude-issued, enter the role ARN from Step 2 as the tenant ID. Then confirm that the connection checks pass.
+1. Open the connector, and on the **Configuration** tab choose **Set up** next to **Auto-connect**. Choose the identity source. For Claude-issued, enter the role ARN from Step 2 as the tenant ID. Then confirm that the connection checks pass.
 
 1. Choose the Claude member roles that connect through managed authorization, and then choose **Save**.
 
@@ -300,8 +300,8 @@ The following table lists common problems and how to fix them.
 
 | Problem | Solution | 
 | --- | --- | 
-| Employees can't sign in to the IdP | Verify the following:+  The redirect URI on the agent's sign-in application exactly matches the one the agent sends, including the host and path. <br />+  The employee is assigned to the agent's sign-in application. <br />+  The agent authenticates to the sign-in application the way the application expects.  | 
-| Employees sign in, but the agent can't connect to the MCP server | Verify the following:+  The resource app's issuer is `https://{{region}}.oauth.signin.aws`. <br />+  The resource connection's resource identifier is the MCP server URL. <br />+  The agent and the IdP use the same agent client ID. <br />+  The OIDC identity provider has the Region's audience.  | 
+| Employees can't sign in to the IdP | Verify the following:<br />+  The redirect URI on the agent's sign-in application exactly matches the one the agent sends, including the host and path. <br />+  The employee is assigned to the agent's sign-in application. <br />+  The agent authenticates to the sign-in application the way the application expects.  | 
+| Employees sign in, but the agent can't connect to the MCP server | Verify the following:<br />+  The resource app's issuer is `https://{{region}}.oauth.signin.aws`. <br />+  The resource connection's resource identifier is the MCP server URL. <br />+  The agent and the IdP use the same agent client ID. <br />+  The OIDC identity provider has the Region's audience.  | 
 | The agent asks employees to sign in again every hour | The agent's sign-in application does not issue refresh tokens. Turn on the refresh token grant, and have employees sign in again. | 
 
 ## Related topics
