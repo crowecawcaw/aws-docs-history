@@ -15,7 +15,7 @@ Amazon Ergo-1.0 is an open-weight model built for agentic coding and professiona
 + **Model lifecycle:** Active
 + **Context window:** 1M tokens
 + **Max output tokens:** 128K tokens (131,072)
-+ **Knowledge cutoff:** May 2026
++ **Knowledge cutoff:** June 2026
 + **End User License Agreements and Terms of Use:** your existing AWS Agreement, including AWS Service Terms
 + **Zero data retention:** On Amazon Bedrock, Amazon Ergo-1.0 runs with Zero Data Retention (ZDR) and Zero Operator Access (ZOA), so your data is never accessed or used to train models.
 + **Open weights:** The model weights for Amazon Ergo-1.0 are available on [Hugging Face](https://huggingface.co/Amazon-FMR/Ergo) for self-hosting.
@@ -108,7 +108,6 @@ Amazon Ergo-1.0 is available through US Geo cross-Region inference (using the `u
 | ap-southeast-7 (Thailand) | ![not-supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-no.png) | ![not-supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-no.png) | ✓ | 
 | il-central-1 (Tel Aviv) | ![not-supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-no.png) | ![not-supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-no.png) | ✓ | 
 | me-central-1 (UAE) | ![not-supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-no.png) | ![not-supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-no.png) | ![not-supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-no.png) | 
-| me-central-2 (Saudi Arabia) | ![not-supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-no.png) | ![not-supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-no.png) | ![not-supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-no.png) | 
 | me-south-1 (Bahrain) | ![not-supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-no.png) | ![not-supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-no.png) | ![not-supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-no.png) | 
 | af-south-1 (Cape Town) | ![not-supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-no.png) | ![not-supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-no.png) | ✓ | 
 | mx-central-1 | ![not-supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-no.png) | ![not-supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-no.png) | ✓ | 
@@ -280,4 +279,4 @@ print(json.loads(response['body'].read()))
 
 ------
 
-**Step 5 - Use with your preferred coding tool:** To configure Claude Code, Codex CLI, or OpenCode to use Amazon Ergo-1.0 through Amazon Bedrock, see [Use Amazon Ergo-1.0 with coding tools](model-card-amazon-ergo-1-0-coding-tools.md). For additional code samples, see [Amazon AI Samples on GitHub](https://github.com/aws-samples/amazon-ai-samples/ergo). For more information about Amazon Ergo-1.0, see the [Ergo-1.0 announcement](https://www.aboutamazon.com/amazon-ergo).
+**Step 5 - Use with your preferred coding tool:** To configure Claude Code, Codex CLI, or OpenCode to use Amazon Ergo-1.0 through Amazon Bedrock, see [Use Amazon Ergo-1.0 with coding tools](model-card-amazon-ergo-1-0-coding-tools.md). For additional code samples, see [Amazon AI Samples on GitHub](https://github.com/aws-samples/amazon-ai-samples). For more information about Amazon Ergo-1.0, see the [Ergo-1.0 announcement](https://www.aboutamazon.com/amazon-ergo).

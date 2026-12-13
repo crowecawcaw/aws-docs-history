@@ -9,7 +9,7 @@ To support these safety checks while preserving customer privacy and control ove
 + **No human review.** Only automated systems review your retained content. AWS and OpenAI personnel don't read your prompts or the model's responses. When activity is flagged, OpenAI receives only safety labels, such as the risk level and policy category; and identifiers, such as your account ID, the request ID, and the safety identifier that you send with the request.
 
 **Preview limits**  
-PSP is in public preview. Its APIs, IAM action names, and behavior can change before general availability of the program. The preview has the following limits:  
+PSP is in preview. Its APIs, IAM action names, and behavior can change before general availability of the program. The preview has the following limits:  
 You must enroll in the program through your AWS account team during this preview.
 PSP is available in all AWS commercial Regions where Amazon Bedrock is available. AWS GovCloud (US) Regions aren't supported during the preview.
 PSP applies only to requests that you send through the `bedrock-runtime` endpoint.
@@ -26,7 +26,7 @@ PSP supports the following model during the preview. If your account isn't appro
 
 | Model | Model ID | Also requires | 
 | --- | --- | --- | 
-| [GPT-6 Cyber](model-card-openai-gpt-6-cyber.md) | openai.gpt-6-cyber | Approval for OpenAI Daybreak Red | 
+| [GPT-6 Cyber](model-card-openai-gpt-6-cyber.md) | openai.gpt-6-cyber | [Approval for OpenAIDaybreak Red](openai-daybreak.md#daybreak-red) | 
 
 ## How data retention works in PSP
 <a name="psp-how"></a>

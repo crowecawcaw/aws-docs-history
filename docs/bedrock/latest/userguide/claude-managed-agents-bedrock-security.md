@@ -148,7 +148,7 @@ Set a resource's tags when you create it, with a top-level `"tags": {"team": "bl
 | `POST /<type>/{id}/untag` with `{"tag_keys": ["team"]}` | `bedrock:UntagResource` | 
 | `GET /<type>/{id}/tags` | `bedrock:ListTagsForResource` | 
 
-A create that sets tags is also checked for `bedrock:TagResource` on the new resource. These are Amazon Bedrock's shared tagging actions. `bedrock:*Anthropic*` does not grant them, and a statement on `"Resource": "*"` grants them on every Amazon Bedrock resource, so name the three ARN prefixes: `.../project/*/anthropic-agent/*`, `.../project/*/anthropic-memory-store/*`, and `.../project/*/anthropic-session/*`.
+A create that sets tags is also checked for `bedrock:TagResource` on the resource type's prefix ARN, as the create is, so a statement for it names the prefix (`.../anthropic-session/*`). A statement that names an ID pattern, such as `.../anthropic-session/sesn_*`, matches no create. These are Amazon Bedrock's shared tagging actions. `bedrock:*Anthropic*` does not grant them, and a statement on `"Resource": "*"` grants them on every Amazon Bedrock resource, so name the three ARN prefixes: `.../project/*/anthropic-agent/*`, `.../project/*/anthropic-memory-store/*`, and `.../project/*/anthropic-session/*`.
 
 Before you rely on tags to keep a principal away from a resource, check what they decide:
 + **A session's tags are its own.** A session does not take its agent's tags. It holds a copy of its agent's configuration, including the system prompt and tools, which `GetAnthropicSession` returns. Reading a session, its events, and its threads, and sending it events, are decided on the session's tags alone. Updating a session also checks its agent. So a `Deny` keyed on an agent's tag stops new sessions from that agent, but not reads of a session already created from it. Tag each session as you tag the agent you create it from. IAM cannot compare a session's tags with its agent's, so the roles that create sessions decide them.
@@ -220,6 +220,15 @@ Put the limits that matter in IAM, your network, and the systems the agent calls
 1. **Give the tool runner role only what your agents' commands need.** Add `bedrock:CreateAnthropicSessionConnection`, so that the tool runner can connect. Give it no other API actions of this service, no permission to invoke a runtime, and no more Amazon S3 access than [S3 folders and files](#claude-managed-agents-bedrock-security-s3-folders-and-files) shows. Every session on a runtime runs as its role, so use a separate runtime and role for agents that need different permissions, or that read content you trust to different degrees.
 
 1. **Limit where the container can connect.** Create the runtime in VPC network mode, in subnets you choose, when its commands shouldn't reach the internet freely. Its traffic then follows your route tables, security groups, and network ACLs, and can pass through a firewall that allows only the hosts you name, such as AWS Network Firewall with a domain allow list. The tool runner must still connect out to the service, at `bedrock.<region>.amazonaws.com` on port 443, so the subnets need a route to it, such as through a NAT gateway, or an interface VPC endpoint for Amazon Bedrock with private DNS turned on, as the `privatelink` example shows. A runtime with S3 folders or files also reaches Amazon S3. After you change a runtime's network, check that a session's tool runner still connects before you rely on it.
+
+   A runtime can also run in subnets with no route to the internet. It then needs these VPC endpoints, with private DNS turned on for each interface endpoint:
+   + An interface endpoint for Amazon Bedrock (`com.amazonaws.{{region}}.bedrock`), which the tool runner connects through.
+   + Interface endpoints for Amazon ECR (`ecr.api` and `ecr.dkr`) and CloudWatch Logs (`logs`), so that the runtime can pull its image and write its log.
+   + A gateway endpoint for Amazon S3, where Amazon ECR stores image layers.
+
+   The tool runner needs no AWS STS endpoint. The `privatelink` example creates such a VPC and checks that a session's tool runner connects and that the container reaches nothing else.
+
+   The Amazon Bedrock endpoint's policy applies to the tool runner's connection. If you set an endpoint policy, it must allow `bedrock:CreateAnthropicSessionConnection` for the runtime role. Otherwise, the tool runner can't connect and the session's tool calls fail. A policy change can take up to 10 minutes to reach new connections, so wait that long before you check it.
 
 ### Other limits
 <a name="claude-managed-agents-bedrock-security-other-limits"></a>

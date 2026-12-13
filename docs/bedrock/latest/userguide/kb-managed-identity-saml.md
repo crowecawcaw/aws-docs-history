@@ -4,7 +4,7 @@
 
 By default, ACL-aware retrieval filters results by the email address that your application passes in `userContext.userId`. If your users sign in through a SAML 2.0 identity provider, such as Okta, Microsoft Entra ID, or Ping Identity, that is federated with IAM, you can configure the knowledge base to read each user's email from the session credentials that sign the request instead. You configure the IAM SAML identity provider to add the user's identity to the role sessions it issues. This topic calls such a session a *federated session*. Your application then calls the knowledge base with that session, and Bedrock Managed Knowledge Base filters results by the email in the session. For how ACL filtering works, see [Access Control Lists awareness enablement](kb-managed-acl.md).
 
-The identity comes from the SAML assertion that your identity provider signed, so your application can't substitute a different user's email for a signed-in user. This topic covers SAML federation with IAM. If your users sign in through IAM Identity Center, see [Use IAM Identity Center identities for ACL-aware retrieval](kb-managed-identity-idc.md).
+The identity comes from the SAML assertion that your identity provider signed, so your application can't substitute a different user's email for a signed-in user. This topic covers SAML federation with IAM. If your users sign in through IAM Identity Center, see [Use IAM Identity Center identities for ACL-aware retrieval](kb-managed-identity-idc.md). If your users sign in through an OpenID Connect (OIDC) identity provider, see [Use OIDC federated identities for ACL-aware retrieval](kb-managed-identity-oidc.md).
 
 The identity setting applies to the following runtime operations: `Retrieve`, `AgenticRetrieveStream`, and `GetDocumentContent`.
 
@@ -90,7 +90,7 @@ In an `UpdateKnowledgeBase` request, if you leave out `trustedIdentitySources`, 
 <a name="kb-managed-identity-saml-idp"></a>
 
 In the IAM console, choose **Identity providers**, choose **Add provider**, and then choose **SAML**. Upload your identity provider's metadata document, or open an existing SAML provider. Turn on trusted identity propagation for the provider, and set the following values:
-+ **Subject** – The name of the SAML attribute that contains the user's email address. If your identity provider sends the user's email in an attribute named `email`, with a value such as `jane@example.com`, enter `email`. Bedrock Managed Knowledge Base uses the subject as the user's email when it is an email address.
++ **Subject** – The name of the SAML attribute that contains the user's email address. If your identity provider sends the user's email in an attribute named `email`, with a value such as `mary_major@example.com`, enter `email`. Bedrock Managed Knowledge Base uses the subject as the user's email when it is an email address.
 + **Subject type** – `user`.
 + **Runtime claims** – Add a claim with the key `email` whose value comes from the same email attribute. Bedrock Managed Knowledge Base uses this claim when the subject isn't an email address.
 
@@ -104,7 +104,7 @@ In your identity provider's SAML application for AWS, send the user's email addr
 ## Step 4: Create the federated role
 <a name="kb-managed-identity-saml-role"></a>
 
-Create the role that your users assume through SAML. The trust policy must allow both `sts:AssumeRoleWithSAML` and `sts:SetContext`. Replace {{account-id}} and {{provider-name}} with your values.
+Create the role that your users assume through SAML. The trust policy must allow `sts:AssumeRoleWithSAML`. Replace {{account-id}} and {{provider-name}} with your values.
 
 ```json
 {
@@ -115,10 +115,7 @@ Create the role that your users assume through SAML. The trust policy must allow
             "Principal": {
                 "Federated": "arn:aws:iam::{{account-id}}:saml-provider/{{provider-name}}"
             },
-            "Action": [
-                "sts:AssumeRoleWithSAML",
-                "sts:SetContext"
-            ],
+            "Action": "sts:AssumeRoleWithSAML",
             "Condition": {
                 "StringEquals": {
                     "SAML:aud": "https://signin.aws.amazon.com/saml"
@@ -168,7 +165,7 @@ export AWS_SECRET_ACCESS_KEY={{secret-access-key}}
 export AWS_SESSION_TOKEN={{session-token}}
 ```
 
-Then run the following command to call the knowledge base. Replace {{knowledge-base-id}} with the ID of your knowledge base, and {{query}} with your query text:
+Then run the following AWS CLI command to call the knowledge base. Replace {{knowledge-base-id}} with the ID of your knowledge base, and {{query}} with your query text:
 
 ```bash
 aws bedrock-agent-runtime retrieve \

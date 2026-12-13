@@ -10,7 +10,9 @@ Contextual grounding checks the following paradigms:
 + **Grounding** – This checks if the model response is factually accurate based on the source and is grounded in the source. Any new information introduced in the response will be considered un-grounded.
 + **Relevance** – This checks if the model response is relevant to the user query. 
 
-Consider an example where the reference source contains "London is the capital of UK. Tokyo is the capital of Japan" and the user query is "What is the capital of Japan?". A response such as "The capital of Japan is London" will be considered ungrounded and factually incorrect, where as a response such as "The capital of UK is London" will be considered irrelevant, even if it's correct and grounded in the source.<a name="guardrails-contextual-grounding-tiers"></a>
+Consider an example where the reference source contains "London is the capital of UK. Tokyo is the capital of Japan" and the user query is "What is the capital of Japan?". A response such as "The capital of Japan is London" will be considered ungrounded and factually incorrect, where as a response such as "The capital of UK is London" will be considered irrelevant, even if it's correct and grounded in the source.
+
+<a name="guardrails-contextual-grounding-tiers"></a>
 
 **Safeguard tiers for contextual grounding checks**
 
@@ -26,7 +28,9 @@ If you don't specify a tier, your guardrail uses Classic tier. The maximum lengt
 When a request includes multiple `grounding_source` tags, the guardrail combines and evaluates all the provided `grounding_source` values together, rather than considering each `grounding_source` separately. This behavior is identical for the `query` tag.
 
 **Note**  
-Contextual grounding policy currently supports a maximum of 100,000 characters for grounding source, 1,000 characters for query, and 5,000 characters for response.<a name="guardrails-contextual-grounding-scores"></a>
+Contextual grounding policy currently supports a maximum of 100,000 characters for grounding source, 1,000 characters for query, and 5,000 characters for response.
+
+<a name="guardrails-contextual-grounding-scores"></a>
 
 **Scores and thresholds**
 

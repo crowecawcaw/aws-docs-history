@@ -109,12 +109,12 @@ The following fields are optional.
 The `SQLKnowledgeBaseConfiguration` depends on the query engine that you use. For Amazon Redshift, specify the `type` field as `REDSHIFT` and include the `redshiftConfiguration` field, which maps to a [RedshiftConfiguration](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_RedshiftConfiguration.html). For the [RedshiftConfiguration](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_RedshiftConfiguration.html), you configure the following fields:
 
 ### queryEngineConfiguration
-<a name="w2aac32c12c29c15b9b3c17b1"></a>
+<a name="w2aac34c12c29c15b9b3c17b1"></a>
 
 You can configure the following types of query engine:
 
 #### Amazon Redshift Provisioned
-<a name="w2aac32c12c29c15b9b3c17b1b5b1"></a>
+<a name="w2aac34c12c29c15b9b3c17b1b5b1"></a>
 
 If your Amazon Redshift databases are provisioned on dedicated compute nodes, the value of the `queryEngineConfiguration` field should be a [RedshiftQueryEngineConfiguration](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_RedshiftQueryEngineConfiguration.html) in the following format:
 
@@ -168,7 +168,7 @@ If you authorize with AWS Secrets Manager, specify the `type` as `USERNAME_PASSW
 ------
 
 #### Amazon Redshift Serverless
-<a name="w2aac32c12c29c15b9b3c17b1b5b3"></a>
+<a name="w2aac34c12c29c15b9b3c17b1b5b3"></a>
 
 If you're using Amazon Redshift Serverless, the value of the `queryConfiguration`field should be a [RedshiftQueryEngineConfiguration](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_RedshiftQueryEngineConfiguration.html) in the following format:
 
@@ -210,12 +210,12 @@ If you authorize with AWS Secrets Manager, specify the `type` as `USERNAME_PASSW
 ------
 
 ### storageConfigurations
-<a name="w2aac32c12c29c15b9b3c17b3"></a>
+<a name="w2aac34c12c29c15b9b3c17b3"></a>
 
 This field maps to an array containing a single [RedshiftQueryEngineStorageConfiguration](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_RedshiftQueryEngineStorageConfiguration.html), whose format depends on where your data is stored.
 
 #### AWS Glue Data Catalog
-<a name="w2aac32c12c29c15b9b3c17b3b5b1"></a>
+<a name="w2aac34c12c29c15b9b3c17b3b5b1"></a>
 
 If your data is stored in AWS Glue Data Catalog, the `RedshiftQueryEngineStorageConfiguration` should be in the following format:
 
@@ -234,7 +234,7 @@ Add the name of each table that you want to connect your knowledge base to in th
 Enter table names in the pattern described in [Cross-database queries](https://docs.aws.amazon.com/redshift/latest/dg/cross-database-overview.html) (`${databaseName}.${tableName}`). You can include all tables by specifying `${databaseName.*}`.
 
 #### Amazon Redshift databases
-<a name="w2aac32c12c29c15b9b3c17b3b5b3"></a>
+<a name="w2aac34c12c29c15b9b3c17b3b5b3"></a>
 
 If your data is stored in an Amazon Redshift database, the `RedshiftQueryEngineStorageConfiguration` should be in the following format:
 
@@ -255,7 +255,7 @@ Enter table names in the pattern described in [Cross-database queries](https://d
 If your database is mounted through Amazon SageMaker AI Lakehouse, the database name is in the format {{${db}@${schema}}}.
 
 ### queryGenerationConfiguration
-<a name="w2aac32c12c29c15b9b3c17b5"></a>
+<a name="w2aac34c12c29c15b9b3c17b5"></a>
 
 This field maps to the following [QueryGenerationConfiguration](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_QueryGenerationConfiguration.html) that you can use to configure how your data is queried:
 
@@ -300,7 +300,7 @@ If you include a generation context, the query engine makes a best effort attemp
 For information about generation contexts that you can include, expand the following sections:
 
 #### Add descriptions for tables or columns in the database
-<a name="w2aac32c12c29c15b9b3c17b5c15b1"></a>
+<a name="w2aac34c12c29c15b9b3c17b5c15b1"></a>
 
 To improve the accuracy of SQL generation for querying the database, you can provide a description for the table or column that provides more context than a short table or column name. You can do the following:
 + To add a description for a table, include a [QueryGenerationTable](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_QueryGenerationTable.html) object in the `tables` array. In that object, specify the name of the table in the `name` field and a description in the `description` field, as in the following example:
@@ -342,7 +342,7 @@ To improve the accuracy of SQL generation for querying the database, you can pro
 Enter table and column names in the pattern described in [Cross-database queries](https://docs.aws.amazon.com/redshift/latest/dg/cross-database-overview.html). If your database is in AWS Glue Data Catalog, the format is `awsdatacatalog.gluedatabase.table`.
 
 #### Include or exclude tables or columns in the database
-<a name="w2aac32c12c29c15b9b3c17b5c15b3"></a>
+<a name="w2aac34c12c29c15b9b3c17b5c15b3"></a>
 
 You can suggest tables or columns to include or exclude when generating SQL by using the `inclusion` field in the [QueryGenerationTable](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_QueryGenerationTable.html) and [QueryGenerationColumn](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_QueryGenerationColumn.html) objects. You can specify one of the following values in the `inclusion` field:
 + INCLUDE – Only the tables or columns that you specify are included as context when generating SQL.
@@ -395,7 +395,7 @@ You can specify whether to include or exclude tables or columns in the following
 Table and column exclusions aren't substitutes for guardrails. These table and column inclusions and exclusions are used as additional context for model to consider when generating SQL.
 
 #### Give the query engine example mappings of natural language to SQL queries
-<a name="w2aac32c12c29c15b9b3c17b5c15b5"></a>
+<a name="w2aac34c12c29c15b9b3c17b5c15b5"></a>
 
 To improve a query engine's accuracy in converting user queries into SQL queries, you can provide it examples in the `curatedQueries` field in the [QueryGenerationContext](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_QueryGenerationContext.html) object, which maps to an array of [CuratedQuery](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_CuratedQuery.html) objects. Each object contains the following fields:
 + naturalLanguage – An example of a query in natural language.

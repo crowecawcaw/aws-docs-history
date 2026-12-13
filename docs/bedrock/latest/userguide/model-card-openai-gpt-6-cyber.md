@@ -11,9 +11,9 @@
 Daybreak Red: GPT-6 Cyber is a cybersecurity-specialized variant of OpenAI GPT-6 Astra and the successor to GPT-5.6 Cyber, built for authorized security research including vulnerability discovery, exploit validation, and remediation.
 
 **Note**  
-Access to this model is limited to eligible customers. For more information, see [Trusted Access programs](trusted-access-programs.html).  
+Access to this model is limited to eligible customers. For more information, see [Daybreak for OpenAI models](openai-daybreak.md).  
 To use Daybreak Red: GPT-6 Cyber, choose one of the following options:  
-Store retained content in your own Amazon S3 bucket, encrypted with your own AWS KMS key, by enrolling in [Private Safety Processing (PSP)](openai-private-safety-processing.md) (public preview).
+Store retained content in your own Amazon S3 bucket, encrypted with your own AWS KMS key, by enrolling in [Private Safety Processing (PSP)](openai-private-safety-processing.md) (preview).
 Use Amazon-managed storage by setting your data retention mode to `aws_review`.
 + **Model launch date:** December 1, 2026
 + **EOL no sooner than:** December 1, 2027
@@ -226,17 +226,17 @@ Geo inference ID: `us.openai.gpt-6-cyber`
 ## Quotas and Limits
 <a name="model-card-openai-gpt-6-cyber-quotas"></a>
 
-Model access is only available to eligible customers. Access to this model requires enrollment in Trusted Access for Cyber from OpenAI. To enroll, contact OpenAI or your AWS account team for guidance on eligibility. After you're approved, work with your account team to request access on AWS.
+Model access is only available to eligible customers. Access to this model requires approval for OpenAI Daybreak Red and an additional OpenAI policy check. To request it, contact your AWS account team. For details, see [Daybreak for OpenAI models](openai-daybreak.md).
 
 Your AWS account has default quotas to maintain the performance of the service and to ensure appropriate usage of Amazon Bedrock. The default quotas assigned to an account might be updated depending on regional factors, payment history, fraudulent usage, and/or approval of a quota [increase request](quotas-increase.html). For more information, see [Quotas for Amazon Bedrock](quotas.md) documentation and see the [limits](/general/latest/gr/bedrock.html#limits_bedrock) for the model.
 
 On the `bedrock-runtime` endpoint, limits are managed as tokens per minute (TPM) with a 10x burndown rate, where 1 output token consumes 10 tokens.
 
 To use Daybreak Red: GPT-6 Cyber, choose one of the following options:
-+ Store retained content in your own Amazon S3 bucket, encrypted with your own AWS KMS key, by enrolling in Private Safety Processing (PSP) (public preview).
++ Store retained content in your own Amazon S3 bucket, encrypted with your own AWS KMS key, by enrolling in Private Safety Processing (PSP) (preview).
 + Use Amazon-managed storage by setting your data retention mode to `aws_review`.
 
-For more information, see [Trusted Access programs](trusted-access-programs.html).
+For more information, see [Daybreak for OpenAI models](openai-daybreak.md).
 
 ## Sample Code
 <a name="model-card-openai-gpt-6-cyber-sample-code"></a>

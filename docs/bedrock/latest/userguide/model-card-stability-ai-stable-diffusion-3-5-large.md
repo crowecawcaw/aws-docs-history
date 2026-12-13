@@ -11,9 +11,9 @@
 Stable Diffusion 3.5 Large is Stability AI's 8-billion-parameter model that supports 1 megapixel resolution output for text-to-image and image-to-image generation. For more information about model development and performance, see the [model/service card](https://stability.ai/stable-image).
 + **Legacy period:** at least 6 months
 + **Model lifecycle policy:** [Model lifecycle (For Models Launched Prior to Sept 7 2026)](model-lifecycle-legacy.md)
-+ **Model EOL date:** N/A
++ **Model EOL date:** May 9, 2027
 + **End User License Agreements and Terms of Use:** [View](https://aws.amazon.com/legal/bedrock/third-party-models/)
-+ **Model lifecycle:** Active
++ **Model lifecycle:** Legacy
 
 
 | **Input Modalities** | **Output Modalities** | **[APIs supported](apis.html)** | **[Endpoints supported](endpoints.html)** | 

@@ -7,7 +7,7 @@ For a user or role to perform actions related to Amazon Bedrock Knowledge Bases,
 Expand the following sections to learn how to set up permissions for specific use cases:
 
 ## Allow a role to create knowledge bases and manage them
-<a name="w2aac32c12c23b7b1"></a>
+<a name="w2aac34c12c23b7b1"></a>
 
 To allow an IAM role to create a knowledge base, connect it to a structured data store, manage the knowledge base, and start and manage ingestion jobs from the data source to the knowledge base, you must provide permissions to the `KnowledgeBase`, `DataSource`, and `IngestionJob` actions. To provide permissions to tag knowledge bases, include permissions to `bedrock:TagResource` and `bedrock:UntagResource`. 
 
@@ -61,7 +61,7 @@ To allow a role to perform these actions, attach the following policy to the rol
 After you create a knowledge base, we recommend that you scope the permissions in the `KBDataSourceManagement` statament down by replacing the wildcard ({{\*}}) with the ID of the knowledge base that you created.
 
 ## Allow a role to perform the knowledge base API operations
-<a name="w2aac32c12c23b7b3"></a>
+<a name="w2aac34c12c23b7b3"></a>
 
 This section describes the permissions that you need to perform the `Retrieve` and `RetrieveAndGenerate` API operations for knowledge bases.
 

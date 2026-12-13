@@ -13,6 +13,7 @@ Nemotron Nano 9B v2 is NVIDIA's 9-billion parameter model optimized for efficien
 + **EOL no sooner than:** Aug 18, 2026
 + **Legacy period:** at least 6 months
 + **Model lifecycle policy:** [Model lifecycle (For Models Launched Prior to Sept 7 2026)](model-lifecycle-legacy.md)
++ **Legacy date:** September 30, 2026
 + **Model EOL date:** March 30, 2027
 + **End User License Agreements and Terms of Use:** [View](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-nemotron-open-model-license/)
 + **Model lifecycle:** Legacy

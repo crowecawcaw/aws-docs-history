@@ -29,7 +29,7 @@ Complete authentication setup first. See [Set up OAuth 2.0 Client Credentials au
 
 1. For **AWS Secrets Manager secret**, select an AWS Secrets Manager secret. For OAuth 2.0, the secret contains your `clientId`, `clientSecret`, and `instanceUrl`. For OAuth 2.0 with JWT Bearer Token, the secret contains the six fields described in [Step 5: Create the Secrets Manager secret](kb-managed-salesforce-jwt-bearer-setup.md#kb-managed-salesforce-jwt-bearer-step5).
 
-1. Under **Access control list**, for **Crawl Access Control Lists (ACLs)**, choose **Enable** to enable document-level access control, or **Disable**. Enabling ACLs requires OAuth 2.0 with JWT Bearer Token authentication, and you can't change this setting after you create the data source. For details, see [Document-level access controls](kb-managed-ds-salesforce-acl.md).
+1. Under **Access control list**, for **Crawl Access Control Lists (ACLs)**, choose **Enable** to enable document-level access control, or **Disable**. Enabling ACLs requires OAuth 2.0 with JWT Bearer Token authentication, and you can't change this setting after you create the data source. For details, see [Document-level access controls for a Salesforce data source](kb-managed-ds-salesforce-acl.md).
 
 1. Under **Sync scope**, select the content to crawl:
    + **Knowledge articles (includes attachments)** – Crawls Salesforce Knowledge articles and their attachments.
@@ -43,7 +43,7 @@ Complete authentication setup first. See [Set up OAuth 2.0 Client Credentials au
 ------
 #### [ API ]
 
-To create a Salesforce data source, send a [CreateDataSource](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_CreateDataSource.html) request with an Agents for Amazon Bedrock build-time endpoint. The following AWS Command Line Interface example creates a Salesforce data source. To enable document-level access control, set `aclEnabled` to `true` and `authType` to `OAUTH2_WITH_JWT_BEARER`; for an example, see [Document-level access controls](kb-managed-ds-salesforce-acl.md). For a description of each field, see the connector parameters reference that follows.
+To create a Salesforce data source, send a [CreateDataSource](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_CreateDataSource.html) request with an Agents for Amazon Bedrock build-time endpoint. The following AWS Command Line Interface example creates a Salesforce data source. To enable document-level access control, set `aclEnabled` to `true` and `authType` to `OAUTH2_WITH_JWT_BEARER`; for an example, see [Document-level access controls for a Salesforce data source](kb-managed-ds-salesforce-acl.md). For a description of each field, see the connector parameters reference that follows.
 
 ```
 aws bedrock-agent create-data-source \
@@ -122,7 +122,7 @@ The following table describes the optional `aclEnabled` field.
 
 | Field | Required | Description | 
 | --- | --- | --- | 
-| aclEnabled | No | Set to true to enable document-level access control. Requires OAUTH2\_WITH\_JWT\_BEARER authentication. You cannot change this setting after you create the data source. For details, see [Document-level access controls](kb-managed-ds-salesforce-acl.md). | 
+| aclEnabled | No | Set to true to enable document-level access control. Requires OAUTH2\_WITH\_JWT\_BEARER authentication. You cannot change this setting after you create the data source. For details, see [Document-level access controls for a Salesforce data source](kb-managed-ds-salesforce-acl.md). | 
 
 The following table describes the `dataEntityConfiguration` fields, which control the entities that the connector crawls. In the console, Knowledge articles and their attachments are combined into a single **Knowledge articles (includes attachments)** option, but the API exposes them as separate fields.
 
@@ -156,4 +156,4 @@ The `operator` field in `dataCategoryConfiguration` sets the category depth – 
 ## Next steps
 <a name="kb-managed-ds-salesforce-connect-next"></a>
 
-After you create the data source, sync it to ingest content into your knowledge base. For details, see [Sync a data source](kb-managed-sync.md). To filter query results by user permissions, see [Document-level access controls](kb-managed-ds-salesforce-acl.md).
+After you create the data source, sync it to ingest content into your knowledge base. For details, see [Sync a data source](kb-managed-sync.md). To filter query results by user permissions, see [Document-level access controls for a Salesforce data source](kb-managed-ds-salesforce-acl.md).

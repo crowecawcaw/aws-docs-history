@@ -277,6 +277,8 @@ Geo Inference ID: `au.anthropic.claude-opus-4-8`
 
 Your AWS account has default quotas for Amazon Bedrock. These quotas might change depending on regional factors, payment history, or approval of a quota [increase request](quotas-increase.html). For more details, see [Quotas for Amazon Bedrock](quotas.md) and the [limits](/general/latest/gr/bedrock.html#limits_bedrock) for the model.
 
+The burndown rate for Anthropic Claude Opus 4.8 on the `bedrock-runtime` endpoint is **15x for output tokens** (1 output token consumes 15 tokens from your quotas). For more information, see [How tokens are counted in Amazon Bedrock](quotas-token-burndown.md).
+
 Default quotas for Claude Opus 4.8 are 20M input TPM and 4M output TPM on `bedrock-mantle` and 30M TPM on `bedrock-runtime` for each supported region. Claude Opus 4.8 does not have a requests-per-minute (RPM) quota; throttling is governed solely by the token-per-minute (TPM) quotas above.
 
 ## Sample Code

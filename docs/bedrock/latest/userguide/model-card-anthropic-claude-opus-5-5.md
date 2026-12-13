@@ -279,6 +279,8 @@ Geo inference ID: `jp.anthropic.claude-opus-5-5`
 
 Your AWS account has default quotas for Amazon Bedrock. These quotas might change depending on regional factors, payment history, or approval of a quota [increase request](quotas-increase.html). For more details, see [Quotas for Amazon Bedrock](quotas.md) and the [limits](/general/latest/gr/bedrock.html#limits_bedrock) for the model.
 
+The burndown rate for Anthropic Claude Opus 5.5 on the `bedrock-runtime` endpoint is **10x for output tokens** (1 output token consumes 10 tokens from your quotas). For more information, see [How tokens are counted in Amazon Bedrock](quotas-token-burndown.md).
+
 ## Sample Code
 <a name="model-card-anthropic-claude-opus-5-5-sample-code"></a>
 

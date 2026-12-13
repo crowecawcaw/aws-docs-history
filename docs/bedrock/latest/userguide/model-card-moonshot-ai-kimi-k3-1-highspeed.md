@@ -9,6 +9,8 @@
 <a name="model-card-moonshot-ai-kimi-k3-1-highspeed-details"></a>
 
 Kimi K3.1 Pro - Highspeed is Moonshot AI's most capable open-weight model, combining native vision with a 1-million-token context window for long-running coding and knowledge workflows that sustain context across large repositories, documents, and images. For more information about model development and performance, see the [model/service card](https://huggingface.co/moonshotai/Kimi-K3.1-Pro).
+
+The following details apply to Kimi K3.1 Pro - Highspeed:
 + **Model launch date:** 4th Nov 2026
 + **EOL no sooner than:** Not Applicable, at least 45 day EOL Notice will be provided
 + **Legacy period:** at least 45 days

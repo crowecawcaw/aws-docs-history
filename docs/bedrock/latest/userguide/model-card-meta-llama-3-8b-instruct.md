@@ -13,7 +13,8 @@ Llama 3 8B Instruct is Meta's 8-billion parameter instruction-tuned model with a
 + **EOL no sooner than:** Apr 18, 2025
 + **Legacy period:** at least 6 months
 + **Model lifecycle policy:** [Model lifecycle (For Models Launched Prior to Sept 7 2026)](model-lifecycle-legacy.md)
-+ **Model EOL date:** March 30, 2027
++ **Legacy date:** September 30, 2026
++ **Model EOL date:** March 30, 2027 (May 9, 2027 in AWS GovCloud (US-West))
 + **End User License Agreements and Terms of Use:** [View](https://www.llama.com/llama3/license/)
 + **Model lifecycle:** Legacy
 + **Context window:** 8K tokens

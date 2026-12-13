@@ -180,7 +180,7 @@ The service closes a stream that has carried no event for 10 minutes, even while
 
 | Query parameter | Description | 
 | --- | --- | 
-| `limit` | Events per page, 1 to 1,000. The default is 1,000. | 
+| `limit` | Events per page, 1 to 1,000. The default is 100. | 
 | `order` | `asc`, the default, or `desc`. | 
 | `page` | The `next_page` value from the previous page. The last page has no `next_page`. A page token expires after 24 hours; after that, start again from the first page. | 
 | `types[]` | Only events of this type. | 

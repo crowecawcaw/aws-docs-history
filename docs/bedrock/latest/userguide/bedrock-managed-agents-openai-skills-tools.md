@@ -1,107 +1,58 @@
 
 
-# Add skills and tools
+# Add tools and skills
 
-Skills provide reusable instructions. Tools perform operations. BMA reads skills from the execution environment and can connect to MCP servers that run in that environment.
+Skills give an agent reusable instructions, and tools let it perform operations. BMA reads skills and runs STDIO MCP servers in your execution environment, and calls AgentCore Gateways as your session role.
 
-## Add a skill
-<a name="bedrock-managed-agents-openai-skills-tools-add-a-skill"></a>
+## Built-in tools
+<a name="bedrock-managed-agents-openai-skills-tools-built-in-tools"></a>
 
-A skill is a directory containing a `SKILL.md` file. Place skill directories under a path listed in the session's `environment.capability_directories`.
+In a self-hosted or AgentCore Runtime environment, the agent can run shell commands and read, write, and edit files in its workspace. These tools run in your execution environment, through the `codex exec-server` process that connects it to BMA.
 
-For the self-hosted example, create a skill in your workspace:
+## Skills
+<a name="bedrock-managed-agents-openai-skills-tools-skills"></a>
 
-```bash
-mkdir -p "$BMA_WORKSPACE_DIRECTORY/skills/hello-docs"
-cat > "$BMA_WORKSPACE_DIRECTORY/skills/hello-docs/SKILL.md" <<'EOF'
+A skill is a directory containing a `SKILL.md` file. Place skill directories under a path listed in `environment.capability_directories` (absolute paths, at most 32). Skills are filesystem content: include them in a container image, mount them from storage such as Amazon S3 Files, or place them on a host. The skill's commands and dependencies must exist where it runs.
+
+```text
+skills/invoice-check/SKILL.md
 ---
-name: hello-docs
-description: Verify the documentation example in this workspace.
+name: invoice-check
+description: Check an invoice's totals against its line items.
 ---
-
-When asked to run hello-docs, write the text BMA_DOCS_VERIFIED to
-verified.txt in the current workspace, read it back, and return that text.
-EOF
+Run check.py with the invoice path and report any difference.
 ```
 
-The revised example defaults its capability directory to `$BMA_WORKSPACE_DIRECTORY/skills`. Create the session after making the skill available, attach the exec server, then submit:
+## STDIO MCP servers
+<a name="bedrock-managed-agents-openai-skills-tools-stdio-mcp-servers"></a>
 
-```bash
-./scripts/bma/2.submit-turn.sh "Run the hello-docs skill."
-./scripts/bma/3.read-result.sh
-```
-
-Confirm that `verified.txt` contains `BMA_DOCS_VERIFIED` and that the returned items report a successful command.
-
-Skills are filesystem content; S3 is not a required source. You can include skill files in a container image, mount them from storage, or place them on a host. The skill's commands and dependencies must exist in the environment where it runs. A portable file format does not guarantee that a skill's instructions will work unchanged on every host or model.
-
-## Skills on AgentCore Runtime
-<a name="bedrock-managed-agents-openai-skills-tools-skills-on-agentcore-runtime"></a>
-
-The AgentCore example seeds the bundle's `acr/skills/` directory into the skills bucket. S3 Files mounts it at `/mnt/bma/skills`, and the adapter copies it to `/mnt/workspace/skills` for capability discovery.
-
-Skills are filesystem content; S3 is not a required source. See [File system configurations for AgentCore Runtime](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-filesystem-configurations.html) for more options.
-
-## Add a STDIO MCP server
-<a name="bedrock-managed-agents-openai-skills-tools-add-a-stdio-mcp-server"></a>
-
-The example bundle includes a read-only Python MCP server, `mcp/word_count.py`. Its `word_count` tool counts words in supplied text. It uses only the Python standard library.
-
-From `self-hosted/`, configure the server before creating a new session:
-
-```bash
-export BMA_MCP_LABEL=word_tools
-export BMA_MCP_COMMAND="$(command -v python3)"
-export BMA_MCP_CWD="$BMA_WORKSPACE_DIRECTORY"
-MCP_SCRIPT="$(cd ../mcp && pwd)/word_count.py"
-export BMA_MCP_ARGS_JSON="$(jq -cn --arg script "$MCP_SCRIPT" '[$script]')"
-export BMA_MCP_ALLOWED_TOOLS_JSON='["word_count"]'
-export BMA_STATE_FILE="$PWD/scripts/bma/.mcp-session.env"
-
-./scripts/bma/0.create-session.sh
-```
-
-In a second terminal, set the same `BMA_STATE_FILE`, select your BMA client profile, and attach the exec server. Then submit:
-
-```bash
-./scripts/bma/2.submit-turn.sh \
-  'Use the word_count MCP tool to count the words in "Bedrock agents execute tasks". Return the tool result.'
-./scripts/bma/3.read-result.sh
-```
-
-Inspect the MCP-call item and confirm a word count of `4`. Delete the session and stop its exec server when finished.
-
-For AgentCore Runtime, the MCP executable and any dependencies must be present in the container image. Use absolute container paths for `command`, `args`, and `cwd`; a path on your deployment machine is not available inside the Runtime.
-
-## Configure multiple servers
-<a name="bedrock-managed-agents-openai-skills-tools-configure-multiple-servers"></a>
-
-Set `BMA_MCP_SERVERS_JSON` to an array of server definitions. For example:
+An MCP server can run in the session's execution environment over STDIO. Define it as an `mcp` tool with a `transport`:
 
 ```json
-[
-  {
-    "server_label": "my_server",
-    "transport": {
-      "type": "stdio",
-      "command": "/opt/tools/my-server",
-      "args": [],
-      "cwd": "/mnt/workspace",
-      "env": {},
-      "env_vars": []
-    },
-    "allowed_tools": ["lookup_record"]
-  }
-]
+"tools": [{
+  "type": "mcp",
+  "server_label": "warehouse",
+  "transport": {"type": "stdio", "command": "python3",
+                "args": ["warehouse_mcp.py"], "cwd": "/mnt/workspace"},
+  "allowed_tools": ["get_stock"]
+}]
 ```
 
-Server labels must be unique. `env` supplies explicit environment values, and `env_vars` names variables to inherit from the execution environment. Forward only the variables required by the tool. Avoid placing credentials in configuration values that might be stored with the session or printed in logs.
+STDIO servers need a self-hosted or AgentCore Runtime environment. Labels must be unique and non-empty, `cwd` must be absolute, and `connection_origin` must be `environment` or omitted. Set `env` for explicit values (write-only: never returned, and not stored on saved agents) or `env_vars` to name variables to inherit. Set `required` if the session shouldn't run without the server. On AgentCore Runtime, the executable and its dependencies must be in the image. Use `allowed_tools` to expose only the tools the task needs, and validate arguments in the tool.
 
-Use `allowed_tools` to expose only the tools needed for the task. MCP tool names and input schemas come from the server. Validate model-generated arguments in the tool implementation, and enforce authorization before accessing external resources.
+## MCP tools from an AgentCore Gateway
+<a name="bedrock-managed-agents-openai-skills-tools-mcp-tools-from-an-agentcore-gateway"></a>
 
-## Memory and files
-<a name="bedrock-managed-agents-openai-skills-tools-memory-and-files"></a>
+Remote tools include AWS Lambda functions, APIs, and the managed Web Search Tool. To give an agent these, put them behind an Amazon Bedrock AgentCore Gateway and name the gateway's ARN as `connector_id`:
 
-The session conversation provides context across turns. The execution environment can also use files as a working area. These mechanisms do not automatically create a long-term memory system shared across sessions. The preview does not provide a built-in long-term memory integration; provision and authorize any application-specific datastore separately.
+```json
+"tools": [{"type": "mcp", "server_label": "web",
+           "connector_id": "arn:aws:bedrock-agentcore:us-west-2:111122223333:gateway/web-a1b2c3d4e5"}]
+```
 
-Subagents and programmatic tool calling (code mode) are not supported in this preview. Do not enable them in a session configuration.
+BMA calls the gateway as the session role, which needs `bedrock-agentcore:InvokeGateway`. The gateway must be in your account, and `connection_origin` must be `service` or omitted. The gateway calls its targets as its own role. Gateway tools work in any environment, including `none`. The model sees each tool as `<target>___<tool>`, for example `web___WebSearch`. Set exactly one of `connector_id` or `transport`.
+
+## Memory across sessions
+<a name="bedrock-managed-agents-openai-skills-tools-memory-across-sessions"></a>
+
+A session keeps its conversation across turns, and the execution environment's files can act as a working area. To share data across sessions, use storage you control, such as S3 Files ([Manage files, storage, and the Runtime lifecycle](bedrock-managed-agents-openai-files-storage.md)) or a database your tools can reach.

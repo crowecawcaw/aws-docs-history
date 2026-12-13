@@ -177,6 +177,8 @@ The compression ratio is defined as:
 
 Token counts are measured on the prompt template, not on the rendered prompts with variable values substituted. The count covers the whole template. If your template uses selective optimization tags, the `<advpo:optimize>` and `<advpo:exclude>` tag markers themselves are excluded from the count, matching the tag stripping that already happens in the returned prompt. The compression ratio therefore reflects the whole prompt you receive, not just the sections the optimizer was allowed to rewrite.
 
+For a structured template, the token counts include only the text that the optimizer can edit: the system prompt and the tool and parameter descriptions, without the tag markers.
+
 On the console results page, the Summary tables tab shows the compression ratio and the original and optimized template token counts for each model. The Graphs tab shows the token counts in the Prompt template length chart.
 
 ## Limitations

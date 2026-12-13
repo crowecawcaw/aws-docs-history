@@ -335,7 +335,7 @@ Two condition keys let a policy on either resource constrain the other. The infe
 
 **Watermarking**
 
-OpenAI GPT models add a text watermark to their output when a request to the `bedrock-runtime` endpoint sets the `x-openai-watermark` header to `true`. With the OpenAI SDK, pass the header in `extra_headers` for a single request, as you do for the guardrail headers, or in `default_headers` for every request from a client. Support depends on the model, speed tier, and Region. For the models that support the watermark and its limits, see [Watermarking in Amazon Bedrock](watermarking.md).
+OpenAI GPT models add a text watermark to their output when a request to the `bedrock-runtime` or `bedrock-mantle` endpoint sets the `x-openai-watermark` header to `true`. With the OpenAI SDK, pass the header in `extra_headers` for a single request, as you do for the guardrail headers, or in `default_headers` for every request from a client. Support depends on the model, speed tier, and Region. For the models that support the watermark and its limits, see [Watermarking in Amazon Bedrock](watermarking.md).
 
 **Monitoring and cost**
 

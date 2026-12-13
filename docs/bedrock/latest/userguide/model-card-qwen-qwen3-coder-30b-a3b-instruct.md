@@ -13,6 +13,7 @@ Qwen3 Coder 30B A3B is Qwen's compact coding mixture-of-experts model with 30B t
 + **EOL no sooner than:** Jul 31, 2026
 + **Legacy period:** at least 6 months
 + **Model lifecycle policy:** [Model lifecycle (For Models Launched Prior to Sept 7 2026)](model-lifecycle-legacy.md)
++ **Legacy date:** September 30, 2026
 + **Model EOL date:** March 30, 2027
 + **End User License Agreements and Terms of Use:** [View](https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct/blob/main/LICENSE)
 + **Model lifecycle:** Legacy

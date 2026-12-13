@@ -13,6 +13,7 @@ Gemma 3 27B PT is Google's 27-billion parameter open model, the largest in the G
 + **EOL no sooner than:** Mar 12, 2026
 + **Legacy period:** at least 6 months
 + **Model lifecycle policy:** [Model lifecycle (For Models Launched Prior to Sept 7 2026)](model-lifecycle-legacy.md)
++ **Legacy date:** September 30, 2026
 + **Model EOL date:** March 30, 2027
 + **End User License Agreements and Terms of Use:** [View](https://ai.google.dev/gemma/terms)
 + **Model lifecycle:** Legacy

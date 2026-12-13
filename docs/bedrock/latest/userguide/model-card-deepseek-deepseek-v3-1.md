@@ -13,6 +13,7 @@ DeepSeek-V3.1 is DeepSeek's 685B parameter mixture-of-experts model with strong 
 + **EOL no sooner than:** Aug 21, 2026
 + **Legacy period:** at least 6 months
 + **Model lifecycle policy:** [Model lifecycle (For Models Launched Prior to Sept 7 2026)](model-lifecycle-legacy.md)
++ **Legacy date:** September 30, 2026
 + **Model EOL date:** March 30, 2027
 + **End User License Agreements and Terms of Use:** [View](https://huggingface.co/deepseek-ai/DeepSeek-V3.1/blob/main/LICENSE)
 + **Model lifecycle:** Legacy

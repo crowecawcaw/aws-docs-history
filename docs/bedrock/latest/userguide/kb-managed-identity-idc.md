@@ -4,7 +4,7 @@
 
 By default, ACL-aware retrieval filters results by the email address that your application passes in `userContext.userId`. If your users sign in through IAM Identity Center, you can configure the knowledge base to read each user's identity from the session credentials that sign the request instead. Your application calls the knowledge base with an *identity-enhanced session*, which is an IAM role session that AWS STS issues with the user's IAM Identity Center identity attached. Bedrock Managed Knowledge Base looks up that user's email address in the IAM Identity Center identity store and uses it to filter results. For how ACL filtering works, see [Access Control Lists awareness enablement](kb-managed-acl.md).
 
-The identity comes from the session that AWS issued, so your application can't substitute a different user's email for a signed-in user. This topic covers IAM Identity Center. If your users sign in through a SAML 2.0 identity provider that is federated with IAM, see [Use SAML federated identities for ACL-aware retrieval](kb-managed-identity-saml.md).
+The identity comes from the session that AWS issued, so your application can't substitute a different user's email for a signed-in user. This topic covers IAM Identity Center. If your users sign in through a SAML 2.0 identity provider that is federated with IAM, see [Use SAML federated identities for ACL-aware retrieval](kb-managed-identity-saml.md). If your users sign in through an OpenID Connect (OIDC) identity provider that is federated with IAM, see [Use OIDC federated identities for ACL-aware retrieval](kb-managed-identity-oidc.md).
 
 The identity setting applies to the following runtime operations: `Retrieve`, `AgenticRetrieveStream`, and `GetDocumentContent`.
 
@@ -129,7 +129,7 @@ Before you run the commands, make sure that your setup includes the following:
    export AWS_SESSION_TOKEN={{session-token}}
    ```
 
-   Then run the following command to call the knowledge base. Replace {{knowledge-base-id}} with the ID of your knowledge base, and {{query}} with your query text:
+   Then run the following AWS CLI command to call the knowledge base. Replace {{knowledge-base-id}} with the ID of your knowledge base, and {{query}} with your query text:
 
    ```bash
    aws bedrock-agent-runtime retrieve \

@@ -32,12 +32,15 @@ Attach a policy that allows invoking Amazon Ergo-1.0 to the IAM identity that ma
       "Resource": [
         "arn:aws:bedrock:*:*:inference-profile/us.amazon.ergo-1.0",
         "arn:aws:bedrock:*:*:inference-profile/global.amazon.ergo-1.0",
-        "arn:aws:bedrock:*::foundation-model/amazon.ergo-1.0"
+        "arn:aws:bedrock:*::foundation-model/amazon.ergo-1.0",
+        "arn:aws:bedrock:::foundation-model/amazon.ergo-1.0"
       ]
     }
   ]
 }
 ```
+
+Amazon Bedrock authorizes Converse API calls as `bedrock:InvokeModel` and ConverseStream calls as `bedrock:InvokeModelWithResponseStream`.
 
 ### Generate an API key
 <a name="model-card-amazon-ergo-1-0-coding-tools-prereqs-apikey"></a>
@@ -82,6 +85,112 @@ The endpoint URL is `https://bedrock-runtime.<region>.amazonaws.com`. The exampl
 **Note**  
 Amazon Ergo-1.0 always reasons. A reasoning effort of `none` returns a 400 error. Set an output limit of at least 8,192 tokens. Amazon Ergo-1.0 uses some of that limit for reasoning before it answers.
 
+## Getting started with the APIs
+<a name="model-card-amazon-ergo-1-0-coding-tools-apis"></a>
+
+Amazon Ergo-1.0 is available through four APIs on the Amazon Bedrock Runtime endpoint.
+
+
+| **API** | **Request** | 
+| --- | --- | 
+| Responses (OpenAI-compatible) | POST /openai/v1/responses with "model": "global.amazon.ergo-1.0" | 
+| Chat Completions (OpenAI-compatible) | POST /openai/v1/chat/completions with "model": "global.amazon.ergo-1.0" | 
+| Converse / ConverseStream | POST /model/global.amazon.ergo-1.0/converse (/converse-stream) | 
+| InvokeModel | POST /model/global.amazon.ergo-1.0/invoke with a Chat Completions-style body | 
+
+Save any of the following examples as `bedrock-first-request.py` and run it with `python bedrock-first-request.py`.
+
+------
+#### [ Responses API ]
+
+```python
+import os
+from openai import OpenAI
+
+region = "us-west-2"
+client = OpenAI(
+    api_key=os.environ["AWS_BEARER_TOKEN_BEDROCK"],  # or provide_token(region=region), see Prerequisites
+    base_url=f"https://bedrock-runtime.{region}.amazonaws.com/openai/v1",
+)
+
+resp = client.responses.create(
+    model="global.amazon.ergo-1.0",
+    input="Can you explain the features of Amazon Bedrock?",
+    max_output_tokens=8192,
+)
+print(resp.output_text)
+```
+
+------
+#### [ Chat Completions API ]
+
+```python
+import os
+from openai import OpenAI
+
+region = "us-west-2"
+client = OpenAI(
+    api_key=os.environ["AWS_BEARER_TOKEN_BEDROCK"],
+    base_url=f"https://bedrock-runtime.{region}.amazonaws.com/openai/v1",
+)
+
+resp = client.chat.completions.create(
+    model="global.amazon.ergo-1.0",
+    messages=[{"role": "user", "content": "Can you explain the features of Amazon Bedrock?"}],
+    max_completion_tokens=8192,
+)
+print(resp.choices[0].message.content)
+```
+
+------
+#### [ Converse API ]
+
+```python
+import boto3
+
+client = boto3.client("bedrock-runtime", region_name="us-west-2")
+response = client.converse(
+    modelId="global.amazon.ergo-1.0",
+    messages=[{"role": "user", "content": [{"text": "Can you explain the features of Amazon Bedrock?"}]}],
+    inferenceConfig={"maxTokens": 8192},
+)
+# The assistant message holds a reasoning block followed by the answer text.
+for block in response["output"]["message"]["content"]:
+    if "text" in block:
+        print(block["text"])
+```
+
+------
+#### [ InvokeModel API ]
+
+```python
+import json
+import boto3
+
+client = boto3.client("bedrock-runtime", region_name="us-west-2")
+response = client.invoke_model(
+    modelId="global.amazon.ergo-1.0",
+    body=json.dumps({
+        "messages": [{"role": "user", "content": "Can you explain the features of Amazon Bedrock?"}],
+        "max_tokens": 8192,
+    }),
+)
+print(json.loads(response["body"].read()))
+```
+
+------
+
+boto3 uses `AWS_BEARER_TOKEN_BEDROCK` when it's set. Otherwise it uses your AWS credentials.
+
+The following table shows the parameter names for common settings across each API.
+
+
+| **Parameter** | **Responses** | **Chat Completions** | **Converse** | **InvokeModel** | 
+| --- | --- | --- | --- | --- | 
+| Max output tokens | max\_output\_tokens | max\_completion\_tokens | inferenceConfig.maxTokens | max\_tokens | 
+| Reasoning effort (low, medium, high, xhigh, max) | reasoning.effort | reasoning\_effort | additionalModelRequestFields.reasoning\_config | — | 
+| Streaming | stream=True | stream=True | converse\_stream() | invoke\_model\_with\_response\_stream() | 
+
 ## Set up OpenCode with Amazon Ergo-1.0
 <a name="model-card-amazon-ergo-1-0-coding-tools-opencode"></a>
 
@@ -107,7 +216,7 @@ OpenCode ([opencode.ai](https://opencode.ai)) uses the Chat Completions API to c
          "models": {
            "global.amazon.ergo-1.0": {
              "name": "Ergo 1.0",
-             "limit": { "context": 1048568, "output": 131072 },
+             "limit": { "context": 1048568, "output": 32000 },
              "options": { "reasoningEffort": "medium" }
            }
          }
@@ -142,7 +251,6 @@ Codex CLI (`@openai/codex`) uses the Responses API to connect directly to Amazon
    model = "global.amazon.ergo-1.0"
    model_provider = "bedrock-runtime"
    model_reasoning_effort = "medium"
-   web_search = "disabled"            # required: built-in server-side tools such as web search aren't supported
    model_context_window = 1048568
    
    [model_providers.bedrock-runtime]
@@ -152,7 +260,13 @@ Codex CLI (`@openai/codex`) uses the Responses API to connect directly to Amazon
    wire_api = "responses"
    ```
 
-   Also set `AWS_REGION=us-west-2` in `~/.zshrc` or `~/.bashrc`. Codex does not read the Region from the AWS CLI profile.
+   Codex uses Amazon Bedrock web search by default. It sends `external_web_access: false`, so searches come from the Amazon Bedrock web index and cache and stay within AWS. Web search requires the `bedrock-websearch:InvokeSearch` and `bedrock-websearch:InvokeFetch` IAM permissions. The `AmazonBedrockFullAccess` and `AmazonBedrockLimitedAccess` managed policies include these permissions. Web search works from `us-east-1`, `us-east-2`, and `us-west-2`. To turn web search off, add `web_search = "disabled"` to `config.toml`.
+
+   Codex also requires `AWS_REGION` set to the Region in `base_url`. It does not read the Region from your AWS CLI profile. Add it to `~/.zshrc` or `~/.bashrc`:
+
+   ```bash
+   export AWS_REGION=us-west-2
+   ```
 
 1. Run `codex` in your project folder, or run `codex exec "your prompt"`. Add `--skip-git-repo-check` outside a git repo or trusted folder.
 

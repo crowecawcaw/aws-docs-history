@@ -45,4 +45,4 @@ Setting up a Salesforce data source involves the following steps:
 
 1. **Connect the data source.** Create the Salesforce data source in the knowledge base using the AWS Management Console or the API. See [Connect a Salesforce data source](kb-managed-ds-salesforce-connect.md).
 
-1. **(Optional) Enable document-level access control.** Filter query results by each user's Salesforce permissions. Requires OAuth 2.0 JWT Bearer authentication. See [Set up OAuth 2.0 JWT Bearer authentication for Salesforce document-level access controls](kb-managed-salesforce-jwt-bearer-setup.md) and [Document-level access controls](kb-managed-ds-salesforce-acl.md).
+1. **(Optional) Enable document-level access control.** Filter query results by each user's Salesforce permissions. Requires OAuth 2.0 JWT Bearer authentication. See [Set up OAuth 2.0 JWT Bearer authentication for Salesforce document-level access controls](kb-managed-salesforce-jwt-bearer-setup.md) and [Document-level access controls for a Salesforce data source](kb-managed-ds-salesforce-acl.md).

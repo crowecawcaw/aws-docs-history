@@ -11,7 +11,7 @@
 Daybreak Blue: GPT-6 Luna is OpenAI GPT-6 Luna with Daybreak Blue access, which reduces unnecessary refusals for approved teams doing defensive security work. It is built for focused, high-volume tasks.
 
 **Note**  
-Access to this model is limited to eligible customers. For more information, see [Trusted Access programs](trusted-access-programs.html).
+Access to this model is limited to eligible customers. For more information, see [Daybreak for OpenAI models](openai-daybreak.md).
 + **Model launch date:** December 1, 2026
 + **EOL no sooner than:** December 1, 2027
 + **Legacy period:** at least 6 months
@@ -235,7 +235,7 @@ Geo inference ID: `us.openai.gpt-daybreak-blue-6-luna`
 ## Quotas and Limits
 <a name="model-card-openai-gpt-daybreak-blue-6-luna-quotas"></a>
 
-Model access is only available to eligible customers. Access to this model requires enrollment in Trusted Access for Cyber from OpenAI. To enroll, contact OpenAI or your AWS account team for guidance on eligibility. After you're approved, work with your account team to request access on AWS.
+Model access is only available to eligible customers. Access to this model requires approval for OpenAI Daybreak Blue or Daybreak Red. To apply, see [Daybreak for OpenAI models](openai-daybreak.md).
 
 Your AWS account has default quotas to maintain the performance of the service and to ensure appropriate usage of Amazon Bedrock. The default quotas assigned to an account might be updated depending on regional factors, payment history, fraudulent usage, and/or approval of a quota [increase request](quotas-increase.html). For more information, see [Quotas for Amazon Bedrock](quotas.md) documentation and see the [limits](/general/latest/gr/bedrock.html#limits_bedrock) for the model.
 

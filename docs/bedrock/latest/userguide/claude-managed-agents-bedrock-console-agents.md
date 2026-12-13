@@ -40,14 +40,27 @@ The **Tools** section has two parts:
 + **Claude built-in tools** – Turn on this toggle to give the agent the built-in tools. The **Tools and permissions** table lists them: `bash`, `read`, `write`, `edit`, `glob`, and `grep`, which run commands and work with files in the session's sandbox, and the memory tools `memory_list`, `memory_read`, `memory_search`, `memory_write`, `memory_str_replace`, `memory_append`, and `memory_delete`, which work with the memory stores that are attached to a session.
 + **AgentCore Gateway** – Turn on this toggle to connect the agent to your own tools and APIs through AgentCore Gateway. Under **Gateway**, choose up to 20 gateways. The **Gateways and permissions** table lists them. To create a gateway in the AgentCore console, choose **Create a new Gateway**.
 
-For each tool and each gateway, choose a value in the **Access control** column:
+The built-in tools and the gateways that you add start on **Auto**. The memory tools start on **Always allow**, and **Auto** isn't offered for them. For each tool and each gateway, choose a value in the **Access control** column:
 
+**Auto**  
+A Claude model checks the call. The call then runs, is blocked as high risk, or waits for your approval. Calls to `read`, `glob`, and `grep` aren't checked.
 
-| Access control | What happens on a tool call | 
-| --- | --- | 
-| **Always allow** | The call runs without asking. Built-in tools, including the memory tools, start on **Always allow**. | 
-| **Always ask** | The session waits for your approval before each call. Gateways that you add start on **Always ask**. | 
-| **Always deny** | The call is blocked. The tool is turned off. | 
+**Always ask**  
+The session waits for your approval before each call.
+
+**Always allow**  
+The call runs without asking.
+
+**Always deny**  
+The agent can't use the tool.
+
+**Important**  
+Auto's checks use Claude model tokens, and Amazon Bedrock charges your account for them.  
+Auto isn't a human review. A call that Auto judges safe runs before anyone sees it, and its effects might not be reversible.  
+Gateway tools can change systems outside the session's sandbox. Auto also checks tools that a gateway adds later, so their calls can run without your approval.  
+If a person must approve a tool's calls before they run, choose **Always ask** for that tool or gateway.
+
+For more information about how each policy works, see [Permission policies](claude-managed-agents-bedrock-tools.md#claude-managed-agents-bedrock-tools-permission-policies).
 
 If any memory tool is on, `memory_read` must also be on. An agent needs `read` to load skills, and the memory tools to use memory stores. For more about tools, skills, and memory, see [Add tools and skills](claude-managed-agents-bedrock-tools.md).
 

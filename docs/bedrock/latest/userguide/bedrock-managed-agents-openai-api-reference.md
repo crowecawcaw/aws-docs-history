@@ -1,204 +1,232 @@
 
 
-# BMA preview REST API reference
+# API reference
 
-This reference describes the session, event, and item operations used by the preview examples. Use an AWS SigV4-signed request to the regional `bedrock-mantle` endpoint. The signing service is `bedrock-mantle`.
+Base URL: `https://bedrock.<region>.amazonaws.com/openai/v1`. Sign with SigV4 for `bedrock`. Send `content-type: application/json`. Treat IDs and cursors as opaque. A path ID that's empty, contains a forward slash (`/`), or is only dots is a 400.
 
 ## Operations
 <a name="bedrock-managed-agents-openai-api-reference-operations"></a>
 
+The following table lists the BMA operations.
 
-|  Operation  |  Method and path  |  Successful response  | 
+
+| Operation | Method and path | Response | 
 | --- | --- | --- | 
-| Create a session |  `POST /openai/v1/agents/sessions`  | Session resource | 
-| List sessions |  `GET /openai/v1/agents/sessions`  | Paginated session list | 
-| Retrieve a session |  `GET /openai/v1/agents/sessions/{session_id}`  | Session resource | 
-| Delete a session |  `DELETE /openai/v1/agents/sessions/{session_id}`  | Deletion acknowledgement | 
-| Submit input events |  `POST /openai/v1/agents/sessions/{session_id}/events`  | Acceptance acknowledgement; the body can be empty | 
-| Stream events |  `GET /openai/v1/agents/sessions/{session_id}/events`  |  `text/event-stream`  | 
-| List items |  `GET /openai/v1/agents/sessions/{session_id}/items`  | Paginated item list | 
+| Create an agent | `POST /agents` | 201 agent | 
+| List agents | `GET /agents` | List | 
+| Get an agent | `GET /agents/{agent_id}` | Agent | 
+| Update an agent | `POST /agents/{agent_id}` | Agent (partial update) | 
+| Delete an agent | `DELETE /agents/{agent_id}` | `agent.deleted` | 
+| Create a session | `POST /agents/sessions` | 201 session, or an event stream | 
+| List sessions | `GET /agents/sessions` | List | 
+| Get a session | `GET /agents/sessions/{session_id}` | Session | 
+| Delete a session | `DELETE /agents/sessions/{session_id}` | `agent.session.deleted` | 
+| Send events | `POST /agents/sessions/{session_id}/events` | 202, no body | 
+| Stream events | `GET /agents/sessions/{session_id}/events` | `text/event-stream` | 
+| List items | `GET /agents/sessions/{session_id}/items` | List | 
+| List subagents | `GET /agents/sessions/{session_id}/subagents` | List | 
+| Get a subagent | `GET /agents/sessions/{session_id}/subagents/{subagent_id}` | Subagent | 
+| List subagent items | `GET /agents/sessions/{session_id}/subagents/{subagent_id}/items` | List | 
 
-Use the IDs returned by the service. Treat session IDs, environment IDs, turn IDs, and pagination cursors as opaque values.
+## Input event types
+<a name="bedrock-managed-agents-openai-api-reference-input-event-types"></a>
 
-## Create a session
-<a name="bedrock-managed-agents-openai-api-reference-create-a-session"></a>
-
-### Request
-<a name="bedrock-managed-agents-openai-api-reference-request"></a>
-
-```http
-POST /openai/v1/agents/sessions
-Content-Type: application/json
-```
-
-```json
-{
-  "agent": {
-    "model": "openai.gpt-5.6-luna",
-    "instructions": "Use the workspace tools to complete the user's task."
-  },
-  "environment": {
-    "type": "self_hosted",
-    "workspace_directory": "/path/to/workspace",
-    "capability_directories": ["/path/to/workspace/skills"]
-  },
-  "role_arn": "arn:aws:iam::123456789012:role/BedrockManagedAgentsPreviewInferenceServiceRole",
-  "stream": false
-}
-```
+The following table lists the input event types.
 
 
-|  Field  |  Required  |  Description  | 
+| Type | Purpose | 
+| --- | --- | 
+| `agent.session.input.message` | Send a user message (starts or steers a turn) | 
+| `agent.session.input.cancel` | Cancel the current turn | 
+
+## Stream event types
+<a name="bedrock-managed-agents-openai-api-reference-stream-event-types"></a>
+
+The following table lists the stream event types by group.
+
+
+| Group | Event types | 
+| --- | --- | 
+| Session | `agent.session.created`, `agent.session.in_progress`, `agent.session.idle`, `agent.session.failed` (each carries `session`) | 
+| Turn | `agent.session.turn.created`, `.in_progress`, `.completed`, `.failed`, `.cancelled` (each carries `turn`) | 
+| Items | `agent.session.turn.item.added`, `agent.session.turn.item.done` | 
+| Text | `agent.session.turn.content_part.added` and `.done`, `agent.session.turn.output_text.delta` and `.done` | 
+| Reasoning | `agent.session.turn.reasoning_summary_part.added` and `.done`, `agent.session.turn.reasoning_summary_text.delta` and `.done` | 
+| Command output | `agent.output.command_execution_output.delta` | 
+| Subagents | `agent.session.subagent.created`, `.active`, `.closed` (each carries `subagent`) | 
+| Errors | `error` with `code`, `message`, `param`, `type` | 
+
+## Errors
+<a name="bedrock-managed-agents-openai-api-reference-errors"></a>
+
+Every error body is `{"error": {"code", "message", "param", "type"}}`. The following table lists common requests and the responses they return.
+
+
+| Request | Response | 
+| --- | --- | 
+| A field the API doesn't have, such as `agent.temperature` | 400 `Unknown parameter: 'agent.temperature'.` | 
+| A session with no environment and no `input` | 400 `conversation-only sessions currently require initial input` | 
+| No `role_arn`, and no `agent_id` naming an agent with a role | 400 `role_arn is required unless agent_id names an agent that has a role` | 
+| A role that doesn't exist, trust the service, or carry the tag | 400 naming the role and what its trust policy and tags need | 
+| A model ID without an inference profile prefix | 400 | 
+| An image URL that isn't `data:` or `s3://` | 400 `Only non-empty inline image data URLs and S3 URLs are supported.` | 
+| A JSON schema whose top level isn't an object | 400 naming `agent.text.format.schema` | 
+| The `web_search` tool or an HTTP MCP server | 400 saying the feature isn't supported | 
+| An unsigned request, an API key, or a signed request from an account not eligible for the preview | 401 - an ineligible account gets `not available for this account` | 
+| An IAM user, root, or federated caller; a role in another account; missing permissions | 403 | 
+| An `agent_id` or session ID that doesn't exist or isn't yours | 404 `no agent found` / `no managed agent session found` | 
+| A conflicting session or environment operation | 400 - re-read state before retrying | 
+| Request or account limits | 429 - the account is over a request quota. Retry with exponential backoff. | 
+| Service or dependency failure | 500/503 - retry a 503 with exponential backoff, and honor Retry-After when present. A 500 on a create or a send may already have been accepted: list your sessions or the session's items before you retry it. | 
+| Items or subagents `limit` outside 1-100 | 400 | 
+
+A turn that fails reports its cause in the turn's `error.code`, such as `invalid_request`, `context_length_exceeded`, `rate_limit_exceeded`, or `server_error`. For a model call that Amazon Bedrock refused, `error.message` carries the Amazon Bedrock message.
+
+Sending events can also return the following errors, each with HTTP status 400.
+
+
+| Error code | What to check | 
+| --- | --- | 
+| `environment_connection_timeout` | The environment didn't connect in time. Check that its exec server is running and can reach the endpoint, then send the message again. | 
+| `environment_connection_failed` | The environment failed to connect. Check its exec server, then send the message again. | 
+| `agentcore_session_role_missing` | The session has no role to start the AgentCore Runtime session. Set `role_arn`, or name a saved agent that has a role. | 
+| `agentcore_customer_role_unassumable` | BMA couldn't assume the session role to start the AgentCore Runtime session. | 
+| `agentcore_activation_failed` | The AgentCore Runtime refused the activation. The message gives the status AgentCore returned. For example, a 403 means the session role needs `bedrock-agentcore:InvokeAgentRuntime` on the Runtime. | 
+
+## Encryption configuration
+<a name="bedrock-managed-agents-openai-api-reference-encryption-configuration"></a>
+
+Your encryption configuration names the customer managed AWS KMS key your content is stored under, and the key role the service uses the key as. Without one, your content is under the service's own key. To create the key role, write the key policy, grant your callers, and set the key, see [Encrypt your data with a customer managed key](bedrock-managed-agents-openai-encryption.md).
+
+
+| Route | IAM action | Resource | 
 | --- | --- | --- | 
-|  `agent`  | Yes | Agent configuration. | 
-|  `agent.model`  | Yes | A BMA-supported OpenAI model available in the selected Region and account. | 
-|  `agent.instructions`  | No | Instructions for the agent. | 
-|  `agent.tools`  | No | Tool definitions, such as the environment-based STDIO MCP configuration in [skills and tools](bedrock-managed-agents-openai-skills-tools.md). | 
-|  `environment`  | Yes | Execution-environment configuration. | 
-|  `role_arn`  | Yes for this preview workflow | IAM role in the calling account that BMA assumes. The caller must be allowed to pass it to BMA. | 
-|  `input`  | No for the two execution-environment examples | Optional initial input, supplied as a string or an array of input messages. | 
-|  `stream`  | No | The examples use `false` to receive a JSON session resource. The default is `false`. | 
+| `GET /openai/v1/bedrock/encryption_configuration` | `bedrock:GetOpenAIEncryptionConfiguration` | `arn:aws:bedrock:<region>:<account>:project/default/openai-encryption-configuration/default` | 
+| `PUT /openai/v1/bedrock/encryption_configuration` | `bedrock:PutOpenAIEncryptionConfiguration` | The same | 
 
-Unknown or unsupported configuration fields can result in a validation error. Use the documented preview surface rather than copying an OpenAI-hosted Agents API request without adapting it for BMA.
+Both routes are SigV4 only. Any other method on the path is refused with 403. CloudTrail logs the `Get` and `Put` calls automatically as management events, which carry the provisional resource type `AWS::Bedrock::OpenAIEncryptionConfiguration`. That type isn't registered and can't be selected for data events; only `AWS::Bedrock::OpenAISession` and `AWS::Bedrock::Project` are registered.
 
-### Environment configuration
-<a name="bedrock-managed-agents-openai-api-reference-environment-configuration"></a>
-
-For a self-hosted environment:
-
-```json
-{
-  "type": "self_hosted",
-  "workspace_directory": "/path/to/workspace",
-  "capability_directories": ["/path/to/workspace/skills"]
-}
-```
-
-For an AgentCore Runtime environment:
-
-```json
-{
-  "type": "aws_bedrock_agentcore",
-  "runtime_arn": "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/example-runtime",
-  "runtime_qualifier": "DEFAULT",
-  "workspace_directory": "/mnt/workspace",
-  "capability_directories": ["/mnt/workspace/skills"]
-}
-```
-
- `workspace_directory` is a path in the execution environment. `capability_directories` identifies directories that contain skills and other discoverable capabilities. Use absolute paths. The schema permits at most 32 unique capability-directory entries.
-
- `runtime_arn` is required for `aws_bedrock_agentcore`. Use a Runtime in the intended account and Region, and configure the session role to invoke and stop that Runtime. `runtime_qualifier` selects the Runtime endpoint; the example uses `DEFAULT`.
-
-### Response
-<a name="bedrock-managed-agents-openai-api-reference-response"></a>
-
-A JSON session resource includes:
+Both routes answer the same JSON object. The following table lists its fields.
 
 
-|  Field  |  Description  | 
-| --- | --- | 
-|  `id`  | Session ID. | 
-|  `object`  |  `agent.session`. | 
-|  `agent`  | Resolved agent ID, model, instructions, and tool configuration. | 
-|  `environment`  | Resolved environment, including its ID. | 
-|  `role_arn`  | Role used for customer-authorized session operations. | 
-|  `status`  |  `idle`, `in_progress`, or `failed`. | 
-|  `created_at`  | Creation timestamp in Unix seconds. | 
-|  `last_active_at`  | Last activity timestamp in Unix seconds. | 
-|  `error`  | Error details when present. | 
+| Field | Type | Meaning | 
+| --- | --- | --- | 
+| `encryption_configuration_arn` | string | The configuration's own ARN, which both actions are authorized on. | 
+| `project_arn` | string | The project's ARN. | 
+| `kms_key_arn` | string or `null` | The key your content is wrapped by now. `null` for the service's own key. During a switch, still the old key. | 
+| `role_arn` | string or `null` | The key role used with `kms_key_arn`. `null` for the service's own key. | 
+| `key_switch` | object | Present only while your key switches to another key. | 
 
-A newly created self-hosted session can be `idle` before an exec server is attached. Attach the environment before asking it to execute commands.
+`key_switch` has these fields.
 
-## List and retrieve sessions
-<a name="bedrock-managed-agents-openai-api-reference-list-and-retrieve-sessions"></a>
 
-List sessions:
+| Field | Type | Meaning | 
+| --- | --- | --- | 
+| `kms_key_arn` | string or `null` | The key being switched to. `null` for the service's own key. | 
+| `role_arn` | string or `null` | Its key role. `null` for the service's own key. | 
+| `status` | string | `in_progress` or `failed`. | 
+| `failure_reason` | string | Present only when `status` is `failed`: `old_key_refused` (KMS or STS refused the old key or its role), `new_key_refused` (KMS or STS refused the new key or its role), `unavailable` (a dependency did not answer or throttled), or `internal`. | 
 
-```bash
-python3 bma_client.py GET '/openai/v1/agents/sessions?limit=20&order=desc'
-```
-
-The list operation accepts `limit`, `order`, `after`, and `agent_id`. `order` is `asc` or `desc`. Pass the previous page's `last_id` as `after` when `has_more` is true.
-
-Retrieve one session:
-
-```bash
-python3 bma_client.py GET "/openai/v1/agents/sessions/${SESSION_ID}"
-```
-
-## Submit events
-<a name="bedrock-managed-agents-openai-api-reference-submit-events"></a>
-
-Messages and cancellation requests are submitted through the same endpoint. The request body must contain a nonempty `events` array.
-
-Message event:
+A configuration switching to a customer managed key:
 
 ```json
 {
-  "events": [{
-    "type": "agent.session.input.message",
-    "input": [{
-      "role": "user",
-      "content": [{"type": "input_text", "text": "Run the hello-docs skill."}]
-    }]
-  }]
+  "encryption_configuration_arn": "arn:aws:bedrock:us-west-2:111122223333:project/default/openai-encryption-configuration/default",
+  "project_arn": "arn:aws:bedrock:us-west-2:111122223333:project/default",
+  "kms_key_arn": null,
+  "role_arn": null,
+  "key_switch": {
+    "kms_key_arn": "arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab",
+    "role_arn": "arn:aws:iam::111122223333:role/ManagedAgentsKeyRole",
+    "status": "in_progress"
+  }
 }
 ```
 
-Cancel event:
+### GET
+<a name="bedrock-managed-agents-openai-api-reference-encryption-configuration-get"></a>
+
+Answers your configuration. During a switch it answers the key that wraps your content now, the old one, with the switch in `key_switch`.
+
+### PUT
+<a name="bedrock-managed-agents-openai-api-reference-encryption-configuration-put"></a>
+
+The body names the key and the key role:
 
 ```json
-{"events":[{"type":"agent.session.input.cancel"}]}
+{
+  "kms_key_arn": "arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab",
+  "role_arn": "arn:aws:iam::111122223333:role/ManagedAgentsKeyRole"
+}
+```
++ `kms_key_arn` is required. It is a KMS key ARN, not an alias, in your Region, or `null` for the service's own key.
++ `role_arn` is required with a key and not allowed without one. It is an IAM role in your account.
++ `encryption_configuration_arn` and `project_arn` may be sent back as a `GET` answered them, or left out. `key_switch` is ignored. So a `GET`'s answer can be put back unchanged.
++ Any other member is refused.
+
+The answer is the configuration after the put.
+
+### Setting and switching the key
+<a name="bedrock-managed-agents-openai-api-reference-encryption-configuration-switching"></a>
+
+Your key is set before you have a branch key of your own. A put that names another key after that switches you to it: the service rewraps your keys under the new key and answers at once, with `key_switch`. A switch reseals no content.
+
+Set the key before your first session, and your content is under your key from the start, with no switch. Your first session makes your branch key under the key you have then.
++ Keep both keys usable until `GET` shows no `key_switch`.
++ In a switch between two customer managed keys with a new `role_arn`, the new role must be able to use the old key as well.
++ Putting what you have already changes nothing, and answers 200.
++ Putting the key a switch is moving to again resumes it, and a failed switch starts again. Put it again once the cause in `failure_reason` is fixed.
++ A put naming any other key while a switch runs or has failed is refused with 409.
++ `kms_key_arn: null` switches you from a customer managed key back to the service's own key.
++ Content stored before you had your own branch key stays under the service's own key. A switch does not reseal it.
+
+### Checks, in order
+<a name="bedrock-managed-agents-openai-api-reference-encryption-configuration-checks"></a>
+
+A put refuses before anything is written. Each refusal has the OpenAI error shape:
+
+```json
+{"error": {"message": "...", "type": "invalid_request_error", "param": null, "code": "validation_error"}}
 ```
 
-The preview examples use text input. An accepted input event does not mean that the resulting turn has finished.
+1. **IAM.** `bedrock:PutOpenAIEncryptionConfiguration` on the configuration's ARN. Refused: 403, `permission_denied_error`, `access_denied`.
 
-## Stream events
-<a name="bedrock-managed-agents-openai-api-reference-stream-events"></a>
+1. **The body.** Refused: 400, `invalid_request_error`, `validation_error`, with one of these messages:
+   + `the body: a JSON object with kms_key_arn and role_arn`
+   + `kms_key_arn: the project's KMS key's ARN, or null for the service's own key`
+   + `role_arn: the key role, with kms_key_arn`
+   + `role_arn: only with kms_key_arn`
+   + `kms_key_arn: a string or null` (or `role_arn: ...`), for a value that is not a non-empty string or `null`
+   + `<member>: not a member of the configuration`
+   + `encryption_configuration_arn: this project's, or leave it out` (or `project_arn: ...`)
 
-Send `GET` to the session's `/events` path and accept `text/event-stream`. Parse SSE frames rather than attempting to deserialize the entire response as one JSON object.
+1. **Your access to the key you use now**, when that is a customer managed key: a `kms:Decrypt` dry run as you, as every content request makes. Refused as a content request is:
+   + 403, `permission_denied_error`, `access_denied`: `this project's content is encrypted with the KMS key <key ARN>, and your credentials don't allow kms:Decrypt on it`
+   + 400, `invalid_request_error`, `kms_key_unusable`: `this project's KMS key <key ARN> is disabled, pending deletion, not found, or otherwise not in a state that allows kms:Decrypt`
+   + 503, `server_error`, `service_unavailable`, with `Retry-After: 1`: `the project's KMS key couldn't be checked; retry`.
 
-Events report changes in session state and turn progress, including generated text, command output, completion, failure, and cancellation. Keep your event parser tolerant of event types that it does not use, while validating fields that it consumes. Use durable items to reconcile after a disconnected stream.
+   Steps 4 to 6 apply only to a put that names a key.
 
-See [stream progress](bedrock-managed-agents-openai-sessions.md#bedrock-managed-agents-openai-sessions-stream-progress) for an executable example.
+1. **The key and role ARNs.** Refused: 400, `invalid_request_error`, `validation_error`:
+   + `the KMS key: a key ARN, not an alias, in this project's Region`
+   + `the role: an IAM role in this project's account`
 
-## List items
-<a name="bedrock-managed-agents-openai-api-reference-list-items"></a>
+1. **`iam:PassRole` on `role_arn`**, asked of you, with `bedrock.amazonaws.com` as `iam:PassedToService` and the configuration's ARN as `iam:AssociatedResourceArn`. Refused: 403, `permission_denied_error`, `access_denied`, with a message that names `iam:PassRole`, the role, and the `iam:PassedToService` value to allow.
 
-```bash
-python3 bma_client.py GET "/openai/v1/agents/sessions/${SESSION_ID}/items?limit=100&order=asc"
-```
+1. **Your access to the key the put names**, as you: `kms:DescribeKey`, then dry runs of `kms:Decrypt` and `kms:GenerateDataKey` with the project's ARN in the encryption context. Refused:
+   + 403, `permission_denied_error`, `access_denied`: `your credentials don't allow <action> on the KMS key <key ARN>. Whoever uses a project on a customer managed key needs kms:DescribeKey on it, and kms:Decrypt and kms:GenerateDataKey with the project's encryption context`. `<action>` is the one KMS refused.
+   + 400, `invalid_request_error`, `kms_key_unusable`: `the KMS key <key ARN> is disabled, pending deletion, not found, or not a symmetric encryption key`
+   + 503, `server_error`, `service_unavailable`, with `Retry-After: 1`: `the KMS key couldn't be checked; retry`
 
+1. **The state.** Refused: 409, `invalid_request_error`, `conflict`:
+   + `the project's key is switching to another key; wait for it to finish, or put that key again`
+   + `the project's key is being set up; try again in a few minutes`, while your first session is making its key
+   + `the project's encryption configuration changed; read it and try again`, when another put landed first. This one can also come after step 8, when the configuration is written.
+   + `the project already has content, and its key can't change`, where switching is not available
+   + `the project's encryption configuration can't be changed`
 
-|  Query parameter  |  Description  | 
-| --- | --- | 
-|  `limit`  | Number of items, from 1 to 100. Default: 20. | 
-|  `order`  |  `asc` or `desc`. Default: `desc`. | 
-|  `after`  | Opaque cursor from the previous page's `last_id`. | 
+1. **The key role's use of the key.** The service assumes the role and checks, as the role, `kms:DescribeKey` and dry runs of `GenerateDataKeyWithoutPlaintext`, `ReEncrypt` from and to the key, and `Decrypt`, each with the project's ARN in the encryption context (`aws:bedrock:arn`). For a switch it also dry runs `kms:Encrypt` with the encryption context of each kind of item the switch wraps. Refused: 400, `invalid_request_error`, `validation_error`:
+   + `The role named in this project's encryption configuration can't be assumed or can't use the KMS key.` The role does not trust the service, lacks the `ManagedAgentsKeyRole` tag, or the key policy refuses it one of the operations. In a switch between two customer managed keys with a new role, also when the new role can't use the old key.
+   + `This project's KMS key is disabled, pending deletion, not found, or not a symmetric encryption key.`
 
-The list response includes `data`, `has_more`, `first_id`, and `last_id`. A message item contains its role and content. A command-execution item can include its command, working directory, output, exit code, and duration. An MCP-call item includes its server label, tool name, arguments, result, and status.
-
-## Delete a session
-<a name="bedrock-managed-agents-openai-api-reference-delete-a-session"></a>
-
-```bash
-python3 bma_client.py DELETE "/openai/v1/agents/sessions/${SESSION_ID}"
-```
-
-The deletion acknowledgement identifies the deleted session. Once deleted, the session is no longer available for continued work. Clean up separately provisioned resources as described in [cleanup](bedrock-managed-agents-openai-cleanup.md).
-
-## Errors and retries
-<a name="bedrock-managed-agents-openai-api-reference-errors-and-retries"></a>
-
-
-|  HTTP status  |  What to check  | 
-| --- | --- | 
-|  `400`  | Required fields, supported field names, request types, model configuration, and the role ARN. | 
-|  `401` or `403`  | AWS credentials, Region and signing service, BMA permissions, `iam:PassRole`, and role trust. | 
-|  `404`  | Endpoint and route, resource ID, preview access, or an API that is not deployed. | 
-|  `409`  | A conflicting session or environment operation. Re-read current state before retrying. | 
-|  `429`  | Request or account limits. Reduce concurrency and use backoff with jitter. | 
-|  `500` or `503`  | Service or dependency failure. Retain the request ID and retry where doing so is safe. | 
-
-Capture response error details and the request ID when troubleshooting. Retry read operations with bounded exponential backoff. Before retrying a create or input submission after a network interruption, check whether it was accepted to avoid duplicate sessions or turns.
+A get or put the service can't complete answers 503, `server_error`, `service_unavailable`, with `Retry-After: 1` and `The project's encryption configuration is unavailable. Please try again.`

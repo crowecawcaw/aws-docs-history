@@ -210,6 +210,8 @@ To use this model, you must set your data retention mode to `aws_review` or `pro
 
 Your AWS account has default quotas to maintain the performance of the service and to ensure appropriate usage of Amazon Bedrock. The default quotas assigned to an account might be updated depending on regional factors, payment history, fraudulent usage, and/or approval of a quota [increase request](quotas-increase.html). For more information, see [Quotas for Amazon Bedrock](quotas.md) documentation and see the [limits](/general/latest/gr/bedrock.html#limits_bedrock) for the model.
 
+The burndown rate for Anthropic Claude Mythos 5.1 on the `bedrock-runtime` endpoint is **2.5x for output tokens** (1 output token consumes 2.5 tokens from your quotas). For more information, see [How tokens are counted in Amazon Bedrock](quotas-token-burndown.md).
+
 ## Sample Code
 <a name="model-card-anthropic-claude-mythos-5-1-sample-code"></a>
 

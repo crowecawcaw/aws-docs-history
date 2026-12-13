@@ -183,13 +183,7 @@ Complete the following steps to request a limit increase:
 
 1. Choose **Request** to submit your request.
 
-When calculating your required quota increase, account for the burndown rate. The burndown rate is the rate at which input and output tokens are converted into token quota usage for the throttling system. The following models have a **5x burn down rate for output tokens (1 output token consumes 5 tokens from your quotas)**:
-+ Anthropic Claude Opus 4
-+ Anthropic Claude Sonnet 4.5
-+ Anthropic Claude Sonnet 4
-+ Anthropic Claude 3.7 Sonnet
-
-For all other models, the burndown rate is **1:1** (1 output token consumes 1 token from your quota). For input tokens, the token to quota ratio is 1:1. The calculation for the total number of tokens per request is as follows:
+When calculating your required quota increase, account for the burndown rate. The burndown rate is the rate at which input and output tokens are converted into token quota usage for the throttling system. The burndown rate for output tokens varies by model. For the burndown rate of a model, see its model card and [How tokens are counted in Amazon Bedrock](quotas-token-burndown.md). For input tokens, the token to quota ratio is 1:1. The calculation for the total number of tokens per request is as follows:
 
 `Input token count + Cache write input tokens + (Output token count x Burndown rate)`
 

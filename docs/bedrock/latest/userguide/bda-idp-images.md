@@ -10,7 +10,7 @@ Amazon Bedrock Data Automation (BDA) allows you to create custom blueprints for 
 BDA allows you to define the specific fields you want to identify from your images by creating a blueprint. This acts as a set of instructions that guide BDA on what information to extract and generate from your images.
 
 ### Blueprint fields examples for advertisement images
-<a name="w2aac32c10c14c11b9b5b5"></a>
+<a name="w2aac34c10c14c11b9b5b5"></a>
 
 Here are some examples of blueprint fields to analyze advertisement images.
 
@@ -28,7 +28,7 @@ Here are some examples of blueprint fields to analyze advertisement images.
 | promotional\_offer | Does the advertisement include any discounts, offers, or promotional messages? | inferred | boolean | 
 
 ### Examples of blueprint fields for media search
-<a name="w2aac32c10c14c11b9b5b7"></a>
+<a name="w2aac34c10c14c11b9b5b7"></a>
 
 Here are some examples of blueprint fields to generate metadata from images for media search.
 

@@ -43,7 +43,7 @@ The following policy grants read-only access to a specific project:
             "Action": [
                 "bedrock-mantle:GetProject",
                 "bedrock-mantle:ListProjects",
-                "bedrock-mantle:ListTagsForResources",
+                "bedrock-mantle:ListTagsForResource",
                 "bedrock-mantle:CreateInference"
             ],
             "Resource": "arn:aws:bedrock-mantle:us-east-1:123456789012:project/proj_abc123"

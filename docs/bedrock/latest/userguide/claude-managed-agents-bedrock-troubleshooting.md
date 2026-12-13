@@ -7,7 +7,7 @@ Read the response body, the session's events, and the tool runner's log together
 ## Every request returns HTTP 404
 <a name="claude-managed-agents-bedrock-troubleshooting-every-request-returns-http-404"></a>
 
-If every path returns HTTP 404 `no such route`, check the base URL, which ends in `/anthropic/v1`, and that its Region is one in [Supported Regions and endpoints](claude-managed-agents-bedrock.md#claude-managed-agents-bedrock-endpoints). A request without the `anthropic-beta` header returns HTTP 404 with the message `This API requires the managed-agents-2026-04-01 value in the anthropic-beta header.`
+If every path returns HTTP 404 `no such route`, check the base URL, which ends in `/anthropic/v1`, and that its Region is one in [Supported Regions and endpoints](claude-managed-agents-bedrock.md#claude-managed-agents-bedrock-endpoints). A request without the `anthropic-beta` header, or with one that doesn't include `managed-agents-2026-04-01`, returns HTTP 400 or 404, depending on the route, usually with the message `This API requires the `managed-agents-2026-04-01` value in the `anthropic-beta` header.`
 
 A 404 `no such session` or `no such agent` means the ID is not in this account and project. Check the `anthropic-workspace-id` header: a resource is found only in the project it was created in. If you send `x-amz-role-arn` on a session route, it must be the session's own role, which is the role in the session's `execution_identity`. Otherwise the message reads `no such session, or it was created with a different role than x-amz-role-arn`. A 400 `session_id is not a valid session id` (or the same for an agent or memory store) means the ID is not one the service issues: check that it was copied whole. A 404 `the project does not exist` means the project in `anthropic-workspace-id` does not exist in this account and Region.
 
@@ -37,7 +37,7 @@ If assuming the caller role fails with `AccessDenied ... sts:AssumeRole`, the id
 ## Requests return HTTP 429
 <a name="claude-managed-agents-bedrock-troubleshooting-requests-return-http-429"></a>
 
-A 429 `rate_limit_error` with the message `rate limit exceeded; retry after a brief delay` and `retry-after: 1` means your account is over one of its request rates (see [Rate limits](claude-managed-agents-bedrock-reference.md#claude-managed-agents-bedrock-reference-rate-limits)). Wait `retry-after` seconds, then retry with backoff.
+A 429 `rate_limit_error` with the message `rate limit exceeded; retry after a brief delay` and `retry-after: 1` means your account is over one of its request rates (see [Rate limits](claude-managed-agents-bedrock-reference.md#claude-managed-agents-bedrock-reference-rate-limits)). Wait `retry-after` seconds, then retry with backoff. A tag or untag request also returns 429 when another change to the same resource's tags is saved while the request is in progress. Retry it.
 + Do not retry a 403 or a 404 in a loop. Fix the policy or the ID first.
 + Retry a 429 after `retry-after`, with backoff, not at once.
 

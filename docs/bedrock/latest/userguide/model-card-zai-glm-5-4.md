@@ -8,7 +8,7 @@
 ## Model Details
 <a name="model-card-zai-glm-5-4-details"></a>
 
-GLM 5.4 is Z.AI's first model built on a Loop Transformer architecture. It runs 28 layers of the GLM-5 base model across two iterations, so it reasons more deeply at a 750B-parameter scale without adding parameters. Z.AI reports intelligence comparable to models with 2T to 3T parameters. GLM 5.4 combines a 1-million-token context window with up to 128K output tokens, and its Low, High, and Highest reasoning settings let you balance latency and token consumption against task difficulty. For more information about model development and performance, see the [model card](https://huggingface.co/zai-org/GLM-5.3).
+GLM 5.4 is Z.AI's first model built on a Loop Transformer architecture. It runs 28 layers of the GLM-5 base model across two iterations, so it reasons more deeply at a 750B-parameter scale without adding parameters. Z.AI reports intelligence comparable to models with 2T to 3T parameters. GLM 5.4 combines a 1-million-token context window with up to 128K output tokens, and its Low, High, and Max reasoning settings let you balance latency and token consumption against task difficulty.
 
 **Note**  
 Access to this model is limited to eligible customers. For more information, contact your AWS account team.
@@ -20,17 +20,20 @@ Access to this model is limited to eligible customers. For more information, con
 + **Model lifecycle:** Active
 + **Context window:** 1M tokens
 + **Max output tokens:** 128K
-+ **Reasoning:** Supported (effort configurable: low, high, highest; default highest)
++ **Reasoning:** Supported (effort configurable: low, high, max; default max)
 + **End User License Agreements and Terms of Use:** [View](https://huggingface.co/zai-org/GLM-5.3/blob/main/LICENSE)
+
+**Note**  
+Until the GLM 5.4 license is published on Hugging Face, the GLM 5.3 license applies.
 
 
 | **Input Modalities** | **Output Modalities** | **[APIs supported](apis.html)** | **[Endpoints supported](endpoints.html)** | 
 | --- | --- | --- | --- | 
 | ![not-supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-no.png) Audio | ![not-supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-no.png) Embedding | ![supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-yes.png) Responses | ![supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-yes.png) bedrock-runtime | 
-| ![not-supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-no.png) Image | ![not-supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-no.png) Image | ![supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-yes.png) Chat Completions | ![not-supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-no.png) bedrock-mantle | 
+| ![supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-yes.png) Image | ![not-supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-no.png) Image | ![supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-yes.png) Chat Completions | ![not-supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-no.png) bedrock-mantle | 
 | ![not-supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-no.png) Speech | ![not-supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-no.png) Speech | ![supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-yes.png) Converse |  | 
 | ![supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-yes.png) Text | ![supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-yes.png) Text | ![supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-yes.png) Invoke |  | 
-| ![not-supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-no.png) Video | ![not-supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-no.png) Video |  |  | 
+| ![supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-yes.png) Video | ![not-supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-no.png) Video |  |  | 
 
 **Note**  
 GLM 5.4 is available through cross-Region inference only. Requests must use the US geographic inference profile (`us.zai.glm-5.4`) or the global inference profile (`global.zai.glm-5.4`). In-Region on-demand inference is not supported.
@@ -61,7 +64,7 @@ By default, GLM 5.4 supports implicit (automatic) prompt caching. Configuring ex
 
 **Reasoning effort**
 
-Reasoning is always active for GLM 5.4. You can trade latency and token consumption against task performance by setting the reasoning effort. The supported values are `low`, `high`, and `highest`. If you don't set a value, the model uses `highest`. The values `none` and `minimal` are not supported, and the GLM 5.3 values `medium`, `xhigh`, and `max` are not supported for this model. A request that sets any unsupported value fails with a validation error.
+Reasoning is always active for GLM 5.4. You can trade latency and token consumption against task performance by setting the reasoning effort. The supported values are `low` for light thinking, `high` for enhanced thinking, and `max` for deep thinking. If you don't set a value, the model uses `max`.
 
 Set the effort with the parameter for the API that you call:
 + Responses API — `reasoning.effort`
@@ -228,7 +231,7 @@ response = client.invoke_model(
     modelId='us.zai.glm-5.4',
     body=json.dumps({
             'messages': [{ 'role': 'user', 'content': 'Can you explain the features of Amazon Bedrock?'}],
-            'reasoning_effort': 'highest',
+            'reasoning_effort': 'max',
             'max_tokens': 1024
     })
 )

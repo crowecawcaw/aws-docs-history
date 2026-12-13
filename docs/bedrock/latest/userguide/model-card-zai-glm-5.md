@@ -13,9 +13,10 @@ GLM 5 is a frontier-class, general-purpose large language model optimized for co
 + **EOL no sooner than:** Feb 11, 2027
 + **Legacy period:** at least 6 months
 + **Model lifecycle policy:** [Model lifecycle (For Models Launched Prior to Sept 7 2026)](model-lifecycle-legacy.md)
-+ **Model EOL date:** N/A
++ **Legacy date:** October 25, 2026
++ **Model EOL date:** April 25, 2027
 + **End User License Agreements and Terms of Use:** [View](https://github.com/zai-org/GLM-5/blob/main/LICENSE)
-+ **Model lifecycle:** Active
++ **Model lifecycle:** Legacy
 + **Context window:** 200K tokens
 + **Max output tokens:** 128K
 

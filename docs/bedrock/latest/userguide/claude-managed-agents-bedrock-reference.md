@@ -60,7 +60,7 @@ These come from the API's validation. They are not account quotas. Account quota
 | Memory stores on a session | 8 | 
 | `initial_events` on a session create | 50 | 
 | Events in one send | 1,000 | 
-| Events per list page | 1 to 1,000. The default is 1,000. | 
+| Events per list page | 1 to 1,000. The default is 100. | 
 | Agents per list page | 1 to 100 | 
 | One built-in tool call | 8 hours. A larger `bash` `timeout_ms` is lowered to 8 hours, and a call with no `timeout_ms` stops after 2 minutes. | 
 | A tool runner container on AgentCore Runtime | 8 hours from when it started, busy or not. A call still running then stops, and can run again from the start in a new container. See [Add tools and skills](claude-managed-agents-bedrock-tools.md). | 

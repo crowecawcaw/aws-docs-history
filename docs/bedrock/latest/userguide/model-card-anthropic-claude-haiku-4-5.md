@@ -276,6 +276,8 @@ Geo Inference ID: `in.anthropic.claude-haiku-4-5-20251001-v1:0`
 
 Your AWS account has default quotas to maintain the performance of the service and to ensure appropriate usage of Amazon Bedrock. The default quotas assigned to an account might be updated depending on regional factors, payment history, fraudulent usage, and/or approval of a quota [increase request](quotas-increase.html). For more information, see [Quotas for Amazon Bedrock](quotas.md) documentation and see the [limits](/general/latest/gr/bedrock.html#limits_bedrock) for the model.
 
+The burndown rate for Anthropic Claude Haiku 4.5 on the `bedrock-runtime` endpoint is **5x for output tokens** (1 output token consumes 5 tokens from your quotas). For more information, see [How tokens are counted in Amazon Bedrock](quotas-token-burndown.md).
+
 To view the current input and output token quotas for Claude Haiku 4.5 on the `bedrock-mantle` endpoint, open the Service Quotas console, select **Amazon Bedrock**, and search for `bedrock-mantle endpoint`. For more information, see [View quota values](quotas-mantle.md#quotas-mantle-defaults).
 
 ## Sample Code

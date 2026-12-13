@@ -134,4 +134,4 @@ To replace the key, generate a new key pair (step 1), upload the new certificate
 ## Next steps
 <a name="kb-managed-salesforce-jwt-bearer-next"></a>
 
-After you store the secret, create the data source with document-level access controls enabled. See [Document-level access controls](kb-managed-ds-salesforce-acl.md).
+After you store the secret, create the data source with document-level access controls enabled. See [Document-level access controls for a Salesforce data source](kb-managed-ds-salesforce-acl.md).

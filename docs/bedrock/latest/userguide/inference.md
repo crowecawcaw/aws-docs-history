@@ -55,7 +55,7 @@ If your role has the `AmazonBedrockMantleInferenceAccess` AWS managed policy att
                 "bedrock-mantle:CreateInference",
                 "bedrock-mantle:GetProject",
                 "bedrock-mantle:ListProjects",
-                "bedrock-mantle:ListTagsForResources"
+                "bedrock-mantle:ListTagsForResource"
             ],
             "Resource": "*"
         }

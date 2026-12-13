@@ -13,9 +13,10 @@ Ministral 3 8B is Mistral AI's 8-billion parameter compact model for edge and mo
 + **EOL no sooner than:** Dec 02, 2026
 + **Legacy period:** at least 6 months
 + **Model lifecycle policy:** [Model lifecycle (For Models Launched Prior to Sept 7 2026)](model-lifecycle-legacy.md)
-+ **Model EOL date:** N/A
++ **Legacy date:** October 25, 2026
++ **Model EOL date:** April 25, 2027
 + **End User License Agreements and Terms of Use:** [View](https://aws.amazon.com/legal/bedrock/third-party-models/)
-+ **Model lifecycle:** Active
++ **Model lifecycle:** Legacy
 + **Context window:** 128K tokens
 + **Max output tokens:** 8K
 

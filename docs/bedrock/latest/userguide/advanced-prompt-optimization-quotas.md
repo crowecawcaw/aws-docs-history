@@ -30,6 +30,14 @@ Judge models for custom LLM-as-a-judge evaluation are a separate, explicitly sup
 
 If a model you expect is not available, see [Troubleshooting](advanced-prompt-optimization-troubleshooting.md) or contact AWS Support.
 
+### Target model requirements for structured templates
+<a name="advanced-prompt-optimization-quotas-models-structured"></a>
+
+When your input file contains structured templates (Converse templates or Responses templates), each target model must also support the features that the templates use. For more information about structured templates, see [Optimize system prompts and tools](advanced-prompt-optimization-structured.md).
++ **System prompt**: The target model must accept a system prompt.
++ **Tool use**: If any template in the job defines tools, every target model in the job must support tool use. The requirement applies to the whole job, not only to the templates that define tools.
++ **Images and documents**: If your conversations contain images or documents, the target model must accept them.
+
 ## Supported judge models
 <a name="advanced-prompt-optimization-quotas-judge"></a>
 

@@ -148,7 +148,7 @@ Provide a full rubric with a grading scale that you define. Your custom judge pr
   + `{{prompt}}`: the fully rendered prompt (prompt template plus evaluation samples combined)
   + `{{response}}`: the model output
   + `{{referenceResponse}}`: the ground truth
-+ **Scoring:** Define your grading scale so that a higher number is better. The service normalizes all scores for the final results.
++ **Scoring:** The service adds your custom prompt to the built-in judge rubric as evaluation criteria, and maps any grading scale in your prompt onto the scale of the built-in rubric. Scores are reported from 0 to 1, so your prompt doesn't need to set a grading scale.
 + If you have multiple rubrics, merge them into a single judge prompt.
 
 ### Best practices for writing judge prompts
@@ -291,6 +291,23 @@ When you create the job through the API, no additional evaluation configuration 
 + Scores must follow a "higher is better" scale. This is a requirement for the optimization to work correctly.
 + Set timeout to max 15 minutes (900s) for large batches to avoid early timeouts
 + Add resource-based policy allowing `bedrock.amazonaws.com` to invoke your Lambda
+
+### Lambda code rules
+<a name="advanced-prompt-optimization-evaluation-lambda-code-rules"></a>
+
+If the code breaks a rule, the template fails, and its `failureReason` starts with `Metric code validation failed` and lists each problem. Your function must follow these rules:
++ **Define `compute_score`**: The file must define a function named `compute_score`.
++ **Approved modules**: Each `import` and `from` statement must name a module from the following lists. The service checks only the first part of the module name, so `import numpy.linalg` is valid.
+  + Python standard library: `abc`, `array`, `ast`, `base64`, `binascii`, `bisect`, `collections`, `contextlib`, `copy`, `csv`, `dataclasses`, `datetime`, `decimal`, `difflib`, `enum`, `fractions`, `functools`, `hashlib`, `heapq`, `html`, `itertools`, `json`, `logging`, `math`, `numbers`, `operator`, `random`, `re`, `secrets`, `statistics`, `string`, `struct`, `textwrap`, `time`, `traceback`, `typing`, `unicodedata`, `warnings`, `weakref`, and `zlib`
+  + Third-party packages: `numpy`, `scipy`, `pandas`, `sklearn`, `nltk`, `rouge_score`, `sacrebleu`, `evaluate`, `rapidfuzz`, `editdistance`, `jiwer`, `regex`, `transformers`, `torch`, `sentence_transformers`, and `bert_score`
+
+  All other module imports are not permitted. This includes modules that give access to the file system, the network, or processes, such as `os`, `sys`, `io`, `pathlib`, `subprocess`, `socket`, `urllib`, `pickle`, and `boto3`. Your function cannot call Amazon Bedrock or other AWS services.
++ **Approved functions**: When you call a function by its name alone, such as `len(x)`, the name must be one of the following:
+  + A function or a class that you define in the file with `def` or `class`
+  + A name that an approved `import` statement creates, such as `fuzz` after `from rapidfuzz import fuzz`
+  + A built-in type: `bool`, `bytes`, `bytearray`, `complex`, `dict`, `float`, `frozenset`, `int`, `list`, `object`, `set`, `str`, and `tuple`
+  + A built-in function: `abs`, `all`, `any`, `bin`, `callable`, `chr`, `divmod`, `enumerate`, `filter`, `format`, `hash`, `hex`, `id`, `isinstance`, `issubclass`, `iter`, `len`, `map`, `max`, `min`, `next`, `oct`, `ord`, `pow`, `print`, `range`, `repr`, `reversed`, `round`, `slice`, `sorted`, `sum`, and `zip`
+  + A built-in exception or warning class, such as `Exception`, `ValueError`, `TypeError`, `KeyError`, or `UserWarning`
 
 ### Lambda metric tips
 <a name="advanced-prompt-optimization-evaluation-lambda-metric-tips"></a>

@@ -15,7 +15,7 @@ Full audio summary generates an overall summary of the entire audio file. It dis
 The full audio transcript feature provides a complete text representation of all spoken content in the audio. It uses advanced speech recognition technology to accurately transcribe dialogue, narration, and other audio elements. The transcription includes time-stamping, making it easy to navigate and search through audio content based on spoken words.
 
 ### Speaker and Channel Labeling
-<a name="w2aac32c10c11c13b5b3b7"></a>
+<a name="w2aac34c10c11c13b5b3b7"></a>
 
 For the generated transcript, you can enable channel and/or speaker labeling. This will give each channel or speaker a number, and then indicate within the transcript when a channel is being used and a particular speaker is speaking. This label appears within the response as "spk\_" followed by a unique number for each speaker, up to 30 speakers. The first speaker would be "spk\_0", "spk\_1" and so on. Audio channels are indicated similarly with the first channel labeled as "ch\_0", but can only be labeled up two channels.
 

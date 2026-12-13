@@ -84,6 +84,46 @@ You are a helpful assistant that summarizes documents.
 Respond in plain English. Keep your summary under 200 words.
 ```
 
+## Selective optimization in structured templates
+<a name="advanced-prompt-optimization-selective-structured"></a>
+
+In a structured template, the optimizer can edit only the system prompt text, the tool descriptions, and the parameter descriptions. Tool names, the parameter names and types, the tool choice, and the conversations of your evaluation samples do not change. For more information, see [Optimize system prompts and tools](advanced-prompt-optimization-structured.md).
+
+You can put `<advpo:optimize>` and `<advpo:exclude>` tags in any of these parts.
+
+**Example – advpo:optimize in a Converse template**  <a name="advanced-prompt-optimization-selective-ex-structured"></a>
+In this example, only the second sentence of the system prompt and the description of the `order_id` parameter are optimized. The first sentence of the system prompt and the tool description do not change.  
+
+```json
+{
+    "system": [
+        {"text": "You are a support agent for Example Corp. <advpo:optimize>Use the tools to look up orders, then answer the customer in two sentences or fewer.</advpo:optimize>"}
+    ],
+    "toolConfig": {
+        "tools": [
+            {
+                "toolSpec": {
+                    "name": "get_order",
+                    "description": "Get the status of an order.",
+                    "inputSchema": {
+                        "json": {
+                            "type": "object",
+                            "properties": {
+                                "order_id": {
+                                    "type": "string",
+                                    "description": "<advpo:optimize>The order ID.</advpo:optimize>"
+                                }
+                            },
+                            "required": ["order_id"]
+                        }
+                    }
+                }
+            }
+        ]
+    }
+}
+```
+
 ## Interaction with placeholder variables
 <a name="advanced-prompt-optimization-selective-variables"></a>
 
@@ -119,7 +159,7 @@ Prompt shortening, described in [Shorten prompts](advanced-prompt-optimization-s
 
 Shortening cannot be scoped to a subset of your optimized sections. If your template has more than one `<advpo:optimize>` block, every one of them is eligible for shortening. To keep a section at its original length, keep it out of your `<advpo:optimize>` blocks.
 
-The compression ratio reported in the results is calculated over the whole prompt template, after the `advpo:` tag markers are stripped. A template where only a small section is eligible for shortening shows a ratio closer to 1.0 even if that section was compressed substantially.
+The compression ratio reported in the results is calculated over the whole prompt template, after the `advpo:` tag markers are stripped. A template where only a small section is eligible for shortening shows a ratio closer to 1.0 even if that section was compressed substantially. For a structured template, the ratio is calculated over the system prompt and the tool and parameter descriptions only.
 
 ## Additional behaviors
 <a name="advanced-prompt-optimization-selective-edge-cases"></a>

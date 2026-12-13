@@ -9,16 +9,18 @@ Advanced Prompt Optimization (AdvPO) allows you to optimize your prompts for any
 
 If you want to migrate prompts from a non-Bedrock model and still want to have side-by-side comparisons, one way you can do that is to run inference on your non-Bedrock model separately, then apply a [Custom Lambda evaluator](advanced-prompt-optimization-evaluation.md#advanced-prompt-optimization-evaluation-lambda) to score those results. Then, create an Advanced Prompt Optimization job with the same Lambda function evaluator for your Bedrock target models. That way, you can have a direct comparison of your old model to your new model before and after prompt optimization.
 
+You can also optimize the system prompt and the tool descriptions of an application that calls tools or holds multi-turn conversations. To do this, use a structured prompt template in the format of the Converse API or the Responses API. For more information, see [Optimize system prompts and tools](advanced-prompt-optimization-structured.md).
+
 ## How the optimization loop works
 <a name="advanced-prompt-optimization-how-loop"></a>
 
-Your evaluation samples are injected into the placeholder variables in your prompt template, then sent for inference with your target model(s). Multimodal inputs (images and PDFs) are sent in the payload to the model along with the prompt but should not be referenced in a double curly bracket `{{placeholder}}` variable. The responses are graded according to your evaluation method. The service analyzes the evaluation results and automatically rewrites your prompts, then sends them back to the models. This feedback loop repeats and completes according to proprietary internal optimization parameters.
+The optimizer works with two kinds of prompt templates. For a string template, your evaluation samples are injected into the placeholder variables in your prompt template, then sent for inference with your target models. Multimodal inputs (images and PDFs) are sent in the payload to the model along with the prompt but should not be referenced in a double curly bracket `{{placeholder}}` variable. For a structured template, which you use to optimize the system prompt and the tool descriptions of an application, the service sends the system prompt, the tools, and the conversation of each evaluation sample, including its images and documents, to your target models. For more information, see [Optimize system prompts and tools](advanced-prompt-optimization-structured.md). The responses are graded according to your evaluation method. The service analyzes the evaluation results and automatically rewrites your prompts, then sends them back to the models. This feedback loop repeats and completes according to proprietary internal optimization parameters.
 
 It is important that you define your evaluation method and criteria as precisely as possible, because the evaluation steers the prompt optimization.
 
 Both the dataset and the metric/lambda code shape the optimization quality. The system uses your dataset to test prompt candidates, and reads your metric code (source text and docstrings) to understand what "good" means and to diagnose where prompts fail.
 
-By default, the optimizer rewrites any part of your entire prompt template. To limit optimization to specific sections of your template, use `<advpo:optimize>` or `<advpo:exclude>` tags. For example, the following template optimizes only the response instructions while preserving the rest:
+By default, the optimizer rewrites any part of your entire string prompt template, or any editable part of a structured template. To limit optimization to specific sections of your template, use `<advpo:optimize>` or `<advpo:exclude>` tags. For example, the following template optimizes only the response instructions while preserving the rest:
 
 ```
 You are a customer service agent. Always be polite and professional.

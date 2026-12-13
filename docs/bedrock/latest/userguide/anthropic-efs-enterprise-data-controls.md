@@ -1,13 +1,13 @@
 
 
-# Enterprise Frontier Safeguards and Enterprise Data Controls on Amazon Bedrock (public preview)
+# Enterprise Frontier Safeguards and Enterprise Data Controls on Amazon Bedrock (preview)
 
 ## Introduction
 <a name="efs-edc-intro"></a>
 
 Enterprise Frontier Safeguards (EFS) and Enterprise Data Controls (EDC) apply to Anthropic Claude models on Amazon Bedrock that require data retention to detect activity that violates AWS's or third-party model providers' terms of service or use policies, called "Covered Models".
 
-EFS and EDC provides you with control over how those policies are met, such as where retained data is stored and how it is reviewed. EFS and EDC are in public preview.
+EFS and EDC provides you with control over how those policies are met, such as where retained data is stored and how it is reviewed. EFS and EDC are in preview.
 
 **Storage and encryption options**
 + EFS: retained data is stored in your own Amazon S3 bucket, in your AWS account, encrypted with your AWS KMS key.
@@ -25,7 +25,7 @@ Eligibility is determined under the EFS and EDC program. To find out whether you
 This topic shows you how to set up Enterprise Frontier Safeguards (EFS) and Enterprise Data Controls (EDC) on Amazon Bedrock.
 
 **Note**  
-EFS and EDC on Amazon Bedrock are in public preview. Their APIs, IAM action names, and endpoints can change before general availability. Review [Preview availability and limitations](#efs-edc-limitations) before you rely on it.
+EFS and EDC on Amazon Bedrock are in preview. Their APIs, IAM action names, and endpoints can change before general availability. Review [Preview availability and limitations](#efs-edc-limitations) before you rely on it.
 
 EFS and EDC are trusted access programs on Amazon Bedrock, available through the trusted access programs API (TAP API). With the TAP API, you can check your account's eligibility and enrollment status for programs. To learn more, see [Trusted access programs in Amazon Bedrock](trusted-access-programs.md).
 
@@ -61,7 +61,7 @@ When you call a covered model:
 
 1. Amazon Bedrock stores inputs and outputs. It writes the prompt and response to your bucket, encrypted with your key (EFS), or to Amazon-managed storage (EDC), usually within minutes. If your key or bucket has a failure, Amazon Bedrock can retry for up to 72 hours. For EFS, Amazon Bedrock stores retained content in the bucket configured for the Region you call (the source Region), even when cross-Region inference processes the request in another Region. Your bucket holds two kinds of records: readable copies of inputs and outputs in `transcripts/`, and encrypted records for safety review in `slab/` (with `slab-manifest/`, `media/`, and `verify/`), which you can't read.
 
-1. Automated review runs in US East (N. Virginia) (`us-east-1`) and Europe (Ireland) (`eu-west-1`). In the public preview, it covers requests made through the US and EU geographic cross-Region inference profiles and the global cross-Region inference profile for covered models.
+1. Automated review runs in US East (N. Virginia) (`us-east-1`) and Europe (Ireland) (`eu-west-1`). In the preview, it covers requests made through the US and EU geographic cross-Region inference profiles and the global cross-Region inference profile for covered models.
 
 1. You review anything flagged. EFS opens a case in your bucket. See [Handle cases](#efs-edc-cases).
 
@@ -99,7 +99,7 @@ AWS and Anthropic don't charge for EFS or EDC, and they don't change model prici
 ## Get access to EFS and EDC
 <a name="efs-edc-get-access"></a>
 
-To enroll in the EFS and EDC public preview, work with your AWS account representatives to submit a request. The preview is for customers already enrolled in EFS ZDR.
+To enroll in the EFS and EDC preview, work with your AWS account representatives to submit a request. The preview is for customers already enrolled in EFS ZDR.
 
 **To join the preview, request access for the organization, accounts, or projects you want to test with**
 
@@ -692,7 +692,7 @@ How configurations combine across organization, account, and project scope may c
 | --- | --- | 
 | Organization | Every account in your organization in AWS Organizations, in one Region. Save it from the management account or a delegated administrator for Amazon Bedrock. | 
 | Account | One account, in one Region | 
-| Project | One Amazon Bedrock project in your account, in one Region. Use projects to keep separate storage for separate workloads. Up to 10,000 projects per account are supported in the public preview. | 
+| Project | One Amazon Bedrock project in your account, in one Region. Use projects to keep separate storage for separate workloads. Up to 10,000 projects per account are supported in the preview. | 
 
 To change a configuration, save it again. Each save replaces the whole configuration, and Amazon Bedrock switches to the new key or bucket within 24 hours of saving the new configuration, often sooner. Content already stored stays where it is until it expires, so keep your old key and bucket for 40 days. To delete a configuration, run `efs DELETE /v1/data_retention/storage/anthropic`. Amazon Bedrock then uses the next configuration that applies. Deleting a configuration doesn't delete your S3 objects or your key.
 
@@ -915,4 +915,4 @@ These rules expire noncurrent versions of retained records after 3 days, expire 
 ## Supported Regions
 <a name="efs-edc-regions"></a>
 
-Automated review runs in US East (N. Virginia) (`us-east-1`) and Europe (Ireland) (`eu-west-1`). In the public preview, EFS and EDC apply to covered model requests made through the US and EU geographic cross-Region inference profiles and the global cross-Region inference profile.
+Automated review runs in US East (N. Virginia) (`us-east-1`) and Europe (Ireland) (`eu-west-1`). In the preview, EFS and EDC apply to covered model requests made through the US and EU geographic cross-Region inference profiles and the global cross-Region inference profile.

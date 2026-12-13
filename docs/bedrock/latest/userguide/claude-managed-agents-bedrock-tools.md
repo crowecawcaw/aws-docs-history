@@ -45,12 +45,18 @@ On AgentCore Runtime, a container lasts at most 8 hours from when it started, so
 
 Turn built-in tools off, or choose how each call is approved.
 
+`always_allow`  
+The call runs without asking.
 
-| Policy | What happens on a call | 
-| --- | --- | 
-| `always_allow` | The call runs without asking. | 
-| `always_ask` | The turn stops before the call runs, and waits for your `user.tool_confirmation`. | 
-| `auto` | The service checks each call with a Claude model and then runs it, refuses it, or waits for your confirmation. Calls to `read`, `glob`, and `grep` aren't checked. If the check can't be made, the call waits for your confirmation. This is the default when you don't set a permission policy. | 
+`always_ask`  
+The turn stops before the call runs, and waits for your `user.tool_confirmation`.
+
+`auto`  
+The service checks each call with a Claude model and then runs it, refuses it, or waits for your confirmation. Calls to `read`, `glob`, and `grep` aren't checked. If the check can't be made, the call waits for your confirmation. This is the default when you don't set a permission policy.
+
+**Important**  
+The service makes the `auto` checks as model calls with the session role, and Amazon Bedrock charges your account for them at Amazon Bedrock pricing.  
+`auto` isn't a human review. A call that the check judges safe runs before anyone sees it, and its effects might not be reversible. If a person must approve a tool's calls before they run, set `always_ask` on that tool.
 
 `default_config` applies to every built-in tool, and `configs` sets one tool. This agent can't write files, and must ask before it runs `bash`. Its other tools run without asking:
 
@@ -100,6 +106,8 @@ An agent can use the tools of an Amazon Bedrock AgentCore Gateway. The gateway i
 Each entry in `mcp_servers` needs one `mcp_toolset` entry in `tools` with the same name, and an agent can have up to 20 servers. `configs` sets a tool by the name the gateway gives it, `<target>___<tool>`: in this example, the `search_tickets` tool on a gateway target named `tickets`.
 
 The service calls the gateway, not your tool runner, and it signs the calls as the session role. Give the session role `bedrock-agentcore:InvokeGateway` on the gateway's ARN. The CloudFormation template's `GatewayArn` parameter adds that permission. The gateway's own authorization then decides what the call may do.
+
+An `mcp_toolset` with no permission policy uses `auto`, as the built-in tools do. Gateway tools can change systems outside the tool runner, and under `auto` the calls of a tool that a gateway adds later are checked like any others, so they can run without your approval. If a person must approve a gateway's calls, set the toolset's `default_config` permission policy to `always_ask`, as the example does, and set `always_ask` on any `configs` entry that names another policy, because an entry's own policy overrides the toolset's.
 
 The model writes the arguments to every MCP call. Have the tools behind the gateway check their arguments, and check that the caller may act on the resource, before they do anything.
 
@@ -213,6 +221,8 @@ Give the agent the memory toolset:
 ```json
 { "tools": [{ "type": "memory_toolset_20261030" }] }
 ```
+
+The memory toolset takes the permission policy `always_allow`, its default, or `always_ask`. It refuses `auto`.
 
 Then attach the store to a session in its `resources`:
 

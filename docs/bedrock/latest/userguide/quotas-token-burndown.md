@@ -17,7 +17,7 @@ When you run model inference, there are quotas on the number of tokens that can 
 | max\_tokens | A parameter you provide in your request to set a maximum amount of output tokens the model can generate. | 
 | Burndown rate | The rate at which input and output tokens are converted into token quota usage for the throttling system. | 
 
-The burndown rate for Anthropic Claude models version 4.8 is **15x for output tokens** (1 output token consumes 15 tokens from your quotas) and the burndown rate for Anthropic Claude Opus 5.5, Claude Sonnet 5, Claude Opus 5, Claude Fable 5.1, and Claude Fable 5.2 is **10x for output tokens**. The burndown rate for Anthropic Claude Mythos 5, Claude Mythos 5.1, and Claude Mythos 5.2 is **2.5x for output tokens** (1 output token consumes 2.5 tokens from your quotas). For Anthropic Claude Fable 5 and all other Anthropic models version 4.7 and below, the burndown is **5x for output tokens** (1 output token consumes 5 tokens from your quotas).
+The burndown rate for output tokens varies by Anthropic Claude model. Each Anthropic model card lists the burndown rate for that model under **Quotas and Limits**. For example, a burndown rate of 10x means that 1 output token consumes 10 tokens from your quotas. For the list of Anthropic model cards, see [Anthropic](model-cards-anthropic.md).
 
 The burndown rate for OpenAI GPT-5.6 Sol, GPT-5.6 Terra, and GPT-5.6 Luna on the `bedrock-runtime` endpoint is **10x for output tokens** (1 output token consumes 10 tokens from your quotas).
 

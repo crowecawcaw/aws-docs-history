@@ -40,12 +40,12 @@ If you omit this configuration, Amazon Bedrock Knowledge Bases uses the Amazon B
 For more details about how to specify a parsing strategy in the API, expand the section that corresponds to the parsing strategy that you want to use:
 
 ### Amazon Bedrock default parser
-<a name="w2aac32c12c27c17c19c13c13b1"></a>
+<a name="w2aac34c12c27c17c19c13c13b1"></a>
 
 To use the default parser, don't include a `parsingConfiguration` field within the `VectorIngestionConfiguration`.
 
 ### Amazon Bedrock Data Automation parser (preview)
-<a name="w2aac32c12c27c17c19c13c13b3"></a>
+<a name="w2aac34c12c27c17c19c13c13b3"></a>
 
 To use the Amazon Bedrock Data Automation parser, specify `BEDROCK_DATA_AUTOMATION` in the `parsingStrategy` field of the `ParsingConfiguration` and include a [BedrockDataAutomationConfiguration](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_BedrockDataAutomationConfiguration.html) in the `bedrockDataAutomationConfiguration` field, as in the following format:
 
@@ -59,7 +59,7 @@ To use the Amazon Bedrock Data Automation parser, specify `BEDROCK_DATA_AUTOMATI
 ```
 
 ### Foundation model
-<a name="w2aac32c12c27c17c19c13c13b5"></a>
+<a name="w2aac34c12c27c17c19c13c13b5"></a>
 
 To use a foundation model as a parser, specify the `BEDROCK_FOUNDATION_MODEL` in the `parsingStrategy` field of the `ParsingConfiguration` and include a [BedrockFoundationModelConfiguration](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_BedrockFoundationModelConfiguration.html) in the `bedrockFoundationModelConfiguration` field, as in the following format:
 
@@ -92,7 +92,7 @@ If you omit this configuration, Amazon Bedrock splits your content into chunks o
 Expand the section that corresponds to the parsing strategy that you want to use:
 
 ### No chunking
-<a name="w2aac32c12c27c17c19c15c13b1"></a>
+<a name="w2aac34c12c27c17c19c15c13b1"></a>
 
 To treat each document in your data source as a single source chunk, specify `NONE` in the `chunkingStrategy` field of the `ChunkingConfiguration`, as in the following format:
 
@@ -103,7 +103,7 @@ To treat each document in your data source as a single source chunk, specify `NO
 ```
 
 ### Fixed-size chunking
-<a name="w2aac32c12c27c17c19c15c13b3"></a>
+<a name="w2aac34c12c27c17c19c15c13b3"></a>
 
 To divide each document in your data source into chunks of approximately the same size, specify `FIXED_SIZE` in the `chunkingStrategy` field of the `ChunkingConfiguration` and include a [FixedSizeChunkingConfiguration](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_FixedSizeChunkingConfiguration.html) in the `fixedSizeChunkingConfiguration` field, as in the following format:
 
@@ -118,7 +118,7 @@ To divide each document in your data source into chunks of approximately the sam
 ```
 
 ### Hierarchical chunking
-<a name="w2aac32c12c27c17c19c15c13b5"></a>
+<a name="w2aac34c12c27c17c19c15c13b5"></a>
 
 To divide each document in your data source into two levels, where the second layer contains smaller chunks derived from the first layer, specify `HIERARCHICAL` in the `chunkingStrategy` field of the `ChunkingConfiguration` and include the `hierarchicalChunkingConfiguration` field, as in the following format:
 
@@ -135,7 +135,7 @@ To divide each document in your data source into two levels, where the second la
 ```
 
 ### Semantic chunking
-<a name="w2aac32c12c27c17c19c15c13b7"></a>
+<a name="w2aac34c12c27c17c19c15c13b7"></a>
 
 To divide each document in your data source into chunks that prioritize semantic meaning over syntactic structure, specify `SEMANTIC` in the `chunkingStrategy` field of the `ChunkingConfiguration` and include the `semanticChunkingConfiguration` field, as in the following format:
 

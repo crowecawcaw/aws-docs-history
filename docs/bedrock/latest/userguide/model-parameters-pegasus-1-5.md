@@ -39,7 +39,7 @@ The following table describes the input parameters for the TwelveLabs Pegasus 1.
 | mediaSource.s3Location.bucketOwner | string | Conditional | AWS account ID of the bucket owner. Required when s3Location is used. | 
 | temperature | double | No | Controls randomness in the output. Default: 0.2, Min: 0, Max: 1. | 
 | maxOutputTokens | integer | No | The maximum number of tokens to generate. Min: 512, Max: 98304. | 
-| responseFormat | object | No | Specifies a structured output format. When you include responseFormat, you must also set responseFormat.type; omitting it returns a ValidationException. Note that this type is a sibling of jsonSchema and is not the same as the type inside the schema, which describes the schema's own root type. Valid values, each tied to an analysis mode:+ `json_schema` — required when `analysis_mode` is `general`. Supply the schema under `responseFormat.jsonSchema`. In addition to the standard JSON Schema types, a property can use `"type": "timestamp"` with a `format` of `seconds` or `hh:mm:ss.fff` to have the model return a video timestamp.<br />+ `segment_definitions` — required when `analysis_mode` is `time_based_metadata`. Supply the definitions under `responseFormat.segment_definitions`, as an alternative to the top-level `segment_definitions` field.Using a value that doesn't match the analysis mode returns a ValidationException. You can omit responseFormat entirely, in which case general mode returns free-form text and time\_based\_metadata mode uses the top-level segment\_definitions. | 
+| responseFormat | object | No | Specifies a structured output format. When you include responseFormat, you must also set responseFormat.type; omitting it returns a ValidationException. Note that this type is a sibling of jsonSchema and is not the same as the type inside the schema, which describes the schema's own root type. Valid values, each tied to an analysis mode:<br />+ `json_schema` — required when `analysis_mode` is `general`. Supply the schema under `responseFormat.jsonSchema`. In addition to the standard JSON Schema types, a property can use `"type": "timestamp"` with a `format` of `seconds` or `hh:mm:ss.fff` to have the model return a video timestamp.<br />+ `segment_definitions` — required when `analysis_mode` is `time_based_metadata`. Supply the definitions under `responseFormat.segment_definitions`, as an alternative to the top-level `segment_definitions` field.<br />Using a value that doesn't match the analysis mode returns a ValidationException. You can omit responseFormat entirely, in which case general mode returns free-form text and time\_based\_metadata mode uses the top-level segment\_definitions. | 
 | start\_time | double | No | Analyze only the portion of the video starting at this offset, in seconds. Use with end\_time to analyze a clip rather than the whole video. Applies to both analysis modes; in time\_based\_metadata mode only segments inside the clip are returned. | 
 | end\_time | double | No | Analyze only the portion of the video ending at this offset, in seconds. Must be greater than start\_time; otherwise the request returns a ValidationException. | 
 | segment\_time\_format | string | No | Controls how segment boundaries are formatted in the response when analysis\_mode is time\_based\_metadata. Use seconds to return start\_sec and end\_sec as numbers, or hh:mm:ss.fff to return them as timestamp strings. | 
@@ -74,7 +74,7 @@ The following examples show how to use the TwelveLabs Pegasus 1.5 model with dif
 
 The following examples show request formats for the TwelveLabs Pegasus 1.5 model.
 
-**Using base64 encoded video:**
+The following example uses a base64-encoded video:
 
 ```json
 {
@@ -87,7 +87,7 @@ The following examples show request formats for the TwelveLabs Pegasus 1.5 model
 }
 ```
 
-**Using S3 stored video:**
+The following example uses a video stored in Amazon S3:
 
 ```json
 {
@@ -104,7 +104,7 @@ The following examples show request formats for the TwelveLabs Pegasus 1.5 model
 }
 ```
 
-**Using structured output format:**
+The following example requests a structured output format:
 
 ```json
 {
@@ -133,7 +133,7 @@ The following examples show request formats for the TwelveLabs Pegasus 1.5 model
 }
 ```
 
-**Referring to an image from the prompt:**
+The following example refers to an image from the prompt:
 
 ```json
 {
@@ -157,7 +157,7 @@ The following examples show request formats for the TwelveLabs Pegasus 1.5 model
 }
 ```
 
-**Using time-based metadata (video segmentation):**
+The following example uses time-based metadata for video segmentation:
 
 ```json
 {
@@ -187,7 +187,7 @@ The following examples show request formats for the TwelveLabs Pegasus 1.5 model
 
 The following examples show response formats from the TwelveLabs Pegasus 1.5 model.
 
-**Standard response:**
+The following example shows a standard response:
 
 ```json
 {
@@ -196,7 +196,7 @@ The following examples show response formats from the TwelveLabs Pegasus 1.5 mod
 }
 ```
 
-**Response with structured output:**
+The following example shows a response with structured output:
 
 ```json
 {
@@ -205,7 +205,7 @@ The following examples show response formats from the TwelveLabs Pegasus 1.5 mod
 }
 ```
 
-**Response with time-based metadata:**
+The following example shows a response with time-based metadata:
 
 The following response corresponds to the single `segment_definitions` entry in the preceding request. Each segment carries the fields declared in that definition along with its time range, and no identifier field is present.
 
@@ -229,7 +229,7 @@ The following response corresponds to the single `segment_definitions` entry in 
 }
 ```
 
-**Response with time-based metadata and multiple definitions:**
+The following example shows a response with time-based metadata and multiple definitions:
 
 When the request supplies two or more `segment_definitions` entries, each segment additionally carries a `_definition_id` field holding the `id` of the definition that produced it. Use that field to correlate a segment back to its definition. The following response is for a request with the definitions `scenes` and `colors`.
 
@@ -270,7 +270,7 @@ When the request supplies two or more `segment_definitions` entries, each segmen
 **Note**  
 The segment identifier is named `_definition_id`, not `id`. The `id` field appears only on the request side, in each `segment_definitions` entry. The response carries `_definition_id` only when the request supplies two or more definitions, so a parser should treat it as optional. This behavior is the same for `InvokeModel` and `InvokeModelWithResponseStream`; in the streaming case the `segments` array arrives in the final chunk.
 
-**Response when max tokens reached:**
+The following example shows a response when the maximum number of tokens is reached:
 
 ```json
 {

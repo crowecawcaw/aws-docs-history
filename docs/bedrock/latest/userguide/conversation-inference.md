@@ -13,6 +13,7 @@ You can use the Converse API to implement [tool use](tool-use.md) and [guardrail
 **Note**  
 With Mistral AI and Meta models, the Converse API embeds your input in a model-specific prompt template that enables conversations. 
 Restrictions apply to the following operations: `InvokeModel`, `InvokeModelWithResponseStream`, `Converse`, and `ConverseStream`. See [API restrictions](inference-api-restrictions.md) for details.
+Some OpenAI GPT models add a text watermark to their output when a Converse request sets the `x-openai-watermark` header to `true`. For more information about the models that support the watermark, see [Watermarking in Amazon Bedrock](watermarking.md).
 
 For code examples, see the following:
 + Python examples for this topic – [Converse API examples](conversation-inference-examples.md)

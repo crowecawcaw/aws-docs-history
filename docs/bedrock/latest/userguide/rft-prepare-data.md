@@ -13,7 +13,7 @@ You can provide training data through one of the following options:
 We only support the OpenAI chat completion format.
 
 ### Option 1: Provide your own prompts
-<a name="w2aac17c25c17c15b5b7b1"></a>
+<a name="w2aac19c25c17c15b5b7b1"></a>
 
 Collect your prompts and store them in `.jsonl` file format. You can upload custom datasets in JSONL format or select existing datasets from Amazon S3. Each record in the JSONL must use the OpenAI chat completion format in the following structure:
 + `messages`: In this field, include the user, system or assistant role containing the input prompt provided to the model.
@@ -69,7 +69,7 @@ Collect your prompts and store them in `.jsonl` file format. You can upload cust
 ------
 
 ### Option 2: Use invocation logs
-<a name="w2aac17c25c17c15b5b7b3"></a>
+<a name="w2aac19c25c17c15b5b7b3"></a>
 
 When you create a reinforcement fine-tuning job, you can have Amazon Bedrock use existing invocation logs from your S3 bucket as training data. For Amazon Bedrock, an invocation log is a detailed record of model invocations.
 

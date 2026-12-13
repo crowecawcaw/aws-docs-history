@@ -204,8 +204,8 @@ Automatic rotation of your KMS key needs nothing from you or the service.
 
 ## When the key is unavailable
 <a name="claude-managed-agents-bedrock-encryption-when-the-key-is-unavailable"></a>
-+ If you disable the key or schedule it for deletion, new requests in the project are refused at once with HTTP 400 `invalid_request_error`, with a message that names the key. Running turns stop within about 5 minutes.
-+ If the key policy no longer lets the key role use the key, requests return, within about 5 minutes, HTTP 400 with `error_code` `cmek_key_disabled`. The message says that the key is disabled or deleted, or that the role isn't allowed to use it.
++ If you disable the key or schedule it for deletion, requests that read or write the project's content are refused at once with HTTP 400 `invalid_request_error`, with `error.details.error_code` `cmek_key_disabled`. The message says that the key is disabled, pending deletion, or deleted. A disabled key gets the same answer whichever check finds it first. Running turns stop within about 5 minutes.
++ If the key policy no longer lets the key role use the key, content requests return, within about 5 minutes, HTTP 400 `invalid_request_error` with `error.details.error_code` `cmek_key_disabled`. The message says that the key role is no longer allowed to use the key.
 + If you remove the key role's trust policy or its `ManagedAgentsKeyRole` tag, requests fail with a retryable error within about 15 minutes.
 + If you remove one caller's access, that caller's requests are refused with HTTP 403.
 

@@ -61,6 +61,25 @@ To connect your managed knowledge base to Amazon Quick, complete the following s
 
    After connection completes, add the knowledge base to spaces. Amazon Quick automatically queries the knowledge base during chat.
 
+## Identity settings for connected knowledge bases
+<a name="kb-managed-byo-fmkb-identity"></a>
+
+On every retrieval request, Amazon Quick sends the signed-in user's identity to Amazon Bedrock in two ways:
++ As an identity-enhanced session. Amazon Quick propagates the user's IAM Identity Center identity by using trusted identity propagation. AWS issues this identity, so it can't be substituted.
++ As the user's email address in the `userContext` of the request.
+
+The `userContextModeForRetrieval` setting of the knowledge base decides which of the two the knowledge base uses:
++ `API_INPUT_ONLY` (default): the knowledge base ignores the propagated identity and uses the `userContext` in the request.
++ `IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT`: the knowledge base uses the propagated identity when the request has one. Otherwise, it uses the `userContext` in the request.
++ `IDENTITY_ENHANCED_SESSION`: the knowledge base uses only the propagated identity and ignores the `userContext`.
+
+Because Amazon Quick always sends both, you don't change anything in Amazon Quick to switch a connected knowledge base to one of the identity-enhanced modes. You change the mode on the knowledge base.
+
+**Important**  
+An administrator must turn on the *simplified experience for trusted identity propagation* setting in IAM Identity Center for Amazon Quick to propagate the identity. If the setting is off and the knowledge base uses `IDENTITY_ENHANCED_SESSION` mode, Amazon Quick users see results only from data sources without ACLs.
+
+The identity source of an Amazon Quick session is the IAM Identity Center identity store that contains the user. If that identity store is in a different AWS account from the knowledge base, add its ARN to the knowledge base's `trustedIdentitySources`. For the modes, trusted identity sources, and setup steps, see [Use IAM Identity Center identities for ACL-aware retrieval](kb-managed-identity-idc.md).
+
 ## Related documentation
 <a name="kb-managed-byo-fmkb-more-info"></a>
 

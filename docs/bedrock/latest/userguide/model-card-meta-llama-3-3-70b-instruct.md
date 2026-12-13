@@ -13,6 +13,7 @@ Llama 3.3 70B Instruct is Meta's 70-billion parameter model with improved effici
 + **EOL no sooner than:** Dec 06, 2025
 + **Legacy period:** at least 6 months
 + **Model lifecycle policy:** [Model lifecycle (For Models Launched Prior to Sept 7 2026)](model-lifecycle-legacy.md)
++ **Legacy date:** September 30, 2026
 + **Model EOL date:** March 30, 2027
 + **End User License Agreements and Terms of Use:** [View](https://github.com/meta-llama/llama-models/blob/main/models/llama3_3/LICENSE)
 + **Model lifecycle:** Legacy

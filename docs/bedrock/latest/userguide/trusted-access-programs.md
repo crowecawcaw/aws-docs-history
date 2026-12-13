@@ -37,6 +37,7 @@ The following table lists the trusted access programs in Amazon Bedrock. For a p
 | [Anthropic Enterprise Frontier Safeguards (EFS)](anthropic-efs-enterprise-data-controls.md) | anthropic-efs | Anthropic | 
 | [Anthropic Enterprise Data Controls (EDC)](anthropic-efs-enterprise-data-controls.md) | anthropic-edc | Anthropic | 
 | [OpenAI Private Safety Processing (PSP)](openai-private-safety-processing.md) | hidden in preview | OpenAI | 
+| [OpenAIDaybreak Blue](openai-daybreak.md#daybreak-blue) | openai-daybreak-blue | OpenAI | 
 
 You can use trusted access programs in the commercial AWS Regions where Amazon Bedrock is available. For the endpoints, see [Amazon Bedrock endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/bedrock.html) in the AWS General Reference.
 
@@ -296,7 +297,7 @@ Each operation has an IAM action with the same name, such as `bedrock:PutTrusted
 | [GetTrustedAccessProgramProjectEnrollment](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetTrustedAccessProgramProjectEnrollment.html) | Program and project | bedrock:Provider | 
 | [PutTrustedAccessProgramProjectEnrollment](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_PutTrustedAccessProgramProjectEnrollment.html) | Program and project | bedrock:Provider, bedrock:TrustedAccessProgramOptIn | 
 
-The `bedrock:TrustedAccessProgramOptIn` condition key contains the requested value, which is `enabled`, `disabled`, or `inherit`. Use it to control who can opt in while allowing anyone to opt out. The `bedrock:Provider` condition key contains the program's provider, such as `anthropic`. For more information, see [Actions, resources, and condition keys for Amazon Bedrock](https://docs.aws.amazon.com/service-authorization/latest/reference/list_bedrock.html) in the *Service Authorization Reference*.
+The `bedrock:TrustedAccessProgramOptIn` condition key contains the requested value, which is `enabled`, `disabled`, or `inherit`. Use it to control who can opt in while allowing anyone to opt out. The `bedrock:Provider` condition key contains the program's provider, such as `anthropic` or `openai`. For more information, see [Actions, resources, and condition keys for Amazon Bedrock](https://docs.aws.amazon.com/service-authorization/latest/reference/list_bedrock.html) in the *Service Authorization Reference*.
 
 ### Example: Deny opting in to trusted access programs
 <a name="tap-scp-example"></a>

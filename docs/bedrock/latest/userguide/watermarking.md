@@ -32,7 +32,8 @@ The following table lists the models available in Amazon Bedrock that add a wate
 | Anthropic | Claude Sonnet 4.6 † | Text | On | Anthropic watermark detection | 
 | Anthropic | Claude Sonnet 5 | Text | On | Anthropic watermark detection | 
 | Anthropic | Claude Sonnet 5.5 | Text | On | Anthropic watermark detection | 
-| OpenAI | Daybreak Red: GPT-5.6 Cyber | Text | Off | OpenAI text verification | 
+| OpenAI | GPT-5.4 | Text | Off | OpenAI text verification | 
+| OpenAI | GPT-5.5 | Text | Off | OpenAI text verification | 
 | OpenAI | GPT-5.6 Luna | Text | Off | OpenAI text verification | 
 | OpenAI | GPT-5.6 Sol | Text | Off | OpenAI text verification | 
 | OpenAI | GPT-5.6 Terra | Text | Off | OpenAI text verification | 
@@ -42,11 +43,18 @@ The following table lists the models available in Amazon Bedrock that add a wate
 | OpenAI | GPT-6.1 Sol ‡ | Text | Off | OpenAI text verification | 
 | OpenAI | GPT-6.1 Terra | Text | Off | OpenAI text verification | 
 | OpenAI | GPT-6.2 Astra | Text | Off | OpenAI text verification | 
-| OpenAI | GPT-6.2 Sol | Text | Off | OpenAI text verification | <a name="watermarking-sampling-note"></a>
+| OpenAI | GPT-6.2 Sol | Text | Off | OpenAI text verification | 
+| xAI | Grok 4.3 § | Text | Off | xAI watermark detection | 
+| xAI | Grok 4.6 § | Text | Off | xAI watermark detection | 
+| xAI | Grok 4.7 § | Text | Off | xAI watermark detection | 
+
+<a name="watermarking-sampling-note"></a>
 
 † When a request sets `temperature`, `top_p`, or `top_k` to a non-default value, output from this model doesn't reliably carry the watermark.
 
-‡ This model doesn't support the watermark on the Ultrafast speed tier. A request that sets the `x-openai-watermark` header to `true` and `service_tier` to `ultrafast` fails with a 400 error.
+‡ This model doesn't support the watermark on the Ultrafast speed tier.
+
+§ Output from this model doesn't carry the watermark when a request sets `temperature` to `0`.
 
 ### Amazon Nova Sonic models
 <a name="watermarking-nova-sonic"></a>
@@ -65,11 +73,11 @@ Anthropic offers watermark detection for eligible organizations. For more inform
 ### OpenAI models
 <a name="watermarking-openai"></a>
 
-The OpenAI GPT models in the table add a text watermark to their output when your request turns it on. The watermark is off by default. To have responses carry the watermark, you must turn it on by following the instructions in this section.
+The OpenAI GPT models in the table add a text watermark to their output when your request turns it on. The watermark is off by default.
 
 OpenAI offers watermark detection for eligible organizations. For more information about how the watermark works and how to request detection access, see [Content provenance](https://developers.openai.com/api/docs/guides/content-provenance) on the OpenAI website.
 
-To turn on the watermark, add the `x-openai-watermark` header with the value `true` to each Responses API request that you send to the `bedrock-runtime` endpoint.
+To turn on the watermark, add the `x-openai-watermark` header with the value `true` to each request. The header works with the following APIs and their streaming operations: the Responses API on the `bedrock-runtime` and `bedrock-mantle` endpoints, and the Converse and InvokeModel APIs on `bedrock-runtime`. To find the APIs, base URL, and model ID for a model on each endpoint, see its card in [Models at a glance](model-cards.md).
 
 
 | Header value | Result | 
@@ -79,14 +87,12 @@ To turn on the watermark, add the `x-openai-watermark` header with the value `tr
 | true, on a model or speed tier that doesn't support the watermark | Amazon Bedrock rejects the request with a 400 error before the model generates text. | 
 | Any other value, such as True or 1, or more than one x-openai-watermark header | Amazon Bedrock rejects the request with a 400 error. | 
 
-The watermark for OpenAI models has the following limits:
-+ The watermark is available only on the `bedrock-runtime` endpoint. The `bedrock-mantle` endpoint doesn't support it.
-+ The watermark is available only in commercial AWS Regions. The AWS GovCloud (US) Regions don't support it.
+The watermark isn't available in the AWS GovCloud (US) Regions.
 
 #### Turn on the watermark with the OpenAI SDK
 <a name="watermarking-openai-sdk"></a>
 
-To add the watermark to every Responses API request that a client sends, set the header once when you create the client. The following example reads `OPENAI_BASE_URL` and `OPENAI_API_KEY` from your environment. To set these variables, see [Responses API](inference-responses-api.md).
+To add the watermark to every Responses API request that a client sends, set the header once when you create the client. The following example reads `OPENAI_BASE_URL` and `OPENAI_API_KEY` from your environment. To set these variables for either endpoint, see [Responses API](inference-responses-api.md). On `bedrock-mantle`, OpenAI GPT models use the base URL `https://bedrock-mantle.{{region}}.api.aws/openai/v1`, not `/v1`. Replace {{region}} with your AWS Region.
 
 ```python
 from openai import OpenAI
@@ -95,26 +101,51 @@ from openai import OpenAI
 client = OpenAI(default_headers={"x-openai-watermark": "true"})
 
 response = client.responses.create(
+    # On bedrock-mantle, use the model ID "openai.gpt-5.6-sol".
     model="us.openai.gpt-5.6-sol",
     input="Write a product description for a reusable water bottle.",
 )
 print(response.output_text)
 ```
 
-To add the watermark to a single request, pass the header in `extra_headers`.
+To add the watermark to a single request instead, pass the header in the `extra_headers` argument of that call.
+
+#### Turn on the watermark with the AWS SDK for Python
+<a name="watermarking-openai-boto3"></a>
+
+With the AWS SDK for Python (Boto3), register an event handler that adds the header before the SDK signs each request. The following example adds the header to every `Converse` and `ConverseStream` request that the client sends. For InvokeModel, register the same handler for `InvokeModel` and `InvokeModelWithResponseStream`.
 
 ```python
-response = client.responses.create(
-    model="us.openai.gpt-5.6-sol",
-    input="Write a product description for a reusable water bottle.",
-    extra_headers={"x-openai-watermark": "true"},
+import boto3
+
+client = boto3.client("bedrock-runtime", region_name="us-east-1")
+
+
+def add_watermark_header(request, **kwargs):
+    request.headers["x-openai-watermark"] = "true"
+
+
+client.meta.events.register("before-sign.bedrock-runtime.Converse", add_watermark_header)
+client.meta.events.register("before-sign.bedrock-runtime.ConverseStream", add_watermark_header)
+
+response = client.converse(
+    modelId="us.openai.gpt-5.6-sol",
+    messages=[
+        {
+            "role": "user",
+            "content": [{"text": "Write a product description for a reusable water bottle."}],
+        }
+    ],
 )
+for block in response["output"]["message"]["content"]:
+    if "text" in block:
+        print(block["text"])
 ```
 
 #### Turn on the watermark in an HTTP request
 <a name="watermarking-openai-http"></a>
 
-Add the header to a POST request to `/openai/v1/responses`.
+Add the header to the POST request for any supported API. The following example sends a Responses API request to `/openai/v1/responses`, a path that works on either endpoint. On `bedrock-mantle`, set `model` to `openai.gpt-5.6-sol`.
 
 ```bash
 curl -X POST "$OPENAI_BASE_URL/responses" \
@@ -124,6 +155,62 @@ curl -X POST "$OPENAI_BASE_URL/responses" \
   -d '{
     "model": "us.openai.gpt-5.6-sol",
     "input": "Write a product description for a reusable water bottle."
+  }'
+```
+
+### xAI Grok models
+<a name="watermarking-xai"></a>
+
+The xAI Grok models in the table add a text watermark to their output when your request turns it on. The watermark is off by default.
+
+xAI owns watermark detection, and grants access to it by application. AWS doesn't provide detection for these models. For more information about how the watermark works and how to apply for detection access, see [Output watermarking](https://docs.grok.com/developers/advanced-api-usage/watermarking) on the xAI website. The enablement steps on that page describe xAI's own console and don't apply to Amazon Bedrock. To turn on the watermark in Amazon Bedrock, use the `watermark` field as described in this section.
+
+To turn on the watermark, set the top-level `watermark` field to `true` in the request body. The field works with the Responses API and the Chat Completions API, and their streaming operations. To find the APIs, base URL, and model ID for a model on each endpoint, see its card in [Models at a glance](model-cards.md).
+
+
+| Field value | Result | 
+| --- | --- | 
+| true | The model adds the watermark to the text in its response. | 
+| false, null, or no field | The model returns text without the watermark. | 
+| Any value that isn't a Boolean, such as "true" or 1 | Amazon Bedrock rejects the request with a 400 error. | 
+
+The response doesn't echo the `watermark` field back, and turning on the watermark doesn't change the format of the response.
+
+**Important**  
+Output doesn't carry the watermark when a request sets `temperature` to `0`, even if the request sets `watermark` to `true`. The request still succeeds. If your application depends on the watermark, don't set `temperature` to `0`.
+
+#### Turn on the watermark with the OpenAI SDK
+<a name="watermarking-xai-sdk"></a>
+
+Because `watermark` isn't a standard field of the OpenAI APIs, pass it in the `extra_body` argument. The following example reads `OPENAI_BASE_URL` and `OPENAI_API_KEY` from your environment. To set these variables, see [Responses API](inference-responses-api.md).
+
+```python
+from openai import OpenAI
+
+# Reads OPENAI_BASE_URL and OPENAI_API_KEY from the environment.
+client = OpenAI()
+
+response = client.responses.create(
+    model="us.xai.grok-4.7",
+    input="Write a product description for a reusable water bottle.",
+    extra_body={"watermark": True},
+)
+print(response.output_text)
+```
+
+#### Turn on the watermark in an HTTP request
+<a name="watermarking-xai-http"></a>
+
+Add the field to the JSON body of the POST request for either supported API. The following example sends a Responses API request.
+
+```bash
+curl -X POST "$OPENAI_BASE_URL/responses" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -d '{
+    "model": "us.xai.grok-4.7",
+    "input": "Write a product description for a reusable water bottle.",
+    "watermark": true
   }'
 ```
 

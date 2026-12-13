@@ -13,9 +13,10 @@ Ministral 3B is Mistral AI's ultra-compact 3-billion parameter model for on-devi
 + **EOL no sooner than:** Dec 2, 2026
 + **Legacy period:** at least 6 months
 + **Model lifecycle policy:** [Model lifecycle (For Models Launched Prior to Sept 7 2026)](model-lifecycle-legacy.md)
-+ **Model EOL date:** N/A
++ **Legacy date:** October 25, 2026
++ **Model EOL date:** April 25, 2027
 + **End User License Agreements and Terms of Use:** [View](https://aws.amazon.com/legal/bedrock/third-party-models/)
-+ **Model lifecycle:** Active
++ **Model lifecycle:** Legacy
 + **Context window:** 128K tokens
 + **Max output tokens:** 8K
 
