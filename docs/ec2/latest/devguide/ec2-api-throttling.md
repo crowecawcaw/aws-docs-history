@@ -69,7 +69,9 @@ For request rate limiting purposes, API actions are grouped into the following c
 | Unfiltered and unpaginated non-mutating actions |  +  `DescribeInstances` <br />+  `DescribeInstanceStatus` <br />+  `DescribeNetworkInterfaces` <br />+  `DescribeSecurityGroups` <br />+  `DescribeSnapshots` <br />+  `DescribeSpotInstanceRequests` <br />+  `DescribeVolumes`   | 50 | 10 | 
 | Mutating actions | All mutating API actions that are not *Resource-intensive actions* or *Uncategorized actions*. | 50 | 5 | 
 | Resource-intensive actions |  +  `AcceptVpcPeeringConnection` <br />+  `AuthorizeSecurityGroupIngress` <br />+  `CancelSpotInstanceRequests` <br />+  `CreateKeyPair` <br />+  `CreateVpcPeeringConnection` <br />+  `DeleteVpcPeeringConnection` <br />+  `RejectVpcPeeringConnection` <br />+  `RevokeSecurityGroupIngress` <br />+  `RequestSpotInstances`   | 50 | 5 | 
-| Console non-mutating actions | The `Describe*`, `List*`, `Search*`, and `Get*` API actions, that are called by the Amazon EC2 console, but not included in another category. | 100 | 10 | <a name="uncategorized"></a>
+| Console non-mutating actions | The `Describe*`, `List*`, `Search*`, and `Get*` API actions, that are called by the Amazon EC2 console, but not included in another category. | 100 | 10 | 
+
+<a name="uncategorized"></a>
 
 
 | Uncategorized actions | Bucket maximum capacity | Bucket refill rate | 
