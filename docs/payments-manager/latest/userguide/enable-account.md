@@ -12,7 +12,7 @@ After you create your first integration, your Microsoft Teams administrator inst
 <a name="create-integration-prerequisites"></a>
 
 Verify that you have the following in place:
-+ **IAM setup.** Complete [Setting up IAM for AWS Payments Manager](iam-setup.md) before you create the integration. This setup gives your IAM identity the required administrator setup permissions and creates the service role that AWS Payments Manager assumes to read your payment data.
++ **IAM setup.** Complete [Setting up IAM for AWS Payments Manager](iam-setup.md) before you create the integration. This setup gives your IAM identity the required administrator setup permissions. If you plan to use an existing service role instead of having the console create one, create that role first.
 + **Third-party integration information.** Your organization uses Microsoft Teams with a Microsoft Entra directory (tenant). You need your directory (tenant) ID. If your tenant allows user consent, the user who connects Microsoft Teams can grant the required consent. If your organization has disabled user consent, a Microsoft Entra administrator must grant consent. The administrator needs the Cloud Application Administrator or Global Administrator role. For other roles that can grant consent, see [Microsoft roles](install-teams-app.md#microsoft-roles). To find your tenant ID, see [How to find your tenant ID](https://learn.microsoft.com/en-us/entra/fundamentals/how-to-find-tenant) on the Microsoft Learn website.
 
 ## Creating the integration
@@ -32,7 +32,9 @@ Do these steps in the AWS account that you want to connect.
 ### Step 2: Select the IAM role
 <a name="step-2-select-iam-role"></a>
 
-Select the service role that you created during [IAM setup](iam-setup.md#service-role). AWS Payments Manager assumes this role to read your payment data.
+Choose how to provide the service role that AWS Payments Manager assumes to read your payment data. For details on both options, see [Service role](iam-setup.md#service-role).
++ To have the console create the role (recommended), choose **Auto-create a new role**, keep or edit the suggested role name, and then choose **Next**. To get a different name, choose **Generate**. The console creates the role with the AWS managed policy `AWSPaymentsManagerServiceRolePolicy`, which can take a few seconds, and then moves to the next step. If you go back to this step after the console created the role, the console keeps that role, and choosing **Next** doesn't create another one.
++ To use a role that you already created, choose **Use an existing role**, select a role that has the trust policy and the AWS managed policy `AWSPaymentsManagerServiceRolePolicy`, and then choose **Next**.
 
 ### Step 3: Connect with Microsoft
 <a name="step-3-connect-with-microsoft"></a>
@@ -81,4 +83,4 @@ The following table lists common issues and how to fix them.
 | --- | --- | --- | 
 | You can't see the External integrations tab | Your IAM identity doesn't have the permissions in the admin setup policy | Ask your AWS administrator to check the policy attached to your IAM identity. See [Setting up IAM for AWS Payments Manager](iam-setup.md) | 
 | Microsoft authentication fails | The account you sign in with doesn't have a Microsoft role that can consent for your organization, such as Cloud Application Administrator or Global Administrator | Sign in with an account that has one of the Microsoft roles, in the same browser that you used to submit the tenant ID | 
-| The service role is rejected, or AWS Payments Manager can't read your payment data | The wrong role was selected, the role doesn't trust manager.payments.amazonaws.com for your account, the permissions policy isn't attached, or your IAM identity can't pass the role | Do the following:1. Compare the role with the trust policy and AWS Payments Manager permissions policy.<br />2. Check that `PassServiceRoleToPaymentsManager` in the admin setup policy covers the role. | 
+| The service role is rejected, or AWS Payments Manager can't read your payment data | The wrong role was selected, the role doesn't trust manager.payments.amazonaws.com for your account, AWSPaymentsManagerServiceRolePolicy isn't attached, or your IAM identity can't pass the role | Do the following:<br />1. Compare the role with the trust policy, and check that `AWSPaymentsManagerServiceRolePolicy` is attached.<br />2. Check that `PassServiceRoleToPaymentsManager` in the admin setup policy covers the role. | 
