@@ -15,7 +15,9 @@ This is **AWS WAF Classic** documentation. You should only use this version if y
 
 You can add or delete rules in an AWS WAF Classic rule group.
 
-Deleting a rule from the rule group does not delete the rule itself. It only removes the rule from the rule group.<a name="classic-rule-group-editing-procedure"></a>
+Deleting a rule from the rule group does not delete the rule itself. It only removes the rule from the rule group.
+
+<a name="classic-rule-group-editing-procedure"></a>
 
 **To add or delete rules in a rule group (console)**
 

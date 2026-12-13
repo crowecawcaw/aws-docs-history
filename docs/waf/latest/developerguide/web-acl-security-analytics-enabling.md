@@ -26,3 +26,8 @@ The following JSON shows the `AnalyticsConfig` setting that enables cross-Region
 ```
 
 For more information, see [WebACL](https://docs.aws.amazon.com/waf/latest/APIReference/API_WebACL.html) in the *AWS WAF API Reference*. 
+
+**Note**  
+Firewall Manager AWS WAFv2 policies don't support the analytics configuration. You can't enable or disable security analytics through a Firewall Manager policy. 
+
+AWS Network Security Manager is the successor to Firewall Manager. To manage security analytics centrally across your organization, use Network Security Manager policies. For more information, see [AWS Network Security Manager and AWS Firewall Manager](https://docs.aws.amazon.com/network-security-manager/latest/devguide/firewall-manager.html) in the *AWS Network Security Manager Developer Guide*. 

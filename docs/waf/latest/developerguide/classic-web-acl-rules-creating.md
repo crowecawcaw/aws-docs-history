@@ -13,7 +13,9 @@ AWS WAF Classic is is going through a planned end-of-life process. Refer to your
 This is **AWS WAF Classic** documentation. You should only use this version if you created AWS WAF resources, like rules and web ACLs, in AWS WAF prior to November 2019, and you have not migrated them over to the latest version yet. To migrate your web ACLs, see [Migrating your AWS WAF Classic resources to AWS WAF](waf-migrating-from-classic.md).  
 **For the latest version of AWS WAF**, see [AWS WAF](waf-chapter.md). 
 
-If you add more than one condition to a rule, a web request must match all the conditions for AWS WAF Classic to allow or block requests based on that rule.<a name="classic-web-acl-rules-creating-procedure"></a>
+If you add more than one condition to a rule, a web request must match all the conditions for AWS WAF Classic to allow or block requests based on that rule.
+
+<a name="classic-web-acl-rules-creating-procedure"></a>
 
 **To create a rule and add conditions**
 

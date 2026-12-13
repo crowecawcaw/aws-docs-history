@@ -12,7 +12,7 @@ This section lists the specification for the methods and properties of the intel
 Sends the HTTP `fetch` request to the server using the AWS WAF integration implementation. 
 
 **`AwsWafIntegration.getToken()`**  
-Retrieves the stored AWS WAF token and stores it in a cookie on the current page with name `aws-waf-token`, and the value set to the token value. 
+Retrieves the stored AWS WAF token and stores it in a cookie on the current page with name `aws-waf-token`, and the value set to the token value. If the SDK needs a new token, the call waits up to 10 seconds for it, and resolves with `null` if no token is available when the wait ends. For more information, see [How to use the integration `getToken`](waf-js-challenge-api-get-token.md). 
 
 **`AwsWafIntegration.hasToken()`**  
 Returns a boolean indicating whether the `aws-waf-token` cookie currently holds an unexpired token. 

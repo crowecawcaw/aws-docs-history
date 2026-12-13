@@ -39,7 +39,9 @@ AWS WAF Classic supports most [standard Perl Compatible Regular Expressions (PCR
 + The \\R newline match directive
 + The \\K start of match reset directive
 + Callouts and embedded code
-+ Atomic grouping and possessive quantifiers<a name="classic-web-acl-regex-conditions-creating-procedure"></a>
++ Atomic grouping and possessive quantifiers
+
+<a name="classic-web-acl-regex-conditions-creating-procedure"></a>
 
 **To create a regex match condition**
 
@@ -145,7 +147,9 @@ You can make the following changes to an existing regex match condition:
 + Delete an existing regex match condition
 
 **Note**  
-You cannot add or delete a pattern set from an existing filter. You must either edit the pattern set, or delete the filter and create a new filter with a new pattern set.<a name="classic-web-acl-regex-conditions-editing-procedure-delete-pattern"></a>
+You cannot add or delete a pattern set from an existing filter. You must either edit the pattern set, or delete the filter and create a new filter with a new pattern set.
+
+<a name="classic-web-acl-regex-conditions-editing-procedure-delete-pattern"></a>
 
 **To delete a pattern from an existing pattern set**
 
@@ -163,7 +167,9 @@ You cannot add or delete a pattern set from an existing filter. You must either 
 
 1. Choose the **X** next to the pattern you want to delete.
 
-1. Choose **Save**.<a name="classic-web-acl-regex-conditions-editing-procedure-add-pattern"></a>
+1. Choose **Save**.
+
+<a name="classic-web-acl-regex-conditions-editing-procedure-add-pattern"></a>
 
 **To add a pattern to an existing pattern set**
 
@@ -183,7 +189,9 @@ You cannot add or delete a pattern set from an existing filter. You must either 
 
 1. Choose the **\+** next to the new pattern.
 
-1. Choose **Save**.<a name="classic-web-acl-regex-conditions-editing-procedure-delete-filter"></a>
+1. Choose **Save**.
+
+<a name="classic-web-acl-regex-conditions-editing-procedure-delete-filter"></a>
 
 **To delete a filter from an existing regex match condition**
 
@@ -197,7 +205,9 @@ You cannot add or delete a pattern set from an existing filter. You must either 
 
 1. Choose the box next to the filter you want to delete.
 
-1. Choose **Delete filter**.<a name="classic-web-acl-regex-conditions-editing-procedure-delete-regex-condition"></a>
+1. Choose **Delete filter**.
+
+<a name="classic-web-acl-regex-conditions-editing-procedure-delete-regex-condition"></a>
 
 **To delete a regex match condition**
 
@@ -225,7 +235,9 @@ You cannot add or delete a pattern set from an existing filter. You must either 
 
 1. Select the button next to the condition you want to delete.
 
-1. Choose **Delete**.<a name="classic-web-acl-regex-conditions-editing-procedure-add-filter"></a>
+1. Choose **Delete**.
+
+<a name="classic-web-acl-regex-conditions-editing-procedure-add-filter"></a>
 
 **To add or change a filter to an existing regex match condition**
 

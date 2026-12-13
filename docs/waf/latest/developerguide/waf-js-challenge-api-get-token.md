@@ -13,8 +13,10 @@ AWS WAF requires your requests to protected endpoints to include the cookie name
 The `getToken` operation is an asynchronous API call that retrieves the AWS WAF token and stores it in a cookie on the current page with name `aws-waf-token`, and the value set to the token value. You can use this token cookie as needed in your page. 
 
 When you call `getToken`, it does the following: 
-+ If an unexpired token is already available, the call returns it immediately.
-+ Otherwise, the call retrieves a new token from the token provider, waiting for up to 2 seconds for the token acquisition workflow to complete before timing out. If the operation times out, it throws an error, which your calling code must handle. 
++ If the SDK already has a token that doesn't need a refresh yet, the call returns it immediately.
++ If the SDK needs a new token, the call waits up to 10 seconds for it. When the wait ends, the call resolves with the most recent token, or with `null` if no token is available. The call doesn't throw an error when the wait times out. 
+
+If the token acquisition doesn't finish within the wait, it keeps running in the background. If an attempt fails, the SDK tries again on its own while the page is open. Your code must handle a `null` result. Also handle a rejected promise. 
 
 The `getToken` operation has an accompanying `hasToken` operation, which indicates whether the `aws-waf-token` cookie currently holds an unexpired token. 
 
@@ -23,25 +25,27 @@ The `getToken` operation has an accompanying `hasToken` operation, which indicat
 **Basic `getToken` implementation, for calls that attach the `aws-waf-token` cookie**  
 The following example listing shows standard code for implementing the `getToken` operation with a login request.
 
-```
-const login_response = await AwsWafIntegration.getToken()
-	    .catch(e => {
-	        // Implement error handling logic for your use case
-	    })
-	    // The getToken call returns the token, and doesn't typically require special handling
-	    .then(token => {
-	        return loginToMyPage()
-	    })
-	
-	async function loginToMyPage() {
-	    // Your existing login code
-	}
+```javascript
+const token = await AwsWafIntegration.getToken()
+    .catch(e => {
+        // Implement error handling logic for your use case.
+        return null;
+    });
+if (token) {
+    const login_response = await loginToMyPage();
+} else {
+    // Implement handling for a missing token for your use case.
+}
+
+async function loginToMyPage() {
+    // Your existing login code.
+}
 ```
 
 **Submit form only after token is available from `getToken`**  
 The following listing shows how to register an event listener to intercept form submissions until a valid token is available for use. 
 
-```
+```html
 <body>
 	  <h1>Login</h1>
 	  <p></p>
@@ -61,8 +65,12 @@ The following listing shows how to register an event listener to intercept form 
 	      // Submit the form only after a token is available 
 	      if (!AwsWafIntegration.hasToken()) {
 	          e.preventDefault();
-	          AwsWafIntegration.getToken().then(() => {
-	              e.target.submit();
+	          AwsWafIntegration.getToken().then((token) => {
+	              if (token) {
+	                  e.target.submit();
+	              } else {
+	                  console.log("Error: no token available");
+	              }
 	          }, (reason) => { console.log("Error:"+reason) });
 	        }
 	    });
@@ -75,13 +83,17 @@ The following listing shows how to register an event listener to intercept form 
 
 The `fetch` wrapper handles these cases automatically, but if you aren't able to use the `fetch` wrapper, you can handle this by using a custom `x-aws-waf-token` header. AWS WAF reads tokens from this header, in addition to reading them from the `aws-waf-token` cookie. The following code shows an example of setting the header. 
 
-```
+```javascript
 const token = await AwsWafIntegration.getToken();
-const result = await fetch('/url', {
-    headers: {
-        'x-aws-waf-token': token,
-    },
-});
+if (token) {
+    const result = await fetch('/url', {
+        headers: {
+            'x-aws-waf-token': token,
+        },
+    });
+} else {
+    // Implement handling for a missing token for your use case.
+}
 ```
 
 By default, AWS WAF only accepts tokens that contain the same domain as the requested host domain. Any cross-domain tokens require corresponding entries in the protection pack (web ACL) token domain list. For more information, see [AWS WAF protection pack (web ACL) token domain list configuration](waf-tokens-domains.md#waf-tokens-domain-lists). 

@@ -15,7 +15,9 @@ This is **AWS WAF Classic** documentation. You should only use this version if y
 
 A rule group is a set of rules that defines what actions to take when a particular set of conditions is met. You can use managed rule groups from AWS Marketplace, and you can create your own rule groups. For information about managed rule groups, see [AWS Marketplace rule groups](classic-waf-managed-rule-groups.md).
 
-To create your own rule group, perform the following procedure.<a name="classic-get-started-fms-create-rule-group-procedure"></a>
+To create your own rule group, perform the following procedure.
+
+<a name="classic-get-started-fms-create-rule-group-procedure"></a>
 
 **To create a rule group (console)**
 

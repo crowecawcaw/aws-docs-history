@@ -33,7 +33,9 @@ When you create string match conditions, you specify filters that identify the s
   Suppose you create one condition instead of two, and the one condition contains the same two filters as in the preceding example. AWS WAF Classic allows or blocks requests if they contain *either* `BadBot` in the `User-Agent` header *or* `BadParameter` in the query string.
 
 **Note**  
-When you add a string match condition to a rule, you also can configure AWS WAF Classic to allow or block web requests that *do not* match the values in the condition.<a name="classic-web-acl-string-conditions-creating-procedure"></a>
+When you add a string match condition to a rule, you also can configure AWS WAF Classic to allow or block web requests that *do not* match the values in the condition.
+
+<a name="classic-web-acl-string-conditions-creating-procedure"></a>
 
 **To create a string match condition**
 
@@ -149,7 +151,9 @@ Specify the value that you want AWS WAF Classic to search for in web requests. T
 ## Adding and deleting filters in a string match condition
 <a name="classic-web-acl-string-conditions-editing"></a>
 
-You can add filters to a string match condition or delete filters. To change a filter, add a new one and delete the old one.<a name="classic-web-acl-string-conditions-editing-procedure"></a>
+You can add filters to a string match condition or delete filters. To change a filter, add a new one and delete the old one.
+
+<a name="classic-web-acl-string-conditions-editing-procedure"></a>
 
 **To add or delete filters in a string match condition**
 
@@ -178,7 +182,9 @@ You can add filters to a string match condition or delete filters. To change a f
 ## Deleting string match conditions
 <a name="classic-web-acl-string-conditions-deleting"></a>
 
-If you want to delete a string match condition, you need to first delete all filters in the condition and remove the condition from all the rules that are using it, as described in the following procedure.<a name="classic-web-acl-string-conditions-deleting-procedure"></a>
+If you want to delete a string match condition, you need to first delete all filters in the condition and remove the condition from all the rules that are using it, as described in the following procedure.
+
+<a name="classic-web-acl-string-conditions-deleting-procedure"></a>
 
 **To delete a string match condition**
 

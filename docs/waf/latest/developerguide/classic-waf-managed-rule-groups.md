@@ -52,7 +52,9 @@ For AWS Marketplace rule group pricing, see [AWS WAF Classic Pricing](https://aw
 ## Using AWS Marketplace rule groups
 <a name="classic-waf-managed-rule-group-using"></a>
 
-You can subscribe to and unsubscribe from AWS Marketplace rule groups on the AWS WAF Classic console. You can also exclude specific rules from a rule group.<a name="classic-waf-managed-rule-group-using-procedure"></a>
+You can subscribe to and unsubscribe from AWS Marketplace rule groups on the AWS WAF Classic console. You can also exclude specific rules from a rule group.
+
+<a name="classic-waf-managed-rule-group-using-procedure"></a>
 
 **To subscribe to and use an AWS Marketplace rule group**
 
@@ -72,7 +74,9 @@ If you don't want to subscribe to this rule group, simply close this page in you
 
 1. Add the rule group to a web ACL, just as you would add an individual rule. For more information, see [Creating a Web ACL](classic-web-acl-creating.md) or [Editing a Web ACL](classic-web-acl-editing.md).
 **Note**  
-When adding a rule group to a web ACL, the action that you set for the rule group (either **No override** or **Override to count**) is called the rule group override action. For more information, see [Rule group override](#classic-waf-managed-rule-group-override).<a name="classic-waf-managed-rule-group-unsubscribe-procedure"></a>
+When adding a rule group to a web ACL, the action that you set for the rule group (either **No override** or **Override to count**) is called the rule group override action. For more information, see [Rule group override](#classic-waf-managed-rule-group-override).
+
+<a name="classic-waf-managed-rule-group-unsubscribe-procedure"></a>
 
 **To unsubscribe from an AWS Marketplace rule group**
 
@@ -88,7 +92,9 @@ When adding a rule group to a web ACL, the action that you set for the rule grou
 
 1. Choose **Cancel subscription** next to the name of the rule group that you want to unsubscribe from.
 
-1. Choose **Yes, cancel subscription**.<a name="classic-waf-managed-rule-group-exclude-rule-procedure"></a>
+1. Choose **Yes, cancel subscription**.
+
+<a name="classic-waf-managed-rule-group-exclude-rule-procedure"></a>
 
 **To exclude a rule from a rule group (rule group exception)**
 
@@ -124,7 +130,9 @@ AWS Marketplace rule groups have two possible actions: **No override** and **Ove
 ## Troubleshooting AWS Marketplace rule groups
 <a name="classic-waf-managed-rule-group-troubleshooting"></a>
 
-If you find that an AWS Marketplace rule group is blocking legitimate traffic, perform the following steps.<a name="classic-waf-managed-rule-group-troubleshooting-procedure"></a>
+If you find that an AWS Marketplace rule group is blocking legitimate traffic, perform the following steps.
+
+<a name="classic-waf-managed-rule-group-troubleshooting-procedure"></a>
 
 **To troubleshoot an AWS Marketplace rule group**
 

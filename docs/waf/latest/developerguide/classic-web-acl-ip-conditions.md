@@ -26,7 +26,9 @@ If you want to allow or block web requests based on the IP addresses that the re
 If you want to allow some web requests and block others based on the IP addresses that the requests originate from, create an IP match condition for the IP addresses that you want to allow and another IP match condition for the IP addresses that you want to block.
 
 **Note**  
-When you add an IP match condition to a rule, you also can configure AWS WAF Classic to allow or block web requests that *do not* originate from the IP addresses that you specify in the condition.<a name="classic-web-acl-ip-conditions-creating-procedure"></a>
+When you add an IP match condition to a rule, you also can configure AWS WAF Classic to allow or block web requests that *do not* originate from the IP addresses that you specify in the condition.
+
+<a name="classic-web-acl-ip-conditions-creating-procedure"></a>
 
 **To create an IP match condition**
 
@@ -59,7 +61,9 @@ When you add an IP match condition to a rule, you also can configure AWS WAF Cla
 ## Editing IP match conditions
 <a name="classic-web-acl-ip-conditions-editing"></a>
 
-You can add an IP address range to an IP match condition or delete a range. To change a range, add a new one and delete the old one.<a name="classic-web-acl-ip-conditions-editing-procedure"></a>
+You can add an IP address range to an IP match condition or delete a range. To change a range, add a new one and delete the old one.
+
+<a name="classic-web-acl-ip-conditions-editing-procedure"></a>
 
 **To edit an IP match condition**
 
@@ -96,7 +100,9 @@ You can add an IP address range to an IP match condition or delete a range. To c
 ## Deleting IP match conditions
 <a name="classic-web-acl-ip-conditions-deleting"></a>
 
-If you want to delete an IP match condition, you must first delete all IP addresses and ranges in the condition and remove the condition from all the rules that are using it, as described in the following procedure.<a name="classic-web-acl-ip-conditions-deleting-procedure"></a>
+If you want to delete an IP match condition, you must first delete all IP addresses and ranges in the condition and remove the condition from all the rules that are using it, as described in the following procedure.
+
+<a name="classic-web-acl-ip-conditions-deleting-procedure"></a>
 
 **To delete an IP match condition**
 

@@ -8,7 +8,7 @@ You can now use the updated experience to access AWS WAF functionality anywhere 
 
 This section lists the status codes that you can use in a custom response. For detailed information about HTTP status codes, see [Status Codes](https://www.rfc-editor.org/rfc/rfc9110.html#name-status-codes) by the Internet Engineering Task Force (IETF) and [List of HTTP status codes](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes) on Wikipedia.
 
-The following are the HTTP status codes that AWS WAF supports for custom responses. 
+AWS WAF supports any HTTP status code in the range 200–599 for custom responses. The following are common status codes that you can use. 
 + `2xx Successful`
   + `200` – `OK`
   + `201` – `Created`

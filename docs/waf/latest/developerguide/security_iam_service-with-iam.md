@@ -465,8 +465,7 @@ Requires permission to call the `elasticloadbalancing:DeleteWebACLAssociation` a
       "Resource": [
         "arn:aws:elasticloadbalancing:*:{{account-id}}:loadbalancer/app/*/*"
       ]
-   }   
-}
+   }
 ```
 
 **Elastic Load Balancing for Envoy proxy**  
@@ -959,10 +958,10 @@ Require permission to call AWS WAF `ListResourcesForWebACL` for a protection pac
 
 ```json
 {
-    "Sid": "ListWebACLForResource",
+    "Sid": "ListResourcesForWebACL",
     "Effect": "Allow",
     "Action": [
-        "wafv2:GetWebACLForResource"
+        "wafv2:ListResourcesForWebACL"
     ],
     "Resource": [
         "arn:aws:wafv2:{{region}}:{{account-id}}:regional/webacl/*/*"
@@ -979,7 +978,7 @@ Require permission to call AWS WAF `ListResourcesForWebACL` for a protection pac
     "Sid": "ListResourcesForWebACL",
     "Effect": "Allow",
     "Action": [
-        "wafv2:ListResourcesForWebACL",
+        "wafv2:ListResourcesForWebACL"
     ],
     "Resource": [
         "arn:aws:wafv2:{{region}}:{{account-id}}:regional/webacl/*/*"
@@ -1054,7 +1053,7 @@ Require permission to call AWS WAF `ListResourcesForWebACL` for a protection pac
     "Sid": "ListResourcesForWebACL",
     "Effect": "Allow",
     "Action": [
-        "wafv2:ListResourcesForWebACL",
+        "wafv2:ListResourcesForWebACL"
     ],
     "Resource": [
         "arn:aws:wafv2:{{region}}:{{account-id}}:regional/webacl/*/*"

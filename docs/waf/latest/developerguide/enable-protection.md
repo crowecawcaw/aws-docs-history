@@ -6,7 +6,7 @@ You can now use the updated experience to access AWS WAF functionality anywhere 
 
 # Enabling data protection
 
-This section explains the data protection and log configuration options you can select from the console. You can protect data that appears in logs by enabling data protection on certain fields. Data protection can be applied to transform sensitive information in various types of outputs, including full logs, sample requests, and Security Lake.
+This section explains the data protection and log configuration options you can select from the console. You can protect data that appears in logs by enabling data protection on certain fields. Data protection can be applied to transform sensitive information in various types of outputs, including full logs, sample requests, Security Lake, and the security analytics dashboard.
 
 **To enable data protection in the AWS WAF console**
 

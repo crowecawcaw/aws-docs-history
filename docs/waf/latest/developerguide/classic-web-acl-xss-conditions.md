@@ -33,7 +33,9 @@ When you create cross-site scripting match conditions, you specify filters. The 
   Suppose you create two conditions, and each condition contains one of the two filters in the preceding example. When you add both conditions to the same rule and add the rule to a web ACL, AWS WAF Classic allows or blocks requests only when both the URI and the query string appear to contain malicious scripts.
 
 **Note**  
-When you add a cross-site scripting match condition to a rule, you also can configure AWS WAF Classic to allow or block web requests that *do not* appear to contain malicious scripts.<a name="classic-web-acl-xss-conditions-creating-procedure"></a>
+When you add a cross-site scripting match condition to a rule, you also can configure AWS WAF Classic to allow or block web requests that *do not* appear to contain malicious scripts.
+
+<a name="classic-web-acl-xss-conditions-creating-procedure"></a>
 
 **To create a cross-site scripting match condition**
 
@@ -124,7 +126,9 @@ Decode a URL-encoded request.
 ## Adding and deleting filters in a cross-site scripting match condition
 <a name="classic-web-acl-xss-conditions-editing"></a>
 
-You can add or delete filters in a cross-site scripting match condition. To change a filter, add a new one and delete the old one.<a name="classic-web-acl-xss-conditions-editing-procedure"></a>
+You can add or delete filters in a cross-site scripting match condition. To change a filter, add a new one and delete the old one.
+
+<a name="classic-web-acl-xss-conditions-editing-procedure"></a>
 
 **To add or delete filters in a cross-site scripting match condition**
 
@@ -153,7 +157,9 @@ You can add or delete filters in a cross-site scripting match condition. To chan
 ## Deleting cross-site scripting match conditions
 <a name="classic-web-acl-xss-conditions-deleting"></a>
 
-If you want to delete a cross-site scripting match condition, you must first delete all filters in the condition and remove the condition from all the rules that are using it, as described in the following procedure.<a name="classic-web-acl-xss-conditions-deleting-procedure"></a>
+If you want to delete a cross-site scripting match condition, you must first delete all filters in the condition and remove the condition from all the rules that are using it, as described in the following procedure.
+
+<a name="classic-web-acl-xss-conditions-deleting-procedure"></a>
 
 **To delete a cross-site scripting match condition**
 

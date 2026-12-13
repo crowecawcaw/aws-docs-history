@@ -10,6 +10,8 @@ This section provides instructions for using the integration `fetch` wrapper.
 
 You can use the AWS WAF `fetch` wrapper by changing your normal `fetch` calls to the `fetch` API under the `AwsWafIntegration` namespace. The AWS WAF wrapper supports all of the same options as the standard JavaScript `fetch` API call and adds the token handling for the integration. This approach is generally the simplest way to integrate your application. 
 
+The wrapper waits for a token the same way that `getToken` does. If no token is available when the wait ends, the wrapper sends the request without a valid token. If your code must know whether a token is available before it sends a request, use `getToken` instead. 
+
 **Before the wrapper implementation**  
 The following example listing shows standard code before implementing the `AwsWafIntegration` `fetch` wrapper.
 

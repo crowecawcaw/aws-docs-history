@@ -38,6 +38,34 @@ To minimize costs and optimize traffic management, use this rule group in accord
 
 This managed rule group adds labels to the web requests that it evaluates, which are available to rules that run after this rule group in your protection pack (web ACL). AWS WAF also records the labels to Amazon CloudWatch metrics. For general information about labels and label metrics, see [Web request labeling](waf-labels.md) and [Label metrics and dimensions](waf-metrics.md#waf-metrics-label). 
 
+### Anti-DDoS labels
+<a name="aws-managed-rule-groups-anti-ddos-labels-rg"></a>
+
+The Anti-DDoS managed rule group generates labels with the namespace prefix `awswaf:managed:aws:anti-ddos:` followed by any custom namespace and the label name. Each label reflects some aspect of the Anti-DDoS findings.
+
+The rule group might add more than one of the following labels to a request, in addition to the labels that are added by individual rules. 
++ `awswaf:managed:aws:anti-ddos:event-detected` – Indicates that the request is going to a protected resource for which the managed rule group detects a DDoS event. The managed rule group detects events when the traffic to the resource has a significant deviation from the resource's traffic baseline. 
+
+  The rule group adds this label to every request that goes to the resource while it's in this state, so legitimate traffic and attack traffic get this label. 
++ `awswaf:managed:aws:anti-ddos:ddos-request` – Indicates that the request is coming from a source suspected of participating in an event. 
+
+  In addition to the general label, the rule group adds the following labels that indicate the level of confidence. 
+
+  `awswaf:managed:aws:anti-ddos:low-suspicion-ddos-request` – Indicates a probable DDoS attack request.
+
+  `awswaf:managed:aws:anti-ddos:medium-suspicion-ddos-request` – Indicates a very likely DDoS attack request.
+
+  `awswaf:managed:aws:anti-ddos:high-suspicion-ddos-request` – Indicates a highly likely DDoS attack request.
++ `awswaf:managed:aws:anti-ddos:challengeable-request` – Indicates that the request URI is capable of handling the Challenge action. The managed rule group applies this to any request whose URI isn't exempted. URIs are exempted if they match the rule group's exempt URI regular expressions. 
+
+  The rule group matches each exempt URI regular expression against the request's host followed by its normalized URI path (the scheme and query string aren't included), so a pattern anchored to the start of the path such as `^/api/` doesn't match. The path is normalized first, so `/api/` is evaluated as `/api`. Only `GET` requests are challengeable; the rule group never applies this label to requests that use other methods.
+
+  For information about the requirements for requests that can take a silent browser challenge, see [CAPTCHA and Challenge action behavior](waf-captcha-and-challenge-actions.md).
+
+You can retrieve all labels for a rule group through the API by calling `DescribeManagedRuleGroup`. The labels are listed in the `AvailableLabels` property in the response. 
+
+The Anti-DDoS managed rule group applies labels to requests, but doesn't always act on them. The request management depends on the confidence with which the rule group determines participation in an attack. If you want, you can manage requests that the rule group labels by adding a label matching rule that runs after the rule group. For more information about this and examples, see [AWS WAF Distributed Denial of Service (DDoS) prevention](waf-anti-ddos.md).
+
 ### Token labels
 <a name="aws-managed-rule-groups-anti-ddos-labels-token"></a>
 
@@ -86,34 +114,6 @@ Following the prefix, the rest of the label provides detailed token status infor
 + `absent` – The request doesn't have the token or the token manager couldn't read it. 
 
   Example: The label `awswaf:managed:captcha:absent` indicates that the request doesn't have the token. 
-
-### Anti-DDoS labels
-<a name="aws-managed-rule-groups-anti-ddos-labels-rg"></a>
-
-The Anti-DDoS managed rule group generates labels with the namespace prefix `awswaf:managed:aws:anti-ddos:` followed by any custom namespace and the label name. Each label reflects some aspect of the Anti-DDoS findings.
-
-The rule group might add more than one of the following labels to a request, in addition to the labels that are added by individual rules. 
-+ `awswaf:managed:aws:anti-ddos:event-detected` – Indicates that the request is going to a protected resource for which the managed rule group detects a DDoS event. The managed rule group detects events when the traffic to the resource has a significant deviation from the resource's traffic baseline. 
-
-  The rule group adds this label to every request that goes to the resource while it's in this state, so legitimate traffic and attack traffic get this label. 
-+ `awswaf:managed:aws:anti-ddos:ddos-request` – Indicates that the request is coming from a source suspected of participating in an event. 
-
-  In addition to the general label, the rule group adds the following labels that indicate the level of confidence. 
-
-  `awswaf:managed:aws:anti-ddos:low-suspicion-ddos-request` – Indicates a probable DDoS attack request.
-
-  `awswaf:managed:aws:anti-ddos:medium-suspicion-ddos-request` – Indicates a very likely DDoS attack request.
-
-  `awswaf:managed:aws:anti-ddos:high-suspicion-ddos-request` – Indicates a highly likely DDoS attack request.
-+ `awswaf:managed:aws:anti-ddos:challengeable-request` – Indicates that the request URI is capable of handling the Challenge action. The managed rule group applies this to any request whose URI isn't exempted. URIs are exempted if they match the rule group's exempt URI regular expressions. 
-
-  The rule group matches each exempt URI regular expression against the request's host followed by its normalized URI path (the scheme and query string aren't included), so a pattern anchored to the start of the path such as `^/api/` doesn't match. The path is normalized first, so `/api/` is evaluated as `/api`. Only `GET` requests are challengeable; the rule group never applies this label to requests that use other methods.
-
-  For information about the requirements for requests that can take a silent browser challenge, see [CAPTCHA and Challenge action behavior](waf-captcha-and-challenge-actions.md).
-
-You can retrieve all labels for a rule group through the API by calling `DescribeManagedRuleGroup`. The labels are listed in the `AvailableLabels` property in the response. 
-
-The Anti-DDoS managed rule group applies labels to requests, but doesn't always act on them. The request management depends on the confidence with which the rule group determines participation in an attack. If you want, you can manage requests that the rule group labels by adding a label matching rule that runs after the rule group. For more information about this and examples, see [AWS WAF Distributed Denial of Service (DDoS) prevention](waf-anti-ddos.md).
 
 ## Anti-DDoS rules listing
 <a name="aws-managed-rule-groups-anti-ddos-rules"></a>

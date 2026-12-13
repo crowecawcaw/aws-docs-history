@@ -27,7 +27,9 @@ You must have the following permissions to successfully enable logging:
 + `firehose:ListDeliveryStreams`
 + `waf:PutLoggingConfiguration`
 
-For more information about service-linked roles and the `iam:CreateServiceLinkedRole` permission, see [Using service-linked roles for AWS WAF Classic](classic-using-service-linked-roles.md).<a name="classic-logging-procedure"></a>
+For more information about service-linked roles and the `iam:CreateServiceLinkedRole` permission, see [Using service-linked roles for AWS WAF Classic](classic-using-service-linked-roles.md).
+
+<a name="classic-logging-procedure"></a>
 
 **To enable logging for a web ACL**
 
@@ -52,7 +54,9 @@ One AWS WAF Classic log is equivalent to one Firehose record. If you typically r
 
 1. Choose **Enable logging**.
 **Note**  
-When you successfully enable logging, AWS WAF Classic will create a service linked role with the necessary permissions to write logs to the Amazon Kinesis Data Firehose. For more information, see [Using service-linked roles for AWS WAF Classic](classic-using-service-linked-roles.md).<a name="classic-logging-disable-procedure"></a>
+When you successfully enable logging, AWS WAF Classic will create a service linked role with the necessary permissions to write logs to the Amazon Kinesis Data Firehose. For more information, see [Using service-linked roles for AWS WAF Classic](classic-using-service-linked-roles.md).
+
+<a name="classic-logging-disable-procedure"></a>
 
 **To disable logging for a web ACL**
 

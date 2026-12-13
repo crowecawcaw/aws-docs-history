@@ -35,7 +35,9 @@ The following restrictions apply when associating a web ACL:
 
 1. Choose **Add**.
 
-1. To associate this web ACL with an additional API Gateway API, CloudFront distribution or another Application Load Balancer, repeat steps 4 through 6.<a name="classic-web-acl-disassociating-cloudfront-distribution-procedure"></a>
+1. To associate this web ACL with an additional API Gateway API, CloudFront distribution or another Application Load Balancer, repeat steps 4 through 6.
+
+<a name="classic-web-acl-disassociating-cloudfront-distribution-procedure"></a>
 
 **To disassociate a web ACL from an API Gateway API, CloudFront distribution or Application Load Balancer**
 

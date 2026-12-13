@@ -8,6 +8,17 @@ You can now use the updated experience to access AWS WAF functionality anywhere 
 
 The following AWS WAF features work the same way for all CloudFront distributions. Considerations for multi-tenant distributions are listed following each feature scenario.
 
+## How AWS WAF works with CloudFront edge functions
+<a name="cloudfront-features-waf-edge-function-order"></a>
+
+For a CloudFront distribution that has an associated web ACL, AWS WAF inspects each viewer request before CloudFront runs any viewer-request edge function. This order applies to both CloudFront Functions and Lambda@Edge functions on the viewer request event.
+
+CloudFront then takes one of the following actions, based on the AWS WAF evaluation:
++ If AWS WAF allows the request, CloudFront runs the viewer-request edge function.
++ If AWS WAF blocks the request, CloudFront returns the response without running the viewer-request edge function.
+
+For more information about how Lambda@Edge works with AWS WAF, see [How Lambda@Edge works with requests and responses](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/lambda-edge-event-request-response.html) in the *Amazon CloudFront Developer Guide*.
+
 ## Automatic SDK integration for the AWS WAF JavaScript SDK
 <a name="cloudfront-features-challenge-sdk-injection"></a>
 

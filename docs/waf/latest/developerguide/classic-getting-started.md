@@ -45,7 +45,9 @@ If you haven't already followed the general setup steps in [Setting up AWS WAF C
 ## Step 2: Create a Web ACL
 <a name="classic-getting-started-wizard-create-web-acl"></a>
 
-The AWS WAF Classic console guides you through the process of configuring AWS WAF Classic to block or allow web requests based on conditions that you specify, such as the IP addresses that the requests originate from or values in the requests. In this step, you create a web ACL.<a name="classic-getting-started-wizard-create-web-acl-procedure"></a>
+The AWS WAF Classic console guides you through the process of configuring AWS WAF Classic to block or allow web requests based on conditions that you specify, such as the IP addresses that the requests originate from or values in the requests. In this step, you create a web ACL.
+
+<a name="classic-getting-started-wizard-create-web-acl-procedure"></a>
 
 **To create a web ACL**
 
@@ -75,7 +77,9 @@ You can't change the name after you create the web ACL.
 An IP match condition specifies the IP addresses or IP address ranges that requests originate from. In this step, you create an IP match condition. In a later step, you specify whether you want to allow requests or block requests that originate from the specified IP addresses.
 
 **Note**  
-For more information about IP match conditions, see [Working with IP match conditions](classic-web-acl-ip-conditions.md).<a name="classic-getting-started-wizard-create-ip-condition-procedure"></a>
+For more information about IP match conditions, see [Working with IP match conditions](classic-web-acl-ip-conditions.md).
+
+<a name="classic-getting-started-wizard-create-ip-condition-procedure"></a>
 
 **To create an IP match condition**
 
@@ -97,7 +101,9 @@ For more information about IP match conditions, see [Working with IP match condi
 A geo match condition specifies the country or countries that requests originate from. In this step, you create a geo match condition. In a later step, you specify whether you want to allow requests or block requests that originate from the specified countries.
 
 **Note**  
-For more information about geo match conditions, see [Working with geographic match conditions](classic-web-acl-geo-conditions.md).<a name="classic-getting-started-wizard-create-geo-condition-procedure"></a>
+For more information about geo match conditions, see [Working with geographic match conditions](classic-web-acl-geo-conditions.md).
+
+<a name="classic-getting-started-wizard-create-geo-condition-procedure"></a>
 
 **To create a geo match condition**
 
@@ -117,7 +123,9 @@ For more information about geo match conditions, see [Working with geographic ma
 A string match condition identifies the strings that you want AWS WAF Classic to search for in a request, such as a specified value in a header or in a query string. Usually, a string consists of printable ASCII characters, but you can specify any character from hexadecimal 0x00 to 0xFF (decimal 0 to 255). In this step, you create a string match condition. In a later step, you specify whether you want to allow or block requests that contain the specified strings.
 
 **Note**  
-For more information about string match conditions, see [Working with string match conditions](classic-web-acl-string-conditions.md).<a name="classic-getting-started-wizard-create-string-condition-procedure"></a>
+For more information about string match conditions, see [Working with string match conditions](classic-web-acl-string-conditions.md).
+
+<a name="classic-getting-started-wizard-create-string-condition-procedure"></a>
 
 **To create a string match condition**
 
@@ -161,7 +169,9 @@ The maximum length of **Value to match** is 50 characters. If you want to specif
 A regular expression condition is a type of string match condition and similar in that it identifies the strings that you want AWS WAF Classic to search for in a request, such as a specified value in a header or in a query string. The primary difference is that you use a regular expression (regex) to specify the string pattern that you want AWS WAF Classic to search for. In this step, you create a regex match condition. In a later step, you specify whether you want to allow or block requests that contain the specified strings.
 
 **Note**  
-For more information about regex match conditions, see [Working with regex match conditions](classic-web-acl-regex-conditions.md).<a name="classic-getting-started-wizard-create-regex-condition-procedure"></a>
+For more information about regex match conditions, see [Working with regex match conditions](classic-web-acl-regex-conditions.md).
+
+<a name="classic-getting-started-wizard-create-regex-condition-procedure"></a>
 
 **To create a regex match condition**
 
@@ -200,7 +210,9 @@ Next, enter the regular expression **I[a@]mAB[a@]dRequest**. AWS WAF Classic wil
 A SQL injection match condition identifies the part of web requests, such as a header or a query string, that you want AWS WAF Classic to inspect for malicious SQL code. Attackers use SQL queries to extract data from your database. In this step, you create a SQL injection match condition. In a later step, you specify whether you want to allow requests or block requests that appear to contain malicious SQL code.
 
 **Note**  
-For more information about string match conditions, see [Working with SQL injection match conditions](classic-web-acl-sql-conditions.md).<a name="classic-getting-started-wizard-create-sql-condition-procedure"></a>
+For more information about string match conditions, see [Working with SQL injection match conditions](classic-web-acl-sql-conditions.md).
+
+<a name="classic-getting-started-wizard-create-sql-condition-procedure"></a>
 
 **To create a SQL injection match condition**
 
@@ -237,7 +249,9 @@ You can optionally create these conditions now, or you can skip to [Step 8: Crea
 You create a rule to specify the conditions that you want AWS WAF Classic to search for in web requests. If you add more than one condition to a rule, a web request must match all the conditions in the rule for AWS WAF Classic to allow or block requests based on that rule.
 
 **Note**  
-For more information about rules, see [Working with rules](classic-web-acl-rules.md).<a name="classic-getting-started-wizard-create-rule-procedure"></a>
+For more information about rules, see [Working with rules](classic-web-acl-rules.md).
+
+<a name="classic-getting-started-wizard-create-rule-procedure"></a>
 
 **To create a rule and add conditions**
 
@@ -322,7 +336,9 @@ AWS WAF Classic allows CloudFront to respond to any requests that don't meet all
 You've now successfully completed the tutorial. To prevent your account from accruing additional AWS WAF Classic charges, you should clean up the AWS WAF Classic objects that you created. Alternatively, you can change the configuration to match the web requests that you really want to allow, block, and count.
 
 **Note**  
-AWS typically bills you less than US $0.25 per day for the resources that you create during this tutorial. When you're finished, we recommend that you delete the resources to prevent incurring unnecessary charges. <a name="classic-getting-started-wizard-clean-up-procedure"></a>
+AWS typically bills you less than US $0.25 per day for the resources that you create during this tutorial. When you're finished, we recommend that you delete the resources to prevent incurring unnecessary charges. 
+
+<a name="classic-getting-started-wizard-clean-up-procedure"></a>
 
 **To delete the objects that AWS WAF Classic charges for**
 
@@ -370,7 +386,9 @@ AWS typically bills you less than US $0.25 per day for the resources that you cr
 
    1. In the **Delete** dialog box, choose **Delete** again to confirm.
 
-AWS WAF Classic doesn't charge for conditions, but if you want to complete the cleanup, perform the following procedure to remove filters from conditions and delete the conditions.<a name="classic-getting-started-wizard-clean-up-conditions-procedure"></a>
+AWS WAF Classic doesn't charge for conditions, but if you want to complete the cleanup, perform the following procedure to remove filters from conditions and delete the conditions.
+
+<a name="classic-getting-started-wizard-clean-up-conditions-procedure"></a>
 
 **To delete filters and conditions**
 

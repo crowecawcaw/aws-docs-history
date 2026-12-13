@@ -35,7 +35,9 @@ When you create size constraint conditions, you specify filters that identify th
   Suppose you create one condition instead of two, and the one condition contains the same two filters as in the preceding example. AWS WAF Classic allows or blocks requests if either the query string is greater than 100 bytes or the request body is greater than 1024 bytes.
 
 **Note**  
-When you add a size constraint condition to a rule, you also can configure AWS WAF Classic to allow or block web requests that *do not* match the values in the condition.<a name="classic-web-acl-size-conditions-creating-procedure"></a>
+When you add a size constraint condition to a rule, you also can configure AWS WAF Classic to allow or block web requests that *do not* match the values in the condition.
+
+<a name="classic-web-acl-size-conditions-creating-procedure"></a>
 
 **To create a size constraint condition**
 
@@ -133,7 +135,9 @@ Decode a URL-encoded request.
 ## Adding and deleting filters in a size constraint condition
 <a name="classic-web-acl-size-conditions-editing"></a>
 
-You can add or delete filters in a size constraint condition. To change a filter, add a new one and delete the old one.<a name="classic-web-acl-size-conditions-editing-procedure"></a>
+You can add or delete filters in a size constraint condition. To change a filter, add a new one and delete the old one.
+
+<a name="classic-web-acl-size-conditions-editing-procedure"></a>
 
 **To add or delete filters in a size constraint condition**
 
@@ -162,7 +166,9 @@ You can add or delete filters in a size constraint condition. To change a filter
 ## Deleting size constraint conditions
 <a name="classic-web-acl-size-conditions-deleting"></a>
 
-If you want to delete a size constraint condition, you need to first delete all filters in the condition and remove the condition from all the rules that are using it, as described in the following procedure.<a name="classic-web-acl-size-conditions-deleting-procedure"></a>
+If you want to delete a size constraint condition, you need to first delete all filters in the condition and remove the condition from all the rules that are using it, as described in the following procedure.
+
+<a name="classic-web-acl-size-conditions-deleting-procedure"></a>
 
 **To delete a size constraint condition**
 

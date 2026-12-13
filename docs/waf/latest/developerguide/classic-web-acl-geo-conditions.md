@@ -31,7 +31,9 @@ If you are using the CloudFront geo restriction feature to block a country from 
 If you want to allow some web requests and block others based on the countries that the requests originate from, create a geo match condition for the countries that you want to allow and another geo match condition for the countries that you want to block.
 
 **Note**  
-When you add a geo match condition to a rule, you also can configure AWS WAF Classic to allow or block web requests that *do not* originate from the country that you specify in the condition.<a name="classic-web-acl-geo-conditions-creating-procedure"></a>
+When you add a geo match condition to a rule, you also can configure AWS WAF Classic to allow or block web requests that *do not* originate from the country that you specify in the condition.
+
+<a name="classic-web-acl-geo-conditions-creating-procedure"></a>
 
 **To create a geo match condition**
 
@@ -58,7 +60,9 @@ When you add a geo match condition to a rule, you also can configure AWS WAF Cla
 ## Editing geo match conditions
 <a name="classic-web-acl-geo-conditions-editing"></a>
 
-You can add countries to or delete countries from your geo match condition.<a name="classic-web-acl-geo-conditions-editing-procedure"></a>
+You can add countries to or delete countries from your geo match condition.
+
+<a name="classic-web-acl-geo-conditions-editing-procedure"></a>
 
 **To edit a geo match condition**
 
@@ -87,7 +91,9 @@ You can add countries to or delete countries from your geo match condition.<a na
 ## Deleting geo match conditions
 <a name="classic-web-acl-geo-conditions-deleting"></a>
 
-If you want to delete a geo match condition, you must first remove all countries in the condition and remove the condition from all the rules that are using it, as described in the following procedure.<a name="classic-web-acl-geo-conditions-deleting-procedure"></a>
+If you want to delete a geo match condition, you must first remove all countries in the condition and remove the condition from all the rules that are using it, as described in the following procedure.
+
+<a name="classic-web-acl-geo-conditions-deleting-procedure"></a>
 
 **To delete a geo match condition**
 
