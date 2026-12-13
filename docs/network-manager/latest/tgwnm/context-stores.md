@@ -11,7 +11,11 @@ After you create a context store, associate one or more transit gateways with it
 
 A security service reads the context store to resolve resource context in traffic and enforce policies alongside its existing rules that are based on IP addresses. For more information, see [Consume context from a context store](consume-context-store.md).
 
-You can associate transit gateways in multiple Regions with one context store. Resource context includes the Region of each resource. Resource context is not shared across an inter-Region transit gateway peering attachment.
+You can associate transit gateways in multiple Regions with one context store. Resource context includes the Region of each resource.
+
+Resource context is shared across an intra-Region transit gateway peering attachment only when both transit gateways are associated with the same context store. In that case, traffic keeps the resource context of its source. Otherwise, traffic that arrives over the attachment does not carry resource context.
+
+Resource context is not shared across an inter-Region transit gateway peering attachment, even when both transit gateways are associated with the same context store. Traffic that arrives over the attachment carries the resource context of the peering attachment instead.
 
 ## Prerequisites
 <a name="context-stores-prerequisites"></a>
@@ -29,7 +33,8 @@ Context sharing with security services has the following limitations:
 + A transit gateway can be associated with one context store.
 + Context sharing is available only for traffic routed through a transit gateway network function attachment of type AWS Network Firewall or Gateway Load Balancer.
 + Resource context includes up to five security groups. If a resource is associated with more than five security groups, its context does not include any security groups.
-+ Resource context is not shared across inter-Region transit gateway peering attachments.
++ Resource context is shared across an intra-Region transit gateway peering attachment only when both transit gateways are associated with the same context store. In that case, traffic keeps the resource context of its source. Otherwise, traffic that arrives over the attachment does not carry resource context.
++ Resource context is not shared across an inter-Region transit gateway peering attachment, even when both transit gateways are associated with the same context store. Traffic that arrives over the attachment carries the resource context of the peering attachment instead.
 + You can view context stores and their associations in the AWS Network Manager console. To view individual context records, use the Network Manager API or the AWS CLI. For more information, see [Consume context from a context store](consume-context-store.md).
 
 **Topics**

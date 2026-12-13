@@ -59,30 +59,28 @@ You can work with one of our Partners in the AWS Partner Network (APN) to provis
 After you register a transit gateway, you can view and monitor the resources in your global network.
 
 
-| 
-| 
-| **Amazon VPC resources** | 
-| --- |
-| Resource | Related resources | 
-| Transit gateway |  + Transit gateway attachment<br />+ Transit gateway route table  | 
-| Transit gateway attachment |  + Direct Connect gateway<br />+ Transit gateway<br />+ Transit gateway attachment<br />+ Transit Gateway Connect peer<br />+ VPC<br />+ VPN connection  | 
-| Transit gateway route table |  + Transit gateway  | 
-| Transit Gateway Connect peer |  + Device<br />+ Transit gateway attachment  | 
-| **Site-to-Site VPN resources** | 
-| --- |
-| Resource | Related resources | 
-| Customer gateway |  + Device<br />+ VPN connection  | 
-| VPN connection |  + Customer gateway<br />+ Transit gateway attachment  | 
-| **Direct Connect resources** | 
-| --- |
-| Resource | Related resources | 
-| Direct Connect connection |  + Virtual interface  | 
-| Direct Connect gateway |  + Transit gateway attachment<br />+ Virtual interface  | 
-| Virtual interface |  + Direct Connect connection<br />+ Direct Connect gateway  | 
-| **AWS Network Manager resources** | 
-| --- |
-| Resource | Related resources | 
-| Connection |  + Device  | 
-| Device |  + Connection<br />+ Customer gateway<br />+ Link<br />+ Site<br />+ Transit Gateway Connect peer  | 
-| Link |  + Device<br />+ Site  | 
-| Site |  + Device<br />+ Link  | 
+<table>
+<tbody>
+  <tr><th colspan="2"><b>Amazon VPC resources</b></th></tr>
+  <tr><td><b>Resource</b></td><td><b>Related resources</b></td></tr>
+  <tr><td>Transit gateway</td><td> <ul><li>Transit gateway attachment</li><li>Transit gateway route table</li></ul> </td></tr>
+  <tr><td>Transit gateway attachment</td><td> <ul><li>Direct Connect gateway</li><li>Transit gateway</li><li>Transit gateway attachment</li><li>Transit Gateway Connect peer</li><li>VPC</li><li>VPN connection</li></ul> </td></tr>
+  <tr><td>Transit gateway route table</td><td> <ul><li>Transit gateway</li></ul> </td></tr>
+  <tr><td>Transit Gateway Connect peer</td><td> <ul><li>Device</li><li>Transit gateway attachment</li></ul> </td></tr>
+  <tr><th colspan="2"><b>Site-to-Site VPN resources</b></th></tr>
+  <tr><td><b>Resource</b></td><td><b>Related resources</b></td></tr>
+  <tr><td>Customer gateway</td><td> <ul><li>Device</li><li>VPN connection</li></ul> </td></tr>
+  <tr><td>VPN connection</td><td> <ul><li>Customer gateway</li><li>Transit gateway attachment</li></ul> </td></tr>
+  <tr><th colspan="2"><b>Direct Connect resources</b></th></tr>
+  <tr><td><b>Resource</b></td><td><b>Related resources</b></td></tr>
+  <tr><td>Direct Connect connection</td><td> <ul><li>Virtual interface</li></ul> </td></tr>
+  <tr><td>Direct Connect gateway</td><td> <ul><li>Transit gateway attachment</li><li>Virtual interface</li></ul> </td></tr>
+  <tr><td>Virtual interface</td><td> <ul><li>Direct Connect connection</li><li>Direct Connect gateway</li></ul> </td></tr>
+  <tr><th colspan="2"><b>AWS Network Manager resources</b></th></tr>
+  <tr><td><b>Resource</b></td><td><b>Related resources</b></td></tr>
+  <tr><td>Connection</td><td> <ul><li>Device</li></ul> </td></tr>
+  <tr><td>Device</td><td> <ul><li>Connection</li><li>Customer gateway</li><li>Link</li><li>Site</li><li>Transit Gateway Connect peer</li></ul> </td></tr>
+  <tr><td>Link</td><td> <ul><li>Device</li><li>Site</li></ul> </td></tr>
+  <tr><td>Site</td><td> <ul><li>Device</li><li>Link</li></ul> </td></tr>
+</tbody>
+</table>
