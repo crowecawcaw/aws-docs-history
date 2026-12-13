@@ -33,7 +33,9 @@ When using JWT validation with your Application Load Balancer, the JWKS (JSON We
 
 If the JWKS response from your identity provider exceeds either of these limits, the Application Load Balancer will not forward requests to your backend targets.
 
-If your identity provider's JWKS endpoint exceeds these limits, consider implementing JWT validation in your application code or using an identity provider with a smaller key set.<a name="configure-jwt-validation-listener-rule"></a>
+If your identity provider's JWKS endpoint exceeds these limits, consider implementing JWT validation in your application code or using an identity provider with a smaller key set.
+
+<a name="configure-jwt-validation-listener-rule"></a>
 
 # To configure JWT verification using console
 <a name="configure-jwt-validation-listener-rule"></a>

@@ -15,49 +15,52 @@ The security group for your Application Load Balancer controls the traffic that 
 The following rules are recommended for an internet-facing load balancer with instances as targets.
 
 
-| 
-| 
-| **Inbound** | 
-| --- |
-|  Source  |  Port Range  |  Comment  | 
-| 0.0.0.0/0 | {{listener}} | Allow all inbound traffic on the load balancer listener port | 
-|   **Outbound**   | 
-| --- |
-|  Destination  |  Port Range  |  Comment  | 
-| {{instance security group}} | {{instance listener}} | Allow outbound traffic to instances on the instance listener port | 
-| {{instance security group}} | {{health check}} | Allow outbound traffic to instances on the health check port | 
+<table>
+<tbody>
+  <tr><th colspan="3"><b>Inbound</b></th></tr>
+  <tr><td> <b>Source</b> </td><td> <b>Port Range</b> </td><td> <b>Comment</b> </td></tr>
+  <tr><td>0.0.0.0/0</td><td>{{listener}}</td><td>Allow all inbound traffic on the load balancer listener port</td></tr>
+  <tr><th colspan="3"> <b>Outbound</b> </th></tr>
+  <tr><td> <b>Destination</b> </td><td> <b>Port Range</b> </td><td> <b>Comment</b> </td></tr>
+  <tr><td>{{instance security group}}</td><td>{{instance listener}}</td><td>Allow outbound traffic to instances on the instance listener port</td></tr>
+  <tr><td>{{instance security group}}</td><td>{{health check}}</td><td>Allow outbound traffic to instances on the health check port</td></tr>
+</tbody>
+</table>
+
 
 The following rules are recommended for an internal load balancer with instances as targets.
 
 
-| 
-| 
-| **Inbound** | 
-| --- |
-|  Source  |  Port Range  |  Comment  | 
-| {{VPC CIDR}} | {{listener}} | Allow inbound traffic from the VPC CIDR on the load balancer listener port | 
-|   **Outbound**   | 
-| --- |
-|  Destination  |  Port Range  |  Comment  | 
-| {{instance security group}} | {{instance listener}} | Allow outbound traffic to instances on the instance listener port | 
-| {{instance security group}} | {{health check}} | Allow outbound traffic to instances on the health check port | 
+<table>
+<tbody>
+  <tr><th colspan="3"><b>Inbound</b></th></tr>
+  <tr><td> <b>Source</b> </td><td> <b>Port Range</b> </td><td> <b>Comment</b> </td></tr>
+  <tr><td>{{VPC CIDR}}</td><td>{{listener}}</td><td>Allow inbound traffic from the VPC CIDR on the load balancer listener port</td></tr>
+  <tr><th colspan="3"> <b>Outbound</b> </th></tr>
+  <tr><td> <b>Destination</b> </td><td> <b>Port Range</b> </td><td> <b>Comment</b> </td></tr>
+  <tr><td>{{instance security group}}</td><td>{{instance listener}}</td><td>Allow outbound traffic to instances on the instance listener port</td></tr>
+  <tr><td>{{instance security group}}</td><td>{{health check}}</td><td>Allow outbound traffic to instances on the health check port</td></tr>
+</tbody>
+</table>
+
 
 The following rules are recommended for an Application Load Balancer with instances as targets that itself is a target of a Network Load Balancer.
 
 
-| 
-| 
-| **Inbound** | 
-| --- |
-|  Source  |  Port Range  |  Comment  | 
-| {{client IP addresses/CIDR}} | {{`alb `listener}} | Allow inbound client traffic on the load balancer listener port | 
-| {{VPC CIDR}} | {{`alb `listener}} | Allow inbound client traffic via AWS PrivateLink on the load balancer listener port | 
-| {{VPC CIDR}} | {{`alb `listener}} | Allow inbound health traffic from the Network Load Balancer | 
-|   **Outbound**   | 
-| --- |
-|  Destination  |  Port Range  |  Comment  | 
-| {{instance security group}} | {{instance listener}} | Allow outbound traffic to instances on the instance listener port | 
-| {{instance security group}} | {{health check}} | Allow outbound traffic to instances on the health check port | 
+<table>
+<tbody>
+  <tr><th colspan="3"><b>Inbound</b></th></tr>
+  <tr><td> <b>Source</b> </td><td> <b>Port Range</b> </td><td> <b>Comment</b> </td></tr>
+  <tr><td>{{client IP addresses/CIDR}}</td><td>{{<code>alb </code>listener}}</td><td>Allow inbound client traffic on the load balancer listener port</td></tr>
+  <tr><td>{{VPC CIDR}}</td><td>{{<code>alb </code>listener}}</td><td>Allow inbound client traffic via AWS PrivateLink on the load balancer listener port</td></tr>
+  <tr><td>{{VPC CIDR}}</td><td>{{<code>alb </code>listener}}</td><td>Allow inbound health traffic from the Network Load Balancer</td></tr>
+  <tr><th colspan="3"> <b>Outbound</b> </th></tr>
+  <tr><td> <b>Destination</b> </td><td> <b>Port Range</b> </td><td> <b>Comment</b> </td></tr>
+  <tr><td>{{instance security group}}</td><td>{{instance listener}}</td><td>Allow outbound traffic to instances on the instance listener port</td></tr>
+  <tr><td>{{instance security group}}</td><td>{{health check}}</td><td>Allow outbound traffic to instances on the health check port</td></tr>
+</tbody>
+</table>
+
 
 ## Update the associated security groups
 <a name="update-group"></a>

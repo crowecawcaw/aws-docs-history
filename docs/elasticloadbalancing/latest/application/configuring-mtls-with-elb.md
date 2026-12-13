@@ -28,6 +28,7 @@ If you add a trust store when you create a load balancer or listener, the trust 
 
 **Prerequisites**
 + To create a trust store, you must have a certificate bundle from your Certificate Authority (CA).
++ Elastic Load Balancing reads the CA certificate bundle and revocation file from Amazon S3 using your credentials (forward access sessions). You must have permission to read the object.
 
 ------
 #### [ Console ]

@@ -24,13 +24,15 @@ When you register EC2 instances as targets, you must ensure that the security gr
 
 **Recommended rules**  
 
-| 
-| 
-| **Inbound** | 
-| --- |
-|  Source  |  Port Range  |  Comment  | 
-| {{load balancer security group}} | {{instance listener}} | Allow traffic from the load balancer on the instance listener port | 
-| {{load balancer security group}} | {{health check}} | Allow traffic from the load balancer on the health check port | 
+<table>
+<tbody>
+  <tr><th colspan="3"><b>Inbound</b></th></tr>
+  <tr><td> <b>Source</b> </td><td> <b>Port Range</b> </td><td> <b>Comment</b> </td></tr>
+  <tr><td>{{load balancer security group}}</td><td>{{instance listener}}</td><td>Allow traffic from the load balancer on the instance listener port</td></tr>
+  <tr><td>{{load balancer security group}}</td><td>{{health check}}</td><td>Allow traffic from the load balancer on the health check port</td></tr>
+</tbody>
+</table>
+
 
 We also recommend that you allow inbound ICMP traffic to support Path MTU Discovery. For more information, see [Path MTU Discovery](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/network_mtu.html#path_mtu_discovery) in the *Amazon EC2 User Guide*.
 
