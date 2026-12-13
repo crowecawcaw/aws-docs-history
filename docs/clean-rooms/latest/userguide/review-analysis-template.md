@@ -2,7 +2,7 @@
 
 # Reviewing a SQL analysis template
 
-After a collaboration member has created a SQLanalysis template, you can review and approve it. After the analysis template and approved, it can be used in a query in AWS Clean Rooms.
+After a collaboration member has created a SQL analysis template, you can review and approve it. After the analysis template is approved, it can be used in a query in AWS Clean Rooms.
 
 **Note**  
 When you bring your analysis code into a collaboration, be aware of the following:   
@@ -13,7 +13,7 @@ You (the customer) are responsible for the security of the code running in the e
 AWS Clean Rooms is responsible for the security of the environment, ensuring that  
 only the approved code runs 
 only specified configured tables are accessible 
-the only output destination is the result receiver's S3 bucket.
+the only output destination is the result receiver's Amazon S3 bucket
 
 **To review a SQL analysis template using the AWS Clean Rooms console**
 
@@ -37,16 +37,8 @@ the only output destination is the result receiver's S3 bucket.
 
 1. Choose a table.
 
+   1. To approve the analysis template, choose **Allow template on table**. Confirm your approval by choosing **Allow**.
 
-<table>
-<thead>
-  <tr><th>If you </th><th>Then choose </th></tr>
-</thead>
-<tbody>
-  <tr><td>Approve the analysis template</td><td><b>Allow template on table</b>. Confirm your approval by choosing <b>Allow</b>.</td></tr>
-  <tr><td>Don't approve the analysis template</td><td><b>Disallow</b></td></tr>
-</tbody>
-</table>
-
+   1. To decline approval, choose **Disallow**.
 
 You are now ready to query the configured table using a SQL analysis template. For more information, see [Running SQL queries](running-sql-queries.md).

@@ -1,6 +1,6 @@
 
 
-# Creating a configured table – Snowflake data source
+# Creating a configured table from a Snowflake data source
 
 In this procedure, the [member](glossary.md#glossary-member) does the following tasks: 
 + Configures an existing Snowflake table for use in AWS Clean Rooms. (This step can be done before or after joining a collaboration, unless using Cryptographic Computing for Clean Rooms.)
@@ -121,7 +121,7 @@ The secret ARN can be cross-account.
       For more information, see [Account identifiers](https://docs.snowflake.com/en/user-guide/admin-account-identifier#finding-the-organization-and-account-name-for-an-account) in the Snowflake documentation. 
 
 **Note**  
- Only S3 tables cataloged in AWS Glue can be used to retrieve the table schema automatically.
+ Only Amazon S3 tables cataloged in AWS Glue can be used to retrieve the table schema automatically.
 
 ------
 

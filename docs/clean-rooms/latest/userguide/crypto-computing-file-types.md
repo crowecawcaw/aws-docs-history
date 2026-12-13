@@ -48,20 +48,20 @@ The following table provides examples of how .csv entries are marshalled (cleart
 
 
 | `<csv-input-null>` | `<csv-output-null>` | Input entry | Output entry | 
-| --- |--- |--- |--- |
-| None | None | ,AnyProduct, | ,AnyProduct, | 
-| None | None | , AnyProduct , | ,AnyProduct, | 
-| None | None | ,"AnyProduct", | ,AnyProduct, | 
-| None | None | , "AnyProduct" , | ,AnyProduct, | 
+| --- | --- | --- | --- | 
+| None | None | ,AnyProduct-1, | ,AnyProduct-1, | 
+| None | None | , AnyProduct-1 , | ,AnyProduct-1, | 
+| None | None | ,"AnyProduct-1", | ,AnyProduct-1, | 
+| None | None | , "AnyProduct-1" , | ,AnyProduct-1, | 
 | None | None | ,, | ,, | 
 | None | None | , , | ,, | 
 | None | None | ,"", | ,, | 
 | None | None | ," ", | ," ", | 
 | None | None | , " " , | ," ", | 
-| "AnyProduct" | "NULL" | ,AnyProduct, | ,NULL, | 
-| "AnyProduct" | "NULL" | , AnyProduct , | ,NULL, | 
-| "AnyProduct" | "NULL" | ,"AnyProduct", | ,NULL, | 
-| "AnyProduct" | "NULL" | , "AnyProduct" , | ,NULL, | 
+| "AnyProduct-1" | "NULL" | ,AnyProduct-1, | ,NULL, | 
+| "AnyProduct-1" | "NULL" | , AnyProduct-1 , | ,NULL, | 
+| "AnyProduct-1" | "NULL" | ,"AnyProduct-1", | ,NULL, | 
+| "AnyProduct-1" | "NULL" | , "AnyProduct-1" , | ,NULL, | 
 | None | "NULL" | ,, | ,NULL, | 
 | None | "NULL" | , , | ,NULL, | 
 | None | "NULL" | ,"", | ,NULL, | 
@@ -131,14 +131,10 @@ For fingerprint columns, types are grouped into equivalence classes. An equivale
 
 Equivalence classes allow identical fingerprints to be assigned to the same semantic value regardless of the original representation. However, the same value in two equivalence classes will not result in the same fingerprint column.
 
-For example, the `INTEGRAL` value `42` will be assigned the same fingerprint regardless of whether it was originally an `SMALLINT`, `INT`, or `BIGINT`. Also, the `INTEGRAL` value `0` will never match the `BOOLEAN` value `FALSE` (which is represented by the value `0`).
+For example, the `INTEGRAL` value `42` will be assigned the same fingerprint regardless of whether it was originally a `SMALLINT`, `INT`, or `BIGINT`. Also, the `INTEGRAL` value `0` will never match the `BOOLEAN` value `FALSE` (which is represented by the value `0`).
 
 The following equivalence classes and corresponding AWS Clean Rooms data types are supported by fingerprint columns:
-
-
-| Equivalence class | Supported AWS Clean Rooms data type | 
-| --- | --- | 
-| BOOLEAN | BOOLEAN | 
-| DATE | DATE | 
-| INTEGRAL | BIGINT, INT, SMALLINT | 
-|  STRING | CHAR, STRING, VARCHAR | 
++ `BOOLEAN` – `BOOLEAN`
++ `DATE` – `DATE`
++ `INTEGRAL` – `BIGINT`, `INT`, `SMALLINT`
++ `STRING` – `CHAR`, `STRING`, `VARCHAR`

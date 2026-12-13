@@ -4,7 +4,7 @@
 
 A *membership* is a resource that's created when a member joins a collaboration in AWS Clean Rooms. 
 
-You can join a collaboration as a 
+You can join a collaboration as one of the following members:
 + [member who can query](glossary.md#glossary-member-who-can-query)
 + [member who can run queries and jobs](glossary.md#glossary-member-who-can-run-queries-jobs)
 + [member who can receive results](glossary.md#glossary-member-who-can-receive-results) of a query or a job
@@ -37,12 +37,12 @@ If the invited member is the member who is responsible to pay for compute costs,
 
 1. On the **Create membership** page, in the **Overview**, view the **Collaboration name**, **Collaboration description**, AWS account ID of the **Collaboration creator**, **Your member details**, and the AWS account ID of the member who will **Pay for queries**.
 
-1. If the collaboration creator has chosen to enable **Analysis logging**, choose one of the following options for **Log storage in Amazon CloudWatch Logs**:
+1. If the collaboration creator has chosen to enable **Analysis logging**, choose one of the following options for **Log storage in Amazon CloudWatch Logs**.
 
 
 <table>
 <thead>
-  <tr><th>If you choose...</th><th>Then ...</th></tr>
+  <tr><th>If you choose</th><th>Then</th></tr>
 </thead>
 <tbody>
   <tr><td><b>Turn on</b></td><td>The logs relevant to you are stored in Amazon CloudWatch Logs.Each member can receive only logs for queries that they initiated or that contain their data.<br />The member who can receive results also receives logs for all analyses run in a collaboration, even if their data isn't accessed in an analysis.<br />Under <b>Supported log types</b>, choose from the log types the collaboration creator has chosen to support:<ol><li> If you want to receive logs generated from SQL queries, choose the <b>Logs from queries</b> checkbox.  </li><li> If you want to receive logs generated from jobs using PySpark, choose the <b>Logs from jobs</b> checkbox. </li></ol></td></tr>
@@ -51,14 +51,12 @@ If the invited member is the member who is responsible to pay for compute costs,
 </table>
 
 **Note**  
-After you turn on **Analysis logging**, it can take a few minutes for log storage to be set up and start receiving logs in Amazon CloudWatch Logs. During this brief period, the member who can query might run queries that don’t actually send logs.
+After you turn on **Analysis logging**, it can take a few minutes for log storage to be set up and start receiving logs in Amazon CloudWatch Logs. During this brief period, the member who can query might run queries that don't actually send logs.
 
 1. If the collaboration creator enabled **Detailed monitoring** for this collaboration, choose whether you want to receive detailed observability metrics in your CloudWatch account.
 
-   For **Detailed monitoring**:
+   The following options are available for **Detailed monitoring**.
 
-
-**Detailed monitoring options**  
 
 <table>
 <thead>
@@ -75,20 +73,20 @@ Detailed monitoring metrics are only available to members who can run queries (a
 
 1. If **Your member abilities** includes **Receive results**, for **Results settings defaults**:
 
-   1. For **Query results**, choose the **Set default settings for queries** checkbox, and then specify the **Results destination in Amazon S3** by entering the S3 destination or choose **Browse S3** to select from a list of available S3 buckets.  
+   1. For **Query results**, choose the **Set default settings for queries** checkbox, and then specify the **Results destination in Amazon S3** by entering the Amazon S3 destination or choose **Browse S3** to select from a list of available Amazon S3 buckets.  
 **Example**  
 
-      For example: **s3://bucket/prefix**
+      For example: **s3://amzn-s3-demo-bucket/prefix**
 
       1. For the **Result format**, choose either **CSV** or **PARQUET**. 
 
       1. (Spark only) For the **Result files**, choose either **Multiple** or **Single**.
 
-      1. (Optional) For **Service access**, if you want to deliver queries that take up to 24 hours to your S3 destination, select the **Add a service role to support queries that take up to 24 hours to complete** check box. 
+      1. (Optional) For **Service access**, if you want to deliver queries that take up to 24 hours to your Amazon S3 destination, select the **Add a service role to support queries that take up to 24 hours to complete** check box. 
 
-         Large queries that take up to 24 hours to complete will be delivered to your S3 destination. 
+         Large queries that take up to 24 hours to complete will be delivered to your Amazon S3 destination. 
 
-         If you don't select the check box, only queries that complete within 12 hours will be delivered to your S3 location.
+         If you don't select the check box, only queries that complete within 12 hours will be delivered to your Amazon S3 location.
 **Note**  
 You must either select an existing service role or have permissions to create a new one. For more information, see [Create a service role to receive results](setting-up-roles.md#create-role-write-results).
 
@@ -118,13 +116,13 @@ You must either select an existing service role or have permissions to create a 
 ------
 **Note**  
 AWS Clean Rooms requires permissions to query according to the analysis rules. For more information about permissions for AWS Clean Rooms, see [AWS managed policies for AWS Clean Rooms](security-iam-awsmanpol.md).
-If the role doesn’t have sufficient permissions for AWS Clean Rooms, you receive an error message stating that the role doesn't have sufficient permissions for AWS Clean Rooms. The role policy must be added before proceeding.
-If you can’t modify the role policy, you receive an error message stating that AWS Clean Rooms couldn't find the policy for the service role.
+If the role doesn't have sufficient permissions for AWS Clean Rooms, you receive an error message stating that the role doesn't have sufficient permissions for AWS Clean Rooms. The role policy must be added before proceeding.
+If you can't modify the role policy, you receive an error message stating that AWS Clean Rooms couldn't find the policy for the service role.
 
-   1. For **Job results**, choose the **Set default settings for jobs** checkbox, and then specify the **Results destination in Amazon S3** by entering the S3 destination or choose **Browse S3** to select from a list of available S3 buckets.  
+   1. For **Job results**, choose the **Set default settings for jobs** checkbox, and then specify the **Results destination in Amazon S3** by entering the Amazon S3 destination or choose **Browse S3** to select from a list of available Amazon S3 buckets.  
 **Example**  
 
-      For example: **s3://bucket/prefix**
+      For example: **s3://amzn-s3-demo-bucket/prefix**
 
       1. Specify the **Service access** permissions by choosing an **Existing service role name** from the dropdown list.
 
@@ -135,7 +133,7 @@ If you can’t modify the role policy, you receive an error message stating that
 You must select this checkbox to proceed.  
 For more information about how pricing is calculated, see [Pricing for AWS Clean Rooms](what-is.md#pricing).
 
-   If you are the [member paying for query compute costs](glossary.md#glossary-member-paying-for-query-compute) or the [member paying for queries and job compute costs](glossary.md#glossary-member-paying-for-query-job-compute) but not the [member who can query](glossary.md#glossary-member-who-can-query), it is recommended that you use AWS Budgets to configure a budget for AWS Clean Rooms and receive notifications once the maximum budget has been reached. For more information about setting up a budget, see [Managing your costs with AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html) in the *AWS Cost Management User Guide*. For more information about setting up notifications, see [Creating an Amazon SNS topic for budget notifications](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-sns-policy.html) in the *AWS Cost Management User Guide*. If the maximum budget has been reached, you can contact the member who can run queries and jobs or [leave the collaboration](leave-collab.md). If you leave the collaboration, no more queries will be allowed to run, and therefore you will no longer be billed for query compute costs.
+   If you are the [member paying for query compute costs](glossary.md#glossary-member-paying-for-query-compute) or the [member paying for queries and job compute costs](glossary.md#glossary-member-paying-for-query-job-compute) but not the [member who can query](glossary.md#glossary-member-who-can-query), consider using AWS Budgets to configure a budget for AWS Clean Rooms. You receive notifications after the maximum budget has been reached. For more information about setting up a budget, see [Managing your costs with AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html) in the *AWS Cost Management User Guide*. For more information about setting up notifications, see [Creating an Amazon SNS topic for budget notifications](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-sns-policy.html) in the *AWS Cost Management User Guide*. If the maximum budget has been reached, you can contact the member who can run queries and jobs or [leave the collaboration](leave-collab.md). If you leave the collaboration, no more queries will be allowed to run, and therefore you will no longer be billed for query compute costs.
 
 1. If you are sure that you want to create a membership and join the collaboration, choose **Create membership**.
 

@@ -2,13 +2,12 @@
 
 # Removing members from a collaboration
 
-**Note**  
+**Warning**  
 Before you begin, note that removing a member:   
 Removes all of their associated datasets from the collaboration
-If the [member pays for query compute costs](glossary.md#glossary-member-paying-for-query-compute), this action stops all query execution in the collaboration.
-Removing a member also removes all of their associated datasets from the collaboration.
+Stops all query execution in the collaboration if the [member pays for query compute costs](glossary.md#glossary-member-paying-for-query-compute)
 
-**Prerequisites**
+Prerequisites: 
 + You must be a collaboration creator 
 + You can't remove your own account 
 
@@ -26,10 +25,7 @@ Removing a member also removes all of their associated datasets from the collabo
 
 1. Choose **Remove**.
 
-1. In the confirmation dialog box, type **confirm** to verify the removal.
-
-**Note**  
-After you remove a member, all datasets associated with their account are also removed from the collaboration. 
+1. In the confirmation dialog box, enter **confirm** to verify the removal.
 
 **Important**  
 If you remove the member who pays for query compute costs, no further queries can run in the collaboration until you designate a new paying member. 

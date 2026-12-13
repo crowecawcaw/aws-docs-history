@@ -2,7 +2,16 @@
 
 # Logging AWS Clean Rooms API calls using AWS CloudTrail
 
-AWS Clean Rooms is integrated with AWS CloudTrail, a service that provides a record of actions taken by a user, role, or an AWS service in AWS Clean Rooms. CloudTrail captures all API calls for AWS Clean Rooms as events. The calls captured include calls from the AWS Clean Rooms console and code calls to the AWS Clean Rooms API operations. If you create a trail, you can enable continuous delivery of CloudTrail events to an Amazon S3 bucket, including events for AWS Clean Rooms. If you don't configure a trail, you can still view the most recent events in the CloudTrail console in **Event history**. Using the information collected by CloudTrail, you can determine the request that was made to AWS Clean Rooms, the IP address from which the request was made, who made the request, when it was made, and additional details.
+AWS Clean Rooms is integrated with AWS CloudTrail, a service that provides a record of actions taken by a user, role, or an AWS service in AWS Clean Rooms. CloudTrail captures all API calls for AWS Clean Rooms as events. The calls captured include calls from the AWS Clean Rooms console and code calls to the AWS Clean Rooms API operations.
+
+If you create a trail, you can enable continuous delivery of CloudTrail events to an Amazon S3 bucket, including events for AWS Clean Rooms. If you don't configure a trail, you can still view the most recent events in the CloudTrail console in **Event history**.
+
+Using the information collected by CloudTrail, you can determine the following:
++ The request that was made to AWS Clean Rooms
++ The IP address from which the request was made
++ Who made the request
++ When the request was made
++ Additional details
 
 To learn more about CloudTrail, see the [AWS CloudTrail User Guide](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/).
 
@@ -18,7 +27,7 @@ For an ongoing record of events in your AWS account, including events for AWS Cl
 + [Receiving CloudTrail log files from multiple Regions](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/receive-cloudtrail-log-files-from-multiple-regions.html)
 + [Receiving CloudTrail log files from multiple accounts](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-receive-logs-from-multiple-accounts.html)
 
-All AWS Clean Rooms actions are logged by CloudTrail and are documented in the [*AWS Clean Rooms API Reference*](https://docs.aws.amazon.com/clean-rooms/latest/apireference/Welcome.html). 
+CloudTrail logs all AWS Clean Rooms actions. The [AWS Clean Rooms API Reference](https://docs.aws.amazon.com/clean-rooms/latest/apireference/Welcome.html) documents these actions. 
 
 Every event or log entry contains information about who generated the request. The identity information helps you determine the following:
 + Whether the request was made with root user or IAM user credentials.
@@ -47,21 +56,21 @@ The following examples demonstrate CloudTrail events for:
 ### StartProtectedQuery (successful)
 <a name="startprotectedquery_successful"></a>
 
-```
+```json
 {
     "eventVersion": "1.08",
     "userIdentity": {
         "type": "AssumedRole",
         "principalId": "EXAMPLE_PRINCIPAL_ID",
-        "arn": "arn:aws:sts::123456789012:assumed-role/query-runner/jdoe",
-        "accountId": "123456789012",
+        "arn": "arn:aws:sts::111122223333:assumed-role/query-runner/jdoe",
+        "accountId": "111122223333",
         "accessKeyId": "EXAMPLE_KEY_ID",
         "sessionContext": {
             "sessionIssuer": {
                 "type": "Role",
                 "principalId": "EXAMPLE_PRINCIPAL_ID",
-                "arn": "arn:aws:iam::123456789012:role/query-runner",
-                "accountId": "123456789012",
+                "arn": "arn:aws:iam::111122223333:role/query-runner",
+                "accountId": "111122223333",
                 "userName": "query-runner"
             },
             "webIdFederationData": {},
@@ -82,7 +91,7 @@ The following examples demonstrate CloudTrail events for:
             "outputConfiguration": {
                 "s3": {
                     "resultFormat": "CSV",
-                    "bucket": "cleanrooms-queryresults-jdoe-test",
+                    "bucket": "amzn-s3-demo-bucket",
                     "keyPrefix": "test"
                 }
             }
@@ -96,12 +105,12 @@ The following examples demonstrate CloudTrail events for:
         "protectedQuery": {
             "createTime": 1680897212.279,
             "id": "f5988bf1-771a-4141-82a8-26fcc4e41c9f",
-            "membershipArn": "arn:aws:cleanrooms:us-east-2:123456789012:membership/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+            "membershipArn": "arn:aws:cleanrooms:us-east-2:111122223333:membership/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
             "membershipId": "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
             "resultConfiguration": {
                 "outputConfiguration": {
                     "s3": {
-                        "bucket": "cleanrooms-queryresults-jdoe-test",
+                        "bucket": "amzn-s3-demo-bucket",
                         "keyPrefix": "test",
                         "resultFormat": "CSV"
                     }
@@ -116,7 +125,7 @@ The following examples demonstrate CloudTrail events for:
     "readOnly": false,
     "eventType": "AwsApiCall",
     "managementEvent": true,
-    "recipientAccountId": "123456789012",
+    "recipientAccountId": "111122223333",
     "eventCategory": "Management"
 }
 ```
@@ -124,21 +133,21 @@ The following examples demonstrate CloudTrail events for:
 ### StartProtectedQuery (failed)
 <a name="startprotectedquery_failed"></a>
 
-```
+```json
 {
     "eventVersion": "1.08",
     "userIdentity": {
         "type": "AssumedRole",
         "principalId": "EXAMPLE_PRINCIPAL_ID",
-        "arn": "arn:aws:sts::123456789012:assumed-role/query-runner/jdoe",
-        "accountId": "123456789012",
+        "arn": "arn:aws:sts::111122223333:assumed-role/query-runner/jdoe",
+        "accountId": "111122223333",
         "accessKeyId": "EXAMPLE_KEY_ID",
         "sessionContext": {
             "sessionIssuer": {
                 "type": "Role",
                 "principalId": "EXAMPLE_PRINCIPAL_ID",
-                "arn": "arn:aws:iam::123456789012:role/query-runner",
-                "accountId": "123456789012",
+                "arn": "arn:aws:iam::111122223333:role/query-runner",
+                "accountId": "111122223333",
                 "userName": "query-runner"
             },
             "webIdFederationData": {},
@@ -160,7 +169,7 @@ The following examples demonstrate CloudTrail events for:
             "outputConfiguration": {
                 "s3": {
                     "resultFormat": "CSV",
-                    "bucket": "cleanrooms-queryresults-jdoe-test",
+                    "bucket": "amzn-s3-demo-bucket",
                     "keyPrefix": "test"
                 }
             }
@@ -178,7 +187,7 @@ The following examples demonstrate CloudTrail events for:
     "readOnly": false,
     "eventType": "AwsApiCall",
     "managementEvent": true,
-    "recipientAccountId": "123456789012",
+    "recipientAccountId": "111122223333",
     "eventCategory": "Management"
 }
 ```

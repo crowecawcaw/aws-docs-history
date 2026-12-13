@@ -1,14 +1,14 @@
 
 
-# Creating a configured table – Amazon Athena data source
+# Creating a configured table from an Amazon Athena data source
 
-The Amazon Athena data source option allows you to query data stored in Amazon S3, cataloged in the AWS Glue data catalog or federated catalogs, and access controlled via AWS Lake Formation. Both tables and AWS Glue Data Catalog Views are supported. Lake Formation resource links can be used to share tables and views across AWS accounts and across AWS Regions to the AWS Clean Rooms member account that joins them to an AWS Clean Rooms collaboration. 
+With the Amazon Athena data source option, you can query data stored in Amazon S3, cataloged in the AWS Glue data catalog or federated catalogs, and access controlled through AWS Lake Formation. Both tables and AWS Glue Data Catalog Views are supported. Lake Formation resource links can be used to share tables and views across AWS accounts and across AWS Regions to the AWS Clean Rooms member account that joins them to an AWS Clean Rooms collaboration. 
 
 **Note**  
-Only Amazon S3-based datasets can be queried via the Athena data source integration.
+Only Amazon S3-based datasets can be queried through the Athena data source integration.
 
 In this procedure, the [member](glossary.md#glossary-member) does the following tasks: 
-+ Configures an existing table or view in the AWS Glue Data Catalog for use the AWS Clean Rooms
++ Configures an existing table or view in the AWS Glue Data Catalog for use the AWS Clean Rooms.
 + Names the [configured table](glossary.md#glossary-configured-table) and chooses which columns to use in the collaboration.
 
 The following procedure assumes that:
@@ -30,7 +30,7 @@ The following procedure assumes that:
 
       By default, the current Region (such as N. Virginia us-east-1) is selected. 
 **Warning**  
-When your Amazon Athena data source is in a different Region than your processing location, data processing may occur temporarily outside the source Region. Before proceeding, verify that cross-Region data movement complies with your data sovereignty requirements, regulatory compliance policies, and data governance standards. 
+When your Amazon Athena data source is in a different Region than your processing location, data processing might occur temporarily outside the source Region. Before proceeding, verify that cross-Region data movement complies with your data sovereignty requirements, regulatory compliance policies, and data governance standards. 
 
       For more information about Regions, see [Regions and Endpoints](https://docs.aws.amazon.com/general/latest/gr/rande.html) in the *AWS General Reference*. 
 
@@ -60,9 +60,9 @@ Turn on **View schema from AWS Glue** to view the schema.
   <tr><th>Scenario</th><th>Recommended action</th></tr>
 </thead>
 <tbody>
-  <tr><td>Your <b>Workgroup</b> doesn’t have a default output location.</td><td>Enter the <b>S3 output location</b> or choose <b>Browse S3</b>.</td></tr>
+  <tr><td>Your <b>Workgroup</b> doesn't have a default output location.</td><td>Enter the <b>S3 output location</b> or choose <b>Browse S3</b>.</td></tr>
   <tr><td>Your <b>Workgroup</b> enforces your default output location.</td><td>The <b>S3 output location</b> is automatically chosen and you can't change it.</td></tr>
-  <tr><td>Your <b>Workgroup</b> doesn’t enforce your default output location.</td><td>Enter the <b>S3 output location</b> or choose <b>Browse S3</b>.</td></tr>
+  <tr><td>Your <b>Workgroup</b> doesn't enforce your default output location.</td><td>Enter the <b>S3 output location</b> or choose <b>Browse S3</b>.</td></tr>
 </tbody>
 </table>
 

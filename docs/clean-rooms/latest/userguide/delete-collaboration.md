@@ -4,7 +4,7 @@
 
 As a collaboration creator, you can delete a collaboration that you created.
 
-**Note**  
+**Warning**  
 When you delete a collaboration, you and all members can't run queries, receive results, or contribute data. Each collaboration member continues to have access to their own data as part of their membership.
 
 **To delete a collaboration**
@@ -17,4 +17,6 @@ When you delete a collaboration, you and all members can't run queries, receive 
 
 1. Under **Actions**, choose **Delete collaboration**.
 
-1. Confirm the deletion and then choose **Delete**.
+1. Confirm the deletion.
+
+1. Choose **Delete**.

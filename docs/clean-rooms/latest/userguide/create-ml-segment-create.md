@@ -3,7 +3,7 @@
 # Creating a lookalike segment
 
 **Note**  
-You can only supply a training data set for using in a Clean Rooms ML lookalike model that has data stored in Amazon S3. However, you can supply the seed data for a lookalike model using SQL that runs across data stored in any supported data source. 
+You can only supply a training dataset for using in a Clean Rooms ML lookalike model that has data stored in Amazon S3. However, you can supply the seed data for a lookalike model using SQL that runs across data stored in any supported data source. 
 
 A lookalike segment is a subset of the training data that most closely resembles the seed data.
 
@@ -40,7 +40,9 @@ A lookalike segment is a subset of the training data that most closely resembles
 </table>
 
 
-1. Choose the **Worker type** to use when creating this data source. The default worker type is **CR.1X**. Specify the **Number of workers** to use. The default is worker number **16**. To specify **Spark properties**:
+1. Choose the **Worker type** to use when creating this data source. The default worker type is **CR.1X**. Specify the **Number of workers** to use. The default is worker number **16**.
+
+1. To specify **Spark properties**:
 
    1. Expand **Spark properties**.
 
@@ -169,10 +171,10 @@ You can configure a maximum of 50 Spark properties. Each property value can be u
 </table>
 
 
-1. For **Service access**, choose the **Existing service role name** that will be used to access this table.
+1. For **Service access**, choose the **Existing service role name** that AWS Clean Rooms uses to access this table.
 
 1. If you want to enable **Tags** for the training dataset, choose **Add new tag** and then enter the **Key** and **Value** pair. 
 
 1. Choose **Create lookalike segment**. 
 
-For the corresponding API action, see [StartAudienceGenerationJob](https://docs.aws.amazon.com/cleanrooms-ml/latest/APIReference/API_StartAudienceGenerationJob.html).
+For the corresponding API operation, see [StartAudienceGenerationJob](https://docs.aws.amazon.com/cleanrooms-ml/latest/APIReference/API_StartAudienceGenerationJob.html).

@@ -35,7 +35,7 @@ In this procedure, each member associates either their existing ID namespace sou
 </thead>
 <tbody>
   <tr><td><b>Allow AWS Clean Rooms to add and manage permission policy</b></td><td>AWS Clean Rooms creates a service role with the required policy for this association.</td></tr>
-  <tr><td><b>Add and manage permissions manually</b></td><td>Do one of the following:<ul><li> Review the <b>Resource policy</b> and add necessary permissions to the policy. </li><li> Use an existing policy by choosing <b>Add policy statement</b>. </li></ul>You must have permissions to modify roles and create policies. If you can’t modify the role policy, you receive an error message stating that AWS Clean Rooms couldn't ﬁnd the policy for the service role. </td></tr>
+  <tr><td><b>Add and manage permissions manually</b></td><td>Do one of the following:<ul><li> Review the <b>Resource policy</b> and add necessary permissions to the policy. </li><li> Use an existing policy by choosing <b>Add policy statement</b>. </li></ul>You must have permissions to modify roles and create policies. If you can't modify the role policy, you receive an error message stating that AWS Clean Rooms couldn't ﬁnd the policy for the service role. </td></tr>
 </tbody>
 </table>
 

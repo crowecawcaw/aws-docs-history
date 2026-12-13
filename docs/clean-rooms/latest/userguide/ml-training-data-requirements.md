@@ -7,7 +7,7 @@ To successfully create a lookalike model, your training data must meet the follo
 **Note**  
 Zstandard (ZSTD) compressed Parquet data is not supported.
 + Your training data must be cataloged in AWS Glue. For more information, see [Getting started with the AWS Glue Data Catalog](https://docs.aws.amazon.com/glue/latest/dg/start-data-catalog.html) in the AWS Glue Developer Guide. We recommend using AWS Glue crawlers to create your tables because the schema is inferred automatically.
-+ The Amazon S3 bucket that contains the training data and seed data is in the same AWS region as your other Clean Rooms ML resources.
++ The Amazon S3 bucket that contains the training data and seed data is in the same AWS Region as your other Clean Rooms ML resources.
 + The training data must contain at least 100,000 unique user IDs with at least two item interactions each.
 + The training data must contain at least 1 million records.
 + The schema specified in the [CreateTrainingDataset](https://docs.aws.amazon.com/cleanrooms-ml/latest/APIReference/API_CreateTrainingDataset.html) action must align with the schema defined when the AWS Glue table was created.
@@ -29,7 +29,7 @@ Zstandard (ZSTD) compressed Parquet data is not supported.
 
 + Optionally, you can provide up to 10 total categorical or numerical features.
 
-Here is an example of a valid training data set in CSV format
+Here is an example of a valid training data set in CSV format:
 
 ```
 USER_ID,ITEM_ID,TIMESTAMP,EVENT_TYPE(CATEGORICAL FEATURE),EVENT_VALUE (NUMERICAL FEATURE)

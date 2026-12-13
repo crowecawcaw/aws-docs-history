@@ -16,11 +16,9 @@ You can create an intermediate table to cache analysis results for reuse in subs
 
 1. From the **Add** dropdown, choose **Create intermediate table**.
 
-1. In **Details**, enter a **Name** for the intermediate table and an optional **Description**.
-**Note**  
-The name must be unique across all tables, intermediate tables, and ID mapping tables in the collaboration. The name can be up to 100 characters and cannot contain SQL reserved words. The description can be up to 255 characters.
+1. In **Details**, enter a **Name** for the intermediate table and an optional **Description**. The name must be unique across all tables, intermediate tables, and ID mapping tables in the collaboration. The name can be up to 100 characters and cannot contain SQL reserved words. The description can be up to 255 characters.
 
-1. In **Details**, choose a **Retention (in days)**. The default retention period is 30 days. This period applies to any active intermediate table version. After a version expires, all stored data is deleted from AWS Clean Rooms. To use the table again, you must repopulate it.
+1. In **Details**, choose a **Retention (in days)**.
 
 1. In **Dataset**, choose a method to define your intermediate table:
    + **SQL query** – Use the Tables panel to reference available tables, and write a query in the SQL editor.
@@ -40,5 +38,7 @@ The name must be unique across all tables, intermediate tables, and ID mapping t
 
 1. Choose **Create intermediate table**.
 
+The default retention period is 30 days. This period applies to any active intermediate table version. After a version expires, AWS Clean Rooms deletes all stored data. To use the table again, you must repopulate it.
+
 **Note**  
-The service creates the intermediate table in CREATED status. The table contains no materialized data until you populate it. If you didn't select the option to populate after creation, you can populate the table later. For more information, see [Populating an intermediate table](populate-intermediate-table.md).
+The service creates the intermediate table in `CREATED` status. The table contains no materialized data until you populate it. If you didn't select the option to populate after creation, you can populate the table later. For more information, see [Populating an intermediate table](populate-intermediate-table.md).

@@ -3,7 +3,7 @@
 # Model authoring guidelines for the training container
 
 This section details the guidelines that model providers should follow when creating a custom ML model algorithm for Clean Rooms ML.
-+ Use the appropriate SageMaker AI training-supported container base image, as described in the [SageMaker AI Developer Guide](https://docs.aws.amazon.com/sagemaker/latest/dg-ecr-paths/sagemaker-algo-docker-registry-paths.html). The following code allows you to pull the supported container base images from public SageMaker AI endpoints.
++ Use the appropriate SageMaker AI training-supported container base image, as described in the [SageMaker AI Developer Guide](https://docs.aws.amazon.com/sagemaker/latest/dg-ecr-paths/sagemaker-algo-docker-registry-paths.html). Use the following code to pull the supported container base images from public SageMaker AI endpoints.
 
   ```
   ecr_registry_endpoint='{{763104351884}}.dkr.ecr.$REGION.amazonaws.com'
@@ -13,7 +13,7 @@ This section details the guidelines that model providers should follow when crea
   ```
 + When authoring the model locally, ensure the following so that you can test your model locally, on a development instance, on SageMaker AI Training in your AWS account, and on Clean Rooms ML.
   + We recommend writing a training script that accesses useful properties about the training environment through various environment variables. Clean Rooms ML uses the following arguments to invoke training on your model code: `SM_MODEL_DIR`, `SM_OUTPUT_DIR`, `SM_CHANNEL_TRAIN`, and `FILE_FORMAT`. These defaults are used by Clean Rooms ML to train your ML model in its own execution environment with the data from all parties.
-  + Clean Rooms ML makes your training input channels available via the `/opt/ml/input/data/{{channel-name}}` directories in the docker container. Each ML input channel is mapped based on its corresponding `channel_name` provided in the `CreateTrainedModel` request.
+  + Clean Rooms ML makes your training input channels available through the `/opt/ml/input/data/{{channel-name}}` directories in the docker container. Each ML input channel is mapped based on its corresponding `channel_name` provided in the `CreateTrainedModel` request.
 
     ```
     parser = argparse.ArgumentParser()# Data, model, and output directories
@@ -48,7 +48,7 @@ This section details the guidelines that model providers should follow when crea
     ENTRYPOINT ["python", "/opt/ml/code/train.py"]
     ```
 + To best monitor container failures, we recommend exporting logs and debugging for failure reasons. In a `GetTrainedModel` response, Clean Rooms ML returns the first 1024 characters from this file under `StatusDetails`. 
-+ After you have completed any model changes and you are ready to test it in the SageMaker AI environment, run the following commands in the order provided.
++ After you have completed any model changes and you are ready to test it in the SageMaker AI environment, run the following commands in the order provided:
 
   ```
   export ACCOUNT_ID=xxx

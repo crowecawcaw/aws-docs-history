@@ -2,15 +2,12 @@
 
 # Creating and joining the collaboration in AWS Clean Rooms ML
 
-The collaboration creator is responsible for creating the collaboration, inviting members, and assigning their roles. The invited members join the collaboration and specify results settings, trained model artifacts destination settings and accept payment responsibilities, depending on how the collaboration is set up.
+The collaboration creator is responsible for creating the collaboration, inviting members, and assigning their roles. The invited members join the collaboration and specify results settings and trained model artifacts destination settings, and accept payment responsibilities, depending on how the collaboration is set up.
 
 ## Creating a collaboration for machine learning
 <a name="create-ml-collaboration"></a>
 
  The following procedure shows how to create a collaboration for machine learning, invite one or more members, and assign members that can start model training, receive results, receive trained model results, including model artifacts and metrics, and receive model inference results. The collaboration creator also assigns a member who will pay for query compute, model training, and model inference costs. 
-
-------
-#### [ Console ]
 
 **To create a collaboration for machine learning (console)**
 
@@ -26,7 +23,7 @@ The collaboration creator is responsible for creating the collaboration, invitin
 
 1. For **Configure payment**, specify the members who will pay for query compute, model training, model inference, and synthetic dataset generation costs. 
 
-   A synthetic dataset has similar statistical properties to the original dataset it's based on, but doesn't contain the real-world observations present in the original dataset. By using privacy-enhanced synthetic datasets you can unlock new ML model training use cases that data privacy concerns previously prevented. For more information, see [Privacy-enhanced synthetic data generation](synthetic-data-generation.md).
+   A synthetic dataset has similar statistical properties to the original dataset it's based on, but doesn't contain the real-world observations present in the original dataset. By using privacy-enhanced synthetic datasets, you can train ML models for new use cases that data privacy concerns previously prevented. For more information, see [Privacy-enhanced synthetic data generation](synthetic-data-generation.md).
 
    Each of these costs can be assigned to the same or different members. If an invited member is the member who is responsible to pay for payment costs, they must accept their payment responsibilities before joining the collaboration.
 
@@ -40,10 +37,7 @@ The collaboration creator is responsible for creating the collaboration, invitin
 
    1. If the collaboration creator is the member who is responsible to pay for payment costs, they must accept their payment responsibilities before creating the collaboration.
 
-------
-#### [ API ]
-
-To create a collaboration for machine learning (API)
+**To create a collaboration for machine learning (API)**
 
 1. [Create a collaboration and invite one or more members to join the collaboration](create-collaboration.md)
 
@@ -134,15 +128,10 @@ To create a collaboration for machine learning (API)
        )
    ```
 
-------
-
 ## Joining a collaboration
 <a name="join-ml-collaboration"></a>
 
 After the collaboration creator has finished their tasks, the invited members must complete theirs.
-
-------
-#### [ Console ]
 
 **To create a membership and join a collaboration (console)**
 
@@ -152,10 +141,7 @@ After the collaboration creator has finished their tasks, the invited members mu
 
 1. The invited member sets up the ML configuration, which provides a role for Clean Rooms ML to publish model metrics to an AWS account. If they're also the member receiving trained model artifacts, they must give an Amazon S3 bucket where trained model artifacts are stored.
 
-------
-#### [ API ]
-
-To create a membership and join a collaboration (API)
+**To create a membership and join a collaboration (API)**
 
 1. If the invited member is the member who can receive results, they specify the query results destination and format. They also provide a service role ARN that allows the service to write to the query results destination
 
@@ -193,5 +179,3 @@ To create a membership and join a collaboration (API)
            }
        )
    ```
-
-------

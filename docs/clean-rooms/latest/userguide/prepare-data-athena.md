@@ -23,7 +23,7 @@ To prepare your data tables for use with AWS Clean Rooms, you must complete the 
 + Your data tables use the [supported data types for AWS Clean Rooms](data-formats.md#data-types).
 + You have created a GDC View on your AWS Glue table using Athena SQL in the Athena `AwsDataCatalog` catalog. 
 
-  The view will appear in:
+  The view appears in:
   + The Athena console (under the `AwsDataCatalog`) as a View: [https://console.aws.amazon.com/athena/](https://console.aws.amazon.com/athena/home)
   + The AWS Glue console as a AWS Glue table: [https://console.aws.amazon.com/glue/](https://console.aws.amazon.com/glue/)
 

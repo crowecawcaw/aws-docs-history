@@ -1,6 +1,6 @@
 
 
-# Creating a configured table – Databricks data source
+# Creating a configured table from a Databricks data source
 
 In this procedure, the [member](glossary.md#glossary-member) does the following tasks: 
 + Configures an existing Databricks table, shared through Delta Sharing, for use in AWS Clean Rooms. (This step can be done before or after joining a collaboration, unless using Cryptographic Computing for Clean Rooms.)

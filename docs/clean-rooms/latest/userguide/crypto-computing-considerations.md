@@ -2,7 +2,7 @@
 
 # Considerations when using Cryptographic Computing for Clean Rooms
 
-Cryptographic Computing for Clean Rooms (C3R) seeks to maximize data protection. However, some use cases might benefit from lower levels of data protection in exchange for additional functionality. You can make these specific tradeoffs by modifying C3R from its most secure configuration. As the customer, you should be aware of these tradeoffs and determine if they are appropriate for your use case. Tradeoffs to consider include the following: 
+Cryptographic Computing for Clean Rooms (C3R) seeks to maximize data protection. However, some use cases might benefit from lower levels of data protection in exchange for additional functionality. You can make these specific tradeoffs by modifying C3R from its most secure configuration. As the customer, consider these tradeoffs and determine if they are appropriate for your use case. Tradeoffs to consider include the following: 
 
 **Topics**
 + [Allowing mixed cleartext and encrypted data in your tables](#allow-mixed-plaintext-and-encrypted-data)
@@ -28,7 +28,7 @@ For the most secure approach, we assume that any fingerprint column contains exa
 
 The risk of repeated values in a fingerprint column is that repeated values will result in repeated random-looking values. Thus, anyone who has access to the encrypted tables could, in theory, perform a statistical analysis of the fingerprint columns that might reveal information about cleartext values. 
 
-Again, suppose the fingerprint column is `State`, and every row of the table corresponds to a US household. By doing a frequency analysis, one could infer which state is `California` and which is `Wyoming` with high probability. This inference is possible because `California` has many more residents than `Wyoming`. In contrast, say the fingerprint column is on a household identifier and each household appeared in the database between 1 and 4 times in a database of millions of entries. It's unlikely that a frequency analysis would reveal any useful information.
+Again, suppose the fingerprint column is `State`, and every row of the table corresponds to a US household. By doing a frequency analysis, you could infer which state is `California` and which is `Wyoming` with high probability. This inference is possible because `California` has many more residents than `Wyoming`. In contrast, say the fingerprint column is on a household identifier and each household appeared in the database between one and four times in a database of millions of entries. It's unlikely that a frequency analysis would reveal any useful information.
 
 For more information about the parameter for this scenario, see [Allow duplicates parameter](crypto-computing-parameters.md#parameter-allowduplicates).
 
@@ -39,14 +39,14 @@ By default, we assume that when two tables are joined using encrypted fingerprin
 
 To address this issue, you can turn off the feature that derives keys from each column name. Then, the C3R encryption client uses a single derived key for all fingerprint columns. The risk is that another kind of frequency analysis can be done that might reveal information. 
 
-Let’s use the `City` and `State` example again. If we derive the same random values for each fingerprint column (by not incorporating the column name). `New York` has the same random value in the `City` and `State` columns. New York is one of a few cities in the US where the `City` name is the same as the `State` name. In contrast, if your dataset has completely different values in each column, no information is leaked.
+Consider the `City` and `State` example again. If we derive the same random values for each fingerprint column (by not incorporating the column name). `New York` has the same random value in the `City` and `State` columns. New York is one of a few cities in the US where the `City` name is the same as the `State` name. In contrast, if your dataset has completely different values in each column, no information is leaked.
 
 For more information about the parameter for this scenario, see [Allow JOIN of columns with different names parameter](crypto-computing-parameters.md#parameter-allowjoin).
 
 ## Determining how NULL values are represented
 <a name="determine-null-values"></a>
 
-The option available to you is whether to process cryptographically (encrypt and HMAC) NULL values like any other value. If you don't process NULL values like any other value, information might be revealed. 
+The option available to you is whether to process cryptographically (encrypt and HMAC) NULL values like any other value. If you don't process NULL values like any other value, you might reveal information. 
 
 For example, suppose that NULL in the `Middle Name` column in the cleartext indicates people without middle names. If you don't encrypt those values, you leak which rows in the encrypted table are used for people without middle names. That information might be an identifying signal for some people in some populations. But if you do cryptographically process NULL values, certain SQL queries act differently. For example, GROUP BY clauses will not group fingerprint NULL values in fingerprint columns together. 
 

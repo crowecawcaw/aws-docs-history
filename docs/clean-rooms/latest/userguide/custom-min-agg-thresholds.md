@@ -54,7 +54,7 @@ For the aggregate functions and other SQL constructs that you can use when minim
 ## Overriding the minimum aggregation threshold for specific output columns
 <a name="custom-min-agg-output-override"></a>
 
-Output columns have different sensitivity levels, and data providers can enforce different `minimumIdentityCount` values depending on the output column. For example, `campaign_id` might be a low-sensitivity column with a minimum threshold of 5 distinct data subjects, while `postal_code` and `income_bracket` get a minimum threshold of 100 because they are high-sensitivity columns.
+Output columns have different sensitivity levels, and data providers can enforce different `minimumIdentityCount` values depending on the output column. For example, `campaign_id` might be a low-sensitivity column with a minimum threshold of 5 distinct data subjects, whereas `postal_code` and `income_bracket` get a minimum threshold of 100 because they are high-sensitivity columns.
 
 A per-column override accepts `0`, which exempts that output column from minimum aggregation, or a value between 2 and 100,000.
 
@@ -252,7 +252,7 @@ LEFT SEMI JOIN (SELECT region FROM partner_purchases WHERE amount > 5) p
 GROUP BY s.region;
 ```
 
-AWS Clean Rooms rejects a LEFT ANTI JOIN when its right side uses a column that is protected by a minimum aggregation threshold. This includes a column that the right side uses in the ON condition, in a filter, join, expression, grouping, or ordering, and a table that only filters the right side, for example through a LEFT SEMI JOIN or an IN subquery. A LEFT ANTI JOIN returns the rows of the left table that have no match in the right table, so no data subject from the right table contributes to the result. A minimum aggregation threshold can't protect the right table in this case, because the result reveals which values are absent from it.
+AWS Clean Rooms rejects a LEFT ANTI JOIN when its right side uses a column that is protected by a minimum aggregation threshold. This includes a column that the right side uses in the ON condition, in a filter, join, expression, grouping, or ordering. It also includes a table that only filters the right side, for example through a LEFT SEMI JOIN or an IN subquery. A LEFT ANTI JOIN returns the rows of the left table that have no match in the right table, so no data subject from the right table contributes to the result. A minimum aggregation threshold can't protect the right table in this case, because the result reveals which values are absent from it.
 
 The following query is rejected because the right side of the LEFT ANTI JOIN uses `user_id` from `partner_purchases`, which is protected by a minimum aggregation threshold:
 

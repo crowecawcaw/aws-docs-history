@@ -4,7 +4,7 @@
 
 As a collaboration member, you can leave a collaboration by deleting your membership. If you are the collaboration creator, you can only leave a collaboration by [deleting the collaboration](delete-collaboration.md).
 
-**Note**  
+**Warning**  
 When you delete your membership, you leave the collaboration and can't re-join it. If you are the [member paying for query compute costs](glossary.md#glossary-member-paying-for-query-compute) and you delete your membership, no more queries are allowed to run.
 
 **To leave a collaboration**
@@ -19,7 +19,7 @@ When you delete your membership, you leave the collaboration and can't re-join i
 
 1. Choose **Delete membership**.
 
-1. In the dialog box, confirm the decision to leave the collaboration by typing **confirm** in the text input field, and then choose **Empty and delete membership**.
+1. In the dialog box, confirm the decision to leave the collaboration by entering **confirm** in the text input field. Then, choose **Empty and delete membership**.
 
    You see a message on the console indicating that the membership was deleted.
 

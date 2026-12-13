@@ -2,7 +2,7 @@
 
 # Queries with Cryptographic Computing for Clean Rooms
 
-This topic provides information about writing queries that use data tables that have been encrypted using Cryptographic Computing for Clean Rooms.
+This topic provides information about writing queries that use data tables that you encrypted using Cryptographic Computing for Clean Rooms.
 
 **Topics**
 + [Queries that branch on NULL](#queries-branch-on-null)
@@ -32,4 +32,4 @@ For more information, see [Using the same data for both JOIN and SELECT queries]
 
 If the data in a column is not sensitive, it can appear in a cleartext target column, which allows it to be used for any purpose.
 
-If data in a column is sensitive and must be used for both JOIN and SELECT queries, map that source column to two target columns in the output file. One column is encrypted with the `type` as a fingerprint column, and one column is encrypted with the `type` as a sealed column. The interactive schema generation of the C3R encryption client suggests header suffixes of `_fingerprint` and `_sealed`. These header suffixes can be a useful convention for differentiating such columns quickly.
+A column might contain sensitive data that you want to use for both JOIN and SELECT queries. In that case, map that source column to two target columns in the output file. One column is encrypted with the `type` as a fingerprint column, and one column is encrypted with the `type` as a sealed column. The interactive schema generation of the C3R encryption client suggests header suffixes of `_fingerprint` and `_sealed`. These header suffixes can be a useful convention for differentiating such columns quickly.

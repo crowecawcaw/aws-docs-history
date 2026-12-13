@@ -32,7 +32,7 @@ To prepare your data for cryptographic computing, follow the procedures in [Prep
 ## Step 3: Create an AWS Secrets Manager secret
 <a name="prepare-data-snowflake-secrets"></a>
 
-To connect to Snowflake from AWS Clean Rooms, you will need to create and store your Snowflake credentials in a AWS Secrets Manager secret, then associate that secret with a Snowflake table in AWS Clean Rooms.
+To connect to Snowflake from AWS Clean Rooms, create and store your Snowflake credentials in a AWS Secrets Manager secret, then associate that secret with a Snowflake table in AWS Clean Rooms.
 
 **Note**  
 We recommend that you create a new user that is exclusively for AWS Clean Rooms. That user should only have a role with Read permissions for the data that you want AWS Clean Rooms to access.

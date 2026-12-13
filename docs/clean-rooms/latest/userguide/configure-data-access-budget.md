@@ -4,7 +4,12 @@
 
 A collaborator can view, add, edit, and delete a *data access budget* to set a limit on the number of times a table can be used in queries, PySpark jobs, and ML jobs. Use these budgets to manage data and costs.
 
-Each time a table is queried, a PySpark job is run on the table, or an ML job is run using an ML input channel derived from a table, the budget for that table is reduced by one. When the budget reaches zero, you can't run queries, PySpark jobs, or ML jobs on that table.
+The budget for a table is reduced by one each time one of the following occurs:
++ The table is queried.
++ A PySpark job is run on the table.
++ An ML job is run using an ML input channel derived from the table.
+
+When the budget reaches zero, you can't run queries, PySpark jobs, or ML jobs on that table.
 
 You can establish a per period budget that refreshes periodically, a lifetime budget for overall usage, or both. By default, table usage is unlimited.
 + Per period budget – A renewable allocation that limits the amount of times this table can be used within a specified time period. You can set the period to daily, weekly, or monthly. This budget can be set to automatically refresh on a daily, weekly, or monthly basis.

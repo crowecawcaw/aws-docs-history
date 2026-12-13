@@ -16,7 +16,7 @@ Parameters are available in the `context['analysisParameters']` dictionary. All 
 
 **Example Accessing parameters safely**  
 
-```
+```python
 def entrypoint(context):
     # Access parameters from context
     parameters = context['analysisParameters']
@@ -49,19 +49,19 @@ Parameters are user-provided strings that can contain arbitrary content. You mus
 **Unsafe parameter handling patterns to avoid:**
 + **Executing parameters as code** – Never use `eval()` or `exec()` on parameter values
 
-  ```
+  ```python
   # UNSAFE - Don't do this
   eval(parameters['expression'])  # Can execute arbitrary code
   ```
 + **SQL string interpolation** – Never concatenate parameters directly into SQL strings
 
-  ```
+  ```python
   # UNSAFE - Don't do this
   sql = f"SELECT * FROM table WHERE column = '{parameters['value']}'"  # SQL injection risk
   ```
 + **Unsafe file path operations** – Never use parameters directly in file system operations without validation
 
-  ```
+  ```python
   # UNSAFE - Don't do this
   file_path = f"/data/{parameters['filename']}"  # Path traversal risk
   ```
@@ -69,14 +69,14 @@ Parameters are user-provided strings that can contain arbitrary content. You mus
 **Safe parameter handling patterns:**
 + **Use parameters in DataFrame operations** – Spark DataFrames handle parameter values safely
 
-  ```
+  ```python
   # SAFE - Use parameters in DataFrame operations
   threshold = int(parameters['threshold'])
   filtered_df = input_df.filter(input_df.value > threshold)
   ```
 + **Validate parameter values** – Check that parameters meet expected formats before use
 
-  ```
+  ```python
   # SAFE - Validate parameters before use
   def validate_date(date_str):
       try:
@@ -92,7 +92,7 @@ Parameters are user-provided strings that can contain arbitrary content. You mus
   ```
 + **Use allowlists for parameter values** – When possible, validate parameters against known good values
 
-  ```
+  ```python
   # SAFE - Use allowlists
   allowed_columns = ['column1', 'column2', 'column3']
   column_param = parameters['column_name']
@@ -101,7 +101,7 @@ Parameters are user-provided strings that can contain arbitrary content. You mus
   ```
 + **Type conversion with error handling** – Convert string parameters to expected types safely
 
-  ```
+  ```python
   # SAFE - Convert with error handling
   try:
       batch_size = int(parameters['batch_size'] or '1000')
@@ -120,7 +120,7 @@ Remember that parameters bypass code review when job runners provide different v
 
 **Example Using parameters safely in a PySpark script**  
 
-```
+```python
 def entrypoint(context):
     try:
         # Access Spark session and tables

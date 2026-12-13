@@ -10,7 +10,7 @@ With detailed monitoring, members can monitor query performance, track resource 
 Metric availability varies based on configured table data sources:  
 For analyses that reference configured tables with Athena as the data source, the `BytesRead` and `QueryFileScanned` metrics always return 0.
 For analyses that reference configured tables with Snowflake or Databricks as the data source, the `BytesRead`, `QueryFileScanned`, and `RecordsRead` metrics always return 0.
-For analyses that reference multiple configured tables with different data sources (e.g., Snowflake and S3-backed AWS Glue tables), `BytesRead` and `QueryFileScanned` return metrics only for S3-backed AWS Glue tables. `RecordsRead` returns metrics for S3-backed AWS Glue tables and Athena tables.
+For analyses that reference multiple configured tables with different data sources (for example, Snowflake and S3-backed AWS Glue tables), `BytesRead` and `QueryFileScanned` return metrics only for S3-backed AWS Glue tables. `RecordsRead` returns metrics for S3-backed AWS Glue tables and Athena tables.
 
 ## Types of metrics
 <a name="cloudwatch-metrics-types"></a>
@@ -26,7 +26,7 @@ These metrics provide aggregate-level visibility across analyses:
 Shows the total duration of an analysis in milliseconds.
 
 `CRPUConsumed`  
-The CRPU (Clean Room Processing Units) consumed for a particular analysis. For more information about CRPU calculation, see [AWS Clean Rooms Pricing](https://aws.amazon.com/clean-rooms/pricing/).
+The Clean Room Processing Units (CRPU) consumed for a particular analysis. For more information about CRPU calculation, see [AWS Clean Rooms Pricing](https://aws.amazon.com/clean-rooms/pricing/).
 
 `ConcurrentVCPUs`  
 Concurrent vCPU utilized at a given point in time (related to service quotas).
@@ -70,11 +70,11 @@ Storage resource used for an analysis.
 <a name="cloudwatch-metrics-dimensions"></a>
 
 Metrics are organized by the following dimensions:
-+ **Analysis Status**: Completed
-+ **Analysis Type**: SparkSQL
-+ **Membership**: The membership ID
-+ **Query**: Individual query ID (for query-level metrics)
-+ **Account/Region**: Your AWS account and Region
++ **Analysis Status** – Completed
++ **Analysis Type** – SparkSQL
++ **Membership** – The membership ID
++ **Query** – Individual query ID (for query-level metrics)
++ **Account and Region** – Your AWS account and Region
 
 All metrics are published to the `AWS/CleanRooms` namespace in CloudWatch.
 
@@ -82,8 +82,8 @@ All metrics are published to the `AWS/CleanRooms` namespace in CloudWatch.
 <a name="cloudwatch-metrics-access"></a>
 
 Detailed monitoring metrics are available to:
-+ **Query runners**: Members who can run queries in the collaboration
-+ **Configured payors**: Members designated to pay for query execution costs
++ **Query runners** – Members who can run queries in the collaboration
++ **Configured payors** – Members designated to pay for query execution costs
 
 Members who only contribute data cannot access detailed monitoring metrics.
 

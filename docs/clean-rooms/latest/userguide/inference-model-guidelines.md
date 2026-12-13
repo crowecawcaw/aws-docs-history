@@ -3,7 +3,7 @@
 # Model authoring guidelines for the inference container
 
 This section details the guidelines that model providers should follow when creating an inference algorithm for Clean Rooms ML.
-+ Use the appropriate SageMaker AI inference-supported container base image, as described in the [SageMaker AI Developer Guide](https://docs.aws.amazon.com/sagemaker/latest/dg-ecr-paths/sagemaker-algo-docker-registry-paths.html). The following code allows you to pull the supported container base images from public SageMaker AI endpoints.
++ Use the appropriate SageMaker AI inference-supported container base image, as described in the [SageMaker AI Developer Guide](https://docs.aws.amazon.com/sagemaker/latest/dg-ecr-paths/sagemaker-algo-docker-registry-paths.html). Use the following code to pull the supported container base images from public SageMaker AI endpoints.
 
   ```
   ecr_registry_endpoint='{{763104351884}}.dkr.ecr.$REGION.amazonaws.com'
@@ -12,7 +12,7 @@ This section details the guidelines that model providers should follow when crea
   docker pull $ecr_registry_endpoint/$base_image
   ```
 + When authoring the model locally, ensure the following so that you can test your model locally, on a development instance, on SageMaker AI Batch Transform in your AWS account, and on Clean Rooms ML.
-  + Clean Rooms ML makes your model artifacts from inference available for use by your inference code via the `/opt/ml/model` directory in the docker container.
+  + Clean Rooms ML makes your model artifacts from inference available for use by your inference code through the `/opt/ml/model` directory in the docker container.
   + Clean Rooms ML splits input by line, uses a `MultiRecord` batch strategy, and adds a newline character at the end of every transformed record.
   + You set the maximum request size in `maxPayloadInMB` under `containerExecutionParameters`. If you don't specify a value, Clean Rooms ML uses 6 MB. When an input CSV file is larger than that value, SageMaker AI splits the file into multiple requests to your inference container. The CSV header row appears only in the first request for that file, and subsequent requests begin with data rows. Configure your inference container with a predefined column schema so that it accepts requests with or without a header row. If a header row is present, ignore it instead of treating it as a data record. For more information about `maxPayloadInMB`, see [InferenceContainerExecutionParameters](https://docs.aws.amazon.com/cleanrooms-ml/latest/APIReference/API_InferenceContainerExecutionParameters.html) in the *AWS Clean Rooms ML API Reference*.
   + Ensure that you are able to generate a synthetic or test inference dataset based on the schema of the collaborators that will be used in your model code.
@@ -34,7 +34,7 @@ This section details the guidelines that model providers should follow when crea
     
     ENTRYPOINT ["/opt/ml/code/serve.py"]
     ```
-+ After you have completed any model changes and you are ready to test it in the SageMaker AI environment, run the following commands in the order provided.
++ After you have completed any model changes and you are ready to test it in the SageMaker AI environment, run the following commands in the order provided:
 
   ```
   export ACCOUNT_ID=xxx

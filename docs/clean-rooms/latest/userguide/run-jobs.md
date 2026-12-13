@@ -4,13 +4,14 @@
 
 As the [member who can query](glossary.md#glossary-member-who-can-query), you can run a PySpark job on a configured table by using an approved PySpark [analysis template](create-analysis-template.md).
 
-**Prerequisites**
+## Prerequisites
+<a name="run-jobs-prereqs"></a>
 
  Before you run a PySpark job, you must have:
 + An active membership in AWS Clean Rooms collaboration
 + Access to at least one analysis template in the collaboration
 + Access to at least one configured table in the collaboration
-+ Permissions to write the results of a PySpark job to a specified S3 bucket
++ Permissions to write the results of a PySpark job to a specified Amazon S3 bucket
 
   For information about creating the required service role, see [Create a service role to write results of a PySpark job](setting-up-roles.md#create-role-pyspark-job).
 + The member who is responsible to pay for compute costs has joined the collaboration as an active member
@@ -24,6 +25,7 @@ For information about receiving job results, see [Receiving and using analysis r
 The following topics explain how to run a PySpark job on a configured table in a collaboration using the AWS Clean Rooms console.
 
 **Topics**
-+ [Running a PySpark job on a configured table using a PySpark analysis template](run-jobs-with-analysis-template.md)
++ [Prerequisites](#run-jobs-prereqs)
++ [Running a PySpark job on a configured table using an analysis template](run-jobs-with-analysis-template.md)
 + [Viewing recent jobs](view-recent-jobs.md)
 + [Viewing job details](view-job-details.md)

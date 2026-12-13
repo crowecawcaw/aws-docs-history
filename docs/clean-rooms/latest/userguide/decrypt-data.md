@@ -6,7 +6,7 @@ Follow this procedure for collaborations that use Cryptographic Computing for Cl
 
 The shared secret key and collaboration ID are required for this procedure. 
 
-The member who can receive results decrypts the data using the same shared secret key and collaboration ID that was used to encrypt the data for the collaboration.
+The member who can receive results decrypts the data. This member uses the same shared secret key and collaboration ID that encrypted the data for the collaboration.
 
 **Note**  
 AWS Clean Rooms collaborations already limit who can perform and view query results. To perform the decryption, whoever has access to these results needs the same shared secret key and collaboration ID that was used to encrypt the data.
@@ -15,11 +15,11 @@ AWS Clean Rooms collaborations already limit who can perform and view query resu
 
 1. (Optional) [View the available commands in the C3R encryption client](view-commands.md).
 
-1. (Optional) Navigate to the desired directory and run `ls` (macOS) or `dir` (Windows).
+1. (Optional) Navigate to the desired directory.
 
-   1. Verify that the c3r-cli.jar file and encrypted query results data file are in the desired directory.
-**Note**  
-If query results are downloaded from the AWS Clean Rooms console interface, they are likely in the **Downloads** folder for your user account. (For example, the **Downloads** folder in your user directory on Windows and macOS.) We recommend that you move the query results file to the same folder as the c3r-cli.jar.
+1. (Optional) Run `ls` (macOS) or `dir` (Windows).
+
+   1. Verify that the c3r-cli.jar file and encrypted query results data file are in the desired directory. If query results are downloaded from the AWS Clean Rooms console interface, they are likely in the **Downloads** folder for your user account. (For example, the **Downloads** folder in your user directory on Windows and macOS.) Move the query results file to the same folder as the c3r-cli.jar.
 
 1. Store the shared secret key in the `C3R_SHARED_SECRET` environment variable. For more information, see [Step 6: Store the shared secret key in an environment variable](store-key.md).
 
@@ -33,6 +33,6 @@ If query results are downloaded from the AWS Clean Rooms console interface, they
 
    1. For `output=`, enter the name of the output file (for example, `results-decrypted.csv`).
 
-      If you don't specify an output name, a default name is displayed in the terminal. 
+      If you don't specify an output name, the terminal displays a default name. 
 
    1. View the decrypted data in the specified output file using your preferred CSV or Parquet viewing application (such as Microsoft Excel, a text editor, or other application).

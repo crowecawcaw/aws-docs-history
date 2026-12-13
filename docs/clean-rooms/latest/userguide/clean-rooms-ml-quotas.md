@@ -8,7 +8,7 @@ To view service quotas for AWS Clean Rooms ML, do one of the following:
 + Follow the steps at [Viewing service quotas](https://docs.aws.amazon.com/servicequotas/latest/userguide/gs-request-quota.html) in the *Service Quotas User Guide* and select AWS Clean Rooms ML as the service.
 + Refer to the [AWS Clean Rooms ML service quotas](https://docs.aws.amazon.com/general/latest/gr/clean-rooms-ml.html) in the *Amazon Web Services General Reference*.
 
-To maintain the performance of the service and to ensure appropriate usage of AWS Clean Rooms ML, the default quotas assigned to an account might be updated depending on Regional factors, payment history, fraudulent usage, and/or approval of a quota increase request. 
+To maintain the performance of the service and to ensure appropriate usage of AWS Clean Rooms ML, the default quotas assigned to an account might be updated depending on Regional factors, payment history, fraudulent usage, or approval of a quota increase request. 
 
 
 | Name | Default | Adjustable | Description | 
@@ -162,37 +162,35 @@ To maintain the performance of the service and to ensure appropriate usage of AW
 | Pending/In-progress custom model training jobs per membership | Each supported Region: 5 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/cleanrooms-ml/quotas/L-F6FC5155)  | The maximum number of pending/in-progress custom model training jobs per membership | 
 | Pending/In-progress synthetic MLIC generation jobs per account | Each supported Region: 2 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/cleanrooms-ml/quotas/L-46452A6F)  | The maximum number of pending/in-progress synthetic MLIC generation jobs per account | 
 
-AWS Clean Rooms ML has additional quotas listed below
+AWS Clean Rooms ML has the following additional quotas.
 
-
-**Clean Rooms ML quotas**  
 
 | Resource | Default | Description | 
 | --- | --- | --- | 
-| Maximum duration of a custom modeling inference job | 25 hours |  | 
+| Maximum duration of a custom modeling inference job | 25 hours | Not applicable | 
 | Maximum number of interactions | 20 billion | Maximum number of interactions allowed in training data. Larger inputs are sampled down. | 
-| Minimum number of interactions | 1 million |   | 
+| Minimum number of interactions | 1 million | Not applicable | 
 | Maximum number of distinct users for lookalike model training | 100 million | If more are included, only the top 100 million are used, ranked by number of interactions. | 
-| Minimum number of distinct users for lookalike model training | 100,000 |   | 
-| Minimum number of users for export lookalike segment (audience) job | 10,000 |   | 
+| Minimum number of distinct users for lookalike model training | 100,000 | Not applicable | 
+| Minimum number of users for export lookalike segment (audience) job | 10,000 | Not applicable | 
 | Maximum number of distinct items used for model training. | 1 million | You can include up to 50 million items, but only the most popular 1 million are used.  | 
-| Maximum number of feature columns in the training dataset. | 10 |   | 
+| Maximum number of feature columns in the training dataset. | 10 | Not applicable | 
 | Minimum number of distinct items per user | 2 | AWS Clean Rooms ML requires that each row or user has two or more items, including repeated items.  | 
-| Maximum size of the seed audience | 500,000 |   | 
+| Maximum size of the seed audience | 500,000 | Not applicable | 
 | Minimum size of the seed audience | 500 | The training data provider can set this value to as low as 25.  | 
-| APIs | per customer |   | 
-| Total number of active training datasets | 500 |   | 
-| Total number of active lookalike models (audience models) | 500 |   | 
-| Total number of active configured lookalike models (audience models) | 10,000 |   | 
-| Total number of completed lookalike segment (audience) generation jobs | No limit |   | 
-| Total number of completed export lookalike segment (audience) jobs | No limit |   | 
-| Maximum duration of a lookalike model (audience model) generation job | 25 hours |   | 
+| APIs | per customer | Not applicable | 
+| Total number of active training datasets | 500 | Not applicable | 
+| Total number of active lookalike models (audience models) | 500 | Not applicable | 
+| Total number of active configured lookalike models (audience models) | 10,000 | Not applicable | 
+| Total number of completed lookalike segment (audience) generation jobs | No limit | Not applicable | 
+| Total number of completed export lookalike segment (audience) jobs | No limit | Not applicable | 
+| Maximum duration of a lookalike model (audience model) generation job | 25 hours | Not applicable | 
 | Maximum duration of a lookalike segment (audience) generation job | 10 hours | After you provide a seed, Clean Rooms ML takes a maximum of 10 hours to generate a lookalike segment. If you use an SQL query as the seed data, the query can take up to 24 hours to run before segment generation begins. A lookalike segment generation job times out after 35 hours, including the time taken by the seed query. | 
 | Maximum duration of a lookalike segment (audience) export job | 1 hour | After you start an export, Clean Rooms ML takes a maximum of 1 hour to export a lookalike segment to your Amazon S3 bucket. | 
-| Minimum percentage for a segment (audience) size bin | 1% |   | 
-| Maximum percentage for a segment (audience) size bin | 20% |   | 
-| Minimum absolute size for a segment (audience) size bin | 1% of the number of distinct users |   | 
-| Maximum absolute size for a segment (audience) size bin | 20% of the number of distinct users |   | 
+| Minimum percentage for a segment (audience) size bin | 1% | Not applicable | 
+| Maximum percentage for a segment (audience) size bin | 20% | Not applicable | 
+| Minimum absolute size for a segment (audience) size bin | 1% of the number of distinct users | Not applicable | 
+| Maximum absolute size for a segment (audience) size bin | 20% of the number of distinct users | Not applicable | 
 
 ## Clean Rooms ML API throttling quotas
 <a name="clean-rooms-ml-api-throttling-quotas"></a>

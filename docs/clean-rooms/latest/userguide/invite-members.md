@@ -14,8 +14,8 @@ As a collaboration creator, after you have created a collaboration, you can send
 
 1. Choose the **Members** tab.
 
-1. In the **Members** table, choose the **Copy invitation link** button.
+1. In the **Members** table, choose **Copy invitation link**.
 
-   The invitation link is copied.
+   AWS Clean Rooms copies the invitation link.
 
 1. Paste the invitation link in the secure communication method of your choice and send it to each member of the collaboration.

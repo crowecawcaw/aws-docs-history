@@ -15,12 +15,12 @@ Before you query the ID mapping table, the ID mapping table must be successfully
 1. Choose the collaboration that has **Your member abilities** status of **Run queries**.
 
 1. On the **Analysis** tab, go to the **Analysis** section.
-**Note**  
-The **Analysis** section only displays if the member who can receive results and the member who is responsible to pay for query compute costs have joined the collaboration as an active member.
+
+   The **Analysis** section only displays if the member who can receive results and the member who is responsible to pay for query compute costs have joined the collaboration as an active member.
 
 1. On the **Analysis** tab, under **Tables**, view the list of ID mapping tables (under **Managed by AWS Clean Rooms**) and their associated analysis rule type (**ID mapping table analysis rule**).
-**Note**  
-If you don’t see the ID mapping tables that you expect in the list, it might be because the ID mapping tables haven't been successfully populated. For more information, see [Populating an existing ID mapping table](populate-id-mapping-table.md).
+
+   If you don't see the ID mapping tables that you expect in the list, it might be because the ID mapping tables haven't been successfully populated. For more information, see [Populating an existing ID mapping table](populate-id-mapping-table.md).
 
 1. Build the query by typing the query into the SQL code editor.
 
@@ -30,7 +30,7 @@ If you don’t see the ID mapping tables that you expect in the list, it might b
   <tr><th>(Optional) If you want to use an example query </th><th>(Optional) If you want to insert a table name</th></tr>
 </thead>
 <tbody>
-  <tr><td> <ol><li> Select the three vertical dots next to the table. </li><li> Under <b>Insert in editor</b>, choose <b>Example JOIN statement</b>.  Inserting an <b>Example JOIN statements</b> appends the query already in the editor.  <br />The example JOIN statement appears.  </li><li> Edit the placeholder values in the query. </li></ol> </td><td> <ol><li> Select the three vertical dots next to a column. </li><li> Under <b>Insert in editor</b>, choose <b>Table name</b>. </li><li> Edit the placeholder values in the query. </li></ol> </td></tr>
+  <tr><td> <ol><li> Select the three vertical dots next to the table. </li><li> Under <b>Insert in editor</b>, choose <b>Example JOIN statement</b>. <br />Inserting an <b>Example JOIN statement</b> appends it to the query already in the editor. <br />The example JOIN statement appears.  </li><li> Edit the placeholder values in the query. </li></ol> </td><td> <ol><li> Select the three vertical dots next to a column. </li><li> Under <b>Insert in editor</b>, choose <b>Table name</b>. </li><li> Edit the placeholder values in the query. </li></ol> </td></tr>
 </tbody>
 </table>
 
@@ -54,12 +54,12 @@ If you don’t see the ID mapping tables that you expect in the list, it might b
 </tbody>
 </table>
 
-**Note**  
-Different worker types and number of workers have associated costs. To learn more about the pricing, see [AWS Clean Rooms pricing](https://aws.amazon.com/clean-rooms/pricing/).
+
+   Different worker types and number of workers have associated costs. To learn more about the pricing, see [AWS Clean Rooms pricing](https://aws.amazon.com/clean-rooms/pricing/).
 
 1. Choose **Run**.
 **Note**  
-You can't run the query if the member who can receive results hasn’t configured the query results settings.
+You can't run the query if the member who can receive results hasn't configured the query results settings.
 
 1. View the **Results**.
 

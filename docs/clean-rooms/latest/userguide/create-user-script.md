@@ -10,7 +10,7 @@ The following procedure describes how to create a user script to define the core
 + PySpark 1.0 (corresponds to Python 3.11 and Spark 3.5.3)
 + Datasets in Amazon S3 can only be read as configured table associations in the Spark session you define. 
 + Your code can't directly call Amazon S3 and AWS Glue
-+ Your code can’t make network calls
++ Your code can't make network calls
 
 **To create a user script**
 
@@ -27,12 +27,9 @@ The following procedure describes how to create a user script to define the core
    ```
 
    The `context` object parameter is a dictionary that provides access to essential Spark components, referenced tables, and analysis parameters. It contains:
-
-   Spark session access via `context['sparkSession']`
-
-   Referenced tables via `context['referencedTables']`
-
-   Analysis parameters via `context['analysisParameters']` (if parameters are defined in the template)
+   + Spark session access through `context['sparkSession']`
+   + Referenced tables through `context['referencedTables']`
+   + Analysis parameters through `context['analysisParameters']` (if parameters are defined in the template)
 
 1. Define the results of the entrypoint function: 
 
@@ -42,17 +39,17 @@ The following procedure describes how to create a user script to define the core
 
    The `results` must return an object containing a results dictionary of filenames to an output DataFrame.
 **Note**  
-AWS Clean Rooms automatically writes the DataFrame objects to the S3 bucket of the result receiver.
+AWS Clean Rooms automatically writes the DataFrame objects to the Amazon S3 bucket of the result receiver.
 
 1. You are now ready to: 
 
-   1. Store this user script in S3. For more information, see [Storing a user script and virtual environment in S3](store-artifacts-in-s3.md).
+   1. Store this user script in Amazon S3. For more information, see [Storing a user script and virtual environment in Amazon S3](store-artifacts-in-s3.md).
 
-   1. Create the optional virtual environment to support any additional libraries required by your user script. For more information, see [Creating a virtual environment (optional)](create-virtual-environment.md).
+   1. Create the optional virtual environment to support any additional libraries required by your user script. For more information, see [Creating a virtual environment](create-virtual-environment.md).
 
 **Example 1**  
 
-```
+```python
 # File name: my_analysis.py
 
 def entrypoint(context):
@@ -102,7 +99,7 @@ analysis_results/
 
 **Example 2**  
 
-```
+```python
 def entrypoint(context):
     try:
         # Get DataFrames from context

@@ -2,8 +2,6 @@
 
 # Creating and populating a new ID mapping table
 
-**Prerequisites**
-
 Before creating an ID mapping table, ensure you have:
 + An associated ID namespace source and target
 + The ID namespaces configured for either rule-based ID mapping or provider services ID mapping
@@ -80,7 +78,7 @@ The limitations specified for the source and target ID namespaces must be compat
    + **Allow AWS Clean Rooms to add and manage permission policy** – Creates a service role automatically.
    + **Add and manage permissions manually** – Either review and modify the resource policy or choose **Add policy statement**.
 **Note**  
-If you can’t modify the role policy, you receive an error message stating that AWS Clean Rooms couldn't find the policy for the service role.
+If you can't modify the role policy, you receive an error message stating that AWS Clean Rooms couldn't find the policy for the service role.
 
 1. For **AWS Entity Resolution access**, choose one:
 
@@ -116,7 +114,7 @@ If you can’t modify the role policy, you receive an error message stating that
 
 1. Choose one of the following:
    + **Create ID mapping table** – Creates an empty table you can populate later ([Populating an existing ID mapping table](populate-id-mapping-table.md))
-   + **Create and populate ID mapping table** – Creates and immediately populates the table (may take several hours)
+   + **Create and populate ID mapping table** – Creates and immediately populates the table (might take several hours)
 
    The ID mapping workflow process begins. During this process, the ID mapping table is populated with translated IDs. The ID mapping workflow might take a few hours to process. 
 
@@ -163,7 +161,7 @@ This topic describes the process of creating an ID mapping table that uses a pro
    + **Allow AWS Clean Rooms to add and manage permission policy** – Creates a service role automatically.
    + **Add and manage permissions manually** – Either review and modify the resource policy or choose **Add policy statement**.
 **Note**  
-If you can’t modify the role policy, you receive an error message stating that AWS Clean Rooms couldn't find the policy for the service role.
+If you can't modify the role policy, you receive an error message stating that AWS Clean Rooms couldn't find the policy for the service role.
 
 1. For **AWS Entity Resolution access ** choose one:
 
@@ -199,7 +197,7 @@ If you can’t modify the role policy, you receive an error message stating that
 
 1. Choose one of the following:
    + **Create ID mapping table** – Creates an empty table you can populate later ([Populating an existing ID mapping table](populate-id-mapping-table.md))
-   + **Create and populate ID mapping table** – Creates and immediately populates the table (may take several hours)
+   + **Create and populate ID mapping table** – Creates and immediately populates the table (might take several hours)
 
    The ID mapping workflow process begins. During this process, the ID mapping table is populated with translated IDs. The ID mapping workflow might take a few hours to process. 
 

@@ -117,13 +117,13 @@ As a more complex example, the following is an example .csv file with headers.
 
 ```json
 FirstName,LastName,Address,City,State,PhoneNumber,Title,Level,Notes
-Jorge,Souza,12345 Mills Rd,Anytown,SC,703-555-1234,CEO,10,
-Paulo,Santos,0 Street,Anytown,MD,404-555-111,CIO,9,This is a really long note that could really be a paragraph
-Mateo,Jackson,1 Two St,Anytown,NY,304-555-1324,COO,9,""
-Terry,Whitlock4 N St,Anytown,VA,407-555-8888,EA,7,Secret notes
-Diego,Ramirez,9 Hollows Rd,Anytown,VA,407-555-1222,SDE I,4,null
-John,Doe,8 Hollows Rd,Anytown,VA,407-555-4321,SDE I,4,Jane's younger brother
-Jane,Doe,8 Hollows Rd,Anytown,VA,407-555-4322,SDE II,5,John's older sister
+Jorge,Souza,12345 Mills Rd,Anytown,SC,703-555-0100,CEO,10,
+Paulo,Santos,0 Street,Anytown,MD,404-555-0101,CIO,9,This is a really long note that could really be a paragraph
+Mateo,Jackson,1 Two St,Anytown,NY,304-555-0102,COO,9,""
+Terry,Whitlock4 N St,Anytown,VA,407-555-0103,EA,7,Secret notes
+Diego,Ramirez,9 Hollows Rd,Anytown,VA,407-555-0104,SDE I,4,null
+John,Doe,8 Hollows Rd,Anytown,VA,407-555-0105,SDE I,4,Jane's younger brother
+Jane,Doe,8 Hollows Rd,Anytown,VA,407-555-0106,SDE II,5,John's older sister
 ```
 
 In the following mapped schema example, the columns `FirstName` and `LastName` are `cleartext` columns. The `State` column is encrypted as a `fingerprint` column and as a `sealed` column with a padding of `none`. The remaining columns are omitted. 
@@ -268,13 +268,13 @@ The following is an example of a positional schema.
 As a complex example, the following is an example .csv file if it didn't have the first row with the headers. 
 
 ```
-Jorge,Souza,12345 Mills Rd,Anytown,SC, 703 -555 -1234,CEO, 10,
-Paulo,Santos, 0 Street,Anytown,MD, 404-555-111,CIO, 9,This is a really long note that could really be a paragraph
-Mateo,Jackson, 1 Two St,Anytown,NY, 304-555-1324,COO, 9, ""
-Terry,Whitlock, 4 N St,Anytown,VA, 407-555-8888,EA, 7,Secret notes
-Diego,Ramirez, 9 Hollows Rd,Anytown,VA, 407-555-1222,SDE I, 4,null
-John,Doe, 8 Hollows Rd,Anytown,VA, 407-555-4321,SDE I, 4,Jane's younger brother
-Jane,Doe, 8 Hollows Rd,Anytown,VA, 407-555-4322,SDE II, 5,John's older sister
+Jorge,Souza,12345 Mills Rd,Anytown,SC, 703 -555 -0100,CEO, 10,
+Paulo,Santos, 0 Street,Anytown,MD, 404-555-0101,CIO, 9,This is a really long note that could really be a paragraph
+Mateo,Jackson, 1 Two St,Anytown,NY, 304-555-0102,COO, 9, ""
+Terry,Whitlock, 4 N St,Anytown,VA, 407-555-0103,EA, 7,Secret notes
+Diego,Ramirez, 9 Hollows Rd,Anytown,VA, 407-555-0104,SDE I, 4,null
+John,Doe, 8 Hollows Rd,Anytown,VA, 407-555-0105,SDE I, 4,Jane's younger brother
+Jane,Doe, 8 Hollows Rd,Anytown,VA, 407-555-0106,SDE II, 5,John's older sister
 ```
 
 The positional schema has the following form. 

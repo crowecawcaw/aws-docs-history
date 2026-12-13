@@ -1,6 +1,6 @@
 
 
-# Running a PySpark job on a configured table using a PySpark analysis template
+# Running a PySpark job on a configured table using an analysis template
 
 This procedure demonstrates how to use a PySpark analysis template in the AWS Clean Rooms console to analyze configured tables with the **Custom** analysis rule. 
 
@@ -13,10 +13,10 @@ Sign in to the AWS Management Console and open the AWS Clean Rooms console at [h
 1. Choose the collaboration that has **Your member abilities** status of **Run jobs**.
 
 1. On the **Analysis** tab, under the **Tables** section, view the tables and their associated analysis rule type (**Custom analysis rule**).
-**Note**  
-If you don’t see the tables that you expect in the list, it might be for the following reasons:  
-The tables haven't been [associated](associate-configured-table.md).
-The tables don't have an [analysis rule configured](add-analysis-rule.md).
+
+   If you don't see the tables that you expect in the list, it might be for the following reasons:
+   + The tables haven't been [associated](associate-configured-table.md).
+   + The tables don't have an [analysis rule configured](add-analysis-rule.md).
 
 1. Under the **Analysis** section, for **Analysis mode**, select **Run analysis templates**.
 
@@ -29,15 +29,15 @@ The tables don't have an [analysis rule configured](add-analysis-rule.md).
    1. For each parameter, view the **Parameter name** and **Default value** (if configured).
 
    1. Enter a **Value** for each parameter you want to override.
-**Note**  
-If you don't provide a value but a default value exists, the default value will be used.
+
+      If you don't provide a value but a default value exists, the default value will be used.
 **Important**  
 Parameter values can be up to 1,000 characters and support UTF-8 encoding. All parameter values are treated as strings and passed to your user script through the context object.  
 Ensure that your user script validates and handles parameter values safely. For more information about secure parameter handling, see [Working with parameters in PySpark analysis templates](pyspark-parameter-handling.md).
 
 1. Specify the supported **Worker type** and the **Number of workers**. 
 
-   Use the following table to determine the type and number or workers you need for your use case.
+   Use the following table to determine the type and number of workers you need for your use case.
 
 
 <table>
@@ -52,8 +52,8 @@ Ensure that your user script validates and handles parameter values safely. For 
 </tbody>
 </table>
 
-**Note**  
-Different worker types and number of workers have associated costs. To learn more about the pricing, see [AWS Clean Rooms pricing](https://aws.amazon.com/clean-rooms/pricing/).
+
+   Different worker types and number of workers have associated costs. To learn more about the pricing, see [AWS Clean Rooms pricing](https://aws.amazon.com/clean-rooms/pricing/).
 
 1. Specify the supported **Spark properties**.
 
@@ -189,11 +189,11 @@ You can configure a maximum of 50 Spark properties. Each property value can be u
 
 
 1. (Optional) For **Compute payer**, select the collaboration member who pays for job compute costs.
-**Note**  
-If there is only one payer candidate for job compute in the collaboration, it defaults to that payer.
+
+   If there is only one payer candidate for job compute in the collaboration, it defaults to that payer.
 
 1. Choose **Run**.
 **Note**  
-You can't run the job if the member who can receive results hasn’t configured the job results settings.
+You can't run the job if the member who can receive results hasn't configured the job results settings.
 
 1. Continue to adjust parameters and run your job again, or choose the **\+** button to start a new job in a new tab.

@@ -1,11 +1,11 @@
 
 
-# Prepare data tables in AWS Clean Rooms
+# Preparing data tables in AWS Clean Rooms
 
 **Note**  
 Preparing data tables can take place before or after you have joined a collaboration. After a table is prepared, you can reuse it across multiple collaborations as long as your privacy needs for that table are the same.
 
-As a member in the collaboration, you must prepare your data tables before they can be queried in AWS Clean Rooms by the collaboration member who can query.
+As a member in the collaboration, you must prepare your data tables before the collaboration member who can query runs queries on them in AWS Clean Rooms.
 
 The data tables that you use for queries in AWS Clean Rooms are commonly the same types of data tables that you use for other applications. For example, the same types of datasets are used with Amazon Athena, Amazon EMR, Amazon Redshift Spectrum, and AWS Quick. 
 
@@ -15,7 +15,7 @@ You can query the data in its original format directly from any of the following
 + Snowflake
 + Databricks
 
-AWS Clean Rooms accesses the dataset at query run time, ensuring that members who can query always access the most up-to-date data. Any data that is temporarily read into an AWS Clean Rooms collaboration is deleted after the query completes. The query results are written to your Amazon S3 bucket.
+AWS Clean Rooms accesses the dataset at query run time, ensuring that members who can query always access the most up-to-date data. AWS Clean Rooms deletes any data temporarily read into a collaboration after the query completes. AWS Clean Rooms writes the query results to your Amazon S3 bucket.
 
 If your use case involves querying identity data, see [AWS Entity Resolution in AWS Clean Rooms](working-with-entity-resolution.md).
 

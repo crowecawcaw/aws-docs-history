@@ -111,7 +111,7 @@ The process of transforming encrypted data back to its original form. Decryption
 ## Differential privacy
 <a name="glossary-differential-privacy"></a>
 
-A mathematically-rigorous technique that protects the collaboration data from the member who can receive results learning about a specific individual.
+A mathematically rigorous technique that protects the collaboration data from the member who can receive results learning about a specific individual.
 
 ## Encryption
 <a name="glossary-encryption"></a>
@@ -130,7 +130,7 @@ How you want the ID mapping to be performed.
 
 There are two ID mapping workflow methods:
 + Rule-based ID mapping – The method by which you use matching rules to translate first-party data from a source to a target in an ID mapping workflow.
-+ Provider services ID mapping – The method by which you use a provider service to translate third party-encoded data from a source to a target in an ID mapping workflow.
++ Provider services ID mapping – The method by which you use a provider service to translate third-party-encoded data from a source to a target in an ID mapping workflow.
 
   AWS Clean Rooms currently supports LiveRamp as the provider services-based ID mapping workflow method. You must have a subscription to LiveRamp through AWS Data Exchange to use this method. For more information, see [Subscribe to a provider service on AWS Data Exchange](https://docs.aws.amazon.com/entityresolution/latest/userguide/prepare-third-party-input-data.html#subscribe-provider-service) in the *AWS Entity Resolution User Guide.*
 
@@ -139,7 +139,7 @@ There are two ID mapping workflow methods:
 
 A resource in AWS Clean Rooms that enables either first-party matching rules or multi-party identity transcoding in a collaboration.
 
-A ID mapping table is a reference to an existing table in the AWS Glue Data Catalog. It contains an [ID mapping table analysis rule](#glossary-id-mapping-table-analysis-rule) that determines how the data can be queried in AWS Clean Rooms. ID mapping tables can be associated to one or more collaborations.
+An ID mapping table is a reference to an existing table in the AWS Glue Data Catalog. It contains an [ID mapping table analysis rule](#glossary-id-mapping-table-analysis-rule) that determines how the data can be queried in AWS Clean Rooms. ID mapping tables can be associated to one or more collaborations.
 
 ## ID mapping table analysis rule
 <a name="glossary-id-mapping-table-analysis-rule"></a>
@@ -187,7 +187,7 @@ Other types of analysis rules are [aggregation](#glossary-agg-analysis-rule) and
 ## Lookalike model
 <a name="glossary-lookalike-model"></a>
 
-A model of a training data provider's data that allows a seed data provider to create a [lookalike segment](#glossary-lookalike-segment) of training data provider's data that most closely resembles their [seed data](#glossary-seed-data). 
+A model of a training data provider's data that a seed data provider can use to create a [lookalike segment](#glossary-lookalike-segment) of training data provider's data that most closely resembles their [seed data](#glossary-seed-data). 
 
 ## Lookalike segment
 <a name="glossary-lookalike-segment"></a>
@@ -274,7 +274,7 @@ The seed data provider's data, which is used to create a [lookalike segment](#gl
 ## Spark analytics engine
 <a name="glossary-spark-analytics-engine"></a>
 
-An analytics option in AWS Clean Rooms that enables customers to run complex queries on large datasets stored in Amazon S3, Amazon Athena, Snowflake, or Databricks using Apache Spark SQL functions. It also supports PySpark analysis in AWS Clean Rooms for data stored in Amazon S3.
+An analytics option in AWS Clean Rooms for running complex queries on large datasets. You can query data stored in Amazon S3, Amazon Athena, Snowflake, or Databricks using Apache Spark SQL functions. It also supports PySpark analysis in AWS Clean Rooms for data stored in Amazon S3.
 
 When you create a collaboration using the [CreateCollaboration API](https://docs.aws.amazon.com/clean-rooms/latest/apireference/API_CreateCollaboration.html), the value of the Spark analytics engine is `SPARK`.
 

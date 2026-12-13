@@ -14,7 +14,7 @@ Before you begin, make sure that you have completed the following prerequisites:
 + You have the name and AWS account ID for each member that you want to invite to the collaboration.
 + You have permission to share the name and AWS account ID for each member with all members of the collaboration.
 **Note**  
-You can’t add more members after you create the collaboration. 
+You can't add more members after you create the collaboration. 
 
 For information about how to create a collaboration using the AWS SDKs, see the *[AWS Clean Rooms API Reference](https://docs.aws.amazon.com/clean-rooms/latest/apireference/Welcome.html)*.
 
@@ -30,7 +30,7 @@ For information about how to create a collaboration using the AWS SDKs, see the 
 
    1. For **Details**, enter the **Name** and **Description** of the collaboration.
 
-      This information will be visible to collaboration members who are invited to participate in the collaboration. The **Name** and **Description** helps them understand what the collaboration is in reference to. 
+      This information will be visible to collaboration members who are invited to participate in the collaboration. The **Name** and **Description** helps them understand the purpose of the collaboration. 
 
    1. For **Members**:
 
@@ -60,7 +60,7 @@ You must inform the collaboration member that their **Member AWS account ID** an
 
       By default, only the current Region (such as N. Virginia us-east-1) is selected. 
 **Important**  
-When you enable cross-Region query results delivery, your results may be processed and stored outside the source Region.
+When you enable cross-Region query results delivery, your results might be processed and stored outside the source Region.
 
       For more information about Regions, see [Regions and Endpoints](https://docs.aws.amazon.com/general/latest/gr/rande.html) in the *AWS General Reference*. 
 
@@ -69,8 +69,8 @@ When you enable cross-Region query results delivery, your results may be process
         + Choose abilities:
           + Contribute data *(always enabled)*
           + Receive results
-        + **Auto-approve new members with these abilities** – If allowed, any members added with the abilities selected above will instantly join the collaboration. Members added with other abilities will still require manual approval to join.
-      + **Abilities that can be automatically revoked** - Choose the abilities that can be revoked without manual approval. Members can always contribute data.
+        + **Auto-approve new members with these abilities** – If allowed, any members added with the previously selected abilities will instantly join the collaboration. Members added with other abilities will still require manual approval to join.
+      + **Abilities that can be automatically revoked** – Choose the abilities that can be revoked without manual approval. Members can always contribute data.
         + Choose abilities:
           + Contribute data *(always enabled)*
           + Receive results
@@ -158,24 +158,24 @@ The member who creates the PySpark analysis template must also be the member who
 
    1. For **Results settings defaults**, for **Query results settings**, if you are the member who can **Receive results**, 
 
-      1. Choose the **Set default settings for queries** checkbox. For the **Results destination in Amazon S3**, enter the Amazon S3 destination or choose **Browse S3** to select an S3 bucket.
+      1. Choose the **Set default settings for queries** checkbox. For the **Results destination in Amazon S3**, enter the Amazon S3 destination or choose **Browse S3** to select an Amazon S3 bucket.
 
       1. For the query **Result format**, choose either **CSV** or **PARQUET**.
 
       1. (Spark only) For the **Result files**, choose either **Multiple** or **Single**.
 
-      1. (Optional) For **Service access**, if you want to deliver queries that take up to 24 hours to your S3 destination, select the **Add a service role to support queries that take up to 24 hours to complete** checkbox.
+      1. (Optional) For **Service access**, if you want to deliver queries that take up to 24 hours to your Amazon S3 destination, select the **Add a service role to support queries that take up to 24 hours to complete** checkbox.
 
-         Large queries that take up to 24 hours to complete will be delivered to your S3 destination.
+         Large queries that take up to 24 hours to complete will be delivered to your Amazon S3 destination.
 
-         If you don't select the checkbox, only queries that complete within 12 hours will be delivered to your S3 location. 
+         If you don't select the checkbox, only queries that complete within 12 hours will be delivered to your Amazon S3 location. 
 
       1. Specify the **Service access** permissions by selecting either **Create and use a new service role** or **Use an existing service role**.
 
 
 <table>
 <thead>
-  <tr><th>If you choose to ...</th><th>Then ...</th></tr>
+  <tr><th>Option</th><th>Description</th></tr>
 </thead>
 <tbody>
   <tr><td>Create and use a new service role</td><td> <ul><li> AWS Clean Rooms creates a service role with the required policy for this table. </li><li> The default <b>Service role name</b> is <code>cleanrooms-result-receiver-&lt;timestamp&gt;</code> </li><li> You must have permissions to create roles and attach policies. </li></ul> </td></tr>
@@ -185,15 +185,15 @@ The member who creates the PySpark analysis template must also be the member who
 
 **Note**  
 AWS Clean Rooms requires permissions to query according to the analysis rules. For more information about permissions for AWS Clean Rooms, see [AWS managed policies for AWS Clean Rooms](security-iam-awsmanpol.md).
-If the role doesn’t have sufficient permissions for AWS Clean Rooms, you receive an error message stating that the role doesn't have sufficient permissions for AWS Clean Rooms. The role policy must be added before proceeding.
-If you can’t modify the role policy, you receive an error message stating that AWS Clean Rooms couldn't find the policy for the service role.
+If the role doesn't have sufficient permissions for AWS Clean Rooms, you receive an error message stating that the role doesn't have sufficient permissions for AWS Clean Rooms. The role policy must be added before proceeding.
+If you can't modify the role policy, you receive an error message stating that AWS Clean Rooms couldn't find the policy for the service role.
 
    1. For **Job results**,   
 **Example**  
 
       For example: **s3://bucket/prefix**
 
-      1. Choose the **Set default settings for jobs** checkbox, and then specify the **Results destination in Amazon S3** by entering the S3 destination or choose **Browse S3** to select from a list of available S3 buckets.
+      1. Choose the **Set default settings for jobs** checkbox, and then specify the **Results destination in Amazon S3** by entering the Amazon S3 destination or choose **Browse S3** to select from a list of available Amazon S3 buckets.
 
       1. Specify the **Service access** permissions by choosing an **Existing service role name** from the dropdown list.
 
@@ -211,7 +211,7 @@ The **Logs settings** section appears if you chose to enable **Query logging**.
 
          Under **Supported log types**, the **Query logs** and **Job logs** checkboxes are turned on by default.
 **Note**  
-After you turn on **Analysis logging**, it can take a few minutes for log storage to be set up and start receiving logs in Amazon CloudWatch Logs. During this brief period, the member who can query might run queries that don’t actually send logs.
+After you turn on **Analysis logging**, it can take a few minutes for log storage to be set up and start receiving logs in Amazon CloudWatch Logs. During this brief period, the member who can query might run queries that don't actually send logs.
 
       1. Choose **Turn off** and the query logs relevant to you won't be stored in your Amazon CloudWatch Logs account.
 
@@ -222,7 +222,7 @@ After you turn on **Analysis logging**, it can take a few minutes for log storag
 You must select this checkbox to proceed.  
 For more information about how pricing is calculated, see [Pricing for AWS Clean Rooms](what-is.md#pricing).
 
-      If you are the [member paying for query compute costs](glossary.md#glossary-member-paying-for-query-compute) but not the [member who can query](glossary.md#glossary-member-who-can-run-queries-jobs), it is recommended that you use AWS Budgets to configure a budget for AWS Clean Rooms and receive notifications once the maximum budget has been reached. For more information about setting up a budget, see [Managing your costs with AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html) in the *AWS Cost Management User Guide*. For more information about setting up notifications, see [Creating an Amazon SNS topic for budget notifications](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-sns-policy.html) in the *AWS Cost Management User Guide*. If the maximum budget has been reached, you can contact the member who can run queries or [leave the collaboration](leave-collab.md). If you leave the collaboration, no more queries will be allowed to run, and therefore you will no longer be billed for query compute costs.
+      If you are the [member paying for query compute costs](glossary.md#glossary-member-paying-for-query-compute) but not the [member who can query](glossary.md#glossary-member-who-can-run-queries-jobs), consider using AWS Budgets. You can configure a budget for AWS Clean Rooms and receive notifications after the maximum budget has been reached. For more information about setting up a budget, see [Managing your costs with AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html) in the *AWS Cost Management User Guide*. For more information about setting up notifications, see [Creating an Amazon SNS topic for budget notifications](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-sns-policy.html) in the *AWS Cost Management User Guide*. If the maximum budget has been reached, you can contact the member who can run queries or [leave the collaboration](leave-collab.md). If you leave the collaboration, no more queries will be allowed to run, and therefore you will no longer be billed for query compute costs.
 
    1. Choose **Next**.
 
@@ -250,7 +250,7 @@ For more information about how pricing is calculated, see [Pricing for AWS Clean
 
 <table>
 <thead>
-  <tr><th>If you have chosen to ...</th><th>Then choose ...</th></tr>
+  <tr><th>Selection</th><th>Action</th></tr>
 </thead>
 <tbody>
   <tr><td>Create a membership with the collaboration (<b>Yes, join by creating membership now</b>)</td><td><b>Create collaboration and membership</b></td></tr>

@@ -10,7 +10,7 @@ The following sections describe the roles needed to perform each task.
 + [Create a service role to read data from Amazon Athena](#create-service-role-athena)
 + [Create a service role to read data from Snowflake](#create-service-role-third-party)
 + [Create a service role to read data from Databricks](#create-service-role-databricks)
-+ [Create a service role to read code from an S3 bucket (PySpark analysis template role)](#create-role-pyspark-analysis-template)
++ [Create a service role to read code from an Amazon S3 bucket (PySpark analysis template role)](#create-role-pyspark-analysis-template)
 + [Create a service role to write results of a PySpark job](#create-role-pyspark-job)
 + [Create a service role to receive results](#create-role-write-results)
 
@@ -25,22 +25,12 @@ A member is an AWS customer who is a participant in a collaboration.
 
 1. For the **Create policy** step, select the **JSON** tab in the **Policy editor**, and then add policies depending on the abilities granted to the collaboration member. 
 
-   AWS Clean Rooms offers the following managed policies based on common use cases.
-
-
-<table>
-<thead>
-  <tr><th>If you want to ...</th><th>Then use ...</th></tr>
-</thead>
-<tbody>
-  <tr><td>View the resources and metadata</td><td><a href="security-iam-awsmanpol.md#security-iam-awsmanpol-readonly">AWS managed policy: `AWSCleanRoomsReadOnlyAccess`</a></td></tr>
-  <tr><td>Query</td><td><a href="security-iam-awsmanpol.md#security-iam-awsmanpol-fullaccess">AWS managed policy: `AWSCleanRoomsFullAccess`</a></td></tr>
-  <tr><td>Query and run jobs</td><td><a href="security-iam-awsmanpol.md#security-iam-awsmanpol-fullaccess">AWS managed policy: `AWSCleanRoomsFullAccess`</a></td></tr>
-  <tr><td>Query and receive results</td><td><a href="security-iam-awsmanpol.md#security-iam-awsmanpol-fullaccess">AWS managed policy: `AWSCleanRoomsFullAccess`</a></td></tr>
-  <tr><td>Manage collaboration resources but do not query</td><td> <a href="security-iam-awsmanpol.md#security-iam-awsmanpol-fullaccess-noquery">AWS managed policy: `AWSCleanRoomsFullAccessNoQuerying`</a> </td></tr>
-</tbody>
-</table>
-
+   AWS Clean Rooms offers the following managed policies based on common use cases:
+   + **View the resources and metadata** – [AWS managed policy: `AWSCleanRoomsReadOnlyAccess`](security-iam-awsmanpol.md#security-iam-awsmanpol-readonly)
+   + **Query** – [AWS managed policy: `AWSCleanRoomsFullAccess`](security-iam-awsmanpol.md#security-iam-awsmanpol-fullaccess)
+   + **Query and run jobs** – [AWS managed policy: `AWSCleanRoomsFullAccess`](security-iam-awsmanpol.md#security-iam-awsmanpol-fullaccess)
+   + **Query and receive results** – [AWS managed policy: `AWSCleanRoomsFullAccess`](security-iam-awsmanpol.md#security-iam-awsmanpol-fullaccess)
+   + **Manage collaboration resources but do not query** – [AWS managed policy: `AWSCleanRoomsFullAccessNoQuerying`](security-iam-awsmanpol.md#security-iam-awsmanpol-fullaccess-noquery)
 
    For information about the different managed policies offered by AWS Clean Rooms, see [AWS managed policies for AWS Clean Rooms](security-iam-awsmanpol.md),
 
@@ -92,7 +82,7 @@ If you want to help ensure that the role is used only in the context of a certai
 
 1. Use the following permissions policy according to the [Creating a role using custom trust policies (console)](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-custom.html) procedure.
 **Note**  
-The following example policy supports the permissions needed to read AWS Glue metadata and its corresponding Amazon S3 data. However, you might need to modify this policy depending on how you've set up your Amazon S3 data. For instance, if you have set up a custom KMS key for your Amazon S3 data, you may need to amend this policy with additional AWS Key Management Service (AWS KMS) permissions.  
+The following example policy supports the permissions needed to read AWS Glue metadata and its corresponding Amazon S3 data. However, you might need to modify this policy depending on how you've set up your Amazon S3 data. For instance, if you have set up a custom KMS key for your Amazon S3 data, you might need to amend this policy with additional AWS Key Management Service (AWS KMS) permissions.  
 Your AWS Glue resources and underlying Amazon S3 resources must be in the same AWS Region as the AWS Clean Rooms collaboration.
 
 ------
@@ -176,7 +166,7 @@ Your AWS Glue resources and underlying Amazon S3 resources must be in the same A
 This policy references two different AWS account IDs to support a AWS Clean Rooms collaboration where data catalog metadata and actual data storage are managed by different parties:  
 **111122223333** - This is the account that owns the AWS Glue Data Catalog resources (databases, tables, and catalog). The first statement grants permissions to access table schemas, partition information, and metadata from this account's AWS Glue catalog.
 **444455556666** - This is the account that owns the Amazon S3 bucket containing the actual data files. The Amazon S3 permissions (statements 3 and 4) are restricted to buckets owned by this account through the `s3:ResourceAccount` condition.
-This configuration supports common enterprise data architectures where one team manages the data catalog and schema definitions while another team owns the underlying data storage infrastructure. The `s3:ResourceAccount` condition provides an additional security layer by ensuring Amazon S3 operations only work on buckets owned by the designated account.
+This configuration supports common enterprise data architectures where one team manages the data catalog and schema definitions whereas another team owns the underlying data storage infrastructure. The `s3:ResourceAccount` condition provides an additional security layer by ensuring Amazon S3 operations only work on buckets owned by the designated account.
 
 1. Replace each {{placeholder}} with your own information.
 
@@ -221,7 +211,7 @@ If you want to help ensure that the role is used only in the context of a certai
 
 1. Use the following permissions policy according to the [Creating a role using custom trust policies (console)](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-custom.html) procedure.
 **Note**  
-The following example policy supports the permissions needed to read AWS Glue metadata and its corresponding Athena data. However, you might need to modify this policy depending on how you've set up your Amazon S3 data. For instance, if you've already set up a custom KMS key for your Amazon S3 data, you may need to amend this policy with additional AWS KMS permissions.
+The following example policy supports the permissions needed to read AWS Glue metadata and its corresponding Athena data. However, you might need to modify this policy depending on how you've set up your Amazon S3 data. For instance, if you've already set up a custom KMS key for your Amazon S3 data, you might need to amend this policy with additional AWS KMS permissions.
 
    ```
    {
@@ -354,9 +344,9 @@ If you want to help ensure that the role is used only in the context of a certai
 ------
 **Note**  
 This trust policy references two different AWS account IDs to support a AWS Clean Rooms collaboration where query execution responsibilities are distributed across multiple parties:  
-**111122223333** - This is the account that contains a membership participating in the collaboration. This membership may own data tables, analysis rules, or other collaboration resources that require role access.
+**111122223333** - This is the account that contains a membership participating in the collaboration. This membership might own data tables, analysis rules, or other collaboration resources that require role access.
 **444455556666** - This is the account that contains the membership responsible for running queries (the "query runner"). This membership executes protected queries and needs to assume this role to access the necessary compute and data resources.
-This configuration enables scenarios where one party provides data or analysis templates while another party runs the actual queries. Both roles require different but complementary permissions through the same execution role. The `aws:SourceArn` condition ensures that only AWS Clean Rooms operations originating from these two specific memberships can assume the role, maintaining security while supporting the distributed job execution and result management workflow.
+This configuration enables scenarios where one party provides data or analysis templates whereas another party runs the actual queries. Both roles require different but complementary permissions through the same execution role. The `aws:SourceArn` condition ensures that only AWS Clean Rooms operations originating from these two specific memberships can assume the role, maintaining security while supporting the distributed job execution and result management workflow.
 
 1. Use one of the following permissions policies according to the [Creating a role using custom trust policies (console)](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-custom.html) procedure.
 
@@ -435,7 +425,7 @@ The `kms:EncryptionContext:SecretARN` condition ensures that the AWS KMS key can
 AWS Clean Rooms uses a service role to read your data from Databricks through Delta Sharing. AWS Clean Rooms assumes this role and calls `sts:GetWebIdentityToken` to obtain a JSON Web Token (JWT) that your Databricks recipient trusts. As a result, you don't store any long-lived secrets.
 
 **Note**  
-You or your IAM administrator should follow this procedure only if you want to create the service role manually using custom trust policies.
+Follow this procedure only if you want to create the service role manually using custom trust policies.
 
 **To create a service role to read data from Databricks using custom trust policies**
 
@@ -515,12 +505,12 @@ If your Databricks table is an external table backed by data in your own Amazon 
 **Note**  
 For `sts:ExternalId`, use the external ID that Databricks generates when you create the storage credential, not your Databricks account ID. The account `414351767826` is the Databricks Unity Catalog AWS account.
 
-## Create a service role to read code from an S3 bucket (PySpark analysis template role)
+## Create a service role to read code from an Amazon S3 bucket (PySpark analysis template role)
 <a name="create-role-pyspark-analysis-template"></a>
 
-AWS Clean Rooms uses a service role to read code from a collaboration member's specified S3 bucket when using a PySpark analysis template. 
+AWS Clean Rooms uses a service role to read code from a collaboration member's specified Amazon S3 bucket when using a PySpark analysis template. 
 
-**To create a service role to read code from an S3 bucket**
+**To create a service role to read code from an Amazon S3 bucket**
 
 1. Create a role using custom trust policies. For more information, see the [Creating a role using custom trust policies (console)](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-custom.html) procedure in the *AWS Identity and Access Management User Guide*.
 
@@ -563,7 +553,7 @@ This configuration is typical in AWS Clean Rooms collaborations where multiple p
 
 1. Use the following permissions policy according to the [Creating a role using custom trust policies (console)](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-custom.html) procedure.
 **Note**  
-The following example policy supports the permissions needed to read your code from Amazon S3. However, you might need to modify this policy depending on how you've set up your S3 data.  
+The following example policy supports the permissions needed to read your code from Amazon S3. However, you might need to modify this policy depending on how you've set up your Amazon S3 data.  
 Your Amazon S3 resources must be in the same AWS Region as the AWS Clean Rooms collaboration.
 
 ------
@@ -597,8 +587,8 @@ Your Amazon S3 resources must be in the same AWS Region as the AWS Clean Rooms c
 ------
 
 1. Replace each {{placeholder}} with your own information:
-   + {{s3Path}} – The S3 bucket location of your code.
-   + {{s3BucketOwnerAccountId}} – The AWS account ID of the S3 bucket owner.
+   + {{s3Path}} – The Amazon S3 bucket location of your code.
+   + {{s3BucketOwnerAccountId}} – The AWS account ID of the Amazon S3 bucket owner.
    + {{region}} – The name of the AWS Region. For example, **us-east-1**.
    + {{jobRunnerAccountId}} – The AWS account ID of the member who can run queries and jobs.
    + {{jobRunnerMembershipId}} – The **Membership ID** of the member who can query and run jobs. The **Membership ID** can be found on the **Details** tab of the collaboration. This ensures that AWS Clean Rooms is assuming the role only when this member runs the analysis in this collaboration.
@@ -610,7 +600,7 @@ Your Amazon S3 resources must be in the same AWS Region as the AWS Clean Rooms c
 ## Create a service role to write results of a PySpark job
 <a name="create-role-pyspark-job"></a>
 
-AWS Clean Rooms uses a service role to write the results of a PySpark job to a specified S3 bucket. 
+AWS Clean Rooms uses a service role to write the results of a PySpark job to a specified Amazon S3 bucket. 
 
 **To create a service role to write results of a PySpark job**
 
@@ -651,11 +641,11 @@ AWS Clean Rooms uses a service role to write the results of a PySpark job to a s
 This trust policy references two different AWS account IDs to support a AWS Clean Rooms collaboration with distinct operational roles:  
 **111122223333** - This is the account that contains the membership responsible for running analysis jobs (the "job runner"). This membership executes the computational workloads and needs to assume this role to access processing resources.
 **444455556666** - This is the account that contains the membership with result receiver (RR) responsibilities. This membership is authorized to receive and access the output of analysis jobs, and needs role access to write results to designated locations.
-This configuration enables AWS Clean Rooms scenarios where one party runs the computational analysis while another party receives and manages the results. Both roles require different but complementary permissions through the same execution role. The `aws:SourceArn` condition ensures that only AWS Clean Rooms operations originating from these two specific memberships can assume the role, maintaining security while supporting the distributed job execution and result management workflow.
+This configuration enables AWS Clean Rooms scenarios where one party runs the computational analysis whereas another party receives and manages the results. Both roles require different but complementary permissions through the same execution role. The `aws:SourceArn` condition ensures that only AWS Clean Rooms operations originating from these two specific memberships can assume the role, maintaining security while supporting the distributed job execution and result management workflow.
 
 1. Use the following permissions policy according to the [Creating a role using custom trust policies (console)](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-custom.html) procedure.
 **Note**  
-The following example policy supports the permissions needed to write to Amazon S3. However, you might need to modify this policy depending on how you've set up S3.  
+The following example policy supports the permissions needed to write to Amazon S3. However, you might need to modify this policy depending on how you've set up Amazon S3.  
 Your Amazon S3 resources must be in the same AWS Region as the AWS Clean Rooms collaboration.  
 Keep the `s3:GetBucketLocation` and `s3:ListBucket` permissions on the bucket in addition to `s3:PutObject`. If the role doesn't have `s3:ListBucket`, the job can fail with an Amazon S3 access denied error when it writes results.
 
@@ -729,9 +719,9 @@ Keep the `s3:GetBucketLocation` and `s3:ListBucket` permissions on the bucket in
    + {{jobRunnerMembershipId}} – The **Membership ID** of the member who can query and run jobs. The **Membership ID** can be found on the **Details** tab of the collaboration. This ensures that AWS Clean Rooms is assuming the role only when this member runs the analysis in this collaboration.
    + {{rrAccountId}} – The AWS account ID of the member who can receive results. In the example trust policy, this is 444455556666.
    + {{rrMembershipId}} – The **Membership ID** of the member who can receive results. The **Membership ID** can be found on the **Details** tab of the collaboration. This ensures that AWS Clean Rooms is assuming the role only to write results for this member in this collaboration.
-   + {{bucket}} – The name and location of the S3 bucket.
-   + {{optionalPrefix}} – An optional prefix if you want to save your results under a specific S3 prefix.
-   + {{s3BucketOwnerAccountId}} – The AWS account ID of the S3 bucket owner.
+   + {{bucket}} – The name and location of the Amazon S3 bucket.
+   + {{optionalPrefix}} – An optional prefix if you want to save your results under a specific Amazon S3 prefix.
+   + {{s3BucketOwnerAccountId}} – The AWS account ID of the Amazon S3 bucket owner.
 
 1. Continue to follow the [Creating a role using custom trust policies (console)](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-custom.html) procedure to create the role.
 
@@ -742,7 +732,7 @@ Keep the `s3:GetBucketLocation` and `s3:ListBucket` permissions on the bucket in
 If you are the member who can only receive results (in the console, **Your member abilities** is only **Receive results**), follow this procedure.  
 If you are a member who can both query and receive results (in the console, **Your member abilities** is both **Query** and **Receive results**), you can skip this procedure.
 
-For collaboration members who can only receive results, AWS Clean Rooms uses a service role to write results of the queried data in the collaboration to the specified S3 bucket. 
+For collaboration members who can only receive results, AWS Clean Rooms uses a service role to write results of the queried data in the collaboration to the specified Amazon S3 bucket. 
 
 There are two ways to create this service role:
 + If you have the necessary IAM permissions to create a service role, use the AWS Clean Rooms console to create a service role.
@@ -805,7 +795,7 @@ You or your IAM administrator should follow this procedure only if you don't hav
 
 1. Use the following permissions policy according to the [Creating a role using custom trust policies (console)](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-custom.html) procedure.
 **Note**  
-The following example policy supports the permissions needed to read AWS Glue metadata and its corresponding Amazon S3 data. However, you might need to modify this policy depending on how you've set up your S3 data.  
+The following example policy supports the permissions needed to read AWS Glue metadata and its corresponding Amazon S3 data. However, you might need to modify this policy depending on how you've set up your Amazon S3 data.  
 Your AWS Glue resources and underlying Amazon S3 resources must be in the same AWS Region as the AWS Clean Rooms collaboration.
 
 ------
@@ -857,8 +847,8 @@ Your AWS Glue resources and underlying Amazon S3 resources must be in the same A
    + {{region}} – The name of the AWS Region. For example, **us-east-1**.
    + {{a1b2c3d4-5678-90ab-cdef-EXAMPLEaaaaa}} – The **Membership ID** of the member who can query. The **Membership ID** can be found on the **Details** tab of the collaboration. This ensures that AWS Clean Rooms is assuming the role only when this member runs the analysis in this collaboration.
    + {{arn:aws:cleanrooms:us-east-1:555555555555:membership/a1b2c3d4-5678-90ab-cdef-EXAMPLEaaaaa}} – The single **Membership ARN** of the member who can query. The **Membership ARN** can be found on the **Details** tab of the collaboration. This ensures AWS Clean Rooms is assuming the role only when this member runs the analysis in this collaboration.
-   + {{bucket\_name}} – The **Amazon Resource Name (ARN)** of the S3 bucket. The **Amazon Resource Name (ARN)** can be found on the **Properties** tab of the bucket in Amazon S3.
-   + {{accountId}} – The AWS account ID in which the S3 bucket is located.
+   + {{bucket\_name}} – The **Amazon Resource Name (ARN)** of the Amazon S3 bucket. The **Amazon Resource Name (ARN)** can be found on the **Properties** tab of the bucket in Amazon S3.
+   + {{accountId}} – The AWS account ID in which the Amazon S3 bucket is located.
 
      {{bucket\_name/optional\_key\_prefix}} – The **Amazon Resource Name (ARN)** of the results destination in Amazon S3. The **Amazon Resource Name (ARN)** can be found on the **Properties** tab of the bucket in Amazon S3.
 

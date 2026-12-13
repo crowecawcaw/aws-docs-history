@@ -2,7 +2,7 @@
 
 # Custom analysis rule with differential privacy
 
-In AWS Clean Rooms, the custom analysis rule supports differential privacy. Differential privacy is a mathematically-rigorous framework for data privacy protection that helps you protect your data against re-identification attempts.
+In AWS Clean Rooms, the custom analysis rule supports differential privacy. Differential privacy is a mathematically rigorous framework for data privacy protection that helps you protect your data against re-identification attempts.
 
 Differential privacy supports aggregate analysis such as ad campaign planning, post-ad-campaign measurement, benchmarking in a financial institution consortium, and A/B testing for healthcare research.
 
@@ -65,7 +65,7 @@ query_statement:
 **Note**  
 For differential privacy query structure and syntax, be aware of the following:   
 Sub-queries are not supported. 
-Common Table Expressions (CTEs) should emit the user identifier column if a table or CTE involve data protected by differential privacy. Filters, groupings, and aggregations should be done at the user level.
+Common Table Expressions (CTEs) must emit the user identifier column if a table or CTE involve data protected by differential privacy. Filters, groupings, and aggregations must be done at the user level.
 Final\_select allows COUNT DISTINCT, COUNT, SUM, AVG, and STDDEV aggregate functions.
 
 For more details about which SQL keywords are supported for differential privacy, see [SQL capabilities of AWS Clean Rooms Differential Privacy](dp-sql-capabilities.md).

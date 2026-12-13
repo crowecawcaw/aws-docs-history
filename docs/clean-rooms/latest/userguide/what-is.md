@@ -2,7 +2,7 @@
 
 # What is AWS Clean Rooms?
 
-AWS Clean Rooms helps you and your partners analyze and collaborate on your collective datasets to gain new insights without revealing underlying data to one another. AWS Clean Rooms is a secure collaboration workspace, where you create your own clean rooms in minutes, and analyze your collective datasets with just a few steps. You choose the partners with whom you want to collaborate, select their datasets, and configure privacy-enhancing controls for those partners. 
+AWS Clean Rooms helps you and your partners analyze and collaborate on your collective datasets to gain new insights without revealing underlying data to one another. AWS Clean Rooms is a secure collaboration workspace, where you create your own clean rooms in minutes, and analyze your collective datasets with only a few steps. You choose the partners with whom you want to collaborate, select their datasets, and configure privacy-enhancing controls for those partners. 
 
 With AWS Clean Rooms, you can collaborate with thousands of companies already using AWS. Collaboration doesn't require moving data out of AWS or loading it into another cloud services provider. When you run queries or jobs, AWS Clean Rooms reads data from that data's original location and applies built-in analysis rules to help you maintain control over that data. 
 
@@ -10,8 +10,8 @@ AWS Clean Rooms provides built-in data access controls and audit support control
 + [Analysis rules](analysis-rules.md) to restrict SQL queries and provide output constraints.
 + [Cryptographic Computing for Clean Rooms](crypto-computing.md) to keep data encrypted, even as queries are processed, to comply with stringent data handling policies.
 + [Analysis logs](query-logs.md) to review queries and jobs in AWS Clean Rooms and help support audits.
-+ [Differential privacy](differential-privacy.md) to protect against user-identification attempts. AWS Clean Rooms Differential Privacy is a fully-managed capability that protects the privacy of your users with mathematically-backed techniques and intuitive controls that you can apply in a few steps.
-+ [AWS Clean Rooms ML](machine-learning.md) to allow two parties to identify similar users in their data without the need to share their data with each other. The first party creates and configures a lookalike model from their training data. Then, seed data is brought to the collaboration to create a lookalike segment that resembles the training data.
++ [Differential privacy](differential-privacy.md) to protect against user-identification attempts. AWS Clean Rooms Differential Privacy is a fully managed capability that protects the privacy of your users with mathematically backed techniques and intuitive controls that you can apply in a few steps.
++ [AWS Clean Rooms ML](machine-learning.md) to identify similar users in two parties' data without those parties sharing data with each other. The first party creates and configures a lookalike model from their training data. Then, seed data is brought to the collaboration to create a lookalike segment that resembles the training data.
 
 The following video explains more about AWS Clean Rooms.
 
@@ -30,11 +30,11 @@ If you are a first-time user of AWS Clean Rooms, we recommend that you begin by 
 ## How AWS Clean Rooms works
 <a name="how-it-works"></a>
 
-In AWS Clean Rooms, you create a collaboration and add the AWS accounts that you want to invite, or create a membership to join a collaboration that you've been invited to. You then link the data resources needed for your use case: configured tables for event data, configured models for ML modeling, or ID namespaces for entity resolution. You have the option to create or approve analysis templates to agree in advance on the exact queries and jobs that you want to allow in a collaboration. Finally, you analyze the joint data by running SQL queries or PySpark jobs on the configured tables, performing entity resolution in ID mapping tables, or using ML modeling to generate lookalike audience segments. 
+In AWS Clean Rooms, you create a collaboration and add the AWS accounts that you want to invite, or create a membership to join a collaboration that you've been invited to. You then link the data resources needed for your use case: configured tables for event data, configured models for ML modeling, or ID namespaces for entity resolution. You can create or approve analysis templates to agree in advance on the exact queries and jobs that you want to allow in a collaboration. Finally, you analyze the joint data by running SQL queries or PySpark jobs on the configured tables, performing entity resolution in ID mapping tables, or using ML modeling to generate lookalike audience segments. 
 
 The following diagram shows how AWS Clean Rooms works.
 
-![Diagram explaining how AWS Clean Rooms works](https://docs.aws.amazon.com/clean-rooms/latest/userguide/images/how-it-works.png)
+![Diagram explaining how AWS Clean Rooms works.](https://docs.aws.amazon.com/clean-rooms/latest/userguide/images/how-it-works.png)
 
 
 ## Related services
@@ -52,7 +52,7 @@ The following AWS services are related to AWS Clean Rooms:
 
   [Preparing data tables for queries in AWS Clean Rooms](prepare-data.md)
 
-  [Creating a configured table – Amazon Athena data source](create-config-table-athena.md)
+  [Creating a configured table from an Amazon Athena data source](create-config-table-athena.md)
 
   [What is Amazon Athena?](https://docs.aws.amazon.com/athena/latest/ug/what-is.html) in the *Amazon Athena User Guide*
 + **CloudFormation**
@@ -87,7 +87,7 @@ The following AWS services are related to AWS Clean Rooms:
 
   [Preparing data tables for queries in AWS Clean Rooms](prepare-data.md)
 
-  [Creating a configured table – Amazon S3 data source](create-config-table-s3.md)
+  [Creating a configured table from an Amazon S3 data source](create-config-table-s3.md)
 
   [What is Amazon S3?](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html) in the *Amazon Simple Storage Service User Guide*
 + **AWS Secrets Manager**
@@ -114,7 +114,7 @@ The following third-party services are related to AWS Clean Rooms:
 
   [Preparing data tables for queries in AWS Clean Rooms](prepare-data.md)
 
-  [Creating a configured table – Snowflake data source](create-config-table-snowflake.md)
+  [Creating a configured table from a Snowflake data source](create-config-table-snowflake.md)
 + **Databricks**
 
   Collaboration members can bring data into AWS Clean Rooms from a Databricks table that is shared through Delta Sharing.
@@ -123,14 +123,14 @@ The following third-party services are related to AWS Clean Rooms:
 
   [Preparing data tables in Databricks](prepare-data-databricks.md)
 
-  [Creating a configured table – Databricks data source](create-config-table-databricks.md)
+  [Creating a configured table from a Databricks data source](create-config-table-databricks.md)
 
 ## Accessing AWS Clean Rooms
 <a name="accessing-service"></a>
 
 You can access AWS Clean Rooms through the following options:
 + Directly through the AWS Clean Rooms console at [https://console.aws.amazon.com/cleanrooms/](https://console.aws.amazon.com/cleanrooms/).
-+ Programmatically through the AWS Clean Rooms API. For more information, see the [*AWS Clean Rooms API Reference*](https://docs.aws.amazon.com/clean-rooms/latest/apireference/Welcome.html).
++ Programmatically through the AWS Clean Rooms API. For more information, see the [AWS Clean Rooms API Reference](https://docs.aws.amazon.com/clean-rooms/latest/apireference/Welcome.html).
 
 ## Pricing for AWS Clean Rooms
 <a name="pricing"></a>
@@ -143,10 +143,10 @@ For collaboration members who associated data that is stored in Snowflake, you w
 ## Billing for AWS Clean Rooms
 <a name="billing"></a>
 
-AWS Clean Rooms gives the collaboration creator the ability to designate which member is paying for query or job compute costs in the collaboration. 
+The collaboration creator designates which member pays for query or job compute costs in the collaboration. 
 
-In most cases, the [member who can query](glossary.md#glossary-member-who-can-query) and the [member paying for query compute costs](glossary.md#glossary-member-paying-for-query-compute) are the same. However, if the member who can query and the member paying for query compute costs are different, then, when the member who can query runs queries against their own membership resource, the membership resource of the member paying for query compute costs is billed. 
+In most cases, the [member who can query](glossary.md#glossary-member-who-can-query) and the [member paying for query compute costs](glossary.md#glossary-member-paying-for-query-compute) are the same. However, the member who can query and the member paying for query compute costs might be different. When they are, the member who can query runs queries against their own membership resource. AWS Clean Rooms then bills the membership resource of the member paying for query compute costs. 
 
-The member paying for query compute costs doesn't see any event for queries being run in their CloudTrail Event history because the payer is neither the one running the queries nor the owner of the resource against which the queries are run. However, the payer does see charges generated on their membership resource for all queries run by the member who can run queries in the collaboration.
+The member paying for query compute costs doesn't see any event for queries being run in their CloudTrail Event history. This is because the payer is neither the one running the queries nor the owner of the resource against which the queries are run. However, the payer does see charges generated on their membership resource for all queries run by the member who can run queries in the collaboration.
 
 For more information about how to create a collaboration and configure the member paying for query compute costs, see [Creating a collaboration](create-collaboration.md).

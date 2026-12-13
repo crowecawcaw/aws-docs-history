@@ -2,9 +2,9 @@
 
 # AWS Clean Rooms events detail reference
 
-All events from AWS services have a common set of fields containing metadata about the event, such as the AWS service that is the source of the event, the time the event was generated, the account and region in which the event took place, and others. For definitions of these general fields, see [Event structure](https://docs.aws.amazon.com/eventbridge/latest/ref/overiew-event-structure.html) in the *Amazon EventBridge Events Reference*. 
+All events from AWS services have a common set of fields containing metadata about the event, such as the AWS service that is the source of the event, the time the event was generated, the account and Region in which the event took place, and others. For definitions of these general fields, see [Event structure](https://docs.aws.amazon.com/eventbridge/latest/ref/overiew-event-structure.html) in the *Amazon EventBridge Events Reference*. 
 
-In addition, each event has a `detail` field that contains data specific to that particular event. The reference below defines the detail fields for the various AWS Clean Rooms events.
+In addition, each event has a `detail` field that contains data specific to that particular event. The following reference defines the detail fields for the various AWS Clean Rooms events.
 
 When using EventBridge to select and manage AWS Clean Rooms events, it's useful to keep the following in mind:
 + The `source` field for all events from AWS Clean Rooms is set to `aws.cleanrooms`.
@@ -18,7 +18,7 @@ For information on constructing event patterns that enable rules to match AWS Cl
 ## Analysis Template Created event
 <a name="event-detail-analysis-template-created"></a>
 
-Below are the detail fields for the `Analysis Template Created` event.
+The following are the detail fields for the `Analysis Template Created` event.
 
 ```json
 {
@@ -30,7 +30,7 @@ Below are the detail fields for the `Analysis Template Created` event.
 ## Analysis Template Updated event
 <a name="event-detail-analysis-template-updated"></a>
 
-Below are the detail fields for the `Analysis Template Updated` event.
+The following are the detail fields for the `Analysis Template Updated` event.
 
 ```json
 {
@@ -42,7 +42,7 @@ Below are the detail fields for the `Analysis Template Updated` event.
 ## Analysis Template Deleted event
 <a name="event-detail-analysis-template-deleted"></a>
 
-Below are the detail fields for the `Analysis Template Deleted` event.
+The following are the detail fields for the `Analysis Template Deleted` event.
 
 ```json
 {
@@ -54,7 +54,7 @@ Below are the detail fields for the `Analysis Template Deleted` event.
 ## Collaboration Created event
 <a name="event-detail-collaboration-created"></a>
 
-Below are the detail fields for the `Collaboration Created` event.
+The following are the detail fields for the `Collaboration Created` event.
 
 ```json
 {
@@ -66,7 +66,7 @@ Below are the detail fields for the `Collaboration Created` event.
 ## Collaboration Updated event
 <a name="event-detail-collaboration-updated"></a>
 
-Below are the detail fields for the `Collaboration Updated` event.
+The following are the detail fields for the `Collaboration Updated` event.
 
 ```json
 {
@@ -78,7 +78,7 @@ Below are the detail fields for the `Collaboration Updated` event.
 ## Collaboration Change Request Created event
 <a name="event-detail-collaboration-change-request-created"></a>
 
-Below are the detail fields for the `Collaboration Change Request Created` event.
+The following are the detail fields for the `Collaboration Change Request Created` event.
 
 ```json
 {
@@ -90,7 +90,7 @@ Below are the detail fields for the `Collaboration Change Request Created` event
 ## Collaboration Change Request Approved event
 <a name="event-detail-collaboration-change-request-approved"></a>
 
-Below are the detail fields for the `Collaboration Change Request Approved` event.
+The following are the detail fields for the `Collaboration Change Request Approved` event.
 
 ```json
 {
@@ -102,7 +102,7 @@ Below are the detail fields for the `Collaboration Change Request Approved` even
 ## Collaboration Change Request Cancelled event
 <a name="event-detail-collaboration-change-request-cancelled"></a>
 
-Below are the detail fields for the `Collaboration Change Request Cancelled` event.
+The following are the detail fields for the `Collaboration Change Request Cancelled` event.
 
 ```json
 {
@@ -114,7 +114,7 @@ Below are the detail fields for the `Collaboration Change Request Cancelled` eve
 ## Collaboration Change Request Committed event
 <a name="event-detail-collaboration-change-request-committed"></a>
 
-Below are the detail fields for the `Collaboration Change Request Committed` event.
+The following are the detail fields for the `Collaboration Change Request Committed` event.
 
 ```json
 {
@@ -126,7 +126,7 @@ Below are the detail fields for the `Collaboration Change Request Committed` eve
 ## Configured Table Association Created event
 <a name="event-detail-configured-table-association-created"></a>
 
-Below are the detail fields for the `Configured Table Association Created` event.
+The following are the detail fields for the `Configured Table Association Created` event.
 
 ```json
 {
@@ -138,7 +138,7 @@ Below are the detail fields for the `Configured Table Association Created` event
 ## Configured Table Association Updated event
 <a name="event-detail-configured-table-association-updated"></a>
 
-Below are the detail fields for the `Configured Table Association Updated` event.
+The following are the detail fields for the `Configured Table Association Updated` event.
 
 ```json
 {
@@ -150,7 +150,7 @@ Below are the detail fields for the `Configured Table Association Updated` event
 ## Configured Table Association Deleted event
 <a name="event-detail-configured-table-association-deleted"></a>
 
-Below are the detail fields for the `Configured Table Association Deleted` event.
+The following are the detail fields for the `Configured Table Association Deleted` event.
 
 ```json
 {
@@ -162,7 +162,7 @@ Below are the detail fields for the `Configured Table Association Deleted` event
 ## Configured Table Association Analysis Rule Created event
 <a name="event-detail-configured-table-association-analysis-rule-created"></a>
 
-Below are the detail fields for the `Configured Table Association Analysis Rule Created` event.
+The following are the detail fields for the `Configured Table Association Analysis Rule Created` event.
 
 ```json
 {
@@ -174,7 +174,7 @@ Below are the detail fields for the `Configured Table Association Analysis Rule 
 ## Configured Table Association Analysis Rule Updated event
 <a name="event-detail-configured-table-association-analysis-rule-updated"></a>
 
-Below are the detail fields for the `Configured Table Association Analysis Rule Updated` event.
+The following are the detail fields for the `Configured Table Association Analysis Rule Updated` event.
 
 ```json
 {
@@ -186,7 +186,7 @@ Below are the detail fields for the `Configured Table Association Analysis Rule 
 ## Configured Table Association Analysis Rule Deleted event
 <a name="event-detail-configured-table-association-analysis-rule-deleted"></a>
 
-Below are the detail fields for the `Configured Table Association Analysis Rule Deleted` event.
+The following are the detail fields for the `Configured Table Association Analysis Rule Deleted` event.
 
 ```json
 {
@@ -198,7 +198,7 @@ Below are the detail fields for the `Configured Table Association Analysis Rule 
 ## Id Mapping Table Created event
 <a name="event-detail-id-mapping-table-created"></a>
 
-Below are the detail fields for the `Id Mapping Table Created` event.
+The following are the detail fields for the `Id Mapping Table Created` event.
 
 ```json
 {
@@ -210,7 +210,7 @@ Below are the detail fields for the `Id Mapping Table Created` event.
 ## Id Mapping Table Updated event
 <a name="event-detail-id-mapping-table-updated"></a>
 
-Below are the detail fields for the `Id Mapping Table Updated` event.
+The following are the detail fields for the `Id Mapping Table Updated` event.
 
 ```json
 {
@@ -222,7 +222,7 @@ Below are the detail fields for the `Id Mapping Table Updated` event.
 ## Id Mapping Table Deleted event
 <a name="event-detail-id-mapping-table-deleted"></a>
 
-Below are the detail fields for the `Id Mapping Table Deleted` event.
+The following are the detail fields for the `Id Mapping Table Deleted` event.
 
 ```json
 {
@@ -234,7 +234,7 @@ Below are the detail fields for the `Id Mapping Table Deleted` event.
 ## Id Namespace Association Created event
 <a name="event-detail-id-namespace-association-created"></a>
 
-Below are the detail fields for the `Id Namespace Association Created` event.
+The following are the detail fields for the `Id Namespace Association Created` event.
 
 ```json
 {
@@ -246,7 +246,7 @@ Below are the detail fields for the `Id Namespace Association Created` event.
 ## Id Namespace Association Updated event
 <a name="event-detail-id-namespace-association-updated"></a>
 
-Below are the detail fields for the `Id Namespace Association Updated` event.
+The following are the detail fields for the `Id Namespace Association Updated` event.
 
 ```json
 {
@@ -270,7 +270,7 @@ When a collaboration is deleted, the event is captured in the Id Namespace Assoc
 ## Id Namespace Association Deleted event
 <a name="event-detail-id-namespace-association-deleted"></a>
 
-Below are the detail fields for the `Id Namespace Association Deleted` event.
+The following are the detail fields for the `Id Namespace Association Deleted` event.
 
 ```json
 {
@@ -282,7 +282,7 @@ Below are the detail fields for the `Id Namespace Association Deleted` event.
 ## Invited To Collaboration event
 <a name="event-detail-invited-to-collaboration"></a>
 
-Below are the detail fields for the `Invited To Collaboration` event.
+The following are the detail fields for the `Invited To Collaboration` event.
 
 ```json
 {
@@ -294,7 +294,7 @@ Below are the detail fields for the `Invited To Collaboration` event.
 ## Membership Created event
 <a name="event-detail-membership-created"></a>
 
-Below are the detail fields for the `Membership Created` event.
+The following are the detail fields for the `Membership Created` event.
 
 ```json
 {
@@ -306,7 +306,7 @@ Below are the detail fields for the `Membership Created` event.
 ## Membership Updated event
 <a name="event-detail-membership-updated"></a>
 
-Below are the detail fields for the `Membership Updated` event.
+The following are the detail fields for the `Membership Updated` event.
 
 ```json
 {
@@ -318,7 +318,7 @@ Below are the detail fields for the `Membership Updated` event.
 ## Membership Deleted event
 <a name="event-detail-membership-deleted"></a>
 
-Below are the detail fields for the `Membership Deleted` event.
+The following are the detail fields for the `Membership Deleted` event.
 
 ```json
 {
@@ -330,7 +330,7 @@ Below are the detail fields for the `Membership Deleted` event.
 ## Protected Job Submitted event
 <a name="event-detail-protected-job-submitted"></a>
 
-Below are the detail fields for the `Protected Job Submitted` event.
+The following are the detail fields for the `Protected Job Submitted` event.
 
 ```json
 {
@@ -342,7 +342,7 @@ Below are the detail fields for the `Protected Job Submitted` event.
 ## Protected Job Started event
 <a name="event-detail-protected-job-started"></a>
 
-Below are the detail fields for the `Protected Job Started` event.
+The following are the detail fields for the `Protected Job Started` event.
 
 ```json
 {
@@ -354,7 +354,7 @@ Below are the detail fields for the `Protected Job Started` event.
 ## Protected Job Cancelling event
 <a name="event-detail-protected-job-cancelling"></a>
 
-Below are the detail fields for the `Protected Job Cancelling` event.
+The following are the detail fields for the `Protected Job Cancelling` event.
 
 ```json
 {
@@ -366,7 +366,7 @@ Below are the detail fields for the `Protected Job Cancelling` event.
 ## Protected Job Cancelled event
 <a name="event-detail-protected-job-cancelled"></a>
 
-Below are the detail fields for the `Protected Job Cancelled` event.
+The following are the detail fields for the `Protected Job Cancelled` event.
 
 ```json
 {
@@ -378,7 +378,7 @@ Below are the detail fields for the `Protected Job Cancelled` event.
 ## Protected Job Succeeded event
 <a name="event-detail-protected-job-succeeded"></a>
 
-Below are the detail fields for the `Protected Job Succeeded` event.
+The following are the detail fields for the `Protected Job Succeeded` event.
 
 ```json
 {
@@ -390,7 +390,7 @@ Below are the detail fields for the `Protected Job Succeeded` event.
 ## Protected Job Failed event
 <a name="event-detail-protected-job-failed"></a>
 
-Below are the detail fields for the `Protected Job Failed` event.
+The following are the detail fields for the `Protected Job Failed` event.
 
 ```json
 {
@@ -402,7 +402,7 @@ Below are the detail fields for the `Protected Job Failed` event.
 ## Protected Query Submitted event
 <a name="event-detail-protected-query-submitted"></a>
 
-Below are the detail fields for the `Protected Query Submitted` event.
+The following are the detail fields for the `Protected Query Submitted` event.
 
 ```json
 {
@@ -414,7 +414,7 @@ Below are the detail fields for the `Protected Query Submitted` event.
 ## Protected Query Started event
 <a name="event-detail-protected-query-started"></a>
 
-Below are the detail fields for the `Protected Query Started` event.
+The following are the detail fields for the `Protected Query Started` event.
 
 ```json
 {
@@ -426,7 +426,7 @@ Below are the detail fields for the `Protected Query Started` event.
 ## Protected Query Cancelling event
 <a name="event-detail-protected-query-cancelling"></a>
 
-Below are the detail fields for the `Protected Query Cancelling` event.
+The following are the detail fields for the `Protected Query Cancelling` event.
 
 ```json
 {
@@ -438,7 +438,7 @@ Below are the detail fields for the `Protected Query Cancelling` event.
 ## Protected Query Cancelled event
 <a name="event-detail-protected-query-cancelled"></a>
 
-Below are the detail fields for the `Protected Query Cancelled` event.
+The following are the detail fields for the `Protected Query Cancelled` event.
 
 ```json
 {
@@ -450,7 +450,7 @@ Below are the detail fields for the `Protected Query Cancelled` event.
 ## Protected Query Succeeded event
 <a name="event-detail-protected-query-succeeded"></a>
 
-Below are the detail fields for the `Protected Query Succeeded` event.
+The following are the detail fields for the `Protected Query Succeeded` event.
 
 ```json
 {
@@ -462,7 +462,7 @@ Below are the detail fields for the `Protected Query Succeeded` event.
 ## Protected Query Failed event
 <a name="event-detail-protected-query-failed"></a>
 
-Below are the detail fields for the `Protected Query Failed` event.
+The following are the detail fields for the `Protected Query Failed` event.
 
 ```json
 {
@@ -474,7 +474,7 @@ Below are the detail fields for the `Protected Query Failed` event.
 ## Protected Query Timed Out event
 <a name="event-detail-protected-query-timed-out"></a>
 
-Below are the detail fields for the `Protected Query Timed Out` event.
+The following are the detail fields for the `Protected Query Timed Out` event.
 
 ```json
 {

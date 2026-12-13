@@ -22,6 +22,6 @@ Deleting an ID mapping table also causes all dependent intermediate tables (and 
 
 1. On the ID mapping table details page, scroll down to view the **ID mapping tables**.
 
-1. Choose and ID mapping table, and then choose **Delete**.
+1. Choose an ID mapping table, and then choose **Delete**.
 
-1. If you’re certain that you want to delete the ID mapping table, choose **Delete**.
+1. If you're certain that you want to delete the ID mapping table, choose **Delete**.

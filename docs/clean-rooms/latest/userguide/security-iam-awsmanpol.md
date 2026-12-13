@@ -17,7 +17,8 @@ You can attach `AWSCleanRoomsReadOnlyAccess` to your IAM principals.
 
 This policy grants read-only permissions to resources and metadata in an `AWSCleanRoomsReadOnlyAccess` collaboration.
 
-**Permissions details**
+### Permissions details
+<a name="security-iam-awsmanpol-readonly-permissions"></a>
 
 This policy includes the following permissions:
 + `CleanRoomsRead` – Allows principals read-only access to the service.
@@ -34,7 +35,8 @@ You can attach `AWSCleanRoomsFullAccess` to your IAM principals.
 
 This policy grants administrative permissions that allow full access (read, write, and update) to resources and metadata in an AWS Clean Rooms collaboration. This policy includes access to perform queries.
 
-**Permissions details**
+### Permissions details
+<a name="security-iam-awsmanpol-fullaccess-permissions"></a>
 
 This policy includes the following permissions:
 + `CleanRoomsAccess` – Grants full access to all actions on all resources for AWS Clean Rooms.
@@ -44,10 +46,10 @@ This policy includes the following permissions:
 + `ListPoliciesToInspectServiceRolePolicy` – Allows principals to see the service role and corresponding policy in IAM.
 + `GetPolicyToInspectServiceRolePolicy` – Allows principals to see the service role and corresponding policy in IAM.
 + `ConsoleDisplayTables` – Allows principals read-only access to the AWS Glue metadata needed to show data about the underlying AWS Glue tables on the console.
-+ `ConsolePickQueryResultsBucketListAll` – Allows principals to choose an Amazon S3 bucket from a list of all available S3 buckets into which their query results are written.
-+ `SetQueryResultsBucket` – Allows principals to choose an S3 bucket into which their query results are written.
-+ `ConsoleDisplayQueryResults` – Allows principals to show the query results to the customer, read from the S3 bucket. 
-+ `WriteQueryResults` – Allows principals to write the query results into a customer-owned S3 bucket.
++ `ConsolePickQueryResultsBucketListAll` – Allows principals to choose an Amazon S3 bucket from a list of all available Amazon S3 buckets into which their query results are written.
++ `SetQueryResultsBucket` – Allows principals to choose an Amazon S3 bucket into which their query results are written.
++ `ConsoleDisplayQueryResults` – Allows principals to show the query results to the customer, read from the Amazon S3 bucket. 
++ `WriteQueryResults` – Allows principals to write the query results into a customer-owned Amazon S3 bucket.
 + `EstablishLogDeliveries` – Allows principals to deliver query logs to a customer's Amazon CloudWatch Logs log group.
 + `SetupLogGroupsDescribe` – Allows principals to use the Amazon CloudWatch Logs log group creation process. 
 + `SetupLogGroupsCreate` – Allows principals to create an Amazon CloudWatch Logs log group.
@@ -64,7 +66,8 @@ You can attach `AWSCleanRoomsFullAccessNoQuerying` to your IAM principals.
 
 This policy grants administrative permissions that allow full access (read, write, and update) to resources and metadata in an AWS Clean Rooms collaboration. This policy excludes access to perform queries.
 
-**Permissions details**
+### Permissions details
+<a name="security-iam-awsmanpol-fullaccess-noquery-permissions"></a>
 
 This policy includes the following permissions:
 + `CleanRoomsAccess` – Grants full access to all actions on all resources for AWS Clean Rooms, except for querying in collaborations.
@@ -109,13 +112,14 @@ For a JSON listing of the policy details, see [AWSCleanRoomsMLReadOnlyAccess](ht
 
 You can attach `AWSCleanRoomsMLFullAcces` to your IAM principals. This policy grants administrative permissions that allow full access (read, write, and update) to resources and metadata needed by Clean Rooms ML.
 
-**Permissions details**
+### Permissions details
+<a name="ml-full-access-permissions"></a>
 
 This policy includes the following permissions:
 + `CleanRoomsMLFullAccess` – Grants access to all Clean Rooms ML actions.
 + `PassServiceRole` – Grants access to pass a service role to only the service (`PassedToService` condition) that has "cleanrooms-ml" in its name.
 + `CleanRoomsConsoleNavigation` – Grants access to view the screens of the AWS Clean Rooms console.
-+ `CollaborationMembershipCheck` – When you start an audience generation (lookalike segment) job within a collaboration, the Clean Rooms ML service calls `ListMembers` to check that the collaboration is valid, the caller is an active member, and the configured audience model owner is an active member. This permission is always required; the console navigation SID is only required for console users.
++ `CollaborationMembershipCheck` – When you start an audience generation (lookalike segment) job within a collaboration, the Clean Rooms ML service calls `ListMembers` to check that the collaboration is valid, the caller is an active member, and the configured audience model owner is an active member. This permission is always required. The console navigation SID is only required for console users.
 + `PassCleanRoomsResources` – Grants access to pass specified AWS Clean Rooms resources.
 + `AssociateModels` – Allows principals to associate a Clean Rooms ML model with your collaboration.
 + `TagAssociations` – Allows principals to add tags to the association between a lookalike model and a collaboration.
@@ -141,7 +145,7 @@ View details about updates to AWS managed policies for AWS Clean Rooms since thi
 | [AWSCleanRoomsFullAccessNoQuerying](#security-iam-awsmanpol-fullaccess-noquery)– Update to existing policy | Added cleanrooms:UpdateConfiguredTableAllowedColumns and cleanrooms:UpdateConfiguredTableReference to CleanRoomsAccess.  | July 29, 2025 | 
 | [AWSCleanRoomsMLReadOnlyAccess](#ml-read-only) – Update to existing policy | Added PassCleanRoomsResources to AWSCleanRoomsMLReadOnlyAccess. Added PassCleanRoomsResources and ConsoleDescribeECRRepositories to AWSCleanRoomsMLFullAccess. | January 10, 2025 | 
 | [AWSCleanRoomsFullAccessNoQuerying](#security-iam-awsmanpol-fullaccess-noquery) – Update to existing policy | Added cleanrooms:BatchGetSchemaAnalysisRule to CleanRoomsAccess. | May 13, 2024 | 
-| [AWSCleanRoomsFullAccess](#security-iam-awsmanpol-fullaccess) – Update to existing policy | Updated the Statement ID in AWSCleanRoomsFullAccess from ConsolePickQueryResultsBucket to SetQueryResultsBucket in this policy to better represent the permissions since the permissions are needed for setting the query results bucket both with and without the console. | March 21, 2024 | 
+| [AWSCleanRoomsFullAccess](#security-iam-awsmanpol-fullaccess) – Update to existing policy | Updated the Statement ID in AWSCleanRoomsFullAccess from ConsolePickQueryResultsBucket to SetQueryResultsBucket in this policy to better represent the permissions. These permissions are needed for setting the query results bucket both with and without the console. | March 21, 2024 | 
 | [AWSCleanRoomsMLReadOnlyAccess](#ml-read-only) – New policy<br />[AWSCleanRoomsMLFullAccess](#ml-full-access) – New policy | Added AWSCleanRoomsMLReadOnlyAccess and AWSCleanRoomsMLFullAccess to support AWS Clean Rooms ML. | November 29, 2023 | 
 | [AWSCleanRoomsFullAccessNoQuerying](#security-iam-awsmanpol-fullaccess-noquery) – Update to existing policy | Added cleanrooms:CreateAnalysisTemplate, cleanrooms:GetAnalysisTemplate, cleanrooms:UpdateAnalysisTemplate, cleanrooms:DeleteAnalysisTemplate, cleanrooms:ListAnalysisTemplates, cleanrooms:GetCollaborationAnalysisTemplate, cleanrooms:BatchGetCollaborationAnalysisTemplate, and cleanrooms:ListCollaborationAnalysisTemplates to CleanRoomsAccess to enable the new analysis templates feature. | July 31, 2023 | 
 | [AWSCleanRoomsFullAccessNoQuerying](#security-iam-awsmanpol-fullaccess-noquery) – Update to existing policy | Added cleanrooms:ListTagsForResource, cleanrooms:UntagResource, and cleanrooms:TagResource to CleanRoomsAccess to enable resource tagging. | March 21, 2023 | 

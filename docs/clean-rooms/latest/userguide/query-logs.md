@@ -18,8 +18,8 @@ The following table describes the fields included in analysis logs.
 | `eventId` | Always delivered | The unique identifier for the analysis run. For queries, this is the same as the `protectedQueryID`. For jobs, this is the same as the `protectedJobID`. | 
 | `eventTimestamp` | Always delivered | The time the analysis ran. | 
 | `collaborationId` | Always delivered | The unique identifier for the collaboration. | 
-| `logStage` | Always delivered | Indicates whether the log is from submission validation (SUBMISSION) or terminal completion (TERMINATION). | 
-| `analysisCategory` | Always delivered | The type of analysis: SQL (for queries) or PYSPARK (for jobs). | 
+| `logStage` | Always delivered | Indicates whether the log is from submission validation (`SUBMISSION`) or terminal completion (`TERMINATION`). | 
+| `analysisCategory` | Always delivered | The type of analysis: `SQL` (for queries) or `PYSPARK` (for jobs). | 
 | `analysisCategoryVersion` | Always delivered | The version of the analysis category (for example, 1.0). | 
 | `schemaName` | An analysis runs | The name of the configured table association referenced in the analysis. | 
 | `configuredTableId` | An analysis runs | The unique identifier for the configured table referenced in the analysis. | 
@@ -58,7 +58,11 @@ The following table describes the fields included in analysis logs.
 
 You don't need to perform any actions outside of AWS Clean Rooms to set up query logs and job logs. AWS Clean Rooms creates log groups for collaborations after each collaboration member [creates a membership](create-membership.md).
 
-Members who can query, members who can run queries and jobs, members who can receive results, and members whose configured tables are referenced in the query receive an analysis log.
+The following members receive an analysis log:
++ Members who can query
++ Members who can run queries and jobs
++ Members who can receive results
++ Members whose configured tables are referenced in the query
 
 The member who can query and member who can receive results receive query logs for each configured table that is referenced in the query. If they don't own the configured table, they can't view the configured table ID (`configuredTableId`).
 
@@ -88,7 +92,7 @@ For more information about Amazon CloudWatch Logs, see the [Amazon CloudWatch Lo
 ## Recommended actions for query and job logs
 <a name="using-query-logs"></a>
 
-We recommend that members periodically take the following actions: 
+Consider periodically taking the following actions: 
 + To verify that the queries and jobs match the use cases or queries that were agreed upon for the collaboration, review the queries and jobs that are run in the collaboration.
 
   For more information about how to view recent queries, see [Viewing recent queries](https://docs.aws.amazon.com/clean-rooms/latest/userguide/query-data.html#view-queries-console).

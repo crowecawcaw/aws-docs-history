@@ -9,9 +9,6 @@ The following image shows associating the configured model algorithm as the last
 ![An overview of how to contribute a custom ML model.](https://docs.aws.amazon.com/clean-rooms/latest/userguide/images/bringMLModelCollaboration.png)
 
 
-------
-#### [ Console ]
-
 **Note**  
 After the model algorithm is associated, it can't be edited. To make changes, you can delete the associated model algorithm and associate a new one.
 
@@ -50,9 +47,9 @@ After the model algorithm is associated, it can't be edited. To make changes, yo
    1. Under **Error summaries**, select one or more **Account IDs** from the dropdown list.
 
    1. (Optional) Select one or more **Entities to redact** to specify which entities will be redacted from the error log or error summaries.
-      + **PII** – redact Personally Identifiable Information 
-      + **Numbers** – redact numbers
-      + **Custom** – redact based on the custom redaction pattern
+      + **PII** – Redact Personally Identifiable Information
+      + **Numbers** – Redact numbers
+      + **Custom** – Redact based on the custom redaction pattern
 
       1. If you chose **Custom** in the previous step, enter a **Custom redaction pattern**. This logs information that matches this pattern.
 
@@ -60,9 +57,9 @@ After the model algorithm is associated, it can't be edited. To make changes, yo
 
 1. (Optional) If you want to configure trained model metrics, under **Trained model metrics configuration**, select a **Noise level** from the dropdown list.
 
-   You can choose **None**, **Low**, **Medium** and **High**.
-**Note**  
-For more information about the noise level, see [Receiving model logs and metrics](https://docs.aws.amazon.com/clean-rooms/latest/userguide/custom-model-logs.html).
+   You can choose **None**, **Low**, **Medium**, and **High**.
+
+   For more information about the noise level, see [Receiving model logs and metrics](https://docs.aws.amazon.com/clean-rooms/latest/userguide/custom-model-logs.html).
 
 1. (Optional) If you want to set the maximum artifacts size, under **Artifacts configuration**, enter the **Max artifacts size value**. The value must be between 0.01 and 10.
 
@@ -70,112 +67,106 @@ For more information about the noise level, see [Receiving model logs and metric
 
 1. Choose **Associate**.
 
-------
-#### [ API ]
-
 **To associate a custom ML model algorithm (API)**
 
-Run the following code with your specific parameters.
+1. Run the following code with your specific parameters.
 
-You also provide a privacy policy that defines who has access to the different logs, allows customers to define regex, and how much data can be exported from the training model outputs or inference results.
+   You also provide a privacy policy that defines who has access to the different logs, allows customers to define regex, and how much data can be exported from the training model outputs or inference results.
+
+   Configured model algorithm associations are immutable.
+
+   ```
+   import boto3 
+   acr_ml_client= boto3.client('cleanroomsml')
+   
+   acr_ml_client.create_configured_model_algorithm_association(
+       name='{{configured_model_algorithm_association_name}}',
+       description='{{purpose of the association}}',
+       configuredModelAlgorithmArn='arn:aws:cleanrooms-ml:{{region}}:{{account}}:{{membership}}/membershipIdentifier/{{configured-model-algorithm}}/{{identifier}}',
+       privacyConfiguration={
+           "policies": {
+               "trainedModelExports": {
+                   "filesToExport": ['{{files to export}}'],
+                   "containerLogs": [
+                       {
+                           "allowedAccountIds": ['{{member_account_id}}'],
+                           "filterPattern": ['{{filter pattern}}'],
+                           "logRedactionConfiguration": {
+                               "entitiesToRedact": [
+                                   '{{ALL_PERSONALLY_IDENTIFIABLE_INFORMATION}}',
+                                   '{{NUMBERS}}',
+                                   '{{CUSTOM}}'
+                               ],
+                               "customEntityConfig": {
+                                   "customDataIdentifiers": [
+                                       '{{custom_regex_1}}',
+                                       '{{custom_regex_2}}'
+                                   ] 
+                               } 
+                           } 
+                       }
+                   ],
+                   "containerMetrics": {
+                       "noiseLevel": '{{noise value}}'
+                   },
+                   "maxArtifactSize": {
+                       "unit": '{{unit}}',
+                       "value": '{{number}}'
+                   }
+               },
+               "trainedModelInferenceJobs": {
+                   "containerLogs": [
+                       {
+                           "allowedAccountIds": ['{{member_account_id}}'],
+                           "filterPattern": ['{{filter pattern}}'],     
+                           "logRedactionConfiguration": {
+                               "entitiesToRedact": [
+                                   '{{ALL_PERSONALLY_IDENTIFIABLE_INFORMATION}}',
+                                   '{{NUMBERS}}',
+                                   '{{CUSTOM}}'
+                               ],
+                               "customEntityConfig": {
+                                   "customDataIdentifiers": [
+                                       '{{custom_regex_1}}',
+                                       '{{custom_regex_2}}'
+                                   ] 
+                               }
+                           }
+                       }
+                   ],
+                   "maxOutputSize": {
+                       "unit": '{{unit}}',
+                       "value": '{{number}}'
+                   }
+               }
+           }
+       },
+       tags={
+           '{{tag}}': '{{tag}}'
+       }
+   )
+   ```
+
+1. After the configured model algorithm is associated to the collaboration, training data providers must add a collaboration analysis rule to their table. This rule allows the configured model algorithm association to access their configured table. Before adding the rule, training data providers should review the association's privacy configuration, including the metrics noise level that the model author set. For more information, see [Receiving model logs and metrics](https://docs.aws.amazon.com/clean-rooms/latest/userguide/custom-model-logs.html). All contributing training data providers must run the following code:
+
+   ```
+   import boto3 
+   acr_client= boto3.client('cleanrooms')
+   
+   acr_client.create_configured_table_association_analysis_rule(
+       membershipIdentifier= '{{membership_id}}',
+       configuredTableAssociationIdentifier= '{{configured_table_association_id}}',
+       analysisRuleType= 'CUSTOM',
+       analysisRulePolicy = {
+           'v1': {
+               'custom': {
+                   'allowedAdditionalAnalyses': ['arn:aws:cleanrooms-ml:{{region}}:*:{{membership}}/*/configured-model-algorithm-association/*''],
+                   'allowedResultReceivers': []
+               }
+           }
+       }
+   )
+   ```
 
 **Note**  
-Configured model algorithm associations are immutable.
-
-```
-import boto3 
-acr_ml_client= boto3.client('cleanroomsml')
-
-acr_ml_client.create_configured_model_algorithm_association(
-    name='{{configured_model_algorithm_association_name}}',
-    description='{{purpose of the association}}',
-    configuredModelAlgorithmArn='arn:aws:cleanrooms-ml:{{region}}:{{account}}:{{membership}}/membershipIdentifier/{{configured-model-algorithm}}/{{identifier}}',
-    privacyConfiguration={
-        "policies": {
-            "trainedModelExports": {
-                "filesToExport": ['{{files to export}}'],
-                "containerLogs": [
-                    {
-                        "allowedAccountIds": ['{{member_account_id}}'],
-                        "filterPattern": ['{{filter pattern}}'],
-                        "logRedactionConfiguration": {
-                            "entitiesToRedact": [
-                                '{{ALL_PERSONALLY_IDENTIFIABLE_INFORMATION}}',
-                                '{{NUMBERS}}',
-                                '{{CUSTOM}}'
-                            ],
-                            "customEntityConfig": {
-                                "customDataIdentifiers": [
-                                    '{{custom_regex_1}}',
-                                    '{{custom_regex_2}}'
-                                ] 
-                            } 
-                        } 
-                    }
-                ],
-                "containerMetrics": {
-                    "noiseLevel": '{{noise value}}'
-                },
-                "maxArtifactSize": {
-                    "unit": '{{unit}}',
-                    "value": '{{number}}'
-                }
-            },
-            "trainedModelInferenceJobs": {
-                "containerLogs": [
-                    {
-                        "allowedAccountIds": ['{{member_account_id}}'],
-                        "filterPattern": ['{{filter pattern}}'],     
-                        "logRedactionConfiguration": {
-                            "entitiesToRedact": [
-                                '{{ALL_PERSONALLY_IDENTIFIABLE_INFORMATION}}',
-                                '{{NUMBERS}}',
-                                '{{CUSTOM}}'
-                            ],
-                            "customEntityConfig": {
-                                "customDataIdentifiers": [
-                                    '{{custom_regex_1}}',
-                                    '{{custom_regex_2}}'
-                                ] 
-                            }
-                        }
-                    }
-                ],
-                "maxOutputSize": {
-                    "unit": '{{unit}}',
-                    "value": '{{number}}'
-                }
-            }
-        }
-    },
-    tags={
-        '{{tag}}': '{{tag}}'
-    }
-)
-```
-
-After the configured model algorithm is associated to the collaboration, training data providers must add a collaboration analysis rule to their table. This rule allows the configured model algorithm association to access their configured table. Before adding the rule, training data providers should review the association's privacy configuration, including the metrics noise level that the model author set. For more information, see [Receiving model logs and metrics](https://docs.aws.amazon.com/clean-rooms/latest/userguide/custom-model-logs.html). All contributing training data providers must run the following code:
-
-```
-import boto3 
-acr_client= boto3.client('cleanrooms')
-
-acr_client.create_configured_table_association_analysis_rule(
-    membershipIdentifier= '{{membership_id}}',
-    configuredTableAssociationIdentifier= '{{configured_table_association_id}}',
-    analysisRuleType= 'CUSTOM',
-    analysisRulePolicy = {
-        'v1': {
-            'custom': {
-                'allowedAdditionalAnalyses': ['arn:aws:cleanrooms-ml:{{region}}:*:{{membership}}/*/configured-model-algorithm-association/*''],
-                'allowedResultReceivers': []
-            }
-        }
-    }
-)
-```
-
-**Note**  
-Because configured model algorithm associations are immutable, we recommend that training data providers who wants to allowlist models for use to use wild cards in `allowedAdditionalAnalyses` during the first few iterations of custom model configuration. This allows model providers to iterate on their code without requiring other training providers to re-associate before training their updated model code with data.
-
-------
+Because configured model algorithm associations are immutable, we recommend that training data providers who want to allowlist models use wildcards in `allowedAdditionalAnalyses` during the first few iterations of custom model configuration. This allows model providers to iterate on their code without requiring other training providers to re-associate before training their updated model code with data.

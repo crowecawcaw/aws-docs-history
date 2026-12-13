@@ -9,10 +9,10 @@ AWS Clean Rooms supports the following types of analysis rules:
 + [List analysis rule](analysis-rules-list.md)
 + [Custom analysis rule in AWS Clean Rooms](analysis-rules-custom.md)
 
-There can be only one analysis rule per configured table. You can configure the analysis rule any time before you associate your configured tables with the collaboration.
+There can be only one analysis rule for each configured table. You can configure the analysis rule any time before you associate your configured tables with the collaboration.
 
 **Important**  
-If you are using Cryptographic Computing for Clean Rooms and have encrypted data tables in the collaboration, the analysis rule you add to the encrypted configured table should be consistent with how the data was encrypted. For example, if you encrypted the data for SELECT (aggregation analysis rule), you shouldn't add the analysis rule for JOIN (list analysis rule).
+If you are using Cryptographic Computing for Clean Rooms and have encrypted data tables in the collaboration, the analysis rule you add to the encrypted configured table should be consistent with how the data was encrypted. For example, if you encrypted the data for SELECT (aggregation analysis rule), avoid adding the analysis rule for JOIN (list analysis rule).
 
 **Topics**
 + [Adding an aggregation analysis rule to a table (guided flow)](#add-agg-analysis-rule-console-wizard)
@@ -64,12 +64,12 @@ At least one aggregate function is required.
 
 1. For **Join controls**, 
 
-   1. Choose one option for **Allow table to be queried by itself**:
+   1. Choose one option for **Allow table to be queried by itself**.
 
 
 <table>
 <thead>
-  <tr><th>If you choose...</th><th>Then ...</th></tr>
+  <tr><th>If you choose</th><th>Then</th></tr>
 </thead>
 <tbody>
   <tr><td><b>No, only overlap can be queried</b></td><td>The table can be queried only when joined to a table owned by the member who can query. </td></tr>
@@ -87,7 +87,7 @@ At least one aggregate function is required.
 
 <table>
 <thead>
-  <tr><th>If you choose...</th><th>Then ...</th></tr>
+  <tr><th>If you choose</th><th>Then</th></tr>
 </thead>
 <tbody>
   <tr><td><b>AND</b></td><td>You can include <code>AND</code> in the <code>INNER JOIN</code> match conditions to join one column to another column between tables.</td></tr>
@@ -98,14 +98,14 @@ At least one aggregate function is required.
 
 1. *(Optional)* For **Dimension controls**, in the **Specify dimension columns** dropdown, choose which columns you want to allow to be used in the SELECT statement, and the WHERE, GROUP BY, and ORDER BY parts of the query.
 **Note**  
-Aggregate function or join columns can’t be used as **Dimension** columns.
+Aggregate function or join columns can't be used as **Dimension** columns.
 
 1. For **Scalar functions**, choose one option for **Which scalar functions do you want to allow?**
 
 
 <table>
 <thead>
-  <tr><th>If you choose...</th><th>Then ...</th></tr>
+  <tr><th>If you choose</th><th>Then</th></tr>
 </thead>
 <tbody>
   <tr><td><b>All currently supported by AWS Clean Rooms</b></td><td>You allow all scalar functions currently supported by AWS Clean Rooms.<ul><li> You can choose <b>View list</b> to see the entire list of <b>Scalar functions supported in AWS Clean Rooms</b>. </li></ul></td></tr>
@@ -138,7 +138,7 @@ Aggregate function or join columns can’t be used as **Dimension** columns.
 </thead>
 <tbody>
   <tr><td>Allow only direct queries on this table. Deny additional analyses from being run on query results. The table can only be used for direct querying.</td><td><b>Not allowed</b></td></tr>
-  <tr><td>Allow but don’t require both direct queries and additional analyses on this table.</td><td><b>Allowed</b></td></tr>
+  <tr><td>Allow but don't require both direct queries and additional analyses on this table.</td><td><b>Allowed</b></td></tr>
   <tr><td>Require that the table can only be used in direct queries that are processed with one of the required additional analyses. Direct queries on this table must be further processed before they can be returned.</td><td><b>Required</b></td></tr>
 </tbody>
 </table>
@@ -146,9 +146,9 @@ Aggregate function or join columns can’t be used as **Dimension** columns.
 
 1. Choose **Next**.
 
-1. Under **Step 4: Review and configure**, review the selections you’ve made for the previous steps, edit if necessary, and then choose **Configure analysis rule**.
+1. Under **Step 4: Review and configure**, review the selections you've made for the previous steps, edit if necessary, and then choose **Configure analysis rule**.
 
-You see a confirmation message that you’ve successfully configured an aggregation analysis rule to the table.
+You see a confirmation message that you've successfully configured an aggregation analysis rule to the table.
 
 ## Adding a list analysis rule to a table (guided flow)
 <a name="add-list-analysis-rule-console-wizard"></a>
@@ -183,7 +183,7 @@ Configured tables using non-S3 data sources only support [custom analysis rules]
 
 <table>
 <thead>
-  <tr><th>If you choose...</th><th>Then ...</th></tr>
+  <tr><th>If you choose</th><th>Then</th></tr>
 </thead>
 <tbody>
   <tr><td><b>AND</b></td><td>You can include <code>AND</code> in the <code>INNER JOIN</code> match conditions to join one column to another column between tables.</td></tr>
@@ -205,15 +205,15 @@ Configured tables using non-S3 data sources only support [custom analysis rules]
 </thead>
 <tbody>
   <tr><td>Allow only direct queries on this table. Deny additional analyses from being run on query results. The table can only be used for direct querying.</td><td><b>Not allowed</b></td></tr>
-  <tr><td>Allow but don’t require both direct queries and additional analyses on this table.</td><td><b>Allowed</b></td></tr>
+  <tr><td>Allow but don't require both direct queries and additional analyses on this table.</td><td><b>Allowed</b></td></tr>
   <tr><td>Require that the table can only be used in direct queries that are processed with one of the required additional analyses. Direct queries on this table must be further processed before they can be returned.</td><td><b>Required</b></td></tr>
 </tbody>
 </table>
 
 
-1. Under **Step 4: Review and configure**, review the selections you’ve made for the previous steps, edit if necessary, and then choose **Configure analysis rule**.
+1. Under **Step 4: Review and configure**, review the selections you've made for the previous steps, edit if necessary, and then choose **Configure analysis rule**.
 
-You see a confirmation message that you’ve successfully configured a list analysis rule for the table.
+You see a confirmation message that you've successfully configured a list analysis rule for the table.
 
 ## Adding a custom analysis rule to a table (guided flow)
 <a name="add-custom-analysis-rule-wizard"></a>
@@ -280,7 +280,7 @@ This procedure describes the process of adding the custom analysis rule to your 
 </thead>
 <tbody>
   <tr><td> <ul><li> Allow only direct queries on this table.  </li><li> Deny additional analyses from being run on query results.  </li><li> The table can only be used for direct querying. </li></ul> </td><td><b>Not allowed</b></td></tr>
-  <tr><td>Allow but don’t require both direct queries and additional analyses on this table.</td><td><b>Allow</b></td></tr>
+  <tr><td>Allow but don't require both direct queries and additional analyses on this table.</td><td><b>Allow</b></td></tr>
   <tr><td> <ul><li> Require that the table can only be used in direct queries that are processed with one of the required additional analyses.  </li><li> Direct queries on this table must be further processed before they can be returned. </li></ul> </td><td><b>Required</b></td></tr>
 </tbody>
 </table>
@@ -308,9 +308,9 @@ AWS Clean Rooms Differential Privacy is only available for collaborations where 
 </table>
 
 
-1. Under **Step 5: Review and configure**, review the selections you’ve made for the previous steps, edit if necessary, and then choose **Configure analysis rule**.
+1. Under **Step 5: Review and configure**, review the selections you've made for the previous steps, edit if necessary, and then choose **Configure analysis rule**.
 
-You see a confirmation message that you’ve successfully configured a custom analysis rule for the table.
+You see a confirmation message that you've successfully configured a custom analysis rule for the table.
 
 ## Adding analysis rule to a table (JSON editor)
 <a name="add-analysis-rule-console-json-editor"></a>
@@ -339,7 +339,7 @@ Configured tables using non-S3 data sources only support [custom analysis rules]
 
 <table>
 <thead>
-  <tr><th>If you choose...</th><th>Then ...</th></tr>
+  <tr><th>If you choose</th><th>Then</th></tr>
 </thead>
 <tbody>
   <tr><td><b>Insert template</b></td><td><ol><li> Specify the parameters for the selected analysis rule in the <b>Analysis rule definition</b>.  </li><li> You can press <b>Ctrl</b> + <b>Spacebar</b> to enable auto-complete. </li></ol>For more information about aggregation analysis rule parameters, see <a href="analysis-rules-aggregation.md#agg-query-controls">Aggregation analysis rule - query controls</a>.<br />For more information about list analysis rule parameters, see <a href="analysis-rules-list.md#parameters-list-query-controls">List analysis rule - query controls</a>.</td></tr>
@@ -350,9 +350,9 @@ Configured tables using non-S3 data sources only support [custom analysis rules]
 
 1. Choose **Next**.
 
-1. Under **Step 3: Review and configure**, review the selections you’ve made for the previous steps, edit if necessary, and then choose **Configure analysis rule**.
+1. Under **Step 3: Review and configure**, review the selections you've made for the previous steps, edit if necessary, and then choose **Configure analysis rule**.
 
-You receive a confirmation message that you’ve successfully configured an analysis rule for the table.
+You receive a confirmation message that you've successfully configured an analysis rule for the table.
 
 ## Next steps
 <a name="add-analysis-rule-next-step"></a>

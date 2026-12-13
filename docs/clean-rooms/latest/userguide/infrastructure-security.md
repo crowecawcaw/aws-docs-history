@@ -11,10 +11,10 @@ You use AWS published API calls to access AWS Clean Rooms through the network. C
 ## Network security
 <a name="network-security"></a>
 
-When AWS Clean Rooms reads from your S3 bucket during query execution, the traffic between AWS Clean Rooms and Amazon S3 is securely routed through the AWS private network. In-flight traffic is signed using Amazon Signature Version 4 protocol (SIGv4) and encrypted using HTTPS. This traffic is authorized based on the IAM service role which you have set up for your configured table.
+When AWS Clean Rooms reads from your Amazon S3 bucket during query execution, it securely routes the traffic between AWS Clean Rooms and Amazon S3 through the AWS private network. AWS Clean Rooms signs in-flight traffic using Amazon Signature Version 4 protocol (SIGv4) and encrypts it using HTTPS. This traffic is authorized based on the IAM service role which you have set up for your configured table.
 
 You can connect programmatically to AWS Clean Rooms through an endpoint. For a list of service endpoints, see [AWS Clean Rooms endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/clean-rooms.html#clean-rooms_region) in the *AWS General Reference*. 
 
-All service endpoints are HTTPS-only. You can use Amazon Virtual Private Cloud (VPC) endpoints in case you want to connect to AWS Clean Rooms from your VPC and do not want to have internet connectivity. For more information, see [Access AWS services through AWS PrivateLink](https://docs.aws.amazon.com/vpc/latest/privatelink/privatelink-access-aws-services.html) in the *AWS PrivateLink Guide*.
+All service endpoints are HTTPS-only. You can use Amazon Virtual Private Cloud (VPC) endpoints to connect to AWS Clean Rooms from your VPC without internet connectivity. For more information, see [Access AWS services through AWS PrivateLink](https://docs.aws.amazon.com/vpc/latest/privatelink/privatelink-access-aws-services.html) in the *AWS PrivateLink Guide*.
 
-You can assign IAM policies to your IAM principals which make use of the [aws:SourceVpce context keys](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-sourcevpce) to restrict your IAM principal to only be able to make calls to AWS Clean Rooms through a VPC endpoint and not over the internet.
+You can assign IAM policies to your IAM principals that use the [aws:SourceVpce context keys](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-sourcevpce). These policies restrict your IAM principal to make calls to AWS Clean Rooms only through a VPC endpoint, not over the internet.

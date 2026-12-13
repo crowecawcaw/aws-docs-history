@@ -23,16 +23,16 @@ If a scheduled maintenance occurs while a query is running, the query is termina
 1. Choose the collaboration that has **Your member abilities** status of **Run queries**.
 
 1. On the **Analysis** tab, under **Tables**, view the list of tables and their associated analysis rule type (**Aggregation analysis rule**, **List analysis rule**, or **Custom analysis rule**).
-**Note**  
-If you don’t see the tables that you expect in the list, it might be for the following reasons:  
-The tables haven't been [associated](associate-configured-table.md).
-The tables don't have an [analysis rule configured](add-analysis-rule.md).
+
+   If you don't see the tables that you expect in the list, it might be for the following reasons:
+   + The tables haven't been [associated](associate-configured-table.md).
+   + The tables don't have an [analysis rule configured](add-analysis-rule.md).
 
 1. (Optional) To view the table's schema and analysis rule controls, expand the table by selecting the plus sign icon (**\+**).
 
 1. Under the **Analysis** section, for **Analysis mode**, select **Write SQL code**.
-**Note**  
-The **Analysis** section only displays if the member who can receive results and the member who is responsible to pay for query compute costs have joined the collaboration as an active member.
+
+   The **Analysis** section only displays if the member who can receive results and the member who is responsible to pay for query compute costs have joined the collaboration as an active member.
 
 1. Build the query by typing the query into the SQL code editor.
 
@@ -48,15 +48,15 @@ The **Analysis** section only displays if the member who can receive results and
    1. Select the three vertical dots next to the table.
 
    1. Under **Insert in editor**, choose **Example query**.
-**Note**  
-Inserting an **Example query** appends it to the query already in the editor.
+
+      Inserting an **Example query** appends it to the query already in the editor.
 
       The query example appears. All of the tables listed under **Tables** are included in the query. 
 
    1. Edit the placeholder values in the query.
 
 ------
-#### [ Insert column names or functions ]
+#### [ Insert columns ]
 
    To insert a column name or function
 
@@ -73,8 +73,8 @@ Inserting an **Example query** appends it to the query already in the editor.
       1. Select the name of the permitted function (such as INNER JOIN, SUM, SUM DISTINCT, or COUNT).
 
    1. Press **Ctrl** \+ **Space** to view the table schemas in the code editor.
-**Note**  
-Members who can query can view and use the partition columns in each configured table association. Ensure the partition column is labeled as a partition column in the AWS Glue table underlying the configured table.
+
+      Members who can query can view and use the partition columns in each configured table association. Ensure the partition column is labeled as a partition column in the AWS Glue table underlying the configured table.
 
    1. Edit the placeholder values in the query.
 
@@ -103,12 +103,12 @@ Members who can query can view and use the partition columns in each configured 
 </tbody>
 </table>
 
-**Note**  
-Different worker types and number of workers have associated costs. To learn more about the pricing, see [AWS Clean Rooms pricing](https://aws.amazon.com/clean-rooms/pricing/).
+
+   Different worker types and number of workers have associated costs. To learn more about the pricing, see [AWS Clean Rooms pricing](https://aws.amazon.com/clean-rooms/pricing/).
 
 1. For **Send results to**, specify who can receive results. 
-**Note**  
-To receive results, the collaboration member must be configured as a result receiver and must be an active participant in the collaboration (**Status: Active**)
+
+   To receive results, the collaboration member must be configured as a result receiver and must be an active participant in the collaboration (**Status: Active**).
 
 1. (Member who can query only) The **Use your default result settings** checkbox is selected by default. Keep this selected if you want to keep your default result settings.
 
@@ -252,12 +252,12 @@ You can configure a maximum of 50 Spark properties. Each property value can be u
 
 
 1. (Optional) For **Compute payer**, select the collaboration member who pays for query compute costs.
-**Note**  
-If there is only one payer candidate for query compute in the collaboration, it defaults to that payer.
+
+   If there is only one payer candidate for query compute in the collaboration, it defaults to that payer.
 
 1. Choose **Run**.
 **Note**  
-You can't run the query if the member who can receive results hasn’t configured the query results settings.
+You can't run the query if the member who can receive results hasn't configured the query results settings.
 
 1. View the **Results**. 
 

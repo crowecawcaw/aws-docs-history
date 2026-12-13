@@ -2,7 +2,7 @@
 
 # AWS Clean Rooms ML
 
-AWS Clean Rooms ML allows two or more parties to run machine learning models on their data without the need to share their data with each other. The service provides privacy-enhancing controls that allow data owners to safe-guard their data and their model IP. You can use AWS authored models or bring your own custom model.
+With AWS Clean Rooms ML, two or more parties can run machine learning models on their data without the need to share their data with each other. The service provides privacy-enhancing controls that data owners can use to safe-guard their data and their model IP. You can use AWS authored models or bring your own custom model.
 
 For a more detailed explanation of how this works, see [Cross-account jobs](ml-behaviors.md#ml-behaviors-cross-account-jobs).
 
@@ -36,6 +36,8 @@ The training data provider's data is never shared with the seed data provider an
 
 ## How AWS Clean Rooms ML works with AWS models
 <a name="ml-how-it-works"></a>
+
+The following diagram shows an overview of how AWS Clean Rooms ML works with AWS models.
 
 ![An overview of how AWS Clean Rooms ML works with AWS models.](https://docs.aws.amazon.com/clean-rooms/latest/userguide/images/howItWorksML.png)
 

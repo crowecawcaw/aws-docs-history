@@ -2,7 +2,7 @@
 
 # SQL analysis templates
 
-SQL analysis templates enable you to query and analyze data across different datasets within a collaboration. You can use these templates to perform various types of analysis, such as identifying audience overlaps and calculating aggregated metrics.
+With SQL analysis templates, you can query and analyze data across different datasets within a collaboration. You can use these templates to perform various types of analysis, such as identifying audience overlaps and calculating aggregated metrics.
 
 With SQL analysis templates, you can:
 + Write standard SQL queries

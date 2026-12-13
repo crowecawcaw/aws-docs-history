@@ -3,7 +3,7 @@
 # Editing default values for query results settings
 
 **Note**  
-The **Results destination in Amazon S3** can't be within the same S3 bucket as any data source.
+The **Results destination in Amazon S3** can't be within the same Amazon S3 bucket as any data source.
 
 As a member who can receive results, you can edit the default values for query results settings in the AWS Clean Rooms console.
 
@@ -21,11 +21,11 @@ As a member who can receive results, you can edit the default values for query r
 
    1. Under **Query results**, modify the **Results destination in Amazon S3**, the **Result format**, or the **Result files**.
 
-   1. (Optional) For **Service access**, if you want to deliver queries that take up to 24 hours to your S3 destination, select the **Add a service role to support queries that take up to 24 hours to complete** checkbox.
+   1. (Optional) For **Service access**, if you want to deliver queries that take up to 24 hours to your Amazon S3 destination, select the **Add a service role to support queries that take up to 24 hours to complete** checkbox.
 
-      Large queries that take up to 24 hours to complete will be delivered to your S3 destination.
+      Large queries that take up to 24 hours to complete will be delivered to your Amazon S3 destination.
 
-      If you don't select the checkbox, only queries that complete within 12 hours will be delivered to your S3 location. 
+      If you don't select the checkbox, only queries that complete within 12 hours will be delivered to your Amazon S3 location. 
 
       1. Specify the **Service access** permissions by selecting either **Create and use a new service role** or **Use an existing service role**.
 
@@ -53,8 +53,8 @@ As a member who can receive results, you can edit the default values for query r
 ------
 **Note**  
 AWS Clean Rooms requires permissions to query according to the analysis rules. For more information about permissions for AWS Clean Rooms, see [AWS managed policies for AWS Clean Rooms](security-iam-awsmanpol.md).
-If the role doesn’t have sufficient permissions for AWS Clean Rooms, you receive an error message stating that the role doesn't have sufficient permissions for AWS Clean Rooms. The role policy must be added before proceeding.
-If you can’t modify the role policy, you receive an error message stating that AWS Clean Rooms couldn't find the policy for the service role.
+If the role doesn't have sufficient permissions for AWS Clean Rooms, you receive an error message stating that the role doesn't have sufficient permissions for AWS Clean Rooms. The role policy must be added before proceeding.
+If you can't modify the role policy, you receive an error message stating that AWS Clean Rooms couldn't find the policy for the service role.
 
 1. Choose **Save changes**.
 

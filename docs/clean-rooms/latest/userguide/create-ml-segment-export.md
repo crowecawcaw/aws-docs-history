@@ -20,4 +20,4 @@ After you have created a lookalike segment, you can export that data to an Amazo
 
 1. Choose **Export**. 
 
-For the corresponding API action, see [StartAudienceExportJob](https://docs.aws.amazon.com/cleanrooms-ml/latest/APIReference/API_StartAudienceExportJob.html).
+For the corresponding API operation, see [StartAudienceExportJob](https://docs.aws.amazon.com/cleanrooms-ml/latest/APIReference/API_StartAudienceExportJob.html).

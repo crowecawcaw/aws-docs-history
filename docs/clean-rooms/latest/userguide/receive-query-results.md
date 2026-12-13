@@ -2,11 +2,11 @@
 
 # Receiving and using analysis results
 
- [Members who can receive results](glossary.md#glossary-member-who-can-receive-results) can review the query results in either the AWS Clean Rooms console or in the Amazon S3 buckets that they specified when they joined the collaboration. 
+ [Members who can receive results](glossary.md#glossary-member-who-can-receive-results) can review the query results in either the AWS Clean Rooms console or in the Amazon S3 buckets. They specified these buckets when they joined the collaboration. 
 
 **Note**  
 For encrypted data tables only, the member who can receive results decrypts the query results by running the C3R encryption client in the [decrypt](glossary.md#glossary-decryption) mode.   
-The **Results destination in Amazon S3** can't be within the same S3 bucket as any data source.
+The **Results destination in Amazon S3** can't be within the same Amazon S3 bucket as any data source.
 
 The following topics explain how to receive analysis results using the AWS Clean Rooms console.
 

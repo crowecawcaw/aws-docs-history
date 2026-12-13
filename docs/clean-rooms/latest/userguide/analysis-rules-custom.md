@@ -2,15 +2,15 @@
 
 # Custom analysis rule in AWS Clean Rooms
 
-In AWS Clean Rooms, a *custom analysis rule* is a new type of analysis rule that allows custom queries to be run on the configured table. Custom SQL queries are still restricted to having only the SELECT command but can use more SQL constructs than [aggregation](analysis-rules-aggregation.md#agg-query-controls) and [list](analysis-rules-list.md#list-query-controls) queries (for example, window functions, OUTER JOIN, CTEs, or subqueries; see the [AWS Clean Rooms SQL Reference](https://docs.aws.amazon.com/clean-rooms/latest/sql-reference/sql-reference.html) for a complete list). Custom SQL queries don’t have to follow a query structure like [aggregation](analysis-rules-aggregation.md#agg-query-structure-syntax) and [list](analysis-rules-list.md#list-query-controls) queries. 
+In AWS Clean Rooms, a *custom analysis rule* is a new type of analysis rule that you can use to run custom queries on the configured table. Custom SQL queries are still restricted to the SELECT command. However, they can use more SQL constructs than [aggregation](analysis-rules-aggregation.md#agg-query-controls) and [list](analysis-rules-list.md#list-query-controls) queries. These constructs include window functions, OUTER JOIN, common table expressions (CTEs), and subqueries. For the complete list, see the [AWS Clean Rooms SQL Reference](https://docs.aws.amazon.com/clean-rooms/latest/sql-reference/sql-reference.html). Custom SQL queries don't have to follow a query structure like [aggregation](analysis-rules-aggregation.md#agg-query-structure-syntax) and [list](analysis-rules-list.md#list-query-controls) queries. 
 
-The custom analysis rule supports more advanced use cases than those that can be supported by the aggregation and list analysis rule such as custom attribution analysis, benchmarking, incrementality analysis, and audience discovery. This is in addition to a superset of the use cases supported by aggregation and list analysis rule. 
+The custom analysis rule supports more advanced use cases than the aggregation and list analysis rule. These use cases include custom attribution analysis, benchmarking, incrementality analysis, and audience discovery. This is in addition to a superset of the use cases supported by aggregation and list analysis rule. 
 
-The custom analysis rule also supports differential privacy. Differential privacy is a mathematically-rigorous framework for data privacy protection. For more information, see [AWS Clean Rooms Differential Privacy](differential-privacy.md). When you create an analysis template, AWS Clean Rooms Differential Privacy checks the template to determine whether it is compatible with the general-purpose query structure for AWS Clean Rooms Differential Privacy. This validation ensures that you don't create an analysis template that isn't allowed with a differential privacy protected table.
+The custom analysis rule also supports differential privacy. Differential privacy is a mathematically rigorous framework for data privacy protection. For more information, see [AWS Clean Rooms Differential Privacy](differential-privacy.md). When you create an analysis template, AWS Clean Rooms Differential Privacy checks the template to determine whether it is compatible with the general-purpose query structure for AWS Clean Rooms Differential Privacy. This validation ensures that you don't create an analysis template that isn't allowed with a differential privacy protected table.
 
 To configure the custom analysis rule, data owners can choose to allow specific custom queries, stored in [analysis templates](create-analysis-template.md), to run on their configured tables. Data owners review analysis templates before adding them to the allowed analysis control in the custom analysis rule. Analysis templates are available and visible only in the collaboration in which they are created (even if the table is associated to other collaborations) and can be run only by the member who can query in that collaboration.
 
-Alternatively, members can choose to allow other members (query providers) to create queries without review. Members add query providers’ accounts the allowed query providers control in the custom analysis rule. If the query provider is the member who can query, they could run any query directly on the configured table. Query providers could also create queries by [creating analysis templates](create-analysis-template.md). Any queries that have been created by the query providers are automatically allowed to run on the table in all collaborations in which the AWS account is present and the table is associated.
+Alternatively, members can choose to allow other members (query providers) to create queries without review. Members add query providers' accounts to the allowed query providers control in the custom analysis rule. If you're the query provider and the member who can query, you can run any query directly on the configured table. Query providers can also create queries by [creating analysis templates](create-analysis-template.md). Any queries that have been created by the query providers are automatically allowed to run on the table in all collaborations in which the AWS account is present and the table is associated.
 
 This page contains the following sections:
 + [Custom analysis rule structure](#custom-predefined-structure)
@@ -33,7 +33,7 @@ The custom analysis rule supports the following privacy-enhancing controls:
 
 The following predefined structure shows the available controls in a custom analysis rule. Include only the controls you need for your use case. The `userIdentifier` value in the `differentialPrivacy` control is the column that uniquely identifies your users, such as *user\_id*. When you have two or more tables with differential privacy turned on in a collaboration, AWS Clean Rooms requires you to configure the same column as the user identifier column in both analysis rules. This maintains a consistent definition of the users across tables.
 
-```
+```json
 {
   "allowedAnalyses": ["ANY_QUERY"] | string[],
   "allowedAnalysisProviders": [],
@@ -69,14 +69,14 @@ The following predefined structure shows the available controls in a custom anal
 You can either: 
 + Add analysis template ARNs to allowed analyses control. In this case, the `allowedAnalysisProviders` control is not included.
 
-  ```
+  ```json
   {
     allowedAnalyses: string[]
   }
   ```
 + Add member AWS account IDs to the `allowedAnalysisProviders` control. In this case, you add `ANY_QUERY` to the `allowedAnalyses` control. 
 
-  ```
+  ```json
   {
     allowedAnalyses: ["ANY_QUERY"],
     allowedAnalysisProviders: string[]
@@ -86,14 +86,14 @@ You can either:
 You can also configure any of the following controls:
 + The columns you do not allow to be projected in the query result. For more information, see [Disallowed output columns](disallowed-output-columns.md).
 
-  ```
+  ```json
   {
     disallowedOutputColumns: string[]
   }
   ```
 + A minimum aggregation threshold that requires each result row to represent at least a minimum number of distinct data subjects. You can override the threshold for individual output columns through `outputColumnThresholds`, and `allowedAggregateExpressionType` controls whether expressions are permitted inside aggregate functions. For more information, see [Minimum aggregation thresholds](custom-min-agg-thresholds.md), [Overriding the minimum aggregation threshold for specific output columns](custom-min-agg-thresholds.md#custom-min-agg-output-override), and [Allowing nested expressions in aggregate functions](custom-min-agg-thresholds.md#custom-min-agg-nested-expressions).
 
-  ```
+  ```json
   {
     aggregationThresholds: [
       {
@@ -113,7 +113,7 @@ You can also configure any of the following controls:
   ```
 + Comparison controls that define which columns can be compared to a literal value and which can be compared to another column. For more information, see [Comparison controls](custom-comparison-controls.md).
 
-  ```
+  ```json
   {
     comparisonControls: {
       allowedLiteralComparisonColumns: string[],
@@ -123,7 +123,7 @@ You can also configure any of the following controls:
   ```
 + A differential privacy configuration that protects the table by identifying the user identifier column. For more information, see [AWS Clean Rooms Differential Privacy](differential-privacy.md#dp-overview).
 
-  ```
+  ```json
   {
     differentialPrivacy: {
       columns: [
@@ -137,7 +137,7 @@ You can also configure any of the following controls:
 
 Configuring minimum aggregation thresholds together with comparison controls is the recommended configuration. A threshold on its own still leaves low-cardinality or quasi-identifying columns comparable, which can narrow results in unintended ways.
 
-Comparison controls are worth configuring when your table contains low-cardinality or quasi-identifying columns — such as postal code or age band — or when the query runner is not fully trusted. For a worked example that shows both controls configured together, see [Custom analysis rule example with minimum aggregation thresholds and comparison controls](#custom-example-min-agg-comparison).
+Comparison controls are worth configuring when your table contains low-cardinality or quasi-identifying columns—such as postal code or age band—or when the query runner is not fully trusted. For a worked example that shows both controls configured together, see [Custom analysis rule example with minimum aggregation thresholds and comparison controls](#custom-example-min-agg-comparison).
 
 ## Custom analysis rule example with analysis templates
 <a name="custom-example"></a>
@@ -154,7 +154,7 @@ To create a collaboration and run a custom analysis in collaboration, the compan
 
 1. Company B creates a membership in the collaboration. It enables query logging in its account. 
 
-1. Company A creates a CRM configured table
+1. Company A creates a customer relationship management (CRM) configured table.
 
 1. Company A adds empty custom analysis rule to sales configured table.
 
@@ -168,7 +168,7 @@ To create a collaboration and run a custom analysis in collaboration, the compan
 
 1. Company A views the sales table and viewership table associated to the collaboration and creates analysis template, adding the incrementality query and parameter for campaign month.
 
-   ```
+   ```json
    {
        "analysisParameters": [
        {
@@ -202,7 +202,7 @@ To create a collaboration and run a custom analysis in collaboration, the compan
 
 1. Company A adds their account (for example, 444455556666) to the allowed analysis provider control in the custom analysis rule. They use the allowed analysis provider control because they want to allow any queries they create to run on their sales configured table.
 
-   ```
+   ```json
    {
      "allowedAnalyses": [
        "ANY_QUERY"
@@ -219,7 +219,7 @@ To create a collaboration and run a custom analysis in collaboration, the compan
 
 1. Company B adds the analysis template ARN to the allowed analysis control in the custom analysis rule of the viewership table. They use the allowed analysis control because they only want to allow the incrementality query to run on their viewership configured table.
 
-   ```
+   ```json
    {
      "allowedAnalyses": [
        "arn:aws:cleanrooms:us-east-1:111122223333:membership/41327cc4-bbf0-43f1-b70c-a160dddceb08/analysistemplate/1ff1bf9d-781c-418d-a6ac-2b80c09d6292"
@@ -234,7 +234,7 @@ To create a collaboration and run a custom analysis in collaboration, the compan
 
 The following example demonstrates how two companies can collaborate in AWS Clean Rooms using the custom analysis rule with minimum aggregation thresholds instead of reviewing individual analysis templates.
 
-Company A is a publisher with an `impressions` table containing `user_id`, `campaign_id`, and `event_date`. Company B is an advertiser that wants to measure campaign reach — the number of distinct users who saw a given campaign. Company A wants to make sure no query result can reveal individuals or small groups, so it uses minimum aggregation thresholds rather than reviewing individual analysis templates.
+Company A is a publisher with an `impressions` table containing `user_id`, `campaign_id`, and `event_date`. Company B is an advertiser that wants to measure campaign reach—the number of distinct users who saw a given campaign. Company A wants to make sure no query result can reveal individuals or small groups, so it uses minimum aggregation thresholds rather than reviewing individual analysis templates.
 
 To create a collaboration and run a custom analysis, the companies do the following:
 
@@ -294,7 +294,13 @@ To create a collaboration and run a custom analysis, the companies do the follow
 
 
 <table>
+<thead>
+  <tr><th><code>event_date</code></th><th><code>reach</code></th></tr>
+</thead>
 <tbody>
+  <tr><td>2026-01-01</td><td>142</td></tr>
+  <tr><td>2026-01-02</td><td>118</td></tr>
+  <tr><td>2026-01-04</td><td>103</td></tr>
 </tbody>
 </table>
 
@@ -308,7 +314,7 @@ The key difference from the analysis-templates approach is that Company A never 
 
 Configuring minimum aggregation thresholds together with comparison controls is the recommended baseline configuration. A threshold alone ensures that every result row represents a minimum number of distinct data subjects, but it does not prevent comparisons on low-cardinality or quasi-identifying columns. Without comparison controls, a query runner can still filter or join on those columns, potentially narrowing results in unintended ways.
 
-Comparison controls are worth configuring when your table contains low-cardinality or quasi-identifying columns — such as postal code or age band — or when the query runner is not fully trusted. Adding comparison controls restricts which columns can appear in literal comparisons and column-to-column comparisons, closing the gap that a threshold alone leaves open.
+Comparison controls are worth configuring when your table contains low-cardinality or quasi-identifying columns—such as postal code or age band—or when the query runner is not fully trusted. Adding comparison controls restricts which columns can appear in literal comparisons and column-to-column comparisons, closing the gap that a threshold alone leaves open.
 
 The following configuration combines both controls:
 
@@ -341,7 +347,7 @@ The following configuration combines both controls:
 }
 ```
 
-With this configuration, every result row represents at least 100 distinct data subjects. The query runner can filter by `campaign_id` using literal comparisons and join on `user_id` using column-to-column comparisons. Because the comparison allowlists are set, any column not listed — including low-cardinality columns such as postal code or age band — cannot be used in a comparison at all.
+With this configuration, every result row represents at least 100 distinct data subjects. The query runner can filter by `campaign_id` using literal comparisons and join on `user_id` using column-to-column comparisons. Because the comparison allowlists are set, any column not listed—including low-cardinality columns such as postal code or age band—cannot be used in a comparison at all.
 
 For more information about each control, see [Minimum aggregation thresholds](custom-min-agg-thresholds.md) and [Comparison controls](custom-comparison-controls.md). For a fuller configuration that also includes disallowed output columns, see [Putting it all together](#custom-complete-example).
 
@@ -387,7 +393,7 @@ This policy also grants additional flexibility by allowing literal comparison fi
   ],
   "allowedAnalysisProviders": [
     "444455556666",
-    "333366669999"
+    "111122223333"
   ]
 }
 ```

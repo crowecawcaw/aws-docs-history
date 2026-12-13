@@ -2,7 +2,7 @@
 
 # Guidelines for the C3R encryption client
 
-The C3R encryption client is a tool that enables organizations to bring sensitive data together to derive new insights from data analytics. The tool cryptographically limits what can be learned by any party and AWS in the process. Although this is vitally important, the process of securing data cryptographically can add significant overhead both in terms of compute and storage resources. Therefore, it is important to understand the tradeoffs of using each setting and how to optimize settings while still maintaining the desired cryptographic assurances. This topic focuses on the performance implications of different settings in the C3R encryption client and schemas. 
+The C3R encryption client is a tool that helps organizations bring sensitive data together to derive new insights from data analytics. The tool cryptographically limits what can be learned by any party and AWS in the process. Although this is vitally important, the process of securing data cryptographically can add significant overhead both in terms of compute and storage resources. Therefore, it is important to understand the tradeoffs of using each setting and how to optimize settings while still maintaining the desired cryptographic assurances. This topic focuses on the performance implications of different settings in the C3R encryption client and schemas. 
 
 All C3R encryption client encryption settings provide different cryptographic assurances. The collaboration-level settings are most secure by default. Enabling additional functionality while creating a collaboration weakens privacy guarantees, allowing activities like frequency analysis to be conducted on the ciphertext. For more information about how these settings are used and what their implications are, see [Cryptographic Computing for Clean Rooms](crypto-computing.md).
 
@@ -41,7 +41,7 @@ Fingerprint columns are meant to be used for joining data across multiple tables
 
 There is a base overhead for fingerprint columns. This overhead is constant and in place of the size of the cleartext bytes.
 
-Data in the fingerprint columns is cryptographically processed through a Hash-based Message Authentication Code (HMAC) function, which turns the data into a 32 byte message authentication code (MAC). This data is then processed through a base64 encoder, adding roughly 33 percent to the byte size. It is pre-pended with an 8 byte C3R designation to designate the type of column that the data belongs to and the client version that produced it. The final result is 52 bytes. This result is then multiplied by the row count to get the total base overhead (use the number of total non-`null` values if `preserveNulls` is set to true).
+Data in the fingerprint columns is cryptographically processed through a Hash-based Message Authentication Code (HMAC) function, which turns the data into a 32-byte message authentication code (MAC). This data is then processed through a base64 encoder, adding roughly 33 percent to the byte size. It is pre-pended with an 8-byte C3R designation to designate the type of column that the data belongs to and the client version that produced it. The final result is 52 bytes. This result is then multiplied by the row count to get the total base overhead (use the number of total non-`null` values if `preserveNulls` is set to true).
 
 The following image shows how * `BASE_OVERHEAD = ` ** `C3R_DESIGNATION + ` ** `(MAC * 1.33)` *
 
@@ -71,8 +71,8 @@ The following is an example set of input and output data for a fingerprint colum
 
 **allowJoinsOnColumnsWithDifferentNames**: `True` This setting doesn't impact performance or storage requirements. However, this setting makes column name choice irrelevant when reproducing the values shown in the following tables.
 
+The following table shows Example 1.
 
-**Example 1**  
 
 |  |  | 
 | --- |--- |
@@ -83,8 +83,8 @@ The following is an example set of input and output data for a fingerprint colum
 | Input bytes | 0 | 
 | Output bytes | 0 | 
 
+The following table shows Example 2.
 
-**Example 2**  
 
 |  |  | 
 | --- |--- |
@@ -95,8 +95,8 @@ The following is an example set of input and output data for a fingerprint colum
 | Input bytes | 0 | 
 | Output bytes | 52 | 
 
+The following table shows Example 3.
 
-**Example 3**  
 
 |  |  | 
 | --- |--- |
@@ -107,8 +107,8 @@ The following is an example set of input and output data for a fingerprint colum
 | Input bytes | 0 | 
 | Output bytes | 52 | 
 
+The following table shows Example 4.
 
-**Example 4**  
 
 |  |  | 
 | --- |--- |
@@ -119,8 +119,8 @@ The following is an example set of input and output data for a fingerprint colum
 | Input bytes | 26 | 
 | Output bytes | 52 | 
 
+The following table shows Example 5.
 
-**Example 5**  
 
 |  |  | 
 | --- |--- |
@@ -144,11 +144,11 @@ Ciphertext in a fingerprint column is always 52 bytes in length. If your input d
 
 **How do I know if I need the cryptographic assurances provided by `preserveNulls`?**
 
-Unfortunately, the answer is that it depends. At a minimum, the [Cryptographic computing parameters](crypto-computing-parameters.md) should be reviewed for how the `preserveNulls` setting is protecting your data. However, we recommend that you reference your organization's data handling requirements and any contracts applicable to the respective collaboration. 
+Unfortunately, the answer is that it depends. At a minimum, for information about how the `preserveNulls` setting protects your data, see [Cryptographic computing parameters](crypto-computing-parameters.md). Also review your organization's data handling requirements and any contracts that apply to the collaboration. 
 
 **Why do I have to incur the overhead of base64?**
 
-To allow for compatibility with tabular file formats such as CSV, base64-encoding is necessary. Although some file formats like Parquet might support binary representations of data, it’s important that all participants in a collaboration represent data in the same way to ensure proper query results.
+To allow for compatibility with tabular file formats such as CSV, base64-encoding is necessary. Although some file formats like Parquet might support binary representations of data, it's important that all participants in a collaboration represent data in the same way to ensure proper query results.
 
 ### Sealed columns
 <a name="guidelines-sealed-columns"></a>
@@ -167,7 +167,7 @@ Sealed columns are meant to be used for transferring data between members of a c
 
 There is a base overhead for sealed columns. This overhead is constant and in addition to the size of the cleartext and padding (if any) bytes.
 
-Before any encryption, data in the sealed columns is pre-pended with a 1 byte character designating what type of data is contained. If padding is selected, the data is then padded and appended with 2 bytes stating the pad size. After these bytes are added, data is cryptographically processed by using AES-GCM and stored with the IV (12 bytes), nonce (32 bytes), and Auth Tag (16 bytes). This data is then processed through a base64 encoder, adding roughly 33 percent to the byte size. The data is pre-pended with a 7 byte C3R designation to designate what type of column the data belongs to and the client version used to produce it. The result is a final base overhead of 91 bytes. This result can then be multiplied by the row count to get the total base overhead (use the number of total non-null values if `preserveNulls` is set to true).
+Before any encryption, data in the sealed columns is pre-pended with a 1-byte character designating what type of data is contained. If padding is selected, the data is then padded and appended with 2 bytes stating the pad size. After these bytes are added, data is cryptographically processed by using AES-GCM and stored with the IV (12 bytes), nonce (32 bytes), and Auth Tag (16 bytes). This data is then processed through a base64 encoder, adding roughly 33 percent to the byte size. The data is pre-pended with a 7-byte C3R designation to designate what type of column the data belongs to and the client version used to produce it. The result is a final base overhead of 91 bytes. This result can then be multiplied by the row count to get the total base overhead (use the number of total non-null values if `preserveNulls` is set to true).
 
 The following image shows how * `BASE_OVERHEAD = C3R_DESIGNATION + ((NONCE + IV + DATA_TYPE + PAD_SIZE + AUTH_TAG) * 1.33)` *
 
@@ -238,8 +238,8 @@ The following is an example set of input and output data for a sealed column wit
 ##### Pad type of `none`
 <a name="sealed-pad-type-none"></a>
 
+The following table shows Example 1.
 
-**Example 1**  
 
 |  |  | 
 | --- |--- |
@@ -250,8 +250,8 @@ The following is an example set of input and output data for a sealed column wit
 | Input bytes | 0 | 
 | Output bytes | 0 | 
 
+The following table shows Example 2.
 
-**Example 2**  
 
 |  |  | 
 | --- |--- |
@@ -262,8 +262,8 @@ The following is an example set of input and output data for a sealed column wit
 | Input bytes | 0 | 
 | Output bytes | 91 | 
 
+The following table shows Example 3.
 
-**Example 3**  
 
 |  |  | 
 | --- |--- |
@@ -274,8 +274,8 @@ The following is an example set of input and output data for a sealed column wit
 | Input bytes | 0 | 
 | Output bytes | 91 | 
 
+The following table shows Example 4.
 
-**Example 4**  
 
 |  |  | 
 | --- |--- |
@@ -286,8 +286,8 @@ The following is an example set of input and output data for a sealed column wit
 | Input bytes | 26 | 
 | Output bytes | 127 | 
 
+The following table shows Example 5.
 
-**Example 5**  
 
 |  |  | 
 | --- |--- |
@@ -303,8 +303,8 @@ The following is an example set of input and output data for a sealed column wit
 
 In this example, `pad_length` is 62 and largest input is 62 bytes.
 
+The following table shows Example 1.
 
-**Example 1**  
 
 |  |  | 
 | --- |--- |
@@ -315,8 +315,8 @@ In this example, `pad_length` is 62 and largest input is 62 bytes.
 | Input bytes | 0 | 
 | Output bytes | 0 | 
 
+The following table shows Example 2.
 
-**Example 2**  
 
 |  |  | 
 | --- |--- |
@@ -327,8 +327,8 @@ In this example, `pad_length` is 62 and largest input is 62 bytes.
 | Input bytes | 0 | 
 | Output bytes | 175 | 
 
+The following table shows Example 3.
 
-**Example 3**  
 
 |  |  | 
 | --- |--- |
@@ -339,8 +339,8 @@ In this example, `pad_length` is 62 and largest input is 62 bytes.
 | Input bytes | 0 | 
 | Output bytes | 175 | 
 
+The following table shows Example 4.
 
-**Example 4**  
 
 |  |  | 
 | --- |--- |
@@ -351,8 +351,8 @@ In this example, `pad_length` is 62 and largest input is 62 bytes.
 | Input bytes | 26 | 
 | Output bytes | 175 | 
 
+The following table shows Example 5.
 
-**Example 5**  
 
 |  |  | 
 | --- |--- |
@@ -368,8 +368,8 @@ In this example, `pad_length` is 62 and largest input is 62 bytes.
 
 In this example, `pad_length` is 162 and largest input is 62 bytes.
 
+The following table shows Example 1.
 
-**Example 1**  
 
 |  |  | 
 | --- |--- |
@@ -380,8 +380,8 @@ In this example, `pad_length` is 162 and largest input is 62 bytes.
 | Input bytes | 0 | 
 | Output bytes | 0 | 
 
+The following table shows Example 2.
 
-**Example 2**  
 
 |  |  | 
 | --- |--- |
@@ -392,8 +392,8 @@ In this example, `pad_length` is 162 and largest input is 62 bytes.
 | Input bytes | 0 | 
 | Output bytes | 307 | 
 
+The following table shows Example 3.
 
-**Example 3**  
 
 |  |  | 
 | --- |--- |
@@ -404,8 +404,8 @@ In this example, `pad_length` is 162 and largest input is 62 bytes.
 | Input bytes | 0 | 
 | Output bytes | 307 | 
 
+The following table shows Example 4.
 
-**Example 4**  
 
 |  |  | 
 | --- |--- |
@@ -416,8 +416,8 @@ In this example, `pad_length` is 162 and largest input is 62 bytes.
 | Input bytes | 26 | 
 | Output bytes | 307 | 
 
+The following table shows Example 5.
 
-**Example 5**  
 
 |  |  | 
 | --- |--- |
@@ -433,8 +433,8 @@ In this example, `pad_length` is 162 and largest input is 62 bytes.
 
 In this example, `pad_length` is 0 and largest input is 62 bytes.
 
+The following table shows Example 1.
 
-**Example 1**  
 
 |  |  | 
 | --- |--- |
@@ -445,8 +445,8 @@ In this example, `pad_length` is 0 and largest input is 62 bytes.
 | Input Bytes | 0 | 
 | Output Bytes | 0 | 
 
+The following table shows Example 2.
 
-**Example 2**  
 
 |  |  | 
 | --- |--- |
@@ -457,8 +457,8 @@ In this example, `pad_length` is 0 and largest input is 62 bytes.
 | Input bytes | 0 | 
 | Output bytes | 175 | 
 
+The following table shows Example 3.
 
-**Example 3**  
 
 |  |  | 
 | --- |--- |
@@ -469,8 +469,8 @@ In this example, `pad_length` is 0 and largest input is 62 bytes.
 | Input bytes | 0 | 
 | Output bytes | 175 | 
 
+The following table shows Example 4.
 
-**Example 4**  
 
 |  |  | 
 | --- |--- |
@@ -481,8 +481,8 @@ In this example, `pad_length` is 0 and largest input is 62 bytes.
 | Input bytes | 26 | 
 | Output bytes | 175 | 
 
+The following table shows Example 5.
 
-**Example 5**  
 
 |  |  | 
 | --- |--- |
@@ -498,8 +498,8 @@ In this example, `pad_length` is 0 and largest input is 62 bytes.
 
 In this example, `pad_length` is 100 and largest input is 62 bytes.
 
+The following table shows Example 1.
 
-**Example 1**  
 
 |  |  | 
 | --- |--- |
@@ -510,8 +510,8 @@ In this example, `pad_length` is 100 and largest input is 62 bytes.
 | Input bytes | 0 | 
 | Output bytes | 0 | 
 
+The following table shows Example 2.
 
-**Example 2**  
 
 |  |  | 
 | --- |--- |
@@ -522,8 +522,8 @@ In this example, `pad_length` is 100 and largest input is 62 bytes.
 | Input bytes | 0 | 
 | Output bytes | 307 | 
 
+The following table shows Example 3.
 
-**Example 3**  
 
 |  |  | 
 | --- |--- |
@@ -534,8 +534,8 @@ In this example, `pad_length` is 100 and largest input is 62 bytes.
 | Input bytes | 0 | 
 | Output bytes | 307 | 
 
+The following table shows Example 4.
 
-**Example 4**  
 
 |  |  | 
 | --- |--- |
@@ -546,8 +546,8 @@ In this example, `pad_length` is 100 and largest input is 62 bytes.
 | Input bytes | 26 | 
 | Output bytes | 307 | 
 
+The following table shows Example 5.
 
-**Example 5**  
 
 |  |  | 
 | --- |--- |
@@ -565,30 +565,30 @@ In this example, `pad_length` is 100 and largest input is 62 bytes.
 
 This depends on several factors. For one, ciphertext in a Cleartext column is always at least 91 bytes in length. If your input data were small (for example, the ages of customers), it will show a significant increase in size. Second, if `preserveNulls` were set to `false` and your input data contained a lot of `null` values, each of those `null` values will have been turned into 91 bytes of ciphertext. Finally, if you use padding, by definition bytes are added to the cleartext data before it is encrypted.
 
-**Most of my data in a sealed column is really small, and I need to use padding. Can I just remove the big values and process them separately to save space?**
+**Most of my data in a sealed column is really small, and I need to use padding. Can I remove the big values and process them separately to save space?**
 
-We don't recommend that you remove large values and process them separately. Doing so changes the privacy assurances that the C3R encryption client is providing. As a threat model, assume that an observer can see both encrypted datasets. If the observer sees that one subset of data has a column padded significantly more or less than another subset, they can make inferences on the size of the data in each subset. For example, assume a `fullName` column is padded to a total of 40 bytes in one file and is padded to 800 bytes in another file. An observer might be able to assume that one dataset contains the world’s longest name747 bytes).
+We don't recommend that you remove large values and process them separately. Doing so changes the privacy assurances that the C3R encryption client is providing. As a threat model, assume that an observer can see both encrypted datasets. If the observer sees that one subset of data has a column padded significantly more or less than another subset, they can make inferences on the size of the data in each subset. For example, assume a `fullName` column is padded to a total of 40 bytes in one file and is padded to 800 bytes in another file. An observer might be able to assume that one dataset contains the world's longest name747 bytes).
 
 **Do I need to provide extra padding when using the `max` padding type?**
 
 No. When using `max` padding, we recommend that the `pad_length`, also known as the additional padding *beyond* the largest value in the column, is set to 0.
 
-**Can I just pick a large `pad_length` when using `fixed` padding to avoid worrying if the largest value will fit?**
+**Can I pick a large `pad_length` when using `fixed` padding to avoid worrying if the largest value will fit?**
 
 Yes, but the large pad length is inefficient and uses more storage than necessary. We recommend that you to check to see how large the largest value is and set the `pad_length` to that value.
 
 **How do I know if I need the cryptographic assurances provided by `preserveNulls`?**
 
-Unfortunately, the answer is that it depends. At a minimum, the [Cryptographic Computing for Clean Rooms](crypto-computing.md) should be reviewed for how the `preserveNulls` setting is protecting your data. However, we recommend that you reference your organization's data handling requirements and any contracts applicable to the respective collaboration. 
+Unfortunately, the answer is that it depends. At a minimum, for information about how the `preserveNulls` setting protects your data, see [Cryptographic Computing for Clean Rooms](crypto-computing.md). Also review your organization's data handling requirements and any contracts that apply to the collaboration. 
 
 **Why do I have to incur the overhead of base64?**
 
-To allow for compatibility with tabular file formats such as CSV, base64 encoding is necessary. Although some file formats like Parquet might support binary representations of data, it’s important that all participants in a collaboration represent data in the same way to ensure proper query results.
+To allow for compatibility with tabular file formats such as CSV, base64 encoding is necessary. Although some file formats like Parquet might support binary representations of data, it's important that all participants in a collaboration represent data in the same way to ensure proper query results.
 
 ## Troubleshooting unanticipated increases in ciphertext size
 <a name="troubleshooting-ciphertext-size"></a>
 
-Let’s say that you encrypted your data, and the size of the resulting data is surprisingly large. The following steps can help you identify where the size increase occurred and what, if any, actions you can take.
+Suppose that you encrypted your data, and the size of the resulting data is surprisingly large. The following steps can help you identify where the size increase occurred and what, if any, actions you can take.
 
 ### Identifying where the size increase occurred
 <a name="where-size-increase-occurred"></a>
@@ -607,17 +607,17 @@ A fingerprint column or a sealed column might contribute to the size increase.
 #### Is the size increase coming from a fingerprint column?
 <a name="size-increase-from-fingerprint"></a>
 
-If the column that’s most contributing to the increase in storage is a fingerprint column, this is likely because the cleartext data is small (for example, customer age). Each resulting fingerprint ciphertext is 52 bytes in length. Unfortunately, nothing can be done about this issue on a column-by-column basis. For more information, see [Base overhead for fingerprint columns](#fingerprint-columns-base-overhead) for details about this column, including how it impacts storage requirements. 
+If the column that's most contributing to the increase in storage is a fingerprint column, this is likely because the cleartext data is small (for example, customer age). Each resulting fingerprint ciphertext is 52 bytes in length. Unfortunately, nothing can be done about this issue on a column-by-column basis. For more information, see [Base overhead for fingerprint columns](#fingerprint-columns-base-overhead) for details about this column, including how it impacts storage requirements. 
 
 The other possible cause of size increase in a fingerprint column is the collaboration setting, `preserveNulls`. If the collaboration setting for `preserveNulls` is disabled (the default setting), all `null` values in fingerprint columns will have become 52 bytes of ciphertext. There is nothing that can be done for this in the current collaboration. The `preserveNulls` setting is set at the time a collaboration is created and all collaborators must use the same setting to ensure correct query results. For more information about the `preserveNulls` setting and how enabling it impacts the privacy assurances of your data, see [Cryptographic Computing for Clean Rooms](crypto-computing.md).
 
 #### Is the size increase coming from a sealed column?
 <a name="size-increase-from-sealed"></a>
 
-If the column that’s most contributing to the increase in storage is a sealed column, there are a few details that could contribute to the size increase. 
+If the column that's most contributing to the increase in storage is a sealed column, there are a few details that could contribute to the size increase. 
 
 If the cleartext data is small (for example, customer age), each resulting sealed ciphertext is at least 91 bytes in length. Unfortunately, nothing can be done about this issue. For more information, see [Base overhead for sealed columns](#sealed-columns-base-overhead) for details about this column, including how it impacts storage requirements.
 
-The second primary cause for storage increase in sealed columns is padding. Padding adds extra bytes to the cleartext before it’s encrypted to hide the size of individual values in a dataset. We recommend that you set padding to the minimum possible value for your dataset. At a minimum, `pad_length` for `fixed` padding must be set to encompass the largest possible value in the column. Any higher setting than that doesn't add additional privacy assurances. For example, if you know the largest possible value in a column can be 50 bytes, we recommend that you set the `pad_length` to 50 bytes. However, if the sealed column is using `max` padding, we recommend that you set the `pad_length` to 0 bytes. This is because `max` padding is referring to the *additional* padding beyond the largest value in the column.
+The second primary cause for storage increase in sealed columns is padding. Padding adds extra bytes to the cleartext before it's encrypted to hide the size of individual values in a dataset. We recommend that you set padding to the minimum possible value for your dataset. At a minimum, `pad_length` for `fixed` padding must be set to encompass the largest possible value in the column. Any higher setting than that doesn't add additional privacy assurances. For example, if you know the largest possible value in a column can be 50 bytes, we recommend that you set the `pad_length` to 50 bytes. However, if the sealed column is using `max` padding, we recommend that you set the `pad_length` to 0 bytes. This is because `max` padding is referring to the *additional* padding beyond the largest value in the column.
 
 The final possible cause of size increase in a sealed column is the collaboration setting, `preserveNulls`. If the collaboration setting for `preserveNulls` is disabled (the default setting), all `null` values in sealed columns will have become 91 bytes of ciphertext. There is nothing that can be done for this in the current collaboration. The `preserveNulls` setting is set at the time a collaboration is created, and all collaborators must use the same setting to ensure correct query results. For more information about this setting does and how enabling it impacts the privacy assurances of your data, see [Cryptographic Computing for Clean Rooms](crypto-computing.md).

@@ -4,7 +4,7 @@
 
 The following examples show representative analysis log entries. The examples use fictional identifiers.
 
-**Example Query submission log**  
+**Example query submission log**  
 
 ```json
 {
@@ -30,7 +30,7 @@ The following examples show representative analysis log entries. The examples us
 }
 ```
 
-**Example Query completion log**  
+**Example query completion log**  
 
 ```json
 {
@@ -46,7 +46,7 @@ The following examples show representative analysis log entries. The examples us
 }
 ```
 
-**Example Job submission log**  
+**Example job submission log**  
 
 ```json
 {
@@ -69,7 +69,7 @@ The following examples show representative analysis log entries. The examples us
 }
 ```
 
-**Example Job completion log**  
+**Example job completion log**  
 
 ```json
 {

@@ -3,7 +3,7 @@
 # Deleting the configured table analysis rule
 
 **Warning**  
-This action can’t be undone and impacts all related resources.
+This action can't be undone and impacts all related resources.
 
 **To delete the configured table analysis rule**
 
@@ -17,4 +17,4 @@ This action can’t be undone and impacts all related resources.
 
 1. Choose **Delete**.
 
-1. If you’re certain that you want to delete the analysis rule, choose **Delete**.
+1. If you're certain that you want to delete the analysis rule, choose **Delete**.

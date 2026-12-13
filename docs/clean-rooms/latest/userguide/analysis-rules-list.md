@@ -2,9 +2,9 @@
 
 # List analysis rule
 
-In AWS Clean Rooms, a *list analysis rule* outputs row-level lists of the overlap between the configured table that it's added to and the configured tables of the member who can query. The member who can query runs queries that include a list analysis rule.
+In AWS Clean Rooms, a *list analysis rule* outputs row-level lists of an overlap. The overlap is between the configured table that it's added to and the configured tables of the member who can query. The member who can query runs queries that include a list analysis rule.
 
-The list analysis rule type supports uses cases such as enrichment and audience building. 
+The list analysis rule type supports use cases such as enrichment and audience building. 
 
 For more information about the predefined query structure and syntax for this analysis rule, see [List analysis rule predefined structure](#intersection-list-params-template).
 
@@ -45,16 +45,16 @@ The following table explains each expression listed in the preceding syntax.
 
 | Expression | Definition | Examples | 
 | --- | --- | --- | 
-| {{select\_list\_expression}} | A comma-separated list containing at least one table column name.<br />A `DISTINCT` parameter is required.  The `select_list_expression` can alias columns with or without the `AS` parameter.  <br />For more information, see the [AWS Clean Rooms SQL Reference](https://docs.aws.amazon.com/clean-rooms/latest/sql-reference/sql-reference.html).  | `SELECT DISTINCT segment` | 
-| {{table\_expression}} | A table, or join of tables, with `join_condition` to connect it to `join_condition`. <br />`join_condition` returns a Boolean. <br />The `table_expression` supports:+  A specific JOIN type (INNER JOIN) <br />+  The equality comparison conditions within a `join_condition` (`=`) <br />+  Logical operators (`AND`, `OR`).  |  <pre>FROM consumer_table <br />INNER JOIN provider_table<br />ON<br />consumer_table.identifier1 = provider_table.identifier1<br />AND<br />consumer_table.identifier2 = provider_table.identifier2</pre>  | 
-| {{where\_expression}} | A conditional expression that returns a Boolean. It can be comprised of the following:+  Table column names <br />+  Mathematical operators <br />+  String literals <br />+  Numerical literals Supported comparison conditions are (`=, >, <, <=, >=, <>, !=, NOT, IN, NOT IN, LIKE, IS NULL, IS NOT NULL`). <br />Supported logical operators are (`AND, OR`).<br />The `where_expression` is optional. | `WHERE state + '_' + city = 'NY_NYC'`<br />`WHERE timestampColumn = timestampColumn2 - 14`  | 
+| {{select\_list\_expression}} | A comma-separated list containing at least one table column name.<br />A `DISTINCT` parameter is required. <br />The `select_list_expression` can alias columns with or without the `AS` parameter. <br />For more information, see the [AWS Clean Rooms SQL Reference](https://docs.aws.amazon.com/clean-rooms/latest/sql-reference/sql-reference.html). | `SELECT DISTINCT segment` | 
+| {{table\_expression}} | A table, or join of tables, with `join_condition` to connect it to `join_condition`. <br />`join_condition` returns a Boolean. <br />The `table_expression` supports:<br />+  A specific JOIN type (INNER JOIN) <br />+  The equality comparison conditions within a `join_condition` (`=`) <br />+  Logical operators (`AND`, `OR`).  |  <pre>FROM consumer_table <br />INNER JOIN provider_table<br />ON<br />consumer_table.identifier1 = provider_table.identifier1<br />AND<br />consumer_table.identifier2 = provider_table.identifier2</pre>  | 
+| {{where\_expression}} | A conditional expression that returns a Boolean. It can be comprised of the following:<br />+  Table column names <br />+  Mathematical operators <br />+  String literals <br />+  Numerical literals <br />Supported comparison conditions are (`=, >, <, <=, >=, <>, !=, NOT, IN, NOT IN, LIKE, IS NULL, IS NOT NULL`). <br />Supported logical operators are (`AND, OR`).<br />The `where_expression` is optional. | `WHERE state + '_' + city = 'NY_NYC'`<br />`WHERE timestampColumn = timestampColumn2 - 14`  | 
 | {{limit\_expression}} | This expression must take a positive integer.<br />The `limit_expression` is optional.  | `LIMIT 100` | 
 
 For list query structure and syntax, be aware of the following:
 + SQL commands other than SELECT are not supported.
-+ Subqueries and common table expressions (for example, WITH) are not supported
-+ HAVING, GROUP BY, and ORDER BY clauses are not supported
-+ OFFSET parameter is not supported
++ Subqueries and common table expressions (for example, WITH) are not supported.
++ HAVING, GROUP BY, and ORDER BY clauses are not supported.
++ OFFSET parameter is not supported.
 
 ## List analysis rule - query controls
 <a name="parameters-list-query-controls"></a>
@@ -70,7 +70,7 @@ The following sections explain each control.
 ### Join controls
 <a name="list-controls-join-controls"></a>
 
-With *Join controls*, you can control how your table can be joined to other tables in the **table\_expression**. AWS Clean Rooms only supports INNER JOIN. In the list analysis rule, at least one INNER JOIN is required and the member who can query is required to include a table they own in the INNER JOIN. This means they must join your table with theirs, either directly or transitively.
+With *Join controls*, you can control how your table can be joined to other tables in the `table_expression`. AWS Clean Rooms only supports INNER JOIN. In the list analysis rule, at least one INNER JOIN is required and the member who can query is required to include a table they own in the INNER JOIN. This means they must join your table with theirs, either directly or transitively.
 
 Following is an example of transitivity.
 
@@ -113,6 +113,8 @@ FROM table1
     ON table1.id = table2.id OR table1.name = table2.name
 ```
 
+The following table describes the join control.
+
 
 | Control | Definition | Usage | 
 | --- | --- | --- | 
@@ -147,7 +149,7 @@ In the following example, {{`MyTable`}} refers to your data table. You can repla
 
 The following example demonstrates how two companies can collaborate in AWS Clean Rooms using list analysis.
 
-Company A has customer relationship management (CRM) data. Company A wants to obtain additional segment data on its customers to learn more about their customers and potentially use attributes as input into other analyses. Company B has segment data comprised of unique segment attributes that they created based on their first party data. Company B wants to provide the unique segment attributes to Company A only on customers that are overlapping between their data and Company A data. 
+Company A has customer relationship management (CRM) data. Company A wants to obtain additional segment data on its customers to learn more about their customers and potentially use attributes as input into other analyses. Company B has segment data comprised of unique segment attributes that they created based on their first-party data. Company B wants to provide the unique segment attributes to Company A only on customers that are overlapping between their data and Company A data. 
 
 The companies decide to collaborate so that Company A can enrich the overlapping data. Company A is the member who can query, and Company B is the contributor.
 
@@ -157,7 +159,7 @@ To create a collaboration and run list analysis in collaboration, the companies 
 
 1. Company B creates a membership in the collaboration. It enables query logging in its account. 
 
-1. Company A creates a CRM configured table
+1. Company A creates a CRM configured table.
 
 1. Company A adds the analysis rule to the customer configured table, as shown in the following example.
 
@@ -176,7 +178,7 @@ To create a collaboration and run list analysis in collaboration, the companies 
    }
    ```
 
-   `joinColumns` – Company A wants to use `hashedemail` and/or `thirdpartyid` (obtained from an identity vendor) to match customers from CRM data to customers from segment data. This will help ensure Company A matches enriched data for the right customers. They have two joinColumns to potentially improve the match rate of the analysis. 
+   `joinColumns` – Company A wants to use `hashedemail`, `thirdpartyid` (obtained from an identity vendor), or both to match customers from CRM data to customers from segment data. This will help ensure Company A matches enriched data for the right customers. They have two joinColumns to potentially improve the match rate of the analysis. 
 
    `listColumns` – Company A uses `listColumns` to obtain enriched columns beside an `internalid` they use within their own systems. They add `segment1`, `segment2`, and `customercategory` to potentially limit the enrichment to specific segments by using them in filters. 
 
@@ -196,7 +198,7 @@ To create a collaboration and run list analysis in collaboration, the companies 
    }
    ```
 
-   `joinColumns` – Company B enables Company A to join on `identifier2` to match customers from segment data to CRM data. Company A and Company B worked with the identity vendor to obtain `identifier2` which would match for this collaboration. They didn't add other `joinColumns` because they believed `identifier2` provides the highest and most accurate match rate and other identifiers aren't required for the queries. 
+   `joinColumns` – Company B enables Company A to join on `identifier2` to match customers from segment data to CRM data. Company A and Company B worked with the identity vendor to obtain `identifier2`, which matches for this collaboration. They didn't add other `joinColumns` because they believed `identifier2` provides the highest and most accurate match rate and other identifiers aren't required for the queries. 
 
    `listColumns` – Company B enables Company A to enrich their data with `segment3` and `segment4` attributes which are unique attributes they have created, collected and aligned on (with customer A) to be a part of data enrichment. They want Company A to obtain these segments for the overlap at a row-level because this is a data enrichment collaboration. 
 

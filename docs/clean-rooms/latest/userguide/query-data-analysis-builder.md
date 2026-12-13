@@ -37,11 +37,11 @@ Sign in to the AWS Management Console and open the AWS Clean Rooms console at [h
 
 1. Choose the collaboration that has **Your member abilities** status of **Run queries**.
 
-1. On the **Analysis** tab, under **Tables**, view the table and its associated analysis rule type. (The analysis rule type should be the **Aggregation analysis rule**.)
-**Note**  
-If you don’t see the table you expect, it might be for the following reasons:  
-The table hasn't been [associated](associate-configured-table.md).
-The table doesn't have an [analysis rule configured](add-analysis-rule.md).
+1. On the **Analysis** tab, under **Tables**, view the table and its associated analysis rule type. (The analysis rule type must be the **Aggregation analysis rule**.)
+
+   If you don't see the table you expect, it might be for the following reasons:
+   + The table hasn't been [associated](associate-configured-table.md).
+   + The table doesn't have an [analysis rule configured](add-analysis-rule.md).
 
 1. Under the **Analysis** section, turn on **Analysis builder UI**.
 
@@ -52,8 +52,8 @@ The table doesn't have an [analysis rule configured](add-analysis-rule.md).
    1. For **Choose metrics**, review the aggregate metrics that have been preselected by default and remove any metric if needed.
 
    1. (Optional) For **Add segments – optional**, choose one or more parameters.
-**Note**  
-**Add segments – optional** is only displayed if dimensions are specified for the table.
+
+      **Add segments – optional** is only displayed if dimensions are specified for the table.
 
    1. (Optional) For **Add filters – optional**, choose **Add filter**, and then choose a **Parameter**, operator, and **Value**. 
 
@@ -75,12 +75,12 @@ Only the AND operator is supported in filters.
    1. To edit the SQL code, choose **Edit in SQL code editor**.
 
 1. (Optional) For **Compute payer**, select the collaboration member who pays for query compute costs.
-**Note**  
-If there is only one payer candidate for query compute in the collaboration, it defaults to that payer.
+
+   If there is only one payer candidate for query compute in the collaboration, it defaults to that payer.
 
 1. Choose **Run**.
 **Note**  
-You can't run the query if the member who can receive results hasn’t configured the query results settings.
+You can't run the query if the member who can receive results hasn't configured the query results settings.
 
 1. Continue to adjust parameters and run your query again, or choose the **\+** button to start a new query in a new tab.
 
@@ -101,13 +101,13 @@ Sign in to the AWS Management Console and open the AWS Clean Rooms console at [h
 
 1. In the left navigation pane, choose **Collaborations**.
 
-1. Choose the collaboration that has **Your member abilities** status of **Run queries**..
+1. Choose the collaboration that has **Your member abilities** status of **Run queries**.
 
 1. On the **Analysis** tab, under **Tables**, view the two tables and their associated analysis rule type (**Aggregation analysis rule** or **List analysis rule**).
-**Note**  
-If you don’t see the tables you expect in the list, it might be for the following reasons:  
-The tables haven't been [associated](associate-configured-table.md).
-The tables don't have an [analysis rule configured](add-analysis-rule.md).
+
+   If you don't see the tables you expect in the list, it might be for the following reasons:
+   + The tables haven't been [associated](associate-configured-table.md).
+   + The tables don't have an [analysis rule configured](add-analysis-rule.md).
 
 1. Under the **Analysis** section, turn on **Analysis builder UI**.
 
@@ -121,7 +121,7 @@ The tables don't have an [analysis rule configured](add-analysis-rule.md).
   <tr><th>If the two tables use the aggregation analysis rule</th><th>If the two tables use the list analysis rule</th></tr>
 </thead>
 <tbody>
-  <tr><td> <ol><li> For <b>Choose metrics</b>, review the aggregate metrics that have been preselected by default and remove any metric if needed. </li><li> For <b>Match records</b>, choose one or more records.  When using the analysis builder, you can match only on a single pair of columns.  </li><li> (Optional) For <b>Add segments – optional</b>, choose one or more parameters.  <b>Add segments – optional</b> is only displayed if dimensions are specified for the table.  </li><li> (Optional) For <b>Add filters – optional</b>, choose <b>Add filter</b>, and then choose a parameter, operator, and value.  <br />To add more filters, choose <b>Add another filter</b>.  <br />To remove a filter, choose <b>Remove</b>.  ORDER BY is not supported for aggregation queries. <br />Only the AND operator is supported in filters.  </li><li> (Optional) For <b>Add description – optional</b>, enter a description to help identify the query in the list of recent queries. </li></ol> </td><td> <ol><li> For <b>Choose attributes</b>, review the list attributes that have been preselected by default and remove any metric if needed. </li><li> For <b>Match records</b>, choose one or more records.  When using the analysis builder, you can match only on a single pair of columns.  </li><li> (Optional) For <b>Add filters – optional</b>, choose <b>Add filter</b>, and then choose a parameter, operator, and value.  <br />To add more filters, choose <b>Add another filter</b>.  <br />To remove a filter, choose <b>Remove</b>.  LIMIT is not supported for list queries. <br />Only the AND operator is supported in filters.  </li><li> (Optional) For <b>Add description – optional</b>, enter a description to help identify the query in the list of recent queries. </li></ol> </td></tr>
+  <tr><td> <ol><li> For <b>Choose metrics</b>, review the aggregate metrics that have been preselected by default and remove any metric if needed. </li><li> For <b>Match records</b>, choose one or more records. <br />When using the analysis builder, you can match only on a single pair of columns. </li><li> (Optional) For <b>Add segments – optional</b>, choose one or more parameters. <br /><b>Add segments – optional</b> is only displayed if dimensions are specified for the table. </li><li> (Optional) For <b>Add filters – optional</b>, choose <b>Add filter</b>, and then choose a parameter, operator, and value.  <br />To add more filters, choose <b>Add another filter</b>.  <br />To remove a filter, choose <b>Remove</b>. <br />ORDER BY is not supported for aggregation queries. <br />Only the AND operator is supported in filters. </li><li> (Optional) For <b>Add description – optional</b>, enter a description to help identify the query in the list of recent queries. </li></ol> </td><td> <ol><li> For <b>Choose attributes</b>, review the list attributes that have been preselected by default and remove any metric if needed. </li><li> For <b>Match records</b>, choose one or more records. <br />When using the analysis builder, you can match only on a single pair of columns. </li><li> (Optional) For <b>Add filters – optional</b>, choose <b>Add filter</b>, and then choose a parameter, operator, and value.  <br />To add more filters, choose <b>Add another filter</b>.  <br />To remove a filter, choose <b>Remove</b>. <br />LIMIT is not supported for list queries. <br />Only the AND operator is supported in filters. </li><li> (Optional) For <b>Add description – optional</b>, enter a description to help identify the query in the list of recent queries. </li></ol> </td></tr>
 </tbody>
 </table>
 
@@ -135,12 +135,12 @@ The tables don't have an [analysis rule configured](add-analysis-rule.md).
    1. To edit the SQL code, choose **Edit in SQL code editor**.
 
 1. (Optional) For **Compute payer**, select the collaboration member who pays for query compute costs.
-**Note**  
-If there is only one payer candidate for query compute in the collaboration, it defaults to that payer.
+
+   If there is only one payer candidate for query compute in the collaboration, it defaults to that payer.
 
 1. Choose **Run**.
 **Note**  
-You can't run the query if the member who can receive results hasn’t configured the query results settings
+You can't run the query if the member who can receive results hasn't configured the query results settings
 
 1. Continue to adjust parameters and run your query again, or choose the **\+** button to start a new query in a new tab.
 

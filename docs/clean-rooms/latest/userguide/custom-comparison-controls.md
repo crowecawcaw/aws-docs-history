@@ -7,9 +7,9 @@ In SQL, literal comparison matches a column from your dataset against a literal 
 ## Default behavior
 <a name="custom-comparison-defaults"></a>
 
-Comparison controls are an allowlist. Once you set `allowedLiteralComparisonColumns`, only the columns you list can be compared to a literal value, and every column you do not list is blocked, except for comparisons against always-allowed values. For more information, see [Literal values that are always allowed](#custom-literal-comparison-always-allowed). The same allowlist behavior applies to `allowedColumnComparisonColumns` for column-to-column comparisons. Adding a column to one allowlist does not add it to the other.
+Comparison controls are an allowlist. After you set `allowedLiteralComparisonColumns`, only the columns you list can be compared to a literal value. Every column you do not list is blocked, except for comparisons against always-allowed values. For more information, see [Literal values that are always allowed](#custom-literal-comparison-always-allowed). The same allowlist behavior applies to `allowedColumnComparisonColumns` for column-to-column comparisons. Adding a column to one allowlist does not add it to the other.
 
-If you do not configure `comparisonControls`, AWS Clean Rooms applies no comparison restrictions — a query can compare any column to a literal value or to another column.
+If you do not configure `comparisonControls`, AWS Clean Rooms applies no comparison restrictions—a query can compare any column to a literal value or to another column.
 
 If you do not configure `comparisonControls` but you do set a minimum aggregation threshold, comparisons remain otherwise unrestricted. However, AWS Clean Rooms does not allow a literal comparison on a column listed in `identityColumns`. The only exception is comparisons against always-allowed values. That restriction comes from the threshold itself, so it applies whether or not you configure comparison controls. For more information, see [Minimum aggregation thresholds](custom-min-agg-thresholds.md) and [Literal values that are always allowed](#custom-literal-comparison-always-allowed).
 
@@ -74,7 +74,7 @@ WHERE ABS(revenue) = 0
 ### Example: Allowing literal comparison on a campaign column
 <a name="custom-literal-comparison-example"></a>
 
-A publisher configures a custom analysis rule with a minimum aggregation threshold so that every output row represents at least 100 distinct users (`user_id`). An advertiser runs queries against this table but needs to scope their analysis to a specific advertising campaign — for example, to measure reach for one campaign at a time.
+A publisher configures a custom analysis rule with a minimum aggregation threshold so that every output row represents at least 100 distinct users (`user_id`). An advertiser runs queries against this table but needs to scope their analysis to a specific advertising campaign—for example, to measure reach for one campaign at a time.
 
 Because `user_id` is the identity column, it can't be compared to a literal such as a specific user ID. This helps prevent the advertiser from filtering results down to a single user. But `campaign_id` and `event_date` are high-cardinality, non-identifying dimensions, so the publisher adds them to `allowedLiteralComparisonColumns`, which lets the advertiser filter by campaign and scope the analysis to a date range:
 
@@ -137,7 +137,7 @@ When using [Minimum aggregation thresholds](custom-min-agg-thresholds.md), a dat
 ### Example: Allowing column comparison on the identity column for an overlap report
 <a name="custom-column-comparison-example"></a>
 
-A publisher and an advertiser want to measure their audience overlap — how many users appear in both of their datasets — without either party learning who any individual user is. This requires joining the two tables on `user_id`, which is a column-to-column comparison. The publisher allows the advertiser to run an audience overlap analysis scoped to specific campaign IDs.
+A publisher and an advertiser want to measure their audience overlap—how many users appear in both of their datasets—without either party learning who any individual user is. This requires joining the two tables on `user_id`, which is a column-to-column comparison. The publisher allows the advertiser to run an audience overlap analysis scoped to specific campaign IDs.
 
 Because `user_id` is the identity column, AWS Clean Rooms already blocks comparing it to a specific value, such as a user ID. This helps prevent filtering directly to one person. To enable the join across tables, the publisher adds `user_id` to `allowedColumnComparisonColumns`. To enable campaign filtering, the publisher adds `campaign_id` to `allowedLiteralComparisonColumns`.
 
@@ -176,7 +176,7 @@ FROM publisher_audience p
   ON p.email = a.email;
 ```
 
-The join succeeds because a column-to-column comparison evaluates dynamically per row and doesn't let the query runner target a known value. The result enforces the minimum aggregation threshold, ensuring the overlap count is only returned if it represents at least 100 distinct users. The second query is blocked because `email` is not in the `allowedColumnComparisonColumns` allowlist and cannot be used in a comparison — only `user_id` can.
+The join succeeds because a column-to-column comparison evaluates dynamically per row and doesn't let the query runner target a known value. The result enforces the minimum aggregation threshold, ensuring the overlap count is only returned if it represents at least 100 distinct users. The second query is blocked because `email` is not in the `allowedColumnComparisonColumns` allowlist and cannot be used in a comparison—only `user_id` can.
 
 ## Comparison controls and expressions
 <a name="custom-comparison-expressions"></a>
@@ -192,4 +192,4 @@ SELECT SUM(CASE WHEN zip_code = '00001' THEN salary ELSE 0 END) AS total
 FROM employees;
 ```
 
-This is why the two controls are complementary: allowing expressions inside aggregates widens what a query can compute, while comparison controls still constrain which columns a query can single out by value. For more information, see [Allowing nested expressions in aggregate functions](custom-min-agg-thresholds.md#custom-min-agg-nested-expressions).
+This is why the two controls are complementary: allowing expressions inside aggregates widens what a query can compute, whereas comparison controls still constrain which columns a query can single out by value. For more information, see [Allowing nested expressions in aggregate functions](custom-min-agg-thresholds.md#custom-min-agg-nested-expressions).

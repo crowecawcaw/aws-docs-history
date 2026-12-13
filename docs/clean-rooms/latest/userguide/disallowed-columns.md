@@ -2,15 +2,16 @@
 
 # Configured table disallowed columns
 
-The disallowed output columns configuration is a control in the AWS Clean Rooms custom analysis rule that enables you to define the list of columns (if any) that you don’t allow to be projected in the query result. The columns referenced in this list are considered “disallowed output columns”. This means that any reference to such column through transformation, aliasing, or other means may not be present in the final SELECT (projection) of the query.
+The disallowed output columns configuration is a control in the AWS Clean Rooms custom analysis rule that you can use to define the list of columns (if any) that you don't allow to be projected in the query result. The columns referenced in this list are considered *disallowed output columns*. This means that any reference to such column through transformation, aliasing, or other means can't be present in the final SELECT (projection) of the query.
 
-While the capability prohibits columns from being directly projected in the output, it doesn't fully prevent underlying values from being indirectly inferred through other mechanisms. These columns can still be used in a projection clause (such as in a subquery, a Common Table Expression (CTE), or a CACHE TABLE statement), as long as they aren't referenced in the very final projection.
+Although the capability prohibits columns from being directly projected in the output, it doesn't fully prevent underlying values from being indirectly inferred through other mechanisms. These columns can still be used in a projection clause (such as in a subquery, a Common Table Expression (CTE), or a CACHE TABLE statement), as long as they aren't referenced in the very final projection.
 
 The disallowed output columns configuration gives you the flexibility to apply and codify control on your table in combination with analysis template level reviews based on use cases and corresponding privacy requirements.
 
 For more information on how to set this configuration, see [Adding a custom analysis rule to a table (guided flow)](add-analysis-rule.md#add-custom-analysis-rule-wizard).
 
-**Examples**
+## Examples
+<a name="disallowed-columns-examples"></a>
 
 The following examples display how the disallowed output columns control is applied. 
 + Member A is in a collaboration with Member B. 
@@ -29,7 +30,7 @@ FROM
   users
 ```
 
-If Member B runs the following query, it's blocked because disallowed output columns can't be implicitly projected via project star:
+If Member B runs the following query, it's blocked because disallowed output columns can't be implicitly projected through project star:
 
 ```sql
 SELECT 

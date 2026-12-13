@@ -21,11 +21,11 @@ The following table describes the values for the **Allow cleartext columns** par
 | Parameter value | Description | 
 | --- | --- | 
 | No | Cleartext columns aren't allowed in the encrypted table. All data is cryptographically protected. | 
-| Yes | Cleartext columns are allowed in the encrypted table.<br />Cleartext columns are not cryptographically protected and are included as cleartext. You should take note of what your rows’ cleartext data might reveal about the other data in the table.<br />To run SUM or AVG on specific columns, the columns must be in cleartext. | 
+| Yes | Cleartext columns are allowed in the encrypted table.<br />Cleartext columns are not cryptographically protected and are included as cleartext. You should take note of what your rows' cleartext data might reveal about the other data in the table.<br />To run SUM or AVG on specific columns, the columns must be in cleartext. | 
 
 Using the `CreateCollaboration` API operation, for the `dataEncryptionMetadata` parameter, you can set the value of `allowCleartext` to `true` or `false`. For more information about API operations, see the [AWS Clean Rooms API Reference](https://docs.aws.amazon.com/clean-rooms/latest/apireference/Welcome.html).
 
-Cleartext columns correspond to columns that are classified as cleartext in the table-specific schema. Data in these columns is not encrypted and can be used in any way. Cleartext columns can be useful if the data is not sensitive and/or if more flexibility is needed than an encrypted sealed column or fingerprint column allows.
+Cleartext columns correspond to columns that are classified as cleartext in the table-specific schema. Data in these columns is not encrypted and can be used in any way. Cleartext columns can be useful if the data is not sensitive, or if more flexibility is needed than an encrypted sealed column or fingerprint column allows.
 
 ## Allow duplicates parameter
 <a name="parameter-allowduplicates"></a>
@@ -59,8 +59,8 @@ The following table describes the values for the **Allow JOIN of columns with di
 
 | Parameter value | Description | 
 | --- | --- | 
-| No  | Joins of fingerprint columns with different names are not supported. JOIN statements only provide accurate results on columns that have the same name. The **No** value provides increased information security but requires collaboration participants to agree previously about column names. If two columns have different names when encrypted as fingerprint columns and **Allow JOIN of columns with different names** is set to **No**, JOIN statements on those columns produce no results. This is because no values post-encryption are shared between them.   | 
-| Yes | Joins of fingerprint columns with different names are supported. For additional flexibility, users can set this value to **Yes**, which allows JOIN statements on columns regardless of their column name. <br />If set to **Yes**, the C3R encryption client doesn't consider the column name when protecting fingerprint columns. As a result, common values across different fingerprint columns are observable in the C3R table. <br />For example, if a row has the same encrypted JOIN value in both a `City` column and a `State` column, it might be reasonable to infer that value is `New York`. | 
+| No  | Joins of fingerprint columns with different names are not supported. JOIN statements only provide accurate results on columns that have the same name.<br />The **No** value provides increased information security but requires collaboration participants to agree previously about column names. Consider two columns with different names when encrypted as fingerprint columns. If **Allow JOIN of columns with different names** is set to **No**, JOIN statements on those columns produce no results. This is because no values post-encryption are shared between them.  | 
+| Yes | Joins of fingerprint columns with different names are supported. For additional flexibility, you can set this value to **Yes**, which allows JOIN statements on columns regardless of their column name. <br />If set to **Yes**, the C3R encryption client doesn't consider the column name when protecting fingerprint columns. As a result, common values across different fingerprint columns are observable in the C3R table. <br />For example, if a row has the same encrypted JOIN value in both a `City` column and a `State` column, it might be reasonable to infer that value is `New York`. | 
 
 Using the `CreateCollaboration` API operation, for the `dataEncryptionMetadata` parameter, you can set the value of `allowJoinsOnColumnsWithDifferentNames` to `true` or `false`. For more information about API operations, see the [AWS Clean Rooms API Reference](https://docs.aws.amazon.com/clean-rooms/latest/apireference/Welcome.html).
 

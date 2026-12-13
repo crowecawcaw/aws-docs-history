@@ -11,7 +11,7 @@ AWS Clean Rooms offers various privacy-enhancing controls for your data collabor
 + [Comparison controls](custom-comparison-controls.md)
 + [Differential privacy](custom-diff-privacy.md)
 
-Consider comparison controls when your table contains low-cardinality or quasi-identifying columns — such as postal code or age band — or when the query runner is not fully trusted. For more information, see [Comparison controls](custom-comparison-controls.md).
+Consider comparison controls when your table contains low-cardinality or quasi-identifying columns—such as postal code or age band—or when the query runner is not fully trusted. For more information, see [Comparison controls](custom-comparison-controls.md).
 
 ## Assumptions about potentially adversarial queries
 <a name="custom-adversarial-assumptions"></a>
@@ -51,7 +51,7 @@ To use these controls on SQL queries and also allow PySpark jobs on the same dat
 ## Differencing attacks
 <a name="custom-differencing-attacks"></a>
 
-A differencing attack occurs when someone runs two queries that differ by a single individual, then subtracts the results to isolate that person's data, even though each query on its own only returns aggregates.
+A differencing attack occurs when someone runs two queries that differ by a single individual. The attacker then subtracts the results to isolate that person's data, even though each query on its own only returns aggregates.
 
 For example:
 + Query A: SUM(salary) WHERE department = 'Sales' → 1,000,000

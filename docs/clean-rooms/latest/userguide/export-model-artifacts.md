@@ -6,10 +6,7 @@ This task is optional and should be completed when you have assigned the `CAN_RE
 
 After model training has completed, the member who trained the model can initiate the export of model artifacts. The member who trained the model chooses who will receive model artifacts, provided that member can receive results and a valid ML configuration.
 
-------
-#### [ Console ]
-
-**To configure a custom ML model algorithm (console)**
+**To export model artifacts (console)**
 
 1. Sign in to the AWS Management Console and open the AWS Clean Rooms console at [https://console.aws.amazon.com/cleanrooms](https://console.aws.amazon.com/cleanrooms/home).
 
@@ -17,9 +14,9 @@ After model training has completed, the member who trained the model can initiat
 
 1. On the **Collaborations** page, choose the collaboration that contains the custom model that you want to export.
 
-1. After the collaboration opens, choose the **ML Models** tab, then choose your model from the **Custom trained model** table
+1. After the collaboration opens, choose the **ML Models** tab, then choose your model from the **Custom trained model** table.
 
-1. On the custom trained model details page, click **Export model output**.
+1. On the custom trained model details page, choose **Export model output**.
 
 1. For **Export model output**, for **Export model output details**, enter a **Name** and optional **Description**.
 
@@ -29,29 +26,23 @@ After model training has completed, the member who trained the model can initiat
 
    The results are exported to the following path in the Amazon S3 location that was specified in the ML configuration: `yourSpecifiedS3Path/collaborationIdentifier/trainedModelName/callerAccountId/jobName`. Only the **Files to export**, up to the maximum file size specified, that you selected when associating the configured model algorithm are exported.
 
-------
-#### [ API ]
+**To export model artifacts (API)**
++ Initiate the model export by running the following code:
 
-To configure a custom ML model algorithm (API)
+  ```
+  import boto3 
+  acr_ml_client= boto3.client('cleanroomsml')
+  
+  acr_ml_client.start_trained_model_export_job(
+      membershipIdentifier='{{membership_id}}',
+      trainedModelArn='arn:aws:cleanrooms-ml:{{region}}:{{account}}:{{membership}}/membershipIdentifier/trained-model/{{identifier}}',
+      outputConfiguration={
+          'member': {
+              'accountId': '{{model_output_receiver_account}}'
+          }
+      },
+      name='{{export_job_name}}'
+  )
+  ```
 
-Initiate the model export by running the following code:
-
-```
-import boto3 
-acr_ml_client= boto3.client('cleanroomsml')
-
-acr_ml_client.start_trained_model_export_job(
-    membershipIdentifier='{{membership_id}}',
-    trainedModelArn='arn:aws:cleanrooms-ml:{{region}}:{{account}}:{{membership}}/membershipIdentifier/trained-model/{{identifier}}',
-    outputConfiguration={
-        'member': {
-            'accountId': '{{model_output_receiver_account}}'
-        }
-    },
-    name='{{export_job_name}}'
-)
-```
-
-The results are exported to the following path in the Amazon S3 location that was specified in the ML configuration: `yourSpecifiedS3Path/collaborationIdentifier/trainedModelName/callerAccountId/jobName`. Only the `filesToExport`, up to the `maxSize` specified, that you selected when associating the configured model algorithm are exported.
-
-------
+  The results are exported to the following path in the Amazon S3 location that was specified in the ML configuration: `yourSpecifiedS3Path/collaborationIdentifier/trainedModelName/callerAccountId/jobName`. Only the `filesToExport`, up to the `maxSize` specified, that you selected when associating the configured model algorithm are exported.

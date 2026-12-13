@@ -15,15 +15,16 @@ After you have created a lookalike model, you are ready to configure it for use 
 1. On the **Configure lookalike model** page, for **Configured lookalike model details**, enter a **Name** and optional **Description**.
 
    1. Choose the **Lookalike model** that you want to configure from the dropdown list.
-**Note**  
-To verify that this is the correct lookalike model, turn on **Show lookalike model details** to view the details.  
-To create a new lookalike model, choose **Create lookalike model**.
+
+      To verify that this is the correct lookalike model, turn on **Show lookalike model details** to view the details.
+
+      To create a new lookalike model, choose **Create lookalike model**.
 
    1. Choose the **Minimum matching seed size** that you want. This is the minimum number of users in the seed data provider's data that overlap with users in the training data. This value must be between 25 and 500,000. For more information, see [Privacy protections of AWS Clean Rooms ML](ml-privacy.md).
 
 1. For **Metrics to share with other members**, choose whether you want the seed data provider in your collaboration to receive model metrics, including relevance scores. 
 
-1. For **Lookalike segment destination location**, enter the Amazon S3 bucket where the lookalike segment is exported. This bucket must be located in the same region as your other resources.
+1. For **Lookalike segment destination location**, enter the Amazon S3 bucket where the lookalike segment is exported. This bucket must be located in the same Region as your other resources.
 
 1. For **Service access**, choose the **Existing service role name** that will be used to access this table.
 

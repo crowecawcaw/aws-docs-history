@@ -31,7 +31,7 @@ AWS Clean Rooms uses a service role to read training data. You can create this r
 
 1. In the **Policy editor**, select the **JSON** tab, and then copy and paste the following policy.
 **Note**  
-The following example policy supports the permissions needed to read AWS Glue metadata and its corresponding Amazon S3 data. However, you might need to modify this policy depending on how you've set up your S3 data. This policy doesn't include a KMS key to decrypt data.  
+The following example policy supports the permissions needed to read AWS Glue metadata and its corresponding Amazon S3 data. However, you might need to modify this policy depending on how you've set up your Amazon S3 data. This policy doesn't include a KMS key to decrypt data.  
 Your AWS Glue resources and underlying Amazon S3 resources must be in the same AWS Region as the AWS Clean Rooms collaboration.
 
 ------
@@ -133,10 +133,10 @@ Your AWS Glue resources and underlying Amazon S3 resources must be in the same A
 
 1. Replace each {{placeholder}} with your own information:
    + {{region}} – The name of the AWS Region. For example, **us-east-1**.
-   + {{accountId}} – The AWS account ID in which the S3 bucket is located.
+   + {{accountId}} – The AWS account ID in which the Amazon S3 bucket is located.
    + {{database/databases}}, {{table/databases/tables}}, {{catalog}}, and {{database/default}} – The location of the training data that AWS Clean Rooms needs to access.
-   + {{bucket}} – The **Amazon Resource Name (ARN)** of the S3 bucket. The **Amazon Resource Name (ARN)** can be found on the **Properties** tab of the bucket in Amazon S3.
-   + {{bucketFolders}} – The name of specific folders in the S3 bucket that AWS Clean Rooms needs to access.
+   + {{bucket}} – The **Amazon Resource Name (ARN)** of the Amazon S3 bucket. The **Amazon Resource Name (ARN)** can be found on the **Properties** tab of the bucket in Amazon S3.
+   + {{bucketFolders}} – The name of specific folders in the Amazon S3 bucket that AWS Clean Rooms needs to access.
 
 1. Choose **Next**.
 
@@ -299,9 +299,9 @@ Your AWS Glue resources and underlying Amazon S3 resources must be in the same A
    ```
 
 1. Replace each {{placeholder}} with your own information:
-   + {{buckets}} – The **Amazon Resource Name (ARN)** of the S3 bucket. The **Amazon Resource Name (ARN)** can be found on the **Properties** tab of the bucket in Amazon S3.
-   + {{accountId}} – The AWS account ID in which the S3 bucket is located.
-   + {{bucketFolders}} – The name of specific folders in the S3 bucket that AWS Clean Rooms needs to access.
+   + {{buckets}} – The **Amazon Resource Name (ARN)** of the Amazon S3 bucket. The **Amazon Resource Name (ARN)** can be found on the **Properties** tab of the bucket in Amazon S3.
+   + {{accountId}} – The AWS account ID in which the Amazon S3 bucket is located.
+   + {{bucketFolders}} – The name of specific folders in the Amazon S3 bucket that AWS Clean Rooms needs to access.
    + {{region}} – The name of the AWS Region. For example, **us-east-1**.
    + {{keyId}} – The KMS key needed to encrypt your data.
 
@@ -380,7 +380,7 @@ You have created the service role for AWS Clean Rooms.
 
 AWS Clean Rooms uses a service role to read seed data. You can create this role using the console if you have the necessary IAM permissions. If you don't have `CreateRole` permissions, ask your administrator to create the service role. 
 
-**To create a service role to read seed data that is stored in an S3 bucket.**
+**To create a service role to read seed data that is stored in an Amazon S3 bucket.**
 
 1. Sign in to the IAM console ([https://console.aws.amazon.com/iam/](https://console.aws.amazon.com/iam/)) with your administrator account.
 
@@ -501,9 +501,9 @@ The following example policy supports the permissions needed to read the results
    ```
 
 1. Replace each {{placeholder}} with your own information:
-   + {{buckets}} – The **Amazon Resource Name (ARN)** of the S3 bucket. The **Amazon Resource Name (ARN)** can be found on the **Properties** tab of the bucket in Amazon S3.
-   + {{accountId}} – The AWS account ID in which the S3 bucket is located.
-   + {{bucketFolders}} – The name of specific folders in the S3 bucket that AWS Clean Rooms needs to access.
+   + {{buckets}} – The **Amazon Resource Name (ARN)** of the Amazon S3 bucket. The **Amazon Resource Name (ARN)** can be found on the **Properties** tab of the bucket in Amazon S3.
+   + {{accountId}} – The AWS account ID in which the Amazon S3 bucket is located.
+   + {{bucketFolders}} – The name of specific folders in the Amazon S3 bucket that AWS Clean Rooms needs to access.
    + {{region}} – The name of the AWS Region. For example, **us-east-1**.
    + {{queryRunnerAccountId}} – The AWS account ID of the account that will run queries.
    + {{queryRunnerMembershipId}} – The **Membership ID** of the member who can query. The **Membership ID** can be found on the **Details** tab of the collaboration. This ensures that AWS Clean Rooms is assuming the role only when this member runs the analysis in this collaboration.
@@ -593,7 +593,7 @@ You have created the service role for AWS Clean Rooms.
 
 AWS Clean Rooms uses a service role to control who can create a custom ML configuration. You can create this role using the console if you have the necessary IAM permissions. If you don't have `CreateRole` permissions, ask your administrator to create the service role. 
 
-This role allows you to use the [PutMLConfiguration](https://docs.aws.amazon.com/cleanrooms-ml/latest/APIReference/API_PutMLConfiguration.html) action. 
+With this role, you can call [PutMLConfiguration](https://docs.aws.amazon.com/cleanrooms-ml/latest/APIReference/API_PutMLConfiguration.html). 
 
 **To create a service role to allow creation of a custom ML configuration**
 
@@ -605,7 +605,7 @@ This role allows you to use the [PutMLConfiguration](https://docs.aws.amazon.com
 
 1. In the **Policy editor**, select the **JSON** tab, and then copy and paste the following policy.
 **Note**  
-The following example policy supports the permissions needed to access and write data to an S3 bucket and to publish CloudWatch metrics. However, you might need to modify this policy depending on how you've set up your Amazon S3 data. This policy doesn't include a KMS key to decrypt data.  
+The following example policy supports the permissions needed to access and write data to an Amazon S3 bucket and to publish CloudWatch metrics. However, you might need to modify this policy depending on how you've set up your Amazon S3 data. This policy doesn't include a KMS key to decrypt data.  
 Your Amazon S3 resources must be in the same AWS Region as the AWS Clean Rooms collaboration.
 
 ------
@@ -681,9 +681,9 @@ Your Amazon S3 resources must be in the same AWS Region as the AWS Clean Rooms c
 ------
 
 1. Replace each {{placeholder}} with your own information:
-   + {{bucket}} – The **Amazon Resource Name (ARN)** of the S3 bucket. The **Amazon Resource Name (ARN)** can be found on the **Properties** tab of the bucket in Amazon S3.
+   + {{bucket}} – The **Amazon Resource Name (ARN)** of the Amazon S3 bucket. The **Amazon Resource Name (ARN)** can be found on the **Properties** tab of the bucket in Amazon S3.
    + {{region}} – The name of the AWS Region. For example, **us-east-1**.
-   + {{accountId}} – The AWS account ID in which the S3 bucket is located.
+   + {{accountId}} – The AWS account ID in which the Amazon S3 bucket is located.
    + {{keyId}} – The KMS key needed to encrypt your data.
 
 1. Choose **Next**.
@@ -759,7 +759,7 @@ You have created the service role for AWS Clean Rooms.
 
 AWS Clean Rooms uses a service role to control who can create a custom ML model algorithm. You can create this role using the console if you have the necessary IAM permissions. If you don't have `CreateRole` permissions, ask your administrator to create the service role. 
 
-This role allows you to use the [CreateConfiguredModelAlgorithm](https://docs.aws.amazon.com/cleanrooms-ml/latest/APIReference/API_CreateConfiguredModelAlgorithm.html) action. 
+With this role, you can call [CreateConfiguredModelAlgorithm](https://docs.aws.amazon.com/cleanrooms-ml/latest/APIReference/API_CreateConfiguredModelAlgorithm.html). 
 
 **To create a service role to allow a member to provide a custom ML model**
 
@@ -801,7 +801,7 @@ Your Amazon S3 resources must be in the same AWS Region as the AWS Clean Rooms c
 
 1. Replace each {{placeholder}} with your own information:
    + {{region}} – The name of the AWS Region. For example, **us-east-1**.
-   + {{accountId}} – The AWS account ID in which the S3 bucket is located.
+   + {{accountId}} – The AWS account ID in which the Amazon S3 bucket is located.
    + {{repoName}} – The name of the repository that contains your data.
 
 1. Choose **Next**.
@@ -844,7 +844,7 @@ Your Amazon S3 resources must be in the same AWS Region as the AWS Clean Rooms c
 
 ------
 
-   The `SourceAccount` is always your AWS account The `SourceArn` can be limited to a specific training dataset, but only after that dataset is created. Because you don't yet know the training dataset ARN, the wildcard is specified here.
+   The `SourceAccount` is always your AWS account. The `SourceArn` can be limited to a specific training dataset, but only after that dataset is created. Because you don't yet know the training dataset ARN, the wildcard is specified here.
 
 1. Choose **Next**.
 
@@ -869,7 +869,7 @@ You have created the service role for AWS Clean Rooms.
 
 AWS Clean Rooms uses a service role to control who can query a dataset that will be used for custom ML modeling. You can create this role using the console if you have the necessary IAM permissions. If you don't have `CreateRole` permissions, ask your administrator to create the service role. 
 
-This role allows you to use the [CreateMLInputChannel](https://docs.aws.amazon.com/cleanrooms-ml/latest/APIReference/API_CreateMLInputChannel.html) action. 
+With this role, you can call [CreateMLInputChannel](https://docs.aws.amazon.com/cleanrooms-ml/latest/APIReference/API_CreateMLInputChannel.html). 
 
 **To create a service role to allow a member to query a dataset**
 
@@ -970,7 +970,7 @@ Your Amazon S3 resources must be in the same AWS Region as the AWS Clean Rooms c
 
 ------
 
-   The `SourceAccount` is always your AWS account The `SourceArn` can be limited to a specific training dataset, but only after that dataset is created. Because you don't yet know the training dataset ARN, the wildcard is specified here.
+   The `SourceAccount` is always your AWS account. The `SourceArn` can be limited to a specific training dataset, but only after that dataset is created. Because you don't yet know the training dataset ARN, the wildcard is specified here.
 
 1. Choose **Next**.
 
@@ -995,7 +995,7 @@ You have created the service role for AWS Clean Rooms.
 
 AWS Clean Rooms uses a service role to control who can create a configured table association. You can create this role using the console if you have the necessary IAM permissions. If you don't have `CreateRole` permissions, ask your administrator to create the service role. 
 
-This role allows you to use the CreateConfiguredTableAssociation action. 
+With this role, you can call `CreateConfiguredTableAssociation`. 
 
 **To create a service role to allow creation of a configured table association**
 
@@ -1070,17 +1070,17 @@ Your Amazon S3 resources must be in the same AWS Region as the AWS Clean Rooms c
    ```
 
 ------
-**Replace Placeholder Resource ARNs**  
+**Replace placeholder resource ARNs**  
 When using this policy, you must replace the placeholder resource identifiers with the actual ARNs of your resources:  
 **AWS KMS Key Resource**: Replace {{KMS-key-ID}} with the actual AWS KMS key ID that encrypts your Amazon S3 data. The key must be in the same account (111122223333) that owns the AWS Glue catalog resources.
-**Amazon S3 Bucket Resources**: Replace {{bucket-name}} with the actual name of the Amazon S3 bucket that contains your AWS Glue table data. Note that Amazon S3 bucket ARNs don't include account IDs since bucket names are globally unique.
+**Amazon S3 Bucket Resources**: Replace {{bucket-name}} with the actual name of the Amazon S3 bucket that contains your AWS Glue table data. Note that Amazon S3 bucket ARNs don't include account IDs because bucket names are globally unique.
 **AWS Glue Resources**: Replace the following placeholders with your actual resource names:  
 {{Glue database name}} - The name of your AWS Glue database
 {{Glue table name}} - The name of your AWS Glue table
-All AWS Glue resources (catalog, database, and table) must be in the same AWS account (111122223333) to ensure consistent access permissions. This account should be the same one that owns the AWS KMS key used for data encryption, creating a unified security boundary for your AWS Clean Rooms data resources.
+All AWS Glue resources (catalog, database, and table) must be in the same AWS account (111122223333) to ensure consistent access permissions. This account must be the same one that owns the AWS KMS key used for data encryption, creating a unified security boundary for your AWS Clean Rooms data resources.
 
 1. Replace each {{placeholder}} with your own information:
-   + {{KMS key used to encrypt the Amazon S3 data}} – The KMS key that was used to encrypt the Amazon S3 data. In order to decrypt the data, you need to provide the same KMS key that was used to encrypt the data.
+   + {{KMS key used to encrypt the Amazon S3 data}} – The KMS key that was used to encrypt the Amazon S3 data. To decrypt the data, you need to provide the same KMS key that was used to encrypt the data.
    + {{Amazon S3 bucket of AWS Glue table}} – The name of the Amazon S3 bucket that contains the AWS Glue table that contains your data.
    + {{region}} – The name of the AWS Region. For example, **us-east-1**.
    + {{accountId}} – The AWS account ID of the account that owns the data.
@@ -1127,7 +1127,7 @@ All AWS Glue resources (catalog, database, and table) must be in the same AWS ac
 
 ------
 
-   The `SourceAccount` is always your AWS account The `SourceArn` can be limited to a specific training dataset, but only after that dataset is created. Because you don't yet know the training dataset ARN, the wildcard is specified here.
+   The `SourceAccount` is always your AWS account. The `SourceArn` can be limited to a specific training dataset, but only after that dataset is created. Because you don't yet know the training dataset ARN, the wildcard is specified here.
 
 1. Choose **Next**.
 

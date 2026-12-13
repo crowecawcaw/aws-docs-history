@@ -2,7 +2,7 @@
 
 # Differences between PySpark 1.0 and PySpark 2.0 analysis templates
 
-PySpark analysis templates that use the `PYSPARK_2_0` format (PySpark 2.0) let you choose CSV or Parquet results, run multiple jobs at the same time in a collaboration, and populate intermediate tables. They also differ from PySpark 1.0 analysis templates in supported column types and CSV output. Existing PySpark 1.0 analysis templates aren't affected.
+With PySpark analysis templates that use the `PYSPARK_2_0` format (PySpark 2.0), you can choose CSV or Parquet results. You can also run multiple jobs at the same time in a collaboration and populate intermediate tables. These templates also differ from PySpark 1.0 analysis templates in supported column types and CSV output. Existing PySpark 1.0 analysis templates aren't affected.
 
 **Topics**
 + [Moving to PySpark 2.0](#pyspark-template-versions-migration)
@@ -33,12 +33,16 @@ If your membership can receive results, you choose whether job results are writt
 
 You can use a `PYSPARK_2_0` analysis template to populate an intermediate table. The populate operation runs as a protected job. For more information about intermediate tables, see [Intermediate tables in AWS Clean Rooms](working-with-intermediate-tables.md). For the steps to populate an intermediate table, see [Populating an intermediate table](populate-intermediate-table.md).
 
-For intermediate table population, results are written as Parquet only, and you can't choose CSV. Of the deferred privacy controls, only the allowed result receivers control applies when you populate an intermediate table with a PySpark analysis template.
+For intermediate table population, AWS Clean Rooms writes results as Parquet only, and you can't choose CSV. Of the deferred privacy controls, only the allowed result receivers control applies when you populate an intermediate table with a PySpark analysis template.
 
 ## Multiple job concurrency in a collaboration
 <a name="pyspark-template-versions-concurrency"></a>
 
-PySpark 2.0 jobs can run at the same time in a membership, up to the **Concurrent ongoing job per membership** quota. By default, this quota is 5. The **Concurrent PySpark jobs per account** quota also applies. PySpark 1.0 jobs run one at a time. You can't start a PySpark 1.0 job while another job is in progress in the membership, or start another job while a PySpark 1.0 job is in progress. If you start a job that exceeds these limits, `StartProtectedJob` returns a `ServiceQuotaExceededException`. For default values and how to request a quota increase, see [AWS Clean Rooms quotas](clean-rooms-quotas.md).
+PySpark 2.0 jobs can run at the same time in a membership, up to the **Concurrent ongoing job per membership** quota. By default, this quota is 5. The **Concurrent PySpark jobs per account** quota also applies.
+
+PySpark 1.0 jobs run one at a time. You can't start a PySpark 1.0 job while another job is in progress in the membership, or start another job while a PySpark 1.0 job is in progress.
+
+If you start a job that exceeds these limits, `StartProtectedJob` returns a `ServiceQuotaExceededException`. For default values and how to request a quota increase, see [AWS Clean Rooms quotas](clean-rooms-quotas.md).
 
 ## Supported column types
 <a name="pyspark-template-versions-types"></a>

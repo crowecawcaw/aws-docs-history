@@ -2,7 +2,7 @@
 
 # Adding members to a collaboration
 
-**Prerequisites**
+Prerequisites:
 + An AWS account with permissions to manage collaborations
 + The AWS account IDs of members you want to add
 
@@ -25,10 +25,12 @@
 
 1. Choose **Save changes**.
 
-1. In the confirmation modal, verify that the information is correct, and choose **Submit change request**.
+1. In the confirmation dialog box, verify that the information is correct.
+
+1. Choose **Submit change request**.
    + If the change request requires other members' approval, all existing members must approve the change request before the new member is added. For more information on change requests, see [Change requests in AWS Clean Rooms](change-requests.md).
-   + If auto-approval change types are supported for new members with the specified abilities, then this change will take effect immediately. For more information, see [Edit collaboration auto-approval settings](change-requests.md#edit-auto-approval-settings).
+   + If auto-approval change types are supported for new members with the specified abilities, then this change will take effect immediately. For more information, see [Editing collaboration auto-approval settings](change-requests.md#edit-auto-approval-settings).
 
-1. On the collaboration detail page, under the **Members** tab, verify that the **Member status** of the added member(s) displays as **Invited**.
+1. On the collaboration detail page, under the **Members** tab, verify that the **Member status** of the added members displays as **Invited**.
 
-After completing these steps, the invited members can join the collaboration. For more information about joining a collaboration, see [Creating a membership and joining a collaboration](create-membership.md)
+After completing these steps, the invited members can join the collaboration. For more information about joining a collaboration, see [Creating a membership and joining a collaboration](create-membership.md).

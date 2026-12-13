@@ -18,28 +18,28 @@ For more information about PySpark limitations, see [PySpark limitations in AWS 
 
 
 
-To help you develop and troubleshoot your code, we suggest you simulate AWS Clean Rooms in your own AWS account by enabling **Detailed error messages** and running jobs using your own test data. 
+To help you develop and troubleshoot your code, simulate AWS Clean Rooms in your own AWS account. Enable **Detailed error messages** and run jobs using your own test data. 
 
-You can also simulate PySpark in AWS Clean Rooms in Amazon EMR Serverless with the following steps. It will have small differences with PySpark in AWS Clean Rooms but mostly covers how your code can be run. 
+You can also simulate PySpark in AWS Clean Rooms in Amazon EMR Serverless with the following steps. It will have small differences with PySpark in AWS Clean Rooms but mostly covers how to run your code. 
 
 **To simulate PySpark in AWS Clean Rooms in EMR Serverless**
 
 1. Create a dataset in Amazon S3, catalog it in the AWS Glue Data Catalog, and set up Lake Formation permissions.
 
-1. Register the S3 location with Lake Formation using a custom role.
+1. Register the Amazon S3 location with Lake Formation using a custom role.
 
-1. Create an Amazon EMR Studio instance if you don’t already have one (Amazon EMR Studio is needed to use Amazon EMR Serverless).
+1. Create an Amazon EMR Studio instance if you don't already have one (Amazon EMR Studio is needed to use Amazon EMR Serverless).
 
 1. Create an EMR Serverless app
    + Select release version emr-7.7.0.
    + Select ARM64 architecture.
    + Opt for **Use custom settings**.
    + Disable preinitialized capacity.
-   + If you plan to do interactive work, select **Interactive endpoint** > **Enable endpoint for EMR studio**.
-   + Select **Additional configurations** > **Use Lake Formation for fine-grained access control**.
+   + If you plan to do interactive work, select **Interactive endpoint**, **Enable endpoint for EMR studio**.
+   + Select **Additional configurations**, **Use Lake Formation for fine-grained access control**.
    + Create the application.
 
-1. Use EMR-S either via EMR-Studio notebooks or the `StartJobRun` API.
+1. Use EMR Serverless either through Amazon EMR Studio notebooks or the `StartJobRun` API.
 
 ## Analysis template job doesn't start
 <a name="troubleshooting_analysis_template_job_fails_to_start"></a>
@@ -47,7 +47,7 @@ You can also simulate PySpark in AWS Clean Rooms in Amazon EMR Serverless with t
 ### Common causes
 <a name="troubleshooting_common_cause"></a>
 
-Analysis template jobs can fail immediately at startup due to three main configuration issues: 
+Analysis template jobs can fail immediately at startup because of three main configuration issues: 
 + Incorrect script naming that doesn't match the required format 
 + Missing or incorrectly formatted entrypoint function in the user script 
 + Incompatible Python version in the virtual environment
@@ -69,12 +69,12 @@ Analysis template jobs can fail immediately at startup due to three main configu
 
    1. Add this entrypoint function:
 
-      ```
+      ```python
       def entrypoint(context):
           # Your analysis code here
       ```
 
-   1. Ensure the function name is spelled exactly as `entrypoint`. 
+   1. Make sure that the function name is spelled exactly as `entrypoint`. 
 
    1. Verify the function accepts the `context` parameter.
 
@@ -86,7 +86,7 @@ Analysis template jobs can fail immediately at startup due to three main configu
 
    1. If needed, update your virtual environment: 
 
-      ```
+      ```bash
       conda create -n analysis-env python=3.9
       conda activate analysis-env
       ```
@@ -96,7 +96,7 @@ Analysis template jobs can fail immediately at startup due to three main configu
 + Use the provided analysis template starter code that includes the correct file structure.
 + Set up a dedicated virtual environment with Python 3.9 or 3.11 for all analysis templates. 
 + Test your analysis template locally using the template validation tool before submitting jobs. 
-+ Implement CI/CD checks to verify script naming and entrypoint function requirements.
++ Implement continuous integration and continuous delivery (CI/CD) checks to verify script naming and entrypoint function requirements.
 
 ## Job is rejected because a table uses SQL-only controls
 <a name="job-rejected-sql-only-controls"></a>
@@ -120,7 +120,7 @@ The table owner must create a separate configured table for jobs that doesn't se
 Analysis jobs can fail during execution for these security and formatting reasons:
 + Unauthorized direct access attempts to AWS services like Amazon S3 or AWS Glue 
 + Returning output in incorrect formats that don't match required DataFrame specifications 
-+ Blocked network calls due to security restrictions in the execution environment 
++ Blocked network calls because of security restrictions in the execution environment 
 
 ### Resolution
 <a name="troubleshooting_resolution"></a>
@@ -131,7 +131,7 @@ Analysis jobs can fail during execution for these security and formatting reason
 
    1. Search your code for direct AWS service imports and calls. 
 
-   1. Replace direct S3 access with provided Spark session methods. 
+   1. Replace direct Amazon S3 access with provided Spark session methods. 
 
    1. Use only pre-configured tables through the collaboration interface. 
 
@@ -141,7 +141,7 @@ Analysis jobs can fail during execution for these security and formatting reason
 
    1. Update your return statement to match this format: 
 
-      ```
+      ```python
       return {
           "results": {
               "output1": dataframe1
@@ -172,7 +172,7 @@ Analysis jobs can fail during execution for these security and formatting reason
 ### Common causes
 <a name="virtual-env-fails-cause"></a>
 
-Virtual environment configuration failures commonly occur due to: 
+Virtual environment configuration failures commonly occur because of the following: 
 + Mismatched CPU architecture between development and execution environments 
 + Python code formatting issues that prevent proper environment initialization 
 + Incorrect base image configuration in container settings 
@@ -202,7 +202,7 @@ Virtual environment configuration failures commonly occur due to:
 
    1. Check indentation of all code blocks: 
 
-      ```
+      ```python
       def my_function():
           if condition:
               do_something()

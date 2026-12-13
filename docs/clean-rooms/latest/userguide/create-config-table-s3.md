@@ -1,6 +1,6 @@
 
 
-# Creating a configured table – Amazon S3 data source
+# Creating a configured table from an Amazon S3 data source
 
 In this procedure, the [member](glossary.md#glossary-member) does the following tasks: 
 +  Configures an existing AWS Glue table for use in AWS Clean Rooms. (This step can be done before or after joining a collaboration, unless using Cryptographic Computing for Clean Rooms.)
@@ -11,7 +11,7 @@ AWS Clean Rooms supports AWS Glue tables. For more information about getting you
 The following procedure assumes that:
 + The collaboration member has already [uploaded their data tables to Amazon S3](prepare-data-S3.md#upload-to-s3) and [created an AWS Glue table](prepare-data-S3.md#create-glue-crawler).
 **Note**  
-The **Results destination in Amazon S3** can't be within the same S3 bucket as any data source.
+The **Results destination in Amazon S3** can't be within the same Amazon S3 bucket as any data source.
 + (Optional) For [encrypted](glossary.md#glossary-encryption) data tables only, the collaboration member has already [prepared encrypted data tables](prepare-encrypted-data.md) using the C3R encryption client.
 
 You can use the statistic generation provided by AWS Glue to compute column-level statistics for AWS Glue Data Catalog tables. After AWS Glue generates statistics for tables in the Data Catalog, Amazon Redshift Spectrum automatically uses those statistics to optimize the query plan. For more information about computing column-level statistics using AWS Glue, see [Optimizing query performance using column statistics](https://docs.aws.amazon.com/glue/latest/dg/column-statistics.html) in the *AWS Glue User Guide*. For more information about AWS Glue, see the *[AWS Glue Developer Guide](https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html)*.
@@ -28,11 +28,11 @@ You can use the statistic generation provided by AWS Glue to compute column-leve
 
 1. Under **Amazon S3 table**: 
 
-   1. Select the **Region** where the S3 table is hosted.
+   1. Select the **Region** where the Amazon S3 table is hosted.
 
       By default, the current Region (such as N. Virginia us-east-1) is selected. 
 **Warning**  
-When your Amazon S3 data source is in a different Region than your processing location, data processing may occur temporarily outside the source Region. Before proceeding, verify that cross-Region data movement complies with your data sovereignty requirements, regulatory compliance policies, and data governance standards. 
+When your Amazon S3 data source is in a different Region than your processing location, data processing might occur temporarily outside the source Region. Before proceeding, verify that cross-Region data movement complies with your data sovereignty requirements, regulatory compliance policies, and data governance standards. 
 
       For more information about Regions, see [Regions and Endpoints](https://docs.aws.amazon.com/general/latest/gr/rande.html) in the *AWS General Reference*. 
 
@@ -54,7 +54,7 @@ For AWS Glue tables where the data is in CSV format, the column names and order 
 
    1. For **Allowed analysis methods**,
 
-      1. Choose **Direct query** to allow SQL queries to be run directly on this table
+      1. Choose **Direct query** to allow SQL queries to be run directly on this table.
 
       1. Choose **Direct job** to allow PySpark jobs to be run directly on this table.  
 **Example**  

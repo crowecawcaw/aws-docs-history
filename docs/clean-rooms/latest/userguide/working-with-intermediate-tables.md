@@ -4,7 +4,7 @@
 
 An *intermediate table* is a collaboration-scoped resource in AWS Clean Rooms that caches analysis results within a collaboration for reuse in subsequent analyses.
 
-Intermediate tables are created by the analysis runner who owns and manages them. The data is stored in AWS managed storage and is not exported outside the collaboration.
+The analysis runner creates, owns, and manages intermediate tables. The data is stored in AWS managed storage and is not exported outside the collaboration.
 
 Before you can use an intermediate table in an analysis, you must first populate it. Then, attach a Custom analysis rule to it. The table must have a status of `POPULATE_SUCCESS` before it can be referenced in any analysis. You can reference intermediate tables by name in SQL queries and PySpark jobs, just like configured tables.
 
@@ -23,33 +23,25 @@ Intermediate tables have the following classification types, which determine how
 
 The intermediate table inherits deferred controls from the base tables used to populate it. When you populate an intermediate table, AWS Clean Rooms captures the deferred controls from each base table's analysis rule. It then applies the most restrictive combination to the intermediate table.
 
-The following table describes the deferred controls for intermediate tables.
-
-
-| Deferred control | Description | 
-| --- | --- | 
-| Allowed result receivers | Specifies which collaboration members can receive the results of an analysis that references the intermediate table. Inherited as the intersection of all base tables' allowed result receivers. | 
-| Disallowed output columns | Specifies columns that cannot appear in the output of an analysis. Inherited as the union of all base tables' disallowed output columns. | 
-| Allowed additional analyses | Specifies whether the results of an analysis can be used as input to additional analyses. Inherited as the most restrictive value from the base tables. | 
-| Additional analyses | Controls whether the intermediate table can be used in additional analyses beyond the initial analysis. Inherited as the most restrictive value from the base tables. | 
+The following deferred controls apply to intermediate tables:
++ **Allowed result receivers** – Specifies which collaboration members can receive the results of an analysis that references the intermediate table. Inherited as the intersection of all base tables' allowed result receivers.
++ **Disallowed output columns** – Specifies columns that cannot appear in the output of an analysis. Inherited as the union of all base tables' disallowed output columns.
++ **Allowed additional analyses** – Specifies whether the results of an analysis can be used as input to additional analyses. Inherited as the most restrictive value from the base tables.
++ **Additional analyses** – Controls whether the intermediate table can be used in additional analyses beyond the initial analysis. Inherited as the most restrictive value from the base tables.
 
 **Note**  
 When an intermediate table is populated by a PySpark analysis template, only the allowed result receivers control is enforced. Differential privacy, additional analyses, and disallowed output columns don't apply in this case. You also can't use base tables that have disallowed output columns to populate an intermediate table with a PySpark analysis template.
 
 **Intermediate table statuses**
 
-The following table describes the status lifecycle for an intermediate table.
-
-
-| Status | Description | 
-| --- | --- | 
-| CREATED | The intermediate table resource exists but has no materialized data. | 
-| POPULATE\_STARTED | A populate operation is in progress. | 
-| POPULATE\_SUCCESS | Data has been successfully materialized in the intermediate table. | 
-| POPULATE\_FAILED | The populate operation did not complete successfully. | 
-| DISALLOWED\_BY\_DATA\_PROVIDER | A data provider has disallowed the intermediate table. The table can no longer be used in analyses until the data provider re-allows it. | 
-| BASE\_TABLE\_REMOVED | One or more base tables used to populate the intermediate table have been removed from the collaboration. The intermediate table can no longer be used in analyses. | 
-| RETENTION\_PERIOD\_EXPIRED | The intermediate table version has expired based on the configured retention period. All stored data has been cleaned up and the table must be repopulated in order to be used again. The default retention is 30 days. | 
+An intermediate table can have the following statuses:
++ `CREATED` – The intermediate table resource exists but has no materialized data.
++ `POPULATE_STARTED` – A populate operation is in progress.
++ `POPULATE_SUCCESS` – Data has been successfully materialized in the intermediate table.
++ `POPULATE_FAILED` – The populate operation did not complete successfully.
++ `DISALLOWED_BY_DATA_PROVIDER` – A data provider has disallowed the intermediate table. The table can no longer be used in analyses until the data provider re-allows it.
++ `BASE_TABLE_REMOVED` – One or more base tables used to populate the intermediate table have been removed from the collaboration. The intermediate table can no longer be used in analyses.
++ `RETENTION_PERIOD_EXPIRED` – The intermediate table version has expired based on the configured retention period. All stored data has been cleaned up and the table must be repopulated in order to be used again. The default retention is 30 days.
 
 **Budgets with intermediate tables**
 

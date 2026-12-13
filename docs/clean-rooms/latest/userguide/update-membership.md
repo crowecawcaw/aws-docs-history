@@ -4,16 +4,16 @@
 
 After you join a collaboration, you can update your membership settings. You can change your analysis logging settings, default result settings, and payment configuration.
 
-For information about how to update a membership using the AWS SDKs, see the *[AWS Clean Rooms API Reference](https://docs.aws.amazon.com/clean-rooms/latest/apireference/Welcome.html)*.
+For information about how to update a membership using the AWS SDKs, see the [AWS Clean Rooms API Reference](https://docs.aws.amazon.com/clean-rooms/latest/apireference/Welcome.html).
 
 You must already be a member of a collaboration (have an active membership) to update membership settings. The available settings depend on your member abilities in the collaboration.
 
 **Topics**
-+ [Update analysis logging settings](#update-membership-logging)
-+ [Update default result settings](#update-membership-results)
-+ [Update payment configuration](#update-membership-payment)
++ [Updating analysis logging settings](#update-membership-logging)
++ [Updating default result settings](#update-membership-results)
++ [Updating payment configuration](#update-membership-payment)
 
-## Update analysis logging settings
+## Updating analysis logging settings
 <a name="update-membership-logging"></a>
 
 You can update your analysis logging settings to turn on or turn off log storage in Amazon CloudWatch Logs.
@@ -37,7 +37,7 @@ You can update your analysis logging settings to turn on or turn off log storage
 **Note**  
 After you turn on or turn off **Analysis logging**, it can take a few minutes for the changes to take effect.
 
-## Update default result settings
+## Updating default result settings
 <a name="update-membership-results"></a>
 
 You can update the default results destination in Amazon S3, the result format, and the service role for your membership.
@@ -56,7 +56,7 @@ You can update the default results destination in Amazon S3, the result format, 
 
 1. Update the result settings as needed:
 
-   1. For **Results destination in Amazon S3**, enter the S3 destination or choose **Browse S3** to select from a list of available S3 buckets.  
+   1. For **Results destination in Amazon S3**, enter the Amazon S3 destination or choose **Browse S3** to select from a list of available Amazon S3 buckets.  
 **Example**  
 
       For example: **s3://bucket/prefix**
@@ -74,9 +74,9 @@ You can update the default results destination in Amazon S3, the result format, 
 ------
 #### [ Use an existing service role ]
 
-      1. Choose an **Existing service role name** from the dropdown list.
+      Choose an **Existing service role name** from the dropdown list.
 
-         If you don't have permissions to list roles, you can enter the Amazon Resource Name (ARN) of the role that you want to use.
+      If you don't have permissions to list roles, you can enter the Amazon Resource Name (ARN) of the role that you want to use.
 
 ------
 **Note**  
@@ -84,7 +84,7 @@ For more information about the required service role permissions, see [Create a 
 
 1. Choose **Save changes**.
 
-## Update payment configuration
+## Updating payment configuration
 <a name="update-membership-payment"></a>
 
 You can update your payment responsibilities for the membership.
@@ -105,7 +105,7 @@ You can update your payment responsibilities for the membership.
 
    1. If you are the [member paying for query compute costs](glossary.md#glossary-member-paying-for-query-compute), select or clear the **I agree to pay for the query compute costs in this collaboration** checkbox to accept or decline payment responsibility.
 
-   1. If you are the [member paying for query and job compute costs](glossary.md#glossary-member-paying-for-query-job-compute), select or clear the **I agree to pay for the compute costs in this collaboration** checkbox to accept or decline payment responsibility for both query and job compute costs.
+   1. If you are the [member paying for query and job compute costs](glossary.md#glossary-member-paying-for-query-job-compute), select or clear the **I agree to pay for the compute costs in this collaboration** checkbox to accept or decline payment responsibility.
 
 1. Choose **Save changes**.
 

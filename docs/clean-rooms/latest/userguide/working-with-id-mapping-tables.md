@@ -14,10 +14,11 @@ An *ID mapping workflow* is a data processing job that maps data from an input d
  ID mapping tables can only be created from datasets that are stored in Amazon S3 and crawled into AWS Glue tables. 
 
 There are two ID mapping workflow methods: rule-based ID mapping or provider services ID mapping:
-+ Rule-based ID mapping – You use matching rules to translate first-party data from a source to a target.
-+ Provider services ID mapping – You use the LiveRamp provider service to translate third-party data from a source to a target. 
++ **Rule-based ID mapping** – You use matching rules to translate first-party data from a source to a target.
++ **Provider services ID mapping** – You use the LiveRamp provider service to translate third-party data from a source to a target. 
+
 **Note**  
-The currently supported transcoding service provider is LiveRamp. Any member in the collaboration who has an subscription with LiveRamp through AWS Data Exchange can create the ID mapping table. If you already have a subscription to LiveRamp, but not through AWS Data Exchange, contact LiveRamp to get a private offer. For more information, see [Subscribe to a provider service on AWS Data Exchange](https://docs.aws.amazon.com/entityresolution/latest/userguide/setting-up.html#subscribe-provider-service) in the *AWS Entity Resolution User Guide*.
+The currently supported transcoding service provider is LiveRamp. Any member in the collaboration who has a subscription with LiveRamp through AWS Data Exchange can create the ID mapping table. If you already have a subscription to LiveRamp, but not through AWS Data Exchange, contact LiveRamp to get a private offer. For more information, see [Subscribe to a provider service on AWS Data Exchange](https://docs.aws.amazon.com/entityresolution/latest/userguide/setting-up.html#subscribe-provider-service) in the *AWS Entity Resolution User Guide*.
 
 **Topics**
 + [Creating and populating a new ID mapping table](create-id-mapping-table.md)

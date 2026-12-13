@@ -19,7 +19,7 @@ The following diagram summarizes how to work with event data in AWS Clean Rooms.
 + [Associating a configured table to a collaboration](associate-configured-table.md)
 + [Configuring a data access budget](configure-data-access-budget.md)
 + [Adding a collaboration analysis rule to a configured table](add-collaboration-analysis-rule.md)
-+ [Configuring differential privacy policy (optional)](configure-differential-privacy.md)
++ [Configuring an optional differential privacy policy](configure-differential-privacy.md)
 + [Viewing tables and analysis rules](view-tables.md)
 + [Editing a configured table](edit-configured-table.md)
 + [Editing configured table tags](edit-config-table-tags.md)

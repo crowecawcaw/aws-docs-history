@@ -18,7 +18,7 @@ As a collaboration member, you can add a data access budget to an existing assoc
 
 1. From the **Actions** dropdown list, under **Data access budget**, select **Add** (if there isn't already a budget).
 
-1. Choose one of the following budget configurations:
+1. Choose one of the following budget configurations.
 
 
 <table>
@@ -36,7 +36,7 @@ As a collaboration member, you can add a data access budget to an existing assoc
 1.   
 **Example**  
 
-   For example, if you've chosen a **Per period budget amount** of 1,000, set the **Period** to **Weekly**, left the **Automatically refresh budget weekly** checkbox selected, and set the **Lifetime budget** to 1,000,000, then the **Access budget summary** will display the following message: Every week, this table can be used up to 1,000 times for running queries or jobs. This budget is set to automatically refresh every Sunday at 00:00 UTC, and will continue to refresh until this table has reached its lifetime budget of 1,000,000 uses.
+   For example, suppose you set the **Per period budget amount** to 1,000 and set the **Period** to **Weekly**. You leave the **Automatically refresh budget weekly** checkbox selected and set the **Lifetime budget** to 1,000,000. The **Access budget summary** then displays the following message: Every week, this table can be used up to 1,000 times for running queries or jobs. This budget is set to automatically refresh every Sunday at 00:00 UTC, and will continue to refresh until this table has reached its lifetime budget of 1,000,000 uses.
 
 1. (Optional) If you want to enable **Data access budget tags** for the access budget resource, choose **Add new tag** and enter a Key and Value pair.
 

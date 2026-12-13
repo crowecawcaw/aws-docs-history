@@ -12,7 +12,7 @@ This service role has permissions to the tables. The service role is assumable o
 
 When you associate a configured table, you can apply a data access budget. A *data access budget* controls how many times a table can be used for queries, jobs, and ML input channels in a collaboration. These budgets help organizations manage resource utilization and control costs by limiting table use.
 
-Each time a table is used in a query, job, or ML input channel, the budget for that table is reduced by one. When the budget reaches zero, the table can't be used in SQL queries, Pyspark jobs, nor as part of ML input channels derived from the table.
+Each time a table is used in a query, job, or ML input channel, the budget for that table is reduced by one. When the budget reaches zero, the table can't be used in SQL queries, PySpark jobs, nor as part of ML input channels derived from the table.
 
 You can establish a per period budget that refreshes periodically, a lifetime budget for overall usage, or both. By default, table usage is unlimited.
 + Per period budget – A renewable allocation that limits the amount of times this table can be used within a specified time period. You can set the period to daily, weekly, or monthly. This budget can be set to automatically refresh on a daily, weekly, or monthly basis.
@@ -23,7 +23,7 @@ You can establish a per period budget that refreshes periodically, a lifetime bu
 
 The following topics describe how to associate a configured table and apply a data access budget to a collaboration using the AWS Clean Rooms console.
 
-For information about how to associate your configured tables to the collaboration using the AWS SDKs, see the [*AWS Clean Rooms API Reference*](https://docs.aws.amazon.com/clean-rooms/latest/apireference/Welcome.html).
+For information about how to associate your configured tables to the collaboration using the AWS SDKs, see the [AWS Clean Rooms API Reference](https://docs.aws.amazon.com/clean-rooms/latest/apireference/Welcome.html).
 
 ### Step 1: Complete the prerequisites
 <a name="associate-config-table-prereq"></a>
@@ -36,11 +36,11 @@ To associate a configured table, you must complete the following prerequisites:
 
 For information about configuring encryption, see [Setting up encryption in AWS Glue](https://docs.aws.amazon.com/glue/latest/dg/set-up-encryption.html) in the *AWS Glue Developer Guide*.
 
-To verify your AWS Glue table location:
+**To verify your AWS Glue table location**
 
 1. Open the AWS Glue console at [https://console.aws.amazon.com/glue/](https://console.aws.amazon.com/glue/)
 
-1. View your table details and confirm the location points to an S3 folder
+1. View your table details and confirm the location points to an Amazon S3 folder
 
 ### Step 2: Associate a configured table
 <a name="associate-config-table"></a>
@@ -84,14 +84,12 @@ To verify your AWS Glue table location:
 
       The description helps with writing queries.
 
-1. Specify the **Service access** permissions by selecting either **Create and use a new service role** or **Use an existing service role**.
-**Note**  
-If you are associating a configured table backed by Amazon Athena, choose an **Existing service role name** from the dropdown list. Ensure the service role has IAM and, if needed, Lake Formation permissions to the dataset. 
+1. Specify the **Service access** permissions by selecting either **Create and use a new service role** or **Use an existing service role**. If you are associating a configured table backed by Amazon Athena, choose an **Existing service role name** from the dropdown list. Ensure the service role has IAM and, if needed, Lake Formation permissions to the dataset.
 
 
 <table>
 <thead>
-  <tr><th>If you choose...</th><th>Then ...</th></tr>
+  <tr><th>If you choose</th><th>Then</th></tr>
 </thead>
 <tbody>
   <tr><td><b>Create and use a new service role</b></td><td> <ul><li> AWS Clean Rooms creates a service role with the required policy for this table. </li><li> The default <b>Service role name</b> is <code>cleanrooms-&lt;timestamp&gt;</code> </li><li> You must have permissions to create roles and attach policies. </li><li> If your input data is encrypted, you can select <b>This data is encrypted with a KMS key</b> and then enter an AWS KMS key that will be used to decrypt your data input. </li></ul> </td></tr>
@@ -101,8 +99,8 @@ If you are associating a configured table backed by Amazon Athena, choose an **E
 
 **Note**  
 AWS Clean Rooms requires permissions to query according to the analysis rules. For more information about permissions for AWS Clean Rooms, see [AWS managed policies for AWS Clean Rooms](security-iam-awsmanpol.md).
-If the role doesn’t have sufficient permissions for AWS Clean Rooms, you receive an error message stating that the role doesn't have sufficient permissions for AWS Clean Rooms. The role policy must be added before proceeding.
-If you can’t modify the role policy, you receive an error message stating that AWS Clean Rooms couldn't find the policy for the service role.
+If the role doesn't have sufficient permissions for AWS Clean Rooms, you receive an error message stating that the role doesn't have sufficient permissions for AWS Clean Rooms. The role policy must be added before proceeding.
+If you can't modify the role policy, you receive an error message stating that AWS Clean Rooms couldn't find the policy for the service role.
 
 1. If you want to enable **Configured table association tags** for the configured table association resource, choose **Add new tag** and then enter the **Key** and **Value** pair. 
 
@@ -122,7 +120,7 @@ If you can’t modify the role policy, you receive an error message stating that
 
      If you select **No, I will add a data access budget later**, skip to step 15.
 
-1. If you choose **Yes, add a data access budget now**, choose one of the following budget configurations:
+1. If you choose **Yes, add a data access budget now**, choose one of the following budget configurations.
 
 
 <table>
@@ -138,7 +136,7 @@ If you can’t modify the role policy, you receive an error message stating that
 1. Review your selections under **Data access budget summary**.  
 **Example**  
 
-   For example, if you've chosen a **Per period budget amount** of 1,000, set the **Period** to **Weekly**, left the **Automatically refresh budget weekly** checkbox selected, and set the **Lifetime budget** to 1,000,000, then the **Access budget summary** will display the following message: Every week, this table can be used up to 1,000 times for running queries or jobs. This budget is set to automatically refresh every Sunday at 00:00 UTC, and will continue to refresh until this table has reached its lifetime budget of 1,000,000 uses.
+   For example, suppose you configure these budget settings. You choose a **Per period budget amount** of 1,000 and set the **Period** to **Weekly**. You leave the **Automatically refresh budget weekly** checkbox selected. You set the **Lifetime budget** to 1,000,000. In this case, the **Access budget summary** displays the following message: Every week, this table can be used up to 1,000 times for running queries or jobs. This budget is set to automatically refresh every Sunday at 00:00 UTC, and will continue to refresh until this table has reached its lifetime budget of 1,000,000 uses.
 
 1. (Optional) If you want to enable **Data access budget tags** for the access budget resource, choose **Add new tag** and enter a Key and Value pair.
 

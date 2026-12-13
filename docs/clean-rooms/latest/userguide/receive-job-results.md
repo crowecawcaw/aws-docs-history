@@ -3,7 +3,7 @@
 # Receiving job results
 
 **Note**  
-The **Results destination in Amazon S3** can't be within the same S3 bucket as any data source.
+The **Results destination in Amazon S3** can't be within the same Amazon S3 bucket as any data source.
 
 The results of the job are located in the **Results settings defaults** section of the **Analysis** tab in the AWS Clean Rooms console.
 
@@ -21,12 +21,12 @@ To choose whether job results are written as CSV or Parquet, on the **Analysis**
 
 1. On the **Job details** page, under **Results**, copy the Job ID.
 
-   Go back to the **Analysis** tab and expand the **Result settings defaults**.
+1. Go back to the **Analysis** tab and expand the **Result settings defaults**.
 
-   Under **Results destination**, select the link to view the results in Amazon S3.
+1. Under **Results destination**, select the link to view the results in Amazon S3.
 
    The Amazon S3 console opens in a separate tab.
 
-   In Amazon S3, paste the Job ID in the Search bar and press enter.
+1. In Amazon S3, paste the Job ID in the Search bar and press enter.
 
-   The folder containing the results appears. Select the folder to view the job results.
+1. The folder containing the results appears. Select the folder to view the job results.

@@ -1,6 +1,6 @@
 
 
-# Storing a user script and virtual environment in S3
+# Storing a user script and virtual environment in Amazon S3
 
 The following procedure explains how to store a user script and optional virtual environment in Amazon S3. Complete this step before creating a PySpark analysis template. 
 
@@ -9,7 +9,7 @@ Do not modify or remove artifacts (user scripts or virtual environments) after c
 Doing so will:  
 Cause all future analysis jobs using this template to fail.
 Require creation of a new analysis template with new artifacts.
-Not affect previously completed analysis jobs
+Not affect previously completed analysis jobs.
 
 **Prerequisites**
 + An AWS account with appropriate permissions
@@ -17,14 +17,11 @@ Not affect previously completed analysis jobs
 + (Optional, if one exists) A virtual environment package (`.tar.gz` file) 
 + Access to create or modify IAM roles
 
-------
-#### [ Console ]
-
-**To store a user script and virtual environment in S3 using the console:**
+**To store a user script and virtual environment in Amazon S3 (console)**
 
 1. Sign in to the AWS Management Console and open the Amazon S3 console at [https://console.aws.amazon.com/s3/](https://console.aws.amazon.com/s3/).
 
-1. Create a new S3 bucket or use an existing one.
+1. Create a new Amazon S3 bucket or use an existing one.
 
 1. Enable versioning for the bucket.
 
@@ -54,24 +51,19 @@ Not affect previously completed analysis jobs
 
 1. You are now ready to create a PySpark analysis template.
 
-------
-#### [ CLI ]
+**To store a user script and virtual environment in Amazon S3 (CLI)**
 
-**To store the user script and virtual environment in S3 using the AWS CLI:**
-
-1. Run the following command:
+1. Run the following command. Replace {{artifact-bucket}} with the name of your Amazon S3 bucket and {{example-prefix}} with your object prefix:
 
    ```
-   aws s3 cp --checksum-algorithm sha256 pyspark_venv.tar.gz s3://ARTIFACT-BUCKET/EXAMPLE-PREFIX/
+   aws s3 cp --checksum-algorithm sha256 pyspark_venv.tar.gz s3://{{artifact-bucket}}/{{example-prefix}}/
    ```
 
 1. You are now ready to create a PySpark analysis template.
-
-------
 
 **Note**  
 If you need to update script or virtual environment:   
 Upload the new version as a separate object.
 Create a new analysis template using the new artifacts.
 Deprecate the old template.
-Keep the original artifacts in S3 if the old template might still be needed.
+Keep the original artifacts in Amazon S3 if the old template might still be needed.

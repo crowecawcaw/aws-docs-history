@@ -25,6 +25,6 @@ Disassociating an ID namespace association also causes all dependent intermediat
 
 1. In the dialog box, confirm your decision to disconnect the ID namespace by choosing **Disassociate**. This action prevents any member who can query from accessing the ID mapping table.
 
-   If a member of the collaboration removes one of the ID namespaces, you can’t repopulate the ID mapping table if the source has left the collaboration.
+   If a member of the collaboration removes one of the ID namespaces, you can't repopulate the ID mapping table if the source has left the collaboration.
 
    Even though the ID mapping table was populated previously, disassociating the ID namespace means you can no longer run queries on that table.

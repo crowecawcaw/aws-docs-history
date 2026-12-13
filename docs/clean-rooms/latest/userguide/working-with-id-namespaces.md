@@ -2,7 +2,7 @@
 
 # ID namespaces in AWS Clean Rooms
 
-An *ID namespace* is a wrapper around your identity table that enables you to provide metadata explaining your dataset and how to use it in an ID mapping workflow. An *ID mapping workflow* is a data processing job that maps data from an input data source to an input data target based on the specified ID mapping method. It produces an ID mapping table. 
+An *ID namespace* is a wrapper around your identity table that you use to provide metadata explaining your dataset and how to use it in an ID mapping workflow. An *ID mapping workflow* is a data processing job that maps data from an input data source to an input data target based on the specified ID mapping method. It produces an ID mapping table. 
 
 There are two types of ID namespaces: **Source** and **Target**. The **Source** contains configurations for the source data that will be processed in an ID mapping workflow. The **Target** contains a configuration of the target data which all sources will resolve to. To deﬁne the input data that you want to resolve across two AWS accounts, create an ID namespace source and an ID namespace target to translate your data from one set (**Source**) to another (**Target**).
 

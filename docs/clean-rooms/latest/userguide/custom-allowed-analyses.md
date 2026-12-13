@@ -2,7 +2,7 @@
 
 # Allowed analyses
 
-The `allowedAnalyses` control in the custom analysis rule lets you allow specific custom queries, stored in analysis templates, to run on your configured table. You review analysis templates before adding them to this control. For more information about analysis templates, see [Analysis templates in AWS Clean Rooms](create-analysis-template.md).
+With the `allowedAnalyses` control in the custom analysis rule, you can allow specific custom queries, stored in analysis templates, to run on your configured table. You review analysis templates before adding them to this control. For more information about analysis templates, see [Analysis templates in AWS Clean Rooms](create-analysis-template.md).
 
 Analysis templates are collaboration-specific and visible only in the collaboration where they are created. Only the member who can query in that collaboration can run analysis templates.
 

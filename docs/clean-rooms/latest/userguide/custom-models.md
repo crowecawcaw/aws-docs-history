@@ -6,7 +6,7 @@ With Clean Rooms ML, members of a collaboration can use a dockerized custom mode
 
 Any member of a collaboration can be the *model provider*, provided they have the correct permissions. All members of a collaboration can contribute data to the model. For the purpose of this guide, members contributing data are referred to as *data providers*. The member who creates the collaboration is the *collaboration creator*, and this member can be either the *model provider*, one of the *data providers*, or both.
 
-The following topics describe the information necessary to create a custom ML model
+The following topics describe the information necessary to create a custom ML model.
 
 **Topics**
 + [Custom ML modeling prerequisites](custom-model-prerequisites.md)

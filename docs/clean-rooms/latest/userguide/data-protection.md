@@ -23,18 +23,18 @@ Clean Rooms ML encrypts all data stored within the service at rest with AWS KMS.
 
 When using AWS Clean Rooms custom ML models, the service encrypts all data stored at rest with AWS KMS. AWS Clean Rooms supports the use of symmetric customer managed keys that you create, own, and manage to encrypt data at rest. If customer managed keys are not specified, AWS owned keys are used by default.
 
-AWS Clean Rooms uses grants and key policies to access customer managed keys. You can revoke access to the grant, or remove the service's access to the customer managed key at any time. If you do, AWS Clean Rooms won't be able to access any of the data encrypted by the customer managed key, which affects operations that are dependent on that data. For example, if you attempt to create a trained model from an encrypted ML input channel that AWS Clean Rooms can't access, then the operation would return a `ValidationException` error.
+AWS Clean Rooms uses grants and key policies to access customer managed keys. You can revoke access to the grant, or remove the service's access to the customer managed key at any time. If you do, AWS Clean Rooms won't be able to access any of the data encrypted by the customer managed key. This affects operations that are dependent on that data. For example, if you attempt to create a trained model from an encrypted ML input channel that AWS Clean Rooms can't access, then the operation returns a `ValidationException` error.
 
 **Note**  
 You can use the encryption options in Amazon S3 to protect your data at rest.  
  For more information, see [Specifying Amazon S3 encryption](https://docs.aws.amazon.com/AmazonS3/latest/userguide/specifying-s3-encryption.html) in the *Amazon S3 User Guide*.
 
-When using an ID mapping table within AWS Clean Rooms, the service encrypts all data stored at rest with AWS KMS. If you choose to provide your own KMS key, the contents of your ID mapping table are encrypted at rest with your KMS key via AWS Entity Resolution. For more details about the required permissions for working with encryptions with an ID mapping workflow, see [Create a workflow job role for AWS Entity Resolution](https://docs.aws.amazon.com/entityresolution/latest/userguide/create-workflow-job-role.html) in the *AWS Entity Resolution User Guide*.
+When using an ID mapping table within AWS Clean Rooms, the service encrypts all data stored at rest with AWS KMS. If you choose to provide your own KMS key, the contents of your ID mapping table are encrypted at rest with your KMS key through AWS Entity Resolution. For more details about the required permissions for working with encryptions with an ID mapping workflow, see [Create a workflow job role for AWS Entity Resolution](https://docs.aws.amazon.com/entityresolution/latest/userguide/create-workflow-job-role.html) in the *AWS Entity Resolution User Guide*.
 
 ## Encryption in transit
 <a name="encryption-transit"></a>
 
-AWS Clean Rooms uses Transport Layer Security (TLS) for encryption in transit. Communication with AWS Clean Rooms is always done over HTTPS so your data is always encrypted in transit, regardless of whether it's stored in Amazon S3, Amazon Athena, Snowflake, or Databricks. This includes all data in transit when using Clean Rooms ML.
+AWS Clean Rooms uses TLS for encryption in transit. Communication with AWS Clean Rooms is always done over HTTPS so your data is always encrypted in transit, regardless of whether it's stored in Amazon S3, Amazon Athena, Snowflake, or Databricks. This includes all data in transit when using Clean Rooms ML.
 
 ## Encrypting underlying data
 <a name="encrypt-underlying-data"></a>
@@ -49,12 +49,12 @@ Key policies control access to your customer managed key. Every customer managed
 To use your customer managed key with your AWS Clean Rooms Custom ML models, the following API operations must be permitted in the key policy:
 + `kms:DescribeKey` – Provides the customer managed key details to allow AWS Clean Rooms to validate the key.
 + `kms:Decrypt` – Provides access to AWS Clean Rooms to decrypt the encrypted data and use it in related jobs.
-+ `kms:CreateGrant` - Clean Rooms ML encrypts training and inference images at rest in Amazon ECR by creating grants for Amazon ECR. To learn more, see [Encryption at Rest in Amazon ECR](https://docs.aws.amazon.com/AmazonECR/latest/userguide/encryption-at-rest.html). Clean Rooms ML also uses Amazon SageMaker AI to run training and inference jobs, and creates grants for SageMaker AI to encrypt the Amazon EBS volumes attached to the instances as well as the output data in Amazon S3. To learn more, see [Protect Data at Rest Using Encryption in Amazon SageMaker AI](https://docs.aws.amazon.com/sagemaker/latest/dg/encryption-at-rest.html).
-+ `kms:GenerateDataKey` - Clean Rooms ML encrypts data at rest stored in Amazon S3 using server-side encryption with AWS KMS keys. To learn more, see [Using server-side encryption with AWS KMS keys (SSE-KMS) in Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html).
++ `kms:CreateGrant` – Clean Rooms ML encrypts training and inference images at rest in Amazon ECR by creating grants for Amazon ECR. To learn more, see [Encryption at Rest in Amazon ECR](https://docs.aws.amazon.com/AmazonECR/latest/userguide/encryption-at-rest.html). Clean Rooms ML also uses Amazon SageMaker AI to run training and inference jobs, and creates grants for SageMaker AI to encrypt the Amazon EBS volumes attached to the instances as well as the output data in Amazon S3. To learn more, see [Protect Data at Rest Using Encryption in Amazon SageMaker AI](https://docs.aws.amazon.com/sagemaker/latest/dg/encryption-at-rest.html).
++ `kms:GenerateDataKey` – Clean Rooms ML encrypts data at rest stored in Amazon S3 using server-side encryption with AWS KMS keys. To learn more, see [Using server-side encryption with AWS KMS keys (SSE-KMS) in Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html).
 
 The following are policy statement examples you can add for AWS Clean Rooms for the following resources:
 
-**ML input channel with synthetic data**
+The following is an example policy for an ML input channel with synthetic data:
 
 ```json
 {
@@ -98,7 +98,7 @@ The following are policy statement examples you can add for AWS Clean Rooms for 
             "Sid": "Allow describe key for principals authorized to use AWS Clean Rooms ML",
             "Effect": "Allow",
             "Principal": {
-                "AWS": "arn:aws:iam::{{444455556666}}:role/{{ExampleRole}}"
+                "AWS": "arn:aws:iam::{{666666666666}}:role/{{ExampleRole}}"
             },
             "Action": [
                 "kms:DescribeKey"
@@ -153,7 +153,7 @@ The following are policy statement examples you can add for AWS Clean Rooms for 
 }
 ```
 
-**ML input channel without synthetic data**
+The following is an example policy for an ML input channel without synthetic data:
 
 ------
 #### [ JSON ]
@@ -201,7 +201,7 @@ The following are policy statement examples you can add for AWS Clean Rooms for 
 
 ------
 
-**Trained model job or Trained model inference job**
+The following is an example policy for a trained model job or trained model inference job:
 
 ------
 #### [ JSON ]
@@ -312,23 +312,19 @@ Clean Rooms ML does not support specifying service encryption context or source 
 ## Encryption for intermediate tables
 <a name="encrypt-intermediate-tables"></a>
 
-When using intermediate tables within AWS Clean Rooms, the service encrypts all data stored at rest with AWS Key Management Service (AWS KMS). By default, the service encrypts intermediate table data with a service-managed key. If you choose to provide your own KMS key, the service encrypts your intermediate table at rest with that key. This uses server-side encryption with AWS KMS keys (SSE-KMS).
+When using intermediate tables within AWS Clean Rooms, the service encrypts all data stored at rest with AWS Key Management Service (AWS KMS). By default, the service encrypts intermediate table data with an AWS owned key. If you choose to provide your own KMS key, the service encrypts your intermediate table at rest with that key. This uses server-side encryption with AWS KMS keys (SSE-KMS).
 
 AWS Clean Rooms uses key policies and service principals to access customer managed keys for intermediate tables. The service encrypts intermediate table data at write time when the table is populated, and decrypts the data transparently when the intermediate table is used in a subsequent analysis.
 
-The KMS key ARN is provided at intermediate table creation time and applies to all versions of the table. You can update the KMS key using the **Edit** action on the intermediate table details page. The new key takes effect on the next populate – each version is encrypted with the key that was specified at the time of population.
+The KMS key ARN is provided at intermediate table creation time and applies to all versions of the table. You can update the KMS key using the **Edit** action on the intermediate table details page. The new key takes effect on the next populate—each version is encrypted with the key that was specified at the time of population.
 
 **Note**  
 Deleting an intermediate table does not require any AWS KMS operations. The encrypted data in Amazon S3 is deleted by the managed storage service.
-
-**Required AWS KMS permissions for intermediate tables**
 
 To use your customer managed key with intermediate tables, the following API operations must be permitted in the key policy:
 + `kms:DescribeKey` – Validates the key state when you create or update an intermediate table.
 + `kms:GenerateDataKey` – Encrypts intermediate table data when the table is populated. Amazon S3 calls AWS KMS on behalf of the service to generate data keys for SSE-KMS encryption.
 + `kms:Decrypt` – Decrypts intermediate table data when the table is referenced in a subsequent analysis. Amazon S3 calls AWS KMS on behalf of the service to decrypt the data transparently.
-
-**Key policy example for intermediate tables**
 
 The following is an example key policy for using a customer managed key with intermediate tables:
 
@@ -406,13 +402,11 @@ The second statement allows the service to describe the key for validation purpo
 
 The third statement allows a specific IAM role in the customer's account to perform key validation through AWS Clean Rooms. The permitted actions are DescribeKey, GenerateDataKey, and Decrypt. The `kms:ViaService` condition scopes access. This role is typically the IAM role that you use to interact with AWS Clean Rooms.
 
-**Encryption context**
-
 AWS Clean Rooms uses the following encryption context when encrypting intermediate table data:
 
 ```json
 {
-  "aws:cleanrooms:intermediateTableArn": "{{arn:aws:cleanrooms:us-east-1:123456789012:membership/membership-id/intermediatetable/intermediate-table-id}}"
+  "aws:cleanrooms:intermediateTableArn": "{{arn:aws:cleanrooms:us-east-1:666666666666:membership/membership-id/intermediatetable/intermediate-table-id}}"
 }
 ```
 
@@ -421,7 +415,7 @@ Every AWS KMS operation is logged in CloudTrail with the intermediate table ARN,
 **Note**  
 Custom AWS KMS encryption context (`kms:EncryptionContext`) isn't supported for intermediate tables that you create from a PySpark analysis template.
 
-Because the encryption context isn't present for an intermediate table that you populate with a PySpark analysis template, use `StringLikeIfExists` instead of `StringLike` in the first statement. This lets the policy allow requests that don't include the encryption context, while still restricting access by the intermediate table ARN when the encryption context is present. The following is an example key policy for an intermediate table that you populate with a PySpark analysis template:
+The encryption context isn't present for an intermediate table that you populate with a PySpark analysis template. Therefore, use `StringLikeIfExists` instead of `StringLike` in the first statement. This lets the policy allow requests that don't include the encryption context, while still restricting access by the intermediate table ARN when the encryption context is present. The following is an example key policy for an intermediate table that you populate with a PySpark analysis template:
 
 ```json
 {

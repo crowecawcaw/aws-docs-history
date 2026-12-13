@@ -2,7 +2,7 @@
 
 # Step 6: Store the shared secret key in an environment variable
 
-An environment variable is a convenient and extensible way for users to provide a secret key from various key stores like AWS Secrets Manager and pass it to the C3R encryption client. 
+An environment variable is a convenient and extensible way for you to provide a secret key from various key stores like AWS Secrets Manager and pass it to the C3R encryption client. 
 
 The C3R encryption client can use keys stored in AWS services if you use the AWS CLI to store those keys in the relevant environment variable. For example, the C3R encryption client can use a key from AWS Secrets Manager. For more information, see [Create and manage secrets with AWS Secrets Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/managing-secrets.html) in the *AWS Secrets Manager User Guide*.
 
@@ -16,7 +16,7 @@ The following sections describe the console commands for converting a `secret.ke
 ## Store key in an environment variable on Windows using PowerShell
 <a name="store-key-windows"></a>
 
-To convert to base64 and set the environment variable on Windows using PowerShell, run the following command.
+To convert to base64 and set the environment variable on Windows using PowerShell, run the following command:
 
 ```
 $Bytes=[IO.File]::ReadAllBytes((Get-Location).ToString()+'\secret.key'); $env:C3R_SHARED_SECRET=[Convert]::ToBase64String($Bytes)
@@ -25,7 +25,7 @@ $Bytes=[IO.File]::ReadAllBytes((Get-Location).ToString()+'\secret.key'); $env:C3
 ## Store key in an environment variable on Linux or macOS
 <a name="store-key-linux"></a>
 
-To convert to base64 and set the environment variable on Linux or macOS, run the following command.
+To convert to base64 and set the environment variable on Linux or macOS, run the following command:
 
 ```
 export C3R_SHARED_SECRET="$(cat secret.key | base64)"

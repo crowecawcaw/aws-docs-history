@@ -4,9 +4,7 @@
 
 After you create an intermediate table, you must populate it to materialize data. You can also repopulate an intermediate table to refresh the data when base tables are updated.
 
-Each populate operation creates a new version of the intermediate table. The previous version remains available during the refresh. If the refresh fails, the existing data is not affected.
-
-**Considerations and limitations**
+Each populate operation creates a new version of the intermediate table. The previous version remains available during the refresh. If the refresh fails, the existing data remains unchanged.
 
 Before you populate an intermediate table, review the following:
 + **Access budgets** – Populating an intermediate table decrements access budgets on all referenced base tables, including transitive dependencies.
@@ -15,8 +13,8 @@ Before you populate an intermediate table, review the following:
 If you populate an intermediate table with a PySpark analysis template, the following also apply:
 + You must use a PySpark 2.0 (`PYSPARK_2_0`) analysis template.
 + The script must return exactly one result DataFrame.
-+ Results are written as Parquet only. CSV isn't supported.
-+ The output can have at least 1 column and at most 100 columns.
++ AWS Clean Rooms writes results as Parquet only. CSV isn't supported.
++ The output can have at least one column and at most 100 columns.
 + The populate operation converts column names to lowercase. If two names become identical after conversion, the operation fails.
 + The populate operation runs as a protected job that can take from minutes to hours. During this time, the table moves from `POPULATE_STARTED` to `POPULATE_SUCCESS` or `POPULATE_FAILED`.
 
@@ -26,7 +24,9 @@ If you populate an intermediate table with a PySpark analysis template, the foll
 
 1. In the left navigation pane, choose **Collaborations**.
 
-1. Choose the collaboration, and then choose the **Tables** tab.
+1. Choose the collaboration.
+
+1. Choose the **Tables** tab.
 
 1. Choose the intermediate table that you want to populate.
 
@@ -42,7 +42,8 @@ If you populate an intermediate table with a PySpark analysis template, the foll
 
 1. Choose **Populate**.
 
-**Tracking progress**
+## Tracking progress
+<a name="populate-intermediate-table-tracking-progress"></a>
 
 To view the status of a populate operation, choose the **Analysis** tab on the intermediate table details page. The information shown depends on how the table is populated:
 + When the table is populated by a SQL query, the tab shows the **Protected query ID** (linked to query details), **Status**, **Worker type**, **Number of workers**, and **Billed CRPU hours**.

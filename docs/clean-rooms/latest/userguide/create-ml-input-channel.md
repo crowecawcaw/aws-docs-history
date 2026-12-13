@@ -2,12 +2,12 @@
 
 # Creating an ML input channel in AWS Clean Rooms ML
 
-**Prerequisites: **
+Prerequisites: 
 + An AWS account with access to AWS Clean Rooms
 + A collaboration set up in AWS Clean Rooms where you want to create the ML input channel
-+ Permissions to query data and create ML input channels in the collaboration. 
++ Permissions to query data and create ML input channels in the collaboration
 + (Optional) An existing model algorithm to associate with the ML input channel, or permissions to create a new one
-+ (Optional) Tables with analysis rules that can be run for your specified model. 
++ (Optional) Tables with analysis rules that can be run for your specified model
 + (Optional) An existing SQL query or analysis template to use for generating the dataset
 + (Optional) An existing service role with appropriate permissions, or permissions to create a new service role
 + (Optional) A custom AWS KMS key if you want to use your own encryption key
@@ -16,9 +16,6 @@
 An *ML input channel* is a dataset that is created from a specific data query. Members with the ability to query data can prepare their data for training and inference by creating an ML input channel. Creating an ML input channel allows that data to be used in different training models within the same collaboration. You should create separate ML input channels for training and inference.
 
 To create an ML input channel, you must specify the SQL query that is used to query the input data and create the ML input channel. The results of this query are never shared with any member and remain within the boundaries of Clean Rooms ML. The reference Amazon Resource Name (ARN) is used in the next steps to train a model or run inference.
-
-------
-#### [ Console ]
 
 **To create an ML input channel (console)**
 
@@ -51,7 +48,7 @@ To create an ML input channel, you must specify the SQL query that is used to qu
    + Choose **Analysis template** to use the results of an analysis template as the training dataset.
 **Warning**  
 Synthetic data generation protects against inferring individual attributes whether specific individuals are present in the original dataset or learning attributes of those individuals are present. However, it doesn't prevent literal values from the original dataset, including personally identifiable information (PII) from appearing in the synthetic dataset.  
-We recommend avoiding values in the input dataset that are associated with only one data subject because these may re-identify a data subject. For example, if only one user lives in a zip code, the presence of that zip code in the synthetic dataset would confirm that user was in the original dataset. Techniques like truncating high precision values or replacing uncommon catalogues with *other* can be used to mitigate this risk. These transformations can be part of the query used to create the ML input channel.
+We recommend avoiding values in the input dataset that are associated with only one data subject because these might re-identify a data subject. For example, if only one user lives in a zip code, the presence of that zip code in the synthetic dataset confirms that the user was in the original dataset. Techniques like truncating high precision values or replacing uncommon catalogues with *other* can be used to mitigate this risk. These transformations can be part of the query used to create the ML input channel.
 
    1. If no tables are associated, choose **Associate table** to add tables with an analysis rule that can be run for the specified model. 
 
@@ -192,13 +189,9 @@ You can configure a maximum of 50 Spark properties. Each property value can be u
 
 1. For **Encryption**, choose the **Encrypt secret with a custom KMS key** to specify your own KMS key and related information. Otherwise, Clean Rooms ML will manage the encryption.
 
-1. (Optional) For **Compute payer**, select the collaboration member who pays for query compute costs.
-**Note**  
-If there is only one payer candidate for query compute in the collaboration, it defaults to that payer.
+1. (Optional) For **Compute payer**, select the collaboration member who pays for query compute costs. If there is only one payer candidate for query compute in the collaboration, it defaults to that payer.
 
-1. (Optional) For **Synthetic data generation payer**, select the collaboration member who pays for synthetic data generation costs.
-**Note**  
-This option appears when the ML input channel uses an analysis template configured for synthetic data output. If there is only one payer candidate for synthetic data generation in the collaboration, it defaults to that payer.
+1. (Optional) For **Synthetic data generation payer**, select the collaboration member who pays for synthetic data generation costs. This option appears when the ML input channel uses an analysis template configured for synthetic data output. If there is only one payer candidate for synthetic data generation in the collaboration, it defaults to that payer.
 
 1. Choose **Create ML input channel**. 
 
@@ -207,46 +200,40 @@ This option appears when the ML input channel uses an analysis template configur
 **Note**  
 After the ML input channel is created, you can't edit it.
 
-------
-#### [ API ]
+**To create an ML input channel (API)**
++ Run the following code with your specific parameters: 
 
-To create an ML input channel (API)
-
-Run the following code with your specific parameters: 
-
-```
-import boto3 
-acr_client = boto3.client('cleanroomsml')
-
-acr_client.create_ml_input_channel(
-    name="{{ml_input_channel_name}}",
-    membershipIdentifier='{{membership_id}}',
-    configuredModelAlgorithmAssociations=[{{configured_model_algorithm_association_arn}}],
-    retentionInDays={{1}},
-    inputChannel={
-        "dataSource": {
-            "protectedQueryInputParameters": {
-                "sqlParameters": {
-                    "queryString": "select * from {{table}}",
-                    "computeConfiguration": {
-                        "worker": {
-                            "type": "{{CR.1X}}",
-                            "number": {{16}},
-                            "properties": {
-                                "spark": {
-                                    "{{spark configuration key}}": "{{spark configuration value}}",
-                                }
-                            }   
-                        }
-                    },
-                    "resultFormat": "{{PARQUET}}"
-                }
-            }
-        },
-        "roleArn": "arn:aws:iam::{{111122223333}}:role/{{role_name}}"
-    }
-)
-channel_arn = resp['{{ML Input Channel ARN}}']
-```
-
-------
+  ```
+  import boto3 
+  acr_client = boto3.client('cleanroomsml')
+  
+  acr_client.create_ml_input_channel(
+      name="{{ml_input_channel_name}}",
+      membershipIdentifier='{{membership_id}}',
+      configuredModelAlgorithmAssociations=[{{configured_model_algorithm_association_arn}}],
+      retentionInDays={{1}},
+      inputChannel={
+          "dataSource": {
+              "protectedQueryInputParameters": {
+                  "sqlParameters": {
+                      "queryString": "select * from {{table}}",
+                      "computeConfiguration": {
+                          "worker": {
+                              "type": "{{CR.1X}}",
+                              "number": {{16}},
+                              "properties": {
+                                  "spark": {
+                                      "{{spark configuration key}}": "{{spark configuration value}}",
+                                  }
+                              }   
+                          }
+                      },
+                      "resultFormat": "{{PARQUET}}"
+                  }
+              }
+          },
+          "roleArn": "arn:aws:iam::{{111122223333}}:role/{{role_name}}"
+      }
+  )
+  channel_arn = resp['{{ML Input Channel ARN}}']
+  ```

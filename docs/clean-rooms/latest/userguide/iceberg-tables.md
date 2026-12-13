@@ -2,12 +2,12 @@
 
 # Apache Iceberg tables in AWS Clean Rooms
 
-Apache Iceberg is an open source table format for data lakes. AWS Clean Rooms can use the statistics stored in Apache Iceberg metadata to optimize query plans and reduce file scans during clean room query processing. For more information, see the [Apache Iceberg](https://iceberg.apache.org/) documentation.
+Apache Iceberg is an open-source table format for data lakes. AWS Clean Rooms can use the statistics stored in Apache Iceberg metadata to optimize query plans and reduce file scans during clean room query processing. For more information, see the [Apache Iceberg](https://iceberg.apache.org/) documentation.
 
 Consider the following when using AWS Clean Rooms with Iceberg tables:
-+ **Apache Iceberg tables for S3** – Apache Iceberg tables must be defined in the AWS Glue Data Catalog based on the [open source glue catalog implementation](https://iceberg.apache.org/docs/latest/aws/#glue-catalog).
-+ **Apache Iceberg tables for Athena** – For more information, see [https://docs.aws.amazon.com/athena/latest/ug/querying-iceberg.html](https://docs.aws.amazon.com/athena/latest/ug/querying-iceberg.html)
-+ **Apache Iceberg tables for Snowflake** – For more information, see [https://docs.snowflake.com/en/user-guide/tables-iceberg](https://docs.snowflake.com/en/user-guide/tables-iceberg)
++ **Apache Iceberg tables for Amazon S3** – Apache Iceberg tables must be defined in the AWS Glue Data Catalog based on the [open-source glue catalog implementation](https://iceberg.apache.org/docs/latest/aws/#glue-catalog).
++ **Apache Iceberg tables for Athena** – For more information, see [Query Apache Iceberg tables](https://docs.aws.amazon.com/athena/latest/ug/querying-iceberg.html) in the *Amazon Athena User Guide*.
++ **Apache Iceberg tables for Snowflake** – For more information, see the [Snowflake documentation](https://docs.snowflake.com/en/user-guide/tables-iceberg).
 + **Parquet file format** – AWS Clean Rooms only supports Iceberg tables in the Parquet data file format.
 + **GZIP, Snappy, and Zstd compression** – AWS Clean Rooms supports Parquet with GZIP, Snappy, and Zstandard (Zstd) compression.
 + **Iceberg versions** – AWS Clean Rooms supports running queries against version 1 and version 2 Iceberg tables.

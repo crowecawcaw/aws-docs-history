@@ -6,7 +6,7 @@ In AWS Clean Rooms, an *ID mapping table analysis rule* isn't a standalone analy
 
 The ID mapping table analysis rule enforces security on an ID mapping table. It restricts a collaboration member from directly selecting or inspecting the non-overlap population between the two members' datasets using the ID mapping table. The ID mapping table analysis rule is used to protect the sensitive data in the ID mapping table when used in queries with other analysis rules implicitly.
 
-With the ID mapping table analysis rule, AWS Clean Rooms enforces an overlap on both sides of the ID mapping table in expanded SQL. This enables you to do the following tasks: 
+With the ID mapping table analysis rule, AWS Clean Rooms enforces an overlap on both sides of the ID mapping table in expanded SQL. With this enforcement, you can do the following tasks:
 + Use the overlap of the ID mapping table in JOIN statements.
 
   AWS Clean Rooms allows an INNER, LEFT, or RIGHT join on the ID mapping table if it respects the overlap. To protect sensitive mapping information, the ID mapping table must always be on the "inner" side of any JOIN operation. For example, the following JOIN operations are valid:
@@ -18,7 +18,7 @@ With the ID mapping table analysis rule, AWS Clean Rooms enforces an overlap on 
   + id\_mapping\_table LEFT JOIN table
   + table RIGHT JOIN id\_mapping\_table
 
-  This prevents exposure of mapping records that don't have corresponding matches in your dataset. Allowing such operations could potentially reveal sensitive information about other collaboration members' data mappings.
+  This prevents exposure of mapping records that don't have corresponding matches in your dataset. Allowing such operations can reveal sensitive information about other collaboration members' data mappings.
 
   You can't use a LEFT SEMI JOIN or LEFT ANTI JOIN in the following ways:
   + With a protected column of the ID mapping table in its ON condition.
@@ -54,7 +54,7 @@ With the ID mapping table analysis rule, AWS Clean Rooms enforces an overlap on 
   ```
 + Use the mapping table columns in JOIN statements. 
 
-  You can’t use the mapping table columns in the following statements: SELECT, WHERE, HAVING, GROUP BY, or ORDER BY (unless protections are modified on the source ID namespace association or the target ID namespace association).
+  You can't use the mapping table columns in the following statements: SELECT, WHERE, HAVING, GROUP BY, or ORDER BY (unless protections are modified on the source ID namespace association or the target ID namespace association).
 + In expanded SQL, AWS Clean Rooms also supports OUTER JOIN, implicit JOIN, and CROSS JOIN. These joins can't satisfy overlap requirements. Instead, AWS Clean Rooms uses `requireOverlap` to specify which columns have to be joined on.
 
 The supported query structure and syntax are deﬁned in [ID mapping table query structure and syntax](#id-mapping-table-query-controls).
@@ -90,25 +90,23 @@ JOIN consumer ON consumer.id = idmt.targetId
 
 The following tables represent configured tables that exist in an AWS Clean Rooms collaboration. The **id** column in both the **cr\_drivers\_license** and **cr\_insurance** tables represents a column to match with the ID mapping table.
 
-**cr\_drivers\_license**
+The following table represents the `cr_drivers_license` table.
 
 
-|  |  |  | 
-| --- |--- |--- |
 | id | driver\_name | state\_of\_registration | 
+| --- | --- | --- | 
 | 1 | Eduard | TX | 
 | 2 | Dana | MA | 
 | 3 | Gweneth | IL | 
 
-**cr\_insurance**
+The following table represents the `cr_insurance` table.
 
 
-|  |  |  | 
-| --- |--- |--- |
 | id | policyholder\_email | policy\_number | 
-| a | eduardo@internal.company.com | 17f9d04e-f5be-4426-bdc4-250ed59c6529 | 
-| b | gwen@internal.company.com | 3f0092db-2316-48a8-8d44-09cf8f6e6c64 | 
-| c | rosa@internal.company.com | d7692e84-3d3c-47b8-b46d-a0d5345f0601 | 
+| --- | --- | --- | 
+| a | eduardo@example.com | 17f9d04e-f5be-4426-bdc4-250ed59c6529 | 
+| b | gwen@example.com | 3f0092db-2316-48a8-8d44-09cf8f6e6c64 | 
+| c | rosa@example.com | d7692e84-3d3c-47b8-b46d-a0d5345f0601 | 
 
 ### ID mapping table
 <a name="id-mapping-table-structure"></a>
@@ -116,22 +114,20 @@ The following tables represent configured tables that exist in an AWS Clean Room
 The following table represents an existing ID mapping table that matches on the **cr\_drivers\_license** and **cr\_insurance** tables. Not all entries will have IDs for both collaboration tables.
 
 
-|  |  | 
-| --- |--- |
 | cr\_drivers\_license\_id | cr\_insurance\_id | 
+| --- | --- | 
 | 1 | a | 
 | 2 | null | 
 | 3 | b | 
 | null | c | 
 
-The ID mapping table analysis rule only allows for queries to run on the set of overlapping data, which would look as follows:
+The ID mapping table analysis rule only allows for queries to run on the set of overlapping data, which would look as follows.
 
 
-|  |  |  |  |  |  | 
-| --- |--- |--- |--- |--- |--- |
 | cr\_drivers\_license\_id | cr\_insurance\_id | driver\_name | state\_of\_registration | policyholder\_email | policy\_number | 
-| 1 | a | Eduard | TX | eduardo@internal.company.com | 17f9d04e-f5be-4426-bdc4-250ed59c6529 | 
-| 3 | b | Gweneth | IL | gwen@internal.company.com | 3f0092db-2316-48a8-8d44-09cf8f6e6c64 | 
+| --- | --- | --- | --- | --- | --- | 
+| 1 | a | Eduard | TX | eduardo@example.com | 17f9d04e-f5be-4426-bdc4-250ed59c6529 | 
+| 3 | b | Gweneth | IL | gwen@example.com | 3f0092db-2316-48a8-8d44-09cf8f6e6c64 | 
 
 ### Example queries
 <a name="id-mapping-table-example-queries"></a>
@@ -176,7 +172,7 @@ WITH
 <a name="id-mapping-table-considerations"></a>
 
 For ID mapping table query structure and syntax, be aware of the following:
-+ You can’t edit it.
++ You can't edit it.
 + It's applied to the ID mapping table by default.
 + It uses a source and target ID namespace association inside the collaboration. 
 + The ID mapping table is configured by default to provide default protections for the column that comes from the ID namepsace. You can modify this configuration so that the column that comes from the ID namespace (either `sourceID` or `targetID`) can be allowed anywhere in the query. For more information, see [ID namespaces in AWS Clean Rooms](working-with-id-namespaces.md).
@@ -186,7 +182,7 @@ For ID mapping table query structure and syntax, be aware of the following:
 ## ID mapping table analysis rule query controls
 <a name="parameters-id-mapping-query-controls"></a>
 
-With ID mapping table query controls, AWS Clean Rooms controls how the columns in your table are used to query the table. For example, it controls which columns are used for joining, and which columns require overlap. The ID mapping table analysis rule also includes functionality that enables you to allow the `sourceID`, the `targetID`, or both, to be projected without requiring a JOIN. 
+With ID mapping table query controls, AWS Clean Rooms controls how the columns in your table are used to query the table. For example, it controls which columns are used for joining, and which columns require overlap. The ID mapping table analysis rule also includes functionality that you can use to allow the `sourceID`, the `targetID`, or both, to be projected without requiring a JOIN. 
 
 The following table explains each control.
 
@@ -342,7 +338,7 @@ To create a collaboration that enables the ID mapping table analysis in collabor
    --- this would be valid for Custom or List
    SELECT provider.data_col, consumer.data_col
    FROM provider
-     JOIN idMappingTable-123123123123-myMappingWFName idmt 
+     JOIN idMappingTable-111122223333-myMappingWFName idmt 
         ON provider.id = idmt.sourceId
      JOIN consumer 
         ON consumer.id = idmt.targetId

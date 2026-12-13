@@ -19,7 +19,7 @@ The following table compares the features that each version supports.
 | Result output formats | CSV only | CSV or Parquet | 
 | CSV formatting | Original CSV formatting | Updated. For example, PySpark 2.0 writes Boolean values as `true` and `false`, includes milliseconds in `TIMESTAMP_NTZ` values, and writes empty strings as `""`.<br />For the full list of changes, see [Differences between PySpark 1.0 and PySpark 2.0 analysis templates](pyspark-template-versions.md). | 
 | Permissions for the service role that writes job results | The role must allow the `s3:GetBucketLocation` and `s3:ListBucket` actions on the result bucket. For more information, see [Create a service role to write results of a PySpark job](setting-up-roles.md#create-role-pyspark-job). | Same as PySpark 1.0 | 
-| User script and virtual environment | See [Creating a user script](create-user-script.md) and [Creating a virtual environment (optional)](create-virtual-environment.md). | Same as PySpark 1.0 | 
+| User script and virtual environment | See [Creating a user script](create-user-script.md) and [Creating a virtual environment](create-virtual-environment.md). | Same as PySpark 1.0 | 
 
 As the member who receives results, you choose the result format for your membership. To receive results in Parquet format, the analysis template must use PySpark 2.0. For how to set the result format, see the API and AWS CLI information later in this topic.
 
@@ -29,12 +29,12 @@ As the member who receives results, you choose the result format for your member
 + A membership in an active AWS Clean Rooms collaboration
 + Access to at least one configured table in the active collaboration
 + Permissions to create analysis templates
-+ A Python user script and a virtual environment created and stored in S3
-  + S3 bucket has versioning enabled. For more information, see [Using versioning in S3 buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html)
-  + S3 bucket can calculate SHA-256 checksums for uploaded artifacts. For more information, see [Using checksums](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
-+ Permissions to read code from an S3 bucket
++ A Python user script and a virtual environment created and stored in Amazon S3
+  + Amazon S3 bucket has versioning enabled. For more information, see [Using versioning in Amazon S3 buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html)
+  + Amazon S3 bucket can calculate SHA-256 checksums for uploaded artifacts. For more information, see [Using checksums](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
++ Permissions to read code from an Amazon S3 bucket
 
-  For information about creating the required service role, see [Create a service role to read code from an S3 bucket (PySpark analysis template role)](setting-up-roles.md#create-role-pyspark-analysis-template).
+  For information about creating the required service role, see [Create a service role to read code from an Amazon S3 bucket (PySpark analysis template role)](setting-up-roles.md#create-role-pyspark-analysis-template).
 
 For information about how to create a PySpark analysis template using the AWS SDKs, see the [AWS Clean Rooms API Reference](https://docs.aws.amazon.com/clean-rooms/latest/apireference/Welcome.html).
 
@@ -75,9 +75,9 @@ The member who creates the PySpark analysis template must also be the member who
 
    1. Review the **Prerequisites** and ensure each prerequisite is met before continuing.
 
-   1. For **Entry point file**, enter the S3 bucket or choose **Browse S3**.
+   1. For **Entry point file**, enter the Amazon S3 bucket or choose **Browse S3**.
 
-   1. (Optional) For **Libraries file**, enter the S3 bucket or choose **Browse S3**.
+   1. (Optional) For **Libraries file**, enter the Amazon S3 bucket or choose **Browse S3**.
 
 1. For **Tables referenced in the definition**, 
    + If all tables referenced in the definition have been associated to the collaboration:
@@ -108,8 +108,8 @@ The member who creates the PySpark analysis template must also be the member who
 You can define up to 50 parameters per PySpark analysis template. Each parameter value can be up to 1,000 characters.
 
 1. For **Error message configuration**, choose one of the following:
-   + **Basic error messages** – returns basic error messages without exposing underlying data. Recommended for production workloads.
-   + **Detailed error messages** – returns detailed error messages for faster troubleshooting. Recommended in development and testing environments. May expose sensitive data, including personally identifiable information (PII).
+   + **Basic error messages** – Returns basic error messages without exposing underlying data. Recommended for production workloads.
+   + **Detailed error messages** – Returns detailed error messages for faster troubleshooting. Recommended in development and testing environments. This option might expose sensitive data, including personally identifiable information (PII).
 **Note**  
 When using **Detailed error messages**, all data provider members must approve this setting for the template.
 
@@ -126,8 +126,8 @@ When using **Detailed error messages**, all data provider members must approve t
       By default, AWS Clean Rooms doesn't attempt to update the existing role policy to add necessary permissions. 
 **Note**  
 AWS Clean Rooms requires permissions to query according to the analysis rules. For more information about permissions for AWS Clean Rooms, see [AWS managed policies for AWS Clean Rooms](security-iam-awsmanpol.md).
-If the role doesn’t have sufficient permissions for AWS Clean Rooms, you receive an error message stating that the role doesn't have sufficient permissions for AWS Clean Rooms. The role policy must be added before proceeding.
-If you can’t modify the role policy, you receive an error message stating that AWS Clean Rooms couldn't find the policy for the service role.
+If the role doesn't have sufficient permissions for AWS Clean Rooms, you receive an error message stating that the role doesn't have sufficient permissions for AWS Clean Rooms. The role policy must be added before proceeding.
+If you can't modify the role policy, you receive an error message stating that AWS Clean Rooms couldn't find the policy for the service role.
 
 1. If you want to enable **Tags** for the configured table resource, choose **Add new tag** and then enter the **Key** and **Value** pair.
 

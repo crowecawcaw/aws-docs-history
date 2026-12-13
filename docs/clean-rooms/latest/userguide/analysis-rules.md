@@ -6,7 +6,7 @@ As part of enabling a table to use in AWS Clean Rooms for collaboration analysis
 
 An analysis rule is a privacy-enhancing control that each data owner sets up on a configured table. An analysis rule determines how the configured table can be analyzed.
 
-The analysis rule is an account-level control on the configured table (an account-level resource) and is enforced in any collaboration where the configured table is associated. If there is no analysis rule configured, the configured table can be associated to collaborations but it can’t be queried. Queries can only reference configured tables with the same analysis rule type. 
+The analysis rule is an account-level control on the configured table (an account-level resource). AWS Clean Rooms enforces this control in any collaboration where the configured table is associated. If there is no analysis rule configured, the configured table can be associated to collaborations but it can't be queried. Queries can only reference configured tables with the same analysis rule type. 
 
 To configure an analysis rule, you first select a type of analysis and then specify the analysis rule. For both steps, you should consider the use case you want to enable and how you want to protect your underlying data. 
 
@@ -15,16 +15,16 @@ AWS Clean Rooms enforces the more restrictive controls across all configured tab
 The following examples illustrate the restrictive controls.
 
 **Example Restrictive control: Output constraint**  
-+ Collaborator A has an output constraint on the identiﬁer column of 100. 
-+ Collaborator B has an output constraint on the identiﬁer column of 150. 
++ Collaborator A has an output constraint on the identifier column of 100. 
++ Collaborator B has an output constraint on the identifier column of 150. 
 
-  An aggregation query that references both conﬁgured tables requires at least 150 distinct values of identiﬁer within an output row for it to be displayed in the query output. The query output doesn't indicate that results are removed because of the output constraint. 
+  An aggregation query that references both configured tables requires at least 150 distinct values of identifier within an output row for it to be displayed in the query output. The query output doesn't indicate that results are removed because of the output constraint. 
 
 **Example Restrictive control: Analysis template not approved**  
 + Collaborator A has allowed an analysis template with a query that references configured tables from Collaborator A and Collaborator B in their custom analysis rule. 
 + Collaborator B hasn't allowed the analysis template. 
 
-  Because Collaborator B hasn't allowed the analysis template, the member who can query can’t run that analysis template. 
+  Because Collaborator B hasn't allowed the analysis template, the member who can query can't run that analysis template. 
 
 ## Analysis rule types
 <a name="summary-table"></a>
@@ -32,7 +32,7 @@ The following examples illustrate the restrictive controls.
 There are three types of analysis rules: [aggregation](analysis-rules-aggregation.md), [list](analysis-rules-list.md) and [custom](analysis-rules-custom.md). The following tables compare the analysis rule types. Each type has a separate section that describes specifying the analysis rule.
 
 **Note**  
-There is an analysis rule type called the ID mapping table analysis rule. However, this analysis rule is managed by AWS Clean Rooms and can’t be modified. For more information, see [ID mapping table analysis rule](analysis-rules-id-mapping-table.md).
+There is an analysis rule type called the ID mapping table analysis rule. However, this analysis rule is managed by AWS Clean Rooms and can't be modified. For more information, see [ID mapping table analysis rule](analysis-rules-id-mapping-table.md).
 
 The following sections describe supported use cases and controls for each analysis rule type.
 
@@ -59,7 +59,7 @@ The following tables show a comparison summary of how each analysis rule type pr
 | Control | [Aggregation](analysis-rules-aggregation.md) | [List](analysis-rules-list.md) | [Custom](analysis-rules-custom.md) | 
 | --- | --- | --- | --- | 
 | Control mechanism  | Control how data in the table can be used in a query*(For example, allow COUNT and SUM of column hashed\_email.)* | Control how data in the table can be used in a query*(For example, allow use of column hashed\_email only for joining.)* | Control what queries are allowed to run on the table*(For example, allow only queries defined in analysis templates "Custom query 1".)* | 
-| Built-in privacy enhancing techniques  |  +  Blind match  <br />+  Aggregation required  <br />+  Min aggregation threshold >=  <br />+  2 Pre-defined query structure   |  +  Blind match <br />+  Overlap required <br />+  Pre-defined query structure <br />+  Allowed additional analyses   |  +  [Minimum aggregation thresholds](custom-min-agg-thresholds.md) <br />+  [Comparison controls](custom-comparison-controls.md) <br />+  [Disallowed output columns](disallowed-output-columns.md) <br />+  [Differential privacy](differential-privacy.md#dp-overview)   | 
+| Built-in privacy enhancing techniques  |  +  Blind match  <br />+  Aggregation required  <br />+  Min aggregation threshold >= 2 <br />+  Pre-defined query structure   |  +  Blind match <br />+  Overlap required <br />+  Pre-defined query structure <br />+  Allowed additional analyses   |  +  [Minimum aggregation thresholds](custom-min-agg-thresholds.md) <br />+  [Comparison controls](custom-comparison-controls.md) <br />+  [Disallowed output columns](disallowed-output-columns.md) <br />+  [Differential privacy](differential-privacy.md#dp-overview)   | 
 | Review query before it can be run  | No | No | Yes, using analysis templates | 
 
 For more information about the analysis rules that are available in AWS Clean Rooms, see the following topics. 

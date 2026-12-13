@@ -2,9 +2,9 @@
 
 # Change requests in AWS Clean Rooms
 
-Change requests allow you to propose changes to existing collaboration settings for approval by other collaboration members. With change requests, you can submit a request to add new members, update member abilities, update ML member abilities, update payer configurations, and modify collaboration auto-approval settings. All collaboration members must approve change requests for the proposed changes to take effect.
+With change requests, you can propose changes to existing collaboration settings for approval by other collaboration members. You can submit a request to add new members, update member abilities, update ML member abilities, update payer configurations, and modify collaboration auto-approval settings. All collaboration members must approve change requests for the proposed changes to take effect.
 
-Change requests are collaboration-specific and can be submitted by the collaboration creator.
+Change requests are collaboration-specific, and the collaboration creator can submit them.
 
 You can submit a change request in the following ways:
 + Add a new member to a collaboration
@@ -16,7 +16,7 @@ You can submit a change request in the following ways:
 **Note**  
 You must be the collaboration creator to submit a change request.
 
-## Add a new member to a collaboration
+## Adding a new member to a collaboration
 <a name="add-new-member-change-request"></a>
 
 To add a new member to a collaboration, you must be the collaboration creator. Adding a new member to a collaboration requires manual approval from existing collaboration members, and will submit a change request.
@@ -33,23 +33,23 @@ You can add new members to a collaboration by following these steps:
 
 1. On the collaboration page, navigate to the **Members** tab.
 
-1. In the Members table, select **Edit members**.
+1. In the **Members** table, select **Edit members**.
 
 1. Choose **Add another member**.
 
-1. Input the new member information:
+1. Enter the new member information:
    + Member display name
    + Member AWS account ID
-   + Specify whether the member can receive results. Check the box to grant this member ability.
+   + Specify whether the member can receive results. Select the check box to grant this ability.
 
 1. Choose **Save changes**.
 
 1. Confirm your change request submission. In the confirmation modal, confirm the changes and select **Submit change request**.
 
 **Note**  
-If auto-approved change types are supported in your collaboration, manual approval of change requests may not be required. You can review which change types do not require a change request in the "Overview" section of the collaboration. For more information, see [Edit collaboration auto-approval settings](#edit-auto-approval-settings).
+If auto-approved change types are supported in your collaboration, manual approval of change requests might not be required. You can review which change types do not require a change request in the **Overview** section of the collaboration. For more information, see [Editing collaboration auto-approval settings](#edit-auto-approval-settings).
 
-## Update member abilities
+## Updating member abilities
 <a name="update-member-abilities-change-request"></a>
 
 To update existing collaboration member abilities, you must be the collaboration creator. Updating abilities for existing collaboration members requires manual approval from existing members, and will submit a change request.
@@ -61,10 +61,8 @@ The member abilities that can be updated are:
 For more information about exporting query analysis logs, see [Exporting query analysis logs](export-analysis-logs.md).
 
 **Note**  
-When you update member abilities through the API, the abilities that you specify replace all existing abilities. To keep an existing ability, include it along with the ability that you're adding.
-
-**Note**  
-To update ML member abilities, see [Update ML member abilities](#update-ml-member-abilities-change-request).
+When you update member abilities through the API, the abilities that you specify replace all existing abilities. To keep an existing ability, include it along with the ability that you're adding.  
+To update ML member abilities, see [Updating ML member abilities](#update-ml-member-abilities-change-request).
 
 You can update the member abilities for existing collaboration members by following these steps:
 
@@ -78,7 +76,7 @@ You can update the member abilities for existing collaboration members by follow
 
 1. On the collaboration page, navigate to the **Members** tab.
 
-1. In the Members table, select **Edit members**.
+1. In the **Members** table, select **Edit members**.
 
 1. Specify the member ability to change.
 
@@ -87,9 +85,9 @@ You can update the member abilities for existing collaboration members by follow
 1. Confirm your change request submission. In the confirmation modal, confirm the changes and select **Submit change request**.
 
 **Note**  
-If auto-approved change types are supported in your collaboration, manual approval of change requests may not be required. You can review which change types do not require a change request in the "Overview" section of the collaboration. For more information, see [Edit collaboration auto-approval settings](#edit-auto-approval-settings).
+If auto-approved change types are supported in your collaboration, manual approval of change requests might not be required. You can review which change types do not require a change request in the **Overview** section of the collaboration. For more information, see [Editing collaboration auto-approval settings](#edit-auto-approval-settings).
 
-## Update ML member abilities
+## Updating ML member abilities
 <a name="update-ml-member-abilities-change-request"></a>
 
 To update ML member abilities for existing collaboration members, you must be the collaboration creator. Updating ML member abilities requires manual approval from existing members, and will submit a change request.
@@ -110,7 +108,7 @@ You can update the ML member abilities for existing collaboration members by fol
 
 1. On the collaboration page, navigate to the **Members** tab.
 
-1. In the Members table, select **Edit members**.
+1. In the **Members** table, select **Edit members**.
 
 1. Specify the ML member abilities to change for the member.
 
@@ -119,9 +117,9 @@ You can update the ML member abilities for existing collaboration members by fol
 1. Confirm your change request submission. In the confirmation modal, confirm the changes and select **Submit change request**.
 
 **Note**  
-If auto-approved change types are supported in your collaboration, manual approval of change requests may not be required. You can review which change types do not require a change request in the "Overview" section of the collaboration. For more information, see [Edit collaboration auto-approval settings](#edit-auto-approval-settings).
+If auto-approved change types are supported in your collaboration, manual approval of change requests might not be required. You can review which change types do not require a change request in the **Overview** section of the collaboration. For more information, see [Editing collaboration auto-approval settings](#edit-auto-approval-settings).
 
-## Update payer configurations
+## Updating payer configurations
 <a name="update-payer-configuration-change-request"></a>
 
 To update payer configurations for a collaboration, you must be the collaboration creator. Updating payer configurations requires manual approval from existing members, and will submit a change request.
@@ -152,9 +150,9 @@ You can update the payer configurations for a collaboration by following these s
 1. Confirm your change request submission. In the confirmation modal, confirm the changes and select **Submit change request**.
 
 **Note**  
-If auto-approved change types are supported in your collaboration, manual approval of change requests may not be required. You can review which change types do not require a change request in the "Overview" section of the collaboration. For more information, see [Edit collaboration auto-approval settings](#edit-auto-approval-settings).
+If auto-approved change types are supported in your collaboration, manual approval of change requests might not be required. You can review which change types do not require a change request in the **Overview** section of the collaboration. For more information, see [Editing collaboration auto-approval settings](#edit-auto-approval-settings).
 
-## Edit collaboration auto-approval settings
+## Editing collaboration auto-approval settings
 <a name="edit-auto-approval-settings"></a>
 
 To edit the collaboration settings for auto-approvals, you must be the collaboration creator and submit a change request for approval by other collaboration members.
@@ -177,7 +175,7 @@ You can edit the auto-approval settings for a collaboration by following these s
 
    1. Specify which member abilities can be automatically granted.
 **Note**  
-By default, all collaboration members can "Contribute data".
+By default, all collaboration members can **Contribute data**.
 
       You can grant the export query analysis logs ability automatically, without a separate approval cycle.
 

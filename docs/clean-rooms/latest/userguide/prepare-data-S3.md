@@ -6,7 +6,7 @@ You can analyze data tables that have been cataloged in AWS Glue and stored in A
 
 **Important**  
 When preparing your data in Amazon S3 for use with AWS Clean Rooms, you must ensure that your AWS Glue table location exactly matches the directory path where your data files are stored.   
-For example: If your data is stored in ``s3://mybucket/folder/subfolder/data.parquet``, your AWS Glue table location must point to ``s3://mybucket/folder/subfolder/`. Setting the table location to a parent directory (``s3://mybucket/folder/``) will result in the table appearing empty when queried.
+For example: If your data is stored in ``s3://amzn-s3-demo-bucket/folder/subfolder/data.parquet``, your AWS Glue table location must point to ``s3://amzn-s3-demo-bucket/folder/subfolder/`. Setting the table location to a parent directory (``s3://amzn-s3-demo-bucket/folder/``) results in the table appearing empty when queried.
 
 Preparing your data tables in Amazon S3 involves the following steps:
 
@@ -57,12 +57,12 @@ If you intend to use encrypted data tables in the collaboration, you must first 
 
 If you already have an AWS Glue data table, you can skip this step.
 
-In this step, you set up a crawler in AWS Glue that crawls all the files in your S3 bucket and creates an AWS Glue table. For more information, see [Defining crawlers in AWS Glue](https://docs.aws.amazon.com/glue/latest/dg/add-crawler.html) in the *AWS Glue User Guide*.
+In this step, you set up a crawler in AWS Glue that crawls all the files in your Amazon S3 bucket and creates an AWS Glue table. For more information, see [Defining crawlers in AWS Glue](https://docs.aws.amazon.com/glue/latest/dg/add-crawler.html) in the *AWS Glue User Guide*.
 
 For more information about supported AWS Glue Data Catalog data types, see [Supported data types](data-formats.md#data-types).
 
 **Note**  
-AWS Clean Rooms doesn't currently support S3 buckets registered with AWS Lake Formation.
+AWS Clean Rooms doesn't currently support Amazon S3 buckets registered with AWS Lake Formation.
 
 The following procedure describes how to create an AWS Glue table. If you want to use an encrypted AWS Glue Data Catalog object with an AWS Key Management Service (AWS KMS) key, you need to configure the KMS key permissions policy to allow access to that encrypted table. For more information, see [Setting up encryption in AWS Glue](https://docs.aws.amazon.com/glue/latest/dg/set-up-encryption.html) in the *AWS Glue Developer Guide*.
 
