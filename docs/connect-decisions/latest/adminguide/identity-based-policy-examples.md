@@ -131,6 +131,8 @@ Below is the IAM policy needed to create, update, or delete instances through th
                         "sso:ListInstances",
                         "sso:ListProfileAssociations",
                         "sso:ListProfiles",
+                        "sso:PutApplicationAccessScope",
+                        "sso:PutApplicationAssignmentConfiguration",
                         "sso:PutApplicationAuthenticationMethod",
                         "sso:PutApplicationGrant",
                         "sso:RegisterRegion",
