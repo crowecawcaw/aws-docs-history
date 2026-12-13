@@ -73,64 +73,52 @@ Note that throughput capacity levels of 4,608 MBps and higher are supported only
 ### Network I/O and memory
 <a name="network-performance"></a>
 
+<a name="performance-table"></a>
+<table>
+<thead>
+  <tr><th>FSx throughput capacity (MBps)</th><th colspan="2">Network throughput (MBps)</th><th>Network IOPS</th><th>Memory (GB)</th></tr>
+</thead>
+<tbody>
+  <tr><th><b></b></th><th><b>Baseline</b></th><th><b>Burst (for a few minutes a day)</b></th><th><b></b></th><th><b></b></th></tr>
+  <tr><th>32</th><td>32</td><td>600</td><td>Thousands</td><td>4</td></tr>
+  <tr><th>64</th><td>64</td><td>600</td><td rowspan="2">Tens of thousands</td><td>8</td></tr>
+  <tr><th>128</th><td>150</td><td>1,250</td><td>8</td></tr>
+  <tr><th>256</th><td>300</td><td>1,250</td><td rowspan="4">Hundreds of thousands</td><td>16</td></tr>
+  <tr><th>512</th><td>600</td><td>1,250</td><td>32</td></tr>
+  <tr><th>1,024</th><td>1,500</td><td> – </td><td>64</td></tr>
+  <tr><th>2,048</th><td>3,125</td><td> – </td><td>128</td></tr>
+  <tr><th>4,608</th><td>9,375</td><td> – </td><td rowspan="4">Millions</td><td>192</td></tr>
+  <tr><th>6,144</th><td>12,500</td><td> – </td><td>256</td></tr>
+  <tr><th>9,216</th><td>18,750</td><td> – </td><td>384</td></tr>
+  <tr><th>12,288</th><td>21,250</td><td> – </td><td>512</td></tr>
+</tbody>
+</table>
 
-| FSx throughput capacity (MBps) | Network throughput (MBps) | Network IOPS | Memory (GB) | 
-| --- |--- |--- |--- |
-| **** | **Baseline** | **Burst (for a few minutes a day)** | **** | **** | 
-| --- |--- |--- |--- |--- |
-| 32 | 32 | 600 | Thousands | 4 | 
-| --- |--- |--- |--- |--- |
-| 64 | 64 | 600 | Tens of thousands | 8 | 
-| --- |--- |--- |--- |--- |
-| 128 | 150 | 1,250 | 8 | 
-| --- |--- |--- |--- |
-| 256 | 300 | 1,250 | Hundreds of thousands | 16 | 
-| --- |--- |--- |--- |--- |
-| 512 | 600 | 1,250 | 32 | 
-| --- |--- |--- |--- |
-| 1,024 | 1,500 |  –  | 64 | 
-| --- |--- |--- |--- |
-| 2,048 | 3,125 |  –  | 128 | 
-| --- |--- |--- |--- |
-| 4,608 | 9,375 |  –  | Millions | 192 | 
-| --- |--- |--- |--- |--- |
-| 6,144 | 12,500 |  –  | 256 | 
-| --- |--- |--- |--- |
-| 9,216 | 18,750 |  –  | 384 | 
-| --- |--- |--- |--- |
-| 12,288 | 21,250 |  –  | 512 | 
-| --- |--- |--- |--- |
 
 ### Disk I/O
 <a name="disk-performance"></a>
 
+<a name="performance-table2"></a>
+<table>
+<thead>
+  <tr><th>FSx throughput capacity (MBps)</th><th colspan="2">Disk throughput (MBps)</th><th colspan="2">Disk IOPS</th></tr>
+</thead>
+<tbody>
+  <tr><th><b></b></th><th><b>Baseline</b></th><th><b>Burst (for 30 mins a day)</b></th><th><b>Baseline</b></th><th><b>Burst (for 30 mins a day)</b></th></tr>
+  <tr><th>32</th><td>32</td><td>260</td><td>2K</td><td>12K</td></tr>
+  <tr><th>64</th><td>64</td><td>350</td><td>4K</td><td>16K</td></tr>
+  <tr><th>128</th><td>128</td><td>600</td><td>6K</td><td>20K</td></tr>
+  <tr><th>256</th><td>256</td><td>600</td><td>10K</td><td>20K</td></tr>
+  <tr><th>512</th><td>512</td><td> – </td><td>20K</td><td> – </td></tr>
+  <tr><th>1,024</th><td>1,024</td><td> – </td><td>40K</td><td> – </td></tr>
+  <tr><th>2,048</th><td>2,048</td><td> – </td><td>80K</td><td> – </td></tr>
+  <tr><th>4,608</th><td>4,608</td><td> – </td><td>150K</td><td> – </td></tr>
+  <tr><th>6,144</th><td>6,144</td><td> – </td><td>200K</td><td> – </td></tr>
+  <tr><th>9,216</th><td>9,216<sup>1</sup></td><td> – </td><td>300K<sup>1</sup></td><td> – </td></tr>
+  <tr><th>12,288</th><td>12,288<sup>1</sup></td><td> – </td><td>400K<sup>1</sup></td><td> – </td></tr>
+</tbody>
+</table>
 
-| FSx throughput capacity (MBps) | Disk throughput (MBps) | Disk IOPS | 
-| --- |--- |--- |
-| **** | **Baseline** | **Burst (for 30 mins a day)** | **Baseline** | **Burst (for 30 mins a day)** | 
-| --- |--- |--- |--- |--- |
-| 32 | 32 | 260 | 2K | 12K | 
-| --- |--- |--- |--- |--- |
-| 64 | 64 | 350 | 4K | 16K | 
-| --- |--- |--- |--- |--- |
-| 128 | 128 | 600 | 6K | 20K | 
-| --- |--- |--- |--- |--- |
-| 256 | 256 | 600 | 10K | 20K | 
-| --- |--- |--- |--- |--- |
-| 512 | 512 |  –  | 20K |  –  | 
-| --- |--- |--- |--- |--- |
-| 1,024 | 1,024 |  –  | 40K |  –  | 
-| --- |--- |--- |--- |--- |
-| 2,048 | 2,048 |  –  | 80K |  –  | 
-| --- |--- |--- |--- |--- |
-| 4,608 | 4,608 |  –  | 150K |  –  | 
-| --- |--- |--- |--- |--- |
-| 6,144 | 6,144 |  –  | 200K |  –  | 
-| --- |--- |--- |--- |--- |
-| 9,216 | 9,216<sup>1</sup> |  –  | 300K<sup>1</sup> |  –  | 
-| --- |--- |--- |--- |--- |
-| 12,288 | 12,288<sup>1</sup> |  –  | 400K<sup>1</sup> |  –  | 
-| --- |--- |--- |--- |--- |
 
 **Note**  
 <sup>1</sup>If you have a Multi-AZ file system with a throughput capacity of 9,216 or 12,288 MBps, performance will be limited to 9,000 MBps and 262,500 IOPS for write traffic only. Otherwise, for read traffic on all Multi-AZ file systems, read and write traffic on all Single-AZ file systems, and all other throughput capacity levels, your file system will support the performance limits shown in the table.

@@ -38,7 +38,9 @@ The following procedures describes how to do the following:
 
    ```
    Install-WindowsFeature RSAT-AD-PowerShell
-   ```<a name="find-delete-existing-spns"></a>
+   ```
+
+<a name="find-delete-existing-spns"></a>
 
 **To find and delete existing DNS alias SPNs on the original file system's Active Directory computer object**
 
