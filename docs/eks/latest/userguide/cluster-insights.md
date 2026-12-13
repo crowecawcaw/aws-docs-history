@@ -13,12 +13,14 @@ Amazon EKS cluster insights provide detection of issues and recommendations to r
 +  **Configuration insights**: Identifies misconfigurations in your EKS Hybrid Nodes setup that could impair functionality of your cluster or workloads.
 +  **Upgrade insights**: Identifies issues that could impact your ability to upgrade to new versions of Kubernetes.
 +  **Rollback readiness insights**: Identifies issues that could impact your ability to roll back to a previous Kubernetes version after an upgrade.
++  **CA rotation insights**: Identifies worker nodes that aren’t ready for the activation of a successor certificate authority (CA) during a CA rotation.
 
 ## Considerations
 <a name="cluster-insight-considerations"></a>
 +  **Frequency**: Amazon EKS refreshes cluster insights every 24 hours, or you can manually refresh them to see the latest status. For example, you can manually refresh cluster insights after addressing an issue to see if the issue was resolved.
 +  **Permissions**: Amazon EKS automatically creates a cluster access entry for cluster insights in every EKS cluster. This entry gives EKS permission to view information about your cluster. Amazon EKS uses this information to generate the insights. For more information, see [AmazonEKSClusterInsightsPolicy](access-policy-permissions.md#access-policy-permissions-AmazonEKSClusterInsightsPolicy).
 +  **Rollback readiness availability**: Rollback readiness insights are only available for clusters that have been upgraded within the last 7 days. After the 7-day rollback eligibility window expires, these insights are no longer generated for the cluster.
++  **CA rotation insight scope**: The CA rotation insight reports on EKS Auto Mode nodes, AWS Fargate, and managed node groups that use an Amazon EKS-optimized AMI, including node groups that use a custom launch template. It doesn’t report on managed node groups that use a custom AMI, self-managed nodes, Karpenter-controlled nodes outside of EKS Auto Mode, or Amazon EKS Hybrid Nodes.
 
 ## Use cases
 <a name="cluster-insights-use-cases"></a>
@@ -61,6 +63,34 @@ Amazon EKS returns insights related to Kubernetes version rollback readiness und
 Rollback readiness insights only check EKS-managed add-on versions. For self-managed add-ons, or if you have overridden the version of a managed add-on outside of the EKS add-on lifecycle, insights do not detect version incompatibilities. You are responsible for validating compatibility of those add-ons with the target version before rolling back.
 
 Insights with ERROR or UNKNOWN status block the rollback until the issue is resolved. You can use the `--force` flag to bypass insight checks if you choose to proceed at your own risk. Insights with WARNING status are advisory and do not prevent rollback. For more information, see [Roll back a cluster to a previous Kubernetes version](rollback-cluster.md).
+
+### CA rotation insights
+<a name="cluster-insights-ca-rotation"></a>
+
+During a CA rotation, you update the worker nodes that you manage so that they trust the successor CA before it’s activated. Worker nodes that don’t trust the successor CA lose connectivity to the cluster API server after activation. The **CA rotation worker node status** insight shows whether your worker nodes are ready, along with a recommended action. In the Amazon EKS console, it appears on the **CA rotation insight** tab. In the EKS API, its category is `CA_ROTATION`. For more information about CA rotation, see [Rotate the EKS cluster certificate authority (CA)](certificate-authority-rotation.md).
+
+ AWS updates EKS Auto Mode nodes and AWS Fargate automatically during CA distribution, so they always report a passing status. For managed node groups that use an Amazon EKS-optimized AMI, the insight reports whether each node group has been replaced since the successor CA was distributed. The following table shows how the insight reports on each worker node type.
+
+
+| Worker node type | What the insight reports | 
+| --- | --- | 
+| EKS Auto Mode nodes | Always passing. AWS updates these nodes. | 
+|  AWS Fargate | Always passing. AWS updates Fargate. | 
+| Managed node groups that use an Amazon EKS-optimized AMI, with or without a custom launch template | Whether each node group has been replaced to trust the successor CA. | 
+| Managed node groups that use a custom AMI | The insight doesn’t report on these nodes. | 
+| Self-managed nodes | The insight doesn’t report on these nodes. | 
+| Karpenter-controlled nodes outside of EKS Auto Mode | The insight doesn’t report on these nodes. | 
+| Amazon EKS Hybrid Nodes | The insight doesn’t report on these nodes. | 
+
+A passing status covers only the worker node types that the insight reports on. For the other types, update the nodes by following the steps in [Rotate the EKS cluster certificate authority (CA)](certificate-authority-rotation.md).
+
+The CA rotation insight uses the following statuses:
++  **Passing**: No action is required. Either no CA rotation on your cluster requires action, or the worker nodes that the insight reports on are ready.
++  **Warning**: A successor CA is scheduled for activation, and one or more managed node groups haven’t been replaced to trust it. Replace those node groups before the activation date.
++  **Error**: A managed node group wasn’t replaced before the successor CA was activated. Nodes in the group can’t communicate with the cluster API server. Perform a rolling update of the node group to restore connectivity.
++  **Unknown**: Amazon EKS can’t determine the status. Refresh the insight later, or contact AWS Support.
+
+To view the CA rotation insight in the Amazon EKS console, choose the **CA rotation insight** tab on the observability dashboard. For more information, see [View CA rotation insights (Console)](view-cluster-insights.md#view-ca-rotation-insights-console).
 
 ## Get started
 <a name="_get_started"></a>

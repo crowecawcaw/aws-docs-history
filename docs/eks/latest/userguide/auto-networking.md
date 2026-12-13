@@ -62,7 +62,7 @@ EKS Auto Mode handles prefix, IP addressing, and network interface management by
 
 EKS Auto Mode defaults to using prefix delegation (/28 prefixes) for pod networking and maintains a predefined warm pool of IP resources that scales based on the number of scheduled pods. When pod subnet fragmentation is detected, Auto Mode provisions secondary IP addresses (/32). Due to this default pod networking algorithm, Auto Mode calculates max pods per node based on the number of ENIs and IPs supported per instance type (assuming the worst case of fragmentation). For more information about Max ENIs and IPs per instance type, see [Maximum IP addresses per network interface](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AvailableIpPerENI.html) in the EC2 User Guide. Newer generation (Nitro v6 and above) instance families generally have increased ENIs and IPs per instance type, and Auto Mode adjusts the max pods calculation accordingly.
 
-For IPv6 clusters, only prefix delegation is used. Auto Mode applies the same IPv4-based calculation and caps max pods at 110 per node, using the calculated value if it’s lower than 110.
+For IPv6 clusters, only prefix delegation is used. Each node gets a `/80` prefix, so Pod capacity isn’t limited by the number of ENIs and IPs per instance type. Auto Mode sets max pods to 110 per node on every instance type, or to the `maxPods` value in your `NodeClass` if it’s lower.
 
  **Cooldown Management** 
 

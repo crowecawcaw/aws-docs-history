@@ -6,7 +6,7 @@ To contribute to this user guide, choose the **Edit this page on GitHub** link t
 
 # View cluster insights
 
-Amazon EKS provides three types of insights: **Configuration insights**, **Upgrade insights**, and **Rollback readiness insights**. **Configuration insights** identify misconfigurations in your EKS Hybrid Nodes setup that could impair functionality of your cluster or workloads. **Upgrade insights** identify issues that could impact your ability to upgrade to new versions of Kubernetes. **Rollback readiness insights** identify issues that could impact your ability to roll back to a previous Kubernetes version after an upgrade.
+Amazon EKS provides four types of insights: **Configuration insights**, **Upgrade insights**, **Rollback readiness insights**, and **CA rotation insights**. **Configuration insights** identify misconfigurations in your EKS Hybrid Nodes setup that could impair functionality of your cluster or workloads. **Upgrade insights** identify issues that could impact your ability to upgrade to new versions of Kubernetes. **Rollback readiness insights** identify issues that could impact your ability to roll back to a previous Kubernetes version after an upgrade. **CA rotation insights** identify worker nodes that aren’t ready for the activation of a successor certificate authority (CA).
 
 To see the list of insight checks performed and any relevant issues that Amazon EKS has identified, you can use the AWS Management Console, the AWS CLI, AWS SDKs, and Amazon EKS `ListInsights` API operation.
 
@@ -51,6 +51,29 @@ To see the list of insight checks performed and any relevant issues that Amazon 
 
 **Note**  
 Rollback readiness insights appear in the same tab after you perform an upgrade and remain visible during the 7-day rollback eligibility window.
+
+## View CA rotation insights (Console)
+<a name="view-ca-rotation-insights-console"></a>
+
+1. Open the [Amazon EKS console](https://console.aws.amazon.com/eks/home#/clusters).
+
+1. From the cluster list, choose the name of the Amazon EKS cluster for which you want to see the insights.
+
+1. Choose **Monitor cluster**.
+
+1. Choose the **CA rotation insight** tab.
+
+1. To view the latest data, choose the **Refresh insights** button and wait for the refresh operation to complete.
+
+1. In the **CA rotation insight** table, you will see the following columns:
+   +  **Name** – The check that was performed by Amazon EKS against the cluster.
+   +  **Insight status** – The readiness of the worker nodes that the insight reports on. For the meaning of each status, see [CA rotation insights](cluster-insights.md#cluster-insights-ca-rotation).
+   +  **Version** – The Kubernetes version of the cluster.
+   +  **Last refresh time** – The time the status of the insight was last refreshed for this cluster.
+   +  **Last transition time** – The time the status of this insight last changed.
+   +  **Description** – The worker node types that the insight reports on.
+
+1. To see the details of the insight and the recommended action, choose the name of the insight.
 
 ## View cluster insights (AWS CLI)
 <a name="cluster-insights-cli"></a>
@@ -287,6 +310,8 @@ aws eks list-insights \
   --region {{region-code}} \
   --filter '{"categories": ["ROLLBACK_READINESS"]}'
 ```
+
+To view only CA rotation insights, use `CA_ROTATION` as the category.
 
 You can also filter by status to see only blocking issues:
 

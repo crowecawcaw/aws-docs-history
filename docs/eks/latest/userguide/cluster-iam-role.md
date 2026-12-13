@@ -8,6 +8,10 @@ To contribute to this user guide, choose the **Edit this page on GitHub** link t
 
 An Amazon EKS cluster IAM role is required for each cluster. Kubernetes clusters managed by Amazon EKS use this role to manage nodes and the [legacy Cloud Provider](https://kubernetes-sigs.github.io/aws-load-balancer-controller/latest/guide/service/annotations/#legacy-cloud-provider) uses this role to create load balancers with Elastic Load Balancing for services.
 
+**Cluster role compared to permissions to call Amazon EKS**  
+The cluster IAM role is a service role that Amazon EKS assumes to manage AWS resources on your behalf. These resources include Amazon EC2 network interfaces and Elastic Load Balancing load balancers. For this reason, `AmazonEKSClusterPolicy` grants Amazon EC2 and Elastic Load Balancing permissions, and doesn’t grant Amazon EKS API permissions such as `eks:CreateCluster`. It’s expected that this policy contains no `eks:` actions.  
+Permission to call the Amazon EKS API, such as `eks:CreateCluster`, belongs to the IAM principal (your user or role) that makes the request. This permission doesn’t belong to the cluster role. For the permissions that principal needs, see [Create a Kubernetes cluster on the AWS Cloud](security-iam-id-based-policy-examples.md#policy-create-cluster).
+
 Before you can create Amazon EKS clusters, you must create an IAM role with either of the following IAM policies:
 +  [AmazonEKSClusterPolicy](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AmazonEKSClusterPolicy.html) 
 + A custom IAM policy. The minimal permissions that follow allow the Kubernetes cluster to manage nodes, but doesn’t allow the [legacy Cloud Provider](https://kubernetes-sigs.github.io/aws-load-balancer-controller/latest/guide/service/annotations/#legacy-cloud-provider) to create load balancers with Elastic Load Balancing. Your custom IAM policy must have at least the following permissions:

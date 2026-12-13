@@ -277,7 +277,7 @@ You may install the Mountpoint for Amazon S3 CSI driver through the Amazon EKS a
 
 Alternatively, you may install Mountpoint for Amazon S3 CSI driver as a self-managed installation. For instructions on doing a self-managed installation, see [Installation](https://github.com/awslabs/mountpoint-s3-csi-driver/blob/main/docs/INSTALL.md#deploy-mountpoint-for-amazon-s3-csi-driver) on GitHub.
 
-Starting from `v1.8.0`, you can configure taints to tolerate for the CSI driver’s Pods. To do this, either specify a custom set of taints to tolerate with `node.tolerations` or tolerate all taints with `node.tolerateAllTaints`. For more information, see [Taints and Tolerations](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/) in the Kubernetes documentation.
+For more information about choosing which nodes the driver runs on and which taints it tolerates, see the [configuration guide](https://github.com/awslabs/mountpoint-s3-csi-driver/blob/main/docs/CONFIGURATION.md) (`docs/CONFIGURATION.md`) in the `awslabs/mountpoint-s3-csi-driver` repository on GitHub.
 
 ### eksctl
 <a name="eksctl_s3_add_store_app_data"></a>
@@ -293,19 +293,7 @@ eksctl create addon --name aws-mountpoint-s3-csi-driver --cluster my-cluster \
 
 If you remove the {{--force}} option and any of the Amazon EKS add-on settings conflict with your existing settings, then updating the Amazon EKS add-on fails, and you receive an error message to help you resolve the conflict. Before specifying this option, make sure that the Amazon EKS add-on doesn’t manage settings that you need to manage, because those settings are overwritten with this option. For more information about other options for this setting, see [Addons](https://eksctl.io/usage/addons/) in the `eksctl` documentation. For more information about Amazon EKS Kubernetes field management, see [Determine fields you can customize for Amazon EKS add-ons](kubernetes-field-management.md).
 
-You can customize `eksctl` through configuration files. For more information, see [Working with configuration values](https://eksctl.io/usage/addons/#working-with-configuration-values) in the `eksctl` documentation. The following example shows how to tolerate all taints.
-
-```yaml
-# config.yaml
-...
-
-addons:
-- name: aws-mountpoint-s3-csi-driver
-  serviceAccountRoleARN: arn:aws:iam::111122223333:role/AmazonEKS_S3_CSI_DriverRole
-  configurationValues: |-
-    node:
-      tolerateAllTaints: true
-```
+You can customize `eksctl` through configuration files. For more information, see [Working with configuration values](https://eksctl.io/usage/addons/#working-with-configuration-values) on the `eksctl` website.
 
 ### AWS Management Console
 <a name="console_s3_add_store_app_data"></a>
@@ -352,12 +340,10 @@ aws eks create-addon --cluster-name my-cluster --addon-name aws-mountpoint-s3-cs
   --service-account-role-arn arn:aws:iam::111122223333:role/AmazonEKS_S3_CSI_DriverRole
 ```
 
-You can customize the command with the `--configuration-values` flag. The following alternative example shows how to tolerate all taints.
+You can customize the command with the `--configuration-values` flag. To see the configuration values that an add-on version accepts, run the following command.
 
 ```bash
-aws eks create-addon --cluster-name my-cluster --addon-name aws-mountpoint-s3-csi-driver \
-  --service-account-role-arn arn:aws:iam::111122223333:role/AmazonEKS_S3_CSI_DriverRole \
-  --configuration-values '{"node":{"tolerateAllTaints":true}}'
+aws eks describe-addon-configuration --addon-name aws-mountpoint-s3-csi-driver --addon-version <version>
 ```
 
 ## Step 4: Configure Mountpoint for Amazon S3

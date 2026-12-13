@@ -51,7 +51,8 @@ In EKS Auto Mode:
 You enable the Gateway API on an EKS Auto Mode cluster through the `gatewayApi.crds.managed` field in your cluster’s `elasticLoadBalancing` network configuration. The presence of this configuration is what turns the Gateway API on. The value you set also determines who owns the lifecycle of the Gateway API custom resource definitions (CRDs), the resources that must exist on your cluster before you can create Gateways and routes: AWS, or you.
 
 You set this field with the AWS CLI, the Amazon EKS API, or the Amazon EKS console. There are two options:
-+  **Managed** (`gatewayApi.crds.managed: true`). AWS installs and manages the lifecycle of the Gateway API CRDs on your behalf, at Gateway API v1. Choose this when you want AWS to keep the CRDs up to date automatically. If your cluster already has Gateway API CRDs, they must be at v1. If they are at an earlier version, the operation is rejected and no change is made. This prevents AWS from altering CRDs that another component depends on. In that case, move your CRDs to v1 first, and then choose **Managed**.\* **Unmanaged** (`gatewayApi.crds.managed: false`). You keep ownership of the Gateway API CRDs and install and upgrade them yourself. AWS coexists with any other Gateway API controllers on your cluster, so your existing setup is not disturbed. Choose this if you already run the Gateway API on your cluster, or if another controller manages the CRDs. It is also the path for moving to AWS management gradually, because you can migrate when you are ready.
++  **Managed** (`gatewayApi.crds.managed: true`). AWS installs and manages the lifecycle of the Gateway API CRDs on your behalf, at Gateway API v1. Choose this when you want AWS to keep the CRDs up to date automatically. If your cluster already has Gateway API CRDs, they must be at v1. If they are at an earlier version, the operation is rejected and no change is made. This prevents AWS from altering CRDs that another component depends on. In that case, move your CRDs to v1 first, and then choose **Managed**.
++  **Unmanaged** (`gatewayApi.crds.managed: false`). You keep ownership of the Gateway API CRDs and install and upgrade them yourself. The CRDs that you install must be from Gateway API v1.6.0 or later. For the full list, see [Requirements for unmanaged CRDs](#auto-configure-gateway-api-unmanaged-crds). AWS coexists with any other Gateway API controllers on your cluster, so your existing setup is not disturbed. Choose this if you already run the Gateway API on your cluster, or if another controller manages the CRDs. It is also the path for moving to AWS management gradually, because you can migrate when you are ready.
 
 Gateway API CRDs are cluster-wide, so only one party owns them at a time. Choosing **Managed** hands that ownership to AWS. Choosing **Unmanaged** keeps it with you.
 
@@ -109,6 +110,23 @@ aws eks update-cluster-config \
 ```
 
 In the Amazon EKS console, choose **Managed** or **Unmanaged** to set `managed` to `true` or `false` respectively.
+
+### Requirements for unmanaged CRDs
+<a name="auto-configure-gateway-api-unmanaged-crds"></a>
+
+If you set `gatewayApi.crds.managed` to `false`, you are responsible for installing the CRDs that the EKS Auto Mode gateway controllers need. Each controller requires its CRDs to be served at the `v1` API version:
+
+
+| Controller | Required resources in `gateway.networking.k8s.io/v1`  | Required resources in `gateway.k8s.aws/v1`  | 
+| --- | --- | --- | 
+|  `eks.amazonaws.com/gateway-alb` (Application Load Balancers) |  `Gateway`, `GatewayClass`, `HTTPRoute`, `GRPCRoute`, `ReferenceGrant`  |  `TargetGroupConfiguration`, `LoadBalancerConfiguration`, `ListenerRuleConfiguration`  | 
+|  `eks.amazonaws.com/gateway-nlb` (Network Load Balancers) |  `Gateway`, `GatewayClass`, `TLSRoute`, `TCPRoute`, `UDPRoute`, `ReferenceGrant`  |  `TargetGroupConfiguration`, `LoadBalancerConfiguration`, `ListenerRuleConfiguration`  | 
+
+To meet these requirements, install:
++  **Gateway API v1.6.0 or later.** In earlier releases, `TCPRoute` and `UDPRoute` are available only at `v1alpha2` in the experimental channel.
++  ** `gateway.k8s.aws` CRDs from AWS Load Balancer Controller v3.5.0 or later.** Earlier releases of these CRDs serve only `v1beta1`.
+
+If a required CRD doesn’t serve the `v1` version, the controller doesn’t process your Gateway API resources. The affected `GatewayClass` or `Gateway` stays at `Accepted: Unknown` with the reason `Pending` and the message `Waiting for controller`. After you install the missing CRDs, the controller picks them up within a few minutes.
 
 ## Prerequisites
 <a name="_prerequisites"></a>

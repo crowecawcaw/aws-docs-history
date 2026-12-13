@@ -14,6 +14,11 @@ To receive notifications of all source file changes to this specific documentati
 https://github.com/awsdocs/amazon-eks-user-guide/commits/mainline/latest/ug/automode/auto-change.adoc.atom
 ```
 
+## December 7, 2026
+<a name="_december_7_2026"></a>
+
+ **Feature**: On IPv6 clusters, EKS Auto Mode now sets the maximum number of Pods on each node to 110, regardless of instance type.
+
 ## November 23, 2026
 <a name="_november_23_2026"></a>
 
@@ -39,7 +44,7 @@ Resource optimization requires Kubernetes version 1.36 or later and is available
 + Asia Pacific (Seoul) (`ap-northeast-2`)
 + Asia Pacific (Tokyo) (`ap-northeast-1`)
 
-For more information, see [Rightsize workloads with resource optimization](auto-resource-optimization.md) and [Turn on and configure EKS Auto Mode resource optimization](auto-ro-enable.md).
+For more information, see [Rightsizing workloads with resource optimization](auto-resource-optimization.md) and [Turning on and configuring EKS Auto Mode resource optimization](auto-ro-enable.md).
 
 ## November 9, 2026
 <a name="_november_9_2026"></a>

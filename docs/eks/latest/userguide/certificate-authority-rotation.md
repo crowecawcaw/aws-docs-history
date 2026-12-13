@@ -137,6 +137,11 @@ We automatically update EKS Capabilities (AWS Controllers for Kubernetes (ACK), 
 
 As we update managed components in your EKS cluster, you can monitor progress through the CA’s distribution status. This tells you whether we have completed our side of the rotation. The successor CA cannot be activated until distribution is complete.
 
+### Worker node readiness tracking
+<a name="_worker_node_readiness_tracking"></a>
+
+Cluster insights include a CA rotation worker node status insight that shows whether your worker nodes are ready for activation of the successor CA. It reports on EKS Auto Mode nodes, Fargate, and managed node groups that use an Amazon EKS-optimized AMI, and it includes a recommended action. For more information, see [CA rotation insights](cluster-insights.md#cluster-insights-ca-rotation).
+
 ### Built-in safeguards
 <a name="_built_in_safeguards"></a>
 
@@ -205,7 +210,7 @@ Replace nodes so they bootstrap with the updated CA trust configuration. This ty
 
 Update the trust configuration on each hybrid node to include the successor CA. The specific process depends on how your hybrid nodes were bootstrapped and how their trust configuration is managed.
 
-You can identify which types of worker nodes are running in your EKS cluster using Cluster Insights. Detailed step-by-step guidance for updating each type is provided in a later section.
+To check whether your managed node groups that use an Amazon EKS-optimized AMI are ready, use the CA rotation worker node status insight. The insight doesn’t report on the other worker node types in this section. For more information, see [CA rotation insights](cluster-insights.md#cluster-insights-ca-rotation). Detailed step-by-step guidance for updating each type is provided in a later section.
 
 We provide CA rollback as a safety net if any worker nodes are missed. However, updating all worker nodes before activation of the successor CA avoids connectivity interruptions entirely. Nodes not updated before the successor CA is activated will lose connectivity to the EKS cluster’s API server until they are replaced or CA rollback is performed.
 
@@ -352,6 +357,8 @@ This updates your local kubeconfig to trust both CAs. After this, your kubectl c
 <a name="_step_7_update_the_worker_nodes_that_you_manage_and_external_clients"></a>
 
 This is covered in detail in the next section. After all the worker nodes that you manage and external clients have been updated to trust the successor CA, proceed to activation.
+
+Before you activate the successor CA, check the CA rotation worker node status insight to confirm that the managed node groups it reports on are ready. For more information, see [View cluster insights](view-cluster-insights.md).
 
 #### Step 8: Activate the successor CA
 <a name="_step_8_activate_the_successor_ca"></a>

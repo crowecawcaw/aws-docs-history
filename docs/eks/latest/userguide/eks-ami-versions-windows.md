@@ -35,6 +35,7 @@ The following tables list the current and previous versions of the Amazon EKS op
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
 | --- | --- | --- | --- | --- | 
+|  `1.37-2026.12.11`  |  `1.37.3`  |  `2.2.3`  |  `1.2.1`  | Dec AMI release | 
 |  `1.37-2026.11.14`  |  `1.37.1`  |  `2.2.3`  |  `1.2.1`  | Nov AMI release | 
 |  `1.37-2026.10.16`  |  `1.37.0`  |  `2.2.3`  |  `1.2.1`  |  | 
 |  `1.37-2026.09.19`  |  `1.37.0`  |  `2.2.3`  |  `1.2.1`  |  | 
@@ -42,6 +43,7 @@ The following tables list the current and previous versions of the Amazon EKS op
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
 | --- | --- | --- | --- | --- | 
+|  `1.36-2026.12.11`  |  `1.36.7`  |  `2.2.3`  |  `1.2.1`  | Dec AMI release | 
 |  `1.36-2026.11.14`  |  `1.36.5`  |  `2.2.3`  |  `1.2.1`  | Nov AMI release | 
 |  `1.36-2026.10.16`  |  `1.36.4`  |  `2.2.3`  |  `1.2.1`  |  | 
 |  `1.36-2026.09.14`  |  `1.36.3`  |  `2.2.3`  |  `1.2.1`  | Includes patch for CVE-2026-76654 | 
@@ -53,6 +55,7 @@ The following tables list the current and previous versions of the Amazon EKS op
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
 | --- | --- | --- | --- | --- | 
+|  `1.35-2026.12.11`  |  `1.35.11`  |  `2.1.7`  |  `1.2.1`  | Dec AMI release | 
 |  `1.35-2026.11.14`  |  `1.35.9`  |  `2.1.7`  |  `1.2.1`  | Nov AMI release | 
 |  `1.35-2026.10.16`  |  `1.35.8`  |  `2.1.7`  |  `1.2.1`  |  | 
 |  `1.35-2026.09.14`  |  `1.35.7`  |  `2.1.7`  |  `1.2.1`  | Includes patch for CVE-2026-76654 | 
@@ -74,6 +77,7 @@ The following tables list the current and previous versions of the Amazon EKS op
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
 | --- | --- | --- | --- | --- | 
+|  `1.37-2026.12.11`  |  `1.37.3`  |  `2.2.3`  |  `1.2.1`  | Dec AMI release | 
 |  `1.37-2026.11.14`  |  `1.37.1`  |  `2.2.3`  |  `1.2.1`  | Nov AMI release | 
 |  `1.37-2026.10.16`  |  `1.37.0`  |  `2.2.3`  |  `1.2.1`  |  | 
 |  `1.37-2026.09.19`  |  `1.37.0`  |  `2.2.3`  |  `1.2.1`  |  | 
@@ -81,6 +85,7 @@ The following tables list the current and previous versions of the Amazon EKS op
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
 | --- | --- | --- | --- | --- | 
+|  `1.36-2026.12.11`  |  `1.36.7`  |  `2.2.3`  |  `1.2.1`  | Dec AMI release | 
 |  `1.36-2026.11.14`  |  `1.36.5`  |  `2.2.3`  |  `1.2.1`  | Nov AMI release | 
 |  `1.36-2026.10.16`  |  `1.36.4`  |  `2.2.3`  |  `1.2.1`  |  | 
 |  `1.36-2026.09.14`  |  `1.36.3`  |  `2.2.3`  |  `1.2.1`  | Includes patch for CVE-2026-76654 | 
@@ -92,6 +97,7 @@ The following tables list the current and previous versions of the Amazon EKS op
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
 | --- | --- | --- | --- | --- | 
+|  `1.35-2026.12.11`  |  `1.35.11`  |  `2.1.7`  |  `1.2.1`  | Dec AMI release | 
 |  `1.35-2026.11.14`  |  `1.35.9`  |  `2.1.7`  |  `1.2.1`  | Nov AMI release | 
 |  `1.35-2026.10.16`  |  `1.35.8`  |  `2.1.7`  |  `1.2.1`  |  | 
 |  `1.35-2026.09.14`  |  `1.35.7`  |  `2.1.7`  |  `1.2.1`  | Includes patch for CVE-2026-76654 | 
@@ -113,6 +119,7 @@ The following tables list the current and previous versions of the Amazon EKS op
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
 | --- | --- | --- | --- | --- | 
+|  `1.37-2026.12.11`  |  `1.37.3`  |  `2.2.3`  |  `1.2.1`  | Dec AMI release | 
 |  `1.37-2026.11.14`  |  `1.37.1`  |  `2.2.3`  |  `1.2.1`  | Nov AMI release | 
 |  `1.37-2026.10.16`  |  `1.37.0`  |  `2.2.3`  |  `1.2.1`  |  | 
 |  `1.37-2026.09.19`  |  `1.37.0`  |  `2.2.3`  |  `1.2.1`  |  | 
@@ -120,6 +127,7 @@ The following tables list the current and previous versions of the Amazon EKS op
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
 | --- | --- | --- | --- | --- | 
+|  `1.36-2026.12.11`  |  `1.36.7`  |  `2.2.3`  |  `1.2.1`  | Dec AMI release | 
 |  `1.36-2026.11.14`  |  `1.36.5`  |  `2.2.3`  |  `1.2.1`  | Nov AMI release | 
 |  `1.36-2026.10.16`  |  `1.36.4`  |  `2.2.3`  |  `1.2.1`  |  | 
 |  `1.36-2026.09.14`  |  `1.36.3`  |  `2.2.3`  |  `1.2.1`  | Includes patch for CVE-2026-76654 | 
@@ -131,6 +139,7 @@ The following tables list the current and previous versions of the Amazon EKS op
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
 | --- | --- | --- | --- | --- | 
+|  `1.35-2026.12.11`  |  `1.35.11`  |  `2.1.7`  |  `1.2.1`  | Dec AMI release | 
 |  `1.35-2026.11.14`  |  `1.35.9`  |  `2.1.7`  |  `1.2.1`  | Nov AMI release | 
 |  `1.35-2026.10.16`  |  `1.35.8`  |  `2.1.7`  |  `1.2.1`  |  | 
 |  `1.35-2026.09.14`  |  `1.35.7`  |  `2.1.7`  |  `1.2.1`  | Includes patch for CVE-2026-76654 | 
@@ -145,6 +154,7 @@ The following tables list the current and previous versions of the Amazon EKS op
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
 | --- | --- | --- | --- | --- | 
+|  `1.34-2026.12.11`  |  `1.34.13`  |  `2.1.7`  |  `1.2.1`  | Dec AMI release | 
 |  `1.34-2026.11.14`  |  `1.34.12`  |  `2.1.7`  |  `1.2.1`  | Nov AMI release | 
 |  `1.34-2026.10.16`  |  `1.34.11`  |  `2.1.7`  |  `1.2.1`  |  | 
 |  `1.34-2026.09.14`  |  `1.34.10`  |  `2.1.7`  |  `1.2.1`  | Includes patch for CVE-2026-76654 | 
@@ -163,6 +173,7 @@ The following tables list the current and previous versions of the Amazon EKS op
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
 | --- | --- | --- | --- | --- | 
+|  `1.33-2026.12.11`  |  `1.33.13`  |  `1.7.30`  |  `1.2.1`  | Dec AMI release | 
 |  `1.33-2026.11.14`  |  `1.33.13`  |  `1.7.30`  |  `1.2.1`  | Nov AMI release | 
 |  `1.33-2026.10.16`  |  `1.33.13`  |  `1.7.30`  |  `1.2.1`  |  | 
 |  `1.33-2026.09.14`  |  `1.33.13`  |  `1.7.30`  |  `1.2.1`  | Includes patch for CVE-2026-76654 | 
@@ -185,6 +196,7 @@ The following tables list the current and previous versions of the Amazon EKS op
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
 | --- | --- | --- | --- | --- | 
+|  `1.32-2026.12.11`  |  `1.32.13`  |  `1.7.30`  |  `1.2.1`  | Dec AMI release | 
 |  `1.32-2026.11.14`  |  `1.32.13`  |  `1.7.30`  |  `1.2.1`  | Nov AMI release | 
 |  `1.32-2026.10.16`  |  `1.32.13`  |  `1.7.30`  |  `1.2.1`  |  | 
 |  `1.32-2026.09.14`  |  `1.32.13`  |  `1.7.30`  |  `1.2.1`  | Includes patch for CVE-2026-76654 | 
@@ -346,6 +358,7 @@ The following tables list the current and previous versions of the Amazon EKS op
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
 | --- | --- | --- | --- | --- | 
+|  `1.37-2026.12.11`  |  `1.37.3`  |  `2.2.3`  |  `1.2.1`  | Dec AMI release | 
 |  `1.37-2026.11.14`  |  `1.37.1`  |  `2.2.3`  |  `1.2.1`  | Nov AMI release | 
 |  `1.37-2026.10.16`  |  `1.37.0`  |  `2.2.3`  |  `1.2.1`  |  | 
 |  `1.37-2026.09.19`  |  `1.37.0`  |  `2.2.3`  |  `1.2.1`  |  | 
@@ -353,6 +366,7 @@ The following tables list the current and previous versions of the Amazon EKS op
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
 | --- | --- | --- | --- | --- | 
+|  `1.36-2026.12.11`  |  `1.36.7`  |  `2.2.3`  |  `1.2.1`  | Dec AMI release | 
 |  `1.36-2026.11.14`  |  `1.36.5`  |  `2.2.3`  |  `1.2.1`  | Nov AMI release | 
 |  `1.36-2026.10.16`  |  `1.36.4`  |  `2.2.3`  |  `1.2.1`  |  | 
 |  `1.36-2026.09.14`  |  `1.36.3`  |  `2.2.3`  |  `1.2.1`  | Includes patch for CVE-2026-76654 | 
@@ -364,6 +378,7 @@ The following tables list the current and previous versions of the Amazon EKS op
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
 | --- | --- | --- | --- | --- | 
+|  `1.35-2026.12.11`  |  `1.35.11`  |  `2.1.7`  |  `1.2.1`  | Dec AMI release | 
 |  `1.35-2026.11.14`  |  `1.35.9`  |  `2.1.7`  |  `1.2.1`  | Nov AMI release | 
 |  `1.35-2026.10.16`  |  `1.35.8`  |  `2.1.7`  |  `1.2.1`  |  | 
 |  `1.35-2026.09.14`  |  `1.35.7`  |  `2.1.7`  |  `1.2.1`  | Includes patch for CVE-2026-76654 | 
@@ -378,6 +393,7 @@ The following tables list the current and previous versions of the Amazon EKS op
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
 | --- | --- | --- | --- | --- | 
+|  `1.34-2026.12.11`  |  `1.34.13`  |  `2.1.7`  |  `1.2.1`  | Dec AMI release | 
 |  `1.34-2026.11.14`  |  `1.34.12`  |  `2.1.7`  |  `1.2.1`  | Nov AMI release | 
 |  `1.34-2026.10.16`  |  `1.34.11`  |  `2.1.7`  |  `1.2.1`  |  | 
 |  `1.34-2026.09.14`  |  `1.34.10`  |  `2.1.7`  |  `1.2.1`  | Includes patch for CVE-2026-76654 | 
@@ -396,6 +412,7 @@ The following tables list the current and previous versions of the Amazon EKS op
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
 | --- | --- | --- | --- | --- | 
+|  `1.33-2026.12.11`  |  `1.33.13`  |  `1.7.30`  |  `1.2.1`  | Dec AMI release | 
 |  `1.33-2026.11.14`  |  `1.33.13`  |  `1.7.30`  |  `1.2.1`  | Nov AMI release | 
 |  `1.33-2026.10.16`  |  `1.33.13`  |  `1.7.30`  |  `1.2.1`  |  | 
 |  `1.33-2026.09.14`  |  `1.33.13`  |  `1.7.30`  |  `1.2.1`  | Includes patch for CVE-2026-76654 | 
@@ -418,6 +435,7 @@ The following tables list the current and previous versions of the Amazon EKS op
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
 | --- | --- | --- | --- | --- | 
+|  `1.32-2026.12.11`  |  `1.32.13`  |  `1.7.30`  |  `1.2.1`  | Dec AMI release | 
 |  `1.32-2026.11.14`  |  `1.32.13`  |  `1.7.30`  |  `1.2.1`  | Nov AMI release | 
 |  `1.32-2026.10.16`  |  `1.32.13`  |  `1.7.30`  |  `1.2.1`  |  | 
 |  `1.32-2026.09.14`  |  `1.32.13`  |  `1.7.30`  |  `1.2.1`  | Includes patch for CVE-2026-76654 | 
@@ -579,6 +597,7 @@ The following tables list the current and previous versions of the Amazon EKS op
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
 | --- | --- | --- | --- | --- | 
+|  `1.37-2026.12.11`  |  `1.37.3`  |  `2.2.3`  |  `1.2.1`  | Dec AMI release | 
 |  `1.37-2026.11.14`  |  `1.37.1`  |  `2.2.3`  |  `1.2.1`  | Nov AMI release | 
 |  `1.37-2026.10.16`  |  `1.37.0`  |  `2.2.3`  |  `1.2.1`  |  | 
 |  `1.37-2026.09.19`  |  `1.37.0`  |  `2.2.3`  |  `1.2.1`  |  | 
@@ -586,6 +605,7 @@ The following tables list the current and previous versions of the Amazon EKS op
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
 | --- | --- | --- | --- | --- | 
+|  `1.36-2026.12.11`  |  `1.36.7`  |  `2.2.3`  |  `1.2.1`  | Dec AMI release | 
 |  `1.36-2026.11.14`  |  `1.36.5`  |  `2.2.3`  |  `1.2.1`  | Nov AMI release | 
 |  `1.36-2026.10.16`  |  `1.36.4`  |  `2.2.3`  |  `1.2.1`  |  | 
 |  `1.36-2026.09.14`  |  `1.36.3`  |  `2.2.3`  |  `1.2.1`  | Includes patch for CVE-2026-76654 | 
@@ -597,6 +617,7 @@ The following tables list the current and previous versions of the Amazon EKS op
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
 | --- | --- | --- | --- | --- | 
+|  `1.35-2026.12.11`  |  `1.35.11`  |  `2.1.7`  |  `1.2.1`  | Dec AMI release | 
 |  `1.35-2026.11.14`  |  `1.35.9`  |  `2.1.7`  |  `1.2.1`  | Nov AMI release | 
 |  `1.35-2026.10.16`  |  `1.35.8`  |  `2.1.7`  |  `1.2.1`  |  | 
 |  `1.35-2026.09.14`  |  `1.35.7`  |  `2.1.7`  |  `1.2.1`  | Includes patch for CVE-2026-76654 | 
@@ -611,6 +632,7 @@ The following tables list the current and previous versions of the Amazon EKS op
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
 | --- | --- | --- | --- | --- | 
+|  `1.34-2026.12.11`  |  `1.34.13`  |  `2.1.7`  |  `1.2.1`  | Dec AMI release | 
 |  `1.34-2026.11.14`  |  `1.34.12`  |  `2.1.7`  |  `1.2.1`  | Nov AMI release | 
 |  `1.34-2026.10.16`  |  `1.34.11`  |  `2.1.7`  |  `1.2.1`  |  | 
 |  `1.34-2026.09.14`  |  `1.34.10`  |  `2.1.7`  |  `1.2.1`  | Includes patch for CVE-2026-76654 | 
@@ -629,6 +651,7 @@ The following tables list the current and previous versions of the Amazon EKS op
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
 | --- | --- | --- | --- | --- | 
+|  `1.33-2026.12.11`  |  `1.33.13`  |  `1.7.30`  |  `1.2.1`  | Dec AMI release | 
 |  `1.33-2026.11.14`  |  `1.33.13`  |  `1.7.30`  |  `1.2.1`  | Nov AMI release | 
 |  `1.33-2026.10.16`  |  `1.33.13`  |  `1.7.30`  |  `1.2.1`  |  | 
 |  `1.33-2026.09.14`  |  `1.33.13`  |  `1.7.30`  |  `1.2.1`  | Includes patch for CVE-2026-76654 | 
@@ -651,6 +674,7 @@ The following tables list the current and previous versions of the Amazon EKS op
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
 | --- | --- | --- | --- | --- | 
+|  `1.32-2026.12.11`  |  `1.32.13`  |  `1.7.30`  |  `1.2.1`  | Dec AMI release | 
 |  `1.32-2026.11.14`  |  `1.32.13`  |  `1.7.30`  |  `1.2.1`  | Nov AMI release | 
 |  `1.32-2026.10.16`  |  `1.32.13`  |  `1.7.30`  |  `1.2.1`  |  | 
 |  `1.32-2026.09.14`  |  `1.32.13`  |  `1.7.30`  |  `1.2.1`  | Includes patch for CVE-2026-76654 | 
@@ -812,6 +836,7 @@ The following tables list the current and previous versions of the Amazon EKS op
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
 | --- | --- | --- | --- | --- | 
+|  `1.37-2026.12.11`  |  `1.37.3`  |  `2.2.3`  |  `1.2.1`  | Dec AMI release | 
 |  `1.37-2026.11.14`  |  `1.37.1`  |  `2.2.3`  |  `1.2.1`  | Nov AMI release | 
 |  `1.37-2026.10.16`  |  `1.37.0`  |  `2.2.3`  |  `1.2.1`  |  | 
 |  `1.37-2026.09.19`  |  `1.37.0`  |  `2.2.3`  |  `1.2.1`  |  | 
@@ -819,6 +844,7 @@ The following tables list the current and previous versions of the Amazon EKS op
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
 | --- | --- | --- | --- | --- | 
+|  `1.36-2026.12.11`  |  `1.36.7`  |  `2.2.3`  |  `1.2.1`  | Dec AMI release | 
 |  `1.36-2026.11.14`  |  `1.36.5`  |  `2.2.3`  |  `1.2.1`  | Nov AMI release | 
 |  `1.36-2026.10.16`  |  `1.36.4`  |  `2.2.3`  |  `1.2.1`  |  | 
 |  `1.36-2026.09.14`  |  `1.36.3`  |  `2.2.3`  |  `1.2.1`  | Includes patch for CVE-2026-76654 | 
@@ -830,6 +856,7 @@ The following tables list the current and previous versions of the Amazon EKS op
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
 | --- | --- | --- | --- | --- | 
+|  `1.35-2026.12.11`  |  `1.35.11`  |  `2.1.7`  |  `1.2.1`  | Dec AMI release | 
 |  `1.35-2026.11.14`  |  `1.35.9`  |  `2.1.7`  |  `1.2.1`  | Nov AMI release | 
 |  `1.35-2026.10.16`  |  `1.35.8`  |  `2.1.7`  |  `1.2.1`  |  | 
 |  `1.35-2026.09.14`  |  `1.35.7`  |  `2.1.7`  |  `1.2.1`  | Includes patch for CVE-2026-76654 | 
@@ -844,6 +871,7 @@ The following tables list the current and previous versions of the Amazon EKS op
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
 | --- | --- | --- | --- | --- | 
+|  `1.34-2026.12.11`  |  `1.34.13`  |  `2.1.7`  |  `1.2.1`  | Dec AMI release | 
 |  `1.34-2026.11.14`  |  `1.34.12`  |  `2.1.7`  |  `1.2.1`  | Nov AMI release | 
 |  `1.34-2026.10.16`  |  `1.34.11`  |  `2.1.7`  |  `1.2.1`  |  | 
 |  `1.34-2026.09.14`  |  `1.34.10`  |  `2.1.7`  |  `1.2.1`  | Includes patch for CVE-2026-76654 | 
@@ -862,6 +890,7 @@ The following tables list the current and previous versions of the Amazon EKS op
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
 | --- | --- | --- | --- | --- | 
+|  `1.33-2026.12.11`  |  `1.33.13`  |  `1.7.30`  |  `1.2.1`  | Dec AMI release | 
 |  `1.33-2026.11.14`  |  `1.33.13`  |  `1.7.30`  |  `1.2.1`  | Nov AMI release | 
 |  `1.33-2026.10.16`  |  `1.33.13`  |  `1.7.30`  |  `1.2.1`  |  | 
 |  `1.33-2026.09.14`  |  `1.33.13`  |  `1.7.30`  |  `1.2.1`  | Includes patch for CVE-2026-76654 | 
@@ -884,6 +913,7 @@ The following tables list the current and previous versions of the Amazon EKS op
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
 | --- | --- | --- | --- | --- | 
+|  `1.32-2026.12.11`  |  `1.32.13`  |  `1.7.30`  |  `1.2.1`  | Dec AMI release | 
 |  `1.32-2026.11.14`  |  `1.32.13`  |  `1.7.30`  |  `1.2.1`  | Nov AMI release | 
 |  `1.32-2026.10.16`  |  `1.32.13`  |  `1.7.30`  |  `1.2.1`  |  | 
 |  `1.32-2026.09.14`  |  `1.32.13`  |  `1.7.30`  |  `1.2.1`  | Includes patch for CVE-2026-76654 | 

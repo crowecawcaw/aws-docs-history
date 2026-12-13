@@ -75,3 +75,5 @@ With self-managed nodes, you have full control over the bootstrap process. You c
 EKS Auto Mode limits the number of pods on nodes to the lower of:
 + 110 pods hard cap
 +  `number of ENIs × (IPs per ENI − 1)` 
+
+On IPv6 clusters, the ENI and IP calculation doesn’t apply. EKS Auto Mode sets the limit to 110 pods on every instance type.

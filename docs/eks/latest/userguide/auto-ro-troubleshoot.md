@@ -4,19 +4,19 @@
 
 To contribute to this user guide, choose the **Edit this page on GitHub** link that is located in the right pane of every page.
 
-# Troubleshoot EKS Auto Mode resource optimization
+# Troubleshooting EKS Auto Mode resource optimization
 
-Use `kubectl` to find out why EKS Auto Mode resource optimization isn’t doing what you expect. This topic covers how to stop changes during an incident. It also covers the common reasons a workload isn’t managed, has no recommendation, or doesn’t get a recommendation applied. If you need to stop changes now, see [Stop changes and revert values during an incident](#auto-ro-troubleshoot-stop).
+Use `kubectl` to find out why EKS Auto Mode resource optimization isn’t doing what you expect. This topic covers how to stop changes during an incident. It also covers the common reasons a workload isn’t managed, has no recommendation, or doesn’t get a recommendation applied. If you need to stop changes now, see [Stopping changes and reverting values during an incident](#auto-ro-troubleshoot-stop).
 
 Resource optimization reports what it’s doing in the status of two kinds of objects:
 + A `ClusterResourceOptimizationPolicy` (`crop`) reports whether the policy works. It also reports how many workloads it selects.
 + A `ResourceOptimization` (`ro`) for each managed workload reports its recommendations and conditions. The object is in the workload’s namespace, and its name is the workload’s name with a `-deploy` or `-sts` suffix.
 
 In the commands in this topic, replace the following placeholders:
-+  {{my-app}}: the name of your Deployment or StatefulSet.
-+  {{my-namespace}}: the workload’s namespace.
-+  {{my-policy}}: the name of your policy.
-+  {{my-pod}}: the name of one of the workload’s Pods.
++  {{my-app}} – the name of your Deployment or StatefulSet.
++  {{my-namespace}} – the workload’s namespace.
++  {{my-policy}} – the name of your policy.
++  {{my-pod}} – the name of one of the workload’s Pods.
 
 The following `kubectl` commands show most of what you need:
 
@@ -29,13 +29,13 @@ kubectl get ro {{my-app-deploy}} -n {{my-namespace}} -o yaml
 
 The `Conditions` section of `kubectl describe ro` lists each condition with its status, reason, and message. The message usually says how many Pods are affected and why. For every condition and reason, see [EKS Auto Mode resource optimization resource reference](auto-ro-reference.md).
 
-## Stop changes and revert values during an incident
+## Stopping changes and reverting values during an incident
 <a name="auto-ro-troubleshoot-stop"></a>
 
 Resource optimization has no automatic rollback. If you think resource changes are causing a problem, first stop changes, then revert the values.
 
-### Stop changes
-<a name="_stop_changes"></a>
+### Stopping changes
+<a name="_stopping_changes"></a>
 
 Use one of the following options. Each option stops new resizes for the workloads it covers. It also cancels any resize that the kubelet hasn’t applied yet. Values that the kubelet already applied stay in place.
 +  **Stop changes for one workload.** Run the following command to add the opt-out annotation to the Deployment. For a StatefulSet, replace `deployment` with `statefulset`.
@@ -44,22 +44,22 @@ Use one of the following options. Each option stops new resizes for the workload
   kubectl annotate deployment {{my-app}} -n {{my-namespace}} optimization.eks.amazonaws.com/enabled="false"
   ```
 
-  Resource optimization deletes the workload’s `ResourceOptimization` object and its recommendations. New Pods start at the values in the Pod template. This also deletes the workload’s usage history. If you opt the workload back in, the wait of about 12 hours for a first recommendation starts over. For more information, see [Opt out a single workload](auto-ro-enable.md#auto-ro-enable-opt-out).
+  Resource optimization deletes the workload’s `ResourceOptimization` object and its recommendations. New Pods start at the values in the Pod template. This also deletes the workload’s usage history. If you opt the workload back in, the wait of about 12 hours for a first recommendation starts over. For more information, see [Opting out a single workload](auto-ro-enable.md#auto-ro-enable-opt-out).
 +  **Stop changes but keep recommendations.** Set `mode: Recommend` on the policy that manages the workload. The `POLICY` column of `kubectl get ro` shows which policy that is. Run the following command:
 
   ```bash
   kubectl patch crop {{my-policy}} --type merge -p '{"spec":{"mode":"Recommend"}}'
   ```
 
-  Running Pods keep their current values, new Pods start at the values in the Pod template, and recommendations and usage history are kept. For more information, see [Stop resizing but keep recommendations](auto-ro-enable.md#auto-ro-enable-pause).
-+  **Turn off resource optimization for the whole cluster.** Run the following command to delete every policy. This stops data collection, recommendations, and resizes. Resource optimization deletes every `ResourceOptimization` object and the usage history of every workload. If you turn resource optimization back on, the wait for first recommendations starts over. For more information, see [Turn off resource optimization](auto-ro-enable.md#auto-ro-enable-turn-off).
+  Running Pods keep their current values, new Pods start at the values in the Pod template, and recommendations and usage history are kept. For more information, see [Stopping resizing but keeping recommendations](auto-ro-enable.md#auto-ro-enable-pause).
++  **Turn off resource optimization for the whole cluster.** Run the following command to delete every policy. This stops data collection, recommendations, and resizes. Resource optimization deletes every `ResourceOptimization` object and the usage history of every workload. If you turn resource optimization back on, the wait for first recommendations starts over. For more information, see [Turning off resource optimization](auto-ro-enable.md#auto-ro-enable-turn-off).
 
   ```bash
   kubectl delete crop --all
   ```
 
-### Revert to the values in the Pod template
-<a name="_revert_to_the_values_in_the_pod_template"></a>
+### Reverting to the values in the Pod template
+<a name="_reverting_to_the_values_in_the_pod_template"></a>
 
 Resource optimization never changes your Deployment or StatefulSet. Its Pod template still has the requests and limits you wrote. After you stop changes, run the following command to restart the workload and return its Pods to those values:
 
@@ -85,13 +85,13 @@ Restart the workload only after you stop changes. If the workload is still in `A
 
 Check the following causes in order:
 
-1.  **No policy exists.** `kubectl get crop` returns `No resources found`. Create a policy. For more information, see [Turn on resource optimization with default settings](auto-ro-enable.md#auto-ro-enable-default).
+1.  **No policy exists.** `kubectl get crop` returns `No resources found`. Create a policy. For more information, see [Turning on resource optimization with default settings](auto-ro-enable.md#auto-ro-enable-default).
 
 1.  **The workload is in a system namespace.** Resource optimization never manages workloads in `kube-system`, `kube-public`, or `kube-node-lease`.
 
 1.  **The workload isn’t a Deployment or StatefulSet.** Resource optimization doesn’t manage DaemonSets, Jobs, CronJobs, or bare Pods.
 
-1.  **The workload opts out.** Check for the annotation.
+1.  **The workload opts out.** Check for the annotation:
 
    ```bash
    kubectl get deployment {{my-app}} -n {{my-namespace}} -o jsonpath='{.metadata.annotations.optimization\.eks\.amazonaws\.com/enabled}'
@@ -99,7 +99,7 @@ Check the following causes in order:
 
    If the output is `false`, remove the annotation to opt the workload back in.
 
-1.  **No policy selects the workload.** Compare each policy’s selectors with the labels on the namespace and on the workload object.
+1.  **No policy selects the workload.** Compare each policy’s selectors with the labels on the namespace and on the workload object:
 
    ```bash
    kubectl get namespace {{my-namespace}} --show-labels
@@ -109,9 +109,9 @@ Check the following causes in order:
 
     `workloadSelector` matches the labels on the Deployment or StatefulSet object, not the labels in its Pod template. This is a common reason a policy doesn’t select a workload. Add the label to the workload’s `metadata.labels`, or change the selector.
 
-1.  **The policy isn’t Ready, or didn’t sync the workload.** See [Policy isn’t Ready, or some workloads didn’t sync](#auto-ro-troubleshoot-policy).
+1.  **The policy isn’t Ready, or didn’t sync the workload.** See [Policy isn’t ready, or some workloads didn’t sync](#auto-ro-troubleshoot-policy).
 
-## Policy isn’t Ready, or some workloads didn’t sync
+## Policy isn’t ready, or some workloads didn’t sync
 <a name="auto-ro-troubleshoot-policy"></a>
 
  **Symptom:** The `READY` column of `kubectl get crop` is `False`, or the policy’s `WorkloadsSynced` condition is `False`.
@@ -150,7 +150,7 @@ kubectl describe ro {{my-app-deploy}} -n {{my-namespace}}
 | What you see | Cause | Action | 
 | --- | --- | --- | 
 | The `MODE` column is `Recommend`, and the phase is `Recommended`. | The workload is in `Recommend` mode. Resource optimization publishes recommendations and doesn’t change Pods. | To apply recommendations, set `mode: Apply` on the winning policy, shown in the `POLICY` column. If another, equally specific policy that selects the workload is in `Recommend` mode, it wins the tie, so set that policy to `Apply` too. See [How resource optimization policies select and combine](auto-ro-policies.md). | 
-|  `Ready` is `False`, reason `VPAConflict`. | A VerticalPodAutoscaler that isn’t in `Off` mode targets the workload. Resource optimization doesn’t apply recommendations while it does, so the two don’t fight over the same Pods. | Choose one tool for the workload. Set the VerticalPodAutoscaler’s `spec.updatePolicy.updateMode` to `Off` or delete it, or opt the workload out of resource optimization. | 
+|  `Ready` is `False`, reason `VPAConflict`. | A VerticalPodAutoscaler that isn’t in `Off` mode targets the workload. Resource optimization doesn’t apply recommendations while it does, so the two don’t compete for the same Pods. | Choose one tool for the workload. Set the VerticalPodAutoscaler’s `spec.updatePolicy.updateMode` to `Off` or delete it, or opt the workload out of resource optimization. | 
 |  `HPAResourceConflict` is `True`. | A HorizontalPodAutoscaler scales on the utilization of that resource. See [Resource is left alone because of a HorizontalPodAutoscaler](#auto-ro-troubleshoot-hpa). | None. This is expected. | 
 |  `InPlaceResizeUnsupported` is `True`, reason `SandboxRuntime`. | The Pods run in a Nitro sandbox, under the `isolated-sandbox` or `confidential-sandbox` RuntimeClass. The sandbox runtime doesn’t support in-place resizes. | None. Resource optimization keeps publishing recommendations. To use them, set the values in the Pod template yourself. | 
 | The phase is `Recommended`, and the `reason` says that the container declares no request. | The container declares neither a request nor a limit for the resource. Adding a request in place would change the Pod’s quality of service class, so resource optimization only recommends a value. | To apply the value, add the request to the Pod template yourself. | 
