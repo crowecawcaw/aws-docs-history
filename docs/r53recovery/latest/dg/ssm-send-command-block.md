@@ -6,7 +6,7 @@ During failover, you might need to perform actions on self-managed databases or 
 
 This execution block supports only AWS Systems Manager documents of type `Command` (AWS Systems Manager Run Command), and it targets AWS Systems Manager managed nodes. It does not support other document types or other target resource types.
 
-## Configuration
+## Configure a Run Command execution block
 <a name="ssm-send-command-block-config"></a>
 
 To configure a AWS Systems Manager Run Command execution block, enter the following values.

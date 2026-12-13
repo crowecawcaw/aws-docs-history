@@ -31,7 +31,31 @@ Before you configure the execution block, make sure that the plan's execution ro
 
 1. Configure health checks in Route 53.
 
-   Region switch provides a health check ID, for each Region, for each record name within a hosted zone defined in the execution block. Make sure that you configure the health checks for the corresponding record sets in your account in Route 53 so that Region switch can correctly redirect traffic for your application during plan execution. In the **Health checks** tab on the plan details page, you can view the health checks for all execution blocks and Regions. 
+   Region switch provides a health check ID, for each Region, for each record name within a hosted zone defined in the execution block. Make sure that you configure the health checks for the corresponding record sets in your account in Route 53 so that Region switch can correctly redirect traffic for your application during plan execution. In the **Monitoring** tab on the plan details page, you can view the health checks for all execution blocks and Regions. 
+
+You can use the execution block with any Route 53 routing policy that uses health checks, such as failover, weighted, and latency records. For an active/active plan, a primary Region is optional.
+
+The health check IDs stay the same for the life of the plan, as long as the hosted zone ID and record name in the execution block don't change. If you change either value, Region switch creates new health checks and deletes the old ones. You must then update your records to use the new health check IDs. Region switch deletes the health checks when you delete the plan or remove the execution block.
+
+**Tip**  
+To set up the health checks for a new plan, do the following:  
+Add the execution block with the record name that you plan to use.
+Get the health check IDs for the execution block.
+Create your Route 53 records with those health checks attached, or update existing records to use the new health check IDs.
+
+To get the health check IDs with the AWS CLI, use the `list-route53-health-checks-in-region` command in one of the plan Regions. In the following example, replace these values with your own:
++ {{us-west-2}} - one of your plan Regions
++ {{plan-arn}} - the ARN of your plan
++ {{hosted-zone-id}} - the hosted zone ID in the execution block
++ {{record-name}} - the record name in the execution block
+
+```
+aws arc-region-switch list-route53-health-checks-in-region \
+    --region {{us-west-2}} \
+    --arn {{plan-arn}} \
+    --hosted-zone-id {{hosted-zone-id}} \
+    --record-name {{record-name}}
+```
 
 ## How the Route 53 health check execution block works as a highly available DNS failover mechanism
 <a name="route53-health-check-block-how"></a>
@@ -43,6 +67,14 @@ When the Route 53 health check execution block is executed, it uses the STOP (St
 For active/passive: the primary Region's health check starts healthy; the passive Region starts unhealthy. When you use the Route53 health check execution block to failover, these states flip.
 
 For active/active: all health checks start healthy. When you use the Route53 health check execution block in a deactivate workflow, the workflow sets the deactivating Region's health check state to unhealthy. When you use the Route53 health check execution block in an activate workflow for a Region, the workflow sets the activating Region's health check state to healthy.
+
+After Region switch changes the health check state, the step checks that Route 53 returns the new state consistently before the step completes. This check usually takes about 2 minutes. The check isn't a fixed wait or the step timeout, and you can't configure it. The TTL of your records doesn't change it, but with a TTL of 60 seconds or less, traffic usually shifts before the step completes. Later steps in the workflow start after this step completes. To run other work during this time, put those steps in parallel with this step.
+
+The Region that the execution block depends on is based on the action:
++ **Activate a Region** (active/passive or active/active plan): the execution block depends on the Region that you're activating.
++ **Deactivate a Region** (active/active plan): the execution block depends on the Region that stays active.
+
+If that Region is impaired, Region switch retries the step until it succeeds or reaches its step timeout. When it reaches the timeout, the execution pauses with the state `pausedByFailedStep`. For more information, see [When a step fails](plan-execution-lifecycle-rs.md#plan-execution-lifecycle-rs-step-failure).
 
 ### Why is this a highly available failover mechanism?
 <a name="route53-health-check-block-why-ha"></a>

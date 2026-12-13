@@ -6,6 +6,10 @@
 + `cloudwatch:DescribeAlarms` and `cloudwatch:DescribeAlarmHistory` on `arn:aws:cloudwatch:{{region}}:{{account-id}}:alarm:*` for each Region that has trigger alarms.
 + `arc-region-switch:StartPlanExecution` on the plan.
 
+ If you specify a cross-account role for a trigger alarm, Region switch reads that alarm with the cross-account role instead. The cross-account role needs the CloudWatch permissions, and the execution role needs permission to assume the cross-account role. The execution role always needs `arc-region-switch:StartPlanExecution`. For more information, see [Cross-account resource permissions](security_iam_region_switch_cross_account.md). 
+
+ If a permission is missing, the trigger doesn't start an execution, and Region switch doesn't try again for that alarm state change. Plan evaluation shows a warning for missing permissions. 
+
  The following is a sample policy to attach to the plan's execution role if you configure triggers. 
 
 ```json

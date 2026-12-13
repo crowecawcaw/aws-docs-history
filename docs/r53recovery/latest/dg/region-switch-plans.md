@@ -48,11 +48,17 @@ To learn more about workflows, see [Create Region switch plan workflows](working
 ## Plan evaluation
 <a name="region-switch-plans.plan-evaluation"></a>
 
-Plan evaluation is an automated process that Region switch runs when a plan is created or updated, and then every 30 minutes after that, during steady state. The evaluation process verifies several critical aspects of plan configuration and resource configurations. The evaluations include verifying IAM permissions, resource configurations, and running capacity.
+Plan evaluation is an automated process that Region switch runs when a plan is created or updated, and then at least every 30 minutes after that, during steady state. The evaluation process verifies several critical aspects of plan configuration and resource configurations. The evaluations include verifying IAM permissions, resource configurations, and running capacity.
 
 If Region switch finds an issue that might prevent a successful plan execution, it generates a plan evaluation warning, which is highlighted on the plan details page in the console. You can also consume plan evaluation warnings with Amazon EventBridge, or you can view warnings by using the Region switch API. For more information about the Plan Evaluation API, see [GetPlanEvaluationStatus](https://docs.aws.amazon.com/arc-region-switch/latest/api/API_GetPlanEvaluationStatus.html) in the *Region Switch API Reference Guide* for Amazon Application Recovery Controller (ARC).
 
 You can see details and suggested remediation for issues that plan evaluation surfaces in the **Plan evaluation** tab on the plan details page. We recommend that you also test application recovery by executing your Region switch plan, and that you don't rely solely on Region switch plan evaluation to test that your recovery plan will work as you expect it to. 
+
+For a plan with a Route 53 health check execution block, the first evaluation can take several minutes after you create the plan, because Region switch must first finish creating the plan's health checks. Until then, the evaluation status is `pendingEvaluation`.
+
+A change to the IAM policy of the plan's execution role doesn't start an evaluation. To evaluate the plan right away after you change the policy, update the plan. An update with no changes also starts an evaluation.
+
+Plan evaluation warnings don't stop triggers from starting a plan execution. A trigger can start an execution only if the plan's execution role has the permissions that triggers need. For more information, see [Plan execution trigger permissions](security_iam_region_switch_triggers.md).
 
 ## Service quota checks
 <a name="region-switch-plans.service-quota-checks"></a>

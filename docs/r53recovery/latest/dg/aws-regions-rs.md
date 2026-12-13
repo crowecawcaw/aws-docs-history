@@ -40,7 +40,6 @@ For detailed information about Regional support and service endpoints for Amazon
 | Europe (Zurich) | eu-central-2 |  arc-region-switch.eu-central-2.api.aws  | HTTPS | 
 | Israel (Tel Aviv) | il-central-1 |  arc-region-switch.il-central-1.api.aws  | HTTPS | 
 | Mexico (Central) | mx-central-1 |  arc-region-switch.mx-central-1.api.aws  | HTTPS | 
-| Middle East (Bahrain) | me-south-1 |  arc-region-switch.me-south-1.api.aws  | HTTPS | 
 | Middle East (UAE) | me-central-1 |  arc-region-switch.me-central-1.api.aws  | HTTPS | 
 | South America (São Paulo) | sa-east-1 |  arc-region-switch.sa-east-1.api.aws  | HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  arc-region-switch.us-gov-east-1.api.aws <br /> arc-region-switch-fips.us-gov-east-1.api.aws  | HTTPS<br />HTTPS | 

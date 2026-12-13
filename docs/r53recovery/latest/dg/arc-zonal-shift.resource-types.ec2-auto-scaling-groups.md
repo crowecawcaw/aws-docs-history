@@ -112,7 +112,13 @@ You notice failures in `us-east-1a` and start a zonal shift. The following behav
 
 
 <table>
+<thead>
+  <tr><th>Impaired Availability Zone health check behavior selection</th><th>Health check behavior</th></tr>
+</thead>
 <tbody>
+  <tr><td>Replace unhealthy</td><td>Instances that appear unhealthy will be replaced in all Availability Zones (<code>us-east-1a</code>, <code>us-east-1b</code>, and <code>us-east-1c</code>).</td></tr>
+  <tr><td>Ignore unhealthy</td><td>Instances that appear unhealthy will be replaced in <code>us-east-1b</code> and <code>us-east-1c</code>. Instances are not replaced in the Availability Zone with the active zonal shift (<code>us-east-1a</code>).</td></tr>
+  <tr><td></td><td></td></tr>
 </tbody>
 </table>
 

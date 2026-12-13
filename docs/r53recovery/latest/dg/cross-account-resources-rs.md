@@ -22,4 +22,6 @@ To get started with cross-account sharing in Region switch, you create a resourc
 
 Important: Your AWS account must own the plans that you want to share. You cannot share a plan that has been shared with you. To share a plan with your organization, or with an organizational unit in AWS Organizations, you must enable sharing with Organizations.
 
+When a participant starts a plan execution for a shared plan, Region switch authorizes the request in each plan Region. Starting a plan execution doesn't depend on US East (N. Virginia). Creating or changing a resource share does depend on the Region switch control plane in US East (N. Virginia), so set up and test your resource shares before you need them, not during an event.
+
 For more information about AWS RAM, see [Support sharing plans across accounts for ARC Region switch](resource-sharing.region-switch.md). 
