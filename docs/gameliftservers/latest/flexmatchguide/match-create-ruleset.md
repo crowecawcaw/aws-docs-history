@@ -50,7 +50,11 @@ aws gamelift create-matchmaking-rule-set \
 
 If the creation request is successful, Amazon GameLift Servers returns a [MatchmakingRuleSet](https://docs.aws.amazon.com/gameliftservers/latest/apireference/API_MatchmakingRuleSet.html) object that includes the settings that you specified. A matchmaker can now use the new rule set.
 
-------<a name="match-delete-ruleset"></a><a name="match-delete-ruleset-cli"></a>
+------
+
+<a name="match-delete-ruleset"></a>
+
+<a name="match-delete-ruleset-cli"></a>
 
 ------
 #### [ Console ]
