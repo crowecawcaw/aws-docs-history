@@ -126,7 +126,9 @@ The next example grants `SELECT` with the grant option on all tables in database
 
 ```
 aws lakeformation grant-permissions --principal DataLakePrincipalIdentifier=arn:aws:iam::111122223333:user/datalake_user1 --permissions "SELECT" --permissions-with-grant-option "SELECT" --resource '{ "Table": { "DatabaseName": "retail", "TableWildcard": {} } }'
-```<a name="simple-column-filter-example"></a>
+```
+
+<a name="simple-column-filter-example"></a>
 
 **Example – Grant with simple column filtering**  
 This next example grants `SELECT` on a subset of columns in the table `persons`. It uses simple column filtering.  

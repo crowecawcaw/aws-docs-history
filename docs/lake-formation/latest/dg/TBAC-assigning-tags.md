@@ -140,7 +140,9 @@ If you intend to add or delete columns and save a new version, do that first. Th
   Adding a LF-Tag with the same key as an existing LF-Tag, but with a different value updates the existing value.
 
 ## Removing LF-Tag from a resource
-<a name="remove-tag"></a><a name="remove-tag-command"></a>
+<a name="remove-tag"></a>
+
+<a name="remove-tag-command"></a>
 
 **To remove a LF-Tag for a Data Catalog resource (AWS CLI)**
 + Run the `remove-lf-tags-from-resource` command. 

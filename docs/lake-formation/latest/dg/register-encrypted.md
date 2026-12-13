@@ -21,7 +21,9 @@ The following procedures explain how to register an Amazon S3 location that is e
 + [Registering a location encrypted with an AWS managed key](#proc-register-aws-cmk)
 
 **Before You Begin**  
-Review the [requirements for the role used to register the location](registration-role.md).<a name="proc-register-cust-cmk"></a>
+Review the [requirements for the role used to register the location](registration-role.md).
+
+<a name="proc-register-cust-cmk"></a>
 
 **To register an Amazon S3 location encrypted with a customer managed key**
 **Note**  
@@ -74,7 +76,9 @@ If that object is missing, add it with the permissions shown in the example. The
 
 1. Choose **Register location**.
 
-For more information about the service-linked role, see [Service-linked role permissions for Lake Formation](service-linked-roles.md#service-linked-role-permissions).<a name="proc-register-aws-cmk"></a>
+For more information about the service-linked role, see [Service-linked role permissions for Lake Formation](service-linked-roles.md#service-linked-role-permissions).
+
+<a name="proc-register-aws-cmk"></a>
 
 **To register an Amazon S3 location encrypted with an AWS managed key**
 **Important**  
