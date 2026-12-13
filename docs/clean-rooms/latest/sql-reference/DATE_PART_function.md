@@ -2,35 +2,42 @@
 
 # DATE\_PART function
 
-DATE\_PART extracts date part values from an expression. DATE\_PART is a synonym of the PGDATE\_PART function. 
+DATE\_PART extracts the value of a date or time part, such as a year, month, or day, from a date or timestamp expression.
 
 ## Syntax
 <a name="DATE_PART_function-synopsis"></a>
 
-```
-datepart(field, source) 
+```sql
+date_part(field, source)
 ```
 
 ## Arguments
 <a name="DATE_PART_function-arguments"></a>
 
  *field*   
-Which part of the source should be extracted, and supported string values are the same as the fields of the equivalent function EXTRACT.
+The part of the source to extract, given as a quoted string, such as `'year'`. For the accepted names and abbreviations, see [Date parts for date or timestamp functions](Dateparts_for_datetime_functions.md).
 
 *source*  
-A DATE or INTERVAL column from where field should be extracted.
+A DATE or TIMESTAMP column or expression from which to extract *field*.
 
 ## Return type
 <a name="DATE_PART_function-return-type"></a>
 
-If *field* is 'SECOND', a DECIMAL(8, 6). In all other cases, an INTEGER.
+INTEGER, except when *field* is SECOND, which returns a DECIMAL(8, 6).
 
 ## Example
 <a name="DATE_PART_function-examples"></a>
 
-The following example extracts the day of the year (DOY) from a date value. The output shows that the day of the year for the date "2019-08-12" is `224`. This means that August 12, 2019 is the 224th day of the year 2019.
+The `impressions` table has `event_date` values of `2024-03-01`, `2024-03-15`, and `2024-03-20`. The following example extracts the day of the year from each date. Because 2024 is a leap year, March 1 is the 61st day of the year.
 
 ```sql
-SELECT datepart('doy', DATE'2019-08-12');
- 224
+SELECT user_id,
+    DATE_PART('DOY', event_date) AS day_of_year
+FROM impressions;
+
+user_id | day_of_year
+--------+------------
+u-100   | 61
+u-101   | 75
+u-103   | 80
 ```

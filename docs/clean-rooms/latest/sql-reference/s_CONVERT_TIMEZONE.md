@@ -7,8 +7,8 @@ CONVERT\_TIMEZONE converts a timestamp from one time zone to another. The functi
 ## Syntax
 <a name="s_CONVERT_TIMEZONE-syntax"></a>
 
-```
-CONVERT_TIMEZONE ( ['source_timezone',] 'target_timezone', 'timestamp')
+```sql
+CONVERT_TIMEZONE( [ 'source_timezone', ] 'target_timezone', timestamp)
 ```
 
 ## Arguments
@@ -31,80 +31,30 @@ TIMESTAMP
 ## Examples
 <a name="s_CONVERT_TIMEZONE-examples"></a>
 
-The following example converts the timestamp value from the default UTC time zone to PST.
+The `impressions` table has `event_time` values of `2024-03-01 08:15:30`, `2024-03-15 13:45:00`, and `2024-03-20 23:59:59`, in UTC. The following example converts each timestamp to the Asia/Tokyo time zone. When you omit the source time zone, the function treats the timestamp as UTC.
 
 ```sql
-select convert_timezone('PST', '2008-08-21 07:23:54');
-                     
- convert_timezone
-------------------------
-2008-08-20 23:23:54
+SELECT user_id,
+    CONVERT_TIMEZONE('Asia/Tokyo', event_time) AS tokyo_time
+FROM impressions;
+
+user_id | tokyo_time
+--------+--------------------
+u-100   | 2024-03-01 17:15:30
+u-101   | 2024-03-15 22:45:00
+u-103   | 2024-03-21 08:59:59
 ```
 
-The following example converts the timestamp value in the LISTTIME column from the default UTC time zone to PST. Though the timestamp is within the daylight time period, it's converted to standard time because the target time zone is specified as an abbreviation (PST).
+The following example includes the source time zone and converts each timestamp from UTC to the America/New\_York time zone. The function adjusts for daylight saving time, so the first timestamp uses a -5 hour offset and the later timestamps use a -4 hour offset.
 
 ```sql
-select listtime, convert_timezone('PST', listtime) from listing
-where listid = 16;
-                     
-     listtime       |   convert_timezone
---------------------+-------------------
-2008-08-24 09:36:12     2008-08-24 01:36:12
-```
+SELECT user_id,
+    CONVERT_TIMEZONE('UTC', 'America/New_York', event_time) AS ny_time
+FROM impressions;
 
-The following example converts a timestamp LISTTIME column from the default UTC time zone to US/Pacific time zone. The target time zone uses a time zone name, and the timestamp is within the daylight time period, so the function returns the daylight time.
-
-```sql
-select listtime, convert_timezone('US/Pacific', listtime) from listing
-where listid = 16;
-                     
-     listtime       |   convert_timezone
---------------------+---------------------
-2008-08-24 09:36:12 | 2008-08-24 02:36:12
-```
-
-The following example converts a timestamp string from EST to PST:
-
-```sql
-select convert_timezone('EST', 'PST', '20080305 12:25:29');
-                     
- convert_timezone
--------------------
-2008-03-05 09:25:29
-```
-
-The following example converts a timestamp to US Eastern Standard Time because the target time zone uses a time zone name (America/New\_York) and the timestamp is within the standard time period.
-
-```sql
-select convert_timezone('America/New_York', '2013-02-01 08:00:00');
-
- convert_timezone
----------------------
-2013-02-01 03:00:00
-(1 row)
-```
-
-The following example converts the timestamp to US Eastern Daylight Time because the target time zone uses a time zone name (America/New\_York) and the timestamp is within the daylight time period.
-
-```sql
-select convert_timezone('America/New_York', '2013-06-01 08:00:00');
-
- convert_timezone
----------------------
-2013-06-01 04:00:00
-(1 row)
-```
-
-The following example demonstrates the use of offsets. 
-
-```sql
-SELECT CONVERT_TIMEZONE('GMT','NEWZONE +2','2014-05-17 12:00:00') as newzone_plus_2, 
-CONVERT_TIMEZONE('GMT','NEWZONE-2:15','2014-05-17 12:00:00') as newzone_minus_2_15, 
-CONVERT_TIMEZONE('GMT','America/Los_Angeles+2','2014-05-17 12:00:00') as la_plus_2,
-CONVERT_TIMEZONE('GMT','GMT+2','2014-05-17 12:00:00') as gmt_plus_2;
- 
-   newzone_plus_2    | newzone_minus_2_15  |      la_plus_2      |     gmt_plus_2
----------------------+---------------------+---------------------+---------------------
-2014-05-17 10:00:00 | 2014-05-17 14:15:00 | 2014-05-17 10:00:00 | 2014-05-17 10:00:00
-(1 row)
+user_id | ny_time
+--------+--------------------
+u-100   | 2024-03-01 03:15:30
+u-101   | 2024-03-15 09:45:00
+u-103   | 2024-03-20 19:59:59
 ```

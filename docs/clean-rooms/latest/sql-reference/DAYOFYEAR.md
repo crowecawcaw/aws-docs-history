@@ -27,15 +27,16 @@ The DAYOFYEAR function returns an INTEGER (between 1 and 366, depending on the y
 ## Examples
 <a name="DAYOFYEAR-example"></a>
 
-The following example extracts the day of the year (`100`) from the input date `'2016-04-09'`.
+The `impressions` table has `event_date` values of `2024-03-01`, `2024-03-15`, and `2024-03-20`. The following example returns the day of the year from each date. Because 2024 is a leap year, March 1 is the 61st day of the year.
 
-```
-SELECT dayofyear('2016-04-09');
- 100
-```
+```sql
+SELECT user_id,
+    DAYOFYEAR(event_date) AS day_of_year
+FROM impressions;
 
-The following example extracts the day of the year from the `birthday` column of the `squirrels` table and returns the results as the output of the SELECT statement.
-
-```
-SELECT dayofyear(birthday) FROM squirrels
+user_id | day_of_year
+--------+------------
+u-100   | 61
+u-101   | 75
+u-103   | 80
 ```

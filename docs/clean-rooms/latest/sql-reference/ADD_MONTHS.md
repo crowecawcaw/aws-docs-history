@@ -2,20 +2,20 @@
 
 # ADD\_MONTHS function
 
-ADD\_MONTHS adds the specified number of months to a date or timestamp value or expression. The [DATE\_ADD](DATE_ADD_function.md) function provides similar functionality. 
+ADD\_MONTHS adds the specified number of months to a date value or expression. The [DATE\_ADD](DATE_ADD_function.md) function provides similar functionality. 
 
 ## Syntax
 <a name="ADD_MONTHS-synopsis"></a>
 
-```
-ADD_MONTHS( {date | timestamp}, integer)
+```sql
+ADD_MONTHS(date, integer)
 ```
 
 ## Arguments
 <a name="ADD_MONTHS-arguments"></a>
 
- *date* \| *timestamp*   
-A date or timestamp column or an expression that implicitly converts to a date or timestamp. If the date is the last day of the month, or if the resulting month is shorter, the function returns the last day of the month in the result. For other dates, the result contains the same day number as the date expression. 
+ *date*   
+A DATE column or expression, or a string that represents a date, such as `'2024-03-31'`. If the result month has fewer days than the day of *date*, the result is the last day of that month. Otherwise, the result has the same day number as *date*. For example, adding 1 month to `2024-03-31` returns `2024-04-30`, and adding 1 month to `2024-04-30` returns `2024-05-30`.
 
  *integer*   
 A positive or negative integer. Use a negative number to subtract months from dates. 
@@ -23,42 +23,21 @@ A positive or negative integer. Use a negative number to subtract months from da
 ## Return type
 <a name="ADD_MONTHS-return-type"></a>
 
-TIMESTAMP
+DATE
 
 ## Example
 <a name="ADD_MONTHS-example"></a>
 
-The following query adds 12 months to each value from the CALDATE column.
+The `purchases` table has `purchase_date` values of `2024-03-31`, `2024-03-10`, and `2024-03-12`. The following example adds 1 month to each date. Because April has 30 days, adding 1 month to `2024-03-31` returns `2024-04-30`.
 
-```
-SELECT DISTINCT ADD_MONTHS(caldate, 12) AS calplus12,
-    caldate AS cal
-FROM date
-ORDER BY 1 ASC;
+```sql
+SELECT user_id,
+    ADD_MONTHS(purchase_date, 1) AS plus_one_month
+FROM purchases;
 
- calplus12  |    cal
-------------+------------
- 2009-01-01 | 2008-01-01
- 2009-01-02 | 2008-01-02
- 2009-01-03 | 2008-01-03
-...
-(365 rows)
-```
-
-The following examples demonstrate the behavior when the ADD\_MONTHS function operates on dates with months that have different numbers of days. 
-
-```
-select add_months('2008-03-31',1);
-
-add_months
----------------------
-2008-04-30 00:00:00
-(1 row)
-
-select add_months('2008-04-30',1);
-
-add_months
----------------------
-2008-05-31 00:00:00
-(1 row)
+user_id | plus_one_month
+--------+---------------
+u-100   | 2024-04-30
+u-103   | 2024-04-10
+u-101   | 2024-04-12
 ```

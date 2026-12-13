@@ -24,34 +24,20 @@ listid | sellerid | eventid
 235475 |    22306 |    7848
 ```
 
-The following query finds events (for which tickets were sold) that occurred at venues in both New York City and Los Angeles in March. The difference between the two query expressions is the constraint on the VENUECITY column.
+The following query finds the users who had an impression in the `west` region in March and also made a purchase in March. The INTERSECT operator returns only the user IDs that appear in both result sets.
 
-```
-select distinct eventname from event, sales, venue
-where event.eventid=sales.eventid and event.venueid=venue.venueid
-and date_part(month,starttime)=3 and venuecity='Los Angeles'
-intersect
-select distinct eventname from event, sales, venue
-where event.eventid=sales.eventid and event.venueid=venue.venueid
-and date_part(month,starttime)=3 and venuecity='New York City';
+```sql
+SELECT user_id
+FROM impressions
+WHERE DATE_PART('month', event_date) = 3
+    AND region = 'west'
+INTERSECT
+SELECT user_id
+FROM purchases
+WHERE DATE_PART('month', purchase_date) = 3;
 
-eventname
-----------------------------
-A Streetcar Named Desire
-Dirty Dancing
-Electra
-Running with Annalise
-Hairspray
-Mary Poppins
-November
-Oliver!
-Return To Forever
-Rhinoceros
-South Pacific
-The 39 Steps
-The Bacchae
-The Caucasian Chalk Circle
-The Country Girl
-Wicked
-Woyzeck
+user_id
+--------
+u-100
+u-103
 ```

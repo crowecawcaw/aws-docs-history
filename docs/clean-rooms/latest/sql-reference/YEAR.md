@@ -25,15 +25,16 @@ The YEAR function returns an INTEGER.
 ## Example
 <a name="YEAR-example"></a>
 
-The following example extracts the year component (`2016`) from the input date `'2016-07-30'`.
+The `impressions` table has `event_date` values of `2024-03-01`, `2024-03-15`, and `2024-03-20`. The following example returns the year from each date.
 
-```
-SELECT year('2016-07-30');
- 2016
-```
+```sql
+SELECT user_id,
+    YEAR(event_date) AS event_year
+FROM impressions;
 
-The following example extracts the year component from the `birthday` column of the `squirrels` table and returns the results as the output of the SELECT statement. The output of this query will be a list of year values, one for each row in the `squirrels` table, representing the year of each squirrel's birthday. 
-
-```
-SELECT year(birthday) FROM squirrels
+user_id | event_year
+--------+-----------
+u-100   | 2024
+u-101   | 2024
+u-103   | 2024
 ```

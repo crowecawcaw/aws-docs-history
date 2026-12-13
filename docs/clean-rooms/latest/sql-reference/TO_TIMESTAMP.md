@@ -2,7 +2,7 @@
 
 # TO\_TIMESTAMP function
 
-TO\_TIMESTAMP converts a TIMESTAMP string to TIMESTAMPTZ.
+TO\_TIMESTAMP converts a string to a TIMESTAMP. When you provide a format, the string must match a Spark datetime pattern.
 
 ## Syntax
 <a name="TO_TIMESTAMP-syntax"></a>
@@ -32,32 +32,30 @@ TIMESTAMP
 ## Examples
 <a name="TO_TIMESTAMP-examples"></a>
 
-The following example demonstrates using the TO\_TIMESTAMP function to convert a TIMESTAMP string to a TIMESTAMP. 
+The `impressions` table has `event_time_text` values of `'2024-03-01 08:15:30'`, `'2024-03-15 13:45:00'`, and `'2024-03-20 23:59:59'`, stored as strings. The following example converts each string to a TIMESTAMP.
 
 ```sql
-select current_timestamp() as timestamp, to_timestamp( current_timestamp(), 'YYYY-MM-DD HH24:MI:SS') as second;
+SELECT user_id,
+    TO_TIMESTAMP(event_time_text) AS event_ts
+FROM impressions;
 
-timestamp                  | second
---------------------------   ----------------------
-2021-04-05 19:27:53.281812 | 2021-04-05 19:27:53+00
+user_id | event_ts
+--------+--------------------
+u-100   | 2024-03-01 08:15:30
+u-101   | 2024-03-15 13:45:00
+u-103   | 2024-03-20 23:59:59
 ```
 
-It's possible to pass TO\_TIMESTAMP part of a date. The remaining date parts are set to default values. The time is included in the output:
+The following example provides a Spark datetime pattern that matches the input strings.
 
 ```sql
-SELECT TO_TIMESTAMP('2017','YYYY');
+SELECT user_id,
+    TO_TIMESTAMP(event_time_text, 'yyyy-MM-dd HH:mm:ss') AS event_ts
+FROM impressions;
 
-to_timestamp
---------------------------
-2017-01-01 00:00:00+00
-```
-
-The following SQL statement converts the string '2011-12-18 24:38:15' to a TIMESTAMP. The result is a TIMESTAMP that falls on the next day because the number of hours is more than 24 hours:
-
-```sql
-select to_timestamp('2011-12-18 24:38:15', 'YYYY-MM-DD HH24:MI:SS');
-         
-to_timestamp
-----------------------
-2011-12-19 00:38:15+00
+user_id | event_ts
+--------+--------------------
+u-100   | 2024-03-01 08:15:30
+u-101   | 2024-03-15 13:45:00
+u-103   | 2024-03-20 23:59:59
 ```

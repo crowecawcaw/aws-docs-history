@@ -2,7 +2,7 @@
 
 # EXTRACT function
 
-The EXTRACT function returns a date or time part from a TIMESTAMP, TIMESTAMPTZ, TIME, or TIMETZ value. Examples include a day, month, year, hour, minute, second, millisecond, or microsecond from a timestamp.
+The EXTRACT function returns a date or time part from a DATE or TIMESTAMP value, such as a day, month, year, hour, minute, or second.
 
 ## Syntax
 <a name="EXTRACT_function-synopsis"></a>
@@ -15,53 +15,29 @@ EXTRACT(datepart FROM source)
 <a name="EXTRACT_function-arguments"></a>
 
  *datepart*   
-The subfield of a date or time to extract, such as a day, month, year, hour, minute, second, millisecond, or microsecond. For possible values, see [Date parts for date or timestamp functions](Dateparts_for_datetime_functions.md). 
+The subfield of a date or time to extract, given as an unquoted keyword, such as `YEAR`, `MONTH`, `DAY`, `HOUR`, `MINUTE`, or `SECOND`. For the accepted keywords, see [Date parts for date or timestamp functions](Dateparts_for_datetime_functions.md).
 
  *source*   
-A column or expression that evaluates to a data type of TIMESTAMP, TIMESTAMPTZ, TIME, or TIMETZ. 
+A column or expression that evaluates to a DATE or TIMESTAMP data type.
 
 ## Return type
 <a name="EXTRACT_function-return-type"></a>
 
-INTEGER if the *source* value evaluates to data type TIMESTAMP, TIME, or TIMETZ.
+INTEGER, except when *datepart* is SECOND, which returns a DECIMAL(8, 6).
 
-DOUBLE PRECISION if the *source* value evaluates to data type TIMESTAMPTZ.
-
-## Examples with TIME
+## Example
 <a name="EXTRACT_function-examples-time"></a>
 
-The following example table TIME\_TEST has a column TIME\_VAL (type TIME) with three values inserted. 
+The `impressions` table has `event_time` values of `2024-03-01 08:15:30`, `2024-03-15 13:45:00`, and `2024-03-20 23:59:59`. The following example extracts the hour from each timestamp.
 
 ```sql
-select time_val from time_test;
-            
-time_val
----------------------
-20:00:00
-00:00:00.5550
-00:58:00
-```
+SELECT user_id,
+    EXTRACT(HOUR FROM event_time) AS event_hour
+FROM impressions;
 
-The following example extracts the minutes from each time\_val.
-
-```sql
-select extract(minute from time_val) as minutes from time_test;
-            
-minutes
------------
-         0
-         0
-         58
-```
-
-The following example extracts the hours from each time\_val.
-
-```sql
-select extract(hour from time_val) as hours from time_test;
-            
-hours
------------
-         20
-         0
-         0
+user_id | event_hour
+--------+-----------
+u-100   | 8
+u-101   | 13
+u-103   | 23
 ```

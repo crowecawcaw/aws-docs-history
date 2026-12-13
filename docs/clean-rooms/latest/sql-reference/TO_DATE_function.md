@@ -29,38 +29,35 @@ A string literal that matches Spark's datetime patterns. For valid datetime patt
 
 TO\_DATE returns a DATE, depending on the *format* value. 
 
-If the conversion to *format* fails, then an error is returned. 
+TO\_DATE returns NULL if the string isn't a valid date or doesn't match the format.
 
 ## Examples
 <a name="TO_DATE_function-example"></a>
 
- The following SQL statement converts the date `02 Oct 2001` into a date data type.
+The `impressions` table has `event_time_text` values of `'2024-03-01 08:15:30'`, `'2024-03-15 13:45:00'`, and `'2024-03-20 23:59:59'`, stored as strings. The following example converts each string to a DATE.
 
 ```sql
-select to_date('02 Oct 2001', 'dd MMM yyyy');
+SELECT user_id,
+    TO_DATE(event_time_text) AS event_day
+FROM impressions;
 
-to_date
-------------
-2001-10-02
-(1 row)
+user_id | event_day
+--------+-----------
+u-100   | 2024-03-01
+u-101   | 2024-03-15
+u-103   | 2024-03-20
 ```
 
- The following SQL statement converts the string `20010631` to a date.
+The following example provides a Spark datetime pattern that matches the input strings.
 
 ```sql
-select to_date('20010631', 'yyyyMMdd');
-```
+SELECT user_id,
+    TO_DATE(event_time_text, 'yyyy-MM-dd HH:mm:ss') AS event_day
+FROM impressions;
 
- The following SQL statement converts the string `20010631` to a date: 
-
-```
-to_date('20010631', 'YYYYMMDD', TRUE);
-```
-
-The result is a null value because there are only 30 days in June.
-
-```
-to_date
-------------
-NULL
+user_id | event_day
+--------+-----------
+u-100   | 2024-03-01
+u-101   | 2024-03-15
+u-103   | 2024-03-20
 ```

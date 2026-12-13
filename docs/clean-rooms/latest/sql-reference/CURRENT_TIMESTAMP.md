@@ -16,20 +16,21 @@ current_timestamp()
 ## Return type
 <a name="CURRENT_TIMESTAMP-return-type"></a>
 
-The CURRENT\_TIMESTAMP function returns a DATE.
+The CURRENT\_TIMESTAMP function returns a TIMESTAMP.
 
 ## Example
 <a name="CURRENT_TIMESTAMP-example"></a>
 
-The following example returns current date and time at the moment the query is executed, which is April 25, 2020, at 15:49:11.914 (3:49:11.914 PM).
+The `impressions` table has three rows. The following example returns the user ID and the date and time the query ran. CURRENT\_TIMESTAMP returns the same value for every row, so the output shows when you run the query.
 
 ```sql
-SELECT current_timestamp();
- 2020-04-25 15:49:11.914
-```
+SELECT user_id,
+    CURRENT_TIMESTAMP AS run_time
+FROM impressions;
 
-The following example retrieves the current date and time for each row in the `squirrels` table.
-
-```sql
-SELECT current_timestamp() FROM squirrels
+user_id | run_time
+--------+---------------------------
+u-100   | 2026-11-19 15:49:11.914000
+u-101   | 2026-11-19 15:49:11.914000
+u-103   | 2026-11-19 15:49:11.914000
 ```

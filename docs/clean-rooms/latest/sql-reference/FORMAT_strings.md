@@ -5,14 +5,8 @@
 You can use datetime patterns in the following common scenarios:
 + When working with CSV and JSON data sources to parse and format datetime content
 + When converting between string types and date or timestamp types using functions such as:
-  + unix\_timestamp
-  + date\_format
-  + to\_unix\_timestamp
-  + from\_unixtime
   + to\_date
   + to\_timestamp
-  + from\_utc\_timestamp
-  + to\_utc\_timestamp
 
 Use the pattern letters in the following table for date and timestamp parsing and formatting.
 
@@ -136,4 +130,4 @@ Optional Sections
 + Input can omit entire optional sections
 
 **Note**  
-The symbols 'E', 'F', 'q', and 'Q' work only for datetime formatting (like date\_format). Don't use them for datetime parsing (like to\_timestamp).
+You can't use the symbols 'E', 'F', 'q', and 'Q' when parsing a string with to\_date or to\_timestamp.

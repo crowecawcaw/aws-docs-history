@@ -41,15 +41,16 @@ The DAYOFWEEK function returns an INTEGER where
 ## Examples
 <a name="DAYOFWEEK-example"></a>
 
-The following example extracts the day of the week from this date, which is 5 (representing Thursday).
+The `impressions` table has `event_date` values of `2024-03-01`, `2024-03-15`, and `2024-03-20`. The following example returns the day of the week from each date. March 1 and March 15, 2024 are Fridays (6), and March 20, 2024 is a Wednesday (4).
 
-```
-SELECT dayofweek('2009-07-30');
- 5
-```
+```sql
+SELECT user_id,
+    DAYOFWEEK(event_date) AS day_of_week
+FROM impressions;
 
-The following example extracts the day of the week from the `birthday` column of the `squirrels` table and returns the results as the output of the SELECT statement. The output of this query will be a list of day of the week values, one for each row in the `squirrels` table, representing the day of the week for each squirrel's birthday. 
-
-```
-SELECT dayofweek(birthday) FROM squirrels
+user_id | day_of_week
+--------+------------
+u-100   | 6
+u-101   | 6
+u-103   | 4
 ```

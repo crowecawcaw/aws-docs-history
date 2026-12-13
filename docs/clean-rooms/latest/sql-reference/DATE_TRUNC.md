@@ -27,23 +27,26 @@ The format representing the unit to be truncated to. Valid formats are as follow
 + "MILLISECOND" - zero out the microseconds
 + "MICROSECOND" - everything remains
 
- *ts*   
+ *datetime*   
 A datetime value
 
 ## Return type
 <a name="DATE_TRUNC-return-type"></a>
 
-Returns timestamp *ts* truncated to the unit specified by the format model
+Returns timestamp *datetime* truncated to the unit specified by the format model
 
 ## Examples
 <a name="DATE_TRUNC-example"></a>
 
-The following example truncates a date value to the beginning of the year. The output shows that the date "2015-03-05" has been truncated to "2015-01-01", which is the beginning of the year 2015.
+The `impressions` table has `event_date` values of `2024-03-01`, `2024-03-15`, and `2024-03-20`. The following example truncates each date to the beginning of its year.
 
 ```sql
-SELECT date_trunc('YEAR', '2015-03-05');
- 
- date_trunc
------------
-2015-01-01
+SELECT DATE_TRUNC('YEAR', event_date) AS year_start
+FROM impressions;
+
+year_start
+-------------------
+2024-01-01 00:00:00
+2024-01-01 00:00:00
+2024-01-01 00:00:00
 ```

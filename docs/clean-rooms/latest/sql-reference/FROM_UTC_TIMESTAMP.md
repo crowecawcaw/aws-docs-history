@@ -9,8 +9,8 @@ This function is useful when you need to convert date and time values from UTC t
 ## Syntax
 <a name="FROM_UTC_TIMESTAMP-syntax"></a>
 
-```
-from_utc_timestamp(timestamp, timezone
+```sql
+from_utc_timestamp(timestamp, timezone)
 ```
 
 ## Arguments
@@ -30,9 +30,16 @@ The FROM\_UTC\_TIMESTAMP function returns a TIMESTAMP.
 ## Example
 <a name="FROM_UTC_TIMESTAMP-example"></a>
 
-The following example converts the input date from UTC to the specified time zone (`'Asia/Seoul'`), which in this case is 9 hours ahead of UTC. The resulting output is the date and time in the Seoul time zone, which is `2016-08-31 09:00:00`.
+The `impressions` table has `event_time` values of `2024-03-01 08:15:30`, `2024-03-15 13:45:00`, and `2024-03-20 23:59:59` in UTC. The following example converts each timestamp to the `'Asia/Seoul'` time zone, which is 9 hours ahead of UTC.
 
-```
-SELECT from_utc_timestamp('2016-08-31', 'Asia/Seoul');
- 2016-08-31 09:00:00
+```sql
+SELECT user_id,
+    FROM_UTC_TIMESTAMP(event_time, 'Asia/Seoul') AS seoul_time
+FROM impressions;
+
+user_id | seoul_time
+--------+--------------------
+u-100   | 2024-03-01 17:15:30
+u-101   | 2024-03-15 22:45:00
+u-103   | 2024-03-21 08:59:59
 ```

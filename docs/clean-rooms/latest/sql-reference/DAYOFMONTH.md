@@ -27,15 +27,16 @@ The DAYOFMONTH function returns an INTEGER.
 ## Example
 <a name="DAYOFMONTH-example"></a>
 
-The following example extracts the day of the month (`30`) from the input date `'2009-07-30'`.
+The `impressions` table has `event_date` values of `2024-03-01`, `2024-03-15`, and `2024-03-20`. The following example returns the day of the month from each date.
 
-```
-SELECT dayofmonth('2009-07-30');
- 30
-```
+```sql
+SELECT user_id,
+    DAYOFMONTH(event_date) AS day_of_month
+FROM impressions;
 
-The following example applies the DAYOFMONTH function to the `birthday` column of the `squirrels` table. For each row in the `squirrels` table, the day of the month from the `birthday` column will be extracted and returned as the output of the SELECT statement. The output of this query will be a list of day values, one for each row in the `squirrels` table, representing the day of the month for each squirrel's birthday.
-
-```
-SELECT dayofmonth(birthday) FROM squirrels
+user_id | day_of_month
+--------+-------------
+u-100   | 1
+u-101   | 15
+u-103   | 20
 ```
