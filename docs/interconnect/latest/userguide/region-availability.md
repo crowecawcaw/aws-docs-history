@@ -10,15 +10,15 @@
 ### Lumen
 <a name="lumen"></a>
 
-Available in US East (N. Virginia) through the New York and Northern Virginia metros. You can connect from anywhere in the continental United States through the Lumen connectivity fabric.
+Available in US East (N. Virginia) through the New York and Northern Virginia metros.
 
-### AT&T (Gated Preview)
-<a name="att-gated-preview"></a>
+### AT&T
+<a name="att"></a>
 
-Available in US West (Oregon) through the Seattle metro.
+Available in US East (N. Virginia) through the Northern Virginia metro.
 
-### Megaport (Preview)
-<a name="megaport-preview"></a>
+### Megaport
+<a name="megaport"></a>
 
 Available in US West (N. California) and US East (N. Virginia) through the San Jose and Northern Virginia metros.
 

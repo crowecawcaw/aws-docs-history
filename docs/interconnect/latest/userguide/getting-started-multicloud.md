@@ -57,4 +57,4 @@ To create a free multicloud Interconnect, go to the top-level [AWS Direct Connec
 
 Once you are in the creation flow, follow the same steps described above for creating a multicloud Interconnect. Note that the Free Tier creation flow will have preselected 500 Mbps as the Interconnect speed.
 
-The 500 Mbps speed could be subject to quotas on the other CSP. Before creating a new Free Tier Interconnect, confirm with the other CSP whether that speed is subject to a quota and, if that is the case, that you have remaining quota for the 500 Mbps speed.
+The 500 Mbps speed could be subject to quotas or a limited duration on the other CSP. Before creating a new Free Tier Interconnect, confirm with the other CSP whether that speed is subject to a quota and, if that is the case, that you have remaining quota for the 500 Mbps speed, or whether it is subject to a specific term after which your Free Tier Interconnect might be deleted by the other CSP.
