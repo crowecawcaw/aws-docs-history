@@ -86,7 +86,9 @@ Not all resource types listed in the *AWS CloudFormation User Guide* are availab
 
 For detailed information about the resource type definition schema, which defines how resource type schema can be authored, see [Resource type definition schema](https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-schema.html) in the *CloudFormation CLI User Guide for Extension Development*.
 
-For information about how to view an existing resource's current state, which includes its current property values, see [Reading a resource with AWS Cloud Control API](resource-operations-read.md).<a name="resource-operations-create-view-schema-console"></a>
+For information about how to view an existing resource's current state, which includes its current property values, see [Reading a resource with AWS Cloud Control API](resource-operations-read.md).
+
+<a name="resource-operations-create-view-schema-console"></a>
 
 ## Viewing a resource type schema using the CloudFormation console
 <a name="resource-operations-create-view-schema-console"></a>
@@ -97,7 +99,9 @@ For information about how to view an existing resource's current state, which in
 
 1. On the **Resource types** tab, select the resource type that you want to view the resource schema of.
 
-   CloudFormation displays the resource type details page. The resource schema is displayed on the **Schema** tab.<a name="resource-operations-create-view-schema-cli"></a>
+   CloudFormation displays the resource type details page. The resource schema is displayed on the **Schema** tab.
+
+<a name="resource-operations-create-view-schema-cli"></a>
 
 ## Viewing a resource type schema using the AWS CLI
 <a name="resource-operations-create-view-schema-cli"></a>
