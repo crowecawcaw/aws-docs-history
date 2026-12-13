@@ -3,11 +3,11 @@
 # Distribution
 
 Use the `Distribution` Analyzer to compute the frequency distribution of values in a column. The analyzer produces different outputs depending on the column data type:
-+ **Numeric columns** – Generates a binned histogram. The histogram divides the column's value range into equal-width intervals (bins) and counts the number of values in each bin.
-+ **String, date, and other non-numeric columns** – Generates a value distribution that counts the frequency of each distinct value, sorted in descending order by frequency. The analyzer returns only the top 20 most frequent values.
++ **Numeric columns** – Generates a binned histogram. The histogram divides the column's value range into equal-width intervals (bins) and counts the number of values in each bin. If the column has the same or fewer distinct values than bins, such as ratings from 1 to 5, the analyzer treats it as categorical.
++ **String, date, and other non-numeric columns** – Generates a value distribution that counts the frequency of each distinct value, sorted in descending order by frequency. The analyzer returns only the most frequent values, up to the bin count. The analyzer sorts values that tie on frequency alphabetically. `TailCount` holds the number of rows outside the listed categories.
 
 **Note**  
-You can use the `Distribution` Analyzer only in the `Analyzers` block of your DQDL ruleset. It cannot be used as a rule.
+The `Distribution` Analyzer works only in the `Analyzers` block of a DQDL ruleset, not as a rule.
 
 **Syntax**
 
@@ -19,66 +19,50 @@ Distribution {{<COL_NAME>}} with bins = {{<BIN_COUNT>}}, rebin = {{<true|false>}
 + **COL\_NAME** – The name of the column to analyze, or `AllColumns` to compute distributions for all columns in the dataset.
 
   **Supported column types**: Any column type
-+ **bins** (optional) – The number of bins (intervals) to use for numeric column histograms. The default value is 20. The maximum value is 20. This parameter has no effect on non-numeric columns.
-+ **rebin** (optional) – Controls automatic rebinning behavior. When overflow exceeds the threshold on consecutive runs, the analyzer rebins automatically. The default value is `true`. Set to `false` to keep bin edges frozen indefinitely regardless of overflow frequency. For more information, see [Automatic rebinning](dqdl.md#dqdl-analyzers-distribution-rebinning).
++ **bins** (optional) – For numeric column histograms, the number of bins (intervals), including the two overflow bins. For value distributions, the maximum number of distinct values returned. The default value is 20. The maximum value is 20.
++ **rebin** (optional) – Whether the analyzer recomputes bin edges when values keep falling outside them. The default value is `true`. For more information, see [Automatic rebinning](#dqdl-analyzers-distribution-rebinning).
 
-**Example – Basic distribution for a single column**
-
-The following example computes a frequency distribution for the `Salary` column using the default 20 bins:
+**Examples**
 
 ```json
 Analyzers = [
-    Distribution "Salary"
-]
-```
+    # Default 20 bins
+    Distribution "Salary",
 
-**Example – Custom bin count**
+    # 10 bins
+    Distribution "Age" with bins = 10,
 
-The following example computes a histogram for the `Age` column using 10 bins:
+    # Keep the first run's bin edges
+    Distribution "Price" with bins = 20, rebin = false,
 
-```json
-Analyzers = [
-    Distribution "Age" with bins = 10
-]
-```
-
-**Example – Distribution for all columns**
-
-The following example computes distributions for all columns in the dataset. Numeric columns produce histograms with 20 bins, and non-numeric columns produce value distributions:
-
-```json
-Analyzers = [
+    # Every column in the dataset
     Distribution AllColumns
-]
-```
-
-**Example – Combining with rules and other analyzers**
-
-The following example shows a ruleset that combines rules, standard analyzers, and the `Distribution` Analyzer:
-
-```json
-Rules = [
-    RowCount > 100,
-    Completeness "Salary" > 0.9
-]
-Analyzers = [
-    Mean "Salary",
-    StandardDeviation "Salary",
-    Distribution "Salary" with bins = 15,
-    Distribution "Department"
 ]
 ```
 
 **Output format**
 
-When you run the `Distribution` Analyzer, it produces a statistic named `Distribution`. Scalar statistics (such as `Mean` or `Sum`) return a single numeric value. The `Distribution` statistic, by contrast, returns a structured result:
+The `Distribution` statistic returns a structured result instead of a single value:
 + `BinEdges` – An array defining the bin boundaries (for numeric columns) or distinct values (for non-numeric columns).
 + `Count` – An array of frequencies for each bin or value.
++ `DataType` – The data type of the column (for example, `LongType`, `StringType`).
++ `NullCount` – The number of rows with a NULL value. Omitted when the column has no NULL values.
++ `TailCount` – The number of rows in values past the top bins. Value distributions only. Omitted when every value fits in the bins.
 
-You can retrieve distribution results using the `ListDataQualityStatistics` API or the `GetDataQualityResult` API. For more information about the Data Quality APIs, see [Data Quality APIs](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-data-quality.html) in the *AWS Glue API Reference*.
+The `ListDataQualityStatistics` and `GetDataQualityResult` APIs return distribution results. For more information about the Data Quality APIs, see [Data Quality APIs](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-data-quality.html) in the *AWS Glue API Reference*.
 
 **Null behavior**
 
-The analyzer excludes rows with NULL values in the target column from the bin calculation.
+NULL values are counted only in `NullCount`, never in a bin or in `TailCount`.
 
-For more information about frozen bin edges, overflow observations, and automatic rebinning, see [Distribution Analyzer](dqdl.md#dqdl-analyzers-distribution).
+**Frozen bin edges**
+
+For numeric histograms, the first run computes bin edges from the column's value range. Later runs with the same column and bin count reuse those edges, so bins stay comparable over time. The analyzer computes value distributions fresh on every run.
+
+**Overflow observations**
+
+For numeric histograms, the analyzer counts values outside the frozen edges in the first or last bin (the overflow bins). Over 2% overflow adds an informational observation, and over 5% adds a stronger one. Value distributions have no overflow bins and no overflow observations.
+
+<a name="dqdl-analyzers-distribution-rebinning"></a>**Automatic rebinning**
+
+If more than 5% of values overflow for 3 runs in a row, the analyzer recomputes the bin edges from the current value range. Later runs reuse the new edges. Set `rebin = false` to keep the original edges. Overflow observations still appear.

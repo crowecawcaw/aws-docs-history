@@ -12,7 +12,9 @@ When you turn on the catalog system table, the AWS Glue Data Catalog exports all
 
 After you turn it on, the Data Catalog performs a one-time backfill of your existing metadata, then keeps the system tables up to date as you make changes, typically within minutes. While the backfill runs, the export status is `ENABLING`.
 
-To turn on the catalog system table, see [Turning system tables on and off](catalog-system-tables.md#catalog-export-turning-on-off).<a name="catalog-assets-system-table-turning-on"></a>
+To turn on the catalog system table, see [Turning system tables on and off](catalog-system-tables.md#catalog-export-turning-on-off).
+
+<a name="catalog-assets-system-table-turning-on"></a>
 
 **Note**  
 This page describes the schemas for AWS Glue resources and business metadata.

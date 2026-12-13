@@ -213,7 +213,9 @@ The Data Catalog writes to the AWS managed table bucket named `aws-catalog`. The
 When you turn off a system table, its existing tables and data stay in the `aws-catalog` table bucket. They stop updating; nothing is deleted. You can turn a system table back on later with the same encryption configuration, without deleting the bucket. For the catalog system table, first delete the asset tables in the `glue` namespace. Otherwise the request fails with the message `Delete the asset tables in the aws-catalog table bucket before enabling export.`
 
 ------
-#### [ AWS Management Console ]<a name="catalog-export-turn-on-off-console"></a>
+#### [ AWS Management Console ]
+
+<a name="catalog-export-turn-on-off-console"></a>
 
 1. Open the AWS Glue console and go to Catalog settings.
 
@@ -226,7 +228,9 @@ When you turn off a system table, its existing tables and data stay in the `aws-
 To use a customer managed KMS key, use the AWS CLI or API. You can't choose a key in the console.
 
 ------
-#### [ AWS CLI ]<a name="catalog-export-turn-on-off-cli"></a>
+#### [ AWS CLI ]
+
+<a name="catalog-export-turn-on-off-cli"></a>
 
 Call `PutDataCatalogExportConfiguration` with the member for each system table you want (`Assets`, `Lineage`, or `DataQuality`), and set its `S3TablesExport` value to `ENABLED` or `DISABLED`.
 

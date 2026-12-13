@@ -207,7 +207,7 @@ The following new features are available with the general availability of AWS Gl
 
 ### July 27, 2026
 <a name="data-quality-release-notes-jul27-2026"></a>
-+ With AWS Glue Data Quality, you can now use the `Distribution` Analyzer to compute frequency distributions for your data columns. For numeric columns, it generates binned histograms. For categorical columns, it generates value distributions sorted by frequency. For more information, see [Distribution Analyzer](dqdl.md#dqdl-analyzers-distribution).
++ With AWS Glue Data Quality, you can now use the `Distribution` Analyzer to compute frequency distributions for your data columns. For numeric columns, it generates binned histograms. For categorical columns, it generates value distributions sorted by frequency. For more information, see [Distribution](dqdl-rule-types-Distribution.md).
 + You can now write data quality results to Apache Iceberg tables in the AWS Glue Data Catalog for querying with . This includes rule results, profiling results, distribution results, row-level results, and observation results. For more information, see [Writing data quality results to Data Catalog tables](data-quality-results-catalog-tables.md).
 + You can now use anomaly detection with the AWS Glue Data Catalog. To enable anomaly detection for cataloged tables, run evaluation runs with `ObservationScope` set to `ALL`. For more information, see [Anomaly detection in AWS Glue Data Quality](data-quality-anomaly-detection.md).
 

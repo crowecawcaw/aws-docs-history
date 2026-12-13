@@ -137,7 +137,7 @@ The first time a configuration uses a built-in ruleset, AWS Glue creates it in y
 
 Because built-in rulesets contain only analyzers, they don't produce rule results or row-level results. To use the `DataQualityRuleResults` or `RowLevelResults` run options, use your own ruleset.
 
-For more information about these statistics, see [DQDL rule type reference](dqdl-rule-types.md) and [Distribution Analyzer](dqdl.md#dqdl-analyzers-distribution).
+For more information about these statistics, see [DQDL rule type reference](dqdl-rule-types.md) and [Distribution](dqdl-rule-types-Distribution.md).
 
 #### Your own rulesets
 <a name="data-quality-catalog-monitoring-custom-rulesets"></a>

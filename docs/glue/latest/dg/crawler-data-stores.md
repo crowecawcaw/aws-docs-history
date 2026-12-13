@@ -8,7 +8,7 @@ Crawlers can crawl the following file-based and table-based data stores.
 | Access type that crawler uses | Data stores | 
 | --- | --- | 
 | Native client |  +  Amazon Simple Storage Service (Amazon S3) <br />+  Amazon DynamoDB <br />+  Delta Lake 4.0 <br />+  Apache Iceberg 1.10 <br />+  Apache Hudi 0.14   | 
-| JDBC | Amazon Redshift<br />Snowflake<br />Within Amazon Relational Database Service (Amazon RDS) or external to Amazon RDS:+  Amazon Aurora <br />+  MariaDB <br />+  Microsoft SQL Server <br />+  MySQL <br />+  Oracle <br />+  PostgreSQL  | 
+| JDBC | Amazon Redshift<br />Snowflake<br />Within Amazon Relational Database Service (Amazon RDS) or external to Amazon RDS:<br />+  Amazon Aurora <br />+  MariaDB <br />+  Microsoft SQL Server <br />+  MySQL <br />+  Oracle <br />+  PostgreSQL  | 
 | MongoDB client |  +  MongoDB <br />+  MongoDB Atlas <br />+  Amazon DocumentDB (with MongoDB compatibility)   | 
 
 **Note**  

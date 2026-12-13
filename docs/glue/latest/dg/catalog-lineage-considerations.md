@@ -25,6 +25,12 @@ The following considerations and limitations apply to AWS Glue Data Catalog Line
 + Jobs that run with fine-grained access control send lineage only to AWS Glue Data Catalog, and only when the transport type is `amazon_glue_api`. For details, see [Automatic lineage capture from AWS services](catalog-lineage-aws-services.md).
 + For jobs without fine-grained access control, to send lineage to other destinations, set `spark.openlineage.transport.type` to `composite` and list `amazon_glue_api` with your other transports. For details, see [Automatic lineage capture from AWS services](catalog-lineage-aws-services.md).
 
+## Missing lineage fields
+<a name="catalog-lineage-considerations-fields"></a>
++ Fields and facets in lineage events are best effort. An event might not include every facet that applies to the job, so a lineage system table column such as `metrics` might be null or missing keys.
++ In jobs that use fine-grained access control, certain fields, such as `rowCount` in the `inputStatistics` and `outputStatistics` facets, might be missing to avoid exposing sensitive information about data that fine-grained access control protects.
++ For some open table formats, the open-source OpenLineage Spark integration might not generate dataset statistics or other fields because of known limitations. If a facet or field isn't generated as you expect, see the [OpenLineage Spark documentation](https://openlineage.io/docs/integrations/spark/) and the [open issues in the OpenLineage repository on the GitHub website](https://github.com/OpenLineage/OpenLineage/issues?q=is%3Aissue+is%3Aopen).
+
 ## Third-party sources
 <a name="catalog-lineage-considerations-third-party"></a>
 + Some DDL queries aren't supported, such as ALTER TABLE ADD COLUMN, ALTER TABLE DROP COLUMN, and RENAME TABLE. For details, see [Lineage from Databricks Unity Catalog](catalog-lineage-databricks.md).
@@ -35,6 +41,7 @@ The following considerations and limitations apply to AWS Glue Data Catalog Line
 <a name="catalog-lineage-considerations-publishing"></a>
 + An event can be up to 300,000 bytes. For details, see [Publishing data lineage programmatically](catalog-lineage-publish-api.md).
 + A lineage node can have up to 250 upstream nodes and 250 downstream nodes. Connections beyond this limit aren't recorded. For details, see [Publishing data lineage programmatically](catalog-lineage-publish-api.md).
++ AWS Glue groups lineage events by job, and then by run ID within each job. Use a new run ID each time a job runs. For more information about run IDs, see [Publishing data lineage programmatically](catalog-lineage-publish-api.md).
 
 ## Identities
 <a name="catalog-lineage-considerations-identities"></a>

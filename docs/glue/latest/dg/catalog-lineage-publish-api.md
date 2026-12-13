@@ -103,7 +103,7 @@ Use the same namespace and name for a dataset in every event, so that all events
 
 ### Best practices
 <a name="publishing-lineage-with-postlineageevent-best-practices"></a>
-+ Send a `START` event and a terminal event (`COMPLETE`, `FAIL`, or `ABORT`) with the same `runId`.
++ Use a new `runId` (a UUID) each time a job runs, and send all events for that run, such as a `START` event and a terminal event (`COMPLETE`, `FAIL`, or `ABORT`), with that same `runId`. Don't reuse a `runId` across runs.
 + Keep job namespaces and names stable across runs, so that each run updates the same job node.
 + Include the `schema` and `columnLineage` dataset facets on outputs to get column lineage.
 + To declare a dataset without a job, such as a source table, send a dataset event.

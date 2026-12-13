@@ -224,12 +224,12 @@ You can attach the **AWSGlueSessionUserRestrictedPolicy** to IAM roles attached 
 ------
 
 #### AWSGlueSessionUserRestrictedPolicy
-<a name="w2aac33c15c33c21c21c11"></a>
+<a name="w2aac33c15c33c21c21b9"></a>
 
  The **AWSGlueSessionUserRestrictedPolicy** provides access to create an AWS Glue Interactive Session using the CreateSession API only if a tag key "owner" and value matching their AWS user ID is provided. This identity policy is attached to the user that invokes the CreateSession API. This policy also permits to interact with the AWS Glue Interactive Session resources that were created with a "owner" tag and value matching their AWS user id. This policy denies permission to change or remove "owner" tag from a AWS Glue session resource after the session is created. 
 
 #### AWSGlueSessionUserRestrictedServiceRole
-<a name="w2aac33c15c33c21c21c13"></a>
+<a name="w2aac33c15c33c21c21c11"></a>
 
  The **AWSGlueSessionUserRestrictedServiceRole** provides full access to all AWS Glue resources except for sessions and allows users to create and use only the interactive sessions that are associated with the user. This policy also includes other permissions needed by AWS Glue to manage Glue resources in other AWS services. The policy also allows adding tags to AWS Glue resources in other AWS services. 
 

@@ -27,12 +27,6 @@ This guide introduces key DQDL concepts to help you understand the language. It 
       + [API response](#dqdl-labels-api-response)
   + [Dynamic rules](#dqdl-dynamic-rules)
   + [Analyzers](#dqdl-analyzers)
-    + [Distribution Analyzer](#dqdl-analyzers-distribution)
-      + [Numeric and categorical behavior](#dqdl-analyzers-distribution-behavior)
-      + [Output format](#dqdl-analyzers-distribution-output)
-      + [Frozen bin edges](#dqdl-analyzers-distribution-frozen-edges)
-      + [Overflow observations](#dqdl-analyzers-distribution-overflow)
-      + [Automatic rebinning](#dqdl-analyzers-distribution-rebinning)
   + [Comments](#dqdl-syntax-comments)
 + [DQDL rule type reference](dqdl-rule-types.md)
   + [AggregateMatch](dqdl-rule-types-AggregateMatch.md)
@@ -624,58 +618,7 @@ Analyzers = [
 | ColumnValues | Computes the minimum, maximum for numerical columns. Computes Minimum ColumnLength and Maximum ColumnLength for non-numeric columns | 
 | ColumnCorrelation | Computes column correlations for given columns | 
 | CustomSql | Computes statistics returned by the CustomSQL | 
-| AllStatistics | Computes the following statistics: +   RowCount, ColumnCount  <br />+   Every column: Completeness, uniqueness  <br />+   Numerical: Min, Max, Entropy, Mean, Standard Dev, Sum  <br />+   String: MinLength, MaxLength    | 
-
-#### Distribution Analyzer
-<a name="dqdl-analyzers-distribution"></a>
-
-The `Distribution` Analyzer computes frequency distributions for columns in your dataset. Use the `Distribution` Analyzer to understand how your data is distributed over time and detect data range shifts across evaluation runs.
-
-For information about DQDL syntax and basic usage examples, see [Distribution](dqdl-rule-types-Distribution.md).
-
-##### Numeric and categorical behavior
-<a name="dqdl-analyzers-distribution-behavior"></a>
-+ **Numeric columns** – The analyzer divides the column's value range into equal-width intervals (bins). Each bin is defined by a lower and upper boundary. The result counts how many values fall into each bin.
-+ **Categorical columns** (string, date, boolean) – The analyzer counts the frequency of each distinct value and returns the top 20 most frequent values sorted in descending order by frequency.
-
-The `Distribution` Analyzer excludes NULL values in the target column from the distribution calculation for both column types.
-
-##### Output format
-<a name="dqdl-analyzers-distribution-output"></a>
-
-The `Distribution` statistic returns a structured `DistributionValue` object containing the following fields:
-+ `BinEdges` – An array defining the bin boundaries (numeric) or distinct values (categorical)
-+ `Count` – An array of frequency counts corresponding to each bin or value
-+ `DataType` – The data type of the column (for example, `LongType`, `StringType`)
-
-##### Frozen bin edges
-<a name="dqdl-analyzers-distribution-frozen-edges"></a>
-
-When you first run the `Distribution` Analyzer on a column, the analyzer computes the bin edges based on the column's current value range. On subsequent runs for the same statistic (same column, same bin count), the analyzer reuses the edges from the first run. This behavior is called *frozen edges*.
-
-Frozen edges enable meaningful comparisons across runs because bins remain consistent over time. Without frozen edges, bin boundaries would shift on every run as the data range changes.
-
-##### Overflow observations
-<a name="dqdl-analyzers-distribution-overflow"></a>
-
-When data values fall outside the frozen bin boundaries, the analyzer counts them in the first or last bin (the overflow bins). If more than 2% of values land in the overflow bins, AWS Glue Data Quality generates an informational observation. If more than 5% of values overflow, AWS Glue Data Quality generates a stronger observation and tracks consecutive overflow runs. After 3 consecutive runs exceeding 5%, automatic rebinning is triggered.
-
-##### Automatic rebinning
-<a name="dqdl-analyzers-distribution-rebinning"></a>
-
-If 3 consecutive evaluation runs produce more than 5% overflow, AWS Glue Data Quality automatically recomputes the bin edges. The new edges are based on the current data range. After rebinning, the new edges become the frozen edges for subsequent runs.
-
-After automatic rebinning, your histograms adapt to sustained data range changes without manual intervention. Bin edges remain stable during transient fluctuations.
-
-You can opt out of automatic rebinning by setting the `rebin` parameter to `false` in your DQDL ruleset:
-
-```json
-Analyzers = [
-    Distribution "Salary" with bins = 20, rebin = false
-]
-```
-
-When automatic rebinning is disabled, bin edges remain frozen indefinitely regardless of overflow frequency. AWS Glue Data Quality continues to generate overflow observations.
+| AllStatistics | Computes the following statistics: <br />+   RowCount, ColumnCount  <br />+   Every column: Completeness, uniqueness  <br />+   Numerical: Min, Max, Entropy, Mean, Standard Dev, Sum  <br />+   String: MinLength, MaxLength    | 
 
 ### Comments
 <a name="dqdl-syntax-comments"></a>

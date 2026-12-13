@@ -29,7 +29,7 @@ A DatasetEvent attaches metadata to a dataset outside the context of a job or jo
 ## Job, run, and dataset
 <a name="job-run-and-dataset"></a>
 + **Job.** A recurring process that transforms data, such as a Spark application, an AWS Glue job, an Airflow task, or a SQL statement. A job is identified by its namespace and name.
-+ **Run.** One execution of a job, identified by a run ID.
++ **Run.** One execution of a job, identified by a run ID. Each execution should have its own run ID. AWS Glue groups every event with the same run ID into one run.
 + **Dataset.** Data that a job reads or writes, such as a table in the Data Catalog, an Amazon S3 location, a Snowflake table, or a SageMaker AI feature group. A dataset is identified by its namespace and name.
 
 ## Facet

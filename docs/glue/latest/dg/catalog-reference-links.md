@@ -3,7 +3,9 @@
 # Reference links for AI agents
 
 **Note**  
-Reference links were called skill assets during the preview. Skill assets that you created during the preview appear as reference links.<a name="catalog-reference-links-overview"></a>
+Reference links were called skill assets during the preview. Skill assets that you created during the preview appear as reference links.
+
+<a name="catalog-reference-links-overview"></a>
 
 Reference links are catalog assets that point to a URI location containing context that AI agents use when working with your data. The URI can reference an accessible location, such as a Markdown file in Amazon S3, a document in a Git repository, or a wiki page. In this location, you store organizational and domain knowledge, references, and instructions specific to one or more datasets.
 

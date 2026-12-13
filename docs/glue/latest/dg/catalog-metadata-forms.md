@@ -47,7 +47,9 @@ structure DataClassification {
     classification: String
     sensitivity: String
 }
-```<a name="catalog-metadata-forms-put-form-type"></a>
+```
+
+<a name="catalog-metadata-forms-put-form-type"></a>
 
 **To create a form type**
 
@@ -84,7 +86,9 @@ aws glue put-form-type \
     classification: String
     sensitivity: String
 }'
-```<a name="catalog-metadata-forms-get-form-type"></a>
+```
+
+<a name="catalog-metadata-forms-get-form-type"></a>
 
 **To retrieve a form type**
 
@@ -111,7 +115,9 @@ aws glue get-form-type --identifier DataResidency
 ------
 #### [ AWS CLI ]
 
-You can get an asset's identifier from the `SearchAssets` or `GetAsset` response. For more information, see [Semantic search for AWS Glue Data Catalog](catalog-semantic-search.md).<a name="catalog-metadata-forms-put-attachment"></a>
+You can get an asset's identifier from the `SearchAssets` or `GetAsset` response. For more information, see [Semantic search for AWS Glue Data Catalog](catalog-semantic-search.md).
+
+<a name="catalog-metadata-forms-put-attachment"></a>
 
 **To attach a form to an asset**
 
@@ -125,7 +131,9 @@ aws glue put-attachment \
     --content '{"region":"us-east-1","complianceFramework":"SOC2","retentionDays":730}'
 ```
 
-If an attachment with the same name already exists on the asset, `PutAttachment` overwrites it.<a name="catalog-metadata-forms-get-asset-attachments"></a>
+If an attachment with the same name already exists on the asset, `PutAttachment` overwrites it.
+
+<a name="catalog-metadata-forms-get-asset-attachments"></a>
 
 **To view an asset's forms and attachments**
 
@@ -156,7 +164,9 @@ Example output:
         "columns": {"FormTypeId": "amazon.glue::GlueColumn"}
     }
 }
-```<a name="catalog-metadata-forms-put-attachment-item"></a>
+```
+
+<a name="catalog-metadata-forms-put-attachment-item"></a>
 
 **To attach a form to a column**
 

@@ -21,7 +21,9 @@ select * from rds_tables.sales_table
 ```
 
 ## Magics supported by AWS Glue interactive sessions for Jupyter
-<a name="interactive-sessions-supported-magics"></a><a name="interactive-sessions-magics2"></a>
+<a name="interactive-sessions-supported-magics"></a>
+
+<a name="interactive-sessions-magics2"></a>
 
  The following are magics that you can use with AWS Glue interactive sessions for Jupyter notebooks. 
 
