@@ -19,7 +19,7 @@ If you are using the web application, Microsoft Outlook, an Android or iOS mobil
 | **Type of authentication** | PLAIN | 
 | **Incoming username** | Email address associated with your Amazon WorkMail account | 
 | **Incoming password** | Your password | 
-| **Incoming server** | The endpoint matching the AWS Region where your mailbox is located:+  US West (Oregon) <br />imap.mail.us-west-2.awsapps.com <br />+  US East (N. Virginia) <br />imap.mail.us-east-1.awsapps.com <br />+  Europe (Ireland) <br />imap.mail.eu-west-1.awsapps.com  If you don't know the AWS Region where your mailbox is located, contact your system administrator.  | 
+| **Incoming server** | The endpoint matching the AWS Region where your mailbox is located:<br />+  US West (Oregon) <br />imap.mail.us-west-2.awsapps.com <br />+  US East (N. Virginia) <br />imap.mail.us-east-1.awsapps.com <br />+  Europe (Ireland) <br />imap.mail.eu-west-1.awsapps.com <br /> If you don't know the AWS Region where your mailbox is located, contact your system administrator.  | 
 
 To send email, you also need to configure an outgoing SMTP server in your IMAP-compatible software. 
 
@@ -31,4 +31,4 @@ To send email, you also need to configure an outgoing SMTP server in your IMAP-c
 | **Secure connection** | Select **Required** and **SSL** **STARTTLS** is not currently supported by Amazon WorkMail  | 
 | **Outgoing username** | Email address associated with your Amazon WorkMail account | 
 | **Outgoing password** | Your password | 
-| **Outgoing server** | The endpoint matching the AWS Region where your mailbox is located:+  US West (Oregon) <br />smtp.mail.us-west-2.awsapps.com <br />+  US East (N. Virginia) <br />smtp.mail.us-east-1.awsapps.com <br />+  Europe (Ireland) <br />smtp.mail.eu-west-1.awsapps.com  If you don't know the AWS Region where your mailbox is located, contact your system administrator.  | 
+| **Outgoing server** | The endpoint matching the AWS Region where your mailbox is located:<br />+  US West (Oregon) <br />smtp.mail.us-west-2.awsapps.com <br />+  US East (N. Virginia) <br />smtp.mail.us-east-1.awsapps.com <br />+  Europe (Ireland) <br />smtp.mail.eu-west-1.awsapps.com <br /> If you don't know the AWS Region where your mailbox is located, contact your system administrator.  | 

@@ -76,7 +76,7 @@ If your mobile device doesn't support AutoDiscover, or if automatic configuratio
 | **Domain** | Empty | 
 | **User name** or **Domain/User name** | Email address associated with your Amazon WorkMail account | 
 | **Password** | Your password | 
-| **Server** | The endpoint matching the AWS Region where your mailbox is located:+  US West (Oregon) <br />mobile.mail.us-west-2.awsapps.com <br />+  US East (N. Virginia) <br />mobile.mail.us-east-1.awsapps.com <br />+  Europe (Ireland) <br />mobile.mail.eu-west-1.awsapps.com  If you don't know the AWS Region where your mailbox is located, contact your system administrator.  | 
+| **Server** | The endpoint matching the AWS Region where your mailbox is located:<br />+  US West (Oregon) <br />mobile.mail.us-west-2.awsapps.com <br />+  US East (N. Virginia) <br />mobile.mail.us-east-1.awsapps.com <br />+  Europe (Ireland) <br />mobile.mail.eu-west-1.awsapps.com <br /> If you don't know the AWS Region where your mailbox is located, contact your system administrator.  | 
 
 ## Setting up Microsoft Outlook for Android and iOS
 <a name="setting_up_microsoft_outlook"></a>
