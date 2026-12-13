@@ -142,6 +142,8 @@ The following diagram shows the relationship between these states.
 ## Event source expiration
 <a name="event_source_expiration"></a>
 
-Periodically, AWS checks all PENDING event sources. Any event sources that are in a PENDING state for over 7 days are automatically deleted. This feature addresses two issues:
+Amazon EventBridge periodically checks all `PENDING` event sources and deletes any event source that stays in the `PENDING` state for more than 14 days. This feature addresses two issues:
 + A partner customer can make a mistake, by sharing events with a variety of AWS accounts that they do not own. This could confuse the AWS customer by presenting them with a large list of event sources, most of which are irrelevant or malicious. Automatic expiration helps drastically reduce the noise.
 + A partner does not want to send events that no one is listening to. Automatic expiration allows AWS to give partners a definitive response that no one is listening.
+
+To find when a specific event source expires, use the `ExpirationTime` value that `ListPartnerEventSourceAccounts` returns for each AWS account.
