@@ -23,6 +23,8 @@ For an ongoing record of events in your AWS account, including events for CloudF
 
 All CloudFormation actions are logged by CloudTrail and are documented in the [*AWS CloudFormation API Reference*](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_Operations.html). For example, calls to the `CreateStack`, `DeleteStack`, and `ListStacks` sections generate entries in the CloudTrail log files.
 
+For information about where CloudTrail records events and where CloudFormation delivers handler logs for private resource types that are shared with your organization, see [Logging for shared resource types](registry-org-shared-security.md#registry-org-shared-logging).
+
 Every event or log entry contains information about who generated the request. The identity information helps you determine the following:
 + Whether the request was made with root or IAM user credentials.
 + Whether the request was made with temporary security credentials for a role or federated user.

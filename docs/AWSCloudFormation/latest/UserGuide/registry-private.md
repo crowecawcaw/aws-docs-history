@@ -4,6 +4,8 @@
 
 To use third-party private extensions that have been shared with you, you must first *register* them with CloudFormation, in the accounts and Regions where you want to use them. Registering the extension uploads a copy of it to the CloudFormation registry in your account, and activates it. Once you're registered a private extension, it will appear in the CloudFormation registry for that AWS account and Region, and you can use it in your stack templates.
 
+If you use AWS Organizations, you can register a private resource type once in your management account. You can then share it with other accounts in your organization. For more information, see [Share a private resource type with your organization](registry-org-shared.md).
+
 **Topics**
 + [IAM permissions for registering a third-party private extension](#registry-register-permissions)
 + [Commonly used AWS CLI commands for working with private extensions](#registry-commonly-used-commands-private-extensions)
@@ -30,3 +32,6 @@ The commonly used commands for working with private extensions include:
 + [set-type-configuration](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/set-type-configuration.html) to specify the configuration data for an extension in your account and to disable and enable Hooks.
 + [set-type-default-version](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/set-type-default-version.html) to specify which version of an extension is the default version.
 + [deregister-type](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/deregister-type.html) to remove a private extension or extension version from your account.
++ [put-type-policy](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/put-type-policy.html) to share a private resource type with your organization.
++ [get-type-policy](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/get-type-policy.html) to view the type policy for a type that you share.
++ [delete-type-policy](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/delete-type-policy.html) to stop sharing a type with your organization.

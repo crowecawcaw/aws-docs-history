@@ -14,6 +14,8 @@ This section describes how to use the CloudFormation registry to activate third-
 + [View the available and activated extensions in the CloudFormation registry](registry-view.md)
 + [Use third-party public extensions from the CloudFormation registry](registry-public.md)
 + [Use third-party private extensions that have been shared with you](registry-private.md)
++ [Share a private resource type with your organization](registry-org-shared.md)
++ [Security considerations for resource types shared with your organization](registry-org-shared-security.md)
 + [Edit configuration data for extensions in your account](registry-set-configuration.md)
 + [Record resource types in AWS Config](registry-config-record.md)
 
