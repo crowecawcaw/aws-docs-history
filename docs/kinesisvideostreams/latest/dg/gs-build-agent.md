@@ -55,7 +55,28 @@ The jar included with the `kvs-edge-agent.tar.gz` does not have the dependencies
 
 
 <table>
+<thead>
+  <tr><th>Environment Variable Name</th><th>Required</th><th>Description</th></tr>
+</thead>
 <tbody>
+  <tr><td><code>AWS_REGION</code></td><td>Yes</td><td>The Region that is used.<br /><b>Example:</b> us-west-2</td></tr>
+  <tr><td><code>AWS_IOT_CA_CERT</code></td><td>Yes</td><td>File path to the CA certificate used to establish trust with the backend service through TLS.<br /><b>Example:</b> <code>/file/path/to/AmazonRootCA1.pem</code></td></tr>
+  <tr><td><code>AWS_IOT_CORE_CERT</code></td><td>Yes</td><td>File path to the X.509 certificate.<br /><b>Example:</b> <code>/file/path/to/certificateID-certificate.pem.crt</code></td></tr>
+  <tr><td><code>AWS_IOT_CORE_CREDENTIAL_ENDPOINT</code></td><td>Yes</td><td>The <a href="https://docs.aws.amazon.com/iot/latest/developerguide/authorizing-direct-aws.html">AWS IoT Core credential endpoint provider</a> endpoint for your AWS account.<br /><b>Example:</b> <code>credential-account-specific-prefix.credentials.iot.aws-region.amazonaws.com</code></td></tr>
+  <tr><td><code>AWS_IOT_CORE_DATA_ATS_ENDPOINT</code></td><td>Yes</td><td>The <a href="https://docs.aws.amazon.com/general/latest/gr/iot-core.html#iot-core-data-plane-endpoints">AWS IoT Core data plane endpoint</a> for your AWS account.<br /><b>Example:</b> <code>data-account-specific-prefix.iot.aws-region.amazonaws.com</code></td></tr>
+  <tr><td><code>AWS_IOT_CORE_PRIVATE_KEY</code></td><td>Yes</td><td>File path to the private key used in the public/private key pair. For more information, see <a href="https://docs.aws.amazon.com/iot/latest/developerguide/key-management.html">Key management in AWS IoT</a>.<br /><b>Example:</b> <code>/file/path/to/certificateID-private.pem.key</code></td></tr>
+  <tr><td><code>AWS_IOT_CORE_ROLE_ALIAS</code></td><td>Yes</td><td>The name of the role alias pointing to the AWS IAM role to use when connecting to AWS IoT Core.<br /><b>Example:</b> <code>kvs-edge-role-alias</code></td></tr>
+  <tr><td><code>AWS_IOT_CORE_THING_NAME</code></td><td>Yes</td><td>The name of the AWS IoT thing that the application is being run on.<br /><b>Example:</b> <code>my-edge-device-thing</code></td></tr>
+  <tr><td><code>GST_PLUGIN_PATH</code></td><td>Yes</td><td>File path pointing to the folder that contains the <code>gstkvssink</code> and <code>IngestorPipelineJNI</code> platform-dependent libraries. Lets GStreamer load these plugins. For more information, see <a href="examples-gstreamer-plugin.md#examples-gstreamer-plugin-download">Download, build, and configure the GStreamer element</a>.<br /><b>Example:</b> <code>/download-location/kvs-edge-agent/KvsEdgeComponent/artifacts/aws.kinesisvideo.KvsEdgeComponent/EdgeAgentVersion/</code></td></tr>
+  <tr><td><code>LD_LIBRARY_PATH</code></td><td>Yes</td><td>File path pointing to the directory containing the <code>cproducer</code> and <code>KinesisVideoProducer</code> platform-dependent libraries.<br /><b>Example:</b> <code>/download-location/kvs-edge-agent/KvsEdgeComponent/artifacts/aws.kinesisvideo.KvsEdgeComponent/EdgeAgentVersion/lib/</code></td></tr>
+  <tr><td><code>AWS_KVS_EDGE_CLOUDWATCH_ENABLED</code></td><td>No</td><td>Determines if the Amazon Kinesis Video Streams Edge Agent will post job health metrics onto Amazon CloudWatch. <br />Accepted values: <code>TRUE</code>/<code>FALSE</code> (case insensitive). Defaults to <code>FALSE</code> if not provided.<br /><b>Example:</b> FALSE</td></tr>
+  <tr><td><code>AWS_KVS_EDGE_LOG_LEVEL</code></td><td>No</td><td>The level of logging the Amazon Kinesis Video Streams Edge Agent outputs.<br />Accepted values: <ul><li> OFF </li><li> ALL </li><li> FATAL </li><li> ERROR </li><li> WARN </li><li> INFO, default, if not provided </li><li> DEBUG </li><li> TRACE </li></ul><br /><b>Example:</b> <code>INFO</code></td></tr>
+  <tr><td><code>AWS_KVS_EDGE_LOG_MAX_FILE_SIZE</code></td><td>No</td><td>Once the log file reaches this size, a rollover will occur.<ul><li> <b>Min:</b> 0 </li><li> <b>Max:</b> 10000 </li><li> <b>Default:</b> 20, if not provided </li><li> <b>Units:</b> Megabytes (MB) </li></ul><br /><b>Example:</b> 5</td></tr>
+  <tr><td><code>AWS_KVS_EDGE_LOG_OUTPUT_DIRECTORY</code></td><td>No</td><td>The file path pointing to the directory where the Amazon Kinesis Video Streams Edge Agent logs are output. Defaults to <code>./log</code> if not provided.<br /><b>Example:</b> <code>/file/path/</code></td></tr>
+  <tr><td><code>AWS_KVS_EDGE_LOG_ROLLOVER_COUNT</code></td><td>No</td><td>The number of rolled-over logs to keep before deleting.<ul><li> <b>Min:</b> 1 </li><li> <b>Max:</b> 100 </li><li> <b>Default:</b> 10, if not provided </li></ul><br /><b>Example:</b> 20</td></tr>
+  <tr><td><code>AWS_KVS_EDGE_RECORDING_DIRECTORY</code></td><td>No</td><td>File path pointing to the directory recorded media will be written to. Defaults to the current directory if not provided.<br /><b>Example:</b> <code>/file/path/</code></td></tr>
+  <tr><td><code>GST_DEBUG</code></td><td>No</td><td>Specifies the level of GStreamer logs to output. For more information, see the <a href="https://gstreamer.freedesktop.org/documentation/gstreamer/running.html?gi-language=c">GStreamer documentation</a>.<br /><b>Example:</b> 0</td></tr>
+  <tr><td><code>GST_DEBUG_FILE</code></td><td>No</td><td>Specifies the output file of the GStreamer debug logs. If unset, debug logs get output to standard error. For more information, see the <a href="https://gstreamer.freedesktop.org/documentation/gstreamer/running.html?gi-language=c">GStreamer documentation</a>.<br /><b>Example:</b> <code>/tmp/gstreamer-logging.log</code></td></tr>
 </tbody>
 </table>
 
@@ -72,7 +93,11 @@ The jar included with the `kvs-edge-agent.tar.gz` does not have the dependencies
 
 
 <table>
+<thead>
+  <tr><th>Java Property Name</th><th>Required</th><th>Description</th></tr>
+</thead>
 <tbody>
+  <tr><td><code>java.library.path</code></td><td>No</td><td>File path pointing to the folder containing the <code>gstkvssink</code> and <code>IngestorPipelineJNI</code> dependent libraries. If not provided, the Amazon Kinesis Video Streams Edge Agent will search for them in the current directory. The Amazon Kinesis Video Streams Edge Agent won't function correctly if it can't locate these files. <br /><b>Example:</b> <code>/file/path/</code></td></tr>
 </tbody>
 </table>
 

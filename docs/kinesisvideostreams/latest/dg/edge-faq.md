@@ -45,18 +45,24 @@ Send an updated [StartEdgeConfigurationUpdate](https://docs.aws.amazon.com/kines
 The Amazon Kinesis Video Streams Edge Agent uses the system time of the device that it's running on.
 
 
-| Description | ScheduleExpression | DurationInSeconds | 
-| --- |--- |--- |
-| 24/7 recording, hourly uploading | (null ScheduleConfig) | 
-| 9:00:00 AM - 4:59:59 PM every day | 0 0 9-16 \* \* ? \* | 3599 | 
-| 9:00:00 AM - 4:59:59 PM weekdays | 0 0 9-16 ? \* 2-6 \* | 3599 | 
-| `0 0 9-16 ? * 2,3,4,5,6 *` | 3599 | 
-| `0 0 9-16 ? * MON-FRI *` | 3599 | 
-| `0 0 9-16 ? * MON,TUE,WED,THU,FRI *` | 3599 | 
-| 9:00:00 AM - 4:59:59 PM weekends | `0 0 9-16 ? * SAT,SUN *` | 3599 | 
-| 10:00:00 PM - 11:59:59 PM weekdays | `0 0 22,23 ? * MON-FRI *` | 3599 | 
-| 9:00:00 AM - 10:00:00 AM every day | `0 0 9 * * ? *` | 3600 | 
-| 4:00:00 PM - 5:59:59 PM every day | `0 0 16-17 * * ? *` | 3599 | 
+<table>
+<thead>
+  <tr><th>Description</th><th>ScheduleExpression</th><th>DurationInSeconds</th></tr>
+</thead>
+<tbody>
+  <tr><td>24/7 recording, hourly uploading</td><td colspan="2"><code>(null ScheduleConfig)</code></td></tr>
+  <tr><td>9:00:00 AM - 4:59:59 PM every day</td><td><code>0 0 9-16 * * ? *</code></td><td>3599</td></tr>
+  <tr><td rowspan="4">9:00:00 AM - 4:59:59 PM weekdays</td><td><code>0 0 9-16 ? * 2-6 *</code></td><td>3599</td></tr>
+  <tr><td><code>0 0 9-16 ? * 2,3,4,5,6 *</code></td><td>3599</td></tr>
+  <tr><td><code>0 0 9-16 ? * MON-FRI *</code></td><td>3599</td></tr>
+  <tr><td><code>0 0 9-16 ? * MON,TUE,WED,THU,FRI *</code></td><td>3599</td></tr>
+  <tr><td>9:00:00 AM - 4:59:59 PM weekends</td><td><code>0 0 9-16 ? * SAT,SUN *</code></td><td>3599</td></tr>
+  <tr><td>10:00:00 PM - 11:59:59 PM weekdays</td><td><code>0 0 22,23 ? * MON-FRI *</code></td><td>3599</td></tr>
+  <tr><td>9:00:00 AM - 10:00:00 AM every day</td><td><code>0 0 9 * * ? *</code></td><td>3600</td></tr>
+  <tr><td>4:00:00 PM - 5:59:59 PM every day</td><td><code>0 0 16-17 * * ? *</code></td><td>3599</td></tr>
+</tbody>
+</table>
+
 
 For more examples, see the [Quartz documentation](https://www.quartz-scheduler.org/documentation/quartz-2.3.0/tutorials/crontrigger.html).
 
