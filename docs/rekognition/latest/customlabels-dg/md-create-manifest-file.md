@@ -27,6 +27,8 @@ Amazon Rekognition needs permissions to access the Amazon S3 bucket where your i
 
 The following procedure creates a project with a training and test dataset. The datasets are created from training and test manifest files that you create.
 
+
+
 <a name="create-dataset-procedure-manifest-file"></a>
 
 **To create a dataset using a SageMaker AI Ground Truth format manifest file (console)**

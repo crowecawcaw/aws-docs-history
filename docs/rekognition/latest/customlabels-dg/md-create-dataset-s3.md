@@ -39,7 +39,9 @@ We recommend that you use the Amazon S3 bucket (console bucket) created for you 
 
 The following procedure shows you how to create a dataset using images stored in the Console S3 bucket. The images are automatically labeled with the name of the folder in which they are stored. 
 
-After you have imported your images, you can add more images, assign labels, and add bounding boxes from a dataset's gallery page. For more information, see [Labeling images](md-labeling-images.md).<a name="cd-upload-s3-bucket"></a>
+After you have imported your images, you can add more images, assign labels, and add bounding boxes from a dataset's gallery page. For more information, see [Labeling images](md-labeling-images.md).
+
+<a name="cd-upload-s3-bucket"></a>
 
 **Upload your images to an Amazon Simple Storage Service bucket**
 

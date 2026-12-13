@@ -15,7 +15,9 @@ Amazon Rekognition needs permissions to access the Amazon S3 bucket where your i
 ## Creating a manifest file with a SageMaker AI Ground Truth job (Console)
 <a name="md-create-dataset-ground-truth-job-console"></a>
 
-The following procedure shows you how to create a dataset by using images labeled by a SageMaker AI Ground Truth job. The job output files are stored in your Amazon Rekognition Custom Labels console bucket.<a name="create-dataset-procedure-ground-truth"></a>
+The following procedure shows you how to create a dataset by using images labeled by a SageMaker AI Ground Truth job. The job output files are stored in your Amazon Rekognition Custom Labels console bucket.
+
+<a name="create-dataset-procedure-ground-truth"></a>
 
 **To create a dataset using images labeled by a SageMaker AI Ground Truth job (console)**
 

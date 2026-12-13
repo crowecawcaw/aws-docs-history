@@ -33,7 +33,9 @@ The following procedure shows you how to get the output manifest file (`output.m
 The following procedure creates a multi-label format Amazon Rekognition Custom Labels manifest file from an existing multi-label format SageMaker AI GroundTruth manifest file.
 
 **Note**  
-To run the code, you need Python version 3, or higher.<a name="md-procedure-multi-label-transform"></a>
+To run the code, you need Python version 3, or higher.
+
+<a name="md-procedure-multi-label-transform"></a>
 
 **To transform a multi-label SageMaker AI manifest file**
 
