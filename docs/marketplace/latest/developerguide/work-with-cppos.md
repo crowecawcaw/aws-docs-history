@@ -594,8 +594,8 @@ The following schema validations are specific to `UpdateLegalTerms` actions in t
 | --- | --- | --- | 
 | Terms | Required<br />Only LegalTerm is allowed in the list<br />List size must be 1 | 422 | 
 | Terms[].LegalTerm.Documents | Required | 422 | 
-| Terms[].LegalTerm.Documents[].Type | Required<br />Allowed values:+  CustomEula <br />+  StandardEula  | 422 | 
-| Terms[].LegalTerm.Documents[].Url | Required and must be a valid URL when "Type" is one of+  CustomEula  | 422 | 
+| Terms[].LegalTerm.Documents[].Type | Required<br />Allowed values:<br />+  CustomEula <br />+  StandardEula  | 422 | 
+| Terms[].LegalTerm.Documents[].Url | Required and must be a valid URL when "Type" is one of<br />+  CustomEula  | 422 | 
 
 **Asynchronous Errors**
 

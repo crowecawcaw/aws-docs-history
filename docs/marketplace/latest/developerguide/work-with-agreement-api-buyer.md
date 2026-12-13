@@ -32,7 +32,7 @@ An acceptor can perform the following tasks using this API:
 | [Get agreement request terms](#buyer-get-agreement-request-terms) | Acceptor can obtain details about the terms in an agreement request. | GetAgreementRequestTerms | N/A | 
 | [List agreement requests](#buyer-list-agreement-requests) | Acceptor can list the agreement requests that they created. The list can be filtered by status and resource. | ListAgreementRequests | N/A | 
 | [Cancel an agreement request](#buyer-cancel-agreement-request) | Acceptor can cancel an agreement request. | CancelAgreementRequest | N/A | 
-| [Get approval plans](#buyer-get-approval-plans) | Acceptor can get the approval plans for an agreement request that requires approval. | GetAgreementRequestApprovalPlans | N/A | 
+| [Get approval plans](#buyer-get-approval-plans) | Acceptor, or the management account or a delegated administrator of the acceptor's AWS organization, can get the approval plans for an agreement request that requires approval. | GetAgreementRequestApprovalPlans | N/A | 
 | [Start approvals](#buyer-start-approvals) | Acceptor can start the approvals for an agreement request. | StartAgreementApprovals | N/A | 
 | [List approvals](#buyer-list-approvals) | Acceptor or organization administrator can list agreement approvals. | ListAgreementApprovals | N/A | 
 | [Get approval details](#buyer-get-approval) | Acceptor or organization administrator can retrieve details about an agreement approval, including its status and each approver's outcome. | GetAgreementApproval | N/A | 
@@ -56,8 +56,8 @@ An acceptor can perform the following tasks using this API:
 | [Accept a cancellation request](#buyer-accept-cancellation) | Acceptor can approve a cancellation request initiated by the seller (proposer) for an active agreement. After approval, the agreement cancellation workflow executes asynchronously and the agreement status changes to cancelled. Note: Users also need CancelAgreement permission because approving the cancellation request leads to agreement cancellation. | AcceptAgreementCancellationRequest, CancelAgreement | N/A | 
 | [Reject a cancellation request](#buyer-reject-cancellation) | Acceptor can reject a cancellation request initiated by the seller (proposer). After rejection, the agreement remains active and the cancellation request enters a terminal state. The seller can create a new cancellation request if needed. | RejectAgreementCancellationRequest | N/A | 
 | [List payment requests](#buyer-list-payments) | Acceptor can list all payment requests for agreements they participate in. The list can be filtered by agreement, status, and other criteria. | ListAgreementPaymentRequests | N/A | 
-| [Get payment request details](#buyer-get-payment) | Acceptor can retrieve detailed information about a specific payment request initiated by the seller (proposer), including status, timestamps, and associated charges. | GetAgreementPaymentRequest | N/A | 
-| [Accept a payment request](#buyer-accept-payment) | Acceptor can approve a payment request initiated by the seller (proposer) for an active agreement. | AcceptAgreementPaymentRequest | N/A | 
+| [Get payment request details](#buyer-get-payment) | Acceptor can retrieve detailed information about a specific payment request initiated by the seller (proposer), including status, timestamps, the invoice description, and associated charges. | GetAgreementPaymentRequest | N/A | 
+| [Accept a payment request](#buyer-accept-payment) | Acceptor can approve a payment request initiated by the seller (proposer). The agreement doesn't need to be active. | AcceptAgreementPaymentRequest | N/A | 
 | [Reject a payment request](#buyer-reject-payment) | Acceptor can reject a payment request initiated by the seller (proposer). After rejection, the payment request enters a terminal state. The seller can create a new payment request if needed. | RejectAgreementPaymentRequest | N/A | 
 
 ## Generate a quote
@@ -338,7 +338,7 @@ When every approval is approved, the agreement request is accepted and its statu
 ### Get approval plans
 <a name="buyer-get-approval-plans"></a>
 
-Use `GetAgreementRequestApprovalPlans` to get the approval plans for an agreement request that requires approval.
+Use `GetAgreementRequestApprovalPlans` to get the approval plans for an agreement request that requires approval. Each approval plan's `policySource` identifies the approval policy that requires it, the policy revision that was evaluated, and the approval rules in it that matched the agreement request. Use it to see why the agreement request needs approval, for example when you audit a purchase.
 
 ```python
 response = client.get_agreement_request_approval_plans(
@@ -346,7 +346,12 @@ response = client.get_agreement_request_approval_plans(
 )
 
 for plan in response['items']:
-    print(f"  Plan: {plan['buyerAgreementApprovalPlan']['planReference']}")
+    buyer_plan = plan['buyerAgreementApprovalPlan']
+    print(f"  Plan: {buyer_plan['planReference']}")
+    source = buyer_plan.get('policySource')
+    if source:
+        rules = ', '.join(rule['name'] for rule in source['matchedRules'])
+        print(f"    Policy: {source['approvalPolicyId']}, rules: {rules}")
 ```
 
 ### Start approvals
@@ -732,7 +737,7 @@ for req in response['agreementPaymentRequests']:
 ## Get payment request details
 <a name="buyer-get-payment"></a>
 
-Use `GetAgreementPaymentRequest` to retrieve detailed information about a specific payment request, including status, timestamps, and associated charges.
+Use `GetAgreementPaymentRequest` to retrieve detailed information about a specific payment request, including status, timestamps, and associated charges. `GetAgreementPaymentRequest` returns the seller's invoice description in the `invoiceDescription` field, and that text appears in the Comments line of the AWS invoice PDF that you receive.
 
 ```python
 response = client.get_agreement_payment_request(
@@ -742,12 +747,13 @@ response = client.get_agreement_payment_request(
 
 print(f"Status: {response['status']}")
 print(f"Amount: ${response['amount']}")
+print(f"Invoice description: {response.get('invoiceDescription', '')}")
 ```
 
 ## Accept a payment request
 <a name="buyer-accept-payment"></a>
 
-Use `AcceptAgreementPaymentRequest` to approve a payment request initiated by the seller for an active agreement.
+Use `AcceptAgreementPaymentRequest` to approve a payment request initiated by the seller of your agreement. The agreement doesn't need to be active, and the agreement ending doesn't change how long you have to respond to a payment request that you already received. For professional services products with variable payments, a seller can send a payment request for up to 30 days after the agreement ends, so you can receive a request for an agreement that has already ended.
 
 ```python
 client.accept_agreement_payment_request(

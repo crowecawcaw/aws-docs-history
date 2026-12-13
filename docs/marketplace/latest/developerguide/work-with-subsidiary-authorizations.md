@@ -18,7 +18,7 @@ A subsidiary authorization has one rule and up to one term:
 A subsidiary account can create direct private offers only. Public offers and resale authorizations created from an authorized product are not supported, and the Catalog API rejects them. For more information, see [Subsidiary authorization considerations](#subsidiary-authorization-limitations).
 
 See the following resources:
-+ For instructions on the buyer-facing and seller console experience, see [Creating private offers as an AWS Marketplace subsidiary seller](https://docs.aws.amazon.com/marketplace/latest/userguide/subsidiary-offers.html) in the *AWS Marketplace Seller Guide*.
++ For instructions on the buyer-facing and seller console experience, see [Creating private offers as a subsidiary account](https://docs.aws.amazon.com/marketplace/latest/userguide/subsidiary-offers.html) in the *AWS Marketplace Seller Guide*.
 + For information about creating offers from a subsidiary authorization, see [Create an offer using a subsidiary authorization](work-with-private-offers.md#create-offer-using-subsidiary-authorization).
 
 The following topics describe how to use the Catalog API to create and manage subsidiary authorizations.
@@ -609,7 +609,7 @@ The following table lists the errors specific to `CreateSubsidiaryAuthorization`
 | --- | --- | 
 | INCOMPATIBLE\_PRODUCT | Provide a product in your account. | 
 | INCOMPATIBLE\_SUBSIDIARY\_ACCOUNT | This subsidiary account hasn't completed their prerequisites for using subsidiary authorization. | 
-| INCOMPATIBLE\_PRODUCT\_DIMENSIONS | Returned with one of the following messages, depending on the problem with the `Dimensions` list:+  `Use existing, available dimensions in the product.` – A requested dimension key doesn't exist in the product. <br />+  `Every product dimension tagged Metered or ExternallyMetered must be included in the request.` – A metered dimension is left out. <br />+  `The Dimensions list must include at least one product dimension tagged Entitled when the product has one or more Entitled dimensions available.` – The product has `Entitled` dimensions and the request includes none.  | 
+| INCOMPATIBLE\_PRODUCT\_DIMENSIONS | Returned with one of the following messages, depending on the problem with the `Dimensions` list:<br />+  `Use existing, available dimensions in the product.` – A requested dimension key doesn't exist in the product. <br />+  `Every product dimension tagged Metered or ExternallyMetered must be included in the request.` – A metered dimension is left out. <br />+  `The Dimensions list must include at least one product dimension tagged Entitled when the product has one or more Entitled dimensions available.` – The product has `Entitled` dimensions and the request includes none.  | 
 
 **`UpdateInformation` errors**
 

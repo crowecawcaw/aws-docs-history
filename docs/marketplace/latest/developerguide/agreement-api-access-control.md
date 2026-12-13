@@ -29,7 +29,7 @@ To manage agreements in AWS Marketplace using the Agreement Service, you must en
 + `GetAgreementRequest` – Grants permission to users to obtain details about an agreement request.
 + `GetAgreementRequestTerms` – Grants permission to users to obtain details about the terms of an agreement request.
 + `ListAgreementRequests` – Grants permission to users to list the agreement requests they created as acceptor.
-+ `GetAgreementRequestApprovalPlans` – Grants permission to users to obtain the approval plans for an agreement request they created as acceptor.
++ `GetAgreementRequestApprovalPlans` – Grants permission to users to obtain the approval plans for an agreement request they created as acceptor, or in their AWS organization as its management account or a delegated administrator.
 + `StartAgreementApprovals` – Grants permission to users to start the approvals for an agreement request they created as acceptor. Note: Users also need `AcceptAgreementRequest` permission because the agreement request is accepted when its approvals complete.
 + `ListAgreementApprovals` – Grants permission to users to list agreement approvals for agreement requests they created as acceptor, or for their AWS organization as its management account or a delegated administrator.
 + `GetAgreementApproval` – Grants permission to users to retrieve detailed information about a specific agreement approval for an agreement request they created as acceptor, or in their AWS organization as its management account or a delegated administrator.

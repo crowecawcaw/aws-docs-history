@@ -633,10 +633,10 @@ The schema validations are specific to `UpdateLegalTerms` actions in the AWS Mar
 | Terms[].BuyerLegalTerm | Optional<br />Must not be null or empty if present | 422 | 
 | Terms[].ResaleLegalTerm | Optional<br />Must not be null or empty if present | 422 | 
 | Terms[].BuyerLegalTerm.Documents | Required<br />Must not be null or empty | 422 | 
-| Terms[].BuyerLegalTerm.Documents[].Type | Required<br />Must not be null or empty <br />Allowed values:+  StandardEula <br />+  EnterpriseEula <br />+  CustomEula  | 422 | 
+| Terms[].BuyerLegalTerm.Documents[].Type | Required<br />Must not be null or empty <br />Allowed values:<br />+  StandardEula <br />+  EnterpriseEula <br />+  CustomEula  | 422 | 
 | Terms[].BuyerLegalTerm.Documents[].Url | Required and must be a valid URL when "Type" is "CustomEula" Must not be provided when "Type" is one of ["StandardEula", "EnterpriseEula"] | 422 | 
 | Terms[].ResaleLegalTerm.Documents | Required<br />Must not be null or empty | 422 | 
-| Terms[].ResaleLegalTerm.Documents[].Type | Required<br />Must not be null or empty Allowed values:+   StandardEula <br />+   CustomResellerContract  | 422 | 
+| Terms[].ResaleLegalTerm.Documents[].Type | Required<br />Must not be null or empty Allowed values:<br />+   StandardEula <br />+   CustomResellerContract  | 422 | 
 | Terms[].ResaleLegalTerm.Documents[].Url | Required and must be a valid URL when "Type" is "CustomResellerContract"<br />Must not be provided when "Type" is one of ["StandardContract"] | 422 | 
 | An unknown property | No additional properties are allowed | 422 | 
 
@@ -805,7 +805,7 @@ The following schema validations are specific to `UpdatePricingTerms` actions in
 
 | Input field | Validation rule | 
 | --- | --- | 
-| Terms | Required<br />Each term can be present only one time. Allowed terms are:+  `ResaleUsageBasedPricingTerm` <br />+  `ResaleConfigurableUpfrontPricingTerm` <br />+  `ResaleFixedUpfrontPricingTerm`  | 
+| Terms | Required<br />Each term can be present only one time. Allowed terms are:<br />+  `ResaleUsageBasedPricingTerm` <br />+  `ResaleConfigurableUpfrontPricingTerm` <br />+  `ResaleFixedUpfrontPricingTerm`  | 
 | PricingModel | Required<br />Allowed values: `Free`, `Contract`, `Usage`<br />When `PricingModel` is `Free`, `Terms` must be an empty list. Otherwise, `Terms` must contain at least one term. | 
 | Terms[].ResaleUsageBasedPricingTerm.CurrencyCode | Required <br />Allowed values: ["USD", "AUD", "CAD", "EUR", "GBP", "INR", "JPY"] | 
 | Terms[].ResaleUsageBasedPricingTerm.RateCards | Required<br />Must not be null or empty | 

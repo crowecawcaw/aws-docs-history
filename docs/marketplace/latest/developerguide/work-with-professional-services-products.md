@@ -10,6 +10,8 @@ You can use the AWS Marketplace Catalog API to create and manage professional se
 + [Supported change types](#proserv-supported-change-types)
 + [Creating and publishing a professional services product](#proserv-create-product)
 + [Creating offers for professional services products](#proserv-offers)
++ [Setting the invoice description on a payment request](#proserv-payment-request-invoice-description)
++ [Sending payment requests after an agreement ends](#proserv-payment-requests-after-agreement-ends)
 
 ## Supported change types
 <a name="proserv-supported-change-types"></a>
@@ -154,3 +156,48 @@ Provide information for the following fields:
 + `MaxTotalChargeAmount` (string) (required) – The maximum total amount that you can request from the buyer over the agreement. Use a non-negative decimal with up to three decimal places.
 
 The example sets only the pricing term. An offer with a `VariablePaymentTerm` also needs a `ValidityTerm` that sets the agreement duration. Add it with the `UpdateValidityTerms` change type, as described in [Define the expiration date of agreements created using the offer](work-with-private-offers.md#update-validity-terms).
+
+## Setting the invoice description on a payment request
+<a name="proserv-payment-request-invoice-description"></a>
+
+For professional services products with variable payments, set the invoice description with the optional `invoiceDescription` field on [SendAgreementPaymentRequest](https://docs.aws.amazon.com/marketplace/latest/APIReference/API_marketplace-agreements_SendAgreementPaymentRequest.html). The field takes 1 to 255 characters. `GetAgreementPaymentRequest` returns the invoice description in the `invoiceDescription` field, and that text appears in the Comments line of the AWS invoice PDF that the buyer receives. In the AWS Partner Central console, the **Invoice memo** field sets this value.
+
+The following example sends a payment request that sets the invoice description:
+
+```python
+response = client.send_agreement_payment_request(
+    agreementId='agmt-abc123',
+    termId='term-variable-payment-abc123',
+    name='Milestone 2 complete',
+    chargeAmount='2500.00',
+    description='Discovery workshops and migration plan delivered.',
+    invoiceDescription='Statement of work 0117, milestone 2'
+)
+
+print(f"Payment request: {response['paymentRequestId']}")
+print(f"Status: {response['status']}")
+```
+
+Provide information for the following fields:
++ `agreementId` (string) (required) – The agreement to bill against.
++ `termId` (string) (required) – The variable payment term on that agreement.
++ `name` (string) (required) – A title for the payment request, 6 to 64 characters, starting with a letter.
++ `chargeAmount` (string) (required) – The amount to bill. It can't take the total of the agreement's payment requests over the maximum total charge amount.
++ `description` (string) – What you delivered, up to 2,000 characters. The buyer sees it when they review the payment request.
++ `invoiceDescription` (string) – The invoice description, 1 to 255 characters. It appears in the Comments line of the buyer's invoice PDF.
+
+You can also send payment requests after the agreement ends. For more information, see [Sending payment requests after an agreement ends](#proserv-payment-requests-after-agreement-ends).
+
+## Sending payment requests after an agreement ends
+<a name="proserv-payment-requests-after-agreement-ends"></a>
+
+On a professional services agreement with variable payments, you can send payment requests for up to 30 days after the agreement ends. This gives you time to bill the buyer for work that you completed near the end of the agreement.
+
+The 30 days run from the agreement's end time, which is the `endTime` value that `DescribeAgreement` returns. If an agreement ends earlier than its scheduled end time, `endTime` is the earlier time. After the 30 days, `SendAgreementPaymentRequest` returns a `ValidationException` with the reason `INACTIVE_AGREEMENT` and `agreementId` as the field that isn't valid.
+
+The following applies to payment requests that you send during this period:
++ The agreement doesn't need to be active. You can send payment requests during this period regardless of the agreement's status.
++ The maximum total charge amount doesn't change, and AWS Marketplace still checks the remaining amount. A payment request for more than the remaining amount returns a `ValidationException` with the reason `INVALID_CHARGE_AMOUNT`, as it does while the agreement is active.
++ The buyer approves or declines the request as they do for any other payment request. The agreement ending doesn't change how long the buyer has to respond. If you send a request during the 30 days, the buyer can approve it after the 30 days end.
+
+For the error codes that `SendAgreementPaymentRequest` can return, see [Error codes](agreement-apis.md#agreement-error-codes).
