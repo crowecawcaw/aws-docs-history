@@ -13,7 +13,9 @@ If you stop your gateway while your backup software is writing or reading from a
 + Storage Gateway API-—see [ShutdownGateway](https://docs.aws.amazon.com/storagegateway/latest/APIReference/API_ShutdownGateway.html) 
 
 ## Starting and Stopping a Tape Gateway
-<a name="start-stop-classic"></a><a name="PoweringOffGatewayConsole-common"></a>
+<a name="start-stop-classic"></a>
+
+<a name="PoweringOffGatewayConsole-common"></a>
 
 **To stop a Tape Gateway**
 
@@ -25,7 +27,9 @@ If you stop your gateway while your backup software is writing or reading from a
 
    While the gateway is stopping, you might see a message that indicates the status of the gateway. When the gateway shuts down, a message and a **Start gateway** button appears in the **Details** tab.
 
-When you stop your gateway, the storage resources will not be accessible until you start your storage. If the gateway was uploading data when it was stopped, the upload will resume when you start the gateway.<a name="PoweringOnGatewayConsole-common"></a>
+When you stop your gateway, the storage resources will not be accessible until you start your storage. If the gateway was uploading data when it was stopped, the upload will resume when you start the gateway.
+
+<a name="PoweringOnGatewayConsole-common"></a>
 
 **To start a Tape Gateway**
 

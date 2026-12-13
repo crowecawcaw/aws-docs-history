@@ -56,7 +56,9 @@ You must add at least one Amazon EBS volume with at least **165 GiB** capacity f
 
 1. Select your instance from the details page. Copy the **Public IPv4 address** from the **Instance summary** section, then return to the **Set up gateway** page in the Storage Gateway console to resume setting up your Tape Gateway.
 
-You can determine the AMI ID to use for launching a Tape Gateway by using the Storage Gateway console or by querying the AWS Systems Manager parameter store.<a name="ec2-gateway-ami-id"></a>
+You can determine the AMI ID to use for launching a Tape Gateway by using the Storage Gateway console or by querying the AWS Systems Manager parameter store.
+
+<a name="ec2-gateway-ami-id"></a>
 
 **To determine the AMI ID, do one of the following:**
 + Start setting up a new gateway using the Storage Gateway console. For instructions, see [Set up a Tape Gateway](https://docs.aws.amazon.com/storagegateway/latest/tgw/create-gateway-vtl.html#set-up-gateway-tape). When you reach the **Platform options** section, choose **Amazon EC2** as the **Host platform**, then choose **Launch instance** to open the AWS Storage Gateway AMI template in the Amazon EC2 console.

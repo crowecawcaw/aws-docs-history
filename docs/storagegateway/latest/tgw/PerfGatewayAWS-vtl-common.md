@@ -49,7 +49,9 @@ The following table summarizes the metrics and the corresponding statistic you c
 
 1. For **Period**, choose a value of 5 minutes to match the default reporting time. 
 
- The resulting time-ordered set of data points contains the latency in milliseconds.<a name="GatewayAlarm2-vtl-common"></a>
+ The resulting time-ordered set of data points contains the latency in milliseconds.
+
+<a name="GatewayAlarm2-vtl-common"></a>
 
 **To set an upper threshold alarm for a Tape Gateway's throughput to AWS**
 
@@ -65,7 +67,9 @@ The following table summarizes the metrics and the corresponding statistic you c
 
 1. Configure the actions to take for the alarm state. For example, you can have an email notification sent to you. 
 
-1. Choose **Create Alarm**.<a name="GatewayAlarm3-vtl-common"></a>
+1. Choose **Create Alarm**.
+
+<a name="GatewayAlarm3-vtl-common"></a>
 
 **To set an upper threshold alarm for reading data from AWS**
 
