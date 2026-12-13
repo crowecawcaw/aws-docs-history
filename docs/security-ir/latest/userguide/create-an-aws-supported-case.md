@@ -83,7 +83,7 @@
 
 **To create an AWS-supported case with AI investigation**
 
-1. Open the AWS Security Incident Response console at [console.aws.amazon.com/](https://console.aws.amazon.com/).
+1. Open the AWS Security Incident Response console at [console.aws.amazon.com/security-ir/](https://console.aws.amazon.com/security-ir/).
 
 1. Choose **Cases** from the navigation pane.
 

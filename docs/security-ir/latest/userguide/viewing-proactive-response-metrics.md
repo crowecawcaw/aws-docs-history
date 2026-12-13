@@ -40,3 +40,5 @@ The **Finding evaluations** section shows the number of findings at each stage o
 <a name="proactive-response-metrics-lifecycle-flow"></a>
 
 The lifecycle flow diagram visualizes how findings move through proactive response during the selected timeframe. It shows findings flowing from their detection sources, Amazon GuardDuty and Security Hub CSPM, through triage, investigation, and escalation. The diagram also shows the findings that were closed as false positives at the triage and investigation stages, and the findings whose investigation or escalation was still in progress at the end of the timeframe.
+
+During triage, AWS Security Incident Response categorizes some findings as posture or low-fidelity findings. Posture findings relate to your security posture or configuration, which is outside the scope of AWS Security Incident Response. Low-fidelity findings don't have enough telemetry to justify action on their own. AWS Security Incident Response doesn't investigate, escalate, or remediate these findings.
