@@ -21,5 +21,6 @@ Support plans offer different response times for your support cases. See [Choosi
 + [Virtual meetings with AWS Support](virtual-meetings-support.md)
 + [Case management](case-management.md)
 + [Request a service quota increase](create-service-quota-increase.md)
++ [Account verification and recovery with Account Resolution Center](account-resolution-center.md)
 + [Legacy experience: Creating support cases and case management](case-management-legacy.md)
 + [Using AWS Support with an AWS SDK](sdk-general-information-section.md)

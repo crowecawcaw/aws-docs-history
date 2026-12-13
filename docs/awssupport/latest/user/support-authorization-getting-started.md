@@ -28,7 +28,8 @@ Before you begin, verify that you have the following:
 AWS Support authorization requires a AWS KMS key with key spec `ECC_NIST_P384` and key usage `SIGN_VERIFY`. The key must be in the same Region as your support permit.
 
 **Note**  
-If you already have a AWS KMS key with key spec `ECC_NIST_P384` and key usage `SIGN_VERIFY` in the same Region, you can skip this step and use that key.
+If you already have a AWS KMS key with key spec `ECC_NIST_P384` and key usage `SIGN_VERIFY` in the same Region, you can skip this step and use that key.  
+You can also use a key that another account owns, if that account gives your account access to the key. For more information, see [Using a key that another account owns](support-authorization-kms.md#support-authorization-kms-shared).
 
 To create the key, run the following AWS CLI command:
 
@@ -123,6 +124,8 @@ The `supportauthz:RegisterKey` action lets you associate AWS KMS keys with suppo
 
 To attach this policy to an IAM user or role, see [Adding and removing IAM identity permissions](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_manage-attach-detach.html) in the *AWS Identity and Access Management User Guide*.
 
+For a key that another account owns, set the `Resource` of the `kms:DescribeKey` and `kms:CreateGrant` statements to the ARN of that key. The account ID in the key ARN is the account that owns the key. For more information, see [Using a key that another account owns](support-authorization-kms.md#support-authorization-kms-shared).
+
 ## Step 3: Create your first support permit
 <a name="support-authorization-getting-started-step3"></a>
 
@@ -151,7 +154,7 @@ Create a support permit that authorizes AWS Support to access information about 
    + Select the **All actions** check box to permit all available actions on the covered resources. This removes the 10-action limit.
    + To choose specific actions, clear the **All actions** check box. Select a service from the **Services** list, and then select up to 10 individual actions from the actions table.
 
-1. For **Signing key**, choose an AWS KMS key from the dropdown list. To create a new key, choose **Create KMS signing key**.
+1. For **Signing key**, choose an AWS KMS key from the dropdown list. Keys that other accounts share with your account through AWS Resource Access Manager (AWS RAM) also appear in the list. To use a key that another account gives your account access to through a key policy, enter the key ARN. To create a new key, choose **Create KMS signing key**.
 
 1. Choose **Submit**.
 
