@@ -2,7 +2,9 @@
 
 # Monitoring profiling groups with CloudWatch metrics
 
- You can view Amazon CodeGuru Profiler metrics in the Amazon CloudWatch console. <a name="cloudswatch-console-procedure"></a>
+ You can view Amazon CodeGuru Profiler metrics in the Amazon CloudWatch console. 
+
+<a name="cloudswatch-console-procedure"></a>
 
 **To access profiling group metrics**
 
