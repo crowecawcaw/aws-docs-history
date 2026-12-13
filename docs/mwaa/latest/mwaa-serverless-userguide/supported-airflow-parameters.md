@@ -24,7 +24,7 @@
 | Parameter | Validation Rule | Default Value | 
 | --- | --- | --- | 
 | dag\_id | Must be a valid, non-empty string |  | 
-| schedule | Must be one of the following:+ An Apache Airflow cron expression or schedule preset.<br />+ A direct Amazon EventBridge `rate()` expression.<br />+ A direct Amazon EventBridge `cron()` expression. |  | 
+| schedule | Must be one of the following:<br />+ An Apache Airflow cron expression or schedule preset.<br />+ A direct Amazon EventBridge `rate()` expression.<br />+ A direct Amazon EventBridge `cron()` expression. |  | 
 | start\_date | Must be in the future |  | 
 | end\_date | Must be after or equal to start\_date |  | 
 | max\_active\_runs | Must be smaller than account limit. Please refer to [Quotas for Amazon MWAA Serverless](mwaa-serverless-quotas.md) | 16 | 

@@ -11,6 +11,7 @@ The UI runs with the permissions of the IAM identity that opens it. It shows onl
 + [Open the Airflow UI](#workflows-airflow-ui-open)
 + [Sessions](#workflows-airflow-ui-sessions)
 + [Limitations](#workflows-airflow-ui-limitations)
++ [Pricing](#workflows-airflow-ui-pricing)
 
 ## Prerequisites
 <a name="workflows-airflow-ui-prereqs"></a>
@@ -160,3 +161,8 @@ AWS CloudTrail records each launch URL as a `CreateAirflowUiUrl` event. It recor
 + **Workflow and run changes.** You can't pause or unpause a workflow, or stop, clear, or mark the state of a run or task instance from the UI. To change a workflow's schedule, use `UpdateWorkflow`. To stop a run, use `StopWorkflowRun`.
 + **Admin features.** Connections, variables, pools, providers, configuration, plugins, backfills, assets, and the audit log aren't available.
 + **Access through a VPC endpoint (AWS PrivateLink).** The UI is served over public HTTPS and isn't reachable through a VPC endpoint, so the browser that opens the launch URL needs internet access. You can still call `CreateAirflowUiUrl` through an Amazon MWAA Serverless interface VPC endpoint.
+
+## Pricing
+<a name="workflows-airflow-ui-pricing"></a>
+
+Access to the Apache Airflow UI is included in Amazon MWAA Serverless at no additional cost. Additional charges from Amazon CloudWatch for logs might apply. For more information, see [Amazon CloudWatch pricing](https://aws.amazon.com/cloudwatch/pricing/).
