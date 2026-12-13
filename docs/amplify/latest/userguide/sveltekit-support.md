@@ -17,9 +17,9 @@ SvelteKit is a framework for building web applications with Svelte. Amplify supp
 
 ## Prerequisites
 <a name="_prerequisites"></a>
-+ Node.js 22 or later
-+ npm 10 or later
-+ AWS credentials. For how to set them up, see [Configuring settings for the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-configure.html). A Git repository is optional.
++ Node.js 24 or later. We recommend the latest long-term support release.
++ AWS credentials. To sign in, run `aws login`, or `aws sso login` if you use IAM Identity Center. For more information, see [Getting started with the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html) in the *AWS CLI User Guide*.
++ (Optional) A Git repository, to connect your app to Git.
 
 ## Getting started
 <a name="_getting_started"></a>

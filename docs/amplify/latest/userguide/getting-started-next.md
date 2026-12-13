@@ -17,9 +17,9 @@ The app can incur charges while it exists. For the plans and their prices, see [
 <a name="getting-started-next-prerequisites"></a>
 
 You need the following:
-+ AWS credentials for your AWS account, and permissions for Amplify. To check your credentials, run `aws sts get-caller-identity`. If the command fails, sign in with `aws sso login` or `aws configure`. For the permissions, see [Give your account permissions](security_iam_id-based-policy-examples.md#setup-permissions).
 + The latest version of the AWS Command Line Interface (AWS CLI) v2, which includes the `aws amplifygen3` subcommand. To check, run `aws amplifygen3 help`. If the command isn’t found, install or update the AWS CLI by following [Installing or updating to the latest version of the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) in the *AWS CLI User Guide*.
-+ Node.js 22.12 or later, and npm 10 or later. To check, run `node --version` and `npm --version`.
++ AWS credentials for your AWS account, and permissions for Amplify. To sign in, run `aws login`. It opens your browser and signs the AWS CLI in with your AWS Management Console credentials. If you use IAM Identity Center, run `aws sso login` instead. To check your credentials, run `aws sts get-caller-identity`. For more information, see [Getting started with the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html) in the *AWS CLI User Guide*. For the permissions, see [Give your account permissions](security_iam_id-based-policy-examples.md#setup-permissions).
++ Node.js 24 or later. We recommend the latest long-term support release. To check, run `node --version`.
 + A repository on GitHub (github.com) or GitLab (gitlab.com), to connect your app to Git.
 
 ## Step 1: Set up your app
@@ -40,6 +40,19 @@ The `local init` command only creates files on your machine. Amplify doesn’t c
 You should see a new `amplify.jsonc` file in your app folder. In its `deploy` section, `install` is the command that installs your dependencies, `build` runs the Next.js adapter (`npx @aws-amplifygen3/adapter-nextjs`), and `output_directory` is the folder that Amplify deploys (`.amplify`). The adapter is the build command, so you don’t install an adapter package or change your `next.config` file. For more information, see [Configuration file](build-settings-configuration.md).
 
 Commit `amplify.jsonc` to your repository. The `local init` command adds `/.amplify/` to your `.gitignore` file, because that folder holds build output.
+
+If you created a new app, replace its starter page before you deploy. The home page that `create-next-app` creates has a **Deploy Now** button for another hosting provider. Replace the contents of `app/page.tsx` with the following code, or with your own page. If you chose a `src` directory, the file is `src/app/page.tsx`.
+
+```tsx
+export default function Home() {
+  return (
+    <main>
+      <h1>My app</h1>
+      <p>Deployed with Amplify.</p>
+    </main>
+  )
+}
+```
 
 **Note**  
 This tutorial uses the `aws amplifygen3` commands. The `npm create amplify` and `npx ampx sandbox` commands are for Amplify Gen 2, not for AWS Amplify.
@@ -139,7 +152,7 @@ aws amplifygen3 app delete --app my-app --yes
 
 After you deploy your Next.js app, you can do the following:
 + Learn how Amplify runs Next.js, including a backend, integrations, and caching. See [Next.js](ssr-amplify-support.md).
-+ Use a different framework, such as Nuxt, Astro, or SvelteKit. See [Frameworks](server-side-rendering-amplify.md).
++ Use a different framework, such as Nuxt, Astro, or SvelteKit. See [Frameworks](frameworks.md).
 + Create a [custom domain name](custom-domains.md).
 + Add [AWS service integrations](integrations.md) to your app.
 +  [Monitor your app](monitoring-overview.md).

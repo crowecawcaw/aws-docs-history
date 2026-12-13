@@ -12,17 +12,16 @@ Git deploys from GitHub and GitLab, deploys without Git, instant rollback, skew 
 
 | Capability | Amplify Hosting |  AWS Amplify | 
 | --- | --- | --- | 
-| Managed Postgres database, sign-in, and Data API | No | Add a backend to your app. Each environment keeps its data in its own backend branches. For more information, see [Backends](deploy-backend.md). | 
+| Managed PostgreSQL database, sign-in, and Data API | No managed PostgreSQL. Auth and data come from an Amplify Gen 1 or Gen 2 backend. | Add a backend to your app. Each environment keeps its data in its own backend branches. For more information, see [Backends](deploy-backend.md). | 
 | Gradual rollouts | No | Set a rollout strategy on the `production` environment or a custom environment with `env edit --rollout`. The `preview` environment allows only `instant`. | 
-| Access control with sign-in | No | Restrict an environment with IAM Identity Center or your own OpenID Connect (OIDC) provider. For more information, see [Access control](access-control.md). | 
+| Access control with sign-in | Password protection only | Restrict an environment with IAM Identity Center or your own OpenID Connect (OIDC) provider. For more information, see [Access control](access-control.md). | 
 | Private VPC resources | No | Connect your app to resources in your VPC. For more information, see [Connect your app to private resources](customize-your-app-vpc.md). | 
 | Managed firewall | AWS WAF integration that you set up | A managed firewall protects your app by default. You can attach your own AWS WAF web ACL. | 
-| On-demand revalidation | No | Available. | 
-| Response streaming | No | Available. | 
-| Nameserver delegation | No | Delegate nameservers to Amplify with `domain add --dns-type ns-delegation`. | 
+| On-demand revalidation | No | Available | 
+| Response streaming | No | Available | 
 | Fork pull request previews | Limited | A maintainer approves each commit with `deployment authorize`. | 
 | Import variables from a `.env` file | No | Upload a `.env` file with the `var` commands. | 
-| Astro and SvelteKit | Community adapter | Amplify adapter. | 
+| Astro and SvelteKit | Community adapter | Amplify adapter | 
 
 ## What works differently
 <a name="amplify-gen3-vs-amplify-hosting-different"></a>

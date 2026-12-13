@@ -223,15 +223,25 @@ The following table shows the overage rates. The same rates apply to Pro and Pro
 #### Data transfer and CDN requests
 <a name="pricing-delivery-allowances"></a>
 
-Amplify does not bill data transfer or CDN requests above your allowance. There is no overage rate for them. If usage stays high, Amplify stops serving your website:
-+  **Basic:** Your website stops serving when usage exceeds the allowance. It serves again when your allowance resets, or when you upgrade your plan.
-+  **Pro and Pro Plus:** Your website stops serving in either of these cases.
-  + Usage in one billing cycle exceeds 3 times the allowance. Your website stops in that same cycle.
-  + Usage stays above the allowance, but under 3 times the allowance, for 3 billing cycles in a row.
+Data transfer and CDN requests have no overage rate. Amplify doesn’t charge you for usage above these allowances, and it doesn’t slow your website down. Instead, when usage passes a limit, Amplify stops serving your website. It serves again when your allowance resets at the start of the next billing cycle, or when you upgrade your plan.
 
-To keep your apps serving traffic, upgrade your plan before usage reaches these limits.
+A CDN request is one request that the CDN serves for your app, such as a request for a page, an image, a script, or a style sheet. One page view usually makes several requests.
+
+
+| Plan | Monthly allowance | Amplify stops serving your website when | 
+| --- | --- | --- | 
+| Basic | 1 million CDN requests, 100 GB data transfer | Usage in one billing cycle passes 1 million CDN requests or 100 GB. | 
+| Pro | 1 million CDN requests, 1 TB data transfer | Usage in one billing cycle passes 3 million CDN requests or 3 TB, or usage stays above the allowance for 3 billing cycles in a row. | 
+| Pro Plus | 10 million CDN requests, 50 TB data transfer | Usage in one billing cycle passes 30 million CDN requests or 150 TB, or usage stays above the allowance for 3 billing cycles in a row. | 
+
+To keep your website serving, watch your usage and act before it reaches these limits. For how to check your usage, see [Monitor your usage](#pricing-monitor-usage).
 
 A traffic spike can still use up your server-side compute and backend compute allowances, even if your data transfer and CDN requests stay within their allowances. For what happens then, see [Compute and backend allowances](#pricing-compute-backend-allowances).
+
+#### When you need more data transfer or CDN requests
+<a name="pricing-delivery-more"></a>
+
+If your website needs more data transfer or CDN requests than Pro Plus includes, contact [AWS Support](https://aws.amazon.com/support) before you reach the limit.
 
 ### Monitor your usage
 <a name="pricing-monitor-usage"></a>

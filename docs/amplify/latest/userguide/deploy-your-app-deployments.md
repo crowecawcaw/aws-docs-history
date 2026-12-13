@@ -74,7 +74,7 @@ If you want to change the environment variables, you do this in the **Settings**
 ## Create a deployment using the CLI
 <a name="_create_a_deployment_using_the_cli"></a>
 
-To deploy using a terminal, you need AWS credentials. You can use `aws login` or your AWS credentials file. An `amplify.jsonc` file is optional, and you don’t need to build your app first, though a local build is a good check. Amplify runs the `deploy.install` and `deploy.build` commands on its build service. For what the command uploads, see [What the deploy command packages and prints](#deploy-your-app-deployments-cli-details).
+To deploy using a terminal, you need AWS credentials. To sign in, run `aws login`. It opens your browser and signs the AWS CLI in with your AWS Management Console credentials. If you use IAM Identity Center, run `aws sso login` instead. For more information, see [Getting started with the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html) in the *AWS CLI User Guide*. An `amplify.jsonc` file is optional, and you don’t need to build your app first, though a local build is a good check. Amplify runs the `deploy.install` and `deploy.build` commands on its build service. For what the command uploads, see [What the deploy command packages and prints](#deploy-your-app-deployments-cli-details).
 
 Use the following command to deploy your app:
 

@@ -26,7 +26,7 @@ This guide moves the hosting of a web app that Amplify Hosting builds and serves
 | --- | --- | 
 | Amplify Gen 2 backend (`amplify/backend.ts`, deployed with `npx ampx pipeline-deploy`) | Move the frontend and keep the backend. Deploy the backend from your own CI. The Amplify build reads its outputs. See [Deploy with an Amplify Gen 2 backend](build-with-amplifygen3-amplify-gen2-backend.md). The backend stays linked to your Amplify Hosting app ID and branch, so keep the Amplify Hosting app when you decommission, instead of deleting it. | 
 | Amplify Gen 1 backend (`amplify/backend/` folder, deployed with `amplifyPush`) | Not covered here. Keep the app on Amplify Hosting. | 
-| Next.js, Nuxt, Astro, or SvelteKit, at a supported version | Move it. For the versions, see [Frameworks](server-side-rendering-amplify.md). | 
+| Next.js, Nuxt, Astro, or SvelteKit, at a supported version | Move it. For the versions, see [Frameworks](frameworks.md). | 
 | An earlier version of one of these frameworks, including every Next.js app on the `WEB_DYNAMIC` platform | Upgrade the framework first. | 
 | Astro or SvelteKit with a community adapter, for example `astro-aws-amplify` or `amplify-adapter`  | Move it, and replace the community adapter with the Amplify adapter (see Step 3). | 
 | Another server-rendered framework deployed with a deployment specification (`deploy-manifest.json`), for example Remix, React Router, Angular SSR, or Express | Amplify has no adapter for it. If the app can build as a static site, move it as one. Otherwise, keep it on Amplify Hosting. | 
@@ -46,9 +46,9 @@ For more information, see [AWS Amplify (Amplify Gen 3) and Amplify Hosting compa
 
 ## Prerequisites
 <a name="migrate-prerequisites"></a>
-+ AWS credentials for the AWS account that owns your Amplify Hosting app, and permissions for Amplify. To check your credentials, run `aws sts get-caller-identity`. If the command fails, sign in with `aws sso login` or `aws configure`. For the permissions, see [Give your account permissions](security_iam_id-based-policy-examples.md#setup-permissions).
 + The latest version of the AWS Command Line Interface (AWS CLI) v2, which includes the `aws amplifygen3` subcommand. To check, run `aws amplifygen3 help`. If the command isn’t found, install or update the AWS CLI by following [Installing or updating to the latest version of the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) in the *AWS CLI User Guide*.
-+ A framework that Amplify supports, at a supported version, or a static site. For the list, see [Frameworks](server-side-rendering-amplify.md). Amplify builds your app and runs its server-side code on Node.js 24, so build and test your app on Node.js 24.
++ AWS credentials for the AWS account that owns your Amplify Hosting app, and permissions for Amplify. To sign in, run `aws login`. It opens your browser and signs the AWS CLI in with your AWS Management Console credentials. If you use IAM Identity Center, run `aws sso login` instead. To check your credentials, run `aws sts get-caller-identity`. For more information, see [Getting started with the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html) in the *AWS CLI User Guide*. For the permissions, see [Give your account permissions](security_iam_id-based-policy-examples.md#setup-permissions).
++ A framework that Amplify supports, at a supported version, or a static site. For the list, see [Frameworks](frameworks.md). Amplify builds your app and runs its server-side code on Node.js 24, so build and test your app on Node.js 24.
 + (Optional) `jq`, to export environment variables from the command line in Step 4.
 
 Amplify commands run against the Region configured for your AWS CLI. Look for your Amplify metrics and alarms (Step 8) in that Region.

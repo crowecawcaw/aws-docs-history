@@ -8,7 +8,7 @@ Looking for Amplify Hosting? See the [Amplify Hosting User Guide](https://docs.a
 
 With AWS Amplify, you can deploy server-side rendered (SSR) Next.js, Nuxt, Astro, and SvelteKit apps without managing servers. A framework adapter converts your app’s build output into a deployment. Amplify serves static files and prerendered pages from the edge, and runs server-rendered routes in a compute function. Before you deploy, use this page to check that the framework features your app uses work on Amplify.
 
-To set up the adapter for your framework, see [Frameworks](server-side-rendering-amplify.md). For compute limits such as memory, timeout, and package size, see [Quotas](quotas-chapter.md).
+To set up the adapter for your framework, see [Frameworks](frameworks.md). For compute limits such as memory, timeout, and package size, see [Quotas](quotas-chapter.md).
 
 ## Supported framework versions
 <a name="ssr-supported-features-versions"></a>

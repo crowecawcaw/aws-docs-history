@@ -50,6 +50,11 @@ The following command sets IAM Identity Center as the provider. It uses the Iden
 aws amplifygen3 access-control edit --type team
 ```
 
+**Key requirement for IAM Identity Center**  
+The IAM Identity Center instance must use an AWS owned key to encrypt data at rest. You can’t use access control with an instance that uses a customer managed key from AWS Key Management Service (AWS KMS).  
+When you create the instance in the IAM Identity Center console, choose **Single-Region**. The **Multi-Region** option creates a customer managed key. To check the key of an existing instance, open the IAM Identity Center console and choose **Settings**.  
+If you change the instance to a customer managed key while access control is on, visitors can’t sign in. For the errors and how to fix them, see [Troubleshoot IAM Identity Center key errors](#access-control-key-errors).
+
 ### Use an OIDC provider
 <a name="access-control-identity-oidc"></a>
 
@@ -239,6 +244,17 @@ curl -sI https://<environment-host>/
 ```
 
 Pages behind access control are not cached. Amplify sends each allowed response with `Cache-Control: private, no-store`.
+
+## Troubleshoot IAM Identity Center key errors
+<a name="access-control-key-errors"></a>
+
+The following table lists errors that you might see when IAM Identity Center is your identity provider and its instance uses a customer managed key.
+
+
+| What you see | What to do | 
+| --- | --- | 
+|  `Access control does not support an IAM Identity Center instance that uses a customer managed KMS key` from `aws amplifygen3 access-control edit --type team`  | Your instance uses a customer managed key from AWS Key Management Service (AWS KMS). Change the instance to use an AWS owned key, and then run the command again. To change the key, run `aws sso-admin update-instance --instance-arn <arn> --encryption-configuration KeyType=AWS_OWNED_KMS_KEY`. The change applies to every application that uses the instance. For more information, see [Use IAM Identity Center](#access-control-identity-team). | 
+| A `403` page that says `Sign-in failed. This app’s IAM Identity Center instance uses a customer managed KMS key`  | The instance changed to a customer managed key after you turned on access control. Visitors can’t sign in until you change the instance back to an AWS owned key with the same `aws sso-admin update-instance` command. | 
 
 ## Limits
 <a name="access-control-quotas"></a>

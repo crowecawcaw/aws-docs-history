@@ -12,8 +12,7 @@ Add a `create extension` statement to a migration. Use the same form for every e
 ```sql
 -- The quotes keep a name such as "uuid-ossp" valid.
 -- "cascade" first installs the extensions that this one needs, such as cube
--- for earthdistance, and puts the languages pltcl and plv8 in
--- pg_catalog, where they must go.
+-- for earthdistance.
 create extension if not exists "vector" with schema extensions cascade;
 ```
 
@@ -65,7 +64,7 @@ drop extension if exists "vector";
 ## Allowed extensions
 <a name="allowed-extensions"></a>
 
-You can turn on the following 28 extensions in a deployed backend.
+You can turn on the following 26 extensions in a deployed backend.
 
 
 | Use | Extensions | Note | 
@@ -76,7 +75,6 @@ You can turn on the following 28 extensions in a deployed backend.
 | Data types |  `cube`, `hstore`, `ltree`, `isn`, `seg`, `intarray`, `hll`, `lo`  |  | 
 | Indexes and query plans |  `btree_gin`, `btree_gist`, `hypopg`  |  | 
 | IDs and cryptography |  `uuid-ossp`, `pgcrypto`  |  | 
-| Procedural languages |  `pltcl`, `plv8`  |  `cascade` installs them in `pg_catalog`. | 
 | Crosstab queries |  `tablefunc`  |  | 
 | Change notifications |  `tcn`  |  | 
 | Table sampling |  `tsm_system_rows`, `tsm_system_time`  |  | 
@@ -99,8 +97,7 @@ For the allowed extensions that the local backend includes, and how to work with
 | Error | Cause | Fix | 
 | --- | --- | --- | 
 |  `permission denied to create extension "<name>"` (`42501`), with a hint that names `rds.allowed_delegated_extensions`  | The extension isn’t in [Allowed extensions](#allowed-extensions). The deployment fails | Use an allowed extension, or remove the statement | 
-|  `required extension "<name>" is not installed` (`42704`), with the hint `Use CREATE EXTENSION …​ CASCADE`  |  `create extension` without `cascade` for `earthdistance`, `postgis_raster`, or `plv8`  | Add `cascade` to the statement | 
-|  `extension "<name>" must be installed in schema "pg_catalog"` (`0A000`) |  `create extension …​ with schema extensions` without `cascade` for `pltcl`, whose control file pins `pg_catalog`  | Add `cascade` to the statement | 
+|  `required extension "<name>" is not installed` (`42704`), with the hint `Use CREATE EXTENSION …​ CASCADE`  |  `create extension` without `cascade` for `earthdistance` or `postgis_raster`  | Add `cascade` to the statement | 
 |  `permission denied to drop extension "<name>" with cascade` (`42501`) |  `drop extension …​ cascade`  | Drop the objects that use the extension, then drop the extension without `cascade`  | 
 
 For other migration errors, see [Tables and migrations](backend-data.md).

@@ -128,5 +128,5 @@ For more information about integrations, see [Integrations](integrations.md).
 
 Now that you understand the core concepts, you can:
 +  [Tutorial: Deploy a website](getting-started.md) – deploy your first app in minutes
-+ Explore [different framework integrations](server-side-rendering-amplify.md) 
++ Explore [different framework integrations](frameworks.md) 
 + Add more [AWS service integrations](integrations.md) to your app

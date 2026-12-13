@@ -15,9 +15,9 @@ The app can incur charges while it exists. For the plans and their prices, see [
 <a name="quickstart-prerequisites"></a>
 
 You need the following:
-+ AWS credentials for your AWS account, and permissions for Amplify. To check your credentials, run `aws sts get-caller-identity`. If the command fails, sign in with `aws sso login` or `aws configure`. For the permissions, see [Give your account permissions](security_iam_id-based-policy-examples.md#setup-permissions).
 + The latest version of the AWS Command Line Interface (AWS CLI) v2, which includes the `aws amplifygen3` subcommand. To check, run `aws amplifygen3 help`. If the command isn’t found, install or update the AWS CLI by following [Installing or updating to the latest version of the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) in the *AWS CLI User Guide*.
-+ Node.js 22.12 or later, and npm 10 or later. To check, run `node --version` and `npm --version`.
++ AWS credentials for your AWS account, and permissions for Amplify. To sign in, run `aws login`. It opens your browser and signs the AWS CLI in with your AWS Management Console credentials. If you use IAM Identity Center, run `aws sso login` instead. To check your credentials, run `aws sts get-caller-identity`. For more information, see [Getting started with the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html) in the *AWS CLI User Guide*. For the permissions, see [Give your account permissions](security_iam_id-based-policy-examples.md#setup-permissions).
++ Node.js 24 or later. We recommend the latest long-term support release. To check, run `node --version`.
 
 **Secure your AWS account first**  
 If your account is new, secure the root user with multi-factor authentication (MFA), and use an administrative IAM user or role instead of the root user for daily work.
@@ -33,11 +33,24 @@ cd my-app
 aws amplifygen3 local init
 ```
 
-To use another framework that Amplify detects, such as React with Vite, Vue, or Angular, use your own app instead of the Next.js app. `aws amplifygen3 local init` detects the framework and fills in its build settings. For the list of frameworks, see [Frameworks](server-side-rendering-amplify.md).
+To use another framework that Amplify detects, such as React with Vite, Vue, or Angular, use your own app instead of the Next.js app. `aws amplifygen3 local init` detects the framework and fills in its build settings. For the list of frameworks, see [Frameworks](frameworks.md).
 
 The `local init` command only creates files on your machine. Amplify doesn’t create anything in AWS until you deploy. The command names the app after the folder. To choose another name, add `--app` followed by the name.
 
 You should see a new `amplify.jsonc` file in your app folder. The file’s `deploy` section tells Amplify how to build your website. For more information, see [Configuration file](build-settings-configuration.md).
+
+If you created the Next.js app, replace its starter page before you deploy. The home page that `create-next-app` creates has a **Deploy Now** button for another hosting provider. Replace the contents of `app/page.tsx` with the following code, or with your own page. If you chose a `src` directory, the file is `src/app/page.tsx`.
+
+```tsx
+export default function Home() {
+  return (
+    <main>
+      <h1>My app</h1>
+      <p>Deployed with Amplify.</p>
+    </main>
+  )
+}
+```
 
 **Note**  
 This tutorial uses the `aws amplifygen3` commands. The `npm create amplify` and `npx ampx sandbox` commands are for Amplify Gen 2, not for AWS Amplify.
@@ -53,7 +66,7 @@ aws amplifygen3 deploy
 
 The first deploy creates the app in your AWS account. The build runs in the cloud, from the `deploy` section of `amplify.jsonc`. Amplify doesn’t upload your local `node_modules` folder. When the deploy finishes, you should see your preview URL, such as `https://preview-xxxx--my-app.amplify.app`, where `xxxx` is the preview ID that Amplify assigns. Open the URL to see your website.
 
-For Nuxt, Astro, and SvelteKit, `deploy` offers to install the framework adapter that the build needs. For the setup, see the page for your framework in [Frameworks](server-side-rendering-amplify.md).
+For Nuxt, Astro, and SvelteKit, `deploy` offers to install the framework adapter that the build needs. For the setup, see the page for your framework in [Frameworks](frameworks.md).
 
 ## Step 3: Deploy to production
 <a name="quickstart-production"></a>
@@ -84,7 +97,7 @@ The `app delete` command doesn’t delete integrations. To delete one, run `aws 
 
 ## Next steps
 <a name="quickstart-next-steps"></a>
-+ Deploy a framework app. See [Tutorial: Deploy a Next.js app](getting-started-next.md), or [Frameworks](server-side-rendering-amplify.md) for Nuxt, Astro, and SvelteKit.
++ Deploy a framework app. See [Tutorial: Deploy a Next.js app](getting-started-next.md), or [Frameworks](frameworks.md) for Nuxt, Astro, and SvelteKit.
 +  [Add an Amazon Bedrock integration](integrations-amazon-bedrock.md) to call an AI model from your app.
 + Add more [AWS service integrations](integrations.md) to your app.
 + Add a Postgres database and user sign-in. See [Tutorial: Create a full-stack app](getting-started-tutorial-fullstack.md).

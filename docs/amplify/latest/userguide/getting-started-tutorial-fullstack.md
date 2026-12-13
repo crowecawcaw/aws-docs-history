@@ -8,9 +8,9 @@ In this tutorial, you build a notes app with Next.js and an AWS Amplify backend.
 <a name="_prerequisites"></a>
 
 You need the following:
-+ AWS credentials for your AWS account, and permissions for Amplify. To check your credentials, run `aws sts get-caller-identity`. If the command fails, sign in with `aws sso login` or `aws configure`. For the permissions, see [Give your account permissions](security_iam_id-based-policy-examples.md#setup-permissions).
 + The latest version of the AWS Command Line Interface (AWS CLI) v2, which includes the `aws amplifygen3` subcommand. To check, run `aws amplifygen3 help`. If the command isn’t found, install or update the AWS CLI by following [Installing or updating to the latest version of the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) in the *AWS CLI User Guide*.
-+ Node.js 22.12 or later, and npm 10 or later. To check, run `node --version` and `npm --version`.
++ AWS credentials for your AWS account, and permissions for Amplify. To sign in, run `aws login`. It opens your browser and signs the AWS CLI in with your AWS Management Console credentials. If you use IAM Identity Center, run `aws sso login` instead. To check your credentials, run `aws sts get-caller-identity`. For more information, see [Getting started with the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html) in the *AWS CLI User Guide*. For the permissions, see [Give your account permissions](security_iam_id-based-policy-examples.md#setup-permissions).
++ Node.js 24 or later. We recommend the latest long-term support release. To check, run `node --version`.
 + Docker or Finch, running, to run the backend on your computer. To check Docker, run `docker info`. For more information, see [Docker and Finch](backend-local-runtimes.md).
 
 ## Step 1: Set up your app

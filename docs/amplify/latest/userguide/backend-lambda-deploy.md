@@ -30,7 +30,7 @@ Resources:
     Properties:
       CodeUri: notes-report/
       Handler: index.handler
-      Runtime: nodejs22.x
+      Runtime: nodejs24.x
       Architectures: [arm64]
       Timeout: 15
       Environment:

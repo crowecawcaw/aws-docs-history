@@ -214,7 +214,7 @@ To create the policy with the AWS CLI, complete the following steps:
      --policy-arn arn:aws:iam::account-id:policy/AmplifyGen3ServiceAccess
    ```
 
-   If you sign in with a role, such as through AWS IAM Identity Center with `aws sso login`, run the following AWS CLI command. Replace `role-name` with the name of the role.
+   If you sign in with a role, such as through federation with `aws login` or through AWS IAM Identity Center with `aws sso login`, run the following AWS CLI command, replacing `role-name` with the name of the role:
 
    ```bash
    aws iam attach-role-policy \

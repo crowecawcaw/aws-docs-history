@@ -8,20 +8,12 @@
 <a name="ai-agents-prerequisites"></a>
 
 Before you start, make sure that you have the following:
-+ AWS credentials for your AWS account
-+ Node.js 22.12 or later, and npm 10 or later
 + The latest version of the AWS Command Line Interface (AWS CLI) v2
++ AWS credentials for your AWS account
++ Node.js 24 or later. We recommend the latest long-term support release.
 + Permissions for Amplify
 
 For how to set up each item and give your account permissions, see [Tutorial: Deploy a website](getting-started.md).
-
-To check your AWS credentials, run the following AWS CLI command:
-
-```bash
-aws sts get-caller-identity
-```
-
-If the command prints your account ID and Amazon Resource Name (ARN), your credentials are valid. If it fails, your credentials are missing or expired. Sign in again, as described in [Tutorial: Deploy a website](getting-started.md).
 
 ## Step 1: Install the AWS CLI
 <a name="ai-agents-install-cli"></a>
@@ -38,7 +30,26 @@ aws amplifygen3 help
 
 You should see a list of commands that includes `create` and `deploy`.
 
-## Step 2: Install the Amplify skill
+## Step 2: Sign in to the AWS CLI
+<a name="ai-agents-sign-in"></a>
+
+Sign in to the AWS CLI with your AWS Management Console credentials. The `aws login` command opens your browser to sign you in. If you use IAM Identity Center, run `aws sso login` instead. Your agent uses the credentials that these commands give the AWS CLI. For more information, see [Getting started with the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html) in the *AWS CLI User Guide*.
+
+Run the following AWS CLI command to sign in:
+
+```bash
+aws login
+```
+
+To check your AWS credentials, run the following AWS CLI command:
+
+```bash
+aws sts get-caller-identity
+```
+
+If the command prints your account ID and Amazon Resource Name (ARN), your credentials are valid. If it fails, your credentials are missing or expired. Run `aws login`, or `aws sso login` for IAM Identity Center, and check again.
+
+## Step 3: Install the Amplify skill
 <a name="ai-agents-install-skill"></a>
 
 Run the following AWS Agent Toolkit command to install the skill:
@@ -49,7 +60,7 @@ aws agent-toolkit add-skill --skill-name aws-amplify
 
 After you install the skill, restart your agent.
 
-## Step 3: Ask your agent to deploy your app
+## Step 4: Ask your agent to deploy your app
 <a name="ai-agents-deploy"></a>
 
 In your app folder, give your agent a prompt such as the following:
@@ -84,7 +95,7 @@ The agent runs Amplify CLI commands such as the following:
 
 To avoid keeping resources that you don’t need, delete the app when you finish. For the commands, see [Clean up](#ai-agents-clean-up).
 
-## Step 4: Ask your agent to add a backend
+## Step 5: Ask your agent to add a backend
 <a name="ai-agents-add-backend"></a>
 
 If your app needs a database, or users who sign up and sign in, your agent can add a backend. A backend has three parts: Database, Auth, and Data API. Auth is authentication, authorization, and user management, built into your backend.
@@ -196,7 +207,7 @@ The following table lists Amplify CLI commands that you or your agent can use.
 |  `aws amplifygen3 domain add www.example.com --env production`  | Add a custom domain to an environment | 
 |  `aws amplifygen3 logs get`  | Get your app’s runtime logs | 
 
-For every command and option, see the [CLI reference](aws-cli-support-chapter.md). For the frameworks that Amplify supports, see [Frameworks](server-side-rendering-amplify.md).
+For every command and option, see the [CLI reference](aws-cli-support-chapter.md). For the frameworks that Amplify supports, see [Frameworks](frameworks.md).
 
 ## Clean up
 <a name="ai-agents-clean-up"></a>
