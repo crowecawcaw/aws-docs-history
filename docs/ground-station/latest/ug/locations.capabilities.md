@@ -10,28 +10,34 @@ Currently, all sites support the following capabilities:
  Each row in the following table indicates an independent communication path, unless otherwise indicated. Duplicate rows exist to reflect our multi-channel capabilities that allow multiple communication paths to be used concurrently. 
 
 
-| Capability Type | Frequency Range | Bandwidth Range | Polarization | Common Name | Notes | 
-| --- |--- |--- |--- |--- |--- |
-| antenna-downlink | 7750 - 8500 MHz | 50 - 400 MHz | RHCP | X-band wideband downlink |  This capability requires the use of the [AWS Ground Station Agent](https://docs.aws.amazon.com/ground-station/latest/gs-agent-ug). <br /> This capability is not supported in Alaska 1 or Punta Arenas 1. <br /> The aggregate bandwidth must not exceed 400MHz per polarization at each location. <br /> All utilized frequency ranges must be non-overlapping.  | 
-| antenna-downlink | 7750 - 8500 MHz | 50 - 400 MHz | RHCP | 
-| antenna-downlink | 7750 - 8500 MHz | 50 - 400 MHz | RHCP | 
-| antenna-downlink | 7750 - 8500 MHz | 50 - 400 MHz | RHCP | 
-| antenna-downlink | 7750 - 8500 MHz | 50 - 400 MHz | RHCP | 
-| antenna-downlink | 7750 - 8500 MHz | 50 - 400 MHz | LHCP | 
-| antenna-downlink | 7750 - 8500 MHz | 50 - 400 MHz | LHCP | 
-| antenna-downlink | 7750 - 8500 MHz | 50 - 400 MHz | LHCP | 
-| antenna-downlink | 7750 - 8500 MHz | 50 - 400 MHz | LHCP | 
-| antenna-downlink | 7750 - 8500 MHz | 50 - 400 MHz | LHCP | 
-| antenna-downlink | 2200 - 2290 MHz | Up to 40 MHz | RHCP | S-band downlink | Only one polarization can be used at a time | 
-| antenna-downlink | 2200 - 2290 MHz | Up to 40 MHz | LHCP | 
-| antenna-downlink | 7750 - 8500 MHz | Up to 40 MHz | RHCP | X-band narrowband downlink | Only one polarization can be used at a time | 
-| antenna-downlink | 7750 - 8500 MHz | Up to 40 MHz | LHCP | 
-| antenna-uplink | 2025 - 2110 MHz | Up to 40 MHz | RHCP | S-band uplink | Only one polarization can be used at a time<br />EIRP 20-50 dBW | 
-| antenna-uplink | 2025 - 2110 MHz | Up to 40 MHz | LHCP | 
-| antenna-uplink-echo | 2025 - 2110 MHz | 2 MHz | RHCP | Uplink echo | Matches antenna-uplink restrictions | 
-| antenna-uplink-echo | 2025 - 2110 MHz | 2 MHz | LHCP | 
-| antenna-downlink-demod-decode | 7750 - 8500 MHz | Up to 500 MHz | RHCP | X-band demodulated and decoded downlink |  | 
-| antenna-downlink-demod-decode | 7750 - 8500 MHz | Up to 500 MHz | LHCP |  | 
-| tracking | N/A | N/A | N/A | N/A | Support for auto-tracking and program tracking | 
+<table>
+<thead>
+  <tr><th>Capability Type</th><th>Frequency Range</th><th>Bandwidth Range</th><th>Polarization</th><th>Common Name</th><th>Notes</th></tr>
+</thead>
+<tbody>
+  <tr><td>antenna-downlink</td><td>7750 - 8500 MHz</td><td>50 - 400 MHz</td><td>RHCP</td><td rowspan="10">X-band wideband downlink</td><td rowspan="10"> This capability requires the use of the <a href="https://docs.aws.amazon.com/ground-station/latest/gs-agent-ug">AWS Ground Station Agent</a>. <br /> This capability is not supported in Alaska 1 or Punta Arenas 1. <br /> The aggregate bandwidth must not exceed 400MHz per polarization at each location. <br /> All utilized frequency ranges must be non-overlapping. </td></tr>
+  <tr><td>antenna-downlink</td><td>7750 - 8500 MHz</td><td>50 - 400 MHz</td><td>RHCP</td></tr>
+  <tr><td>antenna-downlink</td><td>7750 - 8500 MHz</td><td>50 - 400 MHz</td><td>RHCP</td></tr>
+  <tr><td>antenna-downlink</td><td>7750 - 8500 MHz</td><td>50 - 400 MHz</td><td>RHCP</td></tr>
+  <tr><td>antenna-downlink</td><td>7750 - 8500 MHz</td><td>50 - 400 MHz</td><td>RHCP</td></tr>
+  <tr><td>antenna-downlink</td><td>7750 - 8500 MHz</td><td>50 - 400 MHz</td><td>LHCP</td></tr>
+  <tr><td>antenna-downlink</td><td>7750 - 8500 MHz</td><td>50 - 400 MHz</td><td>LHCP</td></tr>
+  <tr><td>antenna-downlink</td><td>7750 - 8500 MHz</td><td>50 - 400 MHz</td><td>LHCP</td></tr>
+  <tr><td>antenna-downlink</td><td>7750 - 8500 MHz</td><td>50 - 400 MHz</td><td>LHCP</td></tr>
+  <tr><td>antenna-downlink</td><td>7750 - 8500 MHz</td><td>50 - 400 MHz</td><td>LHCP</td></tr>
+  <tr><td>antenna-downlink</td><td>2200 - 2290 MHz</td><td>Up to 40 MHz</td><td>RHCP</td><td rowspan="2">S-band downlink</td><td rowspan="2">Only one polarization can be used at a time</td></tr>
+  <tr><td>antenna-downlink</td><td>2200 - 2290 MHz</td><td>Up to 40 MHz</td><td>LHCP</td></tr>
+  <tr><td>antenna-downlink</td><td>7750 - 8500 MHz</td><td>Up to 40 MHz</td><td>RHCP</td><td rowspan="2">X-band narrowband downlink</td><td rowspan="2">Only one polarization can be used at a time</td></tr>
+  <tr><td>antenna-downlink</td><td>7750 - 8500 MHz</td><td>Up to 40 MHz</td><td>LHCP</td></tr>
+  <tr><td>antenna-uplink</td><td>2025 - 2110 MHz</td><td>Up to 40 MHz</td><td>RHCP</td><td rowspan="2">S-band uplink</td><td rowspan="2">Only one polarization can be used at a time<br />EIRP 20-50 dBW</td></tr>
+  <tr><td>antenna-uplink</td><td>2025 - 2110 MHz</td><td>Up to 40 MHz</td><td>LHCP</td></tr>
+  <tr><td>antenna-uplink-echo</td><td>2025 - 2110 MHz</td><td>2 MHz</td><td>RHCP</td><td rowspan="2">Uplink echo</td><td rowspan="2">Matches antenna-uplink restrictions</td></tr>
+  <tr><td>antenna-uplink-echo</td><td>2025 - 2110 MHz</td><td>2 MHz</td><td>LHCP</td></tr>
+  <tr><td>antenna-downlink-demod-decode</td><td>7750 - 8500 MHz</td><td>Up to 500 MHz</td><td>RHCP</td><td rowspan="2">X-band demodulated and decoded downlink</td><td></td></tr>
+  <tr><td>antenna-downlink-demod-decode</td><td>7750 - 8500 MHz</td><td>Up to 500 MHz</td><td>LHCP</td><td></td></tr>
+  <tr><td>tracking</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>Support for auto-tracking and program tracking</td></tr>
+</tbody>
+</table>
+
 
 \* RHCP = right-handed circular polarization, and LHCP = left-handed circular polarization. For more information on polarization, see [Circular polarization](https://en.wikipedia.org/wiki/Circular_polarization).
