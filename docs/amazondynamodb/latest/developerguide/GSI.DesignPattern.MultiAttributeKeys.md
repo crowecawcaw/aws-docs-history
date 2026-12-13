@@ -144,7 +144,7 @@ Before you begin, make sure you have:
   + `dynamodb:BatchWriteItem`
 
 **Note**  
-**Security Note:** For production use, create a custom IAM policy with only the permissions you need. For this tutorial, you can use the AWS managed policy `AmazonDynamoDBFullAccessV2`.
+**Security Note:** For production use, create a custom IAM policy with only the permissions you need. For this tutorial, you can use the AWS managed policy `AmazonDynamoDBFullAccess_v2`.
 
 ### Development Environment
 <a name="GSI.DesignPattern.MultiAttributeKeys.Prerequisites.DevEnvironment"></a>

@@ -17,12 +17,12 @@ When you use the AWS Management Console to create a new table, Amazon DynamoDB a
 ## Before you begin: Granting user permissions for DynamoDB auto scaling
 <a name="AutoScaling.Permissions"></a>
 
-In AWS Identity and Access Management (IAM), the AWS managed policy `DynamoDBFullAccess` provides the required permissions for using the DynamoDB console. However, for DynamoDB auto scaling, users require additional permissions. 
+In AWS Identity and Access Management (IAM), the AWS managed policy `AmazonDynamoDBFullAccess_v2` provides the permissions required to use the DynamoDB console, including DynamoDB auto scaling.
 
 **Important**  
- To delete an auto scaling-enabled table, `application-autoscaling:*` permissions are required. The AWS managed policy `DynamoDBFullAccess` includes such permissions.
+To delete a table that has auto scaling enabled, you need permissions to deregister its scalable targets and delete its scaling policies in Application Auto Scaling. To grant these permissions, attach the AWS managed policy `AmazonDynamoDBFullAccess_v2`, or create a customer managed policy that grants only `application-autoscaling:DeregisterScalableTarget` and `application-autoscaling:DeleteScalingPolicy`.
 
-To set up a user for DynamoDB console access and DynamoDB auto scaling, create a role and add the **AmazonDynamoDBFullAccess** policy to that role. Then assign the role to a user.
+To set up a user for DynamoDB console access and DynamoDB auto scaling, create a role and add the `AmazonDynamoDBFullAccess_v2` policy to that role. Then assign the role to a user.
 
 ## Creating a new table with auto scaling enabled
 <a name="AutoScaling.Console.NewTable"></a>

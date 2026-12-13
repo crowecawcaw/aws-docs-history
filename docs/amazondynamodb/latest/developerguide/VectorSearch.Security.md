@@ -7,6 +7,8 @@ IAM policies control access to vector index operations. The following permission
 + **Searching a vector index** – Requires `dynamodb:SearchVectors` permission on the index resource. The resource ARN format is `arn:aws:dynamodb:{{region}}:{{account-id}}:table/{{table-name}}/index/{{index-name}}`.
 + **Writing items with vectors** – Uses the same permissions as standard write operations (`dynamodb:PutItem`, `dynamodb:UpdateItem`). No additional permissions are required for the vector data itself.
 
+With a table resource-based policy, you can also grant `dynamodb:SearchVectors` on a vector index, including to principals in other AWS accounts. For cross-account access, specify the table ARN in the `TableName` parameter when calling `SearchVectors`. For more information about the API operations that support resource-based policies and cross-account access, see [DynamoDB API operations supported by resource-based policies](rbac-iam-actions.md).
+
 **FGAC condition keys don't apply to SearchVectors**  
 You can't use Amazon DynamoDB fine-grained access control (FGAC) with the `SearchVectors` API. The `dynamodb:` IAM condition context keys that enforce FGAC — such as `dynamodb:LeadingKeys`, `dynamodb:Attributes`, and `dynamodb:Select` — have no effect on `SearchVectors`. This means you can't use them to restrict which items or attributes you can search. Instead, control access at the index level by granting the `dynamodb:SearchVectors` action on the index resource ARN.
 

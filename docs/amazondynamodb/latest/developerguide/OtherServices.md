@@ -4,6 +4,8 @@
 
 Amazon DynamoDB is integrated with other AWS services, letting you automate repeating tasks or build applications that span multiple services. 
 
+To help AI agents discover and query your tables through AWS Glue Data Catalog and AWS Context, see [Using DynamoDB with AWS Glue Data Catalog and AWS Context](ddb-glue-catalog-context.md).
+
 **Topics**
 + [Configuring AWS credentials using Amazon Cognito for DynamoDB](Cognito.Credentials.md)
 + [Integrating with Amazon Redshift](RedshiftforDynamoDB.md)

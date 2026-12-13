@@ -449,7 +449,7 @@ Using the [aws:TagKeys](https://docs.aws.amazon.com/IAM/latest/UserGuide/referen
 ------
 #### [ Using the AWS CLI ]
 
-1. Add a [customer managed policy](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html#customer-managed-policies) to a role which has the [AmazonDynamoDBFullAccess](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AmazonDynamoDBFullAccess.html) AWS managed policy attached to it, as shown in the following example.
+1. Add a [customer managed policy](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html#customer-managed-policies) to a role which has the [AmazonDynamoDBFullAccess\_v2](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AmazonDynamoDBFullAccess_v2.html) AWS managed policy attached to it, as shown in the following example.
 
 ------
 #### [ JSON ]
@@ -497,7 +497,7 @@ Using the [aws:TagKeys](https://docs.aws.amazon.com/IAM/latest/UserGuide/referen
 ------
 #### [ Using the AWS SDK for Python (Boto3) ]
 
-1. Add a [customer managed policy](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html#customer-managed-policies) to a role which has the [AmazonDynamoDBFullAccess](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AmazonDynamoDBFullAccess.html) AWS managed policy attached to it, as shown in the following example.
+1. Add a [customer managed policy](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html#customer-managed-policies) to a role which has the [AmazonDynamoDBFullAccess\_v2](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AmazonDynamoDBFullAccess_v2.html) AWS managed policy attached to it, as shown in the following example.
 
 ------
 #### [ JSON ]

@@ -9,6 +9,6 @@ You can use AWS-wide condition keys in your DynamoDB policies to express conditi
 In addition to the AWS-wide condition keys, DynamoDB has its own specific keys that you can use in conditions. For more information, see [Using IAM policy conditions for fine-grained access control](specifying-conditions.md).
 
 ## Related topics
-<a name="w2aac39c21c15c15b9"></a>
+<a name="w2aac37c21c15c15b9"></a>
 +  [Identity and Access Management for Amazon DynamoDB](security-iam.md)
 + [Using IAM policy conditions for fine-grained access control](specifying-conditions.md)

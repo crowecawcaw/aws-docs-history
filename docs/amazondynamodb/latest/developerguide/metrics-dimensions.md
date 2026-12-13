@@ -90,7 +90,7 @@ In the following list, each metric has a set of valid statistics that are applic
 + [WriteMaxOnDemandThroughputThrottleEvents](#WriteMaxOnDemandThroughputThrottleEvents)
 + [WriteProvisionedThroughputThrottleEvents](#WriteProvisionedThroughputThrottleEvents)
 + [WriteThrottleEvents](#WriteThrottleEvents)
-+ [Usage metrics](#w2aac41c15c13b7c11)
++ [Usage metrics](#w2aac39c15c13b7c11)
 + [FaultInjectionServiceInducedErrors](#FaultInjectionServiceInducedErrors)
 + [VectorSearchRequestBytes](#VectorSearchRequestBytes)
 + [VectorWriteRequestBytes](#VectorWriteRequestBytes)
@@ -777,19 +777,19 @@ Valid Statistics:
 + `SampleCount`
 
 ### Usage metrics
-<a name="w2aac41c15c13b7c11"></a>
+<a name="w2aac39c15c13b7c11"></a>
 
 Usage metrics in CloudWatch allow you to proactively manage usage by visualizing metrics in the CloudWatch console, creating custom dashboards, detecting changes in activity with CloudWatch anomaly detection, and configuring alarms that alert you when usage approaches a threshold.
 
 DynamoDB also integrates these usage metrics with Service Quotas. You can use CloudWatch to manage your account's use of your service quotas. For more information, see [ Visualizing your service quotas and setting alarms ](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Quotas-Visualize-Alarms.html)
 
 **Topics**<a name="ddb-usage-metrics.title"></a>
-+ [AccountProvisionedWriteCapacityUnits](#w2aac41c15c13b7c11b9)
-+ [AccountProvisionedReadCapacityUnits](#w2aac41c15c13b7c11c11)
-+ [TableCount](#w2aac41c15c13b7c11c13)
++ [AccountProvisionedWriteCapacityUnits](#w2aac39c15c13b7c11b9)
++ [AccountProvisionedReadCapacityUnits](#w2aac39c15c13b7c11c11)
++ [TableCount](#w2aac39c15c13b7c11c13)
 
 #### AccountProvisionedWriteCapacityUnits
-<a name="w2aac41c15c13b7c11b9"></a>
+<a name="w2aac39c15c13b7c11b9"></a>
 
 The sum of write capacity units provisioned for all tables and global secondary indexes of an account.
 
@@ -803,7 +803,7 @@ Valid Statistics:
 This metric is published at five-minute intervals. Therefore, if you rapidly adjust the provisioned write capacity units, this statistic might not reflect the true average.
 
 #### AccountProvisionedReadCapacityUnits
-<a name="w2aac41c15c13b7c11c11"></a>
+<a name="w2aac39c15c13b7c11c11"></a>
 
 The sum of read capacity units provisioned for all tables and global secondary indexes of an account.
 
@@ -817,7 +817,7 @@ Valid Statistics:
 This metric is published at five-minute intervals. Therefore, if you rapidly adjust the provisioned read capacity units, this statistic might not reflect the true average.
 
 #### TableCount
-<a name="w2aac41c15c13b7c11c13"></a>
+<a name="w2aac39c15c13b7c11c13"></a>
 
 The number of active tables of an account.
 
@@ -882,29 +882,29 @@ Valid Statistics:
 The metrics for DynamoDB are qualified by the values for the account, table name, global secondary index name, or operation. You can use the CloudWatch console to retrieve DynamoDB data along any of the dimensions in the table below.
 
 **Topics**<a name="available-metrics.title"></a>
-+ [DelegatedOperation](#w2aac41c15c13b9b7)
-+ [GlobalSecondaryIndexName](#w2aac41c15c13b9b9)
-+ [Operation](#w2aac41c15c13b9c11)
-+ [OperationType](#w2aac41c15c13b9c13)
-+ [Verb](#w2aac41c15c13b9c15)
-+ [ReceivingRegion](#w2aac41c15c13b9c17)
-+ [Source](#w2aac41c15c13b9c19)
-+ [StreamLabel](#w2aac41c15c13b9c21)
-+ [TableName](#w2aac41c15c13b9c23)
++ [DelegatedOperation](#w2aac39c15c13b9b7)
++ [GlobalSecondaryIndexName](#w2aac39c15c13b9b9)
++ [Operation](#w2aac39c15c13b9c11)
++ [OperationType](#w2aac39c15c13b9c13)
++ [Verb](#w2aac39c15c13b9c15)
++ [ReceivingRegion](#w2aac39c15c13b9c17)
++ [Source](#w2aac39c15c13b9c19)
++ [StreamLabel](#w2aac39c15c13b9c21)
++ [TableName](#w2aac39c15c13b9c23)
 
 ### DelegatedOperation
-<a name="w2aac41c15c13b9b7"></a>
+<a name="w2aac39c15c13b9b7"></a>
 
 This dimension limits the data to operations DynamoDB performs on your behalf. The following operations are captured:
 + Change data capture for Kinesis Data Streams.
 
 ### GlobalSecondaryIndexName
-<a name="w2aac41c15c13b9b9"></a>
+<a name="w2aac39c15c13b9b9"></a>
 
 This dimension limits the data to a global secondary index on a table. If you specify `GlobalSecondaryIndexName`, you must also specify `TableName`.
 
 ### Operation
-<a name="w2aac41c15c13b9c11"></a>
+<a name="w2aac39c15c13b9c11"></a>
 
 This dimension limits the data to one of the following DynamoDB operations:
 + `PutItem`
@@ -925,7 +925,7 @@ In addition, you can limit the data to the following Amazon DynamoDB Streams ope
 + `GetRecords`
 
 ### OperationType
-<a name="w2aac41c15c13b9c13"></a>
+<a name="w2aac39c15c13b9c13"></a>
 
 This dimension limits the data to one of the following operation types:
 + `Read`
@@ -934,7 +934,7 @@ This dimension limits the data to one of the following operation types:
 This dimension is emitted for `ExecuteTransaction` and `BatchExecuteStatement` requests.
 
 ### Verb
-<a name="w2aac41c15c13b9c15"></a>
+<a name="w2aac39c15c13b9c15"></a>
 
 This dimension limits the data to one of the following DynamoDB PartiQL verbs:
 + Insert: `PartiQLInsert`
@@ -945,12 +945,12 @@ This dimension limits the data to one of the following DynamoDB PartiQL verbs:
 This dimension is emitted for the `ExecuteStatement` operation.
 
 ### ReceivingRegion
-<a name="w2aac41c15c13b9c17"></a>
+<a name="w2aac39c15c13b9c17"></a>
 
 This dimension limits the data to a particular AWS region. It is used with metrics originating from replica tables within a DynamoDB global table.
 
 ### Source
-<a name="w2aac41c15c13b9c19"></a>
+<a name="w2aac39c15c13b9c19"></a>
 
 DynamoDB emits this dimension for the `ConsumedWriteCapacityUnits` metric and lets you distinguish what drives the write capacity consumption. It can have one of the following values:
 
@@ -963,11 +963,11 @@ Write capacity consumed by global table replication writes that DynamoDB applies
 Use this dimension to separate your own write consumption from global table replication consumption, for example when planning capacity.
 
 ### StreamLabel
-<a name="w2aac41c15c13b9c21"></a>
+<a name="w2aac39c15c13b9c21"></a>
 
 This dimension limits the data to a specific stream label. It is used with metrics originating from Amazon DynamoDB Streams `GetRecords` operations.
 
 ### TableName
-<a name="w2aac41c15c13b9c23"></a>
+<a name="w2aac39c15c13b9c23"></a>
 
 This dimension limits the data to a specific table. This value can be any table name in the current region and the current AWS account.

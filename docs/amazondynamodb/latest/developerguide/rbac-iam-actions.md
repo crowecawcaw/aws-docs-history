@@ -37,6 +37,7 @@ The following table lists the API-level support provided by [data plane](HowItWo
 |  [PutItem](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_PutItem.html)  | Yes | Yes | 
 |  [Query](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Query.html)  | Yes | Yes | 
 |  [Scan](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Scan.html)  | Yes | Yes | 
+|  [SearchVectors](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_SearchVectors.html)  | Yes | Yes | 
 |  [UpdateItem](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_UpdateItem.html)  | Yes | Yes | 
 |  [TransactGetItems](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_TransactGetItems.html)  | Yes | Yes | 
 |  [TransactWriteItems](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_TransactWriteItems.html)  | Yes | Yes | 

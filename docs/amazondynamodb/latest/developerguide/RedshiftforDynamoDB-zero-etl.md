@@ -58,7 +58,7 @@ After it is configured, you can analyze the DynamoDB data in Amazon Redshift usi
                }
            },
            {
-               "Sid": "StatementthatallowsAmazonRedshiftservicetoDescribeTableandExportTable",
+               "Sid": "StatementthatallowsAmazonRedshiftservicetoDescribeExport",
                "Effect": "Allow",
                "Principal": {
                    "Service": "redshift.amazonaws.com"

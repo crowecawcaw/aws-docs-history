@@ -12,6 +12,7 @@ DynamoDB also provides native vector search through vector indexes, so you can s
 + [Generative AI use cases for DynamoDB](#gen-ai-use-case-ddb)
 + [Vector search for RAG and agent memory](#gen-ai-vector-search)
 + [AI framework connectors for DynamoDB](gen-ai-framework-connectors.md)
++ [Using DynamoDB with AWS Glue Data Catalog and AWS Context](ddb-glue-catalog-context.md)
 + [Generative AI blogs for DynamoDB](#gen-ai-blogs)
 + [Leveraging DynamoDB Zero-ETL integration with OpenSearch Service](ddb-and-amazon-bedrock.md)
 

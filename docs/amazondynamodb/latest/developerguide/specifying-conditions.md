@@ -689,6 +689,6 @@ Note the following:
 + With `NumericEquals`, the value in the policy can be written as `12345` or `12345.0`. With `BinaryEquals`, the value must be the standard base64 encoding of the key bytes, including padding.
 
 ## Related topics
-<a name="w2aac39c21c15c11"></a>
+<a name="w2aac37c21c15c11"></a>
 +  [Identity and Access Management for Amazon DynamoDB](security-iam.md) 
 + [DynamoDB API permissions: Actions, resources, and conditions reference](api-permissions-reference.md)
