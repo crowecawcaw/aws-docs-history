@@ -5,6 +5,7 @@
 
 | Change | Date | 
 | --- | --- | 
+| Added u8inh-48tb.516xlarge and u7in-32tb.224xlarge to SAP NetWeaver and SAP HANA (supported only under RISE with SAP) | December 2026 | 
 | Added M8a and R8a to SAP NetWeaver | January 2026 | 
 | Added X8i to SAP NetWeaver and SAP HANA | January 2026 | 
 | Added Scale-Out (OLAP) support for u7inh-32tb.480xlarge | June 2025 | 

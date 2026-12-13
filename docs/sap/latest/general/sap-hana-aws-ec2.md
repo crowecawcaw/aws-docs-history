@@ -69,7 +69,9 @@ All current and previous generation Amazon EC2 instance types for SAP HANA can b
 | u7i-12tb.224xlarge | 896 | 12,288 | 1,254,030 | N/A | 100 | 60,000 | ✓ | Standard | ✓ | Standard | ✓ | 
 | u7in-16tb.224xlarge | 896 | 16,384 | 1,281,620 | N/A | 200 | 100,000 | ✓ | Standard | ✓ | Standard | ✓ | 
 | u7in-24tb.224xlarge | 896 | 24,576 | 1,225,150 | N/A | 200 | 100,000 | ✓ | Workload | ✓ | Workload | ✓ | 
-| u7inh-32tb.480xlarge | 1,920 | 32,768 | N/A | N/A | 200 | 160,000 | ✓ | Standard | ✓ | Standard | ✓ | 
+| u7in-32tb.224xlarge<sup>1</sup>  | 896 | 32,768 | N/A | N/A | 200 | 100,000 | ✓ | Workload | ✓ | Workload | ✗ | 
+| u7inh-32tb.480xlarge | 1,920 | 32,768 | N/A | 475,600 | 200 | 160,000 | ✓ | Standard | ✓ | Standard | ✓ | 
+| u8inh-48tb.516xlarge<sup>1</sup>  | 2,064 | 49,152 | N/A | 572,200 | 300 | 240,000 | ✓ | Standard | ✓ | Standard | ✗ | 
 | x1.16xlarge | 64 | 976 | 65,750 | N/A | 10 | 7,000 | ✓ | Standard | ✓ | Standard | ✗ | 
 | x1.32xlarge | 128 | 1,952 | 131,500 | N/A | 25 | 14,000 | ✓ | Standard | ✓ | Standard | ✗ | 
 | x1e.32xlarge | 128 | 3,904 | 131,500 | N/A | 25 | 14,000 | ✓ | Standard | ✓ | Workload | ✗ | 
@@ -85,6 +87,8 @@ All current and previous generation Amazon EC2 instance types for SAP HANA can b
 | x8i.48xlarge | 192 | 3172 | 413,376 | 71,800 | 75 | 60,000 | ✓ | Standard | ✓ | Standard | ✓ | 
 | x8i.64xlarge | 256 | 4096 | 551,220 | 95,733 | 80 | 70,000 | ✓ | Standard | ✓ | Standard | ✓ | 
 | x8i.96xlarge | 384 | 6144 | 733,800 | 143,600 | 100 | 80,000 | ✓ | Standard | ✓ | Standard | ✓ | 
+
+ <sup>1</sup> Supported only under RISE with SAP.
 
 ### SAP HANA OLTP and OLAP Scale-out
 <a name="scale-out-current"></a>
@@ -106,7 +110,7 @@ All current and previous generation Amazon EC2 instance types for SAP HANA can b
 | u7in-12tb.224xlarge | 896 | 12,288 | 1,254,030 | N/A | 100 | 60,000 | ✓ | Standard | 4 | ✓ | Standard | 8 | ✓ | 
 | u7in-16tb.224xlarge | 896 | 16,384 | 1,281,620 | N/A | 200 | 100,000 | ✓ | Standard | 4 | ✓ | Standard | 8 | ✓ | 
 | u7in-24tb.224xlarge | 896 | 24,576 | 1,225,150 | N/A | 200 | 100,000 | ✓ | Workload | 4 | ✓ | Workload | 8 | ✓ | 
-| u7inh-32tb.480xlarge | 1,920 | 32,768 | N/A | N/A | 200 | 160,000 | ✓ | Standard | 4 | ✓ | Workload | 8 | ✗ | 
+| u7inh-32tb.480xlarge | 1,920 | 32,768 | N/A | 475,600 | 200 | 160,000 | ✓ | Standard | 4 | ✓ | Workload | 8 | ✗ | 
 | x1.16xlarge | 64 | 976 | 65,750 | N/A | 10 | 7,000 | ✗ | N/A | N/A | ✓ | Standard | 7 | ✗ | 
 | x1.32xlarge | 128 | 1,952 | 131,500 | N/A | 25 | 14,000 | ✗ | N/A | N/A | ✓ | Standard | 25 | ✗ | 
 | x1e.32xlarge | 128 | 3,904 | 131,500 | N/A | 25 | 14,000 | ✗ | N/A | N/A | ✓ | Workload | 25 | ✗ | 

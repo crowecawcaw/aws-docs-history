@@ -298,7 +298,9 @@ Previous generation Amazon EC2 instances for SAP NetWeaver are fully supported a
 | u7i-12tb.224xlarge | 896 | 12,288 | 1,254,030 | N/A | 100 | 60,000 | 420,000 | 
 | u7in-16tb.224xlarge | 896 | 16,384 | 1,281,620 | N/A | 200 | 100,000 | 420,000 | 
 | u7in-24tb.224xlarge | 896 | 24,576 | 1,225,250 | N/A | 200 | 100,000 | 420,000 | 
-| u7inh-32tb.480xlarge | 1,920 | 32,768 | N/A | N/A | 200 | 160,000 | 840,000 | 
+| u7in-32tb.224xlarge<sup>1</sup>  | 896 | 32,768 | N/A | N/A | 200 | 100,000 | 560,000 | 
+| u7inh-32tb.480xlarge | 1,920 | 32,768 | N/A | 475,600 | 200 | 160,000 | 840,000 | 
+| u8inh-48tb.516xlarge<sup>1</sup>  | 2,064 | 49,152 | N/A | 572,200 | 300 | 240,000 | 1,200,000 | 
 | x1.16xlarge | 64 | 976 | 65,750 | N/A | 10 | 7,000 | 40,000 | 
 | x1.32xlarge | 128 | 1,952 | 131,500 | N/A | 25 | 14,000 | 80,000 | 
 | x1e.xlarge | 4 | 122 | 4,109 | N/A | Up to 10 | 500 | 3,700 | 
@@ -334,6 +336,7 @@ Previous generation Amazon EC2 instances for SAP NetWeaver are fully supported a
 | x8i.48xlarge | 192 | 3172 | 413,376 | 71,800 | 75 | 60,000 | 240,000 | 
 | x8i.64xlarge | 256 | 4096 | 551,220 | 95,733 | 80 | 70,000 | 320,000 | 
 | x8i.96xlarge | 384 | 6144 | 733,800 | 143,600 | 100 | 80,000 | 480,000 | 
+ <sup>1</sup> Supported only under RISE with SAP.
 
 
 | Instance type | vCPU | Memory (GiB) | SAPS | Network (Gbps) | Storage (Mbps) | Max IOPS | 
