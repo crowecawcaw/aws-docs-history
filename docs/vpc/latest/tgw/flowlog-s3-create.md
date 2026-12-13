@@ -14,7 +14,9 @@ After you have created and configured your Amazon S3 bucket, you can create flow
 
 1. Choose **Actions**, **Create flow log**.
 
-1. Configure the flow log settings. For more information, see [To configure flow log settings](#configure-flow-log).<a name="configure-flow-log"></a>
+1. Configure the flow log settings. For more information, see [To configure flow log settings](#configure-flow-log).
+
+<a name="configure-flow-log"></a>
 
 **To configure flow log settings using the console**
 
