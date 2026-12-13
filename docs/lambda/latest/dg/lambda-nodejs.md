@@ -4,7 +4,9 @@
 
 You can run JavaScript code with Node.js in AWS Lambda Event Functions. Lambda provides [runtimes](lambda-runtimes.md) for Node.js that run your code to process events. Your code runs in an environment that includes the AWS SDK for JavaScript, with credentials from an AWS Identity and Access Management (IAM) role that you manage. To learn more about the SDK versions included with the Node.js runtimes, see [Runtime-included SDK versions](#nodejs-sdk-included).
 
-Lambda supports the following Node.js runtimes.<a name="nodejs-supported-runtimes"></a>
+Lambda supports the following Node.js runtimes.
+
+<a name="nodejs-supported-runtimes"></a>
 
 
 | Name | Identifier | Operating system | Deprecation date | Block function create | Block function update | 

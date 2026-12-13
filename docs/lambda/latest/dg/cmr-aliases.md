@@ -255,7 +255,9 @@ To roll out a new runtime version, update the alias to point to that version. Fu
 **Prerequisites**
 + A new runtime version in the `ACTIVE` state.
 + An alias in the `ACTIVE` state.
-+ The `lambda:UpdateRuntimeAlias` permission.<a name="cmr-aliases-update-console"></a>
++ The `lambda:UpdateRuntimeAlias` permission.
+
+<a name="cmr-aliases-update-console"></a>
 
 **To update a runtime alias (console)**
 

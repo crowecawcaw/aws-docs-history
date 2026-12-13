@@ -4,7 +4,9 @@
 
 You can run Java code in AWS Lambda Event Functions. Lambda provides [runtimes](lambda-runtimes.md) for Java that run your code to process events. Your code runs in an Amazon Linux environment that includes AWS credentials from an AWS Identity and Access Management (IAM) role that you manage.
 
-Lambda supports the following Java runtimes.<a name="java-runtimes"></a>
+Lambda supports the following Java runtimes.
+
+<a name="java-runtimes"></a>
 
 
 | Name | Identifier | Operating system | Deprecation date | Block function create | Block function update | 

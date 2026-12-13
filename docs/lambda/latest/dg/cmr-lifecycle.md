@@ -25,7 +25,7 @@ You set the lifecycle in the `ReleaseLifecycle` object. It has the following pro
 
 | Property | Description | 
 | --- | --- | 
-| `ReleaseState` | The release state of the runtime or alias. Valid values:+  `PREVIEW` – The runtime is available for early testing and feedback. <br />+  `GA` – The runtime is ready for production use. <br />+  `DEPRECATED` – The runtime is deprecated. We recommend that consumers migrate to a supported runtime or alias.  | 
+| `ReleaseState` | The release state of the runtime or alias. Valid values:<br />+  `PREVIEW` – The runtime is available for early testing and feedback. <br />+  `GA` – The runtime is ready for production use. <br />+  `DEPRECATED` – The runtime is deprecated. We recommend that consumers migrate to a supported runtime or alias.  | 
 | `DeprecationDate` | The date when the runtime or alias becomes deprecated. On and after this date, Lambda returns the `ReleaseState` as `DEPRECATED`. | 
 | `FunctionCreateBlockDate` | The date when Lambda starts to block `CreateFunction` requests that use the runtime or alias. | 
 | `FunctionUpdateBlockDate` | The date when Lambda starts to block `UpdateFunctionCode` and `UpdateFunctionConfiguration` requests for functions that use the runtime or alias. | 

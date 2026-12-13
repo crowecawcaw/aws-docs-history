@@ -70,10 +70,10 @@ All `FunctionLifecycle` events include the following metadata fields: `capacityP
 | --- | --- | --- | --- | 
 | Function version is being activated. | INFO | A function version is added to the capacity provider and activation begins. |  + `minExecutionEnvironments`<br />+ `maxExecutionEnvironments` (only when configured)  | 
 | Function version is active. | INFO | The function version is active and ready to serve invocations. |  + `executionEnvironmentCount`  | 
-| Function version activation failed. | ERROR | The function version failed to activate. | + `stateReasonCode`Depending on the reason code, also `kmsKeyArn`, `subnetIds`, or `securityGroupIds`. For details, see [Capacity provider settings in failure events](#lambda-managed-instances-system-log-events-cp-config-fields). | 
+| Function version activation failed. | ERROR | The function version failed to activate. | + `stateReasonCode`<br />Depending on the reason code, also `kmsKeyArn`, `subnetIds`, or `securityGroupIds`. For details, see [Capacity provider settings in failure events](#lambda-managed-instances-system-log-events-cp-config-fields). | 
 | Function scaling configuration is being updated. | INFO | Lambda accepts an update to the function's scaling configuration and the update is in progress. |  + `previousMinExecutionEnvironments`<br />+ `previousMaxExecutionEnvironments` (only when configured)<br />+ `newMinExecutionEnvironments`<br />+ `newMaxExecutionEnvironments` (only when configured)  | 
 | Function scaling configuration updated. | INFO | The scaling configuration update completed. |  + `previousMinExecutionEnvironments`<br />+ `previousMaxExecutionEnvironments` (only when configured)<br />+ `newMinExecutionEnvironments`<br />+ `newMaxExecutionEnvironments` (only when configured)  | 
-| Function scaling configuration update failed. | ERROR | The scaling configuration update failed. | + `lastUpdateStatusReasonCode`Depending on the reason code, also `kmsKeyArn`, `subnetIds`, or `securityGroupIds`. For details, see [Capacity provider settings in failure events](#lambda-managed-instances-system-log-events-cp-config-fields). | 
+| Function scaling configuration update failed. | ERROR | The scaling configuration update failed. | + `lastUpdateStatusReasonCode`<br />Depending on the reason code, also `kmsKeyArn`, `subnetIds`, or `securityGroupIds`. For details, see [Capacity provider settings in failure events](#lambda-managed-instances-system-log-events-cp-config-fields). | 
 | Function version is being deactivated. | INFO | Lambda begins deactivating the function version. | None | 
 | Function version is deactivated. | INFO | The function version is fully deactivated. | None | 
 | Function version is being deleted. | INFO | Lambda begins removing the function version from the capacity provider. | None | 
@@ -164,7 +164,7 @@ All `InstanceLifecycle` events include the `capacityProviderArn` metadata field.
 | --- | --- | --- | --- | 
 | Launching instance | INFO | Lambda initiates an instance launch for the capacity provider. |  + `launchRequestId`<br />+ `instanceTypes`<br />+ `availabilityZones`  | 
 | Launched {{instance-type}} instance {{instance-id}} in {{availability-zone}} | INFO | An instance is running. |  + `instanceId`<br />+ `launchRequestId`<br />+ `instanceTypes`<br />+ `availabilityZones`  | 
-| Failed to launch {{instance-type}} instance in {{availability-zone}}: {{error-message}} | ERROR | An instance launch attempt failed. | + `launchRequestId`<br />+ `instanceTypes`<br />+ `availabilityZones`<br />+ `errorCode`For subnet errors, also `subnetIds`. For security group errors, also `securityGroupIds`. | 
+| Failed to launch {{instance-type}} instance in {{availability-zone}}: {{error-message}} | ERROR | An instance launch attempt failed. | + `launchRequestId`<br />+ `instanceTypes`<br />+ `availabilityZones`<br />+ `errorCode`<br />For subnet errors, also `subnetIds`. For security group errors, also `securityGroupIds`. | 
 | Terminating {{instance-id}} | INFO | Lambda begins terminating an instance. |  + `instanceId`<br />+ `instanceTypes`<br />+ `availabilityZones`  | 
 | Terminated {{instance-id}} | INFO | An instance is terminated. |  + `instanceId`<br />+ `instanceTypes`<br />+ `availabilityZones`  | 
 | Failed to terminate {{instance-id}}: {{error}} | ERROR | Lambda failed to terminate an instance. |  + `instanceId`<br />+ `errorCode`  | 
@@ -202,7 +202,7 @@ All `ExecutionEnvironmentLifecycle` events include the following metadata fields
 | Execution environment created. | INFO | The execution environment is created. | None | 
 | Execution environment is being terminated. | INFO | Lambda begins terminating an execution environment. | None | 
 | Execution environment terminated. | INFO | The execution environment terminated normally. | None | 
-| Execution environment failed. | ERROR | The execution environment failed or terminated abnormally. | + `reasonCode`For possible values, see [Execution environment failure reason codes](#lambda-managed-instances-system-log-events-reason-codes). | 
+| Execution environment failed. | ERROR | The execution environment failed or terminated abnormally. | + `reasonCode`<br />For possible values, see [Execution environment failure reason codes](#lambda-managed-instances-system-log-events-reason-codes). | 
 | Execution environment exceeded function's initialization timeout while initializing; replacement scheduled. | ERROR | The execution environment didn't finish initializing within the function's initialization timeout. Lambda replaces the execution environment. |  + `initElapsedTimeMs`<br />+ `initConfiguredTimeoutMs`  | 
 
 ### Execution environment failure reason codes
