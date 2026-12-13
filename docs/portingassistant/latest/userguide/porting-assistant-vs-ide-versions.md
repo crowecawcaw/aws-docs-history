@@ -16,7 +16,7 @@ AWS .NET Modernization Tools Porting Assistant (PA) for .NET, AWS App2Container 
 | 1.1.10 |  +  Fixes issue where multiple flashbars appear if short-term credentials are expired. <br />+  Fixes cascading task cancellations. <br />+  Fixes issue with duplicate logs.   | June 5, 2022 | 
 | 1.1.9 |  +  Adds option to allow Porting Assistant for .NET to look for credentials using the default SDK chain. <br />+  Adds session token field in Add Profile modal to allow for the creation of profiles with short-term credentials.   | April 15, 2022 | 
 | 1.1.8 |  + Fixes extension failure when closing and reopening solution in Visual Studio 2022.  | April 13, 2022 | 
-| 1.1.7 |  +  Adds code behind conversions for WebForms controls. <br />+  Upgrades to .NET 6 from .NET Core 3.1.  + Projects with duplicate references will no longer fail to port.  | April 4, 2022 | 
+| 1.1.7 |  +  Adds code behind conversions for WebForms controls. <br />+  Upgrades to .NET 6 from .NET Core 3.1.  <br />+ Projects with duplicate references will no longer fail to port.  | April 4, 2022 | 
 | 1.1.6 |  +  Fixes log uploader to update log file only when share is turned on.   | February 24, 2022 | 
 | 1.1.4 |  +  Adds support for using short-term credentials.   | January 14, 2022 | 
 | 1.1.3 |  +  Adds support for porting Web Forms applications to .NET Core.   | December 20, 2021 | 
