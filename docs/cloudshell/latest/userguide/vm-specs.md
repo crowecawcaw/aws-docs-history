@@ -115,7 +115,9 @@ Like the rest of the software that's pre-installed in your CloudShell environmen
 **Important**  
 You need to manually install your copy of AWS CLI in the home directory so that it's available the next time you start a CloudShell session. This installation is needed because files that are added to directories outside of `$HOME` are deleted after you finish a shell session. Also, after you install this copy of AWS CLI, it isn't automatically updated. In other words, it's your responsibility to manage updates and security patches.   
 To review changes between versions, see the [AWS CLI Change Log](https://github.com/aws/aws-cli/blob/v2/CHANGELOG.rst).  
-For more information about the AWS Shared Responsibility Model, see [Data protection in AWS CloudShell](data-protection.md).<a name="install-cli-software-proc"></a>
+For more information about the AWS Shared Responsibility Model, see [Data protection in AWS CloudShell](data-protection.md).
+
+<a name="install-cli-software-proc"></a>
 
 **To install AWS CLI**
 
@@ -159,7 +161,9 @@ Like the rest of the software that's pre-installed in your CloudShell environmen
 **Important**  
 You need to manually install your copy of AWS Tools for PowerShell in the home directory so that it's available the next time you start a CloudShell session. This installation is needed because files that are added to directories outside of `$HOME` are deleted after you finish a shell session. Also, after you install this copy of AWS Tools for PowerShell, it isn't automatically updated. In other words, it's your responsibility to manage updates and security patches.  
 To review changes between versions, see the [AWS Tools for PowerShell Change Log](https://github.com/aws/aws-tools-for-powershell/tree/main/changelogs).  
-For more information about the AWS Shared Responsibility Model, see [Data protection in AWS CloudShell](data-protection.md).<a name="install-powershell-tools-proc"></a>
+For more information about the AWS Shared Responsibility Model, see [Data protection in AWS CloudShell](data-protection.md).
+
+<a name="install-powershell-tools-proc"></a>
 
 **To install AWS Tools for PowerShell**
 

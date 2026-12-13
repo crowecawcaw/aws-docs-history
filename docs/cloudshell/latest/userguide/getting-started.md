@@ -165,7 +165,9 @@ The Download option isn't available when you launch CloudShell on the Console To
 **Note**  
 This option is not available for VPC environments.
 
-This step describes how to upload a file and then moving it to a new directory in your home directory.<a name="create-folder-upload-file"></a>
+This step describes how to upload a file and then moving it to a new directory in your home directory.
+
+<a name="create-folder-upload-file"></a>
 
 1. To check your current working directory, at the prompt enter the following command:
 
@@ -202,7 +204,9 @@ This step describes how to upload a file and then moving it to a new directory i
 ## Step 5: Remove a file from AWS CloudShell
 <a name="remove-files"></a>
 
-This step describes how to remove a file from AWS CloudShell.<a name="remove-files-proc"></a>
+This step describes how to remove a file from AWS CloudShell.
+
+<a name="remove-files-proc"></a>
 
 1. To remove a file from AWS CloudShell, use standard shell commands such as `rm` (remove).
 
@@ -222,7 +226,9 @@ Suppose that you stop using AWS CloudShell in a specific AWS Region. Then, the d
 ## Step 6: Create a home directory backup
 <a name="home-directory-backup"></a>
 
-This step describes how to create a home directory backup.<a name="home-directory-backup-proc"></a>
+This step describes how to create a home directory backup.
+
+<a name="home-directory-backup-proc"></a>
 
 1. **Create a backup file**
 

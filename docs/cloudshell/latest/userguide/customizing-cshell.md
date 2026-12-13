@@ -58,5 +58,7 @@ We recommend that you enable Safe Paste to catch potential security risks in scr
 ## Using tmux to session restore
 <a name="tmux_to_session_restore"></a>
 
-AWS CloudShell uses tmux to restore the sessions across single or multiple browser tabs. If you refresh the browser tabs, it resumes your session until the session becomes inactive. For more information, see [Session restore](welcome.md#session-restore).<a name="q-inline-suggestions-cloudshell"></a>
+AWS CloudShell uses tmux to restore the sessions across single or multiple browser tabs. If you refresh the browser tabs, it resumes your session until the session becomes inactive. For more information, see [Session restore](welcome.md#session-restore).
+
+<a name="q-inline-suggestions-cloudshell"></a>
 
