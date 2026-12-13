@@ -14,6 +14,7 @@ You define health check settings for your load balancer on a per target group ba
 + [Target group attributes](#target-group-attributes)
 + [Target group health](#target-group-health)
 + [Create a target group](create-target-group.md)
++ [Encrypt QUIC connection IDs](quic-cid-encryption.md)
 + [Update health settings](modify-target-group-health-settings.md)
 + [Configure health checks](target-group-health-checks.md)
 + [Edit target group attributes](edit-target-group-attributes.md)

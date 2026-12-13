@@ -10,7 +10,7 @@ If a target becomes unhealthy, the load balancer sends a TCP RST for packets rec
 
 If target groups don't have a healthy target in an enabled Availability Zone, we remove the IP address for the corresponding subnet from DNS so that requests cannot be routed to targets in that Availability Zone. If all targets fail health checks at the same time in all enabled Availability Zones, the load balancer fails open. Network Load Balancers will also fail open when you have an empty target group. The effect of the fail open is to allow traffic to all targets in all enabled Availability Zones, regardless of their health status.
 
-If a target group is configured with HTTPS health checks, its registered targets fail health checks if they support only TLS 1.3. These targets must support an earlier version of TLS, such as TLS 1.2.
+HTTPS health checks always use the `ELBSecurityPolicy-TLS13-1-0-2021-06` security policy, regardless of the security policy you select for your listeners. This policy supports Transport Layer Security (TLS) 1.0, 1.1, 1.2, and 1.3. A target passes the HTTPS health check as long as it supports one of these versions, including targets that support only TLS 1.3. For more information about the protocols and ciphers in this policy, see [Security policies for your Network Load Balancer](describe-ssl-policies.md).
 
 For HTTP or HTTPS health check requests, the host header contains the IP address of the load balancer node and the listener port, not the IP address of the target and the health check port.
 

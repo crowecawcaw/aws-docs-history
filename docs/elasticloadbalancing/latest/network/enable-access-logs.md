@@ -77,7 +77,9 @@ The following is an example policy. For the `Resource` elements, replace {{amzn-
 }
 ```
 
-------<a name="access-log-bucket-encryption"></a>
+------
+
+<a name="access-log-bucket-encryption"></a>
 
 **Encryption**
 

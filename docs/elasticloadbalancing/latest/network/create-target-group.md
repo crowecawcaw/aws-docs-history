@@ -14,6 +14,7 @@ You can add or remove targets from your target group at any time. For more infor
 + You must use an IPv6 target group with a dualstack load balancer.
 + You can't use an IPv4 target group with a UDP listener for a `dualstack` load balancer.
 + You can't use an IPv6 target group with QUIC or TCP\_QUIC protocols.
++ You can enable QUIC connection ID encryption only when you create a target group with the QUIC or TCP\_QUIC protocol, and you can't disable it afterward. The only way to remove it is to delete the target group. For more information, see [Encrypt QUIC connection IDs for your Network Load Balancer target groups](quic-cid-encryption.md).
 
 ------
 #### [ Console ]

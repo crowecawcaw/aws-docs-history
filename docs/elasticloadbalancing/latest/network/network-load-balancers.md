@@ -11,6 +11,7 @@ Network Load Balancers support connections from clients over VPC peering, AWS ma
 **Topics**
 + [Load balancer state](#load-balancer-state)
 + [IP address type](#ip-address-type)
++ [Network Load Balancer IP address management](#ip-address-management)
 + [Connection idle timeout](#connection-idle-timeout)
 + [Load balancer attributes](#load-balancer-attributes)
 + [Cross-zone load balancing](#cross-zone-load-balancing)
@@ -62,6 +63,26 @@ Clients can connect to the Network Load Balancer using both IPv4 addresses (for 
 + Access to your internal dualstack Network Load Balancer through the internet gateway is blocked to prevent unintended internet access. However, this does not prevent other internet access (for example, through peering, Transit Gateway, AWS Direct Connect, or Site-to-Site VPN).
 
 For more information, see [Update the IP address types for your Network Load Balancer](load-balancer-ip-address-type.md).
+
+## Network Load Balancer IP address management
+<a name="ip-address-management"></a>
+
+When you create an internet-facing Network Load Balancer, you can specify an Elastic IP address for each subnet. If you don't, Elastic Load Balancing allocates a public IPv4 address for the subnet from Amazon's pool of public IPv4 addresses. You can view these IP addresses in your AWS account by using the [describe-addresses](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-addresses.html) command or the **Elastic IPs** page in the Amazon EC2 console. Each IP address that Elastic Load Balancing allocates for a Network Load Balancer has a `ServiceManaged` value of `nlb`.
+
+Although these IP addresses appear in your account, Elastic Load Balancing manages them. You can't modify, disassociate, or release them.
+
+Elastic Load Balancing releases an IP address back to Amazon's pool when it is no longer in use, such as when you delete the Network Load Balancer or remove a subnet. If you add the subnet again, the Network Load Balancer receives a different IP address. To keep the same IP address, specify your own Elastic IP address for each subnet.
+
+AWS CloudTrail logs API calls related to these IP addresses, such as `AllocateAddress`. These calls are made by the Elastic Load Balancing service-linked role and are invoked by `elasticloadbalancing.amazonaws.com`.
+
+**Considerations**
++ Elastic IP addresses that you specify when you create the Network Load Balancer remain in your account, and you manage them.
++ Existing Network Load Balancers keep their current IP addresses, but these IP addresses don't appear in your account. If you add a subnet to an existing Network Load Balancer, the IP address for the new subnet appears in your account.
+
+**Note**  
+IP addresses that Elastic Load Balancing allocates for Network Load Balancers don't count against your account's Elastic IP address quota.
+
+For more information, see [Elastic IP addresses](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html) in the *Amazon EC2 User Guide*.
 
 ## Connection idle timeout
 <a name="connection-idle-timeout"></a>

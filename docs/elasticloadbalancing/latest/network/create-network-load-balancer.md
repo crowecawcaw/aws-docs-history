@@ -54,7 +54,7 @@ As part of creating a Network Load Balancer, you'll create the load balancer, at
 
       If you select multiple Availability Zones and ensure that you have registered targets in each selected zone, this increases the fault tolerance of your application.
 
-   1. With an internet-facing load balancer, you can select an Elastic IP address for each Availability Zone. This provides your load balancer with static IP addresses.
+   1. With an internet-facing load balancer, you can select an Elastic IP address for each Availability Zone. This provides your load balancer with static IP addresses. If you don't select an Elastic IP address, Elastic Load Balancing allocates one for you. For more information, see [Network Load Balancer IP address management](network-load-balancers.md#ip-address-management).
 
       With an internal load balancer, you can enter a private IPv4 address from the address range of each subnet or let AWS select one for you.
 
