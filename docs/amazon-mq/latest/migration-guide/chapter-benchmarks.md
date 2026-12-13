@@ -34,22 +34,21 @@ Configuration options:
 + **Protocol - **Openwire
 
 
-|  | Producers/Consumers | 
-| --- |--- |
-| Message size | Metrics | 25 | 50 | 100 | 
-| --- |--- |--- |--- |--- |
-| 1KB | TPS | 1849 | 3335 | 4665 | 
-| --- |--- |--- |--- |--- |
-| CPU% | 29% | 37% | 47% | 
-| --- |--- |--- |--- |
-| 5KB | TPS | 1672 | 2561 | 2970 | 
-| --- |--- |--- |--- |--- |
-| CPU% | 33% | 47% | 76% | 
-| --- |--- |--- |--- |
-| 10KB | TPS | 1586 | 1670 | 2268 | 
-| --- |--- |--- |--- |--- |
-| CPU% | 44% | 87% | 89% | 
-| --- |--- |--- |--- |
+<table>
+<thead>
+  <tr><th colspan="2"></th><th colspan="3">Producers/Consumers</th></tr>
+  <tr><th>Message size</th><th>Metrics</th><th>25</th><th>50</th><th>100</th></tr>
+</thead>
+<tbody>
+  <tr><td rowspan="2">1KB</td><th>TPS</th><td>1849</td><td>3335</td><td>4665</td></tr>
+  <tr><th>CPU%</th><td>29%</td><td>37%</td><td>47%</td></tr>
+  <tr><td rowspan="2">5KB</td><th>TPS</th><td>1672</td><td>2561</td><td>2970</td></tr>
+  <tr><th>CPU%</th><td>33%</td><td>47%</td><td>76%</td></tr>
+  <tr><td rowspan="2">10KB</td><th>TPS</th><td>1586</td><td>1670</td><td>2268</td></tr>
+  <tr><th>CPU%</th><td>44%</td><td>87%</td><td>89%</td></tr>
+</tbody>
+</table>
+
 
 ## `mq.m5.large`
 <a name="amazon-mq-broker-instance-mq.m5.large"></a>
@@ -62,22 +61,21 @@ Configuration options:
 + **Protocol - **Openwire
 
 
-|  | Producers/Consumers | 
-| --- |--- |
-| Message size | Metrics | 25 | 50 | 100 | 
-| --- |--- |--- |--- |--- |
-| 1KB | TPS | 2247 | 4041 | 7566 | 
-| --- |--- |--- |--- |--- |
-| CPU% | 26% | 32% | 48% | 
-| --- |--- |--- |--- |
-| 5KB | TPS | 1636 | 3205 | 4443 | 
-| --- |--- |--- |--- |--- |
-| CPU% | 37% | 63% | 58% | 
-| --- |--- |--- |--- |
-| 10KB | TPS | 1668 | 3104 | 3227 | 
-| --- |--- |--- |--- |--- |
-| CPU% | 40% | 53% | 86% | 
-| --- |--- |--- |--- |
+<table>
+<thead>
+  <tr><th colspan="2"></th><th colspan="3">Producers/Consumers</th></tr>
+  <tr><th>Message size</th><th>Metrics</th><th>25</th><th>50</th><th>100</th></tr>
+</thead>
+<tbody>
+  <tr><td rowspan="2">1KB</td><th>TPS</th><td>2247</td><td>4041</td><td>7566</td></tr>
+  <tr><th>CPU%</th><td>26%</td><td>32%</td><td>48%</td></tr>
+  <tr><td rowspan="2">5KB</td><th>TPS</th><td>1636</td><td>3205</td><td>4443</td></tr>
+  <tr><th>CPU%</th><td>37%</td><td>63%</td><td>58%</td></tr>
+  <tr><td rowspan="2">10KB</td><th>TPS</th><td>1668</td><td>3104</td><td>3227</td></tr>
+  <tr><th>CPU%</th><td>40%</td><td>53%</td><td>86%</td></tr>
+</tbody>
+</table>
+
 
 ## `mq.m5.xlarge`
 <a name="amazon-mq-broker-instance-mq.m5.xlarge"></a>
@@ -90,22 +88,21 @@ Configuration options:
 + **Protocol - **Openwire
 
 
-|  | Producers/Consumers | 
-| --- |--- |
-| Message size | Metrics | 25 | 50 | 100 | 
-| --- |--- |--- |--- |--- |
-| 1KB | TPS | 2255 | 3932 | 7453 | 
-| --- |--- |--- |--- |--- |
-| CPU% | 28% | 32% | 54% | 
-| --- |--- |--- |--- |
-| 5KB | TPS | 1766 | 3495 | 6215 | 
-| --- |--- |--- |--- |--- |
-| CPU% | 29% | 51% | 82% | 
-| --- |--- |--- |--- |
-| 10KB | TPS | 1641 | 3240 | 5613 | 
-| --- |--- |--- |--- |--- |
-| CPU% | 36% | 61% | 89% | 
-| --- |--- |--- |--- |
+<table>
+<thead>
+  <tr><th colspan="2"></th><th colspan="3">Producers/Consumers</th></tr>
+  <tr><th>Message size</th><th>Metrics</th><th>25</th><th>50</th><th>100</th></tr>
+</thead>
+<tbody>
+  <tr><td rowspan="2">1KB</td><th>TPS</th><td>2255</td><td>3932</td><td>7453</td></tr>
+  <tr><th>CPU%</th><td>28%</td><td>32%</td><td>54%</td></tr>
+  <tr><td rowspan="2">5KB</td><th>TPS</th><td>1766</td><td>3495</td><td>6215</td></tr>
+  <tr><th>CPU%</th><td>29%</td><td>51%</td><td>82%</td></tr>
+  <tr><td rowspan="2">10KB</td><th>TPS</th><td>1641</td><td>3240</td><td>5613</td></tr>
+  <tr><th>CPU%</th><td>36%</td><td>61%</td><td>89%</td></tr>
+</tbody>
+</table>
+
 
 ## `mq.m5.2xlarge`
 <a name="amazon-mq-broker-instance-mq.m5.2xlarge"></a>
@@ -118,22 +115,21 @@ Configuration options:
 + **Protocol - **Openwire
 
 
-|  | Producers/Consumers | 
-| --- |--- |
-| Message size | Metrics | 25 | 50 | 100 | 
-| --- |--- |--- |--- |--- |
-| 1KB | TPS | 2025 | 4089 | 8093 | 
-| --- |--- |--- |--- |--- |
-| CPU% | 12% | 18% | 35% | 
-| --- |--- |--- |--- |
-| 5KB | TPS | 1865 | 3736 | 6845 | 
-| --- |--- |--- |--- |--- |
-| CPU% | 15% | 27% | 54% | 
-| --- |--- |--- |--- |
-| 10KB | TPS | 1747 | 3511 | 7057 | 
-| --- |--- |--- |--- |--- |
-| CPU% | 18% | 36% | 67% | 
-| --- |--- |--- |--- |
+<table>
+<thead>
+  <tr><th colspan="2"></th><th colspan="3">Producers/Consumers</th></tr>
+  <tr><th>Message size</th><th>Metrics</th><th>25</th><th>50</th><th>100</th></tr>
+</thead>
+<tbody>
+  <tr><td rowspan="2">1KB</td><th>TPS</th><td>2025</td><td>4089</td><td>8093</td></tr>
+  <tr><th>CPU%</th><td>12%</td><td>18%</td><td>35%</td></tr>
+  <tr><td rowspan="2">5KB</td><th>TPS</th><td>1865</td><td>3736</td><td>6845</td></tr>
+  <tr><th>CPU%</th><td>15%</td><td>27%</td><td>54%</td></tr>
+  <tr><td rowspan="2">10KB</td><th>TPS</th><td>1747</td><td>3511</td><td>7057</td></tr>
+  <tr><th>CPU%</th><td>18%</td><td>36%</td><td>67%</td></tr>
+</tbody>
+</table>
+
 
 ## `mq.m5.4xlarge`
 <a name="amazon-mq-broker-instance-mq.m5.4xlarge"></a>
@@ -146,19 +142,17 @@ Configuration options:
 + **Protocol - **Openwire
 
 
-|  | Producers/Consumers | 
-| --- |--- |
-| Message size | Metrics | 25 | 50 | 100 | 
-| --- |--- |--- |--- |--- |
-| 1KB | TPS | 2094 | 4055 | 8153 | 
-| --- |--- |--- |--- |--- |
-| CPU% | 6% | 9% | 17% | 
-| --- |--- |--- |--- |
-| 5KB | TPS | 1742 | 3586 | 7158 | 
-| --- |--- |--- |--- |--- |
-| CPU% | 7% | 13% | 25% | 
-| --- |--- |--- |--- |
-| 10KB | TPS | 1733 | 3288 | 6671 | 
-| --- |--- |--- |--- |--- |
-| CPU% | 9% | 16% | 31% | 
-| --- |--- |--- |--- |
+<table>
+<thead>
+  <tr><th colspan="2"></th><th colspan="3">Producers/Consumers</th></tr>
+  <tr><th>Message size</th><th>Metrics</th><th>25</th><th>50</th><th>100</th></tr>
+</thead>
+<tbody>
+  <tr><td rowspan="2">1KB</td><th>TPS</th><td>2094</td><td>4055</td><td>8153</td></tr>
+  <tr><th>CPU%</th><td>6%</td><td>9%</td><td>17%</td></tr>
+  <tr><td rowspan="2">5KB</td><th>TPS</th><td>1742</td><td>3586</td><td>7158</td></tr>
+  <tr><th>CPU%</th><td>7%</td><td>13%</td><td>25%</td></tr>
+  <tr><td rowspan="2">10KB</td><th>TPS</th><td>1733</td><td>3288</td><td>6671</td></tr>
+  <tr><th>CPU%</th><td>9%</td><td>16%</td><td>31%</td></tr>
+</tbody>
+</table>

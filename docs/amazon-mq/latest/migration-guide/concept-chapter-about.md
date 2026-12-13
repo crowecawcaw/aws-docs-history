@@ -88,30 +88,25 @@ The following table shows the throughput of an `mq.m5.2xlarge` broker configured
 + **Protocol** – OpenWire
 
 
-|  | Producers/Consumers | 
-| --- |--- |
-| Message size | Metrics | 25 | 50 | 100 | 200 | 
-| --- |--- |--- |--- |--- |--- |
-| 1 KB | TPS | 2,250 | 4,300 | 8,467 | 16,334 | 
-| --- |--- |--- |--- |--- |--- |
-| CPU% | 8% | 15% | 27% | 58% | 
-| --- |--- |--- |--- |--- |
-| 5 KB | TPS | 2,067 | 3,834 | 7,150 | 14,516 | 
-| --- |--- |--- |--- |--- |--- |
-| CPU% | 10% | 17% | 30% | 63% | 
-| --- |--- |--- |--- |--- |
-| 10 KB | TPS | 1,900 | 3,467 | 7,083 | 11,334 | 
-| --- |--- |--- |--- |--- |--- |
-| CPU% | 15% | 24% | 48% | 80% | 
-| --- |--- |--- |--- |--- |
-| 50 KB | TPS | 1,592 | 2,917 | 4,500 | 4,917 | 
-| --- |--- |--- |--- |--- |--- |
-| CPU% | 30% | 52% | 83% | 92% | 
-| --- |--- |--- |--- |--- |
-| 100 KB | TPS | 1,250 | 2,184 | 2,513 | 2,770 | 
-| --- |--- |--- |--- |--- |--- |
-| CPU% | 42% | 72% | 85% | 92% | 
-| --- |--- |--- |--- |--- |
+<table>
+<thead>
+  <tr><th colspan="2"></th><th colspan="4">Producers/Consumers</th></tr>
+  <tr><th>Message size</th><th>Metrics</th><th>25</th><th>50</th><th>100</th><th>200</th></tr>
+</thead>
+<tbody>
+  <tr><td rowspan="2">1 KB</td><th>TPS</th><td>2,250</td><td>4,300</td><td>8,467</td><td>16,334</td></tr>
+  <tr><th>CPU%</th><td>8%</td><td>15%</td><td>27%</td><td>58%</td></tr>
+  <tr><td rowspan="2">5 KB</td><th>TPS</th><td>2,067</td><td>3,834</td><td>7,150</td><td>14,516</td></tr>
+  <tr><th>CPU%</th><td>10%</td><td>17%</td><td>30%</td><td>63%</td></tr>
+  <tr><td rowspan="2">10 KB</td><th>TPS</th><td>1,900</td><td>3,467</td><td>7,083</td><td>11,334</td></tr>
+  <tr><th>CPU%</th><td>15%</td><td>24%</td><td>48%</td><td>80%</td></tr>
+  <tr><td rowspan="2">50 KB</td><th>TPS</th><td>1,592</td><td>2,917</td><td>4,500</td><td>4,917</td></tr>
+  <tr><th>CPU%</th><td>30%</td><td>52%</td><td>83%</td><td>92%</td></tr>
+  <tr><td rowspan="2">100 KB</td><th>TPS</th><td>1,250</td><td>2,184</td><td>2,513</td><td>2,770</td></tr>
+  <tr><th>CPU%</th><td>42%</td><td>72%</td><td>85%</td><td>92%</td></tr>
+</tbody>
+</table>
+
 
 **Note**  
 Performance numbers can vary depending on multiple configuration parameters. For more information on Amazon MQ throughput measurements, see [Throughput Benchmarks](chapter-benchmarks.md).
