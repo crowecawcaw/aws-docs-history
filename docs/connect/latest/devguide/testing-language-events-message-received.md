@@ -4,6 +4,21 @@
 
 Observes when the system plays a prompt or send any voice response to the simulated customer. This event can match messages using different criteria.
 
+For voice tests, the system transcribes the prompts it hears in the transcription languages that you specify in the `TranscriptionLanguageCodes` parameter of the test case entry point (`EntryPoint.VoiceCallEntryPointParameters`). You can specify up to five language codes, such as `de-DE`. If you don't specify transcription languages, prompts are transcribed in US English (en-US).
+
+```json
+"EntryPoint": {
+    "Type": "VOICE_CALL",
+    "VoiceCallEntryPointParameters": {
+        "FlowId": "string",
+        "TranscriptionLanguageCodes": ["en-US", "de-DE", "fr-FR"] // Optional. Up to five language codes.
+    }
+}
+```
+
+**Note**  
+(Voice) When you specify more than one transcription language, the system automatically identifies the language of each prompt from those you specified. Specify only the languages your flow actually speaks. Extra languages can reduce identification accuracy.
+
 ## Parameters
 <a name="testing-language-events-message-received-parameters"></a>
 + Identifier - Unique identifier for the event (API need to specify this identifier in order for the UI to render properly)

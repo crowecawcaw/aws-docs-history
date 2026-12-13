@@ -106,3 +106,40 @@ Observes when an Agentic CX interaction completes successfully.
 ```
 
 After the observation matches, reference the context variables the interaction produced under `$.AgenticCX.ContextVariables.<key>`, and reference interaction metadata under `$.AgenticCX.metadata.<key>`.
+
+## Invoke AI agent tool
+<a name="testing-language-events-flow-action-completed-invoke-ai-agent-tool"></a>
+
+Observes when a tool call made by an AI agent completes successfully.
+
+### Parameters
+<a name="testing-language-events-flow-action-completed-invoke-ai-agent-tool-parameters"></a>
++ Identifier – Unique identifier for the event. The API must specify this identifier for the UI to render it properly.
++ Type – Must always be `FlowActionCompleted`.
++ Actor – Must always be `System`. This indicates that the event originates from the testing system.
++ Properties:
+  + ActionType – Must always be `InvokeAIAgentTool`
+  + ActionParameters:
+    + AgentArn – The ARN of the AI agent that calls the tool, including the AI agent version. For example, `arn:aws:wisdom:aa-example-1:111122223333:ai-agent/{{assistant-id}}/{{ai-agent-id}}:2`. The ARN takes one of these forms:
+      + A versioned ARN, which must exactly match the AI agent version that the flow invokes.
+      + An ARN that ends in `$LATEST` or has no version, which never matches a call from a numbered version.
+    + ToolName – The name of the tool that the AI agent calls. The name is case-sensitive.
+
+`ToolInput` isn't supported for this event. To check the tool input, use [Invoke AI agent tool](testing-language-events-flow-action-started.md#testing-language-events-flow-action-started-invoke-ai-agent-tool) in [Flow action started](testing-language-events-flow-action-started.md).
+
+```
+{
+    "Identifier": "unique identifier",
+    "Type": "FlowActionCompleted",
+    "Actor": "System",
+    "Properties": {
+        "ActionType": "InvokeAIAgentTool",
+        "ActionParameters": {
+            "AgentArn": "string",
+            "ToolName": "string"
+        }
+    }
+}
+```
+
+After the observation matches, reference the tool result under `$.Simulation.AIAgentTool.ResultData`, for example `$.Simulation.AIAgentTool.ResultData.status`.

@@ -547,3 +547,109 @@ Simulates dequeue and transfer failures.
     }
 }
 ```
+
+## InvokeAIAgentTool
+<a name="testing-language-actions-override-ai-agent-tool"></a>
+
+Override a tool that an AI agent calls by mocking the tool response. When a mock applies, the tool doesn't run, and the AI agent receives the mocked result or error instead. Only the mock response strategy is supported, and `DelaySeconds` isn't supported.
+
+Add the action to an observation that matches before the AI agent calls the tool, such as [Test initiated](testing-language-events-test-initiated.md). The `Usage` of that observation sets how many tool calls the mock applies to. For example, with `"Usage": { "Type": "Exactly", "Times": 1 }` the mock applies to one call, and later calls run the tool. If more than one mock matches a tool call, the mock that was added first applies.
+
+### Parameters
+<a name="testing-language-actions-override-ai-agent-tool-parameters"></a>
++ Identifier – Unique identifier for the action.
++ Type – Must be `OverrideSystemBehavior`.
++ Parameters:
+  + ActionType – Must be `OverrideSystemBehavior`.
+  + Behavior – Object defining the behavior to override.
+    + Type – Must be `FlowAction`.
+    + Properties:
+      + ActionType – Must be `InvokeAIAgentTool`.
+      + ActionParameters:
+        + AgentArn – The ARN of the AI agent that calls the tool, including the AI agent version. For example, `arn:aws:wisdom:aa-example-1:111122223333:ai-agent/{{assistant-id}}/{{ai-agent-id}}:2`. The ARN takes one of these forms:
+          + A versioned ARN, which must exactly match the AI agent version that the flow invokes.
+          + An ARN that ends in `$LATEST` or has no version, which never matches a call from a numbered version.
+        + ToolName – The name of the tool to override. The name is case-sensitive.
+        + ToolInput (Optional) – An array of conditions on the tool input. The mock applies only to tool calls that meet all conditions. For more information, see [Tool input conditions](testing-language-events-flow-action-started.md#testing-language-events-flow-action-started-invoke-ai-agent-tool-input).
+      + Strategy – Object defining the override strategy.
+        + Type – Must be `MockResponse`.
+        + Response – The mocked tool response. For the format, see the following examples.
++ Transitions:
+  + NextAction – The unique identifier for the next action.
+
+### Mock response strategy - Success
+<a name="testing-language-actions-override-ai-agent-tool-mock-success"></a>
+
+Returns a mocked tool result to the AI agent without running the tool. `LoadedData` must be a string that contains serialized JSON, not a JSON object.
+
+```
+{
+    "Identifier": "ActionId",
+    "Type": "OverrideSystemBehavior",
+    "Parameters": {
+        "ActionType": "OverrideSystemBehavior",
+        "Behavior": {
+            "Type": "FlowAction",
+            "Properties": {
+                "ActionType": "InvokeAIAgentTool",
+                "ActionParameters": {
+                    "AgentArn": "string",
+                    "ToolName": "string",
+                    "ToolInput": [ // Optional. The mock applies only when all conditions are true.
+                        {
+                            "Namespace": "string",
+                            "Operator": "string",
+                            "Operand": "string"
+                        }
+                    ]
+                },
+                "Strategy": {
+                    "Type": "MockResponse",
+                    "Response": {
+                        "Type": "ExecutionResult",
+                        "ExecutionResult": {
+                            "LoadedData": "serialized JSON"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "Transitions": { "NextAction": "string" }
+}
+```
+
+### Mock response strategy - Error
+<a name="testing-language-actions-override-ai-agent-tool-mock-error"></a>
+
+Returns a mocked tool error to the AI agent without running the tool. `Value` is required and can be any non-empty string.
+
+```
+{
+    "Identifier": "ActionId",
+    "Type": "OverrideSystemBehavior",
+    "Parameters": {
+        "ActionType": "OverrideSystemBehavior",
+        "Behavior": {
+            "Type": "FlowAction",
+            "Properties": {
+                "ActionType": "InvokeAIAgentTool",
+                "ActionParameters": {
+                    "AgentArn": "string",
+                    "ToolName": "string"
+                },
+                "Strategy": {
+                    "Type": "MockResponse",
+                    "Response": {
+                        "Type": "Error",
+                        "Error": {
+                            "Value": "string"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "Transitions": { "NextAction": "string" }
+}
+```
