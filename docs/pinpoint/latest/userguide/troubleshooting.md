@@ -14,7 +14,9 @@ The following troubleshooting topics have been moved:
 [Troubleshooting the push channel](channels-push-troubleshooting.md)
 [Troubleshooting the email channel](channels-email-troubleshooting.md)
 
- Become familiar with troubleshooting information and possible solutions to help resolve issues when using Amazon Pinpoint.<a name="troubleshooting-logging"></a>
+ Become familiar with troubleshooting information and possible solutions to help resolve issues when using Amazon Pinpoint.
+
+<a name="troubleshooting-logging"></a>
 
 **Monitoring and logging**
 

@@ -218,7 +218,7 @@ In JSON, the custom attribute must be formatted at `"Attributes":{"Ride":["Bus"]
   <tr><td><code>Demographic.ModelVersion</code></td><td>The model version of the endpoint device.</td></tr>
   <tr><td><code>Demographic.Platform</code></td><td>The operating system on the endpoint device, such as <code>ios</code> or <code>android</code>.</td></tr>
   <tr><td><code>Demographic.PlatformVersion</code></td><td>The version of the operating system on the endpoint device.</td></tr>
-  <tr><td><code>Demographic.Timezone</code></td><td>The endpoint's time zone, as a <a href="https://en.wikipedia.org/wiki/List_of_tz_database_time_zones">tz database</a> value. For example, <code>America/Los_Angeles</code> for Pacific Time (North America).The following time zones are no longer supported and are automatically remapped to supported time zones. <p><b></b></p>
+  <tr><td><code>Demographic.Timezone</code></td><td>The endpoint's time zone, as a <a href="https://en.wikipedia.org/wiki/List_of_tz_database_time_zones">tz database</a> value. For example, <code>America/Los_Angeles</code> for Pacific Time (North America).The following time zones are no longer supported and are automatically remapped to supported time zones. 
 <table>
 <thead>
   <tr><th>Time zone</th><th>Remapped time zone</th></tr>
