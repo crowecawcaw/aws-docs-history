@@ -83,7 +83,9 @@ You can enable insights notifications for any insights enabled group from the **
  X-Ray insights notifications sends events to Amazon EventBridge, which does not currently support customer managed keys. For more information, see [Data protection in AWS X-Ray](xray-console-encryption.md).
 
 ## Insight overview
-<a name="xray-console-insights-overview"></a><a name="anomalous-service"></a>
+<a name="xray-console-insights-overview"></a>
+
+<a name="anomalous-service"></a>
 
 The overview page for an insight attempts to answer three key questions: 
 + What is the underlying issue?
@@ -95,6 +97,8 @@ The **Anomalous services** section shows a timeline for each service that illust
 The following example shows an increase in faults that caused an incident:
 
 ![Overview page of an X-Ray insight.](https://docs.aws.amazon.com/xray/latest/devguide/images/console-insights-overview.png)
+
+
 <a name="root-cause"></a>
 
 The **Root cause** section shows a trace map focused on the root cause service and the impacted path. You may hide the unaffected nodes by selecting the eye icon in the top right of the Root cause map. The root cause service is the farthest downstream node where X-Ray identified an anomaly. It can represent a service that you instrumented or an external service that your service called with an instrumented client. For example, if you call Amazon DynamoDB with an instrumented AWS SDK client, an increase in faults from DynamoDB results in an insight with DynamoDB as the root cause. 
@@ -102,6 +106,8 @@ The **Root cause** section shows a trace map focused on the root cause service a
 To further investigate the root cause, select **View root cause details** on the root cause graph. You can use the **Analytics** page to investigate the root cause and related messages. For more information, see [Interacting with the Analytics console](xray-console-analytics.md).
 
 ![Overview page of an X-Ray insight.](https://docs.aws.amazon.com/xray/latest/devguide/images/console-insights-root-cause.png)
+
+
 <a name="impact"></a>
 
 Faults that continue upstream in the map can impact multiple nodes and cause multiple anomalies. If a fault is passed all the way back to the user that made the request, the result is a *client fault*. This is a fault in the root node of the trace map. The **Impact** graph provides a timeline of the client experience for the entire group. This experience is calculated based on percentages of the following states: **Fault**, **Error**, **Throttle**, and **Okay**.
@@ -133,6 +139,8 @@ X-Ray reevaluates insights periodically until they are resolved, and records eac
 You can review incident events in the **Impact Timeline** on the **Inspect** page. By default the timeline displays the most impacted service until you choose a different service.
 
 ![Inspect page with impact timeline.](https://docs.aws.amazon.com/xray/latest/devguide/images/console-insights-inspect.png)
+
+
 <a name="impact-analysis"></a>
 
 To see a trace map and graphs for an event, choose it from the impact timeline. The trace map shows services in your application that are affected by the incident. Under **Impact analysis**, graphs show fault timelines for the selected node and for clients in the group.
