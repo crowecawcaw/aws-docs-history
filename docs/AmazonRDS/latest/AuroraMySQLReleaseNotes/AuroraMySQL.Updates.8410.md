@@ -1,7 +1,10 @@
 
 
 # Aurora MySQL 8.4.10
-<a name="8410"></a><a name="8.4.10"></a>
+
+<a name="8410"></a>
+
+<a name="8.4.10"></a>
 
 **Version:** 8.4.10
 

@@ -1,6 +1,7 @@
 
 
 # Aurora MySQL 8.4.7
+
 <a name="8.4.7"></a>
 
 **Version:** 8.4.7
@@ -24,7 +25,9 @@ For more information about patch releases and how to apply them, see [About patc
 + [Aurora MySQL 8.4.7, May 21, 2026](#AuroraMySQL.Updates.847.GA)
 
 ## Aurora MySQL 8.4.7.1, November 9, 2026
-<a name="AuroraMySQL.Updates.8471"></a><a name="8.4.7.1"></a>
+<a name="AuroraMySQL.Updates.8471"></a>
+
+<a name="8.4.7.1"></a>
 
 Starting with this patch, `@@aurora_version` returns a four-part version number (for example, `8.4.7.1`) instead of three parts (`8.4.7`). If your applications or scripts parse this value, update them to handle four parts.
 

@@ -5,7 +5,9 @@
 **Important**  
 Aurora MySQL version 2 reached the end of standard support on October 31, 2024. For more information, see [Preparing for Amazon Aurora MySQL-Compatible Edition version 2 end of standard support](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.MySQL57.EOL.html).
 
-The following are database engine updates for Amazon Aurora MySQL version 2.<a name="aurora_2x_updates"></a>
+The following are database engine updates for Amazon Aurora MySQL version 2.
+
+<a name="aurora_2x_updates"></a>
 + [Aurora MySQL database engine updates 2026-03-09 (version 2.12.6, compatible with MySQL 5.7.44) - RDS Extended Support version](AuroraMySQL.Updates.2126.md)
 + [Aurora MySQL database engine updates 2025-04-09 (version 2.12.5, compatible with MySQL 5.7.44) - RDS Extended Support version](AuroraMySQL.Updates.2125.md)
 + [Aurora MySQL database engine updates 2024-10-23 (version 2.12.4, compatible with MySQL 5.7.44) - RDS Extended Support version](AuroraMySQL.Updates.2124.md)

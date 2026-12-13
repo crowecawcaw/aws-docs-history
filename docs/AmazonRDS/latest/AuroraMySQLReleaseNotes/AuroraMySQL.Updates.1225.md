@@ -1,7 +1,10 @@
 
 
 # Aurora MySQL database engine updates 2021-06-03 (version 1.22.5) (Deprecated)
-<a name="1225"></a><a name="1.22.5"></a>
+
+<a name="1225"></a>
+
+<a name="1.22.5"></a>
 
  **Version:** 1.22.5 
 

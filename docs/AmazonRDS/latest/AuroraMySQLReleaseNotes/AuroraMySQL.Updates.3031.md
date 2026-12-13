@@ -1,7 +1,10 @@
 
 
 # Aurora MySQL database engine updates 2023-05-11 (version 3.03.1) (Deprecated)
-<a name="3.03.1"></a><a name="3.03.1"></a>
+
+<a name="3.03.1"></a>
+
+<a name="3.03.1"></a>
 
  **Version:** 3.03.1 
 

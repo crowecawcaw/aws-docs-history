@@ -1,6 +1,7 @@
 
 
 # Security vulnerabilities fixed in Aurora MySQL
+
 <a name="cve"></a>
 
  Common Vulnerabilities and Exposures (CVE) is a list of entries for publicly known cybersecurity vulnerabilities. Each entry contains an identification number, a description, and at least one public reference. 
