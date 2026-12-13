@@ -2,7 +2,7 @@
 
 # Decapsulate
 
-The following example shows an AWS CloudTrail log entry for the [Decapsulate](https://docs.aws.amazon.com/kms/latest/APIReference/API_Decapsulate.html) operation. The encapsulated shared secret passed in the request is omitted from the log entry.
+The log entry omits the encapsulated shared secret passed in the request. The following example shows an AWS CloudTrail log entry for the [Decapsulate](https://docs.aws.amazon.com/kms/latest/APIReference/API_Decapsulate.html) operation:
 
 ```json
 {
@@ -10,16 +10,16 @@ The following example shows an AWS CloudTrail log entry for the [Decapsulate](ht
     "userIdentity": {
         "type": "IAMUser",
         "principalId": "EX_PRINCIPAL_ID",
-        "arn": "arn:aws:iam::111122223333:user/Alice",
+        "arn": "arn:aws:iam::111122223333:user/Martha",
         "accountId": "111122223333",
         "accessKeyId": "EXAMPLE_KEY_ID",
-        "userName": "Alice"
+        "userName": "Martha"
     },
     "eventTime": "2026-10-18T19:10:44Z",
     "eventSource": "kms.amazonaws.com",
     "eventName": "Decapsulate",
     "awsRegion": "us-east-1",
-    "sourceIPAddress": "192.0.2.0",
+    "sourceIPAddress": "192.0.2.1",
     "userAgent": "aws-sdk-java/2.30.22 md/io#async md/http#AwsCommonRuntime ...",
     "requestParameters": {
         "keyId": "1234abcd-12ab-34cd-56ef-1234567890ab",
