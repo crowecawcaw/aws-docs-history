@@ -9,7 +9,9 @@ You can use AWS Cloud Map–specific condition keys in your IAM policies for som
 To specify an action, use the `servicediscovery` prefix followed by the API action name, for example, `servicediscovery:CreatePublicDnsNamespace` and `route53:CreateHostedZone`.
 
 ## Required permissions for AWS Cloud Map actions
-<a name="required-permissions-cloud-map"></a><a name="service-discovery-table"></a>
+<a name="required-permissions-cloud-map"></a>
+
+<a name="service-discovery-table"></a>
 
 [CreateHttpNamespace](https://docs.aws.amazon.com/cloud-map/latest/api/API_CreateHttpNamespace.html)  
 Required permissions (API action):  
