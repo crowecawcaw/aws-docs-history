@@ -11,7 +11,9 @@ These are the configurations AWS Managed Services (AMS) supports:
 + [Supported AWS services](supported-services.md).
 + Supported AWS Regions:
 
-  AMS operates in a subset of all AWS Regions; however, the AMS API/CLI runs out of the "USA East (N. Virginia)" Region only. If you run either the AMS change management API (`amscm`) or the AMS service knowledge management API (`amsskms)`, in a non-USA East Region, you must add `--region us-east-1` to the command.<a name="what-is-ams-regions-note"></a>
+  AMS operates in a subset of all AWS Regions; however, the AMS API/CLI runs out of the "USA East (N. Virginia)" Region only. If you run either the AMS change management API (`amscm`) or the AMS service knowledge management API (`amsskms)`, in a non-USA East Region, you must add `--region us-east-1` to the command.
+
+  <a name="what-is-ams-regions-note"></a>
   + US East (Virginia)
   + US West (N. California)
   + US West (Oregon)

@@ -7,7 +7,9 @@ End of support notice: On June 30, 2027, AWS will end support for AMS Advanced. 
 Use an SSH tunnel and an RDP client to connect to a Windows instance from your Linux computer.
 
 ------
-#### [ MALZ ]<a name="lin-to-win-malz-procedure"></a>
+#### [ MALZ ]
+
+<a name="lin-to-win-malz-procedure"></a>
 
 This procedure requires a Remote Desktop Connection client for Linux; the example uses Microsoft Remote Desktop (an open source UNIX client for connecting to Windows Remote Desktop Services). Rdesktop is an alternative.
 **Note**  
@@ -68,7 +70,9 @@ Before you begin:
    {{rdesktop 127.0.0.1:3389}}
    ```
 
-   A remote desktop window for the Windows instance appears on your Linux desktop.<a name="lin-to-win-malz-tip"></a>
+   A remote desktop window for the Windows instance appears on your Linux desktop.
+
+   <a name="lin-to-win-malz-tip"></a>
 **Tip**  
 If the remote desktop session fails to start, verify that network connectivity to the Windows instance from the SSH bastion is allowed on port 3389 from the shell in step 1 (replace `private_ip_address_of_windows_instance` appropriately):  
 
@@ -85,7 +89,9 @@ Success:
    ```
 
 ------
-#### [ SALZ ]<a name="lin-to-win-salz-procedure"></a>
+#### [ SALZ ]
+
+<a name="lin-to-win-salz-procedure"></a>
 
 This procedure for a single-account landing zone requires a Remote Desktop Connection client for Linux; the example uses Microsoft Remote Desktop (an open source UNIX client for connecting to Windows Remote Desktop Services). Rdesktop is an alternative.
 **Note**  
@@ -146,7 +152,9 @@ Before you begin:
    {{rdesktop 127.0.0.1:3389}}
    ```
 
-   A remote desktop window for the Windows instance appears on your Linux desktop.<a name="lin-to-win-salz-tip"></a>
+   A remote desktop window for the Windows instance appears on your Linux desktop.
+
+   <a name="lin-to-win-salz-tip"></a>
 **Tip**  
 If the remote desktop session fails to start, verify that network connectivity to the Windows instance from the SSH bastion is allowed on port 3389 from the shell in step 1 (replace `private_ip_address_of_windows_instance` appropriately):  
 
