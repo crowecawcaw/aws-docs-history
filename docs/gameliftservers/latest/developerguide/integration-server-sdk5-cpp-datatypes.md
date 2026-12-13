@@ -128,7 +128,7 @@ This data type provides details of a game session.
 | GameSessionData | A set of custom game session properties, formatted as a single string value. <br />**Type:** `std::string`<br />**Required**: No | 
 | MatchmakerData | Information about the matchmaking process that was used to create the game session, in JSON syntax, formatted as a string. In addition to the matchmaking configuration used, it contains data on all players assigned to the match, including player attributes and team assignments.<br />**Type:** `std::string`<br />**Required**: No | 
 | GameProperties | A set of custom properties for a game session, formatted as key:value pairs. These properties are passed with a request to start a new game session.<br />**Type:** `std :: vector < GameProperty >`<br />**Required**: No | 
-| DnsName | The DNS identifier assigned to the instance that's running the game session. Values have the following format:+  TLS-enabled fleets: `<unique identifier>.<region identifier>.amazongamelift.com`.  <br />+  Non-TLS-enabled fleets: `ec2-<unique identifier>.compute.amazonaws.com`.  <br />When connecting to a game session that's running on a TLS-enabled fleet, you must use the DNS name, not the IP address.<br />**Type:** `std::string`<br />**Required**: No | 
+| DnsName | The DNS identifier assigned to the instance that's running the game session. Values have the following format:<br />+  TLS-enabled fleets: `<unique identifier>.<region identifier>.amazongamelift.com`.  <br />+  Non-TLS-enabled fleets: `ec2-<unique identifier>.compute.amazonaws.com`.  <br />When connecting to a game session that's running on a TLS-enabled fleet, you must use the DNS name, not the IP address.<br />**Type:** `std::string`<br />**Required**: No | 
 
 ## ServerParameters
 <a name="integration-server-sdk5-cpp-dataypes-serverparameters"></a>
@@ -181,7 +181,7 @@ An object that specifies which player sessions to retrieve. The server process p
 | GameSessionId | A unique game session identifier. Use this parameter to request all player sessions for the specified game session. <br />Game session ID format is `arn:aws:gamelift:<region>::gamesession/fleet-<fleet ID>/<ID string>`. The `GameSessionID` is a custom ID string or a<br />**Type:** `std::string`<br />**Required**: No | 
 | PlayerSessionId | The unique identifier for a player session. Use this parameter to request a single specific player session.<br />**Type:** `std::string`<br />**Required**: No | 
 | PlayerId | The unique identifier for a player. Use this parameter to request all player sessions for a specific player. See [Generate player IDs](player-sessions-player-identifiers.md).<br />**Type:** `std::string`<br />**Required**: No | 
-| PlayerSessionStatusFilter | The player session status to filter results on. Possible player session statuses include:+  RESERVED – The player session request was received, but the player hasn't connected to the server process or been validated. <br />+  ACTIVE – The player was validated by the server process and is connected. <br />+  COMPLETED – The player connection dropped. <br />+  TIMEDOUT – A player session request was received, but the player didn't connect or wasn't validated within the player session timeout. The timeout defaults to 60 seconds and is adjustable for each account in each Region. For more information, see [Amazon GameLift Servers service quotas](https://docs.aws.amazon.com/general/latest/gr/gamelift.html#limits_gamelift). <br />**Type:** `std::string`<br />**Required**: No | 
+| PlayerSessionStatusFilter | The player session status to filter results on. Possible player session statuses include:<br />+  RESERVED – The player session request was received, but the player hasn't connected to the server process or been validated. <br />+  ACTIVE – The player was validated by the server process and is connected. <br />+  COMPLETED – The player connection dropped. <br />+  TIMEDOUT – A player session request was received, but the player didn't connect or wasn't validated within the player session timeout. The timeout defaults to 60 seconds and is adjustable for each account in each Region. For more information, see [Amazon GameLift Servers service quotas](https://docs.aws.amazon.com/general/latest/gr/gamelift.html#limits_gamelift). <br />**Type:** `std::string`<br />**Required**: No | 
 | NextToken | The token indicating the start of the next page of results. To specify the start of the result set, don't provide a value. If you provide a player session ID, this parameter is ignored.<br />**Type:** `std::string`<br />**Required**: No | 
 | Limit | The maximum number of results to return. If you provide a player session ID, this parameter is ignored.<br />**Type:** `int`<br />**Required**: No | 
 
@@ -205,7 +205,7 @@ Use these values in [Player](#integration-server-sdk5-cpp-dataypes-player) attri
 
 | Properties | Description | 
 | --- | --- | 
-| AttrType | Specifies the type of attribute value. Possible attribute value types include: + **NONE**<br />+ **STRING**<br />+ **DOUBLE**<br />+ **STRING\_LIST**<br />+ **STRING\_DOUBLE\_MAP**<br />**Required:** No | 
+| AttrType | Specifies the type of attribute value. Possible attribute value types include: <br />+ **NONE**<br />+ **STRING**<br />+ **DOUBLE**<br />+ **STRING\_LIST**<br />+ **STRING\_DOUBLE\_MAP**<br />**Required:** No | 
 | S | Represents a string attribute value.<br />**Type:** `std::string`<br />**Required:** No | 
 | N | Represents a numeric attribute value.<br />**Type:** `double`<br />**Required:** No | 
 | SL | Represents an array of string attribute values.<br />**Type:** `std::vector<std::string>`<br />**Required:** No | 
@@ -313,7 +313,7 @@ This data type represents a player session that Amazon GameLift Servers passes t
 | PlayerId | **Type:** `std::string`<br />**Required:** No | 
 | PlayerSessionId | **Type:** `std::string`<br />**Required:** No | 
 | Port | **Type:** `int`<br />**Required:** No | 
-| Status | Player session status to filter results on. When a PlayerSessionId or PlayerId is provided, then the PlayerSessionStatusFilter has no effect on the response. <br />**Type:** A `PlayerSessionStatus` enum. Possible values include the following: + **ACTIVE**<br />+ **COMPLETED**<br />+ **NOT\_SET**<br />+ **RESERVED**<br />+ **TIMEDOUT**<br />**Required:** No | 
+| Status | Player session status to filter results on. When a PlayerSessionId or PlayerId is provided, then the PlayerSessionStatusFilter has no effect on the response. <br />**Type:** A `PlayerSessionStatus` enum. Possible values include the following: <br />+ **ACTIVE**<br />+ **COMPLETED**<br />+ **NOT\_SET**<br />+ **RESERVED**<br />+ **TIMEDOUT**<br />**Required:** No | 
 | TerminationTime | **Type:** `long`<br />**Required:** No | 
 | DnsName | **Type:** `std::string`<br />**Required:** No | 
 
@@ -361,7 +361,7 @@ The path to the TLS certificate on your compute and the compute's host name.
 
 | Properties | Description | 
 | --- | --- | 
-| CertificatePath | The path to the TLS certificate on your compute resource. When using an Amazon GameLift Servers managed fleet, this path contains: +  `certificate.pem`: The end-user certificate. The full certificate chain is the combination of `certificateChain.pem` appended to this certificate. <br />+  `certificateChain.pem`: The certificate chain that contains the root certificate and intermediate certificates. <br />+  `rootCertificate.pem`: The root certificate. <br />+  `privateKey.pem`: The private key for the end-user certificate. <br />**Type:** `std::string`<br />**Required:** No | 
+| CertificatePath | The path to the TLS certificate on your compute resource. When using an Amazon GameLift Servers managed fleet, this path contains: <br />+  `certificate.pem`: The end-user certificate. The full certificate chain is the combination of `certificateChain.pem` appended to this certificate. <br />+  `certificateChain.pem`: The certificate chain that contains the root certificate and intermediate certificates. <br />+  `rootCertificate.pem`: The root certificate. <br />+  `privateKey.pem`: The private key for the end-user certificate. <br />**Type:** `std::string`<br />**Required:** No | 
 | ComputeName | The name of your compute resource.<br />**Type:** `std::string`<br />**Required:** No | 
 
 ## GetFleetRoleCredentialsOutcome
