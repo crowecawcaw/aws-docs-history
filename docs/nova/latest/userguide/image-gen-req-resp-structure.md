@@ -347,7 +347,11 @@ The `imageGenerationConfig` field is common to all task types except `BACKGROUND
 
 
 <table>
+<thead>
+  <tr><th>Minimum</th><th>Maximum</th><th>Default</th></tr>
+</thead>
 <tbody>
+  <tr><td>1</td><td>5</td><td>1</td></tr>
 </tbody>
 </table>
 
@@ -355,7 +359,11 @@ The `imageGenerationConfig` field is common to all task types except `BACKGROUND
 
 
 <table>
+<thead>
+  <tr><th>Minimum</th><th>Maximum</th><th>Default</th></tr>
+</thead>
 <tbody>
+  <tr><td>0</td><td>2,147,483,646</td><td>12</td></tr>
 </tbody>
 </table>
 

@@ -192,7 +192,13 @@ When using the Converse API with the `reasoningConfig` parameter, the parameter 
 
 
 <table>
+<thead>
+  <tr><th>Parameter</th><th>Default value</th><th>Range</th></tr>
+</thead>
 <tbody>
+  <tr><td><code>temperature</code></td><td>0.7</td><td>0.00001-1</td></tr>
+  <tr><td><code>topP</code></td><td>0.9</td><td>0-1</td></tr>
+  <tr><td><code>topK</code></td><td>Not used</td><td>0-128</td></tr>
 </tbody>
 </table>
 
