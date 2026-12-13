@@ -22,7 +22,11 @@ The next section describes exactly what to provide for each attachment and the m
 The documentation and identity requirements on the registration form are required to satisfy ACMA's sender ID verification process. The following guidance addresses the most common questions about these requirements.
 
 ### Document requirements and common reasons for denial
-<a name="registrations-australia-document-requirements"></a><a name="registrations-australia-loa-requirements"></a><a name="registrations-australia-company-registration-docs"></a>
+<a name="registrations-australia-document-requirements"></a>
+
+<a name="registrations-australia-loa-requirements"></a>
+
+<a name="registrations-australia-company-registration-docs"></a>
 
 The following requirements apply to each document and identity attachment on the registration form. Most denials are caused by avoidable mismatches between these attachments. Review each item before submitting.
 

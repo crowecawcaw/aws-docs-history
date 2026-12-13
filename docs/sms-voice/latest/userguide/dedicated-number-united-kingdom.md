@@ -8,7 +8,7 @@ To request a long code phone number, see [Requesting dedicated long codes](phone
 
 To register a short code number, see [Requesting dedicated short codes](phone-numbers-request-short-code.md).
 
-Follow these directions to register your dedicated number in Italy.
+Follow these directions to register your dedicated number in United Kingdom.
 
 **Complete Common Dedicated Number registration form**
 
