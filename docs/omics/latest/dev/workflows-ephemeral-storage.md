@@ -55,7 +55,7 @@ You can redirect scratch I/O to local storage by setting `scratchStorageMode` in
 For more information, see [Start a run in HealthOmics](starting-a-run.md).
 
 **Note**  
-GPU tasks always use local NVMe ephemeral storage for scratch data, and `scratchStorageMode` is always `LOCAL` for GPU tasks.
+GPU tasks always use local Non-Volatile Memory Express (NVMe) ephemeral storage for scratch data, and `scratchStorageMode` is always `LOCAL` for GPU tasks.
 
 ### Opt in to ephemeral storage
 <a name="ephemeral-storage-opt-in"></a>
@@ -136,23 +136,45 @@ Ephemeral storage can be configured in increments of 16 GiB. For more informatio
 
 GPU instance storage capacity is fixed per instance type and is provided at no additional cost.
 
-GPU tasks always use local NVMe ephemeral storage. The `scratchStorageMode` setting on `StartRun` does not apply to GPU tasks and setting this value to `SHARED` will have no effect on GPU instances. Capacity is fixed per instance type and cannot be customized using the `disk` directive. The NVMe capacity is pre-determined by the instance type selected for the task's `cpu`, `memory`, and `acceleratorType` requirements, except with expanded accelerator search (see [Considerations for expanded accelerator search](#ephemeral-storage-gpu-expanded-search)).
+GPU tasks always use local NVMe ephemeral storage. The `scratchStorageMode` setting on `StartRun` does not apply to GPU tasks and setting this value to `SHARED` will have no effect on GPU instances. Capacity is fixed per instance type and cannot be customized using the `disk` directive. The NVMe capacity is pre-determined by the instance type selected for the task's `cpu`, `memory`, and `acceleratorType` requirements, except with flexible accelerator selection (see [Considerations for flexible accelerator selection](#ephemeral-storage-gpu-flexible-accelerator-selection)).
 
 
 | Size | GPUs | vCPU | Memory (GiB) | G4dn NVMe (T4) | G5 NVMe (A10G) | G6 NVMe (L4) | G6e NVMe (L40S) | 
 | --- | --- | --- | --- | --- | --- | --- | --- | 
-| xlarge | 1 | 4 | 16 | 125 GiB | 250 GiB | 250 GiB | 250 GiB | 
-| 2xlarge | 1 | 8 | 32 | 225 GiB | 450 GiB | 450 GiB | 450 GiB | 
-| 4xlarge | 1 | 16 | 64 | 225 GiB | 600 GiB | 600 GiB | 600 GiB | 
-| 8xlarge | 1 | 32 | 128 | 900 GiB | 900 GiB | 900 GiB | 900 GiB | 
-| 12xlarge | 4 | 48 | 192 | 900 GiB | 3,800 GiB | 3,760 GiB | 3,800 GiB | 
-| 16xlarge | 1 | 64 | 256 | 900 GiB | 1,900 GiB | 1,880 GiB | 1,900 GiB | 
-| 24xlarge | 4 | 96 | 384 | — | 3,800 GiB | 3,760 GiB | 3,800 GiB | 
+| xlarge | 1 | 4 | 16 | 125 GB | 250 GB | 250 GB | 250 GB | 
+| 2xlarge | 1 | 8 | 32 | 225 GB | 450 GB | 450 GB | 450 GB | 
+| 4xlarge | 1 | 16 | 64 | 225 GB | 600 GB | 600 GB | 600 GB | 
+| 8xlarge | 1 | 32 | 128 | 900 GB | 900 GB | 900 GB | 900 GB | 
+| 12xlarge | 4 | 48 | 192 | 900 GB | 3,800 GB | 3,760 GB | 3,800 GB | 
+| 16xlarge | 1 | 64 | 256 | 900 GB | 1,900 GB | 1,880 GB | 1,900 GB | 
+| 24xlarge | 4 | 96 | 384 | Not applicable | 3,800 GB | 3,760 GB | 3,800 GB | 
 
-#### Considerations for expanded accelerator search
-<a name="ephemeral-storage-gpu-expanded-search"></a>
+G7 and G7e instances come in different sizes from the earlier GPU families, and their 12xlarge size has 2 GPUs. The following table shows the local NVMe ephemeral storage of G7 instances (NVIDIA RTX PRO 4500).
 
-With expanded accelerator search, `disks` (WDL) or `disk` (Nextflow) sets the minimum local NVMe storage that the task needs. It doesn't change the storage of a GPU instance: HealthOmics only matches instance types whose local NVMe storage is at least that size. For more information, see [Expanded accelerator search](expanded-accelerator-search.md).
+
+| Size | GPUs | vCPU | Memory (GiB) | Ephemeral storage | 
+| --- | --- | --- | --- | --- | 
+| 2xlarge | 1 | 8 | 32 | 440 GB | 
+| 4xlarge | 1 | 16 | 64 | 875 GB | 
+| 8xlarge | 1 | 32 | 128 | 930 GB | 
+| 12xlarge | 2 | 48 | 192 | 1,900 GB | 
+| 24xlarge | 4 | 96 | 384 | 3,800 GB | 
+
+The following table shows the local NVMe ephemeral storage of G7e instances (NVIDIA RTX PRO 6000).
+
+
+| Size | GPUs | vCPU | Memory (GiB) | Ephemeral storage | 
+| --- | --- | --- | --- | --- | 
+| 2xlarge | 1 | 8 | 64 | 1,900 GB | 
+| 4xlarge | 1 | 16 | 128 | 1,900 GB | 
+| 8xlarge | 1 | 32 | 256 | 1,900 GB | 
+| 12xlarge | 2 | 48 | 512 | 3,800 GB | 
+| 24xlarge | 4 | 96 | 1,024 | 7,600 GB | 
+
+#### Considerations for flexible accelerator selection
+<a name="ephemeral-storage-gpu-flexible-accelerator-selection"></a>
+
+With flexible accelerator selection, `disks` (WDL) or `disk` (Nextflow) sets the minimum local NVMe storage that the task needs. It doesn't change the storage of a GPU instance: HealthOmics only matches instance types whose local NVMe storage is at least that size. For more information, see [Flexible accelerator selection](flexible-accelerator-selection.md).
 
 ## Configuring ephemeral storage size
 <a name="ephemeral-storage-configure-size"></a>

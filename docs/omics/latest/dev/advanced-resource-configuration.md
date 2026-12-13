@@ -138,14 +138,14 @@ Each entry in the **omicsResourceFallbackOrder** list is a map describing one re
 
 | Field | Type | Default when omitted | Notes | 
 | --- | --- | --- | --- | 
-| acceleratorType | String | When not specified, the profile is considered as CPU | A supported accelerator type, or a comma-separated list of accelerator types for expanded accelerator search, for example "nvidia-l4,nvidia-tesla-a10g". See [Task accelerators in a HealthOmics workflow definition](task-accelerators.md). Omit this field to specify a CPU-only profile. For CPU profile, do not set it to "". | 
+| acceleratorType | String | When not specified, the profile is considered as CPU | A supported accelerator type, or a comma-separated list of accelerator types for flexible accelerator selection, for example "nvidia-l4,nvidia-tesla-a10g". See [Task accelerators in a HealthOmics workflow definition](task-accelerators.md). Omit this field to specify a CPU-only profile. For CPU profile, do not set it to "". | 
 | acceleratorCount | Integer | Field absent when acceleratorType is also absent | Must be specified together with acceleratorType. A profile cannot have one without the other. | 
 | cpu (WDL) | Integer or Float | 1 vCPU, or the GPU instance-type default for a GPU profile | Rounded up to a whole vCPU, minimum 1. Same fractional support as the top-level runtime.cpu. | 
 | cpus (Nextflow) | Integer, Float, or a String holding a whole number (for example, '8') | The process's cpus, if set. Otherwise the GPU instance-type default for a GPU profile. | Truncated to a whole vCPU, as the cpus directive does. A value below 1 runs with 1 vCPU. A negative value is rejected. | 
 | memory (WDL) | String, for example "32 GiB" | 1 GiB, or the GPU instance-type default for a GPU profile | Same format as the top-level runtime.memory. Rounded up to a whole GiB. | 
 | memory (Nextflow) | String or Nextflow memory value, for example '32 GB' or 32.GB | The process's memory, if set. Otherwise the GPU instance-type default for a GPU profile. | Same format as the memory directive: B, KB, MB, GB or TB. Rounded down to a whole GB. A value below 1 GB runs with 1 GB. | 
-| omicsMaxCpu | Integer | No upper limit | The maximum vCPUs for expanded accelerator search in this profile. Must be at least the profile's cpu (WDL) or cpus (Nextflow). Not allowed in a CPU profile. See [Expanded accelerator search](expanded-accelerator-search.md). | 
-| omicsMaxMemory | String, in the same format as memory | No upper limit | The maximum memory for expanded accelerator search in this profile. Must be at least the profile's memory. Not allowed in a CPU profile. | 
+| omicsMaxCpu | Integer | No upper limit | The maximum vCPUs for flexible accelerator selection in this profile. Must be at least the profile's cpu (WDL) or cpus (Nextflow). Not allowed in a CPU profile. See [Flexible accelerator selection](flexible-accelerator-selection.md). | 
+| omicsMaxMemory | String, in the same format as memory | No upper limit | The maximum memory for flexible accelerator selection in this profile. Must be at least the profile's memory. Not allowed in a CPU profile. | 
 | omicsResourceWaitTimeoutInMin | Integer | 20 minutes | The allowed range is 20–10080 minutes (7 days). HealthOmics sets a value below 20 to 20 and a value above 10080 to 10080, and writes a warning to the run log. Controls how long HealthOmics searches for one profile before moving to the next profile. See [Timeout behavior](#advanced-resource-configuration-timeout-behavior). | 
 
 **Note**  
@@ -203,7 +203,7 @@ HealthOmics validates the following at workflow creation time and re-checks at t
 
 1. `omicsMaxCpu` must be at least `cpu`, and `omicsMaxMemory` must be at least `memory`.
 
-1. Warning only: When no instance type matches an expanded search profile, HealthOmics skips the profile and writes a warning to the run log. The task is rejected only when no profile in the list can run.
+1. Warning only: When no instance type matches a flexible accelerator selection profile, HealthOmics skips the profile and writes a warning to the run log. The task is rejected only when no profile in the list can run.
 
 1. **Correct types.** For example, **acceleratorCount** must be a number, not a string.
 
@@ -234,7 +234,7 @@ In WDL, if all profiles are exhausted on the first engine attempt with no instan
 <a name="advanced-resource-configuration-best-practices"></a>
 
 Follow these best practices when you configure resource fallback:
-+ **Avoid multi-GPU bundle types in fallback order.** Accelerator types that span multiple instance families (for example, `nvidia-t4-a10g-l4`) are not recommended inside **omicsResourceFallbackOrder**. Use single-family types instead. For details on available accelerator types, see [Task accelerators in a HealthOmics workflow definition](task-accelerators.md). To search several accelerator types within one profile, list them in a comma-separated `acceleratorType` instead. Because expanded search tries all listed types at the same time, the profile doesn't wait on each family in turn. See [Expanded accelerator search](expanded-accelerator-search.md).
++ **Avoid multi-GPU bundle types in fallback order.** Accelerator types that span multiple instance families (for example, `nvidia-t4-a10g-l4`) are not recommended inside **omicsResourceFallbackOrder**. Use single-family types instead. For details on available accelerator types, see [Task accelerators in a HealthOmics workflow definition](task-accelerators.md). To search several accelerator types within one profile, list them in a comma-separated `acceleratorType` instead. Because flexible accelerator selection tries all listed types at the same time, the profile doesn't wait on each family in turn. See [Flexible accelerator selection](flexible-accelerator-selection.md).
 + **Set appropriate wait timeouts.** For high-priority accelerator profiles, increase **omicsResourceWaitTimeoutInMin** to give HealthOmics more time to find capacity.
 + **Place CPU profiles last.** If you include a CPU-only fallback, it must be the last entry so accelerators are preferred when available.
 + **Use multi-architecture container images.** When using GPU to CPU fallback, ensure your Docker image supports both GPU-accelerated and CPU-only code paths.

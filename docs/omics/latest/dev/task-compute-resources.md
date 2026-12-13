@@ -7,7 +7,7 @@ When you define tasks in a HealthOmics workflow, you specify the compute, memory
 In the workflow definition, define the following for each task:
 + **CPU and memory** – The number of vCPUs and amount of memory for standard, compute-optimized, or memory-optimized instances. See [Task resources in a HealthOmics workflow definition](task-resources.md).
 + **Container image** – The Amazon ECR container image for the task. See [Container images for private workflows](workflows-ecr.md).
-+ **GPU accelerators** – Optionally, a GPU accelerator type to allocate an accelerated-computing instance (G4, G5, G6, or G6e) for tasks that benefit from GPU processing. See [Task accelerators in a HealthOmics workflow definition](task-accelerators.md).
++ **GPU accelerators** – Optionally, a GPU accelerator type to allocate an accelerated-computing instance (G4, G5, G6, G6e, G7, or G7e) for tasks that benefit from GPU processing. See [Task accelerators in a HealthOmics workflow definition](task-accelerators.md).
 + **Advanced resource configuration** – Optionally, an ordered list of accelerator types (GPU) to search and execute at run time. HealthOmics tries each accelerator profile in order until one succeeds, enabling fallback from one accelerator type to another or from accelerators to CPU. See [Advanced resource configuration](advanced-resource-configuration.md).
 
 **Note**  
@@ -18,4 +18,4 @@ HealthOmics matches instance types to fit the compute and memory requirements th
 + [Compute and memory requirements for HealthOmics tasks](memory-and-compute-tasks.md)
 + [Task accelerators in a HealthOmics workflow definition](task-accelerators.md)
 + [Advanced resource configuration](advanced-resource-configuration.md)
-+ [Expanded accelerator search](expanded-accelerator-search.md)
++ [Flexible accelerator selection](flexible-accelerator-selection.md)

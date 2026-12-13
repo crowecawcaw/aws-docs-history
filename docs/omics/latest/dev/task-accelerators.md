@@ -11,6 +11,8 @@ In the workflow definition, you can optionally specify a GPU accelerator for a t
 | nvidia-tesla-a10g | G5 | 
 | nvidia-l4 | G6 | 
 | nvidia-l40s | G6e | 
+| nvidia-rtx-4500 | G7 | 
+| nvidia-rtx-6000 | G7e | 
 
 HealthOmics places the task on an instance type that matches the accelerator type you specify and the vCPUs and memory configured for your task. For instance sizes, see [Accelerated-computing instances](memory-and-compute-tasks.md#workflow-task-accelerated-computing-instances).
 
@@ -26,7 +28,7 @@ An accelerator bundle is a predefined accelerator value that covers more than on
 | nvidia-l4-a10g | G5 and G6 | Sequential | Lowest cost | 
 | nvidia-t4-a10g-l4 | G4, G5, and G6 | Sequential | Latest generation | 
 
-Expanded accelerator search, described later on this page, searches several accelerator types at the same time rather than one family at a time.
+Flexible accelerator selection, described later on this page, searches several accelerator types at the same time rather than one family at a time.
 
 ## Example task configurations
 <a name="task-accelerators-examples"></a>
@@ -102,7 +104,7 @@ task my_task {
 }
 ```
 
-**Disk-aware placement:** GPU instance types use local NVMe storage for task scratch data. With expanded accelerator search, HealthOmics only selects an instance type whose NVMe storage is at least the `disks` value you set. Without a `disks` value, the following WDL task would run on `omics.g6e.2xlarge`, which has 450 GB of NVMe storage. The 500 GiB request moves the task to `omics.g6e.4xlarge`, which has 600 GB.
+**Disk-aware placement:** GPU instance types use local NVMe storage for task scratch data. With flexible accelerator selection, HealthOmics only selects an instance type whose NVMe storage is at least the `disks` value you set. Without a `disks` value, the following WDL task would run on `omics.g6e.2xlarge`, which has 450 GB of NVMe storage. The 500 GiB request moves the task to `omics.g6e.4xlarge`, which has 600 GB.
 
 ```
 task my_task {
@@ -119,12 +121,12 @@ task my_task {
 
 For more information about local ephemeral storage, see [Ephemeral storage for HealthOmics workflow tasks](workflows-ephemeral-storage.md).
 
-## Expanded accelerator search
-<a name="task-accelerators-expanded-search"></a>
+## Flexible accelerator selection
+<a name="task-accelerators-flexible-accelerator-selection"></a>
 
-With expanded accelerator search, you can specify a list of accelerators compatible with your task. HealthOmics searches for every matching instance type in a Region at the same time and runs the task on one that has capacity. This differs from the approach taken by predefined accelerator bundles, which search one instance family at a time. Expanded accelerator search is available for WDL and Nextflow.
+With flexible accelerator selection, you can specify a list of accelerators compatible with your task. HealthOmics searches for every matching instance type in a Region at the same time and runs the task on one that has capacity. This differs from the approach taken by predefined accelerator bundles, which search one instance family at a time. Flexible accelerator selection is available for WDL and Nextflow.
 
-HealthOmics uses expanded search for a task in the following cases:
+HealthOmics uses flexible accelerator selection for a task in the following cases:
 + The `acceleratorType` value lists more than one accelerator type or predefined bundle, separated by commas, for example `"nvidia-l4,nvidia-tesla-a10g"`.
 + The task sets `omicsMaxCpu` or `omicsMaxMemory`. HealthOmics then searches every size of the listed accelerator types between your minimum and maximum values, for example `nvidia-l4` with 8–32 vCPUs.
 
@@ -144,9 +146,9 @@ task align {
 }
 ```
 
-Expanded search will place your tasks on any matching instance types that have capacity. List only the accelerator types that meet your task's performance requirements. To try accelerator types in a fixed order, or to fall back to CPU, use `omicsResourceFallbackOrder` instead.
+Flexible accelerator selection will place your tasks on any matching instance types that have capacity. List only the accelerator types that meet your task's performance requirements. To try accelerator types in a fixed order, or to fall back to CPU, use `omicsResourceFallbackOrder` instead.
 
-For the field reference, validation rules, and Nextflow examples, see [Expanded accelerator search](expanded-accelerator-search.md).
+For the field reference, validation rules, and Nextflow examples, see [Flexible accelerator selection](flexible-accelerator-selection.md).
 
 ## Choose a placement method
 <a name="task-accelerators-placement-methods"></a>
@@ -158,7 +160,7 @@ The following table compares the ways that a task can request GPU capacity.
 | --- | --- | --- | --- | 
 | Single accelerator type | acceleratorType: "nvidia-l4" | One accelerator type | The smallest size that fits the request | 
 | Predefined accelerator bundle | acceleratorType: "nvidia-l4-a10g" | One instance family at a time | First available matching instance | 
-| Expanded accelerator search | A comma-separated acceleratorType, or omicsMaxCpu or omicsMaxMemory | Every matching type and size at the same time | First available matching instance | 
+| Flexible accelerator selection | A comma-separated acceleratorType, or omicsMaxCpu or omicsMaxMemory | Every matching type and size at the same time | First available matching instance | 
 | Resource fallback | omicsResourceFallbackOrder | One profile at a time, each up to its wait timeout | The first profile in your order that gets capacity, including an optional final CPU profile | 
 
 ## Advanced resource configuration
@@ -170,6 +172,6 @@ This is useful in the following scenarios:
 + GPU to GPU fallback – List accelerator types in priority order, for example `nvidia-l40s` first and then `nvidia-l4`.
 + GPU to CPU fallback – Add a final CPU-only profile so that the task completes when no GPU capacity is available in the Region.
 
-Expanded accelerator search is available within a profile. Set a comma-separated list of accelerator types or bundles, `omicsMaxCpu`, or `omicsMaxMemory` in a profile to search several accelerator types or sizes at the same time before HealthOmics moves to the next profile.
+Flexible accelerator selection is available within a profile. Set a comma-separated list of accelerator types or bundles, `omicsMaxCpu`, or `omicsMaxMemory` in a profile to search several accelerator types or sizes at the same time before HealthOmics moves to the next profile.
 
 For the per-profile field reference, validation rules, and complete WDL and Nextflow examples, see [Advanced resource configuration](advanced-resource-configuration.md).

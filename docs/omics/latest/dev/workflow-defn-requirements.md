@@ -4,13 +4,17 @@
 
 The HealthOmics workflow definition files must meet the following requirements:
 + Tasks must define input/output parameters, Amazon ECR container repositories, and runtime specifications such as memory or CPU allocation.
-+ Verify that your IAM roles have the required permissions.<a name="lower"></a>
++ Verify that your IAM roles have the required permissions.
+
+  <a name="lower"></a>
   + Your workflow has access to input data from AWS resources, such as Amazon S3. 
   + Your workflow has access to external repository services when needed.
 + Declare the output files in the workflow definition. To copy intermediate run files to the output location, declare them as workflow outputs. 
 + The input and output locations must be in the same Region as the workflow. 
 + HealthOmics storage workflow inputs must be in `ACTIVE` status. HealthOmics won't import inputs with an `ARCHIVED` status, causing the workflow to fail. For information about Amazon S3 object inputs, see [HealthOmics run inputs](workflows-run-inputs.md).
-+ A **main** location of the workflow is optional if your ZIP archive contains either a single workflow definition or a file named 'main'.<a name="lower"></a>
++ A **main** location of the workflow is optional if your ZIP archive contains either a single workflow definition or a file named 'main'.
+
+  <a name="lower"></a>
   + Example path: `workflow-definition/main-file.wdl`
 + Before you create a workflow from Amazon S3 or your local drive, create a zip archive of the workflow definition files and any dependencies, such as subworkflows.
 + We recommend that you declare Amazon ECR containers in the workflow as input parameters for validation of the Amazon ECR permissions. 

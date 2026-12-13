@@ -62,9 +62,9 @@ The following additional best practices can further improve your success rate wh
    + `nvidia-t4-a10g-l4` draws from G4, G5, and G6 instance families
    + `nvidia-l4-a10g` draws from G5 and G6 instance families
 
-1. **Use expanded accelerator search**
+1. **Use flexible accelerator selection**
 
-   To choose the accelerator types yourself, list several accelerator types in `acceleratorType`, separated by commas, and set a vCPU and memory range with `omicsMaxCpu` and `omicsMaxMemory`. HealthOmics searches every matching instance type at the same time. To learn more, see [Expanded accelerator search](expanded-accelerator-search.md).
+   To choose the accelerator types yourself, list several accelerator types in `acceleratorType`, separated by commas, and set a vCPU and memory range with `omicsMaxCpu` and `omicsMaxMemory`. HealthOmics searches every matching instance type at the same time. To learn more, see [Flexible accelerator selection](flexible-accelerator-selection.md).
 
 1. **Consider running your workflow in another AWS Region**
 

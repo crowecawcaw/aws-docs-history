@@ -16,6 +16,7 @@ The following list contains additional information about vCPU and memory allocat
 + If you specify fractional units, HealthOmics rounds up to the nearest integer.
 + HealthOmics reserves a small amount of memory (5%) for management and logging agents, so the full memory allocation might not always be available to the application in the task.
 + HealthOmics matches instance types to fit the compute and memory requirements that you specify, and may use a mix of hardware generations. For this reason, there can be some minor variances in task run times for the same task.
++ Each instance type has a default amount of ephemeral storage for `/tmp`, as listed in the tables on this page. Standard, compute-optimized, and memory-optimized instances get 16 GiB when `scratchStorageMode` is `LOCAL`, and you can request more with a `disk` directive. On accelerated-computing instances, ephemeral storage is the local NVMe storage of the instance type, and its size is fixed. For more information, see [Ephemeral storage for HealthOmics workflow tasks](workflows-ephemeral-storage.md).
 
 These topics provide details about the instance types that HealthOmics supports. 
 
@@ -36,18 +37,18 @@ For standard instance types, the configurations aim for a balance of compute pow
 HealthOmics supports the 32xlarge and 48xlarge instances in these regions: US West (Oregon), US East (N. Virginia), Asia Pacific (Seoul), Asia Pacific (Tokyo), and US East (Ohio).
 
 
-| Instance | Number of vCPUs | Memory | 
-| --- | --- | --- | 
-| omics.m.large | 2 | 8 GiB | 
-| omics.m.xlarge | 4 | 16 GiB | 
-| omics.m.2xlarge | 8 | 32 GiB | 
-| omics.m.4xlarge | 16 | 64 GiB | 
-| omics.m.8xlarge | 32 | 128 GiB | 
-| omics.m.12xlarge | 48 | 192 GiB | 
-| omics.m.16xlarge | 64 | 256 GiB | 
-| omics.m.24xlarge | 96 | 384 GiB | 
-| omics.m.32xlarge | 128 | 512 GiB | 
-| omics.m.48xlarge | 192 | 768 GiB | 
+| Instance | Number of vCPUs | Memory | Default ephemeral storage | 
+| --- | --- | --- | --- | 
+| omics.m.large | 2 | 8 GiB | 16 GiB | 
+| omics.m.xlarge | 4 | 16 GiB | 16 GiB | 
+| omics.m.2xlarge | 8 | 32 GiB | 16 GiB | 
+| omics.m.4xlarge | 16 | 64 GiB | 16 GiB | 
+| omics.m.8xlarge | 32 | 128 GiB | 16 GiB | 
+| omics.m.12xlarge | 48 | 192 GiB | 16 GiB | 
+| omics.m.16xlarge | 64 | 256 GiB | 16 GiB | 
+| omics.m.24xlarge | 96 | 384 GiB | 16 GiB | 
+| omics.m.32xlarge | 128 | 512 GiB | 16 GiB | 
+| omics.m.48xlarge | 192 | 768 GiB | 16 GiB | 
 
 ## Compute-optimized instances
 <a name="workflow-task-compute-optimized-instances"></a>
@@ -57,18 +58,18 @@ For compute-optimized instance types, the configurations have more compute power
 HealthOmics supports the 32xlarge and 48xlarge instances in these regions: US West (Oregon), US East (N. Virginia), Asia Pacific (Seoul), Asia Pacific (Tokyo), and US East (Ohio).
 
 
-| Instance | Number of vCPUs | Memory | 
-| --- | --- | --- | 
-| omics.c.large | 2 | 4 GiB | 
-| omics.c.xlarge | 4 | 8 GiB | 
-| omics.c.2xlarge | 8 | 16 GiB | 
-| omics.c.4xlarge | 16 | 32 GiB | 
-| omics.c.8xlarge | 32 | 64 GiB | 
-| omics.c.12xlarge | 48 | 96 GiB | 
-| omics.c.16xlarge | 64 | 128 GiB | 
-| omics.c.24xlarge | 96 | 192 GiB | 
-| omics.c.32xlarge | 128 | 256 GiB | 
-| omics.c.48xlarge | 192 | 384 GiB | 
+| Instance | Number of vCPUs | Memory | Default ephemeral storage | 
+| --- | --- | --- | --- | 
+| omics.c.large | 2 | 4 GiB | 16 GiB | 
+| omics.c.xlarge | 4 | 8 GiB | 16 GiB | 
+| omics.c.2xlarge | 8 | 16 GiB | 16 GiB | 
+| omics.c.4xlarge | 16 | 32 GiB | 16 GiB | 
+| omics.c.8xlarge | 32 | 64 GiB | 16 GiB | 
+| omics.c.12xlarge | 48 | 96 GiB | 16 GiB | 
+| omics.c.16xlarge | 64 | 128 GiB | 16 GiB | 
+| omics.c.24xlarge | 96 | 192 GiB | 16 GiB | 
+| omics.c.32xlarge | 128 | 256 GiB | 16 GiB | 
+| omics.c.48xlarge | 192 | 384 GiB | 16 GiB | 
 
 ## Memory-optimized instances
 <a name="workflow-task-memory-optimized-instances"></a>
@@ -78,18 +79,18 @@ For memory-optimized instance types, the configurations have less compute power 
 HealthOmics supports the 32xlarge and 48xlarge instances in these regions: US West (Oregon), US East (N. Virginia), Asia Pacific (Seoul), Asia Pacific (Tokyo), and US East (Ohio).
 
 
-| Instance | Number of vCPUs | Memory | 
-| --- | --- | --- | 
-| omics.r.large | 2 | 16 GiB | 
-| omics.r.xlarge | 4 | 32 GiB | 
-| omics.r.2xlarge | 8 | 64 GiB | 
-| omics.r.4xlarge | 16 | 128 GiB | 
-| omics.r.8xlarge | 32 | 256 GiB | 
-| omics.r.12xlarge | 48 | 384 GiB | 
-| omics.r.16xlarge | 64 | 512 GiB | 
-| omics.r.24xlarge | 96 | 768 GiB | 
-| omics.r.32xlarge | 128 | 1024 GiB | 
-| omics.r.48xlarge | 192 | 1536 GiB | 
+| Instance | Number of vCPUs | Memory | Default ephemeral storage | 
+| --- | --- | --- | --- | 
+| omics.r.large | 2 | 16 GiB | 16 GiB | 
+| omics.r.xlarge | 4 | 32 GiB | 16 GiB | 
+| omics.r.2xlarge | 8 | 64 GiB | 16 GiB | 
+| omics.r.4xlarge | 16 | 128 GiB | 16 GiB | 
+| omics.r.8xlarge | 32 | 256 GiB | 16 GiB | 
+| omics.r.12xlarge | 48 | 384 GiB | 16 GiB | 
+| omics.r.16xlarge | 64 | 512 GiB | 16 GiB | 
+| omics.r.24xlarge | 96 | 768 GiB | 16 GiB | 
+| omics.r.32xlarge | 128 | 1,024 GiB | 16 GiB | 
+| omics.r.48xlarge | 192 | 1,536 GiB | 16 GiB | 
 
 ## Accelerated-computing instances
 <a name="workflow-task-accelerated-computing-instances"></a>
@@ -103,8 +104,38 @@ G4 instances aren't supported in the Israel (Tel Aviv) Region. G5 instances aren
 
 
 **Topics**
++ [G7 and G7e instance types](#workflow-task-accelerated-accelerated-g7)
 + [G6 and G6e instance types](#workflow-task-accelerated-accelerated-g6)
 + [G4 and G5 instances](#workflow-task-accelerated-accelerated-g45)
+
+### G7 and G7e instance types
+<a name="workflow-task-accelerated-accelerated-g7"></a>
+
+HealthOmics supports the following G7 accelerated-computing instance configurations. All omics.g7 instances use NVIDIA RTX PRO 4500 Blackwell Server Edition GPUs.
+
+HealthOmics supports the G7 instances in these AWS Regions: US East (N. Virginia), US East (Ohio), US West (Oregon), Europe (London), and Europe (Frankfurt). HealthOmics supports the G7e instances in these Regions: US East (N. Virginia), US East (Ohio), and US West (Oregon).
+
+G7 and G7e GPUs use the NVIDIA Blackwell architecture (compute capability 12.0). Use container images built with CUDA 12.8 or later that include kernels for this architecture. Images built only for earlier GPU architectures fail on these instances, for example with the error `no kernel image is available for execution on the device`.
+
+
+| Instance | Number of vCPUs | Memory | Number of GPUs | GPU memory | Ephemeral storage | 
+| --- | --- | --- | --- | --- | --- | 
+| omics.g7.2xlarge | 8 | 32 GiB | 1 | 32 GiB | 440 GB | 
+| omics.g7.4xlarge | 16 | 64 GiB | 1 | 32 GiB | 875 GB | 
+| omics.g7.8xlarge | 32 | 128 GiB | 1 | 32 GiB | 930 GB | 
+| omics.g7.12xlarge | 48 | 192 GiB | 2 | 64 GiB | 1,900 GB | 
+| omics.g7.24xlarge | 96 | 384 GiB | 4 | 128 GiB | 3,800 GB | 
+
+All omics.g7e instances use NVIDIA RTX PRO 6000 Blackwell Server Edition GPUs.
+
+
+| Instance | Number of vCPUs | Memory | Number of GPUs | GPU memory | Ephemeral storage | 
+| --- | --- | --- | --- | --- | --- | 
+| omics.g7e.2xlarge | 8 | 64 GiB | 1 | 96 GiB | 1,900 GB | 
+| omics.g7e.4xlarge | 16 | 128 GiB | 1 | 96 GiB | 1,900 GB | 
+| omics.g7e.8xlarge | 32 | 256 GiB | 1 | 96 GiB | 1,900 GB | 
+| omics.g7e.12xlarge | 48 | 512 GiB | 2 | 192 GiB | 3,800 GB | 
+| omics.g7e.24xlarge | 96 | 1,024 GiB | 4 | 384 GiB | 7,600 GB | 
 
 ### G6 and G6e instance types
 <a name="workflow-task-accelerated-accelerated-g6"></a>
@@ -114,28 +145,28 @@ HealthOmics supports the following G6 accelerated-computing instance configurati
 HealthOmics supports the G6 and G6e instances in these regions: US West (Oregon), US East (N. Virginia), Asia Pacific (Seoul), Asia Pacific (Tokyo), and US East (Ohio).
 
 
-| Instance | Number of vCPUs | Memory | Number of GPUs | GPU memory | 
-| --- | --- | --- | --- | --- | 
-| omics.g6.xlarge | 4 | 16 GiB | 1 | 24 GiB | 
-| omics.g6.2xlarge | 8 | 32 GiB | 1 | 24 GiB | 
-| omics.g6.4xlarge | 16 | 64 GiB | 1 | 24 GiB | 
-| omics.g6.8xlarge | 32 | 128 GiB | 1 | 24 GiB | 
-| omics.g6.12xlarge | 48 | 192 GiB | 4 | 96 GiB | 
-| omics.g6.16xlarge | 64 | 256 GiB | 1 | 24 GiB | 
-| omics.g6.24xlarge | 96 | 384 GiB | 4 | 96 GiB | 
+| Instance | Number of vCPUs | Memory | Number of GPUs | GPU memory | Ephemeral storage | 
+| --- | --- | --- | --- | --- | --- | 
+| omics.g6.xlarge | 4 | 16 GiB | 1 | 24 GiB | 250 GB | 
+| omics.g6.2xlarge | 8 | 32 GiB | 1 | 24 GiB | 450 GB | 
+| omics.g6.4xlarge | 16 | 64 GiB | 1 | 24 GiB | 600 GB | 
+| omics.g6.8xlarge | 32 | 128 GiB | 1 | 24 GiB | 900 GB | 
+| omics.g6.12xlarge | 48 | 192 GiB | 4 | 96 GiB | 3,760 GB | 
+| omics.g6.16xlarge | 64 | 256 GiB | 1 | 24 GiB | 1,880 GB | 
+| omics.g6.24xlarge | 96 | 384 GiB | 4 | 96 GiB | 3,760 GB | 
 
 All omics.g6e instances use Nvidia L40s GPUs.
 
 
-| Instance | Number of vCPUs | Memory | Number of GPUs | GPU memory | 
-| --- | --- | --- | --- | --- | 
-| omics.g6e.xlarge | 4 | 32 GiB | 1 | 48 GiB | 
-| omics.g6e.2xlarge | 8 | 64 GiB | 1 | 48 GiB | 
-| omics.g6e.4xlarge | 16 | 128 GiB | 1 | 48 GiB | 
-| omics.g6e.8xlarge | 32 | 256 GiB | 1 | 48 GiB | 
-| omics.g6e.12xlarge | 48 | 384 GiB | 4 | 192 GiB | 
-| omics.g6e.16xlarge | 64 | 512 GiB | 1 | 48 GiB | 
-| omics.g6e.24xlarge | 96 | 768 GiB | 4 | 192 GiB | 
+| Instance | Number of vCPUs | Memory | Number of GPUs | GPU memory | Ephemeral storage | 
+| --- | --- | --- | --- | --- | --- | 
+| omics.g6e.xlarge | 4 | 32 GiB | 1 | 48 GiB | 250 GB | 
+| omics.g6e.2xlarge | 8 | 64 GiB | 1 | 48 GiB | 450 GB | 
+| omics.g6e.4xlarge | 16 | 128 GiB | 1 | 48 GiB | 600 GB | 
+| omics.g6e.8xlarge | 32 | 256 GiB | 1 | 48 GiB | 900 GB | 
+| omics.g6e.12xlarge | 48 | 384 GiB | 4 | 192 GiB | 3,800 GB | 
+| omics.g6e.16xlarge | 64 | 512 GiB | 1 | 48 GiB | 1,900 GB | 
+| omics.g6e.24xlarge | 96 | 768 GiB | 4 | 192 GiB | 3,800 GB | 
 
 ### G4 and G5 instances
 <a name="workflow-task-accelerated-accelerated-g45"></a>
@@ -145,24 +176,24 @@ HealthOmics supports the following G4 and G5 accelerated-computing instance conf
 All omics.g5 instances use Nvidia Tesla A10G GPUs.
 
 
-| Instance | Number of vCPUs | Memory | Number of GPUs | GPU memory | 
-| --- | --- | --- | --- | --- | 
-| omics.g5.xlarge | 4 | 16 GiB | 1 | 24 GiB | 
-| omics.g5.2xlarge | 8 | 32 GiB | 1 | 24 GiB | 
-| omics.g5.4xlarge | 16 | 64 GiB | 1 | 24 GiB | 
-| omics.g5.8xlarge | 32 | 128 GiB | 1 | 24 GiB | 
-| omics.g5.12xlarge | 48 | 192 GiB | 4 | 96 GiB | 
-| omics.g5.16xlarge | 64 | 256 GiB | 1 | 24 GiB | 
-| omics.g5.24xlarge | 96 | 384 GiB | 4 | 96 GiB | 
+| Instance | Number of vCPUs | Memory | Number of GPUs | GPU memory | Ephemeral storage | 
+| --- | --- | --- | --- | --- | --- | 
+| omics.g5.xlarge | 4 | 16 GiB | 1 | 24 GiB | 250 GB | 
+| omics.g5.2xlarge | 8 | 32 GiB | 1 | 24 GiB | 450 GB | 
+| omics.g5.4xlarge | 16 | 64 GiB | 1 | 24 GiB | 600 GB | 
+| omics.g5.8xlarge | 32 | 128 GiB | 1 | 24 GiB | 900 GB | 
+| omics.g5.12xlarge | 48 | 192 GiB | 4 | 96 GiB | 3,800 GB | 
+| omics.g5.16xlarge | 64 | 256 GiB | 1 | 24 GiB | 1,900 GB | 
+| omics.g5.24xlarge | 96 | 384 GiB | 4 | 96 GiB | 3,800 GB | 
 
 All omics.g4dn instances use Nvidia Tesla T4 GPUs.
 
 
-| Instance | Number of vCPUs | Memory | Number of GPUs | GPU memory | 
-| --- | --- | --- | --- | --- | 
-| omics.g4dn.xlarge | 4 | 16 GiB | 1 | 16 GiB | 
-| omics.g4dn.2xlarge | 8 | 32 GiB | 1 | 16 GiB | 
-| omics.g4dn.4xlarge | 16 | 64 GiB | 1 | 16 GiB | 
-| omics.g4dn.8xlarge | 32 | 128 GiB | 1 | 16 GiB | 
-| omics.g4dn.12xlarge | 48 | 192 GiB | 4 | 64 GiB | 
-| omics.g4dn.16xlarge | 64 | 256 GiB | 1 | 16 GiB | 
+| Instance | Number of vCPUs | Memory | Number of GPUs | GPU memory | Ephemeral storage | 
+| --- | --- | --- | --- | --- | --- | 
+| omics.g4dn.xlarge | 4 | 16 GiB | 1 | 16 GiB | 125 GB | 
+| omics.g4dn.2xlarge | 8 | 32 GiB | 1 | 16 GiB | 225 GB | 
+| omics.g4dn.4xlarge | 16 | 64 GiB | 1 | 16 GiB | 225 GB | 
+| omics.g4dn.8xlarge | 32 | 128 GiB | 1 | 16 GiB | 900 GB | 
+| omics.g4dn.12xlarge | 48 | 192 GiB | 4 | 64 GiB | 900 GB | 
+| omics.g4dn.16xlarge | 64 | 256 GiB | 1 | 16 GiB | 900 GB | 
