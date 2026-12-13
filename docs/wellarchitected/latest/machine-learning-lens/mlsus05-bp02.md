@@ -37,7 +37,7 @@
 
 1.  **Deploy AWS Inferentia for deep learning inference**. Amazon EC2 [Inf2 instances](https://aws.amazon.com/machine-learning/inferentia/) offer up to 50% better performance per watt over comparable Amazon EC2 instances. These instances are purpose-built to run deep learning models at scale and assist in meeting sustainability goals when deploying ultra-large models. 
 
-1.  **Leverage AWS Trainium for ML training**. Amazon EC2 [Trn2 instances](https://aws.amazon.com/machine-learning/trainium/) based on custom-designed AWS Trainium chips offer up to 50% cost-to-train savings over comparable instances. When using a Trainium-based instance cluster, total energy consumption for training BERT Large from scratch is approximately 25% lower compared to same-sized clusters of comparable accelerated EC2 instances. 
+1.  **Leverage AWS Trainium for ML training and inference**. Amazon EC2 [Trn2 instances](https://aws.amazon.com/machine-learning/trainium/) based on custom-designed AWS Trainium chips offer up to 50% cost-to-train savings over comparable instances. When using a Trainium-based instance cluster, total energy consumption for training BERT Large from scratch is approximately 25% lower compared to same-sized clusters of comparable accelerated EC2 instances. Amazon EC2 Trn2 and Trn3 instances also run inference for large ML and generative AI models. 
 
 1.  **Optimize your models for the target hardware**. Use the [AWS Neuron SDK](https://awsdocs-neuron.readthedocs-hosted.com/en/latest/) to compile and optimize your ML models specifically for AWS Inferentia and Trainium chips. This verifies that your models can take full advantage of the hardware's power-efficient design and specialized ML acceleration features. 
 
@@ -51,6 +51,7 @@
 <a name="resources"></a>
 
  **Related documents:** 
++  [AWS Trainium](https://aws.amazon.com/ai/machine-learning/trainium/) 
 +  [Amazon EC2 instance types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html) 
 +  [Specifications for Amazon EC2 accelerated computing instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/accelerated-computing-instances.html#aws-inferentia-instances) 
 +  [AWS Neuron SDK Documentation](https://awsdocs-neuron.readthedocs-hosted.com/en/latest/) 

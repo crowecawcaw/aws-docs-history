@@ -43,7 +43,7 @@
 
 1.  **Optimize the bias versus variance trade-off**. Address underfitting (high bias) and overfitting (high variance) through systematic experimentation. Techniques like cross-validation can identify the optimal model complexity for your data. Consider using more training data, implementing regularization techniques, or simplifying your model architecture depending on whether bias or variance is your primary concern. 
 
-1.  **Evaluate precision versus recall trade-offs**. For classification problems, determine whether false positives or false negatives are more problematic for your use case. Use tools like precision-recall curves to visualize this trade-off and ROC curves to understand the relationship between true positive and false positive rates. Adjust classification thresholds based on the relative costs of different types of errors. 
+1.  **Evaluate precision versus recall trade-offs**. For classification problems, determine whether false positives or false negatives are more problematic for your use case. Use tools like precision-recall curves to visualize this trade-off to understand the relationship between true positive and false positive rates. Adjust classification thresholds based on the relative costs of different types of errors. 
 
 1.  **Consider operational constraints**. Evaluate how models perform under real-world constraints like latency requirements, memory limitations, or compute availability. For edge deployment scenarios, use [Amazon SageMaker AI Neo](https://docs.aws.amazon.com/sagemaker/latest/dg/neo.html) to optimize your models for hardware targets while maintaining accuracy. This is particularly important for applications that need to run in resource-constrained environments. 
 
