@@ -129,6 +129,11 @@ You don't need to grant AWS KMS permissions if your data sources aren't encrypte
 
 <table>
 <tbody>
+  <tr><td>{{aws-region}}</td><td>AWS Region of your resources. You can use AWS Glue, Amazon S3, and AWS KMS resources from any commercial same AWS Region where these services are supported.</td></tr>
+  <tr><td>{{&amp;ExampleAWSAccountNo1;}}</td><td>Your AWS account ID.</td></tr>
+  <tr><td>{{input-buckets}}</td><td>Amazon S3 buckets which contains the underlying data objects of AWS Glue where <code>AWS Entity Resolution</code> will read from.</td></tr>
+  <tr><td>{{output-buckets}}</td><td>Amazon S3 buckets where <code>AWS Entity Resolution</code> will generate the output data.</td></tr>
+  <tr><td>{{input-databases}}</td><td>AWS Glue databases where <code>AWS Entity Resolution</code> will read from.</td></tr>
 </tbody>
 </table>
 
@@ -152,6 +157,9 @@ You don't need to grant AWS KMS permissions if your data sources aren't encrypte
 
 <table>
 <tbody>
+  <tr><td>{{aws-region}}</td><td>AWS Region of your resources. You can use AWS Glue, Amazon S3, and AWS KMS resources from any commercial same AWS Region where these services are supported.</td></tr>
+  <tr><td>{{&amp;ExampleAWSAccountNo1;}}</td><td>Your AWS account ID.</td></tr>
+  <tr><td>{{inputKeys}}</td><td>Managed keys in AWS Key Management Service. If your input sources are encrypted, <code>AWS Entity Resolution</code> must decrypt your data using your key.</td></tr>
 </tbody>
 </table>
 
@@ -176,6 +184,9 @@ You don't need to grant AWS KMS permissions if your data sources aren't encrypte
 
 <table>
 <tbody>
+  <tr><td>{{aws-region}}</td><td>AWS Region of your resources. You can use AWS Glue, Amazon S3, and AWS KMS resources from any commercial same AWS Region where these services are supported.</td></tr>
+  <tr><td>{{&amp;ExampleAWSAccountNo1;}}</td><td>Your AWS account ID.</td></tr>
+  <tr><td>{{outputKeys}}</td><td>Managed keys in AWS Key Management Service. If you need your output sources to be encrypted, <code>AWS Entity Resolution</code> must encrypt the output data using your key.</td></tr>
 </tbody>
 </table>
 
@@ -198,6 +209,10 @@ You don't need to grant AWS KMS permissions if your data sources aren't encrypte
 
 <table>
 <tbody>
+  <tr><td>{{aws-region}}</td><td>The AWS Region where the provider resource is granted. You can find this value in the asset ARN on the AWS Data Exchange console. For example: <code>arn:aws:dataexchange:us-east-2::data-sets/111122223333/revisions/339ffc64444examplef3bc15cf0b2346b/assets/546468b8dexamplea37bfc73b8f79fefa</code></td></tr>
+  <tr><td>{{datasetId}}</td><td>The ID of the dataset, found on the AWS Data Exchange console.</td></tr>
+  <tr><td>{{revisionId}}</td><td>The revision of the dataset, found on the AWS Data Exchange console.</td></tr>
+  <tr><td>{{assetId}}</td><td>The ID of the asset, found on the AWS Data Exchange console.</td></tr>
 </tbody>
 </table>
 

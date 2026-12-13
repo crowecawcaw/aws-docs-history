@@ -64,5 +64,6 @@ Before you create an ID mapping workflow for one AWS account using either the **
 
 <table>
 <tbody>
+  <tr><td>{{staging-bucket}}</td><td>The Amazon S3 bucket that temporarily stores your data while running a provider service-based workflow.</td></tr>
 </tbody>
 </table>

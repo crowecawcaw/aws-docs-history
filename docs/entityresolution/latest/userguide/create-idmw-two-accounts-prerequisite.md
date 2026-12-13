@@ -44,5 +44,6 @@ Before you create an ID mapping workflow across two AWS accounts, you must first
 
 <table>
 <tbody>
+  <tr><td>{{&lt;KMSKeyARN&gt;}}</td><td>The ARN of an AWS KMS customer managed key.</td></tr>
 </tbody>
 </table>
