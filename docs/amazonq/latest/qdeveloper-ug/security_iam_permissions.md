@@ -33,59 +33,63 @@ The `codewhisperer` prefix is a legacy name from a service that merged with Amaz
 
 
 **Amazon Q Developer permissions**  
+<a name="amazonq-permissions-ref"></a>
+<table>
+<thead>
+  <tr><th>Name</th><th>Description of permission granted</th><th>Required to chat with Amazon Q?</th></tr>
+</thead>
+<tbody>
+  <tr><th colspan="3">User permissions</th></tr>
+  <tr><td><code>q:DeleteConversation</code></td><td>Delete a conversation with Amazon Q</td><td>Yes</td></tr>
+  <tr><td><code>qdeveloper:ExportArtifact</code></td><td>Export artifacts from Amazon Q</td><td>No</td></tr>
+  <tr><td><code>codewhisperer:GenerateRecommendations</code></td><td>Get code suggestions in Amazon Q for AWS coding environments</td><td>No</td></tr>
+  <tr><td><code>q:GenerateCodeFromCommands</code></td><td>Generate code from CLI commands in Amazon Q</td><td>No</td></tr>
+  <tr><td><code>q:GetConversation</code></td><td>Get individual messages associated with a specific conversation with Amazon Q</td><td>Yes (in console only)</td></tr>
+  <tr><td><code>q:GetIdentityMetaData</code></td><td>Allow Amazon Q to fetch application identity-related metadata</td><td>No</td></tr>
+  <tr><td><code>q:GetTroubleshootingResults</code></td><td>Get troubleshooting results with Amazon Q </td><td>No</td></tr>
+  <tr><td><code>qdeveloper:ImportArtifact</code></td><td>Import artifacts to Amazon Q</td><td>No</td></tr>
+  <tr><td><code>q:ListConversations</code></td><td>List individual conversations associated with a specific Amazon Q user</td><td>Yes (in console only)</td></tr>
+  <tr><td><code>q:PassRequest</code></td><td>Allow Amazon Q to perform actions that an IAM identity has permission to perform</td><td>No</td></tr>
+  <tr><td><code>q:SendMessage</code></td><td>Send a message to Amazon Q</td><td>Yes</td></tr>
+  <tr><td><code>qdeveloper:StartAgentSession</code></td><td>Start an agent session with Amazon Q</td><td>No</td></tr>
+  <tr><td><code>q:StartConversation</code></td><td>Start a conversation with Amazon Q</td><td>Yes</td></tr>
+  <tr><td><code>q:StartTroubleshootingAnalysis</code></td><td>Start a troubleshooting analysis with Amazon Q</td><td>No</td></tr>
+  <tr><td><code>q:StartTroubleshootingResolutionExplanation</code></td><td>Start a troubleshooting resolution explanation with Amazon Q</td><td>No</td></tr>
+  <tr><td><code>qdeveloper:TransformCode</code></td><td>Transform code with Amazon Q</td><td>No</td></tr>
+  <tr><td><code>q:UsePlugin</code></td><td>Access plugins from Amazon Q chat</td><td>No</td></tr>
+  <tr><td><code>q:UpdateConversation</code></td><td>Update a conversation with Amazon Q</td><td>Yes</td></tr>
+  <tr><td><code>q:UpdateTroubleshootingCommandResult</code></td><td>Allow Amazon Q to analyze resources to troubleshoot a console error</td><td>No</td></tr>
+  <tr><th colspan="3">Administrator permissions</th></tr>
+  <tr><td><code>codewhisperer:CreateCustomization</code></td><td>Create an Amazon Q customization from your data source</td><td>No</td></tr>
+  <tr><td><code>codewhisperer:DeleteCustomization</code></td><td>Delete an Amazon Q customization</td><td>No</td></tr>
+  <tr><td><code>codewhisperer:GetCustomization</code></td><td>Get details about an Amazon Q customization</td><td>No</td></tr>
+  <tr><td><code>codewhisperer:ListCustomizations</code></td><td>List Amazon Q customizations based on their state</td><td>No</td></tr>
+  <tr><td><code>codewhisperer:ListProfiles</code></td><td>List Amazon Q Profiles</td><td>No</td></tr>
+  <tr><td><code>codewhisperer:ListTagsForResource</code></td><td>List all tags associated with an Amazon Q resource in the console</td><td>No</td></tr>
+  <tr><td><code>codewhisperer:TagResource</code></td><td>Add or create a tag for an Amazon Q resource</td><td>No</td></tr>
+  <tr><td><code>codewhisperer:UnTagResource</code></td><td>Remove a tag from an Amazon Q resource</td><td>No</td></tr>
+  <tr><td><code>codewhisperer:UpdateCustomization</code></td><td>Activate or deactivate an Amazon Q customization</td><td>No</td></tr>
+  <tr><td><code>codewhisperer:ListCustomizationVersions</code></td><td>List the versions of an Amazon Q customization</td><td>No</td></tr>
+  <tr><td><code>codewhisperer:UpdateProfile</code></td><td>Update an Amazon Q Profile</td><td>No</td></tr>
+  <tr><td><code>q:CreateAssignment</code></td><td>Create a user or group assignment for an Amazon Q Developer Profile</td><td>No</td></tr>
+  <tr><td><code>q:CreateAuthGrant</code></td><td>Register a third-party application user with Amazon Q</td><td>No</td></tr>
+  <tr><td><code>q:CreateOAuthAppConnection</code></td><td>Register a third-party OAuth application with Amazon Q</td><td>No</td></tr>
+  <tr><td><code>q:CreatePlugin</code></td><td>Create and configure a third party plugin in Amazon Q</td><td>No</td></tr>
+  <tr><td><code>q:DeleteAssignment</code></td><td>Delete a user or group assignment for an Amazon Q Developer Profile</td><td>No</td></tr>
+  <tr><td><code>q:DeletePlugin</code></td><td>Delete a configured plugin in Amazon Q</td><td>No</td></tr>
+  <tr><td><code>q:GetPlugin</code></td><td>View information about a specific Amazon Q plugin</td><td>No</td></tr>
+  <tr><td><code>q:ListPlugins</code></td><td>View configured plugins in Amazon Q</td><td>No</td></tr>
+  <tr><td><code>q:ListPluginProviders</code></td><td>View available plugins in Amazon Q</td><td>No</td></tr>
+  <tr><td><code>q:ListTagsForResource</code></td><td>List all tags associated with an Amazon Q resource in the console</td><td>No</td></tr>
+  <tr><td><code>q:TagResource</code></td><td>Add or create a tag for an Amazon Q resource</td><td>No</td></tr>
+  <tr><td><code>q:SentEvent</code></td><td>Send events from third-party application to Amazon Q for processing</td><td>No</td></tr>
+  <tr><td><code>q:UntagResource</code></td><td>Remove a tag from an Amazon Q resource</td><td>No</td></tr>
+  <tr><td><code>q:UpdateAuthGrant</code></td><td>Update a third-party application user with Amazon Q</td><td>No</td></tr>
+  <tr><td><code>q:UpdateOAuthAppConnection</code></td><td>Update a third-party OAuth application with Amazon Q</td><td>No</td></tr>
+  <tr><td><code>q:UpdatePlugin</code></td><td>Update feature enablement controls for third-party integration plugin</td><td>No</td></tr>
+</tbody>
+</table>
 
-| Name | Description of permission granted | Required to chat with Amazon Q? | 
-| --- |--- |--- |
-| User permissions | 
-| --- |
-| q:DeleteConversation | Delete a conversation with Amazon Q | Yes | 
-| qdeveloper:ExportArtifact | Export artifacts from Amazon Q | No | 
-| codewhisperer:GenerateRecommendations | Get code suggestions in Amazon Q for AWS coding environments | No | 
-| q:GenerateCodeFromCommands | Generate code from CLI commands in Amazon Q | No | 
-| q:GetConversation | Get individual messages associated with a specific conversation with Amazon Q | Yes (in console only) | 
-| q:GetIdentityMetaData | Allow Amazon Q to fetch application identity-related metadata | No | 
-| q:GetTroubleshootingResults | Get troubleshooting results with Amazon Q  | No | 
-| qdeveloper:ImportArtifact | Import artifacts to Amazon Q | No | 
-| q:ListConversations | List individual conversations associated with a specific Amazon Q user | Yes (in console only) | 
-| q:PassRequest | Allow Amazon Q to perform actions that an IAM identity has permission to perform | No | 
-| q:SendMessage | Send a message to Amazon Q | Yes | 
-| qdeveloper:StartAgentSession | Start an agent session with Amazon Q | No | 
-| q:StartConversation | Start a conversation with Amazon Q | Yes | 
-| q:StartTroubleshootingAnalysis | Start a troubleshooting analysis with Amazon Q | No | 
-| q:StartTroubleshootingResolutionExplanation | Start a troubleshooting resolution explanation with Amazon Q | No | 
-| qdeveloper:TransformCode | Transform code with Amazon Q | No | 
-| q:UsePlugin | Access plugins from Amazon Q chat | No | 
-| q:UpdateConversation | Update a conversation with Amazon Q | Yes | 
-| q:UpdateTroubleshootingCommandResult | Allow Amazon Q to analyze resources to troubleshoot a console error | No | 
-| Administrator permissions | 
-| --- |
-| codewhisperer:CreateCustomization | Create an Amazon Q customization from your data source | No | 
-| codewhisperer:DeleteCustomization | Delete an Amazon Q customization | No | 
-| codewhisperer:GetCustomization | Get details about an Amazon Q customization | No | 
-| codewhisperer:ListCustomizations | List Amazon Q customizations based on their state | No | 
-| codewhisperer:ListProfiles | List Amazon Q Profiles | No | 
-| codewhisperer:ListTagsForResource | List all tags associated with an Amazon Q resource in the console | No | 
-| codewhisperer:TagResource | Add or create a tag for an Amazon Q resource | No | 
-| codewhisperer:UnTagResource | Remove a tag from an Amazon Q resource | No | 
-| codewhisperer:UpdateCustomization | Activate or deactivate an Amazon Q customization | No | 
-| codewhisperer:ListCustomizationVersions | List the versions of an Amazon Q customization | No | 
-| codewhisperer:UpdateProfile | Update an Amazon Q Profile | No | 
-| q:CreateAssignment | Create a user or group assignment for an Amazon Q Developer Profile | No | 
-| q:CreateAuthGrant | Register a third-party application user with Amazon Q | No | 
-| q:CreateOAuthAppConnection | Register a third-party OAuth application with Amazon Q | No | 
-| q:CreatePlugin | Create and configure a third party plugin in Amazon Q | No | 
-| q:DeleteAssignment | Delete a user or group assignment for an Amazon Q Developer Profile | No | 
-| q:DeletePlugin | Delete a configured plugin in Amazon Q | No | 
-| q:GetPlugin | View information about a specific Amazon Q plugin | No | 
-| q:ListPlugins | View configured plugins in Amazon Q | No | 
-| q:ListPluginProviders | View available plugins in Amazon Q | No | 
-| q:ListTagsForResource | List all tags associated with an Amazon Q resource in the console | No | 
-| q:TagResource | Add or create a tag for an Amazon Q resource | No | 
-| q:SentEvent | Send events from third-party application to Amazon Q for processing | No | 
-| q:UntagResource | Remove a tag from an Amazon Q resource | No | 
-| q:UpdateAuthGrant | Update a third-party application user with Amazon Q | No | 
-| q:UpdateOAuthAppConnection | Update a third-party OAuth application with Amazon Q | No | 
-| q:UpdatePlugin | Update feature enablement controls for third-party integration plugin | No | 
 
 ### Using q:PassRequest
 <a name="passrequest"></a>
