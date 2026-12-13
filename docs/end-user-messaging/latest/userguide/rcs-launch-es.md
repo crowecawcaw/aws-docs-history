@@ -1,0 +1,5 @@
+
+
+# Launching RCS in Spain
+
+To launch your AWS RCS Agent in Spain, submit a country launch registration using the `ES_RCS_LAUNCH_REGISTRATION` registration type. The Spain registration form includes additional company detail fields beyond the standard baseline. For the baseline country launch registration fields and the overall registration and compliance process, see [How to get set up](rcs-get-set-up.md).
