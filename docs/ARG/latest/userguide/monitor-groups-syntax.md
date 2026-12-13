@@ -34,7 +34,7 @@ For details about the fields common to all Amazon EventBridge events, see [Amazo
 
 | Field name | Type | Description | 
 | --- | --- | --- | 
-| detail-type | String | For Resource Groups, the `detail-type` field is always one of the following values:+  `ResourceGroups Group State Change` – Represents changes to the overall group state and its properties. <br />+  `ResourceGroups Group Membership Change` – Represents changes to the group membership.   | 
+| detail-type | String | For Resource Groups, the `detail-type` field is always one of the following values:<br />+  `ResourceGroups Group State Change` – Represents changes to the overall group state and its properties. <br />+  `ResourceGroups Group Membership Change` – Represents changes to the group membership.   | 
 | source | String | For Resource Groups, this value is always "aws.resource-groups". | 
 | resources | An array of Amazon Resource Names (ARNs) | This field always includes the [Amazon resource name (ARN)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) of the group with the change that triggered this event.<br />This field can also include the ARNs of any resources added to or removed from the group, if applicable. | 
 | `detail` | JSON object string | This is the payload of the event. The contents of the detail field vary based on the value of the detail-type. [See the next section for more information.](monitor-groups-syntax-detail.md) | 
