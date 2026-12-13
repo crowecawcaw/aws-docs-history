@@ -14,7 +14,9 @@ These policies are applicable in commercial AWS [Regions](https://docs.aws.amazo
 +  [Example policies to manage agreements for the management account](#example-policy-agreements-master) 
 +  [Example policies to manage organizational agreements](#example-policy-organizational-agreements) 
 +  [Example policies to manage compliance inquiries](#example-policy-compliance-inquiries) 
-+  [Example policies to manage notifications](#example-policy-notifications) <a name="example-policy-manage-aws-reports-with-finegrained-permissions"></a>
++  [Example policies to manage notifications](#example-policy-notifications) 
+
+<a name="example-policy-manage-aws-reports-with-finegrained-permissions"></a>
 
 **Example policies to manage AWS reports through fine-grained permissions**  
  You should consider using the [AWSArtifactReportsReadOnlyAccess managed policy](security-iam-awsmanpol.html) instead of defining your own policy. 
@@ -77,7 +79,9 @@ The following policy grants permission to download only the AWS SOC, PCI, and IS
     }
   ]
 }
-```<a name="example-policy-manage-third-party-reports"></a>
+```
+
+<a name="example-policy-manage-third-party-reports"></a>
 
 **Example policies to manage third-party reports**  
  You should consider using the [AWSArtifactReportsReadOnlyAccess managed policy](security-iam-awsmanpol.html) instead of defining your own policy. 
@@ -174,7 +178,9 @@ The following policy grants permission to view a third-party report's details fo
     }
   ]
 }
-```<a name="example-policy-manage-agreements"></a>
+```
+
+<a name="example-policy-manage-agreements"></a>
 
 **Tip**  
  You should consider using the [AWSArtifactAgreementsReadOnlyAccess or AWSArtifactAgreementsFullAccess managed policy](security-iam-awsmanpol.html) instead of defining your own policy. 
@@ -314,7 +320,9 @@ The following policy grants permissions to view and execute account level agreem
     }
   ]
 }
-```<a name="example-policy-integrate-with-organizations"></a>
+```
+
+<a name="example-policy-integrate-with-organizations"></a>
 
 **Example policies to integrate with AWS Organizations**  
 The following policy grants permission to create the IAM role that AWS Artifact uses to integrate with AWS Organizations. Your organization's management account must have these permissions to get started with organizational agreements.    
@@ -375,7 +383,9 @@ The following policy grants permission to grant AWS Artifact the permissions to 
     }
  ]
 }
-```<a name="example-policy-agreements-master"></a>
+```
+
+<a name="example-policy-agreements-master"></a>
 
 **Example policies to manage agreements for the management account**  
 The following policy grants permissions to manage agreements for the management account.    
@@ -456,7 +466,9 @@ The following policy grants permissions to manage agreements for the management 
     }
   ]
 }
-```<a name="example-policy-organizational-agreements"></a>
+```
+
+<a name="example-policy-organizational-agreements"></a>
 
 **Example policies to manage organizational agreements**  
 The following policy grants permissions to manage organizational agreements. Another user with the required permissions must set up the organizational agreements.    
@@ -548,7 +560,9 @@ The following policy grants permissions to view organizational agreements.
     }
   ]
 }
-```<a name="example-policy-compliance-inquiries"></a>
+```
+
+<a name="example-policy-compliance-inquiries"></a>
 
 **Example policies to manage compliance inquiries**  
  We recommend using the [AWSArtifactComplianceInquiriesReadOnlyAccess](security-iam-awsmanpol.html) or [AWSArtifactComplianceInquiriesFullAccess](security-iam-awsmanpol.html) managed policy instead of defining your own policy. 
@@ -630,7 +644,9 @@ The following policy grants full permission to create, list, view, export compli
     }
   ]
 }
-```<a name="example-policy-notifications"></a>
+```
+
+<a name="example-policy-notifications"></a>
 
 **Example policies to manage notifications**  
  The following policy grants complete permissions to use AWS Artifact notifications.     

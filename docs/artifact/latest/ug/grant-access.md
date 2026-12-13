@@ -12,7 +12,9 @@ Complete the following steps to grant users permissions to AWS Artifact based on
 ## Step 1: Create an IAM policy
 <a name="create-iam-policy"></a>
 
-As an IAM administrator, you can create a policy that grants permissions to AWS Artifact actions and resources.<a name="create-iam-policy-proc"></a>
+As an IAM administrator, you can create a policy that grants permissions to AWS Artifact actions and resources.
+
+<a name="create-iam-policy-proc"></a>
 
 **To create an IAM policy**
 
