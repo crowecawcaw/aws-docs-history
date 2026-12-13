@@ -152,7 +152,7 @@ In the following table, you can find the number of IP addresses consumed by the 
 
 | Number of IP addresses | Consumed by | Notes | 
 | --- | --- | --- | 
-| 6 | Oracle Database@AWS | These IP addresses are reserved regardless of how many VM clusters you provision in the ODB network. Oracle Database@AWS consumes the following:+  3 IP addresses reserved for the ODB network resources in AWS <br />+  3 IP addresses reserved for the OCI networking service  | 
+| 6 | Oracle Database@AWS | These IP addresses are reserved regardless of how many VM clusters you provision in the ODB network. Oracle Database@AWS consumes the following:<br />+  3 IP addresses reserved for the ODB network resources in AWS <br />+  3 IP addresses reserved for the OCI networking service  | 
 | 3 | Each VM cluster | These IP addresses are reserved for Single Client Access Names (SCANs) regardless of how many VMs are present in each VM cluster. | 
 | 4 | Each VM | These IP addresses depend solely on the number of VMs in the infrastructure. | 
 
@@ -164,7 +164,7 @@ In the following table, you can find the number of IP addresses consumed by the 
 
 | Number of IP addresses | Consumed by | Notes | 
 | --- | --- | --- | 
-| 3 | Oracle Database@AWS | These IP addresses are reserved regardless of how many VM clusters you provision in the ODB network. Oracle Database@AWS consumes the following:+  2 IP addresses at the beginning of the CIDR range <br />+  1 IP address at the end of the CIDR range  | 
+| 3 | Oracle Database@AWS | These IP addresses are reserved regardless of how many VM clusters you provision in the ODB network. Oracle Database@AWS consumes the following:<br />+  2 IP addresses at the beginning of the CIDR range <br />+  1 IP address at the end of the CIDR range  | 
 | 3 | Each VM | These IP addresses depend solely on the number of VMs in the infrastructure. | 
 
 ### IP consumption scenarios for the ODB network

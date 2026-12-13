@@ -7,7 +7,9 @@
 
 Oracle Database@AWS High Performance Networking is supported with the following Oracle Database@AWS offerings:
 + Oracle Exadata Database Service on Dedicated Infrastructure
-+ Autonomous Database on Dedicated Exadata Infrastructure<a name="hpn-setup-procedure"></a>
++ Autonomous Database on Dedicated Exadata Infrastructure
+
+<a name="hpn-setup-procedure"></a>
 
 **To set up High Performance Networking**
 
