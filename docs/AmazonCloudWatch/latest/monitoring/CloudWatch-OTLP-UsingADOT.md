@@ -16,7 +16,7 @@ Application Signals includes Transaction Search capabilities. To avoid duplicate
 ## Prerequisite
 <a name="CloudWatch-OTLP-UsingADOT-Prerequisite"></a>
 
-If you are using traces, make sure Transaction Search is enabled to send spans to the X-Ray OTLP endpoint. For more information, see [Getting started with Transaction Search](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Transaction-Search-getting-started.html).
+If you're sending spans, set `OTEL_EXPORTER_OTLP_TRACES_HEADERS=x-aws-log-group={{my-spans}},x-aws-log-stream={{my-service}}`, and give your role the `logs:PutLogEvents` and `logs:CreateLogStream` permissions on that log group. For more information, see [Sending spans to your own log group](CloudWatch-Transaction-Search-custom-log-group.md).
 
 ## Set up IAM permissions for your role
 <a name="setup-iam-permissions-role"></a>
@@ -170,7 +170,7 @@ You must use **ADOT Java Agent version 2.11.2 or later** for these features to b
    export AWS_ADOT_JAVA_INSTRUMENTATION_PATH="./aws-opentelemetry-agent.jar"
    ```
 
-1. Your application should now be running with ADOT Java instrumentation and will generate spans and logs. Spans will be stored in the `aws/spans` CloudWatch log group, while logs will be stored in the log group specified in the `OTEL_EXPORTER_OTLP_LOGS_HEADERS` header. You can also view the logs and metrics correlated with your spans in the CloudWatch Traces and Metrics Console.
+1. Your application now runs with ADOT Java instrumentation and generates spans and logs. X-Ray writes the spans to the log group that you set in `OTEL_EXPORTER_OTLP_TRACES_HEADERS`, and CloudWatch Logs writes the logs to the log group that you set in `OTEL_EXPORTER_OTLP_LOGS_HEADERS`. If you use Transaction Search and don't set the traces headers, X-Ray writes the spans to the `aws/spans` log group. It can take a few minutes for spans and logs to appear. You can also view the logs and metrics correlated with your spans in the CloudWatch Traces and Metrics Console.
 
 1. Start your application with the environment variables listed in the previous step. The following is an example of a starting script.
 
@@ -237,7 +237,7 @@ You must use **ADOT JavaScript version 0.7.0 or later** for these features to be
    + Set `OTEL_LOGS_EXPORTER` to `otlp` (this is optional and is the default value if this environment variable is not set).
    + Set `OTEL_EXPORTER_OTLP_LOGS_PROTOCOL` variable to `http/protobuf` (this is optional and is the default value if this environment variable is not set).
 
-1. Your application should now be running with ADOT JavaScript instrumentation and will generate spans and logs. Spans will be stored in the `aws/spans` CloudWatch log group, while logs will be stored in the log group specified in the `OTEL_EXPORTER_OTLP_LOGS_HEADERS` header. You can also view the logs and metrics correlated with your spans in the CloudWatch Traces and Metrics Console.
+1. Your application now runs with ADOT JavaScript instrumentation and generates spans and logs. X-Ray writes the spans to the log group that you set in `OTEL_EXPORTER_OTLP_TRACES_HEADERS`, and CloudWatch Logs writes the logs to the log group that you set in `OTEL_EXPORTER_OTLP_LOGS_HEADERS`. If you use Transaction Search and don't set the traces headers, X-Ray writes the spans to the `aws/spans` log group. It can take a few minutes for spans and logs to appear. You can also view the logs and metrics correlated with your spans in the CloudWatch Traces and Metrics Console.
 
 1. Start your application with the environment variables listed in the previous step. The following is an example of a starting script.
 
@@ -310,7 +310,7 @@ You must use **ADOT Python version 0.10.0 or later** and have **`botocore`** ins
    + Set `OTEL_LOGS_EXPORTER` to `otlp` (this is optional and is the default value if this environment variable is not set).
    + Set `OTEL_EXPORTER_OTLP_LOGS_PROTOCOL` variable to `http/protobuf` (this is optional and is the default value if this environment variable is not set).
 
-1. Your application should now be running with ADOT Python instrumentation and will generate spans and logs. Spans will be stored in the `aws/spans` CloudWatch log group, while logs will be stored in the log group specified in the `OTEL_EXPORTER_OTLP_LOGS_HEADERS` header. You can also view the logs and metrics correlated with your spans in the CloudWatch Traces and Metrics Console.
+1. Your application now runs with ADOT Python instrumentation and generates spans and logs. X-Ray writes the spans to the log group that you set in `OTEL_EXPORTER_OTLP_TRACES_HEADERS`, and CloudWatch Logs writes the logs to the log group that you set in `OTEL_EXPORTER_OTLP_LOGS_HEADERS`. If you use Transaction Search and don't set the traces headers, X-Ray writes the spans to the `aws/spans` log group. It can take a few minutes for spans and logs to appear. You can also view the logs and metrics correlated with your spans in the CloudWatch Traces and Metrics Console.
 
 1. Start your application with the environment variables listed in the previous step. The following is an example of a starting script.
 

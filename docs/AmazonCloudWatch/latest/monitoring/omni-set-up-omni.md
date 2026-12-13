@@ -38,7 +38,7 @@ For instructions, see [Set up Omni for a single account](omni-set-up-omni-for-a-
 
 An administrator creates the domain once from the management account. Any member account can then create its own space, which is automatically linked to the domain.
 
-This path requires **trusted access** between AWS Organizations and CloudWatch, enabled for your organization.
+This path requires **trusted access** between AWS Organizations and CloudWatch. You don't have to turn on trusted access first. If it's off for your organization, the CloudWatch Omni setup page turns it on before it creates the Organization domain. When the setup page turns on trusted access, it also turns on trusted access for AWS Config and telemetry configuration auditing. In the same step, it creates the CloudWatch service-linked roles in the management account if they're missing.
 
 For prerequisites and instructions, see [Set up Omni for your organization](omni-set-up-omni-for-your-organization.md).
 
@@ -46,6 +46,15 @@ For prerequisites and instructions, see [Set up Omni for your organization](omni
 <a name="omni-set-up-omni-your-organization-already-has-a-domain"></a>
 
 If an Organization domain already exists for your AWS Organization, you do not need to create a domain. Your account is already linked. Skip to space setup in [Set up Omni for your organization](omni-set-up-omni-for-your-organization.md).
+
+## Sign in to the CloudWatch Omni setup page
+<a name="omni-set-up-omni-sign-in-to-the-setup-page"></a>
+
+You create and manage Omni domains and spaces on the [CloudWatch Omni setup](https://setup.cloudwatch-omni.global.app.aws/) website. Open the website, choose **Set up Omni**, and then choose how you sign in to your AWS account:
++ **Existing federated identity session** or **Existing IAM Identity Center session** – First open the AWS Management Console for the account in the same browser, from your company sign-in page or your AWS access portal. Then choose **Continue**.
++ **Root user or IAM user** – Choose **Continue to AWS sign-in**, and then sign in.
+
+After you sign in, setup starts if your account and its organization have no domain. Otherwise, your domain page opens.
 
 ## After setup
 <a name="omni-set-up-omni-after-setup"></a>

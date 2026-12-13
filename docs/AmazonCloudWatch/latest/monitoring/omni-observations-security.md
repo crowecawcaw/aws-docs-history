@@ -116,11 +116,11 @@ Because notifications include the observation title and summary, send them only 
 ## Feedback data
 <a name="omni-observations-security-feedback-data"></a>
 
-CloudWatch uses the feedback you submit to personalize Observations for your account. Feedback isn't stored as part of your observations data, and you can't list or retrieve it after you submit it. Because feedback isn't treated as customer data, don't include personally identifying, confidential, or sensitive information in it.
+CloudWatch uses the feedback you submit to personalize Observations for your account. You can't list or retrieve the feedback after you submit it. Do not include personally identifying, confidential, or sensitive information in your feedback.
 
 ## Retention and deletion
 <a name="omni-observations-security-retention"></a>
 
-CloudWatch keeps each observation, along with its anomalies, for 90 days after the observation was last updated. After that, CloudWatch deletes it automatically. You don't need to take any action to remove expired data.
+CloudWatch keeps each observation, along with its anomalies, for 90 days after the observation was last updated. After that, CloudWatch deletes it automatically.
 
 Retention doesn't depend on your AWS KMS key settings. If you disable or revoke access to your key, the data stays in storage until it expires, but CloudWatch can't read it.

@@ -7,23 +7,18 @@ CloudWatch uses your feedback to personalize Observations for your account. Omni
 For example, suppose CloudWatch reports elevated database latency every night, when the cause is a scheduled batch job that your team runs on purpose. If you submit feedback explaining that, CloudWatch treats the nightly increase as expected for your account and stops reporting it.
 
 **Note**  
-Feedback affects only the account it was submitted from. CloudWatch doesn't apply your feedback to any other account, and it doesn't use your feedback to train or fine-tune any machine learning model.
+Feedback affects the account it was submitted from. CloudWatch doesn't apply your feedback to personalize Observations for any other account, and it doesn't use your feedback to train or fine-tune any machine learning model.
 
 ## Submit feedback
 <a name="omni-observations-submit-feedback-how"></a>
-+ In the Omni web UI, open an observation, rate it, and describe what was wrong.
++ In the Omni web UI, open an observation, rate it, and describe what was wrong. Omni asks for feedback in other places too, and CloudWatch can use that feedback to personalize Observations for your account.
 + With the API, call `SubmitFeedback` with your feedback in the `text` member. You need the `cloudwatch:SubmitFeedback` permission. For more information, see [Security in Observations](omni-observations-security.md).
 + Your coding agent can also submit feedback when it finishes an investigation. For more information, see [Investigate observations with your coding agent](omni-observations-investigate-with-coding-agent.md).
 
 ## Write useful feedback
 <a name="omni-observations-submit-feedback-write"></a>
 
-Describe what was wrong, not only that something was wrong. Name the service that caused an incident, or the kind of observation you never want to see.
-
-
-| Weak | Strong | 
-| --- | --- | 
-| "Wrong root cause." | "Root cause was connection pool exhaustion on payments-db, not checkout. Ignore orders-db latency from 01:00 to 02:00 UTC. It is a planned nightly batch job." | 
+For effective personalization, describe what was wrong, not only that something was wrong. Describe the kind of observation you never want to see.
 
 **Important**  
 Do not include personally identifying, confidential, or sensitive information in your feedback.

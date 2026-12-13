@@ -2,7 +2,7 @@
 
 # Custom evaluation results
 
-You can show your own evaluation results in Omni: results from your own scoring code, third-party evaluation tools, or human reviewers. Write each result to CloudWatch Logs as an OpenTelemetry `gen_ai.evaluation.result` event. Omni shows the result in the evaluation dashboard, in trace details, and in session details, next to the results from Amazon Bedrock AgentCore Evaluations.
+You can show your own evaluation results in Omni: results from your own evaluation code, third-party evaluation tools, or human reviewers. Write each result to CloudWatch Logs as an OpenTelemetry `gen_ai.evaluation.result` event. Omni shows the result in the evaluation dashboard, in trace details, and in session details, next to the results from Amazon Bedrock AgentCore Evaluations.
 
 There is no separate API. You write results with the CloudWatch Logs `PutLogEvents` action or the CloudWatch Logs OpenTelemetry Protocol (OTLP) endpoint. In the IDE extension's local mode, your tool appends results to a file in your project instead, and nothing leaves your machine. See [Results in local mode](#omni-agents-byo-eval-local-mode).
 
@@ -82,7 +82,7 @@ Write `score.value` as a number. A number written as text, such as `"0.9"`, is r
 **Note**  
 Do not write the `aws.bedrock_agentcore.evaluator.arn`, `aws.bedrock_agentcore.online_evaluation_config.arn`, or `aws.bedrock_agentcore.evaluation_job.arn` attributes, and do not start the evaluator name with `Builtin.` or `ThirdParty.`. Omni treats a record that has any of these as an Amazon Bedrock AgentCore Evaluations result, not as a custom result.
 
-The following JSON example is a trace result on a 1–5 scale.
+The following JSON example is a trace evaluation result on a 1–5 scale:
 
 ```json
 {
@@ -108,7 +108,7 @@ The following JSON example is a trace result on a 1–5 scale.
 }
 ```
 
-The following JSON example is a session result from a human reviewer.
+The following JSON example is a session evaluation result from a human reviewer:
 
 ```json
 {
@@ -130,7 +130,7 @@ The following JSON example is a session result from a human reviewer.
 ## Write results
 <a name="omni-agents-byo-eval-write-results"></a>
 
-The following Python example writes one trace result with the AWS SDK for Python (Boto3).
+The following Python example writes one trace evaluation result with the AWS SDK for Python (Boto3):
 
 ```python
 import json, time, boto3
@@ -190,13 +190,13 @@ The file is UTF-8 JSON Lines: one result for each line, appended. A line is eith
 | gen\_ai.evaluation.score.value or gen\_ai.evaluation.score.label | One of them | The score, the label, or both. | 
 | gen\_ai.evaluation.explanation, service.name, error.type, error.message, and the aws.evaluation.\* keys | No | The same meaning as in the cloud records. | 
 
-The following command appends one trace result.
+The following command appends one trace evaluation result:
 
 ```bash
 echo '{"gen_ai.evaluation.name":"Faithfulness","timestamp":"2026-11-12T18:04:05Z","trace_id":"6914f0c2a1b2c3d4e5f60718293a4b5c","gen_ai.evaluation.score.value":0.82,"gen_ai.evaluation.explanation":"2 unsupported claims"}' >> .omni/evaluation-results.jsonl
 ```
 
-A malformed line, or one with no evaluator name or no usable time, is skipped; the other lines still read. A line whose `score.value` cannot be read as a number is left out and counted in the same note that the Omni web UI shows. Scoring the same subject again with the same evaluator replaces the earlier result.
+A malformed line, or one with no evaluator name or no usable time, is skipped; the other lines still read. A line whose `score.value` cannot be read as a number is left out and counted in the same note that the Omni web UI shows. Scoring the same subject again with the same evaluator adds a new run, and the earlier result is kept.
 
 If your evaluation harness exports over OTLP instead, point it at the local collector that the extension runs. The collector writes those results to `.omni/logs.jsonl`, and the extension reads them the same way.
 
@@ -207,6 +207,8 @@ Local results appear in the extension's evaluation dashboard, trace details, and
 + **Evaluation dashboard** — your evaluator appears in the evaluator filter and in the trend charts, on its own scale. A **Custom** badge marks it, and the **Producer** filter shows only custom or only Amazon Bedrock AgentCore Evaluations results.
 + **Trace details** — trace and span results appear on the matching trace or span, with a **Custom** badge.
 + **Session details** — session results appear on the session. For an evaluator that scores with labels only, the session shows how many times each label was given, for example `positive 4 · neutral 3`.
+
+When an evaluator scores the same trace, span, or session more than once, every run is kept. The evaluation dashboard counts every run. Trace details and session details show the newest result, with the earlier runs listed under it.
 
 A result can arrive hours or days after its trace. Omni links a result to its trace for up to 7 days after the trace.
 

@@ -3,7 +3,7 @@
 # CloudWatch investigations
 
 **Note**  
-You can now use AWS DevOps Agent for an improved investigation experience. To get started, create an agent space, or if your account already has one, start investigations from that space. For more information, see [Getting started with AWS DevOps Agent](https://docs.aws.amazon.com/devopsagent/latest/userguide/getting-started-with-aws-devops-agent.html).
+You can now use AWS Ops Agent for an improved investigation experience. To get started, create an agent space, or if your account already has one, start investigations from that space. For more information, see [Getting started with AWS Ops Agent](https://docs.aws.amazon.com/devopsagent/latest/userguide/getting-started-with-aws-devops-agent.html).
 
 The CloudWatch investigations feature is a generative AI-powered assistant that can help you respond to incidents in your system. It uses generative AI to scan your system's telemetry and quickly surface telemetry data and suggestions that might be related to your issue. These suggestions include metrics, logs, deployment events, and root-cause hypotheses with visual representations when multiple resources are involved. For a complete list of types of data that the AI assistant can surface, see [Insights that CloudWatch investigations can surface in investigations](Investigations-SuggestionTypes.md). 
 

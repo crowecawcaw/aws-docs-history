@@ -137,6 +137,45 @@ Checks whether a string contains a substring or an array contains an element. Ex
 `startsWith(field, prefix)`  
 Checks whether a string starts with a specified prefix. Example: `startsWith(message, "ERROR")`
 
+## Log metadata fields
+<a name="log-metadata-fields"></a>
+
+Expressions and some processors can read metadata about the log event that is not part of the event itself. The following metadata fields are available.
+
+
+| Field | Value | 
+| --- | --- | 
+| @accountId | The AWS account ID that owns the log group. | 
+| @regionName | The AWS Region of the log group, such as us-east-1. | 
+| @logGroupName | The name of the log group the event was sent to. | 
+| @logGroupStream | The name of the log stream the event was sent to. | 
+
+You can use metadata fields in the following places:
++ Any `when` or `when_else` expression, at the processor or entry level, and in CloudWatch Logs sink routes. For example, `startsWith(@logGroupName, "/aws/lambda/")`.
++ As the value to read in `add_entries` (`entries[].value`), `copy_values` (`entries[].from_key`), `extract_value` (`entries[].source`), and `lookup` (`match_keys[].log_key`).
+
+Metadata fields are read-only. A processor configuration that writes to, renames, moves, or deletes a metadata field is rejected when you create the pipeline.
+
+You can't use metadata fields in the `log_group` name of a CloudWatch Logs sink. To route by metadata, use it in the route's `when` expression, or copy it into a field with `copy_values` first.
+
+To refer to a field in the log event that has the same name as a metadata field, add a backslash before the `@`. For example, `\@accountId` reads a log event field named `@accountId` instead of the metadata value. In a YAML string in double quotes, write the backslash twice (`"\\@accountId"`).
+
+**Example Using log metadata**  
+The following processors copy the log group name into the event, and add a `source` field only for Lambda log groups.  
+
+```yaml
+processor:
+  - copy_values:
+      entries:
+        - from_key: "@logGroupName"
+          to_key: "log_group"
+  - add_entries:
+      entries:
+        - key: "source"
+          value: "lambda"
+          when: 'startsWith(@logGroupName, "/aws/lambda/")'
+```
+
 ## Expression examples
 <a name="expression-examples"></a>
 
@@ -147,6 +186,7 @@ environment in {"prod", "staging", "preprod"}
 message =~ "^ERROR.*timeout"
 user.role == "admin" and user.permissions.write == true
 length(message) > 100 and contains(message, "error")
+startsWith(@logGroupName, "/aws/lambda/") and @regionName == "us-east-1"
 (log.level == "ERROR" or log.level == "FATAL") and environment == "prod"
 ```
 

@@ -424,7 +424,9 @@ If you are enabling Application Signals for a Node.js application with ESM, see 
    export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=http://localhost:4316/v1/traces \
    export OTEL_RESOURCE_ATTRIBUTES="aws.log.group.names={{$YOUR_APPLICATION_LOG_GROUP}},service.name={{$SVC_NAME}}" \
    node --require '@aws/aws-distro-opentelemetry-node-autoinstrumentation/register' {{your-application.js}}
-   ```<a name="EC2-NodeJs-ESM"></a>
+   ```
+
+<a name="EC2-NodeJs-ESM"></a>
 
 **Setting up a Node.js application with the ESM module format**
 

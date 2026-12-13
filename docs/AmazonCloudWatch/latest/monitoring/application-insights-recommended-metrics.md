@@ -68,7 +68,7 @@ The following table lists the recommended metrics for each component type.
 
 - **AWS Step Functions**
   - **Workload type:** Any
-  - **Recommended metric:**  +  ExecutionThrottled <br />+  ExecutionsAborted <br />+  ProvisionedBucketSize <br />+  ProvisionedRefillRate <br />+  ConsumedCapacity  +  ExecutionsFailed <br />+  ExecutionsTimedOut  +  LambdaFunctionsFailed <br />+  LambdaFunctionsTimedOut  +  ActivitiesFailed <br />+  ActivitiesTimedOut <br />+  ActivitiesHeartbeatTimedOut  +  ServiceIntegrationsFailed <br />+  ServiceIntegrationsTimedOut  
+  - **Recommended metric:**  +  ExecutionThrottled <br />+  ExecutionsAborted <br />+  ProvisionedBucketSize <br />+  ProvisionedRefillRate <br />+  ConsumedCapacity  <br />+  ExecutionsFailed <br />+  ExecutionsTimedOut  <br />+  LambdaFunctionsFailed <br />+  LambdaFunctionsTimedOut  <br />+  ActivitiesFailed <br />+  ActivitiesTimedOut <br />+  ActivitiesHeartbeatTimedOut  <br />+  ServiceIntegrationsFailed <br />+  ServiceIntegrationsTimedOut  
 
 - **API Gateway REST API stage**
   - **Workload type:** Any

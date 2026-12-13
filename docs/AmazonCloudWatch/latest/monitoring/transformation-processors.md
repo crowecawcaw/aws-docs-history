@@ -28,7 +28,7 @@ Array of key-value pairs to add to each log event.
 The field name to add to the log event. Supports nested fields using dot notation.
 
 `entries[].value` (required)  
-The static value to assign to the key.
+The static value to assign to the key. To add a log metadata value, set the value to a metadata field name, such as `@logGroupName`. See [Log metadata fields](conditional-processing.md#log-metadata-fields).
 
 `entries[].overwrite_if_key_exists` (optional)  
 Boolean flag that determines behavior when the key already exists. Defaults to false.
@@ -63,7 +63,7 @@ processor:
 Array of copy operations to perform on each log event.
 
 `entries[].from_key` (required)  
-The field name to copy the value from. Uses dot notation for nested fields.
+The field name to copy the value from. Uses dot notation for nested fields. Can also be a log metadata field, such as `@logGroupName`. See [Log metadata fields](conditional-processing.md#log-metadata-fields).
 
 `entries[].to_key` (required)  
 The field name to copy the value to. Will create nested structures if using dot notation.
@@ -202,7 +202,7 @@ The ARN of the CloudWatch Logs lookup table to use for enrichment. Maximum lengt
 Array of key pairs that define how to match log event fields to lookup table fields. Minimum 1, maximum 5 match keys. When multiple match keys are specified, a lookup table row must match all keys to produce a result (AND logic).
 
 `match_keys[].log_key` (required)  
-The field name in the log event to match against. Maximum 128 characters.
+The field name in the log event to match against. Maximum 128 characters. Can also be a log metadata field, such as `@accountId`. See [Log metadata fields](conditional-processing.md#log-metadata-fields).
 
 `match_keys[].lookup_key` (required)  
 The column name in the lookup table to match against. Maximum 128 characters.

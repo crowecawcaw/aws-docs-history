@@ -4,6 +4,9 @@
 
 You can enable [Transaction Search](CloudWatch-Transaction-Search.md) through the console or by using an API. Transaction search is configured for the entire account and switches all spans ingestion through X-Ray into cost effective collection mode using [Amazon CloudWatch Pricing](https://aws.amazon.com/cloudwatch/pricing/). By default you will also index 1% of ingested spans for free as trace summary for analysis, which is typically sufficient given you already have full end-to-end trace visibility on all ingested spans through Transaction Search.
 
+**Note**  
+You don't need Transaction Search to send spans to the X-Ray OpenTelemetry endpoint. You can add the `x-aws-log-group` and `x-aws-log-stream` headers to each request instead. To keep every trace in one place, including segments from services that send them, enable Transaction Search and send spans without the log group headers. For more information, see [Sending spans to your own log group](CloudWatch-Transaction-Search-custom-log-group.md).
+
 ## Prerequisites
 <a name="Enable-TransactionSearch-prerequisites"></a>
 
@@ -156,7 +159,7 @@ The key applies only to the `aws/spans` log group. To encrypt the `/aws/applicat
  The following procedure describes how to enable Transaction Search using an API. 
 
 ### Step 1. Create a policy that grants access to ingest spans in CloudWatch Logs
-<a name="w2aac27c21c15c13b5"></a>
+<a name="w2aac29c21c15c15b5"></a>
 
  When using the AWS CLI or SDK to enable Transaction Search, you must configure permissions using a resource-based policy with [`PutResourcePolicy`](https://docs.aws.amazon.com/xray/latest/api/API_PutResourcePolicy.html). 
 
@@ -206,7 +209,7 @@ aws logs put-resource-policy --policy-name MyResourcePolicy --policy-document '{
 ```
 
 ### Step 2. Configure the destination of trace segments
-<a name="w2aac27c21c15c13b7"></a>
+<a name="w2aac29c21c15c15b7"></a>
 
  Configure the ingestion of spans with [`UpdateTraceSegmentDestination`](https://docs.aws.amazon.com/xray/latest/api/API_UpdateTraceSegmentDestination.html). 
 
@@ -224,9 +227,9 @@ aws xray update-trace-segment-destination --destination CloudWatchLogs --cloud-w
 ```
 
 ### Step 3. Configure the amount of spans to index
-<a name="w2aac27c21c15c13b9"></a>
+<a name="w2aac29c21c15c15b9"></a>
 
- Configure your desired sampling percentage with [`UpdateIndexingRule`](https://docs.aws.amazon.com/xray/latest/api/API_UpdateIndexingRule.html) 
+ Configure your desired sampling percentage with [`UpdateIndexingRule`](https://docs.aws.amazon.com/xray/latest/api/API_UpdateIndexingRule.html). The `Default` indexing rule applies to the whole account, including spans that you send to your own log groups. 
 
 **Example command**  
  The following example shows how to format your AWS CLI command with `UpdateIndexingRule`. 
@@ -239,7 +242,7 @@ aws xray update-indexing-rule --name "Default" --rule '{"Probabilistic": {"Desir
  After you enable Transaction Search, it can take 10 minutes for spans to become available for search and analysis. 
 
 ### Step 4. Verify spans are available for search and analysis
-<a name="w2aac27c21c15c13c11"></a>
+<a name="w2aac29c21c15c15c11"></a>
 
  To verify spans are available for search and analysis, use [`GetTraceSegmentDestination`](https://docs.aws.amazon.com/xray/latest/api/API_GetTraceSegmentDestination.html). 
 

@@ -33,7 +33,7 @@ CloudWatch Omni reads what Amazon CloudWatch has ingested. Configure your applic
 ## Forwarding to the Dataset
 <a name="omni-send-telemetry-forwarding-to-the-dataset"></a>
 
-The **CloudWatch Dataset integration** is the step between Amazon CloudWatch and the Dataset in the diagram above: it forwards your CloudWatch logs and traces into the Dataset for your space. Setting up a space in the CloudWatch console also creates the integration and an execution role that the CloudWatch Logs service assumes, so forwarding starts without a separate step. The space and the integration are separate resources — console setup creates them together, and you manage them independently. For the roles setup creates, see [Set up Omni for a single account](omni-set-up-omni-for-a-single-account.md). The integration forwards logs and traces together. Metrics are not forwarded; Omni queries them directly from CloudWatch Metrics.
+The **CloudWatch Dataset integration** is the step between Amazon CloudWatch and the Dataset in the diagram above: it forwards your CloudWatch logs and traces into the Dataset for your space. Setting up a space on the [CloudWatch Omni setup page](https://setup.cloudwatch-omni.global.app.aws/) also creates the integration and an execution role that the CloudWatch Logs service assumes, so forwarding starts without a separate step. The space and the integration are separate resources — setup creates them together, and you manage them independently. For more information about the roles that setup creates, see [IAM roles created during setup](omni-set-up-omni-for-a-single-account.md#omni-set-up-omni-for-a-single-account-iam-roles-created-during-setup). The integration forwards logs and traces together. The integration doesn't forward metrics. Omni queries them directly from CloudWatch Metrics. After setup, you manage the integration on the setup page, on the space's **Telemetry configurations** tab, in the **Dataset integration** section.
 
 There is one Dataset integration per account in a Region, and forwarding is same-account and same-Region. The execution role's `logs:IntegrateWithDataset` permissions control which log groups forward. Log groups in the Delivery log class do not forward, regardless of the role's permissions.
 
@@ -110,7 +110,7 @@ The CloudWatch agent is the recommended path for applications, and it is the pat
 For the hostnames, per-signal request headers, protocol support, and the ingestion limits that apply to each, see [OTLP endpoints](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-OTLPEndpoint.html).
 
 **Important**  
-Enable Transaction Search in the Region before you send traces. It is an account-level setting, and until it is enabled spans do not arrive.
+To send spans, add the `x-aws-log-group` and `x-aws-log-stream` headers to your requests. X-Ray stores the spans in that log group. For more information, see [Sending spans to your own log group](CloudWatch-Transaction-Search-custom-log-group.md).
 
 ## Authentication
 <a name="omni-send-telemetry-authentication"></a>

@@ -48,6 +48,10 @@ You need to configure your OpenTelemetry collector to start sending traces to Cl
 + **AWS Signature Version 4 (SigV4)**– The recommended authentication method using short-term credentials. For more information, see [AWS Signature Version 4 for API requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html).
 + **Bearer token (API key)**– For workloads running outside AWS or environments that do not support the AWS SDK. Uses a long-lived X-Ray API key passed in the `Authorization` header. For more information, including the supported Regions, see [Setting up bearer token authentication for traces](https://docs.aws.amazon.com/xray/latest/devguide/xray-opentelemetry-bearer-token.html) in the *X-Ray Developer Guide*.
 
+To send spans to the X-Ray OTLP traces endpoint, add the `x-aws-log-group` and `x-aws-log-stream` headers to your requests. X-Ray stores the spans in that log group. For more information, see [Sending spans to your own log group](CloudWatch-Transaction-Search-custom-log-group.md).
+
+If some services in your traces send X-Ray segments, enable Transaction Search and send spans without the log group headers to keep every trace in one place. For more information, see [Getting complete traces](CloudWatch-Transaction-Search-custom-log-group.md#CloudWatch-Transaction-Search-custom-log-group-complete-traces).
+
 To send traces from the Claude Platform to CloudWatch, see [Send Claude Platform traces to Amazon CloudWatch](CloudWatch-OTLP-ClaudePlatformTraces.md).
 
 ## RUM endpoint
@@ -82,10 +86,10 @@ The table lists the endpoint limits and restrictions for traces.
 
 | Limit | Traces endpoint | Additional information | 
 | --- | --- | --- | 
-| Maximum uncompressed bytes / request | 5 MB | The OTLP endpoint will reject requests larger than 5MB when payload is uncompressed. | 
+| Maximum uncompressed bytes / request | 20 MB in the Regions listed in [Supported Regions](CloudWatch-Transaction-Search-custom-log-group.md#CloudWatch-Transaction-Search-custom-log-group-regions).<br />5 MB in other Regions. | The OTLP endpoint rejects requests larger than this limit when the payload is uncompressed. | 
 | Maximum events / request | 10,000 spans | The maximum number of spans in a batch is 10,000. Exceeding this limit will cause rejection of the API call. | 
 | Single resource and scope size | 16 KB | Each unique resource and corresponding scope should not exceed 16 KB of size. Exceeding this limit for any resource will cause rejection of the entire API call. | 
-| Single span maximum size | 200 KB | Spans more than 200KB will be rejected by the endpoint. | 
+| Single span maximum size | 20 MB in the Regions listed in [Supported Regions](CloudWatch-Transaction-Search-custom-log-group.md#CloudWatch-Transaction-Search-custom-log-group-regions).<br />1,000 KB in other Regions. | The maximum size of a single span. | 
 | Span created timestamps | 2 hours in the future and 14 days in the past | None of the spans in the batch can be more than two hours in the future or more than 14 days in the past.  | 
 | Maximum time gap in events / request | 24 hours |   | 
 

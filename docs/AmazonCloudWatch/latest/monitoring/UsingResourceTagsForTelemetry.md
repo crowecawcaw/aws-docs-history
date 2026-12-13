@@ -25,6 +25,7 @@ For the specific metrics that CloudWatch enriches for each resource type, see [S
 | AWS::AppSync::GraphQLApi | Yes | Yes | 
 | AWS::Athena::WorkGroup | Yes | No | 
 | AWS::Backup::BackupVault | Yes | No | 
+| AWS::Bedrock::KnowledgeBase | Yes | No | 
 | AWS::BedrockAgentCore::Runtime | Yes | No | 
 | AWS::CloudFront::Distribution | Yes | Yes | 
 | AWS::CloudFront::Function | Yes | Yes | 
@@ -42,6 +43,7 @@ For the specific metrics that CloudWatch enriches for each resource type, see [S
 | AWS::EC2::NatGateway | Yes | No | 
 | AWS::EC2::TransitGateway | Yes | Yes | 
 | AWS::EC2::VPC | Yes | Yes | 
+| AWS::EC2::VPCEndpoint | Yes | No | 
 | AWS::EC2::VPNConnection | Yes | Yes | 
 | AWS::EC2::Volume | Yes | No | 
 | AWS::ECS::Cluster | Yes | Yes | 
@@ -61,6 +63,7 @@ For the specific metrics that CloudWatch enriches for each resource type, see [S
 | AWS::FraudDetector::Detector | Yes | No | 
 | AWS::GameLift::GameSessionQueue | Yes | No | 
 | AWS::GameLift::MatchmakingConfiguration | Yes | No | 
+| AWS::GlobalAccelerator::Accelerator | Yes | No | 
 | AWS::Glue::Job | Yes | No | 
 | AWS::IVSChat::LoggingConfiguration | Yes | No | 
 | AWS::IoT::CACertificate | Yes | No | 
@@ -95,6 +98,7 @@ For the specific metrics that CloudWatch enriches for each resource type, see [S
 | AWS::SageMaker::Endpoint | Yes | No | 
 | AWS::SageMaker::InferenceComponent | Yes | No | 
 | AWS::Scheduler::ScheduleGroup | Yes | No | 
+| AWS::StorageGateway::Gateway | Yes | No | 
 | AWS::Synthetics::Canary | Yes | No | 
 | AWS::Transfer::Connector | Yes | Yes | 
 | AWS::Transfer::Server | Yes | Yes | 

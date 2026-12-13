@@ -24,8 +24,8 @@ Organization domain setup involves the following roles:
 ### Prerequisites
 <a name="omni-set-up-omni-for-your-organization-part-1-create-the-domain-organization-administrator-prerequisites"></a>
 + Access to the AWS Organizations **management account** with permission to enable Omni and create a domain.
-+ **Trusted access** between AWS Organizations and CloudWatch, enabled for your organization. Enabling trusted access requires the `organizations:EnableAWSServiceAccess` and `iam:CreateServiceLinkedRole` permissions. See [Amazon CloudWatch and AWS Organizations](https://docs.aws.amazon.com/organizations/latest/userguide/services-that-can-integrate-cloudwatch.html).
-+ The AWS Region you want to work in.
++ **Trusted access** between AWS Organizations and CloudWatch. If trusted access isn't on for your organization, the CloudWatch Omni setup page turns it on before it creates the Organization domain. To turn it on, the identity that you use to sign in to the management account needs the `observabilityadmin:StartTelemetryEvaluationForOrganization`, `organizations:EnableAWSServiceAccess`, and `iam:CreateServiceLinkedRole` permissions. See [Amazon CloudWatch and AWS Organizations](https://docs.aws.amazon.com/organizations/latest/userguide/services-that-can-integrate-cloudwatch.html).
++ An AWS Region for your domain, which you choose as the **Domain Region** during setup. Sign-in to the domain starts in this Region. You can't change the Region of the domain after you create it.
 + **Note:** If you plan to use IAM Identity Center, the Organization domain must be created in the same Region as the primary Region of IAM Identity Center. Your member accounts can still create spaces in other Regions. For the two ways to support that, see [Create a space in a Region where your IAM Identity Center instance is not available](#omni-set-up-omni-for-your-organization-part-2-create-a-space-in-a-member-account-identity-center-region).
 
 ### Choose your domain name
@@ -45,17 +45,27 @@ After you create the domain, it is reachable at `https://<domain-name>.cloudwatc
 ### Create the domain
 <a name="omni-set-up-omni-for-your-organization-part-1-create-the-domain-organization-administrator-create-the-domain"></a>
 
-1. Sign in to the **AWS Organizations management account**.
+1. Open the [CloudWatch Omni setup page](https://setup.cloudwatch-omni.global.app.aws/).
 
-1. Open the Omni setup page in the Amazon CloudWatch console at [https://console.aws.amazon.com/cloudwatch/home\#settings:/omni](https://console.aws.amazon.com/cloudwatch/home#settings:/omni).
+1. Choose **Set up Omni**, and then sign in to the AWS Organizations management account. For the sign-in options, see [Sign in to the CloudWatch Omni setup page](omni-set-up-omni.md#omni-set-up-omni-sign-in-to-the-setup-page).
 
-1. Choose **Get started**.
+1. On the **Domain** step of **Create a domain for your organization**, in the **Domain type** section, keep **Organization-level domain**. If trusted access for CloudWatch is disabled for your organization, the page notes that setup turns it on before it creates the domain.
 
-1. Select **Organization domain**.
+1. For **Domain URL**, enter your domain name.
 
-1. Enter your domain name.
+1. For **Domain Region**, choose the Region for your domain. If you plan to use IAM Identity Center, choose the primary Region of your IAM Identity Center instance.
 
-1. Complete the permissions step. Omni creates the IAM roles it needs on your behalf.
+1. For **Domain access role**, keep **Create default role**. Omni creates the IAM roles it needs on your behalf. To use a role that you already have, choose **Use another role** instead.
+
+1. (Optional) To let your team sign in with IAM Identity Center, in the **IAM Identity Center** section, turn on **Enable sign-in with IAM Identity Center**.
+
+1. Choose **Next**.
+
+1. (Optional) To add domain admins, on the **Domain admins** step, choose **Add principals**. Select IAM roles and users in this account or, if you turned on sign-in with IAM Identity Center, IAM Identity Center users and groups, and then choose **Apply selection**. The principal that you signed in with is always a domain admin.
+
+1. (Optional) If your organization has a CloudWatch delegated administrator, you can add domain admins from its account. In the **Domain admins from your delegated administrator account - optional** section, choose **Add roles** on the **IAM roles** tab or **Add users** on the **IAM users** tab, select the principals, and then choose **Apply selection**.
+
+1. Choose **Next**, review your choices, and then choose **Create domain**. Setup does not create a space. For instructions on creating a space in a member account, see [Part 2: Create a space in a member account](#omni-set-up-omni-for-your-organization-part-2-create-a-space-in-a-member-account).
 
 1. When domain creation finishes, record your **domain name** and **domain URL**.
 
@@ -67,12 +77,26 @@ You configure sign-in for your domain through AWS IAM Identity Center, so your t
 **Important**  
 Your IAM Identity Center instance and your domain must be in the **same AWS Region**. If they are not, you cannot configure sign-in for the domain. Your member accounts can still create spaces in other Regions. See [Create a space in a Region where your IAM Identity Center instance is not available](#omni-set-up-omni-for-your-organization-part-2-create-a-space-in-a-member-account-identity-center-region).
 
-If you do not connect an identity provider, your team can sign in to Omni using an IAM user or IAM role (for example, through a deep link from the CloudWatch console).
+To connect IAM Identity Center when you create the Organization domain, turn on **Enable sign-in with IAM Identity Center** on the **Domain** step of the [CloudWatch Omni setup page](https://setup.cloudwatch-omni.global.app.aws/).
+
+To connect IAM Identity Center after you create the domain:
+
+1. Sign in to the setup page as a domain administrator in the management account. A domain administrator has full administrator access to the domain. The principal that creates the domain becomes a domain administrator automatically. The page that opens shows your Organization domain.
+
+1. In the **IAM Identity Center** section, which reads **Not enabled**, choose **Enable**.
+
+1. (Optional) Choose the IAM Identity Center users and groups that become domain administrators.
+
+1. Choose **Enable IAM Identity Center**.
+
+If you do not connect an identity provider, your team can sign in to Omni using an IAM user or IAM role (for example, through a deep link from the CloudWatch Omni setup page).
 
 ### Share the domain with your team
 <a name="omni-set-up-omni-for-your-organization-part-1-create-the-domain-organization-administrator-share-the-domain-with-your-team"></a>
 
-Domain setup is complete. Member accounts can now create their own spaces, or they can be created by an organization administrator (see [Option A: Create the space from the management account or a delegated administrator account](#omni-set-up-omni-for-your-organization-part-2-create-a-space-in-a-member-account-option-a)). Each space is automatically linked to this domain. Share the domain URL (`https://<domain-name>.cloudwatch-omni.global.app.aws`) with account owners who need to create spaces.
+Domain setup is complete. Member accounts can now create their own spaces on the [CloudWatch Omni setup page](https://setup.cloudwatch-omni.global.app.aws/), or an organization administrator can create them (see [Option A: Create the space from the management account or a delegated administrator account](#omni-set-up-omni-for-your-organization-part-2-create-a-space-in-a-member-account-option-a)). An account owner signs in to the setup page with the member account and chooses **Create space**. Each space is automatically linked to this domain.
+
+Share the setup page with account owners who need to create spaces. Share the domain URL (`https://<domain-name>.cloudwatch-omni.global.app.aws`) with people who sign in to Omni.
 
 ## Part 2: Create a space in a member account
 <a name="omni-set-up-omni-for-your-organization-part-2-create-a-space-in-a-member-account"></a>
@@ -84,34 +108,38 @@ Each member account can have **one space** in each Region, and each space is aut
 ### Option A: Create the space from the management account or a delegated administrator account
 <a name="omni-set-up-omni-for-your-organization-part-2-create-a-space-in-a-member-account-option-a"></a>
 
-When you create a space this way, the console first creates the IAM roles that Omni needs in the member account. It then gets temporary credentials for that account, called provisioning credentials, and uses them to create the space and turn on its Dataset integration. IAM Identity Center users can't create a member account's space.
+With this option, you create the space on the [CloudWatch Omni setup page](https://setup.cloudwatch-omni.global.app.aws/). CloudWatch first creates the IAM roles that Omni needs in the member account. The setup page then uses temporary credentials for that account, called provisioning credentials, to create the space and turn on its Dataset integration.
 
 #### Prerequisites
 <a name="omni-set-up-omni-for-your-organization-part-2-create-a-space-in-a-member-account-option-a-prerequisites"></a>
-+ An Organization domain. See Part 1.
++ An Organization domain. For instructions on creating one, see [Part 1: Create the domain (Organization administrator)](#omni-set-up-omni-for-your-organization-part-1-create-the-domain-organization-administrator).
 + A member account that is active in the organization. It can't be the management account.
 + An IAM user or role in the management account or a delegated administrator account that has:
   + A domain admin access grant on the domain.
   + Permission for `cloudwatch:CreateProvisioningRolesForOrganization` and `cloudwatch:GetSpaceCredentialsForOrganization`.
 
-#### Create the space in the console
+#### Create the space on the CloudWatch Omni setup page
 <a name="omni-set-up-omni-for-your-organization-part-2-create-a-space-in-a-member-account-option-a-console"></a>
 
-1. Sign in to the management account or a delegated administrator account with the IAM user or role described in the prerequisites.
+1. Open the [CloudWatch Omni setup page](https://setup.cloudwatch-omni.global.app.aws/).
 
-1. Open the [Omni setup page](https://console.aws.amazon.com/cloudwatch/home#settings:/omni) in the Amazon CloudWatch console.
+1. Choose **Set up Omni**, and then sign in to the management account or a delegated administrator account. For the sign-in options, see [Sign in to the CloudWatch Omni setup page](omni-set-up-omni.md#omni-set-up-omni-sign-in-to-the-setup-page).
 
-1. In the **Spaces** section, choose **Create space**.
+   Use the IAM user or role that the prerequisites describe.
 
-1. In the account picker, choose the member account.
+1. On the domain page, in the **Spaces** section, choose **Create space**.
 
-1. Enter a **Space name**, and choose the **Space Region**.
+1. On the **Space** step, in the **Space details** section, for **Space account**, choose the member account. You can also enter its 12-digit account ID.
 
-1. (Optional) If your domain has cross-Region IAM Identity Center enabled, choose the **IAM Identity Center Region**. See [Create a space in a Region where your IAM Identity Center instance is not available](#omni-set-up-omni-for-your-organization-part-2-create-a-space-in-a-member-account-identity-center-region).
+1. Keep the suggested **Space name** or enter another, and choose the **Space Region**.
 
-1. (Optional) Under **Permissions**, choose the permissions that you want for the space.
+1. If cross-Region IAM Identity Center access is on for your domain, keep or choose an **IAM Identity Center Region**. For more information about IAM Identity Center Regions, see [Create a space in a Region where your IAM Identity Center instance is not available](#omni-set-up-omni-for-your-organization-part-2-create-a-space-in-a-member-account-identity-center-region).
 
-1. Choose **Create space**.
+1. (Optional) To choose the permissions that you want for the space, expand **Space permissions**. To review the capabilities that the space turns on and the permissions that alerts use, expand **Review default configurations**.
+
+1. Choose **Next**. On the **Access** step, you're a space admin of the space that you create.
+
+1. Choose **Next**, review your choices, and then choose **Create space**. When setup finishes, the domain page opens and confirms that setup created the space.
 
 If setup fails, see [Troubleshooting space setup](#omni-set-up-omni-for-your-organization-part-2-create-a-space-in-a-member-account-option-a-troubleshooting).
 
@@ -158,15 +186,38 @@ This option is for **account owners** in member accounts. You create a space in 
 #### Create a space
 <a name="omni-set-up-omni-for-your-organization-part-2-create-a-space-in-a-member-account-create-a-space"></a>
 
-1. Open the Omni setup page in the Amazon CloudWatch console at [https://console.aws.amazon.com/cloudwatch/home\#settings:/omni](https://console.aws.amazon.com/cloudwatch/home#settings:/omni).
+1. Open the [CloudWatch Omni setup page](https://setup.cloudwatch-omni.global.app.aws/).
 
-1. Choose **Create space**.
+1. Choose **Set up Omni**, and then sign in with your member account. For the sign-in steps, see [Sign in to the CloudWatch Omni setup page](omni-set-up-omni.md#omni-set-up-omni-sign-in-to-the-setup-page).
 
-1. Enter a space name and confirm the account and Region.
+   The domain page shows your organization's domain in a container titled **Sign in to {{domain-name}}**, with **Managed by management account {{account-id}}** under the title.
+
+1. In that container, choose **Create space**.
+
+   If your account already has a space in the domain, choose **Create another space** in the **Space** container instead. If it has more than one space, choose **Create space** in the **Spaces** container.
+
+   The page doesn't offer **Create space** until trusted access for CloudWatch is turned on for your organization. If it's off, ask your organization's administrator to turn it on from the management account.
+
+1. On the **Space** step, in the **Space details** section, enter a **Space name**.
+
+1. For **Space Region**, choose a Region.
+
+   You can't choose a Region that shows one of the following reasons:
+   + **Already has a space** – Your account already has a space in the Region.
+   + **Not enabled in this account** – Your account hasn't enabled the Region.
+   + **Not served by IAM Identity Center** – Your organization's domain signs in with IAM Identity Center, and its IAM Identity Center instance doesn't serve the Region. To use the Region, ask your organization's administrator to replicate IAM Identity Center to it.
 
 1. (Optional) If cross-Region IAM Identity Center access is on for your domain, choose an **IAM Identity Center Region**. See [Create a space in a Region where your IAM Identity Center instance is not available](#omni-set-up-omni-for-your-organization-part-2-create-a-space-in-a-member-account-identity-center-region).
 
-1. Complete the setup. Omni enables the capabilities described in the following section for your account and Region.
+1. (Optional) To change the IAM roles that the space uses, expand **Space permissions**. To change the settings that setup turns on, expand **Review default configurations**.
+
+1. Choose **Next**.
+
+1. On the **Access** step, you're a space admin of the space that you create.
+
+1. (Optional) To add more space admins, in the **Space admins** section, choose **Add principals**. Select the principals in the **Select principals** dialog box, and then choose **Apply selection**.
+
+1. Choose **Next**, review your choices, and then choose **Create space**. When setup finishes, your space is ready to receive telemetry. For information about the capabilities that setup turns on in your account and Region, see [Capabilities enabled when you create a space](#omni-set-up-omni-for-your-organization-part-2-create-a-space-in-a-member-account-capabilities-enabled-when-you-create-a-space).
 
 ### Create a space in a Region where your IAM Identity Center instance is not available
 <a name="omni-set-up-omni-for-your-organization-part-2-create-a-space-in-a-member-account-identity-center-region"></a>
@@ -188,7 +239,7 @@ Replicate your IAM Identity Center instance into the Region you need. The space 
 
 This is the recommended option, because sign-in for the space does not take on the latency of a request to another Region and does not depend on another Region staying available.
 
-To set up multi-Region replication, see [Multi-Region replication](https://docs.aws.amazon.com/singlesignon/latest/userguide/multi-region-iam-identity-center.html) in the *AWS IAM Identity Center User Guide*. You cannot create a space in the Region until replication to it finishes.
+For instructions on setting up multi-Region replication, see [Multi-Region replication](https://docs.aws.amazon.com/singlesignon/latest/userguide/multi-region-iam-identity-center.html) in the *AWS IAM Identity Center User Guide*. You cannot create a space in the Region until replication to it finishes.
 
 #### Turn on cross-Region IAM Identity Center access
 <a name="omni-set-up-omni-for-your-organization-part-2-create-a-space-in-a-member-account-identity-center-region-cross-region"></a>
@@ -197,21 +248,25 @@ With cross-Region IAM Identity Center access, you can create a space in a Region
 
 This is not the recommended option, because sign-in for the space then takes on the latency of a request to another Region and stops working if that Region becomes unavailable.
 
-This setting applies to the whole domain and is **off** by default. It is available for Organization domains only, and only administrators of the domain can adjust it. Ask them to complete the following steps:
+This setting applies to the whole domain and is **off** by default. It is available for Organization domains only, and only a domain administrator can change it. If you work in a member account, ask a domain administrator to turn it on for you.
 
-1. Open the [Omni setup page](https://console.aws.amazon.com/cloudwatch/home#settings:/omni) in the Amazon CloudWatch console.
+To turn on the setting, complete the following steps:
 
-1. Open the **Domain overview** page for your Organization domain.
+1. Open the [CloudWatch Omni setup page](https://setup.cloudwatch-omni.global.app.aws/).
 
-1. Under **Domain details**, choose **Actions**, then **Turn on cross-Region IAM Identity Center access**.
+1. Choose **Set up Omni**, and then sign in to the management account or a delegated administrator account. For the sign-in options, see [Sign in to the CloudWatch Omni setup page](omni-set-up-omni.md#omni-set-up-omni-sign-in-to-the-setup-page).
 
-1. In the cross-Region notice, select the acknowledgment, then choose **Turn on**. This can take a few minutes to take effect. If creating a space fails right afterward, wait a few minutes and try again.
+1. In the **Sign in to {{domain-name}}** container for your Organization domain, choose **Actions**, and then choose **Turn on cross-Region IAM Identity Center access**.
+
+1. In the **Turn on cross-Region IAM Identity Center access?** dialog box, select the acknowledgment check box, and then choose **Turn on**. The setting might take a few minutes to take effect. If creating a space fails right afterward, wait a few minutes and try again.
 
 After the setting is on, whoever creates the space chooses an **IAM Identity Center Region**: the Region that the space uses for sign-in. You can choose any Region where your instance is available and in which CloudWatch Omni is available. Sign-in and access to the space's data go through that Region, and the space's telemetry stays in the space Region.
 
 **Important**  
-If a domain administrator later turns the setting off, people can no longer sign in with IAM Identity Center to a space that uses another Region for sign-in. You also cannot add IAM Identity Center users or groups to that space.  
+If a domain administrator later turns off the setting, IAM Identity Center sign-in stops working for each space that signs in through another Region. You also cannot add IAM Identity Center users or groups to those spaces.  
 People who are already signed in can keep reading data for up to an hour. Turning the setting back on restores sign-in.
+
+To turn off the setting, on the same **Actions** menu, choose **Turn off cross-Region IAM Identity Center access**.
 
 ### Capabilities enabled when you create a space
 <a name="omni-set-up-omni-for-your-organization-part-2-create-a-space-in-a-member-account-capabilities-enabled-when-you-create-a-space"></a>
@@ -279,19 +334,19 @@ The key's own key policy must also allow CloudWatch Omni to use the key. For the
 ### Troubleshooting space setup
 <a name="omni-set-up-omni-for-your-organization-part-2-create-a-space-in-a-member-account-option-a-troubleshooting"></a>
 
-The following table lists common errors when an organization administrator creates a member account's space, and how to fix them.
+The following table lists common errors when an organization administrator creates a member account's space, and how to fix them. For each problem, the table gives the [CloudWatch Omni setup page](https://setup.cloudwatch-omni.global.app.aws/) message and, where one applies, the API and AWS CLI error.
 
 
 | Problem | Cause and fix | 
 | --- | --- | 
-| Setup fails with AuthorizationException and says that the caller doesn't have an ADMIN access grant on the domain. | Ask a domain admin to give your principal a domain admin access grant. | 
-| Setup fails with AuthorizationException and says that the target account isn't a member of the organization, or is suspended. | Choose an active member account. | 
-| Setup fails with ValidationException and says that CloudWatch can't assume the CloudWatch Omni service-linked role in the target account. | Turn on trusted access between AWS Organizations and CloudWatch. | 
-| Setup fails with ConflictException and says that a role already exists but wasn't created by CloudWatch for this organization. | Make sure that nothing uses the role named in the message, delete it in the member account, and try again. | 
-| Setup fails with ServiceQuotaExceededException. | The member account has too many roles of the type named in the message. Delete unused ones and try again. | 
-| CreateSpace fails with ValidationException and says that it's unable to validate IAM Identity Center availability for the Region. | Your IAM Identity Center instance isn't available in the IAM Identity Center Region that you chose for the space. Add the Region to your instance, and then try again. | 
-| Right after you start, the console shows Access to this member account isn't available right now or Access denied. | New roles and new domain admin access grants can take a few minutes to take effect. Wait a few minutes and try again. | 
-| The console shows Space created. Some setup could not be completed. | Some setup steps failed after the space was created. Choose Retry setup to repeat only the incomplete steps, or choose Continue to space to finish later. | 
+| Create space is unavailable, or setup stops. The page says You're not a domain admin, so you can't create a space in a member account. The API and the AWS CLI return AuthorizationException, which says that the caller doesn't have an ADMIN access grant on the domain. | Ask a domain admin to add your IAM user or role in the Domain admins section of the domain page. New domain admin access grants might take a few minutes to take effect. Wait a few minutes, reload the setup page, and then try again. | 
+| The Space account field says Account {{account-name}} isn't in your organization or Account {{account-name}} isn't active. The API and the AWS CLI return AuthorizationException, which says that the target account isn't a member of the organization, or is suspended. | Choose an active member account. | 
+| Setup stops and says CloudWatch Omni couldn't use its service-linked role in account {{account-name}}, so it couldn't create the space's IAM roles there. The API and the AWS CLI return ValidationException, which says that CloudWatch can't assume the CloudWatch Omni service-linked role in the target account. | Turn on trusted access between AWS Organizations and CloudWatch, and then choose Retry setup. | 
+| Setup stops and says The IAM role {{role-name}} already exists in account {{account-name}}, and CloudWatch Omni didn't create it. The API and the AWS CLI return ConflictException, which says that a role already exists but wasn't created by CloudWatch for this organization. | Make sure that nothing uses the role that the message names. Delete the role in IAM in the member account, and then choose Retry setup. | 
+| Setup stops and says Account {{account-name}} has reached its limit of IAM roles that CloudWatch Omni creates for spaces. It can also say Account {{account-name}} has reached an IAM quota. The API and the AWS CLI return ServiceQuotaExceededException. | The member account has reached a limit of IAM roles, or of the IAM roles that CloudWatch Omni creates for spaces. The API error message names the type of role. In IAM in the member account, delete the roles of that type that nothing uses, and then choose Retry setup. | 
+| Setup stops with a message in the Space Region or IAM Identity Center Region field. The message says The provisioning role in account {{account-name}} couldn't check that your organization's IAM Identity Center serves {{region}}. It then asks you to choose another Region. The API and the AWS CLI return ValidationException, which says that CreateSpace is unable to validate IAM Identity Center availability for the Region. | Your IAM Identity Center instance isn't available in the IAM Identity Center Region that you chose for the space. In the field that shows the message, choose another Region, or add the Region to your instance. Then choose Retry setup. | 
+| Setup stops and says CloudWatch Omni created the IAM roles in account {{account-name}}, but couldn't use its provisioning role there yet. | New IAM roles might take a few minutes to take effect. Wait a few minutes, and then choose Retry setup. | 
+| The domain page shows Space {{space-name}} created in account {{account-name}} and says Your space is ready, but these steps didn't finish. | Some setup steps failed after the space was created. Choose Try these steps again to repeat only the incomplete steps, or choose View {{space-name}} to finish them later. | 
 
 ### Next steps
 <a name="omni-set-up-omni-for-your-organization-part-2-create-a-space-in-a-member-account-next-steps"></a>

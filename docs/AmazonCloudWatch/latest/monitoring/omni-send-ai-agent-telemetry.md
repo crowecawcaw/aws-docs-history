@@ -454,7 +454,7 @@ With OpenInference, leave `OTEL_NODE_ENABLED_INSTRUMENTATIONS` unset. Install an
 You must attach the AWS managed policy [AWSXrayWriteOnlyAccess](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSXrayWriteOnlyAccess.html) to the function's execution role so that the exporter can send traces to X-Ray.
 
 **Important**  
-**Custom trace destination requires a resource policy.** If you set `OTEL_EXPORTER_OTLP_TRACES_HEADERS` to deliver spans to your own log group, you must also add an Amazon CloudWatch Logs resource policy. The policy must allow X-Ray (`xray.amazonaws.com`) to call `logs:PutLogEvents` on that log group. Use the same policy shown in [Enabling CloudWatch Transaction Search](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-configure.html#observability-configure-builtin-cw), with your log group's ARN in `Resource`. Without this policy, X-Ray cannot deliver spans to your log group.
+**Custom trace destination.** If you set `OTEL_EXPORTER_OTLP_TRACES_HEADERS` to send spans to your own log group, create the log group before you start the agent, and give the role that sends the spans the `logs:PutLogEvents` and `logs:CreateLogStream` permissions on it. For more information, see [Sending spans to your own log group](CloudWatch-Transaction-Search-custom-log-group.md).
 
 Continue to Step 3.
 
@@ -504,7 +504,7 @@ OTEL_METRICS_EXPORTER=none
 You must attach the AWS managed policy [AWSXrayWriteOnlyAccess](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSXrayWriteOnlyAccess.html) to the instance role so that the exporter can send traces to X-Ray.
 
 **Important**  
-**Custom trace destination requires a resource policy.** If you set `OTEL_EXPORTER_OTLP_TRACES_HEADERS` to deliver spans to your own log group, you must also add an Amazon CloudWatch Logs resource policy. The policy must allow X-Ray (`xray.amazonaws.com`) to call `logs:PutLogEvents` on that log group. Use the same policy shown in [Enabling CloudWatch Transaction Search](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-configure.html#observability-configure-builtin-cw), with your log group's ARN in `Resource`. Without this policy, X-Ray cannot deliver spans to your log group.
+**Custom trace destination.** If you set `OTEL_EXPORTER_OTLP_TRACES_HEADERS` to send spans to your own log group, create the log group before you start the agent, and give the role that sends the spans the `logs:PutLogEvents` and `logs:CreateLogStream` permissions on it. For more information, see [Sending spans to your own log group](CloudWatch-Transaction-Search-custom-log-group.md).
 
 Continue to Step 3.
 
@@ -554,7 +554,7 @@ OTEL_METRICS_EXPORTER=none
 You must attach the AWS managed policy [AWSXrayWriteOnlyAccess](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSXrayWriteOnlyAccess.html) to the task role so that the exporter can send traces to X-Ray.
 
 **Important**  
-**Custom trace destination requires a resource policy.** If you set `OTEL_EXPORTER_OTLP_TRACES_HEADERS` to deliver spans to your own log group, you must also add an Amazon CloudWatch Logs resource policy. The policy must allow X-Ray (`xray.amazonaws.com`) to call `logs:PutLogEvents` on that log group. Use the same policy shown in [Enabling CloudWatch Transaction Search](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-configure.html#observability-configure-builtin-cw), with your log group's ARN in `Resource`. Without this policy, X-Ray cannot deliver spans to your log group.
+**Custom trace destination.** If you set `OTEL_EXPORTER_OTLP_TRACES_HEADERS` to send spans to your own log group, create the log group before you start the agent, and give the role that sends the spans the `logs:PutLogEvents` and `logs:CreateLogStream` permissions on it. For more information, see [Sending spans to your own log group](CloudWatch-Transaction-Search-custom-log-group.md).
 
 Continue to Step 3.
 
@@ -606,7 +606,7 @@ OTEL_METRICS_EXPORTER=none
 You must attach the AWS managed policy [AWSXrayWriteOnlyAccess](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSXrayWriteOnlyAccess.html) to the pod's service account role so that the exporter can send traces to X-Ray.
 
 **Important**  
-**Custom trace destination requires a resource policy.** If you set `OTEL_EXPORTER_OTLP_TRACES_HEADERS` to deliver spans to your own log group, you must also add an Amazon CloudWatch Logs resource policy. The policy must allow X-Ray (`xray.amazonaws.com`) to call `logs:PutLogEvents` on that log group. Use the same policy shown in [Enabling CloudWatch Transaction Search](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-configure.html#observability-configure-builtin-cw), with your log group's ARN in `Resource`. Without this policy, X-Ray cannot deliver spans to your log group.
+**Custom trace destination.** If you set `OTEL_EXPORTER_OTLP_TRACES_HEADERS` to send spans to your own log group, create the log group before you start the agent, and give the role that sends the spans the `logs:PutLogEvents` and `logs:CreateLogStream` permissions on it. For more information, see [Sending spans to your own log group](CloudWatch-Transaction-Search-custom-log-group.md).
 
 Continue to Step 3.
 

@@ -298,6 +298,8 @@ The `AWS/Bedrock-AgentCore` namespace includes enriched metrics for the followin
 | CPUUsed-vCPUHours | + `Name`, `Resource`, `Service`<br />+ `Resource`, `Service` | 
 | Duration | + `ComputeType`, `Name`, `Operation`, `Resource`<br />+ `Name`, `Operation`, `Resource` | 
 | Errors | + `ComputeType`, `Name`, `Operation`, `Resource`<br />+ `Name`, `Operation`, `Resource`<br />+ `Operation`, `Resource` | 
+| InboundAuthorizationFailure | + `ExceptionType`, `ResourceId` | 
+| InboundAuthorizationSuccess | + `ResourceId` | 
 | InboundStreamingBytesProcessed | + `Operation`, `Resource` | 
 | Invocations | + `ComputeType`, `Name`, `Operation`, `Resource`<br />+ `Name`, `Operation`, `Resource`<br />+ `Operation`, `Resource` | 
 | Latency | + `ComputeType`, `Name`, `Operation`, `Resource`<br />+ `Name`, `Operation`, `Resource`<br />+ `Operation`, `Resource` | 
@@ -308,6 +310,23 @@ The `AWS/Bedrock-AgentCore` namespace includes enriched metrics for the followin
 | SystemErrors | + `ComputeType`, `Name`, `Operation`, `Resource`<br />+ `Name`, `Operation`, `Resource`<br />+ `Operation`, `Resource` | 
 | Throttles | + `ComputeType`, `Name`, `Operation`, `Resource`<br />+ `Name`, `Operation`, `Resource`<br />+ `Operation`, `Resource` | 
 | UserErrors | + `ComputeType`, `Name`, `Operation`, `Resource`<br />+ `Name`, `Operation`, `Resource`<br />+ `Operation`, `Resource` | 
+
+## AWS/Bedrock/KnowledgeBases
+<a name="supported-metrics-ns-aws-bedrock-knowledgebases"></a>
+
+The `AWS/Bedrock/KnowledgeBases` namespace includes enriched metrics for the following resource types.
++ [AWS::Bedrock::KnowledgeBase](#supported-metrics-aws-bedrock-knowledgebases-aws-bedrock-knowledgebase)
+
+### AWS::Bedrock::KnowledgeBase
+<a name="supported-metrics-aws-bedrock-knowledgebases-aws-bedrock-knowledgebase"></a>
+
+
+| Metric | Dimensions | 
+| --- | --- | 
+| ClientErrors | + `KnowledgeBaseId`, `Operation` | 
+| Invocations | + `KnowledgeBaseId`, `Operation` | 
+| ServerErrors | + `KnowledgeBaseId`, `Operation` | 
+| Throttles | + `KnowledgeBaseId`, `Operation` | 
 
 ## AWS/ClientVPN
 <a name="supported-metrics-ns-aws-clientvpn"></a>
@@ -354,10 +373,16 @@ The `AWS/CloudFront` namespace includes enriched metrics for the following resou
 | 403ErrorRate | + `DistributionId`, `Region` | 
 | 404ErrorRate | + `DistributionId`, `Region` | 
 | 4xxErrorRate | + `DistributionId`, `Region` | 
+| 502ErrorRate | + `DistributionId`, `Region` | 
+| 503ErrorRate | + `DistributionId`, `Region` | 
+| 504ErrorRate | + `DistributionId`, `Region` | 
 | 5xxErrorRate | + `DistributionId`, `Region` | 
 | BytesDownloaded | + `DistributionId`, `Region` | 
 | BytesUploaded | + `DistributionId`, `Region` | 
 | CacheHitRate | + `DistributionId`, `Region` | 
+| LambdaExecutionError | + `DistributionId`, `Region` | 
+| LambdaLimitExceededError | + `DistributionId`, `Region` | 
+| LambdaValidationError | + `DistributionId`, `Region` | 
 | OriginLatency | + `DistributionId`, `Region` | 
 | Requests | + `DistributionId`, `Region` | 
 | TotalErrorRate | + `DistributionId`, `Region` | 
@@ -423,6 +448,7 @@ The `AWS/Cognito` namespace includes enriched metrics for the following resource
 | FederationSuccesses | + `IdentityProvider`, `UserPool`, `UserPoolClient` | 
 | FederationThrottles | + `IdentityProvider`, `UserPool`, `UserPoolClient` | 
 | NoRisk | + `Operation`, `UserPoolId` | 
+| OverrideBlock | + `Operation`, `RiskLevel`, `UserPoolId` | 
 | Risk | + `Operation`, `UserPoolId` | 
 | SignInSuccesses | + `UserPool`, `UserPoolClient` | 
 | SignInThrottles | + `UserPool`, `UserPoolClient` | 
@@ -456,13 +482,14 @@ The `AWS/Connect` namespace includes enriched metrics for the following resource
 | ContactFlowErrors | + `ContactFlowName`, `InstanceId`, `MetricGroup` | 
 | LongestQueueWaitTime | + `InstanceId`, `MetricGroup`, `QueueName` | 
 | MisconfiguredPhoneNumbers | + `InstanceId`, `MetricGroup` | 
-| MissedCalls | + `InstanceId`, `MetricGroup` | 
+| MissedCalls | + `AgentRegion`, `ContactRegion`, `InstanceId`, `IsCrossRegionAgent`, `MetricGroup`<br />+ `InstanceId`, `MetricGroup` | 
 | PublicSigningKeyUsage | + `InstanceId`, `SigningKeyId` | 
 | QueueCapacityExceededError | + `InstanceId`, `MetricGroup`, `QueueName` | 
 | QueueSize | + `InstanceId`, `MetricGroup`, `QueueName` | 
 | SuccessfulChatsPerInterval | + `InstanceId`, `MetricGroup` | 
 | TasksBreachingConcurrencyQuota | + `InstanceId`, `MetricGroup` | 
-| ToInstancePacketLossRate | + `InstanceId`, `Participant`, `Stream Type`, `Type of Connection` | 
+| ThrottledCalls | + `InstanceId`, `MetricGroup` | 
+| ToInstancePacketLossRate | + `Instance ID`, `Participant`, `Stream Type`, `Type of Connection` | 
 
 ## AWS/DAX
 <a name="supported-metrics-ns-aws-dax"></a>
@@ -1944,6 +1971,30 @@ The `AWS/GatewayELB` namespace includes enriched metrics for the following resou
 | ProcessedBytes | + `AvailabilityZone`, `LoadBalancer`<br />+ `LoadBalancer` | 
 | UnHealthyHostCount | + `AvailabilityZone`, `LoadBalancer`, `TargetGroup`<br />+ `LoadBalancer`, `TargetGroup` | 
 
+## AWS/GlobalAccelerator
+<a name="supported-metrics-ns-aws-globalaccelerator"></a>
+
+The `AWS/GlobalAccelerator` namespace includes enriched metrics for the following resource types.
++ [AWS::GlobalAccelerator::Accelerator](#supported-metrics-aws-globalaccelerator-aws-globalaccelerator-accelerator)
+
+### AWS::GlobalAccelerator::Accelerator
+<a name="supported-metrics-aws-globalaccelerator-aws-globalaccelerator-accelerator"></a>
+
+
+| Metric | Dimensions | 
+| --- | --- | 
+| ActiveFlowCount | + `Accelerator`<br />+ `Accelerator`, `AcceleratorIPAddress`<br />+ `Accelerator`, `DestinationEdge`<br />+ `Accelerator`, `EndpointGroup`, `Listener`<br />+ `Accelerator`, `Listener`<br />+ `Accelerator`, `SourceRegion`<br />+ `Accelerator`, `TransportProtocol` | 
+| Flows\_Dropped\_No\_Endpoint\_Found | + `Accelerator`<br />+ `Accelerator`, `AcceleratorIPAddress`<br />+ `Accelerator`, `Listener` | 
+| HealthyEndpointCount | + `Accelerator`<br />+ `Accelerator`, `EndpointGroup`, `Listener`<br />+ `Accelerator`, `Listener` | 
+| NewFlowCount | + `Accelerator`<br />+ `Accelerator`, `AcceleratorIPAddress`<br />+ `Accelerator`, `DestinationEdge`<br />+ `Accelerator`, `EndpointGroup`, `Listener`<br />+ `Accelerator`, `Listener`<br />+ `Accelerator`, `SourceRegion`<br />+ `Accelerator`, `TransportProtocol` | 
+| PacketsProcessed | + `Accelerator`<br />+ `Accelerator`, `AcceleratorIPAddress`<br />+ `Accelerator`, `DestinationEdge`<br />+ `Accelerator`, `EndpointGroup`, `Listener`<br />+ `Accelerator`, `Listener`<br />+ `Accelerator`, `SourceRegion`<br />+ `Accelerator`, `TransportProtocol` | 
+| ProcessedBytesIn | + `Accelerator`<br />+ `Accelerator`, `AcceleratorIPAddress`<br />+ `Accelerator`, `DestinationEdge`<br />+ `Accelerator`, `EndpointGroup`, `Listener`<br />+ `Accelerator`, `Listener`<br />+ `Accelerator`, `SourceRegion`<br />+ `Accelerator`, `TransportProtocol` | 
+| ProcessedBytesOut | + `Accelerator`<br />+ `Accelerator`, `AcceleratorIPAddress`<br />+ `Accelerator`, `DestinationEdge`<br />+ `Accelerator`, `EndpointGroup`, `Listener`<br />+ `Accelerator`, `Listener`<br />+ `Accelerator`, `SourceRegion`<br />+ `Accelerator`, `TransportProtocol` | 
+| TCP\_AGA\_Reset\_Count | + `Accelerator`<br />+ `Accelerator`, `AcceleratorIPAddress`<br />+ `Accelerator`, `DestinationEdge`<br />+ `Accelerator`, `EndpointGroup`, `Listener`<br />+ `Accelerator`, `Listener`<br />+ `Accelerator`, `SourceRegion` | 
+| TCP\_Client\_Reset\_Count | + `Accelerator`<br />+ `Accelerator`, `AcceleratorIPAddress`<br />+ `Accelerator`, `DestinationEdge`<br />+ `Accelerator`, `EndpointGroup`, `Listener`<br />+ `Accelerator`, `Listener`<br />+ `Accelerator`, `SourceRegion` | 
+| TCP\_Endpoint\_Reset\_Count | + `Accelerator`<br />+ `Accelerator`, `AcceleratorIPAddress`<br />+ `Accelerator`, `DestinationEdge`<br />+ `Accelerator`, `EndpointGroup`, `Listener`<br />+ `Accelerator`, `Listener`<br />+ `Accelerator`, `SourceRegion` | 
+| UnhealthyEndpointCount | + `Accelerator`<br />+ `Accelerator`, `EndpointGroup`, `Listener`<br />+ `Accelerator`, `Listener` | 
+
 ## AWS/IVSChat
 <a name="supported-metrics-ns-aws-ivschat"></a>
 
@@ -2522,6 +2573,24 @@ The `AWS/NetworkFirewall` namespace includes enriched metrics for the following 
 | TLSRevocationStatusUnknownConnections | + `AvailabilityZone`, `Engine`, `FirewallName` | 
 | TLSTimedOutConnections | + `AvailabilityZone`, `Engine`, `FirewallName` | 
 
+## AWS/PrivateLinkEndpoints
+<a name="supported-metrics-ns-aws-privatelinkendpoints"></a>
+
+The `AWS/PrivateLinkEndpoints` namespace includes enriched metrics for the following resource types.
++ [AWS::EC2::VPCEndpoint](#supported-metrics-aws-privatelinkendpoints-aws-ec2-vpcendpoint)
+
+### AWS::EC2::VPCEndpoint
+<a name="supported-metrics-aws-privatelinkendpoints-aws-ec2-vpcendpoint"></a>
+
+
+| Metric | Dimensions | 
+| --- | --- | 
+| ActiveConnections | + `Endpoint Type`, `Service Name`, `Subnet Id`, `VPC Endpoint Id`, `VPC Id`<br />+ `Endpoint Type`, `Service Name`, `VPC Endpoint Id`, `VPC Id` | 
+| BytesProcessed | + `Endpoint Type`, `Service Name`, `Subnet Id`, `VPC Endpoint Id`, `VPC Id`<br />+ `Endpoint Type`, `Service Name`, `VPC Endpoint Id`, `VPC Id` | 
+| NewConnections | + `Endpoint Type`, `Service Name`, `Subnet Id`, `VPC Endpoint Id`, `VPC Id`<br />+ `Endpoint Type`, `Service Name`, `VPC Endpoint Id`, `VPC Id` | 
+| PacketsDropped | + `Endpoint Type`, `Service Name`, `Subnet Id`, `VPC Endpoint Id`, `VPC Id`<br />+ `Endpoint Type`, `Service Name`, `VPC Endpoint Id`, `VPC Id` | 
+| RstPacketsReceived | + `Endpoint Type`, `Service Name`, `Subnet Id`, `VPC Endpoint Id`, `VPC Id`<br />+ `Endpoint Type`, `Service Name`, `VPC Endpoint Id`, `VPC Id` | 
+
 ## AWS/Prometheus
 <a name="supported-metrics-ns-aws-prometheus"></a>
 
@@ -2578,6 +2647,11 @@ The `AWS/RDS` namespace includes enriched metrics for the following resource typ
 | ActiveTransactions | + `DBClusterIdentifier`, `Role` | 
 | AuroraBinlogReplicaLag | + `DBClusterIdentifier`, `Role` | 
 | AuroraDMLRejectedMasterFull | + `DBClusterIdentifier`, `Role` | 
+| AuroraGlobalDBDataTransferBytes | + `DBClusterIdentifier` | 
+| AuroraGlobalDBProgressLag | + `DBClusterIdentifier` | 
+| AuroraGlobalDBRPOLag | + `DBClusterIdentifier` | 
+| AuroraGlobalDBReplicatedWriteIO | + `DBClusterIdentifier` | 
+| AuroraGlobalDBReplicationLag | + `DBClusterIdentifier` | 
 | AuroraReplicaLagMaximum | + `DBClusterIdentifier`, `Role` | 
 | AuroraReplicaLagMinimum | + `DBClusterIdentifier`, `Role` | 
 | AuroraVolumeBytesLeftTotal | + `DBClusterIdentifier`, `Role` | 
@@ -2994,6 +3068,39 @@ The `AWS/Scheduler` namespace includes enriched metrics for the following resour
 | TargetErrorCount | + `ScheduleGroup` | 
 | TargetErrorThrottledCount | + `ScheduleGroup` | 
 
+## AWS/StorageGateway
+<a name="supported-metrics-ns-aws-storagegateway"></a>
+
+The `AWS/StorageGateway` namespace includes enriched metrics for the following resource types.
++ [AWS::StorageGateway::Gateway](#supported-metrics-aws-storagegateway-aws-storagegateway-gateway)
+
+### AWS::StorageGateway::Gateway
+<a name="supported-metrics-aws-storagegateway-aws-storagegateway-gateway"></a>
+
+
+| Metric | Dimensions | 
+| --- | --- | 
+| AuditNotifications | + `GatewayId`, `GatewayName` | 
+| AvailabilityNotifications | + `GatewayId`, `GatewayName` | 
+| CacheDirectorySize | + `GatewayId`, `GatewayName` | 
+| CacheFileSize | + `GatewayId`, `GatewayName` | 
+| CacheFree | + `GatewayId`, `GatewayName` | 
+| CacheHitPercent | + `GatewayId`, `GatewayName` | 
+| CachePercentDirty | + `GatewayId`, `GatewayName` | 
+| CachePercentUsed | + `GatewayId`, `GatewayName` | 
+| CacheUsed | + `GatewayId`, `GatewayName` | 
+| CloudBytesDownloaded | + `GatewayId`, `GatewayName` | 
+| CloudBytesUploaded | + `GatewayId`, `GatewayName` | 
+| FileSharesUnavailable | + `GatewayId`, `GatewayName` | 
+| FilesFailingUpload | + `GatewayId`, `GatewayName` | 
+| FilesRenamed | + `GatewayId`, `GatewayName` | 
+| IndexEvictions | + `GatewayId`, `GatewayName` | 
+| IndexFetches | + `GatewayId`, `GatewayName` | 
+| S3GetObjectRequestTime | + `GatewayId`, `GatewayName` | 
+| S3PutObjectRequestTime | + `GatewayId`, `GatewayName` | 
+| S3UploadPartRequestTime | + `GatewayId`, `GatewayName` | 
+| TotalCacheSize | + `GatewayId`, `GatewayName` | 
+
 ## AWS/Transfer
 <a name="supported-metrics-ns-aws-transfer"></a>
 
@@ -3137,10 +3244,15 @@ The `CloudWatchSynthetics` namespace includes enriched metrics for the following
 | 4xx | + `CanaryName` | 
 | 5xx | + `CanaryName` | 
 | Duration | + `CanaryName` | 
+| DurationDryRun | + `CanaryName` | 
+| EphemeralStorageUsagePercent | + `CanaryName` | 
 | Error | + `CanaryName` | 
 | Failed | + `CanaryName` | 
 | Failed requests | + `CanaryName` | 
+| RetryCount | + `CanaryName` | 
 | SuccessPercent | + `CanaryName` | 
+| SuccessPercentDryRun | + `CanaryName` | 
+| SuccessPercentWithRetries | + `CanaryName` | 
 | VisualMonitoringSuccessPercent | + `CanaryName` | 
 | VisualMonitoringTotalComparisons | + `CanaryName` | 
 
@@ -3227,8 +3339,20 @@ The `Glue` namespace includes enriched metrics for the following resource types.
 
 | Metric | Dimensions | 
 | --- | --- | 
+| glue.ALL.disk.available\_GB | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.ALL.disk.used.percentage | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.ALL.disk.used\_GB | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
 | glue.ALL.jvm.heap.usage | + `JobName`, `JobRunId`, `Type` | 
 | glue.ALL.jvm.heap.used | + `JobName`, `JobRunId`, `Type` | 
+| glue.ALL.memory.heap.available | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.ALL.memory.heap.used | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.ALL.memory.heap.used.percentage | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.ALL.memory.non-heap.available | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.ALL.memory.non-heap.used | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.ALL.memory.non-heap.used.percentage | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.ALL.memory.total.available | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.ALL.memory.total.used | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.ALL.memory.total.used.percentage | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
 | glue.ALL.s3.filesystem.read\_bytes | + `JobName`, `JobRunId`, `Type` | 
 | glue.ALL.s3.filesystem.write\_bytes | + `JobName`, `JobRunId`, `Type` | 
 | glue.ALL.system.cpuSystemLoad | + `JobName`, `JobRunId`, `Type` | 
@@ -3244,13 +3368,80 @@ The `Glue` namespace includes enriched metrics for the following resource types.
 | glue.driver.aggregate.recordsRead | + `JobName`, `JobRunId`, `Type` | 
 | glue.driver.aggregate.shuffleBytesWritten | + `JobName`, `JobRunId`, `Type` | 
 | glue.driver.aggregate.shuffleLocalBytesRead | + `JobName`, `JobRunId`, `Type` | 
+| glue.driver.bytesRead | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Source`, `Type` | 
+| glue.driver.bytesWritten | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Sink`, `Type` | 
+| glue.driver.disk.available\_GB | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.driver.disk.used.percentage | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.driver.disk.used\_GB | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.driver.filesRead | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Source`, `Type` | 
+| glue.driver.filesWritten | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Sink`, `Type` | 
 | glue.driver.jvm.heap.usage | + `JobName`, `JobRunId`, `Type` | 
 | glue.driver.jvm.heap.used | + `JobName`, `JobRunId`, `Type` | 
+| glue.driver.memory.heap.available | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.driver.memory.heap.used | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.driver.memory.heap.used.percentage | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.driver.memory.non-heap.available | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.driver.memory.non-heap.used | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.driver.memory.non-heap.used.percentage | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.driver.memory.total.available | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.driver.memory.total.used | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.driver.memory.total.used.percentage | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.driver.partitionsRead | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Source`, `Type` | 
+| glue.driver.recordsRead | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Source`, `Type` | 
+| glue.driver.recordsWritten | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Sink`, `Type` | 
 | glue.driver.s3.filesystem.read\_bytes | + `JobName`, `JobRunId`, `Type` | 
 | glue.driver.s3.filesystem.write\_bytes | + `JobName`, `JobRunId`, `Type` | 
+| glue.driver.skewness.job | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.driver.skewness.stage | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
 | glue.driver.streaming.batchProcessingTimeInMs | + `JobName`, `JobRunId`, `Type` | 
 | glue.driver.streaming.numRecords | + `JobName`, `JobRunId`, `Type` | 
 | glue.driver.system.cpuSystemLoad | + `JobName`, `JobRunId`, `Type` | 
+| glue.driver.workerUtilization | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.error.ALL | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.error.COMPILATION\_ERROR | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.error.CONNECTION\_ERROR | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.error.DATA\_LAKE\_FRAMEWORK\_ERROR | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.error.DISK\_NO\_SPACE\_ERROR | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.error.DYNAMODB\_ERROR | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.error.GLUE\_ERROR | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.error.GLUE\_INTERNAL\_SERVICE\_ERROR | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.error.GLUE\_JOB\_BOOKMARK\_VERSION\_MISMATCH\_ERROR | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.error.GLUE\_OPERATION\_TIMEOUT\_ERROR | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.error.GLUE\_VALIDATION\_ERROR | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.error.IMPORT\_ERROR | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.error.INVALID\_ARGUMENT\_ERROR | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.error.LAKEFORMATION\_ERROR | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.error.LAUNCH\_ERROR | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.error.OUT\_OF\_MEMORY\_ERROR | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.error.PERMISSION\_ERROR | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.error.QUERY\_ERROR | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.error.REDSHIFT\_ERROR | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.error.RESOURCES\_ALREADY\_EXISTS\_ERROR | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.error.RESOURCE\_NOT\_FOUND\_ERROR | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.error.S3\_ERROR | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.error.SYNTAX\_ERROR | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.error.SYSTEM\_EXIT\_ERROR | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.error.THROTTLING\_ERROR | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.error.TIMEOUT\_ERROR | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.error.UNCLASSIFIED\_ERROR | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.error.UNCLASSIFIED\_SPARK\_ERROR | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.error.UNSUPPORTED\_OPERATION\_ERROR | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+| glue.succeed.ALL | + `JobName`, `JobRunId`, `ObservabilityGroup`, `Type` | 
+
+## Glue Data Quality
+<a name="supported-metrics-ns-glue-data-quality"></a>
+
+The `Glue Data Quality` namespace includes enriched metrics for the following resource types.
++ [AWS::Glue::Job](#supported-metrics-glue-data-quality-aws-glue-job)
+
+### AWS::Glue::Job
+<a name="supported-metrics-glue-data-quality-aws-glue-job"></a>
+
+
+| Metric | Dimensions | 
+| --- | --- | 
+| glue.data.quality.rules.failed | + `EvaluationContext`, `JobName` | 
+| glue.data.quality.rules.passed | + `EvaluationContext`, `JobName` | 
 
 ## LambdaInsights
 <a name="supported-metrics-ns-lambdainsights"></a>

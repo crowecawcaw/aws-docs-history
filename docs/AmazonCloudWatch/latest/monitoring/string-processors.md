@@ -153,7 +153,7 @@ processor:
 Array of extraction operations. Maximum 20 entries.
 
 `entries[].source` (required)  
-Field to extract from. Maximum 128 characters.
+Field to extract from. Maximum 128 characters. Can also be a log metadata field, such as `@logGroupName`. See [Log metadata fields](conditional-processing.md#log-metadata-fields).
 
 `entries[].target` (required)  
 Target field for extracted value. Maximum 128 characters.

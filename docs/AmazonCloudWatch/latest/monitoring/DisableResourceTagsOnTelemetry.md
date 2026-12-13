@@ -33,3 +33,5 @@ After you complete these steps, CloudWatch stops enriching telemetry with tags. 
 
 **To disable resource tags for telemetry (AWS CloudFormation)**  
 If you enabled resource tags for telemetry by using an [AWS::ObservabilityAdmin::TelemetryEnrichment](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-observabilityadmin-telemetryenrichment.html) resource, disable the feature by removing that resource from your CloudFormation template and updating the stack.
+
+To stop resource tags for telemetry from another cloud provider, use the `stop-third-party-telemetry-enrichment` command. For instructions on removing the full setup for Azure, see [Remove the connection](omni-send-platform-telemetry-from-microsoft-azure.md#omni-send-platform-telemetry-from-microsoft-azure-remove-the-connection).

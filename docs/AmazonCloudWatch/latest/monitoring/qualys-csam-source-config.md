@@ -63,7 +63,9 @@ Use the following procedure to create a Qualys Reader user for the integration.
 ## Qualys API Gateway hostnames
 <a name="qualys-csam-gateway-hostnames"></a>
 
-The following list shows the Qualys API Gateway hostname for each platform.<a name="qualys-csam-gateway-hostnames-list"></a>
+The following list shows the Qualys API Gateway hostname for each platform.
+
+<a name="qualys-csam-gateway-hostnames-list"></a>
 
 US Platform 1  
 `gateway.qg1.apps.qualys.com`

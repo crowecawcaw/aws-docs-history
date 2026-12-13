@@ -241,7 +241,7 @@ Application Signals uses AWS Organizations and cross-account sharing to enable o
 
 You can view your application services and the status of their SLOs and service level indicators (SLIs) in the **Application Map**. If you didn't create SLOs for a service, choose the **Create SLO** button below the service node.
 
- The **Application Map** displays all of your services. It also shows the customers and canaries that consume the service and the dependencies that your services calls, as shown in the following image:
+ The **Application Map** displays all of your services. It also shows the customers and canaries that consume the service and the dependencies that your services call, as shown in the following image:
 
 ![A CloudWatch application map displaying healthy and unhealthy service.](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/images/service-map-service-healthy-unhealthy.png)
 
@@ -261,7 +261,7 @@ Select an edge or connection between a service node and a downstream service or 
 ![A CloudWatch application map service edge.](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/images/App-signals-service-edge.png)
 
 
-When you select a edge node, a pane opens displaying detailed service information: 
+When you select an edge node, a pane opens displaying detailed service information: 
 + Total request count, latency, error rate and fault rate
 + Top path by fault rate
 + Top path by latency
@@ -320,7 +320,7 @@ Choose **View dashboard** to open the canary details.
 ------
 #### [ View synthetics canaries ]
 
-To view canaries on your application map, turn on [turn on X-Ray tracing](CloudWatch-RUM-get-started-create-app-monitor.md) for your CloudWatch Synthetics canaries. Once enabled, canaries will appear connected to their called services on the application map.
+To view canaries on your application map, [turn on X-Ray tracing](CloudWatch-RUM-get-started-create-app-monitor.md) for your CloudWatch Synthetics canaries. Once enabled, canaries will appear connected to their called services on the application map.
 
 The system groups canaries together by default into a single expandable icon. The detailed canary information pane displays metrics, traces, and status information.
 

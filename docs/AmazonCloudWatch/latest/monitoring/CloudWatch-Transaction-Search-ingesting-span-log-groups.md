@@ -4,6 +4,9 @@
 
  Spans sent to X-Ray are ingested and managed in a log group called `aws/spans`. This topic describes which CloudWatch Logs features are available for transaction spans. 
 
+**Note**  
+ This topic describes the `aws/spans` log group. To store spans in a log group that you choose instead, see [Sending spans to your own log group](CloudWatch-Transaction-Search-custom-log-group.md). 
+
  By default, CloudWatch Logs encrypts the `aws/spans` log group. To encrypt it with a customer managed AWS KMS key instead, see [Encrypting spans with a customer managed key](Enable-TransactionSearch.md#Enable-TransactionSearch-kms). 
 
 **Available features**  

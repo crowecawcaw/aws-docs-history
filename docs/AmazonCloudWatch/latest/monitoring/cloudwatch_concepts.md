@@ -169,7 +169,7 @@ CloudWatch needs raw data points to calculate percentiles. If you publish data u
 + The SampleCount value of the statistic set is 1 and Min, Max, and Sum are all equal.
 + The Min and Max are equal, and Sum is equal to Min multiplied by SampleCount.
 
-The following AWS services include metrics that support percentile statistics.
+Many AWS services publish metrics that support percentile statistics, including but not limited to:
 + API Gateway
 + Application Load Balancer
 + Amazon EC2

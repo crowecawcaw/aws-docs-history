@@ -48,10 +48,12 @@ If the skills aren't installed, we recommend that your agent follow this flow:
 
 1. With your consent, submit feedback on how well the observations helped. Review it before you agree to send it. Do not include personally identifying, confidential, or sensitive information in your feedback. For more information, see [Submit feedback to personalize Observations](omni-observations-submit-feedback.md).
 
-With the CloudWatch skills installed, the agent offers to share feedback at the end of its answer. It shows you the feedback and sends it only if you agree, even if the agent runs tools without approval. If you decline or don't answer, it sends nothing. CloudWatch uses feedback to personalize observations for your account only.
+With the CloudWatch skills installed, the agent offers to share feedback at the end of its answer. It shows you the feedback and sends it only if you agree, even if the agent runs tools without approval. If you decline or don't answer, it sends nothing. Do not include personally identifying, confidential, or sensitive information in your feedback. CloudWatch uses feedback to personalize Observations for your account only.
 
 ## Example prompts
 <a name="omni-observations-investigate-example-prompts"></a>
+
+The following are examples of requests that can lead an agent to start an investigation that uses Observations.
 + "Is anything wrong with <service> right now?"
 + "Users saw errors on <service> between <start time> and <end time>. What caused them?"
 + "Explain the observation <observation title> and find its root cause."

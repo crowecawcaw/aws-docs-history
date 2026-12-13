@@ -18,7 +18,7 @@ You also have the flexibility to use an upstream OpenTelemetry Collector, build 
 | Telemetry supported | Logs, Metrics, Traces | Logs, Metrics, Traces | Logs, Metrics, Traces | Metrics, Traces | 
 
 **Note**  
-Make sure Transaction Search is enabled before you use the OTLP Endpoint for traces.
+To send spans to the X-Ray OTLP traces endpoint, add the `x-aws-log-group` and `x-aws-log-stream` headers to your requests. X-Ray stores the spans in that log group. For more information, see [Sending spans to your own log group](CloudWatch-Transaction-Search-custom-log-group.md).
 
 **Note**  
 AWS supports telemetry that you send to AWS destinations through the CloudWatch OTLP endpoints.

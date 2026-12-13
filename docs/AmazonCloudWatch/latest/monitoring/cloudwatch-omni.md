@@ -52,9 +52,9 @@ You continue to configure how telemetry is collected and stored (log groups, ret
 ## Get started
 <a name="cloudwatch-omni-get-started"></a>
 
-To try Omni before you set anything up, open the playground, a shared environment with sample data that requires no AWS account or setup. Choose **Explore the playground** on the Omni page in the CloudWatch console, or **Try playground** on the sign-in page.
+To try Amazon CloudWatch Omni before you set anything up, open the [CloudWatch Omni playground](https://cloudwatch-omni.global.app.aws/home/?playground), a shared environment with sample data. You don't need an AWS account or setup to use the playground.
 
-To set up Omni, you need an AWS account and permission to enable Omni and create a domain and space in the CloudWatch console. For the full prerequisites, see [Set up Omni for a single account](omni-set-up-omni-for-a-single-account.md).
+To set up Omni, you need an AWS account and permission to enable Omni and create a domain and space on the CloudWatch Omni setup page. For more information about the prerequisites, see [Set up Omni for a single account](omni-set-up-omni-for-a-single-account.md).
 
 To set up Omni, complete the following steps:
 

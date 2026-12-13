@@ -23,9 +23,11 @@ The following tables list, per namespace, the supported resources and their enri
 + [AWS/Backup](#otel-enrichment-ns-aws-backup)
 + [AWS/Bedrock](#otel-enrichment-ns-aws-bedrock)
 + [AWS/Bedrock-AgentCore](#otel-enrichment-ns-aws-bedrock-agentcore)
++ [AWS/Bedrock/KnowledgeBases](#otel-enrichment-ns-aws-bedrock-knowledgebases)
 + [AWS/BedrockMantle](#otel-enrichment-ns-aws-bedrockmantle)
 + [AWS/ClientVPN](#otel-enrichment-ns-aws-clientvpn)
 + [AWS/CloudFront](#otel-enrichment-ns-aws-cloudfront)
++ [AWS/CloudHSM](#otel-enrichment-ns-aws-cloudhsm)
 + [AWS/CloudWatch/MetricStreams](#otel-enrichment-ns-aws-cloudwatch-metricstreams)
 + [AWS/CodeGuruProfiler](#otel-enrichment-ns-aws-codeguruprofiler)
 + [AWS/Cognito](#otel-enrichment-ns-aws-cognito)
@@ -55,6 +57,7 @@ The following tables list, per namespace, the supported resources and their enri
 + [AWS/FraudDetector](#otel-enrichment-ns-aws-frauddetector)
 + [AWS/GameLift](#otel-enrichment-ns-aws-gamelift)
 + [AWS/GatewayELB](#otel-enrichment-ns-aws-gatewayelb)
++ [AWS/GlobalAccelerator](#otel-enrichment-ns-aws-globalaccelerator)
 + [AWS/IVSChat](#otel-enrichment-ns-aws-ivschat)
 + [AWS/IoT](#otel-enrichment-ns-aws-iot)
 + [AWS/KMS](#otel-enrichment-ns-aws-kms)
@@ -68,10 +71,14 @@ The following tables list, per namespace, the supported resources and their enri
 + [AWS/MediaTailor](#otel-enrichment-ns-aws-mediatailor)
 + [AWS/MemoryDB](#otel-enrichment-ns-aws-memorydb)
 + [AWS/NATGateway](#otel-enrichment-ns-aws-natgateway)
++ [AWS/Neptune](#otel-enrichment-ns-aws-neptune)
 + [AWS/NetworkELB](#otel-enrichment-ns-aws-networkelb)
 + [AWS/NetworkFirewall](#otel-enrichment-ns-aws-networkfirewall)
++ [AWS/NetworkFlowMonitor](#otel-enrichment-ns-aws-networkflowmonitor)
 + [AWS/Observability Admin](#otel-enrichment-ns-aws-observability-admin)
 + [AWS/Pinpoint](#otel-enrichment-ns-aws-pinpoint)
++ [AWS/PrivateLinkEndpoints](#otel-enrichment-ns-aws-privatelinkendpoints)
++ [AWS/PrivateLinkServices](#otel-enrichment-ns-aws-privatelinkservices)
 + [AWS/Prometheus](#otel-enrichment-ns-aws-prometheus)
 + [AWS/RDS](#otel-enrichment-ns-aws-rds)
 + [AWS/RUM](#otel-enrichment-ns-aws-rum)
@@ -80,16 +87,21 @@ The following tables list, per namespace, the supported resources and their enri
 + [AWS/Route53](#otel-enrichment-ns-aws-route53)
 + [AWS/Route53Resolver](#otel-enrichment-ns-aws-route53resolver)
 + [AWS/S3](#otel-enrichment-ns-aws-s3)
++ [AWS/S3/Tables](#otel-enrichment-ns-aws-s3-tables)
 + [AWS/SNS](#otel-enrichment-ns-aws-sns)
 + [AWS/SQS](#otel-enrichment-ns-aws-sqs)
 + [AWS/SWF](#otel-enrichment-ns-aws-swf)
 + [AWS/SageMaker](#otel-enrichment-ns-aws-sagemaker)
 + [AWS/Scheduler](#otel-enrichment-ns-aws-scheduler)
++ [AWS/StorageGateway](#otel-enrichment-ns-aws-storagegateway)
 + [AWS/Transfer](#otel-enrichment-ns-aws-transfer)
 + [AWS/TransitGateway](#otel-enrichment-ns-aws-transitgateway)
 + [AWS/VPN](#otel-enrichment-ns-aws-vpn)
 + [AWS/VpcLattice](#otel-enrichment-ns-aws-vpclattice)
 + [AWS/WorkSpaces](#otel-enrichment-ns-aws-workspaces)
++ [CloudWatchSynthetics](#otel-enrichment-ns-cloudwatchsynthetics)
++ [Glue](#otel-enrichment-ns-glue)
++ [Glue Data Quality](#otel-enrichment-ns-glue-data-quality)
 
 ## AWS/AIDevOps
 <a name="otel-enrichment-ns-aws-aidevops"></a>
@@ -632,6 +644,8 @@ The `AWS/Bedrock-AgentCore` namespace is published under the OpenTelemetry instr
 | Duration | DurationForGatewayByTool | Histogram | Method, Name, Operation, Protocol, Resource | 
 | EarliestCertificateDaysToExpiry | EarliestCertificateDaysToExpiry | Histogram | Operation, Protocol, Resource | 
 | GuardrailLatency | GuardrailLatencyForGatewayPolicy | Histogram | OperationName, TargetResource | 
+| InboundAuthorizationFailure | InboundAuthorizationFailureForGateway | Sum | ExceptionType, ResourceId | 
+| InboundAuthorizationSuccess | InboundAuthorizationSuccessForGateway | Sum | ResourceId | 
 | Invocations | InvocationsForGateway | Sum | Operation, Protocol, Resource | 
 | Invocations | InvocationsForGatewayByMethod | Sum | Method, Operation, Protocol, Resource | 
 | Invocations | InvocationsForGatewayByTool | Sum | Method, Name, Operation, Protocol, Resource | 
@@ -762,6 +776,8 @@ The `AWS/Bedrock-AgentCore` namespace is published under the OpenTelemetry instr
 | Errors | ErrorsForRuntime | Sum | Operation, Resource | 
 | Errors | ErrorsForRuntimeByComputeType | Sum | ComputeType, Name, Operation, Resource | 
 | Errors | ErrorsForRuntimeByEndpoint | Sum | Name, Operation, Resource | 
+| InboundAuthorizationFailure | InboundAuthorizationFailureForRuntime | Sum | ExceptionType, ResourceId | 
+| InboundAuthorizationSuccess | InboundAuthorizationSuccessForRuntime | Sum | ResourceId | 
 | InboundStreamingBytesProcessed | InboundStreamingBytesProcessedForRuntime | Sum | Operation, Resource | 
 | Invocations | InvocationsForRuntime | Sum | Operation, Resource | 
 | Invocations | InvocationsForRuntimeByComputeType | Sum | ComputeType, Name, Operation, Resource | 
@@ -858,6 +874,25 @@ The `AWS/Bedrock-AgentCore` namespace is published under the OpenTelemetry instr
 | UserErrors | UserErrorsForCodeInterpreter | Sum | Operation, Resource | 
 | UserErrors | UserErrorsForCodeInterpreterByTool | Sum | Operation, Resource, ToolName | 
 
+## AWS/Bedrock/KnowledgeBases
+<a name="otel-enrichment-ns-aws-bedrock-knowledgebases"></a>
+
+The `AWS/Bedrock/KnowledgeBases` namespace is published under the OpenTelemetry instrumentation scope `cloudwatch.aws/bedrock`. All enriched instruments use Delta temporality.
++ [AWS::Bedrock::KnowledgeBase](#otel-enrichment-aws-bedrock-knowledgebases-aws-bedrock-knowledgebase)
+
+### AWS::Bedrock::KnowledgeBase
+<a name="otel-enrichment-aws-bedrock-knowledgebases-aws-bedrock-knowledgebase"></a>
++ `cloud.resource_id` enrichment: Supported
++ `tag.*` enrichment: Supported
+
+
+| Metric | OpenTelemetry metric | Instrument type | Data point attributes | 
+| --- | --- | --- | --- | 
+| ClientErrors | ClientErrorsForKnowledgeBase | Sum | KnowledgeBaseId, Operation | 
+| Invocations | InvocationsForKnowledgeBase | Sum | KnowledgeBaseId, Operation | 
+| ServerErrors | ServerErrorsForKnowledgeBase | Sum | KnowledgeBaseId, Operation | 
+| Throttles | ThrottlesForKnowledgeBase | Sum | KnowledgeBaseId, Operation | 
+
 ## AWS/BedrockMantle
 <a name="otel-enrichment-ns-aws-bedrockmantle"></a>
 
@@ -928,10 +963,16 @@ The `AWS/CloudFront` namespace is published under the OpenTelemetry instrumentat
 | 403ErrorRate | 403ErrorRate | Histogram | DistributionId, Region | 
 | 404ErrorRate | 404ErrorRate | Histogram | DistributionId, Region | 
 | 4xxErrorRate | 4xxErrorRate | Histogram | DistributionId, Region | 
+| 502ErrorRate | 502ErrorRate | Histogram | DistributionId, Region | 
+| 503ErrorRate | 503ErrorRate | Histogram | DistributionId, Region | 
+| 504ErrorRate | 504ErrorRate | Histogram | DistributionId, Region | 
 | 5xxErrorRate | 5xxErrorRate | Histogram | DistributionId, Region | 
 | BytesDownloaded | BytesDownloaded | Sum | DistributionId, Region | 
 | BytesUploaded | BytesUploaded | Sum | DistributionId, Region | 
 | CacheHitRate | CacheHitRate | Histogram | DistributionId, Region | 
+| LambdaExecutionError | LambdaExecutionError | Sum | DistributionId, Region | 
+| LambdaLimitExceededError | LambdaLimitExceededError | Sum | DistributionId, Region | 
+| LambdaValidationError | LambdaValidationError | Sum | DistributionId, Region | 
 | OriginLatency | OriginLatency | Histogram | DistributionId, Region | 
 | Requests | Requests | Sum | DistributionId, Region | 
 | TotalErrorRate | TotalErrorRate | Histogram | DistributionId, Region | 
@@ -951,6 +992,31 @@ The `AWS/CloudFront` namespace is published under the OpenTelemetry instrumentat
 | FunctionValidationErrors | FunctionValidationErrors | Sum | DistributionId, FunctionName, Region | 
 | KvsReadErrors | KvsReadErrors | Sum | DistributionId, FunctionName, Region | 
 | KvsReadRequests | KvsReadRequests | Sum | DistributionId, FunctionName, Region | 
+
+## AWS/CloudHSM
+<a name="otel-enrichment-ns-aws-cloudhsm"></a>
+
+The `AWS/CloudHSM` namespace is published under the OpenTelemetry instrumentation scope `cloudwatch.aws/cloudhsm`. All enriched instruments use Delta temporality.
++ [AWS::CloudHSM::Cluster](#otel-enrichment-aws-cloudhsm-aws-cloudhsm-cluster)
+
+### AWS::CloudHSM::Cluster
+<a name="otel-enrichment-aws-cloudhsm-aws-cloudhsm-cluster"></a>
++ `cloud.resource_id` enrichment: Supported
++ `tag.*` enrichment: Not supported
+
+
+| Metric | OpenTelemetry metric | Instrument type | Data point attributes | 
+| --- | --- | --- | --- | 
+| HsmKeysSessionOccupied | HsmKeysSessionOccupied | Histogram | ClusterId, HsmId | 
+| HsmKeysTokenOccupied | HsmKeysTokenOccupied | Histogram | ClusterId, HsmId | 
+| HsmSessionCount | HsmSessionCount | Histogram | ClusterId, HsmId | 
+| HsmSslCtxsOccupied | HsmSslCtxsOccupied | Histogram | ClusterId, HsmId | 
+| HsmTemperature | HsmTemperature | Histogram | ClusterId, HsmId | 
+| HsmUnhealthy | HsmUnhealthy | Histogram | ClusterId, HsmId | 
+| HsmUsersAvailable | HsmUsersAvailable | Histogram | ClusterId, HsmId | 
+| HsmUsersMax | HsmUsersMax | Histogram | ClusterId, HsmId | 
+| InterfaceEth2OctetsInput | InterfaceEth2OctetsInput | Histogram | ClusterId, HsmId | 
+| InterfaceEth2OctetsOutput | InterfaceEth2OctetsOutput | Histogram | ClusterId, HsmId | 
 
 ## AWS/CloudWatch/MetricStreams
 <a name="otel-enrichment-ns-aws-cloudwatch-metricstreams"></a>
@@ -1005,6 +1071,7 @@ The `AWS/Cognito` namespace is published under the OpenTelemetry instrumentation
 | FederationSuccesses | FederationSuccesses | Sum | IdentityProvider, UserPool, UserPoolClient | 
 | FederationThrottles | FederationThrottles | Sum | IdentityProvider, UserPool, UserPoolClient | 
 | NoRisk | NoRisk | Sum | Operation, UserPoolId | 
+| OverrideBlock | OverrideBlock | Sum | Operation, RiskLevel, UserPoolId | 
 | Risk | Risk | Sum | Operation, UserPoolId | 
 | SignInSuccesses | SignInSuccesses | Sum | UserPool, UserPoolClient | 
 | SignInThrottles | SignInThrottles | Sum | UserPool, UserPoolClient | 
@@ -1047,7 +1114,8 @@ The `AWS/Connect` namespace is published under the OpenTelemetry instrumentation
 | QueueSize | QueueSize | Histogram | InstanceId, MetricGroup, QueueName | 
 | SuccessfulChatsPerInterval | SuccessfulChatsPerInterval | Sum | InstanceId, MetricGroup | 
 | TasksBreachingConcurrencyQuota | TasksBreachingConcurrencyQuota | Sum | InstanceId, MetricGroup | 
-| ToInstancePacketLossRate | ToInstancePacketLossRate | Histogram | InstanceId, Participant, Stream Type, Type of Connection | 
+| ThrottledCalls | ThrottledCalls | Sum | InstanceId, MetricGroup | 
+| ToInstancePacketLossRate | ToInstancePacketLossRate | Histogram | Instance ID, Participant, Stream Type, Type of Connection | 
 
 ### `contact`
 <a name="otel-enrichment-aws-connect-contact"></a>
@@ -3116,6 +3184,32 @@ The `AWS/GatewayELB` namespace is published under the OpenTelemetry instrumentat
 | ProcessedBytes | ProcessedBytes | Sum | AvailabilityZone, LoadBalancer | 
 | UnHealthyHostCount | UnHealthyHostCount | Histogram | AvailabilityZone, LoadBalancer, TargetGroup | 
 
+## AWS/GlobalAccelerator
+<a name="otel-enrichment-ns-aws-globalaccelerator"></a>
+
+The `AWS/GlobalAccelerator` namespace is published under the OpenTelemetry instrumentation scope `cloudwatch.aws/globalaccelerator`. All enriched instruments use Delta temporality.
++ [AWS::GlobalAccelerator::Accelerator](#otel-enrichment-aws-globalaccelerator-aws-globalaccelerator-accelerator)
+
+### AWS::GlobalAccelerator::Accelerator
+<a name="otel-enrichment-aws-globalaccelerator-aws-globalaccelerator-accelerator"></a>
++ `cloud.resource_id` enrichment: Supported
++ `tag.*` enrichment: Supported
+
+
+| Metric | OpenTelemetry metric | Instrument type | Data point attributes | 
+| --- | --- | --- | --- | 
+| ActiveFlowCount | ActiveFlowCount | Histogram | Accelerator, EndpointGroup, Listener | 
+| Flows\_Dropped\_No\_Endpoint\_Found | Flows\_Dropped\_No\_Endpoint\_Found | Sum | Accelerator, Listener | 
+| HealthyEndpointCount | HealthyEndpointCount | Histogram | Accelerator, EndpointGroup, Listener | 
+| NewFlowCount | NewFlowCount | Sum | Accelerator, EndpointGroup, Listener | 
+| PacketsProcessed | PacketsProcessed | Sum | Accelerator, EndpointGroup, Listener | 
+| ProcessedBytesIn | ProcessedBytesIn | Sum | Accelerator, EndpointGroup, Listener | 
+| ProcessedBytesOut | ProcessedBytesOut | Sum | Accelerator, EndpointGroup, Listener | 
+| TCP\_AGA\_Reset\_Count | TCP\_AGA\_Reset\_Count | Sum | Accelerator, EndpointGroup, Listener | 
+| TCP\_Client\_Reset\_Count | TCP\_Client\_Reset\_Count | Sum | Accelerator, EndpointGroup, Listener | 
+| TCP\_Endpoint\_Reset\_Count | TCP\_Endpoint\_Reset\_Count | Sum | Accelerator, EndpointGroup, Listener | 
+| UnhealthyEndpointCount | UnhealthyEndpointCount | Histogram | Accelerator, EndpointGroup, Listener | 
+
 ## AWS/IVSChat
 <a name="otel-enrichment-ns-aws-ivschat"></a>
 
@@ -3937,6 +4031,199 @@ The `AWS/NATGateway` namespace is published under the OpenTelemetry instrumentat
 | PeakBytesPerSecond | PeakBytesPerSecond | Histogram | NatGatewayId | 
 | PeakPacketsPerSecond | PeakPacketsPerSecond | Histogram | NatGatewayId | 
 
+## AWS/Neptune
+<a name="otel-enrichment-ns-aws-neptune"></a>
+
+The `AWS/Neptune` namespace is published under the OpenTelemetry instrumentation scope `cloudwatch.aws/rds`. All enriched instruments use Delta temporality.
++ [`cluster`](#otel-enrichment-aws-neptune-cluster)
++ [`db`](#otel-enrichment-aws-neptune-db)
+
+### `cluster`
+<a name="otel-enrichment-aws-neptune-cluster"></a>
++ `cloud.resource_id` enrichment: Supported
++ `tag.*` enrichment: Not supported
+
+
+| Metric | OpenTelemetry metric | Instrument type | Data point attributes | 
+| --- | --- | --- | --- | 
+| BackupRetentionPeriodStorageUsed | BackupRetentionPeriodStorageUsed | Histogram | DBClusterIdentifier | 
+| BufferCacheHitRatio | BufferCacheHitRatio | Histogram | DBClusterIdentifier | 
+| BufferCacheHitRatio | BufferCacheHitRatioByRole | Histogram | DBClusterIdentifier, Role | 
+| CPUCreditBalance | CPUCreditBalance | Histogram | DBClusterIdentifier | 
+| CPUCreditBalance | CPUCreditBalanceByRole | Histogram | DBClusterIdentifier, Role | 
+| CPUCreditUsage | CPUCreditUsage | Histogram | DBClusterIdentifier | 
+| CPUCreditUsage | CPUCreditUsageByRole | Histogram | DBClusterIdentifier, Role | 
+| CPUSurplusCreditBalance | CPUSurplusCreditBalance | Histogram | DBClusterIdentifier | 
+| CPUSurplusCreditBalance | CPUSurplusCreditBalanceByRole | Histogram | DBClusterIdentifier, Role | 
+| CPUSurplusCreditsCharged | CPUSurplusCreditsCharged | Sum | DBClusterIdentifier | 
+| CPUSurplusCreditsCharged | CPUSurplusCreditsChargedByRole | Sum | DBClusterIdentifier, Role | 
+| CPUUtilization | CPUUtilization | Histogram | DBClusterIdentifier | 
+| CPUUtilization | CPUUtilizationByRole | Histogram | DBClusterIdentifier, Role | 
+| ClusterReplicaLag | ClusterReplicaLag | Histogram | DBClusterIdentifier | 
+| ClusterReplicaLag | ClusterReplicaLagByRole | Histogram | DBClusterIdentifier, Role | 
+| ClusterReplicaLagMaximum | ClusterReplicaLagMaximum | Histogram | DBClusterIdentifier | 
+| ClusterReplicaLagMinimum | ClusterReplicaLagMinimum | Histogram | DBClusterIdentifier | 
+| EngineUptime | EngineUptime | Histogram | DBClusterIdentifier | 
+| EngineUptime | EngineUptimeByRole | Histogram | DBClusterIdentifier, Role | 
+| FreeableMemory | FreeableMemory | Histogram | DBClusterIdentifier | 
+| FreeableMemory | FreeableMemoryByRole | Histogram | DBClusterIdentifier, Role | 
+| GlobalDbDataTransferBytes | GlobalDbDataTransferBytes | Histogram | DBClusterIdentifier, SourceRegion | 
+| GlobalDbProgressLag | GlobalDbProgressLag | Histogram | DBClusterIdentifier, SourceRegion | 
+| GlobalDbReplicatedWriteIO | GlobalDbReplicatedWriteIO | Histogram | DBClusterIdentifier, SourceRegion | 
+| GremlinClientErrorsPerSec | GremlinClientErrorsPerSec | Histogram | DBClusterIdentifier | 
+| GremlinClientErrorsPerSec | GremlinClientErrorsPerSecByRole | Histogram | DBClusterIdentifier, Role | 
+| GremlinRequestsPerSec | GremlinRequestsPerSec | Histogram | DBClusterIdentifier | 
+| GremlinRequestsPerSec | GremlinRequestsPerSecByRole | Histogram | DBClusterIdentifier, Role | 
+| GremlinServerErrorsPerSec | GremlinServerErrorsPerSec | Histogram | DBClusterIdentifier | 
+| GremlinServerErrorsPerSec | GremlinServerErrorsPerSecByRole | Histogram | DBClusterIdentifier, Role | 
+| GremlinWebSocketOpenConnections | GremlinWebSocketOpenConnections | Histogram | DBClusterIdentifier | 
+| GremlinWebSocketOpenConnections | GremlinWebSocketOpenConnectionsByRole | Histogram | DBClusterIdentifier, Role | 
+| LoaderClientErrorsPerSec | LoaderClientErrorsPerSec | Histogram | DBClusterIdentifier | 
+| LoaderClientErrorsPerSec | LoaderClientErrorsPerSecByRole | Histogram | DBClusterIdentifier, Role | 
+| LoaderRequestsPerSec | LoaderRequestsPerSec | Histogram | DBClusterIdentifier | 
+| LoaderRequestsPerSec | LoaderRequestsPerSecByRole | Histogram | DBClusterIdentifier, Role | 
+| LoaderServerErrorsPerSec | LoaderServerErrorsPerSec | Histogram | DBClusterIdentifier | 
+| LoaderServerErrorsPerSec | LoaderServerErrorsPerSecByRole | Histogram | DBClusterIdentifier, Role | 
+| MainRequestQueuePendingRequests | MainRequestQueuePendingRequests | Histogram | DBClusterIdentifier | 
+| MainRequestQueuePendingRequests | MainRequestQueuePendingRequestsByRole | Histogram | DBClusterIdentifier, Role | 
+| NCUUtilization | NCUUtilization | Histogram | DBClusterIdentifier | 
+| NCUUtilization | NCUUtilizationByRole | Histogram | DBClusterIdentifier, Role | 
+| NetworkReceiveThroughput | NetworkReceiveThroughput | Histogram | DBClusterIdentifier | 
+| NetworkReceiveThroughput | NetworkReceiveThroughputByRole | Histogram | DBClusterIdentifier, Role | 
+| NetworkThroughput | NetworkThroughput | Histogram | DBClusterIdentifier | 
+| NetworkThroughput | NetworkThroughputByRole | Histogram | DBClusterIdentifier, Role | 
+| NetworkTransmitThroughput | NetworkTransmitThroughput | Histogram | DBClusterIdentifier | 
+| NetworkTransmitThroughput | NetworkTransmitThroughputByRole | Histogram | DBClusterIdentifier, Role | 
+| NumIndexDeletesPerSec | NumIndexDeletesPerSec | Histogram | DBClusterIdentifier | 
+| NumIndexDeletesPerSec | NumIndexDeletesPerSecByRole | Histogram | DBClusterIdentifier, Role | 
+| NumIndexInsertsPerSec | NumIndexInsertsPerSec | Histogram | DBClusterIdentifier | 
+| NumIndexInsertsPerSec | NumIndexInsertsPerSecByRole | Histogram | DBClusterIdentifier, Role | 
+| NumIndexReadsPerSec | NumIndexReadsPerSec | Histogram | DBClusterIdentifier | 
+| NumIndexReadsPerSec | NumIndexReadsPerSecByRole | Histogram | DBClusterIdentifier, Role | 
+| NumQueuedRequestsPerSec | NumQueuedRequestsPerSec | Histogram | DBClusterIdentifier | 
+| NumQueuedRequestsPerSec | NumQueuedRequestsPerSecByRole | Histogram | DBClusterIdentifier, Role | 
+| NumResultCacheHit | NumResultCacheHit | Histogram | DBClusterIdentifier | 
+| NumResultCacheHit | NumResultCacheHitByRole | Histogram | DBClusterIdentifier, Role | 
+| NumResultCacheMiss | NumResultCacheMiss | Histogram | DBClusterIdentifier | 
+| NumResultCacheMiss | NumResultCacheMissByRole | Histogram | DBClusterIdentifier, Role | 
+| NumTxCommitted | NumTxCommitted | Histogram | DBClusterIdentifier | 
+| NumTxCommitted | NumTxCommittedByRole | Histogram | DBClusterIdentifier, Role | 
+| NumTxOpened | NumTxOpened | Histogram | DBClusterIdentifier | 
+| NumTxOpened | NumTxOpenedByRole | Histogram | DBClusterIdentifier, Role | 
+| NumTxRolledBack | NumTxRolledBack | Histogram | DBClusterIdentifier | 
+| NumTxRolledBack | NumTxRolledBackByRole | Histogram | DBClusterIdentifier, Role | 
+| NumUndoPagesPurged | NumUndoPagesPurged | Sum | DBClusterIdentifier | 
+| NumUndoPagesPurged | NumUndoPagesPurgedByRole | Sum | DBClusterIdentifier, Role | 
+| OpenCypherBoltOpenConnections | OpenCypherBoltOpenConnections | Histogram | DBClusterIdentifier | 
+| OpenCypherBoltOpenConnections | OpenCypherBoltOpenConnectionsByRole | Histogram | DBClusterIdentifier, Role | 
+| OpenCypherRequestsPerSec | OpenCypherRequestsPerSec | Histogram | DBClusterIdentifier | 
+| OpenCypherRequestsPerSec | OpenCypherRequestsPerSecByRole | Histogram | DBClusterIdentifier, Role | 
+| ResultCacheItemCount | ResultCacheItemCount | Histogram | DBClusterIdentifier | 
+| ResultCacheItemCount | ResultCacheItemCountByRole | Histogram | DBClusterIdentifier, Role | 
+| ResultCacheNewestItemTimestamp | ResultCacheNewestItemTimestamp | Histogram | DBClusterIdentifier | 
+| ResultCacheNewestItemTimestamp | ResultCacheNewestItemTimestampByRole | Histogram | DBClusterIdentifier, Role | 
+| ResultCacheOldestItemTimestamp | ResultCacheOldestItemTimestamp | Histogram | DBClusterIdentifier | 
+| ResultCacheOldestItemTimestamp | ResultCacheOldestItemTimestampByRole | Histogram | DBClusterIdentifier, Role | 
+| ResultCacheSizeInBytes | ResultCacheSizeInBytes | Histogram | DBClusterIdentifier | 
+| ResultCacheSizeInBytes | ResultCacheSizeInBytesByRole | Histogram | DBClusterIdentifier, Role | 
+| ServerlessDatabaseCapacity | ServerlessDatabaseCapacity | Histogram | DBClusterIdentifier | 
+| ServerlessDatabaseCapacity | ServerlessDatabaseCapacityByRole | Histogram | DBClusterIdentifier, Role | 
+| SnapshotStorageUsed | SnapshotStorageUsed | Histogram | DBClusterIdentifier | 
+| SparqlClientErrorsPerSec | SparqlClientErrorsPerSec | Histogram | DBClusterIdentifier | 
+| SparqlClientErrorsPerSec | SparqlClientErrorsPerSecByRole | Histogram | DBClusterIdentifier, Role | 
+| SparqlRequestsPerSec | SparqlRequestsPerSec | Histogram | DBClusterIdentifier | 
+| SparqlRequestsPerSec | SparqlRequestsPerSecByRole | Histogram | DBClusterIdentifier, Role | 
+| SparqlServerErrorsPerSec | SparqlServerErrorsPerSec | Histogram | DBClusterIdentifier | 
+| SparqlServerErrorsPerSec | SparqlServerErrorsPerSecByRole | Histogram | DBClusterIdentifier, Role | 
+| StatsNumStatementsScanned | StatsNumStatementsScanned | Histogram | DBClusterIdentifier | 
+| StatsNumStatementsScanned | StatsNumStatementsScannedByRole | Histogram | DBClusterIdentifier, Role | 
+| StorageNetworkReceiveThroughput | StorageNetworkReceiveThroughput | Histogram | DBClusterIdentifier | 
+| StorageNetworkReceiveThroughput | StorageNetworkReceiveThroughputByRole | Histogram | DBClusterIdentifier, Role | 
+| StorageNetworkThroughput | StorageNetworkThroughput | Histogram | DBClusterIdentifier | 
+| StorageNetworkThroughput | StorageNetworkThroughputByRole | Histogram | DBClusterIdentifier, Role | 
+| StorageNetworkTransmitThroughput | StorageNetworkTransmitThroughput | Histogram | DBClusterIdentifier | 
+| StorageNetworkTransmitThroughput | StorageNetworkTransmitThroughputByRole | Histogram | DBClusterIdentifier, Role | 
+| SwapUsage | SwapUsage | Histogram | DBClusterIdentifier | 
+| SwapUsage | SwapUsageByRole | Histogram | DBClusterIdentifier, Role | 
+| TempStorageIOPS | TempStorageIOPS | Histogram | DBClusterIdentifier | 
+| TempStorageIOPS | TempStorageIOPSByRole | Histogram | DBClusterIdentifier, Role | 
+| TempStorageThroughput | TempStorageThroughput | Histogram | DBClusterIdentifier | 
+| TempStorageThroughput | TempStorageThroughputByRole | Histogram | DBClusterIdentifier, Role | 
+| TotalBackupStorageBilled | TotalBackupStorageBilled | Histogram | DBClusterIdentifier | 
+| TotalClientErrorsPerSec | TotalClientErrorsPerSec | Histogram | DBClusterIdentifier | 
+| TotalClientErrorsPerSec | TotalClientErrorsPerSecByRole | Histogram | DBClusterIdentifier, Role | 
+| TotalRequestsPerSec | TotalRequestsPerSec | Histogram | DBClusterIdentifier | 
+| TotalRequestsPerSec | TotalRequestsPerSecByRole | Histogram | DBClusterIdentifier, Role | 
+| TotalServerErrorsPerSec | TotalServerErrorsPerSec | Histogram | DBClusterIdentifier | 
+| TotalServerErrorsPerSec | TotalServerErrorsPerSecByRole | Histogram | DBClusterIdentifier, Role | 
+| UndoLogListSize | UndoLogListSize | Histogram | DBClusterIdentifier | 
+| UndoLogListSize | UndoLogListSizeByRole | Histogram | DBClusterIdentifier, Role | 
+| VolumeBytesLeftTotal | VolumeBytesLeftTotal | Histogram | DBClusterIdentifier | 
+| VolumeBytesUsed | VolumeBytesUsed | Histogram | DBClusterIdentifier | 
+| VolumeReadIOPs | VolumeReadIOPs | Histogram | DBClusterIdentifier | 
+| VolumeWriteIOPs | VolumeWriteIOPs | Histogram | DBClusterIdentifier | 
+
+### `db`
+<a name="otel-enrichment-aws-neptune-db"></a>
++ `cloud.resource_id` enrichment: Supported
++ `tag.*` enrichment: Not supported
+
+
+| Metric | OpenTelemetry metric | Instrument type | Data point attributes | 
+| --- | --- | --- | --- | 
+| BufferCacheHitRatio | BufferCacheHitRatioByInstance | Histogram | DBInstanceIdentifier | 
+| CPUCreditBalance | CPUCreditBalanceByInstance | Histogram | DBInstanceIdentifier | 
+| CPUCreditUsage | CPUCreditUsageByInstance | Histogram | DBInstanceIdentifier | 
+| CPUSurplusCreditBalance | CPUSurplusCreditBalanceByInstance | Histogram | DBInstanceIdentifier | 
+| CPUSurplusCreditsCharged | CPUSurplusCreditsChargedByInstance | Sum | DBInstanceIdentifier | 
+| CPUUtilization | CPUUtilizationByInstance | Histogram | DBInstanceIdentifier | 
+| ClusterReplicaLag | ClusterReplicaLagByInstance | Histogram | DBInstanceIdentifier | 
+| EngineUptime | EngineUptimeByInstance | Histogram | DBInstanceIdentifier | 
+| FreeableMemory | FreeableMemoryByInstance | Histogram | DBInstanceIdentifier | 
+| GremlinClientErrorsPerSec | GremlinClientErrorsPerSecByInstance | Histogram | DBInstanceIdentifier | 
+| GremlinRequestsPerSec | GremlinRequestsPerSecByInstance | Histogram | DBInstanceIdentifier | 
+| GremlinServerErrorsPerSec | GremlinServerErrorsPerSecByInstance | Histogram | DBInstanceIdentifier | 
+| GremlinWebSocketOpenConnections | GremlinWebSocketOpenConnectionsByInstance | Histogram | DBInstanceIdentifier | 
+| LoaderClientErrorsPerSec | LoaderClientErrorsPerSecByInstance | Histogram | DBInstanceIdentifier | 
+| LoaderRequestsPerSec | LoaderRequestsPerSecByInstance | Histogram | DBInstanceIdentifier | 
+| LoaderServerErrorsPerSec | LoaderServerErrorsPerSecByInstance | Histogram | DBInstanceIdentifier | 
+| MainRequestQueuePendingRequests | MainRequestQueuePendingRequestsByInstance | Histogram | DBInstanceIdentifier | 
+| NCUUtilization | NCUUtilizationByInstance | Histogram | DBInstanceIdentifier | 
+| NetworkReceiveThroughput | NetworkReceiveThroughputByInstance | Histogram | DBInstanceIdentifier | 
+| NetworkThroughput | NetworkThroughputByInstance | Histogram | DBInstanceIdentifier | 
+| NetworkTransmitThroughput | NetworkTransmitThroughputByInstance | Histogram | DBInstanceIdentifier | 
+| NumIndexDeletesPerSec | NumIndexDeletesPerSecByInstance | Histogram | DBInstanceIdentifier | 
+| NumIndexInsertsPerSec | NumIndexInsertsPerSecByInstance | Histogram | DBInstanceIdentifier | 
+| NumIndexReadsPerSec | NumIndexReadsPerSecByInstance | Histogram | DBInstanceIdentifier | 
+| NumQueuedRequestsPerSec | NumQueuedRequestsPerSecByInstance | Histogram | DBInstanceIdentifier | 
+| NumResultCacheHit | NumResultCacheHitByInstance | Histogram | DBInstanceIdentifier | 
+| NumResultCacheMiss | NumResultCacheMissByInstance | Histogram | DBInstanceIdentifier | 
+| NumTxCommitted | NumTxCommittedByInstance | Histogram | DBInstanceIdentifier | 
+| NumTxOpened | NumTxOpenedByInstance | Histogram | DBInstanceIdentifier | 
+| NumTxRolledBack | NumTxRolledBackByInstance | Histogram | DBInstanceIdentifier | 
+| NumUndoPagesPurged | NumUndoPagesPurgedByInstance | Sum | DBInstanceIdentifier | 
+| OpenCypherBoltOpenConnections | OpenCypherBoltOpenConnectionsByInstance | Histogram | DBInstanceIdentifier | 
+| OpenCypherRequestsPerSec | OpenCypherRequestsPerSecByInstance | Histogram | DBInstanceIdentifier | 
+| ResultCacheItemCount | ResultCacheItemCountByInstance | Histogram | DBInstanceIdentifier | 
+| ResultCacheNewestItemTimestamp | ResultCacheNewestItemTimestampByInstance | Histogram | DBInstanceIdentifier | 
+| ResultCacheOldestItemTimestamp | ResultCacheOldestItemTimestampByInstance | Histogram | DBInstanceIdentifier | 
+| ResultCacheSizeInBytes | ResultCacheSizeInBytesByInstance | Histogram | DBInstanceIdentifier | 
+| ServerlessDatabaseCapacity | ServerlessDatabaseCapacityByInstance | Histogram | DBInstanceIdentifier | 
+| SparqlClientErrorsPerSec | SparqlClientErrorsPerSecByInstance | Histogram | DBInstanceIdentifier | 
+| SparqlRequestsPerSec | SparqlRequestsPerSecByInstance | Histogram | DBInstanceIdentifier | 
+| SparqlServerErrorsPerSec | SparqlServerErrorsPerSecByInstance | Histogram | DBInstanceIdentifier | 
+| StatsNumStatementsScanned | StatsNumStatementsScannedByInstance | Histogram | DBInstanceIdentifier | 
+| StorageNetworkReceiveThroughput | StorageNetworkReceiveThroughputByInstance | Histogram | DBInstanceIdentifier | 
+| StorageNetworkThroughput | StorageNetworkThroughputByInstance | Histogram | DBInstanceIdentifier | 
+| StorageNetworkTransmitThroughput | StorageNetworkTransmitThroughputByInstance | Histogram | DBInstanceIdentifier | 
+| SwapUsage | SwapUsageByInstance | Histogram | DBInstanceIdentifier | 
+| TempStorageIOPS | TempStorageIOPSByInstance | Histogram | DBInstanceIdentifier | 
+| TempStorageThroughput | TempStorageThroughputByInstance | Histogram | DBInstanceIdentifier | 
+| TotalClientErrorsPerSec | TotalClientErrorsPerSecByInstance | Histogram | DBInstanceIdentifier | 
+| TotalRequestsPerSec | TotalRequestsPerSecByInstance | Histogram | DBInstanceIdentifier | 
+| TotalServerErrorsPerSec | TotalServerErrorsPerSecByInstance | Histogram | DBInstanceIdentifier | 
+| UndoLogListSize | UndoLogListSizeByInstance | Histogram | DBInstanceIdentifier | 
+
 ## AWS/NetworkELB
 <a name="otel-enrichment-ns-aws-networkelb"></a>
 
@@ -4024,6 +4311,26 @@ The `AWS/NetworkFirewall` namespace is published under the OpenTelemetry instrum
 | TLSRevocationStatusUnknownConnections | TLSRevocationStatusUnknownConnections | Sum | AvailabilityZone, Engine, FirewallName | 
 | TLSTimedOutConnections | TLSTimedOutConnections | Sum | AvailabilityZone, Engine, FirewallName | 
 
+## AWS/NetworkFlowMonitor
+<a name="otel-enrichment-ns-aws-networkflowmonitor"></a>
+
+The `AWS/NetworkFlowMonitor` namespace is published under the OpenTelemetry instrumentation scope `cloudwatch.aws/networkflowmonitor`. All enriched instruments use Delta temporality.
++ [AWS::NetworkFlowMonitor::Monitor](#otel-enrichment-aws-networkflowmonitor-aws-networkflowmonitor-monitor)
+
+### AWS::NetworkFlowMonitor::Monitor
+<a name="otel-enrichment-aws-networkflowmonitor-aws-networkflowmonitor-monitor"></a>
++ `cloud.resource_id` enrichment: Supported
++ `tag.*` enrichment: Not supported
+
+
+| Metric | OpenTelemetry metric | Instrument type | Data point attributes | 
+| --- | --- | --- | --- | 
+| DataTransferred | DataTransferred | Sum | MonitorId | 
+| HealthIndicator | HealthIndicator | Histogram | MonitorId | 
+| Retransmissions | Retransmissions | Sum | MonitorId | 
+| RoundTripTime | RoundTripTime | Histogram | MonitorId | 
+| Timeouts | Timeouts | Sum | MonitorId | 
+
 ## AWS/Observability Admin
 <a name="otel-enrichment-ns-aws-observability-admin"></a>
 
@@ -4105,6 +4412,47 @@ The `AWS/Pinpoint` namespace is published under the OpenTelemetry instrumentatio
 | OTPVerificationSuccess | OTPVerificationSuccess | Sum | ApplicationId, Channel | 
 | TotalEvents | TotalEvents | Sum | ApplicationId | 
 
+## AWS/PrivateLinkEndpoints
+<a name="otel-enrichment-ns-aws-privatelinkendpoints"></a>
+
+The `AWS/PrivateLinkEndpoints` namespace is published under the OpenTelemetry instrumentation scope `cloudwatch.aws/ec2`. All enriched instruments use Delta temporality.
++ [AWS::EC2::VPCEndpoint](#otel-enrichment-aws-privatelinkendpoints-aws-ec2-vpcendpoint)
+
+### AWS::EC2::VPCEndpoint
+<a name="otel-enrichment-aws-privatelinkendpoints-aws-ec2-vpcendpoint"></a>
++ `cloud.resource_id` enrichment: Supported
++ `tag.*` enrichment: Supported
+
+
+| Metric | OpenTelemetry metric | Instrument type | Data point attributes | 
+| --- | --- | --- | --- | 
+| ActiveConnections | ActiveConnections | Histogram | Endpoint Type, Service Name, Subnet Id, VPC Endpoint Id, VPC Id | 
+| BytesProcessed | BytesProcessed | Sum | Endpoint Type, Service Name, Subnet Id, VPC Endpoint Id, VPC Id | 
+| NewConnections | NewConnections | Sum | Endpoint Type, Service Name, Subnet Id, VPC Endpoint Id, VPC Id | 
+| PacketsDropped | PacketsDropped | Sum | Endpoint Type, Service Name, Subnet Id, VPC Endpoint Id, VPC Id | 
+| RstPacketsReceived | RstPacketsReceived | Sum | Endpoint Type, Service Name, Subnet Id, VPC Endpoint Id, VPC Id | 
+
+## AWS/PrivateLinkServices
+<a name="otel-enrichment-ns-aws-privatelinkservices"></a>
+
+The `AWS/PrivateLinkServices` namespace is published under the OpenTelemetry instrumentation scope `cloudwatch.aws/ec2`. All enriched instruments use Delta temporality.
++ [AWS::EC2::VPCEndpointService](#otel-enrichment-aws-privatelinkservices-aws-ec2-vpcendpointservice)
+
+### AWS::EC2::VPCEndpointService
+<a name="otel-enrichment-aws-privatelinkservices-aws-ec2-vpcendpointservice"></a>
++ `cloud.resource_id` enrichment: Supported
++ `tag.*` enrichment: Not supported
+
+
+| Metric | OpenTelemetry metric | Instrument type | Data point attributes | 
+| --- | --- | --- | --- | 
+| ActiveConnections | ActiveConnections | Histogram | Az, Load Balancer Arn, Service Id | 
+| BytesProcessed | BytesProcessed | Sum | Az, Load Balancer Arn, Service Id | 
+| EndpointsCount | EndpointsCount | Histogram | Service Id | 
+| NewConnections | NewConnections | Sum | Az, Load Balancer Arn, Service Id | 
+| RstPacketsGenerated | RstPacketsGenerated | Sum | Az, Load Balancer Arn, Service Id | 
+| RstPacketsSent | RstPacketsSent | Sum | Az, Load Balancer Arn, Service Id | 
+
 ## AWS/Prometheus
 <a name="otel-enrichment-ns-aws-prometheus"></a>
 
@@ -4180,6 +4528,11 @@ The `AWS/RDS` namespace is published under the OpenTelemetry instrumentation sco
 | ActiveTransactions | ActiveTransactions | Histogram | DBClusterIdentifier, Role | 
 | AuroraBinlogReplicaLag | AuroraBinlogReplicaLag | Histogram | DBClusterIdentifier, Role | 
 | AuroraDMLRejectedMasterFull | AuroraDMLRejectedMasterFull | Sum | DBClusterIdentifier, Role | 
+| AuroraGlobalDBDataTransferBytes | AuroraGlobalDBDataTransferBytes | Histogram | DBClusterIdentifier | 
+| AuroraGlobalDBProgressLag | AuroraGlobalDBProgressLag | Histogram | DBClusterIdentifier | 
+| AuroraGlobalDBRPOLag | AuroraGlobalDBRPOLag | Histogram | DBClusterIdentifier | 
+| AuroraGlobalDBReplicatedWriteIO | AuroraGlobalDBReplicatedWriteIO | Histogram | DBClusterIdentifier | 
+| AuroraGlobalDBReplicationLag | AuroraGlobalDBReplicationLag | Histogram | DBClusterIdentifier | 
 | AuroraReplicaLagMaximum | AuroraReplicaLagMaximum | Histogram | DBClusterIdentifier, Role | 
 | AuroraReplicaLagMinimum | AuroraReplicaLagMinimum | Histogram | DBClusterIdentifier, Role | 
 | AuroraVolumeBytesLeftTotal | AuroraVolumeBytesLeftTotal | Histogram | DBClusterIdentifier, Role | 
@@ -4527,6 +4880,45 @@ The `AWS/S3` namespace is published under the OpenTelemetry instrumentation scop
 | SelectRequests | SelectRequests | Sum | BucketName, FilterId | 
 | TotalRequestLatency | TotalRequestLatency | Histogram | BucketName, FilterId | 
 
+## AWS/S3/Tables
+<a name="otel-enrichment-ns-aws-s3-tables"></a>
+
+The `AWS/S3/Tables` namespace is published under the OpenTelemetry instrumentation scope `cloudwatch.aws/s3tables`. All enriched instruments use Delta temporality.
++ [AWS::S3Tables::TableBucket](#otel-enrichment-aws-s3-tables-aws-s3tables-tablebucket)
+
+### AWS::S3Tables::TableBucket
+<a name="otel-enrichment-aws-s3-tables-aws-s3tables-tablebucket"></a>
++ `cloud.resource_id` enrichment: Supported
++ `tag.*` enrichment: Not supported
+
+
+| Metric | OpenTelemetry metric | Instrument type | Data point attributes | 
+| --- | --- | --- | --- | 
+| 4xxErrors | 4xxErrors | Sum | FilterId, Namespace, TableBucketName, TableName | 
+| 5xxErrors | 5xxErrors | Sum | FilterId, Namespace, TableBucketName, TableName | 
+| AllRequests | AllRequests | Sum | FilterId, Namespace, TableBucketName, TableName | 
+| BytesDownloaded | BytesDownloaded | Sum | FilterId, Namespace, TableBucketName, TableName | 
+| BytesUploaded | BytesUploaded | Sum | FilterId, Namespace, TableBucketName, TableName | 
+| CompactionBytesProcessed\_binpack | CompactionBytesProcessed\_binpack | Sum | MaintenanceActivityType, Namespace, TableBucketName, TableName | 
+| CompactionBytesProcessed\_sort | CompactionBytesProcessed\_sort | Sum | MaintenanceActivityType, Namespace, TableBucketName, TableName | 
+| CompactionBytesProcessed\_z-order | CompactionBytesProcessed\_z-order | Sum | MaintenanceActivityType, Namespace, TableBucketName, TableName | 
+| CompactionObjectsCount\_binpack | CompactionObjectsCount\_binpack | Sum | MaintenanceActivityType, Namespace, TableBucketName, TableName | 
+| CompactionObjectsCount\_sort | CompactionObjectsCount\_sort | Sum | MaintenanceActivityType, Namespace, TableBucketName, TableName | 
+| CompactionObjectsCount\_z-order | CompactionObjectsCount\_z-order | Sum | MaintenanceActivityType, Namespace, TableBucketName, TableName | 
+| DeleteRequests | DeleteRequests | Sum | FilterId, Namespace, TableBucketName, TableName | 
+| FirstByteLatency | FirstByteLatency | Histogram | FilterId, Namespace, TableBucketName, TableName | 
+| GetRequests | GetRequests | Sum | FilterId, Namespace, TableBucketName, TableName | 
+| GetTableMetadataLocation | GetTableMetadataLocation | Sum | FilterId, Namespace, TableBucketName, TableName | 
+| HeadRequests | HeadRequests | Sum | FilterId, Namespace, TableBucketName, TableName | 
+| PostRequests | PostRequests | Sum | FilterId, Namespace, TableBucketName, TableName | 
+| PutRequests | PutRequests | Sum | FilterId, Namespace, TableBucketName, TableName | 
+| TableBucketNumberOfObjects | TableBucketNumberOfObjects | Histogram | Namespace, StorageType, TableBucketName, TableName | 
+| TableBucketSizeBytes | TableBucketSizeBytes | Histogram | Namespace, StorageType, TableBucketName, TableName | 
+| TableNumberOfObjects | TableNumberOfObjects | Histogram | Namespace, StorageType, TableBucketName, TableName | 
+| TableSizeBytes | TableSizeBytes | Histogram | Namespace, StorageType, TableBucketName, TableName | 
+| TotalRequestLatency | TotalRequestLatency | Histogram | FilterId, Namespace, TableBucketName, TableName | 
+| UpdateTableMetadataLocation | UpdateTableMetadataLocation | Sum | FilterId, Namespace, TableBucketName, TableName | 
+
 ## AWS/SNS
 <a name="otel-enrichment-ns-aws-sns"></a>
 
@@ -4716,6 +5108,53 @@ The `AWS/Scheduler` namespace is published under the OpenTelemetry instrumentati
 | TargetErrorCount | TargetErrorCount | Sum | ScheduleGroup | 
 | TargetErrorThrottledCount | TargetErrorThrottledCount | Sum | ScheduleGroup | 
 
+## AWS/StorageGateway
+<a name="otel-enrichment-ns-aws-storagegateway"></a>
+
+The `AWS/StorageGateway` namespace is published under the OpenTelemetry instrumentation scope `cloudwatch.aws/storagegateway`. All enriched instruments use Delta temporality.
++ [AWS::StorageGateway::Gateway](#otel-enrichment-aws-storagegateway-aws-storagegateway-gateway)
++ [`share`](#otel-enrichment-aws-storagegateway-share)
+
+### AWS::StorageGateway::Gateway
+<a name="otel-enrichment-aws-storagegateway-aws-storagegateway-gateway"></a>
++ `cloud.resource_id` enrichment: Supported
++ `tag.*` enrichment: Supported
+
+
+| Metric | OpenTelemetry metric | Instrument type | Data point attributes | 
+| --- | --- | --- | --- | 
+| AuditNotifications | AuditNotifications | Sum | GatewayId, GatewayName | 
+| AvailabilityNotifications | AvailabilityNotifications | Sum | GatewayId, GatewayName | 
+| CacheFree | CacheFree | Histogram | GatewayId, GatewayName | 
+| CachePercentUsed | CachePercentUsed | Histogram | GatewayId, GatewayName | 
+| CacheUsed | CacheUsed | Histogram | GatewayId, GatewayName | 
+| FileSharesUnavailable | FileSharesUnavailable | Histogram | GatewayId, GatewayName | 
+| FilesRenamed | FilesRenamed | Sum | GatewayId, GatewayName | 
+| IndexEvictions | IndexEvictions | Sum | GatewayId, GatewayName | 
+| S3GetObjectRequestTime | S3GetObjectRequestTime | Histogram | GatewayId, GatewayName | 
+| S3PutObjectRequestTime | S3PutObjectRequestTime | Histogram | GatewayId, GatewayName | 
+| S3UploadPartRequestTime | S3UploadPartRequestTime | Histogram | GatewayId, GatewayName | 
+| TotalCacheSize | TotalCacheSize | Histogram | GatewayId, GatewayName | 
+
+### `share`
+<a name="otel-enrichment-aws-storagegateway-share"></a>
++ `cloud.resource_id` enrichment: Supported
++ `tag.*` enrichment: Not supported
+
+
+| Metric | OpenTelemetry metric | Instrument type | Data point attributes | 
+| --- | --- | --- | --- | 
+| CacheDirectorySize | CacheDirectorySize | Histogram | ShareId | 
+| CacheFileSize | CacheFileSize | Histogram | ShareId | 
+| CacheHitPercent | CacheHitPercent | Histogram | ShareId | 
+| CachePercentDirty | CachePercentDirty | Histogram | ShareId | 
+| CloudBytesDownloaded | CloudBytesDownloaded | Sum | ShareId | 
+| CloudBytesUploaded | CloudBytesUploaded | Sum | ShareId | 
+| FilesFailingUpload | FilesFailingUpload | Histogram | ShareId | 
+| IndexFetches | IndexFetches | Sum | ShareId | 
+| ReadBytes | ReadBytes | Sum | ShareId | 
+| WriteBytes | WriteBytes | Sum | ShareId | 
+
 ## AWS/Transfer
 <a name="otel-enrichment-ns-aws-transfer"></a>
 
@@ -4871,3 +5310,152 @@ The `AWS/WorkSpaces` namespace is published under the OpenTelemetry instrumentat
 | InsufficientCapacityError | InsufficientCapacityError | Sum | WorkSpaces pool ID | 
 | PendingUserSessionCapacity | PendingUserSessionCapacity | Histogram | WorkSpaces pool ID | 
 | UserSessionsCapacityUtilization | UserSessionsCapacityUtilization | Histogram | WorkSpaces pool ID | 
+
+## CloudWatchSynthetics
+<a name="otel-enrichment-ns-cloudwatchsynthetics"></a>
+
+The `CloudWatchSynthetics` namespace is published under the OpenTelemetry instrumentation scope `cloudwatch.aws/synthetics`. All enriched instruments use Delta temporality.
++ [AWS::Synthetics::Canary](#otel-enrichment-cloudwatchsynthetics-aws-synthetics-canary)
+
+### AWS::Synthetics::Canary
+<a name="otel-enrichment-cloudwatchsynthetics-aws-synthetics-canary"></a>
++ `cloud.resource_id` enrichment: Supported
++ `tag.*` enrichment: Supported
+
+
+| Metric | OpenTelemetry metric | Instrument type | Data point attributes | 
+| --- | --- | --- | --- | 
+| 2xx | 2xx | Sum | CanaryName | 
+| 4xx | 4xx | Sum | CanaryName | 
+| 5xx | 5xx | Sum | CanaryName | 
+| Duration | Duration | Histogram | CanaryName | 
+| DurationDryRun | DurationDryRun | Histogram | CanaryName | 
+| EphemeralStorageUsagePercent | EphemeralStorageUsagePercent | Histogram | CanaryName | 
+| Failed | Failed | Sum | CanaryName | 
+| Failed requests | Failed requests | Sum | CanaryName | 
+| RetryCount | RetryCount | Sum | CanaryName | 
+| SuccessPercent | SuccessPercent | Histogram | CanaryName | 
+| SuccessPercentDryRun | SuccessPercentDryRun | Histogram | CanaryName | 
+| SuccessPercentWithRetries | SuccessPercentWithRetries | Histogram | CanaryName | 
+| VisualMonitoringSuccessPercent | VisualMonitoringSuccessPercent | Histogram | CanaryName | 
+| VisualMonitoringTotalComparisons | VisualMonitoringTotalComparisons | Sum | CanaryName | 
+
+## Glue
+<a name="otel-enrichment-ns-glue"></a>
+
+The `Glue` namespace is published under the OpenTelemetry instrumentation scope `cloudwatch.aws/glue`. All enriched instruments use Delta temporality.
++ [AWS::Glue::Job](#otel-enrichment-glue-aws-glue-job)
+
+### AWS::Glue::Job
+<a name="otel-enrichment-glue-aws-glue-job"></a>
++ `cloud.resource_id` enrichment: Supported
++ `tag.*` enrichment: Supported
+
+
+| Metric | OpenTelemetry metric | Instrument type | Data point attributes | 
+| --- | --- | --- | --- | 
+| glue.ALL.disk.available\_GB | glue.ALL.disk.available\_GB | Histogram | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.ALL.disk.used.percentage | glue.ALL.disk.used.percentage | Histogram | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.ALL.disk.used\_GB | glue.ALL.disk.used\_GB | Histogram | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.ALL.jvm.heap.usage | glue.ALL.jvm.heap.usage | Histogram | JobName, JobRunId, Type | 
+| glue.ALL.jvm.heap.used | glue.ALL.jvm.heap.used | Histogram | JobName, JobRunId, Type | 
+| glue.ALL.memory.heap.available | glue.ALL.memory.heap.available | Histogram | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.ALL.memory.heap.used | glue.ALL.memory.heap.used | Histogram | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.ALL.memory.heap.used.percentage | glue.ALL.memory.heap.used.percentage | Histogram | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.ALL.memory.non-heap.available | glue.ALL.memory.non-heap.available | Histogram | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.ALL.memory.non-heap.used | glue.ALL.memory.non-heap.used | Histogram | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.ALL.memory.non-heap.used.percentage | glue.ALL.memory.non-heap.used.percentage | Histogram | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.ALL.memory.total.available | glue.ALL.memory.total.available | Histogram | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.ALL.memory.total.used | glue.ALL.memory.total.used | Histogram | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.ALL.memory.total.used.percentage | glue.ALL.memory.total.used.percentage | Histogram | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.ALL.s3.filesystem.read\_bytes | glue.ALL.s3.filesystem.read\_bytes | Sum | JobName, JobRunId, Type | 
+| glue.ALL.s3.filesystem.write\_bytes | glue.ALL.s3.filesystem.write\_bytes | Sum | JobName, JobRunId, Type | 
+| glue.ALL.system.cpuSystemLoad | glue.ALL.system.cpuSystemLoad | Histogram | JobName, JobRunId, Type | 
+| glue.driver.BlockManager.disk.diskSpaceUsed\_MB | glue.driver.BlockManager.disk.diskSpaceUsed\_MB | Histogram | JobName, JobRunId, Type | 
+| glue.driver.ExecutorAllocationManager.executors.numberAllExecutors | glue.driver.ExecutorAllocationManager.executors.numberAllExecutors | Histogram | JobName, JobRunId, Type | 
+| glue.driver.ExecutorAllocationManager.executors.numberMaxNeededExecutors | glue.driver.ExecutorAllocationManager.executors.numberMaxNeededExecutors | Histogram | JobName, JobRunId, Type | 
+| glue.driver.aggregate.bytesRead | glue.driver.aggregate.bytesRead | Sum | JobName, JobRunId, Type | 
+| glue.driver.aggregate.elapsedTime | glue.driver.aggregate.elapsedTime | Sum | JobName, JobRunId, Type | 
+| glue.driver.aggregate.numCompletedStages | glue.driver.aggregate.numCompletedStages | Sum | JobName, JobRunId, Type | 
+| glue.driver.aggregate.numCompletedTasks | glue.driver.aggregate.numCompletedTasks | Sum | JobName, JobRunId, Type | 
+| glue.driver.aggregate.numFailedTasks | glue.driver.aggregate.numFailedTasks | Sum | JobName, JobRunId, Type | 
+| glue.driver.aggregate.numKilledTasks | glue.driver.aggregate.numKilledTasks | Sum | JobName, JobRunId, Type | 
+| glue.driver.aggregate.recordsRead | glue.driver.aggregate.recordsRead | Sum | JobName, JobRunId, Type | 
+| glue.driver.aggregate.shuffleBytesWritten | glue.driver.aggregate.shuffleBytesWritten | Sum | JobName, JobRunId, Type | 
+| glue.driver.aggregate.shuffleLocalBytesRead | glue.driver.aggregate.shuffleLocalBytesRead | Sum | JobName, JobRunId, Type | 
+| glue.driver.bytesRead | glue.driver.bytesRead | Histogram | JobName, JobRunId, ObservabilityGroup, Source, Type | 
+| glue.driver.bytesWritten | glue.driver.bytesWritten | Histogram | JobName, JobRunId, ObservabilityGroup, Sink, Type | 
+| glue.driver.disk.available\_GB | glue.driver.disk.available\_GB | Histogram | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.driver.disk.used.percentage | glue.driver.disk.used.percentage | Histogram | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.driver.disk.used\_GB | glue.driver.disk.used\_GB | Histogram | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.driver.filesRead | glue.driver.filesRead | Histogram | JobName, JobRunId, ObservabilityGroup, Source, Type | 
+| glue.driver.filesWritten | glue.driver.filesWritten | Histogram | JobName, JobRunId, ObservabilityGroup, Sink, Type | 
+| glue.driver.jvm.heap.usage | glue.driver.jvm.heap.usage | Histogram | JobName, JobRunId, Type | 
+| glue.driver.jvm.heap.used | glue.driver.jvm.heap.used | Histogram | JobName, JobRunId, Type | 
+| glue.driver.memory.heap.available | glue.driver.memory.heap.available | Histogram | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.driver.memory.heap.used | glue.driver.memory.heap.used | Histogram | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.driver.memory.heap.used.percentage | glue.driver.memory.heap.used.percentage | Histogram | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.driver.memory.non-heap.available | glue.driver.memory.non-heap.available | Histogram | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.driver.memory.non-heap.used | glue.driver.memory.non-heap.used | Histogram | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.driver.memory.non-heap.used.percentage | glue.driver.memory.non-heap.used.percentage | Histogram | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.driver.memory.total.available | glue.driver.memory.total.available | Histogram | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.driver.memory.total.used | glue.driver.memory.total.used | Histogram | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.driver.memory.total.used.percentage | glue.driver.memory.total.used.percentage | Histogram | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.driver.partitionsRead | glue.driver.partitionsRead | Histogram | JobName, JobRunId, ObservabilityGroup, Source, Type | 
+| glue.driver.recordsRead | glue.driver.recordsRead | Histogram | JobName, JobRunId, ObservabilityGroup, Source, Type | 
+| glue.driver.recordsWritten | glue.driver.recordsWritten | Histogram | JobName, JobRunId, ObservabilityGroup, Sink, Type | 
+| glue.driver.s3.filesystem.read\_bytes | glue.driver.s3.filesystem.read\_bytes | Sum | JobName, JobRunId, Type | 
+| glue.driver.s3.filesystem.write\_bytes | glue.driver.s3.filesystem.write\_bytes | Sum | JobName, JobRunId, Type | 
+| glue.driver.skewness.job | glue.driver.skewness.job | Histogram | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.driver.skewness.stage | glue.driver.skewness.stage | Histogram | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.driver.streaming.batchProcessingTimeInMs | glue.driver.streaming.batchProcessingTimeInMs | Sum | JobName, JobRunId, Type | 
+| glue.driver.streaming.numRecords | glue.driver.streaming.numRecords | Sum | JobName, JobRunId, Type | 
+| glue.driver.system.cpuSystemLoad | glue.driver.system.cpuSystemLoad | Histogram | JobName, JobRunId, Type | 
+| glue.driver.workerUtilization | glue.driver.workerUtilization | Histogram | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.error.ALL | glue.error.ALL | Sum | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.error.COMPILATION\_ERROR | glue.error.COMPILATION\_ERROR | Sum | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.error.CONNECTION\_ERROR | glue.error.CONNECTION\_ERROR | Sum | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.error.DATA\_LAKE\_FRAMEWORK\_ERROR | glue.error.DATA\_LAKE\_FRAMEWORK\_ERROR | Sum | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.error.DISK\_NO\_SPACE\_ERROR | glue.error.DISK\_NO\_SPACE\_ERROR | Sum | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.error.DYNAMODB\_ERROR | glue.error.DYNAMODB\_ERROR | Sum | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.error.GLUE\_ERROR | glue.error.GLUE\_ERROR | Sum | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.error.GLUE\_INTERNAL\_SERVICE\_ERROR | glue.error.GLUE\_INTERNAL\_SERVICE\_ERROR | Sum | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.error.GLUE\_JOB\_BOOKMARK\_VERSION\_MISMATCH\_ERROR | glue.error.GLUE\_JOB\_BOOKMARK\_VERSION\_MISMATCH\_ERROR | Sum | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.error.GLUE\_OPERATION\_TIMEOUT\_ERROR | glue.error.GLUE\_OPERATION\_TIMEOUT\_ERROR | Sum | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.error.GLUE\_VALIDATION\_ERROR | glue.error.GLUE\_VALIDATION\_ERROR | Sum | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.error.IMPORT\_ERROR | glue.error.IMPORT\_ERROR | Sum | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.error.INVALID\_ARGUMENT\_ERROR | glue.error.INVALID\_ARGUMENT\_ERROR | Sum | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.error.LAKEFORMATION\_ERROR | glue.error.LAKEFORMATION\_ERROR | Sum | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.error.LAUNCH\_ERROR | glue.error.LAUNCH\_ERROR | Sum | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.error.OUT\_OF\_MEMORY\_ERROR | glue.error.OUT\_OF\_MEMORY\_ERROR | Sum | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.error.PERMISSION\_ERROR | glue.error.PERMISSION\_ERROR | Sum | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.error.QUERY\_ERROR | glue.error.QUERY\_ERROR | Sum | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.error.REDSHIFT\_ERROR | glue.error.REDSHIFT\_ERROR | Sum | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.error.RESOURCES\_ALREADY\_EXISTS\_ERROR | glue.error.RESOURCES\_ALREADY\_EXISTS\_ERROR | Sum | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.error.RESOURCE\_NOT\_FOUND\_ERROR | glue.error.RESOURCE\_NOT\_FOUND\_ERROR | Sum | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.error.S3\_ERROR | glue.error.S3\_ERROR | Sum | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.error.SYNTAX\_ERROR | glue.error.SYNTAX\_ERROR | Sum | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.error.SYSTEM\_EXIT\_ERROR | glue.error.SYSTEM\_EXIT\_ERROR | Sum | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.error.THROTTLING\_ERROR | glue.error.THROTTLING\_ERROR | Sum | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.error.TIMEOUT\_ERROR | glue.error.TIMEOUT\_ERROR | Sum | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.error.UNCLASSIFIED\_ERROR | glue.error.UNCLASSIFIED\_ERROR | Sum | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.error.UNCLASSIFIED\_SPARK\_ERROR | glue.error.UNCLASSIFIED\_SPARK\_ERROR | Sum | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.error.UNSUPPORTED\_OPERATION\_ERROR | glue.error.UNSUPPORTED\_OPERATION\_ERROR | Sum | JobName, JobRunId, ObservabilityGroup, Type | 
+| glue.succeed.ALL | glue.succeed.ALL | Sum | JobName, JobRunId, ObservabilityGroup, Type | 
+
+## Glue Data Quality
+<a name="otel-enrichment-ns-glue-data-quality"></a>
+
+The `Glue Data Quality` namespace is published under the OpenTelemetry instrumentation scope `cloudwatch.aws/glue`. All enriched instruments use Delta temporality.
++ [AWS::Glue::Job](#otel-enrichment-glue-data-quality-aws-glue-job)
+
+### AWS::Glue::Job
+<a name="otel-enrichment-glue-data-quality-aws-glue-job"></a>
++ `cloud.resource_id` enrichment: Supported
++ `tag.*` enrichment: Supported
+
+
+| Metric | OpenTelemetry metric | Instrument type | Data point attributes | 
+| --- | --- | --- | --- | 
+| glue.data.quality.rules.failed | glue.data.quality.rules.failed | Sum | EvaluationContext, JobName | 
+| glue.data.quality.rules.passed | glue.data.quality.rules.passed | Sum | EvaluationContext, JobName | 

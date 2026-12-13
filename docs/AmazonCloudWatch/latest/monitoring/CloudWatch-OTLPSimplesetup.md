@@ -23,7 +23,7 @@ You can configure multiple receivers in a single collector, allowing you to coll
 ## Getting started
 <a name="CloudWatch-OTLPSimplesetupGettingStarted"></a>
 
-Prerequisite – If using the OTLP endpoint for tracing, make sure that Transaction Search is enabled.
+Prerequisite – To send spans to the X-Ray OTLP endpoint, add the `x-aws-log-group` and `x-aws-log-stream` headers to the `otlphttp/traces` exporter, the same way as the `otlphttp/logs` exporter. For more information, see [Sending spans to your own log group](CloudWatch-Transaction-Search-custom-log-group.md).
 
 Steps:
 
@@ -264,6 +264,9 @@ service:
       receivers: [otlp]
       exporters: [otlphttp/traces]
 ```
+
+**Note**  
+The Collector's role needs the `logs:PutLogEvents` and `logs:CreateLogStream` permissions on the log group that you name in the headers.
 
 **Note**  
 Configure your OpenTelemetry SDKs to *always\_on* sampling configuration to reliably record 100% spans and get full visibility into your critical applications with CloudWatch Application Signals. For more information, see an [OpenTelemetry Java SDK sampler configuration](https://opentelemetry.io/docs/languages/java/sdk/#sampler) example. For an example on setting up OpenTelemetry Collector with X-Ray OTLP endpoint, see the [application signals demo](https://github.com/aws-observability/application-signals-demo/blob/main/scripts/opentelemetry/otel_simple_setup/opentelemetry.yaml) repository.

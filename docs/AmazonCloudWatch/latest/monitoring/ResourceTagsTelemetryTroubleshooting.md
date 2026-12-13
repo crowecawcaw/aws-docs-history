@@ -14,6 +14,18 @@ To disable resource tags on telemetry, you must be signed in to an IAM principal
 **Note**  
 In the CloudWatch console, you must be signed in to an IAM principal that has the `observabilityadmin:GetTelemetryEnrichmentStatus` permission.
 
+## Cannot enable or disable resource tags for other cloud providers
+<a name="CannotEnableDisableThirdPartyResourceTags"></a>
+
+If you receive an error when trying to enable or disable resource tags for telemetry from another cloud provider, verify that the required permissions are correctly configured.
+
+To enable resource tags for telemetry from Microsoft Azure, you must be signed in to an IAM principal that has the `observabilityadmin:StartThirdPartyTelemetryEnrichment`, `iam:CreateServiceLinkedRole`, and `config:PutThirdPartyServiceLinkedConfigurationRecorder` permissions.
+
+To disable resource tags for telemetry from Microsoft Azure, you must be signed in to an IAM principal that has the `observabilityadmin:StopThirdPartyTelemetryEnrichment` and `config:DeleteServiceLinkedConfigurationRecorder` permissions.
+
+**Note**  
+To view resource tags for telemetry, you must be signed in to an IAM principal that has the `observabilityadmin:GetThirdPartyTelemetryEnrichment` and `observabilityadmin:ListThirdPartyTelemetryEnrichments` permissions.
+
 ## Telemetry enrichment status is `Impaired`
 <a name="TelemetryEnrichmentStatusImpaired"></a>
 

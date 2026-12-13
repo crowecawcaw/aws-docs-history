@@ -116,7 +116,11 @@ When you use `cloudwatch_metrics` as a source, you need permissions for pipeline
 **Reducing scope with condition keys**
 
 ## Source role policies
-<a name="source-role-policies"></a><a name="source-specific-iam-policies"></a><a name="trust-relationships"></a>
+<a name="source-role-policies"></a>
+
+<a name="source-specific-iam-policies"></a>
+
+<a name="trust-relationships"></a>
 
 Each pipeline requires a dedicated IAM role that the service assumes to read your data. The following subsections provide the complete policies (permission and trust) for each use case.
 

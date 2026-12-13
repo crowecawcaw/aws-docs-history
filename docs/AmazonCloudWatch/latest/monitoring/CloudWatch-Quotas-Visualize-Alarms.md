@@ -6,25 +6,6 @@ For some AWS services, you can use the usage metrics to visualize your current s
 
 If you are signed in to an account that is set up as a monitoring account in CloudWatch cross-account observability, you can use that monitoring account to visualize service quotas and set alarms for metrics in the source accounts that are linked to that monitoring account. For more information, see [CloudWatch cross-account observability](CloudWatch-Unified-Cross-Account.md).
 
-The following services integrate their usage metrics with Service Quotas:
-+ AWS CloudHSM
-+ [Amazon Chime SDK](https://docs.aws.amazon.com/chime-sdk/latest/dg/usage-metrics.html) 
-+ [Amazon CloudWatch](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Usage-Metrics.html)
-+ [Amazon CloudWatch Logs](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Monitoring-CloudWatch-Metrics.html#CloudWatchLogs-Usage-Metrics)
-+ [Amazon DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/metrics-dimensions.html)
-+ [Amazon EC2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/viewing_metrics_with_cloudwatch.html#service-quota-metrics)
-+ [Amazon Elastic Container Registry](https://docs.aws.amazon.com/AmazonECR/latest/userguide/monitoring-usage.html)
-+ Elastic Load Balancing
-+ AWS Fargate
-+ [AWS Fault Injection Service](https://docs.aws.amazon.com/fis/latest/userguide/monitoring-cloudwatch.html)
-+ [AWS Interactive Video Service](https://docs.aws.amazon.com/ivs/latest/userguide/service-quotas.html#quotas-cloudwatch-integration)
-+ AWS Key Management Service
-+ [Amazon Data Firehose](https://docs.aws.amazon.com/firehose/latest/dev/monitoring-with-cloudwatch-metrics.html#fh-metrics-usage)
-+  [Amazon Location Service](https://docs.aws.amazon.com/location/latest/developerguide/monitoring-using-cloudwatch.html#metrics-exported-to-cloudwatch)
-+ [Amazon Managed Blockchain (AMB) Query](https://docs.aws.amazon.com/managed-blockchain/latest/ambq-dg/cw-usage-metrics.html)
-+ Amazon SageMaker AI
-+ [Multi-party approval](https://docs.aws.amazon.com/mpa/latest/userguide/monitoring-cloudwatch.html)
-
 **To visualize a service quota and optionally set an alarm**
 
 1. Open the CloudWatch console at [https://console.aws.amazon.com/cloudwatch/](https://console.aws.amazon.com/cloudwatch/).

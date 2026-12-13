@@ -66,7 +66,9 @@ To configure a Qualys user for the integration:
 ## Qualys platform hostnames
 <a name="qualys-vmdr-platform-hostnames"></a>
 
-Use the hostname that corresponds to your Qualys platform. Do not include `https://`.<a name="qualys-vmdr-platform-hostnames-list"></a>
+Use the hostname that corresponds to your Qualys platform. Do not include `https://`.
+
+<a name="qualys-vmdr-platform-hostnames-list"></a>
 
 US Platform 1  
 `qualysapi.qualys.com`

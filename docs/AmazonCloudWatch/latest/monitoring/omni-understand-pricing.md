@@ -155,7 +155,7 @@ The CloudWatch Omni IDE extension has two modes. In local mode, traces from test
 + The credit is applied to the account where Omni is enabled. If [credit sharing](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/useconsolidatedbilling-credits.html) is turned on for your organization, the credit can apply to charges in other accounts under the same payer account.
 + The credit applies to OpenTelemetry log ingestion, OpenTelemetry metrics, and Application Signals spans. It does not apply to query charges or to other log ingestion.
 + Up to 10 accounts in an AWS Organization can receive the credit.
-+ Not all accounts are eligible. Check eligibility in the CloudWatch console when you enable Omni.
++ Not all accounts are eligible. Check eligibility on the [CloudWatch Omni setup page](https://setup.cloudwatch-omni.global.app.aws/) when you enable Omni.
 + After the credit is used or expires, standard rates apply and Omni remains enabled.
 
 The trial credit and the query allowance are separate. The credit is a one-time offer that applies to ingestion. The allowance is an ongoing monthly benefit that applies to queries.

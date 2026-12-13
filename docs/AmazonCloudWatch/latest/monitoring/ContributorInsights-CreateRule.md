@@ -142,7 +142,9 @@ You can disable, enable, or delete rules that you have created.
 
    Built-in rules are created by AWS services and can't be edited, disabled, or deleted.
 
-1. Choose **Actions**, and then choose the option you want.<a name="finding_log_fields"></a>
+1. Choose **Actions**, and then choose the option you want.
+
+<a name="finding_log_fields"></a>
 
 **Finding log fields**
 
