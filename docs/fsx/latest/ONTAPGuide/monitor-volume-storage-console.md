@@ -2,7 +2,9 @@
 
 # Monitoring volume storage capacity
 
- You can view a volume's available storage and it's storage distribution in AWS Management Console, AWS CLI, and the NetApp ONTAP CLI.<a name="volume-capacity-usage"></a>
+ You can view a volume's available storage and it's storage distribution in AWS Management Console, AWS CLI, and the NetApp ONTAP CLI.
+
+<a name="volume-capacity-usage"></a>
 
 **To monitor a volume's storage capacity (console)**
 

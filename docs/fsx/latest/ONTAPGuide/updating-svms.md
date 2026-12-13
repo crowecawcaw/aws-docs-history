@@ -4,7 +4,9 @@
 
 You can update the following storage virtual machine (SVM) configuration properties using the Amazon FSx console, AWS CLI, and Amazon FSx API:
 + SVM administrative account password.
-+ SVM Active Directory (AD) configuration – You can join an SVM to an AD, or modify the AD configuration of an SVM already joined to an AD. For more information, see [Managing SVM Microsoft Active Directory configurations](manage-svm-ad-config-secrets-manager.md).<a name="update-svm-admin-credentials-console"></a>
++ SVM Active Directory (AD) configuration – You can join an SVM to an AD, or modify the AD configuration of an SVM already joined to an AD. For more information, see [Managing SVM Microsoft Active Directory configurations](manage-svm-ad-config-secrets-manager.md).
+
+<a name="update-svm-admin-credentials-console"></a>
 
 **To update the SVM administrator account credentials (console)**
 

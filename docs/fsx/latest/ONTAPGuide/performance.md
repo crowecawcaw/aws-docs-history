@@ -126,24 +126,22 @@ These performance specifications apply to third-generation Single-AZ file system
 
 **Performance specifications for third-generation Single-AZ file systems**  
 
-| FSx throughput capacity per HA pair (MBps) | Network throughput capacity (MBps) | Network IOPS | In-memory caching (GB) | NVMe caching (GB) | Disk throughput (MBps) | SSD drive IOPS \* | 
-| --- |--- |--- |--- |--- |--- |--- |
-|  ****  |  **Baseline**  |  **Burst**  |  ****  |  ****  |  ****  |  **Baseline**  |  **Burst**  |  **Baseline**  |  **Burst**  | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |--- |
-| 384\*\* | 521 | 2,500 |  Hundreds of thousands baseline  | 16 | – | 384 | 3,125 | 15,000 | 120,000 | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |--- |
-| 768\*\* | 1,042 | 3,333 | 32 | – | 768 | 3,125 | 30,000 | 120,000 | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |
-| 1,536 | 2,083 | 4,167 | 64 | 918 | 1,536 | 3,125 | 60,000 | 120,000 | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |
-| 3,072 | 4,167 | – | 128 | 1,868 | 3,072 | – | 120,000 | – | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |
-| 6,144 | 8,333 | – | 256 | 3,768 | 6,144 | – | 240,000 | – | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |
-| 12,288 | 16,667 | – | 512 | 7,536 | 12,288 | – | 480,000 | – | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |
-| 18,432 | 25,000 | – | 768 | 11,304 | 18,432 | – | 720,000 | – | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |
+<table>
+<thead>
+  <tr><th>FSx throughput capacity per HA pair (MBps)</th><th colspan="2">Network throughput capacity (MBps)</th><th>Network IOPS</th><th>In-memory caching (GB)</th><th>NVMe caching (GB)</th><th colspan="2">Disk throughput (MBps)</th><th colspan="2">SSD drive IOPS *</th></tr>
+</thead>
+<tbody>
+  <tr><th><b></b></th><th><b>Baseline</b></th><th><b>Burst</b></th><th><b></b></th><th><b></b></th><th><b></b></th><th><b>Baseline</b></th><th><b>Burst</b></th><th><b>Baseline</b></th><th><b>Burst</b></th></tr>
+  <tr><th>384**</th><td>521</td><td>2,500</td><td rowspan="7">Hundreds of thousands baseline</td><td>16</td><td>–</td><td>384</td><td>3,125</td><td>15,000</td><td>120,000</td></tr>
+  <tr><th>768**</th><td>1,042</td><td>3,333</td><td>32</td><td>–</td><td>768</td><td>3,125</td><td>30,000</td><td>120,000</td></tr>
+  <tr><th>1,536</th><td>2,083</td><td>4,167</td><td>64</td><td>918</td><td>1,536</td><td>3,125</td><td>60,000</td><td>120,000</td></tr>
+  <tr><th>3,072</th><td>4,167</td><td>–</td><td>128</td><td>1,868</td><td>3,072</td><td>–</td><td>120,000</td><td>–</td></tr>
+  <tr><th>6,144</th><td>8,333</td><td>–</td><td>256</td><td>3,768</td><td>6,144</td><td>–</td><td>240,000</td><td>–</td></tr>
+  <tr><th>12,288</th><td>16,667</td><td>–</td><td>512</td><td>7,536</td><td>12,288</td><td>–</td><td>480,000</td><td>–</td></tr>
+  <tr><th>18,432</th><td>25,000</td><td>–</td><td>768</td><td>11,304</td><td>18,432</td><td>–</td><td>720,000</td><td>–</td></tr>
+</tbody>
+</table>
+
 
 **Second-generation file systems**
 
@@ -152,20 +150,20 @@ These performance specifications apply to second-generation Single-AZ file syste
 
 **Performance specifications for second-generation Single-AZ file systems**  
 
-| FSx throughput capacity per HA pair (MBps) | Network throughput capacity (MBps) | Network IOPS | In-memory caching (GB) | NVMe caching (GB) | Disk throughput (MBps) | SSD drive IOPS \* | 
-| --- |--- |--- |--- |--- |--- |--- |
-|  ****  |  **Baseline**  |  **Burst**  |  ****  |  ****  |  ****  |  **Baseline**  |  **Burst**  |  **Baseline**  |  **Burst**  | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |--- |
-| 384\*\* | 781 | 3,750 |  Hundreds of thousands baseline  | 16 | – | 384 | 3,125 | 12,500 | 100,000 | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |--- |
-| 768\*\* | 1,563 | 5,000 | 32 | – | 768 | 3,125 | 25,000 | 100,000 | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |
-| 1,536 | 3,125 | 6,250 | 64 | 918 | 1,536 | 3,125 | 50,000 | 100,000 | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |
-| 3,072 | 6,250 | – | 128 | 1,868 | 3,072 | – | 100,000 | – | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |
-| 6,144 | 12,500 | – | 256 | 3,736 | 6,144 | – | 200,000 | – | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |
+<table>
+<thead>
+  <tr><th>FSx throughput capacity per HA pair (MBps)</th><th colspan="2">Network throughput capacity (MBps)</th><th>Network IOPS</th><th>In-memory caching (GB)</th><th>NVMe caching (GB)</th><th colspan="2">Disk throughput (MBps)</th><th colspan="2">SSD drive IOPS *</th></tr>
+</thead>
+<tbody>
+  <tr><th><b></b></th><th><b>Baseline</b></th><th><b>Burst</b></th><th><b></b></th><th><b></b></th><th><b></b></th><th><b>Baseline</b></th><th><b>Burst</b></th><th><b>Baseline</b></th><th><b>Burst</b></th></tr>
+  <tr><th>384**</th><td>781</td><td>3,750</td><td rowspan="5">Hundreds of thousands baseline</td><td>16</td><td>–</td><td>384</td><td>3,125</td><td>12,500</td><td>100,000</td></tr>
+  <tr><th>768**</th><td>1,563</td><td>5,000</td><td>32</td><td>–</td><td>768</td><td>3,125</td><td>25,000</td><td>100,000</td></tr>
+  <tr><th>1,536</th><td>3,125</td><td>6,250</td><td>64</td><td>918</td><td>1,536</td><td>3,125</td><td>50,000</td><td>100,000</td></tr>
+  <tr><th>3,072</th><td>6,250</td><td>–</td><td>128</td><td>1,868</td><td>3,072</td><td>–</td><td>100,000</td><td>–</td></tr>
+  <tr><th>6,144</th><td>12,500</td><td>–</td><td>256</td><td>3,736</td><td>6,144</td><td>–</td><td>200,000</td><td>–</td></tr>
+</tbody>
+</table>
+
 
 **Note**  
 \*\* Second-generation and third-generation Single-AZ file systems support 384 and 768 MBps throughput capacities, but only with one HA pair. To add HA pairs, your file system must be configured with at least 1,536 MBps of throughput capacity per HA pair.
@@ -177,40 +175,39 @@ These performance specifications apply to first-generation Single-AZ file system
 
 **Performance specifications for first-generation Single-AZ file systems in US East (Ohio), US East (N. Virginia), US West (Oregon), and Europe (Ireland) (file systems created after November 28, 2022)**  
 
-| FSx throughput capacity (MBps) | Network throughput capacity (MBps) | Network IOPS | In-memory caching (GB) | NVMe caching (GB) | Disk throughput (MBps) | SSD drive IOPS \* | 
-| --- |--- |--- |--- |--- |--- |--- |
-|  ****  |  **Baseline**  |  **Burst**  |  ****  |  ****  |  ****  |  **Baseline**  |  **Burst**  |  **Baseline**  |  **Burst**  | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |--- |
-| 128 | 188 | 1,500 |  Tens of thousands baseline  | 16 | – | 128 | 1,250 | 6,000 | 40,000 | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |--- |
-| 256 | 375 | 1,500 | 32 | – | 256 | 1,250 | 12,000 | 40,000 | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |
-| 512 | 750 | 1,500 |  Hundreds of thousands baseline  | 64 | – | 512 | 1,250 | 20,000 | 40,000 | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |--- |
-| 1,024 | 1,500 | – | 128 | – | 1,024 | 1,250 | 40,000 | – | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |
-| 2,048 | 3,125 | – | 256 | 3,800 | 2,048 | – | 80,000 | – | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |
-| 4,096 | 6,250 | – | 512 | 7,600 | 4,096 | – | 160,000 | – | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |
+<table>
+<thead>
+  <tr><th>FSx throughput capacity (MBps)</th><th colspan="2">Network throughput capacity (MBps)</th><th>Network IOPS</th><th>In-memory caching (GB)</th><th>NVMe caching (GB)</th><th colspan="2">Disk throughput (MBps)</th><th colspan="2">SSD drive IOPS *</th></tr>
+</thead>
+<tbody>
+  <tr><th><b></b></th><th><b>Baseline</b></th><th><b>Burst</b></th><th><b></b></th><th><b></b></th><th><b></b></th><th><b>Baseline</b></th><th><b>Burst</b></th><th><b>Baseline</b></th><th><b>Burst</b></th></tr>
+  <tr><th>128</th><td>188</td><td>1,500</td><td rowspan="2">Tens of thousands baseline</td><td>16</td><td>–</td><td>128</td><td>1,250</td><td>6,000</td><td>40,000</td></tr>
+  <tr><th>256</th><td>375</td><td>1,500</td><td>32</td><td>–</td><td>256</td><td>1,250</td><td>12,000</td><td>40,000</td></tr>
+  <tr><th>512</th><td>750</td><td>1,500</td><td rowspan="4">Hundreds of thousands baseline</td><td>64</td><td>–</td><td>512</td><td>1,250</td><td>20,000</td><td>40,000</td></tr>
+  <tr><th>1,024</th><td>1,500</td><td>–</td><td>128</td><td>–</td><td>1,024</td><td>1,250</td><td>40,000</td><td>–</td></tr>
+  <tr><th>2,048</th><td>3,125</td><td>–</td><td>256</td><td>3,800</td><td>2,048</td><td>–</td><td>80,000</td><td>–</td></tr>
+  <tr><th>4,096</th><td>6,250</td><td>–</td><td>512</td><td>7,600</td><td>4,096</td><td>–</td><td>160,000</td><td>–</td></tr>
+</tbody>
+</table>
+
 
 
 **Performance specifications for first-generation Single-AZ file systems in [All other AWS Regions where FSx for ONTAP is available](https://aws.amazon.com/about-aws/global-infrastructure/regional-product-services/)**  
 
-| FSx throughput capacity (MBps) | Network throughput capacity (MBps) | Network IOPS | In-memory caching (GB) | NVMe caching (GB) | Disk throughput (MBps) | SSD drive IOPS \* | 
-| --- |--- |--- |--- |--- |--- |--- |
-|  ****  |  **Baseline**  |  **Burst**  |  ****  |  ****  |  ****  |  **Baseline**  |  **Burst**  |  **Baseline**  |  **Burst**  | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |--- |
-| 128 | 150 | 1,250 |  Tens of thousands baseline  | 16 | – | 128 | 600 | 6,000 | 18,750 | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |--- |
-| 256 | 300 | 1,250 | 32 | – | 256 | 600 | 12,000 | 18,750 | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |
-| 512 | 625 | 1,250 |  Hundreds of thousands baseline  | 64 | – | 512 | – | 18,750 | – | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |--- |
-| 1,024 | 1,500 | – | 128 | – | 1,024 | – | 40,000 | – | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |
-| 2,048 | 3,125 | – | 256 | 3,600 | 2,048 | – | 80,000 | – | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |
+<table>
+<thead>
+  <tr><th>FSx throughput capacity (MBps)</th><th colspan="2">Network throughput capacity (MBps)</th><th>Network IOPS</th><th>In-memory caching (GB)</th><th>NVMe caching (GB)</th><th colspan="2">Disk throughput (MBps)</th><th colspan="2">SSD drive IOPS *</th></tr>
+</thead>
+<tbody>
+  <tr><th><b></b></th><th><b>Baseline</b></th><th><b>Burst</b></th><th><b></b></th><th><b></b></th><th><b></b></th><th><b>Baseline</b></th><th><b>Burst</b></th><th><b>Baseline</b></th><th><b>Burst</b></th></tr>
+  <tr><th>128</th><td>150</td><td>1,250</td><td rowspan="2">Tens of thousands baseline</td><td>16</td><td>–</td><td>128</td><td>600</td><td>6,000</td><td>18,750</td></tr>
+  <tr><th>256</th><td>300</td><td>1,250</td><td>32</td><td>–</td><td>256</td><td>600</td><td>12,000</td><td>18,750</td></tr>
+  <tr><th>512</th><td>625</td><td>1,250</td><td rowspan="3">Hundreds of thousands baseline</td><td>64</td><td>–</td><td>512</td><td>–</td><td>18,750</td><td>–</td></tr>
+  <tr><th>1,024</th><td>1,500</td><td>–</td><td>128</td><td>–</td><td>1,024</td><td>–</td><td>40,000</td><td>–</td></tr>
+  <tr><th>2,048</th><td>3,125</td><td>–</td><td>256</td><td>3,600</td><td>2,048</td><td>–</td><td>80,000</td><td>–</td></tr>
+</tbody>
+</table>
+
 
 ------
 #### [ Multi-AZ file systems ]
@@ -222,24 +219,22 @@ These performance specifications apply to third-generation Multi-AZ file systems
 
 **Performance specifications for third-generation Multi-AZ file systems**  
 
-| FSx throughput capacity per HA pair (MBps) | Network throughput capacity (MBps) | Network IOPS | In-memory caching (GB) | NVMe caching (GB) | Disk throughput (MBps) | SSD drive IOPS \* | 
-| --- |--- |--- |--- |--- |--- |--- |
-|  ****  |  **Baseline**  |  **Burst**  |  ****  |  ****  |  ****  |  **Baseline**  |  **Burst**  |  **Baseline**  |  **Burst**  | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |--- |
-| 384 | 521 | 2,500 |  Hundreds of thousands baseline  | 16 | 205 | 384 | 3,125 | 15,000 | 120,000 | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |--- |
-| 768 | 1,042 | 3,333 | 32 | 442 | 768 | 3,125 | 30,000 | 120,000 | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |
-| 1,536 | 2,083 | 4,167 | 64 | 918 | 1,536 | 3,125 | 60,000 | 120,000 | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |
-| 3,072 | 4,167 | – | 128 | 1,868 | 3,072 | – | 120,000 | – | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |
-| 6,144 | 8,333 | – | 256 | 3,736 | 6,144 | – | 240,000 | – | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |
-| 12,288 | 16,667 | – | 512 | 7,536 | 12,288 | – | 480,000 | – | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |
-| 18,432 | 25,000 | – | 768 | 11,304 | 18,432 | – | 720,000 | – | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |
+<table>
+<thead>
+  <tr><th>FSx throughput capacity per HA pair (MBps)</th><th colspan="2">Network throughput capacity (MBps)</th><th>Network IOPS</th><th>In-memory caching (GB)</th><th>NVMe caching (GB)</th><th colspan="2">Disk throughput (MBps)</th><th colspan="2">SSD drive IOPS *</th></tr>
+</thead>
+<tbody>
+  <tr><th><b></b></th><th><b>Baseline</b></th><th><b>Burst</b></th><th><b></b></th><th><b></b></th><th><b></b></th><th><b>Baseline</b></th><th><b>Burst</b></th><th><b>Baseline</b></th><th><b>Burst</b></th></tr>
+  <tr><th>384</th><td>521</td><td>2,500</td><td rowspan="7">Hundreds of thousands baseline</td><td>16</td><td>205</td><td>384</td><td>3,125</td><td>15,000</td><td>120,000</td></tr>
+  <tr><th>768</th><td>1,042</td><td>3,333</td><td>32</td><td>442</td><td>768</td><td>3,125</td><td>30,000</td><td>120,000</td></tr>
+  <tr><th>1,536</th><td>2,083</td><td>4,167</td><td>64</td><td>918</td><td>1,536</td><td>3,125</td><td>60,000</td><td>120,000</td></tr>
+  <tr><th>3,072</th><td>4,167</td><td>–</td><td>128</td><td>1,868</td><td>3,072</td><td>–</td><td>120,000</td><td>–</td></tr>
+  <tr><th>6,144</th><td>8,333</td><td>–</td><td>256</td><td>3,736</td><td>6,144</td><td>–</td><td>240,000</td><td>–</td></tr>
+  <tr><th>12,288</th><td>16,667</td><td>–</td><td>512</td><td>7,536</td><td>12,288</td><td>–</td><td>480,000</td><td>–</td></tr>
+  <tr><th>18,432</th><td>25,000</td><td>–</td><td>768</td><td>11,304</td><td>18,432</td><td>–</td><td>720,000</td><td>–</td></tr>
+</tbody>
+</table>
+
 
 **Second-generation file systems**
 
@@ -248,20 +243,20 @@ These performance specifications apply to second-generation Multi-AZ file system
 
 **Performance specifications for second-generation Multi-AZ file systems**  
 
-| FSx throughput capacity per HA pair (MBps) | Network throughput capacity (MBps) | Network IOPS | In-memory caching (GB) | NVMe caching (GB) | Disk throughput (MBps) | SSD drive IOPS \* | 
-| --- |--- |--- |--- |--- |--- |--- |
-|  ****  |  **Baseline**  |  **Burst**  |  ****  |  ****  |  ****  |  **Baseline**  |  **Burst**  |  **Baseline**  |  **Burst**  | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |--- |
-| 384 | 781 | 3,750 |  Hundreds of thousands baseline  | 16 | 205 | 384 | 3,125 | 12,500 | 100,000 | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |--- |
-| 768 | 1,563 | 5,000 | 32 | 442 | 768 | 3,125 | 25,000 | 100,000 | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |
-| 1,536 | 3,125 | 6,250 | 64 | 918 | 1,536 | 3,125 | 50,000 | 100,000 | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |
-| 3,072 | 6,250 | – | 128 | 1,868 | 3,072 | – | 100,000 | – | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |
-| 6,144 | 12,500 | – | 256 | 3,736 | 6,144 | – | 200,000 | – | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |
+<table>
+<thead>
+  <tr><th>FSx throughput capacity per HA pair (MBps)</th><th colspan="2">Network throughput capacity (MBps)</th><th>Network IOPS</th><th>In-memory caching (GB)</th><th>NVMe caching (GB)</th><th colspan="2">Disk throughput (MBps)</th><th colspan="2">SSD drive IOPS *</th></tr>
+</thead>
+<tbody>
+  <tr><th><b></b></th><th><b>Baseline</b></th><th><b>Burst</b></th><th><b></b></th><th><b></b></th><th><b></b></th><th><b>Baseline</b></th><th><b>Burst</b></th><th><b>Baseline</b></th><th><b>Burst</b></th></tr>
+  <tr><th>384</th><td>781</td><td>3,750</td><td rowspan="5">Hundreds of thousands baseline</td><td>16</td><td>205</td><td>384</td><td>3,125</td><td>12,500</td><td>100,000</td></tr>
+  <tr><th>768</th><td>1,563</td><td>5,000</td><td>32</td><td>442</td><td>768</td><td>3,125</td><td>25,000</td><td>100,000</td></tr>
+  <tr><th>1,536</th><td>3,125</td><td>6,250</td><td>64</td><td>918</td><td>1,536</td><td>3,125</td><td>50,000</td><td>100,000</td></tr>
+  <tr><th>3,072</th><td>6,250</td><td>–</td><td>128</td><td>1,868</td><td>3,072</td><td>–</td><td>100,000</td><td>–</td></tr>
+  <tr><th>6,144</th><td>12,500</td><td>–</td><td>256</td><td>3,736</td><td>6,144</td><td>–</td><td>200,000</td><td>–</td></tr>
+</tbody>
+</table>
+
 
 **First-generation file systems**
 
@@ -270,40 +265,39 @@ These performance specifications apply to first-generation Multi-AZ file systems
 
 **Performance specifications for first-generation Multi-AZ file systems in US East (Ohio), US East (N. Virginia), US West (Oregon), and Europe (Ireland) (file systems created after November 28, 2022)**  
 
-| FSx throughput capacity (MBps) | Network throughput capacity (MBps) | Network IOPS | In-memory caching (GB) | NVMe caching (GB) | Disk throughput (MBps) | SSD drive IOPS \* | 
-| --- |--- |--- |--- |--- |--- |--- |
-|  ****  |  **Baseline**  |  **Burst**  |  ****  |  ****  |  ****  |  **Baseline**  |  **Burst**  |  **Baseline**  |  **Burst**  | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |--- |
-| 128 | 188 | 1,500 |  Tens of thousands baseline  | 16 | 205 | 128 | 1,250 | 6,000 | 40,000 | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |--- |
-| 256 | 375 | 1,500 | 32 | 442 | 256 | 1,250 | 12,000 | 40,000 | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |
-| 512 | 750 | 1,500 |  Hundreds of thousands baseline  | 64 | 918 | 512 | 1,250 | 20,000 | 40,000 | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |--- |
-| 1,024 | 1,500 | – | 128 | 1,868 | 1,024 | 1,250 | 40,000 | – | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |
-| 2,048 | 3,125 | – | 256 | 3,736 | 2,048 | – | 80,000 | – | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |
-| 4,096 | 6,250 | – | 512 | 7,472 | 4,096 | – | 160,000 | – | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |
+<table>
+<thead>
+  <tr><th>FSx throughput capacity (MBps)</th><th colspan="2">Network throughput capacity (MBps)</th><th>Network IOPS</th><th>In-memory caching (GB)</th><th>NVMe caching (GB)</th><th colspan="2">Disk throughput (MBps)</th><th colspan="2">SSD drive IOPS *</th></tr>
+</thead>
+<tbody>
+  <tr><th><b></b></th><th><b>Baseline</b></th><th><b>Burst</b></th><th><b></b></th><th><b></b></th><th><b></b></th><th><b>Baseline</b></th><th><b>Burst</b></th><th><b>Baseline</b></th><th><b>Burst</b></th></tr>
+  <tr><th>128</th><td>188</td><td>1,500</td><td rowspan="2">Tens of thousands baseline</td><td>16</td><td>205</td><td>128</td><td>1,250</td><td>6,000</td><td>40,000</td></tr>
+  <tr><th>256</th><td>375</td><td>1,500</td><td>32</td><td>442</td><td>256</td><td>1,250</td><td>12,000</td><td>40,000</td></tr>
+  <tr><th>512</th><td>750</td><td>1,500</td><td rowspan="4">Hundreds of thousands baseline</td><td>64</td><td>918</td><td>512</td><td>1,250</td><td>20,000</td><td>40,000</td></tr>
+  <tr><th>1,024</th><td>1,500</td><td>–</td><td>128</td><td>1,868</td><td>1,024</td><td>1,250</td><td>40,000</td><td>–</td></tr>
+  <tr><th>2,048</th><td>3,125</td><td>–</td><td>256</td><td>3,736</td><td>2,048</td><td>–</td><td>80,000</td><td>–</td></tr>
+  <tr><th>4,096</th><td>6,250</td><td>–</td><td>512</td><td>7,472</td><td>4,096</td><td>–</td><td>160,000</td><td>–</td></tr>
+</tbody>
+</table>
+
 
 
 **Performance specifications for first-generation Multi-AZ file systems in [All other AWS Regions where FSx for ONTAP is available](https://aws.amazon.com/about-aws/global-infrastructure/regional-product-services/)**  
 
-| FSx throughput capacity (MBps) | Network throughput capacity (MBps) | Network IOPS | In-memory caching (GB) | NVMe caching (GB) | Disk throughput (MBps) | SSD drive IOPS \* | 
-| --- |--- |--- |--- |--- |--- |--- |
-|  ****  |  **Baseline**  |  **Burst**  |  ****  |  ****  |  ****  |  **Baseline**  |  **Burst**  |  **Baseline**  |  **Burst**  | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |--- |
-| 128 | 150 | 1,250 |  Tens of thousands baseline  | 16 | 118 | 128 | 600 | 6,000 | 18,750 | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |--- |
-| 256 | 300 | 1,250 | 32 | 268 | 256 | 600 | 12,000 | 18,750 | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |
-| 512 | 625 | 1,250 |  Hundreds of thousands baseline  | 64 | 536 | 512 | – | 18,750 | – | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |--- |
-| 1,024 | 1,500 | – | 128 | 1,736 | 1,024 | – | 40,000 | – | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |
-| 2,048 | 3,125 | – | 256 | 3,472 | 2,048 | – | 80,000 | – | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |
+<table>
+<thead>
+  <tr><th>FSx throughput capacity (MBps)</th><th colspan="2">Network throughput capacity (MBps)</th><th>Network IOPS</th><th>In-memory caching (GB)</th><th>NVMe caching (GB)</th><th colspan="2">Disk throughput (MBps)</th><th colspan="2">SSD drive IOPS *</th></tr>
+</thead>
+<tbody>
+  <tr><th><b></b></th><th><b>Baseline</b></th><th><b>Burst</b></th><th><b></b></th><th><b></b></th><th><b></b></th><th><b>Baseline</b></th><th><b>Burst</b></th><th><b>Baseline</b></th><th><b>Burst</b></th></tr>
+  <tr><th>128</th><td>150</td><td>1,250</td><td rowspan="2">Tens of thousands baseline</td><td>16</td><td>118</td><td>128</td><td>600</td><td>6,000</td><td>18,750</td></tr>
+  <tr><th>256</th><td>300</td><td>1,250</td><td>32</td><td>268</td><td>256</td><td>600</td><td>12,000</td><td>18,750</td></tr>
+  <tr><th>512</th><td>625</td><td>1,250</td><td rowspan="3">Hundreds of thousands baseline</td><td>64</td><td>536</td><td>512</td><td>–</td><td>18,750</td><td>–</td></tr>
+  <tr><th>1,024</th><td>1,500</td><td>–</td><td>128</td><td>1,736</td><td>1,024</td><td>–</td><td>40,000</td><td>–</td></tr>
+  <tr><th>2,048</th><td>3,125</td><td>–</td><td>256</td><td>3,472</td><td>2,048</td><td>–</td><td>80,000</td><td>–</td></tr>
+</tbody>
+</table>
+
 
 ------
 

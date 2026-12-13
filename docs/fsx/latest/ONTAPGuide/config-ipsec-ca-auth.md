@@ -80,7 +80,9 @@ For more information, see [Private CA administration](https://docs.aws.amazon.co
    {
       "CertificateAuthorityArn": "arn:aws:acm-pca:{{aws-region}}:111122223333:certificate-authority/{{12345678-1234-1234-1234-123456789012}}"
    }
-   ```<a name="create-install-root-cert-CA"></a>
+   ```
+
+<a name="create-install-root-cert-CA"></a>
 
 **To create and install a certificate for your private root CA (AWS CLI)**
 
@@ -143,7 +145,9 @@ For more information, see [Private CA administration](https://docs.aws.amazon.co
    $ aws acm-pca import-certificate-authority-certificate \
         --certificate-authority-arn arn:aws:acm-pca:{{aws-region}}:111122223333:certificate-authority/12345678-1234-1234-1234-123456789012 \
         --certificate file://rootCA.pem --region {{aws-region}}
-   ```<a name="generate-certificate"></a>
+   ```
+
+<a name="generate-certificate"></a>
 
 **Generate and export the file system and client certificate**
 

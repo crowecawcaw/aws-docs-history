@@ -5,7 +5,7 @@
 You can modify a file system's throughput capacity using the Amazon FSx console, the AWS Command Line Interface (AWS CLI), or the Amazon FSx API.
 
 **Note**  
-You must wait a minimum of six hours between updating the throughput capacity for second-generation and third-generation file systems.
+You can update the throughput capacity, SSD storage capacity, or provisioned IOPS of a file system up to four times in any 24-hour period.
 
 ## To modify a file system's throughput capacity (console)
 <a name="increase-throughput-console"></a>

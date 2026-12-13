@@ -212,7 +212,9 @@ You can modify the storage area network (SAN) policy so that new volumes are aut
 ## Validating your iSCSI configuration
 <a name="validate-iscsi-windows"></a>
 
-We have provided a script to check that your iSCSI setup is properly configured. The script examines parameters such as session count, node distribution, and Multipath I/O (MPIO) status. The following task explains how to install and use the script. <a name="validate-iscsi-windows-procedure"></a>
+We have provided a script to check that your iSCSI setup is properly configured. The script examines parameters such as session count, node distribution, and Multipath I/O (MPIO) status. The following task explains how to install and use the script. 
+
+<a name="validate-iscsi-windows-procedure"></a>
 
 **To validate your iSCSI configuration**
 

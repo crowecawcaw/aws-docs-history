@@ -12,7 +12,9 @@ Like other AWS services, FSx for ONTAP charges you for only what you use. For mo
 ## View the AWS billing report for FSx for ONTAP
 <a name="billing-report"></a>
 
-You can view a summary of your AWS usage and charges, listed by service, on the **Bills** page in the AWS Billing and Cost Management console.<a name="billing-report-procedure"></a>
+You can view a summary of your AWS usage and charges, listed by service, on the **Bills** page in the AWS Billing and Cost Management console.
+
+<a name="billing-report-procedure"></a>
 
 **To view the AWS billing report**
 

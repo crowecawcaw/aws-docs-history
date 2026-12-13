@@ -94,7 +94,9 @@ If you're experiencing I/O imbalance across file servers (specifically with Netw
    ------------------ --------- ------------------------- ------ ---------
     172.17.236.53:938 svm01     FsxId01234567890abcdef-01   2143 140443648
    172.17.236.160:898 svm02     FsxId01234567890abcdef-01    812  53215232
-   ```<a name="remounting-clients"></a>
+   ```
+
+<a name="remounting-clients"></a>
 
 **Remounting clients**
 + You can rebalance clients to other HA pairs. To do so, unmount the volume from the client and remount it using the DNS name for the SVM’s NFS/SMB endpoint—this returns a random endpoint corresponding to a random HA pair.

@@ -14,7 +14,9 @@ The storage efficiency savings displayed in the Amazon FSx console for an FSx fo
 
 1. Choose **Summary** in the **Monitoring & performance** tab on the second panel in the file system details page.
 
-1. The **Storage efficiency savings** chart shows how much space you are saving as a percentage of your logical data size and in physical bytes.<a name="storage-efficient-ontap-cli"></a>
+1. The **Storage efficiency savings** chart shows how much space you are saving as a percentage of your logical data size and in physical bytes.
+
+<a name="storage-efficient-ontap-cli"></a>
 
 **To view storage efficiency savings (ONTAP CLI)**
 

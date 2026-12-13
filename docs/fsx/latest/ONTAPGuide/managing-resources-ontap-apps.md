@@ -11,7 +11,7 @@ In addition to the AWS Management Console, AWS CLI, and AWS API and SDKs, you ca
 + [Using the ONTAP REST API](#netapp-ontap-api)
 
 **Important**  
-Amazon FSx periodically syncs with ONTAP to ensure consistency. If you create or modify volumes using NetApp applications, it may take up to several minutes for these changes to be reflected in the AWS Management Console, AWS CLI, API and SDKs.
+Amazon FSx periodically syncs with ONTAP to ensure consistency. If you create or modify ONTAP resources using NetApp applications, it may take up to several minutes for these changes to be reflected in the AWS Management Console, AWS CLI, API and SDKs.
 
 ## Signing up for a NetApp account
 <a name="signing-up-for-netapp"></a>
