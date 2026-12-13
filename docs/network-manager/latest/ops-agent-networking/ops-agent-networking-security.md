@@ -8,7 +8,7 @@ Security is a shared responsibility between AWS and you. The shared responsibili
 + **Security of the cloud** – AWS is responsible for protecting the infrastructure that runs AWS services in the AWS Cloud. AWS also provides you with services that you can use securely.
 + **Security in the cloud** – Your responsibility is determined by the AWS service that you use. You are also responsible for other factors, including the sensitivity of your data, your company's requirements, and applicable laws and regulations.
 
-This topic covers how AWS Ops Agent for networking uses IAM, how it handles data, and its security behaviors. For AWS Ops Agent security, see the *AWS Ops Agent User Guide*.
+This topic covers how AWS Ops Agent for networking uses IAM, how it handles data, and its security behaviors. For AWS Ops Agent security, see [AWS Ops Agent Security](https://docs.aws.amazon.com/devopsagent/latest/userguide/aws-devops-agent-security.html) in the *AWS Ops Agent User Guide*.
 
 ## Read-only by design
 <a name="ops-agent-networking-security-read-only"></a>
@@ -23,9 +23,7 @@ The AWS shared responsibility model applies to data protection in AWS Ops Agent 
 ### Encryption at rest
 <a name="ops-agent-networking-security-encryption-rest"></a>
 
-AWS Ops Agent for networking stores network security findings as service metadata. It encrypts this metadata at rest with AWS owned keys.
-
-The network data that AWS Ops Agent for networking stores to map and investigate your network – the network scope, topology, and network security analysis – is not encrypted with the customer managed AWS KMS key that you configure for AWS Ops Agent. AWS Ops Agent uses your customer managed key to encrypt its record of networking activity.
+AWS Ops Agent for networking stores network security findings as service metadata. It encrypts this metadata at rest.
 
 ### Encryption in transit
 <a name="ops-agent-networking-security-encryption-transit"></a>
@@ -35,9 +33,7 @@ AWS encrypts data in transit using Transport Layer Security (TLS).
 ### Key management
 <a name="ops-agent-networking-security-key-management"></a>
 
-AWS owned keys encrypt the network security findings that AWS Ops Agent for networking stores. You can't view, manage, or audit AWS owned keys. The customer managed AWS KMS key that you configure for AWS Ops Agent does not encrypt this stored network data.
-
-Investigation output follows the data-protection settings of the Agent Space.
+Investigation output follows the data-protection settings of the Agent Space. For how AWS Ops Agent encrypts data, see [AWS Ops Agent Security](https://docs.aws.amazon.com/devopsagent/latest/userguide/aws-devops-agent-security.html) in the *AWS Ops Agent User Guide*.
 
 ## Identity and access management
 <a name="ops-agent-networking-security-iam"></a>
