@@ -17,7 +17,9 @@ Keep the following considerations in mind when planning to use a cluster of Snow
 + You can create a job to order a cluster of devices from the AWS Snow Family Management Console, the AWS CLI, or one of the AWS SDKs. For more information, see [Getting started with Snowball Edge](getting-started.md).
 + Each device in the cluster has a node ID. A *node ID* is a unique identifier for each device in the cluster, like a job ID for a standalone device. You can get node IDs from the AWS Snow Family Management Console, the AWS CLI, the AWS SDKs, and the Snowball Edge client. The Snowball Edge client commands `describe-device` and `describe-cluster` return node IDs with other information about devices or the cluster.
 + The lifespan of a cluster is limited by the security certificate granted to the cluster devices when the cluster is provisioned. By default, Snowball Edge devices can be used for up to 360 days before they need to be returned. At the end of that time, the devices stop responding to read/write requests. If you need to keep one or more devices for longer than 360 days, contact AWS Support.
-+ When AWS receives a returned device that was part of a cluster, we perform a complete erasure of the device. This erasure follows the National Institute of Standards and Technology (NIST) 800-88 standards.<a name="cluster-table"></a>
++ When AWS receives a returned device that was part of a cluster, we perform a complete erasure of the device. This erasure follows the National Institute of Standards and Technology (NIST) 800-88 standards.
+
+<a name="cluster-table"></a>
 
 
 **Amazon S3 compatible storage on Snowball Edge cluster fault tolerance and storage capacity**  
