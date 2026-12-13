@@ -33,8 +33,11 @@ To accept or decline an invitation to join an organization, you must have the fo
 `organizations:ListHandshakesForAccount` – Required to see the list of invitations in the AWS Organizations console.
 `organizations:AcceptHandshake`.
 `organizations:DeclineHandshake`.
+`organizations:ResendOneTimePasscode` – Required only when you need to request a new OTP to accept an invitation.
 `organizations:LeaveOrganization` – Required only when your account is already a member of an organization. If a [service control policy (SCP)](orgs_manage_policies_scps.md) in your current organization denies this action, you can't accept the invitation.
 `iam:CreateServiceLinkedRole` – Required only when accepting the invitation creates a service-linked role in the member account. This role supports integration with other AWS services. For more information, see [AWS Organizations and service-linked roles](orgs_integrate_services.md#orgs_integrate_services-using_slrs).
+
+If you have questions about an OTP, contact [AWS Support](https://console.aws.amazon.com/support/home#/).
 
 ------
 #### [ AWS Management Console ]
@@ -48,13 +51,17 @@ To accept or decline an invitation to join an organization, you must have the fo
 1. The **[member account's Invitation](https://console.aws.amazon.com/organizations/v2/home/invitations)** page displays your account's open invitations to join organizations.
 
    Choose **Accept invitation** or **Decline invitation** as appropriate.
-   + If you chose **Accept invitation**, you go to the [Organization overview](https://console.aws.amazon.com/organizations/v2/home/dashboard) page with details about the organization that your account is now a member of. You can view the organization's ID and the owner's email address.
+   + To accept the invitation, you might first need to enter an OTP to confirm the transfer. If an OTP is required, AWS sends it to the primary email address of the invited account. After you enter the OTP and choose **Accept invitation**, you go to the [Organization overview](https://console.aws.amazon.com/organizations/v2/home/dashboard) page with details about the organization that your account is now a member of. You can view the organization's ID and the owner's email address.
 **Note**  
 Accepted invitations continue to appear in the list for 30 days. After that, they are deleted and no longer appear in the list.
 
      AWS Organizations automatically creates a service-linked role in the new member account to support integration between AWS Organizations and other AWS services. For more information, see [AWS Organizations and service-linked roles](orgs_integrate_services.md#orgs_integrate_services-using_slrs).
 
      AWS sends an email message to the owner of the organization's management account stating that you accepted the invitation. It also sends an email message to the member account owner stating that the account is now a member of the organization.
+
+     If you don't receive the OTP or it expires, choose **Resend** to request a new one. Each OTP is valid for 15 minutes. To request a new passcode programmatically, use [ResendOneTimePasscode](https://docs.aws.amazon.com/organizations/latest/APIReference/API_ResendOneTimePasscode.html) in the *AWS Organizations API Reference*.
+
+     For help with OTP problems, including when you have used all your resend attempts, see [Troubleshooting one-time passcode (OTP) verification for invitations](orgs_troubleshoot.md#troubleshoot_general_otp-verification).
    + If you chose **Decline**, your account remains on the **[member account's Invitation](https://console.aws.amazon.com/organizations/v2/home/invitations)** page that lists any other pending invitations.
 
      AWS sends an email message to the organization's management account owner stating that you declined the invitation.
@@ -116,6 +123,14 @@ You can use the following commands to accept or decline an invitation:
           "State": "ACCEPTED"
       }
   }
+  ```
+
+  If accepting the invitation requires an OTP, include the `--one-time-passcode` parameter. AWS sends the passcode to the primary email address of the invited account.
+
+  ```bash
+  $ aws organizations accept-handshake \
+      --handshake-id h-examplehandshakeid111 \
+      --one-time-passcode a1b2c3
   ```
 
   The following example shows how to decline an invitation to join an organization.

@@ -17,12 +17,10 @@ Organizations interacts with the tags attached to your resources using the follo
 ## Enabling trusted access for tag policies
 <a name="integrate-enable-ta-tag-policies"></a>
 
-You can enable trusted access either by enabling tag policies in the organization, or by using the AWS Organizations console.
+Enabling trusted access for tag policies is a separate step that you must complete on its own. You can enable trusted access in the AWS Organizations console by using the procedure that follows. You can also enable it by running the `EnableAWSServiceAccess` operation in the Organizations API, or the `enable-aws-service-access` command in the AWS CLI. In each case, specify `tagpolicies.tag.amazonaws.com` as the service principal.
 
 **Important**  
-We strongly recommend that you enable trusted access by enabling tag policies. This enables Organizations to perform required setup tasks.
-
-You can enable trusted access for tag policies by enabling the tag policy type in the AWS Organizations console. For more information, see [Enabling a policy type](enable-policy-type.md).
+Enabling the tag policy type does not enable trusted access, and neither does attaching a tag policy. You must enable trusted access separately. Enabling the tag policy type is required only before you can attach a tag policy to your organization.
 
 You can enable trusted access by using either the AWS Organizations console, by running a AWS CLI command, or by calling an API operation in one of the AWS SDKs.
 

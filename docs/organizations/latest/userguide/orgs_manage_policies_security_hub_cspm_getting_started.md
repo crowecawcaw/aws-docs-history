@@ -10,7 +10,7 @@ Before you configure Security Hub CSPM policies, make sure that you understand t
 To enable and attach Security Hub CSPM policies, you need the following permissions in the management account:
 + `organizations:EnableAWSServiceAccess` for `securityhub.amazonaws.com`
 + `organizations:RegisterDelegatedAdministrator` for `securityhub.amazonaws.com`
-+ `organizations:EnablePolicyType` for the `SECURITYHUB_CSPM_POLICY` policy type
++ `organizations:EnablePolicyType` for `SECURITYHUB_CSPM_POLICY`
 + `organizations:CreatePolicy`, `organizations:AttachPolicy`, and `organizations:DescribeEffectivePolicy`
 + `securityhub:EnableOrganizationAdminAccount` (to designate the delegated administrator)
 + `securityhub:EnableSecurityHub` (to create the Security Hub CSPM service-linked role in the management account)
@@ -24,7 +24,7 @@ Review the following requirements before implementing Security Hub CSPM policies
   + The management account for the organization
   + A delegated administrator account with permissions to manage Security Hub CSPM policies
 + You must enable trusted access for Security Hub CSPM in your organization
-+ You must enable the Security Hub CSPM policy type in the root of your organization
++ You must enable Security Hub CSPM policies in the root of your organization
 
 Additionally, make sure that:
 + Security Hub CSPM is supported in the Regions where you want to apply policies.
@@ -60,14 +60,14 @@ A delegated administrator can perform steps 4–6.
 
 The following AWS CLI commands show the end-to-end flow from the management account. Replace `{{r-examplerootid111}}`, `{{p-examplepolicyid111}}`, and `{{111122223333}}` with your own values.
 
-The following commands enable trusted access for Security Hub CSPM, enable the Security Hub CSPM policy type on the organization root, create a policy, and attach it to the organization root:
+The following commands enable trusted access for Security Hub CSPM, enable Security Hub CSPM policies on the organization root, create a policy, and attach it to the organization root:
 
 ```bash
 # 1. Enable trusted access for Security Hub CSPM.
 aws organizations enable-aws-service-access \
     --service-principal securityhub.amazonaws.com
 
-# 2. Enable the Security Hub CSPM policy type on the organization root.
+# 2. Enable Security Hub CSPM policies on the organization root.
 aws organizations enable-policy-type \
     --root-id {{r-examplerootid111}} \
     --policy-type SECURITYHUB_CSPM_POLICY
@@ -109,7 +109,7 @@ For the policy structure and example policies, see [Security Hub CSPM policy syn
 
 If you no longer want the changes from this example, use the following commands to undo them in reverse order.
 
-When you detach the policy, the accounts that it covered become self-managed, and the policy no longer configures Security Hub CSPM in those accounts. If you disable the policy type, AWS Organizations detaches all Security Hub CSPM policies from every target in the root. For more information, see [Detachment behavior](orgs_manage_policies_security_hub_cspm.md#security-hub-cspm-policies-detachment).
+When you detach the policy, the accounts that it covered become self-managed, and the policy no longer configures Security Hub CSPM in those accounts. If you disable Security Hub CSPM policies, AWS Organizations detaches all Security Hub CSPM policies from every target in the root. For more information, see [Detachment behavior](orgs_manage_policies_security_hub_cspm.md#security-hub-cspm-policies-detachment).
 
 ```bash
 # 1. Detach the policy from the organization root.
@@ -121,7 +121,7 @@ aws organizations detach-policy \
 aws organizations delete-policy \
     --policy-id {{p-examplepolicyid111}}
 
-# 3. Disable the Security Hub CSPM policy type on the organization root.
+# 3. Disable Security Hub CSPM policies on the organization root.
 aws organizations disable-policy-type \
     --root-id {{r-examplerootid111}} \
     --policy-type SECURITYHUB_CSPM_POLICY

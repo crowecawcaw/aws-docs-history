@@ -32,7 +32,9 @@ You can view the account state information by using either the AWS Organizations
 The account `Status` parameter in AWS Organizations will be retired on September 9, 2026. Although both the account `State` and account `Status` parameters are currently available in the AWS Organizations APIs (`DescribeAccount`, `ListAccounts`, `ListAccountsForParent`), we recommend that you update your scripts or other code to use the `State` parameter instead of `Status` before September 9, 2026.
 
 ------
-#### [ AWS Management Console ]<a name="view_account_state_procedure"></a>
+#### [ AWS Management Console ]
+
+<a name="view_account_state_procedure"></a>
 
 **To view the state of an AWS account**
 

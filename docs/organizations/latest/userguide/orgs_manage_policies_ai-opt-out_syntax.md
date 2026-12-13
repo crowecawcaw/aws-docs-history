@@ -64,6 +64,7 @@ AI services opt-out policy syntax includes the following elements:
     + **`default`** – represents **all** currently available AI services and implicitly and automatically includes any AI services that might be added in the future.
     + `aiops`
     + `aidevops`
+    + `assurance`
     + `awssupplychain`
     + `biodiscovery`
     + `chimesdkvoiceanalytics`

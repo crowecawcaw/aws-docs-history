@@ -42,6 +42,7 @@ Additional steps are required to opt out from Amazon Monitron. For more informat
 
 The following is a list of AWS services supported by the AI services opt-out policy:
 + [Amazon AI Operations](https://aws.amazon.com/what-is/aiops)
++ [AWS Assurance](https://docs.aws.amazon.com/assurance/latest/userguide/what-is-assurance.html)
 + [Amazon Bio Discovery](https://aws.amazon.com/biodiscovery/)
 + [Amazon Chime SDK voice analytics](https://docs.aws.amazon.com/chime-sdk/latest/dg/voice-analytics.html)
 + [Amazon CloudWatch](https://docs.aws.amazon.com/cloudwatch)

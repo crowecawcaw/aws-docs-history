@@ -468,6 +468,168 @@ The following example shows a CloudTrail log entry for a sample `InviteAccountTo
 }
 ```
 
+### Example log entry: ResendOneTimePasscode
+<a name="Log-entries-resend-otp"></a>
+
+The following example shows a CloudTrail log entry for a sample `ResendOneTimePasscode` call, which requests a new one-time passcode (OTP) for accepting an invitation that requires verification. The `passcodesRemaining` field shows how many more passcodes you can request. CloudTrail delivers this event to both the invited account and the management account of the organization. This example shows the event as it appears in the invited account's CloudTrail logs.
+
+```
+{
+    "eventVersion": "1.11",
+    "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAMVNPBQA3EXAMPLE:my-session-id",
+        "arn": "arn:aws:sts::222222222222:assumed-role/my-admin-role/my-session-id",
+        "accountId": "222222222222",
+        "accessKeyId": "ASIAIOSFODNN7EXAMPLE",
+        "sessionContext": {
+            "sessionIssuer": {
+                "type": "Role",
+                "principalId": "AROAMVNPBQA3EXAMPLE",
+                "arn": "arn:aws:iam::222222222222:role/my-admin-role",
+                "accountId": "222222222222",
+                "userName": "my-admin-role"
+            },
+            "attributes": {
+                "creationDate": "2026-11-18T21:51:47Z",
+                "mfaAuthenticated": "false"
+            }
+        }
+    },
+    "eventTime": "2026-11-18T22:08:45Z",
+    "eventSource": "organizations.amazonaws.com",
+    "eventName": "ResendOneTimePasscode",
+    "awsRegion": "us-east-1",
+    "sourceIPAddress": "203.0.113.1",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+    "requestParameters": {
+        "resourceId": "h-examplehandshakeid111"
+    },
+    "responseElements": {
+        "passcodesRemaining": 2
+    },
+    "requestID": "EXAMPLE8-90ab-cdef-fedc-ba987EXAMPLE",
+    "eventID": "EXAMPLE8-90ab-cdef-fedc-ba987EXAMPLE",
+    "readOnly": false,
+    "resources": [
+        {
+            "accountId": "111111111111",
+            "type": "AWS::Organizations::Handshake",
+            "ARN": "arn:aws:organizations::111111111111:handshake/o-aa111bb222/invite/h-examplehandshakeid111"
+        }
+    ],
+    "eventType": "AwsApiCall",
+    "managementEvent": true,
+    "recipientAccountId": "222222222222",
+    "sharedEventID": "EXAMPLEa-121c-425d-bb01-1d94aEXAMPLE",
+    "eventCategory": "Management"
+}
+```
+
+### Example log entry: AcceptHandshake
+<a name="Log-entries-accept-handshake"></a>
+
+The following example shows a CloudTrail log entry for a sample `AcceptHandshake` call that accepts an invitation requiring OTP verification. When accepting an invitation requires verification, you include the one-time passcode (OTP) in the request. CloudTrail redacts the passcode, so the `oneTimePasscode` request parameter is logged as `HIDDEN_DUE_TO_SECURITY_REASONS`. CloudTrail delivers this event to both the invited account and the management account of the organization. This example shows the event as it appears in the invited account's CloudTrail logs.
+
+```
+{
+    "eventVersion": "1.11",
+    "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAMVNPBQA3EXAMPLE:my-session-id",
+        "arn": "arn:aws:sts::222222222222:assumed-role/my-admin-role/my-session-id",
+        "accountId": "222222222222",
+        "accessKeyId": "ASIAIOSFODNN7EXAMPLE",
+        "sessionContext": {
+            "sessionIssuer": {
+                "type": "Role",
+                "principalId": "AROAMVNPBQA3EXAMPLE",
+                "arn": "arn:aws:iam::222222222222:role/my-admin-role",
+                "accountId": "222222222222",
+                "userName": "my-admin-role"
+            },
+            "attributes": {
+                "creationDate": "2026-11-18T21:51:47Z",
+                "mfaAuthenticated": "false"
+            }
+        }
+    },
+    "eventTime": "2026-11-18T22:12:30Z",
+    "eventSource": "organizations.amazonaws.com",
+    "eventName": "AcceptHandshake",
+    "awsRegion": "us-east-1",
+    "sourceIPAddress": "203.0.113.1",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+    "requestParameters": {
+        "handshakeId": "h-examplehandshakeid111",
+        "oneTimePasscode": "HIDDEN_DUE_TO_SECURITY_REASONS"
+    },
+    "responseElements": {
+        "handshake": {
+            "id": "h-examplehandshakeid111",
+            "arn": "arn:aws:organizations::111111111111:handshake/o-aa111bb222/invite/h-examplehandshakeid111",
+            "parties": [
+                {
+                    "id": "aa111bb222",
+                    "type": "ORGANIZATION"
+                },
+                {
+                    "id": "222222222222",
+                    "type": "ACCOUNT"
+                }
+            ],
+            "state": "ACCEPTED",
+            "requestedTimestamp": "2026-11-18T21:51:28Z",
+            "expirationTimestamp": "2026-12-03T21:51:28Z",
+            "action": "INVITE",
+            "resources": [
+                {
+                    "value": "o-aa111bb222",
+                    "type": "ORGANIZATION",
+                    "resources": [
+                        {
+                            "value": "****",
+                            "type": "MASTER_EMAIL"
+                        },
+                        {
+                            "value": "****",
+                            "type": "MASTER_NAME"
+                        },
+                        {
+                            "value": "ALL",
+                            "type": "ORGANIZATION_FEATURE_SET"
+                        }
+                    ]
+                },
+                {
+                    "value": "222222222222",
+                    "type": "ACCOUNT"
+                },
+                {
+                    "value": "****",
+                    "type": "VERIFICATION_METHOD"
+                }
+            ]
+        }
+    },
+    "requestID": "EXAMPLE8-90ab-cdef-fedc-ba987EXAMPLE",
+    "eventID": "EXAMPLE8-90ab-cdef-fedc-ba987EXAMPLE",
+    "readOnly": false,
+    "resources": [
+        {
+            "accountId": "111111111111",
+            "type": "AWS::Organizations::Handshake",
+            "ARN": "arn:aws:organizations::111111111111:handshake/o-aa111bb222/invite/h-examplehandshakeid111"
+        }
+    ],
+    "eventType": "AwsApiCall",
+    "managementEvent": true,
+    "recipientAccountId": "222222222222",
+    "sharedEventID": "EXAMPLEa-121c-425d-bb01-1d94aEXAMPLE",
+    "eventCategory": "Management"
+}
+```
+
 ### Example log entry: AttachPolicy
 <a name="Log-entries-attach-policy"></a>
 

@@ -5,17 +5,17 @@
 ## Use a valid guardrail identifier
 <a name="use-valid-guardrail-identifier"></a>
 
-An incorrect or malformed identifier will cause all Amazon Bedrock API calls across the target organization to fail. [Monitor CloudTrail for invalid effective policy alerts to detect misconfigurations quickly](https://docs.aws.amazon.com/organizations/latest/userguide/invalid-policy-alerts.html).
+A guardrail identifier that is malformed, or that names a different Region or account, is rejected when you create or update the policy. An identifier for a guardrail or guardrail version that doesn't exist makes the effective policy invalid. AWS Organizations doesn't apply an invalid effective policy, and affected accounts keep their last applied valid effective policy. After you attach or update the policy, [check for invalid effective policy alerts](https://docs.aws.amazon.com/organizations/latest/userguide/invalid-policy-alerts.html) to confirm that the effective policy is valid and the guardrail identifier resolved correctly.
 
 ## Exclude automated reasoning policies
 <a name="exclude-automated-reasoning-policies"></a>
 
-Guardrails that include an automated reasoning policy are not supported for organization-level enforcement. Verify that your selected Amazon Bedrock Guardrail does not contain one.
+Guardrails that include an automated reasoning policy are not supported for organization-level enforcement. If an Amazon Bedrock policy names such a guardrail, AWS Organizations reports the effective policy as invalid with the error code `AUTOMATED_REASONING_NOT_SUPPORTED`. Verify that your selected Amazon Bedrock guardrail does not contain one.
 
 ## Grant the necessary IAM permissions
 <a name="grant-necessary-iam-permissions"></a>
 
-Use [Amazon Bedrock Guardrails resource-based policies](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-resource-based-policies.html) to grant the organization and its member accounts permissions to evaluate the enforced guardrail at runtime.
+Use [Amazon Bedrock Guardrails resource-based policies](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-resource-based-policies.html) to grant the organization and its member accounts permissions to evaluate the enforced guardrail at runtime. The guardrail's resource-based policy must grant `bedrock:ApplyGuardrail` to your organization. Also make sure no statement in the resource-based policy denies `bedrock:ApplyGuardrail` to the organization, because a deny overrides the grant. For a guardrail with cross-Region inference enabled, the resource-based policy of each guardrail profile must also include this grant. Without it, AWS Organizations reports the effective policy as invalid with the error code `RESOURCE_NOT_SHARED`. Share the guardrail before you attach the Amazon Bedrock policy. If you share the guardrail after you attach the policy, update or reattach the policy so that AWS Organizations validates and applies it.
 
 ## Review Amazon Bedrock Service Limits for Guardrails
 <a name="review-service-limits"></a>

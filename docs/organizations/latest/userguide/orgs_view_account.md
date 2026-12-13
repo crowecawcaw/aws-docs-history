@@ -11,7 +11,9 @@ To view the details of an AWS account, you must have the following permissions:
 `organizations:ListAccounts` – required only when using the Organizations console
 
 ------
-#### [ AWS Management Console ]<a name="view_details_account_v2"></a>
+#### [ AWS Management Console ]
+
+<a name="view_details_account_v2"></a>
 
 **To view details of an AWS account**
 

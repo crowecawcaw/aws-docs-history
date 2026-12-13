@@ -4,7 +4,7 @@
 
 AWS Security Hub CSPM policies let you centrally enable and configure Security Hub CSPM across the accounts and Regions in your organization. With a Security Hub CSPM policy, you specify the organization targets (the root, organizational units (OUs), or individual accounts) where Security Hub CSPM is enabled or disabled. You also specify which security standards, controls, and custom control parameters apply in each Region. Accounts that join your organization, or move into an OU that has an attached policy, automatically inherit the policy. This keeps your security posture management consistent as your organization grows.
 
-Security Hub CSPM policies are fully integrated with AWS Organizations. The management account, or a delegated administrator that has permission to manage the policy type, creates and attaches the policies. Security Hub CSPM then applies the effective policy to each account and Region in scope, and keeps the account in that state.
+Security Hub CSPM policies are fully integrated with AWS Organizations. The management account, or a delegated administrator that has permission to manage Security Hub CSPM policies, creates and attaches the policies. Security Hub CSPM then applies the effective policy to each account and Region in scope, and keeps the account in that state.
 
 ## Key features and benefits
 <a name="security-hub-cspm-policies-features"></a>
@@ -62,7 +62,7 @@ This topic uses the following terms when discussing Security Hub CSPM policies.
 | Policy inheritance | The process by which accounts inherit policies from the organization root and parent organizational units. | 
 | Governed Region | A Region that appears in the enable\_in\_regions or disable\_in\_regions list of an account's effective policy. | 
 | Ungoverned Region | A Region that appears in neither list. The policy doesn't change or manage Security Hub CSPM settings in that Region. | 
-| Management account | The account that creates the organization. It enables trusted access and the policy type, and can designate a delegated administrator. | 
+| Management account | The account that creates the organization. It enables trusted access and Security Hub CSPM policies, and can designate a delegated administrator. | 
 | Delegated administrator | The account designated to manage Security Hub CSPM on behalf of the organization. With a delegation policy, it can also create and manage Security Hub CSPM policies. | 
 | Delegation policy | The AWS Organizations resource-based policy that grants a delegated administrator permission to manage Security Hub CSPM policies. | 
 | Central Configuration | The earlier Security Hub CSPM feature for configuring Security Hub CSPM across an organization by using configuration policies. It is mutually exclusive with Security Hub CSPM policies. | 
@@ -137,7 +137,7 @@ If you detach a Security Hub CSPM policy and no other policy applies to an accou
 ## Delegated administrator
 <a name="security-hub-cspm-policies-delegated-admin"></a>
 
-The Security Hub CSPM delegated administrator manages Security Hub CSPM for the organization. To let the [ delegated administrator](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_delegate_policies.html) create and attach Security Hub CSPM policies, the management account attaches a delegation policy. This resource-based policy grants permission to manage the `SECURITYHUB_CSPM_POLICY` policy type. Security Hub and Security Hub CSPM share the same delegated administrator.
+The Security Hub CSPM delegated administrator manages Security Hub CSPM for the organization. To let the [ delegated administrator](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_delegate_policies.html) create and attach Security Hub CSPM policies, the management account attaches a delegation policy. This resource-based policy grants permission to manage `SECURITYHUB_CSPM_POLICY`. Security Hub and Security Hub CSPM share the same delegated administrator.
 
 ## Prerequisites
 <a name="security-hub-cspm-policies-prerequisites"></a>
@@ -146,7 +146,7 @@ Before you use Security Hub CSPM policies, complete the following prerequisites:
 + Enable trusted access for Security Hub CSPM in AWS Organizations.
 + Designate a delegated administrator for Security Hub CSPM (recommended).
 + Attach a delegation policy for the delegated administrator, if the delegated administrator will manage policies.
-+ Enable the Security Hub CSPM policy type on the organization root.
++ Enable Security Hub CSPM policies on the organization root.
 
 ## Next steps
 <a name="security-hub-cspm-policies-next-steps"></a>

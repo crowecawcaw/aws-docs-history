@@ -36,7 +36,7 @@ If you get a message that you exceeded your account quotas for the organization 
 
 1. The console redirects you to the **[Invitations](https://console.aws.amazon.com/organizations/v2/home/accounts/invitations)** page page where you can view all open and accepted invitations here. The invitation that you just created appears at the top of the list with its status set to **OPEN**.
 
-   AWS Organizations sends an invitation to the email address of the owner of the account that you invited to the organization. This email message includes a link to the AWS Organizations console, where the account owner can view the details and choose to accept or decline the invitation. Alternatively, the owner of the invited account can bypass the email message, go directly to the AWS Organizations console, view the invitation, and accept or decline it.
+   AWS Organizations sends an invitation to the email address of the owner of the account that you invited to the organization. This email message includes a link to the AWS Organizations console, where the account owner can view the invitation and accept or decline it. To accept, AWS might require the account owner to enter a one-time passcode (OTP), which AWS sends to the primary email address of the invited account. Declining doesn't require an OTP.
 
    The invitation to this account immediately counts against the maximum number of accounts that you can have in your organization. AWS Organizations doesn't wait until the account accepts the invitation. If the invited account declines, the management account cancels the invitation. If the invited account doesn't respond within the specified time period, the invitation expires. In either case, the invitation no longer counts against your quota.
 

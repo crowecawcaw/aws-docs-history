@@ -12,7 +12,9 @@ To view the details of root, you must have the following permissions:
 The root is the topmost container in the hierarchy of organizational units (OUs) and generally behaves as an OU. However, as the container at the very top of the hierarchy, changes to the root affect every other OU and every AWS account in the organization.
 
 ------
-#### [ AWS Management Console ]<a name="view_details_root_v2"></a>
+#### [ AWS Management Console ]
+
+<a name="view_details_root_v2"></a>
 
 **To view the details of the root**
 

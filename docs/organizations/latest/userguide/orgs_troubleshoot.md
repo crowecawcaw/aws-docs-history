@@ -21,6 +21,7 @@ Use the information here to help you diagnose and fix access-denied or other com
 + [Changes that I make aren't always immediately visible](#troubleshoot_general_eventual-consistency)
 + [I get a “Complete sign-up” message when I try to access an account that is already a part of an organization](#troubleshoot_general_complete-signup)
 + [I don't see default security controls after creating my organization](#troubleshoot_general_scp-not-enabled-on-org-creation)
++ [Troubleshooting one-time passcode (OTP) verification for invitations](#troubleshoot_general_otp-verification)
 
 ### I get an "access denied" message when I make a request to AWS Organizations
 <a name="troubleshoot_general_access-denied-service"></a>
@@ -93,3 +94,65 @@ For more information about how some other AWS services are affected by this, con
 When you create an organization through the AWS Organizations console, AWS Organizations automatically enables service control policies (SCPs) and attaches a default SCP to the root. This default SCP denies the `organizations:LeaveOrganization` and `account:CloseAccount` actions. In rare cases, an intermittent error might prevent this automatic process from completing.
 
 If you don't see the default SCP attached to your organization root, for instructions on how to manually configure the recommended security controls, see [Default security controls in AWS Organizations](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_security_default_controls.html).
+
+### Troubleshooting one-time passcode (OTP) verification for invitations
+<a name="troubleshoot_general_otp-verification"></a>
+
+Accepting some invitations to join an organization requires verification with a one-time passcode (OTP). When verification is required, AWS sends an OTP to the primary email address of the invited account. You must enter that OTP to accept the invitation.
+
+#### I didn't receive an OTP
+<a name="troubleshoot_general_otp-no-passcode"></a>
+
+Check the inbox for the primary email address of the invited account, including the spam or junk folder. If your organization uses email filtering, confirm that it doesn't block or delay email from AWS. If you still don't find the OTP, choose **Resend** on the invitation page, or call `ResendOneTimePasscode`. Also confirm that the primary email address on the account is current and that someone monitors it.
+
+#### My OTP expired
+<a name="troubleshoot_general_otp-expired"></a>
+
+Each OTP is valid for 15 minutes. To get a new OTP, choose **Resend** on the invitation page, or call `ResendOneTimePasscode`.
+
+#### My OTP was rejected
+<a name="troubleshoot_general_otp-rejected"></a>
+
+When you request a new OTP, the previous OTP is no longer valid. Make sure that you enter the most recent OTP within 15 minutes of receiving it. If the OTP still doesn't work, request a new one.
+
+#### I can't request another OTP
+<a name="troubleshoot_general_otp-cant-request"></a>
+
+You can request a new OTP up to three times for each invitation. After that, the management account of the inviting organization must cancel the invitation and send a new one. The new invitation resets the number of OTPs you can request.
+
+You also can't request an OTP if the invitation was already accepted, declined, or canceled, or if it expired. Invitations expire after 15 days. In these cases, ask the management account of the inviting organization to send a new invitation.
+
+#### The primary email address on the account is out of date
+<a name="troubleshoot_general_otp-email-out-of-date"></a>
+
+Update the primary email address of the invited account first. Then ask the management account of the inviting organization to cancel the original invitation and send a new one. AWS sends the OTP for the new invitation to the updated address. For more information, see [Updating the root user email address for a member account with AWS Organizations](orgs_manage_accounts_update_primary_email.md).
+
+#### My team shares the mailbox for the primary email address, and the OTP doesn't work
+<a name="troubleshoot_general_otp-shared-mailbox"></a>
+
+If several people can see the mailbox, someone might have requested a new OTP, which replaces the earlier one. Agree on one person to request and enter the OTP.
+
+#### I sign in through IAM Identity Center and don't have access to the primary email address
+<a name="troubleshoot_general_otp-identity-center"></a>
+
+AWS always sends the OTP to the primary email address of the invited account, regardless of how you sign in. Work with the person who manages that mailbox. If your team doesn't monitor the address, you can update it to one that your team monitors.
+
+#### My `AcceptHandshake` call from the AWS CLI or an AWS SDK fails
+<a name="troubleshoot_general_otp-accepthandshake-fails"></a>
+
+When accepting an invitation requires verification, `AcceptHandshake` requires the `OneTimePasscode` parameter. Update to the latest version of the AWS CLI or AWS SDK, and include the OTP in your request. For more information, see [AcceptHandshake](https://docs.aws.amazon.com/organizations/latest/APIReference/API_AcceptHandshake.html) in the *AWS Organizations API Reference*.
+
+#### My automated account migration fails
+<a name="troubleshoot_general_otp-automation-fails"></a>
+
+If your workflow accepts invitations with `AcceptHandshake`, update it to include the `OneTimePasscode` parameter when accepting an invitation requires verification. Your workflow needs a step that retrieves the OTP from the primary email address of the invited account, such as a monitored team mailbox.
+
+#### A partner manages our migration, but we own the primary email address
+<a name="troubleshoot_general_otp-partner-migration"></a>
+
+AWS sends the OTP to the primary email address of the invited account. Either share the OTP with your partner, or accept the invitation yourself.
+
+#### I received an OTP or invitation that I didn't expect
+<a name="troubleshoot_general_otp-unexpected"></a>
+
+Don't share the OTP with anyone, and don't accept the invitation. If you think someone is trying to access your account without permission, contact [AWS Support](https://console.aws.amazon.com/support/home#/).

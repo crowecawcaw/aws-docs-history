@@ -37,13 +37,17 @@ The following table details general use cases for using an SCP and RCPs
 
 
 
-|  | **Impacts** | 
-| --- |--- |
-| **Use case** | **Policy type** | **Your identities** | **External identities** | **Your Resources** | **External resources (target of the request)** | 
-| --- |--- |--- |--- |--- |--- |
-| Restrict which services or actions your identities can use | SCP | Yes | No | Yes | Yes | 
-| Restrict which resources your identities can access | SCP | Yes | No | Yes | Yes | 
-| Enforce requirements on how your identities can access resources | SCP | Yes | No | Yes | Yes | 
-| Restrict which identities can access your resources | RCP | Yes | Yes | Yes | No | 
-| Protect sensitive resources in your organization | RCP | Yes | Yes | Yes | No | 
-| Enforce requirements on how your resources can be accessed | RCP | Yes | Yes | Yes | No | 
+<table>
+<thead>
+  <tr><th colspan="2"></th><th colspan="4"><b>Impacts</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Use case</b></th><th><b>Policy type</b></th><th><b>Your identities</b></th><th><b>External identities</b></th><th><b>Your Resources</b></th><th><b>External resources (target of the request)</b></th></tr>
+  <tr><td>Restrict which services or actions your identities can use</td><td>SCP</td><td>Yes</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>Restrict which resources your identities can access</td><td>SCP</td><td>Yes</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>Enforce requirements on how your identities can access resources</td><td>SCP</td><td>Yes</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>Restrict which identities can access your resources</td><td>RCP</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+  <tr><td>Protect sensitive resources in your organization</td><td>RCP</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+  <tr><td>Enforce requirements on how your resources can be accessed</td><td>RCP</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+</tbody>
+</table>

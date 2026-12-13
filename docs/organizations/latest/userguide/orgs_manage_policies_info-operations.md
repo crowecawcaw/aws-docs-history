@@ -20,7 +20,9 @@ To list the policies within your organization, you must have the following permi
 You can view the policies in your organization in the AWS Management Console or by using an AWS Command Line Interface (AWS CLI) command or an AWS SDK operation.
 
 ### AWS Management Console
-<a name="list-all-pols-in-org-console"></a><a name="proc-list-all-pols-in-org"></a>
+<a name="list-all-pols-in-org-console"></a>
+
+<a name="proc-list-all-pols-in-org"></a>
 
 **To list all of the policies in your organization**
 

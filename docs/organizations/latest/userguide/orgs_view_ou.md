@@ -12,7 +12,9 @@ To view the details of an organizational unit (OU), you must have the following 
 `organizations:ListRoots` – required only when using the Organizations console
 
 ------
-#### [ AWS Management Console ]<a name="view_details_ou_v2"></a>
+#### [ AWS Management Console ]
+
+<a name="view_details_ou_v2"></a>
 
 **To view details of an OU**
 
