@@ -23,8 +23,21 @@ The original Amazon SageMaker has been renamed [SageMaker AI](https://docs.aws.a
 
 Additionally, SageMaker is built upon an open lakehouse architecture that unifies access to all your data across Amazon Simple Storage Service ([Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/GetStartedWithS3.html)) data lakes, [Amazon Redshift](https://docs.aws.amazon.com/redshift/) data warehouses, and other external sources
 
-![A diagram showing the SageMaker architecture.](https://docs.aws.amazon.com/next-generation-sagemaker/latest/userguide/images/What_is_SageMaker_Diagram.png)
+The following diagram shows the capabilities of Amazon SageMaker, organized into three layers:
 
+![Amazon SageMaker architecture: a Unified Studio layer on top of a Data and AI governance layer, on top of a Lakehouse layer.](https://docs.aws.amazon.com/next-generation-sagemaker/latest/userguide/images/What_is_SageMaker_Diagram.png)
+
+
+Amazon SageMaker presents its capabilities as three stacked layers within a single platform. The top layer, Unified Studio, groups seven capabilities, each paired with the AWS services that provide it:
++ SQL analytics – Amazon Redshift
++ Data processing – Amazon EMR, AWS Glue, and Amazon Athena
++ Model development – Amazon SageMaker AI
++ Generative AI app development – Amazon Bedrock
++ Streaming – Amazon MSK and Amazon Kinesis (Coming soon)
++ Business intelligence – Amazon QuickSight (Coming soon)
++ Search analytics – Amazon OpenSearch Service (Coming soon)
+
+Below Unified Studio is the Data & AI governance layer, and below that is the Lakehouse layer. Together, these two layers underpin all of the Unified Studio capabilities. Capabilities marked Coming soon are planned and not yet available in Unified Studio.
 
 ### Unified Studio
 <a name="unified-studio"></a>
