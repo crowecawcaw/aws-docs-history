@@ -5,15 +5,16 @@
 The following examples show complete firewall rulesets for common access-control tasks, covering TLS, HTTP/1.1, HTTP/2, DNS, and SSH traffic. Each ruleset assumes a policy whose firewall default action is **Drop**, so that traffic is allowed only when a rule accepts it. For the actions and accept scopes these rules use, see [Firewall engine actions and scopes](firewall-rule-groups-verdicts.md). For the accept-prior-hooks form (`<`), see [Accepting prior hooks automatically](firewall-rule-groups-accept-prior-hooks.md).
 
 **Important**  
-An application-layer matcher (for example, a TLS SNI or HTTP host match) only takes effect if the connection first passes the TCP layer. Each TCP-based ruleset in this section therefore begins with a pair of *carrier rules* that accept the TCP layer in both directions, and the application-layer matcher uses the accept-prior-hooks form (`<`) to accept the intermediate hooks up to its own. If you provide the application-layer matcher without the carrier rules, the connection is dropped at the TCP layer by the default action and the matcher never runs. For more information, see [Accepting prior hooks automatically](firewall-rule-groups-accept-prior-hooks.md).
+An application-layer matcher (for example, a TLS SNI or HTTP host match) only takes effect if the connection first passes the TCP layer. Each TCP-based ruleset in this section therefore begins with *carrier rules* that accept the TCP layer in both directions, and the application-layer matcher uses the accept-prior-hooks form (`<`) to accept the intermediate hooks up to its own. If you provide the application-layer matcher without the carrier rules, the connection is dropped at the TCP layer by the default action and the matcher never runs. For more information, see [Accepting prior hooks automatically](firewall-rule-groups-accept-prior-hooks.md).
 
 **Example Allow TLS traffic to a specific domain by SNI**  
-This ruleset allows an outbound TLS connection only when its server name indication (SNI) is `www.example.com`. The two carrier rules accept the TCP layer in both directions; the third rule accepts the whole flow when the SNI matches, using the accept-prior-hooks form to accept the earlier TLS states automatically. A TLS connection to any other SNI is never accepted, so it falls through to the drop default action.  
+This ruleset allows an outbound TLS connection only when its server name indication (SNI) is `www.example.com`. The carrier rules accept the TCP connection setup in both directions and the TLS application layer; the final rule accepts the whole flow when the SNI matches, using the accept-prior-hooks form to accept the earlier TLS states automatically. A TLS connection to any other SNI is never accepted, so it falls through to the drop default action.  
 
 ```
-accept:hook tcp:all $HOME_NET any -> $EXTERNAL_NET any (tcp.session:setup,established; app-layer-protocol:unknown|tls; sid:1;)
-accept:hook tcp:all $EXTERNAL_NET any -> $HOME_NET any (tcp.session:setup,established; app-layer-protocol:unknown|tls; sid:2;)
-accept:flow tls:<client_hello $HOME_NET any -> $EXTERNAL_NET any (tls.sni; content:"www.example.com"; startswith; endswith; nocase; sid:3;)
+accept:hook tcp:all $HOME_NET any -> $EXTERNAL_NET any (tcp.session:setup; flow:to_server; sid:1;)
+accept:hook tcp:all $EXTERNAL_NET any -> $HOME_NET any (tcp.session:setup; flow:to_client; sid:2;)
+accept:hook tcp:all $HOME_NET any -> $EXTERNAL_NET any (app-layer-protocol:tls; sid:3;)
+accept:flow tls:<client_hello $HOME_NET any -> $EXTERNAL_NET any (tls.sni; content:"www.example.com"; startswith; endswith; nocase; sid:4;)
 ```
 
 **Example Allow HTTP/1.1 and HTTP/2 traffic to a specific host**  
@@ -65,9 +66,10 @@ drop tls $EXTERNAL_NET any -> $HOME_NET any (flow:established,to_client; tls.ver
 To allow a whole domain tree—for example, a SaaS provider that serves content from many subdomains—match the SNI with the `dotprefix` and `endswith` keywords. `dotprefix` anchors the match on a domain boundary, so `.example.com` matches `example.com` and any subdomain such as `api.example.com`, but not a lookalike such as `notexample.com`. This is the most common building block of a corporate egress allow list.  
 
 ```
-accept:hook tcp:all $HOME_NET any -> $EXTERNAL_NET any (tcp.session:setup,established; app-layer-protocol:unknown|tls; sid:1;)
-accept:hook tcp:all $EXTERNAL_NET any -> $HOME_NET any (tcp.session:setup,established; app-layer-protocol:unknown|tls; sid:2;)
-accept:flow tls:<client_hello $HOME_NET any -> $EXTERNAL_NET any (tls.sni; dotprefix; content:".example.com"; endswith; nocase; sid:3;)
+accept:hook tcp:all $HOME_NET any -> $EXTERNAL_NET any (tcp.session:setup; flow:to_server; sid:1;)
+accept:hook tcp:all $EXTERNAL_NET any -> $HOME_NET any (tcp.session:setup; flow:to_client; sid:2;)
+accept:hook tcp:all $HOME_NET any -> $EXTERNAL_NET any (app-layer-protocol:tls; sid:3;)
+accept:flow tls:<client_hello $HOME_NET any -> $EXTERNAL_NET any (tls.sni; dotprefix; content:".example.com"; endswith; nocase; sid:4;)
 ```
 
 **Example Allow egress only to approved IP ranges**  

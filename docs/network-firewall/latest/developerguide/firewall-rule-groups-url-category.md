@@ -20,13 +20,14 @@ accept:hook http1:request_line $HOME_NET any -> $EXTERNAL_NET any (sid:4;)
 drop:flow http1:request_headers $HOME_NET any -> $EXTERNAL_NET any (aws_url_category:Cryptocurrency; msg:"Block Cryptocurrency URL"; sid:5;)
 ```
 
-The following example drops TLS traffic whose SNI domain is categorized as `Cryptocurrency`. The two `accept:hook tcp:all` rules carry the connection through the TCP layer, and `accept:hook tls:client_started` accepts the TLS state that precedes `client_hello`, so the flow survives the drop-by-default policy long enough for the drop matcher at `tls:client_hello` to evaluate:
+The following example drops TLS traffic whose SNI domain is categorized as `Cryptocurrency`. The three `accept:hook tcp:all` rules carry the connection through the TCP layer and accept the TLS application layer, and `accept:hook tls:client_started` accepts the TLS state that precedes `client_hello`, so the flow survives the drop-by-default policy long enough for the drop matcher at `tls:client_hello` to evaluate:
 
 ```
-accept:hook tcp:all $HOME_NET any -> $EXTERNAL_NET any (tcp.session:setup,established; app-layer-protocol:unknown|tls; sid:1;)
-accept:hook tcp:all $EXTERNAL_NET any -> $HOME_NET any (tcp.session:setup,established; app-layer-protocol:unknown|tls; sid:2;)
-accept:hook tls:client_started $HOME_NET any -> $EXTERNAL_NET any (sid:3;)
-drop:flow tls:client_hello $HOME_NET any -> $EXTERNAL_NET any (aws_domain_category:Cryptocurrency; msg:"Block Cryptocurrency domain"; sid:4;)
+accept:hook tcp:all $HOME_NET any -> $EXTERNAL_NET any (tcp.session:setup; flow:to_server; sid:1;)
+accept:hook tcp:all $EXTERNAL_NET any -> $HOME_NET any (tcp.session:setup; flow:to_client; sid:2;)
+accept:hook tcp:all $HOME_NET any -> $EXTERNAL_NET any (app-layer-protocol:tls; sid:3;)
+accept:hook tls:client_started $HOME_NET any -> $EXTERNAL_NET any (sid:4;)
+drop:flow tls:client_hello $HOME_NET any -> $EXTERNAL_NET any (aws_domain_category:Cryptocurrency; msg:"Block Cryptocurrency domain"; sid:5;)
 ```
 
 For HTTPS traffic that you inspect with TLS inspection, the usual Next Generation policy requirements apply: you provide both a TLS rule and an HTTP rule to pass a domain. For more information, see [TLS inspection with a Next Generation policy in AWS Network Firewall](tls-inspection-policy-v2.md).

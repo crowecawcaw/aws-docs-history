@@ -38,12 +38,13 @@ In this step, you create two rule groups: a firewall rule group that allows outb
 
 1. On the **Rule group variables** page, choose **Next** to accept the defaults.
 
-1. On the **Configure rules** page, under **Suricata compatible rule string**, copy and paste the following rules. These rules accept the TCP layer in both directions, then allow an outbound TLS connection only when its server name indication (SNI) is a subdomain of `example.com`. The firewall engine is drop by default, so TLS traffic to any other domain isn't accepted.
+1. On the **Configure rules** page, under **Suricata compatible rule string**, copy and paste the following rules. These rules accept the TCP connection setup in both directions and the TLS application layer, then allow an outbound TLS connection only when its server name indication (SNI) is a subdomain of `example.com`. The firewall engine is drop by default, so TLS traffic to any other domain isn't accepted.
 
    ```
-   accept:hook tcp:all $HOME_NET any -> $EXTERNAL_NET any (tcp.session:setup,established; app-layer-protocol:unknown|tls; sid:1;)
-   accept:hook tcp:all $EXTERNAL_NET any -> $HOME_NET any (tcp.session:setup,established; app-layer-protocol:unknown|tls; sid:2;)
-   accept:flow tls:<client_hello $HOME_NET any -> $EXTERNAL_NET any (tls.sni; dotprefix; content:".example.com"; endswith; nocase; sid:3;)
+   accept:hook tcp:all $HOME_NET any -> $EXTERNAL_NET any (tcp.session:setup; flow:to_server; sid:1;)
+   accept:hook tcp:all $EXTERNAL_NET any -> $HOME_NET any (tcp.session:setup; flow:to_client; sid:2;)
+   accept:hook tcp:all $HOME_NET any -> $EXTERNAL_NET any (app-layer-protocol:tls; sid:3;)
+   accept:flow tls:<client_hello $HOME_NET any -> $EXTERNAL_NET any (tls.sni; dotprefix; content:".example.com"; endswith; nocase; sid:4;)
    ```
 
 Next, set the rule group's capacity and create it.
