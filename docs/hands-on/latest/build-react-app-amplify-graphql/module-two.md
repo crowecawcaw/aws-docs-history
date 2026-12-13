@@ -6,7 +6,7 @@
 |  |  | 
 | --- |--- |
 | **Time to complete** | 10 minutes  | 
-| **Requires** | A text editor. Here are a few free ones: +  [Atom](https://atom.io/)  <br />+  [Notepad\+\+](https://notepad-plus-plus.org/)  <br />+  [Sublime](https://www.sublimetext.com/)  <br />+  [Vim](https://www.vim.org/)  <br />+  [Visual Studio Code](https://code.visualstudio.com/)   | 
+| **Requires** | A text editor. Here are a few free ones: <br />+  [Atom](https://atom.io/)  <br />+  [Notepad\+\+](https://notepad-plus-plus.org/)  <br />+  [Sublime](https://www.sublimetext.com/)  <br />+  [Vim](https://www.vim.org/)  <br />+  [Visual Studio Code](https://code.visualstudio.com/)   | 
 | **Get help** |  +  [Troubleshooting Amplify](https://docs.amplify.aws/react/build-a-backend/troubleshooting/)  <br />+  [How Amplify works](https://docs.amplify.aws/react/how-amplify-works/)    | 
 
 ## Overview
