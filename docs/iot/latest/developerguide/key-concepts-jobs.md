@@ -39,7 +39,9 @@ A continuous job is sent to all targets that you specify when you create the job
 When targeting your IoT fleet using dynamic thing groups, we recommend that you use continuous jobs instead of snapshot jobs. By using continuous jobs, devices that join the group receive the job execution even after the job has been created.
 
 ## Presigned URLs
-<a name="security-concepts-jobs"></a><a name="presigned"></a>
+<a name="security-concepts-jobs"></a>
+
+<a name="presigned"></a>
 
 For secure, time-limited access to data that's not included in the job document, you can use presigned Amazon S3 URLs. Place your data in an Amazon S3 bucket and add a placeholder link to the data in the job document. When AWS IoT Jobs receives a request for the job document, it parses the job document by looking for the placeholder links, and then replaces the links with presigned Amazon S3 URLs.
 

@@ -2,7 +2,9 @@
 
 # AWS IoT Core policy examples
 
-The example policies in this section illustrate the policy documents used to complete common tasks in AWS IoT Core. You can use them as examples to start from when creating the policies for your solutions.<a name="example-iot-policies-elements"></a>
+The example policies in this section illustrate the policy documents used to complete common tasks in AWS IoT Core. You can use them as examples to start from when creating the policies for your solutions.
+
+<a name="example-iot-policies-elements"></a>
 
 The examples in this section use these policy elements:
 + [AWS IoT Core policy actions](iot-policy-actions.md)

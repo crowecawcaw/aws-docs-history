@@ -14,7 +14,9 @@ The Device Shadow service respects all rules of the JSON specification. Values, 
 + [Array values in shadow documents](#device-shadow-arrays)
 
 ## Shadow document examples
-<a name="device-shadow-document-syntax"></a><a name="device-shadow-example"></a>
+<a name="device-shadow-document-syntax"></a>
+
+<a name="device-shadow-example"></a>
 
 The Device Shadow service uses these documents in UPDATE, GET, and DELETE operations using the [REST API](device-shadow-rest-api.md) or [MQTT Pub/Sub Messages](device-shadow-mqtt.md).
 
@@ -298,7 +300,9 @@ The document version. Every time the document is updated, this version number is
 For more information, see [Shadow document examples](#device-shadow-document-syntax).
 
 ## Delta state
-<a name="delta-state"></a><a name="observing-state-changes"></a>
+<a name="delta-state"></a>
+
+<a name="observing-state-changes"></a>
 
 Delta state is a virtual type of state that contains the difference between the `desired` and `reported` states. Fields in the `desired` section that are not in the `reported` section are included in the delta. Fields that are in the `reported` section and not in the `desired` section are not included in the delta. The delta contains metadata, and its values are equal to the metadata in the `desired` field. For example:
 

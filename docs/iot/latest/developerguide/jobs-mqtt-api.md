@@ -1,6 +1,7 @@
 
 
 # Jobs device MQTT API operations
+
 <a name="jobs-mqtt-note"></a>
 
 You can issue jobs device commands by publishing MQTT messages to the [Reserved topics used for Jobs commands](reserved-topics.md#reserved-topics-job). 

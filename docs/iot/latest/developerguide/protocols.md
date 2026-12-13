@@ -1,6 +1,7 @@
 
 
 # Device communication protocols
+
 <a name="iot-message-broker"></a>
 
 AWS IoT Core supports devices and clients that use the MQTT and the MQTT over WebSocket Secure (WSS) protocols to publish and subscribe to messages, devices and clients that use the HTTPS protocol to publish messages, and the Direct Messaging API to send messages to specific connected clients. All protocols support IPv4 and IPv6. This section describes the different connection options for devices and clients.
@@ -13,7 +14,9 @@ AWS IoT Core uses [TLS](https://en.wikipedia.org/wiki/Transport_Layer_Security) 
 The [AWS IoT Device SDKs](iot-connect-devices.md#iot-connect-device-sdks) support MQTT and MQTT over WSS and support the security requirements of client connections. We recommend using the [AWS IoT Device SDKs](iot-connect-devices.md#iot-connect-device-sdks) to connect clients to AWS IoT.
 
 ## Protocols, port mappings, and authentication
-<a name="protocol-mapping"></a><a name="protocol-port-mapping"></a>
+<a name="protocol-mapping"></a>
+
+<a name="protocol-port-mapping"></a>
 
 How a device or client connects to the message broker is configurable using an [authentication type](#connection-protocol-auth-mode). By default or when no SNI extension is sent, authentication method is based on application protocol, port, and Application Layer Protocol Negotiation (ALPN) TLS extension that devices use. The following table lists the authentication expected based on port, port, and ALPN.
 

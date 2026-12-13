@@ -57,7 +57,9 @@ You can get the current event configuration by calling the [DescribeEventConfigu
 
 ```bash
 aws iot describe-event-configurations
-```<a name="iot-events-settings-table"></a>
+```
+
+<a name="iot-events-settings-table"></a>
 
 **Table of AWS IoT event configuration settings**
 

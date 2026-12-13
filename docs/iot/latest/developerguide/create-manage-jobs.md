@@ -68,7 +68,7 @@ Your `aws:SourceArn` must comply with the format: `arn:aws:iot:{{region}}:{{acco
 
    ```JSON
    {
-     "Effect": "Allow",
+     "Version": "2012-10-17",
      "Statement": [
        {
          "Effect": "Allow",
