@@ -19,7 +19,9 @@ This guide includes examples for AWS CLI, Java, and Python.
 
 When you sign up for Amazon Web Services (AWS), your account is automatically signed up for all services in AWS, including Amazon Kendra. You are charged only for the services that you use.
 
-If you have an AWS account already, skip to the next task. If you don't have an AWS account, use the following procedure to create one.<a name="proc-set-up-aws-account"></a>
+If you have an AWS account already, skip to the next task. If you don't have an AWS account, use the following procedure to create one.
+
+<a name="proc-set-up-aws-account"></a>
 
 **To sign up for AWS**
 

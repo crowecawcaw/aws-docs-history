@@ -24,7 +24,9 @@ The following procedures show how to create and test an Amazon Kendra index by u
 
 1. Choose **Create** to create your index.
 
-1. Wait for your index to be created. Amazon Kendra provisions the hardware for your index. This operation can take some time.<a name="gs-data-source"></a>
+1. Wait for your index to be created. Amazon Kendra provisions the hardware for your index. This operation can take some time.
+
+<a name="gs-data-source"></a>
 
 **Step 2: To add a data source to an index (console)**
 
@@ -32,7 +34,9 @@ The following procedures show how to create and test an Amazon Kendra index by u
 
 1. In the navigation pane, select **Data sources** and then select **Add data source** for your chosen data source.
 
-1. Follow the steps to configure the data source.<a name="gs-search"></a>
+1. Follow the steps to configure the data source.
+
+<a name="gs-search"></a>
 
 **Step 3: To search an index (console)**
 
