@@ -10,6 +10,9 @@ When allowing or denying public access, Lightsail object storage buckets take in
 
 If you turn on account-level **Block *all* public access** in Amazon S3, your public Lightsail buckets and objects become private and are no longer publicly accessible.
 
+**Note**  
+When you enable private origin access, you can access your bucket's contents from your distribution even with account-level Block Public Access enabled. For more information, see [Securely connect your distribution to a bucket](amazon-lightsail-distribution-private-origin-access.md).
+
 ## Configuring block public access settings for your account
 <a name="configuring-block-public-access"></a>
 

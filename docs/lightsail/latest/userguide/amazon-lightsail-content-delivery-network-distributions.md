@@ -83,7 +83,7 @@ These are the general steps to follow to serve your website or web application u
 
      1. **Add an alias record to your domain's DNS to begin routing traffic for your domain to your distribution.** After you add the alias record, users who visit your domain are routed through your distribution. For more information, see [Point your domain to a distribution](amazon-lightsail-point-domain-to-distribution.md).
 
-1. **(Optional) Enable the Web Application Firewall (WAF) for your distribution.** For more information, see [Protect your distribution with the Web Application Firewall (WAF)](amazon-lightsail-distribution-security.md#amazon-lightsail-distribution-waf).
+1. **(Optional) Enable the Web Application Firewall (WAF) for your distribution.** For more information, see [Protect your distribution with the Web Application Firewall (WAF)](amazon-lightsail-distribution-waf.md).
 
 1. **Test that your distribution is caching your content.** For more information, see [Test your distribution](amazon-lightsail-testing-distribution.md).
 
@@ -94,13 +94,15 @@ This section contains the following topics to help you create, configure, and ma
 + [Create and configure a distribution](amazon-lightsail-creating-content-delivery-network-distribution.md)
 + [Test your distribution](amazon-lightsail-testing-distribution.md)
 + [Understand distribution origins](amazon-lightsail-distribution-origins.md)
-  + [Use distributions with buckets](amazon-lightsail-using-distributions-with-buckets.md)
+  + [Use a bucket as a distribution origin](amazon-lightsail-distribution-bucket-origin.md)
   + [Change the origin of your distribution](amazon-lightsail-changing-distribution-origin.md)
   + [Understand request and response behaviors](amazon-lightsail-distribution-request-and-response.md)
 + [Distribution plans](amazon-lightsail-distribution-plans.md)
   + [Change your distribution plan](amazon-lighstail-changing-distribution-plan.md)
 + [Change the default cache behavior of your distribution](amazon-lightsail-changing-default-cache-behavior.md)
   + [Reset cache](amazon-lightsail-resetting-distribution-cache.md)
++ [Add custom error responses to your distribution](amazon-lightsail-distribution-custom-error-responses.md)
+  + [Configure a custom error response](amazon-lightsail-configuring-distribution-custom-error-responses.md)
 + [Distribution domains](amazon-lightsail-enabling-distribution-custom-domains.md)
   + [Attach a web address](amazon-lightsail-distribution-web-address.md)
   + [Point your domain to a distribution](amazon-lightsail-point-domain-to-distribution.md)
@@ -108,7 +110,7 @@ This section contains the following topics to help you create, configure, and ma
   + [Disable distribution custom domains](amazon-lightsail-disabling-distribution-custom-domains.md)
   + [Add distribution domain to container service](amazon-lightsail-adding-distribution-default-domain-to-container-service.md)
 + [Understand distribution security controls](amazon-lightsail-distribution-security.md)
-  + [Protect your distribution with WAF](amazon-lightsail-distribution-security.md#amazon-lightsail-distribution-waf)
+  + [Protect your distribution with WAF](amazon-lightsail-distribution-waf.md)
 + [Distribution metrics](amazon-lightsail-viewing-distribution-health-metrics.md)
   + [Create distribution alarms](amazon-lightsail-adding-distribution-health-metric-alarms.md)
 + [Delete your distribution](amazon-lightsail-deleting-distribution.md)

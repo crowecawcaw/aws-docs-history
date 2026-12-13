@@ -62,6 +62,9 @@ For more information, see [Create a bucket](amazon-lightsail-creating-buckets.md
 
 For bucket pricing, see [Amazon Lightsail pricing](https://aws.amazon.com/lightsail/pricing/).
 
+**Note**  
+Keep your bucket set to **All objects are private** (the default). In a later step, you enable private origin access, which lets your distribution read the private bucket—you don't need to make any objects or the bucket public.
+
 ## Step 2: Upload your website files to the bucket
 <a name="static-site-upload-files"></a>
 
@@ -83,7 +86,7 @@ For more information, see [Upload files to a bucket](amazon-lightsail-uploading-
 
 Create a Lightsail distribution and configure your bucket as its origin.
 
-![The Create distribution page in the Lightsail console with the bucket selected as the origin and the Enable private origin access toggle turned on.](https://docs.aws.amazon.com/lightsail/latest/userguide/images/amazon-lightsail-static-site-create-distribution.png)
+![The Create distribution page in the Lightsail console with the bucket selected as the origin and the Enable private origin access check box selected.](https://docs.aws.amazon.com/lightsail/latest/userguide/images/amazon-lightsail-static-site-create-distribution.png)
 
 
 1. In the left navigation pane, choose **Networking**.
@@ -94,8 +97,8 @@ Create a Lightsail distribution and configure your bucket as its origin.
 
 1. Choose your bucket as the origin.
 
-1. Select **Enable private origin access**. With this option turned on, your distribution can serve private objects in your bucket. Your distribution always serves public objects, whether or not private origin access is turned on.  
-![The private origin access toggle enabled for the distribution.](https://docs.aws.amazon.com/lightsail/latest/userguide/images/amazon-lightsail-static-site-private-origin-access.png)
+1. Select **Enable private origin access**. With this option enabled, your distribution can serve private objects in your bucket. Your distribution always serves public objects, whether or not private origin access is enabled.  
+![The private origin access check box selected for the distribution.](https://docs.aws.amazon.com/lightsail/latest/userguide/images/amazon-lightsail-static-site-private-origin-access.png)
 
 1. (Optional) Under **Hosting settings**, enter a **Default root object** (for example, **index.html**). This is the object that your Lightsail distribution serves when a visitor navigates to the root URL of your distribution (for example, `https://abc123.cloudfront.net/`). If you do not specify a default root object, requests to the root URL return an error.
 
@@ -114,8 +117,8 @@ Lightsail creates your distribution after a few moments.
 For distribution pricing, see [Amazon Lightsail pricing](https://aws.amazon.com/lightsail/pricing/).
 
 **Note**  
-With private origin access enabled, you do not need to change your bucket access permissions. Your bucket can remain set to "All objects are private"—only your distribution has read access.  
-Private origin access controls how your distribution reaches your bucket—it does not make your website content private. Any object that your distribution serves is publicly accessible to anyone who has your distribution's URL. Store only content that you intend to publish in a bucket that you use for website hosting. Don't place private or sensitive objects in it.
+With private origin access enabled, you do not need to change your bucket access permissions. Your bucket can remain set to "All objects are private"—your distribution has read access.  
+Private origin access controls how your distribution reaches your bucket. It does not make the served content private. Any object that your distribution serves is publicly reachable by anyone who has your distribution's URL. Publish only content that you intend to be public, and don't place private or sensitive objects in a bucket that you use for website hosting.
 
 After your distribution status changes to **Deployed**, your static site is live and accessible.
 
@@ -127,16 +130,16 @@ Navigate to your distribution's management page to find your site's URL. The **D
 ## Step 4: Add a custom error response
 <a name="static-site-add-error-response"></a>
 
-After you create your distribution, open its management page to add custom error responses. We recommend adding an error response for HTTP error code **403**. This is the most common error that visitors encounter when they request a page that doesn't exist in your bucket.
-
-When you enable private origin access, your bucket returns HTTP 403 (Forbidden) for objects that don't exist, so configure your error response for the 403 error code.
+After you create your distribution, open its management page to add custom error responses. With private origin access enabled, visitors who request a page that doesn't exist in your bucket get HTTP error code **403** (Forbidden).
 
 1. In the left navigation pane, choose **Networking**, and then choose the distribution that you created.
 
-1. On the distribution's details tab, locate the **Custom error responses** section and choose **Add error response**.
+1. On the distribution's **Details** tab, in the **Hosting settings** section, locate **Custom Error Responses** and choose **Add custom error response**.
 
-1. Add an error response for HTTP error code **403**. Specify the response page path to the object that you want to serve (for example, `/404.html`), and set the response code to **404**.  
-![The Custom error responses section of the distribution's details tab with an error response added for HTTP error code 403.](https://docs.aws.amazon.com/lightsail/latest/userguide/images/amazon-lightsail-static-site-custom-error-responses.png)
+1. We recommend adding an error response for **HTTP error code** **403** with a **Response path** such as `/404.html` and **HTTP response code** **404**.  
+![The Custom Error Responses section of the distribution's Details tab with an error response added for HTTP error code 403.](https://docs.aws.amazon.com/lightsail/latest/userguide/images/amazon-lightsail-static-site-custom-error-responses.png)
+
+To confirm that it works, open a page that doesn't exist on your site and check that your error page appears. For more information, see [Configure a custom error response](amazon-lightsail-configuring-distribution-custom-error-responses.md).
 
 ## Step 5: (Optional) Set up a domain
 <a name="static-site-custom-domain"></a>
@@ -203,6 +206,8 @@ Caching causes this. Your Lightsail distribution caches content at its edge loca
 
 ## Next steps and related resources
 <a name="static-site-next-steps"></a>
++ [Securely connect your distribution to a bucket](amazon-lightsail-distribution-private-origin-access.md)
++ [Add custom error responses to your distribution](amazon-lightsail-distribution-custom-error-responses.md)
 + [Lightsail web addresses](amazon-lightsail-web-addresses.md) – Give your static site an HTTPS web address without registering a domain.
 + [Enable custom domains for your distribution](amazon-lightsail-enabling-distribution-custom-domains.md#enable-distribution-custom-domains) – Use your own domain name with your static site.
 + [Monitor your distribution metrics](amazon-lightsail-viewing-distribution-health-metrics.md) – Track requests, data transfer, and error rates.

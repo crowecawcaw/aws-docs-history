@@ -7,7 +7,7 @@ Security controls help protect your website or web application from distributed 
 **Topics**
 + [DDoS protection](#distribution-security-ddos)
 + [WAF and WAF rule groups](#distribution-security-waf)
-+ [Protecting your Lightsail distribution with WAF](#amazon-lightsail-distribution-waf)
++ [Protecting your Lightsail distribution with WAF](amazon-lightsail-distribution-waf.md)
 
 ## DDoS protection
 <a name="distribution-security-ddos"></a>
@@ -23,7 +23,7 @@ Each WAF rule group contains multiple rules that inspect requests for a specific
 + **Managed WAF rule groups** – Predefined WAF rule groups that protect against common categories of web threats. You enable or disable them without configuring any settings.
 + **Custom WAF rule groups** – Advanced, specialized WAF rule groups that protect against account takeover, fraudulent account creation, and malicious bots. These rule groups require specific configuration before you can enable them.
 
-By default, all WAF rule groups are disabled. To enable them, see [Enabling WAF for your distribution](#enable-distribution-waf).
+By default, all WAF rule groups are disabled. To enable them, see [Enabling WAF for your distribution](amazon-lightsail-distribution-waf.md#enable-distribution-waf).
 
 ### Managed WAF rule groups
 <a name="distribution-waf-default-rule-groups"></a>
@@ -55,59 +55,3 @@ The following custom WAF rule groups are available:
 + **Account takeover prevention** – Provides protection against malicious account takeover attempts by inspecting login requests to your login page. It checks login credentials against a database of stolen credentials and blocks clients that send too many suspicious login requests. This rule group is ideal if your website or web application has a login page. It requires that you choose the **Request body type** (**JSON** or **Form encoded**) and provide the **Login path**, **Username field**, and **Password field**. For more information, see [Account takeover prevention (ATP) rule group](https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-atp.html).
 + **Account creation fraud prevention** – Provides protection against fraudulent account creation attempts on your website or web application. It detects bulk account creation attempts and blocks new accounts that use compromised credentials. This rule group is ideal if your website or web application lets visitors create accounts. It requires that you choose the **Request body type** (**JSON** or **Form encoded**) and provide the **Account creation path** and **Registration page path**. For more information, see [Account creation fraud prevention (ACFP) rule group](https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-acfp.html).
 + **Bot control** – Provides protection against automated bots that can consume excess resources, skew business metrics, cause downtime, or perform malicious activities. This rule group is ideal if you want to manage bot traffic to your website or web application. It requires that you choose an inspection level. Choose **Common** to detect self-identifying bots, such as web scrapers, search engines, and automated browsers. Choose **Targeted** to also detect sophisticated bots. The **Targeted** level can show challenges or CAPTCHA puzzles to your visitors. For more information, see [Bot Control rule group](https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-bot.html).
-
-## Protecting your Lightsail distribution with WAF
-<a name="amazon-lightsail-distribution-waf"></a>
-
-The Web Application Firewall (WAF) helps protect your website or web application from common web threats and security vulnerabilities. When you enable WAF for your distribution, it inspects requests before they reach your instance, container service, load balancer, or bucket.
-
-### Prerequisites
-<a name="amazon-lightsail-distribution-waf-prerequisites"></a>
-
-Before you get started, you need to create a Lightsail distribution. For more information, see [Create and configure a distribution](amazon-lightsail-creating-content-delivery-network-distribution.md).
-
-**Note**  
-WAF isn't supported on the USD $2.50/month distribution plan. To use WAF, change your distribution to the USD $10.00/month or USD $35.00/month plan. For more information, see [Web Application Firewall (WAF) by distribution plan](amazon-lightsail-distribution-plans.md#distribution-plans-waf).
-
-### Enabling WAF for your distribution
-<a name="enable-distribution-waf"></a>
-
-Complete the following procedure to enable WAF for your distribution and select the WAF rule groups that you want to use.
-
-**To enable WAF and rule groups**
-
-1. Sign in to the [Lightsail console](https://lightsail.aws.amazon.com/).
-
-1. In the left navigation pane, choose **Networking**.
-
-1. Choose the distribution where you want to enable WAF.
-
-1. Choose the **Security** tab on your distribution's management page.
-
-1. In the **Web Application Firewall (WAF)** section, choose **Enable WAF**. Lightsail doesn't enable any WAF rule groups automatically.
-
-1. In the **WAF rule groups** section, use the toggle in the **Change status** column to enable or disable individual WAF rule groups.
-
-1. (USD $35.00/month distribution plan only) The custom WAF rule groups are **Account takeover prevention**, **Account creation fraud prevention**, and **Bot control**. To use one of these rule groups, choose the edit icon in the **Action** column, configure the required settings, and then enable the rule group. For more information, see [Custom WAF rule groups](#distribution-waf-advanced-rule-groups).
-
-After you enable WAF, you can monitor the requests that your WAF rule groups allow and block. For more information, see [Distribution metrics](amazon-lightsail-viewing-distribution-health-metrics.md#distribution-metrics).
-
-### Disabling WAF for your distribution
-<a name="disable-distribution-waf"></a>
-
-Complete the following procedure to disable WAF for your distribution.
-
-**Important**  
-When you disable WAF, all of your WAF configuration is permanently deleted, including the WAF rule groups that you enabled and the settings of your custom WAF rule groups. This action can't be undone.
-
-**To disable WAF**
-
-1. Sign in to the [Lightsail console](https://lightsail.aws.amazon.com/).
-
-1. In the left navigation pane, choose **Networking**.
-
-1. Choose the distribution where you want to disable WAF.
-
-1. Choose the **Security** tab on your distribution's management page.
-
-1. In the **Web Application Firewall (WAF)** section, choose **Disable WAF**.

@@ -6,6 +6,9 @@ An *origin* is the definitive source of content for your distribution. When you 
 
 You can choose only one origin for each distribution. You can change the origin at any time after you create your distribution. For more information, see [Change the origin of your distribution](amazon-lightsail-changing-distribution-origin.md). Depending on the type of origin resource you choose, your distribution communicates with it using **IPv4-only**, **Dual-stack**, or **IPv6-only**. For more information, see [Origin IP address type](#distribution-origin-ip-address-type).
 
+![Distribution origin selector](https://docs.aws.amazon.com/lightsail/latest/userguide/images/amazon-lightsail-distribution-choose-origin.png)
+
+
 ## Origin protocol policy
 <a name="distribution-origin-protocol-policy"></a>
 
@@ -35,6 +38,8 @@ The origin IP address type setting is only available for instance origins. When 
 
 ## Topics
 <a name="distribution-origins-topics-toc"></a>
-+ [Use distributions with buckets](amazon-lightsail-using-distributions-with-buckets.md)
++ [Use a bucket as a distribution origin](amazon-lightsail-distribution-bucket-origin.md)
+  + [Securely connect your distribution to a bucket](amazon-lightsail-distribution-private-origin-access.md)
+  + [Serve WordPress media files from a bucket](amazon-lightsail-using-distributions-with-buckets.md)
 + [Change the origin of your distribution](amazon-lightsail-changing-distribution-origin.md)
 + [Understand request and response behaviors](amazon-lightsail-distribution-request-and-response.md)

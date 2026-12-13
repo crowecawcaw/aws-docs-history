@@ -20,7 +20,8 @@ When a status check fails, your instance might be unreachable even though its st
 
 1. In the left navigation pane, choose **Instances**.
 
-1. Choose the name of the instance that shows **Status check failed**. On the **Instances** page, each instance card shows the instance state, such as **Running**. When either status check has failed, the card also shows **Status check failed** below the instance state.
+1. Choose the name of the instance that shows **Status check failed**. On the **Instances** page, each instance card shows the instance state, such as **Running**. When either status check has failed, the card also shows **Status check failed** below the instance state, as in the following image.  
+![Two instance cards on the Instances page. Each card shows Running and Status check failed.](https://docs.aws.amazon.com/lightsail/latest/userguide/images/amazon-lightsail-instances-status-check-failed-card.png)
 
 1. On the instance management page, check whether **System status check**, **Instance status check**, or both show **Failed**.
 
@@ -36,7 +37,10 @@ To find when a check started to fail, view the **Status check failures** metrics
 
 A failed system status check means there is a problem with the AWS infrastructure that your instance runs on. Wait for AWS to fix the issue, or fix it yourself by stopping and then starting the instance. Stopping and starting the instance moves it to a new host in most cases.
 
-On the instance management page of an instance with a failed system status check, **Instance state** shows **Running**, **System status check** shows **Failed**, and **Instance status check** shows **Passed**. When you choose the Tips icon next to **System status check**, the **System status checks** popover explains that the check monitors the AWS infrastructure that your instance runs on, and links to this topic with **How to fix status check failures**.
+On the instance management page of an instance with a failed system status check, **Instance state** shows **Running**, **System status check** shows **Failed**, and **Instance status check** shows **Passed**. When you choose the Tips icon next to **System status check**, the **System status checks** popover explains that the check monitors the AWS infrastructure that your instance runs on, and links to this topic with **How to fix status check failures**. The following image shows this page with the popover open.
+
+![Instance management page showing Instance state Running, System status check Failed, and Instance status check Passed, with the System status checks popover open and its How to fix status check failures link.](https://docs.aws.amazon.com/lightsail/latest/userguide/images/amazon-lightsail-system-status-check-failed.png)
+
 
 **Note**  
 Rebooting your instance does not move it to a new host, so a reboot does not fix a failed system status check. You must stop the instance and then start it.
@@ -69,7 +73,10 @@ A failed instance status check means there is a problem inside your instance tha
 + A corrupted file system
 + An incompatible kernel
 
-On the instance management page of an instance with a failed instance status check, **Instance state** shows **Running**, **System status check** shows **Passed**, and **Instance status check** shows **Failed**. When you choose the Tips icon next to **Instance status check**, the **Instance status checks** popover explains that the check monitors the software and network configuration inside your instance, and links to this topic with **How to fix status check failures**.
+On the instance management page of an instance with a failed instance status check, **Instance state** shows **Running**, **System status check** shows **Passed**, and **Instance status check** shows **Failed**. When you choose the Tips icon next to **Instance status check**, the **Instance status checks** popover explains that the check monitors the software and network configuration inside your instance, and links to this topic with **How to fix status check failures**. The following image shows this page with the popover open.
+
+![Instance management page showing Instance state Running, System status check Passed, and Instance status check Failed, with the Instance status checks popover open and its How to fix status check failures link.](https://docs.aws.amazon.com/lightsail/latest/userguide/images/amazon-lightsail-instance-status-check-failed.png)
+
 
 **To find and fix the cause of a failed instance status check**
 

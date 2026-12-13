@@ -1,6 +1,6 @@
 
 
-# Serve media files efficiently with a Lightsail bucket and CDN distribution
+# Serve WordPress media files with a Lightsail bucket and distribution
 
 This tutorial describes the steps required to configure your Amazon Lightsail bucket as the origin of a Lightsail content delivery network (CDN) distribution. It also describes how to configure your WordPress website to upload and store media (such as images and movies files) on your bucket, and deliver media from your distribution. One example of how to do this is with the [WP Offload Media Lite plugin](https://deliciousbrains.com/wp-offload-media/). The following diagram illustrates this configuration.
 
@@ -11,11 +11,11 @@ Storing website media in a Lightsail bucket takes the load off your instance fro
 
 **Contents**
 + [Step 1: Complete the prerequisites](#cdn-bucket-prerequisites)
-+ [Step 2: Attach your WordPress instance to your bucket](#cdn-bucket-modify-bucket-permissions)
++ [Step 2: Attach your bucket to your WordPress instance](#cdn-bucket-modify-bucket-permissions)
 + [Step 3: Create a distribution with a bucket as the origin](#cdn-bucket-create-distribution)
-+ [Step 4: Enable a custom subdomain for your distribution](#cdn-bucket-enable-custom-subdomain)
-+ [Step 5: Install the WP Offload Media Lite plugin on your WordPress website](#cdn-bucket-install-wp-offload-media)
-+ [Step 6: Test the connection between your WordPress website and your Lightsail bucket and distribution](#cdn-bucket-test-connection)
++ [Step 4: Install the WP Offload Media Lite plugin on your WordPress website](#cdn-bucket-install-wp-offload-media)
++ [Step 5: Test the connection between your WordPress website and your Lightsail bucket and distribution](#cdn-bucket-test-connection)
++ [Step 6: (Optional) Choose a domain for your distribution](#cdn-bucket-enable-custom-subdomain)
 
 ## Step 1: Complete the prerequisites
 <a name="cdn-bucket-prerequisites"></a>
@@ -24,7 +24,7 @@ Complete the following prerequisites if you haven't already:
 + Create and configure a WordPress instance in Lightsail, and get the password to sign in to the administration dashboard. This tutorial uses the WordPress blueprint packaged by Lightsail. For more information, see [Launch and configure a WordPress instance in Amazon Lightsail](amazon-lightsail-launch-and-configure-wordpress.md).
 + Create a bucket in the Lightsail object storage service. For more information, see [Creating buckets in Lightsail](amazon-lightsail-creating-buckets.md).
 
-## Step 2: Attach your WordPress instance to your bucket
+## Step 2: Attach your bucket to your WordPress instance
 <a name="cdn-bucket-modify-bucket-permissions"></a>
 
 Complete the following procedure to give your WordPress instance and the WP Offload Media Lite plugin access to your bucket. For more information about bucket permissions, see [Bucket permissions](amazon-lightsail-understanding-bucket-permissions.md).
@@ -45,7 +45,7 @@ Complete the following procedure to give your WordPress instance and the WP Offl
    After a few moments, your WordPress instance is attached to your bucket. This gives your WordPress instance access to manage your bucket and its objects.
 
 **Note**  
-Keep your bucket private (the default). You don't need to make any objects public. In the next step you enable private origin access on the distribution, which securely grants the distribution read access to your private bucket.
+We recommend keeping your bucket set to **All objects are private** (the default). You don't need to make any objects public. In the next step you enable private origin access on the distribution, which securely grants the distribution read access to your private bucket.
 
 ## Step 3: Create a distribution with a bucket as the origin
 <a name="cdn-bucket-create-distribution"></a>
@@ -69,10 +69,10 @@ Complete the following procedure to create a Lightsail distribution and choose y
 **Note**  
 When you choose a bucket as the origin, you can't edit the origin protocol policy, caching behavior, default behavior, or directory and file overrides. The distribution connects to the bucket over HTTPS, and the caching behavior defaults to **Cache everything**. You can change the advanced cache settings after the distribution is created.
 
-1. Turn on **Enable private origin access**. With private origin access enabled, your distribution has secure read access to your private bucket, so you don't need to make any objects public.
+1. Select **Enable private origin access**. With private origin access enabled, your distribution has secure read access to your private bucket, so you don't need to make any objects public.
 
-   The following image shows the **Enable private origin access** toggle turned on.  
-![The Enable private origin access toggle switched to the on position in the distribution's origin settings.](https://docs.aws.amazon.com/lightsail/latest/userguide/images/amazon-lightsail-static-site-private-origin-access.png)
+   The following image shows the **Enable private origin access** check box selected.  
+![The Enable private origin access check box selected in the distribution's origin settings.](https://docs.aws.amazon.com/lightsail/latest/userguide/images/amazon-lightsail-static-site-private-origin-access.png)
 
 1. Choose your distribution plan.
 
@@ -90,23 +90,7 @@ When you choose a bucket as the origin, you can't edit the origin protocol polic
 
    Your distribution is created after a few moments. When your new distribution reaches an **Enabled** state, it is ready to serve and cache objects that are in your bucket.
 
-## Step 4: Enable a custom subdomain for your distribution
-<a name="cdn-bucket-enable-custom-subdomain"></a>
-
-When you create your distribution, it is configured with a default domain that is similar to `123abc.cloudfront.net`. You can specify that default domain as the source of your media files when you configure the WP Offload Media Lite plugin. But we highly recommend that you enable a custom domain for your distribution. The custom domain that you enable for your distribution should be a subdomain of the domain that you're using with your WordPress website. For example, if you're using `mycustomdomain.com` with your WordPress website, then you might choose to use the custom domain `media.mycustomdomain.com` with your distribution. Using the same domain and subdomain combination between your WordPress website and your distribution helps improve the search engine optimization score of your website.
-
-**Did you know?**  
- You can give your Lightsail distribution an HTTPS web address, such as `mysite.amazonlightsail.com`, without registering a domain. Web addresses are free while they are attached, and Lightsail manages their DNS records and SSL/TLS certificates, including renewals. For more information, see [ Lightsail web addresses ](https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-web-addresses.html) . 
-
-Complete the following steps to configure a custom domain for your distribution:
-
-1. Create a Lightsail SSL/TLS certificate for your domain to use it with your distribution. Lightsail distributions require HTTPS, so you must request an SSL/TLS certificate for your domain before you can use it with your distribution. For more information, see [Create SSL/TLS certificates for your distribution](amazon-lightsail-create-a-distribution-certificate.md).
-
-1. Enable custom domains for your distribution to use your domain with your distribution. Enabling custom domains requires that you specify the Lightsail SSL/TLS certificate that you created for your domain. This adds your domain to your distribution and enables HTTPS. For more information, see [Enable custom domains for your distribution](amazon-lightsail-enabling-distribution-custom-domains.md#enable-distribution-custom-domains).
-
-1. Add an alias record to your domain's DNS. After you add the alias record, users who visit your domain are routed through your distribution. For more information, see [Point your domain to a distribution](amazon-lightsail-point-domain-to-distribution.md).
-
-## Step 5: Install the WP Offload Media Lite plugin on your WordPress website
+## Step 4: Install the WP Offload Media Lite plugin on your WordPress website
 <a name="cdn-bucket-install-wp-offload-media"></a>
 
 Complete the following procedure to install the WP Offload Media Lite plugin on your WordPress website. This plugin automatically copies images, videos, documents, and any other media added through WordPress' media uploader to your Lightsail bucket. It can also be configured to serve media from your bucket through your Lightsail distribution. For more information, see [WP Offload Media Lite](https://wordpress.org/plugins/amazon-s3-and-cloudfront/) in the *WordPress website*.
@@ -157,7 +141,7 @@ Complete the following procedure to install the WP Offload Media Lite plugin on 
 
 1. Choose **Save Delivery Provider**.
 
-1. In the **Offload Media Lite Settings** page that appears, turn on **Custom Domain (CNAME)**. Then, enter the domain of your Lightsail distribution into the text box. This could be the default domain of your distribution (for example, `123abc.cloudfront.net`) or the custom domain for your distribution (for example, `media.mycustomdomain.com`), if you enabled it.  
+1. In the **Offload Media Lite Settings** page that appears, turn on **Custom Domain (CNAME)**. Then, enter the default domain of your Lightsail distribution (for example, `123abc.cloudfront.net`) into the text box. If you later give your distribution a web address or a custom domain, you can update this text box with that domain. For more information, see [Step 6: (Optional) Choose a domain for your distribution](#cdn-bucket-enable-custom-subdomain).  
 ![The Turn on Custom Domain (CNAME) option.](https://docs.aws.amazon.com/lightsail/latest/userguide/images/amazon-lightsail-cdn-bucket-offload-media-custom-domain.png)
 
 1. Choose **Save Changes**.
@@ -169,7 +153,7 @@ To return to the **Offload Media Lite Settings** page later, pause on **Settings
 **Note**  
 On a Lightsail bucket, WP Offload Media might show a warning that it can't verify or change the bucket's public-access or object-ownership settings. This is expected: Lightsail manages those settings, and the distribution's private origin access already grants the distribution access. You can continue.
 
-## Step 6: Test the connection between your WordPress website and your Lightsail bucket and distribution
+## Step 5: Test the connection between your WordPress website and your Lightsail bucket and distribution
 <a name="cdn-bucket-test-connection"></a>
 
 Complete the following procedure to upload a media file to your WordPress instance and confirm that it is uploaded to your Lightsail bucket and is served from your distribution.
@@ -194,6 +178,19 @@ Complete the following procedure to upload a media file to your WordPress instan
 
 1. If you go to the **Objects** tab of the Lightsail bucket management page, you should see a **wp-content** folder. This folder is created by the Offload Media Lite plugin, and is used to store your uploaded media files.  
 ![The wp-content folder in a bucket](https://docs.aws.amazon.com/lightsail/latest/userguide/images/amazon-lightsail-bucket-objects-wp-content-folder.png)
+
+## Step 6: (Optional) Choose a domain for your distribution
+<a name="cdn-bucket-enable-custom-subdomain"></a>
+
+This step is optional. Your distribution has a default domain, such as `123abc.cloudfront.net`, that you can keep using as the source of your media files. To serve your media files at a name that's easier to remember, give your distribution one of the following:
++ **A Lightsail web address** – A subdomain of `amazonlightsail.com`, such as `mysite.amazonlightsail.com`. Lightsail creates and manages the DNS records and the SSL/TLS certificate for you. For instructions on attaching a web address, see [Attach a Lightsail web address to your distribution](amazon-lightsail-distribution-web-address.md).
++ **A custom domain** – A domain that you own, such as `media.example.com`. You create an SSL/TLS certificate for the domain and point the domain to your distribution. For instructions on using a custom domain, see [Use a custom domain with your distribution](amazon-lightsail-enabling-distribution-custom-domains.md#distribution-custom-domain).
+
+For more information about how the two options differ, see [Choose a domain for your Lightsail distribution](amazon-lightsail-enabling-distribution-custom-domains.md).
+
+After your distribution uses the new domain, enter that domain in the **Custom Domain (CNAME)** text box on the **Offload Media Lite Settings** page, and then choose **Save Changes**.
+
+To confirm the change, upload a media file and check that the **File URL** field in the file's details panel shows your new domain. For instructions on uploading a media file and viewing its details, see [Step 5: Test the connection between your WordPress website and your Lightsail bucket and distribution](#cdn-bucket-test-connection).
 
 ## Manage buckets and objects
 <a name="connecting-to-distribution-managing-buckets-and-objects"></a>

@@ -70,6 +70,9 @@ Complete the following steps to create a system disk performance metric alarm.
 
 For example, you can configure an alarm for the Disk read operations metric with a threshold of 480,000 operations, a frequency of 2 times, and a duration of 20 minutes.
 
+![The alarm configuration panel showing a Disk read operations alarm with Rule set to Greater than, Threshold set to 480,000, Frequency set to 2, and Duration set to 20 minutes.](https://docs.aws.amazon.com/lightsail/latest/userguide/images/amazon-lightsail-disk-read-operations-alarm-panel.png)
+
+
 Any alarms that you configure for a metric show up on the graph for that metric. Each alarm appears as a line at its threshold, marked with a numbered alarm icon at the right edge of the graph.
 
 The following image shows an example Disk read operations graph over a 1 hour period with two alarms. Each data point is the total number of read operations in a 5-minute period. Alarm 1 is a high-threshold alarm at 50 read operations, shown as a dashed line. Alarm 2 is a low-threshold alarm at 0, which notifies you when there is no read activity. In this example, read operations stay at 0 for most of the hour, then rise to about 40.
@@ -105,6 +108,11 @@ For a high-threshold alarm, use the following settings as a starting point:
 + **Rule** – Greater than
 + **Frequency (times)** – 2
 + **Duration** – 20 minutes
+
+The following image shows a high threshold alarm for the Disk read operations metric with these settings.
+
+![The alarm configuration panel showing a Disk read operations alarm with Rule set to Greater than, Threshold set to 480,000, Frequency set to 2, and Duration set to 20 minutes.](https://docs.aws.amazon.com/lightsail/latest/userguide/images/amazon-lightsail-disk-read-operations-alarm-panel.png)
+
 
 **Note**  
 Disk total read time and disk total write time do not have a limit that depends on your plan. For these metrics, start with the value that the console fills in when you create an alarm, which is greater than 60 seconds. Then adjust the threshold based on your graph.

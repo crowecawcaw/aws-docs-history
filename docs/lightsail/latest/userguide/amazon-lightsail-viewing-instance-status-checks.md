@@ -54,6 +54,11 @@ View the status checks when your instance or its applications are unreachable, t
 
 On the **Instances** page, the card for each instance shows **Status check failed** with the instance state when either status check has failed. The card does not show anything extra when both checks are passing.
 
+The following image shows an instance whose system status check and instance status check have both passed.
+
+![Instance management page showing Instance state Running, System status check Passed, and Instance status check Passed.](https://docs.aws.amazon.com/lightsail/latest/userguide/images/amazon-lightsail-instance-status-checks-passed.png)
+
+
 ## Viewing status check history and getting notified
 <a name="status-check-history"></a>
 

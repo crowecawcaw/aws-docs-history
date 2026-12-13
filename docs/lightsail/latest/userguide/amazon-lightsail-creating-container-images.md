@@ -28,6 +28,9 @@ Before you get started, you must install the software required to create contain
 
 Complete the following procedure to create a Dockerfile, and build a `mystaticwebsite` Docker container image from it. The container image will be for a simple static website hosted on an Apache web server on Ubuntu.
 
+**Important**  
+Amazon Lightsail container services run on the `x86_64` architecture, so you must build your container images for the `linux/amd64` platform. Add the `--platform linux/amd64` option to your `docker build` command to build (and pull base images) for the `linux/amd64` platform.
+
 1. Create a `mystaticwebsite` folder on your local machine where you will store your Dockerfile.
 
 1. Create a Dockerfile in the folder you just created.
@@ -75,10 +78,10 @@ Complete the following procedure to create a Dockerfile, and build a `mystaticwe
 
 1. Open a command prompt or terminal window and change the directory to the folder in which you are storing your Dockerfile.
 
-1. Enter the following command to build your container image using the Dockerfile in the folder. This command builds a new Docker container image named `mystaticwebsite`.
+1. Enter the following command to build your container image using the Dockerfile in the folder. This command builds a new Docker container image named `mystaticwebsite` for the `linux/amd64` platform.
 
    ```
-   docker build -t mystaticwebsite .
+   docker build --platform linux/amd64 -t mystaticwebsite .
    ```
 
    You should see a message that confirms your image was successfully built.
@@ -104,6 +107,8 @@ Complete the following steps to run the new container image you created.
    ```
    docker container run -d -p 8080:80 --name mystaticwebsite mystaticwebsite:latest
    ```
+**Note**  
+When you run this image on an `arm64` machine, Docker might show a warning that the image's platform doesn't match your machine. You can ignore this warning. The container still runs locally through emulation.
 
 1. Enter the following command to view your running containers.
 
