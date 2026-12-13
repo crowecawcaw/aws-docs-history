@@ -358,7 +358,9 @@ The following is a complete IAM policy that grants the necessary permissions to 
 In a cross-account scenario, where the source and destination buckets are owned by different AWS accounts, you can use a KMS key to encrypt object replicas. However, the KMS key owner must grant the source bucket owner permission to use the KMS key. 
 
 **Note**  
-If you need to replicate SSE-KMS data cross-account, then your replication rule must use a [customer managed key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk) from AWS KMS for the destination account. [AWS managed keys](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-managed-cmk) don't allow cross-account use, and therefore can't be used to perform cross-account replication.<a name="cross-acct-kms-key-permission"></a>
+If you need to replicate SSE-KMS data cross-account, then your replication rule must use a [customer managed key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk) from AWS KMS for the destination account. [AWS managed keys](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-managed-cmk) don't allow cross-account use, and therefore can't be used to perform cross-account replication.
+
+<a name="cross-acct-kms-key-permission"></a>
 
 **To grant the source bucket owner permission to use the KMS key (AWS KMS console)**
 

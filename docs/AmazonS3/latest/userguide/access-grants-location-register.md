@@ -63,8 +63,6 @@ Before you can register a specific bucket or prefix, make sure that you do the f
   ```
 
 ------
-
-  Alternatively, for an IAM Identity Center use case, use the following policy which includes a second statement:
 + Create an IAM policy to attach Amazon S3 permissions to the IAM role that you created. See the following example `iam-policy.json` file and replace the `{{user input placeholders}}` with your own information. 
 **Note**  
 If you use server-side encryption with AWS Key Management Service (AWS KMS) keys to encrypt your data, the following example includes the necessary AWS KMS permissions for the IAM role in the policy. If you do not use this feature, you can remove these permissions from your IAM policy. 

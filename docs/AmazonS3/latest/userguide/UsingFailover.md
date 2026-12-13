@@ -4,6 +4,9 @@
 
 This section explains how to manage and use your Amazon S3 Multi-Region Access Points failover controls by using the AWS Management Console. 
 
+**Important**  
+Failover controls only determine which Regions receive traffic. Don't use them to control access to your Amazon S3 data. To manage access, use IAM policies, Multi-Region Access Point policies, and bucket policies. For more information, see [Permissions](MultiRegionAccessPointPermissions.md).
+
 There are two failover controls in the **Failover configuration** section on your Multi-Region Access Point details page in the AWS Management Console: **Edit routing status** and **Failover**. You can use these controls as follows: 
 + **Edit routing status** – You can manually edit the routing statuses of up to 17 AWS Regions in a single request for your Multi-Region Access Point by choosing **Edit routing status**. You can use **Edit routing status** for the following purposes: 
   + To set or edit the routing statuses of one or more Regions in your Multi-Region Access Point
@@ -52,7 +55,7 @@ To initiate failover, at least one AWS Region must be designated as **Active** a
 
    If you are creating a failover configuration for your Multi-Region Access Point or initiating failover, at least one AWS Region must be designated as **Active** and one Region must be designated as **Passive** in your Multi-Region Access Point.
 
-1. Choose **Save routing status**. It takes about 2 minutes for traffic to be redirected.
+1. Choose **Save routing status**. Routing status updates are eventually consistent. It can take up to 2 minutes for traffic to be redirected.
 
 After you submit the routing status of the AWS Regions for your Multi-Region Access Point, you can verify your routing status changes. To verify these changes, go to Amazon CloudWatch at [https://console.aws.amazon.com/cloudwatch/](https://console.aws.amazon.com/cloudwatch/) to monitor the shift of your Amazon S3 data-request traffic (for example, `GET` and `PUT` requests) between active and passive Regions. Any existing connections will not be terminated during failover. Existing connections will continue until they reach a success or failure status.
 
@@ -91,7 +94,7 @@ aws s3control get-multi-region-access-point-routes
 ## Initiating failover
 <a name="InitiatingFailover"></a>
 
-When you initiate failover by choosing **Failover** in the **Failover configuration** section on your Multi-Region Access Point details page, Amazon S3 request traffic automatically gets shifted to an alternate AWS Region. The failover process is completed within 2 minutes. 
+When you initiate failover by choosing **Failover** in the **Failover configuration** section on your Multi-Region Access Point details page, Amazon S3 request traffic automatically gets shifted to an alternate AWS Region. It can take up to 2 minutes for traffic to be redirected. 
 
 You can initiate a failover across any two AWS Regions at one time (of the [17 Regions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPointRestrictions.html) where Multi-Region Access Points are supported). Failover events are then logged in AWS CloudTrail. Upon failover completion, you can monitor Amazon S3 traffic and any traffic routing updates to the new active Region in Amazon CloudWatch.
 
@@ -118,7 +121,7 @@ To initiate failover, at least one AWS Region must be designated as **Active** a
 
 1. Choose **Failover**.
 
-1. In the dialog box, choose **Failover** again to initiate the failover process. During this process, the routing statuses of the two Regions are automatically switched. All new traffic is directed to the Region that becomes active, and traffic stops being directed to the Region that becomes passive. It takes about 2 minutes for traffic to be redirected.
+1. In the dialog box, choose **Failover** again to initiate the failover process. During this process, the routing statuses of the two Regions are automatically switched. All new traffic is directed to the Region that becomes active, and traffic stops being directed to the Region that becomes passive. It can take up to 2 minutes for traffic to be redirected.
 
    After you initiate the failover process, you can verify your traffic changes. To verify these changes, go to Amazon CloudWatch at [https://console.aws.amazon.com/cloudwatch/](https://console.aws.amazon.com/cloudwatch/) to monitor the shift of your Amazon S3 data-request traffic (for example, `GET` and `PUT` requests) between active and passive Regions. Any existing connections will not be terminated during failover. Existing connections will continue until they reach a success or failure status. 
 

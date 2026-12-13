@@ -105,6 +105,13 @@ The following table lists all possible `ExportError` values:
 | PathTooLong | Your file path exceeds the S3 key length limit. See [Unsupported features, limits, and quotas](s3-files-quotas.md) for information on these limits. | 
 | DependencyExportFailed | A parent or a dependency has a non-retryable export failure. Check the status for the parent or any dependencies using getfattr. | 
 | S3ObjectArchived | S3 object is archived (S3 Glacier Flexible Retrieval or S3 Glacier Deep Archive) and cannot be read. Restore the object first using the S3 APIs. | 
+| S3BucketNotFound | The S3 bucket does not exist. For more information, see [Prerequisites for S3 Files](s3-files-prereq-policies.md). | 
+| FileSizeExceedsS3Limit | The file size exceeds the S3 object size limit. Reduce the file size. | 
+| ControlCharacterInPath | The file path contains control characters that S3 does not support. Rename the file or directory to remove the control characters. | 
+| S3InvalidName | S3 does not allow object keys that start with WEB-INF or META-INF at the root of the bucket. | 
+| ObjectAnnotationPresent | The S3 object has object annotations that cannot be preserved during export. Remove the object annotations from the S3 object. | 
+| S3RequestHeaderTooLarge | The S3 request headers (object tags) exceed the S3 header size limit. Reduce the number or size of the object tags. | 
+| NonImportableS3Conflict | An S3 object already exists at the same key and has metadata that S3 Files cannot import. Rename the file, or move the existing S3 object to a different key. | 
 
 S3 Files automatically retries failed exports. `ExportError` is shown only for non-retryable errors.
 

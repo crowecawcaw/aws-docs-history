@@ -4,6 +4,8 @@
 
 After you configure S3 Tables replication, you can monitor replica status to verify what's replicated. You can check replication status in the Amazon S3 console on the source table's **Management** tab, or by using the AWS CLI. For more information, see [Setting up S3 Tables replication](s3-tables-replication-setting-up.md).This topic explains how to monitor replication and understand the different status values that indicate whether replication is completed, in progress, or has failed.
 
+To monitor many replicated tables at once, you can also turn on S3 Tables replication metrics in Amazon CloudWatch. For more information, see [Using S3 Tables replication metrics](s3-tables-replication-metrics.md).
+
 ## Monitoring replication status
 <a name="s3-tables-replication-monitoring-status"></a>
 

@@ -373,9 +373,9 @@ After configuring cross-account access, the user or role in the second account c
 
 Grants for directory users, directory groups, and attributes match values in the session. When you share your S3 Access Grants instance with other accounts, a user in one of those accounts can match a grant if their subject, group name, or attribute value is the same as the identifier in the grant. To allow only users who sign in through sources that you trust, add condition keys to the resource policy of your S3 Access Grants instance. You add the resource policy in Step 2 earlier on this page.
 
-Use two condition keys. `aws:OriginIdentity/Issuer` identifies the identity provider of a user who signs in through IAM federation. For an OIDC provider, the value is your issuer, such as `idp.example.com`. For a SAML provider, the value is the SHA-384 hash of the provider's signing key, which you can get with the IAM `GetSAMLProvider` operation. `aws:IdentityCenterInstanceArn` identifies the AWS IAM Identity Center instance of a user who signs in through IAM Identity Center. You need this second key because sessions for users that you create directly in IAM Identity Center don't include an issuer.
+Use two condition keys. `aws:OriginIdentity/Issuer` identifies the identity provider of a user who signs in through IAM federation. For an OIDC provider, the value is the `iss` claim from the token without `https://`, including any path. For example, for the issuer `https://idp.example.com/oauth2/default`, the value is `idp.example.com/oauth2/default`. For a SAML provider, the value is the SHA-384 hash of the provider's signing key, which you can get with the IAM `GetSAMLProvider` operation. `aws:IdentityCenterInstanceArn` identifies the AWS IAM Identity Center instance of a user who signs in through IAM Identity Center. Sessions from an instance that uses the simplified experience carry the instance ARN as the issuer, so you add the instance ARN to the issuer value. Sessions from an instance that uses the legacy experience carry no issuer, so the policy also checks `aws:IdentityCenterInstanceArn`.
 
-The following example resource policy shares the S3 Access Grants instance in account 111122223333 with account 444455556666. Federated users must come from `idp.example.com`, and IAM Identity Center users must come from instance `ssoins-EXAMPLE`. Requests with no signed-in user, such as requests from IAM roles, include neither key, so the conditions don't limit them. To use this example policy, replace `{{444455556666}}` with the account that you share your instance with, `{{111122223333}}` with your account ID, `{{us-west-2}}` with the Region of your instance, `{{idp.example.com}}` with your issuer, and `{{arn:aws:sso:::instance/ssoins-EXAMPLE}}` with the ARN of your IAM Identity Center instance.
+The following example resource policy shares the S3 Access Grants instance in account 111122223333 with account 444455556666. Federated users must come from `idp.example.com`, and IAM Identity Center users must come from instance `ssoins-EXAMPLE`. Requests with no signed-in user, such as requests from IAM roles, include neither key, so the conditions don't limit them. This is safe because a session without these keys carries no user, so only grants for the IAM role can match it. To use this example policy, replace `{{444455556666}}` with the account that you share your instance with, `{{111122223333}}` with your account ID, `{{us-west-2}}` with the Region of your instance, `{{idp.example.com}}` with your issuer, and `{{arn:aws:sso:::instance/ssoins-EXAMPLE}}` with the ARN of your IAM Identity Center instance. Replace it in both places that it appears.
 
 ```json
 {
@@ -397,7 +397,10 @@ The following example resource policy shares the S3 Access Grants instance in ac
             "Resource": "arn:aws:s3:{{us-west-2}}:{{111122223333}}:access-grants/default",
             "Condition": {
                 "StringEqualsIfExists": {
-                    "aws:OriginIdentity/Issuer": "{{idp.example.com}}",
+                    "aws:OriginIdentity/Issuer": [
+                        "{{idp.example.com}}",
+                        "{{arn:aws:sso:::instance/ssoins-EXAMPLE}}"
+                    ],
                     "aws:IdentityCenterInstanceArn": "{{arn:aws:sso:::instance/ssoins-EXAMPLE}}"
                 }
             }

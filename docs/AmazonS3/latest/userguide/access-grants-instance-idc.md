@@ -2,9 +2,13 @@
 
 # Associate or disassociate your IAM Identity Center instance
 
-Most customers don't need to associate an AWS IAM Identity Center instance with their S3 Access Grants instance. New IAM Identity Center instances use the [simplified experience for trusted identity propagation](https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.html), so they work with S3 Access Grants without any extra setup. With the simplified experience, IAM Identity Center adds the user's identity to each AWS session. Users who sign in through IAM federation don't need an association either. If you have an existing IAM Identity Center instance that isn't opted in yet, associate it with your S3 Access Grants instance until you opt in. For more information, see [S3 Access Grants and corporate directory identities](access-grants-directory-ids.md).
+You don't need to associate an AWS IAM Identity Center instance with your S3 Access Grants instance if it uses the [simplified experience for trusted identity propagation](https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.html), or if your users sign in through IAM federation. With the simplified experience, IAM Identity Center adds the user's identity to each AWS session. IAM Identity Center instances, including new ones, use the legacy experience until you turn on the simplified experience. If your instance uses the legacy experience, choose one of these options.
++ Turn on the simplified experience. You don't need to associate the instance with your S3 Access Grants instance. Application-scoped grants stop matching. To keep access for those users, create grants without an application ARN.
++ Keep the legacy experience, and associate the instance with your S3 Access Grants instance.
 
-If your IAM Identity Center instance is opted in to the simplified experience for trusted identity propagation, you can disassociate it from your S3 Access Grants instance. Your existing grants that use IAM Identity Center user and group IDs continue to match. Application-scoped grants stop matching after the instance is opted in to the simplified experience. Before you disassociate, confirm that your users can still access their data.
+For more information, see [S3 Access Grants and corporate directory identities](access-grants-directory-ids.md).
+
+If your IAM Identity Center instance uses the simplified experience for trusted identity propagation, you can disassociate it from your S3 Access Grants instance. Your existing grants that use IAM Identity Center user and group IDs continue to match. Application-scoped grants stop matching after the instance uses the simplified experience. Before you disassociate, confirm that your users can still access their data.
 
 You can associate an IAM Identity Center instance by using the AWS Command Line Interface (AWS CLI), the Amazon S3 REST API, and the AWS SDKs. You can disassociate an IAM Identity Center instance by using the Amazon S3 console, the AWS CLI, the Amazon S3 REST API, and the AWS SDKs.
 
@@ -25,11 +29,11 @@ In the Amazon S3 console, you can disassociate an IAM Identity Center instance. 
 
 1. On the details page, in the **IAM Identity Center** section, choose **Deregister**. This section appears only if an IAM Identity Center instance is associated with your S3 Access Grants instance.
 **Important**  
-After you deregister an IAM Identity Center instance, its users and groups lose access to S3 data through your grants, unless the instance is opted in to the simplified experience for trusted identity propagation.  
+After you deregister an IAM Identity Center instance, its users and groups lose access to S3 data through your grants, unless the instance uses the simplified experience for trusted identity propagation.  
 Your grants aren't deleted, and grants for IAM users and roles aren't affected.
-Application-scoped grants stop giving access, even if the instance is opted in. To keep access for those users, create grants without an application ARN.
+Application-scoped grants stop giving access, even if the instance uses the simplified experience. To keep access for those users, create grants without an application ARN.
 After you deregister, you can't register an instance again in the Amazon S3 console.
-Before you deregister, confirm that the instance is opted in to the simplified experience so that your users keep access to data.
+Before you deregister, confirm that the instance uses the simplified experience so that your users keep access to data.
 Learn more about the [simplified experience for trusted identity propagation](https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.html).
 
 ## Using the AWS CLI

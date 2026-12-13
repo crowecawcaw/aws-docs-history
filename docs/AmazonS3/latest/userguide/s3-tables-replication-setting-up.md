@@ -90,6 +90,7 @@ Each replication configuration contains:
 + **IAM role** – The role that Amazon S3 assumes to perform replication operations
 + **Rules** – One or more replication rules (limited to 1 rule at launch). Each rule contains:
   + **Destinations** – List of destination table bucket ARNs (up to 5 destinations)
+  + **Metrics** – (Optional) Whether S3 Tables publishes replication metrics to CloudWatch for each destination. Metrics are opt in. For more information, see [Using S3 Tables replication metrics](s3-tables-replication-metrics.md).
   + **Status** – Whether the rule is enabled or disabled
 + **Version token** – A token used to prevent write conflicts when updating configurations
 
@@ -128,6 +129,8 @@ This procedure shows you how to create a table bucket replication configuration 
    1. In the **Table bucket ARN** field, enter the ARN of the destination table bucket. The format is: `arn:aws:s3tables:{{region}}:{{account-id}}:bucket/{{table-bucket-name}}`
 
       Alternatively, choose **Browse S3** to select a table bucket from your account.
+
+   1. (Optional) To publish replication metrics to CloudWatch for this destination, under **Replication metrics**, select **Publish metrics**. For more information, see [Using S3 Tables replication metrics](s3-tables-replication-metrics.md).
 
    1. (Optional) To add additional destinations, choose **Add destination**. You can add up to 4 more table buckets for a total of 5 destinations.
 
@@ -170,6 +173,8 @@ This procedure shows you how to create a table-level replication configuration u
    1. In the **Table bucket ARN** field, enter the ARN of the destination table bucket. The format is: `arn:aws:s3tables:{{region}}:{{account-id}}:bucket/{{table-bucket-name}}`
 
       Alternatively, choose **Browse S3** to select a table bucket from your account.
+
+   1. (Optional) To publish replication metrics to CloudWatch for this destination, under **Replication metrics**, select **Publish metrics**. For more information, see [Using S3 Tables replication metrics](s3-tables-replication-metrics.md).
 
    1. (Optional) To add additional destinations, choose **Add destination**. You can add up to 4 more table buckets for a total of 5 destinations.
 
@@ -449,6 +454,8 @@ If you are replicating to a different AWS account, the destination account must 
 
 You can use the AWS CLI to create a replication configuration at the table bucket-level or the table-level. For more information, see the following procedures.
 
+To publish replication metrics to CloudWatch for a destination, add a `metrics` element with `status` set to `enabled`, as shown in the following examples. For more information, see [Using S3 Tables replication metrics](s3-tables-replication-metrics.md).
+
 #### Create a bucket-level replication configuration
 <a name="s3-tables-replication-bucket-level-cli"></a>
 
@@ -464,7 +471,8 @@ Use this approach to replicate all tables in a bucket.
        {
          "destinations": [
            {
-             "destinationTableBucketARN": "arn:aws:s3tables:{{us-west-2}}:{{111122223333}}:bucket/{{amzn-s3-demo-table-bucket-dr}}"
+             "destinationTableBucketARN": "arn:aws:s3tables:{{us-west-2}}:{{111122223333}}:bucket/{{amzn-s3-demo-table-bucket-dr}}",
+             "metrics": { "status": "enabled" }
            }
          ]
        }
@@ -480,13 +488,16 @@ Use this approach to replicate all tables in a bucket.
        {
          "destinations": [
            {
-             "destinationTableBucketARN": "arn:aws:s3tables:{{us-west-2}}:{{111122223333}}:bucket/{{{{amzn-s3-demo-table-bucket}}-dr}}"
+             "destinationTableBucketARN": "arn:aws:s3tables:{{us-west-2}}:{{111122223333}}:bucket/{{{{amzn-s3-demo-table-bucket}}-dr}}",
+             "metrics": { "status": "enabled" }
            },
            {
-             "destinationTableBucketARN": "arn:aws:s3tables:{{eu-west-1}}:{{111122223333}}:bucket/{{{{amzn-s3-demo-table-bucket}}-eu}}"
+             "destinationTableBucketARN": "arn:aws:s3tables:{{eu-west-1}}:{{111122223333}}:bucket/{{{{amzn-s3-demo-table-bucket}}-eu}}",
+             "metrics": { "status": "enabled" }
            },
            {
-             "destinationTableBucketARN": "arn:aws:s3tables:{{ap-south-1}}:{{111122223333}}:bucket/{{{{amzn-s3-demo-table-bucket}}-apac}}"
+             "destinationTableBucketARN": "arn:aws:s3tables:{{ap-south-1}}:{{111122223333}}:bucket/{{{{amzn-s3-demo-table-bucket}}-apac}}",
+             "metrics": { "status": "enabled" }
            }
          ]
        }
@@ -502,7 +513,8 @@ Use this approach to replicate all tables in a bucket.
        {
          "destinations": [
            {
-             "destinationTableBucketARN": "arn:aws:s3tables:{{us-east-1}}:{{444455556666}}:bucket/{{{{amzn-s3-demo-table-bucket}}-partner}}"
+             "destinationTableBucketARN": "arn:aws:s3tables:{{us-east-1}}:{{444455556666}}:bucket/{{{{amzn-s3-demo-table-bucket}}-partner}}",
+             "metrics": { "status": "enabled" }
            }
          ]
        }
@@ -542,7 +554,8 @@ Use this approach to replicate specific tables or to override bucket-level repli
        {
          "destinations": [
            {
-             "destinationTableBucketARN": "arn:aws:s3tables:{{us-west-2}}:{{111122223333}}:bucket/{{{{amzn-s3-demo-table-bucket-}}analytics-bucket}}"
+             "destinationTableBucketARN": "arn:aws:s3tables:{{us-west-2}}:{{111122223333}}:bucket/{{{{amzn-s3-demo-table-bucket-}}analytics-bucket}}",
+             "metrics": { "status": "enabled" }
            }
          ]
        }
@@ -558,10 +571,12 @@ Use this approach to replicate specific tables or to override bucket-level repli
        {
          "destinations": [
            {
-             "destinationTableBucketARN": "arn:aws:s3tables:{{us-west-2}}:{{111122223333}}:bucket/{{{{amzn-s3-demo-table-bucket-}}dr}}"
+             "destinationTableBucketARN": "arn:aws:s3tables:{{us-west-2}}:{{111122223333}}:bucket/{{{{amzn-s3-demo-table-bucket-}}dr}}",
+             "metrics": { "status": "enabled" }
            },
            {
-             "destinationTableBucketARN": "arn:aws:s3tables:{{eu-west-1}}:{{111122223333}}:bucket/{{{{amzn-s3-demo-table-bucket}}-eu}}"
+             "destinationTableBucketARN": "arn:aws:s3tables:{{eu-west-1}}:{{111122223333}}:bucket/{{{{amzn-s3-demo-table-bucket}}-eu}}",
+             "metrics": { "status": "enabled" }
            }
          ]
        }

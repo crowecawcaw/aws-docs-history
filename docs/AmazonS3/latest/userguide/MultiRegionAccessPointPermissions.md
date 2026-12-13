@@ -12,6 +12,9 @@ Each Multi-Region Access Point can also enforce a customized access policy that 
 **Note**  
 For same account requests, only the underlying IAM policy, which grants the appropriate access, is required.
 
+**Important**  
+Amazon S3 evaluates only the bucket policy of the bucket that the Multi-Region Access Point routes the request to. The policies on the other buckets in the Multi-Region Access Point don't apply to that request. For example, a `Deny` statement in one bucket's policy doesn't block a request that the Multi-Region Access Point routes to a different bucket.
+
 You can configure any Multi-Region Access Point policy to accept requests only from specific IAM users or groups. For an example of how to do this, see Example 2 in [Multi-Region Access Point policy examples](#MultiRegionAccessPointPolicyExamples). To restrict Amazon S3 data access to a private network, you can configure the Multi-Region Access Point policy to accept requests only from a virtual private cloud (VPC).
 
 For example, suppose that you make a `GetObject` request through a Multi-Region Access Point by using a user called `AppDataReader` in your AWS account. To help ensure that the request won't be denied, the `AppDataReader` user must be granted the `s3:GetObject` permission by the Multi-Region Access Point and by each bucket underlying the Multi-Region Access Point. `AppDataReader` won't be able to retrieve data from any bucket that doesn't grant this permission.

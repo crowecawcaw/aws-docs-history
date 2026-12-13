@@ -6,6 +6,8 @@ Amazon S3 Vectors is integrated with AWS CloudTrail, a service that provides a r
 
 To learn more about CloudTrail, see the [CloudTrail User Guide](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/).
 
+You can also use server access logging to record the requests that are made to your vector buckets and deliver the log records to an Amazon S3 general purpose bucket. For more information, see [Logging requests with server access logging for S3 Vectors](s3-vectors-server-logs.md).
+
 ## S3 Vectors information in CloudTrail
 <a name="s3-vectors-logging-information"></a>
 
@@ -35,6 +37,8 @@ For S3 Vectors, CloudTrail logs the following management events:
 + [PutVectorBucketPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_PutVectorBucketPolicy.html)
 + [GetVectorBucketPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_GetVectorBucketPolicy.html)
 + [DeleteVectorBucketPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_DeleteVectorBucketPolicy.html)
++ [PutVectorBucketLogging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_PutVectorBucketLogging.html)
++ [GetVectorBucketLogging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_GetVectorBucketLogging.html)
 + [CreateIndex](https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_CreateIndex.html)
 + [DeleteIndex](https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_DeleteIndex.html)
 + [GetIndex](https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_GetIndex.html)

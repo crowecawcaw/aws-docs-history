@@ -220,7 +220,9 @@ Mountpoint is available directly in the Amazon Linux 2023 repository since AL202
    ```
 
 ## Verifying the signature of the Mountpoint for Amazon S3 package
-<a name="mountpoint-install-verify"></a><a name="verify"></a>
+<a name="mountpoint-install-verify"></a>
+
+<a name="verify"></a>
 
 1. Install GnuPG (the `gpg` command). It is required to verify the authenticity and integrity of a downloaded Mountpoint for Amazon S3 package. GnuPG is installed by default on Amazon Linux Amazon Machine Images (AMIs). After you installGnuPG, proceed to step 2. 
 

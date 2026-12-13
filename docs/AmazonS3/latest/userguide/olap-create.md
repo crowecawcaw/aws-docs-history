@@ -93,7 +93,9 @@ To use the following commands, replace the `{{user input placeholders}}` with yo
      LambdaFunctionRuntime={{Lambda function runtime}} --capabilities {{capability_IAM}}
    ```
 
-You can configure this AWS CloudFormation template to invoke Lambda for `GET`, `HEAD`, and `LIST` API operations. For more information about modifying the template's default configuration, see [Automate S3 Object Lambda setup with a CloudFormation template](olap-using-cfn-template.md).<a name="olap-create-cli-specific"></a>
+You can configure this AWS CloudFormation template to invoke Lambda for `GET`, `HEAD`, and `LIST` API operations. For more information about modifying the template's default configuration, see [Automate S3 Object Lambda setup with a CloudFormation template](olap-using-cfn-template.md).
+
+<a name="olap-create-cli-specific"></a>
 
 **To create an Object Lambda Access Point by using the AWS CLI**
 **Note**  

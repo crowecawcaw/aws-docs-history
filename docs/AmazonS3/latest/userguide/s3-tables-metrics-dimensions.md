@@ -74,6 +74,20 @@ The `AWS/S3/Tables` namespace includes the following PutRows metric. You can fil
 | --- | --- | --- | --- | --- | 
 | PutRowsCommitBlocked | Reports a value of 1 while S3 Tables can't commit the rows that PutRows accepted for a channel, because of an issue that you can fix, such as a disabled or revoked AWS KMS key. No data is reported while commits succeed. To find the cause, call GetChannel. | Count | Sum | 1-minute | 
 
+## Replication metrics for tables and table buckets in CloudWatch
+<a name="s3-tables-replication-metrics-cw"></a>
+
+The `AWS/S3/Tables` namespace includes the following replication metrics, which are billed at the same rate as CloudWatch custom metrics. You turn on these metrics for each destination in your replication configuration. You can filter them by source Region, table bucket, namespace, or table, and by destination table bucket, Region, or account. For more information, see [Using S3 Tables replication metrics](s3-tables-replication-metrics.md).
+
+
+**Replication metrics**  
+
+| Metric Name | Description | Units | Statistics | Granularity | 
+| --- | --- | --- | --- | --- | 
+| TableReplicationLatency | The maximum number of seconds that a replica table is behind its source table, measured as the age of the oldest table update that hasn't replicated yet. | Seconds | Maximum | 1-minute | 
+| TableUpdatesPendingReplication | The number of source table updates that haven't replicated to the replica table yet. | Count | Maximum, Sum | 1-minute | 
+| TableReplicationFailed | Whether table updates replicated successfully to the destination. For each table and destination, the value is 1 when table updates fail to replicate, and 0 when they replicate successfully. | Count | Sum | 1-minute | 
+
 ## S3 Tables dimensions in CloudWatch
 <a name="s3-tables-dimensions"></a>
 
@@ -88,3 +102,7 @@ The following dimensions are used to filter S3 Tables metrics.
 | Namespace | The namespace within the table bucket that contains one or more tables | my-department | 
 | TableName | The name of a specific table within a namespace | transactions | 
 | ChannelId | The PutRows channel for a table. Used only by PutRows metrics. | default | 
+| DestinationTableBucketName | The name of the destination table bucket for a replication metric. Used only with replication metrics. | my-replica-table-bucket | 
+| SourceRegion | The AWS Region of the source table bucket for a replication metric. Used only with replication metrics. | us-east-1 | 
+| DestinationRegion | The AWS Region of the destination table bucket for a replication metric. Used only with replication metrics. | us-west-2 | 
+| DestinationAccount | The AWS account ID that owns the destination table bucket for a replication metric. Used only with replication metrics. | 111122223333 | 
