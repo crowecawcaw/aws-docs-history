@@ -17,17 +17,21 @@ The following Amazon Web Services (AWS) services are used by AWS ParallelCluster
 + [Amazon DynamoDB](#amazon-dynamodb-v3)
 + [Amazon Elastic Block Store](#amazon-elastic-block-store-ebs-v3)
 + [Amazon Elastic Compute Cloud](#amazon-ec2-v3)
++ [Amazon EC2 Auto Scaling](#amazon-ec2-auto-scaling-v3)
++ [Elastic Load Balancing](#elastic-load-balancing-v3)
 + [Amazon Elastic Container Registry](#amazon-elastic-container-registry-ecr-v3)
 + [Amazon EFS](#amazon-efs-v3)
 + [Amazon FSx for Lustre](#amazon-fsx-for-lustre-v3)
 + [Amazon FSx for NetApp ONTAP](#amazon-fsx-ontap-v3)
 + [Amazon FSx for OpenZFS](#amazon-fsx-openzfs-v3)
 + [AWS Identity and Access Management](#aws-identity-and-access-management-iam-v3)
++ [AWS Key Management Service](#aws-kms-v3)
 + [AWS Lambda](#aws-lambda-v3)
 + [Amazon RDS](#aws-rds-v3)
 + [Amazon Route 53](#amazon-route-53-v3)
 + [Amazon Simple Notification Service](#aws-sns-v3)
 + [Amazon Simple Storage Service](#amazon-s3-v3)
++ [AWS Secrets Manager](#aws-secrets-manager-v3)
 + [Amazon VPC](#amazon-vpc-v3)
 + [Elastic Fabric Adapter](#aws-efa-v3)
 + [EC2 Image Builder](#aws-image-builder-v3)
@@ -47,7 +51,7 @@ For more information about Amazon API Gateway, see [ https://aws.amazon.com/api-
 
 AWS Batch is an AWS managed job scheduler service. It dynamically provisions the optimal quantity and type of compute resources (for example, CPU or memory-optimized instances) in AWS Batch clusters. These resources are provisioned based on the specific requirements of your batch jobs, including volume requirements. With AWS Batch, you don't need to install or manage additional batch computing software or server clusters to run your jobs effectively.
 
-AWS Batch is used only with AWS Batch clusters.
+AWS ParallelCluster uses AWS Batch only with AWS Batch clusters. Starting with AWS ParallelCluster version 3.16.0, AWS Batch as a scheduler is no longer supported.
 
 For more information about AWS Batch, see [https://aws.amazon.com/batch/](https://aws.amazon.com/batch/) and [https://docs.aws.amazon.com/batch/](https://docs.aws.amazon.com/batch/).
 
@@ -61,7 +65,7 @@ For more information about CloudFormation, see [ https://aws.amazon.com/cloudfor
 ## Amazon CloudWatch
 <a name="amazon-cloudwatch-v3"></a>
 
-Amazon CloudWatch (CloudWatch) is a monitoring and observability service that provides you with data and actionable insights. These insights can be used to monitor your applications, respond to performance changes and service exceptions, and optimize resource utilization. In AWS ParallelCluster, CloudWatch is used for a dashboard, to monitor and log Docker image build steps and the output of the AWS Batch jobs.
+Amazon CloudWatch (CloudWatch) is a monitoring and observability service that provides you with data and actionable insights. These insights can be used to monitor your applications, respond to performance changes and service exceptions, and optimize resource utilization. AWS ParallelCluster uses CloudWatch for the cluster dashboard, for cluster metrics, and for alarms that monitor the health of the head node.
 
 Before AWS ParallelCluster version 2.10.0, CloudWatch was used only with AWS Batch clusters.
 
@@ -70,7 +74,7 @@ For more information about CloudWatch, see [ https://aws.amazon.com/cloudwatch/]
 ## Amazon CloudWatch Events
 <a name="amazon-cloudwatch-events-v3"></a>
 
-Amazon CloudWatch Events (CloudWatch Events) delivers a near real-time stream of system events that describe changes in Amazon Web Services (AWS) resources. Using simple rules that you can quickly set up, you can match events and route them to one or more target functions or streams. In AWS ParallelCluster, CloudWatch Events is used for AWS Batch jobs.
+Amazon CloudWatch Events (CloudWatch Events) delivers a near real-time stream of system events that describe changes in Amazon Web Services (AWS) resources. Using simple rules that you can quickly set up, you can match events and route them to one or more target functions or streams. AWS ParallelCluster uses CloudWatch Events to monitor AWS Batch jobs.
 
 For more information about CloudWatch Events, see [https://docs.aws.amazon.com//eventbridge/latest/userguide/eb-cwe-now-eb](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-cwe-now-eb.html).
 
@@ -88,7 +92,7 @@ For more information, see [Integration with Amazon CloudWatch Logs](cloudwatch-l
 
 AWS CodeBuild (CodeBuild) is an AWS managed continuous integration service that compiles source code, runs tests, and produces software packages that are ready to deploy. In AWS ParallelCluster, CodeBuild is used to automatically and transparently build Docker images when clusters are created.
 
-CodeBuild is used only with AWS Batch clusters.
+AWS ParallelCluster uses CodeBuild only with AWS Batch clusters.
 
 For more information about CodeBuild, see [https://aws.amazon.com/codebuild/](https://aws.amazon.com/codebuild/) and [https://docs.aws.amazon.com/codebuild/](https://docs.aws.amazon.com/codebuild/).
 
@@ -96,8 +100,6 @@ For more information about CodeBuild, see [https://aws.amazon.com/codebuild/](ht
 <a name="amazon-dynamodb-v3"></a>
 
 Amazon DynamoDB (DynamoDB) is a fast and flexible NoSQL database service. It is used to store the minimal state information of the cluster. The head node tracks provisioned instances in a DynamoDB table.
-
-DynamoDB is not used with AWS Batch clusters.
 
 For more information about DynamoDB, see [https://aws.amazon.com/dynamodb/](https://aws.amazon.com/dynamodb/) and [https://docs.aws.amazon.com/dynamodb/](https://docs.aws.amazon.com/dynamodb/).
 
@@ -111,16 +113,30 @@ For more information about Amazon EBS, see [https://aws.amazon.com/ebs/](https:/
 ## Amazon Elastic Compute Cloud
 <a name="amazon-ec2-v3"></a>
 
-Amazon Elastic Compute Cloud (Amazon EC2 ) provides the computing capacity for AWS ParallelCluster. The head and compute nodes are Amazon EC2 instances. Any instance type that supports hardware virtual machine (HVM) can be selected. The head and compute nodes can be different instance types. Moreover, if multiple queues are used, some or all of compute nodes can also be launched as a Spot Instance. Instance store volumes found on the instances are mounted as striped Logical Volume Manager (LVM) volumes.
+Amazon Elastic Compute Cloud (Amazon EC2 ) provides the computing capacity for AWS ParallelCluster. The head and compute nodes are Amazon EC2 instances. Any instance type that supports hardware virtual machine (HVM) can be selected. The head and compute nodes can be different instance types. You can launch the compute nodes in each queue as On-Demand Instances or Spot Instances. Instance store volumes found on the instances are mounted as striped Logical Volume Manager (LVM) volumes.
 
 For more information about Amazon EC2 , see [https://aws.amazon.com/ec2/](https://aws.amazon.com/ec2/) and [https://docs.aws.amazon.com/ec2/](https://docs.aws.amazon.com/ec2/).
+
+## Amazon EC2 Auto Scaling
+<a name="amazon-ec2-auto-scaling-v3"></a>
+
+With Amazon EC2 Auto Scaling, you can maintain application availability and automatically add or remove Amazon EC2 instances. AWS ParallelCluster uses Amazon EC2 Auto Scaling to manage the login nodes of the cluster. For more information, see [Login nodes provisioned by AWS ParallelCluster](login-nodes-v3.md).
+
+For more information about Amazon EC2 Auto Scaling, see [https://aws.amazon.com/ec2/autoscaling/](https://aws.amazon.com/ec2/autoscaling/) and [https://docs.aws.amazon.com/autoscaling/](https://docs.aws.amazon.com/autoscaling/).
+
+## Elastic Load Balancing
+<a name="elastic-load-balancing-v3"></a>
+
+With Elastic Load Balancing, you can distribute incoming traffic across multiple targets. AWS ParallelCluster uses a Network Load Balancer to distribute SSH connections across the login nodes of the cluster.
+
+For more information about Elastic Load Balancing, see [https://aws.amazon.com/elasticloadbalancing/](https://aws.amazon.com/elasticloadbalancing/) and [https://docs.aws.amazon.com/elasticloadbalancing/](https://docs.aws.amazon.com/elasticloadbalancing/).
 
 ## Amazon Elastic Container Registry
 <a name="amazon-elastic-container-registry-ecr-v3"></a>
 
 Amazon Elastic Container Registry (Amazon ECR) is a fully managed Docker container registry that makes it easy to store, manage, and deploy Docker container images. In AWS ParallelCluster, Amazon ECR stores the Docker images that are built when clusters are created. The Docker images are then used by AWS Batch to run the containers for the submitted jobs.
 
-Amazon ECR is used only with AWS Batch clusters.
+AWS ParallelCluster uses Amazon ECR only with AWS Batch clusters.
 
 For more information, see [https://aws.amazon.com/ecr/](https://aws.amazon.com/ecr/) and [https://docs.aws.amazon.com/ecr/](https://docs.aws.amazon.com/ecr/).
 
@@ -157,14 +173,21 @@ For more information about FSx for OpenZFS, see [https://aws.amazon.com/fsx/open
 
 AWS Identity and Access Management (IAM) is used within AWS ParallelCluster to provide a least privileged IAM role for Amazon EC2 for the instance that is specific to each individual cluster. AWS ParallelCluster instances are given access only to the specific API calls that are required to deploy and manage the cluster.
 
-With AWS Batch clusters, IAM roles are also created for the components that are involved with the Docker image building process when clusters are created. These components include the Lambda functions that are allowed to add and delete Docker images to and from the Amazon ECR repository. They also include the functions allowed to delete the Amazon S3 bucket that is created for the cluster and CodeBuild project. There are also roles for AWS Batch resources, instances, and jobs.
+When you create a cluster that uses AWS Batch, AWS ParallelCluster also creates IAM roles for the components that build Docker images. These components include the Lambda functions that can add and delete Docker images in the Amazon ECR repository, and the functions that can delete the Amazon S3 bucket and CodeBuild project created for the cluster. There are also roles for AWS Batch resources, instances, and jobs.
 
 For more information about IAM, see [https://aws.amazon.com/iam/](https://aws.amazon.com/iam/) and [https://docs.aws.amazon.com/iam/](https://docs.aws.amazon.com/iam/).
+
+## AWS Key Management Service
+<a name="aws-kms-v3"></a>
+
+AWS Key Management Service (AWS KMS) is a managed service to create and control the keys used to encrypt your data. AWS ParallelCluster uses the AWS KMS keys that you specify to encrypt Amazon EBS volumes, shared file systems, and the images that it builds.
+
+For more information about AWS KMS, see [https://aws.amazon.com/kms/](https://aws.amazon.com/kms/) and [https://docs.aws.amazon.com/kms/](https://docs.aws.amazon.com/kms/).
 
 ## AWS Lambda
 <a name="aws-lambda-v3"></a>
 
-AWS Lambda (Lambda) runs the functions that orchestrate the creation of Docker images. Lambda also manages the cleanup of custom cluster resources, such as Docker images stored in the Amazon ECR repository and on Amazon S3.
+AWS Lambda (Lambda) runs the functions that host the AWS ParallelCluster API and that clean up cluster and image resources, such as the Route 53 DNS records of the cluster and the resources that the image build process creates.
 
 For more information about Lambda, see [https://aws.amazon.com/lambda/](https://aws.amazon.com/lambda/) and [https://docs.aws.amazon.com/lambda/](https://docs.aws.amazon.com/lambda/).
 
@@ -173,7 +196,7 @@ For more information about Lambda, see [https://aws.amazon.com/lambda/](https://
 
 Amazon Relational Database Service (Amazon RDS) is a web service that makes it easier to set up, operate, and scale a relational database in the AWS Cloud.
 
-AWS ParallelCluster uses Amazon RDS for AWS Batch and Slurm.
+AWS ParallelCluster can use an Amazon RDS database that you provide to store Slurm accounting data.
 
 For more information about Amazon RDS, see [https://aws.amazon.com/rds/](https://aws.amazon.com/rds/) and [https://docs.aws.amazon.com/rds/](https://docs.aws.amazon.com/rds).
 
@@ -187,9 +210,9 @@ For more information about Route 53, see [https://aws.amazon.com/route53/](http
 ## Amazon Simple Notification Service
 <a name="aws-sns-v3"></a>
 
- (Amazon SNS) is a managed service that provides message delivery from publishers to subscribers (also known as producers and consumers).
+Amazon Simple Notification Service (Amazon SNS) is a managed service that provides message delivery from publishers to subscribers (also known as producers and consumers).
 
-AWS ParallelCluster uses Amazon SNS for API hosting.
+AWS ParallelCluster uses Amazon SNS to receive notifications from Image Builder when an image build completes.
 
 For more information about Amazon SNS, see [https://aws.amazon.com/sns/](https://aws.amazon.com/sns/) and [https://docs.aws.amazon.com/sns/](https://docs.aws.amazon.com/sns/).
 
@@ -203,6 +226,13 @@ AWS ParallelCluster also creates an Amazon S3 bucket in your AWS account to stor
 When you use AWS Batch cluster, an Amazon S3 bucket in your account is used for storing related data. For example, the bucket stores artifacts created when a Docker image and scripts are created from submitted jobs.
 
 For more information, see [https://aws.amazon.com/s3/](https://aws.amazon.com/s3/) and [https://docs.aws.amazon.com/s3/](https://docs.aws.amazon.com/s3/).
+
+## AWS Secrets Manager
+<a name="aws-secrets-manager-v3"></a>
+
+AWS Secrets Manager helps you manage, retrieve, and rotate credentials and other secrets. AWS ParallelCluster reads from Secrets Manager the secrets that you specify in the cluster configuration, such as the password of the [`DirectoryService` section](DirectoryService-v3.md) user, the password of the Slurm accounting [`Database`](Scheduling-v3.md#Scheduling-v3-SlurmSettings-Database), and the custom Slurm munge key.
+
+For more information about Secrets Manager, see [https://aws.amazon.com/secrets-manager/](https://aws.amazon.com/secrets-manager/) and [https://docs.aws.amazon.com/secretsmanager/](https://docs.aws.amazon.com/secretsmanager/).
 
 ## Amazon VPC
 <a name="amazon-vpc-v3"></a>

@@ -26,14 +26,14 @@ In the cluster configuration, you can customize Slurm configuration parameters b
 ## Deny-listed Slurm configuration parameters for `CustomSlurmSettings`
 <a name="slurm-configuration-denylists-v3"></a>
 
-The following tables list the parameters with the AWS ParallelCluster versions that deny their use, starting with version 3.6.0. `CustomSlurmSettings` isn't supported for AWS ParallelCluster versions earlier than version 3.6.0.
+The following tables list the parameters with the AWS ParallelCluster versions that deny their use, starting with version 3.6.0. `CustomSlurmSettings` isn't supported for AWS ParallelCluster versions earlier than version 3.6.0. A single version means that the parameter is deny-listed in that version and later versions. A version range means that the parameter is deny-listed only in the versions within that range.
 
 
 **Deny-listed parameters at cluster level:**  
 
 | Slurm parameter | Deny-listed in AWS ParallelCluster versions | 
 | --- | --- | 
-| CommunicationParameters | 3.6.0 | 
+| CommunicationParameters | 3.6.0–3.8.x | 
 | Epilog | 3.6.0 | 
 | GresTypes | 3.6.0 | 
 | LaunchParameters | 3.6.0 | 
@@ -70,6 +70,7 @@ The following tables list the parameters with the AWS ParallelCluster versions t
 | Slurm parameter | Deny-listed in AWS ParallelCluster versions | 
 | --- | --- | 
 | Nodes | 3.6.0 | 
+| OverSubscribe | 3.7.0 | 
 | PartitionName | 3.6.0 | 
 | ResumeTimeout | 3.6.0 | 
 | State | 3.6.0 | 
@@ -78,12 +79,13 @@ The following tables list the parameters with the AWS ParallelCluster versions t
 
 **Deny-listed parameters at the compute resource (node) level for compute resource managed by AWS ParallelCluster:**  
 
-| Slurm parameter | Deny-listed in AWS ParallelCluster version and later versions | 
+| Slurm parameter | Deny-listed in AWS ParallelCluster versions | 
 | --- | --- | 
 | CPUs | 3.6.0 | 
-| Features | 3.6.0 | 
+| Features | 3.6.0–3.14.x | 
 | Gres | 3.6.0 | 
 | NodeAddr | 3.6.0 | 
 | NodeHostname | 3.6.0 | 
 | NodeName | 3.6.0 | 
+| State | 3.6.0 | 
 | Weight | 3.7.0 | 

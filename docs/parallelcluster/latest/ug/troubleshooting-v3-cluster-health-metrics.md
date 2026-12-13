@@ -72,7 +72,7 @@ If you see a non-zero value in the `Instance Provisioning Errors` graph, then it
 
   For more information about troubleshooting unhealthy nodes, see [**Troubleshooting unexpected node replacements and terminations**](troubleshooting-v3-scaling-issues.md#troubleshooting-v3-unexpected-node-replacements-and-terminations).
 
-### Seeing `InstanceBootstrapTimeoutError`
+### `InstanceBootstrapTimeoutErrors`
 <a name="troubleshooting-v3-cluster-health-metrics-bootstrap-timeout"></a>
 + **What happened?**
 

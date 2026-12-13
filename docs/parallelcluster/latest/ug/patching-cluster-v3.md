@@ -68,6 +68,9 @@ The head node is a static instance, so you patch it in place and then reboot it.
 
 Apply all available OS updates with the node's package manager, using the commands for the node's operating system. These commands are used both when building a patched AMI ([Step 1: Build a patched AMI](#patching-cluster-build-ami-v3)) and when patching the head node ([Step 3: Patch the head node](#patching-cluster-head-node-v3)).
 
+**Kernel upgrades**  
+You aren't guaranteed compatibility with kernel versions later than the ones in the official AWS ParallelCluster AMIs. Test the patched AMI before you update the cluster. For more information about kernel upgrades, see [Kernel upgrades](custom-ami-v3.md#custom-ami-kernel-upgrades-v3) in [Other considerations](custom-ami-v3.md#custom-ami-other-v3).
+
 **Kernel compatibility with the Lustre client**  
 Upgrading the kernel past the newest version that the FSx for Lustre client supports breaks FSx mounts after the reboot.  
 To prevent this, cap the kernel at the newest version the Lustre client supports. The commands below assume that version; set `kernel_cap` to the newest kernel your Lustre client supports. Amazon Linux 2023 ships the Lustre module in-tree with the kernel, so no cap is needed.   

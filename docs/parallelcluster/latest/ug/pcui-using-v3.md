@@ -26,6 +26,12 @@ To install the PCUI and get started, see [Installing the PCUI](install-pcui-v3.m
 **Consider the following when using the PCUI to create and manage your clusters:**
 + You can only create and edit clusters or build images with the same AWS ParallelCluster version that was used to create the PCUI. Earlier version clusters or images can only be viewed. If you manage multiple versions of clusters and images, we recommend that you create an PCUI instance to support each version.
 + The PCUI is designed to mirror the `pcluster` CLI functionality. There are some differences. If you align with the step-by-step guidance, then you are using all of the supported features. Before deployment, you have the option to edit the cluster or image configuration manually. If you do this, we recommend that you validate the configuration by choosing **Dry run** to verify that your edits are fully supported.
++ You can use the **DCV** action in the **Clusters** view only if all of the following are true:
+  + You enabled Amazon DCV on the head node ([HeadNode / Dcv / Enabled](HeadNode-v3.md#yaml-HeadNode-Dcv-Enabled)).
+  + The head node has a public IP address.
+  + You aren't deleting the cluster.
+
+  If the head node has only a private IP address, you can't use the **DCV** action, even if you access the PCUI from the same private network. In this case, connect to the head node with the [pcluster dcv-connect](pcluster.dcv-connect-v3.md) command from a host that can reach the head node private IP address.
 
 **Note**  
 PCUI doesn't support AWS Batch.

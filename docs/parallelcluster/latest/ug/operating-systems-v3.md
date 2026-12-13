@@ -27,6 +27,8 @@ AWS ParallelCluster 3.8.0 supports Rocky Linux 8, but pre-built Rocky Linux 8 AM
 
 To build your custom AMI from a base Rocky Linux 8 AMI, you can consider subscribing to the [ Rocky Linux 8 AMIs](https://aws.amazon.com/marketplace/seller-profile?id=01538adc-2664-49d5-b926-3381dffce12d) available on the AWS [ Marketplace](https://aws.amazon.com/marketplace). Make sure to review the pricing and subscription costs for Rocky Linux 8 AMIs on the AWS Marketplace. Alternatively you can also use the [ official Rocky Linux 8 AMIs](https://rockylinux.org/cloud-images/)as your base AMI.
 
+Rocky Linux publishes `Base` and `LVM` images. Use the `Base` image as your base AMI, because AWS ParallelCluster can't build a custom AMI from an image that uses LVM for the root file system. For more information, see [AWS ParallelCluster AMI customization considerations](custom-ami-v3.md#custom-ami-considerations-v3).
+
 **RHEL 9**
 
 AWS ParallelCluster 3.9.0 supports Red Hat Enterprise Linux 9 (RHEL 9). To build a custom RHEL 9 AMI, use a base AMI that meets the following requirements:
@@ -35,10 +37,17 @@ AWS ParallelCluster 3.9.0 supports Red Hat Enterprise Linux 9 (RHEL 9). To build
 
 **Rocky9**
 
-AWS ParallelCluster 3.9.0 supports Rocky Linux 9, but pre-built Rocky Linux 9 AMIs (for x86 and ARM architectures) are not available. AWS ParallelCluster 3.9.0 supports creating clusters with Rocky Linux 9 using custom AMIs using the [CustomAmi](Image-v3.md#yaml-Image-CustomAmi) property. For more information about building custom AMIs, refer to [AWS ParallelCluster AMI customization](custom-ami-v3.md). To build your custom AMI from a base Rocky Linux 9 AMI, you can also use the[ official Rocky Linux 9 AMIs](https://rockylinux.org/cloud-images/) as your base AMI. Custom Rocky Linux 9 AMI build may fail if the base AMI does not have the latest kernel. To upgrade the kernel before building the AMI:
-+ Launch an instance using a rocky9 AMI id from here: [https://rockylinux.org/cloud-images/](https://rockylinux.org/cloud-images/)
-+ ssh into the instance and run the following command:`sudo yum -y update`
-+ Create an image from the instance to use as `ParentImage`
+AWS ParallelCluster 3.9.0 supports Rocky Linux 9, but pre-built Rocky Linux 9 AMIs (for x86 and ARM architectures) are not available. AWS ParallelCluster 3.9.0 supports creating clusters with Rocky Linux 9 using custom AMIs using the [CustomAmi](Image-v3.md#yaml-Image-CustomAmi) property. For more information about building custom AMIs, refer to [AWS ParallelCluster AMI customization](custom-ami-v3.md). To build your custom AMI from a base Rocky Linux 9 AMI, you can also use the[ official Rocky Linux 9 AMIs](https://rockylinux.org/cloud-images/) as your base AMI. Use the `Base` image, not the `LVM` image.
+
+Custom Rocky Linux 9 AMI build may fail if the base AMI does not have the latest kernel.
+
+**To upgrade the kernel before you build the AMI**
+
+1. Launch an instance using a rocky9 AMI id from here: [https://rockylinux.org/cloud-images/](https://rockylinux.org/cloud-images/)
+
+1. ssh into the instance and run the following command:`sudo yum -y update`
+
+1. Create an image from the instance to use as `ParentImage`
 
  **Amazon Linux 2** 
 

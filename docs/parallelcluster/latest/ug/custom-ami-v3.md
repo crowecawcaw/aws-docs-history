@@ -14,6 +14,9 @@ You can build a custom AWS ParallelCluster AMI using one of the following method
 
 For more information about these methods, see [Building a custom AWS ParallelCluster AMI](building-custom-ami-v3.md).
 
+**Note**  
+If your custom AMI has an encrypted snapshot, you must have permissions on the AWS KMS key to launch instances from it. Add these permissions to the policy that launches the head node and to the head node policy, which launches the compute nodes. Otherwise, the nodes fail to launch. For the required permissions, see [Image / CustomAmi](Image-v3.md#yaml-Image-CustomAmi), [HeadNode / Image / CustomAmi](HeadNode-v3.md#yaml-HeadNode-Image-CustomAmi), and [SlurmQueues / Image / CustomAmi](Scheduling-v3.md#yaml-Scheduling-SlurmQueues-Image-CustomAmi).
+
 ## AWS ParallelCluster AMI customization considerations
 <a name="custom-ami-considerations-v3"></a>
 
@@ -22,6 +25,8 @@ No matter how you create your custom image, we recommend that you perform prelim
 To build a custom AMI using `pcluster`, you create a [build image configuration file](image-builder-configuration-file-v3.md) with a [`Build`](Build-v3.md) and [`Image`](Image-v3.md#Image-v3.properties) section that [EC2 Image Builder](https://docs.aws.amazon.com/imagebuilder/latest/userguide/what-is-image-builder.html) uses to build your custom image. The `Build` section specifies what Image Builder needs to build the image. This includes the [`ParentImage`](Build-v3.md#yaml-build-image-Build-ParentImage) (base image), and [`Components`](Build-v3.md#Build-v3-Components). An [Image Builder component](https://docs.aws.amazon.com/imagebuilder/latest/userguide/toe-component-manager.html) defines a sequence of steps that are required to customize an instance before an image is created or to test an instance that was launched by the created image. For more information, see [Create a custom component with Image Builder](https://docs.aws.amazon.com/imagebuilder/latest/userguide/create-component.html) in the *EC2 Image Builder User Guide*.
 
 When called from pcluster [`build-image`](pcluster.build-image-v3.md) to create a custom image, Image Builder uses the build image configuration with the AWS ParallelCluster cookbook to bootstrap AWS ParallelCluster on your [`ParentImage`](Build-v3.md#yaml-build-image-Build-ParentImage). Image Builder downloads components, runs build and validate phases, creates the AMI, launches an instance from the AMI, and runs tests. When the process completes, Image Builder then produces a new image or a stop message.
+
+The [ParentImage](Build-v3.md#yaml-build-image-Build-ParentImage) must not use Logical Volume Manager (LVM) for the root file system. For example, Rocky Linux publishes both `Base` and `LVM` images. Use the `Base` image. By default, the build instance has a root volume that's larger than the parent image (see [RootVolume / Size](build-Image-v3.md#yaml-build-image-Image-RootVolume-Size)). cloud-init doesn't grow an LVM root file system to fill the larger volume. As a result, the build runs out of disk space. The resulting errors don't point to the cause.
 
 ## Perform custom component validation tests
 <a name="custom-ami-validation-v3"></a>
@@ -79,6 +84,9 @@ If you build and use a custom AMI, you must repeat the steps that you used to cr
 **Custom bootstrap actions**  
 Review the [Custom bootstrap actions](custom-bootstrap-actions-v3.md) section to determine if the modifications you want to make can be scripted and supported with future AWS ParallelCluster releases.
 
-**Using custom AMIs**  
+Kernel upgrades  
+Each AWS ParallelCluster release is tested with the kernel versions in its official AMIs. AWS ParallelCluster doesn't guarantee compatibility with later kernel versions. Some components depend on kernel modules, such as the FSx for Lustre client, the EFA driver, and the NVIDIA driver. These components can stop working after a kernel upgrade. If you upgrade the kernel, in a custom AMI or on a running node, test that your workloads run as expected before you use the upgraded kernel in production.
+
+Using custom AMIs  
 You can specify custom AMIs in the cluster configuration in the [`Image`](Image-v3.md) / [`CustomAmi`](Image-v3.md#yaml-Image-CustomAmi) and [`Scheduling`](Scheduling-v3.md) / [`SlurmQueues`](Scheduling-v3.md#Scheduling-v3-SlurmQueues) / - [`Name`](Scheduling-v3.md#yaml-Scheduling-SlurmQueues-Name) / [`Image`](Scheduling-v3.md#Scheduling-v3-SlurmQueues-Image) / [`CustomAmi`](Scheduling-v3.md#yaml-Scheduling-SlurmQueues-Image-CustomAmi) sections.  
 To troubleshoot custom AMI validation warnings, see [Troubleshooting custom AMI issues](troubleshooting-v3-custom-amis.md).

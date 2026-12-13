@@ -9,12 +9,14 @@ The AWS ParallelCluster UI (PCUI) is a web-based user interface that mirrors the
 **Prerequisites:**
 + You must have an AWS account
 + You must have access to the AWS Management Console
++ You must have the required IAM permissions. For more information about the IAM permissions to deploy the PCUI stack, see [IAM permissions for AWS ParallelCluster UI](install-pcui-permissions-v3.md).
 
 For more information, see [Sign up for an AWS account](install-v3.md#sign-up-for-aws).
 
 **Topics**
 + [Install the PCUI](#install-pcui-steps-v3)
 + [Stack parameters](#install-pcui-steps-v3-stack-params)
++ [IAM permissions for AWS ParallelCluster UI](install-pcui-permissions-v3.md)
 + [Configure a custom domain](tutorials_08_custom_domain-v3.md)
 + [Amazon Cognito user pool options](install-pcui-cognito-v3.md)
 + [Identify the AWS ParallelCluster and PCUI version](install-pcui-version-v3.md)

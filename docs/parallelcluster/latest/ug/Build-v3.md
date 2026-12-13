@@ -52,7 +52,8 @@ When you specify the SubnetId, it is recommended to specify the SecurityGroupIds
 + Avoiding potential issues: If you rely solely on defaults this might result in security groups that are too open or too restrictive, which can lead to problems during the build process.
 
 `ParentImage` (**Required**, `String`)  
-Specifies the base image. The parent image can be either a non AWS ParallelCluster AMI or an official AWS ParallelCluster AMI for the same version. You can't use a AWS ParallelCluster official or custom AMI from a different version of AWS ParallelCluster. The format must either be the ARN of a image `arn:{{Partition}}:imagebuilder:{{Region}}:{{Account}}:image/{{ImageName}}/{{ImageVersion}}` or an AMI ID `ami-12345678`.
+Specifies the base image. The parent image can be either a non AWS ParallelCluster AMI or an official AWS ParallelCluster AMI for the same version. You can't use a AWS ParallelCluster official or custom AMI from a different version of AWS ParallelCluster. The format must either be the ARN of a image `arn:{{Partition}}:imagebuilder:{{Region}}:{{Account}}:image/{{ImageName}}/{{ImageVersion}}` or an AMI ID `ami-12345678`.  
+The parent image must not use Logical Volume Manager (LVM) for the root file system. For more information, see [AWS ParallelCluster AMI customization considerations](custom-ami-v3.md#custom-ami-considerations-v3).
 
 `SecurityGroupIds` (**Optional**, `[String]`)  
 Specifies the list of security group IDs for the image.

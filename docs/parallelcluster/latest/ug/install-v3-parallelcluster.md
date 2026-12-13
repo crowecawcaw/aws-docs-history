@@ -4,7 +4,7 @@ This documentation references AWS ParallelCluster. For running HPC and AI worklo
 
 # Installing the AWS ParallelCluster command line interface (CLI)
 
-AWS ParallelCluster is distributed as a Python package and is installed using the Python `pip` package manager. For instructions on how to install Python packages, see [Installing packages](https://packaging.python.org/tutorials/installing-packages/) in the *Python Packaging User Guide*.
+AWS ParallelCluster is distributed as a Python package and is installed using the Python `pip` package manager. ParallelCluster CLI supports Linux and macOS. For instructions on how to install Python packages, see [Installing packages](https://packaging.python.org/tutorials/installing-packages/) in the *Python Packaging User Guide*.
 
 **Ways to install AWS ParallelCluster:**
 + [Install AWS ParallelCluster in a virtual environment (recommended)](install-v3-virtual-environment.md)
@@ -15,3 +15,6 @@ You can find the version number of the most recent CLI on the [releases page on 
 
 **Manage both AWS ParallelCluster 2 and AWS ParallelCluster 3**  
 If you use both AWS ParallelCluster 2 and AWS ParallelCluster 3 and want to manage the CLIs for both packages, we recommend that you install AWS ParallelCluster 2 and AWS ParallelCluster 3 in different [virtual environments](install-v3-virtual-environment.md). This ensures that you can continue using each version of AWS ParallelCluster and any associated cluster resources.
+<a name="install-v3-nodejs-compatibility"></a>
+**Node.js compatibility**  
+The AWS ParallelCluster CLI requires Node.js, which AWS Cloud Development Kit (AWS CDK) uses to generate CloudFormation templates. Use the Node.js major version that the standalone installer bundles for your AWS ParallelCluster version.

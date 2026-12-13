@@ -236,6 +236,11 @@ For more information, see [`failureCode` is `InvalidAmi`](#create-cluster-invali
 
 Check the `~/.parallelcluster/pcluster-cli.log` in your local file system for failure details.
 
+## Seeing `Cannot read properties of undefined (reading 'metadata')`
+<a name="create-cluster-pcluster-cli-nodejs-error-v3"></a>
+
+When you run `pcluster` commands, this error means that the installed Node.js version isn't compatible with your AWS ParallelCluster version. Check your Node.js version with `node --version`, then install a compatible Node.js major version. For the compatible versions, see [Node.js compatibility](install-v3-parallelcluster.md#install-v3-nodejs-compatibility).
+
 ## Additional support
 <a name="create-cluster-additional-support-v3"></a>
 
