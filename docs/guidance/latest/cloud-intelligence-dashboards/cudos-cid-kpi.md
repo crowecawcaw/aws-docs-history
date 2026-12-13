@@ -88,6 +88,7 @@ Follow [deployment guide](deployment-in-global-regions.md)
 + Adam Richter, Senior Optimization Solutions Architect
 + Sabith Venkitachalapathy, Senior Storage Specialist SA
 + Brenno Passanha, Senior Technical Account Manager
++ Alex Peshekhonov, Senior Technical Account Manager
 
 ## Cost Intelligence Dashboard (CID)
 <a name="foundational-cid-dashboard"></a>
