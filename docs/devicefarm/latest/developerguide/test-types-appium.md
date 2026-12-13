@@ -1,7 +1,36 @@
 
 
 # Automatically run Appium tests in Device Farm
-<a name="test-types-ios-appium-java-testng"></a><a name="test-types-ios-appium-java-junit"></a><a name="test-types-ios-appium-python"></a><a name="test-types-ios-appium-ruby"></a><a name="test-types-ios-appium-node"></a><a name="test-types-android-appium-java-testng"></a><a name="test-types-android-appium-java-junit"></a><a name="test-types-android-appium-python"></a><a name="test-types-android-appium-ruby"></a><a name="test-types-android-appium-node"></a><a name="test-types-web-app-appium-java-testng"></a><a name="test-types-web-app-appium-java-junit"></a><a name="test-types-web-app-appium-python"></a><a name="test-types-web-app-appium-ruby"></a><a name="test-types-web-app-appium-node"></a>
+
+<a name="test-types-ios-appium-java-testng"></a>
+
+<a name="test-types-ios-appium-java-junit"></a>
+
+<a name="test-types-ios-appium-python"></a>
+
+<a name="test-types-ios-appium-ruby"></a>
+
+<a name="test-types-ios-appium-node"></a>
+
+<a name="test-types-android-appium-java-testng"></a>
+
+<a name="test-types-android-appium-java-junit"></a>
+
+<a name="test-types-android-appium-python"></a>
+
+<a name="test-types-android-appium-ruby"></a>
+
+<a name="test-types-android-appium-node"></a>
+
+<a name="test-types-web-app-appium-java-testng"></a>
+
+<a name="test-types-web-app-appium-java-junit"></a>
+
+<a name="test-types-web-app-appium-python"></a>
+
+<a name="test-types-web-app-appium-ruby"></a>
+
+<a name="test-types-web-app-appium-node"></a>
 
 **Note**  
 This page covers running Appium tests in Device Farm's managed **server-side** execution environment. To run Appium tests from your local **client-side** environment during a remote access session, see [client-side Appium testing](appium-endpoint.md).
