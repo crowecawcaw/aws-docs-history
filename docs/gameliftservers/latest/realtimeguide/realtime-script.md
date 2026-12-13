@@ -67,7 +67,9 @@ To migrate existing Amazon GameLift Servers Realtime servers from Node.js 10 to
 For information about Node.js version support and end-of-life schedules, see the [Node.js releases](https://nodejs.org/en/about/releases/).
 
 ## Amazon GameLift Servers Realtime script example
-<a name="realtime-script-examples"></a><a name="realtime-script-examples-custom"></a>
+<a name="realtime-script-examples"></a>
+
+<a name="realtime-script-examples-custom"></a>
 
 This example illustrates a basic script needed to deploy Amazon GameLift Servers Realtime plus some custom logic. It contains the required `Init()` function, and uses a timer mechanism to trigger game session termination based on length of time with no player connections. It also includes some hooks for custom logic, including some callback implementations. 
 
