@@ -49,7 +49,7 @@ To get started, ask your agent "Help me complete the getting started WorkSpaces 
 ## Prerequisites
 <a name="getting-started-agent-access-prereqs"></a>
 
-Before you begin, review the agent access requirements. For the account, fleet, permissions, and agent prerequisites, see [Prerequisites](agent-access-mcp-prerequisites.md).
+Before you begin, review the agent access requirements. For the account, fleet, permissions, and agent prerequisites, see [Agent access prerequisites](agent-access-mcp-prerequisites.md).
 
 ## Step 1: Create a stack or image builder with agent access enabled
 <a name="getting-started-agent-access-create-stack"></a>

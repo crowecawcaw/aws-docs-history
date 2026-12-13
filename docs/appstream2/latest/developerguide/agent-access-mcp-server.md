@@ -6,7 +6,7 @@ The WorkSpaces Applications MCP server is a fully managed service that provides 
 
 **Topics**
 + [Overview](agent-access-mcp-server-overview.md)
-+ [Prerequisites](agent-access-mcp-prerequisites.md)
++ [Agent access prerequisites](agent-access-mcp-prerequisites.md)
 + [Session behavior](agent-access-mcp-session-behavior.md)
 + [Connecting to the MCP server](agent-access-mcp-server-endpoint.md)
 + [Agent identity](agent-access-agent-identity.md)

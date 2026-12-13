@@ -47,7 +47,7 @@ Graphics Design instances will no longer be available from AWS after 12/31/2025 
 | Concurrent image copies per destination Region | 2 | [Yes](https://console.aws.amazon.com/servicequotas/home/services/appstream2/quotas/L-60244546) | 
 | Concurrent image updates | 5 | [Yes](https://console.aws.amazon.com/servicequotas/home/services/appstream2/quotas/L-9B6418E0) | 
 | Users in the user pool | 50 | [Yes](https://console.aws.amazon.com/servicequotas/home/services/appstream2/quotas/L-6A8C9986) | 
-| Max concurrent sessions for Elastic fleets | +  stream.standard.small: 10 <br />+  stream.standard.medium: 10 <br />+  stream.standard.large: 5 <br />+  stream.standard.xlarge: 2 <br />+  stream.standard.2xlarge: 2 Windows Server 2019+  stream.standard.small: 10 <br />+  stream.standard.medium: 10 <br />+  stream.standard.large: 5 <br />+  stream.standard.xlarge: 2 <br />+  stream.standard.2xlarge: 2  | Yes | 
+| Max concurrent sessions for Elastic fleets | +  stream.standard.small: 10 <br />+  stream.standard.medium: 10 <br />+  stream.standard.large: 5 <br />+  stream.standard.xlarge: 2 <br />+  stream.standard.2xlarge: 2 <br />Windows Server 2019<br />+  stream.standard.small: 10 <br />+  stream.standard.medium: 10 <br />+  stream.standard.large: 5 <br />+  stream.standard.xlarge: 2 <br />+  stream.standard.2xlarge: 2  | Yes | 
 |  App block builders (total) | 10 | Yes | 
 |  Max number of app block builders |  +  stream.standard.small: 1 <br />+  stream.standard.medium: 1 <br />+  stream.standard.large: 1 <br />+  stream.standard.xlarge: 1 <br />+  stream.standard.2xlarge: 1   | Yes | 
 

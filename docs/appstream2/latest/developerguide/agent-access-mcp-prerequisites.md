@@ -1,6 +1,6 @@
 
 
-# Prerequisites
+# Agent access prerequisites
 
 This topic covers what you need in place before an agent can connect: the AWS account and Amazon WorkSpaces Applications fleet that host the desktop session, and the permissions and software your agent uses to reach it. Setting these up first lets your agent authenticate and operate the desktop without interruption.
 

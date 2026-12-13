@@ -16,7 +16,7 @@ To set up agent identity, complete the following steps:
 
 ## Prerequisites
 <a name="agent-access-agent-identity-ndj-prereqs"></a>
-+ A stack with agent access turned on, associated with a running non-domain-joined fleet. For more information, see [Prerequisites](agent-access-mcp-prerequisites.md).
++ A stack with agent access turned on, associated with a running non-domain-joined fleet. For more information, see [Agent access prerequisites](agent-access-mcp-prerequisites.md).
 + An IdP that supports OpenID Connect (OIDC), an OBO or token exchange grant, and custom claims in access tokens. Examples include Microsoft Entra ID, Okta, Ping Identity, Auth0, and Keycloak.
 + Permissions to register applications and configure claims in your IdP, and to create IAM identity providers and roles in the AWS account that owns the stack.
 + A current version of the AWS CLI.

@@ -18,4 +18,4 @@ Throughout these stages, WorkSpaces Applications handles the connection between 
 
 An agent can connect to a streaming session for a stack, or to an image builder. To connect to either, see [Connecting to the MCP server](agent-access-mcp-server-endpoint.md).
 
-You enable agent access when you create a stack (using the WorkSpaces Applications console, AWS CLI, or API) or an image builder (using the AWS CLI or API). Before you connect an agent, review [Prerequisites](agent-access-mcp-prerequisites.md).
+You enable agent access when you create a stack (using the WorkSpaces Applications console, AWS CLI, or API) or an image builder (using the AWS CLI or API). Before you connect an agent, review [Agent access prerequisites](agent-access-mcp-prerequisites.md).

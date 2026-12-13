@@ -11,7 +11,7 @@ The WorkSpaces Applications client requires the following:
     + RAM — 2 GB minimum
     + Hard drive space — 200 MB minimum
   + macOS client
-    + Operating system — macOS 13 (Ventura), macOS 14 (Sonoma), macOS 15 (Sequoia)
+    + Operating system — macOS 13 (Ventura), macOS 14 (Sonoma), macOS 15 (Sequoia), macOS 26 (Tahoe)
     + Hard drive space — 200 MB minimum
 + Local administrator rights — Used if you want to install the WorkSpaces Applications USB driver for USB driver support.
 **Note**  
