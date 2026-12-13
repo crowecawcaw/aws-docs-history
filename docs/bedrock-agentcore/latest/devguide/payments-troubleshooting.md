@@ -2,7 +2,7 @@
 
 # Troubleshooting AgentCore payments
 
-This section provides solutions to common errors when using Amazon Bedrock AgentCore Payments.
+This section provides solutions to common errors when using Amazon Bedrock AgentCore Payments. The shared errors come first. Errors that apply to only one kind of payment are in [Troubleshoot paying for resources](#payments-troubleshooting-resources) and [Troubleshoot agentic e-commerce](#payments-agentic-commerce-troubleshooting).
 
 ## Validation errors
 <a name="payments-troubleshooting-validation"></a>
@@ -15,7 +15,7 @@ When creating or updating payment resources, the service returns a `ValidationEx
 |  `roleArn must contain a valid account ID`  | The `roleArn` must be a valid IAM role ARN with a 12-digit account ID. Verify the format: `arn:aws:iam::<accountId>:role/<roleName>`. | 
 |  `roleArn must belong to your account`  | The account ID in `roleArn` must match the caller’s account. Cross-account roles are not supported. | 
 |  `Invalid role ARN: {roleArn}`  | The `roleArn` could not be parsed. Verify the ARN format. | 
-|  `credentialProviderConfigurations list cannot be empty`  | Provide exactly one credential provider configuration when you create or update a Stripe (Privy) connector, or a Coinbase CDP connector that uses manual credentials. AWS Billing connectors and Coinbase Quick create connectors don’t take one. | 
+|  `credentialProviderConfigurations list cannot be empty`  | Provide exactly one credential provider configuration when you create or update a Coinbase CDP connector that uses manual credentials, or a Stripe (Privy), Amazon Pay, Stripe, or PayPal connector. AWS Billing connectors and Coinbase Quick create connectors don’t take one. | 
 |  `credentialProviderArn is required but not found in the request`  | Each credential provider configuration must include a `credentialProviderArn`. Create one first using [Create a Credential Provider](resource-providers.md). | 
 |  `Connector type '{type}' does not match the provided credentialProviderConfiguration`  | The credential provider configuration variant must match the connector type. For example, a `CoinbaseCDP` connector requires the `coinbaseCDP` configuration, not `stripePrivy`. | 
 
@@ -34,39 +34,6 @@ Field naming constraints are also enforced:
 |  `Access denied for {CREATE\|UPDATE} due to account security restrictions. Contact AWS Support for assistance.`  | Your account is in a limited access state. Read and list operations are allowed, but create and update operations are restricted until the restriction is resolved. | 
 | IAM SigV4 authorization failures | Ensure the calling principal has the appropriate `bedrock-agentcore:` permissions. The service uses SigV4 signing with the `bedrock-agentcore` signing name. | 
 | PassRole failures | When providing a `roleArn`, the caller must have `iam:PassRole` permission for the role. The role’s trust policy must allow `bedrock-agentcore.amazonaws.com` as a service principal. | 
-
-## AWS Marketplace subscription errors
-<a name="payments-troubleshooting-subscription"></a>
-
-When you use Coinbase as a wallet provider, your account must have an active subscription to the **Coinbase Wallets for AgentCore payments** listing in AWS Marketplace. If the subscription is missing, the service returns a `SubscriptionRequiredException` with an HTTP 403 status code.
-
-This error is enforced in two places:
-+ When you create a Coinbase payment connector with `CreatePaymentConnector`.
-+ When you perform a Coinbase wallet operation on the data plane, such as `CreatePaymentInstrument` or `ProcessPayment`.
-
-The exception includes a `subscriptionUrl` field with a link to the AWS Marketplace listing and a `productName` field that identifies the product requiring a subscription.
-
-
-| Error message | Resolution | 
-| --- | --- | 
-|  `SubscriptionRequiredException` (HTTP 403) | Your account does not have an active AWS Marketplace subscription for Coinbase. To resolve:1.  Open the AWS Marketplace listing at the `subscriptionUrl` returned in the error, or go to the [Coinbase Wallets for AgentCore payments](https://aws.amazon.com/marketplace/pp/prodview-ia2zd5puqyi7g) listing. <br />2.  Subscribe to the listing. The subscribing identity needs the `AWSMarketplaceManageSubscriptions` permissions. <br />3.  After the subscription is active, retry the operation. <br />For more information, see [Subscribe to Coinbase Wallets for AgentCore payments in AWS Marketplace](payments-marketplace-subscription.md). | 
-
-## Quick create authorization errors
-<a name="payments-troubleshooting-quick-create"></a>
-
-Quick create lets you set up a Coinbase payment connector without managing credentials yourself. When you call `CreatePaymentConnector`, the service returns an `authorizationUrl`. Open the URL (or provide it to your application’s users) to complete the Coinbase authorization. During this flow, the connector moves through the following Quick-create-specific statuses:
-+  `PENDING_AUTHENTICATION` — The connector is waiting for you (or your application’s user) to complete the Coinbase authorization.
-+  `PROVISIONING` — The authorization is complete and the service is provisioning the connector.
-+  `AUTHENTICATION_EXPIRED` — The `authorizationUrl` expired before the authorization was completed.
-+  `AUTHENTICATION_FAILED` — The Coinbase authorization did not succeed.
-
-The following table lists common Quick create authorization issues and their resolutions.
-
-
-| Connector status | Resolution | 
-| --- | --- | 
-| Connector stuck in `PENDING_AUTHENTICATION`  | The Quick create authorization has not been completed. To resolve:1.  Open the `authorizationUrl` returned by `CreatePaymentConnector`. <br />2.  Sign in and complete the Coinbase authorization.  | 
-| Connector in `AUTHENTICATION_EXPIRED`  | The `authorizationUrl` expired, which happens about 10 minutes after `CreatePaymentConnector` returns it. To resolve:1.  Re-create the connector with `CreatePaymentConnector` to get a fresh `authorizationUrl`. <br />2.  Open the new `authorizationUrl` and complete the Coinbase authorization promptly.  | 
 
 ## Resource not found errors
 <a name="payments-troubleshooting-not-found"></a>
@@ -93,7 +60,17 @@ The service returns `"{limitType} limit exceeded for account {accountId}"` when 
 
 The service returns `"Rate exceeded"` when the request rate exceeds the allowed limit. Implement exponential backoff with jitter in your retry logic. If you consistently hit limits, contact AWS Support.
 
-## Payment processing errors
+## Server errors
+<a name="payments-troubleshooting-server"></a>
+
+The service returns `"Something went wrong in processing your request"` for internal errors. Retry the request after a brief delay. If the error persists, contact AWS Support with the request ID from the `x-amzn-requestid` response header.
+
+## Troubleshoot paying for resources
+<a name="payments-troubleshooting-resources"></a>
+
+The following sections describe errors when your agent pays for resources with a stablecoin wallet or AWS Billing.
+
+### Payment processing errors
 <a name="payments-troubleshooting-processing"></a>
 
 If an external wallet provider rejects the signing request, the service returns an `AccessDeniedException` or `ValidationException`. Payment processing also fails with a `SubscriptionRequiredException` if your account does not have an active AWS Marketplace subscription for Coinbase. The following table lists common errors and their resolutions.
@@ -101,12 +78,12 @@ If an external wallet provider rejects the signing request, the service returns 
 
 | Error message | Resolution | 
 | --- | --- | 
-|  `Delegated signing grant is not active for the end user wallet. Please redirect end user to the WalletHub to grant the permissions.`  | You haven’t granted the delegation permission that allows your agent to sign transactions on your behalf, or you previously revoked it. To resolve:1.  Retrieve the WalletHub URL from the `CreatePaymentInstrument` or `GetPaymentInstrument` response body (`paymentInstrument.paymentInstrumentDetails.embeddedCryptoWallet.redirectUrl`). <br />2.  Redirect the user to the WalletHub. <br />3.  Sign in and grant signing permissions to the agent. <br />For more information about a frontend implementation that handles the delegation grant flow, see the [Coinbase AgentCore template](https://github.com/coinbase/cdp-agentcore-template) on the GitHub website. For more information about funding the wallet, see [Funding the wallet](payments-how-it-works.md#payments-how-it-works-funding-wallet). | 
-|  `Delegated signing is not enabled for your Coinbase project. Please enable delegated signing in your Coinbase project policies.`  | Your Coinbase Developer Platform project does not have delegated signing configured. To resolve:1.  Sign in to the [Coinbase Developer Platform](https://docs.cdp.coinbase.com/api-reference/v2/authentication) on the Coinbase website. <br />2.  Navigate to your project’s **Policies** settings. <br />3.  Enable the **Delegated Signing** toggle. <br />You must complete this step before your agent can sign transactions on behalf of users. | 
-|  `Privy credentials are invalid. Please verify the credential configuration.`  | Your credential provider has invalid or expired Privy wallet authorization keys. To resolve:1.  Sign in to the [Privy Dashboard](https://docs.privy.io/authentication/overview#api-authentication) on the Privy website. <br />2.  Navigate to your app’s settings and verify the authorization keys are active. <br />3.  Update the credential provider in AgentCore Identity with the current keys. To do this, call `UpdatePaymentConnector` or update the secret in AWS Secrets Manager. <br />For more information about credential configuration, see the [Privy AgentCore SDK](https://github.com/privy-io/aws-agentcore-sdk) on the GitHub website. | 
-|  `SubscriptionRequiredException` (HTTP 403) | Your account does not have an active AWS Marketplace subscription for Coinbase. Processing a payment against a Coinbase wallet requires an active subscription, so this error can occur if the subscription was never created or was later cancelled. To resolve:1.  Subscribe to the [Coinbase Wallets for AgentCore payments](https://aws.amazon.com/marketplace/pp/prodview-ia2zd5puqyi7g) listing, or open the AWS Marketplace listing at the `subscriptionUrl` returned in the error. <br />2.  After the subscription is active, retry the payment. <br />For more information, see [Subscribe to Coinbase Wallets for AgentCore payments in AWS Marketplace](payments-marketplace-subscription.md) and [AWS Marketplace subscription errors](#payments-troubleshooting-subscription). | 
+|  `Delegated signing grant is not active for the end user wallet. Please redirect end user to the WalletHub to grant the permissions.`  | You haven’t granted the delegation permission that allows your agent to sign transactions on your behalf, or you previously revoked it. To resolve:<br />1.  Retrieve the WalletHub URL from the `CreatePaymentInstrument` or `GetPaymentInstrument` response body (`paymentInstrument.paymentInstrumentDetails.embeddedCryptoWallet.redirectUrl`). <br />2.  Redirect the user to the WalletHub. <br />3.  Sign in and grant signing permissions to the agent. <br />For more information about a frontend implementation that handles the delegation grant flow, see the [Coinbase AgentCore template](https://github.com/coinbase/cdp-agentcore-template) on the GitHub website. For more information about funding the wallet, see [Funding the wallet](payments-how-it-works.md#payments-how-it-works-funding-wallet). | 
+|  `Delegated signing is not enabled for your Coinbase project. Please enable delegated signing in your Coinbase project policies.`  | Your Coinbase Developer Platform project does not have delegated signing configured. To resolve:<br />1.  Sign in to the [Coinbase Developer Platform](https://docs.cdp.coinbase.com/api-reference/v2/authentication) on the Coinbase website. <br />2.  Navigate to your project’s **Policies** settings. <br />3.  Enable the **Delegated Signing** toggle. <br />You must complete this step before your agent can sign transactions on behalf of users. | 
+|  `Privy credentials are invalid. Please verify the credential configuration.`  | Your credential provider has invalid or expired Privy wallet authorization keys. To resolve:<br />1.  Sign in to the [Privy Dashboard](https://docs.privy.io/authentication/overview#api-authentication) on the Privy website. <br />2.  Navigate to your app’s settings and verify the authorization keys are active. <br />3.  Update the credential provider in AgentCore Identity with the current keys. To do this, call `UpdatePaymentConnector` or update the secret in AWS Secrets Manager. <br />For more information about credential configuration, see the [Privy AgentCore SDK](https://github.com/privy-io/aws-agentcore-sdk) on the GitHub website. | 
+|  `SubscriptionRequiredException` (HTTP 403) | Your account does not have an active AWS Marketplace subscription for Coinbase. Processing a payment against a Coinbase wallet requires an active subscription, so this error can occur if the subscription was never created or was later cancelled. To resolve:<br />1.  Subscribe to the [Coinbase Wallets for AgentCore payments](https://aws.amazon.com/marketplace/pp/prodview-ia2zd5puqyi7g) listing, or open the AWS Marketplace listing at the `subscriptionUrl` returned in the error. <br />2.  After the subscription is active, retry the payment. <br />For more information, see [Subscribe to Coinbase Wallets for AgentCore payments in AWS Marketplace](payments-marketplace-subscription.md) and [AWS Marketplace subscription errors](#payments-troubleshooting-subscription). | 
 
-## x402 payment request errors
+### x402 payment request errors
 <a name="payments-troubleshooting-x402"></a>
 
 When you process a payment with the x402 protocol, the service validates the payment payload that you forward in `paymentInput.cryptoX402` before it holds budget or signs. If the payload is malformed or unsupported, the service returns a `ValidationException` and consumes no budget. The following table lists common x402 payment request errors and their resolutions. A few rows describe runtime or settlement failures, such as a rejected Permit2 allowance transaction, that can occur after signing begins rather than during pre-signing validation.
@@ -131,7 +108,7 @@ When you process a payment with the x402 protocol, the service validates the pay
 |  `Payment scheme 'upto' is only supported on EVM networks. Received network: {network}`  | The `upto` scheme is supported only on EVM networks. Use a merchant endpoint on an EVM network for the `upto` scheme. | 
 |  `permit2AllowanceLimit is only supported for payment scheme 'upto'. Received scheme: {scheme}`  | You set `permit2AllowanceLimit` for a scheme other than `upto`. Set `permit2AllowanceLimit` only for the `upto` scheme. See [Permit2 allowance for upto payments](payments-process-payment.md#payments-process-payment-x402-permit2). | 
 |  `permit2AllowanceLimit must be a positive integer in the asset’s smallest denomination. Received: {value}`  | The `permit2AllowanceLimit` value is not a positive integer. Provide the allowance as a positive integer in the asset’s smallest denomination. For example, `1000000` grants 1 USDC at 6 decimals, and `115792089237316195423570985008687907853269984665640564039457584007913129639935` (the maximum `uint256` value) grants an unlimited allowance. | 
-| The payment service provider rejected the Permit2 allowance transaction. | When `ProcessPayment` broadcasts the `approve` transaction for an `upto` payment, the wallet provider can reject it. For example, the provider can reject it if delegated signing is not granted, or if a prior transaction from the same wallet has not yet confirmed. To resolve:1.  Confirm the end user has granted the agent signing permission in the WalletHub. See the delegated-signing grant error earlier in this section and [Fund the wallet and grant agent permissions](payments-fund-wallet.md). <br />2.  If the wallet was just funded or used, wait a few seconds for the prior transaction to confirm, then retry with a new `clientToken`. <br />3.  If the wallet is already approved for Permit2, omit `permit2AllowanceLimit` on subsequent calls so that no new `approve` transaction is broadcast.  | 
+| The payment service provider rejected the Permit2 allowance transaction. | When `ProcessPayment` broadcasts the `approve` transaction for an `upto` payment, the wallet provider can reject it. For example, the provider can reject it if delegated signing is not granted, or if a prior transaction from the same wallet has not yet confirmed. To resolve:<br />1.  Confirm the end user has granted the agent signing permission in the WalletHub. See the delegated-signing grant error earlier in this section and [Fund the wallet and grant agent permissions](payments-fund-wallet.md). <br />2.  If the wallet was just funded or used, wait a few seconds for the prior transaction to confirm, then retry with a new `clientToken`. <br />3.  If the wallet is already approved for Permit2, omit `permit2AllowanceLimit` on subsequent calls so that no new `approve` transaction is broadcast.  | 
 |  `Payment payTo address is required`  | The payload does not specify a `payTo` address. Forward the merchant’s payload verbatim. If the error persists, the merchant’s payload is malformed; contact the merchant. | 
 |  `Payment payTo address is invalid. Expected valid address format for the specified network. Received: {value}`  | The payload `payTo` address is not a valid address for the network. Forward the merchant’s payload verbatim; do not modify the `payTo` address. | 
 |  `Payment maxTimeoutSeconds is required`  | The payload does not specify `maxTimeoutSeconds`. Forward the merchant’s payload verbatim. If the error persists, the merchant’s payload is malformed; contact the merchant. | 
@@ -144,7 +121,7 @@ When you process a payment with the x402 protocol, the service validates the pay
 |  `Payment extra.facilitatorAddress is required for the upto scheme`  | The `upto` scheme payload does not include `extra.facilitatorAddress`. Forward the merchant’s payload verbatim. If the error persists, the merchant’s payload is malformed; contact the merchant. | 
 |  `Payment extra.facilitatorAddress is invalid. Expected valid address format for the specified network. Received: {value}`  | The payload `extra.facilitatorAddress` is not a valid address for the network. Forward the merchant’s payload verbatim; do not modify the address. | 
 
-## MPP challenge errors
+### MPP challenge errors
 <a name="payments-troubleshooting-mpp"></a>
 
 When you process a payment with the Machine Payments Protocol (MPP), the service validates the `WWW-Authenticate: Payment` challenge that you forward in `paymentInput.mpp`. It validates the challenge before it holds budget or signs. If the challenge is malformed, unsupported, or expired, the service returns a `ValidationException` and consumes no budget. The following table lists common MPP challenge errors and their resolutions. Some rows describe runtime or access errors, such as insufficient wallet balance, MPP access not enabled, or a credential build failure, rather than pre-signing validation errors.
@@ -176,7 +153,7 @@ When you process a payment with the Machine Payments Protocol (MPP), the service
 |  `Access to MPP (Machine Payments Protocol) payment processing is not enabled for this account. Contact AWS Support for access.`  | MPP payment processing is not enabled for your account. Contact AWS Support to request access. | 
 |  `Failed to build MPP payment credential: {reason}`  | The service could not build the payment credential from the challenge. Verify that you forwarded the challenge verbatim. If the error persists, contact AWS Support with the request ID from the `x-amzn-requestid` response header. | 
 
-## AWS Billing errors
+### AWS Billing errors
 <a name="payments-troubleshooting-aws-billing"></a>
 
 The following table lists common errors when you create an AWS Billing connector or process an AWS Billing payment, and their resolutions. When the service rejects a quote, it consumes no budget.
@@ -188,24 +165,101 @@ The following table lists common errors when you create an AWS Billing connector
 |  `Not authorized to perform iam:GetRole on the AWS Marketplace service-linked role …​`  | Grant the caller `iam:GetRole` on the service-linked role. See [Administrator permissions](payments-iam-roles.md#payments-iam-admin). | 
 |  `Payment manager …​ already has an AWS Billing connector …​`  | A Payment Manager can have at most one AWS Billing connector. Use the existing connector, or delete it before you create a new one. | 
 | A `ValidationException` that names `credentialProviderConfigurations`  |  AWS Billing connectors don’t use a credential provider. Omit `credentialProviderConfigurations`. | 
-|  `Payment manager …​ has no AWS Billing payment connector. Create one to make AWS Billing payments.`  | Add an AWS Billing connector to the Payment Manager, and then retry. See [Create a Payment Manager and Connector](payments-create-manager.md). | 
+|  `Payment manager …​ has no AWS Billing payment connector. Create one to make AWS Billing payments.`  | Add an AWS Billing connector to the Payment Manager, and then retry. See [Add an AWS Billing connector](payments-getting-started.md#payments-getting-started-aws-billing). | 
 |  `Not a valid x402 payload for AWS_BILLING_X402: quoteToken is required. …​`  | Pass the `accepts` entry whose `network` is `aws:base` from the seller’s `402` response, unchanged, as `paymentInput.awsBillingX402.payload`. The entry must include `extra.quoteToken`. You also get this error if you use the AWS Billing instrument ID `aws.agentcorepayments.awsbilling.v1` with a payment input other than `awsBillingX402`. | 
 |  `The AWS_BILLING connector must use paymentInstrumentId aws.agentcorepayments.awsbilling.v1.`  | Set `paymentInstrumentId` to `aws.agentcorepayments.awsbilling.v1` for `AWS_BILLING_X402` payments. | 
 |  `paymentInstrumentId aws.agentcorepayments.awsbilling.v1 is service-managed and is not supported by this operation.`  | The AWS Billing instrument ID is managed by the service and has no stored payment instrument. Use it only with `ProcessPayment`. `GetPaymentInstrument`, `GetPaymentInstrumentBalance`, and `DeletePaymentInstrument` don’t accept it. | 
-|  `awsBillingX402.payload.extra.quoteToken is not a valid AWS Marketplace quote token …​`  | Pass the seller’s `accepts` entry exactly as received. Don’t modify its `extra.quoteToken` value. | 
-|  `quoteToken’s signature does not verify against the seller’s key.`  | The quote token was modified or isn’t from the seller. Request the paid resource again and pass the new quote token unmodified. | 
-|  `quoteToken has expired. Request a new quote from the seller.`  | Request the paid resource again to get a new quote, and then retry with the new `accepts` entry. | 
-|  `awsBillingX402.payload.extra.quoteToken price must be greater than 0 USD.`  | The quote has no charge. Contact the seller. | 
-|  `awsBillingX402.payload.extra.quoteToken price exceeds the maximum allowed payment.`  | A single AWS Billing payment can’t exceed USD $10,000.00. | 
-|  `The product in quoteToken was not found in AWS Marketplace.`  | The product in the quote isn’t available in AWS Marketplace, or isn’t available to your account. Verify the seller and product, or contact the seller. | 
+|  `dpopJwk must be an EC public key.`  | The `options.dpopJwk` value isn’t a valid elliptic curve public key. Pass a public key on the `P-256`, `P-384`, or `P-521` curve with only the `kty`, `crv`, `x`, and `y` members, or omit `options.dpopJwk`. Don’t include the private key member `d`. See [Pay with AWS Billing](payments-process-payment.md#payments-process-payment-aws-billing). | 
 |  `Failed to assume the payment manager’s role. Check that its trust policy allows AgentCore payments.`  | Update the Payment Manager’s service role trust policy. See [Trust policy](payments-iam-roles.md#payments-iam-service-role-trust). | 
-|  ` AWS Billing payment was throttled. Please try again.`  | Retry the request with exponential backoff, and use the same `clientToken`. | 
+|  `Required service role is not configured in the buyer account.`  |  *Refusal for your account.* AWS Marketplace can’t use the service-linked role `AWSServiceRoleForMarketplaceAgenticCommerce` in your account. Verify that the role exists. If it doesn’t, create it, and then retry the payment. See [AWS Billing service-linked role](payments-prerequisites.md#payments-prereq-aws-billing). | 
+|  `The service-linked role in this account is being deleted. Try again later.`  | The service-linked role `AWSServiceRoleForMarketplaceAgenticCommerce` in your account is being deleted. Wait for the deletion to finish. If the role is deleted, create it again, and then retry the payment. See [AWS Billing service-linked role](payments-prerequisites.md#payments-prereq-aws-billing). | 
+|  `clientToken was already used for a different payment. Use a new clientToken.`  | Use a new `clientToken` for each payment. Reuse a `clientToken` only to retry the same payment. | 
+|  ` AWS Billing payment was throttled. Please try again.` <br /> `The request was throttled. Retry with exponential backoff.` <br /> `Another request with the same clientToken is in progress. Retry with exponential backoff.`  | Retry the request with exponential backoff, and use the same `clientToken`. The AWS SDKs retry throttled requests this way automatically. For more information, see [Retry behavior](https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html) in the * AWS SDKs and Tools Reference Guide*. | 
 |  ` AWS Billing payment failed. Please try again.`  | Retry with the same `clientToken`. If the error persists, contact AWS Support. | 
 
-## Agentic commerce payment errors
-<a name="payments-troubleshooting-checkout"></a>
+The following table lists errors about the quote token, the product, and its offer. The seller issues the quote token and sets up the product and its offer, so contact the seller about these errors. If a row gives a step to try first, such as requesting a new quote, try it before you contact the seller.
 
-The payment intent operations return these errors when you take a payment through an Amazon Pay, Stripe, or PayPal connector. For the payment intent flow, see [Accept payments for agentic commerce](payments-agentic-commerce.md).
+
+| Error message | Resolution | 
+| --- | --- | 
+|  `awsBillingX402.payload.extra.quoteToken is not a valid AWS Marketplace quote token …​`  | Pass the seller’s `accepts` entry exactly as received. Don’t modify its `extra.quoteToken` value. | 
+|  `quoteToken is not a signed JWT with the required claims.`  | The seller’s quote token isn’t a signed JWT with the claims that AWS Marketplace requires. | 
+|  `quoteToken’s aud claim does not name this service.`  | The seller issued the quote token for a different audience. | 
+|  `quoteToken’s iat claim is in the future.`  | The quote token’s issue time is later than the current time. Request the paid resource again to get a new quote. | 
+|  `quoteToken’s iat claim is not before its exp claim.`  | The quote token expires before it’s issued. | 
+|  `quoteToken’s validity period, from iat to exp, exceeds the maximum.`  | The quote token is valid for longer than AWS Marketplace allows. | 
+|  `quoteToken’s kid does not match the seller’s signing key.`  | The quote token’s `kid` doesn’t match the seller’s signing key. Request the paid resource again to get a new quote. | 
+|  `quoteToken’s signature does not verify against the seller’s key.`  | The quote token was modified or isn’t from the seller. Request the paid resource again and pass the new quote token unmodified. | 
+|  `quoteToken has expired. Request a new quote from the seller.`  | Request the paid resource again to get a new quote, and then retry with the new `accepts` entry. | 
+|  `quoteToken’s payment scheme is not supported. Only exact is supported.`  |  AWS Billing supports only the `exact` payment scheme, and the seller’s quote token names another. | 
+|  `quoteToken’s network is not supported. Only aws:base is supported.`  | The seller’s quote token names a network other than `aws:base`. | 
+|  `awsBillingX402.payload.extra.quoteToken price must be greater than 0 USD.`  | The quote has no charge. | 
+|  `awsBillingX402.payload.extra.quoteToken price exceeds the maximum allowed payment.`  | A single AWS Billing payment can’t exceed USD $10,000.00. | 
+|  `The product in quoteToken was not found in AWS Marketplace.`  | The product in the quote isn’t available in AWS Marketplace, or isn’t available to your account. Verify the seller and product. | 
+|  `The product in quoteToken is not set up for agentic commerce in AWS Marketplace. Contact the seller.`  | The product isn’t set up for agentic commerce in AWS Marketplace. | 
+|  `The seller’s quote-signing key could not be retrieved or is not supported. Contact the seller.`  |  AWS Marketplace can’t get the key that verifies the seller’s quote tokens. | 
+|  `The buyer account cannot access the product in the quote token.`  |  *Refusal for this product.* The product isn’t available to your account. | 
+|  `This product’s offer is priced in a way agent payments do not support. (UNSUPPORTED_OFFER_PRICING)`  |  *Refusal for this product.* AWS Billing payments support offers with a single usage-based price. | 
+
+ AWS Marketplace can also refuse payments for the product in the quote, or for every product that your account pays for. Each of the following refusals opens with its scope:
++  *Refusal for this product.* Your account can still pay for other products. Where the resolution says to subscribe to the product in the AWS Marketplace console, AWS Marketplace accepts payments for the product again once your subscription is active. This might take a few minutes.
++  *Refusal for your account.* Payments for every product stay refused until AWS Support restores them.
+
+
+| Error message | Resolution | 
+| --- | --- | 
+|  ` AWS Marketplace declined this buyer account’s subscription to this product: …​`, followed by a reason code in parentheses |  *Refusal for this product.* The text after the colon is AWS Marketplace’s reason. Resolve it, subscribe to the product in the AWS Marketplace console, and then retry the payment. If the reason is about the offer or its terms, contact the seller. | 
+|  `The buyer’s Private Marketplace does not allow the product in the quote token.`, followed by a reason code in parentheses |  *Refusal for this product.* Your organization’s Private Marketplace, agreement approval policy, or purchase order policy refused the subscription. Ask your administrator to allow the purchase, subscribe to the product in the AWS Marketplace console with any approval or purchase order your organization requires, and then retry the payment. | 
+|  `The buyer’s Private Marketplace does not allow the product in the quote token.`  |  *Refusal for this product.* Your organization’s Private Marketplace doesn’t include this product. Ask your Private Marketplace administrator to add the product, and then retry the payment. | 
+|  `This product has no offer this buyer account can buy. (NO_PURCHASE_OPTION)`  |  *Refusal for this product.* The product has no offer that’s available to your account. Ask the seller for an offer, such as a private offer, accept it in the AWS Marketplace console, and then retry the payment. | 
+|  `This product’s offer is no longer available. (OFFER_NOT_FOUND)`  |  *Refusal for this product.* Subscribe to the product’s current offer in the AWS Marketplace console, and then retry the payment. If the product has no offer, contact the seller. | 
+|  `This buyer account’s agreement for this product has no usage price agent payments can bill. (NO_USAGE_RATE_ON_AGREEMENT)`  |  *Refusal for this product.* Your existing subscription to the product has no usage-based price that AWS Billing payments can bill. Contact AWS Support. | 
+|  ` AWS Marketplace could not activate this buyer account’s subscription to this product.`  |  *Refusal for this product.* Subscribe to the product in the AWS Marketplace console, and then retry the payment. If you can’t subscribe, contact AWS Support. | 
+|  `This buyer account requires an administrator’s action before it can pay for this product.`, followed by a reason code in parentheses |  *Refusal for this product.* Ask an administrator of your account to complete the setup that the reason code names, such as `MISSING_MFA` or `MISSING_ACCOUNT_ADDRESS`. Then subscribe to the product in the AWS Marketplace console, and retry the payment. | 
+|  `This buyer account cannot currently complete payments for this product.`, followed by a reason code in parentheses |  *Refusal for this product.* Resolve the cause that the reason code names, subscribe to the product in the AWS Marketplace console, and then retry the payment. If you can’t resolve it, contact AWS Support. | 
+|  `This buyer account cannot currently complete payments for this product.`  |  *Refusal for this product.* Contact AWS Support. | 
+|  ` AWS Marketplace declined this buyer account’s subscription: …​`, followed by a reason code in parentheses |  *Refusal for your account.* The text after the colon is the reason that AWS Marketplace gave. Resolve it, and then contact AWS Support. | 
+|  `This buyer account requires an administrator to complete its setup before payments can be processed.`, followed by a reason code in parentheses |  *Refusal for your account.* Ask an administrator of your account to complete the setup that the reason code names, such as `MISSING_MFA` or `MISSING_ACCOUNT_ADDRESS`, and then contact AWS Support. | 
+|  `This buyer account cannot currently complete payments.`, followed by a reason code in parentheses |  *Refusal for your account.* Resolve the cause that the reason code names, and then contact AWS Support. | 
+|  `This buyer account cannot currently complete payments.`  |  *Refusal for your account.* Contact AWS Support. | 
+
+### AWS Marketplace subscription errors
+<a name="payments-troubleshooting-subscription"></a>
+
+When you use Coinbase as a wallet provider, your account must have an active subscription to the **Coinbase Wallets for AgentCore payments** listing in AWS Marketplace. If the subscription is missing, the service returns a `SubscriptionRequiredException` with an HTTP 403 status code.
+
+This error is enforced in two places:
++ When you create a Coinbase payment connector with `CreatePaymentConnector`.
++ When you perform a Coinbase wallet operation on the data plane, such as `CreatePaymentInstrument` or `ProcessPayment`.
+
+The exception includes a `subscriptionUrl` field with a link to the AWS Marketplace listing and a `productName` field that identifies the product requiring a subscription.
+
+
+| Error message | Resolution | 
+| --- | --- | 
+|  `SubscriptionRequiredException` (HTTP 403) | Your account does not have an active AWS Marketplace subscription for Coinbase. To resolve:<br />1.  Open the AWS Marketplace listing at the `subscriptionUrl` returned in the error, or go to the [Coinbase Wallets for AgentCore payments](https://aws.amazon.com/marketplace/pp/prodview-ia2zd5puqyi7g) listing. <br />2.  Subscribe to the listing. The subscribing identity needs the `AWSMarketplaceManageSubscriptions` permissions. <br />3.  After the subscription is active, retry the operation. <br />For more information, see [Subscribe to Coinbase Wallets for AgentCore payments in AWS Marketplace](payments-marketplace-subscription.md). | 
+
+### Quick create authorization errors
+<a name="payments-troubleshooting-quick-create"></a>
+
+Quick create lets you set up a Coinbase payment connector without managing credentials yourself. When you call `CreatePaymentConnector`, the service returns an `authorizationUrl`. Open the URL (or provide it to your application’s users) to complete the Coinbase authorization. During this flow, the connector moves through the following Quick-create-specific statuses:
++  `PENDING_AUTHENTICATION` — The connector is waiting for you (or your application’s user) to complete the Coinbase authorization.
++  `PROVISIONING` — The authorization is complete and the service is provisioning the connector.
++  `AUTHENTICATION_EXPIRED` — The `authorizationUrl` expired before the authorization was completed.
++  `AUTHENTICATION_FAILED` — The Coinbase authorization did not succeed.
+
+The following table lists common Quick create authorization issues and their resolutions.
+
+
+| Connector status | Resolution | 
+| --- | --- | 
+| Connector stuck in `PENDING_AUTHENTICATION`  | The Quick create authorization has not been completed. To resolve:<br />1.  Open the `authorizationUrl` returned by `CreatePaymentConnector`. <br />2.  Sign in and complete the Coinbase authorization.  | 
+| Connector in `AUTHENTICATION_EXPIRED`  | The `authorizationUrl` expired, which happens about 10 minutes after `CreatePaymentConnector` returns it. To resolve:<br />1.  Re-create the connector with `CreatePaymentConnector` to get a fresh `authorizationUrl`. <br />2.  Open the new `authorizationUrl` and complete the Coinbase authorization promptly.  | 
+
+## Troubleshoot agentic e-commerce
+<a name="payments-agentic-commerce-troubleshooting"></a>
+
+ The payment intent operations return these errors when you take a payment through an Amazon Pay, Stripe, or PayPal connector. For the payment intent flow, see [Accept payments for agentic e-commerce](payments-agentic-commerce.md).
 
 ### Credential and payment service provider errors
 <a name="payments-troubleshooting-checkout-credentials"></a>
@@ -272,8 +326,3 @@ The payment intent operations return these errors when you take a payment throug
 |  `Payment intent authorization is in progress; retry the request.`  | A `ConflictException` from `CancelPaymentIntent`. An authorization of the same payment intent is still running. Wait for it to finish, and then retry the cancel. | 
 |  `Payment intent has a capture in progress and cannot be cancelled.`  | A `ConflictException`. A capture is `CAPTURE_PENDING`. Call `GetPaymentIntent` later to see the final capture status. | 
 |  `Payment intent cannot be <operation> in state: <status> …​`  | A `ConflictException`. The operation isn’t valid for the current status, for example capturing an `INITIATED` payment intent. Call `GetPaymentIntent` to check the status, and then call the next operation in the flow. | 
-
-## Server errors
-<a name="payments-troubleshooting-server"></a>
-
-The service returns `"Something went wrong in processing your request"` for internal errors. Retry the request after a brief delay. If the error persists, contact AWS Support with the request ID from the `x-amzn-requestid` response header.

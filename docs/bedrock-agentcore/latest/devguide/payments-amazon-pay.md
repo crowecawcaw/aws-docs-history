@@ -4,14 +4,14 @@
 
 With an Amazon Pay payment connector, your agent can take payments from buyers who check out with their Amazon account. AgentCore payments acts as an Amazon Pay Solution Provider for your Amazon Pay merchant account. You grant AgentCore payments access to your account once in Amazon Pay, and then AgentCore payments calls the Amazon Pay API for you. Your web page shows the Amazon Pay button with the Amazon Pay JavaScript library. You don’t need an Amazon Pay server SDK.
 
-In the Amazon Pay guide [Add the Amazon Pay button](https://developer.amazon.com/docs/amazon-pay-checkout/add-the-amazon-pay-button.html), you do only step 1 (add the Amazon Pay script) and step 4 (render the button). AgentCore payments does steps 2 and 3 for you. `InitiatePaymentIntent` returns the checkout session payload already built and signed, in `buttonPayload`, `signature`, and `publicKeyId`. Don’t create Amazon Pay API keys or sign a payload yourself. Your checkout then wouldn’t match the payment intent. For the button code, see [Complete checkout with your payment service provider](payments-agentic-commerce-checkout.md).
+When you add the Amazon Pay button to your page, follow only step 1 (add the Amazon Pay script) and step 4 (render the button) of Amazon Pay’s [Add the Amazon Pay button](https://developer.amazon.com/docs/amazon-pay-checkout/add-the-amazon-pay-button.html) instructions. AgentCore payments does steps 2 and 3 for you. `InitiatePaymentIntent` returns the checkout session payload already built and signed, in `buttonPayload`, `signature`, and `publicKeyId`. Don’t create Amazon Pay API keys or sign a payload yourself. Your checkout then wouldn’t match the payment intent. For the button code, see [Complete checkout with your payment service provider](payments-agentic-commerce-checkout.md).
 
 ## Get your Amazon Pay merchant details
 <a name="payments-amazon-pay-prerequisites"></a>
 
 Before you begin, make sure that you have the following:
 + An Amazon Pay merchant account. If you don’t have one yet, start with [Get an Amazon Pay merchant account](#payments-amazon-pay-account).
-+ A Payment Manager. For more information, see [Create a Payment Manager and Connector](payments-create-manager.md).
++ A Payment Manager. For more information, see [Create a Payment Manager](payments-getting-started.md#payments-create-manager).
 + A web page that shows the Amazon Pay button.
 + A return page on your site that can receive the `amazonCheckoutSessionId` query parameter. You pass its URL to `CreatePaymentIntent` as `checkoutDetails.returnUrl`, and AgentCore payments sends it to Amazon Pay as `webCheckoutDetails.checkoutResultReturnUrl`.
 
@@ -97,11 +97,45 @@ A payment credential provider stores your Amazon Pay credentials in AgentCore Id
 +  `amazonPayRegion` (required): `NA` or `EU`.
 + The MWS authorization token, in one of the following ways. The two ways are mutually exclusive.
   +  `authorizationToken`: the token value. AgentCore Identity stores it in a service-managed secret. You can omit `authorizationTokenSource`, or set it to `MANAGED`.
-  +  `authorizationTokenConfig`: a reference to a secret that you own in AWS Secrets Manager, with `secretId` and `jsonKey`. Set `authorizationTokenSource` to `EXTERNAL`.
+  +  `authorizationTokenConfig`: a reference to a secret that you own in AWS Secrets Manager, with `secretId` and `jsonKey`. Set `authorizationTokenSource` to `EXTERNAL`. If the secret is encrypted with a customer managed AWS KMS key, the Payment Manager’s service role also needs `kms:Decrypt` on that key. For more information, see [Per-connector permissions](payments-iam-roles.md#payments-iam-service-role-connector).
 
 We recommend the Secrets Manager reference. The token then stays in one secret that you own, instead of a second copy in a service-managed secret. Passing the token inline suits quick setup, such as in the console.
 
 **Example**  
+Add the credential to your AgentCore CLI project. Pass the secret as a `file://` path or as `-` to read it from stdin. The CLI rejects inline secret values.  
+
+```bash
+agentcore add credentials payment amazon-pay \
+  --name AmazonPayCreds \
+  --merchant-id A1EXAMPLE2EXAMPLE \
+  --store-id amzn1.application-oa2-client.EXAMPLE \
+  --authorization-token file://amazon-pay-token.txt \
+  --environment SANDBOX \
+  --amazon-pay-region NA
+```
+Then add the connector, as described in the next section. `agentcore deploy` creates the payment credential provider and the connector.
+
+```python
+from bedrock_agentcore.services.identity import IdentityClient
+
+identity_client = IdentityClient(region="us-east-1")
+
+provider = identity_client.create_payment_credential_provider(
+    name="amazon-pay-provider",
+    credential_provider_vendor="AmazonPay",
+    provider_configuration_input={
+        "amazonPayConfiguration": {
+            "merchantId": "A1EXAMPLE2EXAMPLE",
+            "storeId": "amzn1.application-oa2-client.EXAMPLE",
+            "authorizationToken": "<your-mws-auth-token>",
+            "environment": "SANDBOX",
+            "amazonPayRegion": "NA",
+        }
+    },
+)
+
+provider_arn = provider["credentialProviderArn"]
+```
 The following example passes the token inline:  
 
 ```bash
@@ -175,6 +209,34 @@ The response returns `credentialProviderArn` and an `amazonPayConfiguration` out
 Create a connector of type `AmazonPay` in your Payment Manager, and reference the credential provider ARN.
 
 **Example**  
+Replace `MyPaymentManager` with the name of the Payment Manager in your AgentCore CLI project.  
+
+```bash
+agentcore add payment-connector \
+  --manager MyPaymentManager \
+  --name AmazonPayConnector \
+  --credential AmazonPayCreds
+
+agentcore deploy
+```
+
+```python
+from bedrock_agentcore.payments.client import PaymentClient
+
+payment_client = PaymentClient(region_name="us-east-1")
+
+connector = payment_client.create_payment_connector(
+    payment_manager_id="<paymentManagerId>",
+    name="AmazonPayConnector",
+    connector_type="AmazonPay",
+    credential_provider_configurations=[
+        {"amazonPay": {"credentialProviderArn": provider_arn}}
+    ],
+    wait_for_ready=True,
+)
+
+connector_id = connector["paymentConnectorId"]
+```
 
 ```bash
 aws bedrock-agentcore-control create-payment-connector \

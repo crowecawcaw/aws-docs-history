@@ -280,7 +280,7 @@ The following list provides key information for this template:
 + Outbound authentication types accepted:
   + No Authorization (selected by default)
 
-For detailed setup instructions (console, CLI, SDK, and Strands), see [Coinbase Bazaar via AgentCore Gateway](payments-connect-bazaar.md) in the payments guide. To set up the Payment Manager and Connector required for processing payments, see [Create a Payment Manager and Connector](payments-create-manager.md).
+For detailed setup instructions (console, CLI, SDK, and Strands), see [Discover paid endpoints through AgentCore Gateway](payments-connect-bazaar.md) in the payments guide. To set up the Payment Manager and Connector required for processing payments, see [Create a Payment Manager](payments-getting-started.md#payments-create-manager) in the AgentCore payments quick start.
 
 ### The Confluence Cloud REST API v2
 <a name="gateway-target-integrations-supported-apis-confluence"></a>

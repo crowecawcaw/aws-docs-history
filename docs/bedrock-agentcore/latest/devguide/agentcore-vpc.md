@@ -19,7 +19,7 @@ When you configure VPC connectivity for Amazon Bedrock AgentCore Runtime and too
 + Security groups attached to the ENIs control which resources your runtime and tools can communicate with
 
 **Note**  
-ENIs are shared resources across agents that use the same subnet and security group configuration. When you delete an agent, the associated ENI may persist in your VPC for up to 8 hours before it is automatically removed.
+ENIs are shared resources across agents that use the same subnet and security group configuration. When you delete an agent or endpoint, AgentCore Runtime drains active sessions and then releases the associated ENIs. The ENIs become eligible for removal immediately after the deletion completes. The time for agent or endpoint deletion to complete depends on the number of active sessions being drained.
 
 **Note**  
 VPC connectivity impacts inbound and outbound network traffic from AgentCore services. When you host your application in an AWS VPC, you can establish private connectivity to the AgentCore Runtime and AgentCore Gateway APIs by adding the AgentCore VPC endpoint to your VPC. This enables secure API calls, without internet traversal, through VPC PrivateLink inbound connections.

@@ -17,7 +17,7 @@ To request a quota increase, contact AWS support.
 + [AgentCore Code Interpreter Service Quotas](#code-interpreter-service-limits)
 + [AgentCore Evaluations Service Quotas](#evaluation-service-limits)
 + [AgentCore Batch Evaluation Service Quotas](#optimization-batch-evaluation-limits)
-+ [AgentCore Dataset Generation Service Quotas](#dataset-generation-service-limits)
++ [AgentCore Dataset Service Quotas](#dataset-service-limits)
 + [AgentCore AB Testing Service Quotas](#optimization-ab-testing-limits)
 + [AgentCore Recommendations Service Quotas](#optimization-recommendations-limits)
 + [AgentCore Configuration Bundle Service Quotas](#optimization-configuration-bundle-limits)
@@ -293,7 +293,7 @@ Amazon Bedrock AgentCore Gateway has the following service quotas. You can reque
 | tool-call/tool-list rate at account level | 2,000 transactions per second | Yes | 
 | tool-call/tool-list concurrent connections at gateway level | 10,000 concurrent connections | Yes | 
 | tool-call/tool-list concurrent connections at account level | 10,000 concurrent connections | Yes | 
-| Search-based tool-call rate | 25 transactions per minute | Yes | 
+| Search-based tool-call rate | 25 transactions per minute | No | 
 | Maximum tool-call/tool-list/tool-search payload size | 6 MB | Yes | 
 | Rate of Web Search Tool requests | 10 transactions per second | Yes | 
 | Rate of Web Answer requests | 10 transactions per second | Yes | 
@@ -492,14 +492,16 @@ The following table describes the rate quotas for AgentCore Batch Evaluation API
 | Evaluators per job | 10 | No | Maximum number of evaluators per batch evaluation job | 
 | Agent response time per turn in an AgentCore-run dataset evaluation | 15 minutes | No | HTTP AgentCore Runtime endpoints only | 
 
-## AgentCore Dataset Generation Service Quotas
-<a name="dataset-generation-service-limits"></a>
+## AgentCore Dataset Service Quotas
+<a name="dataset-service-limits"></a>
 
-The following table describes the service quotas for dataset generation. For more information, see [Dataset generation](dataset-generation.md).
+The following table describes the service quotas for datasets. For more information, see [Dataset evaluation](dataset-evaluations.md) or [Dataset generation](dataset-generation.md).
 
 
 | Limit | Value | Adjustable | Notes | 
 | --- | --- | --- | --- | 
+| Dataset scenarios per account | 100,000 | Yes |  | 
+| Scenarios per dataset | 1,000 | No |  | 
 | Concurrent dataset generations per account | 5 | Yes | Generations in `IN_PROGRESS` across all datasets in the account. | 
 | In-progress dataset generations per dataset | 1 | No |  | 
 | Scenarios per dataset generation (`maxScenarios`) | 1,000 | No | The default is 100. The Draft example count plus `maxScenarios` must be 1,000 or less. | 

@@ -33,7 +33,7 @@ Don’t share keys, client secrets, tokens, or approval URLs.
 
 1. Create a payment auth for each payment service provider. For PayPal and Amazon Pay, set the environment to `SANDBOX`. For Amazon Pay, also set the region to `NA`. Stripe has no environment setting, because the `rk_test_` prefix sets test mode.
 
-1. Create one Payment Manager. To call the payment intent operations with your AWS credentials, for **Inbound auth**, choose **Use IAM username**.
+1. Create one Payment Manager. To call the payment intent operations with your AWS credentials, for **Inbound auth**, choose **Use IAM permissions**.
 
 1. For **Permissions**, choose **Create and use a new service role**. The console gives the role read access to each payment auth that you choose.
 
@@ -178,4 +178,4 @@ A currency other than `USD` or `EUR` returns a `ValidationException` from `Creat
 | A payment auth is missing from the **Payment auth** list. | Choose the refresh icon next to **Payment auth**. Payment resources are Regional, so also check that the console is in the Region where you created the payment auth. | 
 | The connector shows **IAM permissions not attached**. | The service role didn’t get read access to the payment auth. Add the permissions to the role, or create the Payment Manager again with **Create and use a new service role**. | 
 
-For more errors, see [Agentic commerce payment errors](payments-troubleshooting.md#payments-troubleshooting-checkout).
+For more errors, see [Troubleshoot agentic e-commerce](payments-troubleshooting.md#payments-agentic-commerce-troubleshooting).

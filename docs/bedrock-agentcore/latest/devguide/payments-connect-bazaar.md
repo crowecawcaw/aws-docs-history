@@ -1,8 +1,12 @@
 
 
-# Coinbase Bazaar via AgentCore Gateway
+# Discover paid endpoints through AgentCore Gateway
 
-AgentCore Gateway lets you connect to paid MCP servers and API endpoints. You can add the Coinbase x402 Bazaar MCP server as a target in a Gateway to discover 10,000\+ existing paid MCP tools that support x402 microtransactions.
+AgentCore Gateway lets you connect to paid MCP servers and API endpoints. You can add two catalogs of paid endpoints as Gateway targets:
++  **Coinbase x402 Bazaar** — An MCP server that lists 10,000\+ paid MCP tools that support x402 microtransactions. Your agent pays with a stablecoin wallet connector.
++  ** AWS Marketplace connector** — A built-in connector that searches AWS Marketplace for x402-enabled products. Your agent pays with an AWS Billing connector. See [Add the AWS Marketplace connector to a Gateway](#payments-connect-aws-marketplace).
+
+The Coinbase x402 Bazaar MCP server uses the following settings:
 + Server URL — `https://api.cdp.coinbase.com/platform/v2/x402/discovery/mcp` 
 + Outbound authentication types accepted — No Authorization (default)
 
@@ -143,4 +147,11 @@ asyncio.run(main())
 
 Once the Bazaar target is configured, your agents can discover and call paid x402 endpoints through the Gateway. When an endpoint returns HTTP 402, AgentCore payments handles the payment flow automatically if you have configured a payments plugin (Strands) or middleware (LangGraph) in your agent. To learn more, see [Framework integrations](payments-framework-integrations.md).
 
-To set up the Payment Manager and Connector required for processing payments, see [Create a Payment Manager and Connector](payments-create-manager.md).
+To set up the Payment Manager and Connector required for processing payments, see [AgentCore payments quick start](payments-getting-started.md).
+
+## Add the AWS Marketplace connector to a Gateway
+<a name="payments-connect-aws-marketplace"></a>
+
+For AWS Billing payments, add a Gateway target that uses the built-in AWS Marketplace connector. Your agent can then search AWS Marketplace for x402-enabled products, read listing details, and get a product’s callable endpoint and payment details. The connector’s operations are read-only. When the agent calls a product’s endpoint and gets HTTP 402, it pays the quote with an AWS Billing connector, and the charge appears on your AWS bill.
+
+For the connector’s operations and how to add the target, see [AWS Marketplace as Connector Target](gateway-target-connector-aws-marketplace.md). For the payment, see [Pay with AWS Billing](payments-process-payment.md#payments-process-payment-aws-billing).

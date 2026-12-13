@@ -9,7 +9,7 @@ With a Stripe payment connector, your agent can accept the payment methods that 
 
 Before you begin, make sure that you have the following:
 + A Stripe account. To test, use test mode.
-+ A Payment Manager. For more information, see [Create a Payment Manager and Connector](payments-create-manager.md).
++ A Payment Manager. For more information, see [Create a Payment Manager](payments-getting-started.md#payments-create-manager).
 + A web page that shows the Stripe Payment Element.
 
 Collect the following values from your Stripe account:
@@ -31,12 +31,40 @@ The key that your web page uses for the Payment Element, starting with `pk_live_
 A payment credential provider stores your Stripe credentials in AgentCore Identity. Set `credentialProviderVendor` to `Stripe` and supply a `stripeConfiguration` block with the following fields:
 + The restricted key, in one of the following ways. The two ways are mutually exclusive.
   +  `restrictedKey`: the key value. AgentCore Identity stores it in a service-managed secret. You can omit `restrictedKeySource`, or set it to `MANAGED`.
-  +  `restrictedKeyConfig`: a reference to a secret that you own in AWS Secrets Manager, with `secretId` and `jsonKey`. Set `restrictedKeySource` to `EXTERNAL`.
+  +  `restrictedKeyConfig`: a reference to a secret that you own in AWS Secrets Manager, with `secretId` and `jsonKey`. Set `restrictedKeySource` to `EXTERNAL`. If the secret is encrypted with a customer managed AWS KMS key, the Payment Manager’s service role also needs `kms:Decrypt` on that key. For more information, see [Per-connector permissions](payments-iam-roles.md#payments-iam-service-role-connector).
 +  `publishableKey` (optional): your publishable key. Stripe publishable keys are public, so AgentCore Identity stores it as a plain attribute, not as a secret.
 
 We recommend the Secrets Manager reference. The key then stays in one secret that you own, instead of a second copy in a service-managed secret. Passing the key inline suits quick setup, such as in the console.
 
 **Example**  
+Add the credential to your AgentCore CLI project. Pass the secret as a `file://` path or as `-` to read it from stdin. The CLI rejects inline secret values.  
+
+```bash
+agentcore add credentials payment stripe \
+  --name StripeCreds \
+  --restricted-key file://stripe-restricted-key.txt \
+  --publishable-key pk_test_EXAMPLE
+```
+Then add the connector, as described in the next section. `agentcore deploy` creates the payment credential provider and the connector.
+
+```python
+from bedrock_agentcore.services.identity import IdentityClient
+
+identity_client = IdentityClient(region="us-east-1")
+
+provider = identity_client.create_payment_credential_provider(
+    name="stripe-provider",
+    credential_provider_vendor="Stripe",
+    provider_configuration_input={
+        "stripeConfiguration": {
+            "restrictedKey": "<your-restricted-key>",
+            "publishableKey": "pk_test_EXAMPLE",
+        }
+    },
+)
+
+provider_arn = provider["credentialProviderArn"]
+```
 The following example passes the key inline:  
 
 ```bash
@@ -101,6 +129,34 @@ The response returns `credentialProviderArn` and a `stripeConfiguration` output.
 Create a connector of type `Stripe` in your Payment Manager, and reference the credential provider ARN.
 
 **Example**  
+Replace `MyPaymentManager` with the name of the Payment Manager in your AgentCore CLI project.  
+
+```bash
+agentcore add payment-connector \
+  --manager MyPaymentManager \
+  --name StripeConnector \
+  --credential StripeCreds
+
+agentcore deploy
+```
+
+```python
+from bedrock_agentcore.payments.client import PaymentClient
+
+payment_client = PaymentClient(region_name="us-east-1")
+
+connector = payment_client.create_payment_connector(
+    payment_manager_id="<paymentManagerId>",
+    name="StripeConnector",
+    connector_type="Stripe",
+    credential_provider_configurations=[
+        {"stripe": {"credentialProviderArn": provider_arn}}
+    ],
+    wait_for_ready=True,
+)
+
+connector_id = connector["paymentConnectorId"]
+```
 
 ```bash
 aws bedrock-agentcore-control create-payment-connector \
@@ -151,4 +207,4 @@ To move from testing to live payments, we recommend a separate payment credentia
 + Use test mode keys (`rk_test_`) with Stripe test cards. Live mode keys (`rk_live_`) charge real buyers.
 + AgentCore payments offers the payment methods that you turn on in your Stripe Dashboard. Methods that redirect the buyer, such as Klarna, use your `return_url`. Methods that settle later, such as ACH Direct Debit or SEPA Direct Debit, leave the capture `CAPTURE_PENDING` after `AuthorizePaymentIntent`.
 + Stripe is the only payment service provider that supports `SETUP`. For more information, see [Save a payment method for later charges](payments-agentic-commerce-save-payment-method.md).
-+  `FUTURE` doesn’t support ACH Direct Debit. `SETUP` supports cards (including Apple Pay and Google Pay), Link, and ACH Direct Debit.
++  `FUTURE` doesn’t support ACH Direct Debit. `SETUP` supports cards (including Apple Pay and Google Pay), Link, and ACH Direct Debit. For the payment methods that Stripe supports with a separate capture or for saving, see [Payment method support](https://docs.stripe.com/payments/payment-methods/payment-method-support) in the Stripe documentation.

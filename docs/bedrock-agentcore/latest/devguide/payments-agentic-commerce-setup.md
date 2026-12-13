@@ -35,13 +35,13 @@ You can add a payment service provider connector when you create a Payment Manag
 
 1. Choose **Create payment manager**.
 
-1. Complete **Define payment manager details**. For the fields on this page, see [Create a Payment Manager and Connector](payments-create-manager.md).
+1. Complete **Define payment manager details**. For the fields on this page, see [Create a Payment Manager](payments-getting-started.md#payments-create-manager).
 
 1. Choose **Next**.
 
  **To add a payment service provider connector** 
 
-1. On **Add payment connector**, for **Name**, enter a name for the connector. Valid characters are `a–z`, `A–Z`, and `0–9`. The name must start with a letter and can have up to 48 characters.
+1. On **Add payment connector**, for **Name**, enter a name for the connector. Valid characters are `a–z`, `A–Z`, `0–9`, and underscore (`_`). The name must start with a letter and can have up to 48 characters.
 
 1. For **Payment type**, choose **Payment accounts for e-commerce**.
 

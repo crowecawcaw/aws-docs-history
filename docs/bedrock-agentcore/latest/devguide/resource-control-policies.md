@@ -6,7 +6,7 @@ Resource control policies (RCPs) are an AWS Organizations policy type that sets 
 
 Use RCPs to apply the same guardrails to your AgentCore resources, including for callers outside your organization. For example, you can require that gateway invocations come from your network. For more information, see [Resource control policies (RCPs)](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html) in the * AWS Organizations User Guide*.
 
-RCPs for AgentCore use the `bedrock-agentcore` service prefix. AWS Agent Registry uses the `agent-registry` prefix, so these RCPs do not apply to Agent Registry.
+RCPs for AgentCore use the `bedrock-agentcore` service prefix. AWS Agent Registry uses the `agent-registry` prefix, so these RCPs do not apply to Agent Registry. For RCPs for Agent Registry, see [Resource control policies for AWS Agent Registry](registry-resource-control-policies.md).
 
 **Topics**
 + [Compare RCPs with other policy types](#resource-control-policies-compare)

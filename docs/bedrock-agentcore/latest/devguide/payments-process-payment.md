@@ -23,7 +23,7 @@ You can automate the steps on this page with the AgentCore payments skill in the
 Choose how to process a payment:
 
 **Example**  
-Invoke a payment-enabled Runtime with `agentcore invoke --runtime <name>`, passing the existing payment session and instrument IDs through `--header`. Your agent reads these application-defined headers and passes their values to `AgentCorePaymentsPluginConfig`. For the Python entrypoint and CLI commands, see [Process a payment with a Strands agent](payments-getting-started.md#payments-getting-started-step6).
+Invoke a payment-enabled Runtime with `agentcore invoke --runtime <name>`, passing the existing payment session and instrument IDs through `--header`. Your agent reads these application-defined headers and passes their values to `AgentCorePaymentsPluginConfig`. For the Python entrypoint and CLI commands, see [Process a payment with a Strands agent](payments-processing.md#payments-getting-started-step6).
 Use the `PaymentManager` class to generate payment headers manually within any agent framework:  
 
 ```python
@@ -221,7 +221,7 @@ The response returns the following fields in `paymentOutput.cryptoX402`:
 A `status` of `PROOF_GENERATED` indicates that the transaction was signed and the payment proof is included in `paymentOutput`.
 
 ### Schemes
-<a name="_schemes"></a>
+<a name="payments-process-payment-x402-schemes"></a>
 
 An x402 payload names a `scheme`. AgentCore payments supports the following schemes:
 +  `exact` — Pays a fixed amount specified in the merchant’s payload. This is the default scheme, and it requires no allowance handling.
@@ -425,7 +425,7 @@ For MPP challenge validation errors and their resolutions, see [MPP challenge er
 
 When an AWS Marketplace seller responds with `402 Payment Required`, its response includes a signed quote for the purchase. With AWS Billing, you forward the seller’s x402 payment requirement, which carries the quote, to AgentCore payments. AgentCore payments checks the session budget and returns a payment token. AWS bills the charge to the AWS account that owns the Payment Manager, and the charge appears on your AWS bill. You don’t need a crypto wallet. For information about how AWS bills are paid, see [Managing your AWS payments](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-payments.html) in the * AWS Billing User Guide*.
 
-Before you begin, add an AWS Billing connector to the Payment Manager. For instructions on creating a connector, see [Create a Payment Manager and Connector](payments-create-manager.md).
+Before you begin, add an AWS Billing connector to the Payment Manager. For instructions on creating a connector, see [Add an AWS Billing connector](payments-getting-started.md#payments-getting-started-aws-billing).
 
 ### Request and response
 <a name="_request_and_response_3"></a>
@@ -433,7 +433,7 @@ Before you begin, add an AWS Billing connector to the Payment Manager. For instr
 Set `paymentType` to `AWS_BILLING_X402` and `paymentInstrumentId` to `aws.agentcorepayments.awsbilling.v1`, and provide the following fields in `paymentInput.awsBillingX402`:
 +  `version` — The x402 protocol version of the seller’s `402` response, from its `x402Version` field, for example `"2"`. Required.
 +  `payload` — The seller’s x402 payment requirement for AWS Billing. Pass the entry in the `402` response’s `accepts` list whose `network` is `aws:base`, unchanged, as a JSON object. The entry must include the seller-signed quote token in `extra.quoteToken`. Any change to the quote token invalidates its signature. Required.
-+  `options.dpopJwk` — An ephemeral elliptic curve public key, in JSON Web Key (JWK) format, for Demonstrating Proof of Possession (DPoP), as defined in RFC 9449. When you provide it, the payment token is bound to this key. Supported curves are `P-256`, `P-384`, and `P-521`. Optional.
++  `options.dpopJwk` — An ephemeral elliptic curve public key, in JSON Web Key (JWK) format, for Demonstrating Proof of Possession (DPoP), as defined in RFC 9449. When you provide it, the payment token is bound to this key. Supported curves are `P-256`, `P-384`, and `P-521`. Include only the public key members `kty`, `crv`, `x`, and `y`. Keep the private key in your agent, and don’t include its `d` member. Optional.
 
 The response returns the following fields in `paymentOutput.awsBillingX402`:
 +  `version` — The x402 protocol version, the same value as the request’s `version`.
@@ -516,7 +516,7 @@ payment_token = payment["paymentOutput"]["awsBillingX402"]["paymentToken"]
 ### Limitations
 <a name="_limitations_3"></a>
 + A single AWS Billing payment must be greater than USD $0.00 and can’t exceed USD $10,000.00.
-+ Quotes expire. If the quote has expired, request the paid resource again to get a new quote, and then retry with the new `accepts` entry.
++ Quotes expire. The seller sets each quote’s expiration time (`exp`) in the quote token, up to 30 days after it’s issued, and AWS Marketplace asks sellers to keep it short. If the quote has expired, `ProcessPayment` returns `quoteToken has expired. Request a new quote from the seller.` Request the paid resource again to get a new quote, and then retry with the new `accepts` entry. For the seller’s quote rules, see [Quote guidelines](https://docs.aws.amazon.com/marketplace/latest/userguide/agentic-commerce-products.html#agentic-commerce-quotes) in the * AWS Marketplace Seller Guide*.
 + A Payment Manager can have at most one AWS Billing connector.
 
 For AWS Billing errors and their resolutions, see [AWS Billing errors](payments-troubleshooting.md#payments-troubleshooting-aws-billing).

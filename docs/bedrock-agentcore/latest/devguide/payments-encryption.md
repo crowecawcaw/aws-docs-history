@@ -13,6 +13,8 @@ Optionally, you can encrypt sensitive fields using a **customer managed key** th
 +  **Payment manager:** `name`, `description` 
 +  **Payment connector:** `name`, `description` 
 
+The customer managed key applies to these Payment Manager and connector fields for every connector type, including stablecoin wallet, AWS Billing, and payment service provider connectors. Your customer managed key doesn’t encrypt data plane records, such as payment instruments, payment sessions, and payment intents. AgentCore payments encrypts them at rest by default.
+
 With a customer managed key, you have more control. You can:
 + Create and manage the key, including setting key policies, IAM policies, and grants
 + Rotate the cryptographic material on your schedule
@@ -72,7 +74,7 @@ Your IAM principal must have `kms:DescribeKey`, `kms:GenerateDataKey`, and `kms:
 
  **Execution role permissions:** 
 
-The execution role you provide in `roleArn` must have permission to call `kms:GenerateDataKey`, `kms:Decrypt`, and `kms:DescribeKey` on the key. AgentCore payments assumes this role to perform encryption and decryption.
+The execution role you provide in `roleArn` must have permission to call `kms:GenerateDataKey` and `kms:Decrypt` on the key. The example key policy also allows the role to call `kms:DescribeKey` for troubleshooting. AgentCore payments assumes this role to perform encryption and decryption.
 
  **Key policy:** 
 
@@ -167,7 +169,7 @@ To encrypt a payment manager with a customer managed key, specify the `kmsKeyArn
  ** AWS CLI:** 
 
 ```bash
-aws bedrock-agentcore-payments create-payment-manager \
+aws bedrock-agentcore-control create-payment-manager \
     --name "MyPaymentManager" \
     --role-arn "arn:aws:iam::111122223333:role/PaymentManagerExecutionRole" \
     --authorizer-type "AWS_IAM" \

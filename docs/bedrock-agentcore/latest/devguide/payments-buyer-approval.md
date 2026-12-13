@@ -2,7 +2,7 @@
 
 # Get buyer approval for a payment intent
 
-Before AgentCore payments starts a checkout with your payment service provider, the payment intent needs a confirmed buyer approval. The buyer approves in a widget that AgentCore payments hosts and that you embed in your web page. The widget reads the merchant, the line items, and the total from the stored payment intent. Neither your page nor your agent can change the terms that the buyer sees.
+Before AgentCore payments starts a checkout with your payment service provider, the payment intent needs a confirmed buyer approval. The buyer approves in a widget that AgentCore payments hosts and that you embed in your web page. The widget reads the merchant, the number of items, and the total from the stored payment intent. Neither your page nor your agent can change the terms that the buyer sees.
 
 Buyer approval fixes the terms of a payment. It doesn’t authenticate the buyer. For what it covers and what remains your responsibility, see [What buyer approval covers](#payments-buyer-approval-trust).
 
@@ -173,6 +173,13 @@ if intent["paymentIntent"]["buyerApprovalStatus"] == "BUYER_APPROVAL_CONFIRMED":
 + The status isn’t `BUYER_APPROVAL_CONFIRMED`.
 + The buyer approved more than 15 minutes ago. The status still reads `BUYER_APPROVAL_CONFIRMED`, so you can’t create a new approval URL for this payment intent. Create a new payment intent, and get buyer approval for it.
 
+## Audit buyer approvals
+<a name="payments-buyer-approval-audit"></a>
+
+To review buyer approvals, for example for compliance, use AWS CloudTrail together with the AgentCore payments logs:
++  **Who requested the approval** — CloudTrail records each `CreateBuyerApprovalUrl` call as a data event, with the IAM principal that made the call and the buyer’s user ID. To receive these events, add a data event selector for the `AWS::BedrockAgentCore::Payments` resource type to a trail. For more information, see [Logging data events](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html) in the * AWS CloudTrail User Guide*.
++  **What the buyer decided** — The buyer approves in the widget with the approval URL, not with IAM credentials, so CloudTrail doesn’t identify the person who chose **Approve**. AgentCore payments writes a log event and increments the `BuyerApprovalCount` metric each time the buyer approval status changes. `GetPaymentIntent` returns the current `buyerApprovalStatus`. For more information, see [Logs for agentic e-commerce](payments-observability.md#payments-observability-agentic-commerce-logs).
+
 ## Approval statuses and time limits
 <a name="payments-buyer-approval-status"></a>
 
@@ -202,7 +209,7 @@ For a payment intent with `amountMode` set to `UPTO`, the widget shows the total
 Buyer approval records that the holder of an approval URL approved a specific set of terms. It doesn’t authenticate the buyer, and it doesn’t prove that a person approved. Plan your integration around this difference.
 
 Buyer approval covers the following:
-+  **The terms are fixed.** The widget reads the merchant, the line items, and the total from the stored payment intent. The mandate is bound to that version of the payment intent, and `InitiatePaymentIntent` checks the mandate against the current terms. If the terms change, the approval no longer applies.
++  **The terms are fixed.** The widget reads the merchant, the number of items, and the total from the stored payment intent. The mandate is bound to that version of the payment intent, including a hash of its line items, and `InitiatePaymentIntent` checks the mandate against the current terms. If the terms change, the approval no longer applies.
 +  **Each approval is used once.** An approval URL works for one payment intent version. The first widget that opens it is bound to it, and a second confirmation of the same approval creates no second mandate.
 +  **Approvals are short-lived.** The time limits in [Approval statuses and time limits](#payments-buyer-approval-status) apply to every approval.
 
@@ -212,17 +219,15 @@ Buyer approval doesn’t cover the following:
 
 The approval is your record that you showed these terms to your buyer and that the buyer approved them. You’re responsible for making sure that only your buyer opens the approval URL. The [integration rules](#payments-buyer-approval-rules) that follow describe how.
 
-If your use case needs proof that a specific person approved the payment, authenticate the buyer yourself before you show the widget. For example, require the buyer to sign in to your site, or use your payment service provider’s own buyer authentication during checkout. To have AgentCore payments use a verified end-user identity, use the `CUSTOM_JWT` authorization type for the payment manager. For more information, see [Secure multi-tenant deployments](payments-security-best-practices.md#payments-security-multi-tenant). With `CUSTOM_JWT`, IAM policies don’t restrict operations, so the agent and backend role split in [Agentic commerce payment permissions](payments-iam-roles.md#payments-iam-checkout) doesn’t apply.
-
- AWS CloudTrail records each `CreateBuyerApprovalUrl` call as a data event, so you can see which principal created each approval URL. To receive these events, add a data event selector for the `AWS::BedrockAgentCore::Payments` resource type to a trail.
+If your use case needs proof that a specific person approved the payment, authenticate the buyer yourself before you show the widget. For example, require the buyer to sign in to your site, or use your payment service provider’s own buyer authentication during checkout. To have AgentCore payments use a verified end-user identity, use the `CUSTOM_JWT` authorization type for the payment manager. For more information, see [Secure multi-tenant deployments](payments-security-best-practices.md#payments-security-multi-tenant). With `CUSTOM_JWT`, IAM policies don’t restrict operations, so the agent and backend role split in [Agentic e-commerce payment permissions](payments-iam-roles.md#payments-iam-checkout) doesn’t apply.
 
 ## Integration rules
 <a name="payments-buyer-approval-rules"></a>
 
 To keep the approval URL with the buyer, follow these rules:
 + Create the approval URL in your merchant backend, and send it only to your checkout page. Don’t give your agent or its tools `CreateBuyerApprovalUrl`. A principal that can call `CreateBuyerApprovalUrl` can confirm an approval without the buyer.
-+ Give your agent payments only through tools. The tools call `CreatePaymentIntent`, `GetPaymentIntent`, and `CancelPaymentIntent`, and return only the payment intent ID and status. For an example policy, see [Agent tool permissions](payments-iam-roles.md#payments-iam-checkout-agent).
-+ Run `CreateBuyerApprovalUrl`, `InitiatePaymentIntent`, `AuthorizePaymentIntent`, and `CapturePaymentIntent` in your merchant backend, such as an AWS Lambda function. The agent never calls the backend.
++ Give your agent payments only through tools. The tools call `CreatePaymentIntent` and `GetPaymentIntent`, and return only the payment intent ID and status. For an example policy, see [Agent tool permissions](payments-iam-roles.md#payments-iam-checkout-agent).
++ Run `CreateBuyerApprovalUrl`, `InitiatePaymentIntent`, `AuthorizePaymentIntent`, `CapturePaymentIntent`, and `CancelPaymentIntent` in your merchant backend, such as an AWS Lambda function. The agent never calls the backend.
 + Scope each agent session to one buyer. Set the user ID in your tool code from the signed-in buyer’s session, not from model output.
 + Build the cart from your own catalog and prices, not from model output.
 + Show the widget in a dedicated checkout step from your own frontend code.

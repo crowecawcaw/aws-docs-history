@@ -2,7 +2,7 @@
 
 # Create a payment intent
 
-A payment intent tracks one purchase from create to capture. We recommend that you call `CreatePaymentIntent` from your agent’s tool code, and that the tool code sets the user ID, the Payment Manager, and the connector itself. For the recommended role split, see [Agentic commerce payment permissions](payments-iam-roles.md#payments-iam-checkout). Call `CreatePaymentIntent` with the following parameters:
+A payment intent tracks one purchase from create to capture. We recommend that you call `CreatePaymentIntent` from your agent’s tool code, and that the tool code sets the user ID, the Payment Manager, and the connector itself. For the recommended role split, see [Agentic e-commerce payment permissions](payments-iam-roles.md#payments-iam-checkout). Call `CreatePaymentIntent` with the following parameters:
 +  `paymentManagerArn` (required): the ARN of your Payment Manager.
 +  `paymentConnectorId` (required): the ID of your payment service provider connector. You can’t change the connector later.
 +  `captureStrategy` (required): `INSTANT`, `FUTURE`, or `SETUP`. For more information, see [Capture strategies](payments-agentic-commerce.md#payments-agentic-commerce-capture-strategies).
@@ -10,7 +10,7 @@ A payment intent tracks one purchase from create to capture. We recommend that y
 +  `userId`: the buyer’s user ID, in the `X-Amzn-Bedrock-AgentCore-Payments-User-Id` header.
 +  `clientToken` (optional): an idempotency token. AWS SDKs and the AWS CLI generate one for you. If you set your own token, use 33 to 256 characters. Use only letters, digits, and hyphens. Start and end with a letter or digit.
 
- `CreatePaymentIntent` doesn’t call the payment service provider. The status of the new payment intent is `CREATED`.
+ `CreatePaymentIntent` doesn’t call the payment service provider. An error from your payment service provider, such as rejected credentials, appears only when you call `InitiatePaymentIntent`. The status of the new payment intent is `CREATED`.
 
 The following example creates a `FUTURE` payment intent for an Amazon Pay connector:
 

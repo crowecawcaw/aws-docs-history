@@ -2,9 +2,6 @@
 
 # Dataset evaluation
 
-**Note**  
-Dataset evaluation is in public preview. Features and APIs may change before general availability.
-
 Dataset evaluations run your agent against a set of scenarios and automatically evaluate the results. You can have the AgentCore service invoke an AgentCore Runtime endpoint, or use an AgentCore SDK runner so that your code invokes the agent.
 
 This is useful for regression testing, benchmark datasets, CI/CD pipelines, baseline measurement, and pre/post comparison after configuration changes.

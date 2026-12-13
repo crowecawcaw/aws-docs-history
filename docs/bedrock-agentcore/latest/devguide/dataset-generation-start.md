@@ -4,7 +4,7 @@
 
  `StartDatasetGeneration` reads your agent’s traces, writes scenarios, and merges them into the dataset’s Draft. The operation is asynchronous and returns HTTP 202 with a `generationId`.
 
-The target dataset must be `ACTIVE`, and its Draft example count plus `maxScenarios` must be 1,000 or less. You can run one generation for each dataset at a time. While a generation runs, changes to that dataset’s Draft and `CreateDatasetVersion` return `ConflictException`. For the quotas that apply to dataset generation, see [AgentCore Dataset Generation Service Quotas](bedrock-agentcore-limits.md#dataset-generation-service-limits).
+The target dataset must be `ACTIVE`, and its Draft example count plus `maxScenarios` must be 1,000 or less. You can run one generation for each dataset at a time. While a generation runs, changes to that dataset’s Draft and `CreateDatasetVersion` return `ConflictException`. For the quotas that apply to dataset generation, see [AgentCore Dataset Service Quotas](bedrock-agentcore-limits.md#dataset-service-limits).
 
 ## Code samples
 <a name="dataset-generation-start-examples"></a>

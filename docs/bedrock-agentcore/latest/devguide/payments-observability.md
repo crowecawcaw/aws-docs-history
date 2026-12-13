@@ -2,7 +2,7 @@
 
 # Observability with Amazon CloudWatch
 
-AgentCore payments supports observability through Amazon CloudWatch, so you can monitor and troubleshoot your payment integration.
+AgentCore payments supports observability through Amazon CloudWatch, so you can monitor and troubleshoot your payment integration. Observability covers both kinds of payments: `ProcessPayment` and the other operations for stablecoin wallet and AWS Billing payments, and the payment intent operations for agentic e-commerce.
 +  **Amazon CloudWatch** is the AWS monitoring and observability service. It collects and tracks metrics, logs, and traces from your AWS resources, giving you visibility into application performance.
 +  **Vended logs** are logs that AWS services publish on your behalf directly to your CloudWatch log group. Unlike application logs that you instrument yourself, vended logs are generated automatically by the service. You configure where to deliver them.
 +  **Spans** represent units of work within a request (for example, an API call and its downstream operations). Use spans to trace the flow of a request through the system and identify latency bottlenecks or failures.
@@ -94,7 +94,12 @@ Your IAM user or role must have the following permissions to create log and span
 
 Vended logs appear as application logs in your configured log group. These are generated automatically by the AgentCore payments service for every data plane API call.
 
-### Payment intent status logs
+### Logs for paying for resources
+<a name="payments-observability-logs-paying"></a>
+
+Each call to the payment session, payment instrument, and `ProcessPayment` operations produces a vended log in your log group.
+
+### Logs for agentic e-commerce
 <a name="payments-observability-agentic-commerce-logs"></a>
 
 For payment service provider connectors, AgentCore payments also writes one log event each time a payment intent or a buyer approval changes status. The payment service provider connectors are Amazon Pay, Stripe, and PayPal. Use these events to follow one payment intent, or to count how many payment intents reach each step.
@@ -126,6 +131,11 @@ Vended spans are trace records for individual requests. Use them to visualize re
 
 AgentCore payments emits one span for each data plane API call that is part of a sampled trace. Span names follow the pattern `Bedrock.AgentCore.Payments.<Operation>`:
 
+AgentCore payments creates a span only for a request that is part of a sampled trace. The request must include an `X-Amzn-Trace-Id` header with `Sampled=1`.
+
+#### Spans for paying for resources
+<a name="payments-observability-spans-paying"></a>
+
 
 | Span Name | Description | 
 | --- | --- | 
@@ -139,6 +149,9 @@ AgentCore payments emits one span for each data plane API call that is part of a
 |  `Bedrock.AgentCore.Payments.GetPaymentSession`  | Retrieve a payment session | 
 |  `Bedrock.AgentCore.Payments.ListPaymentSessions`  | List payment sessions | 
 |  `Bedrock.AgentCore.Payments.DeletePaymentSession`  | Delete a payment session | 
+
+#### Spans for agentic e-commerce
+<a name="payments-observability-spans-agentic-commerce"></a>
 
 Payment service provider connectors add spans for the payment intent operations:
 
@@ -160,6 +173,9 @@ AgentCore payments creates a span only for a request that is part of a sampled t
 ### Span attributes
 <a name="_span_attributes"></a>
 
+#### Attributes for all spans
+<a name="_attributes_for_all_spans"></a>
+
 Each span includes the following attributes for filtering and analysis in AWS X-Ray:
 
 
@@ -177,6 +193,9 @@ Each span includes the following attributes for filtering and analysis in AWS X-
 |  `aws.payments.merchant`  | The merchant address (payTo) for the transaction (ProcessPayment only) | 
 |  `aws.payments.payment_agent_name`  | The agent name, if provided via the `X-Amzn-Bedrock-AgentCore-Payments-Agent-Name` header | 
 |  `aws.payments.token_fetch_latency_ms`  | Latency of credential token retrieval from AgentCore Identity (ProcessPayment only) | 
+
+#### Attributes for agentic e-commerce spans
+<a name="_attributes_for_agentic_e_commerce_spans"></a>
 
 Spans for payment intent operations that change a status also include the following attributes:
 
@@ -204,6 +223,11 @@ Standard AWS attributes are also included on every span:
 
 AgentCore payments publishes the following metrics to your Amazon CloudWatch namespace. Use these to build dashboards, set alarms, and monitor payment health.
 
+### Metrics for both kinds of payments
+<a name="payments-observability-metrics-shared"></a>
+
+Both kinds of payments publish the following metrics:
+
 
 | Metric | Unit | Description | 
 | --- | --- | --- | 
@@ -214,11 +238,23 @@ AgentCore payments publishes the following metrics to your Amazon CloudWatch nam
 |  `TransactionCount`  | Count | Number of payments that moved money. Includes `ProcessPayment` and payment intent calls that move money. | 
 |  `Throttles`  | Count | Number of throttled requests | 
 |  `UserErrors`  | Count | Number of client-side validation errors | 
-|  `ActiveSessions`  | Count | Number of active payment sessions | 
+
+### Metrics for paying for resources
+<a name="payments-observability-metrics-paying"></a>
+
+Stablecoin wallet and AWS Billing payments also publish the following metrics:
+
+
+| Metric | Unit | Description | 
+| --- | --- | --- | 
+|  `ActiveSessions`  | Count | Number of active payment sessions. Payment sessions apply to stablecoin wallet and AWS Billing payments. | 
 |  `PaymentRequestCount`  | Count | Total payment requests | 
 |  `PaymentSuccessCount`  | Count | Successful payment transactions | 
 |  `PaymentFailureCount`  | Count | Failed payment transactions | 
 |  `PaymentLatency`  | Milliseconds | Payment processing latency | 
+
+### Metrics for agentic e-commerce
+<a name="payments-observability-metrics-agentic-commerce"></a>
 
 Payment service provider connectors also publish the following metrics:
 

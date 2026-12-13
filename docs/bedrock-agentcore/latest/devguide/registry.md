@@ -22,6 +22,7 @@
 + [Auto-detecting resources in AWS Agent Registry](registry-auto-detection.md)
 + [Viewing agent fleet cost and usage in AWS Agent Registry](registry-cost-observability.md)
 + [Sharing a registry across accounts with AWS RAM](registry-cross-account-sharing.md)
++ [Resource control policies for AWS Agent Registry](registry-resource-control-policies.md)
 + [Log Registry API calls with AWS CloudTrail](registry-cloudtrail.md)
 + [VPC and AWS PrivateLink with AWS Agent Registry](registry-privatelink.md)
 + [IAM Permissions](registry-iam-permissions.md)

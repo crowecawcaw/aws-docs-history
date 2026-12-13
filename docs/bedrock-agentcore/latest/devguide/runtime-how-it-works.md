@@ -83,9 +83,11 @@ This complete isolation between sessions is crucial for enterprise security, par
 ## Platform versions
 <a name="runtime-platform-versions"></a>
 
-A platform version controls how AgentCore Runtime starts your agent. You set it with the `platformVersion` field (`V1` or `V2`) on each agent runtime. V1 is the default. Runtimes that an AgentCore harness manages can run on V2. For more information, see [Build time on Runtime platform version V2](harness-versioning.md#harness-platform-version). The platform version applies to the agent runtime itself. It is separate from the [runtime versions](#runtime-versions) that capture your configuration history.
+A platform version controls how AgentCore Runtime starts your agent. Each agent runtime has its own platform version, V1 or V2. New runtimes default to V2. Runtimes that an AgentCore harness manages can run on V2. For more information, see [Build time on Runtime platform version V2](harness-versioning.md#harness-platform-version). The platform version applies to the agent runtime itself. It is separate from the [runtime versions](#runtime-versions) that capture your configuration history.
 
-Amazon Bedrock AgentCore Runtime V2 starts your agent from a snapshot, which keeps cold starts fast and consistent regardless of concurrency or image size. AgentCore Runtime prepares your environment once and takes a snapshot of it, then restores that snapshot for each new instance instead of initializing your environment on each start.
+Runtime V1 keeps a pool of pre-warmed instances for each runtime endpoint, so new sessions can start quickly. The pool is best effort and isn’t always available. When the pool is empty, such as during a burst of sessions, V1 initializes new instances from your container image or code, and cold-start latency grows with image size. On V1, create and update operations reach `READY` in seconds.
+
+Runtime V2 starts your agent from a snapshot, which keeps cold starts fast and consistent regardless of concurrency or image size. AgentCore Runtime prepares your environment once and takes a snapshot of it, then restores that snapshot for each new instance instead of initializing your environment on each start.
 
 Consistent cold starts  
 V2 keeps cold-start latency consistent regardless of concurrency or image size, because each instance restores a prepared snapshot instead of initializing your environment. This matters most for large container images, which are otherwise slow to load on each cold start.
@@ -114,17 +116,44 @@ For the list of AWS Regions that support V2 and other AgentCore features, see [S
 
 With AgentCore Runtime on microVMs, you can use ARM64 (Graviton) and x86\_64 CPU architectures. ARM64 is the default. On platform version V2, you can also choose x86\_64.
 
-To set the CPU architecture, include `cpuConfigurations` in the `CreateAgentRuntime` request. The CPU architecture is immutable after creation — you can’t change it with `UpdateAgentRuntime`. If you omit `cpuConfigurations`, the agent runtime uses ARM64.
+The CPU architecture is immutable after creation — you can’t change it after the agent runtime is created. If you omit the CPU architecture, the agent runtime uses ARM64.
 
 Your container images and direct code deployment packages must be compatible with the CPU architecture you choose. For example, if you choose x86\_64, your container image must be built for `linux/amd64` and any native binaries in your code package must be compiled for x86\_64.
 
 x86\_64 is available on platform version V2 only, in a subset of AWS Regions. For the list of Regions, see [Supported AWS Regions](agentcore-regions.md).
 
-The following example creates an agent runtime with x86\_64 architecture:
+The following examples create an agent runtime with x86\_64 architecture:
+
+**Example**  
+In your AgentCore CLI project, pass `--cpu-configurations` when you add a runtime. X86\_64 requires `--platform-version V2`.  
+
+```bash
+agentcore add runtime --name my_agent --language python \
+  --platform-version V2 \
+  --cpu-configurations '[{"architecture": "X86_64"}]'
+
+agentcore deploy
+```
+The CLI writes the `cpuConfigurations` field to `agentcore.json`:  
+
+```json
+{
+  "runtimes": [
+    {
+      "name": "my_agent",
+      "platformVersion": "V2",
+      "cpuConfigurations": [{ "architecture": "X86_64" }],
+      "protocol": "HTTP"
+    }
+  ]
+}
+```
+If you omit `--cpu-configurations`, the runtime uses ARM64. The `cpuConfigurations` field accepts a JSON array with at most one entry. To change the architecture after creation, delete and recreate the runtime.
+Set `--cpu-configurations` on the `create-agent-runtime` command:  
 
 ```bash
 aws bedrock-agentcore-control create-agent-runtime \
-  --agent-runtime-name "my-agent" \
+  --agent-runtime-name "my_agent" \
   --role-arn "arn:aws:iam::111122223333:role/AgentExecutionRole" \
   --agent-runtime-artifact '{
     "containerConfiguration": {
@@ -135,11 +164,31 @@ aws bedrock-agentcore-control create-agent-runtime \
   --platform-version V2 \
   --cpu-configurations '[{"architecture": "X86_64"}]'
 ```
+The following example uses boto3 to create an agent runtime with x86\_64 architecture:  
+
+```python
+import boto3
+
+client = boto3.client("bedrock-agentcore-control", region_name="us-west-2")
+
+client.create_agent_runtime(
+    agentRuntimeName="my_agent",
+    roleArn="arn:aws:iam::111122223333:role/AgentExecutionRole",
+    agentRuntimeArtifact={
+        "containerConfiguration": {
+            "containerUri": "111122223333.dkr.ecr.us-west-2.amazonaws.com/my-agent:latest"
+        }
+    },
+    networkConfiguration={"networkMode": "PUBLIC"},
+    platformVersion="V2",
+    cpuConfigurations=[{"architecture": "X86_64"}],
+)
+```
 
 ### Enable V2
 <a name="runtime-enable-v2"></a>
 
-You set the platform version for each agent runtime. Set it when you create a runtime, or update an existing runtime to move it between platform versions. If you omit `platformVersion` when you create a runtime, the runtime uses V1. If you omit it when you update a runtime, the runtime keeps its current platform version.
+You set the platform version with the `platformVersion` field (`V1` or `V2`) on each agent runtime. Set it when you create a runtime, or update an existing runtime to move it between platform versions. If you omit `platformVersion` when you create a runtime, the runtime uses V2. In AWS GovCloud (US-West), where V2 isn’t available, the runtime uses V1. If you omit it when you update a runtime, the runtime keeps its current platform version. To keep a new runtime on V1, set `platformVersion` to `V1` when you create it.
 
 **Example**  
 
@@ -250,7 +299,7 @@ Updated
 When you update a runtime, AgentCore Runtime hosts the new version on the default endpoint and prepares a new snapshot. The previously hosted version is no longer referenced, so AgentCore Runtime marks its snapshot for deletion and removes it after existing sessions end.
 
 Deleted  
-AgentCore Runtime deletes a snapshot when no endpoint points to it. This occurs when you update a runtime, remove an endpoint’s reference to a version, or delete the runtime or a runtime endpoint. Deletion can take up to 8 hours, which is the maximum session lifetime, because sessions that are already running on the snapshot continue until they end.
+AgentCore Runtime deletes a snapshot when no endpoint points to it. This occurs when you update a runtime, remove an endpoint’s reference to a version, or delete the runtime or a runtime endpoint. When you delete a runtime or endpoint, AgentCore Runtime drains all active sessions on that endpoint and then cleans up the snapshot and associated resources. The time for a deletion to complete depends on the number of active sessions being drained.
 
 ### Resource configurations
 <a name="runtime-v2-resource-configurations"></a>

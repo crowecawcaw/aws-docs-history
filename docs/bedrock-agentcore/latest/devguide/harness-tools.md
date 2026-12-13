@@ -187,6 +187,31 @@ agentcore deploy
 ```
 Use the SDK when you need to override the tools for one invocation without changing the deployed harness.
 
+## Model Context Protocol (MCP) versions
+<a name="harness-mcp-protocol-versions"></a>
+
+You don’t need to configure the MCP version for `remote_mcp` and `agentcore_gateway` tools. The harness selects it for each tool automatically. This section explains how the harness selects the version and what changes for your server on version `2026-07-28`.
+
+### Version selection
+<a name="harness-mcp-version-selection"></a>
++ If the server offers MCP version `2026-07-28`, the harness uses it. An AgentCore gateway offers it when `2026-07-28` is in the `supportedVersions` of its `protocolConfiguration.mcp`.
++ Otherwise, the harness falls back to the `2025-11-25` `initialize` handshake. The fallback adds one extra request each time the harness connects. For a `remote_mcp` tool, the harness connects once for each runtime session. For an `agentcore_gateway` tool, it connects once for each invocation. A server that rejects the extra request answers at once. A server that never responds to it delays the fallback by 10 seconds.
+
+### Session state
+<a name="harness-mcp-session-state"></a>
+
+Version `2026-07-28` has no MCP sessions, so the harness doesn’t send or receive an `Mcp-Session-Id` header. If your server needs to keep state across tool calls, take that state from each call. For example, read it from an explicit handle argument or a request header. Don’t assume that two calls share any server-side state, whether they are in the same runtime session or not. A server that keys state on the MCP session must not offer `2026-07-28`, so that the harness uses `2025-11-25`.
+
+### Server information in tool results
+<a name="harness-mcp-server-info"></a>
+
+A `2026-07-28` server adds its name and version to each tool result. The server puts them in the result’s `_meta` as `io.modelcontextprotocol/serverInfo`. The harness keeps this value as tool result metadata. It appears in `toolResultMetadata` stream events, in [`afterToolCall` hook](harness-lifecycle-hooks.md) events, and in session history. Results from `2025-11-25` servers don’t include it.
+
+### TLS and connection errors
+<a name="harness-mcp-tls-errors"></a>
+
+The harness verifies MCP server Transport Layer Security (TLS) certificates against its operating system’s trust store. If the `2025-11-25` handshake fails with an HTTP error, the tool load error includes the HTTP status and URL. If the response carries an MCP error message, the tool load error includes that message instead.
+
 ## Connections
 <a name="harness-connections-tools"></a>
 

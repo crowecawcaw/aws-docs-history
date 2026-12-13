@@ -2,11 +2,12 @@
 
 # Framework integrations for AgentCore payments
 
-AgentCore payments integrates with popular agent frameworks to provide automated payment processing for agents that pay for resources. The integrations handle HTTP `402 Payment Required` responses. For agentic commerce payments, call the payment intent operations from your agent’s tools and your checkout backend instead. For more information, see [Accept payments for agentic commerce](payments-agentic-commerce.md).
+AgentCore payments integrates with popular agent frameworks to provide automated payment processing for agents that pay for resources. The integrations handle HTTP `402 Payment Required` responses. For agentic e-commerce payments, call the payment intent operations from your agent’s tools and your checkout backend instead. For more information, see [Accept payments for agentic e-commerce](payments-agentic-commerce.md).
 
 Each framework uses a different integration pattern:
 +  ** [Strands Agents](#payments-framework-strands) ** — Plugin-based integration using hooks
 +  ** [LangGraph](#payments-framework-langgraph) ** — Middleware-based integration that wraps tool calls
++  ** [OpenClaw](#payments-framework-openclaw) ** — Plugin-based integration with two payment tools for the agent
 
 ## Strands Agents
 <a name="payments-framework-strands"></a>
@@ -366,3 +367,20 @@ result = await agent.ainvoke({"messages": [{"role": "user", "content": "access t
 ```
 
 Both modes support the same configuration options and payment processing behavior. Use async when integrating with async frameworks or when handling multiple concurrent agents.
+
+## OpenClaw
+<a name="payments-framework-openclaw"></a>
+
+The `aws-agents-pay` plugin for [OpenClaw](https://openclaw.ai) lets an OpenClaw agent pay for x402 resources within a payment session that a person sets up. Install it from ClawHub:
+
+```bash
+openclaw plugins install clawhub:@aws/aws-agents-pay
+```
+
+The plugin gives the agent two tools:
++  `get_payment_session_status` — Checks the configured payment session.
++  `get_paid_content` — Requests an approved paid URL and completes the payment within the session’s limits.
+
+The plugin doesn’t create payment resources. A person creates the Payment Manager, connector, payment instrument, and payment session with the AgentCore CLI in a trusted terminal, and session creation needs an interactive approval. Give the OpenClaw runtime role only the read operations that the status check needs and `ProcessPayment`, without session write permissions. For the roles, see [IAM roles for AgentCore payments](payments-iam-roles.md).
+
+For a walkthrough, see [Build OpenClaw agents that transact with Amazon Bedrock AgentCore payments](https://aws.amazon.com/blogs/machine-learning/build-openclaw-agents-that-transact-with-amazon-bedrock-agentcore-payments/) on the AWS Machine Learning Blog.

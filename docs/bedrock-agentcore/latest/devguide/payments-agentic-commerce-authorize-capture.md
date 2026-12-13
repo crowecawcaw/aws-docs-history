@@ -57,6 +57,8 @@ captured = payments.capture_payment_intent(
 
 After a partial capture, the status is `PARTIALLY_CAPTURED`. After the full amount is captured, the status is `CAPTURED`. To retry a capture, reuse its `clientToken`. A new `clientToken` creates a new capture.
 
+Before each capture, AgentCore payments checks that the captured amount, any pending captures, and the requested `captureAmount` together don’t exceed the authorized amount. A larger `captureAmount` returns a `ValidationException`, and AgentCore payments doesn’t call the payment service provider.
+
 The capture rules depend on the payment service provider:
 + Amazon Pay: one final capture for each charge. Omit `captureAmount`. A partial capture returns a `ValidationException`.
 + Stripe: to capture part of the hold, pass `captureAmount`. More than one capture for a payment requires Stripe multicapture on your Stripe account.
@@ -92,4 +94,4 @@ To cancel a `SETUP` payment intent, see [Save a payment method for later charges
 + An `AuthorizePaymentIntent` call while the payment service provider is still processing the payment returns a `ConflictException`. Retry later with the same `clientToken`.
 + An explicit deny from a resource control policy or a service control policy returns an `AccessDeniedException` (HTTP 403) that names the policy type.
 
-For error messages and fixes, see [Agentic commerce payment errors](payments-troubleshooting.md#payments-troubleshooting-checkout).
+For error messages and fixes, see [Troubleshoot agentic e-commerce](payments-troubleshooting.md#payments-agentic-commerce-troubleshooting).

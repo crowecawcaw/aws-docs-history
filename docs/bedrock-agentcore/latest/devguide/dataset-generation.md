@@ -2,9 +2,6 @@
 
 # Dataset generation
 
-**Note**  
-Dataset generation is in public preview. Features and APIs may change before general availability.
-
 Dataset generation reads your agent’s traces and turns observed sessions into evaluation scenarios, then adds them to an existing dataset’s Draft. Each generated example is a normal dataset example that you review, edit, delete, and publish with the standard dataset operations. You start a generation. The service selects sessions from your traces and writes one scenario for each session, redacts sensitive data if you configured redaction, removes duplicates, and merges the results into the Draft. You then review the examples and publish a version.
 
 A generation writes one scenario type for each run. A fixed scenario is a transcript of what a session recorded. A dynamic scenario is a model-written persona and goal that an actor can replay. The following table compares the two.

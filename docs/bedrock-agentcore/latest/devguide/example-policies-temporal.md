@@ -144,8 +144,8 @@ when temporal {
 };
 ```
 
-**Important**  
-This is not a security control. The caller supplies the session ID, so they can reset the count by starting a new session. Use it to shape behavior inside a cooperative session — to stop a looping agent, for example — not to enforce a limit against a caller who controls their own session ID. For more information, see [Security considerations](policy-temporal.md#policy-temporal-security).
+**When the limit is a security control**  
+The limit applies within one session, and a new session starts a new count. The limit is a security control only against a party that can’t start a new session. Have a component you trust, such as your backend service, supply the session ID and decide when a new session starts. A party that can send its own session ID to the gateway can reset the count. For more information, see [Security considerations](policy-temporal.md#policy-temporal-security) and [Choosing session scope: broad versus narrow sessions](policy-session-based-temporal.md#policy-sbt-scope).
 
 ## Cap a running total
 <a name="example-policies-temporal-budget"></a>
@@ -163,15 +163,20 @@ forbid (
 when temporal {
     exists (total: Long).
         (sum amt for (amt: Long), (t: Timepoint).
-            where (formerly within 5m (AgentCore::Action::"InsuranceAPI___disburse_payment"::request{ eventResource: resource, input.amountCents: amt } && tp(t)))) == total
+            where (formerly within 5m (AgentCore::Action::"InsuranceAPI___disburse_payment"::request{ eventResource: resource, input.amountCents: amt } && tp(t)) && amt >= 0)) == total
         && total >= 300000
 };
 ```
+
+The sum includes every attempt in the window, including attempts that were denied or did not complete. The `amt >= 0` filter stops a negative value in such an attempt from lowering the total.
 
 The two-variable domain, `for (amt: Long), (t: Timepoint)`, is required: `amt` is the value being summed and `t` distinguishes the timepoints, so two disbursements of the same amount are counted twice rather than deduplicated into one.
 
 **Note**  
  `amountCents` is an `integer` in the tool schema, and that is what makes this policy work. The `sum` aggregation needs an integer summand, and the ordering comparison on `total` needs an integer on both sides, so a field your schema declares as a `number` cannot drive a cap like this one. For the type rules these examples depend on, see [Before you use these examples](#example-policies-temporal-before).
+
+**When the limit is a security control**  
+The limit applies within one session, and a new session starts a new total. The limit is a security control only against a party that can’t start a new session. Have a component you trust, such as your backend service, supply the session ID and decide when a new session starts. A party that can send its own session ID to the gateway can reset the total. For more information, see [Security considerations](policy-temporal.md#policy-temporal-security) and [Choosing session scope: broad versus narrow sessions](policy-session-based-temporal.md#policy-sbt-scope).
 
 ## Make each approval good for one use
 <a name="example-policies-temporal-one-time"></a>

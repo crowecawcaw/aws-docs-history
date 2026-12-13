@@ -53,11 +53,28 @@ The following dimensions are available for the above metrics. These dimensions a
 | PolicyEngine | The Policy Engine identifier associated with the metric | 
 | Policy | The Policy identifier associated with the metric | 
 | TargetResource | The AgentCore Gateway resource identifier associated with the request | 
-| ToolName | The name of the tool the metric applies to | 
+| ToolName | The full name of the tool the metric applies to, in the form `<target_name>___<tool_name>`. CloudWatch dimension values can contain only printable ASCII characters. They can be at most 1,024 characters long. For more information, see [Dimension](https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_Dimension.html) in the *Amazon CloudWatch API Reference*. See [how Policy in AgentCore sanitizes tool names](#observability-policy-tool-name-sanitization). | 
 | Mode | The enforcement mode configured on the AgentCore Gateway, valid values are `LOG_ONLY` and `ENFORCE`  | 
 | Category | The type of guardrail. Valid values are `contentFilter`, `promptAttack`, and `sensitiveInformation`. See [Guardrails in policies](policy-guardrails-in-policies.md). | 
 | Filter | The guardrail filter or sensitive information entity, such as `VIOLENCE`, `PROMPT_INJECTION`, or `EMAIL`  | 
 | PolicyEnforcementMode | The enforcement mode of an individual policy. Valid values are `ACTIVE` and `LOG_ONLY`. This dimension applies to `ConfidenceScore`, `ConfidenceThreshold`, and `MismatchErrors`. See [Test a policy in LOG\_ONLY mode](policy-test-a-policy.md). | 
+
+**ToolName sanitization for CloudWatch metrics**  
+ Policy in AgentCore uses the full tool name (`<target_name>___<tool_name>`) as the `ToolName` dimension value. CloudWatch dimension values support only printable ASCII characters. Policy in AgentCore sanitizes the value as follows:  
+Policy in AgentCore replaces each code point outside printable ASCII with `*`, including tabs and line breaks. Each consecutive run of unsupported code points produces at most three asterisks. Policy in AgentCore does not normalize Unicode.
+Policy in AgentCore appends a checksum suffix to names longer than 1,024 characters or names with unsupported characters.
+If the full tool name contains only printable ASCII, Policy in AgentCore checks whether it ends in `##` followed by 12 lowercase hexadecimal digits. For matching names, Policy in AgentCore appends a checksum suffix if the full name also contains `*` or is exactly 1,024 characters long.
+When adding a suffix, Policy in AgentCore keeps up to 1,010 characters of the sanitized name. It computes the BLAKE3 hash of the original name’s UTF-8 bytes, including the target name and all three underscores. It then appends `##` followed by the first 12 lowercase hexadecimal digits of the hash.  
+The following example shows the sanitized `ToolName` dimension value that Policy in AgentCore publishes to CloudWatch for `TargetName___translate한글tool`:  
+
+```text
+TargetName___translate**tool##f89fa85d1607
+```
+Replace `TargetName` and `translate한글tool` with your target and tool names. Keep the three underscores. Run the following Bash command to calculate the checksum:  
+
+```bash
+PROMPT> printf '%s' 'TargetName___translate한글tool' | b3sum | cut -c1-12
+```
 
 ## Provided span data
 <a name="observability-policy-spans"></a>

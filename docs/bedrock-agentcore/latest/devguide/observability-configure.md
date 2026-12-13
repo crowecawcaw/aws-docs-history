@@ -298,8 +298,8 @@ OTEL_METRICS_EXPORTER=awsemf # AWS Lambda Layer for OpenTelemetry only: exports 
 
 Replace `<agent-name>` with your agent’s name and `<agent-id>` with a unique identifier for your agent.
 
-**Note**  
-If you set `OTEL_EXPORTER_OTLP_TRACES_HEADERS` to deliver spans to your own log group, you must also add an Amazon CloudWatch Logs resource policy. The policy must allow X-Ray (`xray.amazonaws.com`) to call `logs:PutLogEvents` on that log group. Use the same policy shown in [Enabling CloudWatch Transaction Search](#observability-configure-builtin-cw), with your log group’s ARN in `Resource`. Without this policy, X-Ray can’t deliver spans to your log group.
+**Custom log group permissions**  
+If you set `OTEL_EXPORTER_OTLP_TRACES_HEADERS` to deliver spans to your own log group, create the log group first. Then grant the identity that sends the spans the `logs:PutLogEvents` permission on it, and `logs:CreateLogStream` if you want X-Ray to create the log stream. Because X-Ray writes the spans with that identity, you don’t need to add an Amazon CloudWatch Logs resource policy to the log group. For more information, see [Sending spans to your own log group](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Transaction-Search-custom-log-group.html) in the *Amazon CloudWatch User Guide*.
 
 **Note**  
 (Optional) For Agent Frameworks other than Strands, LangChain, and CrewAI: You might need to add an additional SDK and code to send Generative AI semantic conventions telemetry and spans. AgentCore Observability, a capability of Amazon Bedrock AgentCore, supports use of the following instrumentation libraries in your agent framework: \* [OpenInference](https://github.com/Arize-ai/openinference) \* [Openllmetry](https://github.com/traceloop/openllmetry) \* [OpenLit](https://github.com/openlit/openlit) \* [Traceloop](https://www.traceloop.com/docs/introduction) 

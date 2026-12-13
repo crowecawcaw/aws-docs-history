@@ -2,9 +2,6 @@
 
 # Run a dataset evaluation with AgentCore Evaluations
 
-**Note**  
-AgentCore-run dataset evaluation is part of dataset evaluation, which is in public preview. Features and APIs may change before general availability.
-
 An AgentCore-run dataset evaluation creates sessions from a dataset instead of evaluating sessions that already exist in CloudWatch Logs. You provide a published dataset version and an Amazon Bedrock AgentCore Runtime endpoint in a single `StartBatchEvaluation` request. The service then invokes your agent for each scenario, waits for the telemetry to arrive in CloudWatch Logs, and evaluates the resulting sessions. Because the service invokes your AgentCore Runtime agent, you don’t need to write code that invokes it.
 
 **Note**  

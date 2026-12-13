@@ -140,7 +140,7 @@ AgentCore Identity first performs [machine-to-machine authentication (OAuth 2.0 
 
 | Parameter | Value | 
 | --- | --- | 
-|  `actor_token_content`  |  `M2M` +  we map it to `urn:ietf:params:oauth:token-type:access_token` when constructing token exchange request <br />+  we obtain access token via `client_credentials` grant  | 
+|  `actor_token_content`  |  `M2M` <br />+  we map it to `urn:ietf:params:oauth:token-type:access_token` when constructing token exchange request <br />+  we obtain access token via `client_credentials` grant  | 
 
 The optional `actorTokenScopes` configuration is used as the `scope` parameters for the client credentials request.
 
@@ -152,7 +152,7 @@ AgentCore Identity calls [`sts:GetWebIdentityToken`](https://docs.aws.amazon.com
 
 | Parameter | Value | 
 | --- | --- | 
-|  `actor_token_content`  |  `AWS_IAM_ID_TOKEN_JWT` +  we map it to `urn:ietf:params:oauth:token-type:jwt` when constructing token exchange request <br />+  we obtain JWT via [`sts:GetWebIdentityToken`](https://docs.aws.amazon.com/STS/latest/APIReference/API_GetWebIdentityToken.html)   | 
+|  `actor_token_content`  |  `AWS_IAM_ID_TOKEN_JWT` <br />+  we map it to `urn:ietf:params:oauth:token-type:jwt` when constructing token exchange request <br />+  we obtain JWT via [`sts:GetWebIdentityToken`](https://docs.aws.amazon.com/STS/latest/APIReference/API_GetWebIdentityToken.html)   | 
 
 This mode requires your account to be enabled for outbound web identity federation. See [`iam:EnableOutboundWebIdentityFederation`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_EnableOutboundWebIdentityFederation.html).
 

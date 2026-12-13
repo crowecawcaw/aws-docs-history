@@ -18,7 +18,7 @@ The following table shows which features are supported in each AWS Region:
 | AgentCore Built-in Tools | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | 
 | AgentCore Observability | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | 
 | AgentCore payments | ✓ Yes | ✓ Yes | No | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | No | No | No | ✓ Yes | ✓ Yes | No | No | No | No | No | No | No | No | 
-| AgentCore payments for agentic commerce (Amazon Pay, Stripe, PayPal) | ✓ Yes | ✓ Yes | No | ✓ Yes | No | ✓ Yes | No | No | ✓ Yes | No | No | No | No | No | No | No | No | No | No | No | No | No | No | No | 
+| AgentCore payments for agentic e-commerce (Amazon Pay, Stripe, PayPal) | ✓ Yes | ✓ Yes | No | ✓ Yes | No | ✓ Yes | No | No | ✓ Yes | No | No | No | No | No | No | No | No | No | No | No | No | No | No | No | 
 | Policy in AgentCore | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | No | No | ✓ Yes | 
 | AgentCore Evaluations | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | No | No | ✓ Yes | 
 | AgentCore optimization | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | No | No | No | 

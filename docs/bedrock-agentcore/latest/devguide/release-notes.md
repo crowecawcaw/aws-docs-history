@@ -7,6 +7,24 @@ We recommend subscribing to the RSS feed so updates to these notes are delivered
 ## December 2026
 <a name="_december_2026"></a>
 
+### AgentCore CLI: CPU architecture support for Runtime V2
+<a name="_agentcore_cli_cpu_architecture_support_for_runtime_v2_2"></a>
+
+The AgentCore CLI now supports the `--cpu-configurations` flag on `agentcore add runtime`. You can choose between ARM64 (Graviton) and x86\_64 (Intel/AMD) CPU architectures for microVM agent runtimes on platform version V2. The CLI writes the `cpuConfigurations` field to `agentcore.json` and passes it through to the CDK construct at deploy time. If you omit the flag, the runtime uses ARM64. The CPU architecture is immutable after creation.
+
+For more information, see [CPU architecture](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-how-it-works.html#runtime-cpu-architecture) in the *Amazon Bedrock AgentCore Developer Guide*.
+
+### Runtime: New agent runtimes use platform version V2 by default
+<a name="_runtime_new_agent_runtimes_use_platform_version_v2_by_default_2"></a>
+
+Amazon Bedrock AgentCore Runtime now creates new agent runtimes on platform version V2 by default. Existing agent runtimes keep their current platform version. In AWS GovCloud (US-West), where V2 isn’t available, new runtimes use V1.
+
+Platform version V2 starts your agent from a snapshot, so cold starts stay fast and consistent regardless of concurrency or image size. V2 charges based on what your agent actively uses.
+
+To keep using V1, set `platformVersion` to `V1` when you create a runtime.
+
+To learn more, see [Platform versions](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-how-it-works.html#runtime-platform-versions) in the *Amazon Bedrock AgentCore Developer Guide*, and the [Amazon Bedrock AgentCore product page](https://aws.amazon.com/bedrock/agentcore/).
+
 ### AgentCore SDK: Rust support
 <a name="_agentcore_sdk_rust_support_2"></a>
 
@@ -248,6 +266,13 @@ For more information, see [Configure an Amazon S3 bucket mount](https://docs.aws
 You can now use Amazon Bedrock AgentCore Evaluations to run a published dataset against an AgentCore Runtime endpoint. This feature is in public preview. One managed batch evaluation job runs every scenario and evaluates the sessions. AgentCore invokes your agent, supports fixed and dynamic scenarios, and returns aggregate results with per-session detail in CloudWatch Logs.
 
 For more information, see [Run a dataset evaluation with AgentCore Evaluations](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/batch-evaluations-dataset.html) in the *Amazon Bedrock AgentCore Developer Guide*.
+
+### Gateway: Web Search Tool connector version 1.3.1
+<a name="_gateway_web_search_tool_connector_version_1_3_1_2"></a>
+
+Version 1.3.1 of the Web Search Tool connector for Amazon Bedrock AgentCore Gateway is now generally available in all Web Search Tool Regions except AWS GovCloud (US-West). It adds an optional `userLocation.country` request input that provides location context to refine search results. It also raises the target-level domain include and exclude lists to 500 domains per list. In Europe (Ireland), the target-level domain exclude list is limited to 400 domains. Per-call request-level domain filters remain limited to 100 domains per list.
+
+For more information, see [Connector versions](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-connector-versions.html#gateway-target-connector-versions-web-search) in the *Amazon Bedrock AgentCore Developer Guide*.
 
 ### Evaluations: Dataset generation and scenario-based datasets (Preview)
 <a name="_evaluations_dataset_generation_and_scenario_based_datasets_preview_2"></a>

@@ -26,6 +26,7 @@ The following table describes how the Gateway resolves connector versions when y
 
 | Version | Released | Changes | 
 | --- | --- | --- | 
+|  `1.3.1`  | 2026-11-18 | Added an optional `userLocation.country` request input. Increased the target-level domain include and exclude lists to 500 domains per list. In Europe (Ireland), the target-level domain exclude list is limited to 400 domains. Request-level domain lists remain limited to 100 domains per list. This version isn’t available in AWS GovCloud (US-West). | 
 |  `1.3.0`  | 2026-10-19 | Added MCP tool annotations to `tools/list`: title ("Web Search") and annotations with `readOnlyHint: true` and `openWorldHint: true`. As a result, MCP clients that filter on read-only tools can list and call the web search tool. Input schema and results unchanged from 1.2.0. | 
 |  `1.2.0`  | 2026-07-20 | Agent-side request-level filters: domain include and exclude lists (up to 100 domains per list) and published-date range filtering (ISO-8601 UTC). | 
 |  `1.1.0`  | 2026-06-15 | Added `structuredContent` in tool results; added `publishedDate` field; improved snippet extraction. | 

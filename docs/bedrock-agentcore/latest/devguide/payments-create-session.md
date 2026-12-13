@@ -87,3 +87,28 @@ available = session["availableLimits"]["availableSpendAmount"]
 spent = Decimal(limit["value"]) - Decimal(available["value"])
 print(f"Spent: {spent} / {limit['value']} {limit['currency']}")
 ```
+
+## Delete a payment session
+<a name="payments-create-session-delete"></a>
+
+A payment session ends when it expires. To end it earlier, delete it. After you delete a payment session, your agent can’t make payments in it.
+
+**Example**  
+
+```bash
+aws bedrock-agentcore delete-payment-session \
+    --payment-manager-arn "$PAYMENT_MANAGER_ARN" \
+    --payment-session-id "$SESSION_ID" \
+    --user-id "test-user-123" \
+    --region us-west-2
+```
+
+```python
+dp_client.delete_payment_session(
+    userId="test-user-123",
+    paymentManagerArn=PAYMENT_MANAGER_ARN,
+    paymentSessionId=SESSION_ID
+)
+```
+
+For the complete request and response schema, see [DeletePaymentSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_DeletePaymentSession.html) in the API Reference.

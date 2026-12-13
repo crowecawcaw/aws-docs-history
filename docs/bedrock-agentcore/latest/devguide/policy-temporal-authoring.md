@@ -114,14 +114,21 @@ Conditions inside a `temporal { }` block use *temporal event predicates* to matc
 To write a predicate, you need to know which events an action produces and which fields each event carries, because those are the fields a predicate can constrain and correlate against. This section describes that event schema.
 
 Each action produces up to three kinds of event, named after the event kind in the predicate (`::request`, `::response`, `::error`):
-+  `request` — recorded for each authorized request. Carries the action’s input fields.
-+  `response` — recorded when the tool returns successfully. Carries the action’s input and output fields.
-+  `error` — recorded when the request is denied or the tool returns an error. Carries the action’s input fields. This event is history-only.
+
+ `request`   
+The policy engine records this event for every request that it evaluates. This includes requests that it denies and requests that return an error. The event carries the action’s input fields.
+
+ `response`   
+The policy engine records this event when the tool returns successfully. The event carries the action’s input and output fields.
+
+ `error`   
+The policy engine records this event when it denies the request or when the tool returns an error. The event carries the action’s input fields and is history-only.
 
 The temporal event schema defines these events for each action `A`. `…​inputs(A)` and `…​outputs(A)` expand to the action’s declared input and output fields:
 
 ```
-// Recorded for each authorized request.
+// Recorded for every request the policy engine evaluates, including denied
+// requests and requests that return an error.
 decision event <A>::request {
     ...inputs(A),
     eventPrincipal: principalType(A),
@@ -159,6 +166,28 @@ Within a predicate body, you can reference the following fields of the matched e
 |  `output.<name>`  | An output field of the action. Available on `response` events only. | 
 |  `eventPrincipal`  | The principal that made the recorded request. | 
 |  `eventResource`  | Always set this to `resource` (as `eventResource: resource`) so it refers to the resource in the policy scope, that is, the `resource` in the `permit` or `forbid` head. This scopes the match to the current request’s resource, and every temporal predicate must include it. | 
+
+You can enforce conditions on nested fields in the inputs and outputs of an action. To do so, use `.` member access in the predicate. For example, `approve_claim` can return its claim details in a `claim` object. The following JSON shows that response:
+
+```json
+{
+  "claim": {
+    "claimId": "C-1001",
+    "approved": true
+  }
+}
+```
+
+The following predicate matches the nested `claimId` field as `output.claim.claimId`:
+
+```
+formerly within 1h AgentCore::Action::"InsuranceAPI___approve_claim"::response{
+    eventResource: resource,
+    output.claim.claimId: context.input.claimId
+}
+```
+
+A predicate can reference only fields that the action declares. A field whose own name contains a `.` can’t be referenced. For example, you can’t reference a property named `claim.claimId`. The path `output.claim.claimId` always means the `claimId` field inside `claim`.
 
 To correlate a recorded event with the current request, compare one of these fields against a value from the current request, such as `context.input.<name>`.
 

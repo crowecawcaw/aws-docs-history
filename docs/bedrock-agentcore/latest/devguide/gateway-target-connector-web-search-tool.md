@@ -181,22 +181,49 @@ Connector version `1.3.0` adds the tool annotations that Claude uses. Targets th
 
 The citation requirements in [Acceptable use](#gateway-target-connector-web-search-tool-acceptable-use) apply to answers that Claude shows to your users.
 
-### Configuring domain filtering
+### Configure filters
 <a name="gateway-target-connector-web-search-tool-domain-filtering"></a>
 
-Web Search Tool supports 2 layers of filtering that compose on every request:
+Web Search Tool supports target-level domain filters and request-level domain and published-date filters. The filters compose on every request:
 +  **Target-level domain exclude list and include list.** When setting up the target, the administrator configures lists of domains that the target excludes from or restricts every search to. Both lists are hidden from the calling agent and applied to every request that flows through the target.
 +  **Request-level filters (connector version `1.2.0` and later).** The calling agent can pass an optional `filters` object with each `tools/call` request:
-  +  `domainFilter` — `include` and `exclude` lists, up to 100 domains per list. Web Search Tool returns results only from domains on the `include` list and drops any result whose domain appears on the `exclude` list.
-  +  `publishedDateFilter` — `from` and `to` bounds, inclusive, ISO-8601 UTC. Web Search Tool returns only results with a published date that falls on or between the `from` and `to` dates.
+  +  `filters.domainFilter` — `include` and `exclude` lists, up to 100 domains per list. Web Search Tool returns results only from domains on the `include` list and drops any result whose domain appears on the `exclude` list.
+  +  `filters.publishedDateFilter` — `from` and `to` bounds, inclusive, ISO-8601 UTC. Web Search Tool returns only results with a published date that falls on or between the `from` and `to` dates.
 
 Request-level filters compose with the target-level exclude list and include list:
 + A domain is dropped from results if it appears on either the target-level exclude list or the request-level exclude list.
-+ A domain is returned only if it appears on every include list that is set. If only the target-level include list or only the request-level include list is set, that list is honored. If both are set, only domains present in both are returned. If the two share no domains, no results are returned.
++ Web Search Tool returns a domain only if it appears on every include list that is set:
+  + If only one include list is set, Web Search Tool honors that list.
+  + If both include lists are set, Web Search Tool keeps only domains that appear on both lists.
+  + If the two lists share no domains, the tool call fails with a validation error and does not return search results.
+
+When comparing the two include lists, Web Search Tool matches exact domain names, ignoring case. A subdomain on one list does not match its root domain on the other. For example, `docs.example.com` does not match `example.com`.
 
 Request-level filters cannot override the target-level exclude list or expand results beyond the target-level include list.
 
-For configuration examples and details, see [Configure domain filtering](gateway-add-target-api-target-config.md#gateway-add-target-api-connector-web-search-domain-filtering) in the target configuration guide.
+In Europe (Ireland), the target-level domain exclude list is limited to 400 domains for connector version `1.3.1`.
+
+For examples of configuring target-level domain filters, see [Configure domain filtering](gateway-add-target-api-target-config.md#gateway-add-target-api-connector-web-search-domain-filtering) in the target configuration guide.
+
+### Set user location
+<a name="gateway-target-connector-web-search-tool-user-location"></a>
+
+The `userLocation` object is optional and available in connector version `1.3.1` and later. Connector version `1.3.1` isn’t available in AWS GovCloud (US-West), so `userLocation` isn’t supported in that Region. The object shares location information with Web Search, which uses the information to localize results. AgentCore Gateway currently supports the `country` field.
+
+Set `country` to an assigned ISO 3166-1 alpha-2 country code. Country values aren’t case sensitive, and Web Search normalizes them to uppercase. For example, `de` is accepted and normalized to `DE`. Common alternatives that aren’t assigned ISO codes, such as `UK`, aren’t accepted; use `GB`. User-assigned codes, such as `XK`, aren’t accepted. For assigned codes, see [ISO 3166-1 alpha-2 country codes on the ISO website](https://www.iso.org/iso-3166-country-codes.html).
+
+The following example sets the location to Germany:
+
+```json
+{
+  "query": "local technology news",
+  "userLocation": {
+    "country": "de"
+  }
+}
+```
+
+In this example, Web Search normalizes `de` to `DE`, the country code for Germany.
 
 ### Configuring the Gateway service role
 <a name="gateway-target-connector-web-search-tool-service-role"></a>
@@ -261,6 +288,16 @@ The `filters` field is available only when the target is pinned to connector ver
             }
           }
         }
+      },
+      "userLocation": {
+        "description": "Optional location information that Web Search uses to localize results. Available in connector version 1.3.1 and later, except in AWS GovCloud (US-West).",
+        "type": "object",
+        "properties": {
+          "country": {
+            "description": "Assigned ISO 3166-1 alpha-2 country code. Values aren't case sensitive and are normalized to uppercase.",
+            "type": "string"
+          }
+        }
       }
     },
     "required": ["query"]
@@ -278,6 +315,8 @@ The `filters` field is available only when the target is pinned to connector ver
 |  `filters.domainFilter.exclude`  | array of strings | No | Domains to exclude. Up to 100 entries. | 
 |  `filters.publishedDateFilter.from`  | string | No | Earliest publication date, ISO-8601 UTC. | 
 |  `filters.publishedDateFilter.to`  | string | No | Latest publication date, ISO-8601 UTC. | 
+|  `userLocation`  | object | No | Optional location information that Web Search uses to localize results. Available in connector version `1.3.1` and later, except in AWS GovCloud (US-West). | 
+|  `userLocation.country`  | string | No | Assigned ISO 3166-1 alpha-2 country code. Values aren’t case sensitive and are normalized to uppercase. | 
 
 ### Response format
 <a name="gateway-target-connector-web-search-tool-response-format"></a>
@@ -337,6 +376,8 @@ The Web Search Tool connector is available in the following AWS Regions:
 + Asia Pacific (Sydney) `ap-southeast-2` 
 + Asia Pacific (Tokyo) `ap-northeast-1` 
 +  AWS GovCloud (US-West) `us-gov-west-1` 
+
+Connector version `1.3.1` isn’t available in AWS GovCloud (US-West). Features introduced in that version, including `userLocation`, aren’t supported in that Region. For version availability by Region, see [Supported AWS Regions](agentcore-regions.md).
 
 Because Amazon operates the full search stack, improvements to freshness, coverage, relevance, and snippet quality flow to your agents automatically through the same managed connector. No version upgrades or migrations are needed on your side.
 
