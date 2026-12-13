@@ -10,7 +10,7 @@ The Python web applications can run behind a proxy server with WSGI. Elastic Bea
 
 You can add a `Procfile` to your source bundle to specify and configure the WSGI server for your application. For details, see [Configuring the WSGI server with a Procfile on Elastic Beanstalk](python-configuration-procfile.md).
 
-You can use the `Pipfile` and `Pipfile.lock` files created by Pipenv to specify Python package dependencies and other requirements. For details about specifying dependencies, see [Specifying dependencies using a requirements file on Elastic Beanstalk](python-configuration-requirements.md).
+You can use the `Pipfile` and `Pipfile.lock` files created by Pipenv, or (on AL2023 platform versions 4.15.0 and later) the `pyproject.toml` and `uv.lock` files created by uv, to specify Python package dependencies and other requirements. For details about specifying dependencies, see [Specifying dependencies using a requirements file on Elastic Beanstalk](python-configuration-requirements.md).
 
 Elastic Beanstalk provides [configuration options](command-options.md) that you can use to customize the software that runs on the EC2 instances in your Elastic Beanstalk environment. You can configure environment variables needed by your application, enable log rotation to Amazon S3, and map folders in your application source that contain static files to paths served by the proxy server.
 

@@ -198,7 +198,9 @@ aws:autoscaling:launchconfiguration:
 
 Setting configuration options with **eb config** overrides settings from all other sources.
 
-You can also remove options from your environment with **eb config**.<a name="configuration-options-remove-ebcli"></a>
+You can also remove options from your environment with **eb config**.
+
+<a name="configuration-options-remove-ebcli"></a>
 
 **To remove configuration options (EB CLI)**
 
@@ -359,7 +361,9 @@ In this example, `as-zero.json` defines options that configure the environment w
 **Note**  
 Setting configuration options with `update-environment` overrides settings from all other sources.
 
-You can also remove options from your environment with `update-environment`.<a name="configuration-options-remove-awscli"></a>
+You can also remove options from your environment with `update-environment`.
+
+<a name="configuration-options-remove-awscli"></a>
 
 **To remove configuration options (AWS CLI)**
 + Run the `update-environment` command with the `--options-to-remove` option.

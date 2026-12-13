@@ -132,7 +132,7 @@ The Amazon S3 bucket that Elastic Beanstalk creates is shared between environmen
 Create a [source bundle](applications-sourcebundle.md) containing the your source files. The following command creates a source bundle named `sinatra-default.zip`.
 
 ```bash
-~/eb-sinatra$ zip ../sinatra-default.zip -r * .[^.]*
+~/eb-sinatra$ zip -r ../sinatra-default.zip .
 ```
 
 Upload the source bundle to Elastic Beanstalk to deploy Sinatra to your environment.

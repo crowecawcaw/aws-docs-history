@@ -9,13 +9,13 @@ For all supporting platforms, syntax and semantics are identical, and are as des
 ## Buildfile
 <a name="platforms-linux-extend.build"></a>
 
-To specify a custom build and configuration command for your application, place a file named `Buildfile` in the root directory of your application source. The file name is case sensitive. Use the following syntax for your `Buildfile`.
+To specify a custom build and configuration command for your application, place a file named `Buildfile` in the root directory of your application source. The Go and Java SE platforms support a `Buildfile`. The file name is case sensitive. Use the following syntax for your `Buildfile`.
 
 ```text
 {{<process_name>}}: {{<command>}}
 ```
 
-The command in your `Buildfile` must match the following regular expression: `^[A-Za-z0-9_-]+:\s*[^\s].*$`
+Each line in your `Buildfile` must match the following regular expression: `^[A-Za-z0-9_-]+:\s*[^\s].*$`. Don't include empty lines or comment lines.
 
 Elastic Beanstalk doesn't monitor the application that is run with a `Buildfile`. Use a `Buildfile` for commands that run for short periods and terminate after completing their tasks. For long-running application processes that should not exit, use a [Procfile](#platforms-linux-extend.proc).
 
@@ -26,6 +26,8 @@ All paths in the `Buildfile` are relative to the root of the source bundle. In t
 ```text
 make: ./build.sh
 ```
+
+Commands run in order from the root of your extracted source bundle (`/var/app/staging`), as the `webapp` user, with your [environment properties](environments-cfg-softwaresettings.md) set. If a command exits with a non-zero status, the deployment fails and later commands don't run. The [deployment log](environments-deployment-logs.md) shows the end of its output; for the full output, run **journalctl -u {{name}}** on the instance, where {{name}} is the command's name in the `Buildfile`. To pass a literal `%` character, write `%%`.
 
 If you want to provide custom build steps, we recommend that you use `predeploy` platform hooks for anything but the simplest commands, instead of a `Buildfile`. Platform hooks allow richer scripts and better error handling. Platform hooks are described in the next section.
 

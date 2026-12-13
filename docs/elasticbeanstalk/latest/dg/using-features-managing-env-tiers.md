@@ -43,17 +43,22 @@ The daemon sets the following HTTP headers.
 
 
 
-|  **HTTP headers**  | 
-| --- |
-| **Name** | **Value** | 
-| --- |--- |
-| `User-Agent` | `aws-sqsd`<br />`aws-sqsd/1.1`1 | 
-| `X-Aws-Sqsd-Msgid` | SQS message ID, used to detect message storms (an unusually high number of new messages). | 
-| `X-Aws-Sqsd-Queue` | Name of the SQS queue. | 
-| `X-Aws-Sqsd-First-Received-At` | UTC time, in [ISO 8601 format](https://www.w3.org/TR/NOTE-datetime), when the message was first received. | 
-| `X-Aws-Sqsd-Receive-Count` | SQS message receive count. | 
-| `X-Aws-Sqsd-Attr-{{message-attribute-name}}` | Custom message attributes assigned to the message being processed. The `message-attribute-name` is the actual message attribute name. All string and number message attributes are added to the header. Binary attributes are discarded and not included in the header. | 
-| `Content-Type` | Mime type configuration; by default, `application/json`. | 
+<table>
+<thead>
+  <tr><th colspan="2"><b>HTTP headers</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>Value</b></th></tr>
+  <tr><td><code>User-Agent</code></td><td><code>aws-sqsd</code><br /><code>aws-sqsd/1.1</code>1</td></tr>
+  <tr><td><code>X-Aws-Sqsd-Msgid</code></td><td>SQS message ID, used to detect message storms (an unusually high number of new messages).</td></tr>
+  <tr><td><code>X-Aws-Sqsd-Queue</code></td><td>Name of the SQS queue.</td></tr>
+  <tr><td><code>X-Aws-Sqsd-First-Received-At</code></td><td>UTC time, in <a href="https://www.w3.org/TR/NOTE-datetime">ISO 8601 format</a>, when the message was first received.</td></tr>
+  <tr><td><code>X-Aws-Sqsd-Receive-Count</code></td><td>SQS message receive count.</td></tr>
+  <tr><td><code>X-Aws-Sqsd-Attr-message-attribute-name</code></td><td>Custom message attributes assigned to the message being processed. The <code>message-attribute-name</code> is the actual message attribute name. All string and number message attributes are added to the header. Binary attributes are discarded and not included in the header.</td></tr>
+  <tr><td><code>Content-Type</code></td><td>Mime type configuration; by default, <code>application/json</code>.</td></tr>
+</tbody>
+</table>
+
 
 ## Dead-letter queues
 <a name="worker-deadletter"></a>
@@ -106,13 +111,18 @@ For periodic tasks, the worker daemon sets the following additional headers.
 
 
 
-|  **HTTP headers**  | 
-| --- |
-| **Name** | **Value** | 
-| --- |--- |
-| `X-Aws-Sqsd-Taskname` | For periodic tasks, the name of the task to perform. | 
-| `X-Aws-Sqsd-Scheduled-At` | Time at which the periodic task was scheduled | 
-| `X-Aws-Sqsd-Sender-Id` | AWS account number of the sender of the message | 
+<table>
+<thead>
+  <tr><th colspan="2"><b>HTTP headers</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>Value</b></th></tr>
+  <tr><td><code>X-Aws-Sqsd-Taskname</code></td><td>For periodic tasks, the name of the task to perform.</td></tr>
+  <tr><td><code>X-Aws-Sqsd-Scheduled-At</code></td><td>Time at which the periodic task was scheduled</td></tr>
+  <tr><td><code>X-Aws-Sqsd-Sender-Id</code></td><td>AWS account number of the sender of the message</td></tr>
+</tbody>
+</table>
+
 
 ## Use Amazon CloudWatch for automatic scaling in worker environment tiers
 <a name="worker-scaling"></a>

@@ -6,6 +6,8 @@ You can deploy two types of .NET applications to the .NET Core on Linux platform
 
 Publish your application with the `dotnet publish` command on your computer or in your build pipeline, and then deploy the output in a source bundle. Elastic Beanstalk doesn't build or publish your application during deployment. The type of application that you publish determines which platform branches can run it and how it gets .NET security patches.
 
+Elastic Beanstalk doesn't restore NuGet packages, and the instances don't have the .NET SDK. `dotnet publish` copies your NuGet packages to the publish folder; deploy that output. If an assembly is missing, the application doesn't start, and `/var/log/web.stdout.log` shows `Could not load file or assembly`.
+
 ## Choosing between runtime-dependent and self-contained applications
 <a name="dotnet-linux-platform-bundle-app-compare"></a>
 
@@ -69,7 +71,7 @@ Because your application doesn't use the platform's .NET runtime, you can deploy
 ## Source bundle structure
 <a name="dotnet-linux-platform-bundle-app-structure"></a>
 
-Create your source bundle from the contents of your publish folder, not from the folder itself. The published files must be at the root of the source bundle. Otherwise, Elastic Beanstalk can't find your application, and the deployment fails. Also place any `Procfile`, `.ebextensions` folder, and `.platform` folder at the root. For instructions on zipping your files, see [Creating a source bundle from the command line](applications-sourcebundle.md#using-features.deployment.source.commandline).
+Create your source bundle from the contents of your publish folder, not from the folder itself. The published files must be at the root of the source bundle. If they aren't and there's no `Procfile`, Elastic Beanstalk can't find your application and the deployment fails. Also place any `Procfile`, `.ebextensions` folder, and `.platform` folder at the root. For instructions on zipping your files, see [Creating a source bundle from the command line](applications-sourcebundle.md#using-features.deployment.source.commandline).
 + **One application** – Place the application's files at the root of the source bundle. Include only one file with the `.runtimeconfig.json` suffix at the root. A `Procfile` is optional.
 + **Multiple applications** – Place each application in its own top-level folder, and include a [Procfile](dotnet-linux-procfile.md) at the root that starts each application.
 
@@ -86,6 +88,8 @@ During deployment, Elastic Beanstalk finds each application by its `{{name}}.run
 If the expected file is missing, the deployment fails, even if your source bundle includes a `Procfile`. Elastic Beanstalk sets execute permissions on the expected file, so a self-contained executable that you package on Windows can still run.
 
 Elastic Beanstalk reports whether it found a runtime-dependent or a self-contained application in the [environment's events](using-features.events.md).
+
+Without a `Procfile`, the deployment also fails if there's no `.runtimeconfig.json` file at the root, or if more than one top-level folder contains one.
 
 ## Examples
 <a name="dotnet-linux-platform-bundle-app-examples"></a>

@@ -149,7 +149,7 @@ Elastic Beanstalk provides many configuration options for customizing your envir
 ## Accessing environment properties
 <a name="environments-cfg-softwaresettings-accessing"></a>
 
-In most cases, you access environment properties in your application code like an environment variable. In general, however, environment properties are passed only to the application and can't be viewed by connecting an instance in your environment and running `env`.
+In most cases, you access environment properties in your application code like an environment variable. In general, however, environment properties are passed to the application and, on some platforms, to its dependency installation or build step (see your platform's topic). They can't be viewed by connecting an instance in your environment and running `env`.
 + [Go](go-environment.md#go-options-properties) – `os.Getenv`
 
   ```

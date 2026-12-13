@@ -30,7 +30,6 @@ The following table lists upcoming Elastic Beanstalk platform branches and their
 
 |  Runtime version / platform branch  |  Operating System  |  Target release date  | 
 | --- | --- | --- | 
-|  PHP 8.6  | Amazon Linux 2023 | January 2027 | 
 |  Ruby 4.1  | Amazon Linux 2023 | February 2027 | 
 
 ## Retiring platform branch schedule

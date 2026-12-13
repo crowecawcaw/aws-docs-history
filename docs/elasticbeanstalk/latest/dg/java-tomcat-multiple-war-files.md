@@ -19,6 +19,10 @@ MyApplication.zip
 
 When you deploy a source bundle containing multiple WAR files to an AWS Elastic Beanstalk environment, each application is accessible from a different path off of the root domain name. The preceding example includes three applications: `foo`, `bar`, and `ROOT`. `ROOT.war` is a special file name that tells Elastic Beanstalk to run that application at the root domain, so that the three applications are available at `http://MyApplication.elasticbeanstalk.com/foo`, `http://MyApplication.elasticbeanstalk.com/bar`, and `http://MyApplication.elasticbeanstalk.com`.
 
+If the source bundle doesn't include a `ROOT.war` file (the name is case sensitive), no application runs at the root path, even if the ZIP file contains a single WAR file. For example, `app.war` runs at `/app`.
+
+Elastic Beanstalk treats a source bundle as a bundle of WAR files only if the only files at its root are `.war` files and files whose names start with a period (`.`). Folders at the root aren't deployed to Tomcat. Any other source bundle, such as a WAR file next to a `README.md` file, is deployed as a single application at the root path.
+
 The source bundle can include WAR files, an optional `.ebextensions` folder, and an optional `.platform` folder. For details about these optional configuration folders, see [Extending Elastic Beanstalk Linux platforms](platforms-linux-extend.md).
 
 **To launch an environment (console)**

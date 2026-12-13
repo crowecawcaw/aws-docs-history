@@ -72,7 +72,7 @@ For platform versions prior to *Ruby 2.7 AL2 version 3.3.7*, the default Elastic
 The **Environment Properties** section lets you specify environment configuration settings on the Amazon EC2 instances that are running your application. Environment properties are passed in as key-value pairs to the application.
 
 The Ruby platform defines the following properties for environment configuration:
-+  **BUNDLE\_WITHOUT** – A colon-separated list of groups to ignore when [installing dependencies](http://bundler.io/bundle_install.html) from a [Gemfile](http://bundler.io/v1.15/man/gemfile.5.html).
++  **BUNDLE\_WITHOUT** – A colon-separated list of groups to ignore when [installing dependencies](http://bundler.io/bundle_install.html) from a [Gemfile](http://bundler.io/v1.15/man/gemfile.5.html). The default value is `test:development`.
 + **BUNDLER\_DEPLOYMENT\_MODE** – Set to `true` (the default) to install dependencies in [deployment mode](https://bundler.io/man/bundle-install.1.html#DEPLOYMENT-MODE) using Bundler. Set to `false` to run `bundle install` in development mode.
 **Note**  
 This environment property isn't defined on Amazon Linux AMI Ruby platform branches (preceding Amazon Linux 2).

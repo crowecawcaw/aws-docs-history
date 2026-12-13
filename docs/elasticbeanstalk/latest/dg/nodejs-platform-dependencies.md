@@ -4,9 +4,7 @@
 
 Your application might have dependencies on some Node.js modules, such as the ones you specify in `require()` statements. These modules are stored in a `node_modules` directory. When your application runs, Node.js loads the modules from this directory. For more information, see [Loading from node\_modules folders](https://nodejs.org/api/modules.html#modules_loading_from_node_modules_folders) in the Node.js documentation.
 
-You can specify these module dependencies using a `package.json` file. If Elastic Beanstalk detects this file and a `node_modules` directory isn't present, Elastic Beanstalk runs `npm install` as the *webapp* user. The `npm install` command installs the dependencies in the `node_modules` directory, which Elastic Beanstalk creates beforehand. The `npm install` command accesses the packages listed in the `package.json` file from the public npm registry or other locations. For more information, see the [npm Docs](https://docs.npmjs.com/about-the-public-npm-registry) website. 
-
-If Elastic Beanstalk detects the `node_modules` directory, Elastic Beanstalk doesn't run `npm install`, even if a `package.json` file exists. Elastic Beanstalk assumes that the dependency packages are available in the `node_modules` directory for Node.js to access and load.
+If your source bundle has a `package.json` file and no `node_modules` directory, Elastic Beanstalk runs npm as the *webapp* user to install the dependencies into `node_modules` from the public npm registry or other locations. For more information, see the [npm Docs](https://docs.npmjs.com/about-the-public-npm-registry) website. If `node_modules` is present, Elastic Beanstalk doesn't run npm.
 
 The following sections provide more information about establishing your Node.js module dependencies for your application.
 
@@ -16,7 +14,7 @@ If you experience any deployment issues when Elastic Beanstalk is running `npm i
 ## Specifying Node.js dependencies with a package.json file
 <a name="nodejs-platform-packagejson"></a>
 
-Include a `package.json` file in the root of your project source to specify dependency packages and to provide a start command. When a `package.json` file is present, and a `node_modules` directory isn't present in the root of your project source, Elastic Beanstalk runs `npm install` as the *webapp* user to install dependencies from the public npm registry. Elastic Beanstalk also uses the `start` command to start your application. For more information about the `package.json` file, see [Specifying dependencies in a `package.json` file](https://docs.npmjs.com/specifying-dependencies-and-devdependencies-in-a-package-json-file) in the *npm Docs* website. 
+Include a `package.json` file in the root of your project source to list dependencies and provide a `start` command. For more information about the `package.json` file, see [Specifying dependencies in a `package.json` file](https://docs.npmjs.com/specifying-dependencies-and-devdependencies-in-a-package-json-file) in the *npm Docs* website. 
 
 Use the `scripts` keyword to provide a start command. Currently, the `scripts` keyword is used instead of the legacy `NodeCommand` option in the `aws:elasticbeanstalk:container:nodejs` namespace.
 
@@ -42,18 +40,16 @@ Use the `scripts` keyword to provide a start command. Currently, the `scripts` k
 **Production mode and dev dependencies**  
 To specify your dependencies in the `package.json` file use the *dependencies* and *devDependencies* attributes. The *dependencies* attribute designates packages required by your application in production. The *devDependencies* attribute designates packages that are only needed for local development and testing.
 
-If you need to install the *devDependencies* packages, set the NPM\_USE\_PRODUCTION environment property to `false`. With this setting we will not use the above options when running npm install. This will result in the *devDependencies* packages being installed.
+By default, Elastic Beanstalk doesn't install *devDependencies* packages. To install them, set the `NPM_USE_PRODUCTION` [environment property](create_deploy_nodejs.container.md#nodejs-platform-console-envprops) to `false`. If `NODE_ENV` is set to `production`, npm still omits them. For npm v6 on Amazon Linux 2, see [Considerations for Node.js on Amazon Linux 2](#nodejs-al2-considerations).
+
+Elastic Beanstalk runs `npm install`, not `npm ci`, and doesn't support Yarn. npm uses `npm-shrinkwrap.json` or `package-lock.json` if present. To use `npm ci` or Yarn, install dependencies before you deploy and include the `node_modules` directory in your source bundle. npm reads an `.npmrc` file in the root of your source bundle, and environment properties named `npm_config_{{name}}`, such as `npm_config_registry`. If npm fails, the deployment fails. For when this step runs and where to find its output, see [Instance deployment workflow](platforms-linux-extend.workflow.md).
 
 ## Including Node.js dependencies in a node\_modules directory
 <a name="nodejs-platform-nodemodules"></a>
 
 To deploy dependency packages to environment instances together with your application code, include them in a directory that's named `node_modules` in the root of your project source. For more information, see [Downloading and installing packages locally](https://docs.npmjs.com/downloading-and-installing-packages-locally) in the *npm Docs* website. 
 
-When you deploy a `node_modules` directory to an AL2023 Node.js platform version, Elastic Beanstalk assumes that you're providing your own dependency packages, and avoids installing dependencies that are specified in a [package.json](#nodejs-platform-packagejson) file. Node.js looks for dependencies in the `node_modules` directory. For more information, see [Loading from node\_modules Folders](https://nodejs.org/api/modules.html#modules_loading_from_node_modules_folders) in the Node.js documentation.
-
-**Note**  
-If you experience any deployment issues when Elastic Beanstalk is running `npm install`, consider using the approach described in this topic as a workaround while you investigate the issue.   
- 
+If you include `node_modules`, Elastic Beanstalk doesn't install the dependencies in [package.json](#nodejs-platform-packagejson). Node.js looks for dependencies in the `node_modules` directory. For more information, see [Loading from node\_modules Folders](https://nodejs.org/api/modules.html#modules_loading_from_node_modules_folders) in the Node.js documentation.
 
 ### Considerations for Node.js on Amazon Linux 2
 <a name="nodejs-al2-considerations"></a>

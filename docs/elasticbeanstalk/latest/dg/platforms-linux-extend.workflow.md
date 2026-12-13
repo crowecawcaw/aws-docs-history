@@ -20,7 +20,7 @@ The following list details the deployment phases and steps.
 
    Elastic Beanstalk downloads and extracts your application. After each one of these steps, Elastic Beanstalk runs one of the extensibility steps.
 
-   1. Runs commands found in the [commands:](customize-containers-ec2.md#linux-commands) section of any configuration file.
+   1. Runs commands found in the [commands:](customize-containers-ec2.md#linux-commands) section of any configuration file (not on configuration deployments).
 
    1. Runs any executable files found in the `.platform/hooks/prebuild` directory of your source bundle (`.platform/confighooks/prebuild` for a configuration deployment).
 
@@ -28,7 +28,9 @@ The following list details the deployment phases and steps.
 
    Elastic Beanstalk configures your application and the proxy server.
 
-   1. Runs the commands found in the `Buildfile` in your source bundle.
+   1. Runs the commands found in the `Buildfile` in your source bundle (Go and Java SE platforms only).
+
+   1. Installs your application's dependencies (Node.js, PHP, Python, and Ruby platforms only).
 
    1. Copies your custom proxy configuration files, if you have any in the `.platform/nginx` directory of your source bundle, to their runtime location.
 
@@ -45,3 +47,5 @@ The following list details the deployment phases and steps.
    1. Runs or reruns the proxy server with your custom proxy configuration files, if you have any.
 
    1. Runs any executable files found in the `.platform/hooks/postdeploy` directory of your source bundle (`.platform/confighooks/postdeploy` for a configuration deployment).
+
+The `Buildfile` and dependency installation steps run on every application deployment and [configuration deployment](platforms-linux-extend.hooks.md#platforms-linux-extend.hooks.configdeploy) (for example, when you change an environment property), and when new instances launch. If dependency installation fails, the full output is in `/var/log/eb-engine.log` (see [retrieving instance logs](using-features.logging.md)), and the end of the output is also in the [deployment log](environments-deployment-logs.md).

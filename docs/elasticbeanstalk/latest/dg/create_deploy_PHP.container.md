@@ -208,7 +208,7 @@ option_settings:
     allow_url_fopen: "On"
     display_errors: "Off"
     max_execution_time: 60
-    composer_options: vendor/package
+    composer_options: --no-dev
 ```
 
 **Note**  
@@ -236,7 +236,11 @@ Use a `composer.json` file in the root of your project source to use composer to
 }
 ```
 
-When a `composer.json` file is present, Elastic Beanstalk runs `composer.phar install` to install dependencies. You can add options to append to the command by setting the [`composer_options` option](#php-namespaces) in the `aws:elasticbeanstalk:container:php:phpini` namespace.
+If a `composer.json` file is in the root of your source bundle, Elastic Beanstalk runs `composer.phar install` as the `webapp` user, followed by the value of the [`composer_options` option](#php-namespaces) in the `aws:elasticbeanstalk:container:php:phpini` namespace. Your [environment properties](#php-console-properties) are passed to Composer. For when this step runs and where to find its output, see [Instance deployment workflow](platforms-linux-extend.workflow.md).
++ Include `composer.lock` to install the exact versions that you tested with.
++ By default, Composer also installs the packages listed under `require-dev`. To skip them, set `composer_options` to `--no-dev`.
++ If there's a [`vendor` folder](#php-configuration-composer.inbundle) in the root, Elastic Beanstalk doesn't run Composer.
++ If `composer.phar install` fails, the deployment fails.
 
 ### Include dependencies in source bundle
 <a name="php-configuration-composer.inbundle"></a>
@@ -255,7 +259,7 @@ To avoid the negative impact on deployment time, use Composer in your developmen
 
 1. Include the generated `vendor` folder in the root of your application source bundle.
 
-When Elastic Beanstalk finds a `vendor` folder on the instance, it ignores the `composer.json` file (even if it exists). Your application then uses dependencies from the `vendor` folder.
+When Elastic Beanstalk finds a `vendor` folder in the root of your source bundle, it ignores the `composer.json` file (even if it exists). Your application then uses dependencies from the `vendor` folder.
 
 ## Updating Composer on Elastic Beanstalk
 <a name="php-configuration-composerupdate"></a>
@@ -267,7 +271,7 @@ You can self-update Composer with the following configuration.
 ```yaml
 commands:
   01updateComposer:
-    command: /usr/bin/composer.phar self-update {{2.7.0}}
+    command: COMPOSER_HOME=/root/.composer /usr/bin/composer.phar self-update {{2.7.0}}
 ```
 
 The following [option setting](command-options-general.md#command-options-general-elasticbeanstalkapplicationenvironment) sets the `COMPOSER_HOME` environment variable, which configures the location of the Composer cache.
@@ -286,7 +290,7 @@ You can combine both of these in the same configuration file in your `.ebextensi
 ```yaml
 commands:
   01updateComposer:
-    command: /usr/bin/composer.phar self-update {{2.7.0}}
+    command: COMPOSER_HOME=/root/.composer /usr/bin/composer.phar self-update {{2.7.0}}
     
 option_settings:
   - namespace: aws:elasticbeanstalk:application:environment
@@ -295,9 +299,7 @@ option_settings:
 ```
 
 **Note**  
-Because of Composer installation updates in the AL2023 platform release of [February 22, 2024](https://docs.aws.amazon.com/elasticbeanstalk/latest/relnotes/release-2024-02-22-al2023.html), the Composer self-update may fail if `COMPOSER_HOME` is set when the self-update executes.   
-The following combined commands will fail to execute: `export COMPOSER_HOME=/home/webapp/composer-home && /usr/bin/composer.phar self-update 2.7.0`   
-However, the previous example will work. In the previous example, the option setting for `COMPOSER_HOME` will not be passed to the `01updateComposer` execution, and it will not be set when the self-update command executes.
+Set `COMPOSER_HOME` in the self-update command as shown. Don't use the directory from your `COMPOSER_HOME` environment property, such as `/home/webapp/composer-home`, because the self-update runs as `root`.
 
 **Important**  
 If you omit the version number from the `composer.phar self-update` command, Composer will update to the latest version available every time you deploy your source code, and when new instances are provisioned by Auto Scaling. This could cause scaling operations and deployments to fail if a version of Composer is released that is incompatible with your application.

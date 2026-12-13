@@ -115,6 +115,13 @@ Inside the WAR file, you find the same structure that exists in the `src` direct
 `-- records.jsp
 ```
 
+## Including application dependencies
+<a name="java-tomcat-platform-dependencies"></a>
+
+The Elastic Beanstalk Tomcat platform doesn't build your application or install its dependencies. It doesn't run Maven or Gradle, even if your source bundle contains a `pom.xml` or `build.gradle` file. Build and package your application before you deploy it.
+
+Place every library JAR that your application needs, except those that Tomcat provides (such as the Servlet and JSP APIs), in the `WEB-INF/lib` directory of the WAR. There's no shared library location; if you [bundle multiple WAR files](java-tomcat-multiple-war-files.md), include the libraries in each WAR. If a library is missing, the deployment succeeds, but the application fails with errors such as `ClassNotFoundException` in the Tomcat logs.
+
 ## Using `.gitignore`
 <a name="java-tomcat-platform-gitignore"></a>
 

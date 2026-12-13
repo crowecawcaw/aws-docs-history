@@ -17,9 +17,13 @@ The Elastic Beanstalk Java SE platform includes an [nginx](https://www.nginx.com
 
 If you only provide a single JAR file for your application source (on its own, not within a source bundle), Elastic Beanstalk renames your JAR file to `application.jar`, and then runs it using `java -jar application.jar`. To configure the processes that run on the server instances in your environment, include an optional [Procfile](java-se-procfile.md) in your source bundle. A `Procfile` is required if you have more than one JAR in your source bundle root, or if you want to customize the java command to set JVM options.
 
+Without a `Procfile`, Elastic Beanstalk looks for `.jar` files only in the root of the source bundle. If it finds none or more than one, the deployment fails.
+
 We recommend that you always provide a `Procfile` in the source bundle alongside your application. This way you precisely control which processes Elastic Beanstalk runs for your application and which arguments these processes receive.
 
 To compile Java classes and run other build commands on the EC2 instances in your environment at deploy time, include a [Buildfile](java-se-buildfile.md) in your application source bundle. A `Buildfile` lets you deploy your source code as-is and build on the server instead of compiling JARs locally. The Java SE platform includes common build tools to let you build on-server.
+
+Elastic Beanstalk doesn't resolve or install your application's dependencies, such as those declared in a `pom.xml` or `build.gradle` file, unless you run a build tool in a `Buildfile`. Either deploy an executable JAR that contains its dependencies (a *fat JAR*), or include the dependency JARs in your source bundle and reference them in the `Procfile` command.
 
 For details about the various ways you can extend an Elastic Beanstalk Linux-based platform, see [Extending Elastic Beanstalk Linux platforms](platforms-linux-extend.md).
 

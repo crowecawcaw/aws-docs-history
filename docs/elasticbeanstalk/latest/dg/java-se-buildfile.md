@@ -8,13 +8,27 @@ Commands in a `Buildfile` are only run once and must terminate upon completion, 
 
 For details about the placement and syntax of a `Buildfile`, see [Buildfile and Procfile](platforms-linux-extend.build-proc.md).
 
-The following `Buildfile` example runs Apache Maven to build a web application from source code. For a sample application that uses this feature, see [Java web application samples](java-getstarted.md#java-getstarted-samples).
+A build tool that you call from a `Buildfile` downloads the dependencies in your `pom.xml` or `build.gradle`, so your instances need network access to their repositories.
+
+The following `Buildfile` example runs Apache Maven to build a web application from source code. It assumes that your `pom.xml` configures a plugin, such as the Maven Shade Plugin, that packages your application and its dependencies into a single executable JAR. For a sample application that uses this feature, see [Java web application samples](java-getstarted.md#java-getstarted-samples).
 
 **Example Buildfile**  
 
 ```
-build: mvn assembly:assembly -DdescriptorId=jar-with-dependencies
+build: mvn clean package
 ```
+
+Maven writes the JAR to the `target` folder. Elastic Beanstalk only looks for a JAR to run in the root of the source bundle, so add a `Procfile` that runs the JAR from its build location:
+
+**Example Procfile**  
+
+```
+web: java -jar target/{{my-app}}.jar
+```
+
+If you build in a `predeploy` platform hook instead, include a `Procfile`.
+
+`JAVA_HOME` is set to the platform's Corretto installation. To override it, set a `JAVA_HOME` [environment property](java-se-platform.md#java-se-options-properties). For more information about how Elastic Beanstalk runs `Buildfile` commands, see [Buildfile](platforms-linux-extend.build-proc.md#platforms-linux-extend.build).
 
 The Java SE platform includes the following build tools, which you can invoke from your build script:
 + `javac` – Java compiler

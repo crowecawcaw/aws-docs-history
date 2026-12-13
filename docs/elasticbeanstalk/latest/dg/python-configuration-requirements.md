@@ -34,6 +34,10 @@ On Amazon Linux AMI Python platform versions, Elastic Beanstalk doesn't natively
 ```
 To learn more, see [Generating a requirements.txt](https://pipenv.readthedocs.io/en/latest/advanced/#generating-a-requirements-txt) in the Pipenv documentation.
 
+Elastic Beanstalk runs `pip install -r requirements.txt`, which installs every listed package. Keep development packages in a separate file. pip and Pipenv don't receive your [environment properties](create-deploy-python-container.md#create-deploy-python-custom-container-envprop). To configure pip, use an `/etc/pip.conf` file or options in `requirements.txt`, such as `--index-url`.
+
+On AL2023 platform versions 4.15.0 and later, set the `EB_PYTHON_INSTALLER` [environment property](create-deploy-python-container.md#create-deploy-python-custom-container-envprop) to `uv` to install with `uv pip install -r requirements.txt` instead. uv receives your environment properties and secrets (for example, `UV_INDEX_URL`), but doesn't read `pip.conf`. See [Compatibility with pip](https://docs.astral.sh/uv/pip/compatibility/) in the uv documentation.
+
 ## Use Pipenv and `Pipfile`
 <a name="python-configuration-requirements.pipenv"></a>
 
@@ -54,24 +58,39 @@ The following example uses Pipenv to install Django and the Django REST framewor
 ~/my-app$ pipenv install djangorestframework
 ```
 
- 
+Elastic Beanstalk installs only the packages in the `[packages]` section. It doesn't install packages from the `[dev-packages]` section.
+
+## Use uv with `pyproject.toml` and `uv.lock`
+<a name="python-configuration-requirements.uv"></a>
+
+uv is a Python package and project manager. It records your project's dependencies in `pyproject.toml`, and their resolved versions in `uv.lock`. For more information, see the [uv documentation](https://docs.astral.sh/uv/).
+
+On AL2023 platform versions 4.15.0 and later, include both files in the top-level directory of your source bundle. Elastic Beanstalk installs the dependencies from the lock file into the environment's virtual environment. It runs **uv sync** with the following options.
+
+```bash
+uv sync --locked --inexact --no-install-project --no-editable --no-dev
+```
+
+The `--locked` and `--no-dev` options have the following effects:
++ `--locked` – uv doesn't update the lock file. If `uv.lock` is out of date with `pyproject.toml`, the deployment fails. To fix it, run **uv lock** and deploy again.
++ `--no-dev` – uv doesn't install the `dev` group. If you set the environment property `UV_DEV` or `UV_NO_DEV` to any value, Elastic Beanstalk doesn't add `--no-dev` and uv interprets the value. To install the `dev` group, set `UV_DEV` to `1`.
+
+Elastic Beanstalk passes your environment properties and [secrets](AWSHowTo.secrets.md) to uv, so you can use uv environment variables such as `UV_INDEX_URL`, or `UV_INDEX_{{NAME}}_USERNAME` and `UV_INDEX_{{NAME}}_PASSWORD` for a private package index. Create `uv.lock` with the same index configuration that you set on the environment.
+
+**Note**  
+If your source bundle includes only one of `pyproject.toml` and `uv.lock`, Elastic Beanstalk doesn't install any dependencies. If your environment uses a [custom AMI](using-features.customenv.md) that you created from an earlier platform version, uv isn't installed on it. Create the AMI again from a current platform version.
 
 ## Precedence
 <a name="python-configuration-requirements.precedence"></a>
 
 If you include more than one of the requirements files described in this topic, Elastic Beanstalk uses just one of them. The following list shows the precedence, in descending order.
 
-1. `requirements.txt`
+1. `requirements.txt` – `pip install -r requirements.txt` (or `uv pip install -r requirements.txt` if `EB_PYTHON_INSTALLER` is set to `uv`)
 
-1. `Pipfile.lock`
+1. `Pipfile.lock` – `pipenv sync`
 
-1. `Pipfile`
+1. `Pipfile` – `pipenv install --skip-lock`
 
-**Note**  
-If you provide a `requirements.txt` file together with a `Pipfile.lock` or `Pipfile`, Elastic Beanstalk issues a console message stating that it used `requirements.txt` during the deployment.
+1. `pyproject.toml` and `uv.lock` (AL2023 platform versions 4.15.0 and later) – `uv sync`, as described in [Use uv with `pyproject.toml` and `uv.lock`](#python-configuration-requirements.uv)
 
-The following steps describe the logic that Elastic Beanstalk follows to install the dependencies when it's deploying an instance.
-+ If there is a `requirements.txt` file, we use the command `pip install -r requirements.txt`.
-+ If there is no `requirements.txt` file, but there is a `Pipfile.lock`, we use the command `pipenv sync`.
-+ If there is neither a `requirements.txt` file nor a `Pipfile.lock`, but there is a `Pipfile`, we use the command `pipenv install --skip-lock`.
-+ If none of the three requirements files are found, we don't install any application dependencies.
+If none of these files are found, Elastic Beanstalk doesn't install any application dependencies. If the installation fails, the deployment fails. For when this step runs and log locations, see [Instance deployment workflow](platforms-linux-extend.workflow.md).

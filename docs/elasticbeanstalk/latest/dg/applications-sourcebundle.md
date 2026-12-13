@@ -46,7 +46,13 @@ For Tomcat web applications, use `jar` to create a web archive.
 ~/myapp$ jar -cvf {{myapp}}.war .
 ```
 
-The above commands include hidden files that may increase your source bundle size unnecessarily. For more control, use a more detailed file pattern, or [create your source bundle with Git](#using-features.deployment.source.git).
+The preceding commands include hidden files that may increase your source bundle size unnecessarily. To leave files out, add `-x` patterns.
+
+```bash
+~/myapp$ zip -r ../myapp.zip . -x ".git/*" -x "node_modules/*"
+```
+
+You can also [create your source bundle with Git](#using-features.deployment.source.git).
 
 ## Creating a source bundle with Git
 <a name="using-features.deployment.source.git"></a>

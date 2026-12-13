@@ -7,7 +7,7 @@ This topic describes how to configure, build, and run your Go applications on El
 AWS Elastic Beanstalk supports a number of platform branches for different versions of the Go programming language. See [Go](https://docs.aws.amazon.com/elasticbeanstalk/latest/platforms/platforms-supported.html#platforms-supported.go) in the *AWS Elastic Beanstalk Platforms* document for a full list.
 
 For simple Go applications, there are two ways to deploy your application:
-+ Provide a source bundle with a source file at the root called `application.go` that contains the main package for your application. Elastic Beanstalk builds the binary using the following command:
++ Provide a source bundle with a source file at the root called `application.go` that contains the main package for your application. If your source bundle doesn't include a `Buildfile`, Elastic Beanstalk builds the binary using the following command:
 
   ```bash
   go build -o bin/application application.go

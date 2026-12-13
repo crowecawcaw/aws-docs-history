@@ -12,7 +12,9 @@ How you update depends on where you're updating to:
 Every platform version update replaces your environment's instances, even within the same platform branch. To control how Elastic Beanstalk replaces instances, configure [rolling updates](using-features.rollingupdates.md) or [immutable updates](environmentmgmt-updates-immutable.md). Immutable updates launch new instances before removing the old ones.
 
 ## Update within your platform branch
-<a name="using-features.platform.upgrade.within-branch"></a><a name="using-features.platform.upgrade.config"></a>
+<a name="using-features.platform.upgrade.within-branch"></a>
+
+<a name="using-features.platform.upgrade.config"></a>
 
 Use this procedure to update to the latest version of your environment's platform branch, or to an earlier version in the same branch that's still available to your account.
 
@@ -33,7 +35,9 @@ To update with the EB CLI, use [**eb upgrade**](eb3-upgrade.md). To update with 
 To further simplify platform updates, Elastic Beanstalk can manage them for you. You can configure your environment to apply minor and patch version updates automatically during a configurable weekly maintenance window. Elastic Beanstalk applies managed updates with no downtime or reduction in capacity, and cancels the update immediately if instances running your application on the new version fail health checks. For details, see [Managed platform updates](environment-platform-update-managed.md).
 
 ## Migrate to a different platform branch
-<a name="using-features.platform.upgrade.different-branch"></a><a name="using-features.platform.upgrade.bluegreen"></a>
+<a name="using-features.platform.upgrade.different-branch"></a>
+
+<a name="using-features.platform.upgrade.bluegreen"></a>
 
 When you migrate to a different platform branch, there's a greater likelihood that your application, or some aspects of it, might not function as expected on the new platform version, and might require changes. For example, a new runtime or operating system version can break application dependencies, [configuration files](ebextensions.md), or [platform hooks](platforms-linux-extend.md).
 

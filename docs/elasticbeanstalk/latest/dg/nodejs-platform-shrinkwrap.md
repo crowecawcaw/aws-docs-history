@@ -2,9 +2,7 @@
 
 # Locking dependencies with npm shrinkwrap on Elastic Beanstalk
 
-The Node.js platform runs `npm install` as the *webapp* user each time you deploy. When new versions of your dependencies are available, they're installed when you deploy your application, potentially causing the deployment to take a long time.
-
-You can avoid upgrading dependencies by creating an `npm-shrinkwrap.json` file that locks down your application's dependencies to the current version.
+Elastic Beanstalk runs `npm install` on each deployment. If your source bundle has no `package-lock.json` or `npm-shrinkwrap.json` file, each deployment can install new versions of your dependencies. To lock them to the current versions, include either file. For example, create an `npm-shrinkwrap.json` file:
 
 ```
 $ npm install
@@ -12,4 +10,4 @@ $ npm shrinkwrap
 wrote npm-shrinkwrap.json
 ```
 
-Include this file in your source bundle to ensure that dependencies are only installed once.
+Include this file in your source bundle so that each deployment installs the same dependency versions.
