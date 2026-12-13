@@ -2,7 +2,7 @@
 
 # Neptune inlined server-generated edge ID
 
- Neptune supports inline Server-Generated Edge IDs. It can be enabled via the Neptune configuration [parameter](parameters.md) `neptune_enable_inline_server_generated_edge_id` when `neptune_streams` is not enabled. This feature is available for Gremlin queries starting with engine release [1.4.3.0](https://docs.aws.amazon.com/releases/release-1.4.3.0.xml), and will be available for OpenCypher queries in a future release. 
+ Neptune supports inline Server-Generated Edge IDs. It can be enabled via the Neptune configuration [parameter](parameters.md) `neptune_enable_inline_server_generated_edge_id` when `neptune_streams` is not enabled. This feature is available for Gremlin queries starting with engine release [1.4.3.0](engine-releases-1.4.3.0.md), and will be available for OpenCypher queries in a future release. 
 
  Edge ID is a unique identifier for an edge. An edge ID can be provided when inserting an edge. If no ID is provided, the server generates and assigns a UUID based ID to the edge by default. Like the user-defined ID, the UUID-based server-generated ID is stored in the dictionary. 
 

@@ -140,7 +140,7 @@ After attaching the policy to the role, attach the role to your Neptune DB clust
 ## Create an Amazon S3 endpoint in the Neptune VPC
 <a name="dms-neptune-s3-endpoint"></a>
 
-Now create a VPC Gateway endpoint for your intermediary Amazon S3 bucket, in the VPC where your Neptune cluster is located. You can use the AWS Management Console or the AWS CLI to do this, as described in [Creating a gateway endpoint](https://docs.aws.amazon.com/vpc/latest/userguide/vpce-gateway.html#create-gateway-endpoint).
+Now create a VPC Gateway endpoint for your intermediary Amazon S3 bucket, in the VPC where your Neptune cluster is located. You can use the AWS Management Console or the AWS CLI to do this, as described in [Creating a gateway endpoint](https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html#create-gateway-endpoint-s3).
 
 ## Create an AWS DMS target endpoint for Neptune
 <a name="dms-neptune-target-endpoint"></a>

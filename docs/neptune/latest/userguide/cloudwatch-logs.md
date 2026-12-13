@@ -4,7 +4,9 @@
 
 You can configure a Neptune DB cluster to publish audit log data and/or slow-query log data to a log group in Amazon CloudWatch Logs. With CloudWatch Logs, you can perform real-time analysis of the log data, and use CloudWatch to create alarms and view metrics. You can use CloudWatch Logs to store your log records in highly durable storage.
 
-To publish audit logs to CloudWatch Logs, audit logs must be explicitly enabled (see [Enable Audit Logs](auditing.md#auditing-enable)). Similarly, to publish slow-query logs to CloudWatch Logs, slow-query logs must be explicitly enabled (see [Using Amazon Neptune slow-query logging](slow-query-logs.md)).
+Turning on the audit log export doesn't turn on audit logging. The default DB cluster parameter group turns audit logging off, and until you turn it on, the export setting is accepted but no audit data reaches CloudWatch Logs. To turn on audit logging, set `neptune_enable_audit_log` to `1` in a custom DB cluster parameter group that your cluster uses, and then reboot your DB instances. The parameter is static, so it takes effect only after a reboot. For more information, see [Enable Audit Logs](auditing.md#auditing-enable).
+
+Similarly, to publish slow-query logs to CloudWatch Logs, slow-query logs must be explicitly enabled (see [Using Amazon Neptune slow-query logging](slow-query-logs.md)).
 
 **Note**  
 Be aware of the following:  
@@ -37,7 +39,7 @@ You can create a new DB cluster that publishes audit logs to CloudWatch Logs usi
 ```
 aws neptune create-db-cluster \
     --region {{us-east-1}}  \
-    --db-cluster-identifier {{my_db_cluster_id}} \
+    --db-cluster-identifier {{my-db-cluster-id}} \
     --engine neptune \
     --enable-cloudwatch-logs-exports '["audit"]'
 ```
@@ -47,7 +49,7 @@ You can configure an existing DB cluster to publish audit logs to CloudWatch Log
 ```
 aws neptune modify-db-cluster \
     --region {{us-east-1}}  \
-    --db-cluster-identifier {{my_db_cluster_id}} \
+    --db-cluster-identifier {{my-db-cluster-id}} \
     --cloudwatch-logs-export-configuration '{"EnableLogTypes":["audit"]}'
 ```
 

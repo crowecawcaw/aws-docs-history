@@ -12,19 +12,61 @@ The HTTP endpoint for SPARQL queries to a Neptune DB instance is `https://{{your
 
 1. You can get the SPARQL endpoint for your Neptune cluster from the **SparqlEndpoint** item in the **Outputs** section of the CloudFormation stack. 
 
-1. Enter the following to submit a SPARQL **`UPDATE`** using HTTP `POST` and the **curl** command.
+1. Enter the following to submit a SPARQL **`UPDATE`** using HTTP `POST` and the **awscurl** or **curl** command.
+
+------
+#### [ awscurl ]
+
+   ```
+   awscurl https://{{your-neptune-endpoint}}:{{port}}/sparql \
+     --region {{us-east-1}} \
+     --service neptune-db \
+     -X POST \
+     -H "Content-Type: application/x-www-form-urlencoded" \
+     -d "update=INSERT DATA { <https://test.com/s> <https://test.com/p> <https://test.com/o> . }"
+   ```
+
+   To connect to a cluster that has IAM authentication enabled, each request must be signed. See [Connecting from the command line](iam-auth-connect-command-line.md).
+
+------
+#### [ curl ]
 
    ```
    curl -X POST --data-binary 'update=INSERT DATA { <https://test.com/s> <https://test.com/p> <https://test.com/o> . }' https://{{your-neptune-endpoint}}:{{port}}/sparql
    ```
 
+   To connect to a cluster that has IAM authentication enabled, each request must be signed. See [Connecting from the command line](iam-auth-connect-command-line.md).
+
+------
+
    The preceding example inserts the following triple into the SPARQL default graph: `<https://test.com/s> <https://test.com/p> <https://test.com/o>`
 
-1. Enter the following to submit a SPARQL **`QUERY`** using HTTP `POST` and the **curl** command.
+1. Enter the following to submit a SPARQL **`QUERY`** using HTTP `POST` and the **awscurl** or **curl** command.
+
+------
+#### [ awscurl ]
+
+   ```
+   awscurl https://{{your-neptune-endpoint}}:{{port}}/sparql \
+     --region {{us-east-1}} \
+     --service neptune-db \
+     -X POST \
+     -H "Content-Type: application/x-www-form-urlencoded" \
+     -d "query=select ?s ?p ?o where {?s ?p ?o} limit 10"
+   ```
+
+   To connect to a cluster that has IAM authentication enabled, each request must be signed. See [Connecting from the command line](iam-auth-connect-command-line.md).
+
+------
+#### [ curl ]
 
    ```
    curl -X POST --data-binary 'query=select ?s ?p ?o where {?s ?p ?o} limit 10' https://{{your-neptune-endpoint}}:{{port}}/sparql
    ```
+
+   To connect to a cluster that has IAM authentication enabled, each request must be signed. See [Connecting from the command line](iam-auth-connect-command-line.md).
+
+------
 
    The preceding example returns up to 10 of the triples (subject-predicate-object) in the graph by using the `?s ?p ?o` query with a limit of 10. To query for something else, replace it with another SPARQL query.
 **Note**  

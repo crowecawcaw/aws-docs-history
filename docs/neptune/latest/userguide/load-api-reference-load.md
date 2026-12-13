@@ -318,10 +318,10 @@ You can use the `dependencies` parameter to queue up a job that must only be run
 
   The `iamRoleArn` parameter is recommended instead. For information about creating a role that has access to Amazon S3 and then associating it with a Neptune cluster, see [Prerequisites: IAM Role and Amazon S3 Access](bulk-load-tutorial-IAM.md).
 
-  For more information, see [Access keys (access key ID and secret access key)](https://docs.aws.amazon.com/general/latest/gr/aws-sec-cred-types.html#access-keys-and-secret-access-keys).
+  For more information, see [Access keys (access key ID and secret access key)](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html).
 + `secretKey`   –   **[deprecated]** The `iamRoleArn` parameter is recommended instead. For information about creating a role that has access to Amazon S3 and then associating it with a Neptune cluster, see [Prerequisites: IAM Role and Amazon S3 Access](bulk-load-tutorial-IAM.md).
 
-  For more information, see [Access keys (access key ID and secret access key)](https://docs.aws.amazon.com/general/latest/gr/aws-sec-cred-types.html#access-keys-and-secret-access-keys).
+  For more information, see [Access keys (access key ID and secret access key)](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html).
 
 ### Special considerations for loading openCypher data
 <a name="load-api-reference-load-parameters-opencypher"></a>

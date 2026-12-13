@@ -42,7 +42,7 @@ The following SPARQL query extracts all the pairs of people named `John` and `Ja
 
 ```
 PREFIX : <https://example.com/>
-SELECT ?john ?jane {
+SELECT ?person1 ?person2 {
   ?person1 :name "Jane" .
   ?person1 :likes ?person2 .
   ?person2 :name "John" .
@@ -70,7 +70,7 @@ The following example uses the **joinOrder** query hint to ensure that the `Jane
 ```
 PREFIX : <https://example.com/>
 PREFIX hint: <http://aws.amazon.com/neptune/vocab/v01/QueryHints#>
-SELECT ?john ?jane {
+SELECT ?person1 ?person2 {
   hint:Query hint:joinOrder "Ordered" .
   ?person1 :name "Jane" .
   ?person1 :likes ?person2 .
@@ -87,7 +87,7 @@ You can take this example one step further. If you know that the `:name` attribu
 ```
 PREFIX : <https://example.com/>
 PREFIX hint: <http://aws.amazon.com/neptune/vocab/v01/QueryHints#>
-SELECT ?john ?jane {
+SELECT ?person1 ?person2 {
   hint:Query hint:joinOrder "Ordered" .
   ?person1 :name "Jane" .
   ?person2 :name "John" .

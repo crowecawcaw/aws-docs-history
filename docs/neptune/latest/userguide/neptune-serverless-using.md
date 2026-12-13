@@ -37,6 +37,19 @@ You can then run the `describe-db-clusters` command for the `ServerlessV2Scaling
 }
 ```
 
+A new DB cluster has no DB instances, so it can't serve queries yet. To add a serverless writer instance to the cluster, use the following AWS CLI command (on Windows, replace '\\' with '^'):
+
+```
+aws neptune create-db-instance \
+  --region {{(the same Region as the DB cluster)}} \
+  --db-instance-identifier {{(an instance ID for the new writer instance)}} \
+  --db-cluster-identifier {{(ID of the serverless DB cluster)}} \
+  --db-instance-class db.serverless \
+  --engine neptune
+```
+
+When the instance status is `available`, the cluster can serve queries.
+
 ## Converting an existing DB cluster or instance to Serverless
 <a name="neptune-conversion-to-serverless"></a>
 
@@ -90,10 +103,31 @@ aws neptune modify-db-cluster \
   --region {{(an AWS region that supports serverless)}} \
   --db-cluster-identifier {{(ID of the serverless DB cluster)}} \
   --apply-immediately \
-  --serverless-v2-scaling-configuration MinCapacity={{4.0}}, MaxCapacity={{32}}
+  --serverless-v2-scaling-configuration MinCapacity={{4.0}},MaxCapacity={{32}}
 ```
 
+If you don't quote the value, don't put a space after the comma between `MinCapacity` and `MaxCapacity`. The shell splits the value at the space, and the AWS CLI rejects the command.
+
 Changing the capacity range causes changes to the default values of some configuration parameters. Neptune can apply some of those new defaults immediately, but some of the dynamic parameter changes take effect only after a reboot. A status of `pending-reboot` indicates that you need a reboot to apply some parameter changes.
+
+The DB cluster status stays `available` while changes are waiting for a reboot. To find out which DB instances need a reboot, check the `DBClusterParameterGroupStatus` of each cluster member:
+
+```
+aws neptune describe-db-clusters \
+  --region {{(an AWS region that supports serverless)}} \
+  --db-cluster-identifier {{(ID of the serverless DB cluster)}} \
+  --query 'DBClusters[0].DBClusterMembers[].[DBInstanceIdentifier,DBClusterParameterGroupStatus]'
+```
+
+Reboot each DB instance that shows `pending-reboot`:
+
+```
+aws neptune reboot-db-instance \
+  --region {{(an AWS region that supports serverless)}} \
+  --db-instance-identifier {{(ID of the DB instance)}}
+```
+
+After the reboot, the status changes to `in-sync`.
 
 ## Checking the platform version of a Neptune Serverless DB cluster
 <a name="neptune-serverless-platform-version"></a>
@@ -320,7 +354,7 @@ aws cloudwatch get-metric-statistics \
   --start-time "$(date -d '1 hour ago')" \
   --end-time "$(date -d 'now')" \
   --period 600 \
-  --namespace "AWS/Neptune"
+  --namespace "AWS/Neptune" \
   --statistics Minimum Maximum Average \
   --dimensions Name=DBInstanceIdentifier,Value={{(instance ID)}} \
   --query 'sort_by(Datapoints[*].{min:Minimum,max:Maximum,avg:Average,ts:Timestamp},&ts)' \

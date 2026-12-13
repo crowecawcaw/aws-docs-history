@@ -11,6 +11,10 @@ Use the `neptune_enable_audit_log` parameter to enable (`1`) or disable (`0`) au
 
 Set this parameter in the parameter group that is used by your DB cluster. You can use the procedure shown in [Editing a DB Cluster Parameter Group or DB Parameter Group](parameter-groups.md#parameters-editgroup) to modify the parameter using the AWS Management Console, or use the [modify-db-cluster-parameter-group](https://docs.aws.amazon.com/cli/latest/reference/neptune/modify-db-cluster-parameter-group.html) AWS CLI command or the [ModifyDBClusterParameterGroup](API_ModifyDBClusterParameterGroup.html) API command to modify the parameter programatically.
 
+You can't modify a default DB cluster parameter group. If your cluster uses the default group, create a custom DB cluster parameter group, set the parameter in it, and associate it with your cluster. For more information about creating a custom DB cluster parameter group, see [Creating a DB parameter group or DB cluster parameter group](parameter-groups.md#parameters-creategroup).
+
+This parameter is static. When you modify it programmatically, set `ApplyMethod` to `pending-reboot`.
+
 You must reboot your DB instances after modifying this parameter in order to apply the change.
 
 ## Viewing Neptune Audit Logs Using the Console

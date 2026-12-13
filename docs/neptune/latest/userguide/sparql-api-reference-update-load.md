@@ -49,11 +49,31 @@ aws s3 presign --expires-in {{(number of seconds)}} s3://{{(bucket name)}}/{{(pa
 
 Then you can use the resulting pre-signed URL in your `LOAD` command:
 
+------
+#### [ awscurl ]
+
 ```
-curl https://{{(a Neptune endpoint URL)}}:8182/sparql \
-  --data-urlencode 'update=load {{(pre-signed URL of the remote Amazon S3 file of data to be loaded)}} \
-                           into graph {{(named graph)}}'
+awscurl https://{{your-neptune-endpoint}}:{{port}}/sparql \
+  --region {{us-east-1}} \
+  --service neptune-db \
+  -X POST \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  -d "update=load {{(URL-encoded pre-signed URL of the remote Amazon S3 file of data to be loaded)}} into graph {{(named graph)}}"
 ```
+
+To connect to a cluster that has IAM authentication enabled, each request must be signed. See [Connecting from the command line](iam-auth-connect-command-line.md).
+
+------
+#### [ curl ]
+
+```
+curl https://{{your-neptune-endpoint}}:{{port}}/sparql \
+  --data-urlencode 'update=load {{(pre-signed URL of the remote Amazon S3 file of data to be loaded)}} into graph {{(named graph)}}'
+```
+
+To connect to a cluster that has IAM authentication enabled, each request must be signed. See [Connecting from the command line](iam-auth-connect-command-line.md).
+
+------
 
 For more information, see [Authenticating Requests: Using Query Parameters](https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-query-string-auth.html). The [Boto3 documentation](https://docs.aws.amazon.com/boto3/latest/guide/s3-presigned-urls.html) shows how to use a Python script to generate a presigned URL.
 
@@ -76,10 +96,31 @@ Also, the content type of the files to be loaded must be set correctly.
 
 1. Then you can use the `SPARQL UPDATE LOAD` command to import these files into Neptune:
 
+------
+#### [ awscurl ]
+
+   ```
+   awscurl https://{{your-neptune-endpoint}}:{{port}}/sparql \
+     --region {{us-east-1}} \
+     --service neptune-db \
+     -X POST \
+     -H "Content-Type: application/x-www-form-urlencoded" \
+     -d "update=LOAD <https://s3.{{us-east-1}}.amazonaws.com/{{bucket-name}}/{{my-rdf-input/test.rdf}}>"
+   ```
+
+   To connect to a cluster that has IAM authentication enabled, each request must be signed. See [Connecting from the command line](iam-auth-connect-command-line.md).
+
+------
+#### [ curl ]
+
    ```
    curl https://{{your-neptune-endpoint}}:{{port}}/sparql \
-     -d "update=LOAD <https://s3.amazonaws.com/{{bucket-name}}/{{my-rdf-input/test.rdf}}>"
+     -d "update=LOAD <https://s3.{{us-east-1}}.amazonaws.com/{{bucket-name}}/{{my-rdf-input/test.rdf}}>"
    ```
+
+   To connect to a cluster that has IAM authentication enabled, each request must be signed. See [Connecting from the command line](iam-auth-connect-command-line.md).
+
+------
 
 The steps above work only for a public Amazon S3 bucket, or for a bucket that you access using a [pre-signed Amazon S3 URL](https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-query-string-auth.html) in the LOAD query.
 
@@ -135,10 +176,31 @@ The steps above work only for a public Amazon S3 bucket, or for a bucket that yo
 
 1. You are now ready to load data using the SPARQL UPDATE command:
 
+------
+#### [ awscurl ]
+
+   ```
+   awscurl https://{{your-neptune-endpoint}}:{{port}}/sparql \
+     --region {{us-east-1}} \
+     --service neptune-db \
+     -X POST \
+     -H "Content-Type: application/x-www-form-urlencoded" \
+     -d "update=LOAD <http://{{web_server_private_ip}}:80/test.rdf>"
+   ```
+
+   To connect to a cluster that has IAM authentication enabled, each request must be signed. See [Connecting from the command line](iam-auth-connect-command-line.md).
+
+------
+#### [ curl ]
+
    ```
    curl https://{{your-neptune-endpoint}}:{{port}}/sparql \
        -d "update=LOAD <http://{{web_server_private_ip}}:80/test.rdf>"
    ```
+
+   To connect to a cluster that has IAM authentication enabled, each request must be signed. See [Connecting from the command line](iam-auth-connect-command-line.md).
+
+------
 
 **Note**  
 Using `SPARQL UPDATE LOAD` can trigger a timeout on the web server when the source file being loaded is large. Neptune processes the file data as it is streamed in, and for a big file that can take longer than the timeout configured on the server. This in turn may cause the server to close the connection, which can result in the following error message when Neptune encounters an unexpected EOF in the stream:  

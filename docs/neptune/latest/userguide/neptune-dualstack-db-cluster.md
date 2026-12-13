@@ -59,9 +59,9 @@ Before modifying a DB cluster to use dual-stack mode, ensure that its DB subnet 
 
 1. Add IPv6 support to the existing DB subnet group's subnets:
 
-   1. Associate an IPv6 CIDR block with your VPC. For instructions, see [Add an IPv6 CIDR block to your VPC](https://docs.aws.amazon.com/vpc/latest/userguide/modify-vpcs.html#vpc-associate-ipv6-cidr) in the *Amazon VPC User Guide*.
+   1. Associate an IPv6 CIDR block with your VPC. For instructions, see [Add an IPv6 CIDR block to your VPC](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-migrate-ipv6-add.html#vpc-migrate-ipv6-cidr) in the *Amazon VPC User Guide*.
 
-   1. Attach the IPv6 CIDR block to all of the subnets in your DB subnet group. For instructions, see [Add an IPv6 CIDR block to your subnet](https://docs.aws.amazon.com/vpc/latest/userguide/modify-subnets.html#subnet-associate-ipv6-cidr) in the *Amazon VPC User Guide*.
+   1. Attach the IPv6 CIDR block to all of the subnets in your DB subnet group. For instructions, see [Add an IPv6 CIDR block to your subnet](https://docs.aws.amazon.com/vpc/latest/userguide/subnet-associate-ipv6-cidr.html) in the *Amazon VPC User Guide*.
 
    1. Confirm that the DB subnet group supports dual-stack mode. Using the AWS CLI, run the `describe-db-subnet-groups` command and check `SupportedNetworkTypes` in the output.
 

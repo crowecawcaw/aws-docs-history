@@ -11,12 +11,12 @@ A response to a Neptune Streams REST API request has the following fields:
       "opNum": 1
     }
   ```
-+ `lastTrxTimestamp`   –   The time at which the commit for the transaction was requested, in milliseconds from the Unix epoch.
++ `lastTrxTimestamp`   –   The commit request time for the transaction of the last record in the response, in milliseconds from the Unix epoch.
 + `format`   –   Serialization format for the change records being returned. The possible values are `PG_JSON` for Gremlin or openCypher change records, and `NQUADS` for SPARQL change records.
 + `records`   –   An array of serialized change-log stream records included in the response. Each record in the `records` array contains these fields:
   + `commitTimestamp`   –   The time at which the commit for the transaction was requested, in milliseconds from the Unix epoch.
   + `eventId`   –   The sequence identifier of the stream change record.
-  + `data`   –   The serialized Gremlin, SPARQL, or OpenCypher change record. The serialization formats of each record are described in more detail in the next section, [Serialization Formats in Neptune Streams](streams-change-formats.md).
+  + `data`   –   The serialized Gremlin, SPARQL, or openCypher change record. The serialization formats of each record are described in more detail in the next section, [Serialization Formats in Neptune Streams](streams-change-formats.md).
   + `op`   –   The operation that created the change. Valid values are:
     + `ADD`   –   Indicates that a new element (such as a vertex, edge, property, or triple) was added to the graph.
     + `REMOVE`   –   Indicates that an existing element was removed from the graph.
@@ -25,7 +25,7 @@ A response to a Neptune Streams REST API request has the following fields:
   + `isLastOp`   –   Only present if this operation is the last one in its transaction. When present, it is set to `true`. Useful for ensuring that an entire transaction is consumed.
 + `totalRecords`   –   The total number of records in the response.
 
-For example, the following response returns Gremlin change data, for a transaction that contains more than one operation:
+The following response returns Gremlin change data for the first operation of a transaction that contains more than one operation. Because this record isn't the last operation in its transaction, it has no `isLastOp` field.
 
 ```json
 {
@@ -39,7 +39,7 @@ For example, the following response returns Gremlin change data, for a transacti
     {
       "commitTimestamp": 1560011610678,
       "eventId": {
-        "commitNum": 1,
+        "commitNum": 12,
         "opNum": 1
       },
       "data": {

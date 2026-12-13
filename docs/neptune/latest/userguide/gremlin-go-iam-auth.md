@@ -23,6 +23,7 @@ package main
 
 import (
 	"context"
+	// "crypto/tls" // uncomment with the TlsConfig line below
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/config"
 	"net/http"
@@ -70,7 +71,7 @@ func main() {
 
 	signer := v4.NewSigner()
 	// Sign request
-	err = signer.SignHTTP(context.TODO(), cr, req, emptyStringSHA256, service, "us-east-2", time.Now())
+	err = signer.SignHTTP(context.TODO(), cr, req, emptyStringSHA256, service, region, time.Now())
 	if err != nil {
 		fmt.Println(err)
 		return
@@ -114,7 +115,7 @@ package main
 
 import (
 	"context"
-	"crypto/tls"
+	// "crypto/tls" // uncomment with the TlsConfig line below
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/config"
 	"net/http"
@@ -160,18 +161,16 @@ func main() {
 	gen := func() gremlingo.AuthInfoProvider {
 		// Retrieve loaded credentials 
 		cr, err := cfg.Credentials.Retrieve(context.TODO())
-		fmt.Println("AWS Credentials: ", cr)
 		if err != nil {
 			fmt.Println(err)
-			return
+			return gremlingo.HeaderAuthInfo(http.Header{})
 		}
 		// Sign request
 		err = signer.SignHTTP(context.TODO(), cr, req, emptyStringSHA256, service, region, time.Now())
 		if err != nil {
 			fmt.Println(err)
-			return
+			return gremlingo.HeaderAuthInfo(http.Header{})
 		}
-		fmt.Println(req.Header)
 		return gremlingo.HeaderAuthInfo(req.Header)
 	}
 

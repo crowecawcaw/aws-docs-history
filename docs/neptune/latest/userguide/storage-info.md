@@ -140,7 +140,7 @@ The response contains the following fields:
 Note the following about the response:
 + Neptune omits any top-level section or per-index entry whose `count` is `0`. An absent entry means that the component holds no data. Both the `PG` and `RDF` objects can appear if your cluster has data in both data models.
 + The `OSGP` index is optional. For more information about Neptune storage, see [Neptune storage](feature-overview-storage.md).
-+ The `PZSOG` index is absent unless it is populated on your cluster. Starting with engine release [1.4.7.0](https://docs.aws.amazon.com/releases/release-1.4.7.0.xml), the `PZSOG` index is enabled by default for all customers.
++ The `PZSOG` index is absent unless it is populated on your cluster. Starting with engine release [1.4.7.0](engine-releases-1.4.7.0.md), the `PZSOG` index is enabled by default for all customers.
 
 **Interpreting the values**  
 The `sizeInBytes` values reflect the on-disk allocation for each component at the time of the response. The `count` values are approximations. Neptune derives them from InnoDB row-count statistics, which Neptune refreshes periodically. These statistics can drift from true values, particularly after large ingestion or deletion workloads. For the `SPOG`, `POGS`, `GPSO`, and `OSGP` quad indexes, `count` is a uniform approximation across those four indexes; the `PZSOG` index reports its own count. For details on how Neptune refreshes these statistics, see [Managing statistics for the Neptune DFE to use](neptune-dfe-statistics.md). Use `GetStorageInfo` to understand the relative distribution of storage across your indexes and dictionaries, and use `VolumeBytesUsed` for billing and capacity planning.

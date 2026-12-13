@@ -365,3 +365,54 @@ It isn't always obvious what permissions are needed to run a given query, becaus
 *Action groups:* read-write.
 
 *Required resources:* database.
+
+## *Index rebuild data-access actions*
+<a name="iam-dp-actions-index-rebuild"></a>
+
+## `neptune-db:StartIndexRebuild`
+<a name="startindexrebuild"></a>
+
+`StartIndexRebuild` allows the user to start an index rebuild.
+
+*Action groups:* read-write.
+
+*Required resources:* database.
+
+## `neptune-db:GetIndexRebuildStatus`
+<a name="getindexrebuildstatus"></a>
+
+`GetIndexRebuildStatus` allows the user to get the status of an index rebuild.
+
+*Action groups:* read-only, read-write.
+
+*Required resources:* database.
+
+## `neptune-db:ListIndexRebuilds`
+<a name="listindexrebuilds"></a>
+
+`ListIndexRebuilds` allows the user to list all index rebuilds.
+
+*Action groups:* list-only, read-only, read-write.
+
+*Required resources:* database.
+
+## `neptune-db:CancelIndexRebuild`
+<a name="cancelindexrebuild"></a>
+
+`CancelIndexRebuild` allows the user to cancel an index rebuild.
+
+*Action groups:* read-write.
+
+*Required resources:* database.
+
+## *Storage data-access actions*
+<a name="iam-dp-actions-storage"></a>
+
+## `neptune-db:GetStorageInfo`
+<a name="getstorageinfo"></a>
+
+`GetStorageInfo` allows the user to get a breakdown of storage usage.
+
+*Action groups:* read-only, read-write.
+
+*Required resources:* database.

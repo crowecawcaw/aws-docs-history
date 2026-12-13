@@ -10,7 +10,7 @@ This guide helps you get started quickly by using [AWS CloudShell](https://docs.
 
 ## Prerequisites
 <a name="get-started-quickstart-prereqs"></a>
-+ An AWS account. If you don't have one, see [Setting up your AWS account](https://docs.aws.amazon.com/SetUp/).
++ An AWS account. If you don't have one, see [Setting up your AWS account](get-started-prereqs.md).
 + A Neptune cluster with status **Available**. If you don't already have one, see [Launching a Neptune DB cluster using the AWS Management Console](manage-console-launch-console.md) to create one.
 
 ## Step 1: Connect to your Neptune cluster

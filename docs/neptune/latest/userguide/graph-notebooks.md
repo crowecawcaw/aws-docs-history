@@ -571,7 +571,7 @@ With the modifications described here to the steps outlined in the blog post, yo
 +  [https://docs.aws.amazon.com/neptune/latest/userguide/graph-notebooks.html#graph-notebooks-local](https://docs.aws.amazon.com/neptune/latest/userguide/graph-notebooks.html#graph-notebooks-local) 
 +  [https://docs.aws.amazon.com/neptune/latest/userguide/get-started-connect-ec2-same-vpc.html](https://docs.aws.amazon.com/neptune/latest/userguide/get-started-connect-ec2-same-vpc.html) 
 +  [https://github.com/aws/graph-notebook/tree/main/additional-databases/neptune](https://github.com/aws/graph-notebook/tree/main/additional-databases/neptune) 
-+  [https://github.com/aws/graph-explorer/blob/main/additionaldocs/getting-started/README.md#amazon-ec2-setup](https://github.com/aws/graph-explorer/blob/main/additionaldocs/getting-started/README.md#amazon-ec2-setup) 
++  [https://aws.github.io/graph-explorer/guides/deploy-to-ec2/](https://aws.github.io/graph-explorer/guides/deploy-to-ec2/) 
 
 **Security configuration**  
  When setting up your environment, please ensure the following security configurations are set accordingly: 

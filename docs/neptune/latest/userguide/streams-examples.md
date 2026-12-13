@@ -4,6 +4,8 @@
 
 The following examples show how to access change-log stream data in Amazon Neptune.
 
+Enable Neptune Streams on your DB cluster before you run these examples. If you haven't enabled Streams, the stream endpoint returns an `UnsupportedOperationException` error with the message `Neptune Stream is not enabled.` For instructions on enabling Streams, see [Enabling Neptune Streams](streams-using-enabling.md).
+
 **Topics**
 + [`AT_SEQUENCE_NUMBER` Change Log](#streams-examples-at_seq)
 + [`AFTER_SEQUENCE_NUMBER` Change Log](#streams-examples-after_seq)
@@ -13,6 +15,8 @@ The following examples show how to access change-log stream data in Amazon Neptu
 
 ## `AT_SEQUENCE_NUMBER` Change Log
 <a name="streams-examples-at_seq"></a>
+
+Before you run these examples, enable Neptune Streams on your DB cluster. For more information, see [Enabling Streams](streams-using-enabling.md). If your cluster uses IAM database authentication, sign each request with Signature Version 4. For more information, see [Connecting with IAM authentication](iam-auth-connecting.md).
 
 The following example shows a Gremlin or openCypher `AT_SEQUENCE_NUMBER` change log.
 
@@ -51,8 +55,71 @@ curl -s "https://{{Neptune-DNS}}:8182/propertygraph/stream?limit=1&commitNum=1&o
 
 This one shows a SPARQL example of an `AT_SEQUENCE_NUMBER` change log.
 
+------
+#### [ AWS CLI ]
+
+```
+aws neptunedata get-sparql-stream \
+  --endpoint-url https://{{your-neptune-endpoint}}:{{port}} \
+  --limit 1 \
+  --commit-num 1 \
+  --op-num 1 \
+  --iterator-type AT_SEQUENCE_NUMBER
+```
+
+For more information, see [get-sparql-stream](https://docs.aws.amazon.com/cli/latest/reference/neptunedata/get-sparql-stream.html) in the AWS CLI Command Reference.
+
+------
+#### [ SDK ]
+
+```python
+import boto3
+import json
+from botocore.config import Config
+
+client = boto3.client(
+    'neptunedata',
+    endpoint_url='https://{{your-neptune-endpoint}}:{{port}}',
+    config=Config(read_timeout=None, retries={'total_max_attempts': 1})
+)
+
+response = client.get_sparql_stream(
+    limit=1,
+    commitNum=1,
+    opNum=1,
+    iteratorType='AT_SEQUENCE_NUMBER'
+)
+
+print(json.dumps(response, indent=2, default=str))
+```
+
+For more information about using the AWS SDK with Neptune, see [AWS SDK](get-started-cli-tools.md#get-started-cli-tools-sdk).
+
+------
+#### [ awscurl ]
+
+```
+awscurl "https://{{your-neptune-endpoint}}:{{port}}/sparql/stream?limit=1&commitNum=1&opNum=1&iteratorType=AT_SEQUENCE_NUMBER" \
+  --region {{us-east-1}} \
+  --service neptune-db | jq
+```
+
+To connect to a cluster that has IAM authentication enabled, each request must be signed. See [Connecting from the command line](iam-auth-connect-command-line.md).
+
+------
+#### [ curl ]
+
+```
+curl -s "https://{{your-neptune-endpoint}}:{{port}}/sparql/stream?limit=1&commitNum=1&opNum=1&iteratorType=AT_SEQUENCE_NUMBER" | jq
+```
+
+To connect to a cluster that has IAM authentication enabled, each request must be signed. See [Connecting from the command line](iam-auth-connect-command-line.md).
+
+------
+
+The **awscurl** and **curl** examples return a response similar to the following. The AWS CLI and AWS SDK return the same fields, but they name the timestamp fields `lastTrxTimestampInMillis` and `commitTimestampInMillis` instead of `lastTrxTimestamp` and `commitTimestamp`.
+
 ```json
-curl -s "https://localhost:8182/sparql/stream?limit=1&commitNum=1&opNum=1&iteratorType=AT_SEQUENCE_NUMBER" |jq
 {
   "lastEventId": {
     "commitNum": 1,

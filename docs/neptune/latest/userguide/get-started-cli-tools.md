@@ -43,7 +43,9 @@ The `aws neptunedata` commands don't include a SPARQL query operation. To run SP
 ## Using the AWS SDK
 <a name="get-started-cli-tools-sdk"></a>
 
-You can use the Neptune Data API through the AWS SDKs to run queries programmatically. The following Python examples show how to run a basic query:
+You can use the Neptune Data API through the AWS SDKs to run queries programmatically. The following Python examples show how to run a basic query.
+
+In each example, replace {{your-neptune-endpoint}} with your cluster endpoint and {{port}} with your cluster's port. For information about finding the endpoint, see [Connecting to Amazon Neptune Endpoints](feature-overview-endpoints.md). Set `region_name` to the AWS Region that your cluster is in. If the client uses a different Region, the request fails with the error `Credential should be scoped to a valid region`.
 
 ------
 #### [ Gremlin ]
@@ -57,6 +59,7 @@ from botocore.config import Config
 # Neptune's server-side neptune_query_timeout controls query duration.
 client = boto3.client(
     'neptunedata',
+    region_name='{{us-east-1}}',
     endpoint_url='https://{{your-neptune-endpoint}}:{{port}}',
     config=Config(read_timeout=None, retries={'total_max_attempts': 1})
 )
@@ -83,6 +86,7 @@ from botocore.config import Config
 # Neptune's server-side neptune_query_timeout controls query duration.
 client = boto3.client(
     'neptunedata',
+    region_name='{{us-east-1}}',
     endpoint_url='https://{{your-neptune-endpoint}}:{{port}}',
     config=Config(read_timeout=None, retries={'total_max_attempts': 1})
 )

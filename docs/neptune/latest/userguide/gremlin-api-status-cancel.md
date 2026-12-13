@@ -77,4 +77,15 @@ To connect to a cluster that has IAM authentication enabled, each request must b
 
 ------
 
-Successful cancellation returns HTTP `200` OK.
+When the cancellation succeeds, Neptune returns HTTP `200` OK. The awscurl and curl requests return the following response body:
+
+```
+{
+    "status" : "200 OK",
+    "payload" : true
+}
+```
+
+The AWS CLI prints `{"status": "200 OK"}`, and the SDK response includes `'status': '200 OK'`.
+
+A `200` response means that Neptune accepted the cancellation. To confirm that the query stopped, check the request that submitted it. That request returns an error with the code `CancelledByUserException` and the message `Query marked for cancellation by user.` The query also no longer appears when you list active queries.

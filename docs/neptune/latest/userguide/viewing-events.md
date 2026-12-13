@@ -51,4 +51,8 @@ aws neptune describe-events \
     --end-time {{2026-04-01T23:59Z}}
 ```
 
+Replace the start and end times with a time range within the past 14 days. If the range starts more than 14 days ago, the command returns an `InvalidParameterCombination` error. The command returns the same error when `--duration` is greater than 20,160 minutes (14 days).
+
+The `--source-type` value must match the type of the resource that `--source-identifier` identifies. For a DB cluster, use `db-cluster`. If the source type doesn't match, the command returns an empty `Events` list instead of an error.
+
 For more information, see [describe-events](https://docs.aws.amazon.com/cli/latest/reference/neptune/describe-events.html) in the AWS CLI Command Reference. To retrieve events programmatically, see [DescribeEvents](https://docs.aws.amazon.com/neptune/latest/apiref/API_DescribeEvents.html) in the Neptune API Reference.

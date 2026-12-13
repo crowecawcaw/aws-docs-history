@@ -29,7 +29,7 @@ In the past, it was common practice to use persistent credentials with `awscurl`
 
 It is best to place the `AccessKeyId`, `SecretAccessKey`, and `SessionToken` values that are returned by the STS call into appropriate environment variables in your shell session rather than into a configuration file. Then, when the shell terminates, the credentials are automatically discarded, which is not the case with a configuration file. Similarly, don't request a longer duration for the temporary credentials than you are likely to need.
 
-The following example shows the steps you might take in a Linux shell to obtain temporary credentials that are good for half an hour using [sts assume-role](https://docs.aws.amazon.com/cli/latest/reference/sts/assume-role), and then place them in environment variables where `awscurl` can find them:
+The following example shows the steps you might take in a Linux shell to obtain temporary credentials that are good for half an hour using [sts assume-role](https://docs.aws.amazon.com/cli/latest/reference/sts/assume-role.html), and then place them in environment variables where `awscurl` can find them:
 
 ```
 aws sts assume-role \

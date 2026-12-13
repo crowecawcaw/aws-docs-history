@@ -60,6 +60,18 @@ The following policy grants permission for full read-only access to data in a Ne
 
 ------
 
+To use this policy, replace `us-east-1` with the Region of your DB cluster, `123456789012` with your AWS account ID, and `cluster-ABCD1234EFGH5678IJKL90MNOP` with the resource ID of your DB cluster. For a description of each part of the resource ARN, see [IAM resource types for accessing data in Amazon Neptune](iam-data-resources.md).
+
+**Important**  
+The cluster resource ID starts with `cluster-` and is different from the DB cluster ID, which is the name that you gave the cluster when you created it. IAM accepts a policy that uses the DB cluster ID, but Neptune then denies your requests. To find the cluster resource ID, run the following command:  
+
+```
+aws neptune describe-db-clusters \
+  --db-cluster-identifier {{(your DB cluster ID)}} \
+  --query 'DBClusters[0].DbClusterResourceId' \
+  --output text
+```
+
 ## Policy example denying all access to a Neptune DB cluster
 <a name="iam-auth-data-policy-example-deny"></a>
 

@@ -105,14 +105,19 @@ Public access is enabled at the instance level, not the cluster level. To ensure
 ## Using the public endpoints
 <a name="neptune-public-endpoints-using"></a>
 
-To check if your database is reachable, check the status using the AWS CLI `NeptuneData` API:
+To check whether your database is reachable, run the AWS CLI `get-engine-status` command. Replace the endpoint, port, and Region with your cluster's own values.
 
 ```
 aws neptunedata get-engine-status \
-  --endpoint-url https://my-cluster-name.cluster-abcdefgh1234.us-east-1.neptune.amazonaws.com:8182
+  --endpoint-url https://{{my-cluster-name.cluster-abcdefgh1234.us-east-1.neptune.amazonaws.com}}:{{8182}} \
+  --region {{us-east-1}}
 ```
 
-If the database is accessible, the response is like:
+Public endpoints require IAM authentication, so each request must include a Signature Version 4 signature. The AWS CLI signs each request for you with your AWS credentials. These credentials must have permission for the Neptune data-access actions. For more information about signing requests and data-access permissions, see [Connecting from the command line](iam-auth-connect-command-line.md) and [Data access actions](iam-dp-actions.md).
+
+If the `--region` value doesn't match your cluster's Region, the request fails with the error `Credential should be scoped to a valid region`.
+
+If the database is reachable, the command returns a JSON status response like the following example:
 
 ```
 {
@@ -140,7 +145,7 @@ If the database is accessible, the response is like:
         "ResultCache": {
             "status": "disabled"
         },
-        "IAMAuthentication": "disabled",
+        "IAMAuthentication": "enabled",
         "Streams": "disabled",
         "AuditLog": "disabled"
     },
@@ -155,163 +160,12 @@ If the database is accessible, the response is like:
 ## Examples of how to query the database
 <a name="neptune-public-endpoints-examples"></a>
 
-### AWS CLI
-<a name="neptune-public-endpoints-aws-cli"></a>
-
-```
-aws neptunedata execute-open-cypher-query \
---open-cypher-query "MATCH (n) RETURN n LIMIT 10" \
---endpoint-url https://my-cluster-name.cluster-abcdefgh1234.us-east-1.neptune.amazonaws.com:8182
-```
-
-### Python
-<a name="neptune-public-endpoints-python"></a>
-
-```
-import boto3
-import json
-from botocore.config import Config
-
-# Configuration - Replace with your actual Neptune cluster details
-cluster_endpoint = "my-cluster-name.cluster-abcdefgh1234.my-region.neptune.amazonaws.com"
-port = 8182
-region = "my-region"
-
-# Configure Neptune client
-# This disables retries and sets the client timeout to infinite 
-#     (relying on Neptune's query timeout)
-endpoint_url = f"https://{cluster_endpoint}:{port}"
-config = Config(
-    region_name=region,
-    retries={'max_attempts': 1},
-    read_timeout=None
-)
-
-client = boto3.client("neptunedata", config=config, endpoint_url=endpoint_url)
-
-cypher_query = "MATCH (n) RETURN n LIMIT 5"
-try:
-    response = client.execute_open_cypher_query(openCypherQuery=cypher_query)
-    print("openCypher Results:")
-    for item in response.get('results', []):
-        print(f"  {item}")
-except Exception as e:
-    print(f"openCypher query failed: {e}")
-```
-
-### JavaScript
-<a name="neptune-public-endpoints-javascript"></a>
-
-```
-import {
-    NeptunedataClient,
-    GetPropertygraphSummaryCommand
-} from "@aws-sdk/client-neptunedata";
-import { inspect } from "util";
-import { NodeHttpHandler } from "@smithy/node-http-handler";
-
-/**
- * Main execution function
- */
-async function main() {
-    // Configuration - Replace with your actual Neptune cluster details
-    const clusterEndpoint = 'my-cluster-name.cluster-abcdefgh1234.my-region.neptune.amazonaws.com';
-    const port = 8182;
-    const region = 'my-region';
-
-    // Configure Neptune client
-    // This disables retries and sets the client timeout to infinite 
-    //     (relying on Neptune's query timeout)
-    const endpoint = `https://${clusterEndpoint}:${port}`;
-    const clientConfig = {
-        endpoint: endpoint,
-        sslEnabled: true,
-        region: region,
-        maxAttempts: 1,  // do not retry
-        requestHandler: new NodeHttpHandler({
-            requestTimeout: 0  // no client timeout
-        })
-    };
-
-    const client = new NeptunedataClient(clientConfig);
-    try {
-        try {
-            const command = new GetPropertygraphSummaryCommand({ mode: "basic" });
-            const response = await client.send(command);
-            console.log("Graph Summary:", inspect(response.payload, { depth: null }));
-        } catch (error) {
-            console.log("Property graph summary failed:", error.message);
-        }    
-    } catch (error) {
-        console.error("Error in main execution:", error);
-    }
-}
-
-// Run the main function
-main().catch(console.error);
-```
-
-### Go
-<a name="neptune-public-endpoints-go"></a>
-
-```
-package main
-import (
-    "context"
-    "fmt"
-    "github.com/aws/aws-sdk-go-v2/aws"
-    "github.com/aws/aws-sdk-go-v2/config"
-    "github.com/aws/aws-sdk-go-v2/service/neptunedata"
-    "os"
-    "encoding/json"
-    "net/http"
-)
-
-func main() {    
-    // Configuration - Replace with your actual Neptune cluster details
-    clusterEndpoint := "my-cluster-name.cluster-abcdefgh1234.my-region.neptune.amazonaws.com"
-    port := 8182
-    region := "my-region"
-    
-    // Configure Neptune client
-    // Configure HTTP client with no timeout
-    //    (relying on Neptune's query timeout)
-    endpoint := fmt.Sprintf("https://%s:%d", clusterEndpoint, port)
-    // Load AWS SDK configuration
-    sdkConfig, _ := config.LoadDefaultConfig(
-        context.TODO(),
-        config.WithRegion(region),
-        config.WithHTTPClient(&http.Client{Timeout: 0}),
-    )
-    
-    // Create Neptune client with custom endpoint
-    client := neptunedata.NewFromConfig(sdkConfig, func(o *neptunedata.Options) {
-        o.BaseEndpoint = aws.String(endpoint)
-        o.Retryer = aws.NopRetryer{} // Do not retry calls if they fail
-    })
-
-    gremlinQuery := "g.addV('person').property('name','charlie').property(id,'charlie-1')"
-    serializer := "application/vnd.gremlin-v1.0+json;types=false"
-    
-    gremlinInput := &neptunedata.ExecuteGremlinQueryInput{
-        GremlinQuery: &gremlinQuery,
-        Serializer:   &serializer,
-    }
-    gremlinResult, err := client.ExecuteGremlinQuery(context.TODO(), gremlinInput)
-    if err != nil {
-        fmt.Printf("Gremlin query failed: %v\n", err)
-    } else {
-        var resultMap map[string]interface{}
-        err = gremlinResult.Result.UnmarshalSmithyDocument(&resultMap)
-        if err != nil {
-            fmt.Printf("Error unmarshaling Gremlin result: %v\n", err)
-        } else {
-            resultJSON, _ := json.MarshalIndent(resultMap, "", "  ")
-            fmt.Printf("Gremlin Result: %s\n", string(resultJSON))
-        }
-    }
-}
-```
+A public endpoint uses the same client code as any other Neptune endpoint. For examples and configuration guidance, see the following topics:
++ AWS CLI, SDK, and awscurl examples: [Using command-line tools](get-started-cli-tools.md)
++ Signed curl requests: [Using `curl`](iam-auth-connect-command-line.md#iam-auth-connect-curl-sigv4)
++ Gremlin SDK examples: [AWS SDK](access-graph-gremlin-sdk.md)
++ openCypher SDK examples: [AWS SDK](access-graph-opencypher-sdk.md)
++ Timeout and retry settings: [AWS CLI and SDKs](best-practices-cli-sdk.md)
 
 ## How public endpoints work
 <a name="neptune-public-endpoints-how-they-work"></a>
@@ -383,7 +237,7 @@ You can use IAM policies to restrict who can create or modify Neptune clusters w
 
 ------
 
-More about the `rds:PublicAccessEnabled` IAM condition key: [ Amazon RDS Service Authorization Reference](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonrds.html#amazonrds-rds_PubliclyAccessible)
+More about the `rds:PubliclyAccessible` IAM condition key: [ Amazon RDS Service Authorization Reference](https://docs.aws.amazon.com/service-authorization/latest/reference/list_rds.html#list_rds-rds_PubliclyAccessible)
 
 ## CloudFormation support
 <a name="neptune-public-endpoints-cloudformation"></a>

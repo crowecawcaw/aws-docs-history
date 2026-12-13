@@ -289,7 +289,7 @@ The JSON document that is returned contains one field, `results`, which contains
 ## Optional HTTP trailing headers for multi-part OpenCypher responses
 <a name="optional-http-trailing-headers"></a>
 
- This feature is available starting with Neptune engine release [1.4.5.0](https://docs.aws.amazon.com/releases/release-1.4.5.0.xml). 
+ This feature is available starting with Neptune engine release [1.4.5.0](engine-releases-1.4.5.0.md). 
 
  The HTTP response to OpenCypher queries and updates is typically returned in multiple chunks. When failures occur after the initial response chunks have been sent (with an HTTP status code of 200), it can be challenging to diagnose the issue. By default, `Neptune reports such failures by appending an error message to the message body, which may be corrupted due to the streaming nature of the response. 
 

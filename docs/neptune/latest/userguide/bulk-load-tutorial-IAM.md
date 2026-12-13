@@ -25,4 +25,5 @@ The Amazon Neptune console requires the user to have the following IAM permissio
 iam:GetAccountSummary on resource: *
 iam:ListAccountAliases on resource: *
 iam:PassRole on resource: * with iam:PassedToService restricted to rds.amazonaws.com
+rds:AddRoleToDBCluster on resource: *
 ```

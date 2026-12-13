@@ -35,26 +35,28 @@ Taking this range lock prevents any concurrent transaction from inserting a `cre
 ## Example 2 – Asserting That a Property Value Is Globally Unique
 <a name="transactions-examples-unique-property"></a>
 
-Suppose that you want to insert a person with a Social Security number as a primary key. You would want your mutation query to guarantee that, at a global level, no one else in the database has that same Social Security number:
+Suppose that you want to insert a person with an employee ID as a primary key. You would want your mutation query to guarantee that, at a global level, no one else in the database has that same employee ID:
 
 ```
 # GREMLIN:
-g.V().has('ssn', 123456789).fold()
+g.V().has('employeeId', 1001).fold()
   .coalesce(__.unfold(),
-            __.addV('Person').property('name', 'John Doe').property('ssn', 123456789'))
+            __.addV('Person').property('name', 'Mary Major').property('employeeId', 1001))
 
 # SPARQL:
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX : <https://example.com/>
 INSERT { :person1 rdf:type :Person .
-         :person1 :name "John Doe" .
-         :person1 :ssn 123456789 .}
-WHERE  { FILTER NOT EXISTS { ?person :ssn 123456789 } }
+         :person1 :name "Mary Major" .
+         :person1 :employeeId 1001 .}
+WHERE  { FILTER NOT EXISTS { ?person :employeeId 1001 } }
 ```
 
 This example is similar to the previous one. The main difference is that the range lock is taken on the `POGS` index rather than the `SPOG` index.
 
-The transaction executing the query must read the pattern, `?person :ssn 123456789`, in which the `P` and `O` positions are bound. The range lock is taken on the `POGS` index for `P=ssn` and `O=123456789`.
+The transaction executing the query must read the pattern, `?person :employeeId 1001`, in which the `P` and `O` positions are bound. The transaction takes the range lock on the `POGS` index for `P=employeeId` and `O=1001`.
 + If the pattern does exist, no action is taken.
-+ If it does not exist, the lock prevents any concurrent transaction from inserting that Social Security number also
++ If it does not exist, the lock prevents any concurrent transaction from inserting that employee ID.
 
 ## Example 3 – Changing a Property If Another Property Has a Specified Value
 <a name="transactions-examples-conditional-edit"></a>

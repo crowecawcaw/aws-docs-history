@@ -18,8 +18,8 @@ The examples in this section show the various kinds of output you can produce by
 In this example, Jane Doe knows two people, namely John Doe and Richard Roe:
 
 ```
-@prefix ex: <http://example.com> .
-@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix ex: <https://www.example.com/> .
+@prefix foaf: <https://xmlns.com/foaf/0.1/> .
 
 ex:JaneDoe foaf:knows ex:JohnDoe .
 ex:JohnDoe foaf:firstName "John" .
@@ -27,17 +27,39 @@ ex:JohnDoe foaf:lastName "Doe" .
 ex:JaneDoe foaf:knows ex:RichardRoe .
 ex:RichardRoe foaf:firstName "Richard" .
 ex:RichardRoe foaf:lastName "Roe" .
-.
 ```
 
 To determine the first names of all the people whom Jane Doe knows, you can write the following query:
 
+------
+#### [ awscurl ]
+
 ```
- curl {{http(s)://your_server:your_port}}/sparql \
+awscurl https://{{your-neptune-endpoint}}:{{port}}/sparql \
+  --region {{us-east-1}} \
+  --service neptune-db \
+  -X POST \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  -H "Accept: text/csv" \
+  -d "query=PREFIX foaf: <https://xmlns.com/foaf/0.1/> PREFIX ex: <https://www.example.com/> \
+       SELECT ?firstName WHERE { ex:JaneDoe foaf:knows ?person . ?person foaf:firstName ?firstName }"
+```
+
+To connect to a cluster that has IAM authentication enabled, each request must be signed. See [Connecting from the command line](iam-auth-connect-command-line.md).
+
+------
+#### [ curl ]
+
+```
+curl https://{{your-neptune-endpoint}}:{{port}}/sparql \
    -d "query=PREFIX foaf: <https://xmlns.com/foaf/0.1/> PREFIX ex: <https://www.example.com/> \
        SELECT ?firstName WHERE { ex:JaneDoe foaf:knows ?person . ?person foaf:firstName ?firstName }" \
    -H "Accept: text/csv"
 ```
+
+To connect to a cluster that has IAM authentication enabled, each request must be signed. See [Connecting from the command line](iam-auth-connect-command-line.md).
+
+------
 
 This simple query returns the following:
 
@@ -47,14 +69,36 @@ John
 Richard
 ```
 
-Next, change the `curl` command to invoke `explain` by adding `-d "explain=dynamic"` and using the default output type instead of `text/csv`:
+Next, change the request to invoke `explain` by adding the `explain=dynamic` parameter and using the default output type instead of `text/csv`:
+
+------
+#### [ awscurl ]
 
 ```
- curl {{http(s)://your_server:your_port}}/sparql \
+awscurl https://{{your-neptune-endpoint}}:{{port}}/sparql \
+  --region {{us-east-1}} \
+  --service neptune-db \
+  -X POST \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  -d "query=PREFIX foaf: <https://xmlns.com/foaf/0.1/> PREFIX ex: <https://www.example.com/> \
+       SELECT ?firstName WHERE { ex:JaneDoe foaf:knows ?person . ?person foaf:firstName ?firstName }&explain=dynamic"
+```
+
+To connect to a cluster that has IAM authentication enabled, each request must be signed. See [Connecting from the command line](iam-auth-connect-command-line.md).
+
+------
+#### [ curl ]
+
+```
+curl https://{{your-neptune-endpoint}}:{{port}}/sparql \
    -d "query=PREFIX foaf: <https://xmlns.com/foaf/0.1/> PREFIX ex: <https://www.example.com/> \
        SELECT ?firstName WHERE { ex:JaneDoe foaf:knows ?person . ?person foaf:firstName ?firstName }" \
    -d "explain=dynamic"
 ```
+
+To connect to a cluster that has IAM authentication enabled, each request must be signed. See [Connecting from the command line](iam-auth-connect-command-line.md).
+
+------
 
 The query now returns output in pretty-printed ASCII format (HTTP content type `text/plain`), which is the default output type:
 
@@ -140,12 +184,34 @@ The following describes the output row by row:
 
 Suppose that you run the same query as the previous in *details* mode instead of *dynamic* mode:
 
+------
+#### [ awscurl ]
+
 ```
- curl {{http(s)://your_server:your_port}}/sparql \
+awscurl https://{{your-neptune-endpoint}}:{{port}}/sparql \
+  --region {{us-east-1}} \
+  --service neptune-db \
+  -X POST \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  -d "query=PREFIX foaf: <https://xmlns.com/foaf/0.1/> PREFIX ex: <https://www.example.com/> \
+       SELECT ?firstName WHERE { ex:JaneDoe foaf:knows ?person . ?person foaf:firstName ?firstName }&explain=details"
+```
+
+To connect to a cluster that has IAM authentication enabled, each request must be signed. See [Connecting from the command line](iam-auth-connect-command-line.md).
+
+------
+#### [ curl ]
+
+```
+curl https://{{your-neptune-endpoint}}:{{port}}/sparql \
    -d "query=PREFIX foaf: <https://xmlns.com/foaf/0.1/> PREFIX ex: <https://www.example.com/> \
        SELECT ?firstName WHERE { ex:JaneDoe foaf:knows ?person . ?person foaf:firstName ?firstName }" \
    -d "explain=details"
 ```
+
+To connect to a cluster that has IAM authentication enabled, each request must be signed. See [Connecting from the command line](iam-auth-connect-command-line.md).
+
+------
 
 As this example shows, the output is the same with some additional details such as the query string at the top of the output, and the `patternEstimate` count for the `PipelineJoin` operator:
 
@@ -180,12 +246,34 @@ SELECT ?firstName WHERE { ex:JaneDoe foaf:knows ?person . ?person foaf:firstName
 
 Suppose that you run the same query as the previous in *static* mode (the default) instead of *details* mode:
 
+------
+#### [ awscurl ]
+
 ```
- curl {{http(s)://your_server:your_port}}/sparql \
+awscurl https://{{your-neptune-endpoint}}:{{port}}/sparql \
+  --region {{us-east-1}} \
+  --service neptune-db \
+  -X POST \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  -d "query=PREFIX foaf: <https://xmlns.com/foaf/0.1/> PREFIX ex: <https://www.example.com/> \
+       SELECT ?firstName WHERE { ex:JaneDoe foaf:knows ?person . ?person foaf:firstName ?firstName }&explain=static"
+```
+
+To connect to a cluster that has IAM authentication enabled, each request must be signed. See [Connecting from the command line](iam-auth-connect-command-line.md).
+
+------
+#### [ curl ]
+
+```
+curl https://{{your-neptune-endpoint}}:{{port}}/sparql \
    -d "query=PREFIX foaf: <https://xmlns.com/foaf/0.1/> PREFIX ex: <https://www.example.com/> \
        SELECT ?firstName WHERE { ex:JaneDoe foaf:knows ?person . ?person foaf:firstName ?firstName }" \
    -d "explain=static"
 ```
+
+To connect to a cluster that has IAM authentication enabled, each request must be signed. See [Connecting from the command line](iam-auth-connect-command-line.md).
+
+------
 
 As this example shows, the output is the same, except that it omits the last three columns:
 
@@ -216,38 +304,124 @@ The following example queries illustrate two different ways to encode parameters
 
 **Using URL encoding** – This example uses URL encoding of parameters, and specifies *dynamic* output:
 
+------
+#### [ awscurl ]
+
 ```
-curl -XGET "{{http(s)://your_server:your_port}}/sparql?query=SELECT%20*%20WHERE%20%7B%20%3Fs%20%3Fp%20%3Fo%20%7D%20LIMIT%20%31&explain=dynamic"
+awscurl "https://{{your-neptune-endpoint}}:{{port}}/sparql?query=SELECT%20*%20WHERE%20%7B%20%3Fs%20%3Fp%20%3Fo%20%7D%20LIMIT%201&explain=dynamic" \
+  --region {{us-east-1}} \
+  --service neptune-db
 ```
+
+To connect to a cluster that has IAM authentication enabled, each request must be signed. See [Connecting from the command line](iam-auth-connect-command-line.md).
+
+------
+#### [ curl ]
+
+```
+curl -XGET "https://{{your-neptune-endpoint}}:{{port}}/sparql?query=SELECT%20*%20WHERE%20%7B%20%3Fs%20%3Fp%20%3Fo%20%7D%20LIMIT%201&explain=dynamic"
+```
+
+To connect to a cluster that has IAM authentication enabled, each request must be signed. See [Connecting from the command line](iam-auth-connect-command-line.md).
+
+------
 
 **Specifying the parameters directly** – This is the same as the previous query except that it passes the parameters through POST directly:
 
+------
+#### [ awscurl ]
+
 ```
- curl {{http(s)://your_server:your_port}}/sparql \
+awscurl https://{{your-neptune-endpoint}}:{{port}}/sparql \
+  --region {{us-east-1}} \
+  --service neptune-db \
+  -X POST \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  -d "query=SELECT * WHERE { ?s ?p ?o } LIMIT 1&explain=dynamic"
+```
+
+To connect to a cluster that has IAM authentication enabled, each request must be signed. See [Connecting from the command line](iam-auth-connect-command-line.md).
+
+------
+#### [ curl ]
+
+```
+curl https://{{your-neptune-endpoint}}:{{port}}/sparql \
    -d "query=SELECT * WHERE { ?s ?p ?o } LIMIT 1" \
    -d "explain=dynamic"
 ```
 
+To connect to a cluster that has IAM authentication enabled, each request must be signed. See [Connecting from the command line](iam-auth-connect-command-line.md).
+
+------
+
 ## Other output types besides text/plain
 <a name="sparql-explain-output-options"></a>
 
-The preceding examples use the default `text/plain` output type. Neptune can also format SPARQL `explain` output in two other MIME-type formats, namely `text/csv` and `text/html`. You invoke them by setting the HTTP `Accept` header, which you can do using the `-H` flag in `curl`, as follows:
+The preceding examples use the default `text/plain` output type. Neptune can also format SPARQL `explain` output in two other MIME-type formats, namely `text/csv` and `text/html`. You invoke them by setting the HTTP `Accept` header with the `-H` flag, as follows:
+
+------
+#### [ awscurl ]
 
 ```
-  -H "Accept: {{output type}}"
+awscurl https://{{your-neptune-endpoint}}:{{port}}/sparql \
+  --region {{us-east-1}} \
+  --service neptune-db \
+  -X POST \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  -H "Accept: {{output type}}" \
+  -d "query=SELECT * WHERE { ?s ?p ?o } LIMIT 1&explain=dynamic"
 ```
+
+To connect to a cluster that has IAM authentication enabled, each request must be signed. See [Connecting from the command line](iam-auth-connect-command-line.md).
+
+------
+#### [ curl ]
+
+```
+curl https://{{your-neptune-endpoint}}:{{port}}/sparql \
+   -d "query=SELECT * WHERE { ?s ?p ?o } LIMIT 1" \
+   -d "explain=dynamic" \
+   -H "Accept: {{output type}}"
+```
+
+To connect to a cluster that has IAM authentication enabled, each request must be signed. See [Connecting from the command line](iam-auth-connect-command-line.md).
+
+------
 
 Here are some examples:
 
 **`text/csv` Output**  
 This query calls for CSV MIME-type output by specifying `-H "Accept: text/csv"`:
 
+------
+#### [ awscurl ]
+
 ```
- curl {{http(s)://your_server:your_port}}/sparql \
+awscurl https://{{your-neptune-endpoint}}:{{port}}/sparql \
+  --region {{us-east-1}} \
+  --service neptune-db \
+  -X POST \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  -H "Accept: text/csv" \
+  -d "query=SELECT * WHERE { ?s ?p ?o } LIMIT 1&explain=dynamic"
+```
+
+To connect to a cluster that has IAM authentication enabled, each request must be signed. See [Connecting from the command line](iam-auth-connect-command-line.md).
+
+------
+#### [ curl ]
+
+```
+curl https://{{your-neptune-endpoint}}:{{port}}/sparql \
    -d "query=SELECT * WHERE { ?s ?p ?o } LIMIT 1" \
    -d "explain=dynamic" \
    -H "Accept: text/csv"
 ```
+
+To connect to a cluster that has IAM authentication enabled, each request must be signed. See [Connecting from the command line](iam-auth-connect-command-line.md).
+
+------
 
 The CSV format, which is handy for importing into a spreadsheet or database, separates the fields in each `explain` row by semicolons ( `;` ), like this:
 

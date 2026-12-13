@@ -90,7 +90,7 @@ However, for the preceding example, the traversal would be much faster using the
 The following query uses the depth-first (`DFS`) mode for the `repeat()` operator.
 
 ```
-g.withSideEffect("Neptune#repeatMode", "DFS").V("{{3}}").repeat(out()).times(10).limit(1)
+g.withSideEffect("Neptune#repeatMode", "DFS").V("{{3}}").repeat(out()).times(10).limit(1).path()
 ```
 
 This follows each individual solution out to the maximum depth before exploring the next solution. 

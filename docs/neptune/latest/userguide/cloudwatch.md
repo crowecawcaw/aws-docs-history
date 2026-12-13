@@ -41,14 +41,14 @@ To select or deselect an individual metric, in the results pane, select the chec
    The following example retrieves CloudWatch metrics for the number of Gremlin requests per second for the `gremlin-cluster` cluster.
 
    ```
-   <![CDATA[
    aws cloudwatch get-metric-statistics \
        --namespace AWS/Neptune  --metric-name GremlinRequestsPerSec \
        --dimensions Name=DBClusterIdentifier,Value=gremlin-cluster \
        --start-time 2018-03-03T00:00:00Z --end-time 2018-03-04T00:00:00Z \
        --period 60 --statistics=Average
-   ]]>
    ```
+
+   Replace `gremlin-cluster` with your cluster identifier, and replace the start and end times with a recent time range. If your cluster isn't in your default AWS Region, add `--region` with the AWS Region of your cluster.
 
 ## Viewing CloudWatch Data (API)
 <a name="CloudwatchAPI_Neptune"></a>

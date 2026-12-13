@@ -379,7 +379,7 @@ match (n:person) with collect(n) as people return collSortNodes(people, {key: 'a
 ## Temporal functions
 <a name="temporal-functions"></a>
 
- Temporal functions are available from Neptune version [1.4.5.0](https://docs.aws.amazon.com/releases/release-1.4.5.0.xml) and up. 
+ Temporal functions are available from Neptune version [1.4.5.0](engine-releases-1.4.5.0.md) and up. 
 
 ### day
 <a name="temporal-functions-day"></a>

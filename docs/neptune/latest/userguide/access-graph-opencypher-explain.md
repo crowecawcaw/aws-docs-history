@@ -77,7 +77,7 @@ To connect to a cluster that has IAM authentication enabled, each request must b
 <a name="access-graph-opencypher-explain-limitations"></a>
 
 The current release of openCypher explain has the following limitations:
-+ Explain plans are currently only available for queries that perform read-only operations. Queries that perform any sort of mutation, such as `CREATE`, `DELETE`, `MERGE`, `SET` and so on, are not supported.
++ Explain plans are currently only available for queries that perform read-only operations. In every explain mode, Neptune rejects queries that perform any sort of mutation, such as `CREATE`, `DELETE`, `MERGE`, and `SET`. The response is an `UnsupportedOperationException` error with the message `EXPLAIN is not supported for update queries`. Neptune rejects the query before it runs, so `dynamic` and `details` modes don't change your graph data.
 + Operators and output for a specific plan may change in future releases.
 
 ## DFE operators in openCypher `explain` output

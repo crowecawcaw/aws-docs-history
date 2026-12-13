@@ -174,13 +174,13 @@ To get the status of a specific Gremlin query, provide the `queryId` parameter.
     "waited": integer,
     "elapsed": integer,
     "cancelled": boolean,
-    "subqueries": document
+    "subqueries": integer
   }
 }
 ```
 + **queryId**   –   The ID of the query.
 + **queryString**   –   The submitted query. This is truncated to 1024 characters if it is longer than that.
-+ **queryEvalStats**   –   Statistics for the query, including `waited` (wait time in milliseconds), `elapsed` (run time in milliseconds), `cancelled` (whether the query was cancelled), and `subqueries` (the number of subqueries).
++ **queryEvalStats**   –   Statistics for the query, including `waited` (wait time in milliseconds), `elapsed` (run time in milliseconds), `cancelled` (whether the query was cancelled), and `subqueries` (the number of subqueries). The `subqueries` field is optional and isn't always present in the response.
 
 ### Example
 <a name="gremlin-api-status-get-example"></a>

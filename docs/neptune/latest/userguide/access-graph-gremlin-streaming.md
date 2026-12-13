@@ -4,9 +4,15 @@
 
 When you run a Gremlin traversal that returns a large number of results, Neptune streams them back to the client in batches over the WebSocket connection. Neptune sends result batches as they are produced, without waiting for the client to request more. This can be advantageous if you want to process results as they are being returned from the server, but requires using lazy iteration patterns to avoid collecting the full result set into memory.
 
-Neptune sends results in batches of 64 per WebSocket frame by default. You cannot change this server-side default, but the batch size can be overridden on a per-request basis from the client using the [`batchSize`](https://tinkerpop.apache.org/docs/current/reference/#gremlin-java-configuration) request option (called `Tokens.ARGS_BATCH_SIZE` in the Java driver, or `connectionPool.resultIterationBatchSize` as a driver-level default).
+Neptune sends results in batches of 64 per WebSocket frame by default. You can't change this server-side default, but you can override the batch size for a single traversal by setting the `batchSize` request option on the traversal source. The following examples set a batch size of 10:
++ **Java:** `g.with(Tokens.ARGS_BATCH_SIZE, 10)`. In TinkerPop 3.7.0 and later, `Tokens` is `org.apache.tinkerpop.gremlin.util.Tokens`. In earlier versions, it's `org.apache.tinkerpop.gremlin.driver.Tokens`.
++ **Python:** `g.with_('batchSize', 10)`
++ **Go:** `g.With("batchSize", int32(10))`. Pass an `int32` value. If you pass a Go `int`, Neptune returns an error.
++ **Node.js:** `g.with_('batchSize', 10)`
 
-For details on configuring `batchSize` in other language drivers, see the Configuration section for each driver in the [Apache TinkerPop Gremlin Drivers and Variants](https://tinkerpop.apache.org/docs/current/reference/#gremlin-drivers-variants) documentation.
+To set a default batch size for every request from the Java driver, use the `connectionPool.resultIterationBatchSize` driver setting. For more information about this setting, see [Gremlin-Java configuration](https://tinkerpop.apache.org/docs/current/reference/#gremlin-java-configuration) on the Apache TinkerPop website.
+
+For other driver configuration options, see the Configuration section for each driver in the [Apache TinkerPop Gremlin Drivers and Variants](https://tinkerpop.apache.org/docs/current/reference/#gremlin-drivers-variants) documentation.
 
 Because the server pushes results automatically, client-side backpressure is handled implicitly through TCP and WebSocket flow control. If the client is slow to read from the socket, the server's writes will eventually block until the client catches up.
 

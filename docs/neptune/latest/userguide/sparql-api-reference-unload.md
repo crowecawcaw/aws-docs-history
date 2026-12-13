@@ -31,11 +31,31 @@ UNLOAD SILENT {{(URL of the remote data to be unloaded)}} FROM GRAPH {{(named gr
 
   Then:
 
+------
+#### [ awscurl ]
+
   ```
-  curl https://{{(a Neptune endpoint URL)}}:8182/sparql \
-    --data-urlencode 'update=unload {{(pre-signed URL of the remote Amazon S3 data to be unloaded)}} \
-                             from graph {{(named graph)}}'
+  awscurl https://{{your-neptune-endpoint}}:{{port}}/sparql \
+    --region {{us-east-1}} \
+    --service neptune-db \
+    -X POST \
+    -H "Content-Type: application/x-www-form-urlencoded" \
+    -d "update=unload {{(URL-encoded pre-signed URL of the remote Amazon S3 data to be unloaded)}} from graph {{(named graph)}}"
   ```
+
+  To connect to a cluster that has IAM authentication enabled, each request must be signed. See [Connecting from the command line](iam-auth-connect-command-line.md).
+
+------
+#### [ curl ]
+
+  ```
+  curl https://{{your-neptune-endpoint}}:{{port}}/sparql \
+    --data-urlencode 'update=unload {{(pre-signed URL of the remote Amazon S3 data to be unloaded)}} from graph {{(named graph)}}'
+  ```
+
+  To connect to a cluster that has IAM authentication enabled, each request must be signed. See [Connecting from the command line](iam-auth-connect-command-line.md).
+
+------
 
   For more information, see [Authenticating Requests: Using Query Parameters](https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-query-string-auth.html).
 + **`FROM GRAPH `**{{(named graph from which to remove the data)}}   –   (*Optional*) Specifies the named graph from which the remote data should be unloaded.

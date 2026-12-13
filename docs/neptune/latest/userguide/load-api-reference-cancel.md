@@ -27,7 +27,10 @@ The ID of the load job.
 <a name="load-api-reference-cancel-parameters-response"></a>
 
 ```
-no response body
+{
+    "status" : "200 OK",
+    "payload" : true
+}
 ```
 
 **200 OK**  
@@ -46,8 +49,8 @@ When an error occurs, a JSON object is returned in the `BODY` of the response. T
 <a name="load-api-reference-cancel-parameters-errors-messages"></a>
 
 The following are possible error messages from the cancel API with a description of the error.
-+ `The load with id = {{load_id}} does not exist or not active` (HTTP 400)   –   Neptune cannot find the specified load. Check the value of the `id` parameter.
-+ `Load cancellation is not permitted on a read replica instance.` (HTTP 405)   –   Loading is a write operation. Retry load on the read/write cluster endpoint. 
++ `The load with id = {{load_id}} does not exist or not active` (HTTP 400)   –   Neptune cannot find an active load with the specified ID. Check the value of the `loadId` parameter. Neptune also returns this error after the load stops, such as when it completes, fails, or you cancel it.
++ `Load cancellation is not permitted on a read-replica instance.` (HTTP 400)   –   Canceling a load is a write operation. Send the cancel request to the writer (cluster) endpoint instead of a reader endpoint.
 
 ## Cancel Job Examples
 <a name="load-api-reference-cancel-examples"></a>

@@ -17,7 +17,7 @@
 ## SageMaker AI resource limitations
 <a name="machine-learning-limits-sagemaker"></a>
 
-Depending on your activities and resource usage over time, you may encounter error messages saying that [you've exceeded your quota](https://docs.aws.amazon.com/sagemaker/latest/dg/regions-quotas.html) ([ResourceLimitExceeded](https://repost.aws/knowledge-center/sagemaker-resource-limit-exceeded-error)). and you need to scale up your SageMaker AI resources, follow the steps in the [Request a service quota increase for SageMaker resources](https://docs.aws.amazon.com/sagemaker/latest/dg/regions-quotas.html#service-limit-increase-request-procedure) procedure on this page to request a quota increase from AWS Support.
+Depending on your activities and resource usage over time, you may encounter error messages saying that [you've exceeded your quota](https://docs.aws.amazon.com/sagemaker/latest/dg/regions-quotas.html) ([ResourceLimitExceeded](https://repost.aws/knowledge-center/sagemaker-resource-limit-exceeded-error)). and you need to scale up your SageMaker AI resources, follow the steps in [Requesting a quota increase](https://docs.aws.amazon.com/servicequotas/latest/userguide/request-quota-increase.html) in the *Service Quotas User Guide* to request a quota increase from AWS Support.
 
 SageMaker AI resource names correspond to Neptune ML stages as follows:
 + The SageMaker AI `ProcessingJob` is used by Neptune data processing, model training, and model transform jobs.

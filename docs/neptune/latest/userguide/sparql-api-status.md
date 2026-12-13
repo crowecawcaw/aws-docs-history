@@ -65,11 +65,29 @@ The submitted query.
 ## SPARQL query status example
 <a name="sparql-api-status-get-example"></a>
 
-The following is an example of the status command using `curl` and HTTP `GET`.
+The following examples request the status of all running SPARQL queries.
+
+------
+#### [ awscurl ]
+
+```
+awscurl https://{{your-neptune-endpoint}}:{{port}}/sparql/status \
+  --region {{us-east-1}} \
+  --service neptune-db
+```
+
+To connect to a cluster that has IAM authentication enabled, each request must be signed. See [Connecting from the command line](iam-auth-connect-command-line.md).
+
+------
+#### [ curl ]
 
 ```
 curl https://{{your-neptune-endpoint}}:{{port}}/sparql/status
 ```
+
+To connect to a cluster that has IAM authentication enabled, each request must be signed. See [Connecting from the command line](iam-auth-connect-command-line.md).
+
+------
 
 This output shows a single running query.
 
@@ -91,3 +109,36 @@ This output shows a single running query.
     ]
 }
 ```
+
+To get the status of one query, provide its `queryId` as a parameter, replacing the example ID with your own. You can pass `queryId` in the URL query string or as a form-encoded value in the request body. The following examples show both, in that order:
+
+------
+#### [ awscurl ]
+
+```
+awscurl "https://{{your-neptune-endpoint}}:{{port}}/sparql/status?queryId={{fb34cd3e-f37c-4d12-9cf2-03bb741bf54f}}" \
+  --region {{us-east-1}} \
+  --service neptune-db
+
+awscurl https://{{your-neptune-endpoint}}:{{port}}/sparql/status \
+  --region {{us-east-1}} \
+  --service neptune-db \
+  -X POST \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  -d "queryId={{fb34cd3e-f37c-4d12-9cf2-03bb741bf54f}}"
+```
+
+To connect to a cluster that has IAM authentication enabled, each request must be signed. See [Connecting from the command line](iam-auth-connect-command-line.md).
+
+------
+#### [ curl ]
+
+```
+curl "https://{{your-neptune-endpoint}}:{{port}}/sparql/status?queryId={{fb34cd3e-f37c-4d12-9cf2-03bb741bf54f}}"
+
+curl https://{{your-neptune-endpoint}}:{{port}}/sparql/status -d "queryId={{fb34cd3e-f37c-4d12-9cf2-03bb741bf54f}}"
+```
+
+To connect to a cluster that has IAM authentication enabled, each request must be signed. See [Connecting from the command line](iam-auth-connect-command-line.md).
+
+------

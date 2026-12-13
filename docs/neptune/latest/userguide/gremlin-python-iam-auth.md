@@ -11,12 +11,22 @@
 <a name="gremlin-python-iam-auth-prereqs"></a>
 + An Amazon Neptune cluster with IAM authentication enabled.
 + Python 3.10 or later. The `gremlinpython` library aligned with TinkerPop 3.8.x requires this version.
++ The `gremlinpython` and `boto3` packages. To install them, run the following command:
+
+  ```bash
+  pip install 'gremlinpython==3.8.*' boto3
+  ```
 + AWS credentials configured (via environment variables, shared credentials file, or IAM role).
 
 ## Create a basic connection
 <a name="gremlin-python-iam-auth-basic-connection"></a>
 
  Use the following code example as guidance on how to establish basic connection with IAM authentication using the Gremlin Python driver. 
+
+Before you run the example, make the following changes:
++ Replace {{your-cluster-endpoint}} with your full cluster endpoint, such as `my-cluster.cluster-abcdefghijkl.us-east-2.neptune.amazonaws.com`.
++ If your cluster doesn't use port 8182, replace `8182` in `conn_string` with your cluster's port.
++ Set the signing Region to the Region of your cluster. The code reads the Region from your AWS config profile or the `AWS_DEFAULT_REGION` environment variable, and uses `us-east-1` if neither is set. The code doesn't use the `AWS_REGION` environment variable. If the Region doesn't match your cluster, the connection fails with `HTTP Error code 403 - Forbidden`.
 
 ```python
 from boto3 import Session
@@ -27,7 +37,7 @@ from gremlin_python.process.anonymous_traversal import traversal
 from gremlin_python.driver.driver_remote_connection import DriverRemoteConnection
 
 def main():
-    endpoint = '{{your.cluster.endpoint}}.neptune.amazonaws.com'
+    endpoint = '{{your-cluster-endpoint}}'
     conn_string = 'wss://' + endpoint + ':8182/gremlin'
     default_region = 'us-east-1'
     service = 'neptune-db'
