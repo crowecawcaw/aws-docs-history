@@ -32,7 +32,9 @@ A single exposure finding contains issues identified in multiple remediation top
 Here are misconfiguration traits for Amazon EKS clusters and suggested remediation steps.
 
 ### The Amazon EKS cluster allows public access
-<a name="internet-reachable"></a><a name="potentially-internet-reachable"></a>
+<a name="internet-reachable"></a>
+
+<a name="potentially-internet-reachable"></a>
 
  The Amazon EKS cluster endpoint is the endpoint that you use to communicate with your cluster’s Kubernetes API server. By default, this endpoint is public to the internet. Public endpoints increase your attack surface area and the risk of unauthorized access to your Kubernetes API server, potentially allowing attackers to access or modify cluster resources or access sensitive data. Following security best practices, restrict access to your Amazon EKS cluster endpoint to only necessary IP ranges. 
 

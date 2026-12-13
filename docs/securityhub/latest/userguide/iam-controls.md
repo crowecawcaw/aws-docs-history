@@ -189,6 +189,8 @@ To add MFA for IAM users, see [Using multi-factor authentication (MFA) in AWS](h
 
 This control checks whether your AWS account is enabled to use a hardware multi-factor authentication (MFA) device to sign in with root user credentials. The control fails if hardware MFA isn't enabled or virtual MFA devices are permitted for signing in with root user credentials.
 
+For this control, passkeys, security keys, and hardware time-based one-time password (TOTP) tokens are treated as hardware MFA devices.
+
 Virtual MFA might not provide the same level of security as hardware MFA devices. We recommend that you use a virtual MFA device only while you wait for hardware purchase approval or for your hardware to arrive. To learn more, see [ Assign a virtual MFA device (console)](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable_virtual.html) in the *IAM User Guide*.
 
 **Note**  

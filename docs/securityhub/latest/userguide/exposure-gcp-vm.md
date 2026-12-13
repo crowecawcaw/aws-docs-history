@@ -32,7 +32,9 @@ A single exposure finding contains issues identified in multiple remediation top
 Here are misconfiguration traits for GCP Compute Engine instances and suggested remediation steps.
 
 ### The role associated with the Compute Engine instance has an administrative access policy
-<a name="administrative-access-policy"></a><a name="service-admin-policy"></a>
+<a name="administrative-access-policy"></a>
+
+<a name="service-admin-policy"></a>
 
  The instance uses the Compute Engine default service account with the `cloud-platform` access scope, so the service account's Identity and Access Management (IAM) roles control what the instance can access. Depending on your organization policies, the default service account might have the Editor role (`roles/editor`) on the project, and anyone who can run code on the instance can use that access. Following standard security principles, attach a dedicated service account that has only the roles that your workload needs. 
 
@@ -75,7 +77,9 @@ Take one or more of the following actions to address this exposure:
 Here are reachability traits for GCP Compute Engine instances and suggested remediation steps.
 
 ### The Compute Engine instance is reachable from the public internet
-<a name="internet-reachable"></a><a name="potentially-internet-reachable"></a>
+<a name="internet-reachable"></a>
+
+<a name="potentially-internet-reachable"></a>
 
  A network scan from the internet found open ports on the instance's external IP address. Anyone on the internet can send traffic to the services that listen on them. This section also covers the trait for instances that might be reachable from the public internet, which means that a network interface has an external IPv4 or IPv6 address. Following standard security principles, limit inbound traffic to the sources and ports that your workload needs. 
 

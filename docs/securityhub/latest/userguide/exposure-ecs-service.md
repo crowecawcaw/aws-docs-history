@@ -151,7 +151,9 @@ Create a new revision of your task definition with the updated network mode conf
 Here are reachability traits for Amazon ECS services and suggested remediation steps.
 
 ### The Amazon ECS service is reachable over the internet
-<a name="internet-reachable"></a><a name="potentially-internet-reachable"></a>
+<a name="internet-reachable"></a>
+
+<a name="potentially-internet-reachable"></a>
 
 An Amazon ECS service that runs tasks on a public subnet is directly accessible from the internet. This increases the attack surface and the risk of unauthorized access. Following standard security principles, run tasks on private subnets and allow only the internet access that your service requires. 
 

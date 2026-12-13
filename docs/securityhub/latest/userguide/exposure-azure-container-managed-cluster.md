@@ -26,7 +26,9 @@ A single exposure finding contains issues identified in multiple remediation top
 Here are misconfiguration traits for Azure Kubernetes Service clusters and suggested remediation steps.
 
 ### The Azure Kubernetes Service cluster is running an unsupported Kubernetes version
-<a name="aks-unsupported-kubernetes-version"></a><a name="unsupported-kubernetes-version"></a>
+<a name="aks-unsupported-kubernetes-version"></a>
+
+<a name="unsupported-kubernetes-version"></a>
 
  The AKS cluster is running a Kubernetes version that is no longer supported by Microsoft. Unsupported Kubernetes versions stop receiving security patches and bug fixes, which leaves known vulnerabilities in the control plane and node components unaddressed and exposes the cluster to attack. Following security best practices, keep the cluster on a supported Kubernetes version. 
 
@@ -57,7 +59,9 @@ Take one or more of the following actions to address this exposure:
 Here are reachability traits for Azure Kubernetes Service clusters and suggested remediation steps.
 
 ### The Azure Kubernetes Service cluster allows public access
-<a name="internet-reachable"></a><a name="potentially-internet-reachable"></a>
+<a name="internet-reachable"></a>
+
+<a name="potentially-internet-reachable"></a>
 
  The API server is the endpoint that you use to communicate with your cluster's Kubernetes control plane. The cluster is reachable from the internet when the API server endpoint is public, or when workloads are exposed through a public load balancer or ingress. Public endpoints increase your attack surface and the risk of unauthorized access to your Kubernetes API server. Attackers can potentially access or modify cluster resources and read sensitive data. Following security best practices, restrict access to your cluster's API server and workloads to only necessary IP ranges. 
 

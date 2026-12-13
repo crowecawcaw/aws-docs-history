@@ -91,7 +91,9 @@ Take one or more of the following actions to address this exposure:
 Here are reachability traits for Azure virtual machines and suggested remediation steps.
 
 ### The Azure virtual machine is reachable over the internet
-<a name="internet-reachable"></a><a name="potentially-internet-reachable"></a>
+<a name="internet-reachable"></a>
+
+<a name="potentially-internet-reachable"></a>
 
  An Azure virtual machine with ports that are reachable from the internet might be exposed to attack. A virtual machine becomes reachable when it has a public IP address. It can also become reachable when a load balancer, application gateway, or other network path permits inbound traffic from the internet. Following standard security principles, implement least-privilege network access controls by restricting inbound traffic to only necessary sources and ports. 
 

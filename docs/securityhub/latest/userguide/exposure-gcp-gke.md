@@ -47,7 +47,9 @@ Here are misconfiguration traits for GCP Google Kubernetes Engine clusters and s
 Here are reachability traits for GCP Google Kubernetes Engine clusters and suggested remediation steps.
 
 ### The GKE cluster is reachable from the public internet
-<a name="internet-reachable"></a><a name="potentially-internet-reachable"></a>
+<a name="internet-reachable"></a>
+
+<a name="potentially-internet-reachable"></a>
 
  The cluster is reachable from the public internet when a network scan finds an open port on its control plane's public endpoint. Google calls this endpoint the external endpoint. The cluster might be reachable when that endpoint is on and authorized networks aren't, so the endpoint accepts connections from any address. Attackers can then use leaked credentials or exploit Kubernetes API server vulnerabilities from anywhere on the internet. Following standard security principles, restrict internet access to the control planes of your GKE clusters. 
 

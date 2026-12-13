@@ -30,7 +30,9 @@ A single exposure finding contains issues identified in multiple remediation top
 Here are misconfiguration traits for GCP Cloud Run functions and suggested remediation steps.
 
 ### The Cloud Run function is deployed outside a VPC
-<a name="deployed-outside-private-network"></a><a name="deployed-outside-vpc"></a>
+<a name="deployed-outside-private-network"></a>
+
+<a name="deployed-outside-vpc"></a>
 
  The function isn't connected to a Virtual Private Cloud (VPC) network through Direct VPC egress or a Serverless VPC Access connector. Without either one, the function can reach other resources only through their public endpoints, not over internal IP addresses. Following standard security principles, connect your Cloud Run functions to a VPC network. 
 

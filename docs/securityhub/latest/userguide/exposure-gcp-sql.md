@@ -26,7 +26,9 @@ A single exposure finding contains issues identified in multiple remediation top
 Here are misconfiguration traits for GCP Cloud SQL instances and suggested remediation steps.
 
 ### The Cloud SQL instance has public network access enabled
-<a name="public-network-access-enabled"></a><a name="sql-server-public-network-access"></a>
+<a name="public-network-access-enabled"></a>
+
+<a name="sql-server-public-network-access"></a>
 
  The Cloud SQL instance has a public IP address. A public IP address exposes the database endpoint to the internet, so authorized networks and database credentials become the main barriers to unauthorized access. Following standard security principles, use private IP for your Cloud SQL instances, and turn off public IP. 
 

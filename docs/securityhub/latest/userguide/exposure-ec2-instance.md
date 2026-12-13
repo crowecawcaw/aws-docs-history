@@ -97,7 +97,9 @@ Take one or more of the following actions to address this exposure:
 Here are reachability traits for EC2 instances and suggested remediation steps.
 
 ### The EC2 instance is reachable over the internet
-<a name="internet-reachable"></a><a name="potentially-internet-reachable"></a>
+<a name="internet-reachable"></a>
+
+<a name="potentially-internet-reachable"></a>
 
  Amazon EC2 instances with ports that are reachable from the internet may expose your instance. Reachability can occur through an internet gateway (including instances behind Application Load Balancers or Classic Load Balancers), a VPC peering connection, or a VPN virtual gateway. Following standard security principles, implement least-privilege network access controls by restricting inbound traffic to only necessary sources and ports. 
 
