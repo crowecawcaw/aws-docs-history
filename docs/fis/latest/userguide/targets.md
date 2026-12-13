@@ -235,7 +235,9 @@ The following are example targets.
 
 **Examples**
 + [Instances in the specified VPC with the specified tags](#target-instances)
-+ [Tasks with the specified parameters](#target-tasks)<a name="target-instances"></a>
++ [Tasks with the specified parameters](#target-tasks)
+
+<a name="target-instances"></a>
 
 **Example: Instances in the specified VPC with the specified tags**  
 The possible targets for this example are Amazon EC2 instances in the specified VPC with the tag env=prod. The selection mode specifies that AWS FIS chooses one of these targets at random.
@@ -260,7 +262,9 @@ The possible targets for this example are Amazon EC2 instances in the specified 
         }
     }
 }
-```<a name="target-tasks"></a>
+```
+
+<a name="target-tasks"></a>
 
 **Example: Tasks with the specified parameters**  
 The possible targets for this example are Amazon ECS tasks with the specified cluster and service. The selection mode specifies that AWS FIS choose one of these targets at random.
@@ -287,7 +291,9 @@ The following are example filters.
 
 **Examples**
 + [EC2 instances](#filter-instances)
-+ [DB clusters](#filter-db-clusters)<a name="filter-instances"></a>
++ [DB clusters](#filter-db-clusters)
+
+<a name="filter-instances"></a>
 
 **Example: EC2 instances**  
 When you specify a filter for an action that supports the **aws:ec2:instance** resource type, AWS FIS uses the Amazon EC2 **describe-instances** command and applies the filter to identify the targets.
@@ -421,7 +427,9 @@ To select instances that have *all* of a number of security groups attached, spe
         ]
     }
 ],
-```<a name="filter-db-clusters"></a>
+```
+
+<a name="filter-db-clusters"></a>
 
 **Example: Amazon RDS cluster (DB cluster)**  
 When you specify a filter for an action that supports the **aws:rds:cluster** resource type, AWS FIS runs the Amazon RDS **describe-db-clusters** command and applies the filter to identify the targets.

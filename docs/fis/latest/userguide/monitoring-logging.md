@@ -103,7 +103,9 @@ The following are example log records for an experiment that runs the **aws:ec2:
 + [action-start](#action-start)
 + [action-end](#action-end)
 + [action-error](#action-error)
-+ [experiment-end](#experiment-end)<a name="experiment-start"></a>
++ [experiment-end](#experiment-end)
+
+<a name="experiment-start"></a>
 
 **experiment-start**  
 The following is an example record for the `experiment-start` event.
@@ -119,7 +121,9 @@ The following is an example record for the `experiment-start` event.
         "experiment_start_time": "2023-05-31T18:50:43Z"
     }
 }
-```<a name="target-resolution-start"></a>
+```
+
+<a name="target-resolution-start"></a>
 
 **target-resolution-start**  
 The following is an example record for the `target-resolution-start` event.
@@ -135,7 +139,9 @@ The following is an example record for the `target-resolution-start` event.
         "target_name": "EC2InstancesToReboot"
     }
 }
-```<a name="target-resolution-detail"></a>
+```
+
+<a name="target-resolution-detail"></a>
 
 **target-resolution-detail**  
 The following is an example record for the `target-resolution-detail` event. If target resolution fails, the record also includes the `error_information` field.
@@ -156,7 +162,9 @@ The following is an example record for the `target-resolution-detail` event. If 
 
     }
 }
-```<a name="target-resolution-end"></a>
+```
+
+<a name="target-resolution-end"></a>
 
 **target-resolution-end**  
 If target resolution fails, the record also includes the `error_information` field. If `total_pages` is greater than 1, the number of resolved targets exceeded the size limit for one record. There are additional `target-resolution-end` records that contain the remaining resolved targets.
@@ -208,7 +216,9 @@ The following is example record for the `target-resolution-end` event for an EKS
         "total_pages": 1
     }
 }
-```<a name="action-start"></a>
+```
+
+<a name="action-start"></a>
 
 **action-start**  
 The following is an example record for the `action-start` event. If the experiment template specifies parameters for the action, the record also includes the `parameters` field.
@@ -226,7 +236,9 @@ The following is an example record for the `action-start` event. If the experime
         "action_targets": {"Instances":"EC2InstancesToReboot"}
     }
 }
-```<a name="action-error"></a>
+```
+
+<a name="action-error"></a>
 
 **action-error**  
 The following is an example record for the `action-error` event. This event is only returned when an action fails. It is returned for each account where the action fails. 
@@ -247,7 +259,9 @@ The following is an example record for the `action-error` event. This event is o
         }
     }
 }
-```<a name="action-end"></a>
+```
+
+<a name="action-end"></a>
 
 **action-end**  
 The following is an example record for the `action-end` event.
@@ -268,7 +282,9 @@ The following is an example record for the `action-end` event.
         }
     }
 }
-```<a name="experiment-end"></a>
+```
+
+<a name="experiment-end"></a>
 
 **experiment-end**  
 The following is an example record for the `experiment-end` event.

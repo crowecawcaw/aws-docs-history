@@ -143,7 +143,9 @@ The following are example actions.
 + [Interrupt Spot Instances](#example-action-send-spot-instance-interupptions)
 + [Disrupt network traffic](#example-action-disrupt-connectivity)
 + [Terminate EKS workers](#example-action-terminate-nodegroup-instances)
-+ [Start ARC zonal autoshift](#example-start-arc-zonal-autoshift)<a name="example-action-stop-instances"></a>
++ [Start ARC zonal autoshift](#example-start-arc-zonal-autoshift)
+
+<a name="example-action-stop-instances"></a>
 
 **Example: Stop EC2 instances**  
 The following action stops the EC2 instances identified using the target named {{targetInstances}}. After two minutes, it restarts the target instances.
@@ -160,7 +162,9 @@ The following action stops the EC2 instances identified using the target named {
         }
     }
 }
-```<a name="example-action-send-spot-instance-interupptions"></a>
+```
+
+<a name="example-action-send-spot-instance-interupptions"></a>
 
 **Example: Interrupt Spot Instances**  
 The following action stops the Spot Instances identified using the target named {{targetSpotInstances}}. It waits two minutes before interrupting the Spot Instance.
@@ -177,7 +181,9 @@ The following action stops the Spot Instances identified using the target named 
         }
     }
 }
-```<a name="example-action-disrupt-connectivity"></a>
+```
+
+<a name="example-action-disrupt-connectivity"></a>
 
 **Example: Disrupt network traffic**  
 The following action denies traffic between the target subnets and subnets in other Availability Zones.
@@ -195,7 +201,9 @@ The following action denies traffic between the target subnets and subnets in ot
         }
     }
 }
-```<a name="example-action-terminate-nodegroup-instances"></a>
+```
+
+<a name="example-action-terminate-nodegroup-instances"></a>
 
 **Example: Terminate EKS workers**  
 The following action terminates 50% of the EC2 instances in the EKS cluster identified using the target named {{targetNodeGroups}}.
@@ -212,7 +220,9 @@ The following action terminates 50% of the EC2 instances in the EKS cluster iden
         }
     }
 }
-```<a name="example-start-arc-zonal-autoshift"></a>
+```
+
+<a name="example-start-arc-zonal-autoshift"></a>
 
 **Example: Start ARC zonal autoshift**  
 The following action starts an ARC Zonal autoshift that shifts managed resources away from {{az-in-parameters}} for {{duration-in-parameteres}}. The resource type `ManagedResources` is used as a key for the target name in AWS FIS experiment template.
