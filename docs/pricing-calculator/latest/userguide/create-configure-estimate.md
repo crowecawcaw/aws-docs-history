@@ -11,7 +11,9 @@ AWS Pricing Calculator allows you to generate detailed estimates for your projec
 + [Edit your inputs](#update-inputs)
 
 ## Create an estimate
-<a name="create-estimate"></a><a name="create-estimate-process"></a>
+<a name="create-estimate"></a>
+
+<a name="create-estimate-process"></a>
 
 **To create your estimate**
 
@@ -35,7 +37,9 @@ AWS Pricing Calculator allows you to generate detailed estimates for your projec
 ## Configure a service
 <a name="configure-service"></a>
 
-This section shows how to configure a service you're creating an estimate for. In this example, we're adding Amazon EC2 using the Amazon EC2 **Quick estimate** option. <a name="generate-quick-estimate"></a>
+This section shows how to configure a service you're creating an estimate for. In this example, we're adding Amazon EC2 using the Amazon EC2 **Quick estimate** option. 
+
+<a name="generate-quick-estimate"></a>
 
 **To configure a service for your estimate**
 
@@ -64,7 +68,9 @@ If you aren't adding Amazon EBS volumes, enter **0**.
 ## Add more services
 <a name="Add-more"></a>
 
-You can add more services to your estimate based on your use case requirements. For process examples and tutorials that show estimates for specific services, see [Estimate examples for services](estimate-examples.md).<a name="add-more-process"></a>
+You can add more services to your estimate based on your use case requirements. For process examples and tutorials that show estimates for specific services, see [Estimate examples for services](estimate-examples.md).
+
+<a name="add-more-process"></a>
 
 **To add more services to your estimate**
 
@@ -82,7 +88,9 @@ You can add more services to your estimate based on your use case requirements. 
 ## Edit your inputs
 <a name="update-inputs"></a>
 
-You can edit the inputs for a service added to your estimate.<a name="update-inputs-process"></a>
+You can edit the inputs for a service added to your estimate.
+
+<a name="update-inputs-process"></a>
 
 **To edit the inputs for a service**
 

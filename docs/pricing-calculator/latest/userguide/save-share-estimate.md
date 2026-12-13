@@ -17,7 +17,9 @@ Estimate links created on or after May 31, 2023, remain valid for one year. Esti
 + [Updating a saved estimate](#update-estimate-link)
 
 ## Sharing an estimate link
-<a name="create-estimate-link"></a><a name="create-share-link"></a>
+<a name="create-estimate-link"></a>
+
+<a name="create-share-link"></a>
 
 **To generate a public share link**
 

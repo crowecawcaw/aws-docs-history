@@ -15,7 +15,9 @@ You can use the AWS Pricing Calculator to estimate costs for your Amazon Elastic
 + [Additional costs](#ec2-additional-costs)
 
 ## Procedure
-<a name="ec2-estimate"></a><a name="ec2-estimates-process"></a>
+<a name="ec2-estimate"></a>
+
+<a name="ec2-estimates-process"></a>
 
 **To generate an Amazon EC2 estimate**
 

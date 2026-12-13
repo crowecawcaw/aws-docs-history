@@ -15,7 +15,9 @@ Groups are also useful to compare AWS Regions. If you create a group for each Re
 ## Creating a group
 <a name="add-group-bestpractice"></a>
 
-Use groups to organize services together. You can add one or more services to each group. You can also use groups to organize your estimate in different ways. For example, you can organize your estimate by cost center, service stack, product architecture, or client.<a name="add-group-process"></a>
+Use groups to organize services together. You can add one or more services to each group. You can also use groups to organize your estimate in different ways. For example, you can organize your estimate by cost center, service stack, product architecture, or client.
+
+<a name="add-group-process"></a>
 
 **To add a group to your estimate**
 

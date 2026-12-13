@@ -5,7 +5,9 @@
 You can export your AWS Pricing Calculator estimate as a PDF or a CSV file. By doing this, you can save the parameters that AWS Pricing Calculator used to create your estimate so that you can revisit them if you set up AWS services in the console.
 
 **Note**  
-Your PDF contains a share link to your estimate.<a name="export-estimate-proc"></a>
+Your PDF contains a share link to your estimate.
+
+<a name="export-estimate-proc"></a>
 
 **To export an AWS Pricing Calculator estimate**
 
