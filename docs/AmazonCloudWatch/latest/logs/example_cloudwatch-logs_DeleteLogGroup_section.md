@@ -5,6 +5,7 @@
 The following code examples show how to use `DeleteLogGroup`.
 
 Action examples are code excerpts from larger programs and must be run in context. You can see this action in context in the following code examples: 
++  [Account-level retention and Essentials log class scenario](example_cloudwatch-logs_Scenario_AccountRetention_section.md) 
 +  [Configure container service connectivity](example_ecs_ServiceConnect_085_section.md) 
 +  [Creating your first serverless function](example_lambda_GettingStarted_019_section.md) 
 +  [Learn syslog ingestion basics](example_cloudwatch-logs_Scenario_SyslogIngestion_section.md) 
@@ -89,6 +90,37 @@ const run = async () => {
 export default run();
 ```
 +  For API details, see [DeleteLogGroup](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/cloudwatch-logs/command/DeleteLogGroupCommand) in *AWS SDK for JavaScript API Reference*. 
+
+------
+#### [ Python ]
+
+**SDK for Python (Boto3)**  
+ There's more on GitHub. Find the complete example and learn how to set up and run in the [AWS Code Examples Repository](https://github.com/awsdocs/aws-doc-sdk-examples/tree/main/python/example_code/cloudwatch-logs/scenarios/account_retention_essentials_log_class#code-examples). 
+
+```python
+    def delete_log_group(self, log_group_name: str) -> None:
+        """
+        Deletes a log group and permanently deletes all archived log events.
+
+        :param log_group_name: The name of the log group to delete.
+        :raises ClientError: If the API call fails.
+        """
+        try:
+            self.client.delete_log_group(logGroupName=log_group_name)
+            logger.info("Deleted log group '%s'.", log_group_name)
+        except ClientError as error:
+            if error.response["Error"]["Code"] == "ResourceNotFoundException":
+                logger.info(
+                    "Log group '%s' not found. It may have already been deleted.",
+                    log_group_name,
+                )
+            else:
+                logger.error(
+                    "Failed to delete log group '%s': %s", log_group_name, error
+                )
+                raise
+```
++  For API details, see [DeleteLogGroup](https://docs.aws.amazon.com/goto/boto3/logs-2014-03-28/DeleteLogGroup) in *AWS SDK for Python (Boto3) API Reference*. 
 
 ------
 

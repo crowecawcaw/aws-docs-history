@@ -5,6 +5,7 @@
 The following code examples show how to use `CreateLogGroup`.
 
 Action examples are code excerpts from larger programs and must be run in context. You can see this action in context in the following code examples: 
++  [Account-level retention and Essentials log class scenario](example_cloudwatch-logs_Scenario_AccountRetention_section.md) 
 +  [Configure container service connectivity](example_ecs_ServiceConnect_085_section.md) 
 +  [Learn syslog ingestion basics](example_cloudwatch-logs_Scenario_SyslogIngestion_section.md) 
 
@@ -96,6 +97,45 @@ const run = async () => {
 export default run();
 ```
 +  For API details, see [CreateLogGroup](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/cloudwatch-logs/command/CreateLogGroupCommand) in *AWS SDK for JavaScript API Reference*. 
+
+------
+#### [ Python ]
+
+**SDK for Python (Boto3)**  
+ There's more on GitHub. Find the complete example and learn how to set up and run in the [AWS Code Examples Repository](https://github.com/awsdocs/aws-doc-sdk-examples/tree/main/python/example_code/cloudwatch-logs/scenarios/account_retention_essentials_log_class#code-examples). 
+
+```python
+    def create_log_group(
+        self,
+        log_group_name: str,
+        log_group_class: Optional[str] = None,
+    ) -> None:
+        """
+        Creates a CloudWatch Logs log group.
+
+        :param log_group_name: The name of the log group.
+        :param log_group_class: The class of the log group (for example, STANDARD or ESSENTIALS).
+        :raises ClientError: If the API call fails.
+        """
+        try:
+            params = dict()
+            params["logGroupName"] = log_group_name
+            if log_group_class is not None:
+                params["logGroupClass"] = log_group_class
+            self.client.create_log_group(**params)
+            logger.info("Created log group '%s'.", log_group_name)
+        except ClientError as error:
+            if error.response["Error"]["Code"] == "ResourceAlreadyExistsException":
+                logger.warning(
+                    "Log group '%s' already exists. Continuing.", log_group_name
+                )
+            else:
+                logger.error(
+                    "Failed to create log group '%s': %s", log_group_name, error
+                )
+                raise
+```
++  For API details, see [CreateLogGroup](https://docs.aws.amazon.com/goto/boto3/logs-2014-03-28/CreateLogGroup) in *AWS SDK for Python (Boto3) API Reference*. 
 
 ------
 

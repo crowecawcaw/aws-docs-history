@@ -176,7 +176,9 @@ FIELDS strlen(@message) AS message_length
 ```
 
 ## Functions to use with stats
-<a name="CWL_QuerySyntax-stats-functions"></a><a name="CWL_Insights_Aggregation_Functions"></a>
+<a name="CWL_QuerySyntax-stats-functions"></a>
+
+<a name="CWL_Insights_Aggregation_Functions"></a>
 
 CloudWatch Logs Insights supports both stats aggregation functions and stats non-aggregation functions.
 
@@ -197,7 +199,9 @@ CloudWatch Logs Insights supports both stats aggregation functions and stats non
 | `variance(fieldName: NumericLogField)` | number | Population variance of the values in the specified field.<br />Example: `stats variance(responseTime) as rt_var by service` | 
 | `topk(k: number, fieldName: LogField)` | array | Returns the k most frequent values of the specified field. Valid values for k range from 1 to 10000. This function cannot be combined with `by` or other aggregation functions.<br />Example: `stats topk(3, status)` | 
 
- **Stats non-aggregation functions** <a name="CWL_Insights_Non-Aggregation_Functions"></a>
+ **Stats non-aggregation functions** 
+
+<a name="CWL_Insights_Non-Aggregation_Functions"></a>
 
  Use non-aggregation functions in the `stats` command and as arguments for other functions. 
 

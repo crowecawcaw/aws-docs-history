@@ -159,7 +159,9 @@ If you use a customer managed key to encrypt your log data, you must grant the C
 ## Getting Started
 <a name="s3-tables-integration-getting-started"></a>
 
-To get started with S3 Tables Integration, you need to set up the integration between your CloudWatch Logs and S3 Tables. This process involves configuring data source associations and setting up appropriate IAM permissions.<a name="create-s3-table-integration"></a>
+To get started with S3 Tables Integration, you need to set up the integration between your CloudWatch Logs and S3 Tables. This process involves configuring data source associations and setting up appropriate IAM permissions.
+
+<a name="create-s3-table-integration"></a>
 
 **To create an S3 Tables Integration**
 
@@ -174,7 +176,9 @@ To get started with S3 Tables Integration, you need to set up the integration be
 1. Choose **Create S3 Table Integration**.
 
 **Note**  
-If you selected **Enable all log sources and types to be available in the S3 table** during creation, all data sources are automatically associated, including any data sources added in the future. You can stop here. The following steps are only needed if you cleared the checkbox and want to associate specific data sources.<a name="associate-sources-s3-table-integration"></a>
+If you selected **Enable all log sources and types to be available in the S3 table** during creation, all data sources are automatically associated, including any data sources added in the future. You can stop here. The following steps are only needed if you cleared the checkbox and want to associate specific data sources.
+
+<a name="associate-sources-s3-table-integration"></a>
 
 **To associate sources to an S3 Table Integration**
 
@@ -186,7 +190,9 @@ If you selected **Enable all log sources and types to be available in the S3 tab
 
 1. Select the data source name and data source type that you want to enable integration for.
 
-1. Choose **Associate data source**.<a name="associate-sources-to-s3-tables-integration-via-log-mgmt"></a>
+1. Choose **Associate data source**.
+
+<a name="associate-sources-to-s3-tables-integration-via-log-mgmt"></a>
 
 **To associate sources to an S3 Table Integration from the Log Management Page**
 
@@ -213,7 +219,9 @@ Before you can use the data you have to do the following 3 steps:
 1. Connect with Analytics Tools
 
 ### Integrating Amazon Amazon S3 Tables with AWS analytics services - Using the Amazon S3 console ([Link](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-integrating-aws.html))
-<a name="using-s3-console"></a><a name="enable-s3-tables-integration"></a>
+<a name="using-s3-console"></a>
+
+<a name="enable-s3-tables-integration"></a>
 
 **To enable S3 Tables integration using the S3 console**
 
@@ -228,7 +236,9 @@ Before you can use the data you have to do the following 3 steps:
 ### Configure Lake Formation Permissions
 <a name="configure-lake-formation-permissions"></a>
 
-While CloudWatch Logs has permission to write to the table (configured in previous steps), users and analytics roles do not automatically have permission to read the data. You must explicitly grant access using AWS Lake Formation. You have to do this for every IAM principal you want to provide access to the table.<a name="grant-query-access"></a>
+While CloudWatch Logs has permission to write to the table (configured in previous steps), users and analytics roles do not automatically have permission to read the data. You must explicitly grant access using AWS Lake Formation. You have to do this for every IAM principal you want to provide access to the table.
+
+<a name="grant-query-access"></a>
 
 **To grant query access to users or roles**
 
@@ -265,7 +275,9 @@ Once permissions are granted, you can configure your preferred analytics service
 #### To query log data in Amazon Athena
 <a name="query-data-in-athena"></a>
 
-Amazon Athena interacts with S3 Tables through the Amazon S3 Tables catalog.<a name="setup-athena-query"></a>
+Amazon Athena interacts with S3 Tables through the Amazon S3 Tables catalog.
+
+<a name="setup-athena-query"></a>
 
 **To set up Athena to query your log data**
 

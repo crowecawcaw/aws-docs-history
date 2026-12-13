@@ -204,12 +204,12 @@ You can create your own custom IAM policies to allow permissions for CloudWatch 
 In this section, you can find example user policies that grant permissions for various CloudWatch Logs actions. These policies work when you are using the CloudWatch Logs API, AWS SDKs, or the AWS CLI.
 
 **Topics**
-+ [Example 1: Allow full access to CloudWatch Logs](#w2aac69c15c15c27c19b9)
-+ [Example 2: Allow read-only access to CloudWatch Logs](#w2aac69c15c15c27c19c11)
-+ [Example 3: Allow access to one log group / log stream](#w2aac69c15c15c27c19c13)
++ [Example 1: Allow full access to CloudWatch Logs](#w2aac67c15c15c25c19b9)
++ [Example 2: Allow read-only access to CloudWatch Logs](#w2aac67c15c15c25c19c11)
++ [Example 3: Allow access to one log group / log stream](#w2aac67c15c15c25c19c13)
 
 #### Example 1: Allow full access to CloudWatch Logs
-<a name="w2aac69c15c15c27c19b9"></a>
+<a name="w2aac67c15c15c25c19b9"></a>
 
 The following policy allows a user to access all CloudWatch Logs actions.
 
@@ -236,7 +236,7 @@ The following policy allows a user to access all CloudWatch Logs actions.
 ------
 
 #### Example 2: Allow read-only access to CloudWatch Logs
-<a name="w2aac69c15c15c27c19c11"></a>
+<a name="w2aac67c15c15c25c19c11"></a>
 
 AWS provides a **CloudWatchLogsReadOnlyAccess** policy that enables read-only access to CloudWatch Logs data. This policy includes the following permissions.
 
@@ -272,7 +272,7 @@ AWS provides a **CloudWatchLogsReadOnlyAccess** policy that enables read-only ac
 ------
 
 #### Example 3: Allow access to one log group / log stream
-<a name="w2aac69c15c15c27c19c13"></a>
+<a name="w2aac67c15c15c25c19c13"></a>
 
 CloudWatch Logs has two resource types with different ARN formats:
 + **Log group**: `arn:aws:logs:{{region}}:{{account}}:log-group:{{LogGroupName}}`
@@ -281,7 +281,7 @@ CloudWatch Logs has two resource types with different ARN formats:
 When writing IAM policies, the ARN format you use must match the resource type the API authorizes on. See the [service authorization reference](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazoncloudwatchlogs.html) for which resource type each API requires.
 
 ##### Example 3a: Allow access to log-group-level actions on a specific log group
-<a name="w2aac69c15c15c27c19c13b9"></a>
+<a name="w2aac67c15c15c25c19c13b9"></a>
 
 ```JSON
 {
@@ -304,7 +304,7 @@ When writing IAM policies, the ARN format you use must match the resource type t
 These actions authorize on the `log-group` resource type. The standard ARN format (without `:*`) is supported.
 
 ##### Example 3b: Allow access to log-stream-level actions on a specific log group
-<a name="w2aac69c15c15c27c19c13c11"></a>
+<a name="w2aac67c15c15c25c19c13c11"></a>
 
 ```JSON
 {
@@ -326,7 +326,7 @@ These actions authorize on the `log-group` resource type. The standard ARN forma
 These actions authorize on the `log-stream` resource type. The `:*` suffix is required to match all log streams within the log group, or specify a specific stream with `:log-stream:{{StreamName}}`.
 
 ##### Example 3c: Combined policy for both log-group and log-stream actions
-<a name="w2aac69c15c15c27c19c13c13"></a>
+<a name="w2aac67c15c15c25c19c13c13"></a>
 
 ```JSON
 {

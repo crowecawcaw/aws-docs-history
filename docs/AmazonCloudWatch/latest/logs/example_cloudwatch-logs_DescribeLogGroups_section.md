@@ -4,7 +4,8 @@
 
 The following code examples show how to use `DescribeLogGroups`.
 
-Action examples are code excerpts from larger programs and must be run in context. You can see this action in context in the following code example: 
+Action examples are code excerpts from larger programs and must be run in context. You can see this action in context in the following code examples: 
++  [Account-level retention and Essentials log class scenario](example_cloudwatch-logs_Scenario_AccountRetention_section.md) 
 +  [Learn syslog ingestion basics](example_cloudwatch-logs_Scenario_SyslogIngestion_section.md) 
 
 ------
@@ -133,6 +134,43 @@ export const main = async () => {
 };
 ```
 +  For API details, see [DescribeLogGroups](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/cloudwatch-logs/command/DescribeLogGroupsCommand) in *AWS SDK for JavaScript API Reference*. 
+
+------
+#### [ Python ]
+
+**SDK for Python (Boto3)**  
+ There's more on GitHub. Find the complete example and learn how to set up and run in the [AWS Code Examples Repository](https://github.com/awsdocs/aws-doc-sdk-examples/tree/main/python/example_code/cloudwatch-logs/scenarios/account_retention_essentials_log_class#code-examples). 
+
+```python
+    def describe_log_groups(
+        self,
+        log_group_name_prefix: Optional[str] = None,
+    ) -> list[dict[str, Any]]:
+        """
+        Returns information about log groups.
+
+        :param log_group_name_prefix: Filter by prefix.
+        :return: A list of log group description dictionaries.
+        :raises ClientError: If the API call fails.
+        """
+        try:
+            params = dict()
+            if log_group_name_prefix is not None:
+                params["logGroupNamePrefix"] = log_group_name_prefix
+            log_groups = list()
+            paginator = self.client.get_paginator("describe_log_groups")
+            for page in paginator.paginate(**params):
+                log_groups.extend(page.get("logGroups", list()))
+            logger.info("Described %d log groups.", len(log_groups))
+            return log_groups
+        except ClientError as error:
+            if error.response["Error"]["Code"] == "InvalidParameterException":
+                logger.error("Invalid parameters for DescribeLogGroups: %s", error)
+            else:
+                logger.error("Failed to describe log groups: %s", error)
+            raise
+```
++  For API details, see [DescribeLogGroups](https://docs.aws.amazon.com/goto/boto3/logs-2014-03-28/DescribeLogGroups) in *AWS SDK for Python (Boto3) API Reference*. 
 
 ------
 
