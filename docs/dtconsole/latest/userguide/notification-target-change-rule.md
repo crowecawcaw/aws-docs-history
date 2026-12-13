@@ -2,7 +2,9 @@
 
 # Add or remove a target for a notification rule
 
-You can edit a notification rule to change the target or targets to which it sends notifications. You can use the Developer Tools console or or the AWS CLI to change a notification rule's targets.<a name="notification-target-change-rule-console"></a>
+You can edit a notification rule to change the target or targets to which it sends notifications. You can use the Developer Tools console or or the AWS CLI to change a notification rule's targets.
+
+<a name="notification-target-change-rule-console"></a>
 
 # To change the targets for a notification rule (console)
 <a name="notification-target-change-rule-console"></a>
@@ -19,7 +21,9 @@ You can edit a notification rule to change the target or targets to which it sen
    + To add another target, choose **Add Target**, and then choose the Amazon SNS topic or AWS Chatbot (Slack) or AWS Chatbot (Microsoft Teams) client that you want to add from the list. You can also choose **Create SNS topic** to create a topic and add it as a target. A notification rule can have up to 10 targets.
    + To remove a target, next to the target you want to remove, choose **Remove target**.
 
-1. Choose **Submit**.<a name="notification-target-change-rule-add-cli"></a>
+1. Choose **Submit**.
+
+<a name="notification-target-change-rule-add-cli"></a>
 
 # To add a target to a notification rule (AWS CLI)
 <a name="notification-target-change-rule-add-cli"></a>
@@ -36,7 +40,9 @@ You can edit a notification rule to change the target or targets to which it sen
    {
        "Arn": "arn:aws:codestar-notifications:{{us-east-1}}:{{123456789012}}:notificationrule/dc82df7a-EXAMPLE"
    }
-   ```<a name="notification-target-change-rule-remove-cli"></a>
+   ```
+
+<a name="notification-target-change-rule-remove-cli"></a>
 
 # To remove a target from a notification rule (AWS CLI)
 <a name="notification-target-change-rule-remove-cli"></a>

@@ -448,7 +448,7 @@ Operations for repository links and sync configuration resources are supported b
 
 | Key | Valid values | 
 | --- | --- | 
-| `codeconnections:Branch` | The following actions are supported for this condition key:+  CreateSyncConfiguration <br />+  UpdateSyncConfiguration <br />+  GetRepositorySyncStatus  | 
+| `codeconnections:Branch` | The following actions are supported for this condition key:<br />+  CreateSyncConfiguration <br />+  UpdateSyncConfiguration <br />+  GetRepositorySyncStatus  | 
 
 ### Supported permissions for connection sharing
 <a name="permissions-reference-connections-sharing"></a>

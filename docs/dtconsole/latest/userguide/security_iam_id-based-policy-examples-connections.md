@@ -274,7 +274,9 @@ In this example, you want to grant an IAM user in your account read-only access 
 }
 ```
 
-------<a name="security_iam_id-based-policy-examples-connections-use"></a>
+------
+
+<a name="security_iam_id-based-policy-examples-connections-use"></a>
 
 ## Example: Limit host VPC permissions using the **VpcId** context key
 <a name="security_iam_id-based-policy-examples-connections-vpc"></a>

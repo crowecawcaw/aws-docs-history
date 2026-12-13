@@ -97,7 +97,7 @@ You can use the AWS Command Line Interface (AWS CLI) to create a connection to G
 To do this, use the **create-connection** command.
 
 **Important**  
-A connection created through the AWS CLI is in `PENDING` status by default. After you create a connection with the AWS CLI, use the console to edit the connection to make its status `AVAILABLE`.
+A connection created through the AWS CLI or AWS CloudFormation is in `PENDING` status by default. After you create a connection with the CLI or CloudFormation, use the console to edit the connection to make its status `AVAILABLE`.
 
 The following procedure creates a connection to GitHub Enterprise Cloud with data residency in `PENDING` status. You then use the console to authorize and install the AWS Connector for GitHub app on an organization and make the connection `AVAILABLE`.
 

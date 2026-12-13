@@ -2,7 +2,9 @@
 
 # Edit a notification rule
 
-You can edit a notification rule to change its name, the events for which it sends notifications, the detail type, or the target or targets to which it sends notifications. You can use the Developer Tools console or the AWS CLI to edit a notification rule.<a name="notification-rule-edit-console"></a>
+You can edit a notification rule to change its name, the events for which it sends notifications, the detail type, or the target or targets to which it sends notifications. You can use the Developer Tools console or the AWS CLI to edit a notification rule.
+
+<a name="notification-rule-edit-console"></a>
 
 # To edit a notification rule (console)
 <a name="notification-rule-edit-console"></a>
@@ -13,7 +15,9 @@ You can edit a notification rule to change its name, the events for which it sen
 
 1. In **Notification rules**, review the rules configured for resources in your AWS account in the AWS Region where you are currently signed in. Use the selector to change the AWS Region.
 
-1. Choose the rule from the list, and then choose **Edit**. Make your changes, and then choose **Submit**.<a name="notification-rule-edit-cli"></a>
+1. Choose the rule from the list, and then choose **Edit**. Make your changes, and then choose **Submit**.
+
+<a name="notification-rule-edit-cli"></a>
 
 # To edit a notification rule (AWS CLI)
 <a name="notification-rule-edit-cli"></a>
@@ -64,7 +68,9 @@ You can edit a notification rule to change its name, the events for which it sen
    {
        "Arn": "arn:aws:codestar-notifications:{{us-east-1}}:{{123456789012}}:notificationrule/dc82df7a-EXAMPLE"
    }
-   ```<a name="notification-rule-remove-tag-cli"></a>
+   ```
+
+<a name="notification-rule-remove-tag-cli"></a>
 
 # To remove a tag from a notification rule (AWS CLI)
 <a name="notification-rule-remove-tag-cli"></a>

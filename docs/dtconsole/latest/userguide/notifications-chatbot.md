@@ -46,7 +46,9 @@ Do not remove the Amazon SNS topic from the AWS Chatbot client after it has been
 ## Configure clients for Slack or Amazon Chime manually
 <a name="notifications-chatbot-configure-manual-client"></a>
 
-You can choose to create the integration between notifications and Slack or Amazon Chime directly. This is the only method available for configuring notifications to Amazon Chime chatrooms. When you configure this integration manually, you create an AWS Chatbot client that uses an Amazon SNS topic that you have previously configured as the target for a notification rule.<a name="notification-rule-chatbot-console-manual"></a>
+You can choose to create the integration between notifications and Slack or Amazon Chime directly. This is the only method available for configuring notifications to Amazon Chime chatrooms. When you configure this integration manually, you create an AWS Chatbot client that uses an Amazon SNS topic that you have previously configured as the target for a notification rule.
+
+<a name="notification-rule-chatbot-console-manual"></a>
 
 ## To manually integrate notifications with AWS Chatbot and slack
 <a name="notification-rule-chatbot-console-manual"></a>
@@ -87,7 +89,9 @@ This step is not necessary if you will create a notification rule using this cli
 **Note**  
 If you configured integration with a private channel, you must invite AWS Chatbot to the channel before you will see notifications in that channel. For more information, see the [AWS Chatbot documentation](https://docs.aws.amazon.com/chatbot/latest/adminguide/what-is.html).
 
-1. (Optional) To test the integration, make a change in the resource that matches an event type for a notification rule that is configured to use the Amazon SNS topic as its target. For example, if you have a notification rule configured to send notifications when comments are made on a pull request, comment on a pull request and then watch the Slack channel in the browser to see when the notification appears.<a name="notifications-chatbot-chime"></a>
+1. (Optional) To test the integration, make a change in the resource that matches an event type for a notification rule that is configured to use the Amazon SNS topic as its target. For example, if you have a notification rule configured to send notifications when comments are made on a pull request, comment on a pull request and then watch the Slack channel in the browser to see when the notification appears.
+
+<a name="notifications-chatbot-chime"></a>
 
 ## To integrate notifications with AWS Chatbot and Amazon Chime
 <a name="notifications-chatbot-chime"></a>

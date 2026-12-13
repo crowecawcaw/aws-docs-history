@@ -5,7 +5,9 @@
 There can be only 10 notification rules configured for a resource, so consider deleting rules you no longer need. You can use the Developer Tools console or the AWS CLI to delete a notification rule.
 
 **Note**  
-You cannot undo the deletion of a notification rule, but you can recreate it. Deleting a notification rule does not delete the target.<a name="notification-rule-delete-console"></a>
+You cannot undo the deletion of a notification rule, but you can recreate it. Deleting a notification rule does not delete the target.
+
+<a name="notification-rule-delete-console"></a>
 
 # To delete a notification rule (console)
 <a name="notification-rule-delete-console"></a>
@@ -18,7 +20,9 @@ You cannot undo the deletion of a notification rule, but you can recreate it. De
 
 1. Choose the notification rule, and then choose **Delete**.
 
-1. Type **delete**, and then choose **Delete**.<a name="notification-rule-delete-cli"></a>
+1. Type **delete**, and then choose **Delete**.
+
+<a name="notification-rule-delete-cli"></a>
 
 # To delete a notification rule (AWS CLI)
 <a name="notification-rule-delete-cli"></a>

@@ -13,7 +13,9 @@ Beginning July 1, 2024, the console creates connections with `codeconnections` i
 ## Create your GitHub Enterprise Server connection (console)
 <a name="connections-create-gheserver-connection"></a>
 
-To create a connection to GitHub Enterprise Server, have your server URL and GitHub Enterprise credentials ready.<a name="proc-host-create-console-steps"></a>
+To create a connection to GitHub Enterprise Server, have your server URL and GitHub Enterprise credentials ready.
+
+<a name="proc-host-create-console-steps"></a>
 
 **To create a host**
 

@@ -2,7 +2,9 @@
 
 # View notification rules
 
-You can use the Developer Tools console or the AWS CLI to view all of the notification rules for all resources in an AWS Region. You can also view the details of each notification rule. Unlike the process for creating a notification rule, you do not have to go to the resource page for the resource.<a name="notification-rule-view-console"></a>
+You can use the Developer Tools console or the AWS CLI to view all of the notification rules for all resources in an AWS Region. You can also view the details of each notification rule. Unlike the process for creating a notification rule, you do not have to go to the resource page for the resource.
+
+<a name="notification-rule-view-console"></a>
 
 # To view notification rules (console)
 <a name="notification-rule-view-console"></a>
@@ -13,7 +15,9 @@ You can use the Developer Tools console or the AWS CLI to view all of the notifi
 
 1. In **Notification rules**, review the list of rules configured for your resources in your AWS account in the AWS Region where you are currently signed in. Use the selector to change the AWS Region.
 
-1. To view the details of a notification rule, choose it from the list, and then choose **View details**. You can also simply choose its name in the list.<a name="notification-rule-view-list-cli"></a>
+1. To view the details of a notification rule, choose it from the list, and then choose **View details**. You can also simply choose its name in the list.
+
+<a name="notification-rule-view-list-cli"></a>
 
 # To view a list of notification rules (AWS CLI)
 <a name="notification-rule-view-list-cli"></a>
@@ -39,7 +43,9 @@ You can use the Developer Tools console or the AWS CLI to view all of the notifi
            }
        ]
    }
-   ```<a name="notification-rule-view-details-cli"></a>
+   ```
+
+<a name="notification-rule-view-details-cli"></a>
 
 # To view details of a notification rule (AWS CLI)
 <a name="notification-rule-view-details-cli"></a>
@@ -78,7 +84,9 @@ You can use the Developer Tools console or the AWS CLI to view all of the notifi
        "CreatedTimestamp": 1569199844.857,
        "CreatedBy": "arn:aws:iam::123456789012:user/Mary_Major"
    }
-   ```<a name="notification-rule-view-tags-cli"></a>
+   ```
+
+<a name="notification-rule-view-tags-cli"></a>
 
 # To view a list of tags for a notification rule (AWS CLI)
 <a name="notification-rule-view-tags-cli"></a>

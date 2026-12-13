@@ -2,7 +2,9 @@
 
 # Create a notification rule
 
-You can use the Developer Tools console or the AWS CLI to create notification rules. You can create an Amazon SNS topic to use as a target for a notification rule as part of creating the rule. If you want to use an AWS Chatbot client as a target, you must create that client before you can create the rule. For more information, see [Configure an AWS Chatbot client for a Slack channel](notifications-chatbot.md#notifications-chatbot-configure-client).<a name="notification-rule-create-console"></a>
+You can use the Developer Tools console or the AWS CLI to create notification rules. You can create an Amazon SNS topic to use as a target for a notification rule as part of creating the rule. If you want to use an AWS Chatbot client as a target, you must create that client before you can create the rule. For more information, see [Configure an AWS Chatbot client for a Slack channel](notifications-chatbot.md#notifications-chatbot-configure-client).
+
+<a name="notification-rule-create-console"></a>
 
 # To create a notification rule (console)
 <a name="notification-rule-create-console"></a>
@@ -40,7 +42,9 @@ If you want to use an existing Amazon SNS topic as a target, you must add the re
 
 1. Choose **Submit**, and then review the notification rule.
 **Note**  
-Users must subscribe and confirm subscriptions to the Amazon SNS topic you specified as the target of the rule before they will receive notifications. For more information, see [To subscribe users to an Amazon SNS topic used for notifications](subscribe-users-sns.md#set-up-sns-subscribe).<a name="notification-rule-create-cli"></a>
+Users must subscribe and confirm subscriptions to the Amazon SNS topic you specified as the target of the rule before they will receive notifications. For more information, see [To subscribe users to an Amazon SNS topic used for notifications](subscribe-users-sns.md#set-up-sns-subscribe).
+
+<a name="notification-rule-create-cli"></a>
 
 # To create a notification rule (AWS CLI)
 <a name="notification-rule-create-cli"></a>
@@ -89,7 +93,9 @@ Users must subscribe and confirm subscriptions to the Amazon SNS topic you speci
    {
        "Arn": "arn:aws:codestar-notifications:{{us-east-1}}:{{123456789012}}:notificationrule/dc82df7a-EXAMPLE"
    }
-   ```<a name="notification-rule-list-event-types"></a>
+   ```
+
+<a name="notification-rule-list-event-types"></a>
 
 # To list event types for notification rules (AWS CLI)
 <a name="notification-rule-list-event-types"></a>
@@ -125,7 +131,9 @@ Users must subscribe and confirm subscriptions to the Amazon SNS topic you speci
            }
        ]
    }
-   ```<a name="notification-rule-add-tag"></a>
+   ```
+
+<a name="notification-rule-add-tag"></a>
 
 # To add a tag to a notification rule (AWS CLI)
 <a name="notification-rule-add-tag"></a>

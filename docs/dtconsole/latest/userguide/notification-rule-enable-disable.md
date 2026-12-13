@@ -2,7 +2,9 @@
 
 # Enable or disable notifications for a notification rule
 
-When you create a notification rule, notifications are enabled by default. You do not have to delete the rule to prevent it from sending notifications. You can simply change its notification status.<a name="notification-rule-enable-disable-console"></a>
+When you create a notification rule, notifications are enabled by default. You do not have to delete the rule to prevent it from sending notifications. You can simply change its notification status.
+
+<a name="notification-rule-enable-disable-console"></a>
 
 # To change the notification status for a notification rule (console)
 <a name="notification-rule-enable-disable-console"></a>
@@ -17,7 +19,9 @@ When you create a notification rule, notifications are enabled by default. You d
 
 1. In **Notification status**, choose the slider to change the status of the rule:
    + **Sending notifications**: This is the default. 
-   + **Notifications paused**: No notifications are sent to the specified targets.<a name="notification-rule-enable-cli"></a>
+   + **Notifications paused**: No notifications are sent to the specified targets.
+
+<a name="notification-rule-enable-cli"></a>
 
 # To change notification status for a notification rule (AWS CLI)
 <a name="notification-rule-enable-cli"></a>

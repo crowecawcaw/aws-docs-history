@@ -4,7 +4,9 @@
 
 A host created through the AWS Command Line Interface (AWS CLI) or SDK is in `Pending` status by default. After you create a connection with the console, AWS CLI, or the SDK, use the console to set up the host to make its status `Available`.
 
-You must have already created a host. For more information, see [Create a host](connections-host-create.md).<a name="proc-host-setup-steps"></a>
+You must have already created a host. For more information, see [Create a host](connections-host-create.md).
+
+<a name="proc-host-setup-steps"></a>
 
 **To set up a pending host**
 

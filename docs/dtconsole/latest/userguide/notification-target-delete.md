@@ -5,7 +5,9 @@
 You can delete a target if it is no longer needed. A resource can only have 10 notification rule targets configured for it, so deleting unneeded targets can help create room for other targets you might want to add to that notification rule. 
 
 **Note**  
-Deleting a notification rule target removes the target from all notification rules configured to use it as a target, but it does not delete the target itself.<a name="notification-target-delete-console"></a>
+Deleting a notification rule target removes the target from all notification rules configured to use it as a target, but it does not delete the target itself.
+
+<a name="notification-target-delete-console"></a>
 
 # To delete a notification rule target (console)
 <a name="notification-target-delete-console"></a>
@@ -18,7 +20,9 @@ Deleting a notification rule target removes the target from all notification rul
 
 1. Choose the notification rule target, and then choose **Delete**.
 
-1. Type **delete**, and then choose **Delete**.<a name="notification-target-delete-cli"></a>
+1. Type **delete**, and then choose **Delete**.
+
+<a name="notification-target-delete-cli"></a>
 
 # To delete a notification rule target (AWS CLI)
 <a name="notification-target-delete-cli"></a>

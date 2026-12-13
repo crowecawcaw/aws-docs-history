@@ -5,7 +5,9 @@
 The easiest way to set up notifications is to create an Amazon SNS topic when you create a notification rule. You can use an existing Amazon SNS topic if it meets the following requirements:
 + It was created in the same AWS Region as the resource (build project, deployment application, repository, or pipeline) for which you want to create notification rules.
 + It has not been used for sending notifications for CodeCommit before November 5, 2019. If it has, it will contain policy statements that enabled that functionality. You can choose to use this topic, but you will need to add the additional policy as specified in the procedure. You should not remove the existing policy statement if one or more repositories is still configured for notifications before November 5, 2019.
-+ It has a policy that allows AWS CodeStar Notifications to publish notifications to the topic.<a name="set-up-sns-procedure"></a>
++ It has a policy that allows AWS CodeStar Notifications to publish notifications to the topic.
+
+<a name="set-up-sns-procedure"></a>
 
 **To configure an Amazon SNS topic to use as a target for AWS CodeStar Notifications notification rules**
 
