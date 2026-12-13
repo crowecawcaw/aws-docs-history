@@ -13,7 +13,9 @@ The Edge Agent for AWS IoT FleetWise software, when installed and running in veh
 AWS IoT FleetWise is not intended for use in, or in association with, the operation of any hazardous environments or critical systems that may lead to serious bodily injury or death or cause environmental or property damage. Vehicle data collected through your use of AWS IoT FleetWise is for informational purposes only, and you may not use AWS IoT FleetWise to control or operate vehicle functions.
 Vehicle data collected through your use of AWS IoT FleetWise should be evaluated for accuracy as appropriate for your use case, including for purposes of meeting any compliance obligations you may have under applicable vehicle safety regulations (such as safety monitoring and reporting obligations). Such evaluation should include collecting and reviewing information through other industry standard means and sources (such as reports from drivers of vehicles).
 
-To ingest data to the cloud, do the following:<a name="data-ingestion-flow"></a>
+To ingest data to the cloud, do the following:
+
+<a name="data-ingestion-flow"></a>
 
 1. Develop and install your Edge Agent for AWS IoT FleetWise software in your vehicle. For more information about how to work with the Edge Agent software, do the following to download the [*Edge Agent for AWS IoT FleetWise software Developer Guide*](https://github.com/aws/aws-iot-fleetwise-edge/blob/main/docs/dev-guide/edge-agent-dev-guide.md).
 

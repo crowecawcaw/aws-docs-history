@@ -20,7 +20,9 @@ After you read this introduction, see the [Set up AWS IoT FleetWise](setting-up.
 
 AWS IoT FleetWise provides a vehicle modeling framework for you to model your vehicle and its sensors and actuators in the cloud. To enable the secure communication between your vehicle and the cloud, AWS IoT FleetWise also provides a reference implementation to help you develop Edge Agent software that you can install in your vehicle. You can define data collection schemes in the cloud and deploy them to your vehicle. The Edge Agent software running in your vehicle uses data collection schemes to control what data to collect and when to transfer it to the cloud.
 
-The following are the core concepts of AWS IoT FleetWise.<a name="service-core-concepts"></a>
+The following are the core concepts of AWS IoT FleetWise.
+
+<a name="service-core-concepts"></a>
 
 **Signal**  <a name="signal-definition"></a>
 Signals are fundamental structures that you define to contain vehicle data and its metadata. A signal can be an attribute, a branch, a sensor, or an actuator. For example, you can create a sensor to receive in-vehicle temperature values, and to store its metadata, including a sensor name, a data type, and a unit. For more information, see [Manage AWS IoT FleetWise signal catalogs](signal-catalogs.md).
