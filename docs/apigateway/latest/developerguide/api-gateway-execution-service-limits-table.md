@@ -39,7 +39,7 @@ For information about account-level quotas see [Amazon API Gateway quotas](limit
 | Usage plans per API key | 10 | [Yes](https://console.aws.amazon.com/servicequotas/home/services/apigateway/quotas/L-985EB478) | 
 | VPC links per account per Region | 20 | [Yes](https://console.aws.amazon.com/servicequotas/home/services/apigateway/quotas/L-A4C7274F) | 
 | API caching TTL | 300 seconds by default and configurable between 0 and 3600 by an API owner. | Not for the upper bound (3600) | 
-| Cached response size | 1048576 Bytes. Cache data encryption may increase the size of the item that is being cached. | No | 
+| Cached response size | 1048576 bytes (1 MB), applied to the compressed response. Cache data encryption might increase the cached size. | No | 
 | Integration timeout for Regional APIs | 50 milliseconds - 29 seconds for all integration types, including Lambda, Lambda proxy, HTTP, HTTP proxy, and AWS integrations. | [Yes \*](https://console.aws.amazon.com/servicequotas/home/services/apigateway/quotas/L-E5AE38E3) | 
 | Integration timeout for edge-optimized APIs | 50 milliseconds - 29 seconds for all integration types, including Lambda, Lambda proxy, HTTP, HTTP proxy, and AWS integrations. | No | 
 | Integration timeout for private APIs | 50 milliseconds - 29 seconds for all integration types, including Lambda, Lambda proxy, HTTP, HTTP proxy, and AWS integrations. | [Yes \*](https://console.aws.amazon.com/servicequotas/home/services/apigateway/quotas/L-E5AE38E3) | 

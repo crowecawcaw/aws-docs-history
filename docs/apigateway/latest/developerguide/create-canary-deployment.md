@@ -17,7 +17,9 @@ When creating a non-canary release deployment, you can specify a non-existing st
 ## Create a canary deployment using the API Gateway console
 <a name="create-canary-deployment-using-console"></a>
 
-To use the API Gateway console to create a canary release deployment, follow the instructions below:<a name="to-create-canary-release-on-new-deployment"></a>
+To use the API Gateway console to create a canary release deployment, follow the instructions below:
+
+<a name="to-create-canary-release-on-new-deployment"></a>
 
 **To create the initial canary release deployment**
 
@@ -43,7 +45,9 @@ To use the API Gateway console to create a canary release deployment, follow the
 
 1. To override existing stage variables, for **Canary override**, enter a new stage variable value.
 
-After the canary release is initialized on the deployment stage, you change the API and want to test the changes. You can redeploy the API to the same stage so that both the updated version and the base version are accessible through the same stage. The following steps describe how to do that. <a name="to-deploy-latest-api-to-canary-release"></a>
+After the canary release is initialized on the deployment stage, you change the API and want to test the changes. You can redeploy the API to the same stage so that both the updated version and the base version are accessible through the same stage. The following steps describe how to do that. 
+
+<a name="to-deploy-latest-api-to-canary-release"></a>
 
 **To deploy the latest API version to a canary**
 

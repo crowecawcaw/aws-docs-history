@@ -34,7 +34,7 @@ The following is an example of such a resource policy.
             "Effect": "Allow",
             "Principal": "*",
             "Action": "execute-api:Invoke",
-            "Resource": "arn:aws:execute-api:{{us-east-1}}:{{111111111111}}:{{api-id}}/",
+            "Resource": "arn:aws:execute-api:{{us-east-1}}:{{111111111111}}:{{api-id}}/*",
             "Condition": {
                 "IpAddress": {
                     "aws:SourceIp": ["{{192.0.2.0/24}}", "{{198.51.100.0/24}}" ]
@@ -71,7 +71,7 @@ The following example resource policy allows calls only from the VPC endpoint wh
             "Principal": "*",
             "Action": "execute-api:Invoke",
             "Resource": [
-                "arn:aws:execute-api:{{us-east-1}}:{{111111111111}}:{{api-id}}/"
+                "arn:aws:execute-api:{{us-east-1}}:{{111111111111}}:{{api-id}}/*"
             ],
             "Condition" : {
                 "StringNotEquals": {
@@ -113,7 +113,7 @@ The following is an example of a cross-account resource policy. Assuming the IAM
             "Principal": "*",
             "Action": "execute-api:Invoke",
             "Resource": [
-                "arn:aws:execute-api:us-east-1:{{111111111111}}:{{api-id}}/"
+                "arn:aws:execute-api:us-east-1:{{111111111111}}:{{api-id}}/*"
             ],
             "Condition" : {
                 "StringEquals": {
@@ -150,7 +150,7 @@ The following is an example of a resource policy that allows calls only from spe
             "Effect": "Allow",
             "Principal": "*",
             "Action": "execute-api:Invoke",
-            "Resource": "arn:aws:execute-api:{{us-east-1}}:{{111111111111}}:{{api-id}}/",
+            "Resource": "arn:aws:execute-api:{{us-east-1}}:{{111111111111}}:{{api-id}}/*",
             "Condition": {
                 "IpAddress": {
                     "aws:SourceIp": ["{{192.0.2.0/24}}", "{{198.51.100.0/24}}" ]

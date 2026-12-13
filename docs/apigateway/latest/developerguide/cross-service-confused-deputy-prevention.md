@@ -6,23 +6,25 @@ The confused deputy problem is a security issue where an entity that doesn't hav
 
 API Gateway and API Portal access resources in your account through service-linked roles (`AWSServiceRoleForAPIGateway` and `AWSServiceRoleForAPIPortal`). A service-linked role can be assumed only by its service principal, and only within the account that owns the role, so the `aws:SourceArn` and `aws:SourceAccount` condition keys aren't needed in its trust policy. You don't create these roles yourself.
 
-Where you do create a role for API Gateway to assume, such as an IAM role for a REST API integration or for CloudWatch logging, limit the trust policy with the `aws:SourceArn` and `aws:SourceAccount` global condition keys. The following example trust policy lets API Gateway assume a role only on behalf of a specific REST API in your account.
+When a resource-based policy lets API Gateway call one of your resources directly, such as a policy that allows API Gateway to invoke a Lambda function, API Gateway provides the `aws:SourceArn` condition key. Its value is an `execute-api` ARN in your API, such as the ARN of the method or route that made the call. Use it to limit the permission to your API. The following example policy statement lets API Gateway invoke a function only for requests to a specific API in your account.
 
 ```json
 {
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Principal": { "Service": "apigateway.amazonaws.com" },
-      "Action": "sts:AssumeRole",
-      "Condition": {
-        "StringEquals": { "aws:SourceAccount": "{{111122223333}}" },
-        "ArnLike": { "aws:SourceArn": "arn:aws:execute-api:us-east-1:{{111122223333}}:{{api-id}}/*" }
-      }
-    }
-  ]
+  "Effect": "Allow",
+  "Principal": { "Service": "apigateway.amazonaws.com" },
+  "Action": "lambda:InvokeFunction",
+  "Resource": "arn:aws:lambda:us-east-1:{{111122223333}}:function:{{my-function}}",
+  "Condition": {
+    "ArnLike": { "aws:SourceArn": "arn:aws:execute-api:us-east-1:{{111122223333}}:{{api-id}}/*" }
+  }
 }
 ```
+
+API Gateway doesn't provide the `aws:SourceArn` or `aws:SourceAccount` condition keys when it assumes an IAM role that you create in order to deliver logs to CloudWatch, call an integration, or invoke a Lambda authorizer. These roles are the CloudWatch logging role for your account, integration credentials, and Lambda authorizer credentials. Don't add conditions on these keys to the trust policy of these roles. If you do, API Gateway can't assume the role, and it stops delivering logs or fails the requests that use the role.
+
+To limit how these roles are used:
++ Use a separate role for each purpose, and grant each role only the permissions that its purpose needs.
++ Control who can create and update APIs, integrations, authorizers, and account settings, because these operations decide which role API Gateway uses.
++ For the CloudWatch logging role, API Gateway accepts only a role in your own account.
 
 For more information, see [The confused deputy problem](https://docs.aws.amazon.com/IAM/latest/UserGuide/confused-deputy.html) in the *IAM User Guide*.

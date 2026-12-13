@@ -45,9 +45,9 @@ There are two types of Lambda authorizers:
 
 **Request parameter-based Lambda authorizer (`REQUEST` authorizer)**  
 A `REQUEST` authorizer receives the caller's identity in a combination of headers, query string parameters, [`stageVariables`](api-gateway-mapping-template-reference.md#stagevariables-template-reference), and [`$context`](api-gateway-mapping-template-reference.md#context-variable-reference) variables. You can use a `REQUEST` authorizer to create fine-grained policies based on the information from multiple identity sources, such as the `$context.path` and `$context.httpMethod` context variables.  
-If you turn on authorization caching for a `REQUEST` authorizer, API Gateway verifies that all specified identity sources are present in the request. If a specified identify source is missing, null, or empty, API Gateway returns a `401 Unauthorized` HTTP response without calling the Lambda authorizer function. When multiple identity sources are defined, they are all used to derive the authorizer's cache key, with the order preserved. You can define a fine-grained cache key by using multiple identity sources.  
-If you change any of the cache key parts, and redeploy your API, the authorizer discards the cached policy document and generates a new one.  
-If you turn off authorization caching for a `REQUEST` authorizer, API Gateway directly passes the request to the Lambda function. 
+If you specify identity sources for a `REQUEST` authorizer, clients must include all of them in every request, whether or not authorization caching is turned on. If a specified identity source is missing, null, or empty, API Gateway returns a `401 Unauthorized` HTTP response without calling the Lambda authorizer function.  
+If you turn on authorization caching for a `REQUEST` authorizer, API Gateway uses the specified identity sources, in order, to derive the authorizer's cache key. You can define a fine-grained cache key by using multiple identity sources. If you change any of the cache key parts and redeploy your API, the authorizer discards the cached policy document and generates a new one.  
+If you turn off authorization caching and don't specify any identity sources, API Gateway passes every request to the Lambda function.
 
 **Token-based Lambda authorizer (`TOKEN` authorizer)**  
 A `TOKEN` authorizer receives the caller's identity in a bearer token, such as a JSON Web Token (JWT) or an OAuth token.  

@@ -9,7 +9,7 @@ When you enable caching for a stage, API Gateway caches responses from your endp
 **Note**  
 Caching is best-effort. You can use the `CacheHitCount` and `CacheMissCount` metrics in Amazon CloudWatch to monitor requests that API Gateway serves from the API cache.
 
-The maximum size of a response that can be cached is 1048576 bytes. Cache data encryption may increase the size of the response when it is being cached.
+The maximum size of a response that can be cached is 1048576 bytes (1 MB). API Gateway compresses a response before caching it and applies this limit to the compressed size. A response larger than 1 MB can still be cached if it compresses to 1 MB or less. Cache data encryption might increase the size of the response when it is being cached.
 
 This is a HIPAA Eligible Service. For more information about AWS, U.S. Health Insurance Portability and Accountability Act of 1996 (HIPAA), and using AWS services to process, store, and transmit protected health information (PHI), see [HIPAA Overview](https://aws.amazon.com/compliance/hipaa-compliance/).
 

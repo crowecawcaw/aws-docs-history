@@ -70,7 +70,9 @@ You can create it in the Lambda console or by using the AWS CLI. In this section
 arn:aws:lambda:us-east-1:123456789012:function:HelloWorld
 ```
 
-With the Lambda function set in the backend, proceed to set up the API.<a name="set-up-lambda-custom-integration-using-cli"></a>
+With the Lambda function set in the backend, proceed to set up the API.
+
+<a name="set-up-lambda-custom-integration-using-cli"></a>
 
 **To set up the Lambda custom integration using the AWS CLI**
 
