@@ -20,6 +20,7 @@
 +  Node.js 
 +  PHP 
 +  Python 
++  R 
 +  Ruby 
 +  Rust 
 
@@ -253,7 +254,7 @@ AWS_DEFAULT_REGION=$your_region \
 **Default scanner groups**  
  Each Amazon Inspector SBOM Generator subcommand applies the following default scanner groups automatically. 
 +  For the `directory` subcommand: binary, programming-language-packages, dockerfile scanner groups 
-+  For the `localhost` subcommand: os, programming-language-packages, extra-ecosystems scanner groups 
++  For the `localhost` subcommand: os, programming-language-packages, extra-ecosystems, localhost-only scanner groups 
 +  For the `container` subcommand: os, programming-language-packages, extra-ecosystems, dockerfile, binary scanner groups 
 
 **Special scanners**  
@@ -356,8 +357,57 @@ AWS_DEFAULT_REGION=$your_region \
 **Note**  
  This behavior is heuristic and may produce false positives. It only changes the operating-system component. 
 
+### Classify base image layers
+<a name="sbomgen-using-base-layer-classification"></a>
+
+ When you scan a container image, you can use the `--enable-base-layer-classification` argument to classify which of the image's layers were inherited from its base image. Sbomgen locates the boundary between inherited and added layers from the image history, using two independent signals: the base image's final `CMD` instruction, and the largest interval between layer creation times. 
+
+**Note**  
+ This argument is experimental, applies to container scans only, and is disabled by default. 
+
+ Sbomgen records the result as the following properties on the container component: 
++  `amazon:inspector:sbom_generator:image:base_layer_count` – The number of bottom-most layers inherited from the base image. Omitted when the confidence is `unknown`. 
++  `amazon:inspector:sbom_generator:image:base_layer_confidence` – How far `base_layer_count` can be trusted: 
+  +  `confirmed` – Both signals found the same boundary. 
+  +  `provisional` – Only one signal found a boundary, or the two signals disagree. When they disagree, the `CMD` instruction is used. 
+  +  `unknown` – No boundary was found, because the image history does not match its layers or because neither signal is present. For example, an image with no base `CMD` instruction whose timestamps were normalized by a reproducible build. 
++  `amazon:inspector:sbom_generator:image:base_layer_method` – The evidence that the classification used: `command_instruction,timestamp_interval`, `command_instruction`, `timestamp_interval`, or `none`. 
+
+ Treat any confidence other than `confirmed` as an inference. 
+
+**Example**  
+ The following example shows how to use the `--enable-base-layer-classification` argument. 
+
+```
+# classify which layers were inherited from the base image
+./inspector-sbomgen container --image image:tag \
+--outfile /tmp/sbom.json \
+--enable-base-layer-classification
+```
+
+### Report the layer that introduced each OS package
+<a name="sbomgen-using-os-package-introduced-layer"></a>
+
+ When you scan a container image with the `--layers` argument, each component's `amazon:inspector:sbom_generator:layer_diff_id` property identifies a layer of the image. By default, OS packages (rpm, deb, and apk) report the layer that holds the newest package database. To report the layer that first introduced each OS package instead, add the `--enable-os-package-introduced-layer` argument. Each binary package is attributed separately, including binary packages that share a source package. 
+
+**Note**  
+ This argument is experimental and disabled by default. It applies to container scans with the `--layers` argument only, and is ignored otherwise. 
+
+ Sbomgen reads the package database as it was in every layer, so scans take longer and use more memory and temporary disk space on images where many layers rewrite a large package database. A package database larger than `--max-file-size`, or a layer skipped by `--layer-max-pull-size`, can't be compared, so packages from it keep the default `layer_diff_id`. 
+
+**Example**  
+ The following example shows how to use the `--enable-os-package-introduced-layer` argument. 
+
+```
+# report the layer that first introduced each OS package
+./inspector-sbomgen container --image image:tag \
+--outfile /tmp/sbom.json \
+--layers \
+--enable-os-package-introduced-layer
+```
+
 ### Collect running process metadata
-<a name="w2aac41c13c25"></a>
+<a name="w2aac41c13c29"></a>
 
  When you scan a localhost, you can use the `--collect-processes` argument to tag components with metadata about the running processes that Sbomgen gathers from the host. This helps you correlate an inventoried component with the processes that are running from it. 
 
@@ -435,7 +485,7 @@ AWS_DEFAULT_REGION=$your_region \
 ```
 
 ### Disable progress indicator
-<a name="w2aac41c13c31"></a>
+<a name="w2aac41c13c35"></a>
 
  Sbomgen displays a spinning progress indicator that can result in excessive slash characters in CI/CD environments. 
 

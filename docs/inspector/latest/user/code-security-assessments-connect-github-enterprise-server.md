@@ -10,7 +10,7 @@
  For GitHub Enterprise Server, you can choose between public internet connectivity or secure private network connections using AWS CodeConnections. 
 
 ## Private network connectivity for GitHub Enterprise Server
-<a name="w2aac17c12c21b9"></a>
+<a name="w2aac17c12c23b9"></a>
 
  For organizations that host GitHub Enterprise Server in private networks, Amazon Inspector supports secure connections through VPC configurations or AWS CodeConnections. This approach allows you to scan your repositories without opening your firewalls to the entire AWS IP address range. 
 

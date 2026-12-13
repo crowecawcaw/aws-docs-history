@@ -165,6 +165,7 @@ The following process explains how Amazon Inspector uses EBS snapshots to collec
   + `ext3`
   + `ext4`
   + `xfs`
+  + `ntfs`
 +  The instance isn't excluded from scans through Amazon EC2 exclusion tags. 
 +  The number of volumes attached to the instance is less than 8 and have a combined size that's less than or equal to 1200 GB. 
 

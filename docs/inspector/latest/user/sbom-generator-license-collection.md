@@ -63,11 +63,14 @@
 | PHP | Composer package |  +  `composer.lock` <br />+  `/vendor/composer/installed.json`   | Programing language | 
 | Go | Go | LICENSE | Programing language | 
 | Python | Python/Egg/Wheel |  +   `.dist-info/METADATA`  <br />+   `.egg-info`  <br />+   `.egg-info/PKG-INFO`    | Programing language | 
+| R | CRAN/Bioconductor |  +  `DESCRIPTION` <br />+  `renv.lock`   | Programming language | 
 | Ruby | RubyGem | \*.gemspec | Programing language | 
 | Rust | crate | Cargo.toml | Programming language | 
 
+ For Node.js packages, the Amazon Inspector SBOM Generator reads licenses from the `license` field as an SPDX expression, the deprecated license object (`{"type": "MIT", "url": "..."}`), or a license array, and from the legacy `licenses` array. 
+
 ### License expression standardization
-<a name="w2aac41c31b7b7"></a>
+<a name="w2aac41c31b7b9"></a>
 
  The SPDX license expressions format provides accurate representation of licensing terms found in open source software. The Amazon Inspector SBOM Generator standardizes all license information into SPDX license expressions through rules described in this section. The rules provide consistency and compatibility across licensing information. 
 

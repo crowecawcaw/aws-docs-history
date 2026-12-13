@@ -14,7 +14,7 @@
  Amazon Inspector only scans and monitors your default branch. If you create a new default branch, Amazon Inspector scans and updates the new default branch. 
 
 ## Creating an integration between Amazon Inspector and GitLab Self-Managed
-<a name="w2aac17c12c23c11"></a>
+<a name="w2aac17c12c25c11"></a>
 
  The following procedure describes how to create a connection between Amazon Inspector and your code repository in GitLab Self-Managed. 
 

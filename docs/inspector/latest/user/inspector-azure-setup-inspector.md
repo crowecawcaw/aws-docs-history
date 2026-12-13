@@ -333,9 +333,9 @@ For more information about the Amazon Inspector VM Scanner agent, see [Amazon In
 
 Alternatively, you can manually install the Amazon Inspector VM Scanner agent. For manual installation at scale across many Azure VMs, use an Azure VM custom extension. For instructions, see [Amazon Inspector VM Scanner](inspector-vm-scanner.md).
 
-To exclude specific Azure VMs from scanning, apply the following tag to the VM:
-+ **Key:** `InspectorExclusion`
-+ **Value:** `true`
+To exclude specific Azure VMs from scanning, apply the following tag to the VM. The tag key isn't case sensitive.
++ **Key:** `AmazonInspectorVMExclusion`
++ **Value:** Any value
 
 **Adjusting the scope of a connector**
 

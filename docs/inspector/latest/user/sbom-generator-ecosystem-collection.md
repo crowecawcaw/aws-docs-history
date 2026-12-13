@@ -51,6 +51,7 @@
 |  PHP  |  PHP (version 8.1 and higher)  | 
 |  Redis  |  Redis (version 7.2 and higher)  | 
 | TabbyML | Tabby | 
+| Visual Studio Code extensions | Visual Studio Code<br />Visual Studio Code Insiders<br />VSCodium<br />Cursor<br />Windsurf<br />Kiro | 
 | WordPress | core<br />plugin<br />theme | 
 | Zed Industries | Zed | 
 
@@ -1511,6 +1512,7 @@ Sample PURL: pkg:generic/nodejs/node@24.11.1
 **Key features**
 +  Examines the `ollama` binary (or `ollama.exe` on Windows) to extract embedded version information. 
 +  Ollama is a Go binary with the version injected at build time via `-ldflags -X`, which appears in the binary's data section as a tilde-prefixed string (for example, `~0.21.0`). On Homebrew-built macOS binaries, the version may alternatively be present in the Go module build info as `ollama\tv<version>`. 
++  Detects Ollama 0.35 and later release binaries for Linux (amd64 and arm64), such as those installed by the Ollama install script. These binaries record the module version as `(devel)` and have no tilde before the version string, so the Amazon Inspector SBOM Generator identifies them by the `github.com/ollama/ollama` main module in the Go build info and reads the version from the binary's constant section. If more than one version candidate remains, no component is reported. 
 
 **Supported platforms**  
  The Amazon Inspector SBOM Generator scans for installations in common installation paths across platforms: 
@@ -1589,6 +1591,7 @@ pkg:ollama/gemma4@<hash>
 **Key features**
 +  Examines `sshd` binaries to extract embedded version information. 
 +  Looks for version strings in the binary executable `.rodata` section (for ELF binaries on Linux), `__cstring` section (for Mach-O binaries on macOS), or `.rdata` section (for PE binaries on Windows). 
++  Adds a `distro` qualifier to the package URL that names the operating system family (`linux`, `darwin`, or `windows`), so that advisories affecting a single platform can be matched. 
 
 **Example version string**  
  The following is an example of a version string embedded in an OpenSSH binary. 
@@ -1603,7 +1606,7 @@ OpenSSH_9.9p2
  The following is an example package URL for OpenSSH. 
 
 ```
-Sample PURL: pkg:generic/openssh/openssh@9.9p2
+Sample PURL: pkg:generic/openssh/openssh@9.9p2?distro=linux
 ```
 
 ## OpenSSL ecosystem collection
@@ -1780,8 +1783,45 @@ pkg:generic/redis/redis@7.2.6
 **Note**  
  Installations in non-default install prefixes require the `--path` argument. A build that lacks the expected version anchor yields no component. 
 
-## Windsurf ecosystem collection
+## Visual Studio Code extensions ecosystem collection
 <a name="w2aac41c27c77"></a>
+
+ The `vscode-extensions` scanner detects editor extensions installed in the Visual Studio Code family of editors. It belongs to the `localhost-only` scanner group, so it runs by default for localhost scans. For other scan types, add it with `--additional-scanners vscode-extensions`. 
+
+**Supported applications**
++  Visual Studio Code and Visual Studio Code Insiders 
++  VSCodium 
++  Cursor 
++  Windsurf 
++  Kiro 
+
+**Key features**
++  Reads each extension's `package.json` manifest for its publisher, name, and version. 
++  Skips extensions that the editor has marked as obsolete in the `.obsolete` file, and reports an extension installed in more than one editor once. 
++  Reads the editor's `extensions.json` file to add qualifiers to the package URL: `platform` for a platform-specific extension, and `repository_url=https://open-vsx.org` for an extension installed from Open VSX by VSCodium, Cursor, Windsurf, or Kiro. 
++  With the `--collect-licenses` argument, reports the license declared in the manifest. 
+
+**Supported platforms**  
+ Cross-platform. The Amazon Inspector SBOM Generator scans the `extensions` directory under the following editor directories in each user's home directory. On Windows, it also scans the SYSTEM profile. 
++  `.vscode` (Visual Studio Code) 
++  `.vscode-insiders` (Visual Studio Code Insiders) 
++  `.vscode-oss` (VSCodium) 
++  `.cursor` (Cursor) 
++  `.windsurf` and `.devin` (Windsurf) 
++  `.kiro` (Kiro) 
+
+**Scanner name**  
+ `vscode-extensions` 
+
+**Example PURL**  
+ The following is an example package URL for a Visual Studio Code extension. 
+
+```
+pkg:vscode-extension/eamodio/gitlens@19.4.0
+```
+
+## Windsurf ecosystem collection
+<a name="w2aac41c27c79"></a>
 
 **Supported applications**
 +  Windsurf (by Codeium) 
@@ -1808,7 +1848,7 @@ Sample PURL: pkg:generic/codeium/windsurf@1.10.5?distro=linux
 ```
 
 ## WordPress ecosystem collection
-<a name="w2aac41c27c79"></a>
+<a name="w2aac41c27c81"></a>
 
 **Supported components**
 +  WordPress core 
@@ -1898,7 +1938,7 @@ Sample PURL: pkg:generic/wordpress/theme/avada@1.0.0
 ```
 
 ## Zed ecosystem collection
-<a name="w2aac41c27c81"></a>
+<a name="w2aac41c27c83"></a>
 
 **Supported applications**
 +  Zed (by Zed Industries) 

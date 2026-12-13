@@ -6,6 +6,8 @@
 
  Code Security only imports up to 100,000 projects, and only the default branch for each repository is monitored. A project can be associated with a maximum of three default scan configurations. 
 
+ Code Security supports repositories that use the SHA-1 object format, and doesn't support repositories that use the SHA-256 object format. 
+
  Code Security only supports a maximum of 100 integrations per account. Code Security integrations have no concept of the delegated administrator account/member account relationship. 
 
  To avoid encountering restrictions, we recommend not using the same host for an integration more than once. 

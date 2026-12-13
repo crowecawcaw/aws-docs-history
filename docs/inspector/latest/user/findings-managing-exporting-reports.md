@@ -274,6 +274,7 @@ If a report includes data for all or many findings, it can take a long time to g
 
 <table>
 <tbody>
+  <tr><td>AWS Account Id</td><td>Severity</td><td>Fix Available</td><td>Finding Type</td><td>Title</td><td>Description</td><td>Finding ARN</td><td>First Seen</td><td>Last Seen</td><td>Last Updated</td><td>Resource ID</td><td>Container Image Tags</td><td>Region</td><td>Platform</td><td>Resource Tags</td><td>Affected Packages</td><td>Package Installed Version</td><td>Fixed in Version</td><td>Package Remediation</td><td>File Path</td><td>Network Paths</td><td>Age (Days)</td><td>Remediation</td><td>Inspector Score</td><td>Inspector Score Vector</td><td>Status</td><td>Vulnerability Id</td><td>Vendor</td><td>Vendor Severity</td><td>Vendor Advisory</td><td>Vendor Advisory Published</td><td>NVD CVSS3 Score</td><td>NVD CVSS3 Vector</td><td>NVD CVSS2 Score</td><td>NVD CVSS2 Vector</td><td>Vendor CVSS3 Score</td><td>Vendor CVSS3 Vector</td><td>Vendor CVSS2 Score</td><td>Vendor CVSS2 Vector</td><td>Resource Type</td><td>Ami</td><td>Resource Public Ipv4</td><td>Resource Private Ipv4</td><td>Resource Ipv6</td><td>Resource Vpc</td><td>Port Range</td><td>Exploit Available</td><td>Last Exploited At</td><td>Lambda Layers</td><td>Lambda Package Type</td><td>Lambda Last Updated At</td><td>Reference Urls</td></tr>
 </tbody>
 </table>
 

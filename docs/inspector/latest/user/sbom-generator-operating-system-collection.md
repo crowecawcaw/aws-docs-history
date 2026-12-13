@@ -309,6 +309,16 @@ ID=dhi
 ID_LIKE=debian
 ```
 
+ Some DHI images report the base distribution's `ID` instead, such as `ID=debian`, with a `NAME` that contains `Docker Hardened Images`, such as `Docker Hardened Images (Debian)`. The Amazon Inspector SBOM Generator also detects these images as DHI images from the `NAME` field. 
+
+**Example `/etc/os-release` file**  
+ The following is an example of an `/etc/os-release` file for a DHI image that reports the base distribution's `ID`. 
+
+```
+ID=debian
+NAME="Docker Hardened Images (Debian)"
+```
+
 ### Package namespace
 <a name="w2aac41c23c23b7"></a>
 
@@ -323,12 +333,15 @@ pkg:deb/dhi/<name>@<version>
 
 # Alpine-based DHI image
 pkg:apk/dhi/<name>@<version>
+
+# DHI image that reports ID=debian
+pkg:deb/dhi/bash@5.2.37-2%2Bdeb13u0%2Bdhi1?arch=amd64&distro=trixie
 ```
 
 ### Hardened-image markers
 <a name="w2aac41c23c23b9"></a>
 
- When the Amazon Inspector SBOM Generator detects `ID=dhi`, it annotates the image with hardened-image markers: 
+ When the Amazon Inspector SBOM Generator detects `ID=dhi`, or a `NAME` that contains `Docker Hardened Images`, it annotates the image with hardened-image markers: 
 +  The operating-system component name is annotated with `<base> (Docker Hardened Image)` – for example, `Debian GNU/Linux (Docker Hardened Image)`. 
 +  The container or operating-system component carries the `amazon:inspector:sbom_generator:hardened_image:vendor` property with a value of `Docker`. 
 
@@ -408,3 +421,54 @@ pkg:apk/cleanstart/<name>@<version>
 
  When the Amazon Inspector SBOM Generator detects `ID=clnstrt`, it annotates the image with hardened-image markers: 
 +  The container or operating-system component carries the `amazon:inspector:sbom_generator:hardened_image:vendor` property with a value of `CleanStart`. 
+
+## Ubuntu Chisel image package collection
+<a name="w2aac41c23c29"></a>
+
+ Chisel is Canonical's tool for building minimal Ubuntu container images from slices of Ubuntu packages, including Canonical's published rocks. These images have no dpkg database, so the Amazon Inspector SBOM Generator reads their packages from the Chisel manifest. 
+
+### Detection
+<a name="w2aac41c23c29b5"></a>
+
+ These images keep the stock Ubuntu `/etc/os-release` file (`ID=ubuntu`). The Amazon Inspector SBOM Generator identifies an image as a Chisel image when it has the `/var/lib/chisel/manifest.wall` manifest and no dpkg database (`/var/lib/dpkg/status` or `/var/lib/dpkg/status.d`). Images with a dpkg database are collected by the DPKG-based OS package collection. 
+
+**Note**  
+ Chisel image detection applies to container scans. 
+
+### Package namespace
+<a name="w2aac41c23c29b7"></a>
+
+ Packages keep the `ubuntu` namespace, with a Package URL of the form `pkg:deb/ubuntu/<name>@<version>`. 
+
+**Example PURL**  
+ The following is an example package URL for a package in a Chisel image. 
+
+```
+pkg:deb/ubuntu/base-files@14ubuntu6.3?arch=amd64&distro=resolute&epoch=0
+```
+
+### Hardened-image markers
+<a name="w2aac41c23c29b9"></a>
++  The container component carries the `amazon:inspector:sbom_generator:hardened_image:vendor` property with a value of `Canonical`. 
+
+## RapidFort curated images
+<a name="w2aac41c23c31"></a>
+
+ RapidFort Curated Images are hardened container images that keep their base distribution's `/etc/os-release` file and package database. 
+
+### Detection
+<a name="w2aac41c23c31b5"></a>
+
+ The Amazon Inspector SBOM Generator identifies a RapidFort curated image by the `/usr/share/rapidfort/curated.json` marker file. 
+
+**Note**  
+ RapidFort curated image detection applies to container scans. 
+
+### Package namespace
+<a name="w2aac41c23c31b7"></a>
+
+ Packages keep the base distribution's namespace. For example, packages in an Ubuntu-based image are reported as `pkg:deb/ubuntu/<name>@<version>`. 
+
+### Hardened-image markers
+<a name="w2aac41c23c31b9"></a>
++  The container component carries the `amazon:inspector:sbom_generator:hardened_image:vendor` property with a value of `RapidFort`. 

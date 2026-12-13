@@ -62,6 +62,13 @@ golang.org/x/crypto v0.0.0-20210616213533-5cf6c0f8e123/go.mod h1:K5Dkpb0Q4ewZW/E
 +  Collects dependencies embedded within the binary 
 +  Detects and extracts the Go toolchain version used for compiling the binary. 
 
+ The Amazon Inspector SBOM Generator selects candidate binaries by file name and permissions, and then reads the executable header and embedded build information of each candidate. A file is a candidate when it meets one of the following conditions: 
++  The file name has no extension, and the file has executable permissions, such as `app`. 
++  The file name ends in `.exe`, `.dll`, or `.dylib`, such as `app.exe`. 
++  The file name ends in `.so`, or contains `.so.` followed by a version, such as `libexample.so` or `libexample.so.1.2`. 
+
+ The file extension is everything after the last period (.) in the file name. For example, `app.bin`, `app-v1.2.3`, and `golang.org_x_time_rate` have the extensions `.bin`, `.3`, and `.org_x_time_rate`. To scan binaries with names like these, rename them without an extension, such as `app`, and give them executable permissions. 
+
 ### GOMODCACHE
 <a name="w2aac41c25b5b9"></a>
 
@@ -840,8 +847,93 @@ Home-page: https://palletsprojects.com/p/flask/
 **Note**  
  This file produces an output that contains a package URL. This URL can be used to specify information about software packages when generating a software bill of materials and can be included in the [ScanSbom](https://docs.aws.amazon.com/inspector/v2/APIReference/API_inspector-scan_ScanSbom.html) API. For more information, see [package-url](https://github.com/package-url/purl-spec) on the GitHub Website. 
 
-## Ruby dependency scanning
+## R dependency scanning
 <a name="w2aac41c25c17"></a>
+
+
+| Programming language | Package manager | Supported artifacts | Toolchaing support | Development dependencies | Transitive dependencies | Private flag | Recursively | 
+| --- | --- | --- | --- | --- | --- | --- | --- | 
+| R | `CRAN`<br />`Bioconductor`<br />`renv` | `DESCRIPTION`<br />`renv.lock` | N/A<br />N/A | N/A<br />N/A | N/A<br />Yes | N/A<br />N/A | Yes<br />Yes | 
+
+### DESCRIPTION
+<a name="w2aac41c25c17b5"></a>
+
+ Every installed R package, and the R engine itself, has a `DESCRIPTION` file that records its name, version, and the repository it was installed from. The Amazon Inspector SBOM Generator parses these files to identify the R engine and its installed packages. 
+
+**Key features**
++  Reports the R engine, identified by the `DESCRIPTION` file of its `base` package, as `pkg:generic/r-project/r@{{version}}`. On localhost, container, and volume scans, the package URL also has a `distro` qualifier that names the platform. The other packages bundled with the engine are not reported separately. 
++  Reports a package as `pkg:cran` when its `Repository` field is `CRAN`, `RSPM`, or `PPM` (Posit Package Manager), and as `pkg:bioconductor` when the field names Bioconductor. 
++  Packages installed from GitHub or other sources that are neither CRAN nor Bioconductor are not reported. 
++  With the `--collect-licenses` argument, reports the license from the `License` field. 
+
+ On localhost scans, the Amazon Inspector SBOM Generator looks for R libraries in the following locations: 
+
+**Linux**
++  `/usr/lib/R/library`, `/usr/lib/R/site-library`, `/usr/lib64/R/library`, `/usr/lib64/R/site-library`, `/usr/share/R/library`, `/usr/local/lib/R/library`, and `/usr/local/lib/R/site-library` 
++  `~/R` in each user's home directory 
+
+**macOS**
++  `/Library/Frameworks/R.framework/Versions` and `/usr/local/lib/R` 
++  `~/Library/R` in each user's home directory 
+
+**Windows**
++  `C:\Program Files\R` 
+
+**Example `DESCRIPTION` file**  
+ The following is an example of a `DESCRIPTION` file. 
+
+```
+Package: jsonlite
+Version: 1.8.9
+Title: A Simple and Robust JSON Parser and Generator for R
+License: MIT + file LICENSE
+Repository: RSPM
+```
+
+**Example PURL**  
+ The following are example package URLs for the R engine, a CRAN package, and a Bioconductor package. 
+
+```
+pkg:generic/r-project/r@4.6.1?distro=linux
+pkg:cran/jsonlite@1.8.9
+pkg:bioconductor/Biostrings@2.80.2
+```
+
+### renv.lock
+<a name="w2aac41c25c17b7"></a>
+
+ The `renv.lock` file records the packages and versions of an R project that uses renv. 
+
+**Key features**
++  Reports each package in the `Packages` object as `pkg:cran` or `pkg:bioconductor`, from its `Source` and `Repository` fields. 
++  Packages from other sources, such as GitHub, are not reported. 
+
+**Example `renv.lock` file**  
+ The following is an example of a `renv.lock` file. 
+
+```
+{
+  "R": {
+    "Version": "4.6.1"
+  },
+  "Packages": {
+    "cli": {
+      "Package": "cli",
+      "Version": "3.6.6",
+      "Source": "Repository",
+      "Repository": "CRAN"
+    },
+    "Biostrings": {
+      "Package": "Biostrings",
+      "Version": "2.80.2",
+      "Source": "Bioconductor"
+    }
+  }
+}
+```
+
+## Ruby dependency scanning
+<a name="w2aac41c25c19"></a>
 
 
 | Programming language | Package manager | Supported artifacts | Toolchaing support | Development dependencies | Transitive dependencies | Private flag | Recursively | 
@@ -849,7 +941,7 @@ Home-page: https://palletsprojects.com/p/flask/
 | Ruby | Bundler | `Gemfile.lock`<br />`.gemspec`<br />`globall installed Gems` | N/A<br />N/A<br />N/A | N/A<br />N/A<br />N/A | Yes<br />N/A<br />N/A | N/A<br />N/A<br />N/A | Yes<br />Yes<br />Yes | 
 
 ### Gemfile.lock
-<a name="w2aac41c25c17b5"></a>
+<a name="w2aac41c25c19b5"></a>
 
  The `Gemfile.lock` file locks exact versions of all dependencies to make sure the same versions are used in every environment. 
 
@@ -877,7 +969,7 @@ nokogiri (1.16.6-aarch64-linux)
  This file produces an output that contains a package URL. This URL can be used to specify information about software packages when generating a software bill of materials and can be included in the [ScanSbom](https://docs.aws.amazon.com/inspector/v2/APIReference/API_inspector-scan_ScanSbom.html) API. For more information, see [package-url](https://github.com/package-url/purl-spec) on the GitHub Website. 
 
 ### .gemspec
-<a name="w2aac41c25c17b7"></a>
+<a name="w2aac41c25c19b7"></a>
 
  The `.gemspec` file is a RubyGem file containing metadata about a gem. The Amazon Inspector SBOM Generator parses this file to collect detailed information about a gem. 
 
@@ -918,7 +1010,7 @@ s.version     = &foo.bar.version
  This file produces an output that contains a package URL. This URL can be used to specify information about software packages when generating a software bill of materials and can be included in the [ScanSbom](https://docs.aws.amazon.com/inspector/v2/APIReference/API_inspector-scan_ScanSbom.html) API. For more information, see [package-url](https://github.com/package-url/purl-spec) on the GitHub Website. 
 
 ### Globally installed gems
-<a name="w2aac41c25c17b9"></a>
+<a name="w2aac41c25c19b9"></a>
 
  The Amazon Inspector SBOM Generator supports scanning globally installed gems, which are located in standard directories, such as `/usr/local/lib/ruby/gems/<ruby_version>/gems/` in Amazon EC2/Amazon ECR and `ruby/gems/<ruby_version>/gems/` in Lambda. This makes sure all globally installed dependencies are identified and cataloged. 
 
@@ -941,7 +1033,7 @@ s.version     = &foo.bar.version
  This structure produces an output that contains a package URL. This URL can be used to specify information about software packages when generating a software bill of materials and can be included in the [ScanSbom](https://docs.aws.amazon.com/inspector/v2/APIReference/API_inspector-scan_ScanSbom.html) API. For more information, see [package-url](https://github.com/package-url/purl-spec) on the GitHub Website. 
 
 ## Rust dependency scanning
-<a name="w2aac41c25c19"></a>
+<a name="w2aac41c25c21"></a>
 
 
 | Programming language | Package manager | Supported artifacts | Toolchain support | Development dependencies | Transitive dependencies | Private flag | Recursively | 
@@ -949,7 +1041,7 @@ s.version     = &foo.bar.version
 | Rust | Cargo.toml | `Cargo.toml`<br />`Cargo.lock`<br /> `Rust binary (built with cargo-auditable)` | N/A<br />N/A<br />Yes | N/A<br />N/A<br />N/A | N/A<br />Yes<br />N/A | N/A<br />N/A<br />N/A | Yes<br />Yes<br />Yes | 
 
 ### Cargo.toml
-<a name="w2aac41c25c19b5"></a>
+<a name="w2aac41c25c21b5"></a>
 
  The `Cargo.toml` file is the manifest file for Rust projects. 
 
@@ -980,7 +1072,7 @@ repository = "alexcrichton/wait-timeout"
  This file produces an output that contains a package URL. This URL can be used to specify information about software packages when generating a software bill of materials and can be included in the [ScanSbom](https://docs.aws.amazon.com/inspector/v2/APIReference/API_inspector-scan_ScanSbom.html) API. For more information, see [package-url](https://github.com/package-url/purl-spec) on the GitHub Website. 
 
 ### Cargo.lock
-<a name="w2aac41c25c19b7"></a>
+<a name="w2aac41c25c21b7"></a>
 
  The `Cargo.lock` file locks dependency versions to make sure the same versions are used whenever a project is built. 
 
@@ -1008,7 +1100,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
  This file produces an output that contains a package URL. This URL can be used to specify information about software packages when generating a software bill of materials and can be included in the [ScanSbom](https://docs.aws.amazon.com/inspector/v2/APIReference/API_inspector-scan_ScanSbom.html) API. For more information, see [package-url](https://github.com/package-url/purl-spec) on the GitHub Website. 
 
 ### Rust binaries with cargo-auditable
-<a name="w2aac41c25c19b9"></a>
+<a name="w2aac41c25c21b9"></a>
 
  The Amazon Inspector SBOM Generator collects dependencies from Rust binaries built with the `cargo-auditable` library. This provides additional dependency information by enabling dependency extraction from compiled binaries. 
 
@@ -1020,7 +1112,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
  This file produces an output that contains a package URL. This URL can be used to specify information about software packages when generating a software bill of materials and can be included in the [ScanSbom](https://docs.aws.amazon.com/inspector/v2/APIReference/API_inspector-scan_ScanSbom.html) API. For more information, see [package-url](https://github.com/package-url/purl-spec) on the GitHub Website. 
 
 ## Swift dependency scanning
-<a name="w2aac41c25c21"></a>
+<a name="w2aac41c25c23"></a>
 
 
 | Programming language | Package manager | Supported artifacts | Toolchain support | Development dependencies | Transitive dependencies | Private flag | Recursively | 
@@ -1028,7 +1120,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 | Swift | Swift Package Manager | `Package.resolved (v1, v2, and v3)` | N/A | N/A | N/A | N/A | Yes | 
 
 ### Package.resolved
-<a name="w2aac41c25c21b5"></a>
+<a name="w2aac41c25c23b5"></a>
 
  The `Package.resolved` file is generated by Swift Package Manager to lock exact versions of dependencies for a Swift project. The Amazon Inspector SBOM Generator parses this file to collect dependency names, versions, and source repository information. Schema versions 1, 2, and 3 of the `Package.resolved` format are supported. 
 
@@ -1112,17 +1204,17 @@ pkg:swift/github.com/Alamofire/Alamofire@5.8.1
  Each of these files produces an output that contains a package URL. This URL can be used to specify information about software packages when generating a software bill of materials and can be included in the [ScanSbom](https://docs.aws.amazon.com/inspector/v2/APIReference/API_inspector-scan_ScanSbom.html) API. For more information, see [package-url](https://github.com/package-url/purl-spec) on the GitHub Website. 
 
 ## Unsupported artifacts
-<a name="w2aac41c25c23"></a>
+<a name="w2aac41c25c25"></a>
 
  This section describes unsupported artifacts. 
 
 ### Java
-<a name="w2aac41c25c23b5"></a>
+<a name="w2aac41c25c25b5"></a>
 
  The Amazon Inspector SBOM Generator generator only supports vulnerability detection for dependencies sourced from [the mainstream Maven repository](https://repo1.maven.org/maven2). Private or custom Maven repositories, such as Red Hat Maven and Jenkins, aren't supported. For accurate vulnerability detection, make sure Java dependencies are pulled from the mainstream Maven repository. Dependencies from other repositories won't be covered in vulnerability scans. 
 
 ### JavaScript
-<a name="w2aac41c25c23b7"></a>
+<a name="w2aac41c25c25b7"></a>
 
 **esbuild bundles**  
  For esbuild minified bundles, the Amazon Inspector SBOM Generator doesn't support dependency scanning for projects using esbuild. Source maps generated by esbuild don't include sufficient metadata(dependency names and versions) required for accurate Sbomgen generation. For reliable results, scan the original project files, such as the `node_modules/directory` and `package-lock.json`, prior to the bundling process. 
@@ -1131,19 +1223,23 @@ pkg:swift/github.com/Alamofire/Alamofire@5.8.1
  The Amazon Inspector SBOM Generator doesn't support scanning the root-level package.json file for dependency information. This file only specifies package names and version ranges, but doesn't include fully resolved package versions. For accurate scanning results, use `package.json` or other lock files, such as `yarn.lock` and `pnpm.lock`, that include resolved versions. 
 
 ### Dotnet
-<a name="w2aac41c25c23b9"></a>
+<a name="w2aac41c25c25b9"></a>
 
  When using floating versions or version ranges in `PackageReference`, it becomes more challenging to determine the exact package version used in a project without performing package resolution. Floating versions and version ranges allow developers to specify a range of acceptable package versions rather than a fixed version. 
 
 ### Go binaries
-<a name="w2aac41c25c23c11"></a>
+<a name="w2aac41c25c25c11"></a>
 
  The Amazon Inspector SBOM Generator doesn't scan Go binaries that are built with build flags configured to exclude the build ID. These build flags prevent Amazon Inspector SBOM Generator from accurately mapping the binary to its original source. Unclear Go binaries aren't supported due to the inability to extract package information. For accurate dependency scanning, make sure that Go binaries are built with default settings, including the build ID. 
 
+ For accurate dependency scanning, also make sure that Go binaries are named as described in the Go Binaries section, such as an executable file with no extension (`app`) or a file ending in `.exe`. 
+
 ### Rust binaries
-<a name="w2aac41c25c23c13"></a>
+<a name="w2aac41c25c25c13"></a>
 
  The Amazon Inspector SBOM Generator only scans Rust binaries if the binaries are built using [the cargo-auditable library](https://github.com/rust-secure-code/cargo-auditable). Rust binaries not utilizing this library lack necessary metadata for accurate dependency extraction. The Amazon Inspector SBOM Generator extract the compiled Rust toolchain version starting from Rust 1.7.3, but only for binaries in a Linux environment. For comprehensive scanning, build Rust binaries on Linux using cargo-auditable. 
+
+ Rust binaries are identified by the same file name and permission conditions as Go binaries, such as an executable file with no extension (`app`) or a file ending in `.exe`. 
 
 **Note**  
  Vulnerability detection for the Rust toolchain itself isn't supported, even if the toolchain version is extracted. 
