@@ -125,6 +125,8 @@ If you will use many different buckets to work with your bulk operations metadat
 }
 ```
 
-------<a name="bulk-operations-troubleshooting"></a>
+------
+
+<a name="bulk-operations-troubleshooting"></a>
 
 For information about troubleshooting import and export operations, see [Troubleshoot bulk import and export](troubleshooting-bulk.md).

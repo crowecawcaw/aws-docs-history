@@ -60,7 +60,9 @@ When adding users or administrators to the portal, avoid creating IAM policies t
 ## SiteWise Monitor concepts
 <a name="monitor-concepts"></a>
 
-To use SiteWise Monitor, you should be familiar with the following concepts:<a name="monitor-concepts-list"></a>
+To use SiteWise Monitor, you should be familiar with the following concepts:
+
+<a name="monitor-concepts-list"></a>
 
 **Portal**  <a name="monitor-concept-portal"></a>
 An AWS IoT SiteWise Monitor portal is a web application that you can use to visualize and share your AWS IoT SiteWise data. A portal has one or more administrators and contains zero or more projects.

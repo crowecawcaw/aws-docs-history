@@ -11,7 +11,7 @@
 | --- | --- | --- | 
 | `LENGTH` |  LENGTH (string)  | Returns the length of the string. | 
 | `CONCAT` |  CONCAT (string, string)  | Concatenates arguments in a string. | 
-| `SUBSTR` |  +  SUBSTR (string, start) <br />+  SUBSTR (string, start, length) <br />+  SUBSTR (string, regexp)   | Returns one of the following:+  Returns the substring of the input string starting the specified location and optionally having the specified length. <br />+  Returns the first substring of the input string matching the specified regular expression. <br />Uses 1-based indexing for start parameter. | 
+| `SUBSTR` |  +  SUBSTR (string, start) <br />+  SUBSTR (string, start, length) <br />+  SUBSTR (string, regexp)   | Returns one of the following:<br />+  Returns the substring of the input string starting the specified location and optionally having the specified length. <br />+  Returns the first substring of the input string matching the specified regular expression. <br />Uses 1-based indexing for start parameter. | 
 | `UPPER` |  UPPER (string)  | Converts the characters in the input string to uppercase. | 
 | `LOWER` |  LOWER (string)  | Converts the characters in the input string to lowercase. | 
 | `TRIM` |  TRIM (string)  | Removes any space characters from the beginning, end, or both sides of string. | 

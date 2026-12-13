@@ -10,7 +10,7 @@
 | `TO_DATE` |  +  TO\_DATE (integer) <br />+  TO\_DATE (expression, format)   |  +  Converts an epoch millisecond integer into a date value. <br />+  Converts a character string representation into a date value.   | 
 | `TO_TIMESTAMP` |  +  TO\_TIMESTAMP (double) <br />+  TO\_TIMESTAMP (string, format)   |  +  Converts an epoch second integer into a timestamp data type. <br />+  Converts a string representation of a date and time into a timestamp data type.   | 
 | `TO_TIME` |  +  TO\_TIME (int) <br />+  TO\_TIME (string, format)   |  +  Converts an epoch millisecond integer into a time value. <br />+  Converts a character string representation into a time value.   | 
-| `CAST` | CAST (<expression> AS <data type>) | Converts an entity, or expression that evaluates to a single value, from one type to another.<br />Supported data types are:+  BOOLEAN <br />+  INTEGER <br />+  INT <br />+  TIMESTAMP <br />+  DATE <br />+  CHAR <br />+  CHARACTER <br />+  STRING  | 
+| `CAST` | CAST (<expression> AS <data type>) | Converts an entity, or expression that evaluates to a single value, from one type to another.<br />Supported data types are:<br />+  BOOLEAN <br />+  INTEGER <br />+  INT <br />+  TIMESTAMP <br />+  DATE <br />+  CHAR <br />+  CHARACTER <br />+  STRING  | 
 
 **Example of a SQL query using the listed functions:**  
 

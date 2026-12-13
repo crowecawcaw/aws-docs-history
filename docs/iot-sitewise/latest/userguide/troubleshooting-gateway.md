@@ -208,7 +208,7 @@ If you encounter issues during the proxy configuration process, consider the fol
 To troubleshoot the AWS IoT SiteWise Edge application on your Siemens Industrial Edge device, you can access the logs for the application through the Siemens Industrial Edge Management or Siemens Industrial Edge Device (IED) portals. For more information, see [Downloading Logs](https://docs.eu1.edge.siemens.cloud/build_a_device/device_building/concepts/howto-download-edge-device-logs.html) in the Siemens documentation.
 
 ### My data doesn't display in AWS IoT SiteWise
-<a name="w2aac53b7c19b7"></a>
+<a name="w2aac51b7c19b7"></a>
 + Ensure that there are no issues with your Databus users and that the checkmark icon for the **Databus\_Configuration** is green rather than gray.
 + You may not be running Siemens Industrial Edge Management on a version that contains Secure Storage. Upgrade your version of Siemens OS. For more information, see [Siemens Secure Storage and the AWS IoT SiteWise Edge application](sitewise-edge-on-siemens.md#sa-secure-storage).
 

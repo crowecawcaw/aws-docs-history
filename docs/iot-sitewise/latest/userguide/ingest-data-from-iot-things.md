@@ -871,7 +871,9 @@ You have completed this tutorial. If you want to explore live visualizations of 
 **Note**  
 The resources created in this tutorial are required for the [Integrate data into SiteWise Edge](integrate_sitewise_edge_mqtt.md) tutorial. Do not clean up the resources in this step if you plan on completing it.
 
-After you complete the tutorial about ingesting data from AWS IoT things, clean up your resources to avoid incurring additional charges.<a name="rule-tutorial-delete-assets"></a>
+After you complete the tutorial about ingesting data from AWS IoT things, clean up your resources to avoid incurring additional charges.
+
+<a name="rule-tutorial-delete-assets"></a>
 
 **To delete hierarchical assets in AWS IoT SiteWise**
 

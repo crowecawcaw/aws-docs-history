@@ -12,7 +12,7 @@ AWS IoT SiteWise supports the following logical operators.
 | `NOT` | `NOT` expression | `TRUE` if an expression is false, and `FALSE` if an expression is true | 
 | `IN` | x `IN` expression | `TRUE` if value in expression | 
 | `BETWEEN` | `BETWEEN` a `AND` b | `TRUE` if value between upper and lower limit, and includes both limits | 
-| `LIKE` | `LIKE` pattern | `TRUE` if value is in pattern<br />`LIKE` supports wildcards. See below for examples:+ `%` substitutes one or more characters in a string.<br />+ `_` substitutes one character in a string.<br />+ `ESCAPE` is used with a character to designate an escape character in the LIKE pattern. | 
+| `LIKE` | `LIKE` pattern | `TRUE` if value is in pattern<br />`LIKE` supports wildcards. See below for examples:<br />+ `%` substitutes one or more characters in a string.<br />+ `_` substitutes one character in a string.<br />+ `ESCAPE` is used with a character to designate an escape character in the LIKE pattern. | 
 
 Examples of all logical operators:
 
