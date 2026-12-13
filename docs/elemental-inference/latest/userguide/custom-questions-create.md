@@ -7,7 +7,7 @@ To create a question set, use the `create-question-set` command. Specify a name,
 The following AWS CLI command creates a question set for a tennis broadcast. It has questions of all three types.
 
 ```
-aws elemental-inference create-question-set \
+aws elementalinference create-question-set \
   --name "tennis-questions" \
   --yes-no '[
     { "name": "scoreboard_visible", "question": "Is a scoreboard graphic visible on screen?" },
@@ -47,7 +47,7 @@ The response describes `DRAFT`. The `latestVersion` field is absent, because you
   "id": "abcd1234efgh5678ijk",
   "name": "tennis-questions",
   "version": "DRAFT",
-  "sha256": "d15b97b10e14b8861eaef70a7eb0c7741daef8e83bd8f7e9b117a8a34b6cc1bb",
+  "sha256": "4efd8011403d556e6bf8143d5300a6323a453af5a49bc364b40b03c91f776db1",
   "yesNo": [
     { "name": "scoreboard_visible", "question": "Is a scoreboard graphic visible on screen?" },
     { "name": "player_close_up", "question": "Is this a close-up of a player?" }
@@ -74,14 +74,22 @@ The response describes `DRAFT`. The `latestVersion` field is absent, because you
       ]
     }
   ],
-  "references": []
+  "references": [],
+  "tags": {}
 }
 ```
 
-To view a question set later, use the `get-question-set` command. By default, it returns `DRAFT`. To view a published version, add `--question-set-version` with the version number. The response contains the name and questions as they were in that version, plus its description, `sha256` value, and references. It also contains the `latestVersion` of the question set.
+To view a question set later, use the `get-question-set` command. By default, it returns `DRAFT`. In the following command, replace {{question-set-id}} with the `id` value from the `create-question-set` response.
 
 ```
-aws elemental-inference get-question-set \
-  --id abcd1234efgh5678ijk \
+aws elementalinference get-question-set \
+  --id <{{question-set-id}}>
+```
+
+To view a published version, add `--question-set-version` with the version number. You can view a version only after you publish it, as described in [Publishing a question set version](custom-questions-publish.md). The response contains the name and questions as they were in that version, plus its description, `sha256` value, and references. It also contains the `latestVersion` of the question set. For example, after you publish version 1, the following command returns it.
+
+```
+aws elementalinference get-question-set \
+  --id <{{question-set-id}}> \
   --question-set-version 1
 ```

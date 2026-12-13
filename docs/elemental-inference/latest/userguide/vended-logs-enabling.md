@@ -50,17 +50,18 @@ Elemental Inference supports the following log type:
 
 **To enable logging using the console**
 
-1. Open the [Elemental Inference console](https://console.aws.amazon.com/elemental-inference/).
+1. Open the Elemental Inference console at [https://console.aws.amazon.com/elemental-inference/](https://console.aws.amazon.com/elemental-inference/). In the Region selector, choose the AWS Region where the feed is.
 
 1. Create a feed, or open the details page of an existing feed. For instructions on creating a feed, see [Step A: Create the feed in Elemental Inference](create-feed.md). For instructions on working with an existing feed, see [Work with existing Elemental Inference feeds](elemental-inference-modify-delete.md).
 
 1. On the feed details page, choose the **Log delivery** tab. Add a log delivery, and set the following:
    + The logging destination: CloudWatch Logs, Amazon S3, or Firehose.
+   + The log type: `APPLICATION_LOGS`.
    + The destination resource: a log group for CloudWatch Logs, a bucket for Amazon S3, or a stream for Firehose.
 
 1. Verify that the log delivery appears under the **Log delivery** tab on the feed details page.
 
-After delivery is active, you can view recent feed logs on the **Monitoring** tab of the feed details page. For more information, see [Monitoring tab](monitoring-inference-via-console.md#monitor-console-monitoring-tab).
+When the feed is active or archived, the **Monitoring** tab of the feed details page shows a **Recent logs** panel. While the feed is AVAILABLE, the tab doesn't show the panel, even if the feed has a log delivery to CloudWatch Logs. For more information, see [Monitoring tab](monitoring-inference-via-console.md#monitor-console-monitoring-tab).
 
 **Note**  
 To view recent feed logs in the console, you must set up at least one log delivery to CloudWatch Logs.
@@ -90,4 +91,8 @@ In CloudWatch Logs, you create three elements to represent the pieces of log del
 
 1. Call [CreateDelivery](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_CreateDelivery.html) to link the delivery source to the delivery destination.
 
-1. To confirm that delivery is set up, call [ListDeliveries](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_ListDeliveries.html) and verify that your delivery appears in the results.
+1. To confirm that delivery is set up, call [DescribeDeliveries](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_DescribeDeliveries.html) and verify that your delivery appears in the results. For example, the following AWS CLI command lists the deliveries of the delivery source that you created in step 2:
+
+   ```
+   aws logs describe-deliveries --delivery-source-names {{my-feed-delivery-source}}
+   ```

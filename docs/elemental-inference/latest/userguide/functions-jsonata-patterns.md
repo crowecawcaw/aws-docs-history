@@ -34,17 +34,19 @@ $join(media.clip.events.(keyword & ": " & description), "\n")
 ## Example – Extracting a structured answer
 <a name="functions-jsonata-patterns-extract"></a>
 
-Ask the model for JSON in the request expression, then parse it in the response expression so that the stored value is data.
+Ask the model for a bare JSON object in the request expression, then parse its text in the response expression so that the stored value is data. The following request fragment is a text content block for an Anthropic Claude model, so it has a `type` of `text`. Place it in the `content` array of a message in the request body.
 
 ```
 /* in the request expression */
-{ "text": "Answer as JSON with keys sentiment and reason. Transcript: " & media.transcript }
+{ "type": "text", "text": "Reply with only a JSON object with keys sentiment and reason, not wrapped in a code block. Transcript: " & media.transcript }
 ```
 
 ```
 /* in the response expression */
 $parse(content[type = "text"][0].text)
 ```
+
+`$parse()` succeeds when the model's text is a bare JSON value. A reply that wraps the JSON in a Markdown code block, or that puts other text before it, isn't valid JSON, so `$parse()` fails and the window stores no result. Asking for a bare JSON object, as this example does, doesn't guarantee one. For more information, see [Example – Classify each scene against your own taxonomy](functions-examples-taxonomy.md).
 
 ## Example – Guarding a response expression
 <a name="functions-jsonata-patterns-defensive"></a>

@@ -2,22 +2,22 @@
 
 # Attaching a function using the CLI
 
-The `outputs` array that you send to `update-feed` replaces the feed's existing outputs. Call `get-feed` first, and resend every output that you want to keep.
+The `outputs` array that you send to `update-feed` replaces the feed's existing outputs. Call `get-feed` first, and resend every output that you want to keep. `update-feed` also replaces the feed's access role: if the feed has an `accessRoleArn` that you want to keep, resend it with `--access-role-arn`.
 
 In the following commands, replace `{{us-west-2}}` with your AWS Region, `{{feed-id}}` with the ID of your feed, `{{my-feed}}` with the name of your feed, `{{111122223333}}` with your AWS account ID, `{{ElementalInferenceFeedAccessRole}}` with the name of your access role, and `{{function-id}}` with the ID of your function.
 
 1. Get the current configuration of the feed.
 
    ```
-   aws elemental-inference get-feed \
+   aws elementalinference get-feed \
      --region {{us-west-2}} \
      --id {{feed-id}}
    ```
 
-1. Resend the feed with your function output added, and with the access role. In the following example, `medialive-clipping` is an existing output that must be preserved, and `play-description` is the new function output.
+1. Resend the feed with your function output added. If a function output on the feed invokes a model, specify the access role with `--access-role-arn`. In the following example, `medialive-clipping` is an existing output that must be preserved, and `play-description` is the new function output, which invokes a model.
 
    ```
-   aws elemental-inference update-feed \
+   aws elementalinference update-feed \
      --region {{us-west-2}} \
      --id {{feed-id}} \
      --name {{my-feed}} \

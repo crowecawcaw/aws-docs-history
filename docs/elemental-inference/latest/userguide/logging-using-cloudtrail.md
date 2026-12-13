@@ -59,7 +59,7 @@ The following example shows a CloudTrail log entry. The example shows the entry 
   "eventName": "CreateFeed",
   "awsRegion": "us-west-2",
   "sourceIPAddress": "203.0.113.33",
-  "userAgent": "aws-cli/2.32.22 md/awscrt#0.29.1 ua/2.1 os/linux#6.1.159-182.297.amzn2023.x86_64 md/arch#x86_64 lang/python#3.9.25 md/pyimpl#CPython cfg/retry-mode#standard md/installer#source md/distrib#amzn.2023 md/prompt#off md/command#elemental-inference.create-feed",
+  "userAgent": "aws-cli/2.32.22 md/awscrt#0.29.1 ua/2.1 os/linux#6.1.159-182.297.amzn2023.x86_64 md/arch#x86_64 lang/python#3.9.25 md/pyimpl#CPython cfg/retry-mode#standard md/installer#source md/distrib#amzn.2023 md/prompt#off md/command#elementalinference.create-feed",
   "requestParameters": {
     "outputs": [
       {
@@ -84,7 +84,7 @@ The following example shows a CloudTrail log entry. The example shows the entry 
       }
     ],
     "dataEndpoints": [
-      "https://abc123example.elemental-inference-data.us-west-2.amazonaws.com/"
+      "https://a1b2c3d4e5.elemental-inference-data.us-west-2.api.aws/"
     ],
     "name": "live-studio-feed",
     "id": "abc123example",
@@ -108,3 +108,16 @@ The following example shows a CloudTrail log entry. The example shows the entry 
   "eventCategory": "Management"
 }
 ```
+
+## Finding the event for an Elemental Inference call
+<a name="elemental-inference-find-cloudtrail-event"></a>
+
+Several events can have the same event name, for example when more than one `CreateFeed` call was made in the same period. To find the event for a specific call, match the `requestID` of the event to the request ID of the call. The `eventID` of the event is a different identifier, which CloudTrail assigns.
+
+If you call Elemental Inference with an AWS SDK, get the request ID from the response metadata. For example, in the AWS SDK for Python (Boto3), the request ID is the `RequestId` value in the `ResponseMetadata` of the response. The request ID is also in the `x-amzn-RequestId` response header.
+
+The AWS CLI doesn't show the request ID in its normal output. Its `--debug` option prints diagnostic output that includes the response headers. Treat this output as sensitive: it also contains authentication details, such as your access key ID, the request signature, and the session token if you use temporary security credentials. Don't share or save the debug output without removing this information.
+
+To narrow the search in **Event history**, use the following lookup attributes:
++ **Resource name** – Enter the complete feed ARN. The `CreateFeed` and `DeleteFeed` events list the feed in `resources`. A lookup by the feed ID or by the feed name doesn't find them.
++ **Event name** or **Event source** – Use these attributes for `GetFeed` events. A `GetFeed` event doesn't include `resources`, so a lookup by resource name or resource type doesn't find it. The feed ID is in the `requestParameters` of the event. `GetFeed` events are read-only, so they don't appear if you filter on **Read-only** = false.

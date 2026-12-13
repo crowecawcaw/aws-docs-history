@@ -14,5 +14,5 @@ For how smart cropping works and the AWS Regions where it's available, see [Smar
 + [Creating a Smart Cropping job](playground-create-job.md)
 + [Previewing all features](playground-preview.md)
 + [Viewing job results](playground-job-details.md)
-+ [Pricing](playground-pricing.md)
-+ [Troubleshooting](playground-troubleshooting.md)
++ [Elemental Inference playground pricing](playground-pricing.md)
++ [Troubleshooting the Elemental Inference playground](playground-troubleshooting.md)

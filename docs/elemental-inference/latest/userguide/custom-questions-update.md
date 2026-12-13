@@ -13,11 +13,11 @@ You can also rename the question set with `--name`.
 
 Elemental Inference checks the limits and rules on the result of the update, including the questions that you didn't send. For example, a new `yesNo` question name can conflict with the name of a `chooseOne` question that `DRAFT` keeps. The kept questions also count toward the limit of 100 scored items.
 
-The following AWS CLI command replaces the `chooseOne` questions to add a `timeout` option. `DRAFT` keeps its `yesNo` and `yesNoPerOption` questions.
+The following AWS CLI command replaces the `chooseOne` questions to add a `timeout` option. `DRAFT` keeps its `yesNo` and `yesNoPerOption` questions. Replace {{question-set-id}} with the ID of your question set.
 
 ```
-aws elemental-inference update-question-set \
-  --id abcd1234efgh5678ijk \
+aws elementalinference update-question-set \
+  --id <{{question-set-id}}> \
   --choose-one '[
     {
       "name": "play_type",
@@ -41,8 +41,9 @@ The response describes the updated `DRAFT`, with a new `sha256` value. The follo
   "id": "abcd1234efgh5678ijk",
   "name": "tennis-questions",
   "version": "DRAFT",
-  "sha256": "7d860e0693ddd6ba617a8ddee809bd80804097fcf797ff3856f3a9ced23caace",
-  "references": []
+  "sha256": "27d0426acbba73d9c118b82871abbef6ff302ed86edef175fd9e8b0d27e8336f",
+  "references": [],
+  "tags": {}
 }
 ```
 

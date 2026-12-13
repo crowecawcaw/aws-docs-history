@@ -7,7 +7,7 @@ The trigger on the function output decides how often the function runs, and ther
 
 | Trigger | Runs | Requirements | 
 | --- | --- | --- | 
-| fixedInterval | Every intervalSeconds of content, from 1 through 60 seconds. With media.clip, also runs as soon as the event clipping output reports an event, and the interval restarts. | Can't be used with media.contextual. With media.clip, requires a named event clipping output. | 
+| fixedInterval | At the interval specified by intervalSeconds: 1 through 60 seconds of content, or 4 through 60 seconds when eventBridgeDelivery is ENABLED. With media.clip, the function accumulates complete clipping windows, so a run can cover more content than the configured interval. Clip events don't trigger a separate run or restart the interval. To run once per clipping window that reports an event, use perClip. | Can't be used with media.contextual. With media.clip, requires a named event clipping output. | 
 | perShot | Once for each shot that Elemental Inference detects. | Can't be used with media.transcript or media.clip. With media.contextual, requires a named contextual metadata output. | 
 | perScene | Once for each scene boundary that a contextual metadata output reports. | Requires a named contextual metadata output. Can't be used with media.transcript or media.clip. | 
 | perClip | Once for each window in which an event clipping output reports at least one event. All the window's events are in media.clip.events. | Requires a named event clipping output. Can't be used with media.transcript or media.contextual. | 

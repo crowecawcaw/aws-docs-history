@@ -2,11 +2,11 @@
 
 # Deleting a schedule action
 
-To delete a pending schedule action, use the `delete-schedule-action` command. Specify the feed ID and the name of the action.
+To delete a pending schedule action, use the `delete-schedule-action` command. Specify the feed ID and the name of the action. In the following command, replace `{{<feed-id>}}`, including its angle brackets, with the ID of your feed.
 
 ```
-aws elemental-inference delete-schedule-action \
-  --id <{{feed-id}}> \
+aws elementalinference delete-schedule-action \
+  --id {{<feed-id>}} \
   --action-name "enable-smartcrop-game-1"
 ```
 

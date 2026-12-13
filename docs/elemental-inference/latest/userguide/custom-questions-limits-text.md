@@ -12,10 +12,10 @@ Characters in some scripts use more than one byte each in UTF-8. Text in those s
 Question text and option text can contain the following characters:
 + Letters in any script
 + Combining marks
-+ Digits
-+ Spaces
++ Digits and other number characters in any script, such as `٣` and `½`
++ Spaces (U\+0020)
 + The following punctuation marks: `.` `,` `?` `!` `(` `)` `-` `:` `;` `/` `&` `%`
 + Straight apostrophes (`'`) and straight quotation marks (`"`)
 + The right single quotation mark (U\+2019), and the left and right double quotation marks (U\+201C and U\+201D)
 
-Elemental Inference rejects all other characters. For example, it rejects `<` `>` `[` `]` `{` `}` `_` `#` `*`, emoji, tabs, and line breaks. As a result, text such as `<start_of_turn>` or `[tag]` isn't allowed.
+Elemental Inference rejects all other characters. For example, it rejects `<` `>` `[` `]` `{` `}` `_` `#` `*`, emoji, other space characters such as the no-break space (U\+00A0), tabs, and line breaks. As a result, text such as `<start_of_turn>` or `[tag]` isn't allowed.

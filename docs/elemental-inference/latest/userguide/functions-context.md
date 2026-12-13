@@ -117,7 +117,7 @@ A path that matches one value returns that value, not an array that contains it.
 | --- | --- | --- | 
 | events | Array of objects | One entry for each clip detected in the window. | 
 | events[].keyword | String | The event keyword that matched, for example touchdown. | 
-| events[].description | String | The play-by-play text for the event when the clipping output is mapped to a sports data source, or the clip description otherwise. | 
+| events[].description | String (optional) | The play-by-play text for the event when the clipping output is mapped to a sports data source, or the clip description otherwise. | 
 | events[].startPts, events[].endPts | Number | The start and end of the clip, as presentation timestamps. | 
 | events[].timescale | Number | The timescale that startPts and endPts are expressed in. | 
 | eventState | Object | The game state from the sports data source. Present only for a clipping output that is mapped to a sports data source. Each field is omitted when the data source doesn't report it. Until the first play is matched, only phase (PRE\_GAME) and sport are present. | 

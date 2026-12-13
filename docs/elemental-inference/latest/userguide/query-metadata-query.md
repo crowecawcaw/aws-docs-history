@@ -2,19 +2,27 @@
 
 # Step D: Query the metadata
 
-Use the Elemental Inference GetEndpoint operation to obtain the metadata that Elemental Inference generates.
+Use the Elemental Inference `GetMetadata` operation to obtain the metadata that Elemental Inference generates. To call `GetMetadata`, send a POST request to the data endpoint of the feed. Sign the request with AWS Signature Version 4 for the service `elemental-inference`. The examples in this section use `awscurl`, which signs the request for you. In the examples, replace `<{{data-endpoint-host}}>` with the host name in the data endpoint URL of the feed, which is the part of the URL between `https://` and the next `/`.
 
-For example, the following CURL code shows how to use the POST command to query for the metadata for the output named `testOutput`. The query is for the first second of metadata. This one second span is identified by the start PTS of 0 and the end PTS of 1001.
+Specify the time range on the timeline of the media that the feed received. The examples in this section query ranges that start at 0, which fits media whose timestamps start at 0, such as the media that the commands in [Step B: Format the source media](source-format.md) produce. Media from other sources can use a different timeline. For example, if the feed receives media from a MediaLive channel whose timecode source is the system clock, the timestamps are times since the Unix epoch (00:00:00 UTC on January 1, 1970). In that case, specify the range in epoch time, for example in milliseconds with a timescale of 1000. If the range is earlier than the media that the feed received, or if the feed hasn't received media, the request returns an HTTP 404 error (`ResourceNotFoundException`). A range that is entirely after the media that the feed received can also return an HTTP 404 error.
+
+Keep each requested range to at most 30 seconds, measured from `startPts` to `endPts` in the timescale of the request. The limit applies to the length of the range, not to the amount of media in it. A request for a longer range can return an HTTP 413 error (`RequestEntityTooLargeException`).
+
+If the last segment that the feed received isn't marked as the end of the stream, a request for a range at or near the end of the media that the feed received can return an HTTP 409 error (`ConflictException`). The whole request fails, even if the rest of the range has metadata. To avoid this error, mark the last segment of each stream as the end of the stream, as described in [Streaming requirements](deliver-source.md#deliver-source-requirements).
+
+For example, the following `awscurl` command queries the metadata for the output named `testOutput`. The query is for the first second of metadata. This one second span is identified by the start PTS of 0 and the end PTS of 1001.
 
 ```
 # Query the first second of metadata
 $ awscurl --service "elemental-inference" --region <{{region}}> \
-  -X POST 'https://<{{data-endpoint}}>/v1/feed/<{{feed-id}}>/input/0/metadata' \
+  -X POST 'https://<{{data-endpoint-host}}>/v1/feed/<{{feed-id}}>/input/0/metadata' \
   -H "Content-Type: application/json" \
   -d '{"outputName": "testOutput", "timeSpecification": { "ptsBased":
 { "startPts":0, "endPts": 1001, "timescale": 1000 } }, "parameters": {"smartCropping":
 {"frameRate": { "numerator": 24, "denominator": 1}}}}'
 ```
+
+A successful response contains an `items` list, and it can also include a top-level `version` string. The example responses in this section omit `version`.
 
 For information about the metadata returned for each feature, see the following topics.
 
@@ -23,20 +31,41 @@ For information about the metadata returned for each feature, see the following 
 + [Metadata for smart subtitles](#query-metadata-smart-subtitles)
 + [Querying contextual metadata](#query-metadata-contextual)
 + [Metadata for functions](#query-metadata-function)
++ [Metadata for event clipping](#query-metadata-event-clip)
 
 ## Metadata for smart crop
 <a name="query-metadata-smart-crop"></a>
 
-The following CURL code shows the query command plus the results when the output `testOutput` is a smart crop output.
-
-
+The following `awscurl` command queries the first second of metadata for the output `testOutput`, which is a smart crop output:
 
 ```
 # Query the first second of metadata
 $ awscurl --service "elemental-inference" --region <{{region}}> \
-  -X POST 'https://<{{data-endpoint}}>/v1/feed/<{{feed-id}}>/input/0/metadata' \
+  -X POST 'https://<{{data-endpoint-host}}>/v1/feed/<{{feed-id}}>/input/0/metadata' \
   -H "Content-Type: application/json" \
-  -d '{"outputName": "testOutput", "timeSpecification": { "ptsBased": { "startPts":0, "endPts": 1001, "timescale": 1000 } }, "parameters": {"smartCropping": {"frameRate": { "numerator": 24, "denominator": 1}}}}'
+  -d '{
+    "outputName": "testOutput",
+    "timeSpecification": {
+      "ptsBased": {
+        "startPts": 0,
+        "endPts": 1001,
+        "timescale": 1000
+      }
+    },
+    "parameters": {
+      "smartCropping": {
+        "frameRate": {
+          "numerator": 24,
+          "denominator": 1
+        }
+      }
+    }
+  }'
+```
+
+The following example shows the response, with some items omitted:
+
+```
 {
     "items": [
         {
@@ -51,8 +80,7 @@ $ awscurl --service "elemental-inference" --region <{{region}}> \
                     }
                 }
             },
-            "pts": 0,
-            "timecode": null
+            "pts": 0
         },
         {
             "metadata": {
@@ -66,8 +94,7 @@ $ awscurl --service "elemental-inference" --region <{{region}}> \
                     }
                 }
             },
-            "pts": 41,
-            "timecode": null
+            "pts": 41
         },
         {
             "metadata": {
@@ -81,8 +108,7 @@ $ awscurl --service "elemental-inference" --region <{{region}}> \
                     }
                 }
             },
-            "pts": 83,
-            "timecode": null
+            "pts": 83
         },
 .
 .
@@ -99,12 +125,15 @@ $ awscurl --service "elemental-inference" --region <{{region}}> \
                     }
                 }
             },
-            "pts": 1000,
-            "timecode": null
+            "pts": 1000
         }
     ]
 }
 ```
+
+In the request, `timescale` is the number of ticks per second, and `startPts` and `endPts` are in ticks. The range includes `startPts` but not `endPts`. For smart crop, `frameRate` sets how many samples per second the response contains. The `pts` of each item is the time of the sample in the timescale of the request, rounded down to a whole tick. So the response to this request contains 25 items, at pts 0, 41, 83, and so on, up to 1000.
+
+A timescale of 1000 can't represent the start time of every frame of 30 fps video. For example, a frame starts at 333.3 ms, so a sample at pts 333 returns the crop of the previous frame, which starts at 300 ms. To get one sample for each frame, set `frameRate` to the frame rate of the video, and use a timescale in which each frame starts on a whole tick, such as the timescale of the video stream. For example, the commands in [Step B: Format the source media](source-format.md) produce video with a timescale of 15360 from 30 fps media.
 
 ### Using the metadata
 <a name="query-metadata-smart-crop-usage"></a>
@@ -139,7 +168,7 @@ Or if the output video is 1280 x 720, then the following applies:
 
 When you configure graphic composition on a smart crop output (see [Configuring smart crop](create-feed-outputs.md#create-feed-console-smart-crop)), the smart crop metadata includes a `graphics` list in addition to the crop `centerPoint`. The list contains one entry for each template group that Elemental Inference evaluated for the frame.
 
-Each graphic reports whether it is present in the frame. When `isPresent` is `true`, the entry also includes the bounding box that locates the graphic within the frame. When `isPresent` is `false`, Elemental Inference omits the position and size fields.
+Each graphic reports whether Elemental Inference detected it in the frame. A graphic can be on screen even when Elemental Inference doesn't detect it. When `isPresent` is `true`, the entry also includes the bounding box that locates the graphic within the frame. When `isPresent` is `false`, Elemental Inference omits the position and size fields.
 
 The following table describes the fields in each graphic composition entry.
 
@@ -154,7 +183,7 @@ The following table describes the fields in each graphic composition entry.
 | height | No | The height of the bounding box, as a fraction of the frame height, normalized against scale. | 
 | scale | No | The reference value used to normalize the position and size fields, so that you can calculate them as a percentage of the frame dimensions. | 
 
-The following example shows smart crop metadata in which Elemental Inference detected a scoreboard graphic:
+The following example shows one item of a smart crop response for an output that has one template group, named `scoreboard`. In this item, Elemental Inference detected the scoreboard graphic:
 
 ```
 {
@@ -180,8 +209,7 @@ The following example shows smart crop metadata in which Elemental Inference det
             ]
         }
     },
-    "pts": 0,
-    "timecode": null
+    "pts": 0
 }
 ```
 
@@ -202,12 +230,33 @@ The following `awscurl` command shows how to query for smart subtitles metadata:
 ```
 # Query the first 5 seconds of subtitles metadata
 $ awscurl --service "elemental-inference" --region <{{region}}> \
-  -X POST 'https://<{{data-endpoint}}>/v1/feed/<{{feed-id}}>/input/0/metadata' \
+  -X POST 'https://<{{data-endpoint-host}}>/v1/feed/<{{feed-id}}>/input/0/metadata' \
   -H "Content-Type: application/json" \
   -d '{"outputName": "subtitles", "timeSpecification": { "ptsBased": { "startPts": 0, "endPts": 5000, "timescale": 1000 }}, "parameters": { "subtitling": { "format": "TTML" }}}'
 ```
 
-The response contains a TTML document with subtitle cues timed to the requested range. Each subtitle cue includes a start time, end time, and the transcribed text.
+The response contains one item. The `pts` of the item is the `startPts` of the request, and `metadata.subtitling.ttml` contains the TTML document as a string. The following example shows the structure of the response, with the TTML document shortened:
+
+```
+{
+    "items": [
+        {
+            "metadata": {
+                "subtitling": {
+                    "ttml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<tt xml:lang=\"en\" ...>...</tt>"
+                }
+            },
+            "pts": 0
+        }
+    ]
+}
+```
+
+Each subtitle cue in the TTML document includes a start time, end time, and the transcribed text. The start and end times are relative to the start of the requested range. To find when a cue starts in the media, add `startPts` divided by `timescale` to the start time of the cue. For example, if the request specifies a `startPts` of 5000 and a `timescale` of 1000, a cue that starts at `00:00:00.200` starts 5.2 seconds into the media.
+
+Each cue contains all the text that is on screen at that time, so consecutive cues repeat words. The first cue of a range can contain text that was already on screen before the range starts.
+
+To get the transcript as plain text without timing information, specify `"format": "TEXT"` instead of `"format": "TTML"`. The item then contains the text in `metadata.subtitling.text`.
 
 ### Using the metadata
 <a name="query-metadata-smart-subtitles-usage"></a>
@@ -220,14 +269,14 @@ The TTML subtitles returned by Elemental Inference can be used in the following 
 ## Querying contextual metadata
 <a name="query-metadata-contextual"></a>
 
-For contextual metadata, Elemental Inference returns content classifications that include IAB Content Taxonomy v3.1 category IDs, GARM brand safety ratings, and descriptive labels. The response contains one item for each shot and each scene that overlaps the requested time range, ordered by presentation timestamp (PTS). The fields that Elemental Inference returns depend on the `summaryGeneration` and `extendedAnalysis` settings of the output. For more information, see [Configuring contextual metadata](create-feed-outputs.md#create-feed-console-contextual-metadata).
+For contextual metadata, Elemental Inference returns content classifications that include IAB Content Taxonomy v3.1 category IDs, GARM brand safety ratings, and descriptive labels. Each item in the response describes a shot or a scene, and the items are ordered by presentation timestamp (PTS). The fields that Elemental Inference returns depend on the `summaryGeneration` and `extendedAnalysis` settings of the output. For more information, see [Configuring contextual metadata](create-feed-outputs.md#create-feed-console-contextual-metadata).
 
 The following `awscurl` command shows how to query for contextual metadata. The `parameters` field is required, and must contain a `contextualMetadata` object that matches the type of the output that you name in `outputName`.
 
 ```
 # Query contextual metadata
 $ awscurl --service "elemental-inference" --region <{{region}}> \
-  -X POST 'https://<{{data-endpoint}}>/v1/feed/<{{feed-id}}>/input/0/metadata' \
+  -X POST 'https://<{{data-endpoint-host}}>/v1/feed/<{{feed-id}}>/input/0/metadata' \
   -H "Content-Type: application/json" \
   -d '{"outputName": "contextual-metadata", "timeSpecification": { "ptsBased": { "startPts": 0, "endPts": 5000, "timescale": 1000 }}, "parameters": { "contextualMetadata": {}}}'
 ```
@@ -238,11 +287,11 @@ The response contains contextual classification results. The following example s
 {
   "items": [
     {
-      "pts": 95000,
+      "pts": 8000,
       "metadata": {
         "contextualMetadata": {
           "type": "SCENE",
-          "startPts": 60000,
+          "startPts": 0,
           "iabTaxonomy": {
             "version": "V3_1",
             "categories": [
@@ -288,11 +337,11 @@ The response contains contextual classification results. The following example s
       }
     },
     {
-      "pts": 95000,
+      "pts": 8000,
       "metadata": {
         "contextualMetadata": {
           "type": "SHOT",
-          "startPts": 78000,
+          "startPts": 3000,
           "iabTaxonomy": {
             "version": "V3_1",
             "categories": [
@@ -345,11 +394,11 @@ The response contains contextual classification results. The following example s
 <a name="query-metadata-contextual-usage"></a>
 
 Contextual metadata provides content classifications that you can use for contextual ad targeting. The response contains the following structure:
-+ **pts** – The presentation timestamp of the metadata item, in the timebase of the media.
++ **pts** – The end of the time span that the item describes, in the timescale of the request. This value can be later than the end of the requested time range. When a shot or scene continues after the end of the requested range, the item can end before the shot or scene does, and a request for a later range can return the same shot or scene with a later `pts` and a different summary and labels.
 + **timecode** – The timecode of the metadata item, when the source media carries timecode information.
 + **contextualMetadata** – The top-level object containing classification results.
-  + **type** – The granularity of the classification. `SHOT` for a single continuous camera take, or `SCENE` for a group of related consecutive shots. Elemental Inference returns both shot-level and scene-level items for a time range, so a shot item and the scene item that contains it can both appear in the response.
-  + **startPts** – The presentation timestamp at which the shot or scene begins. For a scene, this value can be earlier than the `pts` of the item and earlier than the start of the requested time range.
+  + **type** – The granularity of the classification. `SHOT` for a shot, which Elemental Inference estimates to be a single continuous camera take, or `SCENE` for a group of related consecutive shots. Shot and scene boundaries are estimates from the analysis of the media, so a shot item can span a cut from one camera take to another. Elemental Inference returns both shot-level and scene-level items for a time range, so a shot item and the scene item that contains it can both appear in the response. The labels of a scene item can differ from the labels of the shot items in the scene: a scene item can have labels that none of its shot items has, and its shot items can have labels that the scene item doesn't.
+  + **startPts** – The start of the shot or scene, in the timescale of the request. This value can be earlier than the start of the requested time range.
   + **iabTaxonomy** – IAB Content Taxonomy classifications. This field is omitted when Elemental Inference does not match any category.
     + **version** – The taxonomy version used (currently `V3_1`).
     + **categories** – An array of matched content categories. Each category includes:
@@ -363,14 +412,14 @@ Contextual metadata provides content classifications that you can use for contex
         + **category** – The GARM category name (for example, `ARMS_AMMUNITION`, `HATE_SPEECH_ACTS_OF_AGGRESSION`, `ADULT_EXPLICIT_SEXUAL`).
         + **flagged** – Whether the content is flagged for this category (`true` or `false`).
         + **risk** – The risk level for the category (`FLOOR`, `HIGH`, `MEDIUM`, or `LOW`). Elemental Inference includes this field only when `flagged` is `true`.
-  + **objects** – Labels for the notable objects that Elemental Inference detects in the shot or scene, such as `basketball` or `scoreboard`. For a scene, the list is the union of the labels from the shots in the scene. Elemental Inference omits this field when it detects no objects. Elemental Inference doesn't return this field when the output is configured with `summaryGeneration` set to `DISABLED`.
-  + **actions** – Labels for the notable actions that Elemental Inference detects in the shot or scene, such as `jumping` or `cheering`. For a scene, the list is the union of the labels from the shots in the scene. Elemental Inference omits this field when it detects no actions. Elemental Inference doesn't return this field when the output is configured with `summaryGeneration` set to `DISABLED`.
-  + **people** – Labels for the roles of the people in the shot or scene, such as `athlete`, `anchor`, or `referee`. The labels describe roles, not the names of individuals. For a scene, the list is the union of the labels from the shots in the scene. Elemental Inference omits this field when it identifies no roles. Elemental Inference doesn't return this field when the output is configured with `extendedAnalysis` set to `DISABLED`.
-  + **environments** – Labels for the kinds of settings that Elemental Inference identifies in the shot or scene, such as `stadium`, `newsroom`, or `kitchen`. The labels describe the type of place, not a named venue or geographic location. For a scene, the list is the union of the labels from the shots in the scene. Elemental Inference omits this field when it identifies no settings. Elemental Inference doesn't return this field when the output is configured with `extendedAnalysis` set to `DISABLED`.
+  + **objects** – Labels for the notable objects that Elemental Inference detects in the shot or scene, such as `basketball` or `scoreboard`. Elemental Inference omits this field when it detects no objects. Elemental Inference doesn't return this field when the output is configured with `summaryGeneration` set to `DISABLED`.
+  + **actions** – Labels for the notable actions that Elemental Inference detects in the shot or scene, such as `jumping` or `cheering`. Elemental Inference omits this field when it detects no actions. Elemental Inference doesn't return this field when the output is configured with `summaryGeneration` set to `DISABLED`.
+  + **people** – Labels for the roles of the people in the shot or scene, such as `athlete`, `anchor`, or `referee`. The labels describe roles, not the names of individuals. Elemental Inference omits this field when it identifies no roles. Elemental Inference doesn't return this field when the output is configured with `extendedAnalysis` set to `DISABLED`.
+  + **environments** – Labels for the kinds of settings that Elemental Inference identifies in the shot or scene, such as `stadium`, `newsroom`, or `kitchen`. The labels describe the type of place, not a named venue or geographic location. Elemental Inference omits this field when it identifies no settings. Elemental Inference doesn't return this field when the output is configured with `extendedAnalysis` set to `DISABLED`.
   + **mood** – The emotional tone of the shot or scene, based on the eight primary emotions of Plutchik's wheel of emotions. The field contains the `anger`, `anticipation`, `joy`, `trust`, `fear`, `surprise`, `sadness`, and `disgust` fields. Each field is a number from 1 to 10 that indicates the intensity of that emotion, where 1 is the lowest intensity and 10 is the highest. Elemental Inference always returns this field.
-  + **domains** – Labels for the content genres or subject areas of the shot or scene, such as `Sports`, `News`, or `Entertainment`. For a scene, the list is the union of the labels from the shots in the scene. Elemental Inference omits this field when it identifies no domains.
-  + **brands** – The names of brands or logos that Elemental Inference clearly identifies in the shot or scene. For a scene, the list is the union of the labels from the shots in the scene. Elemental Inference omits this field when it identifies no brands. Elemental Inference doesn't return this field when the output is configured with `extendedAnalysis` set to `DISABLED`.
-  + **onScreenTexts** – The lines of legible text that appear on screen during the shot or scene, such as scoreboard or caption text, copied exactly as displayed. For a scene, the list is the union of the labels from the shots in the scene. Elemental Inference omits this field when it detects no legible text. Elemental Inference doesn't return this field when the output is configured with `extendedAnalysis` set to `DISABLED`.
+  + **domains** – Labels for the content genres or subject areas of the shot or scene, such as `Sports`, `News`, or `Entertainment`. Elemental Inference omits this field when it identifies no domains.
+  + **brands** – The names of brands or logos that Elemental Inference clearly identifies in the shot or scene. Elemental Inference omits this field when it identifies no brands. Elemental Inference doesn't return this field when the output is configured with `extendedAnalysis` set to `DISABLED`.
+  + **onScreenTexts** – The lines of text that Elemental Inference reads on screen during the shot or scene, such as scoreboard or caption text. The text is what Elemental Inference recognizes, so it can differ from the displayed text, for example by a missing or misread letter. Elemental Inference omits this field when it detects no legible text. Elemental Inference doesn't return this field when the output is configured with `extendedAnalysis` set to `DISABLED`.
   + **summary** – A short natural-language description of what happens in the shot or scene. Elemental Inference doesn't return this field when the output is configured with `summaryGeneration` set to `DISABLED`. For more information, see [Configuring contextual metadata](create-feed-outputs.md#create-feed-console-contextual-metadata).
 
 #### Integration with AWS Elemental MediaTailor
@@ -410,3 +459,21 @@ If the `GetMetadata` request fails or times out, MediaTailor proceeds with the a
 <a name="query-metadata-function"></a>
 
 For a function output, Elemental Inference returns the value that your function produced in `metadata.function.value`, serialized as JSON. For a function that invokes a model, `metadata.function.bedrockRequestId` holds the request ID that Amazon Bedrock assigned. The `parameters` field of the request must contain a `function` object, which has no fields. For more information, including an example request and response, see [Reading function results](functions-metadata.md).
+
+## Metadata for event clipping
+<a name="query-metadata-event-clip"></a>
+
+For event clipping, each item in the response describes one clip that Elemental Inference detected. In the request, `parameters` contains a `clipping` object with no fields. The following `awscurl` command shows how to query 30 seconds of event clipping metadata for the output named `clipping`:
+
+```
+# Query 30 seconds of event clipping metadata
+$ awscurl --service "elemental-inference" --region <{{region}}> \
+  -X POST 'https://<{{data-endpoint-host}}>/v1/feed/<{{feed-id}}>/input/0/metadata' \
+  -H "Content-Type: application/json" \
+  -d '{"outputName": "clipping", "timeSpecification": { "ptsBased": { "startPts": 30000, "endPts": 60000, "timescale": 1000 }}, "parameters": { "clipping": {}}}'
+```
+
+Each item contains the following fields:
++ `pts` – The end of the clip, in the timescale of the request.
++ `metadata.clipping.startPts` – The start of the clip, in the timescale of the request.
++ `metadata.clipping.clipEventKeywords` – The type of event in the clip, such as `goal` or `twopointer`.

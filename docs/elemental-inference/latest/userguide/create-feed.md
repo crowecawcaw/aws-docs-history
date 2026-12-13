@@ -2,7 +2,7 @@
 
 # Step A: Create the feed in Elemental Inference
 
-You must create a feed that contains the features (outputs) that you want to use. After you've created the feed, you must associate a source media (resource) with it. 
+When you create a feed, you can include the features (outputs) that you want to use. The console requires you to select at least one feature when you create the feed. With the AWS CLI or the API, you must include the list of outputs (`--outputs` in the AWS CLI), but the list can be empty, and you can add outputs later. After you've created the feed, you must associate a source media (resource) with it.
 
 You can create an Elemental Inference feed using the Elemental Inference console or the AWS CLI. 
 

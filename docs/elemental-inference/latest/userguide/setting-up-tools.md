@@ -10,7 +10,7 @@ The AWS Management Console includes a console for Elemental Inference, but if yo
   + [JavaScript](http://aws.amazon.com/sdkforbrowser/)
   + [.NET](https://aws.amazon.com/sdk-for-net/)
   + [Node.js](https://aws.amazon.com/sdk-for-node-js/)
-  + [Python](https://github.com/boto/boto)
+  + [Python](https://aws.amazon.com/sdk-for-python/)
   + [Ruby](https://aws.amazon.com/sdk-for-ruby/)
 
   For a complete list of AWS SDKs, see [Tools for Amazon Web Services](http://aws.amazon.com/tools/).

@@ -12,8 +12,9 @@ The following table lists the properties of a function.
 | name | Yes | 1–128 characters. Must begin and end with a letter or a number, and can contain letters, numbers, hyphens, and underscores. | 
 | target | Yes | Either bedrock (invoke an Amazon Bedrock model) or passthrough (invoke nothing). | 
 | requestExpression | Yes | JSONata that builds the request. 1–5,120 characters. For more information, see [Writing function expressions](functions-expressions.md). | 
-| responseExpression | No | JSONata that selects what to keep from the result. 1–5,120 characters. If you omit it, Elemental Inference stores the whole result. | 
+| responseExpression | No | JSONata that selects what to keep from the result. Up to 5,120 characters. If you omit it or specify an empty string, the function has no response expression, and Elemental Inference stores the whole result. | 
 | description | No | Up to 1,024 characters. Can contain letters, numbers, spaces, underscores, and the characters - . , ' @ : ; | 
+| eventBridgeDelivery | No | ENABLED or DISABLED. The default is DISABLED. With ENABLED, Elemental Inference also sends each result that is a JSON object with "eventBridge": true at its top level to the default Amazon EventBridge event bus in your account, and a function output that runs the function can't use a fixedInterval trigger shorter than 4 seconds. For a bedrock target, ENABLED requires a response expression. | 
 | tags | No | Tags for the function. You can set them only when you create the function; after that, use TagResource and UntagResource. | 
 
 For a `bedrock` target you also specify the following.

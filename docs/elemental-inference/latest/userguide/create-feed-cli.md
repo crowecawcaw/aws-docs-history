@@ -15,10 +15,17 @@ You must set up a fully-configured feed: resource - feed - output or outputs, wh
 1. The response includes the following information that you should make a note of:
    + `id`: The feed ID, which you will need for CLI commands on this feed.
    + `arn`: The feed ARN. You can also obtain the ARN using `get-feed`.
-   + `dataEndpoints`: The ARN of the data endpoint for this feed. You will use this ARN when you send source media to Elemental Inference for processing, and when you retrieve the metadata that is the result of this processing.
+   + `dataEndpoints`: A list that contains the data endpoint for this feed, an HTTPS URL. Typically, the list contains one URL. You use the host name in this URL when you send source media to Elemental Inference for processing (see [Step C: Deliver the source media](deliver-source.md)), and when you retrieve the metadata that is the result of this processing (see [Step D: Query the metadata](query-metadata-query.md)). You can also obtain the data endpoint using `get-feed`.
 
 1. After the feed is created, the status of the feed will eventually change to `AVAILABLE`, indicating that it is ready to have a resource (source media) associated with it.
 
-1. Use `associate-feed` to associate the source media with the feed. The source media is the resource for the feed. 
+1. Use `associate-feed` to associate the source media with the feed. The source media is the resource for the feed. Specify the feed ID in `--id`, a name for the source media in `--associated-resource-name`, and the outputs to add in `--outputs`. The `--outputs` option is required. If the feed already has all the outputs that you want, specify an empty list, as in the following example:
+
+   ```
+   aws elementalinference associate-feed \
+     --id "<{{feed-id}}>" \
+     --associated-resource-name "<{{resource-name}}>" \
+     --outputs '[]'
+   ```
 
    You now have a useable feed: resource - feed - output.

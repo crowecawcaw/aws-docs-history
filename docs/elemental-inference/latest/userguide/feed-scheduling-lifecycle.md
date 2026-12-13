@@ -17,4 +17,4 @@ Elemental Inference couldn't apply the action. The action includes an `error` wi
 
 Elemental Inference keeps `COMPLETED` and `FAILED` actions for about 48 hours after the scheduled time, and then deletes them automatically. To check the result of an action, use the `list-schedule-actions` command during this period.
 
-If you delete or archive the feed before an action runs, Elemental Inference deletes the action and the action never runs.
+If you delete or archive the feed before an action runs, Elemental Inference deletes the action and the action never runs. You archive a feed when you remove its association, for example with the `DisassociateFeed` operation. For more information about archiving a feed, see [Lifecycle and status of a feed](monitor-inference-feed-lifecycle.md#monitor-inference-feed-status).

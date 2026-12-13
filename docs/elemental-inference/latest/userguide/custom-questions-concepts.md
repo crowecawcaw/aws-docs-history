@@ -28,4 +28,4 @@ Version description
 An optional description that you set when you publish a version. You can't change it later. `DRAFT` has no description. The description doesn't affect the `sha256` value.
 
 References  
-The `references` field lists the IDs of the feeds that use a specific version. It appears in the responses of the `GetQuestionSet`, `CreateQuestionSet`, `UpdateQuestionSet`, and `CreateQuestionSetVersion` operations.
+The `references` field lists the IDs of the feeds whose configuration names a specific version. It appears in the responses of the `GetQuestionSet`, `CreateQuestionSet`, `UpdateQuestionSet`, and `CreateQuestionSetVersion` operations. Like the configuration of a feed, `references` doesn't show which version produced the answers of a feed. For more information, see [How a feed uses a question set version](custom-questions-versions-in-feeds.md).

@@ -10,10 +10,10 @@ The `customQuestions` object contains the following optional members. You must i
 
 Each member contains a `questionSetId` and a `version`. Set `version` to `DRAFT`, or to a published version number as a string, such as `"1"`.
 
-The following AWS CLI command creates a feed with a contextual metadata output. The output asks Elemental Inference version 1 of the question set about each shot and each scene.
+The following AWS CLI command creates a feed with a contextual metadata output. The output asks Elemental Inference version 1 of the question set about each shot and each scene. Replace {{question-set-id}} with the ID of your question set.
 
 ```
-aws elemental-inference create-feed \
+aws elementalinference create-feed \
   --name "my-feed" \
   --outputs '[{
     "name": "contextual-metadata",
@@ -22,8 +22,8 @@ aws elemental-inference create-feed \
       "contextualMetadata": {
         "extendedAnalysis": "DISABLED",
         "customQuestions": {
-          "shot": { "questionSetId": "abcd1234efgh5678ijk", "version": "1" },
-          "scene": { "questionSetId": "abcd1234efgh5678ijk", "version": "1" }
+          "shot": { "questionSetId": "<{{question-set-id}}>", "version": "1" },
+          "scene": { "questionSetId": "<{{question-set-id}}>", "version": "1" }
         }
       }
     }
@@ -34,16 +34,16 @@ While you test new questions, you can use `DRAFT` instead, as in the following f
 
 ```json
 "customQuestions": {
-  "scene": { "questionSetId": "abcd1234efgh5678ijk", "version": "DRAFT" }
+  "scene": { "questionSetId": "<{{question-set-id}}>", "version": "DRAFT" }
 }
 ```
 
-To change the version that a feed uses, use the `update-feed` command. `UpdateFeed` is a PUT operation, so include every output that you want the feed to keep. For more information, see [Revising using the CLI](modify-delete-feed-cli.md). In the following command, replace {{feed-id}} with the ID of your feed.
+To change the version that a feed is configured to use, use the `update-feed` command. A running feed can keep answering with the earlier version after the change, as described in [How a feed uses a question set version](custom-questions-versions-in-feeds.md). `UpdateFeed` is a PUT operation, so include every output that you want the feed to keep. The request also sets the name of the feed, so pass the current name to keep it. For more information, see [Revising using the CLI](modify-delete-feed-cli.md). In the following command, replace {{feed-id}} with the ID of your feed, {{feed-name}} with the `name` value from the `get-feed` response for your feed, {{question-set-id}} with the ID of your question set, and {{version}} with the version that you want the feed to use: `DRAFT`, or the number of a version that you published.
 
 ```
-aws elemental-inference update-feed \
+aws elementalinference update-feed \
   --id <{{feed-id}}> \
-  --name "my-feed" \
+  --name "<{{feed-name}}>" \
   --outputs '[{
     "name": "contextual-metadata",
     "status": "ENABLED",
@@ -51,12 +51,12 @@ aws elemental-inference update-feed \
       "contextualMetadata": {
         "extendedAnalysis": "DISABLED",
         "customQuestions": {
-          "shot": { "questionSetId": "abcd1234efgh5678ijk", "version": "2" },
-          "scene": { "questionSetId": "abcd1234efgh5678ijk", "version": "2" }
+          "shot": { "questionSetId": "<{{question-set-id}}>", "version": "<{{version}}>" },
+          "scene": { "questionSetId": "<{{question-set-id}}>", "version": "<{{version}}>" }
         }
       }
     }
   }]'
 ```
 
-If you remove `customQuestions` from the output in an `UpdateFeed` request, the feed stops using the question set.
+If you remove `customQuestions` from the output in an `UpdateFeed` request, the configuration of the feed no longer names the question set, and the `references` of the question set no longer list the feed.

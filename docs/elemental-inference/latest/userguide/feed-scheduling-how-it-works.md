@@ -22,7 +22,7 @@ When you create a schedule action, the following rules apply to the scheduled ti
 + The time can't be more than 3 years in the future.
 
 **Important**  
-The scheduled time is approximate. After Elemental Inference applies the change to the feed, it can take up to about 4 minutes for the change to take effect on the media that the feed is processing. For example, if you schedule an action for `18:00:00Z`, the change might not be in effect until about `18:04:00Z`. Plan your schedule so that this delay doesn't affect your workflow.
+The scheduled time is approximate. Elemental Inference applies the change to the feed configuration after the scheduled time, not exactly at it. It can then take up to about 4 more minutes for the change to take effect on the media that the feed is processing, counted from when Elemental Inference applies the change. For example, if you schedule an action for `18:00:00Z`, the change can take effect on the media later than `18:04:00Z`. Plan your schedule so that these delays don't affect your workflow.
 
 A feed can have up to 100 schedule actions. For more information about quotas, see [Quotas for AWS Elemental Inference](quotas.md).
 

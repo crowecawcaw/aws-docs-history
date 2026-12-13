@@ -30,7 +30,7 @@ On the **Create feed** page, in the **AI features** section, select the **Contex
 The following example shows how to include a contextual metadata output when creating a feed using the CLI:
 
 ```
-aws elemental-inference create-feed \
+aws elementalinference create-feed \
   --name "my-feed" \
   --outputs '[{
     "name": "contextual-metadata",
@@ -50,7 +50,19 @@ Contextual metadata is typically used with the AWS Elemental MediaLive to AWS El
 ## Configuring event clipping
 <a name="create-feed-console-event-clip"></a>
 
-In **Callback config**, you can enter a string that you want Elemental Inference to always include in the event clipping metadata for this output. This information is useful when you later work with Elemental Inference events in Amazon EventBridge. You will be able to filter events using this information, in order to find the events for one feed. The string might identify the sports event in the feed, for example.
+In **Callback config** (`callbackMetadata` in the clipping configuration of the AWS CLI and API), you can enter a string, such as one that identifies the sports event in the feed. Elemental Inference includes this string in the `callbackMetadata` field of the `detail` of each `Clip Metadata Generated` event that it sends to Amazon EventBridge for this output. A clip item that `GetMetadata` returns doesn't include a `callbackMetadata` field (see [Metadata for event clipping](query-metadata-query.md#query-metadata-event-clip)).
+
+You can filter events on this string. For example, the following event pattern matches the events whose callback metadata is `game-1234`. For the other fields of these events, see [Clip Metadata Generated event](monitoring-events.md#eventName).
+
+```
+{
+    "source": ["aws.elemental-inference"],
+    "detail-type": ["Clip Metadata Generated"],
+    "detail": {
+        "callbackMetadata": ["{{game-1234}}"]
+    }
+}
+```
 
 ### Aligning clips to plays with Sports Data
 <a name="event-clip-sports-data"></a>
@@ -58,7 +70,7 @@ In **Callback config**, you can enter a string that you want Elemental Inference
 To use Sports Data, you find the game in the sports data feed and attach it to an event clipping output. Elemental Inference then aligns the clips for that output to the plays in the game.
 
 **Note**  
-You must have a feed on a running MediaLive channel that carries the game. You must search for the game and attach it from the same AWS account. You can attach one game to each event clipping output.
+You must have a feed on a running MediaLive channel that carries the game. You must search for the game and attach it from the same AWS account. A feed can have one event clipping output, and you can attach one game to it.
 
 #### Supported sports and leagues
 <a name="event-clip-sports-leagues"></a>
@@ -142,7 +154,7 @@ The response returns the matching games. Note the `fixtureId` of the game that y
 The following example makes the same request using the AWS CLI:
 
 ```
-aws elemental-inference search-fixtures \
+aws elementalinference search-fixtures \
   --sport "basketball" \
   --start-date "2026-03-03" \
   --end-date "2026-03-04" \
@@ -175,8 +187,14 @@ The game is underway. Clips align to plays as they happen.
 `Completed`  
 The game has finished. Attach it to clip an already-aired game.
 
+`Canceled`  
+The game was canceled.
+
+The sports data source supplies these statuses, and this list isn't complete. For example, a search can also return a game whose status is `Proposed`.
+
 **Note**  
-Dates are whole UTC days. An evening game in the United States can fall on the next UTC day. For example, a game that starts at 03:00 UTC on March 4 appears on the March 4 search date, not March 3. If you don't see your game, set `endDate` to a day later.
+Dates are UTC days. An evening game in the United States can fall on the next UTC day. For example, a game that starts at 03:00 UTC on March 4 appears on the March 4 search date, not March 3. If you don't see your game, set `endDate` to a day later.  
+A search also includes the games that start at exactly 00:00 UTC on the day after the last date that you search. So a game that starts at midnight UTC appears in the searches for two consecutive dates.
 
 You can search for past games the same way. Set `startDate` and `endDate` to dates in the past, and attach a `Completed` game to clip a game that has already aired.
 
@@ -194,12 +212,12 @@ Words match independently, so `Northport Meteors` also matches the game in the p
 #### Step 2: Attach the game to your output
 <a name="event-clip-attach-game"></a>
 
-Attach the game to an event clipping output by including the `fixtureId` in the output's `dataSourceConfiguration`. You can do this when you create the feed, or on an existing feed by using `UpdateFeed`. The `fixtureId` is the only value you provide, and you can attach one game to each event clipping output.
+Attach the game to an event clipping output by including the `fixtureId` in the output's `dataSourceConfiguration`. You can do this when you create the feed, or on an existing feed by using `UpdateFeed`. The `fixtureId` is the only value you provide. A feed can have one event clipping output, so you can attach one game to a feed.
 
 The following example attaches a game to an event clipping output when creating a feed.
 
 ```
-aws elemental-inference create-feed \
+aws elementalinference create-feed \
   --name "my-feed" \
   --outputs '[{
     "name": "clipping",
@@ -219,7 +237,7 @@ aws elemental-inference create-feed \
 
 Clips appear only after both of the following are true: the game has started, and your channel is sending media. You can confirm the results as follows:
 + Call `GetFeed` to confirm that the `fixtureId` stored on the output is the game that you picked.
-+ As clips are produced, they appear in the metadata that Elemental Inference emits for the output. This is the primary confirmation that Sports Data is working.
++ As clips are produced, they appear in the metadata that Elemental Inference emits for the output. This is the primary confirmation that Sports Data is working. For information about querying this metadata, see [Metadata for event clipping](query-metadata-query.md#query-metadata-event-clip).
 
 If you don't see clips yet, check the following.
 
@@ -238,11 +256,29 @@ Call `GetFeed` and compare the `fixtureId` against your search result.
 Smart crop has no required configuration. Optionally, you can add **graphic composition** to a smart crop output to detect known graphics, such as scoreboards and advertisements, in your source media. You provide one or more reference images, called **templates**, and Elemental Inference reports, for each analyzed frame, whether each graphic is present and where it appears as a bounding box. Elemental Inference returns graphic composition results as part of the smart crop metadata. For more information, see [Metadata for graphic composition](query-metadata-query.md#query-metadata-smart-crop-graphics).
 
 You can configure one to four template groups of reference images, where each group represents a single graphic to detect. Configuring at least one group enables graphic composition in the output. Each group has the following settings:
-+ **Group name** (required) – A name for the graphic. The name can be 1–128 characters, must start and end with an alphanumeric character, and can contain letters, numbers, hyphens (-), and underscores (\_). Elemental Inference returns this same name in the metadata so that you can identify which graphic was detected.
-+ **Template image URIs** (required) – Up to two Amazon S3 URIs of reference images for the graphic. Provide more than one image when the same graphic can appear in more than one variation.
++ **Group name** (required) – A name for the graphic. The name can be 1–128 characters, must start and end with an alphanumeric character, and can contain letters, numbers, hyphens (-), and underscores (\_). Each template group in an output must have a different name. Elemental Inference returns this same name in the metadata so that you can identify which graphic was detected.
++ **Template image URIs** (required) – Up to two Amazon S3 URIs of reference images for the graphic. Provide more than one image when the same graphic can appear in more than one variation. Each URI can appear in only one template group of an output.
 
-**Note**  
-Store your reference images in an Amazon S3 bucket in the same account that creates the feed, and that Elemental Inference can read using the access role (`accessRoleArn`) associated with the feed.
+Store the reference images in an Amazon S3 bucket in the same account as the feed. Attach a permissions policy to the feed's access role (`accessRoleArn`) that allows `s3:GetObject` on each template image. The following policy grants access to the three images in the CLI example. Replace the example object ARNs with the ARNs of your template images:
+
+```JSON
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": [
+        "arn:aws:s3:::{{amzn-s3-demo-bucket/scoreboard-v1.png}}",
+        "arn:aws:s3:::{{amzn-s3-demo-bucket/scoreboard-v2.png}}",
+        "arn:aws:s3:::{{amzn-s3-demo-bucket/ads.png}}"
+      ]
+    }
+  ]
+}
+```
+
+For an example trust policy for the access role, see [Trust policy](functions-prerequisites-access-role.md#functions-prerequisites-trust-policy).
 
 **Template image recommendations**
 
@@ -255,7 +291,7 @@ For the best detection performance, follow these recommendations when you prepar
 The following example shows how to include a smart crop output that detects two graphics, a scoreboard and ads, when creating a feed using the CLI:
 
 ```
-aws elemental-inference create-feed \
+aws elementalinference create-feed \
   --name "my-feed" \
   --access-role-arn "arn:aws:iam::111122223333:role/my-ei-access-role" \
   --outputs '[{
@@ -288,6 +324,7 @@ aws elemental-inference create-feed \
 
 Smart subtitles uses automatic speech recognition (ASR) to generate TTML subtitles from the audio in your source media. Configure the following settings for the smart subtitles output:
 + **Language** (required) – The language of the audio in the source media. Elemental Inference uses this setting to optimize transcription accuracy. Supported values:
+  + `ara` – Arabic
   + `deu` – German
   + `eng` – English
   + `eng-au` – English (Australia)
@@ -297,8 +334,8 @@ Smart subtitles uses automatic speech recognition (ASR) to generate TTML subtitl
   + `ita` – Italian
   + `por` – Portuguese
   + `spa` – Spanish
-+ **Aspect ratio** (optional) – The width and height of the output video, specified as integer values. Elemental Inference uses the aspect ratio to determine subtitle layout and line lengths.
-+ **Custom dictionary** (optional) – The ID of a custom dictionary to improve transcription accuracy for domain-specific terminology. For information about creating and managing dictionaries, see [Managing dictionaries](#create-feed-console-dictionaries).
++ **Aspect ratio** (optional) – The width and height of the output video, specified as integer values. The supported aspect ratios are 16:9 (`{"width": 16, "height": 9}`) and 9:16 (`{"width": 9, "height": 16}`). Elemental Inference uses the aspect ratio to determine subtitle layout and line lengths.
++ **Custom dictionary** (optional) – The ID of a custom dictionary to improve transcription accuracy for domain-specific terminology. The language of the dictionary must be the base language of the output. For example, you can use an `eng` dictionary with an `eng`, `eng-au`, `eng-gb`, or `eng-us` output, but not with a `fra` output. For information about creating and managing dictionaries, see [Managing dictionaries](#create-feed-console-dictionaries).
 + **Profanity filter** (optional) – Controls how profanity is handled in the generated subtitles. Supported values:
   + `DISABLED` – No filtering (default). All words appear as transcribed.
   + `CENSOR` – Replace profanity with asterisks.
@@ -311,7 +348,7 @@ Smart subtitles uses automatic speech recognition (ASR) to generate TTML subtitl
 The following example shows how to include a smart subtitles output when creating a feed using the CLI:
 
 ```
-aws elemental-inference create-feed \
+aws elementalinference create-feed \
   --name "my-feed" \
   --outputs '[{
     "name": "subtitles",
@@ -348,15 +385,15 @@ When creating or updating a dictionary, the following validation rules apply:
   + Allowed characters: letters, digits, hyphen (-), underscore (\_)
 + **Language**
 
-  One of: `deu`, `eng`, `fra`, `ita`, `por`, `spa`
+  One of: `ara`, `deu`, `eng`, `fra`, `ita`, `por`, `spa`
 
   Regional language variants (such as `eng-au`, `eng-gb`, `eng-us`) are not supported for dictionaries. Use the base language code (for example, `eng`) instead.
 + **Entries** (JSON payload)
   + Must be a valid JSON array. A top-level object or scalar is rejected.
-  + Maximum 40 KB serialized payload size.
+  + The entries string can be at most 40,960 characters long. The limit counts every character of the string that you send, including spaces and line breaks.
   + Each entry must include a `content` field that is not blank.
-  + Each entry may optionally include a `sounds_like` field. If provided, it must be an array of non-blank strings.
-  + Each `sounds_like` hint must contain only characters from the dictionary language's primary script. Currently, all supported languages use Latin script (Latin alphabet, accented letters, and script-neutral punctuation are accepted; non-Latin scripts are rejected).
+  + Each entry can optionally include a `sounds_like` field. If you include it, specify an array of non-blank strings.
+  + Each `sounds_like` hint must contain only characters from the primary script of the dictionary language: the Arabic script for `ara`, and the Latin script for the other languages. For the Latin script, the Latin alphabet, accented letters, and script-neutral punctuation are accepted, and other scripts are rejected.
 
 ### Managing dictionaries using the console
 <a name="create-feed-console-dictionaries-console"></a>
@@ -383,7 +420,7 @@ You can create and manage dictionaries using the Elemental Inference console.
    [{"content": "Kubernetes", "sounds_like": ["koo-ber-net-eez"]}]
    ```
 
-   Entries are limited to 40,000 characters.
+   In the console, the entries can be at most 40,000 characters long. Spaces and line breaks inside the JSON count toward this limit.
 
 1. Optionally, add tags. Then choose **Create dictionary**.
 
@@ -399,7 +436,7 @@ To view a dictionary, choose it from the **Dictionaries** list. The **Dictionary
 #### Editing dictionary entries
 <a name="create-feed-console-dictionaries-edit"></a>
 
-To edit the entries in a dictionary, on the **Entries** tab, choose **Edit** to open the **Edit entries** page. When you save, Elemental Inference replaces all of the dictionary's entries.
+To edit the entries in a dictionary, on the **Entries** tab, choose **Edit** to open the **Edit entries** page. When you save, Elemental Inference replaces all of the dictionary's entries. The console's 40,000-character limit also applies when you save. The **Edit entries** page shows the entries with indentation, which counts toward the limit.
 
 ## Configuring functions
 <a name="create-feed-console-functions"></a>

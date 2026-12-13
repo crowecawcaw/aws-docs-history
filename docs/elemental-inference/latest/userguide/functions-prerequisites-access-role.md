@@ -45,7 +45,7 @@ The role must trust the Elemental Inference service principal. Elemental Inferen
 | --- | --- | 
 | sts:ExternalId | The fixed string ElementalInference. | 
 | aws:SourceAccount | The ID of the account that owns the feed. | 
-| aws:SourceArn | The ARN of the feed whose function is running. | 
+| aws:SourceArn | The ARN of the feed for which Elemental Inference assumes the role. | 
 
 In the following policy, replace `{{111122223333}}` with the ID of the account that owns the feed, and `{{region}}` with the feed's Region.
 

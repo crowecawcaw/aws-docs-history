@@ -80,7 +80,7 @@ Regular expressions use RE2 syntax, which doesn't support backreferences or look
 | --- | --- | --- | --- | 
 | $merge(array) | Merges an array of objects into one object. | $merge([{"a":1}, {"b":2}]) | {"a":1,"b":2} | 
 | $lookup(object, key) | Reads a value by key name. | $lookup(media.contextual.scene, "summary") | The value of summary | 
-| $each(object, function) | Applies a function to each key-value pair. | $each({"a":1}, function($v,$k){$k & "=" & $v}) | ["a=1"] | 
+| $each(object, function) | Applies a function to each key-value pair and returns the results. When there is only one result, as in the example, it is that single value rather than an array. | $each({"a":1}, function($v,$k){$k & "=" & $v}) | "a=1" | 
 
 ## Boolean, encoding, date and time, and JSON
 <a name="functions-jsonata-allowed-other"></a>
@@ -90,7 +90,7 @@ Regular expressions use RE2 syntax, which doesn't support backreferences or look
 | --- | --- | --- | 
 | $not(value) | Returns the logical NOT of a value. | $not($exists(media.transcript)) | 
 | $random() | Returns a random number from 0 up to but not including 1. | $random() > 0.5 ? "a" : "b" | 
-| $encodeUrl(string) | URL-encodes a string, preserving structural characters such as / and ?. | $encodeUrl("https://example.com/a b") | 
+| $encodeUrl(string) | Encodes a string for use as a URL, leaving characters that structure the URL, such as / and ?, as they are. Check the result for the URLs that you build: the example returns "https://example.com/a b", with its space unencoded. | $encodeUrl("https://example.com/a b") | 
 | $encodeUrlComponent(string) | URL-encodes one component, encoding all special characters. | $encodeUrlComponent("a&b=c") | 
 | $decodeUrl(string) | Decodes a URL-encoded string. | $decodeUrl("a%20b") | 
 | $decodeUrlComponent(string) | Decodes a URL-encoded component. | $decodeUrlComponent("a%26b") | 
@@ -100,7 +100,7 @@ Regular expressions use RE2 syntax, which doesn't support backreferences or look
 | $millis() | Returns the current time in milliseconds since the epoch. | $millis() | 
 | $toMillis(string) | Converts an ISO 8601 string to milliseconds. | $toMillis("2026-01-15T12:00:00.000Z") | 
 | $fromMillis(number) | Converts milliseconds to an ISO 8601 string. | $fromMillis(1768478400000) | 
-| $parse(string) | Parses a JSON string into data. Use it in a response expression when you asked the model for JSON. | $parse(content[type = "text"][0].text) | 
+| $parse(string) | Parses a JSON string into data. It can fail on text that isn't valid JSON, such as JSON in a Markdown code block. For using it on a model's reply, see [Example – Classify each scene against your own taxonomy](functions-examples-taxonomy.md). | $parse(content[type = "text"][0].text) | 
 
 **Note**  
 `$random()` produces a new value each time it is evaluated. To use the same value in two places, bind it first: `($r := $random(); ...)`.

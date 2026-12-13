@@ -1,30 +1,15 @@
 
 
-# Service availability and API metrics
+# API request metrics
 
-## API Latency
+## API request latency
 <a name="inference-metrics-api-latency"></a>
 
-The duration of API calls from request initiation to response completion. 
+To monitor the latency of requests to the `PutMedia` and `GetMetadata` operations, use the `PutMediaRequestLatency` and `GetMetadataRequestLatency` metrics. For details, see [PutMedia request latency](inference-metrics-performance.md#inference-metrics-putmedia-latency) and [GetMetadata request latency](inference-metrics-performance.md#inference-metrics-getmetadata-latency).
 
-****Details****
-+ Name: ApiLatency
-+ Supported dimension sets: Feed
-+ Recommended statistic: p50, p95, p99, Average
-+ Units: Milliseconds
-+ Meaning of zero: Elemental Inference throttled requests because of request volume was too high. Typically, API requests fail with error code 429.
-+ Meaning of no datapoints: There were no API calls on the specified feed.
-
-## API Request Count
+## API request count
 <a name="inference-metrics-api-count"></a>
 
-The number of API calls made. 
+To count the requests to the `PutMedia` and `GetMetadata` operations, including the requests that Elemental Inference rejects, use the `PutMediaRequestCount` and `GetMetadataRequestCount` metrics. For details, see [PutMedia request count](inference-metrics-performance.md#inference-metrics-putmedia-count) and [GetMetadata request count](inference-metrics-performance.md#inference-metrics-getmetadata-count).
 
-**Details**
-+ Name: ApiRequestCount
-+ Supported dimension sets:
-  + Feed
-  + Feed, StatusCode: to monitor API requests that result in a specific category HTTP response codes.
-+ Recommended statistic: Sum
-+ Meaning of zero: No API requests were made to the specified feed during the time period.
-+ Meaning of no datapoints: There were no API calls on the specified feed.
+To track calls to the operations that you use to create and manage feeds, such as `CreateFeed`, `GetFeed`, and `DeleteFeed`, use CloudTrail. For more information, see [Logging Elemental Inference API calls with AWS CloudTrail](logging-using-cloudtrail.md).
