@@ -9,7 +9,9 @@ Amazon FSx File Gateway is no longer available to new customers. Existing custom
 **Note**  
 The only proxy configuration that File Gateways support is HTTP.
 
-If your gateway must use a proxy server to communicate to the internet, then you need to configure the HTTP proxy settings for your gateway. You do this by specifying an IP address and port number for the host running your proxy. After you do so, Storage Gateway routes all AWS endpoint traffic through your proxy server. Communications between the gateway and endpoints is encrypted, even when using the HTTP proxy. For information about network requirements for your gateway, see [Network and firewall requirements](Requirements.md#networks).<a name="http-proxy-fgw"></a>
+If your gateway must use a proxy server to communicate to the internet, then you need to configure the HTTP proxy settings for your gateway. You do this by specifying an IP address and port number for the host running your proxy. After you do so, Storage Gateway routes all AWS endpoint traffic through your proxy server. Communications between the gateway and endpoints is encrypted, even when using the HTTP proxy. For information about network requirements for your gateway, see [Network and firewall requirements](Requirements.md#networks).
+
+<a name="http-proxy-fgw"></a>
 
 **To configure an HTTP proxy for a File Gateway**
 

@@ -106,28 +106,30 @@ The following table lists the necessary ports and describes conditional requirem
 
 |  Network Element  |  From  |  To  |  Protocol  |  Port  |  Inbound  |  Outbound  |  Required  |  Notes  | 
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | 
-| Web browser |  Your web browser |  Storage Gateway VM | TCP HTTP | 80 | ✓ | ✓ | ✓ | Used by local systems to obtain the Storage Gateway activation key. Port 80 is used only during activation of a Storage Gateway appliance. A Storage Gateway VM doesn't require port 80 to be publicly accessible. The required level of access to port 80 depends on your network configuration. If you activate your gateway from the Storage Gateway Management Console, the host from which you connect to the console must have access to your gateway's port 80. | 
-| Web browser |  Storage Gateway VM |  AWS | TCP HTTPS | 443 | ✓ | ✓ | ✓ | AWS Management Console (all other operations) | 
-| DNS |  Storage Gateway VM |  Domain Name Service (DNS) server | TCP & UDP DNS | 53 | ✓ | ✓ | ✓ |  Used for communication between a Storage Gateway VM and the DNS server for IP name resolution. | 
-| NTP |  Storage Gateway VM |  Network Time Protocol (NTP) server | TCP & UDP NTP | 123 | ✓ | ✓ | ✓ | Used by on-premises systems to synchronize VM time to the host time. A Storage Gateway VM is configured to use the following NTP servers:+ 0.amazon.pool.ntp.org<br />+ 1.amazon.pool.ntp.org<br />+ 2.amazon.pool.ntp.org<br />+ 3.amazon.pool.ntp.orgNot required for gateways hosted on Amazon EC2. | 
-| Storage Gateway |  Storage Gateway VM |  Support Endpoint | TCP SSH | 22 | ✓ | ✓ | ✓ | Allows Support to access your gateway to help you with troubleshooting gateway issues. You don't need this port open for the normal operation of your gateway, but it is required for troubleshooting. For a list of support endpoints, see [Support endpoints](https://docs.aws.amazon.com/general/latest/gr/awssupport.html). | 
-| Storage Gateway |  Storage Gateway VM |  AWS | TCP HTTPS | 443 | ✓ | ✓ | ✓ | Management control | 
-| Amazon CloudFront |  Storage Gateway VM | AWS | TCP HTTPS | 443 | ✓ | ✓ | ✓ | For activation | 
-| VPC |  Storage Gateway VM | AWS | TCP HTTPS | 443 | ✓ | ✓ | ✓\* | Management control<br />\*Required only when using VPC endpoints | 
-| VPC |  Storage Gateway VM | AWS | TCP HTTPS | 1026 |  | ✓ | ✓\* | Control Plane endpoint<br />\*Required only when using VPC endpoints | 
-| VPC |  Storage Gateway VM | AWS | TCP HTTPS | 1027 |  | ✓ | ✓\* | Anon Control Plane (for activation)<br />\*Required only when using VPC endpoints | 
-| VPC |  Storage Gateway VM | AWS | TCP HTTPS | 1028 |  | ✓ | ✓\* | Proxy endpoint<br />\*Required only when using VPC endpoints | 
-| VPC |  Storage Gateway VM | AWS | TCP HTTPS | 1031 |  | ✓ | ✓\* | Data Plane<br />\*Required only when using VPC endpoints | 
-| VPC |  Storage Gateway VM | AWS | TCP HTTPS | 2222 |  | ✓ | ✓\* | SSH Support Channel for VPCe<br />\*Required only for opening support channel when using VPC endpoints | 
-| VPC |  Storage Gateway VM | AWS | TCP HTTPS | 443 | ✓ | ✓ | ✓\* | Management control<br />\*Required only when using VPC endpoints | 
-| File share client | SMB Client |  Storage Gateway VM | TCP or UDP SMBv3 | 445 | ✓ | ✓ | ✓ | File sharing data transfer session service.<br />Replaces ports 137–139 for Microsoft Windows NT and later. | 
-| Microsoft Active Directory |  Storage Gateway VM | Active Directory server | UDP NetBIOS | 137 | ✓ | ✓ | ✓ | Name service | 
-| Microsoft Active Directory |  Storage Gateway VM | Active Directory server | UDP NetBIOS | 138 | ✓ | ✓ | ✓ | Datagram service | 
-| Microsoft Active Directory |  Storage Gateway VM | Active Directory server | TCP & UDP LDAP | 389 | ✓ | ✓ | ✓ | Directory System Agent (DSA) client connection | 
-| Microsoft Active Directory |  Storage Gateway VM | Active Directory server | TCP & UDP Kerberos | 88 | ✓ | ✓ | ✓ | Kerberos | 
-| Microsoft Active Directory |  Storage Gateway VM | Active Directory server | TCP Distributed Computing Environment/End Point Mapper (DCE/EMAP) | 135 | ✓ | ✓ | ✓ | RPC<br /> | 
-| Microsoft Active Directory |  Storage Gateway VM | Active Directory server | TCP Distributed Computing Environment/End Point Mapper (DCE/EMAP) | 49152-65535 | ✓ | ✓ | ✓ | RPC<br />Alternatively, if your AD Domain Controller uses dedicated RPC ports, open those instead. | 
-| Amazon FSx connection |  Storage Gateway VM | FSx for Windows File Server | TCP or UDP SMBv3 | 445 | ✓ | ✓ | ✓ | File sharing data transfer session service | 
+| Web browser |  Your web browser |  Storage Gateway VM | TCP HTTP | 80 | Yes | Yes | Yes | Used by local systems to obtain the Storage Gateway activation key. Port 80 is used only during activation of a Storage Gateway appliance. A Storage Gateway VM doesn't require port 80 to be publicly accessible. The required level of access to port 80 depends on your network configuration. If you activate your gateway from the Storage Gateway Management Console, the host from which you connect to the console must have access to your gateway's port 80. | 
+| Web browser |  Storage Gateway VM |  AWS | TCP HTTPS | 443 | Yes | Yes | Yes | AWS Management Console (all other operations) | 
+| DNS |  Storage Gateway VM |  Domain Name Service (DNS) server | TCP & UDP DNS | 53 | Yes | Yes | Yes |  Used for communication between a Storage Gateway VM and the DNS server for IP name resolution. | 
+| NTP |  Storage Gateway VM |  Network Time Protocol (NTP) server | TCP & UDP NTP | 123 | Yes | Yes | Yes | Used by on-premises systems to synchronize VM time to the host time. A Storage Gateway VM is configured to use the following NTP servers:<br />+ 0.amazon.pool.ntp.org<br />+ 1.amazon.pool.ntp.org<br />+ 2.amazon.pool.ntp.org<br />+ 3.amazon.pool.ntp.org<br />Not required for gateways hosted on Amazon EC2. | 
+| Storage Gateway |  Storage Gateway VM |  Support Endpoint | TCP SSH | 22 | Yes | Yes | Yes | Allows Support to access your gateway to help you with troubleshooting gateway issues. You don't need this port open for the normal operation of your gateway, but it is required for troubleshooting. For a list of support endpoints, see [Support endpoints](https://docs.aws.amazon.com/general/latest/gr/awssupport.html). | 
+| Storage Gateway |  Storage Gateway VM |  AWS | TCP HTTPS | 443 | Yes | Yes | Yes | Management control | 
+| Amazon CloudFront |  Storage Gateway VM | AWS | TCP HTTPS | 443 | Yes | Yes | Yes | For activation | 
+| VPC |  Storage Gateway VM | AWS | TCP HTTPS | 443 | Yes | Yes | Yes\* | Management control<br />\*Required only when using VPC endpoints | 
+| VPC |  Storage Gateway VM | AWS | TCP HTTPS | 1026 |  | Yes | Yes\* | Control Plane endpoint<br />\*Required only when using VPC endpoints | 
+| VPC |  Storage Gateway VM | AWS | TCP HTTPS | 1027 |  | Yes | Yes\* | Anon Control Plane (for activation)<br />\*Required only when using VPC endpoints | 
+| VPC |  Storage Gateway VM | AWS | TCP HTTPS | 1028 |  | Yes | Yes\* | Proxy endpoint<br />\*Required only when using VPC endpoints | 
+| VPC |  Storage Gateway VM | AWS | TCP HTTPS | 1031 |  | Yes | Yes\* | Data Plane<br />\*Required only when using VPC endpoints | 
+| VPC |  Storage Gateway VM | AWS | TCP HTTPS | 2222 |  | Yes | Yes\* | SSH Support Channel for VPCe<br />\*Required only for opening support channel when using VPC endpoints | 
+| VPC |  Storage Gateway VM | AWS | TCP HTTPS | 443 | Yes | Yes | Yes\* | Management control<br />\*Required only when using VPC endpoints | 
+| File share client | SMB Client |  Storage Gateway VM | TCP or UDP SMBv3 | 445 | Yes | Yes | Yes | File sharing data transfer session service.<br />Replaces ports 137–139 for Microsoft Windows NT and later. | 
+| Microsoft Active Directory |  Storage Gateway VM | Active Directory server | UDP NetBIOS | 137 | Yes | Yes | Yes | Name service | 
+| Microsoft Active Directory |  Storage Gateway VM | Active Directory server | UDP NetBIOS | 138 | Yes | Yes | Yes | Datagram service | 
+| Microsoft Active Directory |  Storage Gateway VM | Active Directory server | TCP & UDP LDAP | 389 | Yes | Yes | Yes | Directory System Agent (DSA) client connection | 
+| Microsoft Active Directory |  Storage Gateway VM | Active Directory server | TCP & UDP Kerberos | 88 | Yes | Yes | Yes | Kerberos | 
+| Microsoft Active Directory |  Storage Gateway VM | Active Directory server | TCP Distributed Computing Environment/End Point Mapper (DCE/EMAP) | 135 | Yes | Yes | Yes | RPC<br /> | 
+| Microsoft Active Directory |  Storage Gateway VM | Active Directory server | TCP Distributed Computing Environment/End Point Mapper (DCE/EMAP) | 49152-65535 | Yes | Yes | Yes | RPC<br />Alternatively, if your AD Domain Controller uses dedicated RPC ports, open those instead. | 
+| Amazon FSx connection |  Storage Gateway VM | FSx for Windows File Server | TCP or UDP SMBv3 | 445 | Yes | Yes | Yes | File sharing data transfer session service | 
+
+\* Required only under the condition stated in the Notes column.
 
 ### Networking and firewall requirements for the Storage Gateway Hardware Appliance
 <a name="appliance-network-requirements"></a>
