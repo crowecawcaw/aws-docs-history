@@ -16,7 +16,7 @@ An AWS AppConfig deployment strategy defines the following important aspects of 
   <tr><th>Setting</th><th>Description</th></tr>
 </thead>
 <tbody>
-  <tr><td>Deployment type</td><td>Deployment type defines how the configuration deploys or <i>rolls out</i>. AWS AppConfig supports <b>Linear</b> and <b>Exponential</b> deployment types.<ul><li> <b>Linear</b>: For this type, AWS AppConfig processes the deployment by increments of the growth factor evenly distributed over the deployment. Here's an example timeline for a 10 hour deployment that uses 20% linear growth: <p><b></b></p>
+  <tr><td>Deployment type</td><td>Deployment type defines how the configuration deploys or <i>rolls out</i>. AWS AppConfig supports <b>Linear</b> and <b>Exponential</b> deployment types.<ul><li> <b>Linear</b>: For this type, AWS AppConfig processes the deployment by increments of the growth factor evenly distributed over the deployment. Here's an example timeline for a 10 hour deployment that uses 20% linear growth: 
 <table>
 <thead>
   <tr><th>Elapsed time</th><th>Deployment progress</th></tr>
