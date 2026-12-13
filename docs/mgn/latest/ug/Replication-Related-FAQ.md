@@ -86,6 +86,9 @@ Rescans can still happen following a hard reboot, crashes, or when you add or re
 + Windows Server 2025
 + Windows 11
 
+**Note**  
+For Windows, no-rescan on reboot is supported only when Fast Startup is turned off (the `HiberbootEnabled` registry value is `0`).
+
 **Linux**
 +  CentOS 7–8, Stream 9, Stream 10 
 +  Oracle 7–8 

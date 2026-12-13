@@ -60,7 +60,7 @@ If you have selected FSx for ONTAP as the target storage in Replication settings
   + **Delete on termination** – We suggest choosing "**Yes**". Choosing "**No**" makes this network interface a permanent ENI. 
   + **Elastic Fabric Adapter** – **Do not** change or edit this field.
   + **Network card index** – **Do not** change or edit this field. 
-  + **Add network interface** – Note that the EC2 launch template only supports two network interfaces. If you require more than two network interfaces, you need to define them after the test or cutover instance has been launched. This can be done through a post-launch action. 
+  + **Add network interface** – The instance type determines the number of network interfaces that the EC2 launch template supports. For more information, see [IP addresses per network interface per instance type](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AvailableIpPerENI.html) in the Amazon EC2 User Guide.
 + **Advanced details** – In this section, we focus on the fields you should **not** change or edit to allow AWS Transform MGN to function properly. **Do not** change or edit any of the following fields: 
   + RAM disk ID
   + Kernel

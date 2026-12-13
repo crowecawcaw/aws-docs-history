@@ -14,7 +14,7 @@ Do not rename or modify MGN-managed FSx for ONTAP resources, such as logical uni
 
 ### Known limitations
 <a name="fsx-ontap-known-limitations"></a>
-+ **FSx for ONTAP backups can block volume cleanup**. FSx for ONTAP file systems have automatic backups enabled by default. Backups taken on target volumes can prevent MGN from deleting replication volumes on Finalize cutover/Disconnect from service migration stage. See [Troubleshooting replication volume not deleted after Finalize cutover](fsx-ontap-troubleshooting.md#fsx-flexclone-split-blocked).
++ **ONTAP operations on target volumes can block cleanup**. SnapMirror relationships that use a target volume as the source, retention-locked snapshots, clones, and Autonomous Ransomware Protection (ARP) snapshots on target volumes prevent MGN from deleting the replication volumes. Wait until cleanup is complete before you create these on target volumes, and let the FlexClone split run to completion. See [Step 8: Verify cleanup after Finalize cutover](#fsx-ontap-step8-verify-cleanup).
 + **Multiple LUNs per volume**. MGN creates one volume per source server on the FSx for ONTAP file system and places each disk as a separate LUN within that volume. For example, a source server with 3 disks results in one volume with 3 LUNs. The ONTAP best practice is a 1:1 relationship (one volume per LUN), which allows per-volume features such as snapshots, tiering policies, and storage efficiency to be configured independently per disk. As a workaround, you can use the ONTAP [`lun move start`](https://docs.netapp.com/us-en/ontap-cli/lun-move-start.html) command to relocate LUNs into dedicated volumes after migration. This operation is non-disruptive and does not require iSCSI reconfiguration on the host.
 + **Agent-based replication only**. MGN supports FSx for ONTAP as a target storage type only with agent-based replication.
 + **Up to 5 file systems per account**. MGN supports migrating data into up to 5 FSx for ONTAP file systems concurrently per account. If you have more file systems, migrate in phases. For more information about FSx for ONTAP quotas, see [FSx for ONTAP quotas](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/limits.html). For MGN service quotas, see [MGN endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/mgn.html).
@@ -160,15 +160,14 @@ For instructions on creating and configuring FSx for ONTAP file systems, see [Cr
 
 Configure the following file system settings for MGN integration.
 + **For Multi-AZ deployments**: you must specify an Endpoint IPv4 address range (not unallocated or floating) that is outside your VPC CIDR. Use the "Enter an IPv4 address range" option and provide a specific range within RFC 1918 private address space (for example, `192.168.1.0/24`). This is required for MGN integration to ensure consistent endpoint addressing.
-+ **Storage capacity**: Migration can require up to three times the total provisioned capacity of all source disks that you migrate. The maximum applies when all of the following consumers exist at the same time:
++ **Storage capacity**: Migration can require up to two times the total provisioned capacity of all source disks that you migrate. The maximum applies when both of the following exist at the same time:
   + Replication volumes for source servers that are still migrating
   + Target FlexClone volumes that MGN uses for launch
-  + Volumes that are pending deletion. FSx for ONTAP frees their capacity in the background rather than immediately.
 
-  To avoid running out of capacity during migration, we recommend that you set the file system's SSD storage capacity to 3x the total provisioned capacity of your source disks before you start. You need this capacity only while the migration runs. On second-generation file systems ([Single-AZ 2 and Multi-AZ 2](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/high-availability-AZ.html)), you can decrease storage capacity after the migration is complete. To stay at or below 80% SSD capacity utilization, divide the result by 0.8. For example, for 10 TiB of source disks, set 30 TiB, or set 37.5 TiB to stay at or below 80% utilization. For more information about storage capacity, see [Managing storage capacity and provisioned IOPS](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/storage-capacity-and-IOPS.html).
-+ **Throughput capacity**: Higher throughput capacity reduces migration time. Throughput is selected from supported values and is a billable dimension. To size throughput for migration, sum the average read throughput and write throughput across all source servers being migrated to the file system, add 15% headroom, and round up to the next supported value. Plan your throughput capacity before starting migration, as changes take time to take effect. You can reduce throughput after migration is complete. For more information, see [Managing throughput capacity](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/managing-throughput-capacity.html) and [FSx for ONTAP performance](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/performance.html).
+  To avoid running out of capacity during migration, we recommend that you set the file system's SSD storage capacity to 2x the total provisioned capacity of your source disks before you start. On second-generation file systems ([Single-AZ 2 and Multi-AZ 2](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/high-availability-AZ.html)), you can decrease SSD storage capacity only after you finalize cutover for all source servers that use the file system and cleanup is complete. For how to check that cleanup is complete, see [Step 8: Verify cleanup after Finalize cutover](#fsx-ontap-step8-verify-cleanup). A decrease can take from hours to over a week and can't be cancelled. While it runs, launches and cleanup fail. On first-generation file systems, you can't decrease storage capacity, so the capacity stays provisioned after the migration. To stay at or below 80% SSD capacity utilization, divide the result by 0.8. For example, for 10 TiB of source disks, set 20 TiB, or set 25 TiB to stay at or below 80% utilization. For more information about storage capacity, see [Managing storage capacity and provisioned IOPS](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/storage-capacity-and-IOPS.html).
++ **Throughput capacity**: Higher throughput capacity reduces migration time. Throughput is selected from supported values and is a billable dimension. To size throughput for migration, sum the average read throughput and write throughput across all source servers being migrated to the file system, add 15% headroom, and round up to the next supported value. Plan your throughput capacity before starting migration, as changes take time to take effect. You can reduce throughput after migration is complete. Change throughput while no test or cutover launches are running, because a change causes a failover and failback of a few minutes that can make a launch fail. For more information, see [Managing throughput capacity](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/managing-throughput-capacity.html) and [FSx for ONTAP performance](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/performance.html).
 + **Autonomous Ransomware Protection (ARP)**: If ONTAP ARP is enabled on the file system, disable it before migration. Otherwise, ARP can prevent MGN from deleting replication volumes. This happens during the Finalize cutover and Disconnect from service migration stages. For more information about ARP, see [Enabling Autonomous Ransomware Protection](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/enable-ARP.html).
-+ **Maintenance window**: FSx for ONTAP maintenance can interrupt replication and test and cutover launches. Before you start the migration, move the maintenance window outside your migration timeline. If the migration takes longer than 14 days, schedule the window for a time when you don't plan any launches. For more information, see [Optimizing performance with FSx for ONTAP maintenance windows](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/maintenance-windows.html).
++ **Maintenance window**: FSx for ONTAP maintenance can interrupt replication and test and cutover launches. Before you start the migration, move the maintenance window outside your migration timeline. If the migration takes longer than 14 days, schedule the window outside your test and cutover times, because MGN blocks launches near the window. For more information, see [Launch blocked by the maintenance window](fsx-ontap-troubleshooting.md#fsx-launch-blocked-maintenance-window), [Replication interrupted during maintenance or a throughput change](fsx-ontap-troubleshooting.md#fsx-replication-interrupted-maintenance), and [Optimizing performance with FSx for ONTAP maintenance windows](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/maintenance-windows.html).
 
 ## Step 3: Configure certificate-based authentication
 <a name="fsx-ontap-step3-certificate-auth"></a>
@@ -353,17 +352,32 @@ Enable the [Volume integrity validation](predefined-post-launch-actions.md#prede
 
 To enable this action, see [Post-launch settings](post-launch-settings.md).
 
+## Step 8: Verify cleanup after Finalize cutover
+<a name="fsx-ontap-step8-verify-cleanup"></a>
+
+After Finalize cutover or Disconnect from service, MGN splits each target volume from its replication volume in the background and then deletes the replication volume. The time depends on the size of the disks and can take days for large disks. Cleanup is complete when no replication volumes remain in the Amazon FSx for NetApp ONTAP console for your migrated servers. In volume names, MGN replaces the hyphen in the source server ID with an underscore. For example, `target_s_1234567890abcdef0_20261203_121039` and `replication_s_1234567890abcdef0_20261203_114428_684856`.
+
+To track the split, run the following command in the [ONTAP CLI](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/managing-resources-ontap-apps.html). Replace {{target-volume-name}} with the name of the target volume from the Amazon FSx for NetApp ONTAP console.
+
+```
+FsxId0123456::> volume clone split show -vserver {{svm}} -flexclone {{target-volume-name}}
+```
+
+While the split runs, the output shows how far it has progressed. The command returns no entries when no split is running: after the split finishes, before it starts, or when it was stopped. When the split is done, the target volume also no longer appears in the output of `volume clone show`. If the replication volume still exists after that, see [Replication volume not deleted after Finalize cutover](fsx-ontap-troubleshooting.md#fsx-flexclone-split-blocked).
+
+After cleanup is complete, start [Post-migration optimization](#fsx-ontap-post-migration).
+
 ## Post-migration optimization
 <a name="fsx-ontap-post-migration"></a>
 
-After successful cutover, optimize your FSx for ONTAP deployment for ongoing operations.
+After cleanup is complete, optimize your FSx for ONTAP deployment for ongoing operations. For how to check that cleanup is complete, see [Step 8: Verify cleanup after Finalize cutover](#fsx-ontap-step8-verify-cleanup).
 
 ### Configure backup strategy
 <a name="fsx-ontap-configure-backups"></a>
 
-After migration, verify that your FSx for ONTAP backup strategy covers the migrated data. Review automatic backup settings and retention policies for your file system, and confirm that migrated volumes are included in your backup schedule. For more information, see [Working with backups](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/using-backups.html).
+After cleanup is complete, verify that your FSx for ONTAP backup strategy covers the migrated data. Review automatic backup settings and retention policies for your file system, and confirm that migrated volumes are included in your backup schedule. For more information, see [Working with backups](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/using-backups.html).
 
 ### Re-enable Autonomous Ransomware Protection (ARP)
 <a name="fsx-ontap-enable-arp"></a>
 
-If you disabled ONTAP ARP before migration, re-enable it after cutover is complete. For more information, see [Enabling Autonomous Ransomware Protection](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/enable-ARP.html).
+If you disabled ONTAP ARP before migration, re-enable it after cleanup is complete. For more information, see [Enabling Autonomous Ransomware Protection](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/enable-ARP.html).

@@ -5,44 +5,17 @@
 This section covers common issues when using FSx for ONTAP as the target storage type with MGN.
 
 **Topics**
-+ [Troubleshooting FSx for ONTAP iSCSI connectivity](#fsx-iscsi-troubleshooting)
 + [FSx for ONTAP replication errors](#fsx-storage-timeout-troubleshooting)
 + [Failed to start data transfer](#fsx-failed-to-start-data-transfer)
 + [Not converging](#fsx-not-converging)
-+ [Replication volume not deleted after Finalize cutover/Disconnect from service (FlexClone split blocked by backup)](#fsx-flexclone-split-blocked)
++ [Replication server can't connect to FSx for ONTAP over iSCSI](#fsx-replication-iscsi-connect-failed)
++ [Replication interrupted during maintenance or a throughput change](#fsx-replication-interrupted-maintenance)
++ [Replication volume not deleted after Finalize cutover/Disconnect from service](#fsx-flexclone-split-blocked)
 + [Orphaned FSx for ONTAP target volumes (FlexClone) after launch cleanup](#fsx-orphaned-flexclone)
 + [Troubleshooting FSx for ONTAP launch errors](#fsx-ontap-launch-troubleshooting)
-
-## Troubleshooting FSx for ONTAP iSCSI connectivity
-<a name="fsx-iscsi-troubleshooting"></a>
-
-When MGN migrates a server using FSx for ONTAP, the target instance must establish iSCSI sessions to the ONTAP SVM. A postboot script (`mgn_iscsi_postboot`) runs automatically to configure iSCSI connectivity with multipath redundancy when available. If no iSCSI sessions are established within the validation window (15 minutes for Linux, 25 minutes for Windows), the job fails.
-
-**Postboot log location:**
-+ Linux: `/var/log/mgn_iscsi_postboot.log`
-+ Windows: `C:\Windows\Temp\mgn_iscsi_postboot.log`
-
-[Connect to the target instance](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-to-linux-instance.html) via [SSM Session Manager](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html) or SSH to read the log. The target instance ID is shown in the MGN console Launch status section. Look for `ERROR` or `WARNING` entries.
-
-**Common failures:**
-
-
-| Symptom | Cause | Resolution | 
-| --- | --- | --- | 
-| Package installation errors or No supported package manager found | Target instance cannot reach OS package repositories | Ensure outbound internet access (NAT gateway or internet gateway) for package downloads. See [Step 6](fsx-ontap.md#fsx-ontap-step6-launch-settings). | 
-| Package installation fails due to missing or inaccessible repositories (SLES, RHEL, CentOS) | Instance-bound or subscription-based repository credentials are not valid on the migrated target instance | Pre-install the required iSCSI and multipath packages on the source server before migration. See the packages table in [Step 6](fsx-ontap.md#fsx-ontap-step6-launch-settings). | 
-| Connection refused or timeout on port 3260 | Security groups or NACLs not configured for iSCSI traffic | Allow TCP 3260 between the target instance and FSx for ONTAP security groups. See [Step 1](fsx-ontap.md#fsx-ontap-step1-security-groups). | 
-| No route to host or network unreachable | No network path between target instance and FSx for ONTAP subnets | Verify routing between the target subnet and FSx for ONTAP subnets ([VPC route tables](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html), VPC peering, or transit gateway). | 
-| Multipath-IO could not be installed | MPIO packages unavailable or Windows Desktop SKU without the feature | The migration will succeed with single-path connectivity. For full HA redundancy, ensure the instance can install MPIO (Linux: multipath-tools or device-mapper-multipath packages; Windows: Server SKU with MultiPath-IO feature available). | 
-| Phase 1 completed but Phase 2 never starts (Windows only) | Instance failed to reboot after MPIO installation or postboot service did not re-trigger | Verify the instance is running in the EC2 console. Check Windows Event Viewer for boot errors. Retry the launch. | 
-| Log file does not exist | Postboot script did not run (conversion failure before postboot stage) | Check the MGN console for earlier errors in the launch status. | 
-
-**Note**  
-If the validation reports "iSCSI connectivity established with 1 of 2 expected sessions - operating without multipath", the migration succeeds but without full HA redundancy. Verify that both FSx for ONTAP subnet endpoints are routable from the target instance.
-
-For manual iSCSI verification, see [Mounting iSCSI LUNs on FSx for ONTAP](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/mount-iscsi-luns.html).
-
-After fixing the issue, launch a new test or cutover from the MGN console. The postboot script will run again automatically.
++ [Target instance iSCSI connectivity](#fsx-iscsi-troubleshooting)
++ [Launch blocked by the maintenance window](#fsx-launch-blocked-maintenance-window)
++ [Launch or cleanup fails during an SSD storage capacity decrease](#fsx-launch-fails-ssd-decrease)
 
 ## FSx for ONTAP replication errors
 <a name="fsx-storage-timeout-troubleshooting"></a>
@@ -94,7 +67,33 @@ If a migration operation fails with a storage operation timeout, this indicates 
 
 After resolving the issue, replication recovers automatically. It may take up to a few hours for the stall indicator to clear in the MGN console.
 
-## Replication volume not deleted after Finalize cutover/Disconnect from service (FlexClone split blocked by backup)
+### Replication server can't connect to FSx for ONTAP over iSCSI
+<a name="fsx-replication-iscsi-connect-failed"></a>
+
+**Symptom:** Replication initiation fails at the **Download replication software** step with the error `Replication server failed to establish iSCSI sessions to FSx endpoint {{endpoint}}.`
+
+**Cause:** The replication server can't reach the file system's iSCSI endpoints on TCP port 3260.
+
+**Resolution:**
+
+1. In `FSx-ONTAP-SG`, allow inbound TCP 3260 from the security group set in the replication template. For more information, see [1.2 FSx for ONTAP security group](fsx-ontap.md#fsx-ontap-fsx-sg) and [FSx for ONTAP security groups](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/limit-access-security-groups.html).
+
+1. Make sure the network ACLs on the staging area subnet and the FSx for ONTAP subnets allow TCP 3260.
+
+1. Make sure the staging area subnet has a route to both FSx for ONTAP subnets (preferred and standby).
+
+MGN retries initiation automatically after you fix the issue.
+
+### Replication interrupted during maintenance or a throughput change
+<a name="fsx-replication-interrupted-maintenance"></a>
+
+**Symptom:** During the weekly maintenance window or a throughput capacity change, replication lag increases. Initiation steps such as **Download replication software** and **Create staging disks** can also fail or time out.
+
+**Cause:** FSx for ONTAP fails over between the file servers. Storage operations pause or fail for a few minutes.
+
+**Resolution:** No action is needed. Replication recovers and catches up on its own, within 2 hours at most. If initiation fails, MGN retries 30 minutes later, and the retry usually succeeds. During data replication, a server can rarely show **Stalled** during the maintenance window. This usually clears in a few minutes and lasts up to 2 hours at most. For more information, see [Optimizing performance with FSx for ONTAP maintenance windows](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/maintenance-windows.html) and [Managing throughput capacity](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/managing-throughput-capacity.html).
+
+## Replication volume not deleted after Finalize cutover/Disconnect from service
 <a name="fsx-flexclone-split-blocked"></a>
 
 **Symptoms:**
@@ -103,21 +102,23 @@ After resolving the issue, replication recovers automatically. It may take up to
 
 **Cause:**
 
-MGN creates a FlexClone from the replication volume when it launches a test or cutover instance. After finalize cutover, MGN initiates a split to make the FlexClone independent. If FSx for ONTAP automatic backups (or a manual backup) were taken on the target volume (FlexClone), the backup creates a locked snapshot that blocks the FlexClone split operation. MGN cannot complete the split until the locked snapshot is removed.
+At launch, MGN creates each target volume as a FlexClone of its replication volume. After Finalize cutover, MGN splits the target volume so that it no longer depends on the replication volume, and then deletes the replication volume. The split can't finish when the target volume has any of the following:
++ A SnapMirror relationship with the target volume as its source
++ Retention-locked snapshots
++ Clones of the target volume
++ ARP snapshots
+
+The target volume then stays dependent on the replication volume, and MGN can't delete the replication volume.
 
 **Resolution:**
 
-1. **Check if automatic backups are enabled** – In the FSx for ONTAP console, navigate to your file system and check the backup settings. If automatic backups are enabled, disable them to prevent new backups from being created on the volumes.
+Remove the blocker. MGN then completes the split and deletes the replication volume automatically.
++ **SnapMirror** – If you created the relationship in the FSx for ONTAP console or API, with the destination in the same account and Region, choose **Delete SnapMirror relationship** in the FSx for ONTAP console, or run `aws fsx delete-snapmirror-relationship`. This does both steps. For more information, see [Deleting a SnapMirror relationship](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/creating-snapmirror-relationships.html#delete-snapmirror-relationship). Otherwise, run `snapmirror delete` on the destination cluster, and then run `snapmirror release` on the MGN target file system, which is the SnapMirror source. The `snapmirror release` command removes the common snapshot that blocks the split, so run both commands. After cleanup is complete, create the relationship again. It needs a new baseline. For more information about SnapMirror, see [SnapMirror](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/scheduled-replication.html).
++ **Retention-locked snapshots** – Clear the expiry with [UpdateSnapshot](https://docs.aws.amazon.com/fsx/latest/APIReference/API_UpdateSnapshot.html). You can't remove a SnapLock expiry, so the split waits until the snapshot expires. For more information about snapshots, see [Snapshots](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/snapshots-ontap.html).
++ **Clone of the target volume** – Delete or split that clone.
++ **ARP snapshots** – Delete them. For more information about ARP, see [Enabling Autonomous Ransomware Protection](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/enable-ARP.html).
 
-1. **Delete backups from target volumes** – In the FSx for ONTAP console, navigate to **Backups** and delete all backups associated with volumes matching the `target_{{source_server_id}}_{{timestamp}}` pattern. There may be more than one target volume per source server. Select each backup and choose **Actions** → **Delete backup**. This releases the locked snapshots that block the split.
-**Note**  
-Deleting the backup does not affect the target volume data. If you need to retain backup data, you can restore it to a separate volume before deleting.
-
-1. **Wait for cleanup** – MGN will automatically complete the FlexClone split and delete the replication volume. For a large disk, the split can take days. No further manual action is needed.
-
-1. **Re-enable automatic backups** – After the replication volume has been cleaned up, re-enable automatic backups on the FSx for ONTAP file system to resume regular backup protection.
-
-For more information, see [Managing FSx for ONTAP volumes](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/managing-volumes.html) and [FSx for ONTAP backups](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/using-backups.html).
+FSx for ONTAP backups, AWS Backup, and regular snapshots don't block the split. If you stop the split, MGN restarts it, which delays cleanup. To track the progress of the split, see [Step 8: Verify cleanup after Finalize cutover](fsx-ontap.md#fsx-ontap-step8-verify-cleanup).
 
 ## Orphaned FSx for ONTAP target volumes (FlexClone) after launch cleanup
 <a name="fsx-orphaned-flexclone"></a>
@@ -165,6 +166,37 @@ Confirm that no volumes with the `atx_cleanup_required_` prefix remain in your F
 
 Use the information in this section to troubleshoot launch errors specific to FSx for ONTAP migrations.
 
+### Target instance iSCSI connectivity
+<a name="fsx-iscsi-troubleshooting"></a>
+
+When MGN migrates a server using FSx for ONTAP, the target instance must establish iSCSI sessions to the ONTAP SVM. A postboot script (`mgn_iscsi_postboot`) runs automatically to configure iSCSI connectivity with multipath redundancy when available. If no iSCSI sessions are established within the validation window (15 minutes for Linux, 25 minutes for Windows), the job fails.
+
+**Postboot log location:**
++ Linux: `/var/log/mgn_iscsi_postboot.log`
++ Windows: `C:\Windows\Temp\mgn_iscsi_postboot.log`
+
+[Connect to the target instance](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-to-linux-instance.html) via [SSM Session Manager](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html) or SSH to read the log. The target instance ID is shown in the MGN console Launch status section. Look for `ERROR` or `WARNING` entries.
+
+**Common failures:**
+
+
+| Symptom | Cause | Resolution | 
+| --- | --- | --- | 
+| Package installation errors or No supported package manager found | Target instance cannot reach OS package repositories | Ensure outbound internet access (NAT gateway or internet gateway) for package downloads. See [Step 6](fsx-ontap.md#fsx-ontap-step6-launch-settings). | 
+| Package installation fails due to missing or inaccessible repositories (SLES, RHEL, CentOS) | Instance-bound or subscription-based repository credentials are not valid on the migrated target instance | Pre-install the required iSCSI and multipath packages on the source server before migration. See the packages table in [Step 6](fsx-ontap.md#fsx-ontap-step6-launch-settings). | 
+| Connection refused or timeout on port 3260 | Security groups or NACLs not configured for iSCSI traffic | Allow TCP 3260 between the target instance and FSx for ONTAP security groups. See [Step 1](fsx-ontap.md#fsx-ontap-step1-security-groups). | 
+| No route to host or network unreachable | No network path between target instance and FSx for ONTAP subnets | Verify routing between the target subnet and FSx for ONTAP subnets ([VPC route tables](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html), VPC peering, or transit gateway). | 
+| Multipath-IO could not be installed | MPIO packages unavailable or Windows Desktop SKU without the feature | The migration will succeed with single-path connectivity. For full HA redundancy, ensure the instance can install MPIO (Linux: multipath-tools or device-mapper-multipath packages; Windows: Server SKU with MultiPath-IO feature available). | 
+| Phase 1 completed but Phase 2 never starts (Windows only) | Instance failed to reboot after MPIO installation or postboot service did not re-trigger | Verify the instance is running in the EC2 console. Check Windows Event Viewer for boot errors. Retry the launch. | 
+| Log file does not exist | Postboot script did not run (conversion failure before postboot stage) | Check the MGN console for earlier errors in the launch status. | 
+
+**Note**  
+If the validation reports "iSCSI connectivity established with 1 of 2 expected sessions - operating without multipath", the migration succeeds but without full HA redundancy. Verify that both FSx for ONTAP subnet endpoints are routable from the target instance.
+
+For manual iSCSI verification, see [Mounting iSCSI LUNs on FSx for ONTAP](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/mount-iscsi-luns.html).
+
+After fixing the issue, launch a new test or cutover from the MGN console. The postboot script will run again automatically.
+
 ### Insufficient file system capacity
 <a name="fsx-ontap-insufficient-capacity"></a>
 
@@ -200,3 +232,21 @@ Storage capacity increases are non-disruptive. The file system remains available
 During migration, the file system holds both the replica volumes (used for ongoing replication) and the cloned volumes (created at launch). Both coexist until you finalize the cutover and delete the replica volumes. Plan your SSD capacity to accommodate both sets simultaneously, or reduce the number of source servers in a single launch job.
 
 For more information, see [Managing SSD storage capacity and provisioned IOPS](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/managing-storage-capacity.html).
+
+### Launch blocked by the maintenance window
+<a name="fsx-launch-blocked-maintenance-window"></a>
+
+**Symptom:** StartTest or StartCutover is rejected with the error `Cannot start {{test launch | cutover}} because FSx for ONTAP file system {{fs-id}} is in or near its weekly maintenance window. Retry after {{time}} UTC.`
+
+**Cause:** MGN blocks launches from 1 hour before the maintenance window starts until 2 hours after it starts, because a launch during maintenance can fail partway through. Only source servers on that file system are affected.
+
+**Resolution:** Retry after the time shown in the error. To avoid this error, schedule the maintenance window outside your test and cutover times. In the [FSx console](https://console.aws.amazon.com/fsx/home#file-systems), open the file system, and then choose **Administration** → **Weekly maintenance window** → **Update**. For more information, see [Optimizing performance with FSx for ONTAP maintenance windows](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/maintenance-windows.html).
+
+### Launch or cleanup fails during an SSD storage capacity decrease
+<a name="fsx-launch-fails-ssd-decrease"></a>
+
+**Symptom:** While an SSD storage capacity decrease is in progress, test or cutover launches fail for some source servers with the error `aggregate is not in aggr-list of SVM`. Cleanup, such as revert and terminate, fails to delete target volumes with the error `not authorized for that command`.
+
+**Cause:** A decrease moves the volumes to a new storage aggregate one at a time. Until a volume is moved, ONTAP can't clone it or delete volumes on the old aggregate.
+
+**Resolution:** Wait for the decrease to finish. It can't be cancelled. To follow it, open the **Updates** tab of the file system. For more information, see [Monitoring storage capacity updates](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/monitoring-storage-capacity-increase.html). Then retry the launch. For source servers that you reverted or terminated, delete the `target_` volumes that the failed operation left behind. To avoid this issue, decrease SSD storage capacity only after cleanup is complete. For more information, see [File system settings for MGN](fsx-ontap.md#fsx-ontap-mgn-filesystem-settings).

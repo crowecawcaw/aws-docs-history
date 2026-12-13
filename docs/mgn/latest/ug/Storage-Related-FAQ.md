@@ -29,7 +29,7 @@ MGN automatically runs TRIM in the background after test or cutover launches on 
   + Linux: `/var/log/mgn_trim_postboot.log`
   + Windows: `%SystemRoot%\Temp\mgn_trim_postboot.log`
 
-**Volume types** – MGN issues TRIM by default on gp3a and io2a volumes after migration, and it reduces `VolumeConsumedBytes`, which lowers your costs. On existing Amazon EBS volume types (gp3, gp2, io1, io2, st1, sc1, and standard), TRIM currently has no effect.
+**Volume types** – MGN issues TRIM by default on gp3a and io2a volumes after migration, and it reduces `VolumeConsumedBytes`, which lowers your costs. On other Amazon EBS volume types (gp3, gp2, io1, io2, st1, sc1, and standard), TRIM doesn't lower your costs, because you pay for the provisioned capacity of these volumes.
 
 **Instance types** – TRIM requires NVMe support and doesn't function on Xen-based instance types, which are older-generation instances such as `m3`, `c3`, and `r3`. MGN attempts to run TRIM on every volume. For each device that doesn't support TRIM, MGN writes a warning to the MGN TRIM post-boot log file.
 

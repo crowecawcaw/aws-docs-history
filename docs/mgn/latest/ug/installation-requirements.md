@@ -184,5 +184,5 @@ Ensure that your source server operating system is supported. See [Supported Win
 Ensure that your source server meets the agent installation hardware requirements, including:
 + At least 2 GB of free disk space on the disk containing the "Program Files(x86)" directory
 + Install all available Windows updates on the server.
-+ A graceful reboot from the OS menu or Windows CLI of a Windows source server does not trigger a rescan in MGN once the source server is restarted. Hard reboots, disk changes, and crashes trigger a rescan.
++ A graceful reboot of a Windows source server, from the OS menu or the Windows CLI, does not trigger a rescan in MGN when Fast Startup is turned off. For more information about no-rescan upon reboot, see [Which Windows and Linux OSs support no-rescan upon reboot?](Replication-Related-FAQ.md#agent-no-rescan). Hard reboots, disk changes, and crashes trigger a rescan.
 +  Mount points must be assigned a drive letter to be recognized by AWS Transform MGN. A folder path is not recognized. 

@@ -28,3 +28,6 @@ To enable service access for your organization, take the following steps:
    ```
 **Important**  
 You can register up to 5 delegated administrators.
+
+**Note**  
+If you enable trusted access for AWS Transform MGN with the AWS Organizations CLI, first make sure the service-linked role `AWSServiceRoleForApplicationMigrationService` exists in the management account.
