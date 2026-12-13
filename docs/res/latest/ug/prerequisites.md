@@ -231,7 +231,15 @@ Replace **latest** in the download URI with with the exact version number (for e
 
 
 <table>
+<thead>
+  <tr><th>Parameter</th><th>User entry</th></tr>
+</thead>
 <tbody>
+  <tr><td>Image operating system (OS)</td><td>Linux</td></tr>
+  <tr><td>Compatible OS Versions</td><td>Amazon Linux 2, Amazon Linux 2023, RHEL8, RHEL 9, or Windows 10 and 11</td></tr>
+  <tr><td>Component name</td><td>Enter a name such as: {{&lt;research-and-engineering-studio-infrastructure&gt;}}</td></tr>
+  <tr><td>Component version</td><td>We recommend starting with 1.0.0.</td></tr>
+  <tr><td>Description</td><td>Optional user entry.</td></tr>
 </tbody>
 </table>
 
@@ -306,7 +314,22 @@ If you are setting up `http_proxy` and `https_proxy` environment variables, the 
 
 
 <table>
+<thead>
+  <tr><th>Section</th><th>Parameter</th><th>User entry</th></tr>
+</thead>
 <tbody>
+  <tr><td><b>Recipe details</b></td><td><b>Name</b></td><td>Enter an appropriate name such as res-recipe-linux-x86.</td></tr>
+  <tr><td></td><td><b>Version</b></td><td>Enter a version, typically starting with 1.0.0.</td></tr>
+  <tr><td></td><td><b>Description</b></td><td>Add an optional description.</td></tr>
+  <tr><td><b>Base image</b></td><td><b>Select image</b></td><td>Select managed images.</td></tr>
+  <tr><td></td><td><b>OS</b></td><td>Amazon Linux or Red Hat Enterprise Linux (RHEL)</td></tr>
+  <tr><td></td><td><b>Image origin</b></td><td>Quick start (Amazon-managed)</td></tr>
+  <tr><td></td><td><b>Image name</b></td><td>Amazon Linux 2 x86, Amazon Linux 2023 x86, Red Hat Enterprise Linux 8 x86, or Red Hat Enterprise Linux 9 x86</td></tr>
+  <tr><td></td><td><b>Auto-versioning options</b></td><td>Use latest available OS version.</td></tr>
+  <tr><td><b>Instance configuration</b></td><td><b>–</b></td><td>Keep everything in the default settings, and make sure <b>Remove SSM agent after pipeline execution</b> is not selected.</td></tr>
+  <tr><td><b>Working directory</b></td><td><b>Working directory path</b></td><td>/root/bootstrap/res-installation-scripts</td></tr>
+  <tr><td><b>Components</b></td><td><b>Build components</b></td><td>Search for and select the following:<ul><li> Amazon-managed: aws-cli-version-2-linux  </li><li> Amazon-managed: amazon-cloudwatch-agent-linux  </li><li> Owned by you: Amazon EC2 component created previously. Put your current AWS Region in the field.  </li></ul></td></tr>
+  <tr><td></td><td><b>Test components</b></td><td>Search for and select:<ul><li> Amazon-managed: simple-boot-test-linux </li></ul></td></tr>
 </tbody>
 </table>
 
@@ -323,7 +346,15 @@ If you are setting up `http_proxy` and `https_proxy` environment variables, the 
 
 
 <table>
+<thead>
+  <tr><th>Section</th><th>Parameter</th><th>User entry</th></tr>
+</thead>
 <tbody>
+  <tr><td><b>General</b></td><td><b>Name</b></td><td>Enter an appropriate name such as res-infra-linux-x86.</td></tr>
+  <tr><td></td><td><b>Description</b></td><td>Add an optional description.</td></tr>
+  <tr><td></td><td><b>IAM role</b></td><td>Select the IAM role created previously.</td></tr>
+  <tr><td><b>AWS infrastructure</b></td><td><b>Instance type</b></td><td>Choose t3.medium.</td></tr>
+  <tr><td></td><td><b>VPC, subnet, and security groups</b></td><td>Select an option that permits internet access and access to the Amazon S3 bucket. If you need to create a security group, you can create one from the Amazon EC2 console with the following inputs:<ul><li> VPC: Select the same VPC being used for the infrastructure configuration. This VPC must have internet access. </li><li> Inbound rule: <ul><li> Type: SSH </li><li> Source: Custom </li><li> CIDR block: 0.0.0.0/0 </li></ul> </li></ul></td></tr>
 </tbody>
 </table>
 
