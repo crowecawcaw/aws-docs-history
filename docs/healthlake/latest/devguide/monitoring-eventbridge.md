@@ -28,21 +28,21 @@ The following table lists all HealthLake events sent to EventBridge for processi
   <tr><td>     Data Store Deleting</td><td><code>DELETING</code></td></tr>
   <tr><td>     Data Store Deleted</td><td><code>DELETED</code></td></tr>
   <tr><td>     Data Store Creation Failed</td><td><code>CREATE_FAILED</code></td></tr>
-  <tr><td colspan="2">For more information, see <a href="https://docs.aws.amazon.com/healthlake/latest/APIReference/API_DatastoreProperties.html#HealthLake-Type-DatastoreProperties-DatastoreStatus">https://docs.aws.amazon.com/healthlake/latest/APIReference/API_DatastoreProperties.html#HealthLake-Type-DatastoreProperties-DatastoreStatus</a> in the <i>AWS HealthLake API Reference.</i></td></tr>
+  <tr><td colspan="2">For more information, see <a href="https://docs.aws.amazon.com/healthlake/latest/APIReference/API_DatastoreProperties.html#HealthLake-Type-DatastoreProperties-DatastoreStatus"><code>datastoreStatus</code></a> in the <i>AWS HealthLake API Reference.</i></td></tr>
   <tr><td colspan="2"> <b>Import job events</b> </td></tr>
   <tr><td>     Import Job Submitted</td><td><code>SUBMITTED</code></td></tr>
   <tr><td>     Import Job In Progress</td><td><code>IN_PROGRESS</code></td></tr>
   <tr><td>     Import Job Completed With Errors</td><td><code>COMPLETED_WITH_ERRORS</code></td></tr>
   <tr><td>     Import Job Completed</td><td><code>COMPLETED</code></td></tr>
   <tr><td>     Import Job Failed</td><td><code>FAILED</code></td></tr>
-  <tr><td colspan="2">For more information, see <a href="https://docs.aws.amazon.com/healthlake/latest/APIReference/API_ImportJobProperties.html#HealthLake-Type-ImportJobProperties-JobStatus">https://docs.aws.amazon.com/healthlake/latest/APIReference/API_ImportJobProperties.html#HealthLake-Type-ImportJobProperties-JobStatus</a> in the <i>AWS HealthLake API Reference.</i></td></tr>
+  <tr><td colspan="2">For more information, see <a href="https://docs.aws.amazon.com/healthlake/latest/APIReference/API_ImportJobProperties.html#HealthLake-Type-ImportJobProperties-JobStatus"><code>jobStatus</code></a> in the <i>AWS HealthLake API Reference.</i></td></tr>
   <tr><td colspan="2"> <b>Export job events</b> </td></tr>
   <tr><td>     Export Job Submitted</td><td><code>SUBMITTED</code></td></tr>
   <tr><td>     Export Job In Progress</td><td><code>IN_PROGRESS</code></td></tr>
   <tr><td>     Export Job Completed With Errors</td><td><code>COMPLETED_WITH_ERRORS</code></td></tr>
   <tr><td>     Export Job Completed</td><td><code>COMPLETED</code></td></tr>
   <tr><td>     Export Job Failed</td><td><code>FAILED</code></td></tr>
-  <tr><td colspan="2">For more information, see <a href="https://docs.aws.amazon.com/healthlake/latest/APIReference/API_ExportJobProperties.html#HealthLake-Type-ExportJobProperties-JobStatus">https://docs.aws.amazon.com/healthlake/latest/APIReference/API_ExportJobProperties.html#HealthLake-Type-ExportJobProperties-JobStatus</a> in the <i>AWS HealthLake API Reference.</i></td></tr>
+  <tr><td colspan="2">For more information, see <a href="https://docs.aws.amazon.com/healthlake/latest/APIReference/API_ExportJobProperties.html#HealthLake-Type-ExportJobProperties-JobStatus"><code>jobStatus</code></a> in the <i>AWS HealthLake API Reference.</i></td></tr>
 </tbody>
 </table>
 

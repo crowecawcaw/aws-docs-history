@@ -42,12 +42,12 @@ The `_security` and `_tag` filters apply to all export types, including `hl7.fhi
 
 **Filter behavior for \_typeFilter**  
 The rules, limits, and lenient handling in [Filtering with `_typeFilter`](reference-fhir-operations-export.md#export-rest-typefilter) apply. In addition:  
-*PDex export types* (`hl7.fhir.us.davinci-pdex`, `hl7.fhir.us.davinci-pdex#provider-snapshot`, `hl7.fhir.us.davinci-pdex.p2p`, and `hl7.fhir.us.davinci-pdex.member`): a query can use only the search parameters that the server CapabilityStatements of [PDex 2.1.0](https://hl7.org/fhir/us/davinci-pdex/STU2.1/), US Core 3.1.1, 6.1.0, and 7.0.0, and [CARIN Blue Button 2.1.0](https://hl7.org/fhir/us/carin-bb/STU2.1/) list for the resource type, and that HealthLake supports. A query on a type with no listed parameters, such as `Medication` or `Provenance`, is rejected.
+*PDex export types* (`hl7.fhir.us.davinci-pdex`, `hl7.fhir.us.davinci-pdex#provider-snapshot`, `hl7.fhir.us.davinci-pdex.p2p`, and `hl7.fhir.us.davinci-pdex.member`): a query can use only the search parameters that the server CapabilityStatements of [PDex 2.1.0](https://hl7.org/fhir/us/davinci-pdex/STU2.1/), US Core 3.1.1, 6.1.0, and 7.0.0, and [CARIN Blue Button 2.1.0](https://hl7.org/fhir/us/carin-bb/STU2.1/) list for the resource type. HealthLake must also support the parameter. A query on a type with no listed parameters, such as `Medication` or `Provenance`, is rejected. An `ExplanationOfBenefit` query can also use the PDex `use` search parameter, such as `ExplanationOfBenefit?use=claim`, if your data store's search configuration supports it. To check, call `GET /r4/metadata` and look for `use` in the `ExplanationOfBenefit` search parameters.
 *ATR*: resources are read by ID, so the limits for resources read by ID apply.
 *Referenced resources*: a referenced resource, such as a provider that a Payer-to-Payer export follows, is filtered by the queries for its own type. HealthLake follows references only from resources that match their filter.
 
 **ExplanationOfBenefit financial data**  
-The following financial data fields are removed from all exported CARIN BB 2.x `ExplanationOfBenefit` resources, regardless of whether the resource declares a Basis or a Financial profile: adjudication amounts, `payment`, `total`, `benefitPeriod`, `benefitBalance`, and item `net` and `unitPrice`. This ensures that financial data is not exported on Da Vinci Provider Access and Payer-to-Payer paths. `ExplanationOfBenefit` resources that declare only a PDex Prior Authorization profile (without a CARIN BB 2.x profile) are exported unchanged and no financial data is removed. If a resource declares both profiles, financial data is stripped.
+The following financial data fields are removed from all exported CARIN BB 2.x `ExplanationOfBenefit` resources, regardless of whether the resource declares a Basis or a Financial profile: adjudication amounts, `payment`, `total`, `benefitPeriod`, `benefitBalance`, and the line-level amounts listed in [Financial Data Transformation](#davinci-data-export-financial-transformation). This ensures that financial data is not exported on Da Vinci Provider Access and Payer-to-Payer paths. `ExplanationOfBenefit` resources that declare only a PDex Prior Authorization profile (without a CARIN BB 2.x profile) have no financial data removed by this transformation. For Payer-to-Payer exports, denied decisions are removed from them, and a prior authorization that loses lines also loses its `total`, as described in [Denied prior authorizations in Payer-to-Payer exports](#davinci-data-export-p2p-denied-prior-auth). If a resource declares both profiles, financial data is stripped.
 
 ### Supported Resource Types
 <a name="davinci-data-export-supported-resources"></a>
@@ -140,7 +140,7 @@ For PDex exports, the `$davinci-data-export` operation uses profile declarations
 + ExplanationOfBenefit resources with no `meta.profile` set are excluded from the export.
 + ExplanationOfBenefit resources with a CARIN BB 2.x Basis profile are always included, with any residual financial data removed so that the resource conforms to the CARIN BB 2.x Non-Financial Basis profile.
 + ExplanationOfBenefit resources with a CARIN BB 2.x profile that contains financial data are excluded by default. When `_includeEOB2xWoFinancial=true` is set, they are included with financial data stripped and the resource is transformed to the corresponding Basis profile.
-+ ExplanationOfBenefit resources with a PDex Prior Authorization profile are always included.
++ ExplanationOfBenefit resources with a PDex Prior Authorization profile are included. For Payer-to-Payer exports, denied prior authorizations are excluded or trimmed, as described in [Denied prior authorizations in Payer-to-Payer exports](#davinci-data-export-p2p-denied-prior-auth).
 
 **Profile precedence for financial-data stripping**  
 When an ExplanationOfBenefit resource declares multiple profiles, financial-data stripping takes precedence over pass-through. For a resource that declares both a Basis (or Financial) profile and a PDex Prior Authorization profile, the operation removes financial data before exporting the resource.
@@ -159,12 +159,36 @@ The operation removes the following financial data elements in two scenarios: wh
 + The `item.net` element
 + The `item.unitPrice` element
 + The `item.adjudication` amount entries
++ The `net`, `unitPrice`, and `adjudication` amount entries on `item.detail`, `item.detail.subDetail`, `addItem`, `addItem.detail`, and `addItem.detail.subDetail`
 
 The operation also updates profile metadata during transformation:
 + `meta.profile` is updated to the Basis profile canonical URL
 + Version is updated to the CARIN BB 2.x Basis version
 + Existing resources in the data store are not modified
 + Exported resources are not persisted back to the data store
+
+### Denied prior authorizations in Payer-to-Payer exports
+<a name="davinci-data-export-p2p-denied-prior-auth"></a>
+
+The [CMS Interoperability and Prior Authorization Final Rule (CMS-0057-F)](https://www.federalregister.gov/d/2024-00895) excludes denied prior authorizations from the data that payers request and make available through the Payer-to-Payer API (42 CFR 422.121(b)(4)(ii)(A)(2) and (b)(5), 431.61(b)(4)(ii)(A)(2) and (b)(5), and 457.731(b)(4)(ii)(A)(2) and (b)(5), and 45 CFR 156.222(b)(4)(ii)(A)(2) and (b)(5)). For Payer-to-Payer (`hl7.fhir.us.davinci-pdex.p2p`) exports, HealthLake removes denied decisions from `ExplanationOfBenefit` resources that declare the PDex Prior Authorization profile and have `use` set to `preauthorization`. This always applies to Payer-to-Payer exports and can't be turned off.
+
+HealthLake uses the review decisions that you store in the PDex or Da Vinci Prior Authorization Support (PAS) review action extensions on the prior authorization, in its header `adjudication`, and in the `adjudication` of each line (`item` and `addItem`).
++ A prior authorization that is denied, or whose header `adjudication` is denied, isn't exported.
++ A partly denied prior authorization is exported without its denied lines. If no lines remain, it isn't exported.
++ A prior authorization with no denied decisions keeps all its lines. In a partly denied prior authorization, lines with any other decision, such as approved, modified, or pended, or with no decision, are kept, except as described in the following paragraph.
++ `ExplanationOfBenefit` resources with any other `use`, such as claims, aren't affected, even when they're denied.
+
+When HealthLake removes lines, it also removes `total` and any `careTeam`, `diagnosis`, `procedure`, `supportingInfo`, and `processNote` entries that only the removed lines use. An `addItem` line with no decision of its own that applies only to removed lines is also removed, and the remaining `addItem` lines no longer list removed items in `itemSequence`.
+
+If a prior authorization or line has more than one decision and any of them is a denial, HealthLake treats it as denied. HealthLake doesn't check decisions on `detail` or `subDetail` lines, so record each line's decision in its `adjudication`.
+
+For example, if a prior authorization has three lines and one is denied, the export contains the prior authorization with the other two lines and no `total`.
+
+HealthLake evaluates `ExplanationOfBenefit` queries in `_typeFilter` against the stored resource, before denied decisions are removed. A partly denied prior authorization that matches a query only because of a denied line is exported without that line.
+
+HealthLake follows references only from the content that remains. A provider resource that only removed content references isn't exported, unless it's exported for another reason, such as being an attributed provider. Other resources related to a denied prior authorization, such as supporting documents in `DocumentReference` resources, are still exported according to the other rules on this page.
+
+The Provider Access export types (`hl7.fhir.us.davinci-pdex` and `hl7.fhir.us.davinci-pdex#provider-snapshot`) include denied prior authorizations unchanged. The resources in your data store are not modified.
 
 ### Profile Detection Rules
 <a name="davinci-data-export-profile-detection"></a>

@@ -155,7 +155,7 @@ The PDex 2.1 IG defines two paths: v1 (ATR roster), where the payer publishes an
      1. `$bulk-member-match` (up to 500 members per batch), then poll status to receive a persisted MatchedMembers Group.
 
      1. `$davinci-data-export` (P2P type) on the matched Group.
-   + **Data scope** – Clinical plus non-financial claims plus prior authorization decisions. 5-year temporal limit. Financial data is automatically stripped.
+   + **Data scope** – Clinical plus non-financial claims plus prior authorization decisions, excluding denied prior authorizations and denied lines (see [Denied prior authorizations in Payer-to-Payer exports](reference-fhir-operations-davinci-data-export.md#davinci-data-export-p2p-denied-prior-auth)). 5-year temporal limit. Financial data is automatically stripped.
    + **Consent** – Opt-in (explicit). Request within 1 week. Quarterly refresh for concurrent payers.
    + **Consent-Patient linkage** – The `Consent.patient` reference is stored as-is (the requesting payer's reference). HealthLake provides the mapping in the MatchedMembers Group output (`member.entity.reference` maps to the matched Patient, and `member.entity.extension` maps to the input Patient). Build the Consent-to-Patient linkage in your application layer.
 
