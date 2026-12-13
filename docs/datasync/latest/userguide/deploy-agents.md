@@ -39,7 +39,9 @@ You can download an agent from the DataSync console and deploy it in your VMware
 
 You can download an agent from the DataSync console and deploy it in your KVM or OpenShift Virtualization environment.
 
-**Before you begin**: Make sure that your storage environment can support a DataSync agent. For more information, see [Virtual machine requirements](agent-requirements.md#hardware).<a name="create-openshift-agent"></a>
+**Before you begin**: Make sure that your storage environment can support a DataSync agent. For more information, see [Virtual machine requirements](agent-requirements.md#hardware).
+
+<a name="create-openshift-agent"></a>
 
 **To deploy an agent on KVM or OpenShift Virtualization**
 
@@ -210,7 +212,9 @@ We don't recommend using an Amazon EC2 agent with on-premises storage because of
            "ARN": "arn:aws:ssm:us-east-1::parameter/aws/service/datasync/ami"
        }
    }
-   ```<a name="efs-efs-steps"></a>
+   ```
+
+<a name="efs-efs-steps"></a>
 
 **To deploy your Amazon EC2 agent**
 **Tip**  

@@ -27,7 +27,7 @@ The following tables describe what metadata DataSync can copy when a transfer in
 
 | When copying from one of these locations | To this location | DataSync can copy | 
 | --- | --- | --- | 
-|  +  NFS <br />+  Amazon EFS <br />+  FSx for Lustre <br />+  FSx for OpenZFS <br />+  FSx for ONTAP (using NFS)   |  +  Amazon S3   | The following as Amazon S3 user metadata:+  File and folder modification timestamps <br />+  File and folder access timestamps (DataSync can only do this on a best-effort basis) <br />+  User ID and group ID <br />+  POSIX permissions <br />The file metadata stored in Amazon S3 user metadata is interoperable with NFS shares on file gateways using AWS Storage Gateway. A file gateway enables low-latency access from on-premises networks to data that was copied to Amazon S3 by DataSync. This metadata is also interoperable with FSx for Lustre.<br />When DataSync copies objects that contain this metadata back to an NFS server, the file metadata is restored. Restoring metadata requires granting elevated permissions to the NFS server. For more information, see [Configuring AWS DataSync transfers with an NFS file server](create-nfs-location.md). | 
+|  +  NFS <br />+  Amazon EFS <br />+  FSx for Lustre <br />+  FSx for OpenZFS <br />+  FSx for ONTAP (using NFS)   |  +  Amazon S3   | The following as Amazon S3 user metadata:<br />+  File and folder modification timestamps <br />+  File and folder access timestamps (DataSync can only do this on a best-effort basis) <br />+  User ID and group ID <br />+  POSIX permissions <br />The file metadata stored in Amazon S3 user metadata is interoperable with NFS shares on file gateways using AWS Storage Gateway. A file gateway enables low-latency access from on-premises networks to data that was copied to Amazon S3 by DataSync. This metadata is also interoperable with FSx for Lustre.<br />When DataSync copies objects that contain this metadata back to an NFS server, the file metadata is restored. Restoring metadata requires granting elevated permissions to the NFS server. For more information, see [Configuring AWS DataSync transfers with an NFS file server](create-nfs-location.md). | 
 
 ### Between Amazon S3 and other object storage
 <a name="metadata-copied-between-object-s3"></a>
@@ -50,7 +50,7 @@ The following tables describe what metadata DataSync can copy when a transfer in
 
 | When copying between these locations | DataSync can copy | 
 | --- | --- | 
-|  +  Hadoop Distributed File System (HDFS) <br />+  Amazon S3   | The following as Amazon S3 user metadata:+  File and folder modification timestamps <br />+  File and folder access timestamps (DataSync can only do this on a best-effort basis) <br />+  User ID and group ID <br />+  POSIX permissions HDFS uses strings to store file and folder user and group ownership, rather than numeric identifiers, such as UIDs and GIDs. | 
+|  +  Hadoop Distributed File System (HDFS) <br />+  Amazon S3   | The following as Amazon S3 user metadata:<br />+  File and folder modification timestamps <br />+  File and folder access timestamps (DataSync can only do this on a best-effort basis) <br />+  User ID and group ID <br />+  POSIX permissions <br />HDFS uses strings to store file and folder user and group ownership, rather than numeric identifiers, such as UIDs and GIDs. | 
 
 ## Metadata copied in NFS transfers
 <a name="metadata-copied-nfs"></a>
