@@ -7,7 +7,9 @@ For instructions on how to create a VPC Resolver query logging configuration, se
 + [CLI](#profile-query-log-config-CLI)
 
 ------
-#### [ Console ]<a name="profile-associate-query-logging-procedure"></a>
+#### [ Console ]
+
+<a name="profile-associate-query-logging-procedure"></a>
 
 **To associate query logging configurations**
 

@@ -50,7 +50,9 @@ CloudTrail logs requests to create, delete, and list protections. For more infor
 ## Managing record set protections by using the Route 53 console
 <a name="rrset-protection-console"></a>
 
-The hosted zone details page has a **Protections** tab. On the **Records** tab, the **Protection** column shows whether each record is protected. When a record is protected, the console disables **Edit** and **Delete** for it and explains that you must remove the protection first.<a name="rrset-protection-add-procedure"></a>
+The hosted zone details page has a **Protections** tab. On the **Records** tab, the **Protection** column shows whether each record is protected. When a record is protected, the console disables **Edit** and **Delete** for it and explains that you must remove the protection first.
+
+<a name="rrset-protection-add-procedure"></a>
 
 **To add a protection**
 
@@ -69,7 +71,9 @@ The hosted zone details page has a **Protections** tab. On the **Records** tab, 
 
 If a protection already exists for a selected type, the console reports `A protection already exists for {{name}} ({{type}})` and adds none of the protections.
 
-**To protect records when you create them** – On the create record page, in the **Protection** section, select **Enable protection**. The console creates the records and then adds the protections. If you see a message that the records were created but aren't protected, add the protection on the **Protections** tab. You can add protection to at most 100 records in one submission.<a name="rrset-protection-remove-procedure"></a>
+**To protect records when you create them** – On the create record page, in the **Protection** section, select **Enable protection**. The console creates the records and then adds the protections. If you see a message that the records were created but aren't protected, add the protection on the **Protections** tab. You can add protection to at most 100 records in one submission.
+
+<a name="rrset-protection-remove-procedure"></a>
 
 **To remove a protection**
 

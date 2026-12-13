@@ -5,7 +5,9 @@
 The following procedure describes how to delete a health check source by using the Route 53 console.
 
 **Note**  
-Before you can delete a health check source, disassociate all health checks that use it. You can't delete a source while health checks remain associated with it.<a name="health-check-sources-deleting-proc"></a>
+Before you can delete a health check source, disassociate all health checks that use it. You can't delete a source while health checks remain associated with it.
+
+<a name="health-check-sources-deleting-proc"></a>
 
 **To delete a health check source**
 

@@ -16,7 +16,9 @@ For more information, see [Associate a custom domain name with your service](htt
 ## Configuring Amazon Route 53 to route traffic to a VPC Lattice service domain endpoint
 <a name="routing-to-vpc-lattice-service-configuring"></a>
 
-To use Route 53 to route traffic to Amazon VPC Lattice service domain, you first get the domain service endpoint provided by VPC Lattice. For more information, see [Associate a custom domain name with your service](https://docs.aws.amazon.com/vpc-lattice/latest/ug/service-custom-domain-name.html) in the *Amazon VPC Lattice User Guide*.<a name="routing-to-vpc-lattice-procedure"></a>
+To use Route 53 to route traffic to Amazon VPC Lattice service domain, you first get the domain service endpoint provided by VPC Lattice. For more information, see [Associate a custom domain name with your service](https://docs.aws.amazon.com/vpc-lattice/latest/ug/service-custom-domain-name.html) in the *Amazon VPC Lattice User Guide*.
+
+<a name="routing-to-vpc-lattice-procedure"></a>
 
 **To route traffic to VPC Lattice service domain endpoint**
 

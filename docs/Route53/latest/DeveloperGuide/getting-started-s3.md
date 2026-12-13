@@ -27,7 +27,9 @@ Before you begin, complete these steps:
 ## Step 1: Route DNS traffic for your domain to your website bucket
 <a name="getting-started-create-alias"></a>
 
-Now that you have an Amazon Simple Storage Service bucket configured for static website hosting, use Amazon Route 53 to route DNS traffic for your domain to the bucket. This enables visitors to access your website using your custom domain name.<a name="getting-started-create-alias-procedure"></a>
+Now that you have an Amazon Simple Storage Service bucket configured for static website hosting, use Amazon Route 53 to route DNS traffic for your domain to the bucket. This enables visitors to access your website using your custom domain name.
+
+<a name="getting-started-create-alias-procedure"></a>
 
 **To route traffic to your website**
 

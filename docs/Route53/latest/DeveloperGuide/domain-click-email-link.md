@@ -40,7 +40,9 @@ We always send confirmation and authorization emails to the email address for th
 Use the applicable procedure to resend confirmation or authorization emails.
 + [To resend the confirmation email for a domain registration](#domain-click-email-link-register-procedure)
 + [To resend the authorization email for a domain transfer](#domain-click-email-link-transfer-procedure)
-+ [To resend the authorization email to update the registrant contact or delete a domain](#domain-click-email-link-update-procedure)<a name="domain-click-email-link-register-procedure"></a>
++ [To resend the authorization email to update the registrant contact or delete a domain](#domain-click-email-link-update-procedure)
+
+<a name="domain-click-email-link-register-procedure"></a>
 
 **To resend the confirmation email for a domain registration**
 
@@ -78,7 +80,9 @@ For some TLDs, the verification email might not include the domain name in the s
 **Note**  
 If there's no warning box, you already confirmed that the email address for the registrant contact is valid.
 
-1. If you encounter issues while resending the confirmation email, you can contact AWS Support for free. For more information, see [Contacting AWS Support about domain registration issues](domain-contact-support.md).<a name="domain-click-email-link-transfer-procedure"></a>
+1. If you encounter issues while resending the confirmation email, you can contact AWS Support for free. For more information, see [Contacting AWS Support about domain registration issues](domain-contact-support.md).
+
+<a name="domain-click-email-link-transfer-procedure"></a>
 
 **To resend the authorization email for a domain transfer**
 
@@ -125,7 +129,9 @@ For the first 15 days after you request a transfer, you can determine the status
 
    1. In the **Status** column for that domain, choose **Resend email**.
 
-1. If you encounter issues while resending the authorization email for a domain transfer, you can contact AWS Support for free. For more information, see [Contacting AWS Support about domain registration issues](domain-contact-support.md).<a name="domain-click-email-link-update-procedure"></a>
+1. If you encounter issues while resending the authorization email for a domain transfer, you can contact AWS Support for free. For more information, see [Contacting AWS Support about domain registration issues](domain-contact-support.md).
+
+<a name="domain-click-email-link-update-procedure"></a>
 
 **To resend the authorization email to update the registrant contact or delete a domain**
 

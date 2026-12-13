@@ -13,7 +13,9 @@ When you're finished with the following example, you'll have two weighted alias 
 + You'll convert your existing record for `www.example.com` into a weighted alias record that continues to direct the majority of your traffic to your existing Amazon EC2 instance in the US East (Ohio) region.
 + You'll create another weighted alias record that initially directs only a small portion of your traffic to your latency records, which route traffic to all three regions. 
 
-By updating the weights in these weighted alias records, you can gradually shift from routing traffic only to the US East (Ohio) region to routing traffic to all three regions in which you have Amazon EC2 instances.<a name="TutorialTransitionToLBRProcedure"></a>
+By updating the weights in these weighted alias records, you can gradually shift from routing traffic only to the US East (Ohio) region to routing traffic to all three regions in which you have Amazon EC2 instances.
+
+<a name="TutorialTransitionToLBRProcedure"></a>
 
 **To transition to latency-based routing**
 

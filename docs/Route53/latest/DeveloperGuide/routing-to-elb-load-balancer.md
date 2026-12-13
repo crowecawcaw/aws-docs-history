@@ -24,7 +24,9 @@ To get started, you need the following:
 ## Configuring Amazon Route 53 to route traffic to an ELB load balancer
 <a name="routing-to-elb-load-balancer-configuring"></a>
 
-To configure Amazon Route 53 to route traffic to an ELB load balancer, perform the following procedure.<a name="routing-to-elb-load-balancer-procedure"></a>
+To configure Amazon Route 53 to route traffic to an ELB load balancer, perform the following procedure.
+
+<a name="routing-to-elb-load-balancer-procedure"></a>
 
 **To route traffic to an ELB load balancer**
 

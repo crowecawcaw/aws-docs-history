@@ -16,7 +16,9 @@ When you run the report using the console, you can choose the following options:
 
 If you run the report programmatically, you can get charges for any date range, starting with July 31, 2014. That's the date that Route 53 started to support domain registration. For example, see [view-billing](https://docs.aws.amazon.com/cli/latest/reference/route53domains/view-billing.html) in the *AWS CLI Command Reference*.
 
-The billing report is in CSV format, and the contents are described by the [ViewBilling](https://docs.aws.amazon.com/Route53/latest/APIReference/API_domains_ViewBilling.html) API.<a name="domain-billing-report-procedure"></a>
+The billing report is in CSV format, and the contents are described by the [ViewBilling](https://docs.aws.amazon.com/Route53/latest/APIReference/API_domains_ViewBilling.html) API.
+
+<a name="domain-billing-report-procedure"></a>
 
 **To download a domain billing report**
 

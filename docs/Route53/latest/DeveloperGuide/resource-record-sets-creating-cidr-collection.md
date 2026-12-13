@@ -4,7 +4,9 @@
 
 
 
-To get started, create a CIDR collection and add CIDR blocks and locations to it.<a name="CIDR-collection-creating-procedure"></a>
+To get started, create a CIDR collection and add CIDR blocks and locations to it.
+
+<a name="CIDR-collection-creating-procedure"></a>
 
 **To create a CIDR collection using the Route 53 console**
 

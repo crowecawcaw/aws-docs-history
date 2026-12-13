@@ -51,7 +51,9 @@ You can create a hosted zone only for a domain that you have permission to admin
 When you create a hosted zone, Route 53 automatically creates a name server (NS) record and a start of authority (SOA) record for the zone. The NS record identifies the four name servers that Route 53 associated with your hosted zone. To make Route 53 the DNS service for your domain, update the registration for the domain to use these four name servers. 
 
 **Important**  
-Don't create additional name server (NS) or start of authority (SOA) records, and don't delete the existing NS and SOA records. <a name="migrate-dns-create-hosted-zone-procedure"></a>
+Don't create additional name server (NS) or start of authority (SOA) records, and don't delete the existing NS and SOA records. 
+
+<a name="migrate-dns-create-hosted-zone-procedure"></a>
 
 **To create a hosted zone**
 
@@ -103,10 +105,14 @@ Some full resolvers might cache the TTL of the NS record of the parent authorita
 
 We recommend that you change the TTL on the following NS records:
 + On the NS record in the hosted zone for the current DNS service provider. (Your current provider might use different terminology.)
-+ On the NS record in the hosted zone that you created in [Step 2: Create a hosted zone](#migrate-dns-create-hosted-zone).<a name="migrate-dns-lower-ttl-current-provider-procedure"></a>
++ On the NS record in the hosted zone that you created in [Step 2: Create a hosted zone](#migrate-dns-create-hosted-zone).
+
+<a name="migrate-dns-lower-ttl-current-provider-procedure"></a>
 
 **To lower the TTL setting on the NS record with the current DNS service provider**
-+ Use the method provided by the current DNS service provider for the domain to change the TTL for the NS record in the hosted zone for your domain.<a name="migrate-dns-lower-ttl-route-53-procedure"></a>
++ Use the method provided by the current DNS service provider for the domain to change the TTL for the NS record in the hosted zone for your domain.
+
+<a name="migrate-dns-lower-ttl-route-53-procedure"></a>
 
 **To lower the TTL setting on the NS record in a Route 53 hosted zone**
 
@@ -146,7 +152,9 @@ To make sure that migrating DNS service to Route 53 happens all at one time, wa
 To begin using Amazon Route 53 as the DNS service for a domain, use the method provided by the registrar, or the parent zone, to replace the current name servers in the NS record with Route 53 name servers.
 
 **Note**  
-When you update the NS record with the current DNS service provider to use Route 53 name servers, you're updating the DNS configuration for the domain. (This is similar to updating the NS record in the Route 53 hosted zone for a domain, except that you're updating the setting with the DNS service that you're migrating away from.) <a name="migrate-dns-change-name-servers-with-provider-procedure"></a>
+When you update the NS record with the current DNS service provider to use Route 53 name servers, you're updating the DNS configuration for the domain. (This is similar to updating the NS record in the Route 53 hosted zone for a domain, except that you're updating the setting with the DNS service that you're migrating away from.) 
+
+<a name="migrate-dns-change-name-servers-with-provider-procedure"></a>
 
 **To update the NS record at the registrar, or the parent zone, to use Route 53 name servers**
 
@@ -183,7 +191,9 @@ Monitor traffic for the domain, including website or application traffic, and em
 ## Step 9: Change the TTL for the NS record back to a higher value
 <a name="migrate-dns-change-ttl-back"></a>
 
-In the Amazon Route 53 hosted zone for the domain, change the TTL for the NS record to a more typical value, for example, 172800 seconds (two days). This improves latency for your users because they don't have to wait as often for DNS resolvers to send a query for your domain's name servers.<a name="migrate-dns-change-ttl-back-procedure"></a>
+In the Amazon Route 53 hosted zone for the domain, change the TTL for the NS record to a more typical value, for example, 172800 seconds (two days). This improves latency for your users because they don't have to wait as often for DNS resolvers to send a query for your domain's name servers.
+
+<a name="migrate-dns-change-ttl-back-procedure"></a>
 
 **To change the TTL for the NS record in the Route 53 hosted zone**
 

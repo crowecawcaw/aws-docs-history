@@ -39,7 +39,9 @@ Shortly after you create a hosted zone, Amazon Route 53 starts to send metrics 
 ## Viewing DNS query metrics for a public hosted zone in the CloudWatch console
 <a name="hosted-zone-public-viewing-query-metrics-console"></a>
 
-To view DNS query metrics for public hosted zones in the CloudWatch console, perform the following procedure.<a name="hosted-zone-public-viewing-query-metrics-console-procedure"></a>
+To view DNS query metrics for public hosted zones in the CloudWatch console, perform the following procedure.
+
+<a name="hosted-zone-public-viewing-query-metrics-console-procedure"></a>
 
 **To view DNS query metrics for a public hosted zone on the CloudWatch console**
 

@@ -34,7 +34,9 @@ When you want to enable or disable privacy protection for a domain that you regi
 **Important**  
 **Privacy protection availability:** Privacy protection is not available for all TLDs. Common TLDs that don't support privacy protection include .de, .us, .com.au, .es, and several others.  
 If you don't see a "Privacy protection" section when editing your domain's contact information, privacy protection is not supported for your domain's TLD.  
-For a complete list of TLDs that don't support privacy protection, see [TLDs that don't support privacy protection](privacy-protection-tld-support.md). For detailed information about privacy protection support for any TLD, see [Domains that you can register with Amazon Route 53](registrar-tld-list.md).<a name="domain-privacy-protection-procedure"></a>
+For a complete list of TLDs that don't support privacy protection, see [TLDs that don't support privacy protection](privacy-protection-tld-support.md). For detailed information about privacy protection support for any TLD, see [Domains that you can register with Amazon Route 53](registrar-tld-list.md).
+
+<a name="domain-privacy-protection-procedure"></a>
 
 **To enable or disable privacy protection for contact information for a domain**
 

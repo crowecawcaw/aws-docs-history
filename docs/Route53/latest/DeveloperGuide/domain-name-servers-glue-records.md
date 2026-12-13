@@ -49,7 +49,9 @@ For information about getting help from AWS to correct the names of your name se
 To add or change name servers or glue records, perform the following procedure.
 
 **Note**  
-By default, DNS resolvers typically cache the names of name servers for two days. As a result, your changes can take two days to take effect. For more information, see [How Amazon Route 53 routes traffic for your domain](welcome-dns-service.md#welcome-dns-service-how-route-53-routes-traffic). <a name="domain-name-servers-glue-records-adding-changing-procedure"></a>
+By default, DNS resolvers typically cache the names of name servers for two days. As a result, your changes can take two days to take effect. For more information, see [How Amazon Route 53 routes traffic for your domain](welcome-dns-service.md#welcome-dns-service-how-route-53-routes-traffic). 
+
+<a name="domain-name-servers-glue-records-adding-changing-procedure"></a>
 
 **To add or change name servers or glue records for a domain**
 

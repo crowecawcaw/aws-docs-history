@@ -7,7 +7,7 @@ After you have ordered your AWS Outposts racks and they have been delivered, as 
 ## Second-generation AWS Outposts
 <a name="outpost-resolver-getting-started-second-gen"></a>
 
-For second-generation AWS Outposts, VPC Resolver is enabled by default, and you don't need to take any action to use it. To opt in to or opt out of VPC Resolver, contact [AWS Support](https://console.aws.amazon.com/support/home).
+By default, AWS doesn't set up VPC Resolver on second-generation AWS Outposts. To use VPC Resolver on a second-generation AWS Outposts, contact [AWS Support](https://console.aws.amazon.com/support/home). If your second-generation AWS Outposts already has VPC Resolver, it keeps it.
 
 ## First-generation AWS Outposts
 <a name="outpost-resolver-getting-started-first-gen"></a>
@@ -18,7 +18,7 @@ Resolver on Outpost can only be created by the AWS account that owns the AWS Out
 You can also use APIs to manage Route 53 on Outposts. For more information, see [Resolver on Outpost actions](https://docs.aws.amazon.com/Route53/latest/APIReference/API-actions-by-function.html#actions-by-function-outpost-resolver).
 
 **Important**  
-It can take up to 30-150 minutes to create a VPC Resolver cache on an AWS Outposts.
+It can take 30 to 150 minutes to create a VPC Resolver cache on an AWS Outposts.
 
 After you have your AWS Outposts racks delivered, you can opt in to Route 53 on Outposts.
 
@@ -30,18 +30,18 @@ After you have your AWS Outposts racks delivered, you can opt in to Route 53 on 
 
 1. On the navigation bar, choose the Region where your AWS Outposts is located.
 
-1. On the **Resolver on Outpost** page, choose **Create VPC Resolver**.
+1. On the **Resolver on Outpost** page, choose **Create Resolver**.
 
-1. On the **Create VPC Resolver** page:
+1. On the **Create Resolver on Outpost** page:
    + Under **AWS Outposts** select an AWS Outposts you want to create the VPC Resolver on.
-   + Type in a name for the VPC Resolver in the **VPC Resolver name** text box.
-   + After the **Recommended instance types for VPC Resolver** populates with Amazon EC2 instances, choose one.
+   + Type in a name for the VPC Resolver in the **Resolver name** text box.
+   + After the **Recommended instance types for Resolver** populates with Amazon EC2 instances, choose one.
 
      For more information about the instance types, see [Quotas for Resolver on first-generation AWS Outposts](DNSLimitations.md#limits-api-entities-resolver-on-outposts). 
-   + For **Number of instances**, choose the number of elastic interface instances for the VPC VPC Resolver. The default value is 4.
+   + For **Number of instances**, choose the number of elastic interface instances for the VPC Resolver. The default value is 4.
 
      If your AWS Outposts doesn't have an instance type that supports VPC Resolver, you won't be able to create a VPC Resolver.
 
-1. Choose **Create VPC Resolver**.
+1. Choose **Create Resolver**.
 
    You can monitor the VPC Resolver creation on the **Resolver on Outpost** page.

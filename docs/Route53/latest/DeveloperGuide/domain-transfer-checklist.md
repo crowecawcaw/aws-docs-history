@@ -20,7 +20,9 @@ Keep your current registrar but use Route 53 name servers for DNS resolution. Y
 ## Prerequisites checklist
 <a name="domain-transfer-checklist-prerequisites"></a>
 
-Complete all of the following before starting your domain transfer.<a name="domain-transfer-checklist-with-timing"></a>
+Complete all of the following before starting your domain transfer.
+
+<a name="domain-transfer-checklist-with-timing"></a>
 
 **Pre-transfer checklist (Complete all items)**
 

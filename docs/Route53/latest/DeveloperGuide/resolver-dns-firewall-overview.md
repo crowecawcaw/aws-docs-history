@@ -6,6 +6,8 @@ With Resolver DNS Firewall, you can control access to sites and block DNS-level 
 
 DNS Firewall only filters on the domain name. It does not resolve that name to an IP address to be blocked. Additionally, DNS Firewall filters DNS traffic, but it doesn't filter other application layer protocols, such as HTTPS, SSH, TLS, FTP, and so on.
 
+DNS Firewall filters only the DNS queries that reach VPC Resolver. Caches in front of VPC Resolver can answer repeat queries, and DNS Firewall doesn't evaluate those queries. These caches include the DNS cache of your instance's operating system or application and the local cache of the Nitro Resolver service on the instance's host. For more information about the Nitro Resolver service, see [Route 53 VPC Resolver availability and scaling](resolver-availability-scaling.md).
+
 ## Resolver DNS Firewall components and settings
 <a name="resolver-dns-firewall-components"></a>
 

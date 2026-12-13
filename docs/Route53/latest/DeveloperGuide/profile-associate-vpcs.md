@@ -7,7 +7,9 @@ To associate a Route 53 Profile to a VPC, follow the guidance in this topic. Cho
 + [CLI](#profile-associate-vpcs-CLI)
 
 ------
-#### [ Console ]<a name="profile-associate-vpcs-procedure"></a>
+#### [ Console ]
+
+<a name="profile-associate-vpcs-procedure"></a>
 
 **To associate VPCs**
 

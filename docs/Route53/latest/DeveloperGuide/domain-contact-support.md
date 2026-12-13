@@ -24,7 +24,9 @@ To contact AWS Support about these and other issues related to domain registrati
 ## Contacting AWS Support when you can sign in to your AWS account
 <a name="domain-contact-support-can-sign-in"></a>
 
-To contact AWS Support when you're able to sign in to your AWS account, perform the following procedure:<a name="domain-contact-support-can-sign-in-procedure"></a>
+To contact AWS Support when you're able to sign in to your AWS account, perform the following procedure:
+
+<a name="domain-contact-support-can-sign-in-procedure"></a>
 
 1. Using the AWS account that the domain is currently registered to, sign in to the [AWS Support](https://console.aws.amazon.com/route53/home). 
 **Important**  
@@ -53,7 +55,9 @@ Choose the contact method, **Web**. AWS contacts you using the email address tha
 ## Contacting AWS Support when you can't sign in to your AWS account
 <a name="domain-contact-support-cannot-sign-in"></a>
 
-To contact AWS Support when you can't sign in to your AWS account, perform the following procedure:<a name="domain-contact-support-can-sign-in-procedure"></a>
+To contact AWS Support when you can't sign in to your AWS account, perform the following procedure:
+
+<a name="domain-contact-support-can-sign-in-procedure"></a>
 
 1. Go to the [I'm an AWS customer and I'm looking for billing or account support](https://pages.awscloud.com/contact-us-account-support.html) page.
 

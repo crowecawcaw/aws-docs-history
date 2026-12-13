@@ -35,7 +35,9 @@ The log group must be in the US East (N. Virginia) Region.
 + Choose **Create** to finish.
 
 **Note**  
-If users are submitting DNS queries for your domain, you should start to see queries in the logs within several minutes after you create the query logging configuration. <a name="query-logs-configuring-procedure"></a>
+If users are submitting DNS queries for your domain, you should start to see queries in the logs within several minutes after you create the query logging configuration. 
+
+<a name="query-logs-configuring-procedure"></a>
 
 **To configure logging for DNS queries**
 
@@ -92,7 +94,9 @@ When you configure Route 53 to log DNS queries, you don't incur any Route 53 c
 ## Stopping query logging
 <a name="query-logs-deleting-configuration"></a>
 
-If you want Amazon Route 53 to stop sending query logs to CloudWatch Logs, perform the following procedure to delete the query logging configuration. <a name="query-logs-deleting-configuration-procedure"></a>
+If you want Amazon Route 53 to stop sending query logs to CloudWatch Logs, perform the following procedure to delete the query logging configuration. 
+
+<a name="query-logs-deleting-configuration-procedure"></a>
 
 **To delete a query logging configuration**
 

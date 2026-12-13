@@ -17,7 +17,9 @@ If you want VPC Resolver to forward queries for specified domain names to your n
 ## Viewing and editing forwarding rules
 <a name="resolver-rules-managing-viewing"></a>
 
-To view and edit settings for a forwarding rule, perform the following procedure.<a name="resolver-rules-managing-viewing-procedure"></a>
+To view and edit settings for a forwarding rule, perform the following procedure.
+
+<a name="resolver-rules-managing-viewing-procedure"></a>
 
 **To view and edit settings for a forwarding rule**
 
@@ -38,7 +40,9 @@ To view and edit settings for a forwarding rule, perform the following procedure
 ## Creating forwarding rules
 <a name="resolver-rules-managing-creating-rules"></a>
 
-To create one or more forwarding rules, perform the following procedure.<a name="resolver-rules-managing-creating-rules-procedure"></a>
+To create one or more forwarding rules, perform the following procedure.
+
+<a name="resolver-rules-managing-creating-rules-procedure"></a>
 
 **To create forwarding rules and associate the rules with one or more VPCs**
 
@@ -82,7 +86,9 @@ Note that turning on `enableDNSHostNames` for your VPC automatically adds PTR re
 ## Associating forwarding rules with a VPC
 <a name="resolver-rules-managing-associating-rules"></a>
 
-After you create a forwarding rule, you must associate the rule with one or more VPCs. The rules will only work after they are associated with a VPC. When you associate a rule with a VPC, VPC Resolver starts to forward DNS queries for the domain name that's specified in the rule to the DNS resolvers that you specified in the rule. The queries pass through the outbound endpoint that you specified when you created the rule.<a name="resolver-rules-managing-associating-procedure"></a>
+After you create a forwarding rule, you must associate the rule with one or more VPCs. The rules will only work after they are associated with a VPC. When you associate a rule with a VPC, VPC Resolver starts to forward DNS queries for the domain name that's specified in the rule to the DNS resolvers that you specified in the rule. The queries pass through the outbound endpoint that you specified when you created the rule.
+
+<a name="resolver-rules-managing-associating-procedure"></a>
 
 **To associate a forwarding rule with one or more VPCs**
 
@@ -107,7 +113,9 @@ You disassociate a forwarding rule from a VPC in the following circumstances:
 + For DNS queries that originate in this VPC, you want VPC Resolver to stop forwarding queries for the domain name specified in the rule to your network. 
 + You want to delete the forwarding rule. If a rule is currently associated with one or more VPCs, you must disassociate the rule from all VPCs before you can delete it.
 
-If you want to disassociate a forwarding rule from one or more VPCs, perform the following procedure.<a name="resolver-rules-managing-disassociating-procedure"></a>
+If you want to disassociate a forwarding rule from one or more VPCs, perform the following procedure.
+
+<a name="resolver-rules-managing-disassociating-procedure"></a>
 
 **To disassociate a forwarding rule from a VPC**
 
@@ -155,7 +163,9 @@ The account that a rule is shared with can't change or delete the rule.
 **Tagging**  
 Only the account that created a rule can add, delete, or see tags on the rule.
 
-To view the current sharing status of a rule (including the account that shared the rule or the account that a rule is shared with), and to share rules with another account, perform the following procedure.<a name="resolver-rules-managing-sharing-procedure"></a>
+To view the current sharing status of a rule (including the account that shared the rule or the account that a rule is shared with), and to share rules with another account, perform the following procedure.
+
+<a name="resolver-rules-managing-sharing-procedure"></a>
 
 **To view sharing status and share rules with another AWS account**
 
@@ -199,7 +209,9 @@ To delete a forwarding rule, perform the following procedure.
 
 Note the following:
 + If the forwarding rule is associated with any VPCs, you must disassociate the rule from the VPCs before you can delete the rule. For more information, see [Disassociating forwarding rules from a VPC](#resolver-rules-managing-disassociating-rules).
-+ You can't delete the default **Internet Resolver** rule, which has a value of **Recursive** for **Type**. This rule causes Route 53 VPC Resolver to act as a recursive resolver for any domain names that you didn't create custom rules for and that VPC Resolver didn't create autodefined rules for. For more information about how rules are categorized, see [Using rules to control which queries are forwarded to your network](resolver-overview-forward-vpc-to-network-using-rules.md).<a name="resolver-rules-managing-deleting-procedure"></a>
++ You can't delete the default **Internet Resolver** rule, which has a value of **Recursive** for **Type**. This rule causes Route 53 VPC Resolver to act as a recursive resolver for any domain names that you didn't create custom rules for and that VPC Resolver didn't create autodefined rules for. For more information about how rules are categorized, see [Using rules to control which queries are forwarded to your network](resolver-overview-forward-vpc-to-network-using-rules.md).
+
+<a name="resolver-rules-managing-deleting-procedure"></a>
 
 **To delete a forwarding rule**
 
@@ -224,7 +236,9 @@ Forwarding rules for reverse DNS queries are particularly useful for services li
 
 You can turn off these rules and modify all reverse DNS queries so that they are, for example, forwarded to your on-premises name servers for resolution.
 
-After you turn off the automatic rules, create rules to forward the queries as needed to your on-premises resources. For more information about how to manage forwarding rules, see [Managing forwarding rules](resolver-rules-managing.md).<a name="resolver-automatic-reverse-rules-disable-procedure"></a>
+After you turn off the automatic rules, create rules to forward the queries as needed to your on-premises resources. For more information about how to manage forwarding rules, see [Managing forwarding rules](resolver-rules-managing.md).
+
+<a name="resolver-automatic-reverse-rules-disable-procedure"></a>
 
 **To turn off auto-defined rules**
 

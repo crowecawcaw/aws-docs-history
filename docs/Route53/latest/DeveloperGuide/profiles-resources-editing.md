@@ -7,7 +7,9 @@ Choose the console tab to view the Route 53 Profile resource associations, and o
 + [CLI](#profile-list-resource-CLI)
 
 ------
-#### [ Console ]<a name="profile-resources-editing-procedure"></a>
+#### [ Console ]
+
+<a name="profile-resources-editing-procedure"></a>
 
 **To view and update resources associated to a Profile**
 

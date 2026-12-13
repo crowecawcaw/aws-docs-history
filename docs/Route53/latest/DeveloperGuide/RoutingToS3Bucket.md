@@ -33,7 +33,9 @@ For instructions on how to create a CloudFront distribution, see [Routing traffi
 ## Configuring Amazon Route 53 to route traffic to an S3 Bucket
 <a name="routing-to-s3-bucket-configuring"></a>
 
-To configure Amazon Route 53 to route traffic to an S3 bucket that is configured to host a static website, perform the following procedure.<a name="routing-to-s3-bucket-procedure"></a>
+To configure Amazon Route 53 to route traffic to an S3 bucket that is configured to host a static website, perform the following procedure.
+
+<a name="routing-to-s3-bucket-procedure"></a>
 
 **To route traffic to an S3 bucket**
 

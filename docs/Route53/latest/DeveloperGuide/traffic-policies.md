@@ -16,7 +16,9 @@
 ## Creating a traffic policy
 <a name="traffic-policies-creating"></a>
 
-To create a traffic policy, perform the following procedure.<a name="traffic-policies-creating-procedure"></a>
+To create a traffic policy, perform the following procedure.
+
+<a name="traffic-policies-creating-procedure"></a>
 
 **To create a traffic policy**
 
@@ -258,7 +260,9 @@ When you edit a traffic policy, Amazon Route 53 automatically creates another v
 
 Route 53 doesn't reuse version numbers for new versions of a given traffic policy. For example, if you create three versions of **MyTrafficPolicy**, delete the last two versions, and then create another version, the new version is version 4. By retaining the previous versions, Route 53 ensures that you can roll back to a previous configuration if a new configuration doesn't route traffic as you wanted it to. 
 
-To create a new traffic policy version, perform the following procedure.<a name="traffic-policies-creating-versions-procedure"></a>
+To create a new traffic policy version, perform the following procedure.
+
+<a name="traffic-policies-creating-versions-procedure"></a>
 
 **To create another version of a traffic policy**
 
@@ -299,7 +303,9 @@ You can create a new traffic policy or a new version of an existing traffic poli
 
 The easiest way to get the JSON-formatted document for an existing traffic policy version is to use the `get-traffic-policy` command in the AWS CLI. For more information, see [get-traffic-policy](https://docs.aws.amazon.com/cli/latest/reference/route53/get-traffic-policy.html) in the *AWS CLI Command Reference*. 
 
-The JSON file created by the `get-traffic-policy` command includes backward slashes (\\) as escape characters. Before you import the JSON file, replace all the backward slashes with null characters.<a name="traffic-policy-import-procedure"></a>
+The JSON file created by the `get-traffic-policy` command includes backward slashes (\\) as escape characters. Before you import the JSON file, replace all the backward slashes with null characters.
+
+<a name="traffic-policy-import-procedure"></a>
 
 **To create a traffic policy by importing a JSON document**
 
@@ -342,7 +348,9 @@ The JSON file created by the `get-traffic-policy` command includes backward slas
 ## Viewing traffic policy versions and the associated policy records
 <a name="traffic-policies-viewing"></a>
 
-You can view all of the versions that you've created for a traffic policy as well as all of the policy records that you've created by using each of the versions of the traffic policy.<a name="traffic-policies-viewing-procedure"></a>
+You can view all of the versions that you've created for a traffic policy as well as all of the policy records that you've created by using each of the versions of the traffic policy.
+
+<a name="traffic-policies-viewing-procedure"></a>
 
 **To view traffic policy versions and the associated policy records**
 
@@ -392,7 +400,9 @@ To delete a traffic policy, you must delete all of the versions (including the o
 **Important**  
 If you delete policy records that Amazon Route 53 is using to respond to DNS queries, Route 53 stops responding to queries for the corresponding DNS names. For example, if Route 53 is using the policy record for www.example.com to respond to DNS queries for www.example.com and you delete the policy record, users can't access your website or web application by using the domain name www.example.com. 
 
-To delete traffic policy versions and, optionally, a traffic policy, perform the following procedure:<a name="traffic-policies-deleting-procedure"></a>
+To delete traffic policy versions and, optionally, a traffic policy, perform the following procedure:
+
+<a name="traffic-policies-deleting-procedure"></a>
 
 **To delete traffic policy versions and a traffic policy**
 

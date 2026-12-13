@@ -10,7 +10,7 @@ Route 53 on Outposts offers two capabilities:
 
 For more information, see [What is Route 53 VPC Resolver?](resolver.md).
 
-Additionally, Route 53 "VPC resolver" on Outposts reduces network latency by allowing queries to be resolved within the Outpost instead of making the round-trip to the nearest AWS Region.
+Additionally, Route 53 VPC Resolver on Outposts reduces network latency by allowing queries to be resolved within the Outpost instead of making the round-trip to the nearest AWS Region.
 
 **Note**  
 If you have a version of AWS Outposts racks that aren't compatible with Route 53 on Outposts, an AWS account team is notified and will contact you to help you upgrade AWS Outposts.
@@ -36,11 +36,11 @@ The following table describes how Route 53 on Outposts features differ from Amaz
 | --- | --- | --- | 
 | VPC Resolver | Supported - VPC Resolver maintains a local cache of records for applications hosted on the Outpost rack, the peered VPC in the AWS Region, and any publicly accessible host names. | Supported - VPC Resolver maintains a local cache of records for applications hosted on the Outpost rack, the peered VPC in the AWS Region, and any publicly accessible host names. | 
 | Health checks | Not supported - Health checks are calculated and reported from the AWS Region. If an Outpost disconnects from the cloud, the endpoints fail open and can't fail over to a backup. | Not supported - Health checks are calculated and reported from the AWS Region. If an Outpost disconnects from the cloud, the endpoints fail open and can't fail over to a backup. | 
-| Resolver endpoints | Supported - Resolver endpoints on the Outpost rack allow DNS queries to be forwarded and received from DNS servers on-premises.<br />Only the IPv4 endpoint type is available for endpoints. | Not supported. | 
+| Resolver endpoints | Supported - Resolver endpoints on the Outpost rack allow DNS queries to be forwarded and received from DNS servers on-premises.<br />Only the IPv4 endpoint type is available for endpoints. | Supported - Resolver endpoints on the Outpost rack allow DNS queries to be forwarded and received from DNS servers on-premises.<br />Only the IPv4 endpoint type is available for endpoints. | 
 | Resolver DNS Firewall | Not supported. | Not supported. | 
 | Traffic flow | Not supported. | Not supported. | 
 
-## VPC Resolver behavior when AWS Outposts is disconnected from the VPC
+## VPC Resolver behavior when AWS Outposts is disconnected from the AWS Region
 <a name="outpost-resolver-disconnected"></a>
 
 If the AWS Outposts is disconnected from the AWS Region, the Resolver on Outpost behaves as follows: 

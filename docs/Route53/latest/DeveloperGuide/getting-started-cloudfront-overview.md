@@ -26,7 +26,9 @@ Before you begin, complete these steps:
 
 Now that you have Amazon CloudFront distributions for your website, route DNS traffic for your domain to those distributions. This lets visitors reach your website at your custom domain name.
 
-For more information about routing traffic to CloudFront distributions, see [Routing traffic to an Amazon CloudFront distribution by using your domain name](routing-to-cloudfront-distribution.md).<a name="getting-started-cloudfront-create-alias-procedure"></a>
+For more information about routing traffic to CloudFront distributions, see [Routing traffic to an Amazon CloudFront distribution by using your domain name](routing-to-cloudfront-distribution.md).
+
+<a name="getting-started-cloudfront-create-alias-procedure"></a>
 
 **To route traffic to your website**
 

@@ -25,7 +25,9 @@ If you already have an Elastic Beanstalk environment that you want to route traf
 ## Getting the domain name for your Elastic Beanstalk environment
 <a name="routing-to-beanstalk-environment-get-domain-name"></a>
 
-If you already know the domain name for your Elastic Beanstalk environment, skip to [Creating an Amazon Route 53 record that routes traffic to your Elastic Beanstalk environment](#routing-to-beanstalk-environment-create-resource-record-set).<a name="routing-to-beanstalk-environment-get-domain-name-procedure"></a>
+If you already know the domain name for your Elastic Beanstalk environment, skip to [Creating an Amazon Route 53 record that routes traffic to your Elastic Beanstalk environment](#routing-to-beanstalk-environment-create-resource-record-set).
+
+<a name="routing-to-beanstalk-environment-get-domain-name-procedure"></a>
 
 **To get the domain name for your Elastic Beanstalk environment**
 
@@ -48,7 +50,9 @@ See the procedure [To create a CNAME record to route traffic to an Elastic Beans
 You can create an alias record. An alias record is specific to Route 53 and has two significant advantages over CNAME records:  
 + You can create alias records for the root domain name or for subdomains. For example, if your domain name is example.com, you can create a record that routes requests for example.com or for acme.example.com to your Elastic Beanstalk environment.
 + Route 53 doesn't charge for requests that use an alias record to route traffic.
-See the procedure [To create an Amazon Route 53 alias record to route traffic to an Elastic Beanstalk environment](#routing-to-beanstalk-environment-create-alias-procedure).<a name="routing-to-beanstalk-environment-create-cname-procedure"></a>
+See the procedure [To create an Amazon Route 53 alias record to route traffic to an Elastic Beanstalk environment](#routing-to-beanstalk-environment-create-alias-procedure).
+
+<a name="routing-to-beanstalk-environment-create-cname-procedure"></a>
 
 **To create a CNAME record to route traffic to an Elastic Beanstalk environment**
 
@@ -80,7 +84,9 @@ Accept the default value of **300**.
 
 1. Choose **Create records**.
 
-   Changes generally propagate to all Route 53 servers within 60 seconds. <a name="routing-to-beanstalk-environment-create-alias-procedure"></a>
+   Changes generally propagate to all Route 53 servers within 60 seconds. 
+
+<a name="routing-to-beanstalk-environment-create-alias-procedure"></a>
 
 **To create an Amazon Route 53 alias record to route traffic to an Elastic Beanstalk environment**
 

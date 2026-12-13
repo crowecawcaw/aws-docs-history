@@ -18,7 +18,9 @@ For more information, see the following topics:
 ## Configuring Amazon Route 53 to route traffic to an Amazon OpenSearch Service domain endpoint
 <a name="routing-to-open-search-service-configuring"></a>
 
-To use Route 53 to route traffic to OpenSearch Service you first get the domain endpoint provided by OpenSearch Service. This dual stack endpoint is provided only if custom endpoint is enabled on an OpenSearch Service domain with dual-stack network mode. For more information, see [Create a custom endpoint](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/customendpoint.html) in the *Amazon OpenSearch Service Developer Guide*.<a name="routing-to-open-search-procedure"></a>
+To use Route 53 to route traffic to OpenSearch Service you first get the domain endpoint provided by OpenSearch Service. This dual stack endpoint is provided only if custom endpoint is enabled on an OpenSearch Service domain with dual-stack network mode. For more information, see [Create a custom endpoint](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/customendpoint.html) in the *Amazon OpenSearch Service Developer Guide*.
+
+<a name="routing-to-open-search-procedure"></a>
 
 **To route traffic to an OpenSearch Service endpoint**
 

@@ -22,7 +22,9 @@ To get started, you need the following:
 ## Configuring Amazon Route 53 to route traffic to an accelerator
 <a name="routing-to-global-accelerator-configuring"></a>
 
-To configure Amazon Route 53 to route traffic to an accelerator, perform the following procedure.<a name="routing-to-global-accelerator-procedure"></a>
+To configure Amazon Route 53 to route traffic to an accelerator, perform the following procedure.
+
+<a name="routing-to-global-accelerator-procedure"></a>
 
 **To route traffic to an accelerator**
 

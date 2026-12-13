@@ -5,7 +5,9 @@
 The Route 53 VPC Resolver console includes a wizard that guides you through the following steps for getting started with VPC Resolver:
 + Create endpoints: inbound, outbound, or both.
 + For outbound endpoints, create one or more forwarding rules, which specify the domain names for which you want to route DNS queries to your network.
-+ If you created an outbound endpoint, choose the VPC that you want to associate the rules with.<a name="resolver-getting-started-procedure"></a>
++ If you created an outbound endpoint, choose the VPC that you want to associate the rules with.
+
+<a name="resolver-getting-started-procedure"></a>
 
 **To configure Route 53 VPC Resolver using the wizard**
 

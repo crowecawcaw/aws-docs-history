@@ -22,7 +22,9 @@ If you don't choose the link in the email in the allotted amount of time, ICANN 
 ## You transferred domain registration to Amazon Route 53, but you didn't transfer DNS service
 <a name="troubleshooting-domain-unavailable-transferred-domain-not-dns"></a>
 
-If your previous registrar offered free DNS service with domain registration, the registrar might have stopped providing DNS service when you transferred domain registration to Route 53. Perform the following procedure to determine whether this is the problem and, if so, to resolve it.<a name="troubleshooting-domain-unavailable-transferred-domain-not-dns-procedure"></a>
+If your previous registrar offered free DNS service with domain registration, the registrar might have stopped providing DNS service when you transferred domain registration to Route 53. Perform the following procedure to determine whether this is the problem and, if so, to resolve it.
+
+<a name="troubleshooting-domain-unavailable-transferred-domain-not-dns-procedure"></a>
 
 **To restore DNS service if your previous registrar canceled it after you transferred domain registration to Route 53**
 
@@ -57,7 +59,9 @@ When you transfer domain registration to Amazon Route 53, one of the settings t
 You might have accidentally specified the name servers for the wrong hosted zone, which is especially easy if you have more than one hosted zone that has the same name as the domain. To confirm that the domain is using the name servers for the correct hosted zone and, if necessary, update the name servers for the domain, perform the following procedures.
 
 **Important**  
-If you specified the wrong name server records when you transferred the domain to Route 53, it can take up to two days after you correct the name servers for the domain before DNS service is fully restored. This is because DNS resolvers across the internet typically request the name servers only once every two days and cache the answer.<a name="troubleshooting-domain-unavailable-transferred-domain-wrong-name-servers-procedure-1"></a>
+If you specified the wrong name server records when you transferred the domain to Route 53, it can take up to two days after you correct the name servers for the domain before DNS service is fully restored. This is because DNS resolvers across the internet typically request the name servers only once every two days and cache the answer.
+
+<a name="troubleshooting-domain-unavailable-transferred-domain-wrong-name-servers-procedure-1"></a>
 
 **To get the name servers for your hosted zone**
 
@@ -71,7 +75,9 @@ If you specified the wrong name server records when you transferred the domain t
 **Important**  
 If you have more than one hosted zone with the same name, make sure you're getting the name servers for the correct hosted zone.
 
-1. In the right pane, make note of the four servers listed for **Name Servers**.<a name="troubleshooting-domain-unavailable-transferred-domain-wrong-name-servers-procedure-2"></a>
+1. In the right pane, make note of the four servers listed for **Name Servers**.
+
+<a name="troubleshooting-domain-unavailable-transferred-domain-wrong-name-servers-procedure-2"></a>
 
 **To confirm that the domain is using the correct name servers**
 
@@ -114,7 +120,9 @@ When caching expires for the name servers for the old DNS service, DNS will star
 If Route 53 is the DNS service for your domain and if you delete the hosted zone that is used to route internet traffic for the domain, the domain will become unavailable on the internet. This is true regardless of whether the domain is registered with Route 53.
 
 **Important**  
-Restoring internet service for the domain can take up to 48 hours.<a name="troubleshooting-domain-unavailable-deleted-hosted-zone-procedure"></a>
+Restoring internet service for the domain can take up to 48 hours.
+
+<a name="troubleshooting-domain-unavailable-deleted-hosted-zone-procedure"></a>
 
 **To restore internet service if you delete a hosted zone that Route 53 is using to route internet traffic for a domain**
 

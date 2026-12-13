@@ -1,9 +1,6 @@
 
 
-# Creating inbound endpoints (first-generation AWS Outposts only)
-
-**Note**  
-This content applies to first-generation AWS Outposts only. It doesn't apply to second-generation AWS Outposts.
+# Creating inbound endpoints
 
 After you have created a Resolver on Outpost, you can add both inbound and outbound endpoints to resolve DNS queries to and from your on-premises network.
 

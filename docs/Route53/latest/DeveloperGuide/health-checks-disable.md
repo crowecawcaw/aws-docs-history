@@ -6,7 +6,9 @@ Disabling a health check stops Route 53 from performing health checks. When you
 
 You can also disable or enable a health check when you create or edit it. For more information, see [Values that you specify when you create or update health checks](health-checks-creating-values.md).
 
-To disable or enable a health check, perform the following procedure.<a name="health-checks-disable-proc"></a>
+To disable or enable a health check, perform the following procedure.
+
+<a name="health-checks-disable-proc"></a>
 
 **To disable or enable a health check**
 

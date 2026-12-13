@@ -41,7 +41,9 @@ For CNAME, MX, PTR, and SRV records, this behavior also applies to the domain na
 Route 53 doesn't support exporting records to a zone file.
 
 **Note**  
-If you're creating a record that has the same name as the hosted zone, don't enter a value (for example, an @ symbol) in the Name field.<a name="RRSchanges_import_console_procedure"></a>
+If you're creating a record that has the same name as the hosted zone, don't enter a value (for example, an @ symbol) in the Name field.
+
+<a name="RRSchanges_import_console_procedure"></a>
 
 **To create records by importing a zone file**
 

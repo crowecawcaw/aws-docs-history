@@ -11,7 +11,9 @@ When you create a health check, if you choose to monitor the status of an endpoi
 You can't enable latency monitoring for existing health checks.
 
 **Important**  
-The health checkers are run on 16 redundant availability zones. Occasionally an availability zone can be unavailable because of deployments, updates, maintenance, and so on. The health check system is designed to account for this without any customer impact.<a name="health-checks-monitoring-latency-proc"></a>
+The health checkers are run on 16 redundant availability zones. Occasionally an availability zone can be unavailable because of deployments, updates, maintenance, and so on. The health check system is designed to account for this without any customer impact.
+
+<a name="health-checks-monitoring-latency-proc"></a>
 
 **To view the latency between Route 53 health checkers and your endpoint**
 

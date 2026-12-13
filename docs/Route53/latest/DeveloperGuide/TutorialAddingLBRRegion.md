@@ -11,7 +11,9 @@ For this example, the Amazon Route 53 hosted zone for `example.com` already has
 + US West (N. California), Elastic IP address `X.X.X.X`
 + Europe (Ireland), Elastic IP address `Y.Y.Y.Y` 
 
-The weighted alias record has a weight of 100. After you transitioned to latency-based routing, assume that you deleted the other weighted record that you used for the transition. <a name="TutorialAddingLBRRegionProcedure"></a>
+The weighted alias record has a weight of 100. After you transitioned to latency-based routing, assume that you deleted the other weighted record that you used for the transition. 
+
+<a name="TutorialAddingLBRRegionProcedure"></a>
 
 **To add another Region to your latency-based routing in Route 53**
 

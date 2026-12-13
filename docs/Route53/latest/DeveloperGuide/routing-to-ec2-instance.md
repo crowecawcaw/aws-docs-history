@@ -23,7 +23,9 @@ We recommend that you also create an [Elastic IP address](https://docs.aws.amazo
 ## Configuring Amazon Route 53 to route traffic to an Amazon EC2 instance
 <a name="routing-to-ec2-instance-configuring"></a>
 
-To configure Amazon Route 53 to route traffic to an EC2 instance, perform the following procedure.<a name="routing-to-ec2-instance-procedure"></a>
+To configure Amazon Route 53 to route traffic to an EC2 instance, perform the following procedure.
+
+<a name="routing-to-ec2-instance-procedure"></a>
 
 **To route traffic to an Amazon EC2 instance**
 

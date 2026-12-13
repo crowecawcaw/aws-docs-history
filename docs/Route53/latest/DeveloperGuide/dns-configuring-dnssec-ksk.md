@@ -19,7 +19,9 @@ When you enable DNSSEC signing, Route 53 creates a key-signing (KSK) for you. Y
 
 When you create a KSK, you must provide or request Route 53 to create a customer managed key to use with the KSK. When you provide or create a customer managed key, there are several requirements. For more information, see [Working with customer managed keys for DNSSEC](dns-configuring-dnssec-cmk-requirements.md).
 
-Follow these steps to add a KSK in the AWS Management Console.<a name="dns-configuring-dnssec-ksk-add-ksk-procedure"></a>
+Follow these steps to add a KSK in the AWS Management Console.
+
+<a name="dns-configuring-dnssec-ksk-add-ksk-procedure"></a>
 
 **To add a KSK**
 
@@ -42,7 +44,9 @@ If you choose to have Route 53 create a customer managed key, be aware that sep
 
 You can edit the status of a KSK to be **Active** or **Inactive**. When a KSK is active, Route 53 uses that KSK for DNSSEC signing. Before you can delete a KSK, you must edit the KSK to set its status to **Inactive**.
 
-Follow these steps to edit a KSK in the AWS Management Console.<a name="dns-configuring-dnssec-ksk-edit-ksk-procedure"></a>
+Follow these steps to edit a KSK in the AWS Management Console.
+
+<a name="dns-configuring-dnssec-ksk-edit-ksk-procedure"></a>
 
 **To edit a KSK**
 
@@ -61,7 +65,9 @@ Before you can delete a KSK, you must edit the KSK to set its status to **Inacti
 
 One reason that you might delete a KSK is as part of routine key rotation. It's a best practice to rotate cryptographic keys periodically. Your organization might have standard guidance for how often to rotate keys. 
 
-Follow these steps to delete a KSK in the AWS Management Console.<a name="dns-configuring-dnssec-ksk-delete-ksk-procedure"></a>
+Follow these steps to delete a KSK in the AWS Management Console.
+
+<a name="dns-configuring-dnssec-ksk-delete-ksk-procedure"></a>
 
 **To delete a KSK**
 

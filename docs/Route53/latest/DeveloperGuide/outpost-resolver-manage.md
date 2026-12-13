@@ -17,7 +17,9 @@ How you manage Resolver on Outpost depends on your AWS Outposts generation:
 ## Editing Resolver on Outpost (first-generation AWS Outposts only)
 <a name="outpost-edit-resolver"></a>
 
-To edit a Resolver on Outpost, perform the following procedure.<a name="resolver-outpost-resolver-managing-edit-procedure"></a>
+To edit a Resolver on Outpost, perform the following procedure.
+
+<a name="resolver-outpost-resolver-managing-edit-procedure"></a>
 
 **To edit a Resolver on Outpost**
 
@@ -41,7 +43,9 @@ To edit a Resolver on Outpost, perform the following procedure.<a name="resolver
 
 For second-generation AWS Outposts, viewing the resolver status is the primary way to confirm that Resolver on Outpost is present and healthy. You can't edit or delete it. AWS monitors Resolver on Outpost on second-generation AWS Outposts and contacts you if it fails.
 
-To view the status for Resolver on Outpost, perform the following procedure.<a name="resolver-outpost-viewing-status-procedure"></a>
+To view the status for Resolver on Outpost, perform the following procedure.
+
+<a name="resolver-outpost-viewing-status-procedure"></a>
 
 **To view the status of your Resolver on Outpost**
 
@@ -50,8 +54,6 @@ To view the status for Resolver on Outpost, perform the following procedure.<a n
 1. In the left navigation pane, expand **Resolver**, and then navigate to **Outposts**.
 
 1. On the navigation bar, choose the Region where your AWS Outposts is located.
-
-1. Select the checkmark next to the VPC Resolver that is in operational state and choose **View details**. 
 
 1. The **Status** column in the **Resolver on Outpost** page, contains one of the following values:  
 **Creating**  
@@ -91,7 +93,9 @@ You can confirm that Resolver on Outpost is running and healthy in the following
 **Note**  
 Before you can delete a Resolver on Outpost, you must first delete any endpoints associated with it.
 
-To delete a Resolver on Outpost, perform the following procedure.<a name="resolver-outpost-delete-procedure"></a>
+To delete a Resolver on Outpost, perform the following procedure.
+
+<a name="resolver-outpost-delete-procedure"></a>
 
 **To delete a Resolver on Outpost**
 
@@ -103,4 +107,4 @@ To delete a Resolver on Outpost, perform the following procedure.<a name="resolv
 
 1. Select the check box next to the VPC Resolver that is in operational state and choose **Delete**. 
 
-1. In the **Delete VPC Resolver** dialog box, enter **delete** in the text box, and choose **Delete**.
+1. In the **Delete Resolver** dialog box, enter **delete** in the text box, and choose **Delete**.

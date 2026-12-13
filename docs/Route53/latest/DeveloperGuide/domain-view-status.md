@@ -4,7 +4,9 @@
 
 ICANN, the organization that maintains a central database of domain names, has developed a set of domain name status codes (also known as EPP status codes) that tell you the status of a variety of operations, for example, registering a domain name, transferring a domain name to another registrar, renewing the registration for a domain name, and so on. All registrars use this same set of status codes.
 
-To view the status code for your domains, perform the following procedure. <a name="domain-view-status-procedure-new"></a>
+To view the status code for your domains, perform the following procedure. 
+
+<a name="domain-view-status-procedure-new"></a>
 
 **To view the ICANN status code of a domain**
 
@@ -20,7 +22,9 @@ To view the status code for your domains, perform the following procedure. <a na
 
    For a current list of domain name status codes and an explanation of what each code means, go to the [ICANN website](https://www.icann.org/) and search for **epp status codes**. (Search on the ICANN website; web searches sometimes return an old version of the document.)
 
-You can also view the status of the registration on the **Requests** page.<a name="domain-requests-view"></a>
+You can also view the status of the registration on the **Requests** page.
+
+<a name="domain-requests-view"></a>
 
 **To view the registration status**
 

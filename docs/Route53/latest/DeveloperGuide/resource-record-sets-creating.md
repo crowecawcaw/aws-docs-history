@@ -5,7 +5,9 @@
 The following procedure explains how to create records using the Amazon Route 53 console. For information about how to create records using the Route 53 API, see [ChangeResourceRecordSets](https://docs.aws.amazon.com/Route53/latest/APIReference/API_ChangeResourceRecordSets.html) in the *Amazon Route 53 API Reference*.
 
 **Note**  
-To create records for complex routing setups, you can also use the Traffic Flow visual editor and save the setup as a traffic policy. You can then link the traffic policy to one or more domain names (such as example.com) or subdomain names (such as www.example.com), in the same hosted zone or in multiple hosted zones. You can also roll back updates if the new setup isn't working as expected. For more information, see [Using Traffic Flow to route DNS traffic](traffic-flow.md).<a name="resource-record-sets-creating-procedure"></a>
+To create records for complex routing setups, you can also use the Traffic Flow visual editor and save the setup as a traffic policy. You can then link the traffic policy to one or more domain names (such as example.com) or subdomain names (such as www.example.com), in the same hosted zone or in multiple hosted zones. You can also roll back updates if the new setup isn't working as expected. For more information, see [Using Traffic Flow to route DNS traffic](traffic-flow.md).
+
+<a name="resource-record-sets-creating-procedure"></a>
 
 **To create a record using the Route 53 console**
 
@@ -52,7 +54,9 @@ To create records for complex routing setups, you can also use the Traffic Flow 
 **Note**  
 Your new records take time to propagate to the Route 53 DNS servers. Currently, the only way to verify that changes have propagated is to use the [GetChange](https://docs.aws.amazon.com/Route53/latest/APIReference/API_GetChange.html) API action. Changes generally propagate to all Route 53 name servers within 60 seconds.
 
-1. If you're creating multiple records, repeat steps 7 through 8.<a name="resource-record-sets-elb-dns-name-procedure"></a>
+1. If you're creating multiple records, repeat steps 7 through 8.
+
+<a name="resource-record-sets-elb-dns-name-procedure"></a>
 
 **Getting the DNS name for an Elastic Load Balancing load balancer**
 

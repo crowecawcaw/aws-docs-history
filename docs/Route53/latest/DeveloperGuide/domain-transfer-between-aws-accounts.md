@@ -22,7 +22,9 @@ When you initiate the domain transfer, you must sign in either by using the root
 
 If you don't sign in either by using the root account or by using a user that has the required permissions, Route 53 can't perform the transfer. This requirement prevents unauthorized users from transferring domains to other AWS accounts.
 
-The transfer process has two steps. First the originating account owner starts the transfer: in the [initiate a transfer to another AWS account](#domain-transfer-between-aws-accounts-procedure) procedure, and then the destination account owner accepts the transfer in the [accept a transfer from another AWS account](#domain-transfer-between-aws-accounts-accept-procedure) procedure.<a name="domain-transfer-between-aws-accounts-procedure"></a>
+The transfer process has two steps. First the originating account owner starts the transfer: in the [initiate a transfer to another AWS account](#domain-transfer-between-aws-accounts-procedure) procedure, and then the destination account owner accepts the transfer in the [accept a transfer from another AWS account](#domain-transfer-between-aws-accounts-accept-procedure) procedure.
+
+<a name="domain-transfer-between-aws-accounts-procedure"></a>
 
 **To transfer a domain to a different AWS account**
 
@@ -42,7 +44,9 @@ The transfer process has two steps. First the originating account owner starts t
 
 1. On the **Generate password** dialog, copy the password, and forward it to the receiving AWS account owner.
 
-   On the **Requests** page, the **Status** for the domain displays **In progress**, and the **Type** displays **Internal transfer out**.<a name="domain-transfer-between-aws-accounts-accept-procedure"></a>
+   On the **Requests** page, the **Status** for the domain displays **In progress**, and the **Type** displays **Internal transfer out**.
+
+<a name="domain-transfer-between-aws-accounts-accept-procedure"></a>
 
 **To accept a domain transfer from a different AWS account**
 

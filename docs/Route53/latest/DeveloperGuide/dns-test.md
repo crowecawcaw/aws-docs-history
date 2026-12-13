@@ -19,7 +19,9 @@ The DNS checking tool returns information similar to what you would expect from 
 ## Using the checking tool to see how Amazon Route 53 responds to DNS queries
 <a name="dns-test-how-route-53-responds"></a>
 
-You can use the tool to see what response Amazon Route 53 returns in response to a DNS query for a record.<a name="dns-test-how-route-53-responds-procedure"></a>
+You can use the tool to see what response Amazon Route 53 returns in response to a DNS query for a record.
+
+<a name="dns-test-how-route-53-responds-procedure"></a>
 
 **To use the checking tool to see how Route 53 responds to DNS queries**
 
@@ -52,7 +54,9 @@ The value that Route 53 would return to a web application. The value is one of 
 ## Using the checking tool to simulate queries from specific IP addresses (geolocation and latency records only)
 <a name="dns-test-simulate-requests"></a>
 
-If you have created latency or geolocation records, you can use the checking tool to simulate queries from the IP address for a DNS resolver and a client.<a name="dns-test-simulate-requests-procedure"></a>
+If you have created latency or geolocation records, you can use the checking tool to simulate queries from the IP address for a DNS resolver and a client.
+
+<a name="dns-test-simulate-requests-procedure"></a>
 
 **To use the checking tool to simulate queries from specified IP addresses**
 

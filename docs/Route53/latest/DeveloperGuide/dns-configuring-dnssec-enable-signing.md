@@ -111,7 +111,9 @@ aws --region us-east-1 route53 enable-hosted-zone-dnssec \
 For more information, see [enable-hosted-zone-dnssec](https://docs.aws.amazon.com/cli/latest/reference/route53/enable-hosted-zone-dnssec.html) and [EnableHostedZoneDNSSEC](https://docs.aws.amazon.com/Route53/latest/APIReference/API_EnableHostedZoneDNSSEC.html).
 
 ------
-#### [ Console ]<a name="dns-configuring-dnssec-enable-procedure"></a>
+#### [ Console ]
+
+<a name="dns-configuring-dnssec-enable-procedure"></a>
 
 **To enable DNSSEC signing and create a KSK**
 
@@ -161,7 +163,9 @@ If you choose to have Route 53 create a customer managed key, be aware that sep
 ## Step 3: Establish chain of trust
 <a name="dns-configuring-dnssec-chain-of-trust"></a>
 
-After you enable DNSSEC signing for a hosted zone in Route 53, establish a chain of trust for the hosted zone to complete your DNSSEC signing setup. You do this by creating a Delegation Signer (DS) record in the *parent* hosted zone, for your hosted zone, using the information that Route 53 provides. Depending on where your domain is registered, you add the record to the parent hosted zone in Route 53 or at another domain registrar.<a name="dns-configuring-dnssec-chain-of-trust-procedure"></a>
+After you enable DNSSEC signing for a hosted zone in Route 53, establish a chain of trust for the hosted zone to complete your DNSSEC signing setup. You do this by creating a Delegation Signer (DS) record in the *parent* hosted zone, for your hosted zone, using the information that Route 53 provides. Depending on where your domain is registered, you add the record to the parent hosted zone in Route 53 or at another domain registrar.
+
+<a name="dns-configuring-dnssec-chain-of-trust-procedure"></a>
 
 **To establish a chain of trust for DNSSEC signing**
 

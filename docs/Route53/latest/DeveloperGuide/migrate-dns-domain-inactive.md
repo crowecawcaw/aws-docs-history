@@ -44,7 +44,9 @@ You can create a hosted zone only for a domain that you have permission to admin
 When you create a hosted zone, Route 53 automatically creates a name server (NS) record and a start of authority (SOA) record for the zone. The NS record identifies the four name servers that Route 53 associated with your hosted zone. To make Route 53 the DNS service for your domain, update the registration for the domain to use these four name servers. 
 
 **Important**  
-Don't create additional name server (NS) or start of authority (SOA) records, and don't delete the existing NS and SOA records. <a name="migrate-dns-create-hosted-zone-procedure"></a>
+Don't create additional name server (NS) or start of authority (SOA) records, and don't delete the existing NS and SOA records. 
+
+<a name="migrate-dns-create-hosted-zone-procedure"></a>
 
 **To create a hosted zone**
 
@@ -89,7 +91,9 @@ If you're using a programming language that AWS doesn't provide an SDK for, you 
 ## Step 4: Update the domain registration to use Amazon Route 53 name servers (inactive domains)
 <a name="migrate-dns-update-domain-inactive"></a>
 
-When you've finished creating records for the domain, you can change the DNS service for your domain to Amazon Route 53. Perform the following procedure to update settings with the domain registrar.<a name="migrate-dns-update-domain-inactive-procedure"></a>
+When you've finished creating records for the domain, you can change the DNS service for your domain to Amazon Route 53. Perform the following procedure to update settings with the domain registrar.
+
+<a name="migrate-dns-update-domain-inactive-procedure"></a>
 
 **To update the name servers for the domain**
 

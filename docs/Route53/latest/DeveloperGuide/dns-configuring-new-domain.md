@@ -21,7 +21,9 @@ For more information about TLDs supported by Route 53, see [Domains that you ca
 ### Create a hosted zone and delegate DNS
 <a name="dns-configuring-create-hz-delegate"></a>
 
-Follow these steps to create a public hosted zone and then add the name servers to your registrar:<a name="dns-configuring-create-hosted-zone-for-different-registrar"></a>
+Follow these steps to create a public hosted zone and then add the name servers to your registrar:
+
+<a name="dns-configuring-create-hosted-zone-for-different-registrar"></a>
 
 **To create a hosted zone for a non-Route 53 domain**
 

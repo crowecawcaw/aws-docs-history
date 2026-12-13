@@ -23,7 +23,9 @@ When you associate a Profile to a VPC in the console, you can also change the pr
 Choose a tab to update the priority by using the Route 53 console or the AWS CLI.
 
 ------
-#### [ Console ]<a name="profiles-vpc-update-priority-procedure"></a>
+#### [ Console ]
+
+<a name="profiles-vpc-update-priority-procedure"></a>
 
 **To update the priority of a VPC association**
 

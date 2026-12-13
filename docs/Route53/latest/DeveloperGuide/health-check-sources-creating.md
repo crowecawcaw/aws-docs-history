@@ -2,7 +2,9 @@
 
 # Creating a health check source
 
-The following procedure describes how to create a health check source by using the Route 53 console.<a name="health-check-sources-creating-proc"></a>
+The following procedure describes how to create a health check source by using the Route 53 console.
+
+<a name="health-check-sources-creating-proc"></a>
 
 **To create a health check source**
 

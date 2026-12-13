@@ -72,7 +72,9 @@ Route 53 supports DNSSEC signing and DNSSEC for domain registration. To learn m
 ## Adding public keys for a domain
 <a name="domain-configure-dnssec-adding-keys"></a>
 
-When you're rotating keys or you're enabling DNSSEC for a domain, perform the following procedure after you configure DNSSEC with the DNS service provider for the domain.<a name="domain-configure-dnssec-adding-keys-procedure"></a>
+When you're rotating keys or you're enabling DNSSEC for a domain, perform the following procedure after you configure DNSSEC with the DNS service provider for the domain.
+
+<a name="domain-configure-dnssec-adding-keys-procedure"></a>
 
 **To add public keys for a domain**
 
@@ -111,7 +113,9 @@ When you're rotating keys or you're disabling DNSSEC for the domain, delete publ
 + If you're disabling DNSSEC, delete public keys for the domain first. We recommend that you wait for up to three days before you disable DNSSEC with the DNS service for the domain. 
 
 **Important**  
-If DNSSEC is enabled for the domain and you disable DNSSEC with the DNS service, DNS resolvers that support DNSSEC will return a `SERVFAIL` error to clients, and the clients won't be able to access the endpoints that are associated with the domain. <a name="domain-configure-dnssec-deleting-keys-procedure"></a>
+If DNSSEC is enabled for the domain and you disable DNSSEC with the DNS service, DNS resolvers that support DNSSEC will return a `SERVFAIL` error to clients, and the clients won't be able to access the endpoints that are associated with the domain. 
+
+<a name="domain-configure-dnssec-deleting-keys-procedure"></a>
 
 **To delete public keys for a domain**
 

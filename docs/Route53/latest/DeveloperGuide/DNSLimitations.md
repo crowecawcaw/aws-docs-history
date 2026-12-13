@@ -93,7 +93,9 @@ This section includes all the Route 53 VPC Resolver quotas
 #### Quotas on Route 53 VPC Resolver
 <a name="increase-resolver-quotas"></a>
 
-Use the following procedure to increase quotas for Route 53 VPC Resolver.<a name="increase-quota-procedure"></a>
+Use the following procedure to increase quotas for Route 53 VPC Resolver.
+
+<a name="increase-quota-procedure"></a>
 
 **To increase Resolver quotas**
 
@@ -240,6 +242,48 @@ The following table lists the quota for Resolver on second-generation AWS Outpos
 | Quota name | Quota value | 
 | --- | --- | 
 | DNS queries per second | Up to 75,000 | 
+
+The following table lists the Resolver on Outpost endpoint instance types on second-generation AWS Outposts and the number of DNS queries per second each instance type can accommodate.
+
+
+| Instance type | vCPU | Queries per second | 
+| --- | --- | --- | 
+| c7i.large | 2 | Up to 8,000 | 
+| c7i.xlarge | 4 | Up to 10,000 | 
+| c7i.2xlarge | 8 | Up to 15,000 | 
+| c7i.4xlarge | 16 | Up to 20,000 | 
+| c7i.8xlarge | 32 | Up to 30,000 | 
+| c7i.12xlarge | 48 | Up to 30,000 | 
+| m7i.large | 2 | Up to 8,000 | 
+| m7i.xlarge | 4 | Up to 10,000 | 
+| m7i.2xlarge | 8 | Up to 15,000 | 
+| m7i.4xlarge | 16 | Up to 20,000 | 
+| m7i.8xlarge | 32 | Up to 30,000 | 
+| m7i.12xlarge | 48 | Up to 30,000 | 
+| r7i.large | 2 | Up to 8,000 | 
+| r7i.xlarge | 4 | Up to 10,000 | 
+| r7i.2xlarge | 8 | Up to 15,000 | 
+| r7i.4xlarge | 16 | Up to 20,000 | 
+| r7i.8xlarge | 32 | Up to 30,000 | 
+| r7i.12xlarge | 48 | Up to 30,000 | 
+| c8i.large | 2 | Up to 8,000 | 
+| c8i.xlarge | 4 | Up to 10,000 | 
+| c8i.2xlarge | 8 | Up to 15,000 | 
+| c8i.4xlarge | 16 | Up to 20,000 | 
+| c8i.8xlarge | 32 | Up to 30,000 | 
+| c8i.12xlarge | 48 | Up to 30,000 | 
+| m8i.large | 2 | Up to 8,000 | 
+| m8i.xlarge | 4 | Up to 10,000 | 
+| m8i.2xlarge | 8 | Up to 15,000 | 
+| m8i.4xlarge | 16 | Up to 20,000 | 
+| m8i.8xlarge | 32 | Up to 30,000 | 
+| m8i.12xlarge | 48 | Up to 30,000 | 
+| r8i.large | 2 | Up to 8,000 | 
+| r8i.xlarge | 4 | Up to 10,000 | 
+| r8i.2xlarge | 8 | Up to 15,000 | 
+| r8i.4xlarge | 16 | Up to 20,000 | 
+| r8i.8xlarge | 32 | Up to 30,000 | 
+| r8i.12xlarge | 48 | Up to 30,000 | 
 
 ### Quotas on health checks
 <a name="limits-api-entities-health-checks"></a>

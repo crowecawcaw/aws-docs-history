@@ -27,7 +27,9 @@ To get started, you need the following:
 ## Configuring Amazon Route 53 to route traffic to an App Runner service
 <a name="routing-to-app-runner-configuring"></a>
 
-To configure Amazon Route 53 to route traffic to an App Runner service, perform the following procedure.<a name="routing-to-app-runner-procedure"></a>
+To configure Amazon Route 53 to route traffic to an App Runner service, perform the following procedure.
+
+<a name="routing-to-app-runner-procedure"></a>
 
 **To route traffic to an App Runner service**
 

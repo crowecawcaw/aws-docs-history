@@ -19,7 +19,7 @@ Before you can associate a private hosted zone with a DNS view, you must first c
 
 1. For **Type**, choose **Private hosted zone**.
 
-1. For **VPCs to associate with the hosted zone**, choose the VPCs you want to associated with the hosted zone. Optionally, you can use the `CreateHostedZone` API operation to skip entering a value since you'll be associating the zone with Route 53 Global Resolver instead.
+1. For **VPCs to associate with the hosted zone**, choose the VPCs you want to associated with the hosted zone.
 
 1. Choose **Create hosted zone**.
 

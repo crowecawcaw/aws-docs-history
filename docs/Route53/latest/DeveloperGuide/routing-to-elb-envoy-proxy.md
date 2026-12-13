@@ -22,7 +22,9 @@ To get started, you need the following:
 ## Configuring Amazon Route 53 to route traffic to an Elastic Load Balancing for Envoy proxy
 <a name="routing-to-elb-envoy-proxy-configuring"></a>
 
-To configure Amazon Route 53 to route traffic to an Elastic Load Balancing for Envoy proxy, perform the following procedure.<a name="routing-to-elb-envoy-proxy-procedure"></a>
+To configure Amazon Route 53 to route traffic to an Elastic Load Balancing for Envoy proxy, perform the following procedure.
+
+<a name="routing-to-elb-envoy-proxy-procedure"></a>
 
 **To route traffic to an Elastic Load Balancing for Envoy proxy**
 

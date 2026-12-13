@@ -42,7 +42,9 @@ To configure Route 53 to route traffic to an API Gateway endpoint, perform the 
 ------
 #### [ Custom domain names for public APIs ]
 
-The following procedure describes how to route traffic to an API Gateway endpoint for a custom domain name for public APIs.<a name="routing-to-api-gateway-config-procedure"></a>
+The following procedure describes how to route traffic to an API Gateway endpoint for a custom domain name for public APIs.
+
+<a name="routing-to-api-gateway-config-procedure"></a>
 
 **To route traffic to an API Gateway endpoint**
 
@@ -91,7 +93,9 @@ For control over DNS failover, configure custom health checks. For an example, s
 ------
 #### [ Custom domain names for private APIs ]
 
-The following procedure describes how to route traffic to an API Gateway endpoint for a custom domain name for private APIs.<a name="routing-to-api-gateway-config-procedure"></a>
+The following procedure describes how to route traffic to an API Gateway endpoint for a custom domain name for private APIs.
+
+<a name="routing-to-api-gateway-config-procedure"></a>
 
 **To route traffic to an API Gateway endpoint**
 

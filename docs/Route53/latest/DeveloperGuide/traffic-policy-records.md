@@ -31,7 +31,9 @@ If you create one policy record and one or more alias records in the same hosted
 To create a policy record, perform the following procedure.
 
 **Important**  
-For each policy record that you create, you incur a monthly charge. If you later delete the policy record, the charge is prorated. For more information, see the section "Traffic Flow" on the [Amazon Route 53 Pricing](https://aws.amazon.com/route53/pricing/) page.<a name="traffic-policy-records-creating-procedure"></a>
+For each policy record that you create, you incur a monthly charge. If you later delete the policy record, the charge is prorated. For more information, see the section "Traffic Flow" on the [Amazon Route 53 Pricing](https://aws.amazon.com/route53/pricing/) page.
+
+<a name="traffic-policy-records-creating-procedure"></a>
 
 **To create a policy record**
 
@@ -85,7 +87,9 @@ Enter the amount of time, in seconds, that you want DNS recursive resolvers to c
 ## Updating policy records
 <a name="traffic-policy-records-updating"></a>
 
-To update the settings in a policy record, perform the following procedure. <a name="traffic-policy-records-updating-procedure"></a>
+To update the settings in a policy record, perform the following procedure. 
+
+<a name="traffic-policy-records-updating-procedure"></a>
 
 **To update a policy record**
 
@@ -112,7 +116,9 @@ If the policy record status is **Failed**, choose the **info** button next to th
 To delete policy records, perform the following procedure.
 
 **Important**  
-If you delete policy records that Amazon Route 53 is using to respond to DNS queries, Route 53 stops responding to queries for the corresponding DNS names. For example, if Route 53 is using the policy record for www.example.com to respond to DNS queries for www.example.com and you delete the policy record, users can't access your website or web application by using the domain name www.example.com. <a name="traffic-policy-records-deleting-procedure"></a>
+If you delete policy records that Amazon Route 53 is using to respond to DNS queries, Route 53 stops responding to queries for the corresponding DNS names. For example, if Route 53 is using the policy record for www.example.com to respond to DNS queries for www.example.com and you delete the policy record, users can't access your website or web application by using the domain name www.example.com. 
+
+<a name="traffic-policy-records-deleting-procedure"></a>
 
 **To delete a policy record**
 

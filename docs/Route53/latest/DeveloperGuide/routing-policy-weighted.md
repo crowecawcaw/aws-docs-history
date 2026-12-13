@@ -31,49 +31,52 @@ The following table details the behavior when the 0-weight record includes a hea
 
 **Zero-weight record with health check**  
 
-|   | Record 1 | Record 2 | Record 3 | 
-| --- |--- |--- |--- |
-| Weight | 1 | 1 | 0 | 
-| Includes health check? | Yes | Yes | Yes | 
-|  | 
-| --- |
-| Health check status | Unhealthy | Unhealthy | Healthy | 
-| DNS query answered? | No | No | Yes | 
-|  | 
-| --- |
-| Health check status | Unhealthy | Unhealthy | Unhealthy | 
-| DNS query answered? | Yes | Yes | No | 
-|  | 
-| --- |
-| Health check status | Unhealthy | Healthy | Unhealthy | 
-| DNS query answered? | No | Yes | No | 
-|  | 
-| --- |
-| Health check status | Healthy | Healthy | Unhealthy | 
-| DNS query answered? | Yes | Yes | No | 
-|  | 
-| --- |
-| Health check status | Healthy | Healthy | Healthy | 
-| DNS query answered? | Yes | Yes | No | 
+<table>
+<thead>
+  <tr><th> </th><th>Record 1</th><th>Record 2</th><th>Record 3</th></tr>
+</thead>
+<tbody>
+  <tr><td>Weight</td><td>1</td><td>1</td><td>0</td></tr>
+  <tr><td>Includes health check?</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+  <tr><th colspan="4"></th></tr>
+  <tr><td>Health check status</td><td>Unhealthy</td><td>Unhealthy</td><td>Healthy</td></tr>
+  <tr><td>DNS query answered?</td><td>No</td><td>No</td><td>Yes</td></tr>
+  <tr><th colspan="4"></th></tr>
+  <tr><td>Health check status</td><td>Unhealthy</td><td>Unhealthy</td><td>Unhealthy</td></tr>
+  <tr><td>DNS query answered?</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+  <tr><th colspan="4"></th></tr>
+  <tr><td>Health check status</td><td>Unhealthy</td><td>Healthy</td><td>Unhealthy</td></tr>
+  <tr><td>DNS query answered?</td><td>No</td><td>Yes</td><td>No</td></tr>
+  <tr><th colspan="4"></th></tr>
+  <tr><td>Health check status</td><td>Healthy</td><td>Healthy</td><td>Unhealthy</td></tr>
+  <tr><td>DNS query answered?</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+  <tr><th colspan="4"></th></tr>
+  <tr><td>Health check status</td><td>Healthy</td><td>Healthy</td><td>Healthy</td></tr>
+  <tr><td>DNS query answered?</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+</tbody>
+</table>
+
 
 The following table details the behavior when the 0-weight record doesn't include a health check:
 
 
 **Zero-weight record without health check**  
 
-|   | Record 1 | Record 2 | Record 3 | 
-| --- |--- |--- |--- |
-| Weight | 1 | 1 | 0 | 
-| Includes health check? | Yes | Yes | No | 
-|  | 
-| --- |
-| Health check status | Healthy | Healthy | N/A | 
-| DNS query answered? | Yes | Yes | No | 
-|  | 
-| --- |
-| Health check status | Unhealthy | Unhealthy | N/A | 
-| DNS query answered? | No | No | Yes | 
-|  | 
-| --- |
-| Health check status | Unhealthy | Healthy | N/A | 
-| DNS query answered? | No | Yes | No | 
+<table>
+<thead>
+  <tr><th> </th><th>Record 1</th><th>Record 2</th><th>Record 3</th></tr>
+</thead>
+<tbody>
+  <tr><td>Weight</td><td>1</td><td>1</td><td>0</td></tr>
+  <tr><td>Includes health check?</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+  <tr><th colspan="4"></th></tr>
+  <tr><td>Health check status</td><td>Healthy</td><td>Healthy</td><td>N/A</td></tr>
+  <tr><td>DNS query answered?</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+  <tr><th colspan="4"></th></tr>
+  <tr><td>Health check status</td><td>Unhealthy</td><td>Unhealthy</td><td>N/A</td></tr>
+  <tr><td>DNS query answered?</td><td>No</td><td>No</td><td>Yes</td></tr>
+  <tr><th colspan="4"></th></tr>
+  <tr><td>Health check status</td><td>Unhealthy</td><td>Healthy</td><td>N/A</td></tr>
+  <tr><td>DNS query answered?</td><td>No</td><td>Yes</td><td>No</td></tr>
+</tbody>
+</table>

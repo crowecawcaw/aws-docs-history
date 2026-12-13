@@ -2,7 +2,9 @@
 
 # Creating and updating health checks
 
-The following procedure describes how to create and update health checks using the Route 53 console.<a name="health-checks-creating-proc"></a>
+The following procedure describes how to create and update health checks using the Route 53 console.
+
+<a name="health-checks-creating-proc"></a>
 
 **To create or update a health check**
 

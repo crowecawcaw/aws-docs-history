@@ -7,7 +7,9 @@ When you want to change whether Amazon Route 53 automatically renews registrati
 Note that you can't use AWS credits to pay the fee for renewing registration for a domain.
 
 **Note**  
-Make sure you turn off automatic renewal if you intend to cancel your AWS account. Otherwise, you will continue to receive renewal notices from AWS. Your domain will not, however, be renewed, unless you re-activate your account.<a name="domain-enable-disable-auto-renewal-procedure"></a>
+Make sure you turn off automatic renewal if you intend to cancel your AWS account. Otherwise, you will continue to receive renewal notices from AWS. Your domain will not, however, be renewed, unless you re-activate your account.
+
+<a name="domain-enable-disable-auto-renewal-procedure"></a>
 
 **To enable or disable automatic renewal for a domain**
 

@@ -104,7 +104,9 @@ Before making any changes to your domain's registrant contact information, compl
 
 1. **☐ Understand owner change triggers** - Review [What triggers a domain ownership change?](#domain-update-contacts-who-is-domain-owner) to understand what changes might trigger the owner change process
 
-1. **☐ Plan for authorization** - If owner change is triggered, you have 3-15 days to respond to the authorization email or we may cancel the change request<a name="domain-update-contacts-procedure-new"></a>
+1. **☐ Plan for authorization** - If owner change is triggered, you have 3-15 days to respond to the authorization email or we may cancel the change request
+
+<a name="domain-update-contacts-procedure-new"></a>
 
 **To update contact information for a domain**
 
@@ -167,7 +169,9 @@ For information about the API you can use to update the contact information, see
 
 If the registry for your domain requires you to complete a Change of Domain Ownership and submit the form to AWS Support, perform the following procedure. To determine whether you need to perform this procedure, see the following topics:
 + To determine whether the value you're changing is considered a change of owner, see [What triggers a domain ownership change?](#domain-update-contacts-who-is-domain-owner).
-+ To determine whether a Change of Domain Ownership form is required for your domain, see [TLDs that require special processing to change the owner](#domain-update-contacts-tlds).<a name="domain-update-contacts-domain-ownership-form-procedure"></a>
++ To determine whether a Change of Domain Ownership form is required for your domain, see [TLDs that require special processing to change the owner](#domain-update-contacts-tlds).
+
+<a name="domain-update-contacts-domain-ownership-form-procedure"></a>
 
 **To change the owner of a domain when the registry requires a Change of Domain Ownership form**
 

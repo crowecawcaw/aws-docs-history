@@ -466,6 +466,147 @@ This policy grants read-only access to Amazon Route 53 Profile resources.
 
 ------
 
+## AWS managed policy: AmazonRoute53GlobalResolverFullAccess
+<a name="security-iam-awsmanpol-AmazonRoute53GlobalResolverFullAccess"></a>
+
+You can attach the `AmazonRoute53GlobalResolverFullAccess` policy to your IAM identities.
+
+This policy grants full access to Route 53 Global Resolver resources.
+
+**Permissions details**
+
+This policy includes the following permissions. 
++ `ec2:DescribeRegions` – Lets you view the AWS Regions available to your account.
++ `route53:GetHostedZone`, `route53:ListHostedZones` – Lets you read your Route 53 hosted zones for use with Route 53 Global Resolver DNS views and hosted zone associations.
++ `route53globalresolver` – Lets you create and manage all Route 53 Global Resolver resources.
+
+ For more information about the permissions, see [Amazon Route 53 API permissions: Actions, resources, and conditions reference](r53-api-permissions-ref.md).
+
+The following JSON policy document grants full access to Route 53 Global Resolver resources.
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AmazonRoute53GlobalResolverFullAccess",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:DescribeRegions",
+        "route53:GetHostedZone",
+        "route53:ListHostedZones",
+        "route53globalresolver:AllowVendedLogDeliveryForResource",
+        "route53globalresolver:AssociateHostedZone",
+        "route53globalresolver:BatchCreateFirewallRule",
+        "route53globalresolver:BatchDeleteFirewallRule",
+        "route53globalresolver:BatchUpdateFirewallRule",
+        "route53globalresolver:CreateAccessSource",
+        "route53globalresolver:CreateAccessToken",
+        "route53globalresolver:CreateCoreNetworkEndpoint",
+        "route53globalresolver:CreateDNSView",
+        "route53globalresolver:CreateFirewallDomainList",
+        "route53globalresolver:CreateFirewallRule",
+        "route53globalresolver:CreateGlobalResolver",
+        "route53globalresolver:DeleteAccessSource",
+        "route53globalresolver:DeleteAccessToken",
+        "route53globalresolver:DeleteCoreNetworkEndpoint",
+        "route53globalresolver:DeleteDNSView",
+        "route53globalresolver:DeleteFirewallDomainList",
+        "route53globalresolver:DeleteFirewallRule",
+        "route53globalresolver:DeleteGlobalResolver",
+        "route53globalresolver:DisableDNSView",
+        "route53globalresolver:DisassociateHostedZone",
+        "route53globalresolver:EnableDNSView",
+        "route53globalresolver:GetAccessSource",
+        "route53globalresolver:GetAccessToken",
+        "route53globalresolver:GetCoreNetworkEndpoint",
+        "route53globalresolver:GetDNSView",
+        "route53globalresolver:GetFirewallDomainList",
+        "route53globalresolver:GetFirewallRule",
+        "route53globalresolver:GetGlobalResolver",
+        "route53globalresolver:GetHostedZoneAssociation",
+        "route53globalresolver:GetManagedFirewallDomainList",
+        "route53globalresolver:ImportFirewallDomains",
+        "route53globalresolver:ListAccessSources",
+        "route53globalresolver:ListAccessTokens",
+        "route53globalresolver:ListCoreNetworkEndpoints",
+        "route53globalresolver:ListDNSViews",
+        "route53globalresolver:ListFirewallDomainLists",
+        "route53globalresolver:ListFirewallDomains",
+        "route53globalresolver:ListFirewallRules",
+        "route53globalresolver:ListGlobalResolvers",
+        "route53globalresolver:ListHostedZoneAssociations",
+        "route53globalresolver:ListManagedFirewallDomainLists",
+        "route53globalresolver:ListSharedDNSViews",
+        "route53globalresolver:ListTagsForResource",
+        "route53globalresolver:TagResource",
+        "route53globalresolver:UntagResource",
+        "route53globalresolver:UpdateAccessSource",
+        "route53globalresolver:UpdateAccessToken",
+        "route53globalresolver:UpdateCoreNetworkEndpoint",
+        "route53globalresolver:UpdateDNSView",
+        "route53globalresolver:UpdateFirewallDomains",
+        "route53globalresolver:UpdateFirewallRule",
+        "route53globalresolver:UpdateGlobalResolver",
+        "route53globalresolver:UpdateHostedZoneAssociation"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
+```
+
+## AWS managed policy: AmazonRoute53GlobalResolverReadOnlyAccess
+<a name="security-iam-awsmanpol-AmazonRoute53GlobalResolverReadOnlyAccess"></a>
+
+You can attach the `AmazonRoute53GlobalResolverReadOnlyAccess` policy to your IAM identities.
+
+This policy grants read-only access to Route 53 Global Resolver resources.
+
+**Permissions details**
+
+This policy includes the following permissions. 
++ `route53globalresolver` – Lets you view and list all Route 53 Global Resolver resources.
+
+ For more information about the permissions, see [Amazon Route 53 API permissions: Actions, resources, and conditions reference](r53-api-permissions-ref.md).
+
+The following JSON policy document grants read-only access to Route 53 Global Resolver resources.
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AmazonRoute53GlobalResolverReadOnlyAccess",
+      "Effect": "Allow",
+      "Action": [
+        "route53globalresolver:GetAccessSource",
+        "route53globalresolver:GetAccessToken",
+        "route53globalresolver:GetCoreNetworkEndpoint",
+        "route53globalresolver:GetDNSView",
+        "route53globalresolver:GetFirewallDomainList",
+        "route53globalresolver:GetFirewallRule",
+        "route53globalresolver:GetGlobalResolver",
+        "route53globalresolver:GetHostedZoneAssociation",
+        "route53globalresolver:GetManagedFirewallDomainList",
+        "route53globalresolver:ListAccessSources",
+        "route53globalresolver:ListAccessTokens",
+        "route53globalresolver:ListCoreNetworkEndpoints",
+        "route53globalresolver:ListDNSViews",
+        "route53globalresolver:ListFirewallDomainLists",
+        "route53globalresolver:ListFirewallDomains",
+        "route53globalresolver:ListFirewallRules",
+        "route53globalresolver:ListGlobalResolvers",
+        "route53globalresolver:ListHostedZoneAssociations",
+        "route53globalresolver:ListManagedFirewallDomainLists",
+        "route53globalresolver:ListSharedDNSViews"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
+```
+
 ## Route 53 updates to AWS managed policies
 <a name="security-iam-awsmanpol-route53-updates"></a>
 
@@ -478,6 +619,8 @@ View details about updates to AWS managed policies for Route 53 since this serv
 
 | Change | Description | Date | 
 | --- | --- | --- | 
+| [AmazonRoute53GlobalResolverFullAccess](#security-iam-awsmanpol-AmazonRoute53GlobalResolverFullAccess) – New policy | Amazon Route 53 added a new policy to allow full access to Route 53 Global Resolver resources. For more information, see [AWS managed policy: AmazonRoute53GlobalResolverFullAccess](#security-iam-awsmanpol-AmazonRoute53GlobalResolverFullAccess). | December 1, 2026 | 
+| [AmazonRoute53GlobalResolverReadOnlyAccess](#security-iam-awsmanpol-AmazonRoute53GlobalResolverReadOnlyAccess) – New policy | Amazon Route 53 added a new policy to allow read-only access to Route 53 Global Resolver resources. For more information, see [AWS managed policy: AmazonRoute53GlobalResolverReadOnlyAccess](#security-iam-awsmanpol-AmazonRoute53GlobalResolverReadOnlyAccess). | December 1, 2026 | 
 | [AmazonRoute53ProfilesFullAccess](#security-iam-awsmanpol-AmazonRoute53ProfilesFullAccess) – Updated policy | Adds permission for `UpdateProfileAssociation`. With this permission, principals can change the name or priority of a Profile association with a VPC. | November 09, 2026 | 
 | [Route53PrivateHealthChecksServiceRolePolicy](#security-iam-awsmanpol-Route53PrivateHealthChecksServiceRolePolicy) – New policy | Amazon Route 53 added a new policy for the `AWSServiceRoleForRoute53PrivateHealthChecks` service-linked role. Route 53 uses the role to create and manage the network interfaces that private endpoint health checks use to reach endpoints in your VPCs. | October 30, 2026 | 
 | [AmazonRoute53FullAccess](#security-iam-awsmanpol-AmazonRoute53FullAccess) – Updated policy | Adds permission for `iam:CreateServiceLinkedRole`, limited to the `route53healthchecks.amazonaws.com` service. With this permission, principals can create the service-linked role for health checking when the role doesn't exist in the account yet. | October 08, 2026 | 

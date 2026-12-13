@@ -40,7 +40,9 @@ To avoid this circular dependency, use one of the following architectures:
 For more information, see [Best practices for Amazon Route 53 domain registration](best-practices-domain-registration.md).
 
 ## To register a new domain using Route 53
-<a name="domain-register-procedure-section"></a><a name="domain-register-procedure_new"></a>
+<a name="domain-register-procedure-section"></a>
+
+<a name="domain-register-procedure_new"></a>
 
 **To register a new domain using Route 53**
 

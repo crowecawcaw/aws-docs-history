@@ -134,7 +134,7 @@ Some top-level domains have additional requirements:
 **.co.za domains**  
 You don't need to get an authorization code to transfer a .co.za domain to Route 53.  
 **.uk, .co.uk, .me.uk, and .org.uk domains**  
-If you're transferring a .uk, .co.uk, .me.uk, or .org.uk domain to Route 53, you don't need to get an authorization code. Instead, use the method provided by your current domain registrar to update the value of the IPS tag for the domain to **GANDI**, all uppercase. (An IPS tag is required by Nominet, the registry for .uk domain names.) If your registrar doesn't provide a way to change the value of the IPS tag, [contact Nominet](https://www.nominet.uk/domain-support/online-services).  
+If you're transferring a .uk, .co.uk, .me.uk, or .org.uk domain to Route 53, you don't need to get an authorization code. Instead, use the method provided by your current domain registrar to update the value of the IPS tag for the domain to **GANDI**, all uppercase. (An IPS tag is required by Nominet, the registry for .uk domain names.) If your registrar doesn't provide a way to change the value of the IPS tag, [contact Nominet](https://theukdomain.uk/domain-support/can-i-switch-registrar/).  
 Note the following about changing the IPS tag:    
 **You must request the transfer within five days**  
 If you don't request the transfer within five days after you change the IPS tag, the tag changes back to the previous value. You must change the value of the IPS tag again, or the transfer request will fail.   
@@ -185,7 +185,9 @@ The procedure that you use depends on whether you want to transfer a single doma
 + [To transfer domain registration of a single domain to Route 53](#domain-transfer-to-route-53-single-procedure)
 + [To transfer domain registration to Route 53 for up to five domains](#domain-transfer-to-route-53-up-to-five-procedure)
 
-Use the **Transfer domain to your account** process to transfer a single domain to your account.<a name="domain-transfer-to-route-53-single-procedure"></a>
+Use the **Transfer domain to your account** process to transfer a single domain to your account.
+
+<a name="domain-transfer-to-route-53-single-procedure"></a>
 
 **To transfer domain registration of a single domain to Route 53**
 
@@ -265,7 +267,9 @@ The registrant contact must follow the instructions in the email to verify that 
 If you create records in a hosted zone other than the one that Route 53 creates automatically, you must update the name servers for the domain to use the name servers for the new hosted zone.
    + **Another DNS service** – Configure your new domain to route DNS queries to the other DNS service. Perform the procedure [Updating name servers to use another registrar](domain-register-other-dns-service.md).
 
-Use the following procedure to transfer up to five domains to your account.<a name="domain-transfer-to-route-53-up-to-five-procedure"></a>
+Use the following procedure to transfer up to five domains to your account.
+
+<a name="domain-transfer-to-route-53-up-to-five-procedure"></a>
 
 **To transfer domain registration to Route 53 for up to five domains**
 
@@ -385,9 +389,9 @@ All email comes from one of the following email addresses.
 
 | TLDs | Email address that authorization email comes from | 
 | --- | --- | 
-| .com.au and .net.au | One of the following email addresses:+  no-reply@ispapi.net (contains a link to http://transfers.ispapi.net) <br />+  icann-transfers@key-systems.net  | 
+| .com.au and .net.au | One of the following email addresses:<br />+  no-reply@ispapi.net (contains a link to http://transfers.ispapi.net) <br />+  icann-transfers@key-systems.net  | 
 | .fr | nic@nic.fr, if you're changing the registrant contact for a .fr domain name at the same time that you're transferring the domain. (The email is sent both to the current registrant contact and the new registrant contact.) | 
-| All others | One of the following email addresses:+  noreply@registrar.amazon <br />+  noreply@domainnameverification.net <br />+  noreply@emailverification.info <br />+  icann-transfers@key-systems.net  | 
+| All others | One of the following email addresses:<br />+  noreply@registrar.amazon <br />+  noreply@domainnameverification.net <br />+  noreply@emailverification.info <br />+  icann-transfers@key-systems.net  | 
 
 To determine who the registrar is for your TLD, see [Domains that you can register with Amazon Route 53](registrar-tld-list.md).
 

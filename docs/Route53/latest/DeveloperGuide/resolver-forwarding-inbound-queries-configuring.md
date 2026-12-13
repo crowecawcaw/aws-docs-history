@@ -2,7 +2,9 @@
 
 # Configuring inbound forwarding
 
-To create an inbound endpoint, perform the following procedure.<a name="resolver-forwarding-inbound-queries-configuring-procedure"></a>
+To create an inbound endpoint, perform the following procedure.
+
+<a name="resolver-forwarding-inbound-queries-configuring-procedure"></a>
 
 **To create an inbound endpoint**
 

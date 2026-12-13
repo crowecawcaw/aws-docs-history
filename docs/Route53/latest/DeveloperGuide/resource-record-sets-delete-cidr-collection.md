@@ -2,6 +2,8 @@
 
 # Deleting a CIDR collection
 
+
+
 <a name="CIDR-collection-delete-procedure"></a>
 
 **To delete a CIDR collection, its locations, and blocks by using the Route 53 console**

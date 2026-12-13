@@ -5,7 +5,9 @@
 To configure VPC Resolver to forward DNS queries that originate in your VPC to your network, perform the following procedures.
 
 **Important**  
-After you create an outbound endpoint, you must create one or more rules and associate them with one or more VPCs. Rules specify the domain names of the DNS queries that you want to forward to your network.<a name="resolver-forwarding-outbound-queries-configuring-create-endpoint-procedure"></a>
+After you create an outbound endpoint, you must create one or more rules and associate them with one or more VPCs. Rules specify the domain names of the DNS queries that you want to forward to your network.
+
+<a name="resolver-forwarding-outbound-queries-configuring-create-endpoint-procedure"></a>
 
 **To create an outbound endpoint**
 
@@ -25,7 +27,9 @@ Creating an outbound endpoint takes a minute or two. You can't create another ou
 
 1. Create one or more rules to specify the domain names of the DNS queries that you want to forward to your network. For more information, see the next procedure.
 
-To create one or more forwarding rules, perform the following procedure.<a name="resolver-forwarding-outbound-queries-configuring-create-rule-procedure"></a>
+To create one or more forwarding rules, perform the following procedure.
+
+<a name="resolver-forwarding-outbound-queries-configuring-create-rule-procedure"></a>
 
 **To create forwarding rules and associate the rules with one or more VPCs**
 

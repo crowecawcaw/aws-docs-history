@@ -14,7 +14,9 @@ Some TLD registries have restrictions on when you can renew or extend a domain r
  For example, if the maximum allowable renewal period is 5 years for the TLDs that you have your domain with, you can add yearly renewals at any time until you reach the 5-year limit. More specifically, if you have a domain that currently has 2.5 years of validity, you can only renew it for up to 2 more years.
 
 **AWS credits**  
-You can't use AWS credits to pay the fee for extending the registration period for a domain.<a name="domain-extend-procedure"></a>
+You can't use AWS credits to pay the fee for extending the registration period for a domain.
+
+<a name="domain-extend-procedure"></a>
 
 **To extend the registration period for your domain**
 

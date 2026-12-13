@@ -9,7 +9,9 @@ When you enable DNS Firewall, associate it to a VPC, and you have logging enable
 **Note**  
  The query logs will show the additional DNS Firewall fields for only the queries that are blocked by DNS Firewall rules.
 
-To start logging the DNS queries that are filtered by DNS Firewall rules that originate in your VPCs, you perform the following tasks in the Amazon Route 53 console:<a name="firewall-resolver-query-logs-configuring-procedure"></a>
+To start logging the DNS queries that are filtered by DNS Firewall rules that originate in your VPCs, you perform the following tasks in the Amazon Route 53 console:
+
+<a name="firewall-resolver-query-logs-configuring-procedure"></a>
 
 **To configure Resolver query logging for DNS Firewall**
 

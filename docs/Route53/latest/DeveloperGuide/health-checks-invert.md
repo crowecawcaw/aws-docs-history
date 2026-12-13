@@ -6,7 +6,9 @@ If you invert a health check, Route 53 considers the health check to be unhealt
 
 You can also invert a health check when you create or edit it. For more information, see [Values that you specify when you create or update health checks](health-checks-creating-values.md).
 
-To invert a health check, perform the following procedure.<a name="health-checks-invert-proc"></a>
+To invert a health check, perform the following procedure.
+
+<a name="health-checks-invert-proc"></a>
 
 **To invert a health check**
 

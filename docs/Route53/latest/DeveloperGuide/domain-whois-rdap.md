@@ -25,7 +25,9 @@ If privacy protection is enabled for the domain, contact information for the reg
 To contact one or more domain contacts when privacy protection is enabled, send an email to the corresponding email addresses. Route 53 automatically forwards your email to the applicable contact. 
 
 **Reporting abuse**  
-To report any illegal activity or violation of the [Acceptable Use Policy](https://aws.amazon.com/route53/amazon-registrar-policies/#acceptable-use-policy), including inappropriate content, phishing, malware, or spam, send an email to trustandsafety@support.aws.com.<a name="domain-whois-rdap-procedure"></a>
+To report any illegal activity or violation of the [Acceptable Use Policy](https://aws.amazon.com/route53/amazon-registrar-policies/#acceptable-use-policy), including inappropriate content, phishing, malware, or spam, send an email to trustandsafety@support.aws.com.
+
+<a name="domain-whois-rdap-procedure"></a>
 
 **To view information about domains that are registered with Route 53**
 

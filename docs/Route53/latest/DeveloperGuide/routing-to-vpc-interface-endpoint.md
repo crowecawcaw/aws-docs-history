@@ -26,7 +26,9 @@ To get started, you need the following:
 ## Configuring Amazon Route 53 to route traffic to an Amazon VPC interface endpoint
 <a name="routing-to-vpc-interface-endpoint-config"></a>
 
-To configure Amazon Route 53 to route traffic to an Amazon VPC interface endpoint, perform the following procedure.<a name="routing-to-vpc-interface-endpoint-config-procedure"></a>
+To configure Amazon Route 53 to route traffic to an Amazon VPC interface endpoint, perform the following procedure.
+
+<a name="routing-to-vpc-interface-endpoint-config-procedure"></a>
 
 **To route traffic to an Amazon VPC interface endpoint**
 

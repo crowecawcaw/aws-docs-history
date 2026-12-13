@@ -9,7 +9,9 @@ You can configure VPC Resolver query logging in two ways:
 + **Direct VPC association** - Associate VPCs directly to a query logging configuration.
 + **Profile association** - Associate a query logging configuration to a Route 53 Profile, which applies the logging to all VPCs associated with that Profile. For more information, see [Associate VPC Resolver query logging configurations to a Route 53 Profile](profile-associate-query-logging.md).
 
-To start logging DNS queries that originate in your VPCs, you perform the following tasks in the Amazon Route 53 console:<a name="resolver-query-logs-configuring-procedure"></a>
+To start logging DNS queries that originate in your VPCs, you perform the following tasks in the Amazon Route 53 console:
+
+<a name="resolver-query-logs-configuring-procedure"></a>
 
 **To configure Resolver query logging**
 

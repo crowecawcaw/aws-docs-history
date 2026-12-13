@@ -1,9 +1,6 @@
 
 
-# Creating outbound endpoints (first-generation AWS Outposts only)
-
-**Note**  
-This content applies to first-generation AWS Outposts only. It doesn't apply to second-generation AWS Outposts.
+# Creating outbound endpoints
 
 After you have opted in and configured a VPC Resolver, you can also add both inbound and outbound endpoints to resolve DNS queries to your on-premises network. 
 

@@ -2,6 +2,8 @@
 
 # Working with CIDR locations and blocks
 
+
+
 <a name="CIDR-locations-work-with-procedure"></a>
 
 **To work with CIDR locations by using the Route 53 console**

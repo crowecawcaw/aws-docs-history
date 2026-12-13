@@ -7,7 +7,9 @@ For instructions for creating a rule group, see [Creating a rule group and rules
 + [CLI](#profile-rule-group-CLI)
 
 ------
-#### [ Console ]<a name="profile-associate-dns-firewall-procedure"></a>
+#### [ Console ]
+
+<a name="profile-associate-dns-firewall-procedure"></a>
 
 **To associate DNS Firewall rule groups**
 

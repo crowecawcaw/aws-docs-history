@@ -28,7 +28,9 @@ The following basic restrictions apply to tags:
 ## Adding, editing, and deleting tags for health checks
 <a name="health-checks-tagging-procedures"></a>
 
-The following procedures show you how to use tags for your health checks on the Route 53 console. <a name="health-checks-tagging-adding-proc"></a>
+The following procedures show you how to use tags for your health checks on the Route 53 console. 
+
+<a name="health-checks-tagging-adding-proc"></a>
 
 **To add tags to health checks**
 
@@ -42,7 +44,9 @@ The following procedures show you how to use tags for your health checks on the 
 
 1. Enter a name for the tag in the **Key** field, and enter a value in the **Value** field.
 
-1. Choose **Save**.<a name="health-checks-tagging-editing-proc"></a>
+1. Choose **Save**.
+
+<a name="health-checks-tagging-editing-proc"></a>
 
 **To edit tags for health checks**
 
@@ -56,7 +60,9 @@ The following procedures show you how to use tags for your health checks on the 
 
 1. You can now edit and add more tags.
 
-1. Choose **Save**.<a name="health-checks-tagging-delete-proc"></a>
+1. Choose **Save**.
+
+<a name="health-checks-tagging-delete-proc"></a>
 
 **To delete tags for health checks**
 

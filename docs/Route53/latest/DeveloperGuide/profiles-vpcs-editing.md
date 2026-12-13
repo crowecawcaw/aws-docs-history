@@ -7,7 +7,9 @@ Choose the console tab to view and edit Route 53 Profile to VPC associations. Ch
 + [CLI](#profiles-vpcs-editing-CLI)
 
 ------
-#### [ Console ]<a name="profiles-vpcs-editing-procedure"></a>
+#### [ Console ]
+
+<a name="profiles-vpcs-editing-procedure"></a>
 
 **To view VPCs associated to a Profile**
 
@@ -84,7 +86,9 @@ Choose a tab to dissociate a Route 53 Profile from a VPC by using the Route 53 
 + [CLI](#profile-disassociating-vpc-CLI)
 
 ------
-#### [ Console ]<a name="profile-disassociating-vpc-procedure"></a>
+#### [ Console ]
+
+<a name="profile-disassociating-vpc-procedure"></a>
 
 **To disassociate a VPC associated to a Route 53 Profile**
 

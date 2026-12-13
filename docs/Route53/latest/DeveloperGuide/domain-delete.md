@@ -19,7 +19,9 @@ If the registry for your domain doesn't allow you to delete a domain name regist
 Almost all registries prevent anyone from immediately registering a domain that has just expired. The typical delay is one to three months, depending on the TLD. For more information, see the "Deadlines for renewing and restoring domains" section for your TLD in [Domains that you can register with Amazon Route 53](registrar-tld-list.md).   
 Don't delete a domain and expect to reregister it if you just want to transfer the domain between AWS accounts or transfer the domain to another registrar. See the applicable documentation instead:  
 + [Transferring a domain to a different AWS account](domain-transfer-between-aws-accounts.md)
-+ [Transferring a domain from Amazon Route 53 to another registrar](domain-transfer-from-route-53.md)<a name="domain-delete-procedure"></a>
++ [Transferring a domain from Amazon Route 53 to another registrar](domain-transfer-from-route-53.md)
+
+<a name="domain-delete-procedure"></a>
 
 **To delete a domain name registration**
 
@@ -50,7 +52,9 @@ The registrant contact must immediately follow the instructions in the email, or
    + [Deleting a public hosted zone](DeleteHostedZone.md)
    + [Route 53 Pricing](https://aws.amazon.com/route53/pricing)
 
-1. If you encounter issues while deleting a domain name registration, you can contact AWS Support for free. For more information, see [Contacting AWS Support about domain registration issues](domain-contact-support.md).<a name="domain-delete-uk-procedure"></a>
+1. If you encounter issues while deleting a domain name registration, you can contact AWS Support for free. For more information, see [Contacting AWS Support about domain registration issues](domain-contact-support.md).
+
+<a name="domain-delete-uk-procedure"></a>
 
 **To delete .co.uk, .me.uk, .org.uk, and .uk domain name registrations**
 

@@ -7,7 +7,9 @@ Choose the console tab to view and edit Route 53 Profile. Choose the CLI tab to 
 + [CLI](#profile-editing-CLI)
 
 ------
-#### [ Console ]<a name="profile-editing-procedure"></a>
+#### [ Console ]
+
+<a name="profile-editing-procedure"></a>
 
 **Viewing and updating Route 53 Profiles**
 
@@ -74,7 +76,9 @@ Choose a tab to delete a Route 53 Profile by using the Route 53 console, or AWS
 + [CLI](#profile-delete-CLI)
 
 ------
-#### [ Console ]<a name="profile-deleting-procedure"></a>
+#### [ Console ]
+
+<a name="profile-deleting-procedure"></a>
 
 **To delete a Route 53 Profile**
 

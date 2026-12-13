@@ -7,7 +7,9 @@ You can use Route 53 to route traffic to your Amazon WorkMail email domain. The
 **Note**  
 You can route traffic to an Amazon WorkMail domain only for public hosted zones.
 
-To route traffic to Amazon WorkMail, perform the following four procedures.<a name="routing-to-workmail-dns-procedure"></a>
+To route traffic to Amazon WorkMail, perform the following four procedures.
+
+<a name="routing-to-workmail-dns-procedure"></a>
 
 **To configure Amazon Route 53 as your DNS service and add an Amazon WorkMail organization and email domain**
 
@@ -15,7 +17,9 @@ To route traffic to Amazon WorkMail, perform the following four procedures.<a na
 
    If Amazon Route 53 is not the DNS service for the email domain that you added to Amazon WorkMail, migrate DNS service for the domain to Route 53. For more information, see [Making Amazon Route 53 the DNS service for an existing domain](MigratingDNS.md).
 
-1. Add an Amazon WorkMail organization and email domain. For more information, see [Getting started for new users](https://docs.aws.amazon.com/workmail/latest/adminguide/getting_started_new_user.html) in the *Amazon WorkMail Administrator Guide*.<a name="routing-to-workmail-txt-procedure"></a>
+1. Add an Amazon WorkMail organization and email domain. For more information, see [Getting started for new users](https://docs.aws.amazon.com/workmail/latest/adminguide/getting_started_new_user.html) in the *Amazon WorkMail Administrator Guide*.
+
+<a name="routing-to-workmail-txt-procedure"></a>
 
 **To create a Route 53 TXT record for Amazon WorkMail**
 
@@ -51,7 +55,9 @@ To route traffic to Amazon WorkMail, perform the following four procedures.<a na
 
       Don't change any other settings.
 
-   1. Choose **Create**.<a name="routing-to-workmail-mx-procedure"></a>
+   1. Choose **Create**.
+
+<a name="routing-to-workmail-mx-procedure"></a>
 
 **To create a Route 53 MX record for Amazon WorkMail**
 
@@ -67,7 +73,9 @@ To route traffic to Amazon WorkMail, perform the following four procedures.<a na
 
       Don't change any other settings.
 
-   1. Choose **Create records**.<a name="routing-to-workmail-cname-procedure"></a>
+   1. Choose **Create records**.
+
+<a name="routing-to-workmail-cname-procedure"></a>
 
 **To create four Route 53 CNAME records for Amazon WorkMail**
 

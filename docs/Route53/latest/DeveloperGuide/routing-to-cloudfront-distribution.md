@@ -55,7 +55,9 @@ If you're creating a static website, see [Get started with a secure static websi
 To configure Amazon Route 53 to route traffic to a CloudFront distribution, follow these steps. For more information about using your own domain name with a CloudFront distribution, see [Using custom URLs by adding alternate domain names (CNAMEs)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/CNAMEs.html) in the Amazon CloudFront Developer Guide.
 
 **Note**  
-Changes generally propagate to all Route 53 servers within 60 seconds. When the changes propagate, you'll be able to route traffic to your CloudFront distribution by using the name of the alias record that you create in this procedure. <a name="routing-to-cloudfront-distribution-procedure"></a>
+Changes generally propagate to all Route 53 servers within 60 seconds. When the changes propagate, you'll be able to route traffic to your CloudFront distribution by using the name of the alias record that you create in this procedure. 
+
+<a name="routing-to-cloudfront-distribution-procedure"></a>
 
 **To route traffic to a CloudFront distribution**
 

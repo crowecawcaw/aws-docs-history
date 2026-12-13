@@ -13,7 +13,9 @@ You can't use AWS credits to pay the fee for restoring a domain.
 Restoring a domain typically costs more than registering or renewing one. For the current price, see the Restoration Price column in [Amazon Route 53 Pricing for Domain Registration](https://d32ze2gidvkk54.cloudfront.net/Amazon_Route_53_Domain_Registration_Pricing_20140731.pdf). If the domain is a premium domain, its restoration price isn't listed here and varies by domain name; search for the domain in the Route 53 console or use the `GetDomainPrices` API operation to see its price.
 
 **Important**  
-For generic TLD domains deleted within the first 5 days after registration, the standard 30-day redemption period doesn't apply. Anyone can register these domains immediately. To check the redemption period for a TLD, see [Domains that you can register with Amazon Route 53](registrar-tld-list.md).<a name="domain-restore-expired-procedure"></a>
+For generic TLD domains deleted within the first 5 days after registration, the standard 30-day redemption period doesn't apply. Anyone can register these domains immediately. To check the redemption period for a TLD, see [Domains that you can register with Amazon Route 53](registrar-tld-list.md).
+
+<a name="domain-restore-expired-procedure"></a>
 
 **To restore domain registration when a domain is deleted or the late-renewal period has expired**
 

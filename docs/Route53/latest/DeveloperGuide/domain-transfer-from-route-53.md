@@ -25,7 +25,9 @@ For a current list of domain name status codes and an explanation of what each c
 If you want to transfer your domain to another domain registrar but the AWS account that the domain is registered with is closed, suspended, or terminated, you can contact AWS Support for help. Domains cannot be transferred within the first 14 days of registration. For more information, see [Contacting AWS Support about domain registration issues](domain-contact-support.md).
 
 **Note**  
-If the new registrar requires a REG-ID code, you can contact AWS Support for help. For more information, see [Contacting AWS Support about domain registration issues](domain-contact-support.md).<a name="domain-transfer-from-route-53-procedure"></a>
+If the new registrar requires a REG-ID code, you can contact AWS Support for help. For more information, see [Contacting AWS Support about domain registration issues](domain-contact-support.md).
+
+<a name="domain-transfer-from-route-53-procedure"></a>
 
 **To transfer a domain from Route 53 to another registrar**
 

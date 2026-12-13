@@ -2,7 +2,9 @@
 
 # Disassociating a resource from an Amazon Route 53 Profile
 
-Before you delete a Profile, you must dissociate all resources from it.<a name="profiles-disassociate-resources-procedure"></a>
+Before you delete a Profile, you must dissociate all resources from it.
+
+<a name="profiles-disassociate-resources-procedure"></a>
 
 **To disassociate a resource associated to a Route 53 Profile**
 

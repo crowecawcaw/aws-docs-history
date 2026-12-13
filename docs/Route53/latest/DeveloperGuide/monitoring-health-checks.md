@@ -16,7 +16,9 @@ For more information, see [How Amazon Route 53 determines whether a health chec
 + [Create an alarm with an SNS notification](#health-checks-create-alarm-notification)
 
 ## View the status of your health check
-<a name="health-checks-monitoring-status"></a><a name="health-checks-monitoring-status-proc"></a>
+<a name="health-checks-monitoring-status"></a>
+
+<a name="health-checks-monitoring-status-proc"></a>
 
 **To view the status of a health check**
 
@@ -50,7 +52,9 @@ Changes the interval between data points in the graph.
    + The graph doesn't refresh itself automatically. To update the display, choose the refresh (![Icon to refresh the CloudWatch graph](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/images/cloudwatch-refresh-icon.png)) icon.
 
 ## View health check alarms
-<a name="health-checks-monitoring-alarms"></a><a name="health-checks-monitoring-alarms-proc"></a>
+<a name="health-checks-monitoring-alarms"></a>
+
+<a name="health-checks-monitoring-alarms-proc"></a>
 
 **To view CloudWatch alarm status and edit alarms for Amazon Route 53**
 
@@ -75,7 +79,9 @@ CloudWatch has accumulated enough statistics from Route 53 health checks to det
 1. To create a new CloudWatch alarm on the CloudWatch console, choose **Create a CloudWatch alarm**. For more information, see [Find and create recommended alarms](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Best-Practice-Alarms.html#Best-Practice-Alarms-create) in the *CloudWatch User guide*.
 
 ## View health check metrics on the CloudWatch console
-<a name="view-health-checks-metrics-cw"></a><a name="monitoring-metrics-in-cloudwatch-console-procedure"></a>
+<a name="view-health-checks-metrics-cw"></a>
+
+<a name="monitoring-metrics-in-cloudwatch-console-procedure"></a>
 
 **To view Route 53 metrics on the CloudWatch console**
 

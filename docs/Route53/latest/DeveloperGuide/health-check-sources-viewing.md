@@ -2,7 +2,9 @@
 
 # Viewing health check sources
 
-The following procedure describes how to view your health check sources by using the Route 53 console.<a name="health-check-sources-viewing-proc"></a>
+The following procedure describes how to view your health check sources by using the Route 53 console.
+
+<a name="health-check-sources-viewing-proc"></a>
 
 **To view your health check sources**
 

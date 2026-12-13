@@ -20,7 +20,7 @@ Supported
 Not supported.
 
 **Authorization code required for transfers**  
-If you're transferring a .co.uk domain to Route 53, you don't need to get an authorization code. Instead, use the method provided by your current domain registrar to update the value of the IPS tag for the domain to **GANDI**, all uppercase. (An IPS tag is required by Nominet, the registry for .uk domain names.) If your registrar will not change the value of the IPS tag, [contact Nominet](http://www.nominet.org.uk/uk-domain-names/manage-your-domain/change-registrar).  
+If you're transferring a .co.uk domain to Route 53, you don't need to get an authorization code. Instead, use the method provided by your current domain registrar to update the value of the IPS tag for the domain to **GANDI**, all uppercase. (An IPS tag is required by Nominet, the registry for .uk domain names.) If your registrar will not change the value of the IPS tag, [contact Nominet](https://theukdomain.uk/domain-support/can-i-switch-registrar/).  
 When you register a .co.uk domain, Route 53 automatically sets the IPS tag for the domain to **GANDI**.
 
 **DNSSEC**  
