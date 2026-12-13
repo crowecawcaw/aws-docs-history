@@ -12,7 +12,9 @@ The `WorkingStoragePercentUsed`, `WorkingStorageUsed`, and `WorkingStorageFree` 
 
 | Item of Interest | How to Measure | 
 | --- | --- | 
-| Upload buffer usage | Use the `UploadBufferPercentUsed`, `UploadBufferUsed`, and `UploadBufferFree` metrics with the `Average` statistic. For example, use the `UploadBufferUsed` with the `Average` statistic to analyze the storage usage over a time period. | <a name="PerfUploadBufferMeasuring-common"></a>
+| Upload buffer usage | Use the `UploadBufferPercentUsed`, `UploadBufferUsed`, and `UploadBufferFree` metrics with the `Average` statistic. For example, use the `UploadBufferUsed` with the `Average` statistic to analyze the storage usage over a time period. | 
+
+<a name="PerfUploadBufferMeasuring-common"></a>
 
 **To measure the percent of the upload buffer that is used**
 
@@ -30,7 +32,9 @@ The `WorkingStoragePercentUsed`, `WorkingStorageUsed`, and `WorkingStorageFree` 
 
 The resulting time-ordered set of data points contains the percent used of the upload buffer.
 
-Using the following procedure, you can create an alarm using the CloudWatch console. To learn more about alarms and thresholds, see [Creating CloudWatch Alarms](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html) in the *Amazon CloudWatch User Guide*.<a name="GatewayAlarm1-common"></a>
+Using the following procedure, you can create an alarm using the CloudWatch console. To learn more about alarms and thresholds, see [Creating CloudWatch Alarms](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html) in the *Amazon CloudWatch User Guide*.
+
+<a name="GatewayAlarm1-common"></a>
 
 **To set an upper threshold alarm for a gateway's upload buffer**
 

@@ -15,7 +15,9 @@ You must activate your gateway in the same region where you create the VPC endpo
 ## Creating a VPC endpoint for Storage Gateway
 <a name="create-vpc-endpoint"></a>
 
-Follow these instructions to create a VPC endpoint. If you already have a VPC endpoint for Storage Gateway, you can use it to activate your gateway.<a name="create-vpc-steps"></a>
+Follow these instructions to create a VPC endpoint. If you already have a VPC endpoint for Storage Gateway, you can use it to activate your gateway.
+
+<a name="create-vpc-steps"></a>
 
 **To create a VPC endpoint for Storage Gateway**
 

@@ -9,7 +9,9 @@ The only supported proxy configuration is SOCKS5.
 
 If your gateway must use a proxy server to communicate to the internet, then you need to configure the SOCKS proxy settings for your gateway. You do this by specifying an IP address and port number for the host running your proxy. After you do so, Storage Gateway routes all traffic through your proxy server. For information about network requirements for your gateway, see [Network and firewall requirements](Requirements.md#networks).
 
-The following procedure shows you how to configure SOCKS proxy for Volume Gateway and Tape Gateway.<a name="socks-proxy"></a>
+The following procedure shows you how to configure SOCKS proxy for Volume Gateway and Tape Gateway.
+
+<a name="socks-proxy"></a>
 
 **To configure a SOCKS5 proxy for volume and Tape Gateways**
 

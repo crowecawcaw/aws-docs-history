@@ -6,7 +6,9 @@ You might need to delete a volume as your application needs change—for example
 
 You can delete volumes using the Storage Gateway console or the Storage Gateway API. For information on using the Storage Gateway API to remove volumes, see [Delete Volume](https://docs.aws.amazon.com/storagegateway/latest/APIReference/API_DeleteVolume.html). The following procedure demonstrates using the console. 
 
-Before you delete a volume, back up your data or take a snapshot of your critical data. For stored volumes, your local disks aren't erased. After you delete a volume, you can't get it back.<a name="CachedRemovingAStorageVolume"></a>
+Before you delete a volume, back up your data or take a snapshot of your critical data. For stored volumes, your local disks aren't erased. After you delete a volume, you can't get it back.
+
+<a name="CachedRemovingAStorageVolume"></a>
 
 **To delete a volume**
 

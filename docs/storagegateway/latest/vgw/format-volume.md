@@ -11,7 +11,9 @@ After you use the iSCSI initiator in your client to connect to your volumes, you
 ## Initializing and formatting your volume on Microsoft Windows
 <a name="format-windows"></a>
 
-Use the following procedure to initialize and format your volume on Windows.<a name="GettingStartedAccessVolumesFormatting"></a>
+Use the following procedure to initialize and format your volume on Windows.
+
+<a name="GettingStartedAccessVolumesFormatting"></a>
 
 **To initialize and format your storage volume**
 

@@ -15,7 +15,9 @@ To set up CHAP, you must configure it both on the Storage Gateway console and in
 
 1. In your client initiator software, complete the CHAP configuration:
    + To configure mutual CHAP on a Windows client, see [To configure mutual CHAP on a Windows client](#ConfiguringiSCSIClientInitiatorCHAPWindows).
-   + To configure mutual CHAP on a Red Hat Linux client, see [To configure mutual CHAP on a Red Hat Linux client](#ConfiguringiSCSIClientInitiatorCHAPLinux).<a name="ConfiguringiSCSIClientInitiatorCHAPConsole"></a>
+   + To configure mutual CHAP on a Red Hat Linux client, see [To configure mutual CHAP on a Red Hat Linux client](#ConfiguringiSCSIClientInitiatorCHAPLinux).
+
+<a name="ConfiguringiSCSIClientInitiatorCHAPConsole"></a>
 
 **To configure CHAP for a volume target on the Storage Gateway console**
 
@@ -47,7 +49,9 @@ The secret used to authenticate the target must be different than the secret to 
 
    1. Choose **Save**.
 
-1. Choose the **Details** tab and confirm that **iSCSI CHAP authentication** is set to **true**.<a name="ConfiguringiSCSIClientInitiatorCHAPWindows"></a>
+1. Choose the **Details** tab and confirm that **iSCSI CHAP authentication** is set to **true**.
+
+<a name="ConfiguringiSCSIClientInitiatorCHAPWindows"></a>
 
 **To configure mutual CHAP on a Windows client**
 
@@ -98,7 +102,9 @@ The name shown in the example image is for demonstration purposes only.
 
    1. In the **Connect to Target** dialog box, choose **OK**. 
 
-1. If you provided the correct secret key, the target shows a status of **Connected**.<a name="ConfiguringiSCSIClientInitiatorCHAPLinux"></a>
+1. If you provided the correct secret key, the target shows a status of **Connected**.
+
+<a name="ConfiguringiSCSIClientInitiatorCHAPLinux"></a>
 
 **To configure mutual CHAP on a Red Hat Linux client**
 

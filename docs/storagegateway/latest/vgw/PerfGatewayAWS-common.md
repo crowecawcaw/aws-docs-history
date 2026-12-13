@@ -72,7 +72,9 @@ Moving the cursor over a data point displays information about the data point, i
 
 1. For **Period**, choose a value of 5 minutes to match the default reporting time. 
 
-The resulting time-ordered set of data points contains the latency in milliseconds.<a name="GatewayAlarm2-common"></a>
+The resulting time-ordered set of data points contains the latency in milliseconds.
+
+<a name="GatewayAlarm2-common"></a>
 
 **To set an upper threshold alarm for a gateway's throughput to AWS**
 
@@ -90,7 +92,9 @@ The resulting time-ordered set of data points contains the latency in millisecon
 
 1. Configure the actions to take for the alarm state. For example, you can have an email notification sent to you.
 
-1. Choose **Create Alarm**.<a name="GatewayAlarm3-common"></a>
+1. Choose **Create Alarm**.
+
+<a name="GatewayAlarm3-common"></a>
 
 **To set an upper threshold alarm for reading data from AWS**
 

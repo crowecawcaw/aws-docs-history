@@ -7,7 +7,9 @@ Although we don’t recommend removing the underlying disks from your gateway, y
 ## Removing a Disk from a Gateway Hosted on VMware ESXi
 <a name="remove-disk-vmware"></a>
 
-You can use the following procedure to remove a disk from your gateway hosted on VMware hypervisor.<a name="CachedLocalDiskUploadBufferSizing-commonRemovingConsoleVMware"></a>
+You can use the following procedure to remove a disk from your gateway hosted on VMware hypervisor.
+
+<a name="CachedLocalDiskUploadBufferSizing-commonRemovingConsoleVMware"></a>
 
 **To remove a disk allocated for the upload buffer (VMware ESXi)**
 
@@ -22,7 +24,9 @@ You can use the following procedure to remove a disk from your gateway hosted on
 ## Removing a Disk from a Gateway Hosted on Microsoft Hyper-V
 <a name="remove-disk-hyperV"></a>
 
-Using the following procedure, you can remove a disk from your gateway hosted on a Microsoft Hyper-V hypervisor.<a name="CachedLocalDiskUploadBufferSizing-commonRemovingConsoleHyperV"></a>
+Using the following procedure, you can remove a disk from your gateway hosted on a Microsoft Hyper-V hypervisor.
+
+<a name="CachedLocalDiskUploadBufferSizing-commonRemovingConsoleHyperV"></a>
 
 **To remove an underlying disk allocated for the upload buffer (Microsoft Hyper-V)**
 
