@@ -36,12 +36,15 @@ The following table lists all conda packages applicable to Unreal Engine availab
 
 | OS | Package | Version | 
 | --- | --- | --- | 
-| Windows | unreal-engine | 5.4 | 
-| Windows | unreal-engine | 5.5 | 
-| Windows | unreal-engine | 5.6 | 
-| Windows | unreal-engine | 5.7 | 
-| Windows | unreal-engine | 5.8 | 
-| Windows | unreal-engine-openjd |  | 
+| Windows | unrealengine | 5.4 | 
+| Windows | unrealengine | 5.5 | 
+| Windows | unrealengine | 5.6 | 
+| Windows | unrealengine | 5.7 | 
+| Windows | unrealengine | 5.8 | 
+| Windows | unrealengine-openjd |  | 
+| Windows | unrealengine-symbols | 5.6 | 
+| Windows | unrealengine-symbols | 5.7 | 
+| Windows | unrealengine-symbols | 5.8 | 
 
 ## Getting started
 <a name="unreal-engine-getting-started"></a>
@@ -190,7 +193,7 @@ There are 4 ways to install the required Python dependencies.
         "Requirements":
         [
             "deadline-cloud-for-unreal-engine>=0.5.0",
-            "deadline[console]>=0.60.4,<0.61",
+            "deadline[console]>=0.61.0,<0.62",
             "typing_extensions>=4.14.1"
         ]
     }

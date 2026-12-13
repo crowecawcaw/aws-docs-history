@@ -50,7 +50,9 @@ On a customer-managed fleet, stop the worker agent or shut down the worker host.
 + If you want Amazon EC2 instances to stop automatically when their workers stop, enable auto shutdown on the worker agent. For more information, see [Configure the Deadline Cloud worker agent](https://docs.aws.amazon.com/deadline-cloud/latest/developerguide/worker-host.html#worker-agent-config) in the *Deadline Cloud Developer Guide*.
 
 ## Costs incurred alongside Deadline Cloud
-<a name="costs-alongside-deadline-cloud"></a><a name="cost-management-best-practices"></a>
+<a name="costs-alongside-deadline-cloud"></a>
+
+<a name="cost-management-best-practices"></a>
 
 Using Deadline Cloud creates charges from other AWS services, such as storing job attachments in Amazon S3 and collecting task logs in CloudWatch Logs. These charges aren't reflected in Deadline Cloud budgets or the usage explorer. They appear on your AWS bill as the underlying service, based on your usage of that service.
 
@@ -73,7 +75,9 @@ The following table maps each cost to when you incur it and where it appears on 
 | [Encryption key costs](#costs-encryption) | When you encrypt your farm with a customer managed key, based on how the key is used. The default AWS owned key is free. | [AWS Key Management Service](https://aws.amazon.com/kms/pricing/) | 
 
 ### Storage costs
-<a name="costs-storage"></a><a name="best-practice-s3"></a>
+<a name="costs-storage"></a>
+
+<a name="best-practice-s3"></a>
 
 Deadline Cloud uses Amazon S3 to store assets for processing, job attachments, output, and logs that you export from CloudWatch Logs. You incur storage charges when jobs upload attachments and output, when you export logs, and for as long as the files stay stored. These charges appear on your bill as [Amazon Simple Storage Service](https://aws.amazon.com/s3/pricing/).
 
@@ -112,7 +116,9 @@ To reduce data transfer costs, consider the following guidelines:
 For more information about choosing a Region with data transfer costs in mind, see [How Region choice affects data transfer costs](https://docs.aws.amazon.com/deadline-cloud/latest/developerguide/multi-region.html#multi-region-data-transfer) in the *Deadline Cloud Developer Guide*.
 
 ### Compute costs
-<a name="costs-compute"></a><a name="best-practice-ec2"></a>
+<a name="costs-compute"></a>
+
+<a name="best-practice-ec2"></a>
 
 If your customer-managed fleet uses Amazon EC2 instances, those instances appear on your bill as [Amazon Elastic Compute Cloud](https://aws.amazon.com/ec2/pricing/) for as long as they run. If your workers run on premises, in a co-location facility, or with another cloud provider, you are responsible for the costs of operating that infrastructure. Those costs aren't tracked by the Deadline Cloud cost management tools. Deadline Cloud also charges a separate worker charge for each customer-managed fleet worker. For more information, see [Charges for workers](#worker-charges).
 
@@ -138,7 +144,9 @@ When you create a queue or fleet, Deadline Cloud creates a CloudWatch Logs log g
 To reduce logging costs, log only the minimum amount of data required to monitor your tasks. By default, these logs never expire. You can adjust the retention policy of log groups to remove old logs and help reduce storage costs. You can also export logs to Amazon S3. Amazon S3 storage costs are lower than those for CloudWatch. For more information, see [Exporting log data to Amazon S3](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/S3Export.html).
 
 ### PrivateLink costs
-<a name="costs-endpoints"></a><a name="best-practice-privateline"></a>
+<a name="costs-endpoints"></a>
+
+<a name="best-practice-privateline"></a>
 
 Two optional Deadline Cloud configurations create VPC endpoints in your account. You incur an hourly charge for each endpoint, for as long as it exists—even when it's idle. These charges appear on your bill as [AWS PrivateLink](https://aws.amazon.com/privatelink/pricing/) and [Amazon Virtual Private Cloud](https://aws.amazon.com/vpc/pricing/).
 + You can use AWS PrivateLink to create a connection between your VPC and Deadline Cloud using an interface endpoint. When you create a connection, you can call all of the Deadline Cloud API actions. AWS charges you per hour for each endpoint that you create. If you use PrivateLink, you must create at least three endpoints. Depending on your configuration, you might need up to five.
@@ -158,7 +166,9 @@ To reduce these costs, remove the resource gateway and resource configuration wh
 For more information, see [Connect VPC resources to your SMF with VPC resource endpoints](https://docs.aws.amazon.com/deadline-cloud/latest/developerguide/smf-vpc.html) in the *Deadline Cloud Developer Guide*.
 
 ### Encryption key costs
-<a name="costs-encryption"></a><a name="best-practice-kms"></a>
+<a name="costs-encryption"></a>
+
+<a name="best-practice-kms"></a>
 
 By default, Deadline Cloud encrypts your data with an AWS owned key. You are not charged for this key.
 

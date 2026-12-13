@@ -22,7 +22,7 @@ The following table summarizes support for each application. Select an applicati
 | [Adobe After Effects](adobe-after-effects.md) | 2024 - 2027 | Windows, macOS | Windows | No | 
 | [Autodesk 3ds Max](autodesk-3ds-max.md) | 2024 - 2027 | Windows | No | Yes | 
 | Autodesk Arnold | 7.3 - 7.4 | No | Linux | Yes | 
-| [Autodesk Arnold for Cinema 4D](maxon-cinema-4d.md) | 4.8.4.1 - 4.9.5 | Windows, macOS | Windows, Linux | Yes | 
+| [Autodesk Arnold for Cinema 4D](maxon-cinema-4d.md) | 4.8.4.1 - 4.9.5.2 | Windows, macOS | Windows, Linux | Yes | 
 | [Autodesk Arnold for Maya](autodesk-maya.md) | 7.1 - 7.5 | Windows, macOS, Linux | Linux | Yes | 
 | [Autodesk Maya](autodesk-maya.md) | 2023 - 2027 | Windows, macOS, Linux | Linux | Yes | 
 | [Autodesk VRED](autodesk-vred.md) | 2025 - 2026 | Windows | Linux | No | 
@@ -31,7 +31,7 @@ The following table summarizes support for each application. Select an applicati
 | [ComfyUI](comfyui.md) | 0.45 or later | Windows, macOS, Linux | Linux | Not needed | 
 | [Foundry Nuke](foundry-nuke.md) | 15 - 17 | Windows, macOS, Linux | Linux | Yes | 
 | [KeyShot Studio](keyshot.md) | 2023 - 2025 | Windows, macOS | No | No | 
-| [Maxon Cinema 4D](maxon-cinema-4d.md) | 2024 - 2026 | Windows, macOS | Windows, Linux | Yes | 
+| [Maxon Cinema 4D](maxon-cinema-4d.md) | 2024 - 2027 | Windows, macOS | Windows, Linux | Yes | 
 | [Maxon Redshift for Maya](autodesk-maya.md) | 2025-2026 | Windows, macOS, Linux | Linux | Yes | 
 | [NVIDIA Isaac Lab](nvidia-isaac-lab.md) | 3.0 (Isaac Sim 6.2) | No | Linux | Not needed | 
 | [NVIDIA Isaac Sim](nvidia-isaac-sim.md) | 6.2 | No | Linux | Not needed | 

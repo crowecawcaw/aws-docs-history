@@ -74,8 +74,12 @@ Workers scale up to process all frames and then scale down to zero. Each worker 
 + **Amazon S3 requests**: A small number of GET requests as workers download assets (fractions of a cent per 1,000 requests).
 When the job finishes, costs return to the Amazon S3 storage charge only. There is no ongoing file system cost.
 
-For additional pricing examples, see AWS Deadline Cloud pricing.<a name="cost-model-smf-tips"></a>
+For additional pricing examples, see AWS Deadline Cloud pricing.
 
-To choose limits for fleet capacity and cumulative spending, see [Control spending and capacity](manage-costs.md#cost-concurrency-controls).<a name="cost-model-smf-related"></a>
+<a name="cost-model-smf-tips"></a>
+
+To choose limits for fleet capacity and cumulative spending, see [Control spending and capacity](manage-costs.md#cost-concurrency-controls).
+
+<a name="cost-model-smf-related"></a>
 
 To understand charges from storage, logging, networking, and other connected services, see [Understand estimated and actual costs for Deadline Cloud](cost-management.md).

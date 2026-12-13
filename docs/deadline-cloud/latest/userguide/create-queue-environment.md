@@ -41,10 +41,11 @@ Conda provides packages from *channels*. A channel is a location where packages 
 + Autodesk Arnold for Cinema 4D
   + `cinema4d-c4dtoa=2025`
   + `cinema4d-c4dtoa=2026`
+  + `cinema4d-c4dtoa=2027`
 + Autodesk Arnold for Maya
-  + `maya-mtoa=2024.5.3`
-  + `maya-mtoa=2025.5.4`
-  + `maya-mtoa=2026.5.5`
+  + `maya-mtoa=2024.5.5`
+  + `maya-mtoa=2025.5.6`
+  + `maya-mtoa=2026.5.6`
   + `maya-mtoa=2027.5.6`
 + Autodesk Maya
   + `maya=2024`
@@ -70,6 +71,7 @@ Conda provides packages from *channels*. A channel is a location where packages 
 + ComfyUI
   + `comfy=0.45`
   + `comfy=0.46`
+  + `comfy=0.47`
 + Foundry Nuke
   + `nuke=15`
   + `nuke=16`
@@ -108,6 +110,7 @@ Conda provides packages from *channels*. A channel is a location where packages 
 + Autodesk Arnold for Cinema 4D
   + `cinema4d-c4dtoa=2025`
   + `cinema4d-c4dtoa=2026`
+  + `cinema4d-c4dtoa=2027`
 + Maxon Cinema 4D
   + `cinema4d=2024`
   + `cinema4d=2025`
@@ -120,6 +123,9 @@ Conda provides packages from *channels*. A channel is a location where packages 
   + `unrealengine=5.6`
   + `unrealengine=5.7`
   + `unrealengine=5.8`
+  + `unrealengine-symbols=5.6`
+  + `unrealengine-symbols=5.7`
+  + `unrealengine-symbols=5.8`
   + `unrealengine-openjd`
 
 ------

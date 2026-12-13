@@ -10,9 +10,13 @@ The budget manager and usage explorer show estimates based on available pricing 
 ## Control spending and capacity
 <a name="cost-concurrency-controls"></a>
 
-Budgets are the primary Deadline Cloud control for cumulative estimated spending. Combine a budget with capacity or concurrency controls when you also need to limit peak compute usage, prevent one job from consuming the fleet, or protect a shared resource.<a name="cost-concurrency-comparison"></a>
+Budgets are the primary Deadline Cloud control for cumulative estimated spending. Combine a budget with capacity or concurrency controls when you also need to limit peak compute usage, prevent one job from consuming the fleet, or protect a shared resource.
+
+<a name="cost-concurrency-comparison"></a>
 + <a name="cost-concurrency-budgets"></a>[Control costs with a budget](using-budget-manager.md) – Set a cumulative estimated spending limit for a queue and choose what happens when spending reaches a threshold. Use a separate queue and budget for each project, department, or vendor that needs its own spending cap.
-+ <a name="cost-concurrency-fleet-max"></a><a name="cost-concurrency-spend-rate"></a>[Minimum and maximum worker counts](auto-scaling-configuration.md#auto-scaling-worker-counts) – Set the minimum and maximum workers in a fleet. The maximum worker count limits concurrent compute usage. Your actual spend rate also depends on factors such as instance types and licenses.<a name="cost-concurrency-market-options"></a>
++ <a name="cost-concurrency-fleet-max"></a><a name="cost-concurrency-spend-rate"></a>[Minimum and maximum worker counts](auto-scaling-configuration.md#auto-scaling-worker-counts) – Set the minimum and maximum workers in a fleet. The maximum worker count limits concurrent compute usage. Your actual spend rate also depends on factors such as instance types and licenses.
+
+  <a name="cost-concurrency-market-options"></a>
 
   To combine Spot, On-Demand, or Wait and Save capacity, see [Service-managed fleets](fleet-types.md#fleet-types-smf).
 + <a name="cost-concurrency-job-max"></a><a name="cost-concurrency-priority"></a>[Control job worker limits and priority](deadline-cloud-jobs.md#jobs-scheduling-controls) – Limit the workers assigned to one job and set job priority. Use these controls to prevent one large job from consuming the fleet or to prioritize urgent work.

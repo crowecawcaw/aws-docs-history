@@ -44,5 +44,6 @@ With a customer-managed fleet, you run the workers and Deadline Cloud acts as th
 
 For more information, see the following:
 + [Create and use Deadline Cloud customer-managed fleets](https://docs.aws.amazon.com/deadline-cloud/latest/developerguide/manage-cmf.html) in the *Deadline Cloud Developer Guide*
++ [Set up a macOS worker host](https://docs.aws.amazon.com/deadline-cloud/latest/developerguide/worker-host-macos.html) in the *Deadline Cloud Developer Guide*
 + [Set up auto scaling for customer-managed fleets](https://docs.aws.amazon.com/deadline-cloud/latest/developerguide/create-auto-scaling.html) in the *Deadline Cloud Developer Guide*
 + [Connect customer-managed fleets to a license endpoint](https://docs.aws.amazon.com/deadline-cloud/latest/developerguide/cmf-ubl.html) in the *Deadline Cloud Developer Guide*

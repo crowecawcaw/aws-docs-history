@@ -110,14 +110,14 @@ Complete the following steps before creating a cron job or scheduled task for au
    python -m pip install deadline
    ```
 
-1. Confirm the version of the Deadline CLI is 0.52.1 or newer with the following command.
+1. Confirm the version of the Deadline CLI is 0.61.0 or newer with the following command.
 
    ```
    $ deadline --version
-   deadline, version 0.52.1
+   deadline, version 0.61.0
    ```
 
-   To see download status in the Deadline Cloud monitor, use version 0.60.4 or newer. That version started recording the download status that the monitor reads. For more information, see [View output download status in Deadline Cloud](auto-downloads-status.md).
+   Version 0.60.4 and later record the download status that the Deadline Cloud monitor reads. For more information, see [View output download status in Deadline Cloud](auto-downloads-status.md).
 
 ## Test the output download command
 <a name="test-output-command"></a>

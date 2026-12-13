@@ -36,6 +36,7 @@ The following table lists the conda packages for ComfyUI in the `deadline-cloud-
 | --- | --- | --- | --- | 
 | Linux | comfy | 0.45 | NVIDIA GPU | 
 | Linux | comfy | 0.46 | NVIDIA GPU | 
+| Linux | comfy | 0.47 | NVIDIA GPU | 
 
 Each `comfy` package contains one ComfyUI release, built for Linux x86\_64 workers with NVIDIA GPUs. It runs on the `python` package from the same channel. It doesn't include ComfyUI-Manager.
 
