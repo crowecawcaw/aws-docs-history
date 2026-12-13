@@ -43,11 +43,13 @@ The following are the service endpoints and service quotas for this service.
 | Omni threads per principal per space | Each supported Region: 200 | No | The maximum number of Omni threads per principal per space | 
 | Org-wide domain grants per domain | Each supported Region: 100 | No | The maximum number of org-wide (domain) grants per domain | 
 | Rate of BatchGetOmniSloReport requests | Each supported Region: 10 | No | Retrieves the error budget report for up to 50 SLOs. | 
+| Rate of CompleteExperimentRun requests | Each supported Region: 5 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/cloudwatch/quotas/L-1FF3D5C0)  | Completes a run that is reported from the callers code. | 
 | Rate of CreateAccessGrant requests | Each supported Region: 5 | No | Creates a new rich AccessGrant with optional field filters. | 
 | Rate of CreateAccessProfile requests | Each supported Region: 5 | No | Creates a new Access Profile within a space. | 
 | Rate of CreateAlert requests | Each supported Region: 5 | No | Creates a new alert within a space. | 
 | Rate of CreateDomain requests | Each supported Region: 5 | No | Creates a new domain with identity provider configuration. | 
 | Rate of CreateDomainAccessGrantForOrganization requests | Each supported Region: 5 | No | Creates an org-scoped ADMIN grant for a principal on the organization domain. | 
+| Rate of CreateExperiment requests | Each supported Region: 5 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/cloudwatch/quotas/L-AB93C727)  | Creates an experiment. | 
 | Rate of CreateIntegration requests | Each supported Region: 10 | No | Creates an integration with a third-party provider. Returns the integration | 
 | Rate of CreateOmniDashboard requests | Each supported Region: 5 | No | Creates a new dashboard within a space. | 
 | Rate of CreateOmniSlo requests | Each supported Region: 5 | No | Creates a new SLO within a space. | 
@@ -60,6 +62,8 @@ The following are the service endpoints and service quotas for this service.
 | Rate of DeleteDomain requests | Each supported Region: 5 | No | Removes a domain and all associated resources. | 
 | Rate of DeleteDomainAccessGrantForOrganization requests | Each supported Region: 5 | No | Deletes an org-scoped grant. Soft-deletes the grant record. | 
 | Rate of DeleteDomainForOrganization requests | Each supported Region: 5 | No | Deletes an organization-scoped domain. All Spaces must be deleted first. | 
+| Rate of DeleteExperiment requests | Each supported Region: 5 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/cloudwatch/quotas/L-A2D048F6)  | Deletes an experiment and its runs. | 
+| Rate of DeleteExperimentRun requests | Each supported Region: 5 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/cloudwatch/quotas/L-4ED83AB0)  | Deletes a run that has ended. | 
 | Rate of DeleteIntegration requests | Each supported Region: 10 | No | Deletes an integration. Returns the resulting status. | 
 | Rate of DeleteOmniDashboard requests | Each supported Region: 5 | No | Removes a dashboard from a space. | 
 | Rate of DeleteOmniSlo requests | Each supported Region: 5 | No | Deletes an SLO by its identifier. | 
@@ -72,6 +76,8 @@ The following are the service endpoints and service quotas for this service.
 | Rate of GetDomain requests | Each supported Region: 5 | No | Retrieves a domain by its identifier. | 
 | Rate of GetDomainAccessGrantForOrganization requests | Each supported Region: 5 | No | Retrieves an org-scoped grant on the organization domain. | 
 | Rate of GetDomainForOrganization requests | Each supported Region: 5 | No | Retrieves details of an organization-scoped domain. | 
+| Rate of GetExperiment requests | Each supported Region: 50 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/cloudwatch/quotas/L-DDC1E31B)  | Retrieves the details of an experiment by ID. | 
+| Rate of GetExperimentRun requests | Each supported Region: 50 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/cloudwatch/quotas/L-60CE1D78)  | Retrieves the details of a run. | 
 | Rate of GetIntegration requests | Each supported Region: 10 | No | Returns the details of a single integration, identified by its identifier. | 
 | Rate of GetIntelligenceConfiguration requests | Each supported Region: 10 | No | Retrieves the intelligence configuration for the calling account. | 
 | Rate of GetOmniDashboard requests | Each supported Region: 5 | No | Retrieves a dashboard by ID within a space. | 
@@ -86,6 +92,8 @@ The following are the service endpoints and service quotas for this service.
 | Rate of ListAlerts requests | Each supported Region: 10 | No | Lists alerts within a space, optionally filtered by exact name(s). | 
 | Rate of ListDomainAccessGrantsForOrganization requests | Each supported Region: 5 | No | Lists org-scoped grants for the organization domain. | 
 | Rate of ListDomains requests | Each supported Region: 5 | No | Returns all Domains visible to the caller. | 
+| Rate of ListExperimentRuns requests | Each supported Region: 20 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/cloudwatch/quotas/L-19BEE2FB)  | Lists the runs of an experiment. | 
+| Rate of ListExperiments requests | Each supported Region: 20 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/cloudwatch/quotas/L-911ED6CB)  | Lists the experiments in the callers account. | 
 | Rate of ListIntegrations requests | Each supported Region: 10 | No | Lists the integrations in the account, optionally filtered by type, status. | 
 | Rate of ListOmniDashboards requests | Each supported Region: 5 | No | Returns dashboards within a space. | 
 | Rate of ListOmniSlos requests | Each supported Region: 25 | No | Lists SLOs within a space, optionally filtered by name, name prefix or identifier. | 
@@ -94,16 +102,20 @@ The following are the service endpoints and service quotas for this service.
 | Rate of ListTelemetryFields requests | Each supported Region: 10 | No | Lists fields available for telemetry queries. | 
 | Rate of ListTelemetryQuerySessions requests | Each supported Region: 10 | No | Lists telemetry query sessions. | 
 | Rate of ListViews requests | Each supported Region: 10 | No | Lists the views in the callers account and region. | 
+| Rate of PutExperimentRunResults requests | Each supported Region: 20 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/cloudwatch/quotas/L-FCF3E222)  | Reports a batch of scored cases for a run. | 
 | Rate of PutIntelligenceConfiguration requests | Each supported Region: 10 | No | Creates or updates the intelligence configuration for the calling account. | 
 | Rate of SearchPrincipals requests | Each supported Region: 50 | No | Searches Identity Center for users and groups matching a query within a domain. | 
+| Rate of StartExperimentRun requests | Each supported Region: 5 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/cloudwatch/quotas/L-81BED7C9)  | Starts a hosted run of an experiment. | 
 | Rate of StartTelemetryQuery requests | Each supported Region: 10 | No | Starts a telemetry query within a session. | 
 | Rate of StartTelemetryQuerySession requests | Each supported Region: 10 | No | Starts a new telemetry query session. | 
+| Rate of StopExperimentRun requests | Each supported Region: 5 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/cloudwatch/quotas/L-4C978744)  | Stops a run. | 
 | Rate of StopTelemetryQuery requests | Each supported Region: 10 | No | Stops a running telemetry query. | 
 | Rate of StopTelemetryQuerySession requests | Each supported Region: 10 | No | Stops a telemetry query session. | 
 | Rate of UpdateAccessProfile requests | Each supported Region: 5 | No | Updates the name and/or description of an Access Profile. | 
 | Rate of UpdateAlert requests | Each supported Region: 5 | No | Updates an existing alert. | 
 | Rate of UpdateDomain requests | Each supported Region: 5 | No | Updates a domains authentication provider configuration. | 
 | Rate of UpdateDomainForOrganization requests | Each supported Region: 5 | No | Updates an organization-scoped domain. Must target the domains home region. | 
+| Rate of UpdateExperiment requests | Each supported Region: 5 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/cloudwatch/quotas/L-7BB23DD5)  | Updates an experiment. | 
 | Rate of UpdateIntegration requests | Each supported Region: 10 | No | Updates an existing integration, identified by its id, ARN, or name. | 
 | Rate of UpdateOmniDashboard requests | Each supported Region: 5 | No | Updates an existing dashboard within a space. | 
 | Rate of UpdateOmniSlo requests | Each supported Region: 5 | No | Updates an existing SLO. | 

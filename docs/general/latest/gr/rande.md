@@ -23,7 +23,9 @@ Most Amazon Web Services offer a Regional endpoint that you can use to make your
 {{protocol}}://{{service-code}}.{{region-code}}.amazonaws.com
 ```
 
-For example, `https://dynamodb.us-west-2.amazonaws.com` is the endpoint for the Amazon DynamoDB service in the US West (Oregon) Region.<a name="region-names-codes"></a>
+For example, `https://dynamodb.us-west-2.amazonaws.com` is the endpoint for the Amazon DynamoDB service in the US West (Oregon) Region.
+
+<a name="region-names-codes"></a>
 
 The following table lists the name and code of each Region.
 

@@ -230,7 +230,9 @@ AWS IoT provides endpoints that support the [Federal Information Processing Stan
 | `Maximum number of results per search query results page` | The maximum number of results displayed per search query results page. | 500 | No | 
 | `[Maximum number of targets in the geo locations filter](https://console.aws.amazon.com/servicequotas/home/services/iot/quotas/L-7068DC7F)` | The maximum number of targets in the geo locations filter | 1 | [Yes](https://console.aws.amazon.com/servicequotas/home/services/iot/quotas/L-7068DC7F) | 
 | `[Maximum period of a fleet metric](https://console.aws.amazon.com/servicequotas/home/services/iot/quotas/L-FC067223)` | The maximum period of a fleet metric in seconds. | 86400 Seconds | No | 
-| `[Minimum period of a fleet metric](https://console.aws.amazon.com/servicequotas/home/services/iot/quotas/L-4B5EBCAE)` | The minimum period of a fleet metric in seconds. | 60 Seconds | No | <a name="fleet-indexing-throttling-limits"></a>
+| `[Minimum period of a fleet metric](https://console.aws.amazon.com/servicequotas/home/services/iot/quotas/L-4B5EBCAE)` | The minimum period of a fleet metric in seconds. | 60 Seconds | No | 
+
+<a name="fleet-indexing-throttling-limits"></a>
 
 
 **AWS IoT Device Management fleet indexing API limits**  

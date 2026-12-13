@@ -66,6 +66,7 @@ The following are the service endpoints and service quotas for this service.
 | --- | --- | --- | --- | 
 | Applications per profile | Each supported Region: 0 | No | The maximum number of applications that can be associated with a Well-Architected Agent profile. | 
 | Architecture recommendation generations per day | Each supported Region: 200 | No | Maximum number of on-demand architecture recommendation generations per day per account. | 
+| Architecture reviews per agent profile per day | Each supported Region: 0 | No | The maximum number of on-demand architecture reviews allowed per Well-Architected Agent profile per day. | 
 | Choices per question | Each supported Region: 15 | No | The maximum number of choices that can be created for a question. | 
 | Lens size | Each supported Region: 500 Kilobytes | No | The maximum lens size, in KB. | 
 | Lenses per account per Region | Each supported Region: 15 | No | The maximum number of lenses that can be created per account in a Region. | 

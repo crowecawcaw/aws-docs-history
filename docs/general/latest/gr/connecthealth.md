@@ -14,9 +14,9 @@ The following are the service endpoints and service quotas for this service.
 
 | Region Name | Region | Endpoint | Protocol | 
 | --- | --- | --- | --- | 
-| US East (N. Virginia) | us-east-1 |  health-agent.us-east-1.api.aws  | HTTPS | 
-| US West (Oregon) | us-west-2 |  health-agent.us-west-2.api.aws  | HTTPS | 
-| Europe (London) | eu-west-2 |  health-agent.eu-west-2.api.aws  | HTTPS | 
+| US East (N. Virginia) | us-east-1 |  health-agent.us-east-1.api.aws <br /> runtime.health-agent.us-east-1.api.aws <br /> streaming.health-agent.us-east-1.api.aws  | HTTPS<br />HTTPS<br />HTTPS | 
+| US West (Oregon) | us-west-2 |  health-agent.us-west-2.api.aws <br /> runtime.health-agent.us-west-2.api.aws <br /> streaming.health-agent.us-west-2.api.aws  | HTTPS<br />HTTPS<br />HTTPS | 
+| Europe (London) | eu-west-2 |  health-agent.eu-west-2.api.aws <br /> runtime.health-agent.eu-west-2.api.aws <br /> streaming.health-agent.eu-west-2.api.aws  | HTTPS<br />HTTPS<br />HTTPS | 
 
 ## Service quotas
 <a name="connecthealth_quotas"></a>

@@ -532,6 +532,7 @@ Amazon Q in Connect has the following endpoints.
 | Users per instance | Each supported Region: 500 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/connect/quotas/L-9A46857E)  | The maximum number of users you can create in this instance in the current Region. | 
 | Values per data table | Each supported Region: 5,000 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/connect/quotas/L-735CD262)  | The maximum number of values that can be stored per data table. | 
 | Voice ID integration associations per instance | Each supported Region: 1 | No | The maximum number of Voice ID integration associations you can create in this instance in the current Region. | 
+| Work plans per instance | Each supported Region: 20 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/connect/quotas/L-A046C945)  | The maximum number of WorkPlans you can create per Amazon Connect instance. | 
 | Workspaces per instance | Each supported Region: 20 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/connect/quotas/L-6402A996)  | The maximum number of workspaces you can create in this instance in the current Region. | 
 
 ### Connect Customer Customer Profiles quotas

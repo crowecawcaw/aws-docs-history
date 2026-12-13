@@ -77,7 +77,9 @@ The following are the quotas for Amazon EC2.
 |  Subnets per Secondary Network  |  200  | [Yes](https://console.aws.amazon.com/servicequotas/home/services/ec2/quotas/L-9A0B6E60) |  The maximum number of subnets per secondary network  | 
 
 **Instance types**  
-For details, see [Quotas](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-instance-quotas.html) in the *Amazon EC2 Instance Types* guide.<a name="ec2-fast-launch-quotas"></a>
+For details, see [Quotas](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-instance-quotas.html) in the *Amazon EC2 Instance Types* guide.
+
+<a name="ec2-fast-launch-quotas"></a>
 
 **EC2 Fast Launch**  
 The following quotas are for EC2 Fast Launch.
@@ -85,7 +87,9 @@ The following quotas are for EC2 Fast Launch.
 
 | Name | Default | Adjustable | Description | 
 | --- | --- | --- | --- | 
-| Parallel instance launches | Each supported Region: 40 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/ec2fastlaunch/quotas/L-DC79B53E)  | A setting that you configure for the EC2 Fast Launch feature that defines the maximum number of Windows instances it can launch at the same time to create pre-provisioned snapshots in the owner’s account in the current Region. For more information, see https://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/win-ami-config-fast-launch.html | <a name="vmie-quotas"></a>
+| Parallel instance launches | Each supported Region: 40 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/ec2fastlaunch/quotas/L-DC79B53E)  | A setting that you configure for the EC2 Fast Launch feature that defines the maximum number of Windows instances it can launch at the same time to create pre-provisioned snapshots in the owner’s account in the current Region. For more information, see https://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/win-ami-config-fast-launch.html | 
+
+<a name="vmie-quotas"></a>
 
 **VM Import/Export**  
 The following quotas are for VM Import/Export.
