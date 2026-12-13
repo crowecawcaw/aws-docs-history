@@ -16,7 +16,7 @@ The following information helps you get started with the WorkSpaces macOS client
 + [Proxy servers](#osx_proxy_server)
 + [IPv6 network settings](#osx_ipv6_settings)
 + [Command shortcuts](#osx_shortcuts)
-+ [Remap the Windows logo key or the Command key](#osx_remap_command_key)
++ [Manage modifier keys](#osx_remap_command_key)
 + [Use Zoom with media offloading on macOS](#osx-zoom-offloading)
 + [Disconnect](#osx_disconnect)
 + [Clipboard support](#osx_clipboard_support)
@@ -26,7 +26,7 @@ The following information helps you get started with the WorkSpaces macOS client
 ## Requirements
 <a name="osx-requirements"></a>
 
-The Amazon WorkSpaces client for macOS requires an Apple supported version of macOS. For more details, please refer to the [macOS Release Notes](https://developer.apple.com/documentation/macos-release-notes) on the *Apple Developer Documentation* site.
+The Amazon WorkSpaces client for macOS requires an Apple-supported version of macOS. For more information about supported macOS versions, see [macOS Release Notes](https://developer.apple.com/documentation/macos-release-notes) on the *Apple Developer Documentation* website.
 
 The versions that are currently supported are listed in the following table:
 
@@ -47,13 +47,13 @@ Download and install the latest version of the Amazon WorkSpaces client applicat
 ### Updating the client application
 <a name="osx_update_client"></a>
 
-The Amazon WorkSpaces client application on macOS will automatically check for available updates, and when new versions become available, will install them in the background when you’re not using it. Once the installation is complete, you simply need to open the client to begin using the latest version. This will provide you with faster access to the latest features, enhancements, and bug fixes without interrupting your productivity.
+The Amazon WorkSpaces client application on macOS automatically checks for updates. When a new version is available, the client installs it in the background while you aren't using the client. After the installation is complete, open the client application to use the latest version.
 
 **Note**  
-Automatic client updates are only applied when your client application is used to connect to WorkSpaces in the below regions.
+The client application updates automatically only when you use it to connect to WorkSpaces in the following Regions.
 
 
-| Region | Address | 
+| Region | Region code | 
 | --- | --- | 
 | US East (N. Virginia) | us-east-1 | 
 | US West (Oregon) | us-west-2 | 
@@ -71,7 +71,7 @@ Automatic client updates are only applied when your client application is used t
 | Israel (Tel Aviv) | il-central-1 | 
 | South America (São Paulo) | sa-east-1 | 
 
-In any other regions not listed above, the Amazon WorkSpaces client application on macOS will not update automatically; you will instead see a message when a new version is available, and will have the option to install it.
+In other Regions, the Amazon WorkSpaces client application on macOS doesn't update automatically. Instead, a message appears when a new version is available, and you can choose to install it.
 
 ## Determine your client version
 <a name="determine-version-osx"></a>
@@ -149,14 +149,14 @@ The WorkSpaces client applications support Japanese. However, Japanese WorkSpace
 </table>
 
 
-1. Enter your desired language in the **Select a language** list and choose **Save**.
+1. Choose your language from the **Select a language** list and choose **Save**.
 
 1. Restart the client.
 
 ## Display support
 <a name="osx-display-support"></a>
 
-WorkSpaces WorkSpaces Value, Standard, Performance, Power, PowerPro, and GPU-enabled bundles support a maximum of four displays and a maximum resolution of 3840x2160 (ultra-high definition, or UHD). The maximum supported resolution depends on the number of displays, as shown in the following table.
+WorkSpaces Value, Standard, Performance, Power, PowerPro, and GPU-enabled bundles support a maximum of four displays and a maximum resolution of 3840x2160 (ultra-high definition, or UHD). The maximum supported resolution depends on the number of displays, as shown in the following table.
 
 
 | Displays | Resolution | 
@@ -165,7 +165,7 @@ WorkSpaces WorkSpaces Value, Standard, Performance, Power, PowerPro, and GPU-ena
 | 4 | 1920x1200 | 
 
 **Note**  
-You can only extend the display. You cannot duplicate the display. Duplicating the display will cause your session to be disconnected.
+You can extend the display, but you can't duplicate it. Duplicating the display disconnects your session.
 
 The WorkSpaces client application extracts the Extended Display Information Data (EDID) of all attached displays and determines the best compatibility match before starting the session. If you have a high pixel density (high DPI) display, the client application automatically scales the streaming window according to your local DPI settings. For better maximum resolution with high DPI displays, see [Enabling high DPI display for WorkSpaces](high_dpi_support.md).
 
@@ -203,7 +203,7 @@ If your network requires you to use a proxy server to access the internet, you c
 
 **Note**  
 The desktop streaming connections to the WorkSpace require ports 4172 and 4195 to be enabled, and do not go through the proxy server. 
-Proxy servers that require authentication with a sign-in credentials are not supported.
+Proxy servers that require authentication with sign-in credentials are not supported.
 
 ### To use a proxy server for 3.0\+ clients
 <a name="osx_proxy_server-new-clients"></a>
@@ -220,17 +220,17 @@ If you specify a custom proxy server, a "No network" error might appear when you
 ## IPv6 network settings
 <a name="osx_ipv6_settings"></a>
 
-The WorkSpaces client application supports connecting to your WorkSpace via IPv4, IPv6, or dual-stack (both IPv4 and IPv6). By default, IPv4 connections are used for streaming.
+The WorkSpaces client application supports connecting to your WorkSpace by using IPv4, IPv6, or dual-stack (both IPv4 and IPv6). By default, IPv4 connections are used for streaming.
 
 **To enable an IPv6 connection**
 
 1. In the WorkSpaces client application, go to **Settings**, **Manage Connection Settings**.
 
-1. In the **Connection Settings** dialog, under **General Connection Settings**, check the box to **Prefer IPv6-enabled communications**.
+1. In the **Connection Settings** dialog box, under **General Connection Settings**, select **Prefer IPv6-enabled communications**.
 
    This setting is disabled by default, meaning that your client application will exclusively use an IPv4 network for your connection. If you enable it, your client application will prioritize using an IPv6 network, but will fall back to using an IPv4 network if IPv6 is not available.
 
-Alternatively, organizations may also configure this setting using macOS Defaults:
+Alternatively, administrators can configure this setting by using macOS defaults:
 + Namespace: `com.amazon.workspaces`
 + Key: `WSUseDualStackIPv6`
   + Set its value to `1` to enable IPv6 preferred.
@@ -251,28 +251,24 @@ The WorkSpaces macOS client supports the following command shortcuts:
 | --- | --- | 
 | 3.0\+ client | Command\+Q—Quit Amazon WorkSpaces<br />Command\+Option\+Return—Toggle full screen display<br />Command\+Option\+F12—Disconnect session | 
 
-## Remap the Windows logo key or the Command key
+## Manage modifier keys
 <a name="osx_remap_command_key"></a>
 
-By default, the Windows logo key on a Windows keyboard and the Command key on an Apple keyboard are both mapped to the Ctrl key when you're using the Amazon WorkSpaces macOS client application. If you want to change this behavior so that these two keys are mapped to the Windows logo key for use with Windows WorkSpaces, use the following procedure.
+You can change how the Command, Control, and Option keys on your Mac behave in your WorkSpace. Modifier key settings require version 5.11.0 or later of the WorkSpaces macOS client. The Option key setting requires version 5.17.0 or later and applies only to DCV WorkSpaces. All three settings are enabled by default, and your changes take effect immediately.
 
-**To map the Windows logo key or the Command key to the Windows logo key**
+**To manage modifier keys**
 
-1. If you haven't already done so, [install or update](#osx_setup) to version 3.0.5 or later of the Amazon WorkSpaces macOS client application.
+1. In the WorkSpaces client application, choose **Settings**, **Manage Modifier Keys**.
 
-1. In the **Finder**, open your **Applications** folder, then open **Utilities**, and choose **Terminal**.
+1. In the **Manage Modifier Keys** dialog box, select or clear the following options:  
+**Use Command (⌘) as Remote Control Key (Mac)**  
+When selected, the Command key acts as the Ctrl key in your WorkSpace. When cleared, the Command key acts as the Windows logo key. If you use a Windows keyboard with your Mac, this setting also applies to the Windows logo key.  
+**Use Control (^) \+ Left-Click as Right-Click**  
+When selected, Control\+click sends a right-click to your WorkSpace. When cleared, Control\+click isn't converted to a right-click.  
+**Use Option (⌥) as Remote Alt Key (Mac)**  
+This option is under **DCV Modifier Settings**. When selected, the Option key acts as the Alt key in your WorkSpace, including in key combinations. For example, Option\+F opens the **File** menu in an app. When cleared, the Option key alone still acts as Alt. However, Option key combinations don't act as Alt shortcuts. Instead, they're sent as the special characters that macOS produces, so your WorkSpace receives the same character that you type on your Mac.
 
-1. In the Terminal window, enter the following command, and then press the Return key.
-
-   ```
-   defaults write "com.amazon.Amazon WorkSpaces Client" remap_cmd_to_ctrl 0
-   ```
-
-1. In the Terminal app, choose **Terminal**, **Quit Terminal**.
-
-1. If your WorkSpaces macOS client application is running, choose **Amazon WorkSpaces**, **Quit Amazon WorkSpaces** in the client to close the client application.
-
-1. Restart the WorkSpaces macOS client application and log in to your WorkSpace. The Windows logo key or the Command key should now be mapped to the Windows logo key.
+1. Choose **Save**.
 
 ## Use Zoom with media offloading on macOS
 <a name="osx-zoom-offloading"></a>
@@ -293,7 +289,7 @@ To disconnect the macOS client application, you have several options:
 This option is available only for WorkSpaces Pools. 
 + In the Amazon WorkSpaces client application, go to **Amazon WorkSpaces**, and then choose **Quit Amazon WorkSpaces**. Your WorkSpace session ends, and the client application closes.
 + In the Amazon WorkSpaces client application, close the WorkSpaces client window by clicking the red close (X) button in the upper-left corner. This disconnects the session and returns you to the application homepage.
-+ You can also log off of the WorkSpace. In the Amazon WorkSpaces client application, go to **View**, and then choose **Send Ctrl\+Alt\+Delete**. Choose **Sign Out**. Your WorkSpace session ends, but the client application continues running in case you want to log in again.
++ You can also sign out of the WorkSpace. In the Amazon WorkSpaces client application, go to **View**, and then choose **Send Ctrl\+Alt\+Delete**. Choose **Sign Out**. Your WorkSpace session ends, but the client application continues running in case you want to log in again.
 
 ## Clipboard support
 <a name="osx_clipboard_support"></a>
@@ -319,9 +315,9 @@ You can send log files before and during WorkSpaces streaming sessions.
 
 1. At the top of the WorkSpaces sign-in page, choose **Manage Diagnostic Logging Settings**.
 
-1. In the pop-up dialog box, choose **Enable Diagnostic Logging for Amazon WorkSpaces** and click **Save**.
+1. In the pop-up dialog box, choose **Enable Diagnostic Logging for Amazon WorkSpaces** and choose **Save**.
 **Important**  
-When you report an issue to AWS support, ensure you keep track of the device ID of the client who is experiencing the issue. This device ID can be found in the diagnostics logging menu, in the WorkSpaces client navigation bar, and it helps the support team identify logs associated with your specific device. Ensure you include the device ID in the tickets that you create regarding this specific issue.
+When you report an issue to AWS Support, make sure that you note the device ID of the client that's experiencing the issue. This device ID can be found in the diagnostics logging menu, in the WorkSpaces client navigation bar, and it helps the support team identify logs associated with your specific device. Make sure that you include the device ID in the tickets that you create regarding this specific issue.
 
 ## Release notes
 <a name="osx-release-notes"></a>
@@ -331,6 +327,7 @@ The following table describes the changes to each release of the client applicat
 
 | Release | Date | Changes | 
 | --- | --- | --- | 
+| 5.33.1 | December 8, 2026 |  +  Bug fixes and enhancements.   | 
 | 5.33.0 | July 7, 2026 |  +  Updated the client application as a Universal app, enabling dual support for both Apple silicon and Intel-based Macs. <br />+  Added support for URL redirection, enabling administrators to configure certain websites to be redirected from the streaming session to the local device's web browser. <br />+  Fixed an issue with the username not being pre-populated in the new user login flow when "Remember me" is selected. <br />+  Fixed an issue that prevented changing the registration code when there is no network connectivity. <br />+  Fixed an application crash that occurred when using a YubiKey for signing in under certain conditions. <br />+  Fixed an issue that prevented connecting to a WorkSpace via custom proxy when credentials are not stored locally. <br />+  Updated the DCV SDK. <br />+  Additional bug fixes and enhancements.   | 
 | 5.32.0 | April 23, 2026 |  +  Added support for connecting to WorkSpaces in the US East (Ohio) and Asia Pacific (Malaysia) regions. <br />+  Made an improvement that enables microphone audio streaming only when a remote application is using it, helping to optimize performance. <br />+  Fixed an issue that was preventing copying and pasting from the clipboard between the local client device and the WorkSpace in some scenarios. <br />+  Updated the DCV SDK. <br />+  Updated the PCoIP SDK. <br />+  Other bug fixes and enhancements.   | 
 | 5.31.0 | January 21, 2026 |  +  Added support for real-time audio optimization for DCV-based WorkSpaces, which routes the audio from web applications running on the WorkSpace to the local device, improving the audio call quality. <br />+  Added improved error messaging in the case of a SAML session timeout. <br />+  Other bug fixes and enhancements.   | 

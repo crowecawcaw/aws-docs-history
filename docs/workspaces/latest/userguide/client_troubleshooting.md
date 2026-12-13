@@ -234,7 +234,7 @@ For more information about installing or updating the macOS client, see [Setup a
 ## I'm having trouble using the Windows logo key in Windows WorkSpaces when working on a Mac
 <a name="windows_key_osx"></a>
 
-By default, the Windows logo key on a Windows keyboard and the Command key on an Apple keyboard are both mapped to the Ctrl key when you're using the Amazon WorkSpaces macOS client application. If you want to change this behavior so that these two keys are mapped to the Windows logo key, see [Remap the Windows logo key or the Command key](amazon-workspaces-osx-client.md#osx_remap_command_key) for instructions on how to remap these keys.
+By default, the Command key on an Apple keyboard and the Windows logo key on a Windows keyboard act as the Ctrl key in your WorkSpace. To use them as the Windows logo key, see [Manage modifier keys](amazon-workspaces-osx-client.md#osx_remap_command_key).
 
 ## My WorkSpace looks blurry on my Mac
 <a name="screen_blurry_osx"></a>

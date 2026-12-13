@@ -6,7 +6,7 @@ Smart cards are supported using the DCV for Windows and Linux WorkSpaces, on Win
 
 You can use smart cards for both *pre-session authentication* and *in-session authentication*. Authentication is the process of verifying your identity and confirming that you have access to certain resources. Pre-session authentication refers to smart card authentication that's performed while you're logging in to your WorkSpace. In-session authentication refers to authentication that's performed during your WorkSpace session, after you log in. 
 
-For example, you can use smart cards for in-session authentication while working with web browsers and applications. You can also use smart cards for performing actions that require administrative permissions. For example, if you have administrative permissions on your Linux WorkSpace, you can use smart cards to authenticate yourself when running `sudo` and `sudo -i` commands.
+For example, you can use smart cards for in-session authentication while working with web browsers and applications. You can also use smart cards for performing actions that require administrative permissions. For example, if you have administrative permissions on your Linux WorkSpace, you can use smart cards to authenticate yourself when running `sudo` and `sudo -i` commands. On Ubuntu WorkSpaces, administrative prompts require the smart card. On Red Hat Enterprise Linux and Rocky Linux WorkSpaces, they also accept your password when the card isn't inserted.
 
 **Note**  
 Both [Common Access Card (CAC)](https://www.cac.mil/Common-Access-Card/) and [Personal Identity Verification Card 101](https://www.idmanagement.gov/university/piv/) smart cards are supported. Other types of hardware or software-based smart cards might also work, but they haven't been fully tested for use with the DCV protocol.
@@ -48,9 +48,7 @@ On some versions of WorkSpaces client application you may have to choose **Sign 
 
 1. On the Windows desktop login page, choose **Sign-in options**, then choose the smart card icon. If you have multiple smart cards, choose the one you want to use. Enter your PIN again, then choose **Submit**.
 
-   On the Linux login page, enter your PIN and choose **Sign In**.
-**Note**  
-You may have to dismiss a lock screen before you see PIN prompt.
+   On the Linux login page, keep the card inserted until the desktop appears. If prompted, enter or select your user name, and then enter the PIN. Some Linux login screens go directly to the PIN prompt. You might need to dismiss a lock screen before the prompt appears.
 
 You should be logged in to your WorkSpace. If you're unable to sign in, close and reopen the WorkSpaces client application, and then try again. After trying again, if you still aren't able to sign in, contact your WorkSpaces administrator for help.
 
