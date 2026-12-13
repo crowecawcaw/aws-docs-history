@@ -2,7 +2,9 @@
 
 # Downloading your Savings Plans inventory
 
-You can download a CSV file with all of the detailed information for Savings Plans in your Savings Plans table.<a name="ce-sp-downloadinv-howto"></a>
+You can download a CSV file with all of the detailed information for Savings Plans in your Savings Plans table.
+
+<a name="ce-sp-downloadinv-howto"></a>
 
 **To download your Savings Plans inventory file**
 

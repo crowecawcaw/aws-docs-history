@@ -2,7 +2,9 @@
 
 # Downloading your Savings Plans rates
 
-You can download a CSV file with detailed information for each Savings Plan you own. The file might take longer to download for Compute Savings Plans.<a name="ce-sp-downloadpr-howto"></a>
+You can download a CSV file with detailed information for each Savings Plan you own. The file might take longer to download for Compute Savings Plans.
+
+<a name="ce-sp-downloadpr-howto"></a>
 
 **To download your Savings Plans rates file**
 

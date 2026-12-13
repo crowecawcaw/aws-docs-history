@@ -2,7 +2,9 @@
 
 # Renewing a Savings Plan
 
-If your active Savings Plans are nearing expiration, you can queue a purchase to start as soon as the active Savings Plans expire. This helps ensure that you have continuous Savings Plans coverage.<a name="queue-sp-replace-howto"></a>
+If your active Savings Plans are nearing expiration, you can queue a purchase to start as soon as the active Savings Plans expire. This helps ensure that you have continuous Savings Plans coverage.
+
+<a name="queue-sp-replace-howto"></a>
 
 **To queue a Savings Plan purchase to replace an expiring Savings Plan**
 

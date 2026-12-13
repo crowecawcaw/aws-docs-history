@@ -2,7 +2,9 @@
 
 # Customizing Savings Plans recommendations
 
-You can customize your Savings Plans recommendations using parameters shown on the **Recommendations** page.<a name="sp-rec-customize-howto"></a>
+You can customize your Savings Plans recommendations using parameters shown on the **Recommendations** page.
+
+<a name="sp-rec-customize-howto"></a>
 
 **To customize your Savings Plans recommendations**
 

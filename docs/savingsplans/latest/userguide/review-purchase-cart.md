@@ -2,7 +2,9 @@
 
 # Reviewing and finalizing Savings Plans purchases
 
-The Savings Plans **Carts** page keeps your commitments until you're ready to make a purchase.<a name="review-cart-howto"></a>
+The Savings Plans **Carts** page keeps your commitments until you're ready to make a purchase.
+
+<a name="review-cart-howto"></a>
 
 **To review and finalize purchases from the **Cart** page**
 

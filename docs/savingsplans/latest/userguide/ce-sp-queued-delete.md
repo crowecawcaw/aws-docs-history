@@ -2,7 +2,9 @@
 
 # Deleting a queued Savings Plan
 
-You can use queued Savings Plans to have continued coverage for your On-Demand usage. However, we understand that your preferences might change as the start date approaches. You can delete your queued purchased using the following process.<a name="ce-sp-queued-delete-howto"></a>
+You can use queued Savings Plans to have continued coverage for your On-Demand usage. However, we understand that your preferences might change as the start date approaches. You can delete your queued purchased using the following process.
+
+<a name="ce-sp-queued-delete-howto"></a>
 
 **To delete a queued Savings Plan purchase**
 

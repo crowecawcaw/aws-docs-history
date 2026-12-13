@@ -4,7 +4,9 @@
 
 To help you save money, AWS provides customized Savings Plans recommendations based on your past usage. You can use these recommendations to understand what you can save, how the commitment will be used, and more.
 
-You can view the recommendations for your AWS account. If you're using AWS Organizations, you can view recommendations from the management account or member account level.<a name="sp-rec-customize-howto"></a>
+You can view the recommendations for your AWS account. If you're using AWS Organizations, you can view recommendations from the management account or member account level.
+
+<a name="sp-rec-customize-howto"></a>
 
 **To access your Savings Plans recommendations**
 

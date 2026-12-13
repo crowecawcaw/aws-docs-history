@@ -5,7 +5,9 @@
 You can use the **Overview** page on the AWS Cost Management console to see any Savings Plans that you own, in addition to potential savings opportunities.
 
 **Note**  
-If you currently don't own any Savings Plans, the **Overview** page shows a summary of how Savings Plans work, along with recommended Savings Plans purchases based on your past usage.<a name="ce-sp-accessoverview"></a>
+If you currently don't own any Savings Plans, the **Overview** page shows a summary of how Savings Plans work, along with recommended Savings Plans purchases based on your past usage.
+
+<a name="ce-sp-accessoverview"></a>
 
 **To access the Savings Plans overview**
 

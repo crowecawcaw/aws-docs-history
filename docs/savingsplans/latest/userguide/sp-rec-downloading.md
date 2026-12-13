@@ -2,7 +2,9 @@
 
 # Downloading Savings Plans recommendations
 
-You can download your Savings Plans recommendations in CSV file format. CSV file format is useful to review or share recommendations.<a name="sp-rec-downloading-howto"></a>
+You can download your Savings Plans recommendations in CSV file format. CSV file format is useful to review or share recommendations.
+
+<a name="sp-rec-downloading-howto"></a>
 
 **To download your Savings Plans recommendations**
 

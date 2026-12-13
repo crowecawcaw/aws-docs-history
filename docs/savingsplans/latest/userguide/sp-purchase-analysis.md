@@ -2,7 +2,9 @@
 
 # Running a Savings Plan purchase analysis
 
-Use Purchase Analyzer to configure multiple parameters for your planned Savings Plan purchase analysis.<a name="sp-rec-customize-howto"></a>
+Use Purchase Analyzer to configure multiple parameters for your planned Savings Plan purchase analysis.
+
+<a name="sp-rec-customize-howto"></a>
 
 **To run a purchase analysis**
 

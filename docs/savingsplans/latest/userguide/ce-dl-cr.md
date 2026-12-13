@@ -2,7 +2,9 @@
 
 # Downloading your Savings Plans coverage report
 
-You can download a CSV file of your Savings Plans coverage report data.<a name="ce-dl-pr-howto"></a>
+You can download a CSV file of your Savings Plans coverage report data.
+
+<a name="ce-dl-pr-howto"></a>
 
 **To download your coverage report**
 

@@ -7,7 +7,9 @@ The Savings Plans **Inventory** page shows a detailed overview of the Savings Pl
 If you're a user in a member account of AWS Organizations, you can view the Savings Plans owned by your specific member account. If you’re a user in the management account of an organization, you can either view Savings Plans that are owned only by the management account, or you can view Savings Plans that are owned by all accounts in your organization. You can change views by choosing **Account inventory** or **Organization inventory**.
 
 **Note**  
-You can see your recently purchased Savings Plans in your **Account inventory** shortly after purchase. It might take longer for Savings Plans to appear in your **Organization inventory** view.<a name="review-sp-inventory-howto"></a>
+You can see your recently purchased Savings Plans in your **Account inventory** shortly after purchase. It might take longer for Savings Plans to appear in your **Organization inventory** view.
+
+<a name="review-sp-inventory-howto"></a>
 
 **To view your **Inventory** page**
 
