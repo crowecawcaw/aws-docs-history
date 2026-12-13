@@ -15,10 +15,9 @@ Assign the following security profile permissions as needed to use forecasting &
   + [Publish a forecast](publish-forecast.md) - **Publish** permission is required.
 + **Capacity planning**: Grants permission to view and edit in capacity planning pages, including scenario and capacity plans. It also grants permission to import future estimated shrinkage and available FTEs. For example, you can: 
   + [Create capacity planning scenarios](capacity-planning-create-scenarios.md) - **Edit** permission is required.
-  + [Import estimated future shrinkage and available full-time employees](upload-estimated-future-shrinkage.md) - **Edit** permission is required.
+  + [Import and download available FTEs and shrinkage for Hiring plans](upload-estimated-future-shrinkage.md) - **Edit** permission is required.
   + [Create capacity plans using forecasts and scenarios](capacity-planning-use-forecast.md) - **Edit** permission is required.
-  + [Review capacity plan output](capacity-planning-review-output.md) - **Edit** permission is required.
-  + [Override a capacity plan](override-capacity-plan.md) - **Edit** permission is required.
+  + [Review Hiring plan output](capacity-planning-review-output.md) - **Edit** permission is required.
   + [Download a capacity plan](download-capacity-plan.md) - **Edit** permission is required.
   + [Publish a capacity plan](publish-capacity-plan.md) - **Publish** permission is required.
 + **Forecast and schedule interval**: Grants permission to:

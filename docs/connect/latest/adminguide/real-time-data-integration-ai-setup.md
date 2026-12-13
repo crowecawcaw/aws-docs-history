@@ -51,4 +51,6 @@ To find the ARN and check the knowledge bases, run the assistant check script at
 
 It prints the assistant's ARN, and each knowledge base and article with its status; an article is indexed when it shows `ACTIVE`. `NO ASSISTANT` means leave the ARN empty. `NO KNOWLEDGE BASE` means the assistant has no knowledge base yet. The self-service article test needs one: create a knowledge base with your articles and associate it with the assistant the check printed (see [Initial setup for AI agents](ai-agent-initial-setup.md)), or give its ARN in **Knowledge base to associate (ARN)**, and run the assistant check again.
 
-To change one of these parameters on a deployed stack, in the CloudFormation console, select the stack, choose **Update**, **Use existing template**, change the field, select both acknowledgments, and choose **Submit**. When the stack shows `UPDATE_COMPLETE`, run the console steps script again. After the create or update, the `ConnectAssistantStatus` output shows `Created` or `Reused` and the ARN.
+To change one of these parameters on a deployed stack, update the stack; see [Change a stack parameter](real-time-data-integration-maintain.md#real-time-data-integration-change-parameter).
+
+Then run the console steps script again. After the create or update, the `ConnectAssistantStatus` output shows `Created` or `Reused` and the ARN.

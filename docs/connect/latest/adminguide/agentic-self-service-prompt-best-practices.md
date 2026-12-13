@@ -4,6 +4,9 @@
 
 The following best practices can help you write more effective orchestration prompts for your AI agents. Many of these practices apply broadly to both self-service and agent assistance use cases, while some are specific to managing response latency or self-service interactions.
 
+**Important**  
+Some examples and instructions on this page use `<thinking>` tags. If your AI prompt uses Claude Sonnet 5.5 or Claude Haiku 5.5, leave out the `<thinking>` tags and the text inside them. For more information, see [Remove reasoning instructions for specific models](create-ai-prompts.md#remove-reasoning-instructions).
+
 ## General best practices
 <a name="prompt-bp-general"></a>
 
@@ -227,6 +230,9 @@ AI agents can tend to accept customer claims at face value rather than verifying
 <a name="prompt-bp-assess-capabilities-first"></a>
 
 Instruct the AI agent to start with a brief acknowledgment of the customer's request, then use `<thinking>` tags to review its available tools before making any claims about what it can do. This prevents the AI agent from promising capabilities it doesn't have.
+
+**Important**  
+If your AI prompt uses Claude Sonnet 5.5 or Claude Haiku 5.5, don't use `<thinking>` tags or instructions that ask the model to format its reasoning in the response. These models decline these requests, and the AI agent returns an error instead of a response. For these models, keep the instruction to start with a brief acknowledgment and remove the instruction to use `<thinking>` tags. For more information, see [Remove reasoning instructions for specific models](create-ai-prompts.md#remove-reasoning-instructions).
 
 ## Manage response latency
 <a name="prompt-bp-latency-optimization"></a>

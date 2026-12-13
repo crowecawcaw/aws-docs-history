@@ -61,7 +61,8 @@ Be sure to assign managers to the **Agent** security profile so they can access 
      + The **Call recordings (unredacted) - Enable download button** permission controls only whether the download button appears in the user interface. It does not control access to the recording.
    + **Delete recorded conversations**: To enable a user to delete recordings on the **Contact search** and **Contact details** pages, choose the **Delete** permission.
    + **Automated interaction voice (IVR) recordings (unredacted)**: Use this permission to grant access to manage and view IVR recordings on the **Contact details** page.
-   + **Automated interaction voice (IVR) transcripts (unredacted)**: Use this permission to grant access to transcripts for the above Automated Interaction Voice (IVR) Recordings. 
+   + **Automated interaction voice (IVR) transcripts (unredacted)**: Use this permission to grant access to transcripts for the above automated interaction voice (IVR) recordings. Applies to the voice channel only.
+   + **Automated Interaction Logs and Transcripts (unredacted)**: Use this permission to grant access to unredacted automated interaction logs and transcripts on all channels, including voice, on the **Contact details** page.
 
 ## Permissions to view automated interaction (IVR) recordings and transcripts
 <a name="assign-permissions-to-view-automated-recordings-transcripts"></a>
@@ -74,7 +75,8 @@ Assign the following permissions:
 <a name="access-transcripts"></a>
 
 Assign the following permissions:
-+ **Automated interaction voice (IVR) transcripts (unredacted) - Access**: Enables a user's access to the interaction between the customer, IVR and any bots. They can see the customer's keypad inputs in response to IVR prompts and see the transcript for the interaction with Amazon Lex. 
++ **Automated Interaction Logs and Transcripts (unredacted) - Access**: Enables a user's access to unredacted automated interaction logs on all channels, including voice. They can see the customer's keypad inputs in response to IVR prompts, the transcript for the interaction with Amazon Lex, AI agent traces, and more.
++ **Automated interaction voice (IVR) transcripts (unredacted) - Access**: Applies to the voice channel only. Enables a user's access to the interaction between the customer, IVR and any bots. They can see the customer's keypad inputs in response to IVR prompts and see the transcript for the interaction with Amazon Lex. 
 
   The transcript obfuscates customer inputs entered for the [Store customer input](store-customer-input.md) flow block. The transcript also obfuscates any [slots that are configured to be obfuscated](https://docs.aws.amazon.com/lexv2/latest/dg/monitoring-obfuscate.html) in the *Amazon Lex developer guide* within Amazon Lex. Users with access to the IVR recording can still listen to the voice customer inputs during Amazon Lex interactions.
 + **Flow - View** and **Flow modules - View**: Grant users with both of these permissions so they can view flow execution details for voice contacts on the **Contact details** page. For example, which flow was executed and what was the outcome. 

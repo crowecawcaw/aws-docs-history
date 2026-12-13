@@ -39,3 +39,18 @@ When you use a **Set logging behavior** block to enable or disable logging for a
 1. Choose **Save**.
 
 1. If you add a **Set logging behavior** block to a flow that is already published, you must publish it again to start generating logs for it.
+
+## Flow logs for outbound campaigns and journeys
+<a name="campaign-flow-logs"></a>
+
+You can enable flow logs for the flows that outbound campaigns and journeys run. Logging for your instance must be enabled, as described in [Step 1: Enable logging for your instance](#enable-contact-flow-logs). Connect Customer writes campaign flow logs to the same CloudWatch log group as the other flow logs for your instance.
+
+**Note**  
+Flow logs aren't currently available for event-triggered campaigns.
++ **Campaigns created with the guided campaign builder** – On the campaign setup page, in the **Flow logs** section, select **Enable flow logs**. Connect Customer adds **Set logging behavior** blocks to the flow that it generates for the campaign. Connect Customer then logs every block in that flow. You can't use this setting to enable logging for the contact flow that you choose for voice communication, for other flows in your instance, or for a flow that a recipient is transferred to. The **Flow logs** section isn't available for campaigns that you host externally. To enable or disable flow logs later, edit the campaign. The change applies to communications that Connect Customer sends after you save it.
++ **Journeys** – In the flow designer, add a [Set logging behavior](set-logging-behavior.md) block to the journey flow, set it to **Enable**, and publish the flow. Blocks that run after the **Set logging behavior** block are logged.
+
+Because campaign flows don't run on a contact, their log entries don't include a `ContactId`. Instead, each entry includes a `CustomerProfileId` for the recipient's customer profile and a `RuntimeContext` object with the `CampaignId` and `CampaignRunId`. To trace what happened for one recipient, search the log group for the customer profile ID. Message content isn't logged. For an example entry, see [Data in flow logs stored in an Amazon CloudWatch log group](contact-flow-log-data.md).
+
+**Important**  
+A campaign writes a log entry for every block that each recipient passes through. A campaign with a large audience can produce a large number of log entries. You are charged for CloudWatch usage, as described in [Pricing for flow logging](contact-flow-logs-stored-in-cloudwatch.md#pricing-contact-flow-logs). Review your CloudWatch pricing and log retention settings before you enable flow logs for a high-volume campaign.

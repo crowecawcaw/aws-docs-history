@@ -42,6 +42,7 @@ Each guardrail rule uses a detection method to determine whether a message viola
 | **Regex** | Matches precise text patterns. Best for structured or predictable cases, such as account numbers, email addresses, or other formatted values. | 
 | **Keyword** | Triggers when specific words or phrases appear. Best for simple inclusion checks, such as blocked terms, competitor names, or restricted phrases. | 
 | **LLM Judge** | Uses an LLM to evaluate whether the message violates the rule based on instructions you provide. Best for nuanced, contextual, or semantic checks. | 
+| **Conditional logic** | Triggers when context variables and system variables match conditions you define, without reading the message. Best for deterministic policy checks, such as requiring authentication before a request is handled. | 
 
 Use an LLM Judge when a rule requires interpretation rather than an exact match.
 
@@ -67,6 +68,28 @@ Examples:
 + Private account data disclosure
 
 Clear rule names make guardrails easier to review, test, troubleshoot, and maintain over time.
+
+### Conditional logic rules
+<a name="acxd-guardrails-detection-conditional"></a>
+
+Use a **Conditional logic** rule to check context variables and system variables instead of the message. The rule triggers when the values match the conditions that you define. With the other detection methods, you evaluate what the user or the application said. With conditional logic, you evaluate what the conversation already knows.
+
+You build conditions with the same IF statements that you use in a Split node. In each condition, you compare a context variable or a system variable, such as `{System.isVoice}` or `{System.channelType}`, by using an operator such as equals, does not exist, or contains. For more information about these variables, see [Variables in flows](acxd-flows.md#acxd-flows-variables).
+
+Use conditional logic when the policy depends on the state of the session rather than on the wording of a message. Examples include the following:
++ Redirect the conversation to an authentication flow when `isAuthenticated` is not `true`.
++ Override the application's response on a voice call when `claimNumber` has not been captured.
++ Flag every turn of a voice conversation in a language that the application does not fully support.
+
+You combine conditions with **And** and **Or**. Conditions that you join with **And** form a group, and the group matches only when every condition in it is true. You join groups with **Or**, and any matching group triggers the rule. A rule can have up to 10 **Or** groups, and each group can have up to 10 conditions.
+
+For example, the following rule has two groups:
++ The first group (**If**) checks that `{System.isVoice}` equals `true` and that `claimNumber` does not exist.
++ The second group (**Or**) checks that `isAuthenticated` does not equal `true`.
+
+This rule triggers on a voice call before the application captures a claim number. It also triggers on any channel when the user has not authenticated.
+
+Conditional logic rules do not use an LLM, so they add no model latency and produce the same result on every turn. You can combine them with the other detection methods in the same guardrail when a policy has both a deterministic part and a part that requires interpretation.
 
 ## Enforcement actions
 <a name="acxd-guardrails-enforcement"></a>

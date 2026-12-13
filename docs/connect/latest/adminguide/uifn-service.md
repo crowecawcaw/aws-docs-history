@@ -51,8 +51,8 @@ Full National reachability means the UIFN reaches all local (in-country) network
 | Brazil | 0021-800-XXXX-XXXX<br />National reachability: full<br />Activation of international direct dialing service is required for calling parties for both fixed and mobile lines.<br />The subscriber must have enabled the use of Embratel/Claro's international selection code (0021). | 20-30 | 
 | Bulgaria | 00-800-XXXX-XXXX<br />National reachability: full | 10-20 | 
 | Canada | 011-800-XXXX-XXXX<br />National reachability: full<br />Calling from payphones is not supported. | 20-40 | 
-| China | 00-800-XXXX-XXXX<br />National reachability: +  China telecom fixed and mobile networks <br />+  China Unicom fixed network  | 20-40 | 
-| Colombia | Dialing format:+  TIGO landline: 005-800 -XXXX-XXXX <br />+  TIGO: 00414-800-XXXX-XXXX <br />+  CLARO: 00444-800-XXXX-XXXX <br />+  MOVISTAR: 009-800-XXXX-XXXX <br />National reachability: full | 30-60 | 
+| China | 00-800-XXXX-XXXX<br />National reachability: <br />+  China telecom fixed and mobile networks <br />+  China Unicom fixed network  | 20-40 | 
+| Colombia | Dialing format:<br />+  TIGO landline: 005-800 -XXXX-XXXX <br />+  TIGO: 00414-800-XXXX-XXXX <br />+  CLARO: 00444-800-XXXX-XXXX <br />+  MOVISTAR: 009-800-XXXX-XXXX <br />National reachability: full | 30-60 | 
 | Costa Rica | 00-800-XXXX-XXXX<br />National reachability: full | 15-30 | 
 | Croatia | 00-800-XXXX-XXXX<br />National reachability: all fixed; T-Mobile network | 20-30 | 
 | Czech Republic | 00-800-XXXX-XXXX<br />National reachability: full | 20-30 | 
@@ -66,7 +66,7 @@ Full National reachability means the UIFN reaches all local (in-country) network
 | Hong Kong | 006-800-XXXX-XXXX<br />National reachability: full<br />CLI not guaranteed. | 20-40 | 
 | Hungary | 00-800-XXXX-XXXX<br />National reachability: full<br />Activation of international direct dialing service is required for calling parties for both fixed and mobile lines. <br />Airtime charges might apply when calling from mobiles. | 10-15 | 
 | Iceland | 00-800-XXXX-XXXX<br />National reachability: all fixed; Iceland Telecom, IMC, Vodafone mobile networks. | 10-20 | 
-| Israel | Dialing format:+  LANLI: 012800XXXXXXX <br />+  BEZEQ: 013800XXXXXXX <br />+  BARAK: 014800XXXXXXX <br />National reachability: full | 20-50 | 
+| Israel | Dialing format:<br />+  LANLI: 012800XXXXXXX <br />+  BEZEQ: 013800XXXXXXX <br />+  BARAK: 014800XXXXXXX <br />National reachability: full | 20-50 | 
 | Italy | 00-800-XXXX-XXXX<br />National reachability: all fixed networks, including Vatican and San Marino | 10-15 | 
 | Japan | 0061-010-800-XXXX-XXXX<br />National reachability: full  | 20-40 | 
 | Latvia | 00-800-XXXX-XXXX<br />National reachability: full | 10-15 | 

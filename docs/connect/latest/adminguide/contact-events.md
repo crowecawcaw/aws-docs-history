@@ -125,6 +125,10 @@ Type: String (yyyy-mm-ddThh:mm:ssZ)
 The date and time the agent finished previewing outbound campaigns voice contact in preview dialing mode, in UTC time.  
 Type: String (yyyy-mm-ddThh:mm:ssZ)
 
+**RoutingProfileArn**  
+The Amazon Resource Name (ARN) for the routing profile that the agent was assigned when they were connected to the contact.  
+Type: ARN
+
 **HierarchyGroups**  
 The agent hierarchy group for the agent.  
 Type: ARN
@@ -839,6 +843,7 @@ The following sample shows how to stop streaming a `CONTACT_DATA_UPDATED` event 
         "agentInfo":{
           "agentArn":"arn:aws::connect:{{your-region}}:123456789012:instance/12345678-1234-1234-1234-123456789012/agent/12345678-1234-1234-1234-123456789012",
           "connectedToAgentTimestamp":"2021-08-04T17:29:09.000Z",
+          "routingProfileArn":"arn:aws:connect:{{your-region}}:123456789012:instance/12345678-1234-1234-1234-123456789012/routing-profile/12345678-1234-1234-1234-123456789012",
           "hierarchyGroups": { 
                          "level1": {
                             "arn": "arn:aws:connect:{{your-region}}:012345678901:instance/12345678-1234-1234-1234-123456789012/agent-group/abcdefgh-1234-1234-1234-12345678901a"
@@ -904,6 +909,7 @@ Connect Customer Global Resiliency supports routing contacts to agents across li
         "agentInfo": {
             "agentArn": "arn:aws::connect:us-west-2:111122223333:instance/12345678-1234-1234-1234-123456789012/agent/12345678-1234-1234-1234-123456789012",
             "connectedToAgentTimestamp": "2026-05-28T00:05:30.973Z",
+            "routingProfileArn": "arn:aws:connect:us-west-2:111122223333:instance/12345678-1234-1234-1234-123456789012/routing-profile/12345678-1234-1234-1234-123456789012",
             "agentInitiatedHoldDuration": 0,
             "activeRegion": "us-west-2"
         },
@@ -955,6 +961,7 @@ The following sample event shows a contact that has a user-defined tag with **De
         "agentInfo": {
             "agentArn": "arn",
             "connectedToAgentTimestamp":"2021-08-04T17:29:09.000Z",
+            "routingProfileArn": "arn:aws:connect:{{your-region}}:012345678901:instance/12345678-1234-1234-1234-123456789012/routing-profile/12345678-1234-1234-1234-123456789012",
             "hierarchyGroups": { 
                  "level1": {
                     "arn": "arn:aws:connect:{{your-region}}:012345678901:instance/12345678-1234-1234-1234-123456789012/agent-group/abcdefgh-1234-1234-1234-12345678901a"
@@ -1018,6 +1025,7 @@ The following sample event shows a contact that has a user-defined tag with **De
     "agentInfo": {
         "agentArn": "arn:aws:connect:us-west-2:{{the account ID}}:instance/{{the instance ID}}/agent/{{the agent ID}}",
         "connectedToAgentTimestamp": "1970-01-01T00:00:00.001Z",
+        "routingProfileArn": "arn:aws:connect:us-west-2:{{the account ID}}:instance/{{the instance ID}}/routing-profile/{{the routing profile ID}}",
         "hierarchyGroups": {
             "level1": {
                 "arn": "arn:aws:connect:us-west-2:{{the account ID}}:instance/{{the instance ID}}/agent-group/{{the agent group ID}}"
@@ -1085,7 +1093,8 @@ The following sample event shows a contact that has a user-defined tag with **De
         "EventType": "CONNECTED_TO_AGENT",
         "AgentInfo": {
             "AgentArn": "arn:aws::connect:us-west-2:123456789012:instance/12345678-1234-1234-1234-123456789012/agent/12345678-1234-1234-1234-123456789012",
-            "ConnectedToAgentTimestamp": "2021-08-04T17:29:09.000Z"
+            "ConnectedToAgentTimestamp": "2021-08-04T17:29:09.000Z",
+            "RoutingProfileArn": "arn:aws:connect:us-west-2:123456789012:instance/12345678-1234-1234-1234-123456789012/routing-profile/12345678-1234-1234-1234-123456789012"
         },
         "QueueInfo": {
             "QueueType": "type",
@@ -1243,7 +1252,8 @@ The following sample event shows a contact that has a user-defined tag with **De
         "EventType": "CONNECTED_TO_AGENT",
         "AgentInfo": {
             "AgentArn": "arn:aws::connect:us-west-2:123456789012:instance/12345678-1234-1234-1234-123456789012/agent/12345678-1234-1234-1234-123456789012",
-            "ConnectedToAgentTimestamp": "2021-08-04T17:29:09.000Z"
+            "ConnectedToAgentTimestamp": "2021-08-04T17:29:09.000Z",
+            "RoutingProfileArn": "arn:aws:connect:us-west-2:123456789012:instance/12345678-1234-1234-1234-123456789012/routing-profile/12345678-1234-1234-1234-123456789012"
         },
         "QueueInfo": {
             "QueueType": "type",

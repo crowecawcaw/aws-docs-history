@@ -1,18 +1,68 @@
 
 
-# Review capacity plan output in Connect Customer
+# Review Hiring plan output in Connect Customer
 
-To review capacity plan output, choose the hyperlink for the plan you generated. The first half of the page summarizes the input you used in scenario and capacity plan generation. 
+To review a Hiring plan, choose the name of the plan on the **Capacity Plans** tab. The top of the page shows the inputs you used to generate the plan. If the forecast group has demand groups, it also shows the scenario for each set of demand groups. Below the inputs, the results are in a filter and three sections.
 
-The plan output shows a week-by-week or month-by-month calculation. To switch from weekly to monthly view, select **Monthly** from the dropdown, as shown in the following image. 
+## Filter displayed data
+<a name="capacity-planning-hiring-plan-filter"></a>
+
+Use the **Filter displayed data** section to choose how the results are shown. The filter applies to all three sections.
+
+The following image shows the Filter displayed data section of a Hiring plan, with the Aggregation and Grouping or demand group filters.
+
+![Filters of the Hiring plan output.](https://docs.aws.amazon.com/connect/latest/adminguide/images/wfm-capacity-planning-hiring-filter.png)
+
++ **Aggregation**: Choose **Daily**, **Weekly**, or **Monthly** to set the length of each period.
++ **Grouping or demand group**: If the forecast group has demand groups, choose one demand group, one of your groupings, or all demand groups. Choose the settings icon next to it to manage your groupings. For more information about viewing output by demand group, see [View capacity plan output by demand group in Connect Customer](capacity-planning-demand-group-output.md).
+
+Each section opens and closes when you choose its title.
+
+## FTE requirements graph
+<a name="capacity-planning-hiring-plan-fte-graph"></a>
+
+The **FTE requirements** graph shows, for each period, the number of full-time equivalent (FTE) agents that you need and that you have. The values are an average over the working days of the period. The x-axis shows the period, and the y-axis shows FTEs.
+
+The following image shows the FTE requirements graph, with a line for each series that you choose in the Filter data control.
+
+![Required and available FTEs by period.](https://docs.aws.amazon.com/connect/latest/adminguide/images/wfm-capacity-planning-hiring-fte-graph.png)
+
+
+The graph plots the following series. To show or hide a series, use the **Filter data** control.
++ Required FTEs (without Shrinkage)
++ Required FTEs (with Shrinkage)
++ Available FTEs
++ Gap between available FTEs and required FTEs
+
+Point to the graph to see the values of a period.
+
+## Staffing rates graph
+<a name="capacity-planning-hiring-plan-staffing-rates"></a>
+
+The **Staffing rates** graph shows the forecasted occupancy, and the overtime (OT) or voluntary time off (VTO) that closes the gap between available and required FTEs in each period. The y-axis shows percentages. Use the **Filter data** control to show or hide the series **Forecasted Occupancy %**, **Required OT %**, and **Required VTO %**.
+
+The following image shows the Staffing rates graph, with a line each for forecasted occupancy, required overtime, and required voluntary time off.
+
+![Forecasted occupancy, overtime, and voluntary time off percentages by period.](https://docs.aws.amazon.com/connect/latest/adminguide/images/wfm-capacity-planning-hiring-staffing-rates.png)
+
 
 **Note**  
-The following output description, screenshot, and metrics list apply to Hiring plans only. For Scheduling plan output, see [Review Scheduling plan output](#capacity-planning-scheduling-plan-output).
+These rates can't be added together across demand groups. When you view several demand groups, the section shows a message instead of a graph. To see the graph, choose one demand group.
 
-![The Plan Outputs section of the capacity plan, the time frame dropdown menu.](https://docs.aws.amazon.com/connect/latest/adminguide/images/wfm-capacity-planning-output3.png)
+## Hiring plan data
+<a name="capacity-planning-hiring-plan-data-table"></a>
+
+The **Hiring plan data** table lists every metric for each period. If the table has more than one page, use the page controls above it. To change the page size or to show and hide columns, choose the settings icon.
+
+The following table shows two example rows of the **Hiring plan data** table, for the first metrics.
 
 
-Following is a description of the metrics in the plan output:
+| Period | Forecasted Contact Volume | Forecasted Average Handling Time (AHT), seconds | Required FTEs (without Shrinkage) | Required FTEs (with Shrinkage) | 
+| --- | --- | --- | --- | --- | 
+| Jan 3 - Jan 9, 2027 | 4234 | 360 | 20 | 24 | 
+| Jan 10 - Jan 16, 2027 | 4234 | 360 | 21 | 25 | 
+
+The table has a **Period** column and one column for each of the following metrics:
 + **Forecasting Inputs**
   + **Forecasted Contact Volume**: The total forecasted contact volume across the channels in your selected scenario's optimization targets.
   + **Forecasted Average Handling Time (AHT), seconds**: The forecasted average handling time across the channels in your selected scenario's optimization targets.
@@ -29,67 +79,6 @@ Following is a description of the metrics in the plan output:
   + **Required OT %**: if there is a supply deficit (required FTEs higher than available FTEs), required OT% indicates how much overtime would be needed to cover the deficit. 
   + **Required VTO %**: If there is a supply surplus (the number of required FTEs is lower than the available FTEs), required VTO % indicates how much voluntary time off could be used to lower the amount of agent idle time and thus lower costs.
 
-## Review Scheduling plan output
-<a name="capacity-planning-scheduling-plan-output"></a>
+The forecasted contact volume and average handling time in the table are the values from the forecast group that the plan used. After new forecasts are published, re-run the plan to use the latest values. For more information about re-running a plan, see [Re-run a capacity plan](rerun-capacity-plan.md).
 
-To review Scheduling plan output, open the plan from the **Capacity Plans** tab. The page shows two graphs and a data table for the date range you select. Data appears in 15-minute or 30-minute intervals. The interval size matches your short-term forecast settings.
-
-### Headcount requirements graph
-<a name="capacity-planning-scheduling-plan-headcount-graph"></a>
-
-The **Headcount requirements** graph shows how many agents you need at each interval. The x-axis shows time. The y-axis shows headcount.
-
-![The Headcount requirements graph showing required headcount, available headcount, and net staffing over time intervals.](https://docs.aws.amazon.com/connect/latest/adminguide/images/wfm-capacity-planning-scheduling-headcount-graph.png)
-
-
-The graph plots the following series:
-+ Required headcount
-+ Available headcount
-+ Net staffing
-+ Required headcount with shrinkage
-+ Net staffing with shrinkage
-
-The graph includes a legend and tooltips. Point to a data point to view details. To show or hide series, use the **Filter data** control.
-
-### Optimization target performance graph
-<a name="capacity-planning-scheduling-plan-optimization-target-graph"></a>
-
-The **Optimization target performance** graph shows data for one channel at a time. To change the channel, use the **Channel** selector. You can choose Voice, Chat, Email, or Tasks.
-
-![The Optimization target performance graph showing projected values and goal for the selected channel.](https://docs.aws.amazon.com/connect/latest/adminguide/images/wfm-capacity-planning-scheduling-optimization-target-graph.png)
-
-
-The y-axis label changes based on the target type for that channel:
-+ **Service level** – Percentage
-+ **Average Speed of Answer (ASA)** – Average Speed of Answer
-+ **Average Time to Complete (ATC)** – Average Time to Complete
-
-The graph plots three lines for the selected channel: the goal, the projected value, and the projected value with shrinkage. It includes a legend and tooltips. Use **Filter data** to show or hide series.
-
-### Date range filter
-<a name="capacity-planning-scheduling-plan-date-range"></a>
-
-Use the **Date range** picker to choose which days appear in the graphs and table. The maximum range is 7 days. By default, the page shows 7 days starting from the plan start date. You can pick dates only within the plan start and end date range. Relative date options are not available.
-
-### Scheduling plan data
-<a name="capacity-planning-scheduling-plan-data-table"></a>
-
-The **Scheduling plan data** table shows one row per interval (15 or 30 minutes). It includes the following columns:
-
-![The Scheduling plan data table with interval-level columns for headcount, shrinkage, and channel metrics.](https://docs.aws.amazon.com/connect/latest/adminguide/images/wfm-capacity-planning-scheduling-plan-data-table.png)
-
-+ Date
-+ Time
-+ Contact volume
-+ Average handle time
-+ Required headcount
-+ Available headcount
-+ Net staffing
-+ Total shrinkage
-+ Required headcount with shrinkage
-+ Net staffing with shrinkage
-+ Forecasted occupancy
-
-The table also shows columns for each channel. These include the service level goal, projected service level, and projected value with shrinkage. For ASA or ATC targets, it shows projected values. For Task and Email, it shows projected backlog.
-
-To change the page size or show and hide channel columns (Voice, Chat, Email, Task), choose **Preferences**.
+When you view several demand groups together, the table is blank for the metrics that can't be added together: forecasted average handling time, gap percentage, required overtime, required VTO, and forecasted occupancy.

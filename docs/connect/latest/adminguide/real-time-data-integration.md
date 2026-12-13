@@ -2,7 +2,7 @@
 
 # Real-time data integration
 
-With real-time data integration, agents in the Amazon Connect Customer agent workspace see and update data from the systems your business already uses, while the contact is in progress. You connect any system with an API, such as an order, billing, policy, ticketing or customer relationship management (CRM) system, through the agentic gateway (Amazon Bedrock AgentCore Gateway) integrated with Connect Customer.
+With real-time data integration, agents in the Amazon Connect Customer agent workspace see and update data from the systems your business already uses, while the contact is in progress. You connect any system with an API, such as an order, billing, policy, ticketing, or customer relationship management (CRM) system, through the agentic gateway (Amazon Bedrock AgentCore Gateway) integrated with Connect Customer.
 
 These topics use Salesforce Service Cloud as their worked example. An AWS CloudFormation template sets up the gateway and a sample guide for Salesforce accounts and cases.
 

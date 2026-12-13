@@ -269,7 +269,7 @@ If you are unable to access the scheduling tables by using Option 1, try using O
 
 **Table name:** `staff_timeoff_balance_changes`
 
-**Description:** Tracks time-off balance changes for agents, recording credits and deductions from various sources including uploads, requests, and schedule publishing.
+**Description:** Tracks time-off balance changes for agents, recording credits and deductions from various sources including uploads, requests, schedule publishing, and the time-off operations in the Connect Customer Scheduling API.
 
 **Primary key:** `instance_id, agent_arn, shift_activity_arn, timeoff_balance_version`
 
@@ -290,10 +290,10 @@ If you are unable to access the scheduling tables by using Option 1, try using O
 |  agent\_arn  |  string  |  No  |  The ARN of the agent.  | 
 |  shift\_activity\_arn  |  string  |  No  |  The ARN of the Shift Activity this balance is allocated to.  | 
 |  timeoff\_balance\_version  |  bigint  |  No  |  The Time Off balance version, an incrementing number to denote order of changes.  | 
-|  balance\_update\_source  |  string  |  Yes  |  Source of the balance update. The possible values are TIME\_OFF\_BALANCE\_UPLOAD, CONNECT\_TIME\_OFF\_REQUEST, SCHEDULE\_PUBLISH, CSV\_TIME\_OFF\_BALANCE\_DELETION, TIME\_OFF\_BALANCE\_BACKFILL, SYSTEM\_UPDATE  | 
-|  timeoff\_id  |  string  |  Yes  |  The ID of the Time Off that caused this balance change, if one exists.  | 
-|  last\_updated\_by  |  string  |  Yes  |  The ARN of the agent who caused this balance change, if one exists.  | 
-|  balance\_change\_in\_hours  |  double  |  Yes  |  Amount of Time Off balance updated through this change in hours. If this value is positive, this change is crediting Time Off balance. If this value is negative, this change is deducting Time Off balance. This value is undefined for any balance upload and deletion events.  | 
+|  balance\_update\_source  |  string  |  Yes  |  Source of the balance update. The possible values are TIME\_OFF\_BALANCE\_UPLOAD, CONNECT\_TIME\_OFF\_REQUEST, SCHEDULE\_PUBLISH, CSV\_TIME\_OFF\_BALANCE\_DELETION, TIME\_OFF\_BALANCE\_BACKFILL, SYSTEM\_UPDATE, and API\_TIME\_OFF\_BALANCE\_UPDATE. API\_TIME\_OFF\_BALANCE\_UPDATE means that a Time Off API call set the balance. Time Off requests made through the Time Off APIs also use CONNECT\_TIME\_OFF\_REQUEST.  | 
+|  timeoff\_id  |  string  |  Yes  |  The ID of the Time Off that caused this balance change, if one exists. For a Time Off request made through the Time Off APIs, this is the TimeOffId.  | 
+|  last\_updated\_by  |  string  |  Yes  |  The ARN of the identity that caused this balance change, if one exists. This is the ARN of a Connect Customer user, or, when a Time Off API call was made by an identity that isn't a Connect Customer user, the IAM or AWS STS ARN of the caller.  | 
+|  balance\_change\_in\_hours  |  double  |  Yes  |  Amount of Time Off balance updated through this change in hours. If this value is positive, this change is crediting Time Off balance. If this value is negative, this change is deducting Time Off balance. This value is undefined for any balance upload, API\_TIME\_OFF\_BALANCE\_UPDATE, and deletion events.  | 
 |  remaining\_balance\_in\_hours  |  double  |  Yes  |  Remaining Time Off balance hours after this change event. This value is undefined for any balance deletion event.  | 
 |  last\_created\_timestamp  |  Timestamp  |  Yes  |  The Timestamp when the Time Off balance change record was created.  | 
 |  data\_lake\_last\_processed\_timestamp  |  Timestamp  |  Yes  |  The Timestamp, which shows the last time the record was touched by the data lake. This can include transformation and backfill. This field cannot be used to determine reliably data freshness.  | 

@@ -19,6 +19,7 @@
 + [Work on Resolutions Cases in the agent workspace](resolutions-specialists.md)
 + [Manage Work plans and versions](resolutions-manage-work-plans.md)
 + [Connect business applications](resolutions-integrations.md)
++ [Build a production-ready Resolutions intake with Agentic CX Designer](resolutions-agentic-cx.md)
 + [Troubleshoot Resolutions](resolutions-troubleshoot.md)
 + [Resolutions quotas](resolutions-quotas.md)
 

@@ -33,7 +33,7 @@ If you previously enabled **Bot Analytics, Transcripts, and AI Agent Traces in A
 To keep customer data secure, you need to set up permissions for granular control over who can access automated interaction logs. Access is gated by the following security profile permissions:
 + **Flows** and **Flow modules – View** permissions: These permissions are required to see flow and module specific data on the automated interaction logs.
 + Under **Recordings and Transcripts**, one of the following permissions is required to view unredacted automated interaction logs, such as interactive voice response (IVR) keypad inputs, Lex transcripts, AI agent traces, and more:
-  + **Automated Interaction Logs and Transcripts (Unredacted)**: All channels, including voice.
+  + **Automated Interaction Logs and Transcripts (unredacted)**: All channels, including voice.
   + **Automated interaction voice (IVR) transcripts (unredacted)**: Voice channel only.
 
 ## Navigate to AI agent trace details

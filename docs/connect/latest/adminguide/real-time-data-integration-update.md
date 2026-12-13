@@ -2,13 +2,11 @@
 
 # Upgrade the template
 
-Upgrading moves a deployed stack to the latest template version in place. The stack keeps its name, its parameter values and its gateway ID. Before the stack changes, the upgrade shows which of the stack's resources it adds, modifies or replaces, with the views and modules nested stacks as one row each, and stops if it would replace any resource other than a version of an AI agent or AI prompt, a Lambda permission or a custom resource. An update replaces the versions of the AI agents and AI prompts it changes. To install a new stack, see [Step 3: Deploy the CloudFormation stack](real-time-data-integration-resources.md).
+Upgrading moves a deployed stack to the latest template version in place. The stack keeps its name, its parameter values, and its gateway ID. Before the stack changes, the upgrade shows which of the stack's resources it adds, modifies, or replaces, with the views and modules nested stacks as one row each, and stops if it would replace any resource other than a version of an AI agent or AI prompt, a Lambda permission, or a custom resource. An update replaces the versions of the AI agents and AI prompts it changes. To install a new stack, see [Step 3: Deploy the CloudFormation stack](real-time-data-integration-resources.md).
 
-Every update within version 1.x is complete when you run the upgrade script and answer its prompts. The script writes the latest deployer policies to the stack's deployer role, if it has one, asks you to run the update outside contact hours, checks the gateway's audience afterwards, and runs the two AI console steps. For what each version changes, see [Release notes](#real-time-data-integration-release-notes).
+Within version 1.x, the upgrade script brings the stack's own resources to the new version when you run it and answer its prompts. The script writes the latest deployer policies to the stack's deployer role, if it has one, asks you to run the update outside contact hours, checks the gateway's audience afterwards, and runs the two AI console steps. Copies that you made under your own names, and your own flows and AI agents that name a version of the stack's AI agents, AI prompts, or flow modules, need the steps in [Update your copies, flows, and AI agents after an upgrade](#real-time-data-integration-update-copies) after the upgrade. For what each version changes, see [Release notes](#real-time-data-integration-release-notes).
 
-An update that changes one of the stack's views or flows writes it from the template, which discards changes made to it in the Connect Customer console, in the UI builder or with the Connect assistant. Any 1.x update can change any of them, so don't keep changes there: customize through your own flow modules and the stack's parameters, or a copy under your own name. See [Extend the guide with flow modules](real-time-data-integration-modules.md).
-
-Copies you made under your own names don't change when the stack upgrades, so they don't get the new version's changes to the views and flows. After an upgrade, copy the stack's upgraded views and flows again, repeat your changes on the new copies, and set the **Default flow for Agent UI** in your inbound flows to the new copy of the guide flow. A copy of a flow with a **Connect assistant** block, such as a copy of the AI self-service flow, names a version of the stack's AI agent, and the upgrade deletes the versions it replaces. Copy that flow again, or in your copy's **Connect assistant** block choose the newest version of the AI agent that the `AgentAssistAgentName` output names, and publish the copy. In your own AI agents, choose the newest versions of the stack's AI prompts and of any stack module they use as a tool. See [Customize the guide](real-time-data-integration-adapt.md).
+An update that changes one of the stack's views, flows, or flow modules writes it from the template, which discards changes made to it in the Connect Customer admin website, in the UI builder, or with the Connect assistant. Any 1.x update can change any of them, so don't keep changes there: customize through your own flow modules and the stack's parameters, or a copy under your own name. See [Extend the guide with flow modules](real-time-data-integration-modules.md).
 
 You can upgrade with the upgrade script or in the CloudFormation console. The script works for every stack. The console works only for a stack that deploys with your own permissions, because a stack that deploys with the deployer policy needs the latest policy on its role first, and the script writes it.
 
@@ -20,11 +18,37 @@ You can upgrade with the upgrade script or in the CloudFormation console. The sc
 
 **To prepare for the upgrade**
 
-1. Check the parameters that the newer version adds. The upgrade keeps every current parameter value and gives each new parameter its default. To change a new parameter, upgrade first and change it afterwards: in the CloudFormation console, select the stack, choose **Update** and **Use existing template**, change the field, choose **Next** until the last page, select the acknowledgments, and choose **Submit**. The change is done when the stack shows `UPDATE_COMPLETE`.
+1. Read the release note of each version newer than the stack's `TemplateVersion`; see [Release notes](#real-time-data-integration-release-notes).
+
+1. List your flows and AI agents that name a version the upgrade replaces. In the Connect Customer admin website, note each of these:
+
+   1. Each of your flows whose **Connect assistant** block names a version of the stack's agent assist AI agent, such as a copy of the AI self-service flow, or a flow of yours, such as a copy of the inbound flow, that you added a **Connect assistant** block to. The `AgentAssistAgentName` output names that AI agent.
+
+   1. Each of your own AI agents that uses one of the stack's flow modules, or one of your own modules that you update in the next step, as a tool, or that uses one of the stack's AI prompts.
+
+   1. For each of those AI agents, each flow whose **Connect assistant** block names it, and whether it is the assistant's **Self service** default.
+
+1. In each of your flows and flow modules whose **Invoke flow module** block names a version of one of the stack's flow modules, choose the module's alias `v1` in the block instead. The alias keeps the module's inputs, branches, and result fields, and each update moves it to the module's new version, so these blocks never name a version that an upgrade deletes, and later 1.x upgrades need no change here.
+
+   1. Publish each of those flows and flow modules.
+
+   1. For each of those flow modules, create a version.
+
+   1. Point the module's alias at that version; see [Flow modules for reusable functions in Connect Customer](contact-flow-modules.md). Flows that call the module by that alias then run the new version. With the AWS CLI, run this command at the prompt in your instance's Region, with your instance's ID, the module's ID, its alias ID, and the version's number. To list alias IDs, see [Customize the guide](real-time-data-integration-adapt.md).
+
+      ```
+      aws connect update-contact-flow-module-alias --instance-id {{instance-id}} \
+          --contact-flow-module-id {{module-id}} --alias-id {{alias-id}} \
+          --contact-flow-module-version {{version}}
+      ```
+
+1. If a release note names a step whose module you copied, then outside contact hours, just before the upgrade, clear that step's parameter with a stack update; see [Change a stack parameter](real-time-data-integration-maintain.md#real-time-data-integration-change-parameter). With the field empty, the stack runs its own module for that step.
+
+1. Check the parameters that the newer version adds. Each version's release note names any parameters it adds. The upgrade keeps every current parameter value and gives each new parameter its default. To change a new parameter, upgrade first, and then change it with a stack update; see [Change a stack parameter](real-time-data-integration-maintain.md#real-time-data-integration-change-parameter).
 
 1. If the stack's `NestedTemplateBaseUrl` parameter is your own bucket, copy the latest version's views and modules templates there before you upgrade. The latest version is the newest one in [Release notes](#real-time-data-integration-release-notes).
 
-   1. Download `connect-sf-real-time-data-integration-views.template.json`, `connect-sf-real-time-data-integration-modules.template.json` and `SHA256SUMS` from `https://ac-sf-headless360-cfn-template.s3.us-west-2.amazonaws.com/releases/{{template-version}}/`, and check the two templates against `SHA256SUMS`.
+   1. Download `connect-sf-real-time-data-integration-views.template.json`, `connect-sf-real-time-data-integration-modules.template.json`, and `SHA256SUMS` from `https://ac-sf-headless360-cfn-template.s3.us-west-2.amazonaws.com/releases/{{template-version}}/`, and check the two templates against `SHA256SUMS`.
 
    1. Upload both templates to `{{this-URL}}/{{template-version}}/`, where {{this-URL}} is the stack's `NestedTemplateBaseUrl`.
 
@@ -34,21 +58,23 @@ You can upgrade with the upgrade script or in the CloudFormation console. The sc
 
 1. Plan the upgrade outside contact hours. If contacts already reach the AI self-service flow, the AI agents' tools fail from the update until the two AI console steps are done. The script runs them at its end; after an upgrade in the console, run them yourself.
 
+   The upgrade also deletes the versions of the stack's AI agents, AI prompts, and flow modules that it replaces, so update the flows and AI agents you listed right after it; see [Update your copies, flows, and AI agents after an upgrade](#real-time-data-integration-update-copies).
+
 ## Upgrade with the script
 <a name="real-time-data-integration-update-script"></a>
 
 The script needs these rights, besides reading the stack:
-+ For a stack that deploys with your own permissions: rights to update every resource in the stack, `s3:ListBucket`, `s3:PutObject` and `s3:GetObject` on the staging bucket (and `s3:CreateBucket` if the script creates it), and `bedrock-agentcore:GetGateway`. For the template with the account and case guide, also `connect:ListIntegrationAssociations` on the instance.
-+ For a stack that deploys with the deployer policy: the policy's `Stack`, `ValidateTemplate` and `StagedTemplate` statements, `iam:PassRole` on the deployer role to `cloudformation.amazonaws.com`, `iam:ListRolePolicies`, `iam:GetRolePolicy` and `iam:PutRolePolicy` on the deployer role, `s3:ListBucket` on the staging bucket (and `s3:CreateBucket` if the script creates it), and `bedrock-agentcore:GetGateway`. For the template with the account and case guide, also `connect:ListIntegrationAssociations` on the instance, `iam:ListAttachedRolePolicies` and `iam:AttachRolePolicy` on the deployer role, and `iam:CreatePolicy`, `iam:ListPolicyVersions`, `iam:CreatePolicyVersion` and `iam:DeletePolicyVersion` on the policy `cfn-deployer-{{stack-name}}-ai`.
++ For a stack that deploys with your own permissions: rights to update every resource in the stack, `s3:ListBucket`, `s3:PutObject`, and `s3:GetObject` on the staging bucket (and `s3:CreateBucket` if the script creates it), and `bedrock-agentcore:GetGateway`. For the template with the account and case guide, also `connect:ListIntegrationAssociations` on the instance.
++ For a stack that deploys with the deployer policy: the policy's `Stack`, `ValidateTemplate`, and `StagedTemplate` statements, `iam:PassRole` on the deployer role to `cloudformation.amazonaws.com`, `iam:ListRolePolicies`, `iam:GetRolePolicy`, and `iam:PutRolePolicy` on the deployer role, `s3:ListBucket` on the staging bucket (and `s3:CreateBucket` if the script creates it), and `bedrock-agentcore:GetGateway`. For the template with the account and case guide, also `connect:ListIntegrationAssociations` on the instance, `iam:ListAttachedRolePolicies` and `iam:AttachRolePolicy` on the deployer role, and `iam:CreatePolicy`, `iam:ListPolicyVersions`, `iam:CreatePolicyVersion`, and `iam:DeletePolicyVersion` on the policy `cfn-deployer-{{stack-name}}-ai`.
 
 1. Open CloudShell in the Region of the stack, or set that Region on your computer; see [Where to run the AWS commands](real-time-data-integration-setup.md#real-time-data-integration-where-to-run).
 
-1. Expand the following block, copy it, paste it at the prompt and press Enter. It asks for these values, and Enter accepts the default shown in brackets:
-   + the Region of the stack;
-   + the stack name;
-   + if the stack deploys with a deployer role, the role's inline policy that holds the deployer policy (the default when the role has one inline policy);
-   + the staging bucket, an Amazon S3 bucket you own in the stack's Region (the deployer policy's `STAGING_BUCKET` when the stack has a deployer role), and whether to create it if it doesn't exist;
-   + whether to run the update now.
+1. Expand the following block, copy it, paste it at the prompt, and press Enter. It asks for these values, and Enter accepts the default shown in brackets:
+   + The Region of the stack
+   + The stack name
+   + If the stack deploys with a deployer role, the role's inline policy that holds the deployer policy (the default when the role has one inline policy)
+   + The staging bucket, an Amazon S3 bucket you own in the stack's Region (the deployer policy's `STAGING_BUCKET` when the stack has a deployer role), and whether to create it if it doesn't exist
+   + Whether to run the update now
 
 ### The script that upgrades the stack
 <a name="real-time-data-integration-code-upgrade-script"></a>
@@ -59,7 +85,7 @@ The script does these steps in order:
 
 1. It prints the stack's version and the latest version, and stops if the stack already runs that version.
 
-1. It stages the template in the bucket, creates a change set that keeps every current parameter value, and prints the change set's resource changes.
+1. It stages the template in the bucket, creates a change set that keeps every current parameter value, and prints the change set's resource changes. A row that adds or removes a resource, such as a flow module version, shows `None` under `Replacement`.
 
 1. It deletes the change set and stops if any resource shows `True` under `Replacement`, or `Conditional` on a resource other than a Lambda permission, a custom resource, or a version of an AI agent or AI prompt. An update that changes an AI agent or AI prompt publishes a new version of it and deletes the old one, so those rows can show `Conditional`. Until you confirm, neither the stack nor the deployer role changes.
 
@@ -67,7 +93,7 @@ The script does these steps in order:
 
 1. It runs the change set, waits for the update, and checks the gateway's allowed audience, as the `VerifyAudience` output does.
 
-1. For the template with the account and case guide, it runs the two AI console steps: the console steps script with **set**, from your home folder, where it saves the default it replaces. If the assistant has no **Self service** default, or its default names an AI agent or version that no longer exists, the script sets the stack's knowledge agent as the default for every self-service flow on the assistant. Otherwise it keeps the default you chose.
+1. For the template with the account and case guide, it runs the two AI console steps: the console steps script with **set**, from your home folder, where it saves the default it replaces. If the assistant has no **Self service** default, or its default names an AI agent or version that no longer exists, the script sets the stack's knowledge agent as the default for every self-service flow on the assistant. If the default is one of the stack's self-service AI agents (the knowledge or account agent), the script sets that AI agent's newest version. Otherwise it keeps the default you chose.
 
 ```
 (
@@ -158,7 +184,7 @@ The script does these steps in order:
   [ -z "$POLICY" ] || echo "Before the update runs, the script writes the latest deployer policy to $POLICY on $RN."
   printf 'Run the update now, outside contact hours? [n]: '; read -r GO
   if [ "${GO:-n}" != y ]; then
-    echo "Not run; the stack is unchanged. The change set $CS stays on the stack's Change sets tab until you run or delete it."; exit 0
+    echo "Not run; the stack is unchanged. The change set $CS stays on the stack's Change sets tab until you delete it or the next change set on the stack runs."; exit 0
   fi
   if [ -n "$POLICY" ]; then
     sed -e "s/REGION/$REGION/g; s/ACCOUNT_ID/$ACCOUNT/g; s/STACK_NAME/$STACK/g" \
@@ -302,22 +328,28 @@ if [[ "$action" == set ]]; then
       # Offer the same AI agent's latest version, so Enter keeps the admin's choice of agent.
       if [[ "$current_id" == "$knowledge_id" ]]; then mine=Knowledge offer=knowledge; else mine=Account offer=account; fi
       newest=$(latest "$mine")
-      if [[ -z "$current_version" || "$newest" == None || "$current_version" != "$newest" ]]; then
+      if [[ "$current_version" == "\$LATEST" ]]; then
+        echo "That is $(output "${mine}AgentName") at its latest version (\$LATEST). This script associates its published"
+        echo "version ${newest/None/none} with the security profile, so it offers that version."
+      elif [[ -z "$current_version" || "$newest" == None || "$current_version" != "$newest" ]]; then
         echo "That is $(output "${mine}AgentName") version ${current_version:-none}, but its latest version is ${newest/None/none}:"
         echo "self-service contacts don't get this update's AI agent until the default names the latest version."
       fi ;;
     *) offer=keep
-       # Another AI agent: check that it and its version still exist; if not, offer the knowledge agent
+       # Another AI agent: check that it and its version still exist; if not, offer the knowledge agent. A default that
+       # names its latest version, $LATEST, needs only the AI agent: $LATEST has no version number to look up.
        if ! aws qconnect get-ai-agent --region "$region" --assistant-id "$assistant_id" --ai-agent-id "$current_id" \
            > /dev/null 2>&1; then
          echo "That AI agent no longer exists on the assistant."
          offer=knowledge
-       elif [[ -n "$current_version" && $(aws qconnect list-ai-agent-versions --region "$region" --assistant-id "$assistant_id" \
+       elif [[ -n "$current_version" && "$current_version" != "\$LATEST" \
+           && $(aws qconnect list-ai-agent-versions --region "$region" --assistant-id "$assistant_id" \
            --ai-agent-id "$current_id" --query "length(aiAgentVersionSummaries[?versionNumber==\`$current_version\`])" \
            --output text 2> /dev/null || echo 0) == 0 ]]; then
          echo "That AI agent has no version $current_version on the assistant."
          offer=knowledge
        else
+         [[ "$current_version" != "\$LATEST" ]] || echo "The default uses that AI agent's latest version (\$LATEST)."
          echo "That AI agent is not one of this stack's. Setting knowledge or account moves every self-service flow"
          echo "on this assistant, your own included, to that AI agent. Type keep to leave it as it is."
        fi ;;
@@ -382,12 +414,40 @@ AI_DEFAULTS_EOF
 )
 ```
 
-It prints `Gateway audience:`, the gateway's ID and `(correct)`. For the template with the account and case guide, it then runs the AI console steps and prints an `Associated` line for each AI agent. To choose another **Self service** default, such as the account agent, run the console steps script yourself; see [Finish the AI setup after each create or update](real-time-data-integration-ai-console.md). If it prints anything else, see [Upgrading the template](real-time-data-integration-troubleshoot.md#real-time-data-integration-troubleshoot-upgrade).
+After you answer **y**, the script prints these lines in order:
+
+1. For a stack with a deployer role: `Updated the policy` with the policy and role names; for the template with the account and case guide, `Created and attached the AI self-service policy` or `Updated the AI self-service policy` with the policy's name; and `Waiting 15 seconds for IAM.`
+
+1. `Updating.` when the update starts.
+
+1. `The stack runs template version` and the new version, when the update is done.
+
+1. `Gateway audience:`, the gateway's ID, and `(correct)`.
+
+1. For the template with the account and case guide, the AI console steps' lines:
+
+   1. `Running the two AI console steps (set), with the Self service default the script offers.`
+
+   1. A line that starts `The assistant's Self service default is now`.
+
+   1. When that default names an older version of one of the stack's AI agents, an AI agent that isn't the stack's, or an AI agent or version that no longer exists, a note that says so.
+
+   1. When the stack has the account agent, a note on when to make it the default.
+
+   1. When the script sets a default, `Set`, the AI agent's name and version, and `as the Self service default.`
+
+   1. An `Associated` line for each AI agent.
+
+To choose another **Self service** default, such as the account agent, run the console steps script yourself; see [Finish the AI setup after each create or update](real-time-data-integration-ai-console.md). If the script prints anything else, see [Upgrading the template](real-time-data-integration-troubleshoot.md#real-time-data-integration-troubleshoot-upgrade).
+
+If you made copies, or your flows or AI agents name a version of the stack's AI agents, AI prompts, or flow modules, follow [Update your copies, flows, and AI agents after an upgrade](#real-time-data-integration-update-copies).
 
 ## Upgrade in the CloudFormation console
 <a name="real-time-data-integration-update-console"></a>
 
 Use the console only if the stack deploys with your own permissions: if the stack's **Stack info** tab shows an **IAM role**, use the upgrade script.
+
+**To create the upgrade's change set**
 
 1. In the CloudFormation console, in the Region of the stack, choose **Stacks** and select the option button next to the stack.
 
@@ -401,7 +461,9 @@ Use the console only if the stack deploys with your own permissions: if the stac
 
 1. Choose **Create change set**. The console shows **You have successfully created a standard change set**, and **Change set status** shows `CREATE_COMPLETE`. If it shows `FAILED`, the **Change set status reason** names the cause; choose **Delete change set** and correct it.
 
-1. In **Resource changes**, read the **Replacement** column. If any row shows `True`, or shows `Conditional` on a row whose type isn't in the list after this step, choose **Delete change set** and don't upgrade: a replaced gateway gets a new ID, which changes every tool name your flows call, and a replaced flow or view gets a new ARN. No update within 1.x replaces these, so contact AWS Support. `False`, `-` (a resource the version adds or removes) and `Conditional` on these four types are expected. For the AI agents and AI prompts, the update publishes a new version of each one it changes and deletes the old version; the stack's own flows move to the new version, and the AI console steps after the upgrade move the rest:
+**To review and execute the change set**
+
+1. In **Resource changes**, read the **Replacement** column. If any row shows `True`, or shows `Conditional` on a row whose type isn't in the list after this step, choose **Delete change set** and don't upgrade: a replaced gateway gets a new ID, which changes every tool name your flows call, and a replaced flow or view gets a new ARN. No update within 1.x replaces these, so contact AWS Support. `False`, `-` (a resource the version adds or removes), and `Conditional` on these four types are expected. For the AI agents and AI prompts, the update publishes a new version of each one it changes and deletes the old version; the stack's own flows move to the new version, and the AI console steps after the upgrade move the rest:
    + `AWS::Lambda::Permission`
    + `AWS::CloudFormation::CustomResource`
    + `AWS::Wisdom::AIAgentVersion`
@@ -411,16 +473,109 @@ Use the console only if the stack deploys with your own permissions: if the stac
 
 1. Wait for the stack's status to change from `UPDATE_IN_PROGRESS`. `UPDATE_COMPLETE` means the upgrade worked. `UPDATE_ROLLBACK_IN_PROGRESS` or `UPDATE_ROLLBACK_COMPLETE` means it failed: see [If the upgrade fails](#real-time-data-integration-update-fails).
 
-1. On the **Outputs** tab, check that `TemplateVersion` shows the new version. Copy the `VerifyAudience` output's command, paste it at the prompt and press Enter. It prints the `GatewayId` output's value. If it prints anything else, see the `VerifyAudience` entry in [Deploying and updating the stack](real-time-data-integration-troubleshoot.md#real-time-data-integration-troubleshoot-deploy).
+**To check the stack after the upgrade**
+
+1. On the **Outputs** tab, check that `TemplateVersion` shows the new version. Copy the `VerifyAudience` output's command, paste it at the prompt, and press Enter. It prints the `GatewayId` output's value. If it prints anything else, see the `VerifyAudience` entry in [Deploying and updating the stack](real-time-data-integration-troubleshoot.md#real-time-data-integration-troubleshoot-deploy).
 
 1. For the template with the account and case guide, run the two AI console steps with the console steps script and **set**; see [Finish the AI setup after each create or update](real-time-data-integration-ai-console.md).
+
+1. If you made copies, or your flows or AI agents name a version of the stack's AI agents, AI prompts, or flow modules, follow [Update your copies, flows, and AI agents after an upgrade](#real-time-data-integration-update-copies).
+
+## Update your copies, flows, and AI agents after an upgrade
+<a name="real-time-data-integration-update-copies"></a>
+
+Copies you made under your own names don't change when the stack upgrades, so they don't get the new version's changes to the views, flows, and modules. A step module of your own that a step's parameter names keeps running after the upgrade, because the upgrade keeps the stack's parameter values.
+
+An upgrade can publish new versions of the stack's AI agents, AI prompts, and flow modules. It deletes the versions they replace during the update, shortly before the stack shows `UPDATE_COMPLETE`. From then until you choose the new version, anything of yours that names a replaced version, rather than an alias, names a version that no longer exists. A flow that calls a stack module by its alias `v1` needs nothing, because the update moves the alias to the new version.
+
+Update the flows and AI agents that name a replaced version with the two procedures that follow, in order.
+
+**To choose the agent assist AI agent's new version in your flows**
+
+1. In each flow of yours whose **Connect assistant** block names a version of the stack's agent assist AI agent, choose that AI agent's newest version in the block. These include copies of the AI self-service flow, and flows of yours, such as copies of the inbound flow, that you added a **Connect assistant** block to. The `AgentAssistAgentName` output names that AI agent.
+
+1. Publish each of those flows.
+
+**To update your own AI agents, the flows that name them, and the Self service default**
+
+1. In each of your own AI agents that uses a stack flow module, or one of your own modules that you updated, as a tool, or that uses a stack AI prompt, choose the newest versions of those modules and AI prompts. A tool names a module's version, not an alias.
+
+1. Publish each of those AI agents. Publishing creates a new version of the AI agent; see [Create AI agents in Connect Customer](create-ai-agents.md).
+
+1. Associate each AI agent's new version with the security profile that you associated with its earlier version, which allows its tools. An association with the AI agent alone, without its published version, doesn't allow its tools. To find the security profile's ID and the AI agent's ARN, run these commands at the prompt in your instance's Region, with your instance's ID, the security profile's name, and the assistant ID from the end of the `ConnectAssistantStatus` output:
+
+   ```
+   aws connect list-security-profiles --instance-id {{instance-id}} \
+       --query "SecurityProfileSummaryList[?Name=='{{profile-name}}'].Id" --output text
+   aws qconnect list-ai-agents --assistant-id {{assistant-id}} \
+       --query "aiAgentSummaries[].[name,aiAgentArn]" --output text
+   ```
+
+   Then run this command, with the AI agent's ARN and its new version number:
+
+   ```
+   aws connect associate-security-profiles --instance-id {{instance-id}} \
+       --security-profiles "Id={{security-profile-id}}" \
+       --entity-type AI_AGENT --entity-arn "{{ai-agent-arn}}:{{version}}"
+   ```
+
+1. In each flow whose **Connect assistant** block names one of those AI agents, choose the AI agent's new version in the block.
+
+1. Publish each of those flows.
+
+1. If one of the AI agents you updated is the assistant's **Self service** default, set the default to its new version. The console steps script sets only the stack's own AI agents, so run this command at the prompt in your instance's Region. Use the ID at the end of the stack's `ConnectAssistantStatus` output as the assistant's ID, and your AI agent's ID and new version number:
+
+   ```
+   aws qconnect update-assistant-ai-agent --assistant-id {{assistant-id}} --ai-agent-type ORCHESTRATION \
+       --orchestrator-use-case Connect.SelfService --configuration "aiAgentId={{ai-agent-id}}:{{version}}"
+   ```
+
+Update your copies of the stack's flows and flow modules in place, so they keep their ARNs and nothing that names them needs a change. Views are different: the view copy script creates a new view each time. For each stack view you copied, copy the upgraded view again with the view copy script, and repeat your changes on the new copy. See [Customize the guide](real-time-data-integration-adapt.md).
+
+**To update a copy of a stack flow or flow module in place**
+
+1. In the Connect Customer admin website, open your copy of a stack flow or flow module.
+
+1. Copy every block of the stack's upgraded flow or module into your copy, replacing its blocks. For instructions, see [Copy and paste flows in Connect Customer](copy-paste-contact-flows.md). This includes the guide flow's start block and the block that clears the search, which hold private values that can change in any version.
+
+1. Repeat your changes on your copy.
+
+1. For a copy of a step module, if the release note changes the step's input, output fields, or branches, change your module's settings to match.
+
+1. In each **Show view** block that shows a view you copied, choose your new copy of the view.
+
+1. Publish your copy.
+
+If the copy is a step module, also move its alias:
+
+**To move a step module copy's alias to its new version**
+
+1. Create a version of your copy of the step module.
+
+1. Point the step module copy's alias at that version, as the procedure to prepare for the upgrade in [Upgrade the template](real-time-data-integration-update.md) describes. The step's parameter names the alias ARN, so it needs no stack update, unless you cleared it before the upgrade.
+
+Repeat the in-place procedure for each of your other copies of stack flows and flow modules, and the alias procedure for each step module copy.
+
+If you cleared a step's parameter before the upgrade, or made new copies instead of updating your copies in place, point the stack and your flows at the new copies. The stack update changes the guide flow that your agents' contacts run, so make it outside contact hours.
+
+**To point the stack and your flows at new copies**
+
+1. Set each step's parameter to your step module copy's alias ARN with a stack update; see [Change a stack parameter](real-time-data-integration-maintain.md#real-time-data-integration-change-parameter).
+
+   The steps and their parameters are in [Replace a step of the guide with your own module](real-time-data-integration-adapt.md#real-time-data-integration-steps).
+
+1. If you made a new copy of the guide flow, in each of your inbound flows set the **Default flow for Agent UI** to the new copy.
+
+1. If you made a new copy of another flow, such as your inbound flow or the AI self-service flow, choose the new copy in each phone number, quick connect, and **Transfer to flow** block that names the old copy.
+
+1. Publish each flow you changed.
 
 ## If the upgrade fails
 <a name="real-time-data-integration-update-fails"></a>
 
 A failed upgrade rolls back to the previous version and shows `UPDATE_ROLLBACK_COMPLETE`. Run the `VerifyAudience` command: a rollback can leave the audience at its placeholder.
 
-1. On the stack's **Outputs** tab, check that `TemplateVersion` shows the previous version. Copy the `VerifyAudience` output's command, paste it at the prompt and press Enter. It must print the `GatewayId` output's value.
+1. On the stack's **Outputs** tab, check that `TemplateVersion` shows the previous version. Copy the `VerifyAudience` output's command, paste it at the prompt, and press Enter. It must print the `GatewayId` output's value.
 
 1. On the **Events** tab, find the cause: the first event with a status that ends in `_FAILED` whose reason isn't `Resource update cancelled` or `Resource creation cancelled`.
 
@@ -452,28 +607,94 @@ A failed upgrade rolls back to the previous version and shows `UPDATE_ROLLBACK_C
 
 These notes list each version's changes. A stack's `TemplateVersion` output shows the version it runs.
 
+**1.6.0, guide views in dark mode**
+
+Version 1.6.0 makes the following changes:
++ The guide's views follow the agent's **Theme mode** setting, which sets light or dark mode, in the same way as the agent workspace's own panels. Agents choose the setting from the drop-down menu on the agent workspace's header bar.
++ In dark mode, the cards in the views, their borders, and their text use the workspace's dark colors. In earlier versions, the cards stayed white.
++ The status icons on the case rows and in the case view use new colors that keep enough contrast in both modes.
++ Each case's status appears as a word next to its icon, and the word names the status. The word no longer uses the icon's color, so it stays readable in both modes.
++ The change affects the views and two of the guide's steps, Account view and Find the customer. The stack creates these steps as flow modules, which pass the status icons to the views.
+
+If you customized the stack, review these items:
++ If you copied the Account view step module or the Find the customer step module from an earlier version, your copy passes the earlier status icons. Those icons have less contrast in dark mode. For instructions on updating your copies to get the new icons, see [Update your copies, flows, and AI agents after an upgrade](#real-time-data-integration-update-copies).
+
+**1.5.0, typed values kept after a refused case and a Self service default at another AI agent's latest version kept**
+
+Version 1.5.0 makes these changes:
++ The **Create case** form on the screen that says the guide couldn't create a case now opens with what the agent typed. The agent can correct the form instead of typing the case again. This changes the Account view step and the Find the customer step. In both steps, **Case not created** comes after the account view's **Create case** card. It keeps the subject, the description, the details the customer gave, and the comment. In the Find the customer step, **Customer created**, after **New customer**, keeps the first case's subject and description. **Priority** still opens at its default.
++ The console steps script offers **keep** when the **Self service** default names the latest version, `$LATEST`, of an AI agent outside the stack. It offers **keep** only when the assistant still has that AI agent. The upgrade script answers the prompt with Enter, so it keeps that default.
+
+If you customized the stack:
++ If you copied the Account view or Find the customer step module from 1.4.0, your copy passes no typed values to **Case not created**. Its form still opens empty. To get the change, update your copy in place from the upgraded step module. Then move its alias. For instructions on updating a copy, see [Update your copies, flows, and AI agents after an upgrade](#real-time-data-integration-update-copies).
++ If your **Self service** default named an AI agent outside the stack at `$LATEST`, the upgrade script before 1.5.0 replaced it with the knowledge agent. If it did, set your default again. For instructions on setting the default, see [Update your copies, flows, and AI agents after an upgrade](#real-time-data-integration-update-copies).
+
+**1.4.0, guide steps you can replace and the guide's state off the contact record**
+
+Version 1.4.0 makes these changes:
++ The guide flow runs the guide as four steps (Arrival, Account view, Case view, and Find the customer), each a flow module the stack creates. No view changes.
++ Agents see the same screens, with two differences:
+  + When the case view, or the account view right after **New customer**, reaches its 10-minute time limit after the agent has left the guide with no action for an hour, the account view that follows reads the account's details from Salesforce again.
+  + After the guide checks the record the agent picked, **Possible matches** runs the search again before it shows.
+
+  See [Replace a step of the guide with your own module](real-time-data-integration-adapt.md#real-time-data-integration-steps).
++ Five optional parameters (`ArrivalModuleArn`, `MatchNamesModuleArn`, `AccountViewModuleArn`, `CaseViewModuleArn`, and `FindCustomerModuleArn`), each empty by default, name a module of your own to run for one step, or to read the names on **Which record is this?**. They are in the stack's **Guide steps** parameter group in the CloudFormation console. The upgrade gives each one its empty default, so the stack keeps running its own modules.
++ Seven new flow modules, each with a version, an alias, and an output with the alias ARN (eleven new outputs with the four step modules), which the steps call in place of the guide flow's own Salesforce calls and record ID checks: Identify a record, Create a contact, List case statuses, Update a case, Find a case by number, Read a created case, and Name the matches. Your own flows can call them; no AI agent uses them as tools. See [Extend the guide with flow modules](real-time-data-integration-modules.md).
++ The guide keeps its own state off the contact record. In 1.4.0 the stack's flows write only these contact attributes:
+  + On the customer's contact:
+    + The guide writes `accountId` and `caseId`
+    + The wrap-up writes `wrapUpReason`, `wrapUpStatus`, and `wrapUpNotes`
+    + The inbound flow writes `customerContactId`, `customerChannel`, and `customerPhone`
+    + The AI self-service flow writes `aiEscalationReason`, `aiEscalationSummary`, `customerContactId`, and `foundCase`
+  + On the guide's own contact: `accountId`, `caseId`, `arrivalCaseId`, and `newCaseId`
+  + On the wrap-up's own contact: `wrapUpReason`, `wrapUpNotes`, `wrapUpShows`, and `wrapUpStatus`
++ The other 127 values the guide saved as contact attributes before 1.4.0 were all on the guide's own contact; the customer's contact gets the same attributes as before. They are now flow attributes and persisted flow attributes, which don't appear in the contact record, in contact search, or to the agent. Among them is `matchedContactId`, which earlier versions of this guide named in the **Create case** description. If a report or flow of yours reads any of them from a guide's contact, it now reads nothing, with no error.
++ Read the account, Update a record, Create a case, and Create a case with details read `foundCase`, `matchedContactId`, and `caseOrigin` from the contact's persisted flow attributes first, and from its contact attributes when the persisted value is empty, missing, or can't be read. Your flows that set them as contact attributes keep working.
++ The guide flow opens laid out in the flow designer.
++ Three tools of the agent assist AI agent change (Read the account, Update a record, and Create a case), so the upgrade publishes a new version of the AI agent and deletes the old one.
+
+If you customized the stack:
++ If `FindRecordModuleArn` names a Find the record module of your own, that module now runs inside the Arrival step module, at the second level of flow modules. Connect Customer nests flow modules up to five levels ([Flow modules for reusable functions in Connect Customer](contact-flow-modules.md)), so your module can call modules three levels deeper.
++ If your own flows, copies of the stack's flows, or your own AI agents name the agent assist AI agent's version, choose its newest version again after the upgrade; see [Update your copies, flows, and AI agents after an upgrade](#real-time-data-integration-update-copies).
++ If your flows name a version of Read the account, Update a record, Create a case, or Create a case with details, choose the alias `v1` in their **Invoke flow module** blocks before you upgrade; see [Upgrade the template](real-time-data-integration-update.md).
++ If your own AI agents use Read the account, Update a record, or Create a case as tools, choose the modules' new versions in your AI agents after the upgrade; see [Upgrade the template](real-time-data-integration-update.md).
++ If you copied the guide flow before 1.4.0, your copy keeps working: it uses the stack's views and modules, which read the contact attributes it sets. To keep your changes current through later updates, move them into copies of the step modules; see [Replace a step of the guide with your own module](real-time-data-integration-adapt.md#real-time-data-integration-steps). If you copy the guide flow, copy the whole flow again after each upgrade: its start block, which sets the guide's starting values, and the block that clears the search before the guide ends hold private values that can change in any version.
+
+**1.3.1, AI self-service policy fix**
+
+Version 1.3.1 makes this change:
++ The AI self-service deployer policy grants `wisdom:CreateAssistant` and `wisdom:CreateAssistantAssociation` on all resources. Without them, a stack that creates its own assistant (`ExistingAssistantArn` empty) or sets `ConnectAssistantKnowledgeBaseArn` failed with `not authorized to perform: wisdom:CreateAssistant`. The upgrade script writes the new policy.
+
 **1.3.0, search and flow designer**
+
+Version 1.3.0 makes these changes:
 + Search works for a word Salesforce would spell-correct, which showed **The search did not work** before, and finds the words the agent typed. Your own flows that call `searchRecords` should send `spellCorrection` as `false`.
 + The stack's flows and flow modules open laid out in the flow designer, except the account and case guide flow. To get the layout in a copy you made earlier, copy the flow again.
 + If your own flows, or a copy of the AI self-service flow, have a **Connect assistant** block that names the stack's agent assist AI agent, choose its newest version again after you upgrade. If your own AI agents use Find the customer or Create a customer as tools, choose the modules' new versions.
 
 **1.2.0, Edit customer and Edit contact**
-+ Agents edit the account's name, phone and billing city, and a contact's name, email and phone, from the account view. The guide saves only if the record hasn't changed since it was read. See [Edit the account and its contacts](real-time-data-integration-agent-experience.md#real-time-data-integration-agent-edit).
+
+Version 1.2.0 makes these changes:
++ Agents edit the account's name, phone, and billing city, and a contact's name, email, and phone, from the account view. The guide saves only if the record hasn't changed since the guide read it. See [Edit the account and its contacts](real-time-data-integration-agent-experience.md#real-time-data-integration-agent-edit).
 + **Customer information** has **Refresh**, which reads the account from Salesforce again.
-+ Each form marks its required boxes \* and isn't sent until they're filled. If your own flows use the Create a case, Create a case with details, Create a customer or Update a record module, the module refuses an empty required input. See [Extend the guide with flow modules](real-time-data-integration-modules.md).
++ Each form marks its required boxes \* and isn't sent until they're filled. If your own flows use the Create a case, Create a case with details, Create a customer, or Update a record module, the module refuses an empty required input. See [Extend the guide with flow modules](real-time-data-integration-modules.md).
 + Agent assist can update the account or one of its contacts after the agent confirms. To allow it, add `{{stack-name}}-account-360-update-record` to the agents' security profile.
 + Your own flows can use the new Update a record module to update an account or contact. See [Extend the guide with flow modules](real-time-data-integration-modules.md).
 + Your own flows and AI agents can update one account or contact through the gateway, as the integration user, within the access your Salesforce administrator gives that user. See [Updates of an account or a contact](real-time-data-integration-salesforce.md#real-time-data-integration-salesforce-updates).
 + If your own flows read the account the way the 1.0.0 to 1.1.0 guide does, they keep working after you upgrade, through 1.x.
-+ If you copied the stack's views, guide flow or AI self-service flow under your own names, copy them again after you upgrade. The copies don't get Edit customer, Edit contact or the required boxes, and a copied AI self-service flow names an AI agent version the upgrade deletes. See [Customize the guide](real-time-data-integration-adapt.md).
++ If you copied the stack's views, guide flow, or AI self-service flow under your own names, copy them again after you upgrade. The copies don't get Edit customer, Edit contact, or the required boxes, and a copied AI self-service flow names an AI agent version the upgrade deletes. See [Customize the guide](real-time-data-integration-adapt.md).
 
 **1.1.0, See all cases**
+
+Version 1.1.0 makes these changes:
 + Agents see how many cases the account has, and **See all cases** lists them ten at a time, open cases first.
 + Agent assist can list older cases. To allow it, add `{{stack-name}}-account-360-list-cases` to the agents' security profile.
 + Your own flows can list an account's cases ten at a time, with its open and closed case counts. See [Extend the guide with flow modules](real-time-data-integration-modules.md).
 
 **1.0.0, first release**
-+ A sample account and case guide, which shows agents the customer's account, recent cases and contacts, and lets them update and create cases and add customers and contacts; see [What agents see in the sample account and case guide](real-time-data-integration-agent-experience.md).
+
+Version 1.0.0 includes the following:
++ A sample account and case guide, which shows agents the customer's account, recent cases, and contacts, and lets them update and create cases and add customers and contacts; see [What agents see in the sample account and case guide](real-time-data-integration-agent-experience.md).
 + A sample AI self-service flow, which gets no contacts until you route them to it; see [Use the Connect assistant with real-time data integration](real-time-data-integration-ai-agents.md).
 + Agent assist, which reads and writes Salesforce for the agent and asks before each write; see [Give agents agent assist in the agent workspace](real-time-data-integration-ai-assist.md).
 + The guide opens the customer's record from the contact's attributes, or through a module of your own; see [How the guide finds the record](real-time-data-integration-start.md#real-time-data-integration-find-record).

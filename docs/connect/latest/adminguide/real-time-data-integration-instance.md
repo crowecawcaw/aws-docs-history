@@ -23,7 +23,7 @@ Several tasks use the Connect Customer admin website. To open it, do one of the 
 
 **To create a test instance**
 
-1. Follow [Create a Connect Customer instance](https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-instances.html) in the Connect Customer console, in a Region from the prerequisites.
+1. Follow [Create a Connect Customer instance](amazon-connect-instances.md) in the Connect Customer console, in a Region from the prerequisites.
 
 1. Choose **Store users in Amazon Connect**.
 
@@ -44,7 +44,7 @@ The External Tool block, which the guide uses to call the gateway, works only on
 
    If the navigation pane shows **Connect Customer** instead, and the **Enable Connect Customer across your entire instance** section shows **Not enabled**, choose **Enable**.
 
-The check that follows prints `Connect Customer plan (must be true): true` when the instance is ready. See [Enable Connect Customer](https://docs.aws.amazon.com/connect/latest/adminguide/enable-nextgeneration-amazonconnect.html). For pricing, see [Connect Customer pricing](https://aws.amazon.com/connect/pricing/).
+The check that follows prints `Connect Customer plan (must be true): true` when the instance is ready. See [Enable Connect Customer](enable-nextgeneration-amazonconnect.md). For pricing, see [Connect Customer pricing](https://aws.amazon.com/connect/pricing/).
 
 ## Check the instance
 <a name="real-time-data-integration-instance-check"></a>
@@ -53,7 +53,7 @@ The check confirms that your AWS CLI has the commands this guide uses, that the 
 
 **To check the instance**
 
-1. Sign in to the AWS Management Console, open [https://console.aws.amazon.com/cloudshell/home](https://console.aws.amazon.com/cloudshell/home), and in the Region selector in the navigation bar, choose your instance's Region. If CloudShell isn't available in that Region, it opens in a nearby Region; type your instance's Region at the prompt in the next step. To use your computer instead, see [Where to run the AWS commands](real-time-data-integration-setup.md#real-time-data-integration-where-to-run).
+1. Open the [AWS CloudShell console](https://console.aws.amazon.com/cloudshell/home), and in the Region selector in the navigation bar, choose your instance's Region. If CloudShell isn't available in that Region, it opens in a nearby Region; type your instance's Region at the prompt in the next step. To use your computer instead, see [Where to run the AWS commands](real-time-data-integration-setup.md#real-time-data-integration-where-to-run).
 
 1. Expand the instance check script, copy it, paste it at the prompt, and press Enter. It asks for the Region and the instance alias. If the default Region in brackets isn't your instance's Region, type your instance's Region at the prompt. When the Region has more than one instance, the alias has no default: type it from the list.
 
@@ -104,10 +104,10 @@ The check confirms that your AWS CLI has the commands this guide uses, that the 
 )
 ```
 
-It prints the AWS CLI version, `AgentCore commands: ok`, your account ID, your instances, `Connect Customer plan (must be true): true`, the instance's ARN and access URL, its service role, its Connect assistant's ARN or `none`, and its queues with their ARNs. Keep this output: Step 3 uses the ARN, the access URL and the Connect assistant line, and Step 4 uses the access URL. If you create the test agent in the admin website rather than with the test setup script, Step 3 also uses the ARN of the test agent's queue from this list. To print the values again, run the block again. If it prints something else:
+It prints the AWS CLI version, `AgentCore commands: ok`, your account ID, your instances, `Connect Customer plan (must be true): true`, the instance's ARN and access URL, its service role, its Connect assistant's ARN or `none`, and its queues with their ARNs. Keep this output: Step 3 uses the ARN, the access URL, and the Connect assistant line, and Step 4 uses the access URL. If you create the test agent in the admin website rather than with the test setup script, Step 3 also uses the ARN of the test agent's queue from this list. To print the values again, run the block again. If it prints something else:
 + `AgentCore commands: ok, but your IAM identity can't list gateways`: the CLI has the gateway commands, but your identity lacks `bedrock-agentcore:ListGateways`. The stack still deploys if your identity can create the stack's resources; see [CloudFormation template reference](real-time-data-integration-deployment.md) for the permissions.
 + `AgentCore commands: missing`: the AWS CLI is older than the gateway commands. In CloudShell, close and reopen it; on your computer, update the AWS CLI. See [Installing or updating to the latest version of the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html).
-+ `Service role (must contain aws-service-role)` without `aws-service-role`: the instance doesn't use a service-linked role. See [Use service-linked roles for Connect Customer](https://docs.aws.amazon.com/connect/latest/adminguide/connect-slr.html).
++ `Service role (must contain aws-service-role)` without `aws-service-role`: the instance doesn't use a service-linked role. See [Use service-linked roles for Connect Customer](connect-slr.md).
 + An `AccessDeniedException`: your IAM identity can't read Connect Customer instances. Ask your AWS administrator for read access to Connect Customer.
 + `No instance named`: the instance is in another Region, or the alias is misspelled. Run the block again with the Region that the instance's ARN shows.
 + `Connect Customer plan (must be true): false`: enable Connect Customer on the instance, as [Enable Connect Customer on the instance](#real-time-data-integration-instance-enable) describes, and run the block again.
@@ -115,7 +115,7 @@ It prints the AWS CLI version, `AgentCore commands: ok`, your account ID, your i
 ## Create the test agent and its Modern layout
 <a name="real-time-data-integration-instance-agent"></a>
 
-The test agent is the Connect Customer user who accepts the test chat or test call in Step 4. It needs a queue, a routing profile, a security profile, a user and a Modern workspace, none of which changes what your other agents have. The test setup script creates all five in one run; to create them yourself, use the admin website steps.
+The test agent is the Connect Customer user who accepts the test chat or test call in Step 4. It needs a queue, a routing profile, a security profile, a user, and a Modern workspace, none of which changes what your other agents have. The test setup script creates all five in one run; to create them yourself, use the admin website steps.
 
 ------
 #### [ Test setup script (recommended) ]
@@ -126,13 +126,13 @@ The test setup script creates these resources:
 
 1. The routing profile `rtdi-test-routing`, which takes one chat at a time from that queue.
 
-1. The security profile `rtdi-test-agent`, with **Access Contact Control Panel - Access**, **Custom views - Access**, **Connect assistant - View** and **Views - View**, and the permission to run flow modules as tools, which the admin website grants when you select a module under **Flow modules**.
+1. The security profile `rtdi-test-agent`, with **Access Contact Control Panel - Access**, **Custom views - Access**, **Connect assistant - View**, and **Views - View**. It also has the permission to run flow modules as tools, which the admin website grants when you select a module under **Flow modules**.
 
 1. The test agent's user.
 
 1. The workspace `rtdi-modern`, with the Modern layout of the agent workspace, visible only to the test agent. An agent who has no workspace assigned sees the original layout.
 
-It tags everything it creates with `rtdi-test-setup`. When you run it again, it reuses what it created. If a queue, profile, user or workspace with one of these names exists and the script didn't create it, the script stops and changes nothing. **remove** deletes what it created.
+It tags everything it creates with `rtdi-test-setup`. When you run it again, it reuses what it created. If a queue, profile, user, or workspace with one of these names exists and the script didn't create it, the script stops and changes nothing. **remove** deletes what it created.
 
 **To create the test resources with a script**
 
@@ -142,9 +142,9 @@ It tags everything it creates with `rtdi-test-setup`. When you run it again, it 
 
    If your instance signs users in through SAML or a directory, the script says so. It then asks for the username of a user who exists in your identity provider or directory and isn't yet a Connect Customer user.
 
-1. If the script asks for a password, enter one for the test agent at the `input hidden` prompt: 8 to 64 characters, with an uppercase letter, a lowercase letter and a number. It asks only when it creates a user on an instance that stores passwords in Connect Customer.
+1. If the script asks for a password, enter one for the test agent at the `input hidden` prompt: 8 to 64 characters, with an uppercase letter, a lowercase letter, and a number. It asks only when it creates a user on an instance that stores passwords in Connect Customer.
 
-The test agent is ready when the script prints `DONE: the test agent is ready.`, a `Test queue ARN` line and the agent workspace URL. Keep the `Test queue ARN` line for Step 3. If the script prints `NOT DONE`, add the Modern page in the admin website as the line says. If it prints `STOPPED`, see [Testing in the agent workspace](real-time-data-integration-troubleshoot.md#real-time-data-integration-troubleshoot-agent).
+The test agent is ready when the script prints `DONE: the test agent is ready.`, a `Test queue ARN` line, and the agent workspace URL. Keep the `Test queue ARN` line for Step 3. If the script prints `NOT DONE`, add the Modern page in the admin website as the line says. If it prints `STOPPED`, see [Testing in the agent workspace](real-time-data-integration-troubleshoot.md#real-time-data-integration-troubleshoot-agent).
 
 The script's routing profile takes chats only. To test with calls, add calls to it in the admin website:
 
@@ -159,7 +159,7 @@ The script's routing profile takes chats only. To test with calls, add calls to 
 ------
 #### [ Connect Customer admin website ]
 
-Make the test agent's changes in a routing profile and security profile of its own. A change to the shared **Basic Routing Profile** or **Agent** security profile applies to every agent who has it. For the workspace, your security profile needs the **Workspaces** permissions **View**, **Create**, **Edit**, **Delete**, **Assign** and **Edit visibility**.
+Make the test agent's changes in a routing profile and security profile of its own. A change to the shared **Basic Routing Profile** or **Agent** security profile applies to every agent who has it. For the workspace, your security profile needs the **Workspaces** permissions **View**, **Create**, **Edit**, **Delete**, **Assign**, and **Edit visibility**.
 
 **To create the test resources in the admin website**
 
@@ -169,7 +169,7 @@ Make the test agent's changes in a routing profile and security profile of its o
 
 1. Choose **Users**, **Security profiles**, and **Add security profile**. Name it, for example **rtdi-test-agent**. In **Contact Control Panel (CCP)**, select **Access Contact Control Panel - Access**. In **Agent Applications**, select **Custom views - Access** and **Connect assistant - View**. In **Channels and flows**, select **View** for **Views**. Choose **Save**. See [Create a security profile in Connect Customer](create-security-profile.md).
 
-1. Choose **Users**, **User management**. To use an existing user, open it; otherwise choose **Add new users** and enter a name, a login and a password. Choose the test routing profile and the test security profile, and choose **Save**. The emergency access session can't be the test agent, because it isn't listed in **User management**. See [Add users to Connect Customer](user-management.md).
+1. Choose **Users**, **User management**. To use an existing user, open it; otherwise choose **Add new users** and enter a name, a login, and a password. Choose the test routing profile and the test security profile, and choose **Save**. The emergency access session can't be the test agent, because it isn't listed in **User management**. See [Add users to Connect Customer](user-management.md).
 
 1. Create the Modern workspace:
 
@@ -421,11 +421,11 @@ After you deploy the stack, you add the flow modules agent assist runs to the te
 )
 ```
 
-The test agent sees the Modern layout the next time they open the agent workspace. See [Assign an agent workspace layout to agents](https://docs.aws.amazon.com/connect/latest/adminguide/assign-agent-workspace-layout.html). If your instance signs users in through SAML, Connect Customer users have no password, so the user must also exist in your identity provider before you can sign in as it.
+The test agent sees the Modern layout the next time they open the agent workspace. See [Assign an agent workspace layout to agents](assign-agent-workspace-layout.md). If your instance signs users in through SAML, Connect Customer users have no password, so the user must also exist in your identity provider before you can sign in as it.
 
 **Note**  
-The agent workspace also shows the Connect Customer Customer Profiles, Cases and Connect assistant apps to agents whose security profile allows them. These apps hold Connect Customer records, not Salesforce records, and the guide never reads or writes them; see [Customer Profiles](customer-profiles.md) and [Cases](cases.md). On an instance where an app isn't set up, an agent who has its permission, such as a test agent with the **Admin** security profile's permissions, sees a message such as **The Cases feature hasn't been set up**.  
-To hide an app your agents don't use, in the Connect Customer admin website choose **Users**, **Security profiles** and the agents' security profile, clear **Customer profiles - View**, **Cases - View** or **Connect assistant - View**, and choose **Save**. Keep **Connect assistant - View** to use the Connect assistant with the guide; see [Use the Connect assistant with real-time data integration](real-time-data-integration-ai-agents.md) and [List of security profile permissions](https://docs.aws.amazon.com/connect/latest/adminguide/security-profile-list.html).
+The agent workspace also shows the Connect Customer Customer Profiles, Cases, and Connect assistant apps to agents whose security profile allows them. These apps hold Connect Customer records, not Salesforce records, and the guide never reads or writes them; see [Customer Profiles](customer-profiles.md) and [Cases](cases.md). On an instance where an app isn't set up, an agent who has its permission, such as a test agent with the **Admin** security profile's permissions, sees a message such as **The Cases feature hasn't been set up**.  
+To hide an app your agents don't use, in the Connect Customer admin website choose **Users**, **Security profiles**, and the agents' security profile, clear **Customer profiles - View**, **Cases - View**, or **Connect assistant - View**, and choose **Save**. Keep **Connect assistant - View** to use the Connect assistant with the guide; see [Use the Connect assistant with real-time data integration](real-time-data-integration-ai-agents.md) and [List of security profile permissions](security-profile-list.md).
 
 ## Give your security profile the permissions to edit the guide's flows
 <a name="real-time-data-integration-instance-guides"></a>
@@ -433,6 +433,6 @@ To hide an app your agents don't use, in the Connect Customer admin website choo
 Step-by-step guides need security profile permissions for whoever edits and publishes the guide's flows, as well as the test agent's. See [Enable step-by-step guides](enable-guided-experiences-sg.md). Check that your security profile has each of these permissions, including **Views - View**, which the **Admin** security profile doesn't always have.
 
 **To give your security profile the permissions**
-+ In the Connect Customer admin website, choose **Users**, **Security profiles**, and your own security profile. In **Channels and flows**, select **View** for **Views**, and **Create**, **Edit** and **Publish** for **Flows**. Choose **Save**.
++ In the Connect Customer admin website, choose **Users**, **Security profiles**, and your own security profile. In **Channels and flows**, select **View** for **Views**, and **Create**, **Edit**, and **Publish** for **Flows**. Choose **Save**.
 
 Every step-by-step guide runs as a chat contact, so the guide counts toward the instance's concurrent active chats quota. For the quota, see [Connect Customer service quotas](amazon-connect-service-limits.md). Check it before you go live; see [Plan for scale](real-time-data-integration-limits.md).

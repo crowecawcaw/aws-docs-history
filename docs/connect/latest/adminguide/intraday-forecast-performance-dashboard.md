@@ -60,9 +60,11 @@ The **Service level** trend graph uses a 60-second threshold by default. To use 
 These graphs include the intraday forecast that projects up to 24 hours on a 15 minute interval based on:
 + The value of the respective metric.
 + The historical actuals from the current day.
-+ The historical actuals from the same time in the past week.
++ The short-term forecast values of the respective metric, if supported.
 
-These trend graphs provide data only for the next 24 hours and the past 24 hours. There is no option to change the time range. 
+These trend graphs show the past 12 hours and the next 12 hours. You can't change this time range, and the dashboard time range and **Compare to** setting don't change it. Dashboards saved from an earlier version of this template can show 24 hours. 
+
+The comparison on these graphs uses the same time range as the graph. With **Compare to: Short-term published forecast**, only **Contact volume** and **Average handle time** show a short-term forecast line. **Average speed of answer**, **Effective staffing**, and **Service level** have no short-term forecast. The graphs don't show a prior-week comparison. 
 
 The following image shows an example of a **Contact volume** trend graph.
 
@@ -71,7 +73,7 @@ The following image shows an example of a **Contact volume** trend graph.
 
 The following image shows an example of a **Service level** trend graph. It shows the trend of the actual service level up to the last update, and the intraday forecast service level after it. The legend labels include the threshold, such as **Service level 60 seconds** for the default threshold. If you choose a different threshold, the labels show that value.
 
-![The Service level trend graph showing actual and forecast service level over 24 hours.](https://docs.aws.amazon.com/connect/latest/adminguide/images/intraday-service-level-trend-graph.png)
+![The Service level trend graph showing actual and forecast service level over 12 hours.](https://docs.aws.amazon.com/connect/latest/adminguide/images/intraday-service-level-trend-graph.png)
 
 
 ## Comparison against short term forecasts
@@ -83,7 +85,7 @@ To select this option, choose the compare to button and select **Short-term publ
 
 For historical widgets, it compares against the same time range as the widget, while for the daily projection widget it compares against the entire day. 
 
-This is the new default comparison for this dashboard. 
+This is the default comparison for this dashboard. 
 
 ![The Short-term published forecast option.](https://docs.aws.amazon.com/connect/latest/adminguide/images/intraday-shortterm.png)
 

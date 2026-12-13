@@ -3,7 +3,7 @@
 # Troubleshoot real-time data integration
 
 **Get help**  
-For the stack, the guide and the gateway as the template creates them, open a case with AWS Support; see [Getting started with AWS Support](https://docs.aws.amazon.com/awssupport/latest/user/getting-started.html). Technical support depends on your support plan. For your Salesforce org, such as its users, sharing and automation, contact your Salesforce administrator or Salesforce support.
+For the stack, the guide, and the gateway as the template creates them, open a case with AWS Support; see [Getting started with AWS Support](https://docs.aws.amazon.com/awssupport/latest/user/getting-started.html). Technical support depends on your support plan. For your Salesforce org, such as its users, sharing, and automation, contact your Salesforce administrator or Salesforce support.
 
 ## What the setup script does and prints
 <a name="real-time-data-integration-troubleshoot-script"></a>
@@ -28,7 +28,7 @@ Its values are at the top of the script, between `Your values` and `End of your 
 + `lastName`: the name shown in **Created By** and **Last Modified By**.
 + `profileName`: the profile for a new user. Leave it empty the first time to list your org's profiles.
 + `permissionSetLicense`: optional. A permission set license to assign to the user, if your organization assigns one to the integration user.
-+ `psName`: the permission set's API name. Keep `Connect_Real_Time_Data_Integration` unless your org already has a permission set with that name for another stack; the script stops if the permission set is assigned to any other user. A new name starts with a letter and has only letters, digits and single underscores, with none at the end, such as `Connect_Integration_Stack2`.
++ `psName`: the permission set's API name. Keep `Connect_Real_Time_Data_Integration` unless your org already has a permission set with that name for another stack; the script stops if the permission set is assigned to any other user. A new name starts with a letter and has only letters, digits, and single underscores, with none at the end, such as `Connect_Integration_Stack2`.
 + `reuseExistingUser`: keep `false`. Set it to `true` only to give this access to a user that already exists, for example an integration user your org already has. The script then makes that user an API-only user, and activates it if it is inactive.
 + `objects`: the objects and the access on each. To give access to your custom objects, add them, for example `'Order__c' => 'read,edit'`.
 + `runFlows`: `true` lets guides start autolaunched flows.
@@ -41,7 +41,7 @@ The script ends with one of these lines:
 
 | Last line | What to do | 
 | --- | --- | 
-| `DONE: every permission passed`, after one `PASS` line for each object access and for **API Enabled**, **API Only User**, **Run Flows** and **Access Activities** | The user and its access are ready. Go on to create the External Client App. | 
+| `DONE: every permission passed`, after one `PASS` line for each object access and for **API Enabled**, **API Only User**, **Run Flows**, and **Access Activities** | The user and its access are ready. Go on to create the External Client App. | 
 | `STOPPED: nothing was changed. Set profileName to the profile you chose for the integration user`, after a list of profiles | Enter the profile you chose in `profileName`, exactly as listed, and run the script again. The list shows how many licenses are available for each profile. If the profile you chose has none available, ask your Salesforce administrator to choose another profile. | 
 | `STOPPED: nothing was changed. The user's license can't grant every permission the integration user needs`, after a list of permission set licenses | See [Salesforce user and access](#real-time-data-integration-troubleshoot-user). | 
 | `STOPPED: nothing was changed. Set username and email` | Change `username` and `email` at the top of the script, and run it again. | 
@@ -69,10 +69,10 @@ The setup script prints `the profile's user license has none available`
 Salesforce refused to create the user, because the profile's user license has none available. The script undoes the run and lists each profile with its available licenses. Your Salesforce administrator chooses another profile.
 
 In Setup, assigning the permission set fails with `The user license doesn't allow the permission`  
-Assign the user the permission set license your organization uses for that access, then assign the permission set again. For the steps, see [Assign a Permission Set License to a User](https://help.salesforce.com/s/articleView?id=platform.users_permissionset_licenses_assign&type=5) in Salesforce Help.
+Assign the user the permission set license your organization uses for that access, then assign the permission set again. For the steps, see [Assign a Permission Set License to a User](https://help.salesforce.com/s/articleView?id=platform.users_permissionset_licenses_assign&type=5) on the Salesforce Help website.
 
 The setup script stops with `Permission set … is assigned to other users`  
-The permission set named in `psName` already belongs to another integration, such as another stack's integration user, and the script would replace its permissions for every user who has it. Set `psName` to a new name that starts with a letter and has only letters, digits and single underscores, with none at the end, such as `Connect_Integration_Stack2`, and run the script again.
+The permission set named in `psName` already belongs to another integration, such as another stack's integration user, and the script would replace its permissions for every user who has it. Set `psName` to a new name that starts with a letter and has only letters, digits, and single underscores, with none at the end, such as `Connect_Integration_Stack2`, and run the script again.
 
 ## External Client App and tokens
 <a name="real-time-data-integration-troubleshoot-app"></a>
@@ -94,11 +94,11 @@ The consumer secret is wrong. Copy it again.
 The token check prints `NO TOKEN:` with any other code  
 Check that **Enable Client Credentials Flow** is selected and that **Run As (Username)** is the integration user.
 
-The token check prints `isn't a My Domain URL`, `couldn't reach` or `didn't answer with JSON`  
+The token check prints `isn't a My Domain URL`, `couldn't reach`, or `didn't answer with JSON`  
 Copy the My Domain URL again from Setup, **My Domain**, including `https://`.
 
 **Create** does nothing when you create the External Client App  
-The app's **API Name** is invalid, usually because a hyphen in the name carried into it. Use only letters, digits and single underscores in the API name.
+The app's **API Name** is invalid, usually because a hyphen in the name carried into it. Use only letters, digits, and single underscores in the API name.
 
 The app's **Policies** tab has no **Run As** field  
 Choose **Edit**, expand **OAuth Policies**, and under **OAuth Flows and External Client App Enhancements**, select **Enable Client Credentials Flow** again. **Run As (Username)** then appears; enter the integration user's username.
@@ -151,7 +151,7 @@ PY
 Run the `VerifyAudience` command again; it prints the gateway's ID.
 
 The stack fails at the token refresh, with Salesforce's HTTP status and error code in the stack events  
-The stack gets its first Salesforce token while it deploys, and fails if Salesforce refuses. Check the consumer key, the consumer secret and the key that holds it in your secret, and that the External Client App has the client credentials flow enabled with the integration user as its Run As user. The token check in Step 2 tests all of these; run it again and fix what it reports.
+The stack gets its first Salesforce token while it deploys, and fails if Salesforce refuses. Check the consumer key, the consumer secret, and the key that holds it in your secret, and that the External Client App has the client credentials flow enabled with the integration user as its Run As user. The token check in Step 2 tests all of these; run it again and fix what it reports.
 
 Registering the gateway fails: the access URL must be a valid gateway URL  
 Check that the gateway still has its protocol configuration. A gateway update that leaves the protocol settings out removes them.
@@ -165,12 +165,12 @@ These are the messages the upgrade script in [Upgrade with the script](real-time
 There is nothing to upgrade.
 
 `The stack is` followed by a status  
-Nothing changed. Wait until the stack shows `CREATE_COMPLETE`, `UPDATE_COMPLETE` or `UPDATE_ROLLBACK_COMPLETE` in the CloudFormation console, then run the script again. If the stack shows `UPDATE_ROLLBACK_FAILED`, follow [If the upgrade fails](real-time-data-integration-update.md#real-time-data-integration-update-fails) first.
+Nothing changed. Wait until the stack shows `CREATE_COMPLETE`, `UPDATE_COMPLETE`, or `UPDATE_ROLLBACK_COMPLETE` in the CloudFormation console, then run the script again. If the stack shows `UPDATE_ROLLBACK_FAILED`, follow [If the upgrade fails](real-time-data-integration-update.md#real-time-data-integration-update-fails) first.
 
 `Download failed` or `doesn't match its checksum`  
 Nothing changed. Run the script again. If it fails again, download the files as [Template downloads](real-time-data-integration-deployment.md#real-time-data-integration-downloads) describes and check them by hand. If they still don't match, contact AWS Support before you deploy.
 
-`AccessDenied` from `list-role-policies`, `get-role-policy` or `put-role-policy`  
+`AccessDenied` from `list-role-policies`, `get-role-policy`, or `put-role-policy`  
 You can't read or change the deployer role's inline policy. Ask an IAM administrator to run the script, or to give you the rights that [Upgrade with the script](real-time-data-integration-update.md#real-time-data-integration-update-script) lists. If it fails at `put-role-policy`, the change set stays on the stack's **Change sets** tab and the stack is unchanged; delete the change set there.
 
 `The role` followed by a name and `has no inline policy`, or `Enter one of:`  
@@ -183,7 +183,7 @@ The script deleted the change set, and the stack is unchanged. Correct the cause
 The script deleted the change set, and the stack is unchanged. Don't upgrade this stack: a replaced gateway gets a new ID, which changes every tool name your flows call, and a replaced flow or view gets a new ARN. No update within 1.x replaces these, so contact AWS Support.
 
 `Not run; the stack is unchanged.`  
-You didn't answer `y`. The change set stays on the stack's **Change sets** tab. Delete it there, then run the script again when you're ready.
+You didn't answer `y`, and the stack is unchanged. The change set stays on the stack's **Change sets** tab. Don't run it from there: the script writes the deployer policy, if the stack has a deployer role, before the update and runs the AI console steps after it. To delete it, choose it on the **Change sets** tab, and choose **Delete change set**. If you leave it, CloudFormation deletes it when the next change set on the stack runs. Run the script again when you're ready.
 
 `The update failed`  
 The stack rolled back. Follow [If the upgrade fails](real-time-data-integration-update.md#real-time-data-integration-update-fails).
@@ -198,20 +198,20 @@ Run the command in the stack's `VerifyAudience` output. If it doesn't print the 
 <a name="real-time-data-integration-troubleshoot-agent"></a>
 
 The test setup script prints `STOPPED`  
-The line says why. When a name belongs to someone else, the password doesn't meet the rules or the instance isn't found, the script stops before it creates anything. A `couldn't read`, `couldn't create` or `couldn't update` line can come after the script has created some resources. After you fix the cause, run it again; it reuses what it created.  
-+ `already exists and this script didn't create it`: a user with that username, or a resource named `rtdi-test-queue`, `rtdi-test-routing`, `rtdi-test-agent` or `rtdi-modern`, exists without the script's `rtdi-test-setup` tag. For a user, run the script again with a new username. On an instance that signs users in through SAML or a directory, name a user who exists in your identity provider or directory but isn't yet a Connect Customer user. For another resource, set up the test agent in the admin website instead.
-+ `the password needs`: enter a password of 8 to 64 characters, with an uppercase letter, a lowercase letter and a number.
+The line says why. When a name belongs to someone else, the password doesn't meet the rules, or the instance isn't found, the script stops before it creates anything. A `couldn't read`, `couldn't create`, or `couldn't update` line can come after the script has created some resources. After you fix the cause, run it again; it reuses what it created.  
++ `already exists and this script didn't create it`: a user with that username, or a resource named `rtdi-test-queue`, `rtdi-test-routing`, `rtdi-test-agent`, or `rtdi-modern`, exists without the script's `rtdi-test-setup` tag. For a user, run the script again with a new username. On an instance that signs users in through SAML or a directory, name a user who exists in your identity provider or directory but isn't yet a Connect Customer user. For another resource, set up the test agent in the admin website instead.
++ `the password needs`: enter a password of 8 to 64 characters, with an uppercase letter, a lowercase letter, and a number.
 + `no instance named` or `no instances in`: the instance is in another Region, or the alias is misspelled.
 + `couldn't read`: the AWS CLI error printed above the line names the call that failed. An `AccessDeniedException` means your IAM identity lacks that Connect Customer permission.
 + `couldn't create the user`: the error above the line says why. Common causes are a username already used in your identity provider or directory, a user on a SAML or directory instance who doesn't exist there, the instance's users quota, or a missing `connect:CreateUser` permission. Fix the cause and run the script again, or run it with a new username.
 + Another `couldn't create` or `couldn't update`: the error above the line names the call and the reason, such as an `AccessDeniedException` or a quota.
 The script calls these Connect Customer actions, each with the prefix `connect:`:  
-+ To read: `ListInstances`, `DescribeInstance`, `ListQueues`, `ListRoutingProfiles`, `ListRoutingProfileQueues`, `ListSecurityProfiles`, `ListUsers`, `ListWorkspaces`, `ListWorkspacePages`, `ListHoursOfOperations` and `ListTagsForResource`.
-+ To create: `CreateQueue`, `CreateRoutingProfile`, `AssociateRoutingProfileQueues`, `CreateSecurityProfile`, `CreateUser`, `UpdateUserRoutingProfile`, `UpdateUserSecurityProfiles`, `CreateWorkspace`, `CreateWorkspacePage`, `UpdateWorkspaceVisibility`, `AssociateWorkspace` and `TagResource`.
-+ To remove, with **remove**: `DeleteWorkspace`, `DeleteUser`, `DeleteSecurityProfile`, `DeleteRoutingProfile` and `DeleteQueue`.
++ To read: `ListInstances`, `DescribeInstance`, `ListQueues`, `ListRoutingProfiles`, `ListRoutingProfileQueues`, `ListSecurityProfiles`, `ListUsers`, `ListWorkspaces`, `ListWorkspacePages`, `ListHoursOfOperations`, and `ListTagsForResource`
++ To create: `CreateQueue`, `CreateRoutingProfile`, `AssociateRoutingProfileQueues`, `CreateSecurityProfile`, `CreateUser`, `UpdateUserRoutingProfile`, `UpdateUserSecurityProfiles`, `CreateWorkspace`, `CreateWorkspacePage`, `UpdateWorkspaceVisibility`, `AssociateWorkspace`, and `TagResource`
++ To remove, with **remove**: `DeleteWorkspace`, `DeleteUser`, `DeleteSecurityProfile`, `DeleteRoutingProfile`, and `DeleteQueue`
 
 The test setup script prints `NOT DONE: add the Modern layout in the admin website`  
-Connect Customer didn't accept the Agent Workspace page for `rtdi-modern` through the API; the error above the line says why. On some instances the page is available only in the admin website. Everything else is set up, and the script still prints the `Test queue ARN` line. In the Connect Customer admin website, choose **UI Management**, **Workspaces** and `rtdi-modern`. In the **Pages** section, choose **Add page** and **Use existing Connect page**. For **Page**, choose **Agent Workspace**; for **Page layout**, **Agent Workspace - Modern**; and for **View version**, **1**. Choose **Save**. The workspace is already visible only to the test agent and assigned to it.
+Connect Customer didn't accept the Agent Workspace page for `rtdi-modern` through the API; the error above the line says why. On some instances the page is available only in the admin website. Everything else is set up, and the script still prints the `Test queue ARN` line. In the Connect Customer admin website, choose **UI Management**, **Workspaces**, and `rtdi-modern`. In the **Pages** section, choose **Add page** and **Use existing Connect page**. For **Page**, choose **Agent Workspace**; for **Page layout**, **Agent Workspace - Modern**; and for **View version**, **1**. Choose **Save**. The workspace is already visible only to the test agent and assigned to it.
 
 The test setup script prints `NOT DONE` with a count of resources  
 With **remove**, the script couldn't read or delete each resource that has a `Failed` line, and it counts each one. The AWS CLI error above that line names the call and the reason, such as a missing `Delete` or `ListTagsForResource` permission. Fix it and run the script with **remove** again; it skips what it already deleted.
@@ -219,7 +219,7 @@ With **remove**, the script couldn't read or delete each resource that has a `Fa
 Tools are listed, but calls fail  
 Check the integration user's object and field permissions in the system. For Salesforce, run the Step 2 setup script again with the same values and read its `FAIL` lines.
 
-The guide shows a message such as **No record matches this contact.**, **Could not load** or **Case not confirmed**  
+The guide shows a message such as **No record matches this contact.**, **Could not load**, or **Case not confirmed**  
 See the causes and checks in [Messages agents might see](#real-time-data-integration-messages).
 
 Every contact shows **This contact's record could not be looked up.**  
@@ -240,7 +240,7 @@ Check the integration user's edit access to the case, validation rules such as o
 ## Running the integration
 <a name="real-time-data-integration-troubleshoot-dashboard"></a>
 
-To monitor the integration, use the stack's health dashboard; see [Monitor the integration](real-time-data-integration-maintain.md#real-time-data-integration-monitor). For details on gateway metrics, logs and debug messages, see [AgentCore generated gateway observability data](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-gateway-metrics.html). 
+To monitor the integration, use the stack's health dashboard; see [Monitor the integration](real-time-data-integration-maintain.md#real-time-data-integration-monitor). For details on gateway metrics, logs, and debug messages, see [AgentCore generated gateway observability data](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-gateway-metrics.html). 
 
 Tool calls fail after you rotate the secret, revoke it, or end the integration user's sessions  
 The gateway sends the token the token refresh function last stored, and the function runs every five minutes. Run it at once, as in [Rotate the credentials](real-time-data-integration-maintain.md#real-time-data-integration-rotate).
@@ -249,7 +249,7 @@ The dashboard's **Salesforce token refreshes** tile is at 0, or the token refres
 The stack can't sign in to Salesforce. Check the token refresh function's log for Salesforce's error code: a changed consumer secret, or a disabled client credentials flow.
 
 The **Salesforce API allowance left** tile is near 0, or the Salesforce API allowance alarm fires  
-Reduce calls, or ask Salesforce about the org's allocation. For what happens when your org reaches its allocation, see [API Request Limits and Allocations](https://developer.salesforce.com/docs/platform/salesforce-app-limits-cheatsheet/guide/salesforce-app-limits-platform-api.html) in the Salesforce documentation.
+Reduce calls, or ask Salesforce about the org's allocation. For what happens when your org reaches its allocation, see [API Request Limits and Allocations](https://developer.salesforce.com/docs/platform/salesforce-app-limits-cheatsheet/guide/salesforce-app-limits-platform-api.html) on the Salesforce Developers website.
 
 The **Tool calls succeeding** tile is below 95 percent, or the tool calls failing alarm fires  
 Check the dashboard's gateway errors and Salesforce time. User errors include calls Salesforce refused.
@@ -258,10 +258,10 @@ Check the dashboard's gateway errors and Salesforce time. User errors include ca
 <a name="real-time-data-integration-troubleshoot-targets"></a>
 
 A target you added with an OAuth client does not reach `READY`  
-For the stack's own Salesforce target, wrong credentials fail the stack at the token refresh instead; check the consumer key, secret and Run As user. For a target you added, check the system's domain and the credentials. For Salesforce, check the My Domain URL you entered, and that **Run As** is set on the External Client App, and run the token check in [Step 2: Create a Salesforce integration user and External Client App](real-time-data-integration-credentials.md) again.
+For the stack's own Salesforce target, wrong credentials fail the stack at the token refresh instead; check the consumer key, secret, and Run As user. For a target you added, check the system's domain and the credentials. For Salesforce, check the My Domain URL you entered, and that **Run As** is set on the External Client App, and run the token check in [Step 2: Create a Salesforce integration user and External Client App](real-time-data-integration-credentials.md) again.
 
 An MCP server target fails with an authorization error  
-For a Salesforce hosted MCP server, check the External Client App against [Create an External Client App](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/create-external-client-app.html) in the Salesforce hosted MCP servers documentation.
+For a Salesforce hosted MCP server, check the External Client App against [Create an External Client App](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/create-external-client-app.html) on the Salesforce Developers website.
 
 A target you added with an OAuth client fails with an error parsing the client credentials response  
 Leave the target's scopes empty, and set the scopes on the External Client App instead. The same error can appear when a target with an OAuth client requests a new token on every tool call under load: see the warning in [Connect through an MCP server](real-time-data-integration-mcp.md).
@@ -281,7 +281,7 @@ A call fails with `ENTITY_IS_LOCKED`
 The record is in an approval process that locks it. The integration can't edit the record until the approval finishes. For who can edit a locked record, see your approval process's record editability setting in Salesforce.
 
 A call fails with `pattern validation failed`  
-Each record ID must be 15 or 18 letters and digits, and each object, flow and action name must be letters, digits and underscores. The gateway rejects any other value before it calls Salesforce, so a value can't reach another Salesforce resource. Pass the record ID or API name only.
+Each record ID must be 15 or 18 letters and digits, and each object, flow, and action name must be letters, digits, and underscores. The gateway rejects any other value before it calls Salesforce, so a value can't reach another Salesforce resource. Pass the record ID or API name only.
 
 ### Custom fields
 <a name="real-time-data-integration-troubleshoot-custom-fields"></a>
@@ -349,9 +349,9 @@ The External Tool block fails a call whose result is over 32 KB. For example, `d
 
 The console steps script offers a different Self service default  
 The script checks the assistant's current **Self service** default first, and offers:  
-+ The same AI agent's latest version, when the default is one of the stack's AI agents at an older version, as after an update, or at no version.
++ The same AI agent's latest published version, when the default is one of the stack's AI agents at an older version, as after an update, at no version, or at `$LATEST`.
 + The knowledge agent's latest version, when the default names an AI agent or a version that the assistant no longer has.
-+ **keep**, which changes nothing, when the default is another AI agent that the assistant still has.
++ **keep**, which changes nothing, when the default is another AI agent that the assistant still has, at no version, at one of its versions, or at its latest version, `$LATEST`.
 It refuses to set an AI agent that has no published version.
 
 The create or update fails at `AiAssistantAssociation`  
@@ -399,7 +399,7 @@ The integration user can't be deleted
 Deactivate the user in Setup, **Users**; the removal script does this.
 
 Test records stay in Salesforce after removal  
-Removing the integration doesn't delete records the guide created. Delete test accounts, cases and case comments in Salesforce. The test contacts stay in Connect Customer's contact records.
+Removing the integration doesn't delete records the guide created. Delete test accounts, cases, and case comments in Salesforce. The test contacts stay in Connect Customer's contact records.
 
 ## Messages agents might see
 <a name="real-time-data-integration-messages"></a>
@@ -425,9 +425,9 @@ These messages come from the Salesforce account and case guide. Guides you build
 | **Status not saved**, with **That status isn't one of this org's case statuses. Pick one from the list.** | In **Update case**, the picked status didn't match one of the org's case statuses that the guide read. | The agent picks a status from the list and chooses **Save** again. | 
 | **The case could not be loaded.** | The call for the case view failed, or the integration user cannot see the case. | Case sharing for the integration user, and the same checks as for **Could not load**. | 
 | **Check the phone in New customer: digits only, the 10-digit number with no spaces, dashes, brackets or \+1. The details you entered are kept.** | The phone isn't a 10-digit North American number. | Nothing: the agent corrects the phone and saves again. | 
-| **Enter the account name, first name and last name in New customer, with no { or @{ in any detail. The details you entered are kept.** | A detail holds `{` or `@{`, or the account name, the first name or the last name is only `-` or the word `null`. | Nothing: the agent corrects the details and saves again. | 
+| **Enter the account name, first name and last name in New customer, with no { or @{ in any detail. The details you entered are kept.** | A detail holds `{` or `@{`, or the account name, the first name, or the last name is only `-` or the word `null`. | Nothing: the agent corrects the details and saves again. | 
 | **Enter an email or a phone in New customer. The details you entered are kept.** | Both the email and the phone are empty. | Nothing: the agent enters one and saves again. | 
-| **Customer created**, with **The case wasn't created:** and Salesforce's reason | Salesforce refused the first case. The account and contact were created. | Salesforce's reason. The agent creates the case from the **Create case** form shown, or chooses **Back to the account**. | 
+| **Customer created**, with **The case wasn't created:** and Salesforce's reason | Salesforce refused the first case. The account and contact were created. | Salesforce's reason. The agent creates the case from the **Create case** form shown, which opens with the first case's subject and description as entered, or chooses **Back to the account**. | 
 | **The case may have been created. Check Recent cases before creating it again.** | The guide couldn't confirm the first case of **New customer**. | **Recent cases** on the new account, before creating the case again. | 
 | **Enter the first name and the last name. Open Add a contact and enter the details again.** | In **Add a contact**, a first or last name is only `-` or the word `null`. | Nothing: the agent enters the names again. | 
 | **Check the email address: it needs an @. Then open Add a contact and try again.** | In **Add a contact**, the email has no @. | Nothing: the agent corrects the email. | 

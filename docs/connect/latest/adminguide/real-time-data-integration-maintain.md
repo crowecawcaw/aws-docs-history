@@ -2,7 +2,7 @@
 
 # Manage the integration
 
-The stack's dashboard shows tool calls through its gateway, including targets you add: the 10 busiest tools, overall success and latency. Of its alarms, only **Tool calls failing** (`ToolCallsFailingAlarm`) covers added targets. 
+The stack's dashboard shows tool calls through its gateway, including targets you add: the 10 busiest tools, overall success, and latency. Of its alarms, only **Tool calls failing** (`ToolCallsFailingAlarm`) covers added targets. 
 
 ## Monitor the integration
 <a name="real-time-data-integration-monitor"></a>
@@ -11,13 +11,19 @@ Each stack creates a CloudWatch dashboard, named `{{stack-name}}-{{region}}-heal
 
 The following image shows the dashboard's Contacts and agent experience and System health widgets over six hours of test contacts.
 
-![The stack's health dashboard: a top line with the template version and a pointer to Upgrade the template; Contacts and agent experience, with chats, voice calls and account lookups, tool calls succeeding and tool-call latency; System health, with token refreshes, the consumer secret's age, the Salesforce API allowance left, tool calls per second, gateway errors, Salesforce time per tool, the daily allowance used and sign-ins per hour.](https://docs.aws.amazon.com/connect/latest/adminguide/images/ldi-health-dashboard.png)
+![The stack's health dashboard: a top line with the template version and a pointer to Upgrade the template; Contacts and agent experience, with chats, voice calls, and account lookups, tool calls succeeding, and tool-call latency; System health, with token refreshes, the consumer secret's age, the Salesforce API allowance left, tool calls per second, gateway errors, Salesforce time per tool, the daily allowance used, and sign-ins per hour.](https://docs.aws.amazon.com/connect/latest/adminguide/images/ldi-health-dashboard.png)
 
 
 The dashboard has three parts, from top to bottom:
-+ **Contacts and agent experience**: the chats and voice calls on the instance and the account lookups the guide made, as totals and per minute; **Tool calls succeeding (%)**; and the end-to-end tool-call latency (average, tm90, tm95 and tm99, the average of the fastest 90, 95 and 99 percent of calls).
-+ **System health**, for the gateway, Salesforce and the token refresh: **Salesforce token refreshes: succeeding (%) and sign-ins**, **Consumer secret: days since it last changed** and **Salesforce API allowance left (%)**, then tool calls per second for all tools and the 10 busiest, the gateway's errors as a share of tool calls, the time Salesforce takes for the 10 slowest tools, the daily allowance used, and Salesforce sign-ins per hour. A text panel says what to do when a tile reads low. The token refresh function reads the allowance every five minutes.
-+ **Alarms**: the stack's four alarms.
+
+Contacts and agent experience  
+The chats and voice calls on the instance and the account lookups the guide made, as totals and per minute; **Tool calls succeeding (%)**; and the end-to-end tool-call latency (average, tm90, tm95, and tm99, the average of the fastest 90, 95, and 99 percent of calls).
+
+System health  
+For the gateway, Salesforce, and the token refresh: **Salesforce token refreshes: succeeding (%) and sign-ins**, **Consumer secret: days since it last changed** and **Salesforce API allowance left (%)**, then tool calls per second for all tools and the 10 busiest, the gateway's errors as a share of tool calls, the time Salesforce takes for the 10 slowest tools, the daily allowance used, and Salesforce sign-ins per hour. A text panel says what to do when a tile reads low. The token refresh function reads the allowance every five minutes.
+
+Alarms  
+The stack's four alarms.
 
 Operations or targets you add appear without a change. If the allowance tile shows no data, check the token refresh function's log for `Salesforce API usage call failed`. To print the function's log group, expand this block, copy it, and paste it at the prompt; it asks for the Region and the stack name:
 
@@ -39,17 +45,24 @@ Operations or targets you add appear without a change. If the allowance tile sho
 ```
 
 Four alarms publish to the change-alert topic, the `ChangeAlertTopicArn` output. The topic also gets alerts for changes to other gateways and applications in the account and Region, so filter them before you send it to a pager.
-+ **Tool calls failing**: more than 5 percent of tool calls failed in three five-minute periods in a row, each with at least 20 calls. The guide reads the account view in one `composite` call, and a step of it that Salesforce refuses still counts as a successful call, so this alarm doesn't count a failed account read.
-+ **Salesforce API allowance**: the org has used more than 90 percent of its daily API allocation. For what happens when your org reaches its allocation, see [API Request Limits and Allocations](https://developer.salesforce.com/docs/platform/salesforce-app-limits-cheatsheet/guide/salesforce-app-limits-platform-api.html) in the Salesforce documentation.
-+ **Token refresh**: the token refresh failed in two five-minute periods in a row, so the stack can't sign in to Salesforce.
-+ **Run As user changed**: a token refresh got a token for a **Run As** user other than the one the last deployment recorded. Every tool call runs as that other user. What to do:
-  + If you didn't change the External Client App's **Run As** user, change it back in Salesforce.
-  + If you did, update the stack with **Optional: integration username (Run As user)** set to the new user's username. An update that changes a Salesforce setting records the new user. That update raises the alarm once more, because it records a different user, and the alarm then clears.
 
-  With the integration username set, the stack stores no token for the other user, and tool calls fail once the stored token expires.
+Tool calls failing  
+More than 5 percent of tool calls failed in three five-minute periods in a row, each with at least 20 calls. The guide reads the account view in one `composite` call, and a step of it that Salesforce refuses still counts as a successful call, so this alarm doesn't count a failed account read.
+
+Salesforce API allowance  
+The org has used more than 90 percent of its daily API allocation. For what happens when your org reaches its allocation, see [API Request Limits and Allocations](https://developer.salesforce.com/docs/platform/salesforce-app-limits-cheatsheet/guide/salesforce-app-limits-platform-api.html) on the Salesforce Developers website.
+
+Token refresh  
+The token refresh failed in two five-minute periods in a row, so the stack can't sign in to Salesforce.
+
+Run As user changed  
+A token refresh got a token for a **Run As** user other than the one the last deployment recorded. Every tool call runs as that other user. What to do:  
++ If you didn't change the External Client App's **Run As** user, change it back in Salesforce.
++ If you did, update the stack with **Optional: integration username (Run As user)** set to the new user's username. An update that changes a Salesforce setting records the new user. That update raises the alarm once more, because it records a different user, and the alarm then clears.
+With the integration username set, the stack stores no token for the other user, and tool calls fail once the stored token expires.
 
 **To subscribe to alerts**
-+ Subscribe a team email address to the topic. In the Amazon SNS console, open the topic from the `ChangeAlertTopicArn` output and choose **Create subscription**, **Email**. Or expand the block that follows, copy it, and paste it at the prompt; it asks for the Region, the stack name and the email address:
++ Subscribe a team email address to the topic. In the Amazon SNS console, open the topic from the `ChangeAlertTopicArn` output and choose **Create subscription**, **Email**. Or expand the block that follows, copy it, and paste it at the prompt; it asks for the Region, the stack name, and the email address:
 
 ### The script that subscribes an email address
 <a name="real-time-data-integration-code-script-that-subscribes-an-email-address"></a>
@@ -79,7 +92,28 @@ It prints `pending confirmation`.
 
 1. Run the command in the stack's `VerifyTrail` output. If it lists no trail, the stack sends no change alerts. See [CloudFormation template reference](real-time-data-integration-deployment.md).
 
-Each stack's dashboard, its four alarms and the token refresh function's custom metrics are CloudWatch resources; see [Amazon CloudWatch pricing](https://aws.amazon.com/cloudwatch/pricing/).
+Each stack's dashboard, its four alarms, and the token refresh function's custom metrics are CloudWatch resources; see [Amazon CloudWatch pricing](https://aws.amazon.com/cloudwatch/pricing/).
+
+## Change a stack parameter
+<a name="real-time-data-integration-change-parameter"></a>
+
+The console shows each parameter by its label, such as **Account view step module** for `AccountViewModuleArn`. The parameters that name a step module of your own are in the **Guide steps** group. With a step's field empty, the stack runs its own module for that step.
+
+**To change a stack parameter**
+
+1. Open the [AWS CloudFormation console](https://console.aws.amazon.com/cloudformation/), and on the navigation bar, choose the stack's Region.
+
+1. On the **Stacks** page, select the option button next to your stack, not one of its nested stacks, and choose **Update**.
+
+1. Select **Use existing template**, and choose **Next**.
+
+1. On **Specify stack details**, under **Parameters**, change the parameter's field, and choose **Next**.
+
+1. On **Configure stack options**, leave every option as it is. Under **Capabilities**, select each acknowledgment, and choose **Next**.
+
+1. Review the changes, and choose **Update stack**.
+
+1. Wait until the stack shows `UPDATE_COMPLETE`, which means the change is done. If it shows `UPDATE_ROLLBACK_COMPLETE`, the stack is back as it was, and its **Events** tab names the cause. Correct it, and update the stack again.
 
 ## Rotate the credentials
 <a name="real-time-data-integration-rotate"></a>
@@ -89,10 +123,10 @@ The stack keeps no copy of the Salesforce consumer secret. Its token refresh fun
 1. Create a new secret in your system, for example a new consumer secret on the Salesforce External Client App. Don't revoke the old secret until a test chat works with the new one.
 
 1. Store the new secret where the integration reads it:
-   + Salesforce, through the stack: put the new value in your Secrets Manager secret, under the same key, and then run the token refresh function so it gets a token with the new value at once. The function's name is the stack's `TokenRefreshFunctionName` output. Expand *The secret rotation script* after these steps, copy it, and paste it at the prompt. It asks for the Region, the stack name and the new consumer secret, reads the secret's ARN and the function's name from the stack, keeps the secret's other keys, and never puts the secret on screen or on the command line:
+   + Salesforce, through the stack: put the new value in your Secrets Manager secret, under the same key, and then run the token refresh function so it gets a token with the new value at once. The function's name is the stack's `TokenRefreshFunctionName` output. Expand *The secret rotation script* after these steps, copy it, and paste it at the prompt. It asks for the Region, the stack name, and the new consumer secret, reads the secret's ARN and the function's name from the stack, keeps the secret's other keys, and never puts the secret on screen or on the command line:
    + Another system with the client secret in AgentCore Identity: update its OAuth client, as the next step describes.
    + Another system with **Provide Client secret via Secrets Manager**: put the new value in that secret. Then, in the AgentCore Identity console, open the OAuth client, choose **Edit**, keep the same secret reference, and choose **Save**. Don't use the script in the next step for this client: it stores the secret in the OAuth client itself.
-   + Another system with an API key: update the API key in AgentCore Identity, and skip the next step. At the prompt, paste this block; it asks for the Region, the credential provider's name and the new key, which it doesn't show, and prints the provider's name when it's done. It needs `bedrock-agentcore:UpdateApiKeyCredentialProvider` on the provider, `arn:aws:bedrock-agentcore:{{region}}:{{account}}:token-vault/{{vault-id}}/apikeycredentialprovider/{{name}}`, and on its token vault, `arn:aws:bedrock-agentcore:{{region}}:{{account}}:token-vault/{{vault-id}}`, and `secretsmanager:PutSecretValue` on the secret AgentCore Identity keeps the key in:
+   + Another system with an API key: update the API key in AgentCore Identity, and skip the next step. At the prompt, paste this block; it asks for the Region, the credential provider's name, and the new key, which it doesn't show, and prints the provider's name when it's done. It needs `bedrock-agentcore:UpdateApiKeyCredentialProvider` on the provider, `arn:aws:bedrock-agentcore:{{region}}:{{account}}:token-vault/{{vault-id}}/apikeycredentialprovider/{{name}}`, and on its token vault, `arn:aws:bedrock-agentcore:{{region}}:{{account}}:token-vault/{{vault-id}}`, and `secretsmanager:PutSecretValue` on the secret AgentCore Identity keeps the key in:
 
      ```
      (
@@ -108,7 +142,7 @@ The stack keeps no copy of the Salesforce consumer secret. Its token refresh fun
      )
      ```
 
-1. For another system with its client secret in AgentCore Identity only: update its OAuth client with the AWS CLI. Skip this step for Salesforce. Expand *The script that updates the OAuth client's secret* after these steps, copy it, and paste it at the prompt. It asks for the Region, the OAuth client's name and the new client secret, keeps the client's discovery settings and client ID, and sends the new secret from a file that only you can read:
+1. For another system with its client secret in AgentCore Identity only: update its OAuth client with the AWS CLI. Skip this step for Salesforce. Expand *The script that updates the OAuth client's secret* after these steps, copy it, and paste it at the prompt. It asks for the Region, the OAuth client's name, and the new client secret, keeps the client's discovery settings and client ID, and sends the new secret from a file that only you can read:
 
 1. Start a test chat, or place a test call and choose **Search for the caller's number**, to confirm the guide still reads your records, and then revoke the old secret in your system. If the old secret might have leaked, also end the integration user's sessions in Salesforce, and then run the token refresh function immediately.
 
@@ -191,9 +225,9 @@ PY
 The update replaces the whole configuration; an update without the client secret removes the stored secret.
 
 The person who rotates needs:
-+ `bedrock-agentcore:GetTokenVault` on `token-vault/default`.
-+ `bedrock-agentcore:GetOauth2CredentialProvider` and `bedrock-agentcore:UpdateOauth2CredentialProvider` on `token-vault/default` and `token-vault/default/oauth2credentialprovider/{{oauth-client-name}}`.
-+ `secretsmanager:PutSecretValue` on the secret the gateway holds, `bedrock-agentcore-identity!default/oauth2/{{oauth-client-name}}-????????-??????`.
++ `bedrock-agentcore:GetTokenVault` on `token-vault/default`
++ `bedrock-agentcore:GetOauth2CredentialProvider` and `bedrock-agentcore:UpdateOauth2CredentialProvider` on `token-vault/default` and `token-vault/default/oauth2credentialprovider/{{oauth-client-name}}`
++ `secretsmanager:PutSecretValue` on the secret the gateway holds, `bedrock-agentcore-identity!default/oauth2/{{oauth-client-name}}-????????-??????`
 
 ## Stop the integration immediately
 <a name="real-time-data-integration-stop"></a>
@@ -221,7 +255,7 @@ Re-enable the credentials, or publish the inbound flows again, to resume.
 
 1. Delete the stack. The delete keeps a Connect assistant that the stack created; delete it in the console if no other flow uses it.
 
-1. Delete the consumer secret that you stored in Secrets Manager, and, if you created a staging bucket only for this stack, empty and delete it. Expand the block that follows, copy it, and paste it at the prompt; it asks for the Region, the secret's name or ARN and the bucket, which you can leave empty, then asks you to confirm; type **yes** to delete:
+1. Delete the consumer secret that you stored in Secrets Manager, and, if you created a staging bucket only for this stack, empty and delete it. Expand the block that follows, copy it, and paste it at the prompt; it asks for the Region, the secret's name or ARN, and the bucket, which you can leave empty, then asks you to confirm; type **yes** to delete:
 
 ### The script that deletes the secret and the bucket
 <a name="real-time-data-integration-code-script-that-deletes-the-secret-and-the-bucket"></a>
@@ -240,17 +274,17 @@ Re-enable the credentials, or publish the inbound flows again, to resume.
 )
 ```
 
-The script prints the date until which you can restore the secret; see [Delete an AWS Secrets Manager secret](https://docs.aws.amazon.com/secretsmanager/latest/userguide/manage_delete-restore-secret.html).
+The script prints the date until which you can restore the secret; see [Delete an AWS Secrets Manager secret](https://docs.aws.amazon.com/secretsmanager/latest/userguide/manage_delete-secret.html).
 
 **To remove the test agent**
-+ If you created the test agent with the test setup script in Step 1, run it again, as in [Create the test agent and its Modern layout](real-time-data-integration-instance.md#real-time-data-integration-instance-agent). Enter **remove** at the second prompt, accept the instance, enter or accept the username you used, and type **yes** to confirm. It deletes the workspace `rtdi-modern`, the test agent's user, the security profile `rtdi-test-agent`, the routing profile `rtdi-test-routing` and the queue `rtdi-test-queue`. It deletes only resources that it created.
++ If you created the test agent with the test setup script in Step 1, run it again, as in [Create the test agent and its Modern layout](real-time-data-integration-instance.md#real-time-data-integration-instance-agent). Enter **remove** at the second prompt, accept the instance, enter or accept the username you used, and type **yes** to confirm. It deletes the workspace `rtdi-modern`, the test agent's user, the security profile `rtdi-test-agent`, the routing profile `rtdi-test-routing`, and the queue `rtdi-test-queue`. It deletes only resources that it created.
 
   It is done when it prints `DONE`, after a `Deleted` or `Skipped` line for each resource. A `Failed` line means that resource is still there. If the script prints `NOT DONE` with a count, fix the error that the AWS CLI printed above each `Failed` line, and run the script with **remove** again. If you created the test agent in the admin website, delete those resources there.
 
 **To remove the Salesforce access**
 + In Salesforce, delete the External Client App in Setup: in **External Client App Manager**, open the app, and choose **Delete** in the menu next to **Disable**. Then delete the integration user's permission set assignment and, if no other stack's user has the permission set, the permission set, remove any permission set license assignment you gave the user, and deactivate the integration user.
 
-  The following removal script does all of this in one run, and changes nothing if any part fails. Run it the way you ran the setup script: in the Developer Console's **Execute Anonymous** window with **Debug Only** selected in the log, or by saving it as `integration-user-remove.apex` and running the block after it with the Salesforce CLI. Set `username`, `psName` and `permissionSetLicense` to the values you used in the setup script; the script removes only that permission set license assignment. It keeps the permission set if another user still has it. Set `deactivateUser` to `false` for a user you reused through `reuseExistingUser`, or one that other integrations use, so the user stays active:
+  The following removal script does all of this in one run, and changes nothing if any part fails. Run it the way you ran the setup script: in the Developer Console's **Execute Anonymous** window with **Debug Only** selected in the log, or by saving it as `integration-user-remove.apex` and running the block after it with the Salesforce CLI. Set `username`, `psName`, and `permissionSetLicense` to the values you used in the setup script; the script removes only that permission set license assignment. It keeps the permission set if another user still has it. Set `deactivateUser` to `false` for a user you reused through `reuseExistingUser`, or one that other integrations use, so the user stays active:
 
 ### The removal script
 <a name="real-time-data-integration-code-removal-script"></a>
@@ -329,7 +363,7 @@ With the Salesforce CLI, run this block in the folder where you saved it:
 
 It ends with `DONE`, after one line for each change. If it prints `STOPPED: nothing was changed`, the message names what Salesforce refused.
 
-Also delete the test accounts, contacts, cases and case comments you created while testing.
+Also delete the test accounts, contacts, cases, and case comments you created while testing.
 
 **To remove a system you added**
 

@@ -8,7 +8,7 @@ This topic defines the flow block for resuming a task or email contact from a pa
 <a name="resume-contact-description"></a>
 + Resumes a task or email contact from a paused state. This lets agents free up an active slot to receive more critical contacts. For example, a contact might be stalled because of a missing approval or because it is waiting on external input.
 + For more information how pausing and resuming tasks works in Connect Customer, see [Pause and resume tasks in Connect Customer Tasks](concepts-pause-and-resume-tasks.md). 
-+ For more information about how pausing and resuming emails works in Connect Customer, see [Pause and resume emails in Connect Customer](concepts-pause-and-resume-emails.md). 
++ For more information about how pausing and resuming emails works in Connect Customer, see [Pausing and resuming emails in Connect Customer](concepts-pause-and-resume-emails.md). 
 
 ## Supported channels
 <a name="resume-contact-channels"></a>

@@ -16,4 +16,5 @@ Use flow blocks to design customer journeys in the Connect Customer Flow Designe
 | [Wait](journey-flow-block-wait.md) | Waits for a specified period of time and optionally for specified events. | 
 | [Custom action](journey-flow-block-custom-action.md) | Invokes an Lambda function and uses returned data in the flow. | 
 | [Customer profiles](journey-flow-block-customer-profiles.md) | Checks segment membership or attributes from Connect Customer Customer Profiles. | 
+| [Set logging behavior](set-logging-behavior.md) | Turns flow logs on or off for the blocks that run after it. For more information, see [Flow logs for outbound campaigns and journeys](contact-flow-logs.md#campaign-flow-logs). | 
 | [End flow](journey-flow-block-end-flow.md) | Ends the current journey flow. | 

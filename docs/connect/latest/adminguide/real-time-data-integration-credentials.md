@@ -5,13 +5,13 @@
 In this step, a Salesforce administrator creates an integration user that only this integration uses, gives it access, and creates an External Client App that runs as that user. Every call the gateway makes runs as the app's **Run As** user, so the integration user's name in **Created By** and **Last Modified By** identifies the integration's changes.
 
 The setup script grants the integration user these permissions by default:
-+ Read, create and edit on Case, Account and Contact, with read on every field of the three objects and edit on every field that can be edited. Your Salesforce administrator decides which fields the integration user can read and edit.
++ Read, create, and edit on Case, Account, and Contact, with read on every field of the three objects and edit on every field that can be edited. Your Salesforce administrator decides which fields the integration user can read and edit.
 + Delete on Case, which lets a guide you build delete cases with `deleteCase`.
 + Run Flows, which lets guides and flow modules you build start active autolaunched Salesforce flows with `runFlow`. The sample guide starts no Salesforce flow.
 + API Enabled and API Only User: the user calls the Salesforce APIs and can't sign in to the Salesforce user interface.
 + Access Activities, which the setup script grants and checks.
 
-Your Salesforce administrator chooses the user's profile, its license and any permission set license. Record access comes from your org's sharing settings, so make sure that the integration user can see the accounts, contacts and cases that agents work with.
+Your Salesforce administrator chooses the user's profile, its license, and any permission set license. Record access comes from your org's sharing settings, so make sure that the integration user can see the accounts, contacts, and cases that agents work with.
 
 ## Create the integration user and its access
 <a name="real-time-data-integration-credentials-salesforce"></a>
@@ -275,7 +275,7 @@ The user is ready when the last line is `DONE: every permission passed`.
 ------
 #### [ Salesforce CLI ]
 
-1. On your own computer, in bash (on macOS, type **bash** first), with the [Salesforce CLI](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_install_cli.htm) installed, sign in to your org as a System Administrator. The block asks for your My Domain URL, from Setup, **My Domain**:
+1. Install the Salesforce CLI on your own computer; see [Install Salesforce CLI](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_install_cli.htm) on the Salesforce Developers website. Then, in bash (on macOS, type **bash** first), sign in to your org as a System Administrator. The block asks for your My Domain URL, from Setup, **My Domain**:
 
    ```
    (
@@ -309,7 +309,14 @@ The user is ready when the last line is `DONE: every permission passed`.
 ------
 #### [ Setup by hand (no Apex) ]
 
-Use Setup only if your org doesn't let you run anonymous Apex. These procedures create the same user and permission set as the script, but don't print PASS or FAIL.
+Use Setup only if your org doesn't let you run anonymous Apex. The procedures in [Create the integration user in Setup](#real-time-data-integration-user-setup-user) and [Create and assign the permission set in Setup](#real-time-data-integration-user-setup-permissions) create the same user and permission set as the script, but don't print PASS or FAIL.
+
+------
+
+If the script ends with any other line, see [What the setup script does and prints](real-time-data-integration-troubleshoot.md#real-time-data-integration-troubleshoot-script).
+
+### Create the integration user in Setup
+<a name="real-time-data-integration-user-setup-user"></a>
 
 **To create the integration user in Setup**
 
@@ -317,31 +324,28 @@ Use Setup only if your org doesn't let you run anonymous Apex. These procedures 
 
 1. Choose the **User License** and the **Profile** you chose for the integration user.
 
-1. Enter a last name, an email and a username, clear **Generate new password and notify user immediately**, and choose **Save**.
+1. Enter a last name, an email, and a username, clear **Generate new password and notify user immediately**, and choose **Save**.
 
-**To grant access in Setup**
+### Create and assign the permission set in Setup
+<a name="real-time-data-integration-user-setup-permissions"></a>
+
+**To create and assign the permission set in Setup**
 
 1. In **Setup**, open **Permission Sets**, and choose **New**.
 
 1. Enter the label **Connect real-time data integration** and the API name **Connect\_Real\_Time\_Data\_Integration**, the name the script uses (if another stack already uses that permission set, choose another name), leave **License** as **--None--**, and choose **Save**.
 
-1. Choose **System Permissions**, **Edit**, select **API Enabled**, **API Only User**, **Run Flows** and **Access Activities**, and choose **Save**.
+1. Choose **System Permissions**, **Edit**, select **API Enabled**, **API Only User**, **Run Flows**, and **Access Activities**, and choose **Save**.
 
-1. Choose **Object Settings**, **Cases**, **Edit**. Select **Read**, **Create**, **Edit** and **Delete**, select **Read Access** and **Edit Access** for every field, and choose **Save**.
+1. In the permission set, choose **Object Settings**, **Cases**, **Edit**. Select **Read**, **Create**, **Edit**, and **Delete**, select **Read Access** and **Edit Access** for every field, and choose **Save**.
 
-1. Do the same for **Accounts** and **Contacts**, with **Read**, **Create** and **Edit**, and no **Delete**.
-
-1. Do the same for each custom object your guides use, with the access they need, and with **Read** and **Create** for each Platform Event they publish.
+1. Do the same for **Accounts** and **Contacts**, with **Read**, **Create**, and **Edit**, and no **Delete**. Do the same for each custom object your guides use, with the access they need, and with **Read** and **Create** for each Platform Event they publish.
 
 1. If guides call invocable Apex with `runApexAction`, choose **Apex Class Access**, **Edit**, add those classes, and choose **Save**.
 
 1. Choose **Manage Assignments**, **Add Assignment**, select the integration user, and choose **Assign**. If this fails with `The user license doesn't allow the permission`, see [Salesforce user and access](real-time-data-integration-troubleshoot.md#real-time-data-integration-troubleshoot-user).
 
 The user is ready when the permission set's **Assigned Users** lists the integration user.
-
-------
-
-If the script ends with any other line, see [What the setup script does and prints](real-time-data-integration-troubleshoot.md#real-time-data-integration-troubleshoot-script).
 
 ## Create the External Client App
 <a name="real-time-data-integration-credentials-app"></a>
@@ -365,7 +369,7 @@ If the script ends with any other line, see [What the setup script does and prin
 ## Check that the app issues tokens as the integration user
 <a name="real-time-data-integration-credentials-check"></a>
 
-Expand the token check script, copy it, paste it at the prompt, and press Enter. It asks for the My Domain URL, the consumer key and the consumer secret, and prints the user the app runs as.
+Expand the token check script, copy it, paste it at the prompt, and press Enter. It asks for the My Domain URL, the consumer key, and the consumer secret, and prints the user the app runs as.
 
 ### The token check script
 <a name="real-time-data-integration-code-token-check-script"></a>

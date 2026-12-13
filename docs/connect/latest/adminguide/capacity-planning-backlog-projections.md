@@ -121,12 +121,16 @@ You download and upload starting backlog projections on the **Import Data** tab.
 
    1. **Starting backlog projections (overrides)**: Your current overrides.
 
-   The following image shows the **Download data** menu with the starting backlog projection options.  
-![Download data options for starting backlog projections: system, merged system and overrides, and overrides only.](https://docs.aws.amazon.com/connect/latest/adminguide/images/wfm-capacity-planning-backlog-download.png)
+   The following image shows the **Download data** menu with the starting backlog projection options.
+
+   The following image shows the Download data menu on the Import Data tab. The menu lists Hiring shrinkage and FTE, Scheduling shrinkage and headcount, Starting backlog projections (merged system and overrides), Starting backlog projections (overrides), and Starting backlog projections (system).  
+![Download data menu with a backlog option highlighted.](https://docs.aws.amazon.com/connect/latest/adminguide/images/wfm-capacity-planning-backlog-download.png)
 
 1. To override projections, enter your values in a .csv file, using the columns described in [Starting backlog projection file format](#backlog-projections-file-format). Choose **Upload data**, **Starting backlog projections**, and then upload the file.
 
-   The following image shows the **Upload data** menu with the **Starting backlog projections** option.  
-![Upload data option for Starting backlog projections.](https://docs.aws.amazon.com/connect/latest/adminguide/images/wfm-capacity-planning-backlog-upload.png)
+   The following image shows the **Upload data** menu with the **Starting backlog projections** option.
+
+   The following image shows the Upload data menu on the Import Data tab. The menu lists Hiring shrinkage and FTE, Scheduling shrinkage and headcount, and Starting backlog projections.  
+![Upload data menu with the backlog option highlighted.](https://docs.aws.amazon.com/connect/latest/adminguide/images/wfm-capacity-planning-backlog-upload.png)
 
    Each upload merges with your existing overrides at the weekday, queue, and channel level. For more information, see [How overrides work](#how-backlog-overrides-work).

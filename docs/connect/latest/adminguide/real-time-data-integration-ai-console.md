@@ -123,22 +123,28 @@ If it prints an error, see [Self-service and the Connect assistant](real-time-da
         # Offer the same AI agent's latest version, so Enter keeps the admin's choice of agent.
         if [[ "$current_id" == "$knowledge_id" ]]; then mine=Knowledge offer=knowledge; else mine=Account offer=account; fi
         newest=$(latest "$mine")
-        if [[ -z "$current_version" || "$newest" == None || "$current_version" != "$newest" ]]; then
+        if [[ "$current_version" == "\$LATEST" ]]; then
+          echo "That is $(output "${mine}AgentName") at its latest version (\$LATEST). This script associates its published"
+          echo "version ${newest/None/none} with the security profile, so it offers that version."
+        elif [[ -z "$current_version" || "$newest" == None || "$current_version" != "$newest" ]]; then
           echo "That is $(output "${mine}AgentName") version ${current_version:-none}, but its latest version is ${newest/None/none}:"
           echo "self-service contacts don't get this update's AI agent until the default names the latest version."
         fi ;;
       *) offer=keep
-         # Another AI agent: check that it and its version still exist; if not, offer the knowledge agent
+         # Another AI agent: check that it and its version still exist; if not, offer the knowledge agent. A default that
+         # names its latest version, $LATEST, needs only the AI agent: $LATEST has no version number to look up.
          if ! aws qconnect get-ai-agent --region "$region" --assistant-id "$assistant_id" --ai-agent-id "$current_id" \
              > /dev/null 2>&1; then
            echo "That AI agent no longer exists on the assistant."
            offer=knowledge
-         elif [[ -n "$current_version" && $(aws qconnect list-ai-agent-versions --region "$region" --assistant-id "$assistant_id" \
+         elif [[ -n "$current_version" && "$current_version" != "\$LATEST" \
+             && $(aws qconnect list-ai-agent-versions --region "$region" --assistant-id "$assistant_id" \
              --ai-agent-id "$current_id" --query "length(aiAgentVersionSummaries[?versionNumber==\`$current_version\`])" \
              --output text 2> /dev/null || echo 0) == 0 ]]; then
            echo "That AI agent has no version $current_version on the assistant."
            offer=knowledge
          else
+           [[ "$current_version" != "\$LATEST" ]] || echo "The default uses that AI agent's latest version (\$LATEST)."
            echo "That AI agent is not one of this stack's. Setting knowledge or account moves every self-service flow"
            echo "on this assistant, your own included, to that AI agent. Type keep to leave it as it is."
          fi ;;

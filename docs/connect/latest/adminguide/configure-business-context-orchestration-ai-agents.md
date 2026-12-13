@@ -193,7 +193,7 @@ The number of requests is not fixed. It depends on the case layout, number of fi
 | Customer Profiles | [ListAccountIntegrations](https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-customer-profiles_ListAccountIntegrations.html) | Gets the Customer Profiles domain associated with the Connect Customer instance. | 
 | Customer Profiles | [ListProfileObjects](https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-customer-profiles_ListProfileObjects.html) | Gets the standard case and order objects available for the associated profile. | 
 | Customer Profiles | [SearchProfiles](https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-customer-profiles_SearchProfiles.html) | Gets profile information or standard profile objects. | 
-| Customer Profiles | BatchGetPredictiveIntentForProfile | Gets or infers predictive intents for the profile. | 
+| Customer Profiles | [BatchGetIntentForProfile](https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-customer-profiles_BatchGetIntentForProfile.html) | Gets or infers predictive intents for the profile. | 
 
 Context retrieval makes one request to each API except `ListProfileObjects`, which can be called multiple times depending on the objects available for the domain.
 

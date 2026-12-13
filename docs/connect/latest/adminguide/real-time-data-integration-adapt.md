@@ -2,7 +2,7 @@
 
 # Customize the guide
 
-The stack's views are customer-managed views. You edit them in the UI builder: standard components, such as the account's **Account phone** and **Billing city** fields, take a dynamic value, and the Customer information heading, the Recent cases rows and the Contacts rows are template string components, which you change by editing their expressions. Common changes, and where each is made:
+The stack's views are customer-managed views. You edit them in the UI builder: standard components, such as the account's **Account phone** and **Billing city** fields, take a dynamic value, and the Customer information heading, the Recent cases rows, and the Contacts rows are template string components, which you change by editing their expressions. Common changes, and where each is made:
 
 
 **Changes to the account and case guide**  
@@ -10,33 +10,73 @@ The stack's views are customer-managed views. You edit them in the UI builder: s
 | To | Change | 
 | --- | --- | 
 | Rearrange the screen, or show a field the guide already reads but doesn't show, such as the account's owner or a recent case's owner (`Owner.Name`) | The view only, in the UI builder or with the Connect assistant. See [Build views with the UI builder](no-code-ui-builder.md) and [Use the Connect assistant in the UI builder](connect-assistant-ui-builder.md). | 
-| Show another field or record, including fields of your custom objects | In your copy of the guide flow, add an External Tool block before the view's **Show view** block that calls `getRecord` with the object's API name, the record ID and a `fields` list, copy the values you need into contact attributes, and pass them to the view under a key of your own in the **Show view** block; then show them in your copy of the view. See [Example: add your own Salesforce operations](real-time-data-integration-salesforce.md). | 
-| Write a Task, a custom object or a custom field | Call the target's `createRecord` or `updateRecord` operation with the object's API name, such as `Task` or `Shipment__c`, and the fields to write; see [Example: add your own Salesforce operations](real-time-data-integration-salesforce.md). | 
+| Show another field or record, including fields of your custom objects | In your copy of the step module that shows the view, add an External Tool block before the view's **Show view** block that calls `getRecord` with the object's API name, the record ID, and a `fields` list, copy the values you need into flow attributes, and pass them to the view under a key of your own in the **Show view** block; then show them in your copy of the view. See [Example: add your own Salesforce operations](real-time-data-integration-salesforce.md). | 
+| Write a Task, a custom object, or a custom field | Call the target's `createRecord` or `updateRecord` operation with the object's API name, such as `Task` or `Shipment__c`, and the fields to write; see [Example: add your own Salesforce operations](real-time-data-integration-salesforce.md). | 
 | Add an operation the Salesforce target doesn't have | Add an OpenAPI or AWS Lambda target that describes it; see [Connect another system with an API](real-time-data-integration-rest.md). | 
-| Add another system, such as orders | Add a target for it to the same gateway, and call it from the guide flow. | 
+| Add another system, such as orders | Add a target for it to the same gateway, and call it from your copy of the step module whose screen shows its data. | 
 | Use other case statuses | Your org's Case Status picklist. The guide reads the API names of the first 10 statuses, in sort order, and Update case offers those 10. | 
 | Show a different guide per queue or customer type | Your inbound flow: branch with a **Check contact attributes** block before the **Set event flow** block. | 
 
 The guide's tool calls work within these limits:
 + Each call is synchronous, with an 8-second limit.
 + A result over 32 KB takes the block's error branch.
-+ Each call replaces the previous call's result, so copy any value you need later into a contact attribute.
++ Each call replaces the previous call's result, so copy any value you need later into a flow attribute, or into a persisted flow attribute if another step needs it. Connect Customer stores a contact attribute on the contact record, so keep record IDs there and nothing else.
 
-For time limits, asynchronous calls and retries, see [Flow block in Connect Customer: External Tool](external-tool.md). For writes you add, use an operation that is safe to repeat, such as an upsert by external ID.
+For time limits, asynchronous calls, and retries, see [Flow block in Connect Customer: External Tool](external-tool.md). For writes you add, use an operation that is safe to repeat, such as an upsert by external ID.
 
-The stack creates the guide's views and flows. An update that changes one of the stack's views or flows writes it from the template, which discards changes made to it in the Connect Customer console, in the UI builder or with the Connect assistant. Any 1.x update can change any of them, so make your changes on copies under your own names.
+Make your changes on copies under your own names. The stack creates the guide's views, flows, and flow modules, and any 1.x update can change any of them; an update that changes one writes it from the template, which discards changes made to it in the Connect Customer admin website, in the UI builder, or with the Connect assistant.
+
+The guide flow sets up the contact, runs the guide's steps, and shows the guide's error screen. Each step of the guide is a flow module that shows its own views, so to show your copy of a view, you copy the step module that shows it and name your copy in that step's template parameter.
+
+When you set a step's parameter to your module, the guide flow runs your module for that step on every contact it takes. The steps and their parameters are in [Replace a step of the guide with your own module](#real-time-data-integration-steps).
 
 **To customize the guide on a copy**
 
-1. Copy each view you change. To change the account view, copy both `{{stack-name}}-view-main` and `{{stack-name}}-view-main-batched` and make the matching change in both, because the guide shows the second one after **Create case**, after **New customer** creates a first case, and after a **Save** in Edit customer or Edit contact. The batched view reads the same data at different positions; the table of the batched view's paths shows each one. Expand *The view copy script*, which follows these steps, copy it, and paste it at the prompt in your instance's Region. It asks for the instance's Region, the instance alias, the stack's view, such as **connect-sf-real-time-view-main**, and a name for the copy, then creates the copy as a published view and prints its ARN.
+1. Copy each view you change. To change the account view, copy both `{{stack-name}}-view-main` and `{{stack-name}}-view-main-batched` and make the matching change in both, because the guide shows the second one after **Create case**, after **New customer** creates a first case, and after a **Save** in Edit customer or Edit contact. The batched view reads the same data at different positions; the table of the batched view's paths shows each one. Expand *The view copy script*, which follows this procedure, copy it, and paste it at the prompt in your instance's Region. It asks for the instance's Region, the instance alias, the stack's view, such as **connect-sf-real-time-view-main**, and a name for the copy, then creates the copy as a published view and prints its ARN.
 
-1. Copy the guide flow, the stack's flow whose name ends in `-account-360-guide`: create a flow of the same type under your own name, and copy every block of the stack's guide flow into it; see [Copy and paste flows in Connect Customer](copy-paste-contact-flows.md).
+1. In the Connect Customer admin website, create a flow module under your own name, for your copy of the step module that shows the view. The table in [Replace a step of the guide with your own module](#real-time-data-integration-steps) lists which step shows each view. Give the module the step's input, output fields, and branches: the required string input `entry`, the string output fields `next` and `entry`, and the branches `Next` and `Error`.
 
-1. In your copy of the guide flow, open each **Show view** block that shows a view you copied, choose your copy of the view, and publish the flow.
+   Leave external invocation off: a module that shows views can't be a tool for an AI agent, and it works only in a flow that runs as a guide.
 
-1. In your inbound flow, and in any flow that hands contacts to agents after the stack's AI self-service flow, set the **Default flow for Agent UI** event to your copy of the guide flow, and publish it. The stack's inbound flow and AI self-service flow keep setting it to the stack's guide flow, so contacts routed through them show the stack's guide.
+1. Copy every block of the stack's step module, such as `{{stack-name}}-account-360-step-account-view`, into your module. For instructions, see [Copy and paste flows in Connect Customer](copy-paste-contact-flows.md).
+
+1. In your copy of the step module, open each **Show view** block that shows a view you copied, and choose your copy of the view.
+
+1. Publish the module, create a version of it, and create an alias of it.
+
+1. Find your module's alias ARN, which is the module's ARN followed by a colon and the alias ID. To list the module's alias IDs, copy the following command, replace {{instance-id}} and {{module-id}} with your instance's ID and your module's ID, and run it at the prompt in your instance's Region:
+
+   ```
+   aws connect list-contact-flow-module-aliases --instance-id {{instance-id}} \
+       --contact-flow-module-id {{module-id}} \
+       --query "ContactFlowModuleAliasSummaryList[].[AliasName,AliasId]" --output text
+   ```
+
+   Then set the step's parameter, such as `AccountViewModuleArn`, to the alias ARN with a stack update; see [Change a stack parameter](real-time-data-integration-maintain.md#real-time-data-integration-change-parameter).
 
 1. Make your changes to your copies, in the UI builder or with the Connect assistant, as the following procedures describe, and test them with a test chat or a test call.
+
+The Find the customer step, not the Account view step, shows the account view right after **New customer**, and the account view and edit forms after an edit that the agent started there. To show your copies of the account view and edit views there too, copy the Find the customer step module in the same way, and set `FindCustomerModuleArn`.
+
+**Example: your own case view**
+
+To show a case view of your own, for example with the case's owner on it, change the Case view step:
+
+1. Copy `{{stack-name}}-view-case-view` with the view copy script, and add the field in your copy in the UI builder. If the case view's data doesn't hold the field yet, add it as in the table above.
+
+1. Create a flow module of your own with the step's input, output fields, and branches, and copy every block of `{{stack-name}}-account-360-step-case-view` into it.
+
+1. In your copy, open the **Show view** block that shows `{{stack-name}}-view-case-view` and choose your copy of the view. Leave the block that shows `{{stack-name}}-view-case-error` as it is, unless you copied that view too.
+
+1. Publish the module.
+
+1. Create a version of the module.
+
+1. Create an alias of the module.
+
+1. Set `CaseViewModuleArn` to the module's alias ARN with a stack update, as in the procedure to customize the guide on a copy.
+
+The guide then opens your case view wherever it opens a case: from the account view, from a search, and when the contact arrives with a case. Your copy keeps the step's working values in flow attributes and persisted flow attributes, as the stack's module does. The names of these attributes can change in any version. After an upgrade, copy the stack's Case view module again and repeat your change.
 
 ## The view copy script
 <a name="real-time-data-integration-code-view-copy-script"></a>
@@ -61,9 +101,9 @@ The stack creates the guide's views and flows. An update that changes one of the
 )
 ```
 
-Your copies still call the stack's flow modules by their `v1` aliases, so a stack update can change what your copies do, and deleting the stack breaks them. To keep behavior of your own, call modules you build, as in [Extend the guide with flow modules](real-time-data-integration-modules.md).
+Your copy of a step module still calls the stack's other flow modules by their `v1` aliases, so a stack update can change what your copy does, and deleting the stack breaks it. To keep behavior of your own, call modules you build, as in [Extend the guide with flow modules](real-time-data-integration-modules.md).
 
-Each view reads the data that the guide flow's **Show view** block passes to it, under short keys. A dynamic field in the UI builder refers to a value by its path under the key. In the stack's account view, Customer information is a loop over `$.R.compositeResponse[0].body.records`, and each field inside it uses a path relative to the record, such as `/.Phone`. The following table lists the keys of the main view, `{{stack-name}}-view-main`.
+Each view reads the data that its step module's **Show view** block passes to it, under short keys. A dynamic field in the UI builder refers to a value by its path under the key. In the stack's account view, Customer information is a loop over `$.R.compositeResponse[0].body.records`, and each field inside it uses a path relative to the record, such as `/.Phone`. The following table lists the keys of the main view, `{{stack-name}}-view-main`.
 
 The guide shows the same account view from a second view, `{{stack-name}}-view-main-batched`, after **Create case**, after **New customer** creates a first case, and after a **Save** in Edit customer or Edit contact. It has the same keys, but its `R` is the Composite response of the write, so the same data sits at different positions:
 
@@ -87,12 +127,12 @@ The main view's keys:
 
 | Key | What it holds | Example path | 
 | --- | --- | --- | 
-| `R` | The Read the account module's result, in `compositeResponse`: `[0]` the account with up to six of its other cases, open cases first and then the newest, and its five newest contacts; `[1]` the case in the `foundCase` attribute; `[2]` the org's first 10 case statuses by sort order; and `[3]` the account's open and closed case counts | `$.R.compositeResponse[0].body.records[0].Name`, the account's name | 
+| `R` | The Read the account module's result, in `compositeResponse`:<br />+ `[0]`, the account with up to six of its other cases and its five newest contacts. Open cases come first, and then the newest.<br />+ `[1]`, the case in `foundCase`, which the module reads from the contact's persisted flow attributes, or its contact attributes.<br />+ `[2]`, the org's first 10 case statuses by sort order.<br />+ `[3]`, the account's open and closed case counts. | `$.R.compositeResponse[0].body.records[0].Name`, the account's name | 
 | `U` | Fixed values that the stack's guide sets on the account view: `Case` and `Kind` are `none`, `Status` and `Number` are empty, and `Comment` is `no`. The result of an Update case **Save** is in the case view's `U`. | `$.U.Kind`, which is `none` | 
 | `NC` | The number of the case the agent just created, or `-` | `$.NC` | 
 | `N` | The search note to show (`Note` and `Text`), and whether the search card opens expanded (`SO`) or collapsed (`SC`) | `$.N.Note`, such as `nocase` | 
 | `FV` | Where the account came from: `contact` for the contact's attributes, otherwise a search | `$.FV` | 
-| `SW` | How the account was found, for the banner: `From`, the number of matches `N`, the search `By`, the value `V` and the matched contact's ID `C` | `$.SW.By`, such as `CaseNumber` | 
+| `SW` | How the account was found, for the banner: `From`, the number of matches `N`, the search `By`, the value `V`, and the matched contact's ID `C` | `$.SW.By`, such as `CaseNumber` | 
 | `IC` | The status icons, as images | `$.IC.positive` | 
 
 The case view's keys:
@@ -102,9 +142,9 @@ The case view's keys:
 
 | Key | What it holds | Example path | 
 | --- | --- | --- | 
-| `R` | The Read a case module's result, in `records`: the case's fields, its contact's name, email and phone, its account's details, and its four newest comments, four newest emails and six newest files, one more of each than the case view shows, so that it can show **(3\+)** or **(5\+)**; a trimmed read has no description and none of these lists | `$.R.records[0].CaseNumber` | 
+| `R` | The Read a case module's result, in `records`: the case's fields, its contact's name, email, and phone, its account's details, and its four newest comments, four newest emails, and six newest files, one more of each than the case view shows, so that it can show **(3\+)** or **(5\+)**; a trimmed read has no description and none of these lists | `$.R.records[0].CaseNumber` | 
 | `T` | Whether the read was trimmed (`Trimmed`) or full (`Full`), and whether Update case is offered (`CanUpdate`) | `$.T.CanUpdate` | 
-| `U` | The result of the last Save: `Nothing`, `Refused`, `Kind`, `Status`, `Number` and `Comment` | `$.U.Status` | 
+| `U` | The result of the last Save: `Nothing`, `Refused`, `Kind`, `Status`, `Number`, and `Comment` | `$.U.Status` | 
 | `W` | `Result`, which the stack's guide sets to `none` | `$.W.Result` | 
 | `V` | Why this case is shown (`Why`), such as `contact` or `search` | `$.V.Why` | 
 | `S` | The org's case statuses for the status list, `V0` to `V9`, and which of them to show, `Show1` to `Show10` | `$.S.V0` | 
@@ -129,7 +169,7 @@ The possible matches view reads these keys:
 
 | Key | What it holds | Example path | 
 | --- | --- | --- | 
-| `M` | The matches, in `records`, or in `searchRecords` for a name, phone or email search: the Find the customer module's result, or the guide's read of the accounts the Find the record module returned | `$.M.records` | 
+| `M` | The matches, in `records`, or in `searchRecords` for a name, phone, or email search: the Find the customer module's result, or the guide's read of the accounts the Find the record module returned | `$.M.records` | 
 | `Q` | The value the agent searched for | `$.Q` | 
 | `RV` | `yes` when the stack uses your own Find the record module, otherwise `no` | `$.RV` | 
 
@@ -141,10 +181,10 @@ The All cases view reads these keys:
 | Key | What it holds | Example path | 
 | --- | --- | --- | 
 | `R` | The List cases module's result, in `compositeResponse`: `[0]` a page of up to ten cases, open cases first and then the newest; `[1]` the account's open and closed case counts | `$.R.compositeResponse[0].body.records[0].CaseNumber` | 
-| `LO` | The number of cases before this page, from the `listOffset` attribute | `$.LO` | 
+| `LO` | The number of cases before this page, from the step's `listOffset` flow attribute | `$.LO` | 
 | `IC` | The status icons, as images | `$.IC.positive` | 
 
-The edit views are **Edit customer**, **Edit contact** and the kept view, which shows a refused save again with the values the agent entered. They read these keys:
+The edit views are **Edit customer**, **Edit contact**, and the kept view, which shows a refused save again with the values the agent entered. They read these keys:
 
 
 **Data keys of the edit views**  
@@ -154,7 +194,7 @@ The edit views are **Edit customer**, **Edit contact** and the kept view, which 
 | `R` | In **Edit customer** and **Edit contact**: the Read the account module's result, as in the main view. **Edit customer**'s boxes read the account with paths relative to the record, such as `/.Name` and `/.LastModifiedDate` | `$.R.compositeResponse[0].body.records[0].Contacts.records[0].LastName` | 
 | `S` | In **Edit contact**: which Contacts row the screen edits, `Show0` to `Show4`. In the kept view: whether it edits the account (`A`) or a contact (`C`) | `$.S.Show0` | 
 | `NR` | In the kept view: the Update a record module's result, with its `reason` or Salesforce's message | `$.NR.compositeResponse[0].body[0].message` | 
-| `K` | In the kept view: the values the agent entered, `Name`, `Phone`, `BillingCity`, `FirstName`, `LastName` and `Email`, with the record's ID (`Id`), its name when the screen opened (`RecName`) and its last modified date as read (`At`) | `$.K.LastName` | 
+| `K` | In the kept view: the values the agent entered, `Name`, `Phone`, `BillingCity`, `FirstName`, `LastName`, and `Email`, with the record's ID (`Id`), its name when the screen opened (`RecName`), and its last modified date as read (`At`) | `$.K.LastName` | 
 
 ## Edit a view in the UI builder
 <a name="real-time-data-integration-views-builder"></a>
@@ -165,7 +205,7 @@ The edit views are **Edit customer**, **Edit contact** and the kept view, which 
 
 1. Change the layout on the canvas. To show a value from your system, select a component, and on the **Properties** tab choose the dynamic icon (the lightning bolt) to fill it at runtime. See [Build views with the UI builder](no-code-ui-builder.md).
 
-1. Choose **Save**, and then **Publish**. Only published versions appear in the **Show view** block. The stack's guide flow names each view without a version, so it shows the latest published version. If your copy of the guide flow names a view version, choose the new version in its **Show view** block and publish the flow.
+1. Choose **Save**, and then **Publish**. Only published versions appear in the **Show view** block. The stack's step modules name each view without a version, so they show the latest published version. If your copy of a step module names a view version, choose the new version in its **Show view** block, publish the module, and point its alias at a new version.
 
 1. Check the view with a test chat or a test call; see [Test the guide with the inbound flow](real-time-data-integration-start.md#real-time-data-integration-test-chat).
 
@@ -180,6 +220,76 @@ You need the **Channels and flows - Views** and **AI agent designer - AI agents*
 
 1. Describe the change, for example **Show each open case's priority on its card**.
 
-1. Review the change on the canvas, and check that each dynamic field refers to a key that the guide flow's **Show view** block passes, from the data key tables in [Customize the guide](real-time-data-integration-adapt.md).
+1. Review the change on the canvas, and check that each dynamic field refers to a key that the step module's **Show view** block passes, from the data key tables in [Customize the guide](real-time-data-integration-adapt.md).
 
 1. Choose **Save**, and then **Publish**, and test the view.
+
+## Replace a step of the guide with your own module
+<a name="real-time-data-integration-steps"></a>
+
+The guide flow, `{{stack-name}}-account-360-guide`, runs the guide as four steps. Each step is a flow module that the stack creates in its nested stack `GuideModules`, and each one shows its own views and handles what the agent does on them. The guide flow shows no view of its own except the guide's error screen. When a step ends, it names the step to run next, and the guide flow runs it.
+
+
+**The guide's steps**  
+
+| Step and its `next` value | Module and parameter | What it does | Views it shows, each `{{stack-name}}-view-` and the name below | 
+| --- | --- | --- | --- | 
+| Arrival, `Arrival` | `step-arrival`, `ArrivalModuleArn` | Runs when the contact arrives and after the error screen's **Try again**. Calls Find the record, or your module in `FindRecordModuleArn`. When several accounts match, it shows **Which record is this?**, and Name the matches, or your module in `MatchNamesModuleArn`, reads the names on it. | `matches` | 
+| Account view, `Account` | `step-account-view`, `AccountViewModuleArn` | Reads and shows the account in the contact's `accountId` attribute, with **Refresh**, **Create case**, **Add a contact**, **Edit customer**, **Edit contact**, and **See all cases**. | `main`, `main-batched`, `case-created`, `case-failed`, `case-retry`, `cases`, `edit-customer`, `edit-contact`, `edit-kept` | 
+| Case view, `Case` | `step-case-view`, `CaseViewModuleArn` | Reads the org's case statuses and the case in the contact's `caseId` attribute, and shows the case view, with **Update case**. | `case-view`, `case-error` | 
+| Find the customer, `FindCustomer` | `step-find-customer`, `FindCustomerModuleArn` | Shows the find screen and runs its searches, shows possible matches and the not-found screen, creates a customer with **New customer** and shows the account view right after it, and opens the record the agent picks. | `find`, `find-new`, `matches`, `main`, `main-batched`, `case-retry`, `edit-customer`, `edit-contact` | 
+
+Each module's name is `{{stack-name}}-account-360-` followed by the name in the table. To change what one step shows or does, copy its module, change your copy, and set the step's parameter to your copy's alias ARN with a stack update, as in the procedure to customize the guide on a copy. The stack's guide flow then runs your module for that step, and stack updates keep the guide flow and the other steps current. Leave a parameter empty to use the stack's own module. Stack updates never change your module. Only the stack's own Arrival uses `FindRecordModuleArn` and `MatchNamesModuleArn`, so with your own Arrival module they have no effect.
+
+Your step module must meet these requirements:
+
+Module  
+Publish your module, with a version and an alias, in the instance that `InstanceArn` names, and set the parameter to the alias ARN: `arn:aws:connect:{{region}}:{{account}}:instance/{{instance-id}}/flow-module/{{module-id}}:{{alias-id}}`. Leave external invocation off: a module that shows views can't be a tool for an AI agent, and it works only in a flow that runs as a guide.
+
+Input  
+Your module takes one required string, `entry`. The guide passes the step's own value, or other values of its own. Each step's own value is as follows:  
++ `arrival` for Arrival
++ `show` for Account view
++ `open` for Case view
++ `search` for Find the customer
+Treat an empty value, and any value your module doesn't know, as the step's own value.
+
+Branches  
+Your module has the branches `Next` and `Error`. The guide goes on from `Next`; any other ending shows the guide's error screen. When the stack creates or updates the guide flow, Connect Customer checks the flow's **Invoke flow module** block against your module, so the update fails if your module has no input `entry`.
+
+Output fields  
+Your module sets two string output fields on `Next`: `next`, the step the guide runs next (`Arrival`, `Account`, `Case`, `FindCustomer`, or `End`, which ends the guide); and `entry`, the value the guide passes to that step. Leave `entry` empty to start that step at its own value.
+
+Contact attributes  
+Your module runs on the guide's contact and can read its attributes, among them `accountId`, `caseId`, and `contactEmail` from [How the guide finds the record](real-time-data-integration-start.md#real-time-data-integration-find-record). Before Arrival runs, the guide copies the contact's arriving `caseId` to `arrivalCaseId` and sets `caseId` to `-`, so a module of your own for Arrival reads the arriving case from `arrivalCaseId`. Before your module ends with `next` `Account`, `accountId` must hold the account to show; before `Case`, `caseId` must hold the case and `accountId` its account. These are the only contact attributes the guide writes: `accountId` and `caseId` on the customer's contact, and `accountId`, `caseId`, `arrivalCaseId`, and `newCaseId` on the guide's own contact. `newCaseId` holds `pending` from when the agent submits a case until the create returns, then the new case's ID; it stays `pending` if the create fails, and holds only the last case created.
+
+Persisted flow attributes  
+The steps keep the rest of the guide's state in flow attributes, which stay inside one module run, and in persisted flow attributes, which every module on the contact shares. If your module calls one of the stack's data modules, set these persisted flow attributes first: in a **Set contact attributes** block, set attributes on **Flow** and choose the namespace **Persisted flow attributes** ([Set contact attributes](set-contact-attributes.md)):  
++ `pickedId`: the record ID that Identify a record checks
++ `resolvedAccount1` to `resolvedAccount5`: the Account IDs that Name the matches reads
++ `newCaseId`: the case that Read a created case reads
++ `matchedContactId`: the contact that Create a case and Create a case with details tie a case to, or `-` for none
++ `foundCase`: the case number that Read the account, Update a record, and the two case creates read, or `-` for none
++ `caseOrigin`: the case Origin that Create a case sets
+Read the account, Update a record, Create a case, and Create a case with details read the persisted flow attribute first, and the contact attribute of the same name when the persisted one is empty, missing, or can't be read, so your flows that set these as contact attributes keep working.
+
+Errors  
+When your module ends on `Error`, sets a `next` value that isn't in the list, or fails, the guide shows its error screen, `{{stack-name}}-view-error`. Its **Try again** runs Arrival again. A module runs without end if it names itself as the next step, or names a step that names it back, every time without showing a view. End each path on a view, on `End`, or on `Error`.
+
+The input `entry`, the branches `Next` and `Error`, the output fields `next` and `entry` and their values in this contract, and the attributes `accountId`, `caseId`, `contactEmail`, and `arrivalCaseId`, and the names of the persisted flow attributes the data modules read, stay the same through 1.x. A copy of a stack's step module also reads other flow attributes and persisted flow attributes and passes other `entry` values between the stack's steps; those can change in any version, so after an upgrade, copy the stack's step module again and repeat your changes. See [Upgrade the template](real-time-data-integration-update.md).
+
+In two places the guide passes a step a value of its own, so a module of your own that treats it as the step's own value behaves differently from the stack's module:
++ Arrival: the guide also runs Arrival after the **Try again** on **Customer not found** and when the arrival's case can't be read, each with a value of its own. A module that treats those values as `arrival` runs its lookup again there instead of showing **Customer not found**.
++ Find the customer: where the guide passes a value of its own, a module that treats it as `search` shows its find screen there instead.
+
+The account view right after **New customer**, and the account view after an edit that the agent started there, are part of Find the customer, so `AccountViewModuleArn` doesn't change them.
+
+**The names on Which record is this?**
+
+When several accounts match, Arrival reads their names with the stack's Name the matches module. To read them another way, for example from another system, build a module with this contract and set `MatchNamesModuleArn` to its alias ARN:
+
+1. It takes no input. It reads the account IDs from the contact's persisted flow attributes `resolvedAccount1` to `resolvedAccount5`, which Arrival sets; the slots after the last match repeat `resolvedAccount1`. To test your module from a flow of your own, set them in a **Set contact attributes** block, on **Flow**, in the **Persisted flow attributes** namespace.
+
+1. It ends on a branch named `Results`, with the output fields `records`, a list of up to five objects, each with `Id`, `Name`, and `AccountNumber`, in the order to show them, and `totalSize`, a number: how many rows `records` holds.
+
+1. A `totalSize` of 0, or any other branch, shows **Customer not found**.

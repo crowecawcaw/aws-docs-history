@@ -90,7 +90,7 @@ Segment attributes are a set of system defined key-value pairs stored on individ
 | connect:CreatedByUser | Represents the user's ARN who created the task. |  | ValueString | $.SegmentAttributes['connect:CreatedByUser'] | 
 | connect:AssignmentType | Represents how a task is assigned. | "SELF" | ValueString | $.SegmentAttributes['connect:AssignmentType'] | 
 | connect:EmailSubject | Represents the subject of an email contact. |  | ValueString | $.SegmentAttributes['connect:EmailSubject'] | 
-| connect:RedactedFields | This attribute lists the categories of personally identifiable information (PII) that you redacted from the contact using the [DeleteContactData API reference](https://docs.aws.amazon.com/connect/latest/APIReference/API_DeleteContactData.html). This is a system-managed attribute that Connect Customer sets during redaction. You cannot set or modify this attribute using the [UpdateContact API reference](https://docs.aws.amazon.com/connect/latest/APIReference/API_UpdateContact.html) or the [Set contact attributes](set-contact-attributes.md) block. The value is a comma-separated list of the redacted field categories. | A comma-separated list of one or more of the following values:+  "CUSTOMER\_ENDPOINT" <br />+  "ADDITIONAL\_EMAIL\_RECIPIENTS" <br />+  "EMAIL\_SUBJECT" <br />For example: `"CUSTOMER_ENDPOINT,EMAIL_SUBJECT"` | ValueString | $.SegmentAttributes['connect:RedactedFields'] | 
+| connect:RedactedFields | This attribute lists the categories of personally identifiable information (PII) that you redacted from the contact using the [DeleteContactData API reference](https://docs.aws.amazon.com/connect/latest/APIReference/API_DeleteContactData.html). This is a system-managed attribute that Connect Customer sets during redaction. You cannot set or modify this attribute using the [UpdateContact API reference](https://docs.aws.amazon.com/connect/latest/APIReference/API_UpdateContact.html) or the [Set contact attributes](set-contact-attributes.md) block. The value is a comma-separated list of the redacted field categories. | A comma-separated list of one or more of the following values:<br />+  "CUSTOMER\_ENDPOINT" <br />+  "ADDITIONAL\_EMAIL\_RECIPIENTS" <br />+  "EMAIL\_SUBJECT" <br />For example: `"CUSTOMER_ENDPOINT,EMAIL_SUBJECT"` | ValueString | $.SegmentAttributes['connect:RedactedFields'] | 
 | connect:ScreenSharingDetails | The `ScreenSharingDetails` section holds information about the screensharing activity performed on the contact.<br />The `ScreenSharingActivated` key indicates whether or not the screen sharing session is activated for the contact or not. | `"connect:ScreenSharingDetails": { "ScreensharingActivated" : "TRUE" // Allowed Values "TRUE" and "FALSE" }` | ValueString | $.SegmentAttributes['connect:ScreenSharingDetails'] | 
 | connect:ContactExpiry | Contains the details of contact expiry such as `ExpiryDuration` and `ExpiryTimeStamp` for Task and Email contacts. |  | valueMap | $.SegmentAttributes['connect:ContactExpiry'] | 
 | connect:CustomerAuthentication | The chat contact's authentication details. | `"connect:CustomerAuthentication": { "valueMap": { "IdentityProvider": { "ValueString": ""}, "ClientId": { "ValueString": ""}, "Status": { "ValueString": *AUTHENTICATED \| FAILED \| TIMEOUT*}, "AssociatedCustomerId": { "ValueString": ""} "AuthenticationMethod": { "ValueString": "*CONNECT" \| "CUSTOM*" } } }` | ValueMap | $.SegmentAttributes['connect:CustomerAuthentication'] | 
@@ -342,7 +342,7 @@ Use user-defined attributes in situations where you want to store values in a co
 
 | Attribute | Description | Type | JSONPath Reference | 
 | --- | --- | --- | --- | 
-| Any name you choose | A user-defined attribute has two parts:+  Destination key: this is any name you choose for the key. However, the **$** and **.** (period) characters are not allowed because they are both used in defining the attribute paths in JSONPath. <br />+  Value: this is can be any value you choose. You can enter several paragraphs worth of text if you want\! (For the **Max size of the contact record attributes section**, see [Connect Customer feature specifications](feature-limits.md).)  | User-defined | $.Attributes.*name\_of\_your\_destination\_key* | 
+| Any name you choose | A user-defined attribute has two parts:<br />+  Destination key: this is any name you choose for the key. However, the **$** and **.** (period) characters are not allowed because they are both used in defining the attribute paths in JSONPath. <br />+  Value: this is can be any value you choose. You can enter several paragraphs worth of text if you want\! (For the **Max size of the contact record attributes section**, see [Connect Customer feature specifications](feature-limits.md).)  | User-defined | $.Attributes.*name\_of\_your\_destination\_key* | 
 
 To create user-defined attributes, use the [Set contact attributes](set-contact-attributes.md) block. 
 
@@ -365,7 +365,7 @@ Flow attributes are useful in situations where you don't want to persist the dat
 
 | Attribute | Description | Type | JSONPath Reference | 
 | --- | --- | --- | --- | 
-| Any name you choose | A flow attribute has two parts:+  Destination key: this is any name you choose for the key. However, the **$** and **.** (period) characters are not allowed because they are both used in defining the attribute paths in JSONPath. <br />+  Value: this can be any value you choose.  | Flow | $.FlowAttributes.*name\_of\_your\_destination\_key* | 
+| Any name you choose | A flow attribute has two parts:<br />+  Destination key: this is any name you choose for the key. However, the **$** and **.** (period) characters are not allowed because they are both used in defining the attribute paths in JSONPath. <br />+  Value: this can be any value you choose.  | Flow | $.FlowAttributes.*name\_of\_your\_destination\_key* | 
 
 ## Persisted flow attributes
 <a name="persisted-flow-attributes"></a>
@@ -389,7 +389,7 @@ Persisted flow attributes are hidden from the contact record and the agent, but 
 
 | Attribute | Description | Type | JSONPath Reference | 
 | --- | --- | --- | --- | 
-| Any name you choose | A persisted flow attribute has two parts:+  Destination key: this is any name you choose for the key. However, the **$** and **.** (period) characters are not allowed because they are both used in defining the attribute paths in JSONPath. <br />+  Value: this can be any value you choose.  | Persisted flow | $.PersistedFlowAttributes.*name\_of\_your\_destination\_key* | 
+| Any name you choose | A persisted flow attribute has two parts:<br />+  Destination key: this is any name you choose for the key. However, the **$** and **.** (period) characters are not allowed because they are both used in defining the attribute paths in JSONPath. <br />+  Value: this can be any value you choose.  | Persisted flow | $.PersistedFlowAttributes.*name\_of\_your\_destination\_key* | 
 
 To create persisted flow attributes, use the [Set contact attributes](set-contact-attributes.md) block with **Flow** as the target and **Persisted flow attributes** as the namespace.
 

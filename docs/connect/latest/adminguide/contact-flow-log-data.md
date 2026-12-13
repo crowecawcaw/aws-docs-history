@@ -23,3 +23,24 @@ The following example log entry shows a **Set working queue** block of an inboun
     }
 }
 ```
+
+Log entries for outbound campaigns and journeys don't include a `ContactId`. For more information, see [Flow logs for outbound campaigns and journeys](contact-flow-logs.md#campaign-flow-logs). They include the following fields instead:
++ `CustomerProfileId` – The ID of the recipient's customer profile.
++ `RuntimeContext` – An object that contains the `CampaignId` of the campaign and the `CampaignRunId` of the campaign run.
+
+The following example log entry shows a **Send communication** block that sends an SMS message in a campaign flow.
+
+```json
+{
+    "CustomerProfileId": "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+    "ContactFlowId": "arn:aws:connect:us-west-2:0123456789012:instance/nnnnnnnnnnn-3333-4444-5555-111111111111/contact-flow/123456789000-aaaa-bbbbbbbbb-cccccccccccc",
+    "ContactFlowName": "Payment reminder campaign flow",
+    "ContactFlowModuleType": "SendSMS",
+    "Identifier": "a1b2c3d4-5678-90ab-cdef-EXAMPLE22222",
+    "Timestamp": "2026-11-16T15:04:12.312Z",
+    "RuntimeContext": {
+        "CampaignId": "a1b2c3d4-5678-90ab-cdef-EXAMPLE33333",
+        "CampaignRunId": "a1b2c3d4-5678-90ab-cdef-EXAMPLE33333#2026-11-16T15-00-00Z"
+    }
+}
+```

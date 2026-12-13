@@ -61,7 +61,7 @@ For example, a scheduling flow may collect a user's preferred date, send it to a
 
 1. Add a description.
 
-1. For **Implementation**, select the implementation type (static, external, Model Context Protocol (MCP), or Connect flow module).
+1. For **Implementation**, select the implementation type (static, external, Model Context Protocol (MCP), Connect flow module, or OAuth).
 
 1. Define the request/response model, or MCP tools.
 
@@ -81,156 +81,26 @@ Examples:
 
 The **Implementation** tab defines what happens when the data request is called.
 
-The following table describes the four implementation types.
+The following table describes the five implementation types. Each type name links to a topic with configuration details.
 
 
 |  |  | 
 | --- |--- |
-| **Static** | Returns a fixed response. Use this for prototyping, testing flow logic, or building before an endpoint is ready. | 
-| **External** | Calls a configured external endpoint using an HTTP method, URL, headers, parameters, and request/response models. Use this for traditional API or webhook calls. | 
-| **MCP** | Connects to an MCP server endpoint and syncs available tools so they can be reviewed, enabled, and used from the data request resource. Use this when the external service exposes tool-based capabilities through MCP. | 
-| **Connect flow module** | Invokes a published flow module in your Connect Customer instance and returns its output to the conversation. Use this type to reuse conversation logic you already built and govern in Connect Customer, instead of building and maintaining an external endpoint. | 
+| [Static implementation](acxd-data-requests-static.md) | Returns a fixed response. Use this for prototyping, testing flow logic, or building before an endpoint is ready. | 
+| [External implementation](acxd-data-requests-external.md) | Calls a configured external endpoint using an HTTP method, URL, headers, parameters, and request/response models. Use this for traditional API or webhook calls. | 
+| [MCP implementation](acxd-data-requests-mcp.md) | Connects to an MCP server endpoint and syncs available tools so they can be reviewed, enabled, and used from the data request resource. Use this when the external service exposes tool-based capabilities through MCP. | 
+| [Connect flow module implementation](acxd-data-requests-flow-module.md) | Invokes a published flow module in your Connect Customer instance and returns its output to the conversation. Use this type to reuse conversation logic you already built and govern in Connect Customer, instead of building and maintaining an external endpoint. | 
+| [OAuth implementation](acxd-data-requests-oauth.md) | Obtains an OAuth 2.0 access token using the client credentials grant, then makes the token available to an External or MCP data request as a Bearer credential. Use this type when a protected API requires an OAuth 2.0 access token. | 
 
-Use a *Static* implementation when you want the data request to return sample data without calling an external system.
+**Shared configuration**
 
-Static responses are useful when:
-+ The real endpoint is not ready yet
-+ You want to test flow logic first
-+ You need predictable sample data
-+ You are prototyping a new experience
+External and MCP implementations share the following configuration options.
 
-For example, you might return a sample list of appointment times so you can build and test a scheduling flow before connecting to the real scheduling system.
+External and MCP implementations can support separate Production and Development endpoint configurations. This lets you test safely against a development endpoint before using production systems.
 
-Use an *External* implementation when the data request should call a real API or webhook.
+For external or MCP implementations, dynamic headers can let you adjust header values when the data request is used. Use dynamic headers when a header value may change based on the flow, environment, or context.
 
-When configuring an external implementation, define details such as:
-+ HTTP method
-+ Endpoint URL
-+ URL parameters
-+ Headers
-+ Request payload
-+ Response structure
-
-External implementations can support separate Production and Development endpoint configurations. This lets you test safely against a development endpoint before using production systems.
-
-If the endpoint requires authentication, use Secrets instead of hardcoding API keys, tokens, or credentials directly into headers or payloads.
-
-Use an *MCP* implementation when the external service exposes one or more tools through an MCP server.
-
-When configuring an MCP implementation, you provide the MCP endpoint details, such as:
-+ HTTP method
-+ Production endpoint URL
-+ Headers, such as an authorization header
-+ Dynamic header behavior, if needed
-
-After the MCP implementation is configured, use **Sync** to retrieve the available tools from the MCP server. Synced tools appear in the **Tools** section of the data request.
-
-From the **Tools** section, you can:
-+ Review available MCP tools
-+ Enable or disable individual tools
-+ Expand a tool to review its description
-+ Inspect expected arguments
-+ Review available input schema details
-+ See whether the tool declares an output schema
-
-Each tool can include a description and an argument schema that explains what information the tool expects.
-
-MCP implementations can support separate Production and Development endpoint configurations. This lets you test safely against a development endpoint before using production systems.
-
-If the endpoint requires authentication, use Secrets instead of hardcoding API keys, tokens, or credentials directly into headers or payloads.
-
-For external or MCP implementations, dynamic headers can let you adjust header values when the data request is used.
-
-Use dynamic headers when a header value may change based on the flow, environment, or context.
-
-For sensitive or reusable values, such as API keys, bearer tokens, or authorization headers, use Secrets instead of entering the value directly.
-
-Use a *Connect flow module* implementation when a data request should call a published flow module in your Connect Customer instance. A flow module packages conversation logic that you author, version, and govern in Connect Customer. With this implementation type, agentic CX designer invokes that logic during a conversation and returns its output to your application. You reuse governed logic instead of standing up and maintaining an external endpoint.
-
-When you configure a *Connect flow module* implementation, you select and review the following items:
-+ The published flow module to invoke
-+ The module version
-+ The read-only request and response models
-+ An optional mock response used for testing
-
-**Important**  
-Before a flow module appears in agentic CX designer, an administrator must publish the module and enable external invocation for it in Connect Customer. You can select only modules that an administrator has published and enabled for external invocation. For instructions on preparing a module, see [Create module as tools](contact-flow-modules.md#create-module-as-tools).
-
-When you configure the implementation, you choose a module version. Choose **Latest** to always use the current published version of the module. When you republish the module, the data request uses the new current version. Choose a specific version number to pin the data request to that exact version. The data request keeps using that version even after you republish the module.
-
-For a *Connect flow module* data request, the request and response models are read-only. These models derive from the module's input and output parameters, which you edit in Connect Customer. You cannot change the fields of these models in agentic CX designer. The only setting you can edit here is each field's sensitivity.
-
-**To configure a Connect flow module data request**
-
-1. For the implementation method, choose **Connect flow module**.
-
-1. For the module, choose **Select Connect flow module**, then choose a module from the list.
-
-   Only modules that are published and externally invocable appear in the list. A module that is not published, or that is not externally invocable, does not appear in the list. If you expect a module and cannot find it, prepare it as described in the prerequisites, then reopen the list.
-
-1. For the version, choose **Select version**, then choose **Latest** or a specific version number.
-
-1. Review the read-only request and response models.
-
-1. (Optional) For **Mock response**, enter valid JSON. The data request uses the mock response only when you test it.
-
-   When you test the data request in the resource editor, on the canvas, or on the application page, agentic CX designer returns this mock response and never invokes the live module. A flow module runs only in a real conversation. Author a mock response that matches the shape of the module's response model so that your tests exercise realistic data.
-
-After you configure the implementation, add the data request to a flow so your conversation can call the module and use its results. This procedure adds a data request node that calls the module and makes the returned data available to later nodes.
-
-Before you start, configure the *Connect flow module* implementation for the data request, including the module, version, and models. For instructions on preparing a module in Connect Customer, see [Create module as tools](contact-flow-modules.md#create-module-as-tools).
-
-The **Payload** editor is bound to the module's declared input schema. It marks required fields.
-
-**To use the data request in a data request node**
-
-1. Add a data request node and select the *Connect flow module* data request you configured.
-
-1. In the **Payload** editor, map the values to send to the module. Provide a value for each required field, either a literal value or a reference to conversation data.
-
-1. For **Output variable**, enter a name for the variable that receives the module's result.
-
-1. Reference the fields of the output variable in later nodes to use the returned data downstream in the conversation.
-
-**Important**  
-Saving a *Connect flow module* data request validates only the shape of the request. For example, it checks that the mock response is valid JSON and that field values are within their limits. Saving does not verify that the referenced module exists, is published, or is externally invocable.  
-Saving accepts a reference to a module that is missing or ineligible. The reference fails during a live conversation, when the module cannot be invoked. Confirm that the module is published and externally invocable before you rely on the data request in production.
-
-The following limits apply to a *Connect flow module* data request.
-
-
-| Field | Constraint | 
-| --- | --- | 
-| **Connect flow module** | Required. The module identifier is 1 to 256 characters. | 
-| **Version** | Optional. Defaults to **Latest**. A specific version is an integer of 1 or greater. | 
-| **Mock response** | Optional. Up to 200,000 characters. Must be valid JSON. Used only when you test the data request. | 
-| **Payload** | Optional. Bound to the module's input schema. The serialized request payload is 1 to 60,000 characters. | 
-| **Output variable** | Required. A local variable name that receives the module's result. | 
-
-The module's response is limited to 1 MiB (1,048,576 bytes). If a response is larger than this limit, agentic CX designer rejects it instead of truncating it, and the data request takes the failure path. Because the limit is measured in bytes, a response that contains multi-byte characters reaches the limit with fewer characters.
-
-Use a mock response that matches the shape of the module's response model so that your tests behave like a real invocation. The following JSON mock response returns an order status:
-
-```json
-{
-  "orderStatus": "SHIPPED",
-  "estimatedDelivery": "2026-10-02",
-  "carrier": "ExampleCarrier"
-}
-```
-
-When you test the data request, agentic CX designer returns this response instead of invoking the module. To reference a field of this result downstream, use the output variable name. For example, if the output variable is named `orderLookup`, reference `orderLookup.orderStatus`.
-
-In the **Payload** editor, map each required input field to a literal value or to conversation data. In the following example, replace `A12345` and `C67890` with your own order and customer identifiers.
-
-The following JSON payload maps two values to the module's declared input fields:
-
-```json
-{
-  "orderId": "A12345",
-  "customerId": "C67890"
-}
-```
+If the endpoint requires authentication, use Secrets for API keys, tokens, bearer tokens, or authorization headers instead of hardcoding them in headers or payloads.
 
 ## Request model
 <a name="acxd-data-requests-request-model"></a>
@@ -430,10 +300,12 @@ Asynchronous mode removes the success and failure edges from the node. Because t
 
 You can add an **In progress** edge to deliver a message while the request is still resolving. When you use the **In progress** edge, set a **Wait time** from 0 to 30,000 milliseconds. The conversation follows the **In progress** edge to deliver your message, then returns to the data request.
 
-## Resolve flow module data request errors
+## Resolve data request errors
 <a name="acxd-data-requests-troubleshooting"></a>
 
-Use the following table to resolve the messages you might see when you configure a *Connect flow module* data request in agentic CX designer, or when a data request fails during a conversation. Some messages appear in the designer while you build. Others reach you as the failure reason on a data request that failed during a live conversation. The symptom column shows the message text where a message exists. The cause and remediation help you correct the underlying configuration.
+Use the following tables to resolve the messages you might see when you configure a data request. The symptom column shows the message text where a message exists.
+
+The following table applies to a *Connect flow module* data request in agentic CX designer, or to a data request that fails during a conversation. Some messages appear in the designer while you build. Others reach you as the failure reason on a data request that failed during a live conversation. The cause and remediation help you correct the underlying configuration.
 
 
 | Symptom | Cause | What to do | 
@@ -460,12 +332,24 @@ Use the following table to resolve the messages you might see when you configure
 **Note**  
 A data request can report success while its output variable holds unexpected or empty content. This can happen when a module signals a failure in a way that the data request node does not recognize as a failure. If a downstream step behaves as though the data succeeded when it did not, check the module's own error handling and confirm how the module reports failures in its output.
 
+The following table applies to an *OAuth* data request. These messages appear in the designer while you build.
+
+
+| Symptom | Cause | What to do | 
+| --- | --- | --- | 
+| **The client secret must be a secret reference.** | A secret value was entered directly instead of a secret reference. | Choose **Enter secret reference** and select a secret. Enter the secret value only through a secret reference. | 
+| **The associated data request must be an OAuth data request.** | The association target is no longer an OAuth data request, or was changed to another type. | Reselect an OAuth data request in the **Authentication token** picker, or recreate the OAuth data request. | 
+| **The token endpoint URL is not valid.** | The token endpoint URL is malformed or does not use HTTPS. | Enter a well-formed HTTPS URL for the token endpoint. | 
+| **A required field is empty.** | A required OAuth field (such as Token endpoint URL, Client ID, or Client secret) is blank. | Complete every required field, then save the data request. | 
+| An Authorization header is set manually while an OAuth association is present (warning). | The request has both a manual Authorization header and an OAuth association. | Remove the manual Authorization header. When an OAuth association is present, Connect Customer uses the managed access token as the Authorization (Bearer) credential. | 
+
 ## Best practices
 <a name="acxd-data-requests-best-practices"></a>
 + Use clear data request names and descriptions.
 + Use static implementations for prototyping before the real endpoint is ready.
 + Use external implementations for real API calls.
 + Use Secrets for API keys, tokens, and credentials.
++ For OAuth data requests, store the client secret as a secret reference, request only the scopes you need, and author the data request's failure path.
 + Define request and response models clearly.
 + Mark sensitive fields appropriately.
 + Send only the data the external system needs.
@@ -481,3 +365,23 @@ Author failure-edge handling. When a data request fails, the customer hears noth
 
 **Note**  
 Treat module output as untrusted. A flow module's output can be bound to a variable that a generative node later references. Validate or sanitize the module's output before you reference it from a generative node.
+
+**Topics**
++ [How they work](#acxd-data-requests-how)
++ [Creating](#acxd-data-requests-create)
++ [Implementations](#acxd-data-requests-implementations)
++ [Request model](#acxd-data-requests-request-model)
++ [Response model](#acxd-data-requests-response-model)
++ [Sensitive fields](#acxd-data-requests-sensitive)
++ [Settings](#acxd-data-requests-settings)
++ [Testing](#acxd-data-requests-test)
++ [In a flow](#acxd-data-requests-in-flow)
++ [As an agent tool](#acxd-data-requests-as-tool)
++ [Synchronous and asynchronous](#acxd-data-requests-async)
++ [Resolve errors](#acxd-data-requests-troubleshooting)
++ [Best practices](#acxd-data-requests-best-practices)
++ [Static](acxd-data-requests-static.md)
++ [External](acxd-data-requests-external.md)
++ [MCP](acxd-data-requests-mcp.md)
++ [Connect flow module](acxd-data-requests-flow-module.md)
++ [OAuth](acxd-data-requests-oauth.md)

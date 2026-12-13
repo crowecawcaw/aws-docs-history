@@ -120,7 +120,9 @@ The following code sample shows how this same configuration would be represented
 
 
 
-Store as many prompts as you need in an S3 bucket and then refer to them by specifying the bucket path. For best performance, we recommend creating the S3 bucket in the same AWS Region as your Connect Customer instance.<a name="audiofile-s3"></a>
+Store as many prompts as you need in an S3 bucket and then refer to them by specifying the bucket path. For best performance, we recommend creating the S3 bucket in the same AWS Region as your Connect Customer instance.
+
+<a name="audiofile-s3"></a>
 
 **To specify an audio file from an S3 bucket**
 
@@ -188,7 +190,9 @@ Store as many prompts as you need in an S3 bucket and then refer to them by spec
                ]
            }
        }
-  ```<a name="dynamic-s3"></a>
+  ```
+
+<a name="dynamic-s3"></a>
 
 **To specify the S3 path dynamically by using user-defined contact attributes**
 

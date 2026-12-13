@@ -7,7 +7,7 @@ With granular access controls on rules, you can:
 + Control the scope of a rule, so that the rule doesn't apply to resources that the user doesn't have access to.
 + Show users only the rule-based contact categories that are relevant to them, on contacts and in analytics dashboards.
 
-You can add tags to rules, for example `Department:Sales`. Then give users access to only the relevant rule tags in their security profiles. For example, a sales manager can view and edit sales rules, but not the rules that the customer service team uses.
+You can add tags to rules, such as `Department:Sales`. Then give users access to only the relevant rule tags in their security profiles. For example, a sales manager can view and edit sales rules, but not the rules that the customer service team uses.
 
 When you configure a rule, you can select only the resources that you have tag-based access to. For example, a sales manager can select only the sales queues that they have access to. Pre-evaluation filters also enforce the scope of a rule, even if you don't select a condition for it. For more information, see [Pre-evaluation filters](#rules-tbac-pre-evaluation-filters).
 
@@ -20,10 +20,7 @@ You can tag a rule when you create it, or when you update an existing rule. You 
 
 The tags that you can add to a rule depend on the tag-based access controls in your security profiles:
 + If your security profiles have no tag-based access controls on rules, you can create or update a rule with any tags.
-+ If your security profiles have tag-based access controls on rules, you must add all of the tags from at least one of your security profiles to the rule. For example, if one security profile grants you access to `Department:Sales` and another grants you access to `Department:Retention`, you must add either the `Department:Sales` or the `Department:Retention` tag to the rule.
-
-**Important**  
-When you enable tag-based access control on rules, users lose access to any rule that doesn't have matching tags. Tag your existing rules before you enable tag-based access control on rules.
++ Your security profiles might have tag-based access controls on rules. If they do, you must add all of the tags from at least one of your security profiles to the rule. For example, one security profile might grant you access to `Department:Sales` and another to `Department:Retention`. In that case, you must add either the `Department:Sales` or the `Department:Retention` tag to the rule.
 
 ## Enabling tag-based access control on rules
 <a name="rules-tbac-enable"></a>
@@ -35,9 +32,9 @@ Before you start, tag your existing rules. After you enable tag-based access con
 
 **To enable tag-based access control on rules**
 
-1. Log in to the Connect Customer admin website. In the following URL, replace {{instance name}} with the name of your instance: https://{{instance name}}.my.connect.aws/. Use an account with the **Security profiles - View** and **Security profiles - Edit** permissions.
+1. Log in to the Connect Customer admin website. In the following URL, replace {{instance-id}} with the name of your instance: https://{{instance-id}}.my.connect.aws/. Use an account with the **Security profiles - View** and **Security profiles - Edit** permissions.
 
-1. In the navigation menu, choose **Users**, **Security profiles**, and then choose the security profile that you want to change.
+1. On the navigation menu, choose **Users**, **Security profiles**, and then select the security profile that you want to change.
 
 1. Choose **Access control**.
 
@@ -49,21 +46,23 @@ Before you start, tag your existing rules. After you enable tag-based access con
 
 1. Verify that the security profile has the **Rules - View** permission. Without it, users can't see any rules on the **Rules** page.
 
-   Users without **Rules - View** can still see rule-based contact categories if they have the **Conversational analytics - View** permission. They see the categories on pages they have permissions for, such as **Contact details**, **Contact search**, **Real-time metrics**, and analytics dashboards. Tag-based access control on rules still applies to those categories.
-
 1. Choose **Save**.
+
+Users without **Rules - View** can still see rule-based contact categories if they have the **Conversational analytics - View** permission. They see the categories on pages for which they have permissions, such as **Contact details**, **Contact search**, **Real-time metrics**, and analytics dashboards. Tag-based access control on rules still applies to those categories.
 
 Users with this security profile can now view and manage only the rules that have the tags you entered.
 
 For more information about tag-based access control, see [Apply tag-based access control in Connect Customer](tag-based-access-control.md).
 
-## Tag-based access control on rules: What to expect
+## What to expect from tag-based access control on rules
 <a name="rules-tbac-what-to-expect"></a>
 
 Tag-based access control applies when you configure or filter rules. It also applies when you view rule-based contact categories, including in analytics dashboards and contact details.
 
 ### Rule configuration
 <a name="rules-tbac-what-to-expect-config"></a>
+
+Tag-based access control affects rule configuration as follows:
 + On the **Rules** page, you see only the rules that have all of the tags from at least one of your security profiles.
 + You can view, edit, and delete only those rules, based on your **Rules** permissions.
 
@@ -95,7 +94,7 @@ Other commonly used resources that respect tag-based access control in rules inc
 
 A pre-evaluation filter limits which resources a rule runs on, based on the tags on those resources. Connect Customer checks the pre-evaluation filters before it checks the rule conditions.
 
-For rules that run when a contact evaluation is submitted, you can filter on the tags of the contact evaluation. If your security profile restricts you to evaluations that have a certain tag, for example `Department:Sales`, that tag is added as a pre-evaluation filter by default. An **Evaluation forms** rule requires `Department:Sales` in its pre-evaluation filters. This ensures that your rules notify on and act on only the data that you can access.
+For rules that run when a contact evaluation is submitted, you can filter on the tags of the contact evaluation. If your security profile restricts you to evaluations that have a certain tag, such as `Department:Sales`, Connect Customer adds that tag as a pre-evaluation filter by default. An **Evaluation forms** rule requires `Department:Sales` in its pre-evaluation filters. This ensures that your rules notify on and act on only the data that you can access.
 
 Note the following about pre-evaluation filters:
 + Each filter matches one tag key and value exactly.
@@ -103,4 +102,4 @@ Note the following about pre-evaluation filters:
 + You can add pre-evaluation filters when you create or edit a rule on the Connect Customer admin website. You can also use the `PreEvaluationFilters` parameter of the [CreateRule](https://docs.aws.amazon.com/connect/latest/APIReference/API_CreateRule.html) and [UpdateRule](https://docs.aws.amazon.com/connect/latest/APIReference/API_UpdateRule.html) APIs.
 
 **Note**  
-With conversational analytics rules, you can add contact tags as pre-evaluation filters. Currently, Connect Customer doesn't check your access to the contact tags that you add, because tag-based access control isn't yet supported on contacts. When it becomes available, you will need access to the contact tags that you add as filters.
+With conversational analytics rules, you can add contact tags as pre-evaluation filters. Currently, Connect Customer doesn't check your access to the contact tags that you add, because tag-based access control isn't yet supported on contacts. When it becomes available, you need access to the contact tags that you add as filters.

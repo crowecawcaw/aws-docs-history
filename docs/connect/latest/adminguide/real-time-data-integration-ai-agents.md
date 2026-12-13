@@ -6,7 +6,7 @@ AI agents of the Connect assistant can call the gateway's tools, or flow modules
 
 The Salesforce template includes a sample: every stack of the template with the account and case guide also creates an AI self-service flow, `{{stack-name}}-ai-selfservice-sample`. The sample is built and tested for chat: its AI agents run the self-service chat prompt.
 
-In the sample flow, the assistant's default **Self service** AI agent answers the customer: the knowledge agent answers only from your knowledge bases, and the account agent, if you make it the default, also answers from the verified account in the contact's `accountId`; see [Let self-service read the verified account](real-time-data-integration-ai-data.md). Either one hands the contact to an agent with **Escalate**, and the guide then opens on that `accountId`. On that flow's contacts, agent assist answers the agent from the same knowledge base and the guide's flow modules, asking the agent to confirm each create or update. For agent assist on contacts from your own inbound flow, see [Give agents agent assist in the agent workspace](real-time-data-integration-ai-assist.md). No phone number, chat entry point or flow sends contacts to the AI self-service flow until you route contacts to it. For how AI agents work in Connect Customer, see [Use AI agents for real-time assistance](connect-ai-agent.md).
+In the sample flow, the assistant's default **Self service** AI agent answers the customer: the knowledge agent answers only from your knowledge bases, and the account agent, if you make it the default, also answers from the verified account in the contact's `accountId`; see [Let self-service read the verified account](real-time-data-integration-ai-data.md). Either one hands the contact to an agent with **Escalate**, and the guide then opens on that `accountId`. On that flow's contacts, agent assist answers the agent from the same knowledge base and the guide's flow modules, asking the agent to confirm each create or update. For agent assist on contacts from your own inbound flow, see [Give agents agent assist in the agent workspace](real-time-data-integration-ai-assist.md). No phone number, chat entry point, or flow sends contacts to the AI self-service flow until you route contacts to it. For how AI agents work in Connect Customer, see [Use AI agents for real-time assistance](connect-ai-agent.md).
 
 The following diagram shows both. The numbered path is one self-service chat that ends with an agent; the dashed path is the account agent's data tool, which contacts use only if you make the account agent the default.
 
@@ -17,7 +17,7 @@ The stack creates these resources:
 + The AI self-service flow, and the Lex bot `{{stack-name}}-ai-selfservice-bot`, which carries the conversation to the AI agent.
 + The knowledge agent, `{{stack-name}}-ai-knowledge`, which answers from the knowledge bases and escalates to an agent. It reads no Salesforce data.
 + The account agent, `{{stack-name}}-ai-account`, which has the knowledge agent's tools and `getMyAccount`, which reads only the account in the contact's `accountId`. The stack creates it when **Account agent for verified contacts** is `true`, the default; see [Let self-service read the verified account](real-time-data-integration-ai-data.md).
-+ The agent assist AI agent, `{{stack-name}}-ai-agent-assist`, which the flow's **Connect assistant** block names. Its tools are the knowledge base search and seven of the guide's flow modules: Find the customer, Read the account, Read a case and List the account's cases, which it runs without asking, and Create a case, Create a customer and Update a record, which it runs only after the agent confirms.
++ The agent assist AI agent, `{{stack-name}}-ai-agent-assist`, which the flow's **Connect assistant** block names. Its tools are the knowledge base search and seven of the guide's flow modules: Find the customer, Read the account, Read a case, and List the account's cases, which it runs without asking, and Create a case, Create a customer, and Update a record, which it runs only after the agent confirms.
 + Two prompts, one that the knowledge agent and the account agent share for self-service and one for agent assist, and a security profile for each AI agent that lists the tools it may call.
 + When **Existing Connect assistant (ARN)** is empty, an assistant, `{{stack-name}}-assistant`, and its association with your instance, which the stack keeps when it is deleted or its create fails. When **Knowledge base to associate (ARN)** is set, that knowledge base's association with the assistant, which the stack removes when it is deleted.
 
@@ -35,8 +35,8 @@ Customer chat text, and anything the AI agents read from Salesforce, can be stor
 <a name="real-time-data-integration-ai-prerequisites"></a>
 + The stack from [Set up real-time data integration for Salesforce](real-time-data-integration-setup.md), and a knowledge base with your articles, such as your refunds policy.
 + For the console steps, your AWS sign-in needs these actions:
-  + On the stack: `cloudformation:DescribeStacks`.
-  + On the assistant: `wisdom:GetAssistant`, `wisdom:GetAIAgent`, `wisdom:ListAIAgentVersions`, `wisdom:UpdateAssistantAIAgent` and `wisdom:RemoveAssistantAIAgent`.
-  + On the instance: `connect:ListSecurityProfiles`, `connect:AssociateSecurityProfiles` and `connect:DisassociateSecurityProfiles`.
+  + On the stack: `cloudformation:DescribeStacks`
+  + On the assistant: `wisdom:GetAssistant`, `wisdom:GetAIAgent`, `wisdom:ListAIAgentVersions`, `wisdom:UpdateAssistantAIAgent`, and `wisdom:RemoveAssistantAIAgent`
+  + On the instance: `connect:ListSecurityProfiles`, `connect:AssociateSecurityProfiles`, and `connect:DisassociateSecurityProfiles`
 
   A deployer role also needs the AI self-service deployer policy; see [CloudFormation template reference](real-time-data-integration-deployment.md).

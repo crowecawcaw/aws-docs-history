@@ -8,6 +8,7 @@ This topic explains when conversations are recorded, where recordings are stored
 + [When is a conversation recorded?](#when-conversation-recorded)
 + [Where are recordings and transcripts stored?](#where-are-recordings-stored)
 + [When are recordings available?](#when-are-recordings-available)
++ [Suspend recording when collecting sensitive data](#suspend-recording-sensitive-data)
 + [Prevent agents from accessing recordings](#recording-prevent-access)
 + [Headset requirements for listening to recordings](#recording-headset-requirements)
 
@@ -54,6 +55,11 @@ You can also access the recording from the customer's [contact record](sample-ct
 
 **Tip**  
 Connect Customer uses the Amazon S3 [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html) and [MultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_MultipartUpload.html) APIs to upload the call recording to your S3 bucket. If you are using [S3 Event Notifications](https://docs.aws.amazon.com/AmazonS3/latest/userguide/NotificationHowTo.html) when call recordings are uploaded successfully to your bucket, make sure you enable the notification for **All object create events**, or for both *s3:ObjectCreated:Put* and *s3:ObjectCreated:CompleteMultipartUpload* event types. 
+
+## Suspend recording when collecting sensitive data
+<a name="suspend-recording-sensitive-data"></a>
+
+To keep sensitive information such as payment card data out of a recording, you can suspend recording and resume it after the information is collected. You can do this in a flow or by using the [SuspendContactRecording](https://docs.aws.amazon.com/connect/latest/APIReference/API_SuspendContactRecording.html) and [ResumeContactRecording](https://docs.aws.amazon.com/connect/latest/APIReference/API_ResumeContactRecording.html) APIs. For more information, see [Best practices for PCI compliance in Connect Customer](compliance-validation-best-practices-PCI.md).
 
 ## Prevent agents from accessing recordings
 <a name="recording-prevent-access"></a>

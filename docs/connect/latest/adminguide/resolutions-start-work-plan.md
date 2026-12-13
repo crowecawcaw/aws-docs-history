@@ -6,6 +6,8 @@
 
  Resolutions doesn't update your inbound contact flows, because those flows might also handle contacts for use cases outside Resolutions. The operations manager or an authorized administrator adds the information extraction flow to the inbound contact flow, after the logic that determines which Work plan applies. Until then, email still arrives as a contact, but it never reaches the information extraction flow. No Resolutions Case is created and no Work plan runs. Resolutions tracks only Resolutions Cases, so it has nothing to report. 
 
+ To start a Work plan from a voice or chat conversation instead of email, see [Build a production-ready Resolutions intake with Agentic CX Designer](resolutions-agentic-cx.md). 
+
 ## Before you begin
 <a name="resolutions-start-work-plan-before-you-begin"></a>
 +  A published Work plan version that's associated with a Case template. See [Create and publish a Work plan](resolutions-create-work-plan.md). 

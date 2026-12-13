@@ -25,6 +25,8 @@ Managed campaigns do not support the use of Spark SQL segments. You must use Cla
 1.  Choose the **Channel** for the main communication of the campaign. The supported channels include **Agent assisted voice**, **Automated voice**, **Email**, and **SMS**.   
 ![The Channel selection interface showing options for Agent assisted voice, Automated voice, Email.](https://docs.aws.amazon.com/connect/latest/adminguide/images/how-to-create-campaigns-4.png)
 
+1. (Optional) In the **Flow logs** section, select **Enable flow logs** to log every block that the campaign flow runs to Amazon CloudWatch. For more information, see [Flow logs for outbound campaigns and journeys](contact-flow-logs.md#campaign-flow-logs).
+
 **Note**  
  Recipients with incorrect or invalid endpoints are dropped from the communication. For example, for an Email campaign, a recipient with email address "jane.doe@abc\!com" is not valid and will not be processed. 
 
@@ -220,7 +222,14 @@ Following is a list of disposition codes that are available in the **Disposition
 
 
 <table>
+<thead>
+  <tr><th>Disposition code in the UI</th><th>Campaign event ID (the AMD status)</th><th>Description</th></tr>
+</thead>
 <tbody>
+  <tr><td><b>Busy</b></td><td><code>SIT_TONE_BUSY</code></td><td>The number dialed was busy.<br />The retry behavior for busy numbers can vary. For some campaigns you might want to retry busy numbers, others you might not. It will depend on your specific campaign configuration.</td></tr>
+  <tr><td><b>Invalid number</b></td><td><code>SIT_TONE_INVALID_NUMBER</code></td><td>The number dialed was not a valid number.</td></tr>
+  <tr><td><b>Unanswered</b></td><td><code>AMD_UNANSWERED</code></td><td>The number dialed kept ringing, but the call was not picked up.<br />Typically this status triggers a retry to reach the customer again later. </td></tr>
+  <tr><td><b>Voicemail</b></td><td><code>VOICEMAIL_BEEP</code><br /><code>VOICEMAIL_NOBEEP</code></td><td>The number dialed was answered by voicemail with a beep and without a beep.<br />Typically this status triggers a retry to reach the customer again later. </td></tr>
 </tbody>
 </table>
 
@@ -230,7 +239,11 @@ By default, you can only re-attempt one time unless you configure engagement pre
 
 
 <table>
+<thead>
+  <tr><th>Disposition code in the UI</th><th>Campaign event ID</th><th>Description</th></tr>
+</thead>
 <tbody>
+  <tr><td><b>Bounced</b></td><td><code>Bounce</code></td><td>An issue related to the recipient's email or server permanently rejected the email, preventing Connect Customer from delivering the message.</td></tr>
 </tbody>
 </table>
 
@@ -238,7 +251,13 @@ By default, you can only re-attempt one time unless you configure engagement pre
 
 
 <table>
+<thead>
+  <tr><th><b>Disposition code in the UI</b></th><th>Campaign event ID</th><th>Description</th></tr>
+</thead>
 <tbody>
+  <tr><td><b>Blocked</b></td><td><code>TEXT_BLOCKED</code></td><td>The recipient's device or carrier is blocking SMS messages.</td></tr>
+  <tr><td><b>Invalid number</b></td><td><code>TEXT_INVALID</code></td><td>The destination phone number is not valid.</td></tr>
+  <tr><td><b>Unreachable</b></td><td><code>TEXT_UNREACHABLE</code></td><td>Unreachable events occur when the recipient's device is currently unavailable. For example, the device might be powered off, or might be disconnected from the network.</td></tr>
 </tbody>
 </table>
 

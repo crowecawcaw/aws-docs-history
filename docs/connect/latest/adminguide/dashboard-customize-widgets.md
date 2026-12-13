@@ -104,7 +104,7 @@ To re-size the columns in the dashboard, select the vertical bars in the column 
 ## Add comparisons to the Trailing performance widgets
 <a name="add-comparisons"></a>
 
-In the widget's **Edit** pane you can choose to show the comparisons in your Trailing performance widgets by choosing the **Show comparison** option. With comparisons, you can see how your performance compares to the previous time range. 
+In the widget's **Edit** pane you can choose to show the comparisons in your Trailing performance widgets by choosing the **Show comparison** option. With comparisons, you can see how your performance compares to the previous time range. On the Intraday forecast trend graphs, the comparison uses the same time range as the graph. 
 
 ![The Show comparison option in the Edit pane, the Prior information on the chart.](https://docs.aws.amazon.com/connect/latest/adminguide/images/dashboard-add-comparisons.png)
 
@@ -299,6 +299,9 @@ You add widgets to a dashboard by choosing from a list of pre-configured widgets
    The following example of an **Add widget** page shows five Contact widgets that you can add.  
 ![Five Contact widgets on the Add widget page.](https://docs.aws.amazon.com/connect/latest/adminguide/images/dashboards-widget-choose.png)
 
+**Note**  
+Some pre-configured widgets, such as the Intraday forecast trend graphs, have a fixed time range. They don't follow the dashboard time range or the **Compare to** setting, and you can't change their time range in the **Edit** pane.
+
 When you add a custom widget to the dashboard, you can apply both a widget-level filter and a page-level filter. 
 
 The widget-level filters override any page-level filters. For example, you have two queues:
@@ -380,7 +383,7 @@ After creating a custom service level metric, you can add it to any dashboard wi
 
 1. Select your custom metric to add it to the widget.
 
-1. Configure any additional widget settings like time range, comparisons, or filters.
+1. Configure any additional widget settings that are available for the widget, such as time range, comparisons, or filters.
 
 1. Choose **Save** to apply your changes.
 

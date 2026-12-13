@@ -22,7 +22,7 @@ After your numbers are ordered or ported, the exact number of requested phone nu
 
 | Type of Number | Are there ID requirements? | Acceptable Identification | 
 | --- | --- | --- | 
-| Local telephone numbers | Yes | An order form is required. Use the form that is provided to you when you make the request. Provide the following information:+  Your name and address <br />+  A description of the service for which the number(s) will be used <br />A global address is acceptable. | 
+| Local telephone numbers | Yes | An order form is required. Use the form that is provided to you when you make the request. Provide the following information:<br />+  Your name and address <br />+  A description of the service for which the number(s) will be used <br />A global address is acceptable. | 
 
 ### Number portability
 <a name="ai-porting"></a>
@@ -39,7 +39,7 @@ Porting is not supported.
 
 | Type of Number | Are there ID requirements? | Acceptable Identification | 
 | --- | --- | --- | 
-| Local telephone numbers: \+1 268 | Yes | File orders in writing. Use the form that is provided to you when you make the request. Provide the following information:+  Your name and address <br />+  A description of the service for which the number(s) will be used <br />A global address is acceptable | 
+| Local telephone numbers: \+1 268 | Yes | File orders in writing. Use the form that is provided to you when you make the request. Provide the following information:<br />+  Your name and address <br />+  A description of the service for which the number(s) will be used <br />A global address is acceptable | 
 
 ### Number portability
 <a name="ai-porting"></a>
@@ -107,8 +107,8 @@ For UIFN numbers, supports standard [Regions and requirements](#uifn-requirement
 
 | Type of Number | Are there ID requirements? | Acceptable Identification | 
 | --- | --- | --- | 
-| Local telephone numbers  | Yes | Proof of telecom services at your address, which must match the city code requested. Valid forms of proof (must be issued in the past 6 months):+  Invoice from a network operator for another phone number, at your address <br />+  Invoice from an internet services provider for internet access with fix IP address, at your address  | 
-| National prefixes: \+43 720 | Yes | Proof of telecom services at your address, which must be within the country. Valid forms of proof (must be issued in the past 6 months):+  Invoice from a network operator for another phone number, at your address <br />+  Invoice from an internet services provider for internet access with fix IP address, at your address  | 
+| Local telephone numbers  | Yes | Proof of telecom services at your address, which must match the city code requested. Valid forms of proof (must be issued in the past 6 months):<br />+  Invoice from a network operator for another phone number, at your address <br />+  Invoice from an internet services provider for internet access with fix IP address, at your address  | 
+| National prefixes: \+43 720 | Yes | Proof of telecom services at your address, which must be within the country. Valid forms of proof (must be issued in the past 6 months):<br />+  Invoice from a network operator for another phone number, at your address <br />+  Invoice from an internet services provider for internet access with fix IP address, at your address  | 
 | Toll-free prefixes: \+43 800 | Yes | Your business name, address, and a copy of the business registration (global).A global address is acceptable. | 
 
 ### Number portability
@@ -158,7 +158,7 @@ Ordering and porting of \+32 78 national numbers is not supported.
 
 | Type of Number | Are there ID requirements? | Acceptable Identification | 
 | --- | --- | --- | 
-| Local telephone numbers: \+1 242 | Yes | An order form is required. Use the form that is provided to you when you make the request. Provide the following information:+  Your name and address <br />+  A description of the service for which the number(s) will be used <br />A global address is acceptable. | 
+| Local telephone numbers: \+1 242 | Yes | An order form is required. Use the form that is provided to you when you make the request. Provide the following information:<br />+  Your name and address <br />+  A description of the service for which the number(s) will be used <br />A global address is acceptable. | 
 
 ### Number portability
 <a name="bs-porting"></a>
@@ -175,7 +175,7 @@ Porting is not supported.
 
 | Type of Number | Are there ID requirements? | Acceptable Identification | 
 | --- | --- | --- | 
-| Local telephone numbers: \+1 246 | Yes | An order form is required. Use the form that is provided to you when you make the request. Provide the following information:+  Your name and address <br />+  A description of the service for which the number(s) will be used <br />A global address is acceptable. | 
+| Local telephone numbers: \+1 246 | Yes | An order form is required. Use the form that is provided to you when you make the request. Provide the following information:<br />+  Your name and address <br />+  A description of the service for which the number(s) will be used <br />A global address is acceptable. | 
 
 ### Number portability
 <a name="bb-porting"></a>
@@ -209,7 +209,7 @@ Porting is not supported.
 
 | Type of Number | Are there ID requirements? | Acceptable Identification | 
 | --- | --- | --- | 
-| Local telephone numbers: \+599 7 | Yes | An order form is required. Use the form that is provided to you when you make the request. Provide the following information:+  Your name and address <br />+  A description of the service for which the number(s) will be used <br />A global address is acceptable. | 
+| Local telephone numbers: \+599 7 | Yes | An order form is required. Use the form that is provided to you when you make the request. Provide the following information:<br />+  Your name and address <br />+  A description of the service for which the number(s) will be used <br />A global address is acceptable. | 
 
 ### Number portability
 <a name="bq-porting"></a>
@@ -263,7 +263,7 @@ For UIFN numbers, supports standard [Regions and requirements](#uifn-requirement
 
 | Type of Number | Are there ID requirements? | Acceptable Identification | 
 | --- | --- | --- | 
-| Toll-free prefixes | Yes | An order form is required. Use the form that is provided to you when you make the request. Provide the following information:+  Your name and address <br />+  A description of the service for which the number(s) will be used <br />A global address is acceptable. | 
+| Toll-free prefixes | Yes | An order form is required. Use the form that is provided to you when you make the request. Provide the following information:<br />+  Your name and address <br />+  A description of the service for which the number(s) will be used <br />A global address is acceptable. | 
 
 ### Number portability
 <a name="brunei-porting"></a>
@@ -393,7 +393,7 @@ For UIFN numbers, supports standard [Regions and requirements](#uifn-requirement
 
 | Type of Number | Are there ID requirements? | Acceptable Identification | 
 | --- | --- | --- | 
-| Local telephone numbers: \+599 9 | Yes | An order form is required. Use the form that is provided to you when you make the request. Provide the following information:+  Your name and address <br />+  A description of the service for which the number(s) will be used <br />A global address is acceptable. | 
+| Local telephone numbers: \+599 9 | Yes | An order form is required. Use the form that is provided to you when you make the request. Provide the following information:<br />+  Your name and address <br />+  A description of the service for which the number(s) will be used <br />A global address is acceptable. | 
 
 ### Number portability
 <a name="cw-porting"></a>
@@ -604,7 +604,7 @@ For UIFN numbers, supports standard [Regions and requirements](#uifn-requirement
 
 | Portability windows | Required Documents | 
 | --- | --- | 
-| Monday–Friday, 9:00 AM – 12:00 PM and 2:00 PM – 4:00 PM (Europe/Paris) | 1.  Last invoice <br />2.  Letter of Authorization (LOA): When you request porting services, we will provide you with a country-specific LOA template and explain how to complete it.  <br />3.  Documents required per Type of Number as listed in the previous table for ordering numbers.  <br />4.  It is mandatory to provide RIO code from the losing carrier, or at least the SIRET. You can obtain the RIO by contacting your existing telecom carrier. Number portability is supported for all toll-free prefixes from \+33 800 to \+33 805, geographic prefixes from \+33 1 to \+33 5, and national multipurpose prefixes \+33 9. | 
+| Monday–Friday, 9:00 AM – 12:00 PM and 2:00 PM – 4:00 PM (Europe/Paris) | 1.  Last invoice <br />2.  Letter of Authorization (LOA): When you request porting services, we will provide you with a country-specific LOA template and explain how to complete it.  <br />3.  Documents required per Type of Number as listed in the previous table for ordering numbers.  <br />4.  It is mandatory to provide RIO code from the losing carrier, or at least the SIRET. You can obtain the RIO by contacting your existing telecom carrier. <br />Number portability is supported for all toll-free prefixes from \+33 800 to \+33 805, geographic prefixes from \+33 1 to \+33 5, and national multipurpose prefixes \+33 9. | 
 
 ## French Guiana (GF)
 <a name="gf-requirements"></a>
@@ -913,7 +913,7 @@ For UIFN numbers, supports standard [Regions and requirements](#uifn-requirement
 
 | Type of Number | Are there ID requirements? | Acceptable Identification | 
 | --- | --- | --- | 
-| Local telephone numbers  | Yes | An order form is required. Use the form that is provided to you when you make the request. Provide the following information:+  Your name and address <br />+  A description of the service for which the number(s) will be used <br />A global address is acceptable. | 
+| Local telephone numbers  | Yes | An order form is required. Use the form that is provided to you when you make the request. Provide the following information:<br />+  Your name and address <br />+  A description of the service for which the number(s) will be used <br />A global address is acceptable. | 
 
 ### Number portability
 <a name="jm-porting"></a>
@@ -932,9 +932,9 @@ For UIFN numbers, supports standard [Regions and requirements](#uifn-requirement
 
 | Supported Regions | Type of Number | Are there ID requirements? | Acceptable Identification | 
 | --- | --- | --- | --- | 
-| Asia Pacific (Tokyo) | Local telephone numbers: \+81 3, \+81 6 | Yes | Businesses must provide 3 pieces of documentation: +  **Company registration documents** (must be issued in the past 6 months). These documents must show:   The business address is in the city corresponding to the requested area code of the number.   The authorized representative of the business.   <br />+  **A copy of the personal ID or passport of the business's authorized representative**. The person must be registered on the Company Registration Documents. Valid personal ID can be government-issued IDs or passports. <br />+  **Proof of address for the business** (must be issued in the past 6 months). Valid proofs of address include: third-party issued bank statements, public utility bills; government documents; or IDs listing the submitted address, such as government-issued IDs, passports, and business registration. <br />Copies of these documents should be made into a single ZIP file. | 
-| All | Local number prefixes: \+81 50 | Yes | Businesses must provide 3 pieces of documentation: +  **Company registration documents** (must be issued in the past 6 months). These documents must show:   The business address is in the city corresponding to the requested area code of the number.   The authorized representative of the business.   <br />+  **A copy of the personal ID or passport of the business's authorized representative**. The person must be registered on the Company Registration Documents. Valid personal ID can be government-issued IDs or passports. <br />+  **Proof of address for the business** (must be issued in the past 6 months). Valid proofs of address include: third-party issued bank statements, public utility bills; government documents; or IDs listing the submitted address, such as government-issued IDs, passports, and business registration. <br />Copies of these documents should be made into a single ZIP file. | 
-| All | Toll-free prefixes: \+81 120, \+81 800 | Yes | Businesses must provide the following documentation: +  **Company registration documents** (must be issued in the past 6 months). These documents must show:    The business address. A global address is acceptable.   The authorized representative of the business.   <br />+  **A copy of the personal ID or passport of the business's authorized representative**. The person must be registered on the Company Registration Documents. Valid personal ID can be government-issued IDs and passports.  <br />Copies of these documents should be made into a single ZIP file. | 
+| Asia Pacific (Tokyo) | Local telephone numbers: \+81 3, \+81 6 | Yes | Businesses must provide 3 pieces of documentation: <br />+  **Company registration documents** (must be issued in the past 6 months). These documents must show:   The business address is in the city corresponding to the requested area code of the number.   The authorized representative of the business.   <br />+  **A copy of the personal ID or passport of the business's authorized representative**. The person must be registered on the Company Registration Documents. Valid personal ID can be government-issued IDs or passports. <br />+  **Proof of address for the business** (must be issued in the past 6 months). Valid proofs of address include: third-party issued bank statements, public utility bills; government documents; or IDs listing the submitted address, such as government-issued IDs, passports, and business registration. <br />Copies of these documents should be made into a single ZIP file. | 
+| All | Local number prefixes: \+81 50 | Yes | Businesses must provide 3 pieces of documentation: <br />+  **Company registration documents** (must be issued in the past 6 months). These documents must show:   The business address is in the city corresponding to the requested area code of the number.   The authorized representative of the business.   <br />+  **A copy of the personal ID or passport of the business's authorized representative**. The person must be registered on the Company Registration Documents. Valid personal ID can be government-issued IDs or passports. <br />+  **Proof of address for the business** (must be issued in the past 6 months). Valid proofs of address include: third-party issued bank statements, public utility bills; government documents; or IDs listing the submitted address, such as government-issued IDs, passports, and business registration. <br />Copies of these documents should be made into a single ZIP file. | 
+| All | Toll-free prefixes: \+81 120, \+81 800 | Yes | Businesses must provide the following documentation: <br />+  **Company registration documents** (must be issued in the past 6 months). These documents must show:    The business address. A global address is acceptable.   The authorized representative of the business.   <br />+  **A copy of the personal ID or passport of the business's authorized representative**. The person must be registered on the Company Registration Documents. Valid personal ID can be government-issued IDs and passports.  <br />Copies of these documents should be made into a single ZIP file. | 
 
 ### Number portability
 <a name="jp-porting"></a>
@@ -943,8 +943,8 @@ For UIFN numbers, supports standard [Regions and requirements](#uifn-requirement
 
 | Supported regions | Portability windows | Required Documents | 
 | --- | --- | --- | 
-| All for Toll-free prefixes: \+81 120, \+81 800 | Typically the 1st and 15th of the following month. | 1.  Last invoice <br />2.  Letter of Authorization (LOA): When you request porting services, we will provide you with a country-specific LOA template and explain how to complete it.  <br />3.  Documents required per Type of Number as listed in the previous table for ordering numbers  Submit an Support ticket to verify the portability of your number(s). | 
-| Asia Pacific (Tokyo) for Local telephone numbers: \+81 3, \+81 6 | Typically the 1st and 15th of the following month. | 1.  Last invoice <br />2.  Letter of Authorization (LOA): When you request porting services, we will provide you with a country-specific LOA template and explain how to complete it.  <br />3.  Documents required per Type of Number as listed in the previous table for ordering numbers  Submit an Support ticket to verify the portability of your number(s). | 
+| All for Toll-free prefixes: \+81 120, \+81 800 | Typically the 1st and 15th of the following month. | 1.  Last invoice <br />2.  Letter of Authorization (LOA): When you request porting services, we will provide you with a country-specific LOA template and explain how to complete it.  <br />3.  Documents required per Type of Number as listed in the previous table for ordering numbers  <br />Submit an Support ticket to verify the portability of your number(s). | 
+| Asia Pacific (Tokyo) for Local telephone numbers: \+81 3, \+81 6 | Typically the 1st and 15th of the following month. | 1.  Last invoice <br />2.  Letter of Authorization (LOA): When you request porting services, we will provide you with a country-specific LOA template and explain how to complete it.  <br />3.  Documents required per Type of Number as listed in the previous table for ordering numbers  <br />Submit an Support ticket to verify the portability of your number(s). | 
 
 ## Latvia (LV)
 <a name="latvia-requirements"></a>
@@ -958,8 +958,8 @@ For UIFN numbers, supports standard [Regions and requirements](#uifn-requirement
 
 | Type of Number | Are there ID requirements? | Acceptable Identification | 
 | --- | --- | --- | 
-| Toll-free prefixes: \+371 80 | Yes | Businesses must provide a copy of the business registration, along with proof of address within Latvia (issued in the past 6 months).<br /> Valid forms of proof:+  Business Registration <br />+  Third-party issued bank statement <br />+  Public utility bill showing regular use <br />+  Lease Agreement <br />+  Government documents  | 
-| National prefixes: \+371 6 | Yes | Businesses must provide proof of address within Latvia (issued in the past 6 months).<br /> Valid forms of proof:+  Business Registration <br />+  Third-party issued bank statement <br />+  Public utility bill showing regular use <br />+  Lease Agreement <br />+  Government documents  | 
+| Toll-free prefixes: \+371 80 | Yes | Businesses must provide a copy of the business registration, along with proof of address within Latvia (issued in the past 6 months).<br /> Valid forms of proof:<br />+  Business Registration <br />+  Third-party issued bank statement <br />+  Public utility bill showing regular use <br />+  Lease Agreement <br />+  Government documents  | 
+| National prefixes: \+371 6 | Yes | Businesses must provide proof of address within Latvia (issued in the past 6 months).<br /> Valid forms of proof:<br />+  Business Registration <br />+  Third-party issued bank statement <br />+  Public utility bill showing regular use <br />+  Lease Agreement <br />+  Government documents  | 
 
 ### Number portability
 <a name="lv-porting"></a>
@@ -1200,7 +1200,7 @@ For UIFN numbers, supports standard [Regions and requirements](#uifn-requirement
 | Type of Number | Are there ID requirements? | Acceptable Identification | 
 | --- | --- | --- | 
 | Local telephone numbers  | Yes | Your business address. It must be a local address corresponding to the area code of the telephone number(s). | 
-| Toll-free prefixes: \+31 800 | Yes | An order form is required. Use the form that is provided to you when you make the request. Provide the following information: +  Your name and address. <br />+  A description of the service for which the number will be used. <br />A global address is acceptable.<br />Estimated lead time from order to activation is 6 weeks. | 
+| Toll-free prefixes: \+31 800 | Yes | An order form is required. Use the form that is provided to you when you make the request. Provide the following information: <br />+  Your name and address. <br />+  A description of the service for which the number will be used. <br />A global address is acceptable.<br />Estimated lead time from order to activation is 6 weeks. | 
 | National prefixes: \+31 85 | Yes | Your business address in the country. | 
 | National prefixes: \+31 88 | Yes | You must obtain the number directly from the local regulator and then provide your number assignment certificate to Connect Customer for number activation. Details about the process are provided when you make the request. | 
 
@@ -1289,7 +1289,7 @@ Numbers are available to businesses only, not individuals. The DID type is Landl
 
 | Portability windows | Required Documents | 
 | --- | --- | 
-| Monday–Friday 00:00–02:00 PST | **For porting local numbers**:1.  Last invoice and proof of payment <br />2.  Letter of Authorization (LOA): When you request porting services, we will provide you with a country-specific LOA template and explain how to complete it.  <br />3.  Copy of legal representative's photo ID <br />4.  Copy of local business registration <br />**For porting toll-free numbers**:1.  Transfer Request <br />2.  Proof of contract termination with the current provider, with a defined disconnection date within at least 14 days. <br />3.  Documents required for the Type of Number, as listed in the previous table for ordering phone numbers.  | 
+| Monday–Friday 00:00–02:00 PST | **For porting local numbers**:<br />1.  Last invoice and proof of payment <br />2.  Letter of Authorization (LOA): When you request porting services, we will provide you with a country-specific LOA template and explain how to complete it.  <br />3.  Copy of legal representative's photo ID <br />4.  Copy of local business registration <br />**For porting toll-free numbers**:<br />1.  Transfer Request <br />2.  Proof of contract termination with the current provider, with a defined disconnection date within at least 14 days. <br />3.  Documents required for the Type of Number, as listed in the previous table for ordering phone numbers.  | 
 
 ## Peru (PE)
 <a name="peru-requirements"></a>
@@ -1467,7 +1467,7 @@ For UIFN numbers, supports standard [Regions and requirements](#uifn-requirement
 
 | Type of Number | Are there ID requirements? | Acceptable Identification | 
 | --- | --- | --- | 
-| Local telephone numbers: \+599 4 | Yes | An order form is required. Use the form that is provided to you when you make the request. Provide the following information:+  Your name and address <br />+  A description of the service for which the number(s) will be used <br />A global address is acceptable. | 
+| Local telephone numbers: \+599 4 | Yes | An order form is required. Use the form that is provided to you when you make the request. Provide the following information:<br />+  Your name and address <br />+  A description of the service for which the number(s) will be used <br />A global address is acceptable. | 
 
 ### Number portability
 <a name="bq-porting"></a>
@@ -1523,7 +1523,7 @@ Not supported
 
 | Type of Number | Are there ID requirements? | Acceptable Identification | 
 | --- | --- | --- | 
-| Local telephone numbers  | Yes | An order form is required. Use the form that is provided to you when you make the request. Provide the following information:+  Your name and address <br />+  A description of the service for which the number(s) will be used <br />A global address is acceptable. | 
+| Local telephone numbers  | Yes | An order form is required. Use the form that is provided to you when you make the request. Provide the following information:<br />+  Your name and address <br />+  A description of the service for which the number(s) will be used <br />A global address is acceptable. | 
 
 ### Number portability
 <a name="jm-porting"></a>
@@ -1540,7 +1540,7 @@ Porting is not supported.
 
 | Type of Number | Are there ID requirements? | Acceptable Identification | 
 | --- | --- | --- | 
-| Local telephone numbers: \+1 758 | Yes | An order form is required. Use the form that is provided to you when you make the request. Provide the following information:+  Your name and address <br />+  A description of the service for which the number(s) will be used <br />A global address is acceptable. | 
+| Local telephone numbers: \+1 758 | Yes | An order form is required. Use the form that is provided to you when you make the request. Provide the following information:<br />+  Your name and address <br />+  A description of the service for which the number(s) will be used <br />A global address is acceptable. | 
 
 ### Number portability
 <a name="mf-porting"></a>
@@ -1582,7 +1582,7 @@ For UIFN numbers, supports standard [Regions and requirements](#uifn-requirement
 
 | Type of Number | Are there ID requirements? | Acceptable Identification | 
 | --- | --- | --- | 
-| Local telephone numbers: \+599 3 | Yes | An order form is required. Use the form that is provided to you when you make the request. Provide the following information:+  Your name and address <br />+  A description of the service for which the number(s) will be used <br />A global address is acceptable. | 
+| Local telephone numbers: \+599 3 | Yes | An order form is required. Use the form that is provided to you when you make the request. Provide the following information:<br />+  Your name and address <br />+  A description of the service for which the number(s) will be used <br />A global address is acceptable. | 
 
 ### Number portability
 <a name="bq-porting"></a>
@@ -1599,7 +1599,7 @@ Porting is not supported.
 
 | Type of Number | Are there ID requirements? | Acceptable Identification | 
 | --- | --- | --- | 
-| Local telephone numbers: \+1 721 | Yes | An order form is required. Use the form that is provided to you when you make the request. Provide the following information:+  Your name and address <br />+  A description of the service for which the number(s) will be used <br />A global address is acceptable. | 
+| Local telephone numbers: \+1 721 | Yes | An order form is required. Use the form that is provided to you when you make the request. Provide the following information:<br />+  Your name and address <br />+  A description of the service for which the number(s) will be used <br />A global address is acceptable. | 
 
 ### Number portability
 <a name="sx-porting"></a>
@@ -1668,7 +1668,7 @@ For UIFN numbers, supports standard [Regions and requirements](#uifn-requirement
 | Type of Number | Are there ID requirements? | Acceptable Identification | 
 | --- | --- | --- | 
 | Local numbers:  | Yes | Your business address. It must be a local address corresponding to the area code of the telephone number(s). Your Tax ID. | 
-| Mobile numbers: | Yes | Your business address in South Africa and proof of address such as one of the following documents:+  Excerpt from the commercial register showing the South Africa address <br />+  Utility bill <br />+  Tax notice <br />+  Rent receipt <br />+  Title deed  | 
+| Mobile numbers: | Yes | Your business address in South Africa and proof of address such as one of the following documents:<br />+  Excerpt from the commercial register showing the South Africa address <br />+  Utility bill <br />+  Tax notice <br />+  Rent receipt <br />+  Title deed  | 
 | Toll-free prefixes: \+27 80 | Yes | Your business address in South Africa, along with your tax ID, and a service description. | 
 | Shared-Cost prefixes: \+27 860, \+27 861 | Yes | Your business address in South Africa, along with your tax ID, and a service description. | 
 
@@ -1695,7 +1695,7 @@ Ordering and porting numbers in South Korea takes longer than most other countri
 | Type of Number | Are there ID requirements? | Acceptable Identification | 
 | --- | --- | --- | 
 | VoIP prefixes numbers: \+82 70 | Yes | Local customers should provide a copy of their **business (tax office) registration certificate**, which is issued by local tax authorities and shows the company's registered address.<br />Submit an Support ticket to verify the documents for new number(s) ordering. | 
-| Representative numbers: \+82 15, \+82 16 | Yes | Representative number order form is required. Use the form that is provided to you when you make the request. Along with this form, the following documents are required:+  Local customers should provide a copy of their **business (tax office) registration certificate**, which is issued by local tax authorities and shows the company's registered address. <br />Submit an Support ticket to verify the documents for new number(s) ordering. | 
+| Representative numbers: \+82 15, \+82 16 | Yes | Representative number order form is required. Use the form that is provided to you when you make the request. Along with this form, the following documents are required:<br />+  Local customers should provide a copy of their **business (tax office) registration certificate**, which is issued by local tax authorities and shows the company's registered address. <br />Submit an Support ticket to verify the documents for new number(s) ordering. | 
 | Toll-free prefixes: \+82 80 | Yes | Your business address in South Korea.<br />Local customers should provide a copy of their **business (tax office) registration certificate**, which is issued by local tax authorities and shows the company's registered address.<br />Submit an Support ticket to verify the documents for new number(s) ordering.<br />Submit an Support ticket to order a new number. | 
 | Geographic Prefixes: \+82 2 | Yes (through Porting) | Same as for VOIP numbers, but the provided business registration document should reference a physical location associated with \+822 (Seoul) zone.<br />But if new local numbers are needed due to the Korean regulations requiring new local numbers to be physically installed as legacy services, we recommend you pre-plan migrations and make sure that you request numbers with existing providers that have a minimum of 6 months of physical installation of the number.<br />Connect Customer can support migration of a large number of DIDs, and can port numbers older than 6 months directly to Connect Customer. | 
 
@@ -1706,11 +1706,11 @@ Ordering and porting numbers in South Korea takes longer than most other countri
 
 | Type of number | Portability windows | Required documents | 
 | --- | --- | --- | 
-| Geographic Prefixes: \+82 2 (any \+82 number other than \+821, \+825, \+827, \+82308) | Monday–Friday 09:00–18:00 KST | New SIP Order Form and SIP Port Form for the existing number(s). Use the forms that are provided to you when you make the request. Documents must be signed by a company employee whose month and year of birth are noted, and the company stamp must be applied. Along with these forms the following documents are required:1.  Korean Business Certificate within 6 months. The certificate must match the geographic zone <br />2.  Personal ID for person signing the form <br />3.  Certificate of Seal Impression <br />Submit an Support ticket to verify the portability of your number(s). | 
-| National Prefixes: \+82 50 | Monday–Friday 09:00–18:00 KST | New SIP Order Form and SIP Port Form for the existing number(s). Use the forms that are provided to you when you make the request. Documents must be signed by a company employee whose month and year of birth are noted, and the company stamp must be applied. Along with these forms the following documents are required:1.  Korean Business Certificate within 6 months. The certificate must match the geographic zone <br />2.  Personal ID for person signing the form <br />3.  Certificate of Seal Impression <br />Submit an Support ticket to verify the portability of your number(s). | 
-| Representative numbers: \+82 15, \+82 16 | Monday–Friday 09:00–18:00 KST | RN/TFN change form is required. Use the form that is provided to you when you make the request. Along with this form the following documents are required:1.  Copy of the company certified registration within 6 months  <br />Submit an Support ticket to verify the portability of your number(s). | 
-| Toll-free prefixes: \+82 80 | Monday–Friday 09:00–18:00 KST | RN/TFN change form required. Use the form that is provided to you when you make the request. Along with this form the following documents are required:1.  Copy of the company certified registration within 6 months  <br />Submit an Support ticket to verify the documents for new number(s) ordering. | 
-| VoIP prefixes numbers: \+82 70 | Monday–Friday 09:00–18:00 KST | Effectively, callforward to another \+8270 is possible.<br />New SIP Order Form and SIP Port Form for the existing number(s). Use the forms that are provided to you when you make the request. Documents must be signed by a company employee whose month and year of birth are noted, and the company stamp must be applied. Along with these forms the following documents are required:1.  Korean Business Certificate within 6 months. The certificate must match the geographic zone. <br />2.  Personal ID for person signing the form. <br />3.  Certificate of Seal Impression <br />Submit an Support ticket to verify the portability of your number(s). | 
+| Geographic Prefixes: \+82 2 (any \+82 number other than \+821, \+825, \+827, \+82308) | Monday–Friday 09:00–18:00 KST | New SIP Order Form and SIP Port Form for the existing number(s). Use the forms that are provided to you when you make the request. Documents must be signed by a company employee whose month and year of birth are noted, and the company stamp must be applied. Along with these forms the following documents are required:<br />1.  Korean Business Certificate within 6 months. The certificate must match the geographic zone <br />2.  Personal ID for person signing the form <br />3.  Certificate of Seal Impression <br />Submit an Support ticket to verify the portability of your number(s). | 
+| National Prefixes: \+82 50 | Monday–Friday 09:00–18:00 KST | New SIP Order Form and SIP Port Form for the existing number(s). Use the forms that are provided to you when you make the request. Documents must be signed by a company employee whose month and year of birth are noted, and the company stamp must be applied. Along with these forms the following documents are required:<br />1.  Korean Business Certificate within 6 months. The certificate must match the geographic zone <br />2.  Personal ID for person signing the form <br />3.  Certificate of Seal Impression <br />Submit an Support ticket to verify the portability of your number(s). | 
+| Representative numbers: \+82 15, \+82 16 | Monday–Friday 09:00–18:00 KST | RN/TFN change form is required. Use the form that is provided to you when you make the request. Along with this form the following documents are required:<br />1.  Copy of the company certified registration within 6 months  <br />Submit an Support ticket to verify the portability of your number(s). | 
+| Toll-free prefixes: \+82 80 | Monday–Friday 09:00–18:00 KST | RN/TFN change form required. Use the form that is provided to you when you make the request. Along with this form the following documents are required:<br />1.  Copy of the company certified registration within 6 months  <br />Submit an Support ticket to verify the documents for new number(s) ordering. | 
+| VoIP prefixes numbers: \+82 70 | Monday–Friday 09:00–18:00 KST | Effectively, callforward to another \+8270 is possible.<br />New SIP Order Form and SIP Port Form for the existing number(s). Use the forms that are provided to you when you make the request. Documents must be signed by a company employee whose month and year of birth are noted, and the company stamp must be applied. Along with these forms the following documents are required:<br />1.  Korean Business Certificate within 6 months. The certificate must match the geographic zone. <br />2.  Personal ID for person signing the form. <br />3.  Certificate of Seal Impression <br />Submit an Support ticket to verify the portability of your number(s). | 
 
 ## Spain (ES)
 <a name="spain-requirements"></a>
@@ -1820,7 +1820,7 @@ For UIFN numbers, supports standard [Regions and requirements](#uifn-requirement
 
 | Type of Number | Portability windows | Required Documents | 
 | --- | --- | --- | 
-| Local telephone numbers | Monday–Friday 09:00–17:00 ICT | The business address must be in Thailand1.  Complete the form provided with contact name, contact phone number and contact email address. <br />2.  Last invoice <br />3.  Copy of company affidavit of end user (not over than 90 days from the date of issue) <br />4.  Copy of authorized director ID with signature <br />5.  Copy of Authorization representative ID with signature  | 
+| Local telephone numbers | Monday–Friday 09:00–17:00 ICT | The business address must be in Thailand<br />1.  Complete the form provided with contact name, contact phone number and contact email address. <br />2.  Last invoice <br />3.  Copy of company affidavit of end user (not over than 90 days from the date of issue) <br />4.  Copy of authorized director ID with signature <br />5.  Copy of Authorization representative ID with signature  | 
 
 **Additional requirements for Thailand**: See [Things to know about Thailand number porting](porting-numbers-th.md).
 
@@ -1834,7 +1834,7 @@ For UIFN numbers, supports standard [Regions and requirements](#uifn-requirement
 
 | Type of Number | Are there ID requirements? | Acceptable Identification | 
 | --- | --- | --- | 
-| Local telephone numbers: \+1 868 | Yes | An order form is required. Use the form that is provided to you when you make the request. Provide the following information:+  Your name and address <br />+  A description of the service for which the number(s) will be used <br />A global address is acceptable. | 
+| Local telephone numbers: \+1 868 | Yes | An order form is required. Use the form that is provided to you when you make the request. Provide the following information:<br />+  Your name and address <br />+  A description of the service for which the number(s) will be used <br />A global address is acceptable. | 
 
 ### Number portability
 <a name="tt-porting"></a>
@@ -1851,7 +1851,7 @@ Porting is not supported.
 
 | Type of Number | Are there ID requirements? | Acceptable Identification | 
 | --- | --- | --- | 
-| Local telephone numbers: \+1 649 | Yes | An order form is required. Use the form that is provided to you when you make the request. Provide the following information:+  Your name and address <br />+  A description of the service for which the number(s) will be used <br />A global address is acceptable. | 
+| Local telephone numbers: \+1 649 | Yes | An order form is required. Use the form that is provided to you when you make the request. Provide the following information:<br />+  Your name and address <br />+  A description of the service for which the number(s) will be used <br />A global address is acceptable. | 
 
 ### Number portability
 <a name="tc-porting"></a>
@@ -1902,7 +1902,7 @@ For UIFN numbers, supports standard [Regions and requirements](#uifn-requirement
 
 | Portability windows | Required Documents | 
 | --- | --- | 
-| For local (geographic) numbers: Monday–Friday 09:00–11:00 GMT<br />For non-geographic (national, toll-free) numbers: Monday–Friday 09:00–11:00 GMT or 00:00–04:00 GMT | 1.  Last invoice <br />2.  Site address in the UK for local numbers. <br />3.  Letter of Authorization (LOA): When you request porting services, we will provide you with a country-specific LOA template and explain how to complete it.  When porting \+44 300 numbers, additional documents might be required to prove you are a public sector or non-profit body. | 
+| For local (geographic) numbers: Monday–Friday 09:00–11:00 GMT<br />For non-geographic (national, toll-free) numbers: Monday–Friday 09:00–11:00 GMT or 00:00–04:00 GMT | 1.  Last invoice <br />2.  Site address in the UK for local numbers. <br />3.  Letter of Authorization (LOA): When you request porting services, we will provide you with a country-specific LOA template and explain how to complete it.  <br />When porting \+44 300 numbers, additional documents might be required to prove you are a public sector or non-profit body. | 
 
 ## United States (US)
 <a name="us-requirements"></a>

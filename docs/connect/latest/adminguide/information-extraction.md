@@ -46,7 +46,7 @@ Information extraction operates on the raw contact content, before redaction is 
 
 ## Known limitations
 <a name="information-extraction-limitations"></a>
-+ Maximum information extraction definitions per instance: 100
++ Maximum information extraction definitions for each instance: 500
 + Maximum information extractions per contact with after-call work analytics rules: 20
 + Maximum information extractions per contact with post-contact analytics rules: 20
 

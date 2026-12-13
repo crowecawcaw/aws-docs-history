@@ -24,3 +24,4 @@
 This setting isn't a security feature. **Users who don't have this permission can still download recordings using other less-discoverable ways**.
 
   We recommend that you track who in your organization accesses recordings.
++ Limit permissions to listen to and download original (unredacted) recordings to the users who need them. Where possible, grant access to redacted recordings only. For more information, see [Assign permissions](assign-permissions-to-review-recordings.md).

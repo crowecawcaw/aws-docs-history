@@ -23,4 +23,9 @@ For a Scheduling plan, the plan start and end dates must fall within the short-t
 ## Shrinkage
 <a name="capacity-planning-plan-types-shrinkage"></a>
 
-Both plan types support a total shrinkage percentage. Enter this value in the **Shrinkage** field in the **Scenario inputs** section when you [Create capacity planning scenarios](capacity-planning-create-scenarios.md). You can override this value with interval-level or day-level values by uploading a CSV on the **Import** tab.
+Both plan types support a total shrinkage percentage. Enter this value in the **Shrinkage** field in the **Scenario inputs** section when you [Create capacity planning scenarios](capacity-planning-create-scenarios.md). You can override this value with interval-level or day-level values by uploading a CSV on the **Import Data** tab. An uploaded shrinkage value replaces the shrinkage of the scenario only for its day (Hiring plans) or its interval (Scheduling plans). Days and intervals without an uploaded value use the shrinkage of the scenario. Total shrinkage is the in-office shrinkage plus the out-of-office shrinkage.
+
+## Demand groups
+<a name="capacity-planning-plan-types-demand-groups"></a>
+
+If the forecast group of your plan has demand groups, you choose a scenario for each set of demand groups, for both plan types. For more information about demand groups in capacity planning, see [Demand groups in capacity planning](capacity-planning-demand-groups.md).

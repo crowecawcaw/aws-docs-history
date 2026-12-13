@@ -6,6 +6,8 @@
 
  Extracting information from customer messages doesn't need a flow module. Resolutions uses the prebuilt agentic data extraction capability in Connect Customer and configures it for you in each version's information extraction flow. For more information, see [How Resolutions works](resolutions-how-it-works.md). 
 
+ To collect information from customers in a voice or chat conversation and create a Case from it, see [Build a production-ready Resolutions intake with Agentic CX Designer](resolutions-agentic-cx.md). 
+
 ## Call a business application with the External tool block
 <a name="resolutions-integrations-call-a-business-application-with-the-external-tool-block"></a>
 

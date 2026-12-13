@@ -1,10 +1,10 @@
 
 
-# Email draft auto-save in the agent workspace
+# Automatically saving email drafts in the agent workspace
 
-Amazon Connect Customer automatically saves in-progress emails as drafts, helping agents resume work without losing progress when connectivity is interrupted or when their browser is accidentally closed or refreshed. When agents return, their drafts are restored with the message body, recipients, subject line, and attachment references intact.
+Amazon Connect Customer automatically saves in-progress emails as drafts. Agents can resume work without losing progress when connectivity is interrupted or when their browser is accidentally closed or refreshed. When agents return, Connect Customer restores their drafts with the message body, recipients, subject line, and attachment references intact.
 
-Automatically saving drafts doesn't require any configuration, and is available in the Agent Workspace and the Contact Control Panel (CCP).
+You don't need to configure anything to use automatic draft saving, which is available in the agent workspace and the Contact Control Panel (CCP).
 
 ## How draft auto-save works
 <a name="email-drafts-how-it-works"></a>
@@ -17,19 +17,16 @@ The following screenshot shows the agent workspace email composer. The options m
 
 
 A draft saves the following:
-+ The message body.
-+ The From, To, and CC email addresses.
-+ The subject.
-+ References to any attachments the agent has added.
++ The message body
++ The From, To, and CC email addresses
++ The subject
++ References to any attachments that the agent has added
 
-The following screenshot shows the composer after a draft is saved. The status reads **Draft saved** followed by the time of the most recent save (for example, **Draft saved: 3:22 PM**), and appears at the bottom of the composer, to the left of the **Send** and **Discard** controls.
-
-![Email composer showing the status Draft saved: 3:22 PM, to the left of Send and Discard.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-drafts-draft-saved-status.png)
-
+After a draft is saved, the status reads **Draft saved** followed by the time of the most recent save (for example, **Draft saved: 3:22 PM**) and appears at the bottom of the composer, to the left of the **Send** and **Discard** controls.
 
 Agents can add or remove CC recipients and attachments while composing, and those changes are saved with the draft.
 
-If a save can't be completed — for example, when a CC address is not a valid email address — Connect Customer shows the message **Failed to save draft. Please try again.** The agent can correct the issue and the draft saves on the next attempt.
+If a save can't be completed—for example, when a CC address is not a valid email address—Connect Customer shows the message **Failed to save draft. Please try again.** The agent can correct the issue, and the draft saves on the next attempt.
 
 ## Recovering a draft
 <a name="email-drafts-recovering"></a>
@@ -60,5 +57,5 @@ The following rules govern draft expiry and retention:
 
 Keep the following considerations in mind:
 + Draft auto-save requires no administrator configuration. It's on by default for the email channel.
-+ Connect Customer stores draft message content in the Amazon S3 bucket associated with your Connect Customer instance.
++ Connect Customer stores draft message content in the Amazon S3 bucket that is associated with your Connect Customer instance.
 + Draft auto-save is available in the agent workspace and the CCP. It is not available in custom agent applications built on the Connect Customer Streams API.

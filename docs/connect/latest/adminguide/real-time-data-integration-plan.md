@@ -2,7 +2,7 @@
 
 # Move from the CTI Adapter for Salesforce
 
-This topic lists where each feature of the CTI Adapter for Salesforce is in the agent workspace. Accounts, cases and Salesforce automation stay in Salesforce.
+This topic lists where each feature of the CTI Adapter for Salesforce is in the agent workspace. Accounts, cases, and Salesforce automation stay in Salesforce.
 
 Move agents queue by queue, as in [Roll out in waves](real-time-data-integration-test.md#real-time-data-integration-waves).
 
@@ -24,4 +24,4 @@ The following table shows where each feature of the [Connect Customer CTI Adapte
 | Wrap-up notes | A guide during after contact work. The Connect Customer default guide for after contact work saves the disposition and notes as contact attributes; see [Enable smart default guides for after contact work](enable-smart-default-guides-acw.md). With **Wrap-up flow and form** set to `Enabled`, the stack's wrap-up flow saves the disposition code and notes as the `wrapUpReason` and `wrapUpNotes` contact attributes. The account and case guide's **Update case** form, in the case view, writes a case comment through the case's Comments field with `updateCase`. To post to Chatter, call `runStandardAction` with `chatterPost`. To log a Task, call `createRecord` with `objectName` set to `Task`, or run an autolaunched flow with `runFlow`. | 
 | Salesforce automation that the CTI Adapter starts | CTI Flows and CTI Actions run in the agent's Salesforce console, so they don't run for agents in the agent workspace. Start that automation from a Connect Customer flow or a step-by-step guide that calls Salesforce with the External Tool block, as the CTI Flows and CTI Actions rows describe. For automation Salesforce runs when the guide writes a record, see Automation on the guide's writes in [Update records and run automation in your system](real-time-data-integration-automation.md). | 
 | AWS Lambda functions that act on Salesforce objects | They are part of your own integration layer, and keep working. | 
-| Syncing contact records, analytics and transcripts into Salesforce | The guide reads and writes Salesforce records during the contact. To add contact details to Salesforce, such as a Task or a case comment, add a call to the guide or the wrap-up; see [Update records and run automation in your system](real-time-data-integration-automation.md). | 
+| Syncing contact records, analytics, and transcripts into Salesforce | The guide reads and writes Salesforce records during the contact. To add contact details to Salesforce, such as a Task or a case comment, add a call to the guide or the wrap-up; see [Update records and run automation in your system](real-time-data-integration-automation.md). | 

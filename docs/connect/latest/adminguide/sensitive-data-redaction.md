@@ -25,6 +25,9 @@ Redacted email files are stored in your email Amazon S3 bucket, for example: con
 
 You can access all files (redacted, unredacted, raw) through the AWS console, by using the Amazon S3 console.
 
+**Note**  
+Redaction applies to the files that conversational analytics generates. It doesn't redact the original call recording, which remains in your call recordings location (for example, connect-{{instanceARN}}/CallRecordings). Users with permission to access original recordings, in the Connect Customer admin website or in Amazon S3, can still hear sensitive data in those recordings. For guidance on limiting access, see [Best practices for PCI compliance in Connect Customer](compliance-validation-best-practices-PCI.md).
+
 Following is a list of what you can access by using the Connect Customer admin website (such as on the **Contact details** page), assuming you have the appropriate [security profile permissions](permissions-for-contact-lens.md): 
 + Access redacted voice, chat, and email files. 
 + Download redacted voice recordings.

@@ -14,6 +14,9 @@ Logs will be created for conversations that occur after logging is enabled.
 1. Choose the log group for your instance. The log group name uses the format `/aws/connect/{{instance_alias}}`, where {{instance\_alias}} is the alias of your Connect Customer instance. To find it quickly, enter `/aws/connect/` in the log group filter box.
 
    A list of log streams appears.
+**Tip**  
+Each log stream can contain flow logs for many contacts. The logs for one contact can also span more than one log stream. To see all the logs for a contact, search the whole log group instead of opening individual log streams. Search for the contact ID, or for the customer profile ID for [campaign and journey flows](contact-flow-logs.md#campaign-flow-logs).  
+Since November 2026, Connect Customer writes the flow logs for each instance to a small, fixed set of log streams every hour.
 
 1. To search all the log streams in the instance, choose **Search log group**, as shown in the following image.  
 ![The search log group button on the /aws/connect/mytest88 page.](https://docs.aws.amazon.com/connect/latest/adminguide/images/contact-flow-logs-choose-search.png)

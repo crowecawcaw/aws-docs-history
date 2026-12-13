@@ -42,7 +42,7 @@ The test passes when the guide shows the test account, with its recent cases, af
 
 Before your first test call, set up the following:
 
-1. The instance allows incoming calls (**Receive inbound calls with Connect Customer**); see [Update settings for your Connect Customer instance](https://docs.aws.amazon.com/connect/latest/adminguide/update-instance-settings.html).
+1. The instance allows incoming calls (**Receive inbound calls with Connect Customer**); see [Update settings for your Connect Customer instance](update-instance-settings.md).
 
 1. The test agent's routing profile takes calls from the test queue, as in [Create the test agent and its Modern layout](real-time-data-integration-instance.md#real-time-data-integration-instance-agent).
 
@@ -110,7 +110,7 @@ The change works when the guide opens with **Customer not found** on the test ch
 ## How the guide finds the record
 <a name="real-time-data-integration-find-record"></a>
 
-When a contact reaches the guide, the guide calls one flow module, Find the record, which reads the contact's attributes and returns the Salesforce record the contact is about. The stack's built-in module reads the following attributes, in this order, and the first that gives a record wins. Every lookup is an exact match, and each value is checked before any Salesforce call.
+The guide's first step is the Arrival step module. When a contact reaches the guide, the Arrival step calls one flow module, Find the record. Find the record reads the contact's attributes and returns the Salesforce record the contact is about. The stack's built-in module reads the following attributes in this order, and the first that gives a record wins. Every lookup is an exact match, and each value is checked before any Salesforce call.
 
 
 **Contact attributes the built-in Find the record module reads**  
@@ -144,7 +144,7 @@ In this example, the caller enters an account number and a PIN, and an AWS Lambd
 
 1. An **AWS Lambda function** block calls your function with both values. The function verifies them in your own system. If they match, it looks up the customer's Salesforce account ID, for example from the account number, and returns `{"accountId": "001xx000003DGb2AAG"}`. If they don't match, it returns no `accountId`. Add the function to your instance first; see [Grant Connect Customer access to your AWS Lambda functions](connect-lambda-functions.md).
 
-1. A **Set contact attributes** block sets the user-defined attribute `accountId` to the function's result, `$.External.accountId`, along with `customerContactId`, `customerChannel` and `customerPhone`.
+1. A **Set contact attributes** block sets the user-defined attribute `accountId` to the function's result, `$.External.accountId`, along with `customerContactId`, `customerChannel`, and `customerPhone`.
 
 1. The two **Set event flow** blocks in [Add the guide to your inbound flow](#real-time-data-integration-inbound-flow), then the transfer to the queue.
 
@@ -160,4 +160,4 @@ In this example, the caller enters an account number and a PIN, and an AWS Lambd
 
 1. The agent sees the case view, marked **From this contact**. **Back to the account** opens the account view.
 
-To choose the record your own way, for example from a bot conversation or by a rule in your system, build your own Find the record module and name it in the stack's **Find the record module** parameter (`FindRecordModuleArn`). Your module gets the same seven inputs as the built-in one, and can read `accountId`, `arrivalCaseId` and `contactEmail` from the contact; see [Extend the guide with flow modules](real-time-data-integration-modules.md).
+To choose the record your own way, for example from a bot conversation or by a rule in your system, build your own Find the record module and name it in the stack's **Find the record module** parameter (`FindRecordModuleArn`). Your module gets the same seven inputs as the built-in one, and can read `accountId`, `arrivalCaseId`, and `contactEmail` from the contact. The guide's Arrival step module calls it, so it runs one level of flow modules below that step; see [Extend the guide with flow modules](real-time-data-integration-modules.md).

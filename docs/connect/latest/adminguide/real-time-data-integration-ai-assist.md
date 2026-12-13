@@ -3,15 +3,15 @@
 # Give agents agent assist in the agent workspace
 
 To show the Connect assistant panel, see [Access agent assist in the agent workspace](access-connect-assistant-in-workspace.md). On the AI self-service flow's contacts, the stack's agent assist AI agent runs the guide's flow modules as tools, so agents can ask it to:
-+ find another customer;
-+ summarize the account;
-+ list the account's cases, ten at a time;
-+ summarize the case open in the guide;
-+ create a case;
-+ create a customer;
-+ update the account or one of its contacts.
++ Find another customer
++ Summarize the account
++ List the account's cases, ten at a time
++ Summarize the case open in the guide
++ Create a case
++ Create a customer
++ Update the account or one of its contacts
 
-Agent assist asks the agent to confirm each create and update. Confirmation is a setting on each of the AI agent's tools, which the stack turns on for Create a case, Create a customer and Update a record. Text in Salesforce records or in the chat can influence what agent assist proposes, so agents read each proposed write before they confirm it.
+Agent assist asks the agent to confirm each create and update. Confirmation is a setting on each of the AI agent's tools, which the stack turns on for Create a case, Create a customer, and Update a record. Text in Salesforce records or in the chat can influence what agent assist proposes, so agents read each proposed write before they confirm it.
 
 Agent assist runs a module only when the AI agent's security profile and one of the agent's own security profiles both list it: Connect Customer authorizes each tool call against the combination of the AI agent's and the human agent's permissions; see [Assigning security profile permissions to AI agents](ai-agent-security-profile-permissions.md). The agents' security profiles need these permissions between them:
 + **Access Contact Control Panel - Access**
@@ -19,7 +19,7 @@ Agent assist runs a module only when the AI agent's security profile and one of 
 + **Custom views - Access**
 + **Connect assistant - View**
 
-Add the stack's `{{stack-name}}-ai-agent-assist-tools` security profile, which the `AgentAssistAgentSecurityProfile` output names, to agents who use agent assist. It allows all seven of agent assist's flow modules: reading, creating and updating. Its only permissions are **Connect assistant - View** and running flow modules as tools (`ContactFlowModules.Execute`). The stack keeps the profile's modules the same as agent assist's, so a stack update that adds a module to agent assist lets these agents run it too. Before you delete the stack, remove the profile from those agents; otherwise the delete fails.
+Add the stack's `{{stack-name}}-ai-agent-assist-tools` security profile, which the `AgentAssistAgentSecurityProfile` output names, to agents who use agent assist. It allows all seven of agent assist's flow modules: reading, creating, and updating. Its only permissions are **Connect assistant - View** and running flow modules as tools (`ContactFlowModules.Execute`). The stack keeps the profile's modules the same as agent assist's, so a stack update that adds a module to agent assist lets these agents run it too. Before you delete the stack, remove the profile from those agents; otherwise the delete fails.
 
 **To add the stack's security profile to an agent**
 
@@ -33,16 +33,16 @@ To let some agents read records but not create or update them, tick only the mod
 
 **To give a security profile the modules**
 
-1. In the Connect Customer admin website, choose **Users**, **Security profiles**, the agents' security profile, and **Edit**. The modules are listed only on the **Edit** page.
+1. In the Connect Customer admin website, choose **Users**, **Security profiles**, the agents' security profile, and **Edit**. Only the **Edit** page lists the modules.
 
 1. Scroll to the bottom, past the rows for the gateway's tools, such as **Salesforce - {{stack-name}} - salesforce\_\_\_getAccount**, to the section **Flow modules ({{n}}/{{total}})**, described as **These permissions are used to configure access to Flow modules as a tool**.
 
 1. Select **Access** for each module from the list after these steps, and choose **Save**.
 
 The modules:
-+ To read, for every agent: `{{stack-name}}-account-360-find-customer`, `{{stack-name}}-account-360-read-account`, `{{stack-name}}-account-360-read-case` and `{{stack-name}}-account-360-list-cases`.
-+ To create records, only for agents who may: `{{stack-name}}-account-360-create-case` and `{{stack-name}}-account-360-create-customer`.
-+ To update the account and its contacts, only for agents who may: `{{stack-name}}-account-360-update-record`.
++ To read, for every agent: `{{stack-name}}-account-360-find-customer`, `{{stack-name}}-account-360-read-account`, `{{stack-name}}-account-360-read-case`, and `{{stack-name}}-account-360-list-cases`
++ To create records, only for agents who may: `{{stack-name}}-account-360-create-case` and `{{stack-name}}-account-360-create-customer`
++ To update the account and its contacts, only for agents who may: `{{stack-name}}-account-360-update-record`
 
 A change applies to contacts that start after you save it, so test it with a new contact.
 

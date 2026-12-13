@@ -45,6 +45,9 @@ I'd be happy to help you. Let me see what I can do.
 </message>
 ```
 
+**Important**  
+If your AI prompt uses Claude Sonnet 5.5 or Claude Haiku 5.5, leave out the `<thinking>` section and the line `MUST NEVER put thinking content inside message tags.` from these formatting instructions. These models decline requests that ask them to write out their reasoning, and the AI agent returns an error instead of a response. For more information, see [Remove reasoning instructions for specific models](create-ai-prompts.md#remove-reasoning-instructions).
+
 Tell your AI agent to say it's an AI when it first introduces itself and whenever a customer asks. For example:
 
 ```

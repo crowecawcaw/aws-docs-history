@@ -20,7 +20,7 @@ The built-in Salesforce template (Salesforce Lightning Platform) reaches Develop
 + An `operationId` on every operation. It becomes the tool's name.
 + A fixed server URL in `servers`.
 + No `securitySchemes`. The gateway adds authentication from the credential provider.
-+ Simple parameters, with no `oneOf`, `anyOf` or `allOf`.
++ Simple parameters, with no `oneOf`, `anyOf`, or `allOf`.
 
 Paste the document inline, or store it as an Amazon S3 object. See [OpenAPI schema targets](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-schema-openapi.html) in the *Amazon Bedrock AgentCore Developer Guide*.
 
@@ -46,7 +46,7 @@ For each system, add its OAuth client or API key, and then a target that uses it
 
 1. For an API key, choose **Add API key**, enter a name and the key, and save it.
 
-Or expand this block, copy it, and paste it at the prompt. It asks for the Region, the type, a name and the values, builds the input in a file that only you can read, so the secret never appears on screen or on the command line, and prints the new OAuth client's or API key's ARN:
+Or expand this block, copy it, and paste it at the prompt. It asks for the Region, the type, a name, and the values, builds the input in a file that only you can read, so the secret never appears on screen or on the command line, and prints the new OAuth client's or API key's ARN:
 
 ### The script that adds the OAuth client or API key
 <a name="real-time-data-integration-code-script-that-adds-the-oauth-client-or-api-key"></a>
@@ -90,9 +90,9 @@ PY
 ```
 
 **To add the target**
-+ In the AgentCore console, open the stack's gateway (the stack's `GatewayId` output), choose the **Targets** tab, and add an OpenAPI, AWS Lambda or MCP server target that uses the OAuth client or API key you added. Note the target name: a guide flow calls tools as `gateway_{{gateway-id}}__{{target-name}}___{{operation}}`.
++ In the AgentCore console, open the stack's gateway (the stack's `GatewayId` output), choose the **Targets** tab, and add an OpenAPI, AWS Lambda, or MCP server target that uses the OAuth client or API key you added. Note the target name: a guide flow calls tools as `gateway_{{gateway-id}}__{{target-name}}___{{operation}}`.
 
-To add an OpenAPI target that uses an OAuth client with the AWS CLI instead, save the system's OpenAPI document as a file in the current folder, and expand this block, copy it, and paste it at the prompt. It asks for the Region, the stack name, the target name, the file and the OAuth client's ARN, waits up to five minutes while the target is created, and prints its status, which is `READY` when the target is ready; any other status names the problem, such as `FAILED`:
+To add an OpenAPI target that uses an OAuth client with the AWS CLI instead, save the system's OpenAPI document as a file in the current folder, and expand this block, copy it, and paste it at the prompt. It asks for the Region, the stack name, the target name, the file, and the OAuth client's ARN, waits up to five minutes while the target is created, and prints its status, which is `READY` when the target is ready; any other status names the problem, such as `FAILED`:
 
 ### The script that adds an OpenAPI target
 <a name="real-time-data-integration-code-script-that-adds-an-openapi-target"></a>
@@ -133,4 +133,4 @@ For an MCP server target, add it in the console.
 
 Write the full host into the server URL of every target you add, or limit a variable host with an `enum` of the hosts you allow. A server URL with a variable host and no `enum`, such as the built-in Salesforce template's `{domainName}`, lets whoever sets that value send the integration user's access token to another host.
 
-For an API key, the credential configuration names the API key credential provider instead of the OAuth client. In `credentialProviderConfigurations`, set `credentialProviderType` to `API_KEY`, and in `credentialProvider`, `apiKeyCredentialProvider` with the provider's `providerArn` and, if the API expects it somewhere other than the default, `credentialLocation`, `credentialParameterName` and `credentialPrefix`. Wait for the target's status to be `READY`.
+For an API key, the credential configuration names the API key credential provider instead of the OAuth client. In `credentialProviderConfigurations`, set `credentialProviderType` to `API_KEY`, and in `credentialProvider`, `apiKeyCredentialProvider` with the provider's `providerArn` and, if the API expects it somewhere other than the default, `credentialLocation`, `credentialParameterName`, and `credentialPrefix`. Wait for the target's status to be `READY`.

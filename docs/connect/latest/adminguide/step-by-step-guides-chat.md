@@ -2,7 +2,9 @@
 
 # Use step-by-step guides in chats
 
-You can show step-by-step guides to customers in chat for self-service. A guide collects context from the customer and passes it to the agent if the chat transfers. You can reuse a guide that you built for agents, so you maintain one guide instead of two.<a name="step-by-step-guides-chat-enable"></a>
+You can show step-by-step guides to customers in chat for self-service. A guide collects context from the customer and passes it to the agent if the chat transfers. You can reuse a guide that you built for agents, so you maintain one guide instead of two.
+
+<a name="step-by-step-guides-chat-enable"></a>
 
 1. Set up [step-by-step guides](step-by-step-guided-experiences.md) for agents. Confirm that a guide opens when a contact is offered to an agent.
 

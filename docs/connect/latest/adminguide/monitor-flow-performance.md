@@ -7,6 +7,7 @@ You can view near real-time and historical performance data directly in the flow
 Following are a couple example use cases for this functionality:
 + In an IVR experience, you can determine how often customers select specific options from a menu, where a menu configuration might be causing an error, or identify at which point in the flow customers are abandoning the experience.
 + For step-by-step guides, you can track which guides customers and agents use most frequently and optimize their navigation paths.
++ For journeys in outbound campaigns, you can see how many customers reached each step and which branch they took. For example, you can see how many customers moved from a first SMS reminder to a follow-up call, and which steps have a high error rate. For more information, see [Metrics for journeys](#journey-flow-metrics).
 
 **Topics**
 + [Requirements](#flow-performance-requirements)
@@ -15,6 +16,7 @@ Following are a couple example use cases for this functionality:
 + [View metrics in the flow designer](#metrics-display)
 + [Block Metrics table](#block-metrics-table)
 + [Metrics with flow versions](#metrics-with-flow-versions)
++ [Metrics for journeys](#journey-flow-metrics)
 
 ## Requirements
 <a name="flow-performance-requirements"></a>
@@ -113,3 +115,27 @@ When viewing metrics for previous flow versions:
 + Metrics are version-specific: Each published flow generates its own data while active.
 + Publishing a replacement version closes the previous data and opens a new one.
 + Only published versions collect metrics. Drafts are excluded from analytics.
+
+## Metrics for journeys
+<a name="journey-flow-metrics"></a>
+
+You can use flow designer analytics mode with journey flows for outbound campaigns. Metrics show how many customer profiles entered each block of the journey and which branch each one took.
+
+In addition to the [requirements](#flow-performance-requirements) for all flows, you must have the **Outbound Campaigns** - **Campaigns - View** permission in your security profile to view metrics for journeys.
+
+**Note**  
+Flow designer metrics aren't currently available for event-triggered campaigns.
+
+**To display metrics for a journey**
+
+1. Open the published journey flow in the flow designer, and on the toolbar choose **Show Metrics**.
+
+1. Choose the **Show Metrics** dropdown arrow to open the **Metric Controls** panel.
+
+1. Under **Journey**, choose **Select journey**, and then choose the campaign that uses this flow. If no campaign has run the flow yet, the list shows **No journeys found for this flow**.
+
+1. (Optional) Choose **Select journey run**, and then choose a run of the campaign. To see metrics across every run of the campaign, choose **Show All**.
+
+1. Set the date range and visual options as described in [Display metrics for a flow](#show-metrics-for-a-flow).
+
+Flow designer analytics for journeys is available in the following AWS Regions: US East (N. Virginia), US West (Oregon), Africa (Cape Town), Asia Pacific (Seoul), Asia Pacific (Singapore), Asia Pacific (Sydney), Asia Pacific (Tokyo), Canada (Central), Europe (Frankfurt), and Europe (London).

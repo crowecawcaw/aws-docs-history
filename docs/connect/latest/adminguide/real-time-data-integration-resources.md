@@ -3,17 +3,18 @@
 # Step 3: Deploy the CloudFormation stack
 
 Deploy the template that includes the account and case guide, in the AWS account and Region of your Connect Customer instance. Launch Stack installs the latest 1.x template version; the stack's `TemplateVersion` output shows which. The stack creates:
-+ The gateway, with its Salesforce target and token refresh function, and its registration with your instance.
-+ Change alerts, a health dashboard and four alarms.
-+ The account and case guide: an inbound flow, a guide flow, nine flow modules, and, in two nested stacks, 15 views and the Create a case with details module. With **Wrap-up flow and form** set to `Enabled`, also the wrap-up flow and two more views.
-+ An AI self-service flow with a knowledge agent, an account agent and an agent assist AI agent. It receives no contacts until you route contacts to it.
++ The gateway, with its Salesforce target and token refresh function, and its registration with your instance
++ Change alerts, a health dashboard, and four alarms
++ The account and case guide: an inbound flow, a guide flow, nine flow modules, and, in two nested stacks, 15 views and 12 more flow modules: Create a case with details, seven data modules, and the guide's four step modules
++ With **Wrap-up flow and form** set to `Enabled`, the wrap-up flow and two more views
++ An AI self-service flow, which receives no contacts until you route contacts to it, with a knowledge agent, an account agent, and an agent assist AI agent
 
-For what each part does, every parameter, the gateway-only template and deploying with the AWS CLI, see [CloudFormation template reference](real-time-data-integration-deployment.md).
+For what each part does, every parameter, the gateway-only template, and deploying with the AWS CLI, see [CloudFormation template reference](real-time-data-integration-deployment.md).
 
-You need the values from Step 2 (the My Domain URL, the consumer key and the consumer secret) and the output of the check in [Check the instance](real-time-data-integration-instance.md#real-time-data-integration-instance-check) (the instance's ARN, its access URL, the test queue's ARN and the Connect assistant line). To print the instance values again, run that check again.
+You need the values from Step 2 (the My Domain URL, the consumer key, and the consumer secret) and the output of the check in [Check the instance](real-time-data-integration-instance.md#real-time-data-integration-instance-check) (the instance's ARN, its access URL, the test queue's ARN, and the Connect assistant line). To print the instance values again, run that check again.
 
 **To store the consumer secret in AWS Secrets Manager**
-+ In the Region of your Connect Customer instance, expand the following block, copy it, paste it and press Enter. It asks for these, in order:
++ In the Region of your Connect Customer instance, expand the following block, copy it, paste it, and press Enter. It asks for these, in order:
   + The Region.
   + Whether to store the secret in the AWS account it shows, the account the AWS CLI is signed in to. Type **y** if it's the account of your Connect Customer instance.
   + A name for the secret, and the consumer secret, which doesn't appear on screen.
@@ -64,15 +65,15 @@ This installs the current template version. To move a deployed stack to a newer 
   <tr><th>Connect Customer Region of your instance</th><th>Template</th></tr>
 </thead>
 <tbody>
-  <tr><td>US West (Oregon) (<code>us-west-2</code>)</td><td><a href="https://console.aws.amazon.com/cloudformation/home?region=us-west-2#/stacks/create/review?templateURL=https%3A%2F%2Fac-sf-headless360-cfn-template.s3.us-west-2.amazonaws.com%2Fconnect-sf-real-time-data-integration.template.json&amp;stackName=connect-sf-real-time">https://console.aws.amazon.com/cloudformation/home?region=us-west-2#/stacks/create/review?templateURL=https%3A%2F%2Fac-sf-headless360-cfn-template.s3.us-west-2.amazonaws.com%2Fconnect-sf-real-time-data-integration.template.json&amp;stackName=connect-sf-real-time</a></td></tr>
-  <tr><td>US East (N. Virginia) (<code>us-east-1</code>)</td><td><a href="https://console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/create/review?templateURL=https%3A%2F%2Fac-sf-headless360-cfn-template.s3.us-west-2.amazonaws.com%2Fconnect-sf-real-time-data-integration.template.json&amp;stackName=connect-sf-real-time">https://console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/create/review?templateURL=https%3A%2F%2Fac-sf-headless360-cfn-template.s3.us-west-2.amazonaws.com%2Fconnect-sf-real-time-data-integration.template.json&amp;stackName=connect-sf-real-time</a></td></tr>
+  <tr><td>US West (Oregon) (<code>us-west-2</code>)</td><td><a href="https://console.aws.amazon.com/cloudformation/home?region=us-west-2#/stacks/create/review?templateURL=https%3A%2F%2Fac-sf-headless360-cfn-template.s3.us-west-2.amazonaws.com%2Fconnect-sf-real-time-data-integration.template.json&amp;stackName=connect-sf-real-time"><img src="https://s3.amazonaws.com/cloudformation-examples/cloudformation-launch-stack.png" alt="Launch Stack in US West (Oregon)" /></a></td></tr>
+  <tr><td>US East (N. Virginia) (<code>us-east-1</code>)</td><td><a href="https://console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/create/review?templateURL=https%3A%2F%2Fac-sf-headless360-cfn-template.s3.us-west-2.amazonaws.com%2Fconnect-sf-real-time-data-integration.template.json&amp;stackName=connect-sf-real-time"><img src="https://s3.amazonaws.com/cloudformation-examples/cloudformation-launch-stack.png" alt="Launch Stack in US East (N. Virginia)" /></a></td></tr>
 </tbody>
 </table>
 
 
    For the other Regions, see [Launch Stack by Region](real-time-data-integration-deployment.md#real-time-data-integration-launch-regions).
 
-1. In **Stack name**, keep **connect-sf-real-time** or enter another name. The stack name names the gateway, the integration in Connect Customer and the guide's flows and views, and can't change later. Use lowercase letters, digits and single hyphens, and a name no other stack in this account and Region uses. Use at most 50 characters, or 24 if you deploy with the deployer policy.
+1. In **Stack name**, keep **connect-sf-real-time** or enter another name. The stack name names the gateway, the integration in Connect Customer, and the guide's flows and views, and can't change later. Use lowercase letters, digits, and single hyphens, and a name no other stack in this account and Region uses. Use at most 50 characters, or 24 if you deploy with the deployer policy.
 
 1. Under **Parameters**, fill in the fields. The page groups them under seven headings, in this order. Keep the default of every field that the table says to keep:
 
@@ -90,8 +91,9 @@ This installs the current template version. To move a deployed stack to a newer 
   <tr><td><b>Salesforce External Client App</b></td><td><b>My Domain URL</b> (<code>SalesforceMyDomainUrl</code>)</td><td>Your org's My Domain URL from Step 2, with <code>https://</code> and no trailing slash, for example <code>https://mycompany--uat.sandbox.my.salesforce.com</code> for a sandbox.</td></tr>
   <tr><td><b>Salesforce External Client App</b></td><td><b>Consumer key</b> (<code>SalesforceClientId</code>)</td><td>The External Client App's consumer key from Step 2.</td></tr>
   <tr><td><b>Salesforce External Client App</b></td><td><b>Consumer secret (Secrets Manager ARN)</b> (<code>SalesforceClientSecretArn</code>)</td><td>The ARN that the secret block printed, ending in a hyphen and six characters.</td></tr>
-  <tr><td><b>Salesforce External Client App</b></td><td><b>Optional: integration username (Run As user)</b> (<code>SalesforceIntegrationUsername</code>)</td><td>The integration user's Salesforce username from Step 2, for example <b>integration@example.com</b>. Set it to lock the stack to that user. With it set, these fail if the app's <b>Run As</b> user is someone else:<ul><li>a create;</li><li>an update, if the <b>Run As</b> user changed since the last deploy;</li><li>scheduled token refreshes, so tool calls stop once the stored token expires.</li></ul><br />Leave it empty to keep calls running. The <code>RunAsUserChanged</code> alarm then alerts you to a change.</td></tr>
+  <tr><td><b>Salesforce External Client App</b></td><td><b>Optional: integration username (Run As user)</b> (<code>SalesforceIntegrationUsername</code>)</td><td>The integration user's Salesforce username from Step 2, for example <b>integration@example.com</b>. Set it to lock the stack to that user. With it set, these fail if the app's <b>Run As</b> user is someone else:<ul><li>A create</li><li>An update, if the <b>Run As</b> user changed since the last deploy</li><li>Scheduled token refreshes, so tool calls stop once the stored token expires</li></ul><br />Leave it empty to keep calls running. The <code>RunAsUserChanged</code> alarm then alerts you to a change.</td></tr>
   <tr><td><b>Customer lookup</b></td><td><b>Find the record module</b> (<code>FindRecordModuleArn</code>)</td><td>Leave it empty to use the built-in module, which finds the record by the contact attributes in <a href="real-time-data-integration-start.md#real-time-data-integration-find-record">How the guide finds the record</a>. Later, to have your own flow module pick the record a contact is about, enter its alias ARN; the module must be published in the instance that <b>Connect instance ARN</b> names. See <a href="real-time-data-integration-modules.md">Extend the guide with flow modules</a>.</td></tr>
+  <tr><td><b>Guide steps</b></td><td><b>Arrival step module</b> (<code>ArrivalModuleArn</code>), <b>Which record is this? names module</b> (<code>MatchNamesModuleArn</code>), <b>Account view step module</b> (<code>AccountViewModuleArn</code>), <b>Case view module</b> (<code>CaseViewModuleArn</code>), and <b>Find the customer step module</b> (<code>FindCustomerModuleArn</code>)</td><td>Leave all five empty to use the stack's own modules. Later, to change what a step of the guide shows, enter the alias ARN of your own module; see <a href="real-time-data-integration-adapt.md#real-time-data-integration-steps">Replace a step of the guide with your own module</a>.</td></tr>
   <tr><td><b>Optional: your own Salesforce operations</b></td><td><b>Custom operations file (S3 URI)</b> (<code>CustomOperationsS3Uri</code>)</td><td>Leave it empty. See <a href="real-time-data-integration-salesforce.md#real-time-data-integration-custom-operations">Add your own Salesforce operations</a>.</td></tr>
   <tr><td><b>Optional: AI self-service</b></td><td><b>Existing Connect assistant (ARN)</b> (<code>ExistingAssistantArn</code>)</td><td>Use the <code>Connect assistant</code> line of the instance check script:<ul><li>If it prints an ARN, paste it.</li><li>If it prints <code>none</code>, leave the field empty. The stack then creates a Connect assistant, <code>stack-name-assistant</code>, and associates it with the instance.</li><li>The stack keeps the assistant and its association when the stack is deleted.</li><li>An instance can have only one assistant. An empty field on an instance that has one makes the create fail and roll back.</li></ul></td></tr>
   <tr><td><b>Optional: AI self-service</b></td><td><b>Account agent for verified contacts</b> (<code>SelfServiceAccountTool</code>)</td><td>Keep <b>true</b>, the default. The stack then also creates the account agent, which reads only the account in the contact's <code>accountId</code>, and which self-service contacts use only if you make it the assistant's default <b>Self service</b> AI agent. <b>false</b> creates no account agent. See <a href="real-time-data-integration-ai-data.md">Let self-service read the verified account</a>.</td></tr>
@@ -106,7 +108,9 @@ This installs the current template version. To move a deployed stack to a newer 
 
 1. At the bottom of the page, select both acknowledgments, **I acknowledge that AWS CloudFormation might create IAM resources with custom names** and **I acknowledge that AWS CloudFormation might require the following capability: CAPABILITY\_AUTO\_EXPAND**, and choose **Create stack**.
 
-1. Wait for the stack's status to change from `CREATE_IN_PROGRESS`. `CREATE_COMPLETE` means the stack is ready: go on to checking the stack. `ROLLBACK_IN_PROGRESS`, `ROLLBACK_COMPLETE`, `ROLLBACK_FAILED` or `CREATE_FAILED` means the create failed: follow *If the stack fails*.<a name="real-time-data-integration-stack-fails"></a>
+1. Wait for the stack's status to change from `CREATE_IN_PROGRESS`. `CREATE_COMPLETE` means the stack is ready: go on to checking the stack. `ROLLBACK_IN_PROGRESS`, `ROLLBACK_COMPLETE`, `ROLLBACK_FAILED`, or `CREATE_FAILED` means the create failed: follow *If the stack fails*.
+
+<a name="real-time-data-integration-stack-fails"></a>
 
 **If the stack fails**
 + Find the cause. In the CloudFormation console, open the stack's **Events** tab and find the oldest event whose status ends in `_FAILED`; the later ones only report that CloudFormation cancelled the rest. Or expand the block that follows, copy it, and paste it at the prompt, which prints the stack's status and that first failure:
@@ -138,7 +142,7 @@ For other messages, see [Deploying and updating the stack](real-time-data-integr
 
 **To retry the stack**
 
-1. Keep the Secrets Manager secret, the External Client App and the integration user. They are outside the stack, and the next attempt uses them again. A failed create removes what the stack created, except a Connect assistant: when **Existing Connect assistant (ARN)** was empty, the stack's assistant, `{{stack-name}}-assistant`, stays, and so does its association with the instance if the stack created one. Before you retry, run the instance check again, and paste its `Connect assistant` line into **Existing Connect assistant (ARN)**.
+1. Keep the Secrets Manager secret, the External Client App, and the integration user. They are outside the stack, and the next attempt uses them again. A failed create removes what the stack created, except a Connect assistant: when **Existing Connect assistant (ARN)** was empty, the stack's assistant, `{{stack-name}}-assistant`, stays, and so does its association with the instance if the stack created one. Before you retry, run the instance check again, and paste its `Connect assistant` line into **Existing Connect assistant (ARN)**.
 
 1. A stack whose create failed stays in `ROLLBACK_COMPLETE` or `ROLLBACK_FAILED` and can't be updated. Select it, choose **Delete**, and wait until it disappears from the list. Then choose **Launch Stack** again, and enter the same stack name and the same values, with the fix and the **Existing Connect assistant (ARN)** from the check. See [Delete a stack from the CloudFormation console](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-delete-stack.html).
 

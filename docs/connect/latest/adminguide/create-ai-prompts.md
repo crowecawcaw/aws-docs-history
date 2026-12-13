@@ -91,6 +91,19 @@ The rest of the `messages` section, including the `conversationHistory` entry, r
 
 For all other supported models, leave the template unchanged.
 
+### Remove reasoning instructions for specific models
+<a name="remove-reasoning-instructions"></a>
+
+Some models don't allow AI prompts that instruct the model to write out its reasoning in its response, for example in `<thinking>` tags.
+
+**Important**  
+If you choose Claude Sonnet 5.5 or Claude Haiku 5.5, you must remove the following from the template before you save the AI prompt:  
+Instructions that ask the model to format its reasoning in the response, such as in `<thinking>` or other tags
+Examples that show reasoning inside `<thinking>` tags
+These models decline requests that ask them to write out their reasoning. When the model declines, the AI agent returns an error instead of a response.
+
+For all other supported models, leave the template unchanged.
+
 ## Edit the AI prompt template
 <a name="edit-ai-prompt-template"></a>
 

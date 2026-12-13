@@ -211,7 +211,7 @@ export const handler = async(event) => {
 };
 ```
 
-The following Lambda example uses `NOTAttributeCondidtion` and a range of proficiency levels to return routing criteria:
+The following Lambda example uses `NotAttributeCondition` and a range of proficiency levels to return routing criteria:
 
 ```json
 export const handler = async(event) => {

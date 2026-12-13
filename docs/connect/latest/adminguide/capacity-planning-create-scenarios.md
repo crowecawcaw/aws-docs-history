@@ -6,11 +6,11 @@ A scenario has two parts:
 + Scenario inputs: The maximum occupancy, daily attrition, full-time equivalent (FTE) hours per week. For example, you might enter data that represent your best case scenarios (everyone is at work) or worst case scenarios (a large number of people are out sick during winter months).
 + Optimization inputs: The optimization target for each channel that you want FTE estimates for. Depending on the channel, you can set a service level, average speed of answer (ASA), or average time to complete target. For example, 85% of calls are answered within 30 seconds of entering the queue.
 
-You can then use this scenario to generate a capacity plan that represents how many people you need to hire accordingly to meet your business goals. The output includes the required FTE employees with and without shrinkage, forecasted occupancy rate, the gap between available required FTEs, and maximum overtime (OT) and voluntary time-off (VTO) rate allowed.
+You can then use this scenario to generate a Hiring plan, which estimates how many people you need to hire to meet your business goals, or a Scheduling plan, which estimates how many agents you need in each interval. The output of a Hiring plan includes the required FTEs with and without shrinkage, the forecasted occupancy rate, the gap between available and required FTEs, and the overtime (OT) and voluntary time off (VTO) that close the gap. The output of a Scheduling plan includes the required and available headcount, and how each interval performs against your targets. Maximum OT and maximum VTO are scenario inputs that limit the OT and VTO that a plan can use. Daily attrition and full-time equivalent (FTE) hours per week apply only to Hiring plans.
 
 **To create a capacity planning scenario**
 
-1. Before you can create a capacity plan, you must create and publish a long-term forecast. Connect Customer uses the published long-term forecast as the input for creating the capacity plan. If you haven't yet created a forecast, see [Getting started with forecasting](forecasting.md#getting-started-forecasting). 
+1. You don't need a forecast to create a scenario. To generate a plan later, publish the forecasts that your plan type needs. For more information about forecast requirements, see [Forecast requirements by plan type](capacity-planning-plan-types.md#capacity-planning-plan-types-forecast-requirements). If you haven't yet created a forecast, see [Getting started with forecasting](forecasting.md#getting-started-forecasting).
 
 1. Log in to the Connect Customer admin website with an account that has security profile permissions for **Analytics**, **Capacity planning - Edit**. 
 
@@ -46,7 +46,7 @@ You can then use this scenario to generate a capacity plan that represents how m
 
    1. **Shrinkage (optional)**: Enter a total shrinkage percentage to apply to the plan. This field applies to both Hiring plans and Scheduling plans.
 
-      If you need more granular interval-level or day-level shrinkage values, you can upload a CSV on the **Import** tab instead. For more information, see [Import estimated future shrinkage and available full-time employees in Connect Customer](upload-estimated-future-shrinkage.md).
+      Enter a value from 1% to 99%. If you need more granular interval-level or day-level shrinkage values, you can upload a CSV on the **Import Data** tab instead. An uploaded value replaces this value for its day or interval. For more information about importing data for Hiring plans, see [Import and download available FTEs and shrinkage for Hiring plans in Connect Customer](upload-estimated-future-shrinkage.md). For more information about importing data for Scheduling plans, see [Import and download interval-level headcount and shrinkage for Scheduling plans in Connect Customer](upload-scheduling-headcount-shrinkage.md).
 
    1. **Hours of operation**: Select the hours of operation that represent when your agents are available to work. This list shows the hours of operation defined in your Connect Customer instance. For more information, see [Set the hours of operation and time zone for a queue using Connect Customer](set-hours-operation.md).
 

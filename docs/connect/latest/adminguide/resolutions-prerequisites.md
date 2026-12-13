@@ -4,6 +4,8 @@
 
  Resolutions runs on Connect Customer features that have their own setup guides: AI agents, Customer Profiles, Cases, email, and attachments. Set up each feature by following its guide, which stays current as the feature changes. This page lists the features that Resolutions needs, and covers only the configuration that Resolutions depends on and those guides don't include. It's for Connect Customer administrators. 
 
+ If customers will provide Case information in a voice or chat conversation, you also need Agentic CX Designer. For the additional setup, see [Build a production-ready Resolutions intake with Agentic CX Designer](resolutions-agentic-cx.md). 
+
 ## Prerequisites checklist
 <a name="resolutions-prerequisites-prerequisites-checklist"></a>
 

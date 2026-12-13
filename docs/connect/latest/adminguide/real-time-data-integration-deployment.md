@@ -11,17 +11,17 @@ The template is for Salesforce. To connect another system, add it to the gateway
 | --- | --- | 
 | Integration user and API credentials (Step 2) | You, in Salesforce | 
 | Token refresh function, which gets a Salesforce access token with your consumer secret every five minutes and stores it in a token secret, and the API key credential provider in AgentCore Identity that sends that token on every call | Stack | 
-| Gateway, with your instance's Discovery URL, protocol version and its own ID in **Allowed audiences** | Stack. A step that runs during deployment sets the audience, because a CloudFormation resource can't refer to its own ID. | 
+| Gateway, with your instance's Discovery URL, protocol version, and its own ID in **Allowed audiences** | Stack. A step that runs during deployment sets the audience, because a CloudFormation resource can't refer to its own ID. | 
 | Salesforce target, `salesforce`, as an OpenAPI target, and, when **Custom operations file (S3 URI)** is set, a second OpenAPI target, `salesforce-custom`, with your own operations | Stack | 
 | Registration of the gateway with your instance | Stack | 
-| Change alerts for the gateway, target, credential provider, token secret, token refresh function and registration | Stack | 
+| Change alerts for the gateway, target, credential provider, token secret, token refresh function, and registration | Stack | 
 | Health dashboard (`{{stack-name}}-{{region}}-health`) and four alarms: tool calls failing, Salesforce API allowance, token refresh, and Run As user changed | Stack | 
-| Account and case guide: inbound flow, guide flow, wrap-up flow when **Wrap-up flow and form** is `Enabled`, nine flow modules (Find the record, Find the customer, Read the account, Read a case, List the account's cases, Create a case, Create a customer, Update a record and Read the verified account), and two nested stacks: `{{stack-name}}-GuideViews-{{random}}`, with the guide's views, and `{{stack-name}}-GuideModules-{{random}}`, with the Create a case with details flow module | Stack | 
-| The AI resources:+ the AI self-service flow and its Lex bot;<br />+ the knowledge agent, and the account agent when **Account agent for verified contacts** is `true`;<br />+ the agent assist AI agent;<br />+ two prompts, self-service and agent assist;<br />+ a security profile for each AI agent;<br />+ change alerts for the AI agents, prompts and the modules they run;<br />+ the knowledge base's association with the assistant, when **Knowledge base to associate (ARN)** is set;<br />+ when **Existing Connect assistant (ARN)** is empty, a Connect assistant and its association with your instance, which the stack keeps when it is deleted or its create fails. | Stack | 
+| Account and case guide: inbound flow, guide flow, wrap-up flow when **Wrap-up flow and form** is `Enabled`, nine flow modules (Find the record, Find the customer, Read the account, Read a case, List the account's cases, Create a case, Create a customer, Update a record, and Read the verified account), and two nested stacks: `{{stack-name}}-GuideViews-{{random}}`, with the guide's views, and `{{stack-name}}-GuideModules-{{random}}`, with the Create a case with details flow module, seven data modules (Identify a record, Create a contact, List case statuses, Update a case, Find a case by number, Read a created case, and Name the matches), and the four step modules (Arrival, Account view, Case view, and Find the customer) | Stack | 
+| The AI resources:<br />+ The AI self-service flow and its Lex bot<br />+ The knowledge agent, and the account agent when **Account agent for verified contacts** is `true`<br />+ The agent assist AI agent<br />+ Two prompts, self-service and agent assist<br />+ A security profile for each AI agent<br />+ Change alerts for the AI agents, prompts, and the modules they run<br />+ The knowledge base's association with the assistant, when **Knowledge base to associate (ARN)** is set<br />+ When **Existing Connect assistant (ARN)** is empty, a Connect assistant and its association with your instance, which the stack keeps when it is deleted or its create fails | Stack | 
 | The assistant's **Self service** default and the AI agents' security profile associations | You, after each create or update | 
 | Your own inbound flow (Step 4) | You | 
 
-Use the gateway-only template if you build your own guide on the gateway; deploy it in the same way as in [Step 3: Deploy the CloudFormation stack](real-time-data-integration-resources.md). It asks only for the Connect Customer and Salesforce fields, and the optional custom operations file; it has no test queue, wrap-up, Find the record or AI self-service fields. Its default stack name is the same as the other template's, so use a different stack name if you already have a stack in the account and Region.
+Use the gateway-only template if you build your own guide on the gateway; deploy it in the same way as in [Step 3: Deploy the CloudFormation stack](real-time-data-integration-resources.md). It asks only for the Connect Customer and Salesforce fields, and the optional custom operations file; it has no test queue, wrap-up, Find the record, or AI self-service fields. Its default stack name is the same as the other template's, so use a different stack name if you already have a stack in the account and Region.
 
 
 **Launch the gateway-only template**  
@@ -45,21 +45,21 @@ Use the gateway-only template if you build your own guide on the gateway; deploy
 
 | Template file | What it creates | 
 | --- | --- | 
-| `connect-sf-real-time-data-integration.template.json` | The template with the account and case guide: everything the gateway-only template creates, plus the account and case guide in your instance: the inbound flow, the guide flow, the wrap-up flow when `WrapUp` is `Enabled`, nine flow modules, and two nested stacks, which the stack reads from the release files: the guide's views and the Create a case with details flow module. It also creates the AI self-service flow with its AI agents. It deploys in the Regions that [Launch Stack by Region](#real-time-data-integration-launch-regions) lists. | 
+| `connect-sf-real-time-data-integration.template.json` | The template with the account and case guide: everything the gateway-only template creates, plus the account and case guide in your instance: the inbound flow, the guide flow, the wrap-up flow when `WrapUp` is `Enabled`, nine flow modules, and two nested stacks, which the stack reads from the release files: the guide's views, and the Create a case with details flow module, seven data modules, and the guide's four step modules. It also creates the AI self-service flow with its AI agents. It deploys in the Regions that [Launch Stack by Region](#real-time-data-integration-launch-regions) lists. | 
 | `connect-sf-real-time-data-integration-views.template.json` | The guide's 17 views (15 with `WrapUp` set to `Disabled`), which the template with the account and case guide creates as its nested stack `GuideViews`. You deploy it yourself only when you host the release files in your own bucket (`NestedTemplateBaseUrl`). | 
 | `connect-sf-real-time-data-integration-modules.template.json` | The Create a case with details flow module, which the template with the account and case guide creates as its nested stack `GuideModules`. You stage it yourself only when you host the release files in your own bucket (`NestedTemplateBaseUrl`). | 
-| `connect-sf-real-time-data-integration-gateway.template.json` | The gateway-only template: the gateway, the token refresh function and the credential provider that send your Salesforce access token, the Salesforce target, the registration of the gateway with your instance, the change alerts, and the health dashboard and the four alarms. | 
+| `connect-sf-real-time-data-integration-gateway.template.json` | The gateway-only template: the gateway, the token refresh function, and the credential provider that send your Salesforce access token, the Salesforce target, the registration of the gateway with your instance, the change alerts, and the health dashboard and the four alarms. | 
 
-The templates have the following parameters. All of them are required except `SalesforceIntegrationUsername`, `CustomOperationsS3Uri`, `FindRecordModuleArn`, `ExistingAssistantArn`, `SelfServiceAccountTool`, `ConnectAssistantKnowledgeBaseArn`, `WrapUp` and `NestedTemplateBaseUrl`, which have defaults. "With guides" means only the template with the account and case guide.
+The templates have the following parameters. All of them are required except `SalesforceIntegrationUsername`, `CustomOperationsS3Uri`, `FindRecordModuleArn`, `ArrivalModuleArn`, `MatchNamesModuleArn`, `AccountViewModuleArn`, `CaseViewModuleArn`, `FindCustomerModuleArn`, `ExistingAssistantArn`, `SelfServiceAccountTool`, `ConnectAssistantKnowledgeBaseArn`, `WrapUp`, and `NestedTemplateBaseUrl`, which have defaults. "With guides" means only the template with the account and case guide.
 
 The stack's name is part of each resource's name:
-+ the gateway;
-+ the credential provider, `{{stack-name}}-api-key`;
-+ the token secret, `{{stack-name}}-token`;
-+ the token refresh function, `{{stack-name}}-token-refresh`;
-+ the integration in Connect Customer, `Salesforce - {{stack-name}}`;
-+ the guide's flows and flow modules, `{{stack-name}}-account-360-{{part}}`, such as `connect-sf-real-time-account-360-inbound`;
-+ the guide's views, `{{stack-name}}-view-{{part}}`, such as `connect-sf-real-time-view-main`.
++ The gateway
++ The credential provider, `{{stack-name}}-api-key`
++ The token secret, `{{stack-name}}-token`
++ The token refresh function, `{{stack-name}}-token-refresh`
++ The integration in Connect Customer, `Salesforce - {{stack-name}}`
++ The guide's flows and flow modules, `{{stack-name}}-account-360-{{part}}`, such as `connect-sf-real-time-account-360-inbound`
++ The guide's views, `{{stack-name}}-view-{{part}}`, such as `connect-sf-real-time-view-main`
 
 
 **Template parameters**  
@@ -68,13 +68,18 @@ The stack's name is part of each resource's name:
 | --- | --- | --- | --- | 
 | `InstanceArn` | Both | None | The ARN of your Connect Customer instance. | 
 | `ConnectInstanceUrl` | Both | None | The instance's access URL, the `InstanceAccessUrl` that `aws connect describe-instance` returns. The gateway trusts tokens from it, and the deployment fails if it doesn't match `InstanceArn`. | 
-| `SalesforceMyDomainUrl` | Both | None | Your org's My Domain URL, with no trailing slash, such as **https://mycompany.my.salesforce.com**, or **https://mycompany--uat.sandbox.my.salesforce.com** for a sandbox. The host must end in `my.salesforce.com`, `develop.my.salesforce.com`, `sandbox.my.salesforce.com` or `scratch.my.salesforce.com`. | 
+| `SalesforceMyDomainUrl` | Both | None | Your org's My Domain URL, with no trailing slash, such as **https://mycompany.my.salesforce.com**, or **https://mycompany--uat.sandbox.my.salesforce.com** for a sandbox. The host must end in `my.salesforce.com`, `develop.my.salesforce.com`, `sandbox.my.salesforce.com`, or `scratch.my.salesforce.com`. | 
 | `SalesforceClientId` | Both | None | The External Client App's consumer key. | 
 | `SalesforceClientSecretArn` | Both | None | The full ARN of the Secrets Manager secret that holds the consumer secret, including the six characters Secrets Manager adds after the name, under the key `clientSecret` or `consumerSecret`. Encrypt the secret with the default `aws/secretsmanager` key: the stack can't read a secret encrypted with a customer managed key. | 
-| `SalesforceIntegrationUsername` | Both | Empty | Optional. The integration user's Salesforce username, the External Client App's **Run As** user. When set, these fail if the **Run As** user has another username:+ a create;<br />+ an update, if the **Run As** user changed since the last deploy;<br />+ scheduled token refreshes, so tool calls fail once the stored token expires.<br />When empty, a change of **Run As** user raises the Run As user changed alarm, and tool calls keep working. Change the **Run As** user and this value in the same change window. Either way, the `SalesforceRunAsUsername` output names the **Run As** user. | 
+| `SalesforceIntegrationUsername` | Both | Empty | Optional. The integration user's Salesforce username, the External Client App's **Run As** user. When set, these fail if the **Run As** user has another username:<br />+ A create<br />+ An update, if the **Run As** user changed since the last deploy<br />+ Scheduled token refreshes, so tool calls fail once the stored token expires<br />When empty, a change of **Run As** user raises the Run As user changed alarm, and tool calls keep working. Change the **Run As** user and this value in the same change window. Either way, the `SalesforceRunAsUsername` output names the **Run As** user. | 
 | `TestQueueArn` | With guides | None | A queue that the agent you test with serves. The stack's inbound flow sends test chats and test calls there, so that agent gets the contact and sees the guide. Your production inbound flows keep their own queues. It must be a queue of the instance in `InstanceArn`; the deploy fails if it isn't. | 
 | `CustomOperationsS3Uri` | Both | Empty | Optional. The S3 URI of an OpenAPI file with your own Salesforce operations, which the stack adds as the `salesforce-custom` target. The bucket must be in the stack's account, and the file encrypted with Amazon S3 managed keys. If you deploy with the deployer policy, use its `STAGING_BUCKET`. See [Add your own Salesforce operations](real-time-data-integration-salesforce.md#real-time-data-integration-custom-operations). | 
-| `FindRecordModuleArn` | With guides | Empty | Optional. The alias ARN of your own Find the record flow module, published in the instance that `InstanceArn` names, which returns the Salesforce record IDs a contact is about. The guide opens the case it names in the case view, the account in the account view, or several accounts as possible matches. When the module errs, or returns an ID the guide refuses, the guide shows **Customer not found**. Leave it empty for the built-in module, which finds the record by the contact attributes `accountId`, `caseId` and `contactEmail`; see [How the guide finds the record](real-time-data-integration-start.md#real-time-data-integration-find-record) and [Extend the guide with flow modules](real-time-data-integration-modules.md). | 
+| `FindRecordModuleArn` | With guides | Empty | Optional. The alias ARN of your own Find the record flow module, published in the instance that `InstanceArn` names, which returns the Salesforce record IDs a contact is about. The guide opens the case it names in the case view, the account in the account view, or several accounts as possible matches. When the module errs, or returns an ID the guide refuses, the guide shows **Customer not found**. Leave it empty for the built-in module, which finds the record by the contact attributes `accountId`, `caseId`, and `contactEmail`; see [How the guide finds the record](real-time-data-integration-start.md#real-time-data-integration-find-record) and [Extend the guide with flow modules](real-time-data-integration-modules.md). | 
+| `ArrivalModuleArn` | With guides | Empty | Optional. The alias ARN of your own Arrival step module, published in the instance that `InstanceArn` names. The guide runs it when a contact arrives and after the error screen's **Try again**, in place of the stack's Arrival, which finds the contact's record and asks **Which record is this?** when several accounts match. Leave it empty for the stack's Arrival; see [Replace a step of the guide with your own module](real-time-data-integration-adapt.md#real-time-data-integration-steps). | 
+| `MatchNamesModuleArn` | With guides | Empty | Optional. The alias ARN of your own module that reads the account names **Which record is this?** shows, in place of the stack's Name the matches, published in the instance that `InstanceArn` names. The stack's Arrival runs it. Leave it empty for Name the matches; see [Replace a step of the guide with your own module](real-time-data-integration-adapt.md#real-time-data-integration-steps). | 
+| `AccountViewModuleArn` | With guides | Empty | Optional. The alias ARN of your own Account view step module, published in the instance that `InstanceArn` names. The guide runs it wherever it shows the account view, except the account view right after **New customer** and the account view after an edit that the agent started there. Leave it empty for the stack's Account view; see [Replace a step of the guide with your own module](real-time-data-integration-adapt.md#real-time-data-integration-steps). | 
+| `CaseViewModuleArn` | With guides | Empty | Optional. The alias ARN of your own Case view step module, published in the instance that `InstanceArn` names. The guide runs it in place of the stack's Case view, which reads and shows the case in the contact's `caseId` attribute, with Update case. Leave it empty for the stack's Case view; see [Replace a step of the guide with your own module](real-time-data-integration-adapt.md#real-time-data-integration-steps). | 
+| `FindCustomerModuleArn` | With guides | Empty | Optional. The alias ARN of your own Find the customer step module, published in the instance that `InstanceArn` names. The guide runs it wherever it finds or opens a customer's record: the find screen, possible matches, a pick on **Which record is this?**, and **New customer** with the account view right after it. Leave it empty for the stack's Find the customer; see [Replace a step of the guide with your own module](real-time-data-integration-adapt.md#real-time-data-integration-steps). | 
 | `ExistingAssistantArn` | With guides | Empty | The ARN of the Connect assistant the instance already uses. Leave it empty only when the instance has none: the stack then creates an assistant, associates it with the instance, and keeps both when the stack is deleted. Empty on an instance that has an assistant makes the create or update fail and roll back, because an instance can have one assistant association. | 
 | `SelfServiceAccountTool` | With guides | `true` | `true` also creates the account agent, which reads only the account in the contact's `accountId`. The stack always creates the knowledge agent, which has no Salesforce tool. `false` creates no account agent. See [Let self-service read the verified account](real-time-data-integration-ai-data.md). | 
 | `ConnectAssistantKnowledgeBaseArn` | With guides | Empty | Optional. A Connect assistant knowledge base that isn't associated with the assistant yet, for the stack to associate; the stack removes the association when it is deleted. Empty associates none, and the AI agents search the knowledge bases the assistant already has. | 
@@ -102,12 +107,12 @@ Each stack has these outputs, on the **Outputs** tab of the stack in the CloudFo
 | `IntegrationAssociationId` | Both | The integration association that links the application to your Connect Customer instance. | 
 | `VerifyRegistration` | Both | A command to run. It should list one association, for `McpApplicationArn`. | 
 | `VerifyAudience` | Both | A command to run after every create or update. It should print the gateway's ID; `pending-gateway-id` means tool calls fail (see [Troubleshoot real-time data integration](real-time-data-integration-troubleshoot.md)). | 
-| `ChangeAlertTopicArn` | Both | The Amazon SNS topic that gets every change to the gateway, target, credential provider, token secret and Connect Customer registration, and the stack's four alarms. | 
+| `ChangeAlertTopicArn` | Both | The Amazon SNS topic that gets every change to the gateway, target, credential provider, token secret, and Connect Customer registration, and the stack's four alarms. | 
 | `VerifyTrail` | Both | A command to run. It lists the CloudTrail trails that cover this Region; change alerts need one that is logging write management events. | 
 | `HealthDashboardUrl` | Both | The stack's health dashboard. | 
 | `InboundFlowName`, `InboundFlowArn` | With guides | The inbound flow. Send a test contact to it to try the screen pop. | 
 | `GuideFlowArn`, `WrapUpFlowArn` | With guides | The guide flow and the wrap-up flow. | 
-| `FindCustomerModuleRef`, `ReadAccountModuleRef`, `CreateCaseModuleRef`, `CreateCustomerModuleRef`, `ReadCaseModuleRef`, `ListCasesModuleRef`, `FindRecordModuleRef`, `ReadVerifiedAccountModuleRef`, `UpdateRecordModuleRef`, `CreateCaseDetailsModuleRef` | With guides | The `v1` alias of each of the stack's ten flow modules, which an **Invoke flow module** block names. `CreateCaseDetailsModuleRef` comes from the nested stack `GuideModules`. | 
+| `FindCustomerModuleRef`, `ReadAccountModuleRef`, `CreateCaseModuleRef`, `CreateCustomerModuleRef`, `ReadCaseModuleRef`, `ListCasesModuleRef`, `FindRecordModuleRef`, `ReadVerifiedAccountModuleRef`, `UpdateRecordModuleRef`, `CreateCaseDetailsModuleRef`, `IdentifyRecordModuleRef`, `CreateContactModuleRef`, `ListCaseStatusesModuleRef`, `UpdateCaseModuleRef`, `FindCaseModuleRef`, `ReadCreatedCaseModuleRef`, `NameMatchesModuleRef`, `StepArrivalModuleRef`, `StepAccountViewModuleRef`, `StepCaseViewModuleRef`, `StepFindCustomerModuleRef` | With guides | The `v1` alias of each of the stack's 21 flow modules, which an **Invoke flow module** block names. `CreateCaseDetailsModuleRef` and the eleven outputs that follow it come from the nested stack `GuideModules`. | 
 | `ConnectAssistantStatus` | With guides | `Created` and the assistant's ARN when the stack created the assistant, or `Reused` and the ARN when `ExistingAssistantArn` named it. | 
 | `SampleFlowName`, `SampleFlowArn` | With guides | The AI self-service flow. The stack routes no contact to it. | 
 | `AiConsoleSteps` | With guides | The two console steps to do after each create or update, and the step to do before a delete. | 
@@ -146,16 +151,16 @@ grep ' connect-sf-real-time-data-integration.template.json$' SHA256SUMS | sha256
 
 It prints `OK`. The check detects a download that doesn't match the published file, such as a corrupted template. On macOS, use `shasum -a 256 -c` in place of `sha256sum -c`. For another file, put its name in the `grep`; for the views and modules templates, use the release folder's `SHA256SUMS`.
 
-The deployer policy is optional: deploy with your own permissions, or with a role that holds the policy. It grants the rights CloudFormation needs to create, update and delete the stack's resources, which give administrator-level control over the following:
-+ Every flow, flow module and view in the instance.
-+ Every Amazon AppIntegrations application in the account and Region.
-+ The IAM roles, functions, gateway and other resources named after the stack.
+The deployer policy is optional: deploy with your own permissions, or with a role that holds the policy. It grants the rights CloudFormation needs to create, update, and delete the stack's resources, which give administrator-level control over the following:
++ Every flow, flow module, and view in the instance
++ Every Amazon AppIntegrations application in the account and Region
++ The IAM roles, functions, gateway, and other resources named after the stack
 
 The policy can create a role named after the stack with any permissions, so holding it is equivalent to administrator access in the account. Your AWS administrator decides who can use the deployer role: give the role, and `iam:PassRole` to pass it to CloudFormation, to people who already have administrator access.
 
 To deploy with the deployer role:
 
-1. Fill in the policy's placeholders: `REGION`, `ACCOUNT_ID`, `STACK_NAME`, `INSTANCE_ID` and `STAGING_BUCKET`. In the policy of the template with the account and case guide, also fill in `DEPLOYER_ROLE`, the role's own name, which CloudFormation passes to the nested stacks `GuideViews` and `GuideModules`. It matches only a role on the default path `/`.
+1. Fill in the policy's placeholders: `REGION`, `ACCOUNT_ID`, `STACK_NAME`, `INSTANCE_ID`, and `STAGING_BUCKET`. In the policy of the template with the account and case guide, also fill in `DEPLOYER_ROLE`, the role's own name, which CloudFormation passes to the nested stacks `GuideViews` and `GuideModules`. It matches only a role on the default path `/`.
 
 1. Name the role so that it doesn't start with the stack name and a hyphen, because the policy can change roles with that prefix.
 
@@ -172,12 +177,12 @@ The deployer policy covers both nested stacks, and the AI self-service policy le
 **To deploy the stack with the AWS CLI**
 
 Paste the following block at the prompt. It asks for these values:
-+ The Region, the template and the stack name.
-+ A staging bucket, and the deployer role if you use one.
-+ The instance alias and the test queue.
-+ The My Domain URL, the consumer key and the secret's name.
++ The Region, the template, and the stack name
++ A staging bucket, and the deployer role if you use one
++ The instance alias and the test queue
++ The My Domain URL, the consumer key, and the secret's name
 
-It looks up the instance's ARN and access URL, its Connect assistant, the queue's ARN and the secret's ARN for you. When the Region has more than one instance, type the alias from the list; there is no default. The test queue defaults to `rtdi-test-queue`, which the test setup script in Step 1 creates. Before it deploys, it prints the instance, the Region and the stack name and asks `Deploy to {{alias}}? [y/N]`; type **y** to deploy. The templates are larger than CloudFormation accepts inline, so the block downloads the template, checks it against `SHA256SUMS`, checks the views and modules templates that the stack reads with the default `NestedTemplateBaseUrl` against the release folder's `SHA256SUMS`, and stages the template in the bucket, an Amazon S3 bucket that you own in the same Region. To create a bucket, run `aws s3 mb s3://` followed by a new bucket name.
+It looks up the instance's ARN and access URL, its Connect assistant, the queue's ARN, and the secret's ARN for you. When the Region has more than one instance, type the alias from the list; there is no default. The test queue defaults to `rtdi-test-queue`, which the test setup script in Step 1 creates. Before it deploys, it prints the instance, the Region, and the stack name and asks `Deploy to {{alias}}? [y/N]`; type **y** to deploy. The templates are larger than CloudFormation accepts inline, so the block downloads the template, checks it against `SHA256SUMS`, checks the views and modules templates that the stack reads with the default `NestedTemplateBaseUrl` against the release folder's `SHA256SUMS`, and stages the template in the bucket, an Amazon S3 bucket that you own in the same Region. To create a bucket, run `aws s3 mb s3://` followed by a new bucket name.
 
 ## The deployment script
 <a name="real-time-data-integration-code-deployment-script"></a>
@@ -279,33 +284,33 @@ Each trail must show `logging True` and `management events True`. `management ev
 **Change alerts**
 
 The stack sends an alert to the `ChangeAlertTopicArn` topic whenever someone does one of these:
-+ Changes or deletes the gateway.
-+ Creates, changes or deletes a gateway target.
-+ Changes or deletes the API key credential provider.
-+ Changes the token secret, other than the token refresh function's own writes.
-+ Changes the token refresh function's code, configuration or invoke permission, or its schedule.
-+ Changes or deletes the Connect Customer application, or deletes the integration association.
++ Changes or deletes the gateway
++ Creates, changes, or deletes a gateway target
++ Changes or deletes the API key credential provider
++ Changes the token secret, other than the token refresh function's own writes
++ Changes the token refresh function's code, configuration, or invoke permission, or its schedule
++ Changes or deletes the Connect Customer application, or deletes the integration association
 
 A failed attempt alerts too. The same changes to other gateways and applications in the account and Region also alert. Each alert names these, never the request body:
-+ the call;
-+ the caller;
-+ the source IP address;
-+ the time;
-+ any error code;
-+ the resource.
++ The call
++ The caller
++ The source IP address
++ The time
++ Any error code
++ The resource
 
 For the template with the account and case guide, the stack also alerts on changes to these:
-+ its AI agents and prompts;
-+ the assistant's default AI agents;
-+ security profiles in your instance;
-+ the Read the verified account module;
-+ the seven flow modules that agent assist runs.
++ Its AI agents and prompts
++ The assistant's default AI agents
++ Security profiles in your instance
++ The Read the verified account module
++ The seven flow modules that agent assist runs
 
 Change alerts don't cover:
-+ Changes to the consumer secret that you store in Secrets Manager.
-+ Changes to the stack's IAM roles, including the token refresh function's role.
-+ Edits to flows and views in Connect Customer, and, with the gateway-only template, to security profiles.
-+ Changes that turn the alerts off, such as disabling the rule, deleting the topic or stopping the trail.
++ Changes to the consumer secret that you store in Secrets Manager
++ Changes to the stack's IAM roles, including the token refresh function's role
++ Edits to flows and views in Connect Customer, and, with the gateway-only template, to security profiles
++ Changes that turn the alerts off, such as disabling the rule, deleting the topic, or stopping the trail
 
 A stack update can also alert; act on an alert you can't match to a change you made.
 

@@ -58,7 +58,7 @@ All dashboards have the following required filters:
    + Under **Week** you can choose **Week to date**, which is the current ongoing week.
    + You can select **Month to Date** which starts on the 1st of the selected month to the current date.
 
-1. **Compare to** benchmark time range: You can customize a comparison time period to benchmark your Time range selection against, such as an exact week over week comparison called **Compare to: Prior week same day, time range, and time**. This benchmark time range powers the benchmarking in all of the widgets in the dashboard. Your benchmark time range must be a date in the past compared to your time range.
+1. **Compare to** benchmark time range: You can customize a comparison time period to benchmark your Time range selection against, such as an exact week over week comparison called **Compare to: Prior week same day, time range, and time**. This benchmark time range powers the benchmarking in the widgets in the dashboard. Some widgets use a fixed time range and ignore this setting, such as the trend graphs and the **Daily projection** widget on the [Intraday forecast performance dashboard](intraday-forecast-performance-dashboard.md). Your benchmark time range must be a date in the past compared to your time range, except when you compare to a forecast.
 
    **Week to date** supports comparing to prior week same time range. This means:
    + If your **Week to Date** selection covers Sunday to Wednesday of the current week, the **'Prior week same time range'** comparison automatically selects Sunday to Wednesday of the previous week.

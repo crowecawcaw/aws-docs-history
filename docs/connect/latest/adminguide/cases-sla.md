@@ -36,7 +36,9 @@ Create a rule for SLA assignment when you want SLAs applied automatically to cas
 **Before you begin**
 + Make sure that Cases sends updates to rules. For more information, see [Allow Connect Customer Cases to send updates to conversational analytics rules using the CLI](cases-rules-integration-onboarding.md).
 + Make sure that the case templates and fields that the rule uses exist, including the single-select field that you want the SLA to track.
-+ Make sure that you have a user account with permissions to create rules.<a name="cases-sla-assign-rule"></a>
++ Make sure that you have a user account with permissions to create rules.
+
+<a name="cases-sla-assign-rule"></a>
 
 **To create a rule for SLA assignment**
 
@@ -46,7 +48,9 @@ Create a rule for SLA assignment when you want SLAs applied automatically to cas
 
 1. Under **When**, choose **A new case is created** or **A case is updated**. Choose **Add condition** and define the cases that the SLA applies to, for example, when the case template equals **Billing**. Choose **Next**.
 
-After you choose **Next**, add the action that assigns the SLA.<a name="cases-sla-assign-rule-action"></a>
+After you choose **Next**, add the action that assigns the SLA.
+
+<a name="cases-sla-assign-rule-action"></a>
 
 **To add the SLA action to the rule**
 
@@ -120,7 +124,9 @@ You can create a rule that emails the user who is assigned to a case when one of
 
 **Before you begin**
 
-Make sure that Cases sends updates to rules. If it doesn't, breach rules don't run, and no email is sent. For more information, see [Allow Connect Customer Cases to send updates to conversational analytics rules using the CLI](cases-rules-integration-onboarding.md).<a name="cases-sla-breach-email-assignee"></a>
+Make sure that Cases sends updates to rules. If it doesn't, breach rules don't run, and no email is sent. For more information, see [Allow Connect Customer Cases to send updates to conversational analytics rules using the CLI](cases-rules-integration-onboarding.md).
+
+<a name="cases-sla-breach-email-assignee"></a>
 
 **To create a rule for SLA breaches**
 
@@ -132,7 +138,9 @@ Make sure that Cases sends updates to rules. If it doesn't, breach rules don't r
 
 1. Specify which SLA names the rule applies to, and then choose **Next**.
 
-After you choose **Next**, add the email action.<a name="cases-sla-breach-email-assignee-action"></a>
+After you choose **Next**, add the email action.
+
+<a name="cases-sla-breach-email-assignee-action"></a>
 
 **To add the email action to the rule**
 

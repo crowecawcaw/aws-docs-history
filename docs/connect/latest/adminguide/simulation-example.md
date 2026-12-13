@@ -134,7 +134,7 @@ Scenario: AnyCompany Airlines uses an AI agent in its Flight rebooking chat flow
 Scenario name  
 Ask about a refund, then rebook  
 Reason for contact  
-The customer's upcoming nonstop flight from New York JFK to Seattle was cancelled by AnyCompany Airlines, and the customer is unsure whether to rebook or take a refund. Before reaching out, the customer read the cancellation email, which didn't explain the refund terms. After seeing the flight options, the customer first asks whether a refund is possible instead. After hearing the answer, the customer decides to rebook and prefers an evening departure on the original travel day.  
+The customer's upcoming nonstop flight from New York (JFK) to Seattle was cancelled by AnyCompany Airlines, and the customer is unsure whether to rebook or take a refund. Before reaching out, the customer read the cancellation email, which didn't explain the refund terms. After seeing the flight options, the customer first asks whether a refund is possible instead. After hearing the answer, the customer decides to rebook and prefers an evening departure on the original travel day.  
 Expected outcome  
 The agent asks for the booking code and last name, says the flight the customer inquired about was cancelled, and lists alternative flights. Asked about a refund, it answers from the policy: a full refund to the original form of payment, card refunds post within 7 business days. It keeps the chat open so the customer can still choose a flight. It repeats the chosen flight and asks to confirm before booking, then gives a confirmation number.  
 Initial query  
