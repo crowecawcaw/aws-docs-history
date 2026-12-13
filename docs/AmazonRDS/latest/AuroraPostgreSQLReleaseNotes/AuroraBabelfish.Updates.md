@@ -68,6 +68,16 @@ This release of Aurora Babelfish is provided with Aurora PostgreSQL 18.6. For mo
 
 This release of Aurora Babelfish is provided with Aurora PostgreSQL 18.4. For more information about the improvements in Aurora PostgreSQL 18.4, see [Amazon Aurora PostgreSQL updates](AuroraPostgreSQL.Updates.md). Babelfish for Aurora PostgreSQL 6.1 adds several new features, enhancements, and fixes. For more information about Babelfish for Aurora PostgreSQL, see [Working with Babelfish for Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/babelfish.html). 
 
+#### Aurora Babelfish release 6.1.1, September 14, 2026
+<a name="AuroraBabelfish.Updates.611"></a>
+
+**Security enhancements**
++ Strengthened validation of client-supplied data in the TDS protocol layer, covering prepared statements, cursors, bulk load and data type handling, so malformed requests are rejected.
++ Added and tightened permission checks on internal procedures, views and administrative operations, so they require the appropriate privileges.
+
+**High Priority stability enhancements**
++ Improved error handling and resource cleanup to prevent session hangs and resource exhaustion in edge cases.
+
 #### Aurora Babelfish release 6.1.0, August 21, 2026
 <a name="AuroraBabelfish.Updates.610"></a>
 
@@ -109,6 +119,16 @@ This release of Aurora Babelfish is provided with Aurora PostgreSQL 18.4. For mo
 <a name="AuroraBabelfish.Updates.60X"></a>
 
 This release of Aurora Babelfish is provided with Aurora PostgreSQL 18.3. For more information about the improvements in Aurora PostgreSQL 18.3, see [Amazon Aurora PostgreSQL updates](AuroraPostgreSQL.Updates.md). Babelfish for Aurora PostgreSQL 6.0 adds several new features, enhancements, and fixes. For more information about Babelfish for Aurora PostgreSQL, see [Working with Babelfish for Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/babelfish.html). 
+
+#### Aurora Babelfish release 6.0.3, October 27, 2026
+<a name="AuroraBabelfish.Updates.603"></a>
+
+**Security enhancements**
++ Strengthened validation of client-supplied data in the TDS protocol layer, covering prepared statements, cursors, bulk load and data type handling, so malformed requests are rejected.
++ Added and tightened permission checks on internal procedures, views and administrative operations, so they require the appropriate privileges.
+
+**High Priority stability enhancements**
++ Improved error handling and resource cleanup to prevent session hangs and resource exhaustion in edge cases.
 
 #### Aurora Babelfish release 6.0.2, Aug 20, 2026
 <a name="AuroraBabelfish.Updates.602"></a>
@@ -221,6 +241,16 @@ This release of Aurora Babelfish is provided with Aurora PostgreSQL 17.11. For m
 
 This release of Aurora Babelfish is provided with Aurora PostgreSQL 17.10. For more information about the improvements in Aurora PostgreSQL 17.10, see [Amazon Aurora PostgreSQL updates](AuroraPostgreSQL.Updates.md). Babelfish for Aurora PostgreSQL 5.6 adds several new features, enhancements, and fixes. For more information about Babelfish for Aurora PostgreSQL, see [Working with Babelfish for Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/babelfish.html). 
 
+#### Aurora Babelfish release 5.6.1, September 14, 2026
+<a name="AuroraBabelfish.Updates.561"></a>
+
+**Security enhancements**
++ Strengthened validation of client-supplied data in the TDS protocol layer, covering prepared statements, cursors, bulk load and data type handling, so malformed requests are rejected.
++ Added and tightened permission checks on internal procedures, views and administrative operations, so they require the appropriate privileges.
+
+**High Priority stability enhancements**
++ Improved error handling and resource cleanup to prevent session hangs and resource exhaustion in edge cases.
+
 #### Aurora Babelfish release 5.6.0, August 21, 2026
 <a name="AuroraBabelfish.Updates.560"></a>
 
@@ -262,6 +292,16 @@ This release of Aurora Babelfish is provided with Aurora PostgreSQL 17.10. For m
 <a name="AuroraBabelfish.Updates.55X"></a>
 
 This release of Aurora Babelfish is provided with Aurora PostgreSQL 17.9. For more information about the improvements in Aurora PostgreSQL 17.9, see [Amazon Aurora PostgreSQL updates](AuroraPostgreSQL.Updates.md). Babelfish for Aurora PostgreSQL 5.5 adds several new features, enhancements, and fixes. For more information about Babelfish for Aurora PostgreSQL, see [Working with Babelfish for Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/babelfish.html). 
+
+#### Aurora Babelfish release 5.5.3, October 27, 2026
+<a name="AuroraBabelfish.Updates.553"></a>
+
+**Security enhancements**
++ Strengthened validation of client-supplied data in the TDS protocol layer, covering prepared statements, cursors, bulk load and data type handling, so malformed requests are rejected.
++ Added and tightened permission checks on internal procedures, views and administrative operations, so they require the appropriate privileges.
+
+**High Priority stability enhancements**
++ Improved error handling and resource cleanup to prevent session hangs and resource exhaustion in edge cases.
 
 #### Aurora Babelfish release 5.5.1, July 20, 2026
 <a name="AuroraBabelfish.Updates.551"></a>
@@ -325,6 +365,16 @@ This release of Aurora Babelfish is provided with Aurora PostgreSQL 17.9. For mo
 <a name="AuroraBabelfish.Updates.54X"></a>
 
 This release of Aurora Babelfish is provided with Aurora PostgreSQL 17.7. For more information about the improvements in Aurora PostgreSQL 17.7, see [Amazon Aurora PostgreSQL updates](AuroraPostgreSQL.Updates.md). Babelfish for Aurora PostgreSQL 5.4 adds several new features, enhancements, and fixes. For more information about Babelfish for Aurora PostgreSQL, see [Working with Babelfish for Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/babelfish.html). 
+
+#### Aurora Babelfish release 5.4.4, October 30, 2026
+<a name="AuroraBabelfish.Updates.544"></a>
+
+**Security enhancements**
++ Strengthened validation of client-supplied data in the TDS protocol layer, covering prepared statements, cursors, bulk load and data type handling, so malformed requests are rejected.
++ Added and tightened permission checks on internal procedures, views and administrative operations, so they require the appropriate privileges.
+
+**High Priority stability enhancements**
++ Improved error handling and resource cleanup to prevent session hangs and resource exhaustion in edge cases.
 
 #### Aurora Babelfish release 5.4.2, July 20, 2026
 <a name="AuroraBabelfish.Updates.542"></a>
@@ -407,6 +457,16 @@ This release of Aurora Babelfish is provided with Aurora PostgreSQL 17.7. For mo
 <a name="AuroraBabelfish.Updates.53X"></a>
 
 This release of Aurora Babelfish is provided with Aurora PostgreSQL 17.6. For more information about the improvements in Aurora PostgreSQL 17.6, see [Amazon Aurora PostgreSQL updates](AuroraPostgreSQL.Updates.md). Babelfish for Aurora PostgreSQL 5.3 adds several new features, enhancements, and fixes. For more information about Babelfish for Aurora PostgreSQL, see [Working with Babelfish for Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/babelfish.html). 
+
+#### Aurora Babelfish release 5.3.4, November 3, 2026
+<a name="AuroraBabelfish.Updates.534"></a>
+
+**Security enhancements**
++ Strengthened validation of client-supplied data in the TDS protocol layer, covering prepared statements, cursors, bulk load and data type handling, so malformed requests are rejected.
++ Added and tightened permission checks on internal procedures, views and administrative operations, so they require the appropriate privileges.
+
+**High Priority stability enhancements**
++ Improved error handling and resource cleanup to prevent session hangs and resource exhaustion in edge cases.
 
 #### Aurora Babelfish release 5.3.2, July 20, 2026
 <a name="AuroraBabelfish.Updates.532"></a>
@@ -493,6 +553,16 @@ This release of Aurora Babelfish is provided with Aurora PostgreSQL 17.6. For mo
 <a name="AuroraBabelfish.Updates.52X"></a>
 
 This release of Aurora Babelfish is provided with Aurora PostgreSQL 17.5. For more information about the improvements in Aurora PostgreSQL 17.5, see [Amazon Aurora PostgreSQL updates](AuroraPostgreSQL.Updates.md). Babelfish for Aurora PostgreSQL 5.2 adds several new features, enhancements, and fixes. For more information about Babelfish for Aurora PostgreSQL, see [Working with Babelfish for Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/babelfish.html). 
+
+#### Aurora Babelfish release 5.2.4, November 4, 2026
+<a name="AuroraBabelfish.Updates.524"></a>
+
+**Security enhancements**
++ Strengthened validation of client-supplied data in the TDS protocol layer, covering prepared statements, cursors, bulk load and data type handling, so malformed requests are rejected.
++ Added and tightened permission checks on internal procedures, views and administrative operations, so they require the appropriate privileges.
+
+**High Priority stability enhancements**
++ Improved error handling and resource cleanup to prevent session hangs and resource exhaustion in edge cases.
 
 #### Aurora Babelfish release 5.2.3, July 29, 2026
 <a name="AuroraBabelfish.Updates.523"></a>
@@ -585,6 +655,16 @@ This release of Aurora Babelfish is provided with Aurora PostgreSQL 17.5. For mo
 <a name="AuroraBabelfish.Updates.51X"></a>
 
 This release of Aurora Babelfish is provided with Aurora PostgreSQL 17.4. For more information about the improvements in Aurora PostgreSQL 17.4, see [Amazon Aurora PostgreSQL updates](AuroraPostgreSQL.Updates.md). Babelfish for Aurora PostgreSQL 5.1 adds several new features, enhancements, and fixes. For more information about Babelfish for Aurora PostgreSQL, see [Working with Babelfish for Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/babelfish.html). 
+
+#### Aurora Babelfish release 5.1.6, November 3, 2026
+<a name="AuroraBabelfish.Updates.516"></a>
+
+**Security enhancements**
++ Strengthened validation of client-supplied data in the TDS protocol layer, covering prepared statements, cursors, bulk load and data type handling, so malformed requests are rejected.
++ Added and tightened permission checks on internal procedures, views and administrative operations, so they require the appropriate privileges.
+
+**High Priority stability enhancements**
++ Improved error handling and resource cleanup to prevent session hangs and resource exhaustion in edge cases.
 
 #### Aurora Babelfish release 5.1.4, August 5, 2026
 <a name="AuroraBabelfish.Updates.514"></a>
@@ -724,6 +804,16 @@ This release of Aurora Babelfish is provided with Aurora PostgreSQL 16.15. For m
 
 This release of Aurora Babelfish is provided with Aurora PostgreSQL 16.14. For more information about the improvements in Aurora PostgreSQL 16.14, see [Amazon Aurora PostgreSQL updates](AuroraPostgreSQL.Updates.md). Babelfish for Aurora PostgreSQL 4.10 adds several new features, enhancements, and fixes. For more information about Babelfish for Aurora PostgreSQL, see [Working with Babelfish for Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/babelfish.html). 
 
+#### Aurora Babelfish release 4.10.1, September 14, 2026
+<a name="AuroraBabelfish.Updates.4101"></a>
+
+**Security enhancements**
++ Strengthened validation of client-supplied data in the TDS protocol layer, covering prepared statements, cursors, bulk load and data type handling, so malformed requests are rejected.
++ Added and tightened permission checks on internal procedures, views and administrative operations, so they require the appropriate privileges.
+
+**High Priority stability enhancements**
++ Improved error handling and resource cleanup to prevent session hangs and resource exhaustion in edge cases.
+
 #### Aurora Babelfish release 4.10.0, August 21, 2026
 <a name="AuroraBabelfish.Updates.4100"></a>
 
@@ -757,6 +847,16 @@ This release of Aurora Babelfish is provided with Aurora PostgreSQL 16.14. For m
 <a name="AuroraBabelfish.Updates.49X"></a>
 
 This release of Aurora Babelfish is provided with Aurora PostgreSQL 16.13. For more information about the improvements in Aurora PostgreSQL 16.13, see [Amazon Aurora PostgreSQL updates](AuroraPostgreSQL.Updates.md). Babelfish for Aurora PostgreSQL 4.9 adds several new features, enhancements, and fixes. For more information about Babelfish for Aurora PostgreSQL, see [Working with Babelfish for Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/babelfish.html). 
+
+#### Aurora Babelfish release 4.9.3, October 27, 2026
+<a name="AuroraBabelfish.Updates.493"></a>
+
+**Security enhancements**
++ Strengthened validation of client-supplied data in the TDS protocol layer, covering prepared statements, cursors, bulk load and data type handling, so malformed requests are rejected.
++ Added and tightened permission checks on internal procedures, views and administrative operations, so they require the appropriate privileges.
+
+**High Priority stability enhancements**
++ Improved error handling and resource cleanup to prevent session hangs and resource exhaustion in edge cases.
 
 #### Aurora Babelfish release 4.9.1, July 20, 2026
 <a name="AuroraBabelfish.Updates.491"></a>
@@ -814,6 +914,16 @@ This release of Aurora Babelfish is provided with Aurora PostgreSQL 16.13. For m
 <a name="AuroraBabelfish.Updates.48X"></a>
 
 This release of Aurora Babelfish is provided with Aurora PostgreSQL 16.11. For more information about the improvements in Aurora PostgreSQL 16.11, see [Amazon Aurora PostgreSQL updates](AuroraPostgreSQL.Updates.md). Babelfish for Aurora PostgreSQL 4.8 adds several new features, enhancements, and fixes. For more information about Babelfish for Aurora PostgreSQL, see [Working with Babelfish for Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/babelfish.html). 
+
+#### Aurora Babelfish release 4.8.4, October 30, 2026
+<a name="AuroraBabelfish.Updates.484"></a>
+
+**Security enhancements**
++ Strengthened validation of client-supplied data in the TDS protocol layer, covering prepared statements, cursors, bulk load and data type handling, so malformed requests are rejected.
++ Added and tightened permission checks on internal procedures, views and administrative operations, so they require the appropriate privileges.
+
+**High Priority stability enhancements**
++ Improved error handling and resource cleanup to prevent session hangs and resource exhaustion in edge cases.
 
 #### Aurora Babelfish release 4.8.2, July 20, 2026
 <a name="AuroraBabelfish.Updates.482"></a>
@@ -895,9 +1005,20 @@ This release of Aurora Babelfish is provided with Aurora PostgreSQL 16.11. For m
 This release of Aurora Babelfish is provided with Aurora PostgreSQL 16.10. For more information about the improvements in Aurora PostgreSQL 16.10, see [Amazon Aurora PostgreSQL updates](AuroraPostgreSQL.Updates.md). Babelfish for Aurora PostgreSQL 4.7 adds several new features, enhancements, and fixes. For more information about Babelfish for Aurora PostgreSQL, see [Working with Babelfish for Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/babelfish.html). 
 
 **Topics**
++ [Aurora Babelfish release 4.7.4, November 3, 2026](#AuroraBabelfish.Updates.474)
 + [Aurora Babelfish release 4.7.2, July 20, 2026](#AuroraBabelfish.Updates.472)
 + [Aurora Babelfish release 4.7.1, November 25, 2025](#AuroraBabelfish.Updates.471)
 + [Aurora Babelfish release 4.7.0, November 25, 2025](#AuroraBabelfish.Updates.470)
+
+#### Aurora Babelfish release 4.7.4, November 3, 2026
+<a name="AuroraBabelfish.Updates.474"></a>
+
+**Security enhancements**
++ Strengthened validation of client-supplied data in the TDS protocol layer, covering prepared statements, cursors, bulk load and data type handling, so malformed requests are rejected.
++ Added and tightened permission checks on internal procedures, views and administrative operations, so they require the appropriate privileges.
+
+**High Priority stability enhancements**
++ Improved error handling and resource cleanup to prevent session hangs and resource exhaustion in edge cases.
 
 #### Aurora Babelfish release 4.7.2, July 20, 2026
 <a name="AuroraBabelfish.Updates.472"></a>
@@ -984,10 +1105,21 @@ This release of Aurora Babelfish is provided with Aurora PostgreSQL 16.10. For m
 This release of Aurora Babelfish is provided with Aurora PostgreSQL 16.9. For more information about the improvements in Aurora PostgreSQL 16.9, see [Amazon Aurora PostgreSQL updates](AuroraPostgreSQL.Updates.md). Babelfish for Aurora PostgreSQL 4.6 adds several new features, enhancements, and fixes. For more information about Babelfish for Aurora PostgreSQL, see [Working with Babelfish for Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/babelfish.html). 
 
 **Topics**
++ [Aurora Babelfish release 4.6.4, November 4, 2026](#AuroraBabelfish.Updates.464)
 + [Aurora Babelfish release 4.6.3, July 29, 2026](#AuroraBabelfish.Updates.463)
 + [Aurora Babelfish release 4.6.2, January 15, 2026](#AuroraBabelfish.Updates.462)
 + [Aurora Babelfish release 4.6.1, August 08, 2025](#AuroraBabelfish.Updates.461)
 + [Aurora Babelfish release 4.6.0, June 30, 2025](#AuroraBabelfish.Updates.46X)
+
+#### Aurora Babelfish release 4.6.4, November 4, 2026
+<a name="AuroraBabelfish.Updates.464"></a>
+
+**Security enhancements**
++ Strengthened validation of client-supplied data in the TDS protocol layer, covering prepared statements, cursors, bulk load and data type handling, so malformed requests are rejected.
++ Added and tightened permission checks on internal procedures, views and administrative operations, so they require the appropriate privileges.
+
+**High Priority stability enhancements**
++ Improved error handling and resource cleanup to prevent session hangs and resource exhaustion in edge cases.
 
 #### Aurora Babelfish release 4.6.3, July 29, 2026
 <a name="AuroraBabelfish.Updates.463"></a>
@@ -1082,11 +1214,22 @@ This release of Aurora Babelfish is provided with Aurora PostgreSQL 16.9. For mo
 This release of Aurora Babelfish is provided with Aurora PostgreSQL 16.8. For more information about the improvements in Aurora PostgreSQL 16.8, see [Amazon Aurora PostgreSQL updates](AuroraPostgreSQL.Updates.md). Babelfish for Aurora PostgreSQL 4.5 adds several new features, enhancements, and fixes. For more information about Babelfish for Aurora PostgreSQL, see [Working with Babelfish for Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/babelfish.html). 
 
 **Topics**
++ [Aurora Babelfish release 4.5.6, November 3, 2026](#AuroraBabelfish.Updates.456)
 + [Aurora Babelfish release 4.5.5, August 5, 2026](#AuroraBabelfish.Updates.454)
 + [Aurora Babelfish release 4.5.3, February 02, 2026](#AuroraBabelfish.Updates.453)
 + [Aurora Babelfish release 4.5.2, October 09, 2025](#AuroraBabelfish.Updates.452)
 + [**Aurora Babelfish release 4.5.1, June 03, 2025**](#AuroraBabelfish.Updates.451)
 + [Aurora Babelfish release 4.5.0, April 08, 2025](#AuroraBabelfish.Updates.450)
+
+#### Aurora Babelfish release 4.5.6, November 3, 2026
+<a name="AuroraBabelfish.Updates.456"></a>
+
+**Security enhancements**
++ Strengthened validation of client-supplied data in the TDS protocol layer, covering prepared statements, cursors, bulk load and data type handling, so malformed requests are rejected.
++ Added and tightened permission checks on internal procedures, views and administrative operations, so they require the appropriate privileges.
+
+**High Priority stability enhancements**
++ Improved error handling and resource cleanup to prevent session hangs and resource exhaustion in edge cases.
 
 #### Aurora Babelfish release 4.5.5, August 5, 2026
 <a name="AuroraBabelfish.Updates.454"></a>
@@ -1617,6 +1760,16 @@ This release provides Aurora Babelfish 3.15.0, compatible with Aurora PostgreSQL
 
 This release of Aurora Babelfish is provided with Aurora PostgreSQL 15.18. For more information about the improvements in Aurora PostgreSQL 15.18, see [Amazon Aurora PostgreSQL updates](AuroraPostgreSQL.Updates.md). Babelfish for Aurora PostgreSQL 3.14 adds several new features, enhancements, and fixes. For more information about Babelfish for Aurora PostgreSQL, see [Working with Babelfish for Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/babelfish.html). 
 
+#### Aurora Babelfish release 3.14.1, September 14, 2026
+<a name="AuroraBabelfish.Updates.3141"></a>
+
+**Security enhancements**
++ Strengthened validation of client-supplied data in the TDS protocol layer, covering prepared statements, cursors, bulk load and data type handling, so malformed requests are rejected.
++ Added and tightened permission checks on internal procedures, views and administrative operations, so they require the appropriate privileges.
+
+**High Priority stability enhancements**
++ Improved error handling and resource cleanup to prevent session hangs and resource exhaustion in edge cases.
+
 #### Aurora Babelfish release 3.14.0, August 21, 2026
 <a name="AuroraBabelfish.Updates.3140"></a>
 
@@ -1633,6 +1786,16 @@ This release of Aurora Babelfish is provided with Aurora PostgreSQL 15.18. For m
 <a name="AuroraBabelfish.Updates.313X"></a>
 
 This release of Aurora Babelfish is provided with Aurora PostgreSQL 15.17. For more information about the improvements in Aurora PostgreSQL 15.17, see [Amazon Aurora PostgreSQL updates](AuroraPostgreSQL.Updates.md). For more information about Babelfish for Aurora PostgreSQL, see [Working with Babelfish for Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/babelfish.html). 
+
+#### Aurora Babelfish release 3.13.3, October 27, 2026
+<a name="AuroraBabelfish.Updates.3133"></a>
+
+**Security enhancements**
++ Strengthened validation of client-supplied data in the TDS protocol layer, covering prepared statements, cursors, bulk load and data type handling, so malformed requests are rejected.
++ Added and tightened permission checks on internal procedures, views and administrative operations, so they require the appropriate privileges.
+
+**High Priority stability enhancements**
++ Improved error handling and resource cleanup to prevent session hangs and resource exhaustion in edge cases.
 
 #### Aurora Babelfish release 3.13.1, July 20, 2026
 <a name="AuroraBabelfish.Updates.3131"></a>
@@ -1660,6 +1823,16 @@ This release of Aurora Babelfish is provided with Aurora PostgreSQL 15.17. For m
 <a name="AuroraBabelfish.Updates.312X"></a>
 
 This release of Aurora Babelfish is provided with Aurora PostgreSQL 15.15. For more information about the improvements in Aurora PostgreSQL 15.15, see [Amazon Aurora PostgreSQL updates](AuroraPostgreSQL.Updates.md). Babelfish for Aurora PostgreSQL 3.12 adds several enhancements and fixes. For more information about Babelfish for Aurora PostgreSQL, see [Working with Babelfish for Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/babelfish.html). 
+
+#### Aurora Babelfish release 3.12.4, October 30, 2026
+<a name="AuroraBabelfish.Updates.3124"></a>
+
+**Security enhancements**
++ Strengthened validation of client-supplied data in the TDS protocol layer, covering prepared statements, cursors, bulk load and data type handling, so malformed requests are rejected.
++ Added and tightened permission checks on internal procedures, views and administrative operations, so they require the appropriate privileges.
+
+**High Priority stability enhancements**
++ Improved error handling and resource cleanup to prevent session hangs and resource exhaustion in edge cases.
 
 #### Aurora Babelfish release 3.12.2, July 20, 2026
 <a name="AuroraBabelfish.Updates.3122"></a>
@@ -1699,8 +1872,19 @@ This release of Aurora Babelfish is provided with Aurora PostgreSQL 15.15. For m
 This release of Aurora Babelfish is provided with Aurora PostgreSQL 15.14. For more information about the improvements in Aurora PostgreSQL 15.14, see [Amazon Aurora PostgreSQL updates](AuroraPostgreSQL.Updates.md). Babelfish for Aurora PostgreSQL 3.11 adds several new features, enhancements, and fixes. For more information about Babelfish for Aurora PostgreSQL, see [Working with Babelfish for Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/babelfish.html). 
 
 **Topics**
++ [Aurora Babelfish release 3.11.4, November 3, 2026](#AuroraBabelfish.Updates.3114)
 + [Aurora Babelfish release 3.11.2, July 20, 2026](#AuroraBabelfish.Updates.3112)
 + [Aurora Babelfish release 3.11.0, November 25, 2025](#AuroraBabelfish.Updates.3110)
+
+#### Aurora Babelfish release 3.11.4, November 3, 2026
+<a name="AuroraBabelfish.Updates.3114"></a>
+
+**Security enhancements**
++ Strengthened validation of client-supplied data in the TDS protocol layer, covering prepared statements, cursors, bulk load and data type handling, so malformed requests are rejected.
++ Added and tightened permission checks on internal procedures, views and administrative operations, so they require the appropriate privileges.
+
+**High Priority stability enhancements**
++ Improved error handling and resource cleanup to prevent session hangs and resource exhaustion in edge cases.
 
 #### Aurora Babelfish release 3.11.2, July 20, 2026
 <a name="AuroraBabelfish.Updates.3112"></a>
@@ -1738,9 +1922,20 @@ This release of Aurora Babelfish is provided with Aurora PostgreSQL 15.14. For m
 This release of Aurora Babelfish is provided with Aurora PostgreSQL 15.13. For more information about the improvements in Aurora PostgreSQL 15.13, see [Amazon Aurora PostgreSQL updates](AuroraPostgreSQL.Updates.md). Babelfish for Aurora PostgreSQL 3.10 adds several new features, enhancements, and fixes. For more information about Babelfish for Aurora PostgreSQL, see [Working with Babelfish for Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/babelfish.html). 
 
 **Topics**
++ [Aurora Babelfish release 3.10.4, November 4, 2026](#AuroraBabelfish.Updates.3104)
 + [Aurora Babelfish release 3.10.3, July 29, 2026](#AuroraBabelfish.Updates.3103)
 + [Aurora Babelfish release 3.10.1, August 08, 2025](#AuroraBabelfish.Updates.3101)
 + [Aurora Babelfish release 3.10.0, June 30, 2025](#AuroraBabelfish.Updates.3100)
+
+#### Aurora Babelfish release 3.10.4, November 4, 2026
+<a name="AuroraBabelfish.Updates.3104"></a>
+
+**Security enhancements**
++ Strengthened validation of client-supplied data in the TDS protocol layer, covering prepared statements, cursors, bulk load and data type handling, so malformed requests are rejected.
++ Added and tightened permission checks on internal procedures, views and administrative operations, so they require the appropriate privileges.
+
+**High Priority stability enhancements**
++ Improved error handling and resource cleanup to prevent session hangs and resource exhaustion in edge cases.
 
 #### Aurora Babelfish release 3.10.3, July 29, 2026
 <a name="AuroraBabelfish.Updates.3103"></a>
@@ -1792,10 +1987,21 @@ This release of Aurora Babelfish is provided with Aurora PostgreSQL 15.13. For m
 This release of Aurora Babelfish is provided with Aurora PostgreSQL 15.12. For more information about the improvements in Aurora PostgreSQL 15.12, see [Amazon Aurora PostgreSQL updates](AuroraPostgreSQL.Updates.md). Babelfish for Aurora PostgreSQL 3.9 adds several new features, enhancements, and fixes. For more information about Babelfish for Aurora PostgreSQL, see [Working with Babelfish for Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/babelfish.html). 
 
 **Topics**
++ [Aurora Babelfish release 3.9.6, November 3, 2026](#AuroraBabelfish.Updates.396)
 + [Aurora Babelfish release 3.9.4, August 5, 2026](#AuroraBabelfish.Updates.394)
 + [Aurora Babelfish release 3.9.2, October 09, 2025](#AuroraBabelfish.Updates.392)
 + [Aurora Babelfish release 3.9.1, June 03, 2025](#AuroraBabelfish.Updates.391)
 + [Aurora Babelfish release 3.9.0, April 08, 2025](#AuroraBabelfish.Updates.390)
+
+#### Aurora Babelfish release 3.9.6, November 3, 2026
+<a name="AuroraBabelfish.Updates.396"></a>
+
+**Security enhancements**
++ Strengthened validation of client-supplied data in the TDS protocol layer, covering prepared statements, cursors, bulk load and data type handling, so malformed requests are rejected.
++ Added and tightened permission checks on internal procedures, views and administrative operations, so they require the appropriate privileges.
+
+**High Priority stability enhancements**
++ Improved error handling and resource cleanup to prevent session hangs and resource exhaustion in edge cases.
 
 #### Aurora Babelfish release 3.9.4, August 5, 2026
 <a name="AuroraBabelfish.Updates.394"></a>
@@ -1870,11 +2076,22 @@ This release of Aurora Babelfish is provided with Aurora PostgreSQL 15.12. For m
 This release of Aurora Babelfish is provided with Aurora PostgreSQL 15.10. For more information about the improvements in Aurora PostgreSQL 15.10, see [Amazon Aurora PostgreSQL updates](AuroraPostgreSQL.Updates.md). Babelfish for Aurora PostgreSQL 3.8 adds several new features, enhancements, and fixes. For more information about Babelfish for Aurora PostgreSQL, see [Working with Babelfish for Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/babelfish.html). 
 
 **Topics**
++ [Aurora Babelfish release 3.8.5, November 13, 2026](#AuroraBabelfish.Updates.385)
 + [Aurora Babelfish release 3.8.4, August 6, 2026](#AuroraBabelfish.Updates.384)
 + [Aurora Babelfish release 3.8.3, November 13, 2025](#AuroraBabelfish.Updates.383)
 + [Aurora Babelfish release 3.8.2, June 24, 2025](#AuroraBabelfish.Updates.382)
 + [Aurora Babelfish release 3.8.1, January 20, 2025](#AuroraBabelfish.Updates.380)
 + [Aurora Babelfish release 3.8.0, December 27, 2024](#AuroraBabelfish.Updates.380)
+
+#### Aurora Babelfish release 3.8.5, November 13, 2026
+<a name="AuroraBabelfish.Updates.385"></a>
+
+**Security enhancements**
++ Strengthened validation of client-supplied data in the TDS protocol layer, covering prepared statements, cursors, bulk load and data type handling, so malformed requests are rejected.
++ Added and tightened permission checks on internal procedures, views and administrative operations, so they require the appropriate privileges.
+
+**High Priority stability enhancements**
++ Improved error handling and resource cleanup to prevent session hangs and resource exhaustion in edge cases.
 
 #### Aurora Babelfish release 3.8.4, August 6, 2026
 <a name="AuroraBabelfish.Updates.384"></a>
@@ -2596,6 +2813,16 @@ This release provides Aurora Babelfish 2.18.0, compatible with Aurora PostgreSQL
 
 This release of Aurora Babelfish is provided with Aurora PostgreSQL 14.23. For more information about the improvements in Aurora PostgreSQL 14.23, see [Amazon Aurora PostgreSQL updates](AuroraPostgreSQL.Updates.md). Babelfish for Aurora PostgreSQL 2.17 adds several new features, enhancements, and fixes. For more information about Babelfish for Aurora PostgreSQL, see [Working with Babelfish for Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/babelfish.html). 
 
+#### Aurora Babelfish release 2.17.1, September 14, 2026
+<a name="AuroraBabelfish.Updates.2171"></a>
+
+**Security enhancements**
++ Strengthened validation of client-supplied data in the TDS protocol layer, covering prepared statements, cursors, bulk load and data type handling, so malformed requests are rejected.
++ Added and tightened permission checks on internal procedures, views and administrative operations, so they require the appropriate privileges.
+
+**High Priority stability enhancements**
++ Improved error handling and resource cleanup to prevent session hangs and resource exhaustion in edge cases.
+
 #### Aurora Babelfish release 2.17.0, August 21, 2026
 <a name="AuroraBabelfish.Updates.2170"></a>
 
@@ -2612,6 +2839,16 @@ This release of Aurora Babelfish is provided with Aurora PostgreSQL 14.23. For m
 <a name="AuroraBabelfish.Updates.216X"></a>
 
 This release of Aurora Babelfish is provided with Aurora PostgreSQL 14.22. For more information about the improvements in Aurora PostgreSQL 14.22, see [Amazon Aurora PostgreSQL updates](AuroraPostgreSQL.Updates.md). For more information about Babelfish for Aurora PostgreSQL, see [Working with Babelfish for Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/babelfish.html). 
+
+#### Aurora Babelfish release 2.16.3, October 27, 2026
+<a name="AuroraBabelfish.Updates.2163"></a>
+
+**Security enhancements**
++ Strengthened validation of client-supplied data in the TDS protocol layer, covering prepared statements, cursors, bulk load and data type handling, so malformed requests are rejected.
++ Added and tightened permission checks on internal procedures, views and administrative operations, so they require the appropriate privileges.
+
+**High Priority stability enhancements**
++ Improved error handling and resource cleanup to prevent session hangs and resource exhaustion in edge cases.
 
 #### Aurora Babelfish release 2.16.1, July 20, 2026
 <a name="AuroraBabelfish.Updates.2161"></a>
@@ -2637,6 +2874,16 @@ This release of Aurora Babelfish is provided with Aurora PostgreSQL 14.22. For m
 
 This release of Aurora Babelfish is provided with Aurora PostgreSQL 14.20. For more information about the improvements in Aurora PostgreSQL 14.20, see [Amazon Aurora PostgreSQL updates](AuroraPostgreSQL.Updates.md). For more information about Babelfish for Aurora PostgreSQL, see [Working with Babelfish for Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/babelfish.html). 
 
+#### Aurora Babelfish release 2.15.4, October 30, 2026
+<a name="AuroraBabelfish.Updates.2154"></a>
+
+**Security enhancements**
++ Strengthened validation of client-supplied data in the TDS protocol layer, covering prepared statements, cursors, bulk load and data type handling, so malformed requests are rejected.
++ Added and tightened permission checks on internal procedures, views and administrative operations, so they require the appropriate privileges.
+
+**High Priority stability enhancements**
++ Improved error handling and resource cleanup to prevent session hangs and resource exhaustion in edge cases.
+
 #### Aurora Babelfish release 2.15.2, July 20, 2026
 <a name="AuroraBabelfish.Updates.2152"></a>
 
@@ -2659,8 +2906,19 @@ This release of Aurora Babelfish is provided with Aurora PostgreSQL 14.20. For m
 This release of Aurora Babelfish is provided with Aurora PostgreSQL 14.19. For more information about the improvements in Aurora PostgreSQL 14.19, see [Amazon Aurora PostgreSQL updates](AuroraPostgreSQL.Updates.md). Babelfish for Aurora PostgreSQL 2.14 adds several new features, enhancements, and fixes. For more information about Babelfish for Aurora PostgreSQL, see [Working with Babelfish for Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/babelfish.html). 
 
 **Topics**
++ [Aurora Babelfish release 2.14.4, November 3, 2026](#AuroraBabelfish.Updates.2144)
 + [Aurora Babelfish release 2.14.2, July 20, 2026](#AuroraBabelfish.Updates.2142)
 + [Aurora Babelfish release 2.14.0, November 25, 2025](#AuroraBabelfish.Updates.2140)
+
+#### Aurora Babelfish release 2.14.4, November 3, 2026
+<a name="AuroraBabelfish.Updates.2144"></a>
+
+**Security enhancements**
++ Strengthened validation of client-supplied data in the TDS protocol layer, covering prepared statements, cursors, bulk load and data type handling, so malformed requests are rejected.
++ Added and tightened permission checks on internal procedures, views and administrative operations, so they require the appropriate privileges.
+
+**High Priority stability enhancements**
++ Improved error handling and resource cleanup to prevent session hangs and resource exhaustion in edge cases.
 
 #### Aurora Babelfish release 2.14.2, July 20, 2026
 <a name="AuroraBabelfish.Updates.2142"></a>
@@ -2690,8 +2948,19 @@ This release of Aurora Babelfish is provided with Aurora PostgreSQL 14.19. For m
 This release of Aurora Babelfish is provided with Aurora PostgreSQL 14.18. For more information about the improvements in Aurora PostgreSQL 14.18, see [Amazon Aurora PostgreSQL updates](AuroraPostgreSQL.Updates.md). Babelfish for Aurora PostgreSQL 2.13 adds several new features, enhancements, and fixes. For more information about Babelfish for Aurora PostgreSQL, see [Working with Babelfish for Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/babelfish.html). 
 
 **Topics**
++ [Aurora Babelfish release 2.13.4, November 4, 2026](#AuroraBabelfish.Updates.2134)
 + [Aurora Babelfish release 2.13.3, July 29, 2026](#AuroraBabelfish.Updates.2133)
 + [Aurora Babelfish release 2.13.1, August 08, 2025](#AuroraBabelfish.Updates.2131)
+
+#### Aurora Babelfish release 2.13.4, November 4, 2026
+<a name="AuroraBabelfish.Updates.2134"></a>
+
+**Security enhancements**
++ Strengthened validation of client-supplied data in the TDS protocol layer, covering prepared statements, cursors, bulk load and data type handling, so malformed requests are rejected.
++ Added and tightened permission checks on internal procedures, views and administrative operations, so they require the appropriate privileges.
+
+**High Priority stability enhancements**
++ Improved error handling and resource cleanup to prevent session hangs and resource exhaustion in edge cases.
 
 #### Aurora Babelfish release 2.13.3, July 29, 2026
 <a name="AuroraBabelfish.Updates.2133"></a>
@@ -2718,10 +2987,21 @@ This release of Aurora Babelfish is provided with Aurora PostgreSQL 14.18. For m
 This release of Aurora Babelfish is provided with Aurora PostgreSQL 14.17. For more information about the improvements in Aurora PostgreSQL 14.17, see [Amazon Aurora PostgreSQL updates](AuroraPostgreSQL.Updates.md). Babelfish for Aurora PostgreSQL 2.12 adds several new features, enhancements, and fixes. For more information about Babelfish for Aurora PostgreSQL, see [Working with Babelfish for Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/babelfish.html). 
 
 **Topics**
++ [Aurora Babelfish release 2.12.6, November 3, 2026](#AuroraBabelfish.Updates.2126)
 + [Aurora Babelfish release 2.12.4, August 5, 2026](#AuroraBabelfish.Updates.2124)
 + [Aurora Babelfish release 2.12.2, October 09, 2025](#AuroraBabelfish.Updates.2122)
 + [**Aurora Babelfish release 2.12.1, June 03, 2025**](#AuroraBabelfish.Updates.2121)
 + [Aurora Babelfish release 2.12, April 08, 2025](#AuroraBabelfish.Updates.212)
+
+#### Aurora Babelfish release 2.12.6, November 3, 2026
+<a name="AuroraBabelfish.Updates.2126"></a>
+
+**Security enhancements**
++ Strengthened validation of client-supplied data in the TDS protocol layer, covering prepared statements, cursors, bulk load and data type handling, so malformed requests are rejected.
++ Added and tightened permission checks on internal procedures, views and administrative operations, so they require the appropriate privileges.
+
+**High Priority stability enhancements**
++ Improved error handling and resource cleanup to prevent session hangs and resource exhaustion in edge cases.
 
 #### Aurora Babelfish release 2.12.4, August 5, 2026
 <a name="AuroraBabelfish.Updates.2124"></a>
@@ -3479,7 +3759,18 @@ Babelfish DB clusters running on Aurora PostgreSQL 13.7 or older versions can't 
 This release of Aurora Babelfish is provided with Aurora PostgreSQL 13.23. For more information about the improvements in Aurora PostgreSQL 13.23, see [Amazon Aurora PostgreSQL updates](AuroraPostgreSQL.Updates.md). For more information about Babelfish for Aurora PostgreSQL, see [Working with Babelfish for Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/babelfish.html). 
 
 **Topics**
++ [Aurora Babelfish release 1.17.4, October 30, 2026](#AuroraBabelfish.Updates.1174)
 + [Aurora Babelfish release 1.17.2, May 29, 2026](#AuroraBabelfish.Updates.1172)
+
+#### Aurora Babelfish release 1.17.4, October 30, 2026
+<a name="AuroraBabelfish.Updates.1174"></a>
+
+**Security enhancements**
++ Strengthened validation of client-supplied data in the TDS protocol layer, covering prepared statements, cursors, bulk load and data type handling, so malformed requests are rejected.
++ Added and tightened permission checks on internal procedures, views and administrative operations, so they require the appropriate privileges.
+
+**High Priority stability enhancements**
++ Improved error handling and resource cleanup to prevent session hangs and resource exhaustion in edge cases.
 
 #### Aurora Babelfish release 1.17.2, May 29, 2026
 <a name="AuroraBabelfish.Updates.1172"></a>
