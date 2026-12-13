@@ -3,7 +3,11 @@
 # SAP HANA EBS Storage Reference
 
 **Important**  
-These values serve as a starting point. For guidance on how to size and configure storage for your specific workload, including calculations and striping considerations, refer to [Calculate Requirements](hana-storage-config-ebs.md).
+These values serve as a starting point. For sizing, volume type selection, and striping guidance, refer to [Calculate Requirements](hana-storage-config-ebs.md).  
+Where gp3/gp3a is shown, use gp3a if the volume is larger than 1.5 TiB or will have more than 250 GiB of unused space.
+Where io2a is shown, it is an option for higher durability or sub-millisecond latency.
+For io2a, throughput is not set separately. It scales with provisioned IOPS, up to 4,000 MiB/s at 16,000 IOPS. At the target IOPS shown, io2a meets or exceeds the target throughput.
+With gp3a or io2a, you pay only for consumed storage. Consider provisioning extra capacity, but avoid the maximum size, because the provisioned size counts toward your quota.
 
 **Topics**
 + [Certified Instances - General](#general)
@@ -13,7 +17,7 @@ These values serve as a starting point. For guidance on how to size and configur
 ## Certified Instances - General
 <a name="general"></a>
 
-For systems with less than 2 TiB of memory storage can typically be configured using standard Amazon EBS volumes. gp3 volumes usually balance price and performance for a variety of workloads, while io2 volumes should be considered when higher durability is required or to improve startup and EBS snapshot restore times.
+For systems with less than 2 TiB of memory, a single Amazon EBS volume for each file system typically meets the requirements. Choose gp3 or gp3a based on volume size. Choose io2a when you need sub-millisecond latency, more consistent performance or higher durability. For guidance on choosing a volume type, see [Calculate Requirements](hana-storage-config-ebs.md).
 
 Sample layouts are provided for the following memory configurations:
 
@@ -29,12 +33,12 @@ Suggested Storage Configuration:
 
 | System Configuration | Target Size (GiB) | Target IOPS | Target Throughput (MB/s) | Target Volume Type | Stripe Configuration | Comments | 
 | --- | --- | --- | --- | --- | --- | --- | 
-| Root/OS | 50 | 3,000 | 125 | gp3 |  |  | 
-| SAP Binaries | 50 | 3,000 | 125 | gp3 |  |  | 
-| HANA Data | 300 | 7,300 | 500 | gp3/io2 | Not Required |  | 
-| HANA Log | 100 | 3,000 | 300 | gp3/io2 | Not Required |  | 
-| HANA Shared | 256 | 3,000 | 125 | gp3 |  | For scale out, review formula or use EFS | 
-| HANA Backup | - | - | - | st1/efs |  | Optional and Workload Dependent. Review [HANA Backup](hana-storage-config-ebs.md#hana_backup)  | 
+| Root/OS | 50 | 3,000 | 125 | gp3 or io2a |  |  | 
+| SAP Binaries | 50 | 3,000 | 125 | gp3 or io2a |  |  | 
+| HANA Data | 300 | 7,300 | 500 | gp3 or io2a | Not Required |  | 
+| HANA Log | 100 | 3,000 | 300 | gp3 or io2a | Not Required |  | 
+| HANA Shared | 256 | 3,000 | 125 | gp3 or io2a |  | For scale out, review formula or use EFS | 
+| HANA Backup | - | - | - | st1/gp3a/efs |  | Optional and Workload Dependent. Review [HANA Backup](hana-storage-config-ebs.md#hana_backup)  | 
 
  <sup>1</sup> Xen instance types. We suggest migrating to a Nitro instance type.
 
@@ -48,12 +52,12 @@ Suggested Storage Configuration:
 
 | System Configuration | Target Size (GiB) | Target IOPS | Target Throughput (MB/s) | Target Volume Type | Stripe Configuration | Comments | 
 | --- | --- | --- | --- | --- | --- | --- | 
-| Root/OS | 50 | 3,000 | 125 | gp3 |  |  | 
-| SAP Binaries | 50 | 3,000 | 125 | gp3 |  |  | 
-| HANA Data | 500 | 7,400 | 500 | gp3/io2 | Not Required |  | 
-| HANA Log | 200 | 3,000 | 300 | gp3/io2 | Not Required |  | 
-| HANA Shared | 384 | 3,000 | 125 | gp3 |  | For scale out, review formula or use EFS | 
-| HANA Backup | - | - | - | st1/efs |  | Optional and Workload Dependent. Review [HANA Backup](hana-storage-config-ebs.md#hana_backup)  | 
+| Root/OS | 50 | 3,000 | 125 | gp3 or io2a |  |  | 
+| SAP Binaries | 50 | 3,000 | 125 | gp3 or io2a |  |  | 
+| HANA Data | 500 | 7,400 | 500 | gp3/gp3a or io2a | Not Required |  | 
+| HANA Log | 200 | 3,000 | 300 | gp3 or io2a | Not Required |  | 
+| HANA Shared | 384 | 3,000 | 125 | gp3 or io2a |  | For scale out, review formula or use EFS | 
+| HANA Backup | - | - | - | st1/gp3a/efs |  | Optional and Workload Dependent. Review [HANA Backup](hana-storage-config-ebs.md#hana_backup)  | 
 
 ### 488 GiB / 512 GiB Memory Systems
 <a name="mem-512"></a>
@@ -65,12 +69,12 @@ Suggested Storage Configuration:
 
 | System Configuration | Target Size (GiB) | Target IOPS | Target Throughput (MB/s) | Target Volume Type | Stripe Configuration | Comments | 
 | --- | --- | --- | --- | --- | --- | --- | 
-| Root/OS | 50 | 3,000 | 125 | gp3 |  |  | 
-| SAP Binaries | 50 | 3,000 | 125 | gp3 |  |  | 
-| HANA Data | 600 | 7,400 | 500 | gp3/io2 | Not Required |  | 
-| HANA Log | 300 | 3,000 | 300 | gp3/io2 | Not Required |  | 
-| HANA Shared | 512 | 3,000 | 125 | gp3 |  | For scale out, review formula or use EFS | 
-| HANA Backup | - | - | - | st1/efs |  | Optional and Workload Dependent. Review [HANA Backup](hana-storage-config-ebs.md#hana_backup)  | 
+| Root/OS | 50 | 3,000 | 125 | gp3 or io2a |  |  | 
+| SAP Binaries | 50 | 3,000 | 125 | gp3 or io2a |  |  | 
+| HANA Data | 600 | 7,400 | 500 | gp3/gp3a or io2a | Not Required |  | 
+| HANA Log | 300 | 3,000 | 300 | gp3 or io2a | Not Required |  | 
+| HANA Shared | 512 | 3,000 | 125 | gp3/gp3a or io2a |  | For scale out, review formula or use EFS | 
+| HANA Backup | - | - | - | st1/gp3a/efs |  | Optional and Workload Dependent. Review [HANA Backup](hana-storage-config-ebs.md#hana_backup)  | 
 
 ### 768 GiB Memory Systems
 <a name="mem-768"></a>
@@ -82,12 +86,12 @@ Suggested Storage Configuration:
 
 | System Configuration | Target Size (GiB) | Target IOPS | Target Throughput (MB/s) | Target Volume Type | Stripe Configuration | Comments | 
 | --- | --- | --- | --- | --- | --- | --- | 
-| Root/OS | 50 | 3,000 | 125 | gp3 |  |  | 
-| SAP Binaries | 50 | 3,000 | 125 | gp3 |  |  | 
-| HANA Data | 900 | 7,500 | 625 | gp3/io2 | Not Required |  | 
-| HANA Log | 400 | 3,000 | 300 | gp3/io2 | Not Required |  | 
-| HANA Shared | 768 | 3,000 | 125 | gp3 |  | For scale out, review formula or use EFS | 
-| HANA Backup | - | - | - | st1/efs |  | Optional and Workload Dependent. Review [HANA Backup](hana-storage-config-ebs.md#hana_backup)  | 
+| Root/OS | 50 | 3,000 | 125 | gp3 or io2a |  |  | 
+| SAP Binaries | 50 | 3,000 | 125 | gp3 or io2a |  |  | 
+| HANA Data | 900 | 7,500 | 625 | gp3/gp3a or io2a | Not Required |  | 
+| HANA Log | 400 | 3,000 | 300 | gp3/gp3a or io2a | Not Required |  | 
+| HANA Shared | 768 | 3,000 | 125 | gp3/gp3a or io2a |  | For scale out, review formula or use EFS | 
+| HANA Backup | - | - | - | st1/gp3a/efs |  | Optional and Workload Dependent. Review [HANA Backup](hana-storage-config-ebs.md#hana_backup)  | 
 
 ### 976 GiB / 1024 GiB Memory Systems
 <a name="mem-1024"></a>
@@ -99,12 +103,12 @@ Suggested Storage Configuration:
 
 | System Configuration | Target Size (GiB) | Target IOPS | Target Throughput (MB/s) | Target Volume Type | Stripe Configuration | Comments | 
 | --- | --- | --- | --- | --- | --- | --- | 
-| Root/OS | 50 | 3,000 | 125 | gp3 |  |  | 
-| SAP Binaries | 50 | 3,000 | 125 | gp3 |  |  | 
-| HANA Data | 1,200 | 7,700 | 625 | gp3/io2 | Not Required |  | 
-| HANA Log | 500 | 3,000 | 300 | gp3/io2 | Not Required |  | 
-| HANA Shared | 1,024 | 3,000 | 125 | gp3 |  | For scale out, review formula or use EFS | 
-| HANA Backup | - | - | - | st1/efs |  | Optional and Workload Dependent. Review [HANA Backup](hana-storage-config-ebs.md#hana_backup)  | 
+| Root/OS | 50 | 3,000 | 125 | gp3 or io2a |  |  | 
+| SAP Binaries | 50 | 3,000 | 125 | gp3 or io2a |  |  | 
+| HANA Data | 1,200 | 7,700 | 625 | gp3/gp3a or io2a | Not Required |  | 
+| HANA Log | 500 | 3,000 | 300 | gp3a or io2a | Not Required |  | 
+| HANA Shared | 1,024 | 3,000 | 125 | gp3/gp3a or io2a |  | For scale out, review formula or use EFS | 
+| HANA Backup | - | - | - | st1/gp3a/efs |  | Optional and Workload Dependent. Review [HANA Backup](hana-storage-config-ebs.md#hana_backup)  | 
 
  <sup>1</sup> Xen instance types. We suggest migrating to a Nitro instance type.
 
@@ -118,12 +122,12 @@ Suggested Storage Configuration:
 
 | System Configuration | Target Size (GiB) | Target IOPS | Target Throughput (MB/s) | Target Volume Type | Stripe Configuration | Comments | 
 | --- | --- | --- | --- | --- | --- | --- | 
-| Root/OS | 50 | 3,000 | 125 | gp3 |  |  | 
-| SAP Binaries | 50 | 3,000 | 125 | gp3 |  |  | 
-| HANA Data | 1,800 | 7,900 | 750 | gp3/io2 | Not Required |  | 
-| HANA Log | 500 | 3,000 | 300 | gp3/io2 | Not Required |  | 
-| HANA Shared | 1,024 | 3,000 | 125 | gp3 |  | For scale out, review formula or use EFS | 
-| HANA Backup | - | - | - | st1/efs |  | Optional and Workload Dependent. Review [HANA Backup](hana-storage-config-ebs.md#hana_backup)  | 
+| Root/OS | 50 | 3,000 | 125 | gp3 or io2a |  |  | 
+| SAP Binaries | 50 | 3,000 | 125 | gp3 or io2a |  |  | 
+| HANA Data | 1,800 | 7,900 | 750 | gp3a or io2a | Not Required |  | 
+| HANA Log | 500 | 3,000 | 300 | gp3a or io2a | Not Required |  | 
+| HANA Shared | 1,024 | 3,000 | 125 | gp3/gp3a or io2a |  | For scale out, review formula or use EFS | 
+| HANA Backup | - | - | - | st1/gp3a/efs |  | Optional and Workload Dependent. Review [HANA Backup](hana-storage-config-ebs.md#hana_backup)  | 
 
 ### 2 TiB Memory Systems
 <a name="mem-2tb"></a>
@@ -135,21 +139,21 @@ Suggested Storage Configuration:
 
 | System Configuration | Target Size (GiB) | Target IOPS | Target Throughput (MB/s) | Target Volume Type | Stripe Configuration | Comments | 
 | --- | --- | --- | --- | --- | --- | --- | 
-| Root/OS | 50 | 3,000 | 125 | gp3 |  |  | 
-| SAP Binaries | 50 | 3,000 | 125 | gp3 |  |  | 
-| HANA Data | 2,500 | 8,100 | 875 | gp3/io2 | Not Required |  | 
-| HANA Log | 500 | 3,000 | 300 | gp3/io2 | Not Required |  | 
-| HANA Shared | 1,024 | 3,000 | 125 | gp3 |  | For scale out, review formula or use EFS | 
-| HANA Backup | - | - | - | st1/efs |  | Optional and Workload Dependent. Review [HANA Backup](hana-storage-config-ebs.md#hana_backup)  | 
+| Root/OS | 50 | 3,000 | 125 | gp3 or io2a |  |  | 
+| SAP Binaries | 50 | 3,000 | 125 | gp3 or io2a |  |  | 
+| HANA Data | 2,500 | 8,100 | 875 | gp3a or io2a | Not Required |  | 
+| HANA Log | 500 | 3,000 | 300 | gp3a or io2a | Not Required |  | 
+| HANA Shared | 1,024 | 3,000 | 125 | gp3/gp3a or io2a |  | For scale out, review formula or use EFS | 
+| HANA Backup | - | - | - | st1/gp3a/efs |  | Optional and Workload Dependent. Review [HANA Backup](hana-storage-config-ebs.md#hana_backup)  | 
 
 ## Certified Instances - High Memory
 <a name="_certified_instances_high_memory"></a>
 
-Storage configuration for high memory systems requires careful planning to meet increased I/O demands. Multiple EBS volumes in striped configurations and/or io2 may be required to meet the higher IOPs and throughput demands, particularly for data volumes. As with smaller systems, durability, startup and snapshot restore times should also be considered.
+Storage configuration for high memory systems requires careful planning to meet increased I/O demands. With current volume limits, most high memory configurations can be served by a single volume. However, for high memory systems consider the operational benefits of striping, such as improved backup and startup parallelism, even where it is not required for performance. As with smaller systems, durability, startup and snapshot restore times should also be considered.
 
 Sample layouts are provided for the following memory configurations:
 
-Memory sizes: [3 TiB](#mem-3tb), [4 TiB](#mem-4tb), [6 TiB](#mem-6tb), [8 TiB](#mem-8tb), [9 TiB](#mem-9tb), [12 TiB](#mem-12tb), [16 TiB](#mem-16tb), [18 TiB](#mem-18tb), [24 TiB](#mem-24tb), [32 TiB](#mem-32tb) 
+Memory sizes: [3 TiB](#mem-3tb), [4 TiB](#mem-4tb), [6 TiB](#mem-6tb), [8 TiB](#mem-8tb), [9 TiB](#mem-9tb), [12 TiB](#mem-12tb), [16 TiB](#mem-16tb), [18 TiB](#mem-18tb), [24 TiB](#mem-24tb), [32 TiB](#mem-32tb), [48 TiB](#mem-48tb) 
 
 ### 3 TiB Memory Systems
 <a name="mem-3tb"></a>
@@ -161,12 +165,12 @@ Suggested Storage Configuration:
 
 | System Configuration | Target Size (GiB) | Target IOPS | Target Throughput (MB/s) | Target Volume Type | Stripe Configuration | Comments | 
 | --- | --- | --- | --- | --- | --- | --- | 
-| Root/OS | 50 | 3,000 | 125 | gp3 |  |  | 
-| SAP Binaries | 50 | 3,000 | 125 | gp3 |  |  | 
-| HANA Data | 3,700 | 8,600 | 1,125 | gp3/io2 |  +   **gp3**: 2 x 1,650 GiB Filesystems. LVM Stripe Size 256 KB. Per Volume - 4,300 IOPS, 625 MB/s Throughput <br />+   **io2**: Not Required   |  | 
-| HANA Log | 500 | 3,000 | 300 | gp3/io2 | Not Required |  | 
-| HANA Shared | 1,024 | 3,000 | 125 | gp3 |  | For scale out, review formula or use EFS | 
-| HANA Backup | - | - | - | st1/efs |  | Optional and Workload Dependent. Review [HANA Backup](hana-storage-config-ebs.md#hana_backup)  | 
+| Root/OS | 50 | 3,000 | 125 | gp3 or io2a |  |  | 
+| SAP Binaries | 50 | 3,000 | 125 | gp3 or io2a |  |  | 
+| HANA Data | 3,700 | 8,600 | 1,125 | gp3a or io2a | Not Required |  | 
+| HANA Log | 500 | 3,000 | 300 | gp3a or io2a | Not Required |  | 
+| HANA Shared | 1,024 | 3,000 | 125 | gp3/gp3a or io2a |  | For scale out, review formula or use EFS | 
+| HANA Backup | - | - | - | st1/gp3a/efs |  | Optional and Workload Dependent. Review [HANA Backup](hana-storage-config-ebs.md#hana_backup)  | 
 
 ### 4 TiB Memory Systems
 <a name="mem-4tb"></a>
@@ -178,12 +182,12 @@ Suggested Storage Configuration:
 
 | System Configuration | Target Size (GiB) | Target IOPS | Target Throughput (MB/s) | Target Volume Type | Stripe Configuration | Comments | 
 | --- | --- | --- | --- | --- | --- | --- | 
-| Root/OS | 50 | 3,000 | 125 | gp3 |  |  | 
-| SAP Binaries | 50 | 3,000 | 125 | gp3 |  |  | 
-| HANA Data | 4,900 | 9,000 | 1,250 | gp3/io2 |  +   **gp3**: 2 x 2,450 GiB Filesystems. LVM Stripe Size 256 KB. Per Volume - 4,500 IOPS, 625 MB/s Throughput <br />+   **io2**: Not Required   |  | 
-| HANA Log | 500 | 3,000 | 300 | gp3/io2 | Not Required |  | 
-| HANA Shared | 1,024 | 3,000 | 125 | gp3 |  | For scale out, review formula or use EFS | 
-| HANA Backup | - | - | - | st1/efs |  | Optional and Workload Dependent. Review [HANA Backup](hana-storage-config-ebs.md#hana_backup)  | 
+| Root/OS | 50 | 3,000 | 125 | gp3 or io2a |  |  | 
+| SAP Binaries | 50 | 3,000 | 125 | gp3 or io2a |  |  | 
+| HANA Data | 4,900 | 9,000 | 1,250 | gp3a or io2a | Not Required |  | 
+| HANA Log | 500 | 3,000 | 300 | gp3a or io2a | Not Required |  | 
+| HANA Shared | 1,024 | 3,000 | 125 | gp3/gp3a or io2a |  | For scale out, review formula or use EFS | 
+| HANA Backup | - | - | - | st1/gp3a/efs |  | Optional and Workload Dependent. Review [HANA Backup](hana-storage-config-ebs.md#hana_backup)  | 
 
 ### 6 TiB Memory Systems
 <a name="mem-6tb"></a>
@@ -195,12 +199,12 @@ Suggested Storage Configuration:
 
 | System Configuration | Target Size (GiB) | Target IOPS | Target Throughput (MB/s) | Target Volume Type | Stripe Configuration | Comments | 
 | --- | --- | --- | --- | --- | --- | --- | 
-| Root/OS | 50 | 3,000 | 125 | gp3 |  |  | 
-| SAP Binaries | 50 | 3,000 | 125 | gp3 |  |  | 
-| HANA Data | 7,300 | 10,000 | 1,625 | gp3/io2 |  +   **gp3**: 2 x 3,650 GiB Filesystems. LVM Stripe Size 256 KB. Per Volume - 5,000 IOPS, 875 MB/s Throughput <br />+   **io2**: Not Required   |  | 
-| HANA Log | 500 | 3,000 | 300 | gp3/io2 | Not Required |  | 
-| HANA Shared | 1,024 | 3,000 | 125 | gp3 |  | For scale out, review formula or use EFS | 
-| HANA Backup | - | - | - | st1/efs |  | Optional and Workload Dependent. Review [HANA Backup](hana-storage-config-ebs.md#hana_backup)  | 
+| Root/OS | 50 | 3,000 | 125 | gp3 or io2a |  |  | 
+| SAP Binaries | 50 | 3,000 | 125 | gp3 or io2a |  |  | 
+| HANA Data | 7,300 | 10,000 | 1,625 | gp3a or io2a | Not Required |  | 
+| HANA Log | 500 | 3,000 | 300 | gp3a or io2a | Not Required |  | 
+| HANA Shared | 1,024 | 3,000 | 125 | gp3/gp3a or io2a |  | For scale out, review formula or use EFS | 
+| HANA Backup | - | - | - | st1/gp3a/efs |  | Optional and Workload Dependent. Review [HANA Backup](hana-storage-config-ebs.md#hana_backup)  | 
 
 ### 8 TiB Memory Systems
 <a name="mem-8tb"></a>
@@ -212,12 +216,12 @@ Suggested Storage Configuration:
 
 | System Configuration | Target Size (GiB) | Target IOPS | Target Throughput (MB/s) | Target Volume Type | Stripe Configuration | Comments | 
 | --- | --- | --- | --- | --- | --- | --- | 
-| Root/OS | 50 | 3,000 | 125 | gp3 |  |  | 
-| SAP Binaries | 50 | 3,000 | 125 | gp3 |  |  | 
-| HANA Data | 9,800 | 10,900 | 2,000 | gp3/io2 |  +   **gp3**: 2 x 4,900 GiB Filesystems. LVM Stripe Size 256 KB. Per Volume - 5,500 IOPS, 1,000 MB/s Throughput <br />+   **io2**: Not Required   |  | 
-| HANA Log | 500 | 3,000 | 300 | gp3/io2 | Not Required |  | 
-| HANA Shared | 1,024 | 3,000 | 125 | gp3 |  | For scale out, review formula or use EFS | 
-| HANA Backup | - | - | - | st1/efs |  | Optional and Workload Dependent. Review [HANA Backup](hana-storage-config-ebs.md#hana_backup)  | 
+| Root/OS | 50 | 3,000 | 125 | gp3 or io2a |  |  | 
+| SAP Binaries | 50 | 3,000 | 125 | gp3 or io2a |  |  | 
+| HANA Data | 9,800 | 10,900 | 2,000 | gp3a or io2a | Not Required |  | 
+| HANA Log | 500 | 3,000 | 300 | gp3a or io2a | Not Required |  | 
+| HANA Shared | 1,024 | 3,000 | 125 | gp3/gp3a or io2a |  | For scale out, review formula or use EFS | 
+| HANA Backup | - | - | - | st1/gp3a/efs |  | Optional and Workload Dependent. Review [HANA Backup](hana-storage-config-ebs.md#hana_backup)  | 
 
 ### 9 TiB Memory Systems
 <a name="mem-9tb"></a>
@@ -229,12 +233,12 @@ Suggested Storage Configuration:
 
 | System Configuration | Target Size (GiB) | Target IOPS | Target Throughput (MB/s) | Target Volume Type | Stripe Configuration | Comments | 
 | --- | --- | --- | --- | --- | --- | --- | 
-| Root/OS | 50 | 3,000 | 125 | gp3 |  |  | 
-| SAP Binaries | 50 | 3,000 | 125 | gp3 |  |  | 
-| HANA Data | 11,100 | 11,300 | 2,000 | gp3/io2 |  +   **gp3**: 2 x 5,550 GiB Filesystems. LVM Stripe Size 256 KB. Per Volume - 5,700 IOPS, 1,000 MB/s Throughput <br />+   **io2**: Not Required   |  | 
-| HANA Log | 500 | 3,000 | 300 | gp3/io2 | Not Required |  | 
-| HANA Shared | 1,024 | 3,000 | 125 | gp3 |  | For scale out, review formula or use EFS | 
-| HANA Backup | - | - | - | st1/efs |  | Optional and Workload Dependent. Review [HANA Backup](hana-storage-config-ebs.md#hana_backup)  | 
+| Root/OS | 50 | 3,000 | 125 | gp3 or io2a |  |  | 
+| SAP Binaries | 50 | 3,000 | 125 | gp3 or io2a |  |  | 
+| HANA Data | 11,100 | 11,300 | 2,000 | gp3a or io2a | Not Required |  | 
+| HANA Log | 500 | 3,000 | 300 | gp3a or io2a | Not Required |  | 
+| HANA Shared | 1,024 | 3,000 | 125 | gp3/gp3a or io2a |  | For scale out, review formula or use EFS | 
+| HANA Backup | - | - | - | st1/gp3a/efs |  | Optional and Workload Dependent. Review [HANA Backup](hana-storage-config-ebs.md#hana_backup)  | 
 
 ### 12 TiB Memory Systems
 <a name="mem-12tb"></a>
@@ -246,29 +250,29 @@ Suggested Storage Configuration:
 
 | System Configuration | Target Size (GiB) | Target IOPS | Target Throughput (MB/s) | Target Volume Type | Stripe Configuration | Comments | 
 | --- | --- | --- | --- | --- | --- | --- | 
-| Root/OS | 50 | 3,000 | 125 | gp3 |  |  | 
-| SAP Binaries | 50 | 3,000 | 125 | gp3 |  |  | 
-| HANA Data | 14,700 | 12,700 | 2,000 | gp3/io2 |  +   **gp3**: 2 x 7,350 GiB Filesystems. LVM Stripe Size 256 KB. Per Volume - 6,400 IOPS, 1,000 MB/s Throughput <br />+   **io2**: Not Required   |  | 
-| HANA Log | 500 | 3,000 | 500 | gp3/io2 | Not Required |  | 
-| HANA Shared | 1,024 | 3,000 | 125 | gp3 |  | For scale out, review formula or use EFS | 
-| HANA Backup | - | - | - | st1/efs |  | Optional and Workload Dependent. Review [HANA Backup](hana-storage-config-ebs.md#hana_backup)  | 
+| Root/OS | 50 | 3,000 | 125 | gp3 or io2a |  |  | 
+| SAP Binaries | 50 | 3,000 | 125 | gp3 or io2a |  |  | 
+| HANA Data | 14,700 | 12,700 | 2,000 | gp3a or io2a | Not required to meet targets. Consider striping to shorten data load, EBS snapshot and restore times. |  | 
+| HANA Log | 500 | 3,000 | 500 | gp3a or io2a | Not Required |  | 
+| HANA Shared | 1,024 | 3,000 | 125 | gp3/gp3a or io2a |  | For scale out, review formula or use EFS | 
+| HANA Backup | - | - | - | st1/gp3a/efs |  | Optional and Workload Dependent. Review [HANA Backup](hana-storage-config-ebs.md#hana_backup)  | 
 
 ### 16 TiB Memory Systems
 <a name="mem-16tb"></a>
 
-Applicable Instance Types: **u7in-16tb.112xlarge**, **u7in-16tb.224xlarge** 
+Applicable Instance Types: **u7in-16tb.224xlarge** 
 
 Suggested Storage Configuration:
 
 
 | System Configuration | Target Size (GiB) | Target IOPS | Target Throughput (MB/s) | Target Volume Type | Stripe Configuration | Comments | 
 | --- | --- | --- | --- | --- | --- | --- | 
-| Root/OS | 50 | 3,000 | 125 | gp3 |  |  | 
-| SAP Binaries | 50 | 3,000 | 125 | gp3 |  |  | 
-| HANA Data | 19,700 | 14,600 | 2,000 | gp3/io2 |  +   **gp3**: 2 x 9,850 GiB Filesystems. LVM Stripe Size 256 KB. Per Volume - 7,300 IOPS, 1,000 MB/s Throughput <br />+   **io2**: Not Required   |  | 
-| HANA Log | 500 | 3,000 | 500 | gp3/io2 | Not Required |  | 
-| HANA Shared | 1,024 | 3,000 | 125 | gp3 |  | For scale out, review formula or use EFS | 
-| HANA Backup | - | - | - | st1/efs |  | Optional and Workload Dependent. Review [HANA Backup](hana-storage-config-ebs.md#hana_backup)  | 
+| Root/OS | 50 | 3,000 | 125 | gp3 or io2a |  |  | 
+| SAP Binaries | 50 | 3,000 | 125 | gp3 or io2a |  |  | 
+| HANA Data | 19,700 | 14,600 | 2,000 | gp3a or io2a | Not required to meet targets. Consider striping to shorten data load, EBS snapshot and restore times. |  | 
+| HANA Log | 500 | 3,000 | 500 | gp3a or io2a | Not Required |  | 
+| HANA Shared | 1,024 | 3,000 | 125 | gp3/gp3a or io2a |  | For scale out, review formula or use EFS | 
+| HANA Backup | - | - | - | st1/gp3a/efs |  | Optional and Workload Dependent. Review [HANA Backup](hana-storage-config-ebs.md#hana_backup)  | 
 
 ### 18 TiB Memory Systems
 <a name="mem-18tb"></a>
@@ -280,46 +284,67 @@ Suggested Storage Configuration:
 
 | System Configuration | Target Size (GiB) | Target IOPS | Target Throughput (MB/s) | Target Volume Type | Stripe Configuration | Comments | 
 | --- | --- | --- | --- | --- | --- | --- | 
-| Root/OS | 50 | 3,000 | 125 | gp3 |  |  | 
-| SAP Binaries | 50 | 3,000 | 125 | gp3 |  |  | 
-| HANA Data | 22,100 | 15,500 | 2,000 | gp3/io2 |  +   **gp3**: 2 x 11,050 GiB Filesystems. LVM Stripe Size 256 KB. Per Volume - 7,800 IOPS, 1,000 MB/s Throughput <br />+   **io2**: Not Required   |  | 
-| HANA Log | 500 | 3,000 | 500 | gp3/io2 | Not Required |  | 
-| HANA Shared | 1,024 | 3,000 | 125 | gp3 |  | For scale out, review formula or use EFS | 
-| HANA Backup | - | - | - | st1/efs |  | Optional and Workload Dependent. Review [HANA Backup](hana-storage-config-ebs.md#hana_backup)  | 
+| Root/OS | 50 | 3,000 | 125 | gp3 or io2a |  |  | 
+| SAP Binaries | 50 | 3,000 | 125 | gp3 or io2a |  |  | 
+| HANA Data | 22,100 | 15,500 | 2,000 | gp3a or io2a | Not required to meet targets. Consider striping to shorten data load, EBS snapshot and restore times. |  | 
+| HANA Log | 500 | 3,000 | 500 | gp3a or io2a | Not Required |  | 
+| HANA Shared | 1,024 | 3,000 | 125 | gp3/gp3a or io2a |  | For scale out, review formula or use EFS | 
+| HANA Backup | - | - | - | st1/gp3a/efs |  | Optional and Workload Dependent. Review [HANA Backup](hana-storage-config-ebs.md#hana_backup)  | 
 
 ### 24 TiB Memory Systems
 <a name="mem-24tb"></a>
 
-Applicable Instance Types: **u7in-24tb.224xlarge**, **u-24tb1.metal** 
+Applicable Instance Types: **u7in-24tb.224xlarge**, **u-24tb1.112xlarge**, **u-24tb1.metal** 
 
 Suggested Storage Configuration:
 
 
 | System Configuration | Target Size (GiB) | Target IOPS | Target Throughput (MB/s) | Target Volume Type | Stripe Configuration | Comments | 
 | --- | --- | --- | --- | --- | --- | --- | 
-| Root/OS | 50 | 3,000 | 125 | gp3 |  |  | 
-| SAP Binaries | 50 | 3,000 | 125 | gp3 |  |  | 
-| HANA Data | 29,500 | 18,300 | 2,000 | gp3/io2 (io2 recommended) |  +   **gp3**: 3 x 10,000 GiB Filesystems. LVM Stripe Size 256 KB. Per Volume - 6,100 IOPS, 625 MB/s Throughput <br />+   **io2**: Not required, but consider striping for backup and start parallelism   | Throughput target can be met with 2 stripes for gp3, 3 recommended to reduce volume size. | 
-| HANA Log | 500 | 3,000 | 500 | gp3/io2 | Not Required |  | 
-| HANA Shared | 1,024 | 3,000 | 125 | gp3 |  | For scale out, review formula or use EFS | 
-| HANA Backup | - | - | - | st1/efs |  | Optional and Workload Dependent. Review [HANA Backup](hana-storage-config-ebs.md#hana_backup)  | 
+| Root/OS | 50 | 3,000 | 125 | gp3 or io2a |  |  | 
+| SAP Binaries | 50 | 3,000 | 125 | gp3 or io2a |  |  | 
+| HANA Data | 29,500 | 18,300 | 2,000 | gp3a or io2a | Not required to meet targets. Consider striping to shorten data load, EBS snapshot and restore times. | io2a is recommended for 99.999% durability. | 
+| HANA Log | 500 | 3,000 | 500 | gp3a or io2a | Not Required |  | 
+| HANA Shared | 1,024 | 3,000 | 125 | gp3/gp3a or io2a |  | For scale out, review formula or use EFS | 
+| HANA Backup | - | - | - | st1/gp3a/efs |  | Optional and Workload Dependent. Review [HANA Backup](hana-storage-config-ebs.md#hana_backup)  | 
 
 ### 32 TiB Memory Systems
 <a name="mem-32tb"></a>
 
-Applicable Instance Types: **u7inh-32tb.480xlarge** 
+Applicable Instance Types: **u7inh-32tb.480xlarge**, **u7in-32tb.224xlarge<sup>1</sup> ** 
 
 Suggested Storage Configuration:
 
 
 | System Configuration | Target Size (GiB) | Target IOPS | Target Throughput (MB/s) | Target Volume Type | Stripe Configuration | Comments | 
 | --- | --- | --- | --- | --- | --- | --- | 
-| Root/OS | 50 | 3,000 | 125 | gp3 |  |  | 
-| SAP Binaries | 50 | 3,000 | 125 | gp3 |  |  | 
-| HANA Data | 39,300 | 21,900 | 4,000 | gp3/io2 (io2 recommended) |  +   **gp3**: 4 x 9,900 GiB Filesystems. LVM Stripe Size 256 KB. Per Volume - 5,100 IOPS, 1000 MB/s Throughput <br />+   **io2**: 3 x 13,100 GiB. LVM Stripe Size 256 KB. Per Volume - 7,300 IOPS, 1,375 MB/s Throughput   |  | 
-| HANA Log | 500 | 3,000 | 500 | gp3/io2 | Not Required |  | 
-| HANA Shared | 1,024 | 3,000 | 125 | gp3 |  | For scale out, review formula or use EFS | 
-| HANA Backup | - | - | - | st1/efs |  | Optional and Workload Dependent. Review [HANA Backup](hana-storage-config-ebs.md#hana_backup)  | 
+| Root/OS | 50 | 3,000 | 125 | gp3 or io2a |  |  | 
+| SAP Binaries | 50 | 3,000 | 125 | gp3 or io2a |  |  | 
+| HANA Data | 39,300 | 21,900 | 4,000 | gp3a or io2a |  **gp3a/io2a**: 4 x 9,825 GiB. LVM Stripe Size 256 KB. Per Volume - 5,500 IOPS, 1,000 MB/s Throughput | The 4,000 MB/s throughput target needs at least 2 gp3a volumes, or 1 io2a volume. 4 volumes keep each volume smaller and shorten data load, EBS snapshot and restore times. io2a is recommended for 99.999% durability. | 
+| HANA Log | 500 | 3,000 | 500 | gp3a or io2a | Not Required |  | 
+| HANA Shared | 1,024 | 3,000 | 125 | gp3/gp3a or io2a |  | For scale out, review formula or use EFS | 
+| HANA Backup | - | - | - | st1/gp3a/efs |  | Optional and Workload Dependent. Review [HANA Backup](hana-storage-config-ebs.md#hana_backup)  | 
+
+ <sup>1</sup> Supported only under RISE with SAP.
+
+### 48 TiB Memory Systems
+<a name="mem-48tb"></a>
+
+Applicable Instance Types: **u8inh-48tb.516xlarge<sup>1</sup> ** 
+
+Suggested Storage Configuration:
+
+
+| System Configuration | Target Size (GiB) | Target IOPS | Target Throughput (MB/s) | Target Volume Type | Stripe Configuration | Comments | 
+| --- | --- | --- | --- | --- | --- | --- | 
+| Root/OS | 50 | 3,000 | 125 | gp3 or io2a |  |  | 
+| SAP Binaries | 50 | 3,000 | 125 | gp3 or io2a |  |  | 
+| HANA Data | 59,000 | 29,300 | 4,000 | gp3a or io2a |  **gp3a/io2a**: 4 x 14,750 GiB. LVM Stripe Size 256 KB. Per Volume - 7,400 IOPS, 1,000 MB/s Throughput | The 4,000 MB/s throughput target needs at least 2 gp3a volumes, or 1 io2a volume. 4 volumes keep each volume smaller and shorten data load, EBS snapshot and restore times. io2a is recommended for 99.999% durability. | 
+| HANA Log | 500 | 3,000 | 500 | gp3a or io2a | Not Required |  | 
+| HANA Shared | 1,024 | 3,000 | 125 | gp3/gp3a or io2a |  | For scale out, review formula or use EFS | 
+| HANA Backup | - | - | - | st1/gp3a/efs |  | Optional and Workload Dependent. Review [HANA Backup](hana-storage-config-ebs.md#hana_backup)  | 
+
+ <sup>1</sup> Supported only under RISE with SAP.
 
 ## Suitable for Non-Production Use
 <a name="_suitable_for_non_production_use"></a>
@@ -345,7 +370,7 @@ Suggested Storage Configuration:
 | HANA Data | 100 | 3,000 | 125 | gp3 | Not required |  | 
 | HANA Log | 50 | 3,000 | 125 | gp3 | Not required |  | 
 | HANA Shared | 64 | 3,000 | 125 | gp3 |  | For scale out, review formula or use EFS | 
-| HANA Backup | - | - | - | st1/efs |  | Optional and Workload Dependent. Review [HANA Backup](hana-storage-config-ebs.md#hana_backup)  | 
+| HANA Backup | - | - | - | st1/gp3a/efs |  | Optional and Workload Dependent. Review [HANA Backup](hana-storage-config-ebs.md#hana_backup)  | 
 
  <sup>1</sup> Xen instance types. We suggest migrating to a Nitro instance type.
 
@@ -361,9 +386,9 @@ Suggested Storage Configuration:
 | --- | --- | --- | --- | --- | --- | --- | 
 | Root/OS | 50 | 3,000 | 125 | gp3 |  |  | 
 | SAP Binaries | 50 | 3,000 | 125 | gp3 |  |  | 
-| HANA Data | 200 | 7,300 | 500 | gp3/io2 | Not Required |  | 
-| HANA Log | 100 | 3,000 | 300 | gp3/io2 | Not Required |  | 
+| HANA Data | 200 | 7,300 | 500 | gp3 | Not Required |  | 
+| HANA Log | 100 | 3,000 | 300 | gp3 | Not Required |  | 
 | HANA Shared | 128 | 3,000 | 125 | gp3 |  | For scale out, review formula or use EFS | 
-| HANA Backup | - | - | - | st1/efs |  | Optional and Workload Dependent. Review [HANA Backup](hana-storage-config-ebs.md#hana_backup)  | 
+| HANA Backup | - | - | - | st1/gp3a/efs |  | Optional and Workload Dependent. Review [HANA Backup](hana-storage-config-ebs.md#hana_backup)  | 
 
  <sup>1</sup> Xen instance types. We suggest migrating to a Nitro instance type.
