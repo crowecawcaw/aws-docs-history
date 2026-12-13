@@ -57,15 +57,20 @@ A license type conversion changes the usage operation value associated with your
 
 The following table confirms which media can be used on which instance licensing models.
 
+<a name="media-compatibility-table"></a>
+<table>
+<thead>
+  <tr><th>Source</th><th colspan="2">Target</th></tr>
+</thead>
+<tbody>
+  <tr><th></th><td>BYOL</td><td>License included</td></tr>
+  <tr><td>AWS provided Windows Server image</td><td>No</td><td>Yes</td></tr>
+  <tr><td>AWS provided SQL Server image</td><td>No</td><td>Yes</td></tr>
+  <tr><td>Your Windows Server media<sup>1</sup></td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>Your SQL Server media<sup>2</sup></td><td>Yes</td><td>Yes</td></tr>
+</tbody>
+</table>
 
-|  Source  |  Target  | 
-| --- |--- |
-|  |  BYOL  |  License included  | 
-| --- |--- |--- |
-| AWS provided Windows Server image | No | Yes | 
-| AWS provided SQL Server image | No | Yes | 
-| Your Windows Server media<sup>1</sup> | Yes | Yes | 
-| Your SQL Server media<sup>2</sup> | Yes | Yes | 
 
 <sup>1</sup> Denotes that the instance was originally launched from your own imported virtual machine (VM). You can import your VM using a service such as [VM Import/Export](https://docs.aws.amazon.com/vm-import/latest/userguide/what-is-vmimport.html) or [AWS Transform MGN](https://docs.aws.amazon.com/mgn/latest/ug/what-is-application-migration-service.html).
 
@@ -80,21 +85,26 @@ The following table confirms if the source license model can be converted to ano
 Windows Server as BYOL with SQL Server as license included is an unsupported configuration.
 Conversions that are specified as "Not needed" won't change the usage operation value.
 
+<a name="conversion-path-table"></a>
+<table>
+<thead>
+  <tr><th>Source</th><th colspan="6">Target</th></tr>
+</thead>
+<tbody>
+  <tr><th></th><td>Windows Server as BYOL</td><td>Windows Server as license included</td><td>Windows Server as BYOL<br />SQL Server as BYOL</td><td>Windows Server as license included<br />SQL Server as BYOL</td><td>Windows Server as BYOL<br />SQL Server as license included</td><td>Windows Server as license included<br />SQL Server as license included</td></tr>
+  <tr><td>Windows Server as BYOL (your media)</td><td>Not needed</td><td>Yes</td><td>Not needed</td><td>Yes<sup>1</sup></td><td>Unsupported</td><td>Yes<sup>1</sup></td></tr>
+  <tr><td>Windows Server as license included (your media)</td><td>Yes<sup>2</sup></td><td>Not needed</td><td>Yes<sup>1,</sup><sup>2</sup></td><td>Not needed<sup>3</sup> </td><td>Unsupported</td><td>Yes<sup>1</sup></td></tr>
+  <tr><td>Windows Server as license included (AWS provided image)</td><td>No✗</td><td>Not needed</td><td>No✗</td><td>Not needed<sup>3</sup> </td><td>Unsupported</td><td>Yes<sup>3</sup></td></tr>
+  <tr><td>Windows Server as BYOL (your media)<br />SQL Server as BYOL (your media)</td><td>Not needed<sup>4</sup></td><td>Yes</td><td>Not needed</td><td>Yes</td><td>Unsupported</td><td>Yes</td></tr>
+  <tr><td>Windows Server as license included (your media)<br />SQL Server as BYOL (your media)</td><td>Yes<sup>2</sup></td><td>Not needed<sup>4</sup></td><td>Yes<sup>2</sup></td><td>Not needed</td><td>Unsupported</td><td>Yes</td></tr>
+  <tr><td>Windows Server as license included (AWS provided image)<br />SQL Server as BYOL (your media)</td><td>No✗</td><td>Not needed<sup>4</sup></td><td>No✗</td><td>Not needed</td><td>Unsupported</td><td>Yes</td></tr>
+  <tr><td>Windows Server as BYOL (your media)<br />SQL Server as license included</td><td>Unsupported</td><td>Unsupported</td><td>Unsupported</td><td>Unsupported</td><td>Unsupported</td><td>Unsupported</td></tr>
+  <tr><td>Windows Server as license included (AWS provided image or your media)<br />SQL Server as license included (AWS provided image)</td><td>No✗</td><td>No✗</td><td>No✗</td><td>No✗</td><td>Unsupported</td><td>Not needed</td></tr>
+  <tr><td>Windows Server as license included (your media)<br />SQL Server as license included (your media)</td><td>Yes<sup>2,</sup><sup>5,</sup><sup>6</sup></td><td>Yes<sup>5</sup></td><td>Yes<sup>2</sup></td><td>Yes</td><td>Unsupported</td><td>Not needed</td></tr>
+  <tr><td>Windows Server as license included (AWS provided image)<br />SQL Server as license included (your media)</td><td>No✗</td><td>Yes<sup>5</sup></td><td>No✗</td><td>Yes</td><td>Unsupported</td><td>Not needed</td></tr>
+</tbody>
+</table>
 
-|  Source  |  Target  | 
-| --- |--- |
-|  |  Windows Server as BYOL  |  Windows Server as license included  |  Windows Server as BYOL SQL Server as BYOL  |  Windows Server as license included SQL Server as BYOL  |  Windows Server as BYOL SQL Server as license included  |  Windows Server as license included SQL Server as license included  | 
-| --- |--- |--- |--- |--- |--- |--- |
-| Windows Server as BYOL (your media) | Not needed | Yes | Not needed | Yes1 | Unsupported | Yes1 | 
-| Windows Server as license included (your media) | Yes2 | Not needed | Yes1,2 | Not needed3  | Unsupported | Yes1 | 
-| Windows Server as license included (AWS provided image) | No✗ | Not needed | No✗ | Not needed3  | Unsupported | Yes3 | 
-| Windows Server as BYOL (your media)<br />SQL Server as BYOL (your media) | Not needed4 | Yes | Not needed | Yes | Unsupported | Yes | 
-| Windows Server as license included (your media)<br />SQL Server as BYOL (your media) | Yes2 | Not needed4 | Yes2 | Not needed | Unsupported | Yes | 
-| Windows Server as license included (AWS provided image)<br />SQL Server as BYOL (your media) | No✗ | Not needed4 | No✗ | Not needed | Unsupported | Yes | 
-| Windows Server as BYOL (your media)<br />SQL Server as license included | Unsupported | Unsupported | Unsupported | Unsupported | Unsupported | Unsupported | 
-| Windows Server as license included (AWS provided image or your media)<br />SQL Server as license included (AWS provided image) | No✗ | No✗ | No✗ | No✗ | Unsupported | Not needed | 
-| Windows Server as license included (your media)<br />SQL Server as license included (your media) | Yes2,5,6 | Yes5 | Yes2 | Yes | Unsupported | Not needed | 
-| Windows Server as license included (AWS provided image)<br />SQL Server as license included (your media) | No✗ | Yes5 | No✗ | Yes | Unsupported | Not needed | 
 
 ✗ You must deploy a new instance with an alternate configuration, as converting to the target license type(s) is not supported. For more information, see [Media compatibility](#media-compatibility).
 

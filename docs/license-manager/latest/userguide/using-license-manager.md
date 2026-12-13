@@ -14,7 +14,9 @@ License Manager does not change how you obtain and activate your BYOL AMIs from 
 With License Manager, you can discover applications running outside of AWS with the [Systems Manager inventory](https://aws.amazon.com/systems-manager/faq/), and then attach licensing rules to them. After licensing rules are attached, you can track on-premises servers along with AWS resources in the License Manager console.
 
 **Differentiate between license included and BYOL**  
-With License Manager, you can identify which resources have a license that is included with the product and which use a license that you own. This enables you to accurately report how you are using BYOL licenses. This filter requires SSM version 2.3.722.0 or later.<a name="cross-account-support"></a>
+With License Manager, you can identify which resources have a license that is included with the product and which use a license that you own. This enables you to accurately report how you are using BYOL licenses. This filter requires SSM version 2.3.722.0 or later.
+
+<a name="cross-account-support"></a>
 
 **License Manager across your AWS accounts**  
 License Manager enables you to manage licenses across your AWS accounts. You can create license configurations once in your AWS Organizations management account and share them across your accounts using AWS Resource Access Manager or by linking AWS Organizations accounts using License Manager settings. This also enables you to perform cross-account discovery to search inventory across your AWS accounts.

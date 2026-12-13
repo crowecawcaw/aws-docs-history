@@ -83,7 +83,9 @@ You might need to update the AWS CLI to run certain commands and receive all req
    ```
 
 **Note**  
-The usage operation for Windows Server with SQL Server Enterprise BYOL is the same as the usage operation for Windows BYOL because they are identically billed.<a name="convert-to-byol"></a>
+The usage operation for Windows Server with SQL Server Enterprise BYOL is the same as the usage operation for Windows BYOL because they are identically billed.
+
+<a name="convert-to-byol"></a>
 
 **Convert Windows Server from license included to BYOL**
 
