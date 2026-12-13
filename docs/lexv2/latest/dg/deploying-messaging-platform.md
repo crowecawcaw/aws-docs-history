@@ -14,4 +14,4 @@ When a messaging platform sends a request to Amazon Lex V2 it includes platform-
 
 | Attribute | Description | 
 | --- | --- | 
-| x-amz-lex:channels:platform | One of the following values:+  `Facebook` <br />+  `Slack` <br />+  `Twilio`  | 
+| x-amz-lex:channels:platform | One of the following values:<br />+  `Facebook` <br />+  `Slack` <br />+  `Twilio`  | 
