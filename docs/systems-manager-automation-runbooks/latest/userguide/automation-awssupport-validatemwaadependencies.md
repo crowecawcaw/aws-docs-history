@@ -25,7 +25,7 @@ The runbook performs the following steps:
 + Checks if the target Amazon S3 bucket potentially grants read or write public access to its objects.
 + Validates the input parameters including IAM permissions, Amazon S3 bucket location and ownership, file existence, target Airflow version, and subnet public network access.
 + Retrieves the latest Amazon Linux 2023 AMI.
-+ Creates a CloudFormation stack including an IAM role, an instance profile, a security group and an Amazon MWAA runner Amazon EC2 instance.
++ Creates a CloudFormation stack including a security group and an Amazon MWAA runner Amazon EC2 instance. If you don't specify `InstanceProfileName`, the stack also creates an IAM role and an instance profile.
 + Waits for the Amazon EC2 instance to initialize.
 + Runs commands on the instance to validate the Amazon MWAA dependencies and download wheel files if required.
 + Cleans up the created resources by deleting the CloudFormation stack.
@@ -66,22 +66,9 @@ The `AutomationAssumeRole` parameter requires the following actions to use the r
 + ec2:RevokeSecurityGroupEgress
 + ec2:RunInstances
 + ec2:TerminateInstances
-+ iam:AddRoleToInstanceProfile
-+ iam:AttachRolePolicy
-+ iam:CreateInstanceProfile
-+ iam:CreateRole
-+ iam:DeleteInstanceProfile
-+ iam:DeleteRole
-+ iam:DeleteRolePolicy
-+ iam:DetachRolePolicy
 + iam:GetInstanceProfile
-+ iam:GetRole
-+ iam:GetRolePolicy
 + iam:PassRole
-+ iam:PutRolePolicy
-+ iam:RemoveRoleFromInstanceProfile
 + iam:SimulatePrincipalPolicy
-+ iam:TagRole
 + s3:GetAccountPublicAccessBlock
 + s3:GetBucketAcl
 + s3:GetBucketLocation
@@ -101,166 +88,192 @@ The `AutomationAssumeRole` parameter requires the following actions to use the r
 + ssm:StartAutomationExecution
 + sts:GetCallerIdentity
 
+This list assumes that you specify an existing instance profile in the `InstanceProfileName` parameter.
+
+**Important**  
+The runner instance runs code from your requirements file with the credentials of the IAM role in the instance profile. To prevent privilege escalation:  
+Limit `iam:PassRole` to roles whose names start with `mwaa-runner-`, and only when the role is passed to Amazon EC2.
+Don't grant the automation role IAM write permissions, such as `iam:CreateRole`, `iam:PutRolePolicy`, or `iam:AttachRolePolicy`. The runbook doesn't need them, and they would let anyone who can use the role give themselves more permissions.
+Reserve the `mwaa-runner-` name prefix for runner roles that have only the permissions described for `InstanceProfileName`.
+
 Example Policy: 
 
-```
+In the following example IAM policy, replace {{111122223333}} with your AWS account ID, {{ValidateMWAADependenciesAutomationRole}} with the name of the automation role, {{MWAARunnerInstanceProfile}} with the name of the instance profile that you pass in `InstanceProfileName`, and {{amzn-s3-demo-bucket}} with the name of your Amazon S3 bucket:
+
+```json
+{
+    "Version": "2012-10-17",
+    "Statement": [
         {
-            "Version": "2012-10-17"		 	 	 ,
-            "Statement": [
-                {
-                    "Sid": "ReadOnlyPermissions",
-                    "Effect": "Allow",
-                    "Action": [
-                        "ec2:DescribeInstances",
-                        "ec2:DescribeInstanceStatus",
-                        "ec2:DescribeImages",
-                        "ec2:DescribeSubnets",
-                        "ec2:DescribeVpcs",
-                        "ec2:DescribeRouteTables",
-                        "ec2:DescribeSecurityGroups",
-                        "iam:SimulatePrincipalPolicy",
-                        "iam:GetRolePolicy",
-                        "s3:GetAccountPublicAccessBlock",
-                        "ssm:GetParameter"
-                    ],
-                    "Resource": "*"
-                },
-                {
-                    "Sid": "CloudFormationPermissions",
-                    "Effect": "Allow",
-                    "Action": [
-                        "cloudformation:CreateStack",
-                        "cloudformation:DeleteStack",
-                        "cloudformation:DescribeStacks"
-                    ],
-                    "Resource": "arn:<aws|aws-cn|aws-us-gov>:cloudformation:*:*:stack/MWAA-Runner-*"
-                },
-                {
-                    "Sid": "MWAARunnerInstancesEC2Permissions",
-                    "Effect": "Allow",
-                    "Action": [
-                        "ec2:TerminateInstances",
-                        "ec2:ModifyInstanceAttribute"
-                    ],
-                    "Resource": "*",
-                    "Condition": {
-                        "StringLike": {
-                            "ec2:ResourceTag/Name": "mwaa-runner-*"
-                        }
-                    }
-                },
-                {
-                    "Sid": "EC2CreateTagsOnMWAARunnerResources",
-                    "Effect": "Allow",
-                    "Action": "ec2:CreateTags",
-                    "Resource": "*",
-                    "Condition": {
-                        "StringLike": {
-                            "aws:RequestTag/Name": "mwaa-runner-*"
-                        }
-                    }
-                },
-                {
-                    "Sid": "EC2CreateTagsOnStackCreation",
-                    "Effect": "Allow",
-                    "Action": "ec2:CreateTags",
-                    "Resource": "*",
-                    "Condition": {
-                        "StringEquals": {
-                            "ec2:CreateAction": "RunInstances"
-                        }
-                    }
-                },
-                {
-                    "Sid": "MWAAInstanceRoleIAMPermissions",
-                    "Effect": "Allow",
-                    "Action": [
-                        "iam:AttachRolePolicy",
-                        "iam:CreateRole",
-                        "iam:DeleteRole",
-                        "iam:DetachRolePolicy",
-                        "iam:GetRole",
-                        "iam:PutRolePolicy",
-                        "iam:DeleteRolePolicy",
-                        "iam:GetRolePolicy",
-                        "iam:TagRole"
-                    ],
-                    "Resource": "arn:<aws|aws-cn|aws-us-gov>:iam::*:role/mwaa-instance-role-*"
-                },
-                {
-                    "Sid": "MWAAInstanceProfileIAMPermissions",
-                    "Effect": "Allow",
-                    "Action": [
-                        "iam:CreateInstanceProfile",
-                        "iam:DeleteInstanceProfile",
-                        "iam:GetInstanceProfile",
-                        "iam:AddRoleToInstanceProfile",
-                        "iam:RemoveRoleFromInstanceProfile"
-                    ],
-                    "Resource": "arn:<aws|aws-cn|aws-us-gov>:iam::*:instance-profile/mwaa-instance-profile-*"
-                },
-                {
-                    "Sid": "S3AccessPermissions",
-                    "Effect": "Allow",
-                    "Action": [
-                        "s3:GetBucketAcl",
-                        "s3:GetBucketLocation",
-                        "s3:GetBucketPolicyStatus",
-                        "s3:GetBucketPublicAccessBlock",
-                        "s3:GetEncryptionConfiguration",
-                        "s3:GetObject",
-                        "s3:ListBucket",
-                        "s3:PutObject"
-                    ],
-                    "Resource": [
-                        "arn:<aws|aws-cn|aws-us-gov>:s3:::<S3BucketName>",
-                        "arn:<aws|aws-cn|aws-us-gov>:s3:::<S3BucketName>/*"
-                    ]
-                },
-                {
-                    "Sid": "SSMAutomationExecution",
-                    "Effect": "Allow",
-                    "Action": [
-                        "ssm:GetAutomationExecution",
-                        "ssm:StartAutomationExecution"
-                    ],
-                    "Resource": [
-                        "arn:<aws|aws-cn|aws-us-gov>:ssm:*:*:automation-definition/AWSSupport-ValidateMWAADependencies:*",
-                        "arn:<aws|aws-cn|aws-us-gov>:ssm:*:*:automation-execution/*"
-                    ]
-                },
-                {
-                    "Sid": "OtherMutationPermissions",
-                    "Effect": "Allow",
-                    "Action": [
-                        "ec2:CreateSecurityGroup",
-                        "ec2:DeleteSecurityGroup",
-                        "ec2:AuthorizeSecurityGroupEgress",
-                        "ec2:RevokeSecurityGroupEgress",
-                        "ec2:RunInstances",
-                        "s3:GetAccountPublicAccessBlock",
-                        "ssm:GetCommandInvocation",
-                        "ssm:ListCommands",
-                        "ssm:ListCommandInvocations",
-                        "ssm:DescribeInstanceInformation",
-                        "ssm:SendCommand",
-                        "sts:GetCallerIdentity"
-                    ],
-                    "Resource": "*"
-                },
-                {
-                    "Sid": "PassRolePermission",
-                    "Effect": "Allow",
-                    "Action": "iam:PassRole",
-                    "Resource": "arn:<aws|aws-cn|aws-us-gov>:iam::*:role/mwaa-instance-role-*",
-                    "Condition": {
-                        "StringEquals": {
-                            "iam:PassedToService": "ec2.amazonaws.com"
-                        }
-                    }
+            "Sid": "ActionsWithoutResourceLevelPermissions",
+            "Effect": "Allow",
+            "Action": [
+                "ec2:DescribeImages",
+                "ec2:DescribeInstances",
+                "ec2:DescribeInstanceStatus",
+                "ec2:DescribeRouteTables",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVpcs",
+                "s3:GetAccountPublicAccessBlock",
+                "ssm:DescribeInstanceInformation",
+                "ssm:GetCommandInvocation",
+                "ssm:ListCommandInvocations",
+                "ssm:ListCommands",
+                "sts:GetCallerIdentity"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Sid": "SimulateAutomationRolePolicy",
+            "Effect": "Allow",
+            "Action": "iam:SimulatePrincipalPolicy",
+            "Resource": "arn:aws:iam::{{111122223333}}:role/{{ValidateMWAADependenciesAutomationRole}}"
+        },
+        {
+            "Sid": "ReadAmazonLinuxAmiParameter",
+            "Effect": "Allow",
+            "Action": "ssm:GetParameter",
+            "Resource": "arn:aws:ssm:*::parameter/aws/service/ami-amazon-linux-latest/*"
+        },
+        {
+            "Sid": "RunnerCloudFormationStack",
+            "Effect": "Allow",
+            "Action": [
+                "cloudformation:CreateStack",
+                "cloudformation:DeleteStack",
+                "cloudformation:DescribeStacks"
+            ],
+            "Resource": "arn:aws:cloudformation:*:{{111122223333}}:stack/MWAA-Runner-*"
+        },
+        {
+            "Sid": "EC2WriteOnlyThroughCloudFormation",
+            "Effect": "Allow",
+            "Action": [
+                "ec2:AuthorizeSecurityGroupEgress",
+                "ec2:CreateSecurityGroup",
+                "ec2:DeleteSecurityGroup",
+                "ec2:RevokeSecurityGroupEgress",
+                "ec2:RunInstances"
+            ],
+            "Resource": [
+                "arn:aws:ec2:*:{{111122223333}}:*",
+                "arn:aws:ec2:*::image/*"
+            ],
+            "Condition": {
+                "ForAnyValue:StringEquals": {
+                    "aws:CalledVia": "cloudformation.amazonaws.com"
                 }
+            }
+        },
+        {
+            "Sid": "ManageRunnerInstanceThroughCloudFormation",
+            "Effect": "Allow",
+            "Action": [
+                "ec2:ModifyInstanceAttribute",
+                "ec2:TerminateInstances"
+            ],
+            "Resource": "arn:aws:ec2:*:{{111122223333}}:instance/*",
+            "Condition": {
+                "StringLike": {
+                    "ec2:ResourceTag/Name": "mwaa-runner-*"
+                },
+                "ForAnyValue:StringEquals": {
+                    "aws:CalledVia": "cloudformation.amazonaws.com"
+                }
+            }
+        },
+        {
+            "Sid": "TagSecurityGroupThroughCloudFormation",
+            "Effect": "Allow",
+            "Action": "ec2:CreateTags",
+            "Resource": "arn:aws:ec2:*:{{111122223333}}:security-group/*",
+            "Condition": {
+                "ForAnyValue:StringEquals": {
+                    "aws:CalledVia": "cloudformation.amazonaws.com"
+                }
+            }
+        },
+        {
+            "Sid": "TagInstanceAtLaunchThroughCloudFormation",
+            "Effect": "Allow",
+            "Action": "ec2:CreateTags",
+            "Resource": "arn:aws:ec2:*:{{111122223333}}:instance/*",
+            "Condition": {
+                "StringEquals": {
+                    "ec2:CreateAction": "RunInstances"
+                },
+                "ForAnyValue:StringEquals": {
+                    "aws:CalledVia": "cloudformation.amazonaws.com"
+                }
+            }
+        },
+        {
+            "Sid": "ReadSuppliedInstanceProfile",
+            "Effect": "Allow",
+            "Action": "iam:GetInstanceProfile",
+            "Resource": "arn:aws:iam::{{111122223333}}:instance-profile/{{MWAARunnerInstanceProfile}}"
+        },
+        {
+            "Sid": "PassRunnerRoleToEC2",
+            "Effect": "Allow",
+            "Action": "iam:PassRole",
+            "Resource": "arn:aws:iam::{{111122223333}}:role/mwaa-runner-*",
+            "Condition": {
+                "StringEquals": {
+                    "iam:PassedToService": "ec2.amazonaws.com"
+                }
+            }
+        },
+        {
+            "Sid": "S3BucketAccess",
+            "Effect": "Allow",
+            "Action": [
+                "s3:GetBucketAcl",
+                "s3:GetBucketLocation",
+                "s3:GetBucketPolicyStatus",
+                "s3:GetBucketPublicAccessBlock",
+                "s3:GetEncryptionConfiguration",
+                "s3:GetObject",
+                "s3:ListBucket",
+                "s3:PutObject"
+            ],
+            "Resource": [
+                "arn:aws:s3:::{{amzn-s3-demo-bucket}}",
+                "arn:aws:s3:::{{amzn-s3-demo-bucket}}/*"
             ]
+        },
+        {
+            "Sid": "SSMAutomationExecution",
+            "Effect": "Allow",
+            "Action": [
+                "ssm:GetAutomationExecution",
+                "ssm:StartAutomationExecution"
+            ],
+            "Resource": [
+                "arn:aws:ssm:*:*:automation-definition/AWSSupport-ValidateMWAADependencies:*",
+                "arn:aws:ssm:*:*:automation-execution/*"
+            ]
+        },
+        {
+            "Sid": "SendCommandDocument",
+            "Effect": "Allow",
+            "Action": "ssm:SendCommand",
+            "Resource": "arn:aws:ssm:*::document/AWS-RunShellScript"
+        },
+        {
+            "Sid": "SendCommandOnlyToRunnerInstance",
+            "Effect": "Allow",
+            "Action": "ssm:SendCommand",
+            "Resource": "arn:aws:ec2:*:{{111122223333}}:instance/*",
+            "Condition": {
+                "StringLike": {
+                    "ssm:resourceTag/Name": "mwaa-runner-*"
+                }
+            }
         }
+    ]
+}
 ```
 
  **Instructions** 
@@ -287,6 +300,9 @@ Follow these steps to configure the automation:
    + **SubnetId (Required):**
 
      The subnet that has public network access to launch the Amazon MWAA runner Amazon EC2 instance. Format: `subnet-xxxxxxxxx`.
+   + **InstanceProfileName (Optional):**
+
+     The name of an existing instance profile for the Amazon MWAA runner instance. The name of the IAM role in the instance profile must start with `mwaa-runner-`. The role must trust `ec2.amazonaws.com` and have the `AmazonSSMManagedInstanceCore` managed policy attached. The role must also allow `s3:ListBucket` on the bucket, and `s3:GetObject` and `s3:PutObject` on the bucket objects. If you leave this empty, the automation creates a temporary role and instance profile. This requires IAM permissions that the example policy on this page doesn't grant.
    + **AutomationAssumeRole (Optional):**
 
      The Amazon Resource Name (ARN) of the IAM role that allows Systems Manager Automation to perform the actions on your behalf. If no role is specified, Systems Manager Automation uses the permissions of the user that starts this runbook.
@@ -313,7 +329,7 @@ Follow these steps to configure the automation:
      Retrieves the latest AMI for Amazon Linux 2023 image.
    + **`CreateMWAARunnerStack`**:
 
-     Creates a CloudFormation stack including an IAM role, an instance profile, a security group and an Amazon MWAA runner Amazon EC2 instance.
+     Creates a CloudFormation stack including a security group and an Amazon MWAA runner Amazon EC2 instance tagged `Name=mwaa-runner-{{execution-id}}`. If you don't specify `InstanceProfileName`, the stack also creates an IAM role and an instance profile.
    + **`GetInstanceId`**:
 
      Retrieves the Amazon EC2 instance ID from the CloudFormation stack output.

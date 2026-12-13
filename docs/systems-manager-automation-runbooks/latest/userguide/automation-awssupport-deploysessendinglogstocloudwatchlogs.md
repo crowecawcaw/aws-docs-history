@@ -19,7 +19,7 @@ When the `ApproveDeployAnalyticEnvironment` parameter is set to `approve`, the r
   + Amazon SNS topic with AWS Key Management Service (AWS KMS) encryption
   + Amazon Simple Queue Service (Amazon SQS) queue
   + AWS Lambda function for processing email sending events
-  + AWS Identity and Access Management (IAM) execution role with permissions for Amazon SQS and CloudWatch Logs
+  + AWS Identity and Access Management (IAM) execution role `AWSSupport-SendingEventLogs-LambdaExecutionRole-{{REGION}}` with permissions for Amazon SQS and CloudWatch Logs, and the AWS managed policy `AWSLambdaSQSQueueExecutionRole` as its permissions boundary. The stack doesn't create this role if you specify an existing role in the `LambdaExecutionRoleArn` parameter.
   + CloudWatch Logs log group
   + AWS KMS key for encryption
   + Amazon SES configuration set with event destinations
@@ -47,61 +47,315 @@ The `AutomationAssumeRole` parameter requires the following actions to use the r
 + `cloudformation:DeleteStack`
 + `cloudformation:DescribeStackEvents`
 + `cloudformation:DescribeStacks`
-+ `iam:CreateRole`
-+ `iam:AttachRolePolicy`
-+ `iam:PassRole`
-+ `kms:CreateKey`
-+ `kms:CreateAlias`
-+ `lambda:CreateFunction`
-+ `lambda:AddPermission`
-+ `logs:CreateLogGroup`
-+ `logs:PutRetentionPolicy`
++ `ses:GetConfigurationSet`
++ `ses:GetConfigurationSetEventDestinations`
++ `ses:ListConfigurationSets`
++ `ses:DescribeConfigurationSet`
 + `ses:CreateConfigurationSet`
 + `ses:CreateConfigurationSetEventDestination`
-+ `ses:ListConfigurationSets`
++ `ses:UpdateConfigurationSetEventDestination`
++ `ses:DeleteConfigurationSet`
++ `ses:DeleteConfigurationSetEventDestination`
++ `ses:PutConfigurationSetDeliveryOptions`
 + `ses:PutEmailIdentityConfigurationSetAttributes`
-+ `sns:CreateTopic`
-+ `sns:Subscribe`
++ `ses:TagResource`
 + `sqs:CreateQueue`
 + `sqs:SetQueueAttributes`
++ `sqs:TagQueue`
++ `sqs:DeleteQueue`
++ `sqs:GetQueueAttributes`
++ `logs:CreateLogGroup`
++ `logs:DeleteLogGroup`
++ `logs:PutRetentionPolicy`
++ `logs:TagResource`
++ `sns:CreateTopic`
++ `sns:Subscribe`
++ `sns:Unsubscribe`
++ `sns:SetTopicAttributes`
++ `sns:TagResource`
++ `sns:DeleteTopic`
++ `sns:GetTopicAttributes`
++ `lambda:DeleteEventSourceMapping`
++ `lambda:UpdateEventSourceMapping`
++ `lambda:CreateEventSourceMapping`
++ `lambda:CreateFunction`
++ `lambda:DeleteFunction`
++ `lambda:TagResource`
++ `lambda:GetFunction`
++ `lambda:GetEventSourceMapping`
++ `iam:CreateRole`
++ `iam:DeleteRole`
++ `iam:PassRole`
++ `iam:PutRolePolicy`
++ `iam:DeleteRolePolicy`
++ `iam:TagRole`
++ `iam:GetRole`
++ `kms:CreateKey`
++ `kms:PutKeyPolicy`
++ `kms:EnableKeyRotation`
++ `kms:ScheduleKeyDeletion`
++ `kms:TagResource`
++ `kms:DescribeKey`
 + `ssm:DescribeAutomationExecutions`
++ `ssm:GetAutomationExecution`
++ `tag:GetResources`
+
+**Important**  
+Don't grant these actions on `"Resource": "*"`. Use the following example policy, which scopes each action to the resources that the automation creates.
+
+The following example policy is for the default setup, where the CloudFormation stack creates the Lambda execution role. Replace {{REGION}} and {{ACCOUNT\_ID}} with the Region and account where you run the automation, and {{LOG\_GROUP\_NAME}} with the value of `CloudWatchLogGroupName` (default `/ses/sending_event_logs`).
 
 Example Policy: 
 
 ```json
 {
-       "Version": "2012-10-17",		 	 	 
-       "Statement": [
-           {
-           "Effect": "Allow",
-           "Action": [
-               "cloudformation:CreateStack",
-               "cloudformation:DeleteStack",
-               "cloudformation:DescribeStackEvents",
-               "cloudformation:DescribeStacks",
-               "iam:CreateRole",
-               "iam:AttachRolePolicy",
-               "iam:PassRole",
-               "kms:CreateKey",
-               "kms:CreateAlias",
-               "lambda:CreateFunction",
-               "lambda:AddPermission",
-               "logs:CreateLogGroup",
-               "logs:PutRetentionPolicy",
-               "ses:CreateConfigurationSet",
-               "ses:CreateConfigurationSetEventDestination",
-               "ses:ListConfigurationSets",
-               "ses:PutEmailIdentityConfigurationSetAttributes",
-               "sns:CreateTopic",
-               "sns:Subscribe",
-               "sqs:CreateQueue",
-               "sqs:SetQueueAttributes",
-               "ssm:DescribeAutomationExecutions"
-           ],
-           "Resource": "*"
-           }
-       ]
-       }
+    "Version": "2012-10-17",		 	 	 
+    "Statement": [
+        {
+            "Sid": "Stack",
+            "Effect": "Allow",
+            "Action": [
+                "cloudformation:CreateStack",
+                "cloudformation:DeleteStack",
+                "cloudformation:DescribeStacks",
+                "cloudformation:DescribeStackEvents"
+            ],
+            "Resource": "arn:aws:cloudformation:{{REGION}}:{{ACCOUNT_ID}}:stack/AWSSupport-SESSendingLogsToCloudWatchLogs/*"
+        },
+        {
+            "Sid": "Function",
+            "Effect": "Allow",
+            "Action": [
+                "lambda:CreateFunction",
+                "lambda:DeleteFunction",
+                "lambda:GetFunction",
+                "lambda:TagResource"
+            ],
+            "Resource": "arn:aws:lambda:{{REGION}}:{{ACCOUNT_ID}}:function:AWSSupport-SESEventsToCloudWatchLogs"
+        },
+        {
+            "Sid": "EventSourceMappingForThisFunction",
+            "Effect": "Allow",
+            "Action": "lambda:CreateEventSourceMapping",
+            "Resource": "*",
+            "Condition": {
+                "StringEquals": {
+                    "lambda:FunctionArn": "arn:aws:lambda:{{REGION}}:{{ACCOUNT_ID}}:function:AWSSupport-SESEventsToCloudWatchLogs"
+                }
+            }
+        },
+        {
+            "Sid": "EventSourceMappingTags",
+            "Effect": "Allow",
+            "Action": [
+                "lambda:TagResource"
+            ],
+            "Resource": "arn:aws:lambda:{{REGION}}:{{ACCOUNT_ID}}:event-source-mapping:*"
+        },
+        {
+            "Sid": "EventSourceMappingOfThisFunction",
+            "Effect": "Allow",
+            "Action": "lambda:UpdateEventSourceMapping",
+            "Resource": "arn:aws:lambda:{{REGION}}:{{ACCOUNT_ID}}:event-source-mapping:*",
+            "Condition": {
+                "StringEquals": {
+                    "lambda:FunctionArn": "arn:aws:lambda:{{REGION}}:{{ACCOUNT_ID}}:function:AWSSupport-SESEventsToCloudWatchLogs"
+                }
+            }
+        },
+        {
+            "Sid": "EventSourceMappingCleanupOfThisFunction",
+            "Effect": "Allow",
+            "Action": [
+                "lambda:GetEventSourceMapping",
+                "lambda:DeleteEventSourceMapping"
+            ],
+            "Resource": "*",
+            "Condition": {
+                "StringEqualsIfExists": {
+                    "lambda:FunctionArn": "arn:aws:lambda:{{REGION}}:{{ACCOUNT_ID}}:function:AWSSupport-SESEventsToCloudWatchLogs"
+                }
+            }
+        },
+        {
+            "Sid": "Logs",
+            "Effect": "Allow",
+            "Action": [
+                "logs:CreateLogGroup",
+                "logs:DeleteLogGroup",
+                "logs:PutRetentionPolicy",
+                "logs:TagResource"
+            ],
+            "Resource": [
+                "arn:aws:logs:{{REGION}}:{{ACCOUNT_ID}}:log-group:{{LOG_GROUP_NAME}}",
+                "arn:aws:logs:{{REGION}}:{{ACCOUNT_ID}}:log-group:{{LOG_GROUP_NAME}}:*",
+                "arn:aws:logs:{{REGION}}:{{ACCOUNT_ID}}:log-group:/aws/lambda/AWSSupport-SESEventsToCloudWatchLogs",
+                "arn:aws:logs:{{REGION}}:{{ACCOUNT_ID}}:log-group:/aws/lambda/AWSSupport-SESEventsToCloudWatchLogs:*"
+            ]
+        },
+        {
+            "Sid": "Topic",
+            "Effect": "Allow",
+            "Action": [
+                "sns:CreateTopic",
+                "sns:DeleteTopic",
+                "sns:Subscribe",
+                "sns:Unsubscribe",
+                "sns:SetTopicAttributes",
+                "sns:GetTopicAttributes",
+                "sns:TagResource"
+            ],
+            "Resource": "arn:aws:sns:{{REGION}}:{{ACCOUNT_ID}}:AWSSupport-SendingEventLogs-Topic"
+        },
+        {
+            "Sid": "Queue",
+            "Effect": "Allow",
+            "Action": [
+                "sqs:CreateQueue",
+                "sqs:DeleteQueue",
+                "sqs:SetQueueAttributes",
+                "sqs:GetQueueAttributes",
+                "sqs:TagQueue"
+            ],
+            "Resource": "arn:aws:sqs:{{REGION}}:{{ACCOUNT_ID}}:AWSSupport-Queue-SendingEventLogs"
+        },
+        {
+            "Sid": "ConfigurationSet",
+            "Effect": "Allow",
+            "Action": [
+                "ses:CreateConfigurationSet",
+                "ses:DeleteConfigurationSet",
+                "ses:GetConfigurationSet",
+                "ses:DescribeConfigurationSet",
+                "ses:CreateConfigurationSetEventDestination",
+                "ses:UpdateConfigurationSetEventDestination",
+                "ses:DeleteConfigurationSetEventDestination",
+                "ses:GetConfigurationSetEventDestinations",
+                "ses:PutConfigurationSetDeliveryOptions",
+                "ses:TagResource"
+            ],
+            "Resource": "arn:aws:ses:{{REGION}}:{{ACCOUNT_ID}}:configuration-set/AWSSupport-SendingEventLogs"
+        },
+        {
+            "Sid": "ConfigurationSetDiscovery",
+            "Effect": "Allow",
+            "Action": "ses:GetConfigurationSetEventDestinations",
+            "Resource": "arn:aws:ses:{{REGION}}:{{ACCOUNT_ID}}:configuration-set/*"
+        },
+        {
+            "Sid": "SesAccountLevel",
+            "Effect": "Allow",
+            "Action": [
+                "ses:ListConfigurationSets",
+                "ses:PutEmailIdentityConfigurationSetAttributes"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Sid": "CreateKey",
+            "Effect": "Allow",
+            "Action": "kms:CreateKey",
+            "Resource": "*"
+        },
+        {
+            "Sid": "ManageKeyOnlyThroughCloudFormation",
+            "Effect": "Allow",
+            "Action": [
+                "kms:PutKeyPolicy",
+                "kms:EnableKeyRotation",
+                "kms:ScheduleKeyDeletion",
+                "kms:DescribeKey",
+                "kms:TagResource"
+            ],
+            "Resource": "arn:aws:kms:{{REGION}}:{{ACCOUNT_ID}}:key/*",
+            "Condition": {
+                "ForAnyValue:StringEquals": {
+                    "aws:CalledVia": "cloudformation.amazonaws.com"
+                }
+            }
+        },
+        {
+            "Sid": "Automation",
+            "Effect": "Allow",
+            "Action": [
+                "ssm:DescribeAutomationExecutions",
+                "ssm:GetAutomationExecution",
+                "tag:GetResources"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Sid": "CreateRoleWithBoundary",
+            "Effect": "Allow",
+            "Action": "iam:CreateRole",
+            "Resource": "arn:aws:iam::{{ACCOUNT_ID}}:role/AWSSupport-SendingEventLogs-LambdaExecutionRole-{{REGION}}",
+            "Condition": {
+                "StringEquals": {
+                    "iam:PermissionsBoundary": "arn:aws:iam::aws:policy/service-role/AWSLambdaSQSQueueExecutionRole"
+                }
+            }
+        },
+        {
+            "Sid": "ManageRole",
+            "Effect": "Allow",
+            "Action": [
+                "iam:DeleteRole",
+                "iam:GetRole",
+                "iam:TagRole"
+            ],
+            "Resource": "arn:aws:iam::{{ACCOUNT_ID}}:role/AWSSupport-SendingEventLogs-LambdaExecutionRole-{{REGION}}"
+        },
+        {
+            "Sid": "InlinePolicyUnderBoundary",
+            "Effect": "Allow",
+            "Action": [
+                "iam:PutRolePolicy",
+                "iam:DeleteRolePolicy"
+            ],
+            "Resource": "arn:aws:iam::{{ACCOUNT_ID}}:role/AWSSupport-SendingEventLogs-LambdaExecutionRole-{{REGION}}",
+            "Condition": {
+                "StringEquals": {
+                    "iam:PermissionsBoundary": "arn:aws:iam::aws:policy/service-role/AWSLambdaSQSQueueExecutionRole"
+                }
+            }
+        },
+        {
+            "Sid": "PassStackRole",
+            "Effect": "Allow",
+            "Action": "iam:PassRole",
+            "Resource": "arn:aws:iam::{{ACCOUNT_ID}}:role/AWSSupport-SendingEventLogs-LambdaExecutionRole-{{REGION}}",
+            "Condition": {
+                "StringEquals": {
+                    "iam:PassedToService": "lambda.amazonaws.com"
+                }
+            }
+        }
+    ]
+}
+```
+
+**Note**  
+In the default setup, someone who can use this policy outside the automation can run their own code as the Lambda execution role, which can receive and delete messages in any Amazon SQS queue in the account. If the `AutomationAssumeRole` is shared, or the account has Amazon SQS queues with sensitive data, create the Lambda execution role in advance and specify it in `LambdaExecutionRoleArn`.
+
+If you specify `LambdaExecutionRoleArn`, remove the statements `CreateRoleWithBoundary`, `ManageRole`, `InlinePolicyUnderBoundary`, and `PassStackRole` from the example policy, and add the following statement. Replace {{ACCOUNT\_ID}} with your account ID and {{LAMBDA\_EXECUTION\_ROLE\_NAME}} with the name of your role.
+
+```json
+{
+    "Version": "2012-10-17",		 	 	 
+    "Statement": [
+        {
+            "Sid": "PassCustomerRole",
+            "Effect": "Allow",
+            "Action": "iam:PassRole",
+            "Resource": "arn:aws:iam::{{ACCOUNT_ID}}:role/{{LAMBDA_EXECUTION_ROLE_NAME}}",
+            "Condition": {
+                "StringEquals": {
+                    "iam:PassedToService": "lambda.amazonaws.com"
+                }
+            }
+        }
+    ]
+}
 ```
 
  **Instructions** 
@@ -145,6 +399,15 @@ Follow these steps to configure the automation:
      + Type: `String`
      + Allowed Values: `[True, False]`
      + Default: `True`
+   + **LambdaExecutionRoleArn (Optional):**
+     + Description: (Optional) The ARN of an existing IAM role for the Lambda function. If you specify it, the automation doesn't create or change any IAM role.
+     + Type: `AWS::IAM::Role::Arn`
+     + Allow Pattern: `^$|^arn:aws[a-z-]*:iam::[0-9]{12}:role/[a-zA-Z0-9+=,.@_/-]+$`
+     + Default: `""`
+     + The role that you specify must meet these requirements:
+       + The role trusts `lambda.amazonaws.com`.
+       + The role allows `sqs:ReceiveMessage`, `sqs:DeleteMessage`, and `sqs:GetQueueAttributes` on the queue `AWSSupport-Queue-SendingEventLogs`.
+       + The role allows `logs:CreateLogStream` and `logs:PutLogEvents` on the log group that you specify in `CloudWatchLogGroupName` and on `/aws/lambda/AWSSupport-SESEventsToCloudWatchLogs`.
    + **UniqueId (Optional):**
      + Description: (Optional) A unique identifier for the workflow.
      + Type: `String`

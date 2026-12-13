@@ -79,7 +79,7 @@ This runbook uses [Amazon VPC Reachability Analyzer](https://docs.aws.amazon.com
 
   Type: `AWS::IAM::Role::Arn`
 
-  Description: (Optional) IAM role ARN for Lambda function execution with Amazon VPC access permissions. If not provided, the automation creates a new role with required permissions.
+  Description: (Optional) IAM role ARN for Lambda function execution with Amazon VPC access permissions. If not provided, the automation creates a new role with required permissions. The example policy below allows `iam:PassRole` only for roles whose names start with `msk-connectivity-test-`. If your role has another name, change the `iam:PassRole` resource to your role's ARN.
 
   Default: Empty string
 
@@ -110,7 +110,6 @@ The `AutomationAssumeRole` parameter requires the following actions to use the r
 The automation requires the following permissions:
 + **Amazon MSK permissions:**
   + `kafka:DescribeClusterV2`
-  + `kafka:GetBootstrapBrokers`
 + **CloudWatch permissions:**
   + `cloudwatch:GetMetricData`
 + **CloudFormation permissions:**
@@ -123,7 +122,6 @@ The automation requires the following permissions:
   + `lambda:InvokeFunction`
   + `lambda:GetFunction`
   + `lambda:DeleteFunction`
-  + `lambda:UpdateFunctionConfiguration`
   + `lambda:TagResource`
 + **Amazon EC2 and Amazon VPC permissions:**
   + `ec2:DescribeNetworkInterfaces`
@@ -138,16 +136,78 @@ The automation requires the following permissions:
   + `ec2:DescribeNetworkInsightsAnalyses`
   + `ec2:DeleteNetworkInsightsPath`
   + `ec2:DeleteNetworkInsightsAnalysis`
-  + `ec2:DeleteNetworkInterface`
+  + `ec2:CreateTags` (on network insights paths and analyses)
++ **Amazon VPC Reachability Analyzer query permissions:**
+  + `tiros:CreateQuery`
+  + `tiros:GetQueryAnswer`
+  + `tiros:GetQueryExplanation`
++ **Amazon VPC Reachability Analyzer read permissions:**
+  + `directconnect:DescribeConnections`
+  + `directconnect:DescribeDirectConnectGatewayAssociations`
+  + `directconnect:DescribeDirectConnectGatewayAttachments`
+  + `directconnect:DescribeDirectConnectGateways`
+  + `directconnect:DescribeVirtualGateways`
+  + `directconnect:DescribeVirtualInterfaces`
+  + `ec2:DescribeAddresses`
+  + `ec2:DescribeAvailabilityZones`
+  + `ec2:DescribeCustomerGateways`
+  + `ec2:DescribeInstances`
+  + `ec2:DescribeInternetGateways`
+  + `ec2:DescribeManagedPrefixLists`
+  + `ec2:DescribeNatGateways`
+  + `ec2:DescribePrefixLists`
+  + `ec2:DescribeRegions`
+  + `ec2:DescribeTransitGatewayAttachments`
+  + `ec2:DescribeTransitGatewayConnects`
+  + `ec2:DescribeTransitGatewayPeeringAttachments`
+  + `ec2:DescribeTransitGatewayPolicyTables`
+  + `ec2:DescribeTransitGatewayRouteTables`
+  + `ec2:DescribeTransitGatewayVpcAttachments`
+  + `ec2:DescribeTransitGateways`
+  + `ec2:DescribeVpcEndpointServiceConfigurations`
+  + `ec2:DescribeVpcEndpoints`
+  + `ec2:DescribeVpcPeeringConnections`
+  + `ec2:DescribeVpnConnections`
+  + `ec2:DescribeVpnGateways`
+  + `ec2:GetManagedPrefixListEntries`
+  + `ec2:GetTransitGatewayAttachmentNatConfiguration`
+  + `ec2:GetTransitGatewayPolicyTableAssociations`
+  + `ec2:GetTransitGatewayPolicyTableEntries`
+  + `ec2:GetTransitGatewayRouteTablePropagations`
+  + `ec2:SearchTransitGatewayRoutes`
+  + `elasticloadbalancing:DescribeListeners`
+  + `elasticloadbalancing:DescribeLoadBalancerAttributes`
+  + `elasticloadbalancing:DescribeLoadBalancers`
+  + `elasticloadbalancing:DescribeRules`
+  + `elasticloadbalancing:DescribeTags`
+  + `elasticloadbalancing:DescribeTargetGroupAttributes`
+  + `elasticloadbalancing:DescribeTargetGroups`
+  + `elasticloadbalancing:DescribeTargetHealth`
+  + `globalaccelerator:ListAccelerators`
+  + `globalaccelerator:ListCustomRoutingAccelerators`
+  + `globalaccelerator:ListCustomRoutingEndpointGroups`
+  + `globalaccelerator:ListCustomRoutingListeners`
+  + `globalaccelerator:ListCustomRoutingPortMappings`
+  + `globalaccelerator:ListEndpointGroups`
+  + `globalaccelerator:ListListeners`
+  + `network-firewall:DescribeFirewall`
+  + `network-firewall:DescribeFirewallMetadata`
+  + `network-firewall:DescribeFirewallPolicy`
+  + `network-firewall:DescribeResourcePolicy`
+  + `network-firewall:DescribeRuleGroup`
+  + `network-firewall:ListFirewallPolicies`
+  + `network-firewall:ListFirewalls`
+  + `network-firewall:ListRuleGroups`
++ **IAM permissions (for permission verification):**
+  + `iam:SimulatePrincipalPolicy`
+  + `iam:GetRole`
++ **IAM permissions (to pass the Lambda execution role, either the role that the automation creates or the role that you provide in `LambdaAssumeRole`):**
+  + `iam:PassRole`
 + **IAM permissions (required only when `LambdaAssumeRole` is not provided):**
   + `iam:CreateRole`
-  + `iam:PutRolePolicy`
   + `iam:AttachRolePolicy`
-  + `iam:GetRole`
   + `iam:TagRole`
-  + `iam:PassRole`
   + `iam:DeleteRole`
-  + `iam:DeleteRolePolicy`
   + `iam:DetachRolePolicy`
 + **IAM permissions (for IAM authentication analysis when `ClientIAMRole` is provided):**
   + `iam:GetRole`
@@ -156,13 +216,12 @@ The automation requires the following permissions:
   + `iam:ListAttachedRolePolicies`
   + `iam:GetPolicy`
   + `iam:GetPolicyVersion`
-+ **CloudWatch Logs permissions:**
-  + `logs:CreateLogGroup`
-  + `logs:CreateLogStream`
-  + `logs:PutLogEvents`
-  + `logs:DeleteLogGroup`
 
-To run this runbook, the `AutomationAssumeRole` or your IAM user requires the following actions. The following example shows a least-privilege IAM policy that scopes permissions to specific resource patterns used by the automation:
+To run this runbook, the `AutomationAssumeRole` requires the following actions. The following example shows a least-privilege IAM policy that scopes permissions to specific resource patterns used by the automation. Replace `REGION`, `ACCOUNTID`, and `AUTOMATION_ROLE_NAME` (the name of the `AutomationAssumeRole`) with your own values. If you use a partition other than `aws`, replace the partition at the start of each ARN (for example, `arn:aws-us-gov:`):
+
+**Important**  
+Attach this policy only to the `AutomationAssumeRole`. Configure the role's trust policy so that only the Systems Manager service principal (`ssm.amazonaws.com`) can assume it. Don't attach the policy to IAM users or to roles that people use. If you do, anyone who can use that user or role can deploy their own AWS CloudFormation stacks and Lambda code with these permissions.  
+Always specify this role in the `AutomationAssumeRole` parameter, and allow only the people who run this runbook to pass it.
 
 ```json
 {
@@ -171,8 +230,7 @@ To run this runbook, the `AutomationAssumeRole` or your IAM user requires the fo
         {
             "Effect": "Allow",
             "Action": [
-                "kafka:DescribeClusterV2",
-                "kafka:GetBootstrapBrokers"
+                "kafka:DescribeClusterV2"
             ],
             "Resource": "arn:aws:kafka:{{REGION}}:{{ACCOUNTID}}:cluster/*/*"
         },
@@ -197,8 +255,94 @@ To run this runbook, the `AutomationAssumeRole` or your IAM user requires the fo
                 "ec2:DescribeNetworkInsightsPaths",
                 "ec2:DescribeNetworkInsightsAnalyses",
                 "ec2:DeleteNetworkInsightsPath",
-                "ec2:DeleteNetworkInsightsAnalysis",
-                "ec2:DeleteNetworkInterface"
+                "ec2:DeleteNetworkInsightsAnalysis"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Sid": "TagReachabilityAnalyzerResources",
+            "Effect": "Allow",
+            "Action": "ec2:CreateTags",
+            "Resource": [
+                "arn:aws:ec2:{{REGION}}:{{ACCOUNTID}}:network-insights-path/*",
+                "arn:aws:ec2:{{REGION}}:{{ACCOUNTID}}:network-insights-analysis/*"
+            ],
+            "Condition": {
+                "StringEquals": {
+                    "aws:RequestTag/CreatedBy": "AWSSupport-ReachabilityAnalyzer"
+                }
+            }
+        },
+        {
+            "Sid": "ReachabilityAnalyzerQueries",
+            "Effect": "Allow",
+            "Action": [
+                "tiros:CreateQuery",
+                "tiros:GetQueryAnswer",
+                "tiros:GetQueryExplanation"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Sid": "ReachabilityAnalyzerReadNetworkResources",
+            "Effect": "Allow",
+            "Action": [
+                "directconnect:DescribeConnections",
+                "directconnect:DescribeDirectConnectGatewayAssociations",
+                "directconnect:DescribeDirectConnectGatewayAttachments",
+                "directconnect:DescribeDirectConnectGateways",
+                "directconnect:DescribeVirtualGateways",
+                "directconnect:DescribeVirtualInterfaces",
+                "ec2:DescribeAddresses",
+                "ec2:DescribeAvailabilityZones",
+                "ec2:DescribeCustomerGateways",
+                "ec2:DescribeInstances",
+                "ec2:DescribeInternetGateways",
+                "ec2:DescribeManagedPrefixLists",
+                "ec2:DescribeNatGateways",
+                "ec2:DescribePrefixLists",
+                "ec2:DescribeRegions",
+                "ec2:DescribeTransitGatewayAttachments",
+                "ec2:DescribeTransitGatewayConnects",
+                "ec2:DescribeTransitGatewayPeeringAttachments",
+                "ec2:DescribeTransitGatewayPolicyTables",
+                "ec2:DescribeTransitGatewayRouteTables",
+                "ec2:DescribeTransitGatewayVpcAttachments",
+                "ec2:DescribeTransitGateways",
+                "ec2:DescribeVpcEndpointServiceConfigurations",
+                "ec2:DescribeVpcEndpoints",
+                "ec2:DescribeVpcPeeringConnections",
+                "ec2:DescribeVpnConnections",
+                "ec2:DescribeVpnGateways",
+                "ec2:GetManagedPrefixListEntries",
+                "ec2:GetTransitGatewayAttachmentNatConfiguration",
+                "ec2:GetTransitGatewayPolicyTableAssociations",
+                "ec2:GetTransitGatewayPolicyTableEntries",
+                "ec2:GetTransitGatewayRouteTablePropagations",
+                "ec2:SearchTransitGatewayRoutes",
+                "elasticloadbalancing:DescribeListeners",
+                "elasticloadbalancing:DescribeLoadBalancerAttributes",
+                "elasticloadbalancing:DescribeLoadBalancers",
+                "elasticloadbalancing:DescribeRules",
+                "elasticloadbalancing:DescribeTags",
+                "elasticloadbalancing:DescribeTargetGroupAttributes",
+                "elasticloadbalancing:DescribeTargetGroups",
+                "elasticloadbalancing:DescribeTargetHealth",
+                "globalaccelerator:ListAccelerators",
+                "globalaccelerator:ListCustomRoutingAccelerators",
+                "globalaccelerator:ListCustomRoutingEndpointGroups",
+                "globalaccelerator:ListCustomRoutingListeners",
+                "globalaccelerator:ListCustomRoutingPortMappings",
+                "globalaccelerator:ListEndpointGroups",
+                "globalaccelerator:ListListeners",
+                "network-firewall:DescribeFirewall",
+                "network-firewall:DescribeFirewallMetadata",
+                "network-firewall:DescribeFirewallPolicy",
+                "network-firewall:DescribeResourcePolicy",
+                "network-firewall:DescribeRuleGroup",
+                "network-firewall:ListFirewallPolicies",
+                "network-firewall:ListFirewalls",
+                "network-firewall:ListRuleGroups"
             ],
             "Resource": "*"
         },
@@ -219,7 +363,6 @@ To run this runbook, the `AutomationAssumeRole` or your IAM user requires the fo
                 "lambda:CreateFunction",
                 "lambda:DeleteFunction",
                 "lambda:GetFunction",
-                "lambda:UpdateFunctionConfiguration",
                 "lambda:TagResource"
             ],
             "Resource": "arn:aws:lambda:{{REGION}}:{{ACCOUNTID}}:function:msk-connectivity-test-*"
@@ -237,37 +380,65 @@ To run this runbook, the `AutomationAssumeRole` or your IAM user requires the fo
             "Resource": "*"
         },
         {
+            "Sid": "VerifyAutomationRolePermissions",
+            "Effect": "Allow",
+            "Action": "iam:SimulatePrincipalPolicy",
+            "Resource": "arn:aws:iam::{{ACCOUNTID}}:role/{{AUTOMATION_ROLE_NAME}}"
+        },
+        {
+            "Sid": "IAMRoleWriteOnlyThroughCloudFormation",
             "Effect": "Allow",
             "Action": [
                 "iam:CreateRole",
                 "iam:DeleteRole",
-                "iam:PutRolePolicy",
-                "iam:DeleteRolePolicy",
-                "iam:AttachRolePolicy",
-                "iam:DetachRolePolicy",
                 "iam:TagRole"
             ],
-            "Resource": "arn:aws:iam::{{ACCOUNTID}}:role/msk-connectivity-test-*"
+            "Resource": "arn:aws:iam::{{ACCOUNTID}}:role/msk-connectivity-test-*",
+            "Condition": {
+                "ForAnyValue:StringEquals": {
+                    "aws:CalledVia": "cloudformation.amazonaws.com"
+                }
+            }
         },
         {
+            "Sid": "IAMAttachLambdaPoliciesOnlyThroughCloudFormation",
+            "Effect": "Allow",
+            "Action": [
+                "iam:AttachRolePolicy",
+                "iam:DetachRolePolicy"
+            ],
+            "Resource": "arn:aws:iam::{{ACCOUNTID}}:role/msk-connectivity-test-*",
+            "Condition": {
+                "ArnEquals": {
+                    "iam:PolicyARN": [
+                        "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole",
+                        "arn:aws:iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole"
+                    ]
+                },
+                "ForAnyValue:StringEquals": {
+                    "aws:CalledVia": "cloudformation.amazonaws.com"
+                }
+            }
+        },
+        {
+            "Sid": "PassRoleToLambdaOnlyThroughCloudFormation",
             "Effect": "Allow",
             "Action": "iam:PassRole",
             "Resource": "arn:aws:iam::{{ACCOUNTID}}:role/msk-connectivity-test-*",
             "Condition": {
                 "StringEquals": {
                     "iam:PassedToService": "lambda.amazonaws.com"
+                },
+                "ForAnyValue:StringEquals": {
+                    "aws:CalledVia": "cloudformation.amazonaws.com"
                 }
             }
         },
         {
-            "Effect": "Allow",
-            "Action": [
-                "logs:CreateLogGroup",
-                "logs:CreateLogStream",
-                "logs:PutLogEvents",
-                "logs:DeleteLogGroup"
-            ],
-            "Resource": "arn:aws:logs:{{REGION}}:{{ACCOUNTID}}:log-group:/aws/lambda/msk-connectivity-test-*"
+            "Sid": "DenyAssumeConnectivityTestRoles",
+            "Effect": "Deny",
+            "Action": "sts:AssumeRole",
+            "Resource": "arn:aws:iam::{{ACCOUNTID}}:role/msk-connectivity-test-*"
         }
     ]
 }
@@ -283,7 +454,7 @@ To run this runbook, the `AutomationAssumeRole` or your IAM user requires the fo
 1. For the input parameters, enter the following:
    + **`AutomationAssumeRole` (Optional):**
 
-     The ARN of the IAM role that allows AWS Systems Manager Automation to perform the actions on your behalf. If no role is specified, Systems Manager Automation uses the permissions of the user that starts this runbook.
+     The ARN of the IAM role that allows AWS Systems Manager Automation to perform the actions on your behalf. If no role is specified, Systems Manager Automation uses the permissions of the user that starts this runbook. Specify a role that has the policy in [Document parameters](#automation-awssupport-troubleshootmskclusterconnection-parameters). Don't give these permissions to your own user.
    + **`ClusterARN` (Required):**
 
      Enter the ARN of the Amazon MSK cluster experiencing connectivity issues. You can find this in the Amazon MSK console or by using the `aws kafka list-clusters` command.
@@ -331,7 +502,7 @@ To run this runbook, the `AutomationAssumeRole` or your IAM user requires the fo
 
 ## Troubleshooting the automation
 <a name="automation-awssupport-troubleshootmskclusterconnection-troubleshooting"></a>
-+ If the automation fails during CloudFormation stack creation, check that the execution role has the required IAM permissions for creating Lambda functions, IAM roles, and network interfaces.
++ If the automation fails during CloudFormation stack creation, check that the execution role has the required IAM permissions for creating Lambda functions and IAM roles.
 + If the connectivity test Lambda function fails to invoke, verify that the ClientSubnet has available IP addresses and that the ClientSecurityGroups allow the necessary outbound connections.
 + If Amazon VPC Reachability Analyzer analysis fails, ensure you have not exceeded the service quotas for network insights paths or analyses in your Region.
 + If IAM policy analysis fails, verify that the `ClientIAMRole` ARN is correct and that the automation role has permission to retrieve the role's policies.
