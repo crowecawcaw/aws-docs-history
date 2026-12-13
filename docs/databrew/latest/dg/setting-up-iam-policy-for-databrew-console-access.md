@@ -8,7 +8,9 @@ To set up permissions to reach DataBrew on the console, choose one of the follow
 + Use the policy that's managed by AWS: `AwsGlueDataBrewFullAccessPolicy`. If you choose this option, skip to the next policy, [Adding permissions for data resources for an IAM role](setting-up-iam-policy-for-data-resources-role.md). 
 + Create the policy described in this section, `AwsGlueDataBrewCustomUserPolicy`. This option enables you to customize the policy with additional custom security requirements.
 
-The following policy grants the permissions needed to run the DataBrew console. You provide those permissions by using IAM.<a name="AwsGlueDataBrewCustomUserPolicy-console-steps"></a>
+The following policy grants the permissions needed to run the DataBrew console. You provide those permissions by using IAM.
+
+<a name="AwsGlueDataBrewCustomUserPolicy-console-steps"></a>
 
 **To define the AwsGlueDataBrewCustomUserPolicy IAM policy for DataBrew (console)**
 
@@ -26,7 +28,9 @@ The following policy grants the permissions needed to run the DataBrew console. 
 
 1. Verify that the policy is customized to your account, security requirements, and required AWS resources. If you need to make changes, you can make them in the editor.
 
-1. Choose **Review policy**.<a name="AwsGlueDataBrewCustomUserPolicy-cli-steps"></a>
+1. Choose **Review policy**.
+
+<a name="AwsGlueDataBrewCustomUserPolicy-cli-steps"></a>
 
 **To define the AwsGlueDataBrewCustomUserPolicy IAM policy for DataBrew (AWS CLI)**
 

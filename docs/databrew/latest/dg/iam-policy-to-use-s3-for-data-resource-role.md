@@ -33,7 +33,9 @@ The following table describes the permissions granted by this policy.
 | --- | --- | --- | 
 |  `"s3:GetObject"`  |  `"arn:aws:s3:::bucket_name/*", "arn:aws:s3:::bucket_name"`  | Allows you to preview your files. | 
 |  `"s3:PutObject"` <br /> `"s3:PutBucketCORS"`  |  `"arn:aws:s3:::bucket_name/*", "arn:aws:s3:::bucket_name"`  | Allows sending output files to S3. | 
-|  `"s3:DeleteObject"`  |  `"arn:aws:s3:::bucket_name/*", "arn:aws:s3:::bucket_name"`  | Allows deleting an object.  | <a name="AwsGlueDataBrewSpecificS3BucketPolicy-console-steps"></a>
+|  `"s3:DeleteObject"`  |  `"arn:aws:s3:::bucket_name/*", "arn:aws:s3:::bucket_name"`  | Allows deleting an object.  | 
+
+<a name="AwsGlueDataBrewSpecificS3BucketPolicy-console-steps"></a>
 
 **To define the AwsGlueDataBrewSpecificS3BucketPolicy IAM policy for DataBrew (console)**
 
@@ -51,7 +53,9 @@ The following table describes the permissions granted by this policy.
 
 1. Verify that the policy is customized to your account, security requirements, and required AWS resources. If you need to make changes, you can make them in the editor.
 
-1. Choose **Review policy**.<a name="AwsGlueDataBrewSpecificS3BucketPolicy-cli-steps"></a>
+1. Choose **Review policy**.
+
+<a name="AwsGlueDataBrewSpecificS3BucketPolicy-cli-steps"></a>
 
 **To define the AwsGlueDataBrewSpecificS3BucketPolicy IAM policy for DataBrew (AWS CLI)**
 

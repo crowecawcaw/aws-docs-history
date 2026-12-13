@@ -35,7 +35,9 @@ The following table describes the permissions granted by this policy.
 |  `"s3:PutObject"`  |  `"arn:aws:s3:::bucket_name/*", "arn:aws:s3:::bucket_name"`  | Allows sending output files to S3. | 
 |  `"s3:DeleteObject"`  |  `"arn:aws:s3:::bucket_name/*", "arn:aws:s3:::bucket_name"`  | Allows deleting an object created by DataBrew. | 
 |  "kms:Decrypt"  |  `"arn:aws:kms:::key/key_ids"`  | Allows decrypting for encrypted datasets. | 
-|  `"kms:GenerateDataKey*"`  |  `"arn:aws:kms:::key/key_ids"`  | Allows encrypting of job output. | <a name="AwsGlueDataBrewS3EncryptedPolicy-console-steps"></a>
+|  `"kms:GenerateDataKey*"`  |  `"arn:aws:kms:::key/key_ids"`  | Allows encrypting of job output. | 
+
+<a name="AwsGlueDataBrewS3EncryptedPolicy-console-steps"></a>
 
 **To define the AwsGlueDataBrewS3EncryptedPolicy IAM policy for DataBrew (console)**
 
@@ -53,7 +55,9 @@ The following table describes the permissions granted by this policy.
 
 1. Verify that the policy is customized to your account, security requirements, and required AWS resources. If you need to make changes, you can make them in the editor.
 
-1. Choose **Review policy**.<a name="AwsGlueDataBrewS3EncryptedPolicy-cli-steps"></a>
+1. Choose **Review policy**.
+
+<a name="AwsGlueDataBrewS3EncryptedPolicy-cli-steps"></a>
 
 **To define the AwsGlueDataBrewS3EncryptedPolicy IAM policy for DataBrew (AWS CLI)**
 

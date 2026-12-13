@@ -4,7 +4,9 @@
 
 To connect to data, AWS Glue DataBrew needs to have an IAM role that it can pass on behalf of the user. Following, you can find how to create the policy that you later attach to an IAM role. 
 
-The `AwsGlueDataBrewDataResourcePolicy` policy grants the permissions needed to connect to data using DataBrew. For any operation that accesses data in another AWS resource, such as accessing your objects in Amazon S3, DataBrew needs permission to access the resource on your behalf. <a name="AwsGlueDataBrewDataResourcePolicy-console-steps"></a>
+The `AwsGlueDataBrewDataResourcePolicy` policy grants the permissions needed to connect to data using DataBrew. For any operation that accesses data in another AWS resource, such as accessing your objects in Amazon S3, DataBrew needs permission to access the resource on your behalf. 
+
+<a name="AwsGlueDataBrewDataResourcePolicy-console-steps"></a>
 
 **To define the AwsGlueDataBrewDataResourcePolicy IAM policy for DataBrew (console)**
 
@@ -22,7 +24,9 @@ The `AwsGlueDataBrewDataResourcePolicy` policy grants the permissions needed to 
 
 1. Verify that the policy is customized to your account, security requirements, and required AWS resources. If you need to make changes, you can make them in the editor.
 
-1. Choose **Review policy**.<a name="AwsGlueDataBrewDataResourcePolicy-cli-steps"></a>
+1. Choose **Review policy**.
+
+<a name="AwsGlueDataBrewDataResourcePolicy-cli-steps"></a>
 
 **To define the AwsGlueDataBrewDataResourcePolicy IAM policy for DataBrew (AWS CLI)**
 
