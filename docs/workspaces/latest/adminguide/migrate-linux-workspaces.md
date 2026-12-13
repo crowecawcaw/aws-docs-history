@@ -2,7 +2,10 @@
 
 # Migrate a Linux WorkSpace to a different operating system
 
-You can migrate an existing Linux WorkSpace to a different Linux operating system bundle while preserving the user's home directory, files, and data. Migration replaces the root volume (operating system) with a new bundle while keeping the user volume (`/home`) intact. This is different from a rebuild, which refreshes the root volume with the same OS bundle.
+You can migrate an existing Linux WorkSpace to a different Linux operating system bundle. Migration creates a new root volume from the target bundle and a new user volume from the most recent snapshot of the original WorkSpace. The user volume is mounted at `/home`. This is different from a rebuild, which refreshes the root volume with the same operating system bundle.
+
+**Important**  
+Files created or changed after the most recent snapshot are not included in the migrated WorkSpace. Before you migrate, check when that snapshot was taken with the [describe-workspace-snapshots](https://docs.aws.amazon.com/cli/latest/reference/workspaces/describe-workspace-snapshots.html) command. Have the user back up any files created or changed since then, and then sign out.
 
 The Migrate WorkSpace feature handles the entire process automatically, including file ownership correction and desktop environment cleanup when needed.
 
@@ -143,13 +146,13 @@ systemctl is-active ws-migrate-phase2.service 2>/dev/null
 
 When you initiate a migration, the following steps occur:
 
-1. The user volume (`/home`) is detached from the existing WorkSpace.
+1. A replacement user volume is created from the most recent snapshot of the original WorkSpace.
 
 1. The existing WorkSpace is disposed.
 
 1. A new WorkSpace is created from the target operating system bundle.
 
-1. The user volume is reattached to the new WorkSpace at `/home`.
+1. The replacement user volume is attached to the new WorkSpace at `/home`.
 
 1. The new WorkSpace is provisioned: networking is configured, the instance joins Active Directory, and the user's home directory is set up.
 
@@ -157,7 +160,7 @@ When you initiate a migration, the following steps occur:
 
 1. The WorkSpace reboots and becomes available for the user to log in.
 
-The user's home directory is stored on a separate EBS volume that is preserved across the migration. All files in `/home/{{username}}` survive the transition, including documents, SSH keys, shell configuration, and application data.
+Files that were present under `/home/{{username}}` at the time of the most recent snapshot are available after migration, including documents, SSH keys, shell configuration, and application data.
 
 ## Migrating from Amazon Linux 2
 <a name="linux-migration-from-al2"></a>
@@ -335,7 +338,9 @@ For migrations to RHEL or Rocky Linux targets, SELinux context restoration alway
 
 ### What is preserved
 <a name="linux-migration-what-preserved"></a>
-+ All files in the home directory (Documents, Downloads, Desktop, and so on)
+
+Migration restores the following data from the most recent snapshot:
++ Files in the home directory (Documents, Downloads, Desktop, and so on)
 + SSH keys and configuration (`~/.ssh/`)
 + Shell configuration (`.bashrc`, `.profile`, `.bash_profile`)
 + Browser bookmarks and profiles (Firefox, Chrome)
@@ -346,7 +351,7 @@ For migrations to RHEL or Rocky Linux targets, SELinux context restoration alway
 + The desktop environment resets to the default GNOME 3.x appearance on the target distribution.
 + Legacy MATE desktop preferences are removed and backed up (AL2 migrations only).
 + Desktop icons and panel customizations reset to defaults.
-+ Installed applications on the root volume are replaced with the target bundle's default applications. Applications installed by the user in their home directory are preserved.
++ Installed applications on the root volume are replaced with the target bundle's default applications. Applications installed by the user in their home directory are restored from the most recent snapshot.
 
 ## Auto-stop and always-on WorkSpaces
 <a name="linux-migration-autostop-alwayson"></a>

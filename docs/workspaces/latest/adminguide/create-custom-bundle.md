@@ -11,7 +11,9 @@ Ensure you wait at least 2 hours after deleting a bundle before creating a new b
 
 After you create a custom image, you can build a custom bundle that combines the custom image and the underlying compute and storage configuration that you select. You can then specify this custom bundle when you launch new WorkSpaces to ensure that the new WorkSpaces have the same consistent configuration (hardware and software).
 
-You can use the same custom image to create various custom bundles by selecting different compute and storage options for each bundle. <a name="important_note"></a>
+You can use the same custom image to create various custom bundles by selecting different compute and storage options for each bundle. 
+
+<a name="important_note"></a>
 
 **Important**  
 If you plan to create an image from a Windows 10 WorkSpace, note that image creation is not supported on Windows 10 systems that have been upgraded from one version of Windows 10 to a newer version of Windows 10 (a Windows feature/version upgrade). However, Windows cumulative or security updates are supported by the WorkSpaces image-creation process.
@@ -92,13 +94,13 @@ Before you create an image from a WorkSpace, do the following:
 ## (Optional) Step 1: Specify a custom computer name format for your image
 <a name="custom_computer_name"></a>
 
-For the WorkSpaces launched from your custom or Bring Your Own License (BYOL) images, you can specify a custom prefix for the computer name format instead of using the [default computer name format](launch-workspaces-tutorials.md). To specify a custom prefix, follow the appropriate procedure for your image type. 
+For the WorkSpaces launched from your custom or Bring Your Own License (BYOL) images, you can specify a custom prefix for the computer name format instead of using the default format. For more information about the default formats, see [Identify the computer name for your WorkSpaces Personal directory](wsp-directory-identify-computer.md). To specify a custom prefix, follow the appropriate procedure for your image type.
 
 ### To specify a custom computer name format for custom images
 <a name="custom_computer_name_custom_image"></a>
 
 **Note**  
-By default, the format of the computer name for Windows 10 WorkSpaces is `DESKTOP-XXXXX` and for Windows 11 WorkSpaces, `WORKSPA-XXXXX`.
+By default, the computer name format depends on the public image that your custom image is based on. If you used a public image that was created on or after June 22, 2020, the format is `WSAMZN-{{xxxxxxxx}}`. If you used a public image that was created before June 22, 2020, the format is `EC2AMAZ-{{xxxxxxx}}`.
 
 1. On the WorkSpace that you're using to create your custom image, open `C:\ProgramData\Amazon\EC2-Windows\Launch\Sysprep\Unattend.xml` in Notepad or another text editor. For more information about working with the `Unattend.xml` file, see [ Answer files (unattend.xml)](https://docs.microsoft.com/windows-hardware/manufacture/desktop/update-windows-settings-and-scripts-create-your-own-answer-file-sxs) in the Microsoft documentation.
 **Note**  
@@ -108,7 +110,7 @@ To access the C: drive from the Windows File Explorer on your WorkSpace, enter *
 
 1. In the `<settings pass="specialize">` section, set `<RegisteredOrganization>` and `<RegisteredOwner>` to your preferred values.
 
-   During Sysprep, the values that you specify for `<RegisteredOwner>` and `<RegisteredOrganization>` are concatenated together, and the first 7 characters of the combined string are used to create the computer name. For example, if you specify **Amazon.com** for `<RegisteredOrganization>` and **EC2** for `<RegisteredOwner>`. For Windows 10-based images, the computer names for the WorkSpaces using custom bundles will start with EC2AMAZ-{{xxxxxxx}}. For Windows 11 based images, the computer names for the WorkSpaces using custom bundles will start with WORKSPA-{{xxxxxxx}}.
+   During Sysprep, the values that you specify for `<RegisteredOwner>` and `<RegisteredOrganization>` are concatenated together, and the first 7 characters of the combined string are used to create the computer name. For example, if you specify **Amazon.com** for `<RegisteredOrganization>` and **EC2** for `<RegisteredOwner>`, the computer names for Windows 10-based images start with EC2AMAZ-{{xxxxxxx}}. For Windows 11-based images, the computer names start with WORKSPA-{{xxxxxxx}}.
 **Note**  
 The `<RegisteredOrganization>` and `<RegisteredOwner>` values in the `<settings pass="oobeSystem">` section are ignored by Sysprep.
 Both <RegisteredOrganization> and <RegisteredOwner> are required values.
@@ -117,6 +119,9 @@ Both <RegisteredOrganization> and <RegisteredOwner> are required values.
 
 ### To specify a custom computer name format for BYOL images
 <a name="custom_computer_name_byol"></a>
+
+**Note**  
+By default, the format of the computer name for Windows 10 WorkSpaces is `DESKTOP-{{xxxxxxx}}` and for Windows 11 WorkSpaces, `WORKSPA-{{xxxxxxx}}`. If you import an ISO image, the format is `EC2-{{xxxxxxxxxxx}}`.
 
 1. If you are using Windows 10, open `C:\Program Files\Amazon\Ec2ConfigService\Sysprep2008.xml` in Notepad or another text editor. If you are using Windows 11, open `C:\ProgramData\Amazon\EC2Launch\sysprep\OOBE_unattend.xml`.
 
@@ -176,7 +181,9 @@ Do not delete this log file. If an issue occurs, this log file might be helpful 
 ### Tips for resolving issues detected by the Image Compatibility Checker
 <a name="image_checker_tips"></a>
 
-In addition to consulting the following tips for resolving issues that are detected by the Image Compatibility Checker, you can also review the Image Compatibility Checker log file for further diagnostics and troubleshooting. By default, this file is located at `C:\Program Files\Amazon\ImageCompatibilityChecker\WorkSpacesImageCompatibilityCheckLog{{yyyy-MM-dd_hhmmss}}.txt`.<a name="tips_powershell"></a>
+In addition to consulting the following tips for resolving issues that are detected by the Image Compatibility Checker, you can also review the Image Compatibility Checker log file for further diagnostics and troubleshooting. By default, this file is located at `C:\Program Files\Amazon\ImageCompatibilityChecker\WorkSpacesImageCompatibilityCheckLog{{yyyy-MM-dd_hhmmss}}.txt`.
+
+<a name="tips_powershell"></a>
 
 #### PowerShell version 5.0 or later must be installed
 <a name="tips_powershell"></a>
@@ -184,32 +191,44 @@ In addition to consulting the following tips for resolving issues that are detec
 Install the latest version of [ Microsoft Windows PowerShell](https://docs.microsoft.com/powershell).
 
 **Important**  
-The PowerShell execution policy for a WorkSpace must be set to allow **RemoteSigned** scripts. To check the execution policy, run the **Get-ExecutionPolicy** PowerShell command. If the execution policy is not set to **Unrestricted** or **RemoteSigned**, run the **Set-ExecutionPolicy –ExecutionPolicy RemoteSigned** command to change the value of the execution policy. The **RemoteSigned** setting allows the execution of scripts on Amazon WorkSpaces, which is required to create an image.<a name="tips_local_drives"></a>
+The PowerShell execution policy for a WorkSpace must be set to allow **RemoteSigned** scripts. To check the execution policy, run the **Get-ExecutionPolicy** PowerShell command. If the execution policy is not set to **Unrestricted** or **RemoteSigned**, run the **Set-ExecutionPolicy –ExecutionPolicy RemoteSigned** command to change the value of the execution policy. The **RemoteSigned** setting allows the execution of scripts on Amazon WorkSpaces, which is required to create an image.
+
+<a name="tips_local_drives"></a>
 
 #### Only the C and D drives can be present
 <a name="tips_local_drives"></a>
 
-Only the `C` and `D` drives can be present on a WorkSpace that's used for imaging. Remove all other drives, including virtual drives.<a name="tips_pending_updates"></a>
+Only the `C` and `D` drives can be present on a WorkSpace that's used for imaging. Remove all other drives, including virtual drives.
+
+<a name="tips_pending_updates"></a>
 
 #### No pending reboot due to Windows Updates can be detected
 <a name="tips_pending_updates"></a>
 + The Create Image process can't run until Windows is rebooted to finish installing security or cumulative updates. Reboot Windows to apply these updates, and make sure that no other pending Windows security or cumulative updates need to be installed.
-+ Image creation is not supported on Windows 10 systems that have been upgraded from one version of Windows 10 to a newer version of Windows 10 (a Windows feature/version upgrade). However, Windows cumulative or security updates are supported by the WorkSpaces image-creation process.<a name="tips_blank_sysprep"></a>
++ Image creation is not supported on Windows 10 systems that have been upgraded from one version of Windows 10 to a newer version of Windows 10 (a Windows feature/version upgrade). However, Windows cumulative or security updates are supported by the WorkSpaces image-creation process.
+
+<a name="tips_blank_sysprep"></a>
 
 #### The Sysprep file must exist and can't be blank
 <a name="tips_blank_sysprep"></a>
 
-If there are problems with your Sysprep file, contact the [AWS Support Center](https://console.aws.amazon.com/support/home#/) to get your EC2Config or EC2Launch repaired.<a name="tips_profile_missing"></a>
+If there are problems with your Sysprep file, contact the [AWS Support Center](https://console.aws.amazon.com/support/home#/) to get your EC2Config or EC2Launch repaired.
+
+<a name="tips_profile_missing"></a>
 
 #### The user profile size must be less than 10 GB
 <a name="tips_profile_missing"></a>
 
-For Windows 7 WorkSpaces, the user profile (`D:\Users\{{username}}`) must be less than 10 GB total. Remove files as needed to reduce the size of the user profile.<a name="tips_drive_c_full"></a>
+For Windows 7 WorkSpaces, the user profile (`D:\Users\{{username}}`) must be less than 10 GB total. Remove files as needed to reduce the size of the user profile.
+
+<a name="tips_drive_c_full"></a>
 
 #### Drive C must have enough free space
 <a name="tips_drive_c_full"></a>
 
-For Windows 7 WorkSpaces, you must have at least 12 GB of free space on drive `C`. Remove files as needed to free up space on drive `C`. For Windows 10 WorkSpaces, ignore if you receive a `FAILED` message and the disk space is above 2GB.<a name="tips_services_domain_accounts"></a>
+For Windows 7 WorkSpaces, you must have at least 12 GB of free space on drive `C`. Remove files as needed to free up space on drive `C`. For Windows 10 WorkSpaces, ignore if you receive a `FAILED` message and the disk space is above 2GB.
+
+<a name="tips_services_domain_accounts"></a>
 
 #### No services can be running under a domain account
 <a name="tips_services_domain_accounts"></a>
@@ -228,7 +247,9 @@ To run the Create Image process, no services on the WorkSpace can be running und
 
 1. Open the **Log On** tab. Under **Log on as**, choose **Local System account**. 
 
-1. Choose **OK**.<a name="tips_static_ip"></a>
+1. Choose **OK**.
+
+<a name="tips_static_ip"></a>
 
 #### The WorkSpace must be configured to use DHCP
 <a name="tips_static_ip"></a>
@@ -253,7 +274,9 @@ You must configure all network adapters on the WorkSpace to use DHCP instead of 
 
 1. Choose **OK**.
 
-1. Repeat this process for all network adapters on the WorkSpace.<a name="tips_enable_rds"></a>
+1. Repeat this process for all network adapters on the WorkSpace.
+
+<a name="tips_enable_rds"></a>
 
 #### Remote Desktop Services must be enabled
 <a name="tips_enable_rds"></a>
@@ -270,12 +293,16 @@ The Create Image process requires Remote Desktop Services to be enabled.
 
 1. On the **General** tab, for **Startup type**, choose **Manual** or **Automatic**.
 
-1. Choose **OK**.<a name="tips_user_profile_missing"></a>
+1. Choose **OK**.
+
+<a name="tips_user_profile_missing"></a>
 
 #### A user profile must exist
 <a name="tips_user_profile_missing"></a>
 
-The WorkSpace that you're using to create images must have a user profile (`D:\Users\{{username}}`). If this test fails, contact the [AWS Support Center](https://console.aws.amazon.com/support/home#/) for assistance. <a name="tips_environment_variables"></a>
+The WorkSpace that you're using to create images must have a user profile (`D:\Users\{{username}}`). If this test fails, contact the [AWS Support Center](https://console.aws.amazon.com/support/home#/) for assistance. 
+
+<a name="tips_environment_variables"></a>
 
 #### The environment variable path must be properly configured
 <a name="tips_environment_variables"></a>
@@ -302,7 +329,9 @@ The environment variable path for the local machine is missing entries for Syste
 
 1. Restart the WorkSpace.
 **Tip**  
-The order in which items appear in the environment variable path matters. To determine the correct order, you might want to compare the environment variable path of your WorkSpace with one from a newly created WorkSpace or a new Windows instance.<a name="tips_enable_wmi"></a>
+The order in which items appear in the environment variable path matters. To determine the correct order, you might want to compare the environment variable path of your WorkSpace with one from a newly created WorkSpace or a new Windows instance.
+
+<a name="tips_enable_wmi"></a>
 
 #### Windows Modules Installer must be enabled
 <a name="tips_enable_wmi"></a>
@@ -319,7 +348,9 @@ The Create Image process requires the Windows Modules Installer service to be en
 
 1. On the **General** tab, for **Startup type**, choose **Manual** or **Automatic**.
 
-1. Choose **OK**.<a name="tips_disable_ssm"></a>
+1. Choose **OK**.
+
+<a name="tips_disable_ssm"></a>
 
 #### Amazon SSM Agent must be disabled
 <a name="tips_disable_ssm"></a>
@@ -336,12 +367,16 @@ The Create Image process requires the Amazon SSM Agent service to be disabled.
 
 1. On the **General** tab, for **Startup type**, choose **Disabled**.
 
-1. Choose **OK**.<a name="tips_enable_ssl_tls"></a>
+1. Choose **OK**.
+
+<a name="tips_enable_ssl_tls"></a>
 
 #### SSL and TLS version 1.2 must be enabled
 <a name="tips_enable_ssl_tls"></a>
 
-To configure SSL/TLS for Windows, see [ How to Enable TLS 1.2](https://docs.microsoft.com/configmgr/core/plan-design/security/enable-tls-1-2) in the Microsoft Windows documentation. <a name="tips_remove_extra_profiles"></a>
+To configure SSL/TLS for Windows, see [ How to Enable TLS 1.2](https://docs.microsoft.com/configmgr/core/plan-design/security/enable-tls-1-2) in the Microsoft Windows documentation. 
+
+<a name="tips_remove_extra_profiles"></a>
 
 #### Only one user profile can exist on the WorkSpace
 <a name="tips_remove_extra_profiles"></a>
@@ -371,7 +406,9 @@ If there are additional user profiles, you can delete them through the advanced 
 
 1. Choose **OK** twice and close the Control Panel.
 
-1. Restart the WorkSpace.<a name="tips_unstage_appx"></a>
+1. Restart the WorkSpace.
+
+<a name="tips_unstage_appx"></a>
 
 #### No AppX packages can be in a staged state
 <a name="tips_unstage_appx"></a>
@@ -417,14 +454,18 @@ One or more AppX packages are in a staged state. This might cause a Sysprep erro
 
    ```
    Get-AppxPackage -AllUsers | Remove-AppxPackage -ErrorAction SilentlyContinue
-   ```<a name="tips_version_upgrade"></a>
+   ```
+
+<a name="tips_version_upgrade"></a>
 
 #### Windows must not have been upgraded from a previous version
 <a name="tips_version_upgrade"></a>
 
 Image creation is not supported on Windows systems that have been upgraded from one version of Windows 10 to a newer version of Windows 10 (a Windows feature/version upgrade).
 
-To create images, use a WorkSpace that has not undergone a Windows feature/version upgrade.<a name="tips_reset_rearm_count"></a>
+To create images, use a WorkSpace that has not undergone a Windows feature/version upgrade.
+
+<a name="tips_reset_rearm_count"></a>
 
 #### The Windows rearm count must not be 0
 <a name="tips_reset_rearm_count"></a>

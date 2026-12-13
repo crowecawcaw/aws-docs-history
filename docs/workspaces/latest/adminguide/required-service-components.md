@@ -102,11 +102,16 @@ Making changes to files other than `/etc/pcoip-agent/pcoip-agent.conf` might cau
 <a name="required-service-components-ubuntu"></a>
 
 On Ubuntu WorkSpaces, the service components are installed in the following locations. Do not delete, change, block, or quarantine these objects. If you do so, the WorkSpace will not function correctly.
+
+If antivirus software is installed on the WorkSpace, make sure it does not interfere with the service components installed in the following locations.
 + `/opt/amazon/workspaces/`
 + `/usr/lib/amazon/workspaces/`
 + `/usr/lib/amazon/workspaces/AmazonWorkSpacesInstaller`
 + `/etc/X11/default-display-manager`
 + `/etc/dcv`
++ `/etc/ld.so.conf.d/00-pcsc-accel.conf`
++ `/etc/pcscaccel`
++ `/etc/apparmor.d/abstractions/p11-kit.d/pcscaccel`
 + `/etc/default/grub.d/zz-hibernation.cfg`
 + `/etc/netplan`
 + `/etc/os-release`
@@ -117,6 +122,11 @@ On Ubuntu WorkSpaces, the service components are installed in the following loca
 + `/etc/systemd/system/euc-analytic-agent.service` 
 + `/lib64/security/pam_self.so`
 + `/usr/lib/skylight`
++ `/usr/lib/pcsc-accel`
++ `/usr/libexec/pcscaccel/pcscaccel-service`
++ `/run/pcscaccel`
++ `/usr/lib/systemd/system/pcscaccel.service`
++ `/usr/lib/systemd/system/pcscaccel.socket`
 + `/usr/lib/systemd/system/dcvserver.service`
 + `/usr/lib/systemd/system/dcvsessionlauncher.service`
 + `/usr/lib/systemd/system/skylight-agent.service`
@@ -130,11 +140,15 @@ On Ubuntu WorkSpaces, the service components are installed in the following loca
 ## Required service components for Rocky Linux
 <a name="required-service-components-rocky"></a>
 
-On Red Hat Enterprise Linux WorkSpaces, the service components are installed in the following locations. Do not delete, change, block, or quarantine these objects. If you do so, the WorkSpace will not function correctly.
+On Rocky Linux WorkSpaces, the service components are installed in the following locations. Do not delete, change, block, or quarantine these objects. If you do so, the WorkSpace will not function correctly.
+
+If antivirus software is installed on the WorkSpace, make sure it does not interfere with the service components installed in the following locations.
 + `/opt/amazon/workspaces/`
 + `/usr/lib/amazon/workspaces/`
 + `/usr/lib/amazon/workspaces/AmazonWorkSpacesInstaller`
 + `/etc/dcv`
++ `/etc/ld.so.conf.d/00-pcsc-accel.conf`
++ `/etc/pcscaccel`
 + `/etc/os-release`
 + `/etc/pam.d/dcv-graphical-sso`
 + `/etc/pam.d/dcv`
@@ -142,6 +156,12 @@ On Red Hat Enterprise Linux WorkSpaces, the service components are installed in 
 + `/etc/wsp`
 + `/usr/bin/euc-analytics-agent`
 + `/usr/lib/skylight`
++ `/usr/lib64/pcsc-accel`
++ `/usr/libexec/pcscaccel/pcscaccel-service`
++ `/run/pcscaccel`
++ `/usr/share/selinux/packages/pcscaccel-sssd.pp`
++ `/usr/lib/systemd/system/pcscaccel.service`
++ `/usr/lib/systemd/system/pcscaccel.socket`
 + `/usr/lib/systemd/system/dcvserver.service`
 + `/usr/lib/systemd/system/dcvsessionlauncher.service`
 + `/usr/lib/systemd/system/skylight-agent.service`
@@ -159,10 +179,14 @@ On Red Hat Enterprise Linux WorkSpaces, the service components are installed in 
 <a name="required-service-components-red-hat"></a>
 
 On Red Hat Enterprise Linux WorkSpaces, the service components are installed in the following locations. Do not delete, change, block, or quarantine these objects. If you do so, the WorkSpace will not function correctly.
+
+If antivirus software is installed on the WorkSpace, make sure it does not interfere with the service components installed in the following locations.
 + `/opt/amazon/workspaces/`
 + `/usr/lib/amazon/workspaces/`
 + `/usr/lib/amazon/workspaces/AmazonWorkSpacesInstaller`
 + `/etc/dcv`
++ `/etc/ld.so.conf.d/00-pcsc-accel.conf`
++ `/etc/pcscaccel`
 + `/etc/os-release`
 + `/etc/pam.d/dcv-graphical-sso`
 + `/etc/pam.d/dcv`
@@ -170,6 +194,12 @@ On Red Hat Enterprise Linux WorkSpaces, the service components are installed in 
 + `/etc/wsp`
 + `/usr/bin/euc-analytics-agent`
 + `/usr/lib/skylight`
++ `/usr/lib64/pcsc-accel`
++ `/usr/libexec/pcscaccel/pcscaccel-service`
++ `/run/pcscaccel`
++ `/usr/share/selinux/packages/pcscaccel-sssd.pp`
++ `/usr/lib/systemd/system/pcscaccel.service`
++ `/usr/lib/systemd/system/pcscaccel.socket`
 + `/usr/lib/systemd/system/dcvserver.service`
 + `/usr/lib/systemd/system/dcvsessionlauncher.service`
 + `/usr/lib/systemd/system/skylight-agent.service`

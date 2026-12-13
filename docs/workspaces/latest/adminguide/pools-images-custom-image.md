@@ -2,9 +2,9 @@
 
 # Create a custom image and bundle for WorkSpaces Pools
 
-WorkSpaces Pool supports Windows images and bundles only. If you've launched a Windows or WorkSpace and have customized it, you can create a custom image and custom bundles from that WorkSpace.
+With WorkSpaces Pools, you can use only Windows images and bundles. If you've launched and customized a Windows WorkSpace in WorkSpaces Personal, you can create a custom image and custom bundles from that WorkSpace.
 
-A *custom image* contains only the OS, software, and settings for the WorkSpace. A *custom bundle* is a combination of both that custom image and the hardware from which a WorkSpace can be launched.
+A *custom image* contains only the operating system (OS), software, and settings for the WorkSpace. A *custom bundle* is a combination of both that custom image and the hardware from which a WorkSpace can be launched.
 
 After you create a custom image, you can build a custom bundle that combines the custom image and the underlying compute and storage configuration that you select. You can then specify this custom bundle when you launch new WorkSpaces to ensure that the new WorkSpaces have the same consistent configuration (hardware and software).
 

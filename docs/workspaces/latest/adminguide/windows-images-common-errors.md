@@ -1,17 +1,24 @@
 
 
 # Common error messages and their solutions
-<a name="windows-images-errors"></a><a name="OfficeInstalled"></a>
+
+<a name="windows-images-errors"></a>
+
+<a name="OfficeInstalled"></a>
 
 ## BYOL import does not support systems with active Standalone Microsoft Office installed. BYOL import only supports Microsoft Office 365 applications to be present on the source before starting the import process.
 <a name="OfficeInstalled-collapsed"></a>
 
-Standalone Microsoft Office (Non Microsoft Office 365) must be uninstalled before import. For more information, see [ Uninstall Office from a PC](https://support.microsoft.com/en-au/office/uninstall-office-from-a-pc-9dd49b83-264a-477a-8fcc-2fdf5dbf61d8).<a name="PCoIPAgentInstalled"></a>
+Standalone Microsoft Office (Non Microsoft Office 365) must be uninstalled before import. For more information, see [ Uninstall Office from a PC](https://support.microsoft.com/en-au/office/uninstall-office-from-a-pc-9dd49b83-264a-477a-8fcc-2fdf5dbf61d8).
+
+<a name="PCoIPAgentInstalled"></a>
 
 ## BYOL import requires a system without a PCoIP Agent.
 <a name="PCoIPAgentInstalled-collapsed"></a>
 
-Uninstall the PCoIP Agent. For information about uninstalling the PCoIP agent, see [ Uninstalling the Teradici PCoIP Software Client for Mac](https://www.teradici.com/web-help/ter1307002/1.10/Content/Topics/03_Installing.htm)<a name="WindowsUpdatesEnabled"></a>
+Uninstall the PCoIP Agent. For information about uninstalling the PCoIP agent, see [ Uninstalling the Teradici PCoIP Software Client for Mac](https://www.teradici.com/web-help/ter1307002/1.10/Content/Topics/03_Installing.htm)
+
+<a name="WindowsUpdatesEnabled"></a>
 
 ## BYOL import requires that Windows updates are disabled.
 <a name="WindowsUpdatesEnabled-collapsed"></a>
@@ -28,7 +35,9 @@ Disable Windows updates by following the following steps:
 
 1. Click **Apply**, and then choose **OK**.
 
-1. Restart your computer.<a name="AutoMountDisabled"></a>
+1. Restart your computer.
+
+<a name="AutoMountDisabled"></a>
 
 ## BYOL import requires that Automount is enabled.
 <a name="AutoMountDisabled-collapsed"></a>
@@ -40,67 +49,93 @@ C:\> diskpart
 DISKPART> automount enable
 ```
 
-Automatic mounting of new volumes enabled.<a name="WorkspacesBYOLAccountDisabled"></a>
+Automatic mounting of new volumes enabled.
+
+<a name="WorkspacesBYOLAccountDisabled"></a>
 
 ## BYOL import requires the WorkSpaces\_BYOL account to be enabled
 <a name="WorkspacesBYOLAccountDisabled-collapsed"></a>
 
-WorkSpaces\_BYOL account must be enabled. For more information, see [ Enable BYOL for your account for BYOL using the Amazon WorkSpaces console](https://docs.aws.amazon.com/workspaces/latest/adminguide/byol-windows-images.html#windows_images_enable_byol).<a name="DHCPDisabled"></a>
+WorkSpaces\_BYOL account must be enabled. For more information, see [ Enable BYOL for your account for BYOL using the Amazon WorkSpaces console](https://docs.aws.amazon.com/workspaces/latest/adminguide/byol-windows-images.html#windows_images_enable_byol).
+
+<a name="DHCPDisabled"></a>
 
 ## BYOL import requires the network interface to use DHCP to automatically assign an IP address. The network interface is currently using a static IP address.
 <a name="DHCPDisabled-collapsed"></a>
 
-Network interface must be changed to use DHCP. For more information, see [ Change TCP/IP settings](https://support.microsoft.com/en-us/windows/change-tcp-ip-settings-bd0a07af-15f5-cd6a-363f-ca2b6f391ace).<a name="DiskFreeSpace"></a>
+Network interface must be changed to use DHCP. For more information, see [ Change TCP/IP settings](https://support.microsoft.com/en-us/windows/change-tcp-ip-settings-bd0a07af-15f5-cd6a-363f-ca2b6f391ace).
+
+<a name="DiskFreeSpace"></a>
 
 ## BYOL import requires more than 20 GB of space on the local disk.
 <a name="DiskFreeSpace-collapsed"></a>
 
-Local disk must have enough space and requires you to free up 20 GB or more.<a name="AdditionalDrivesAttache"></a>
+Local disk must have enough space and requires you to free up 20 GB or more.
+
+<a name="AdditionalDrivesAttache"></a>
 
 ## BYOL import requires systems with 1 local drive. There are additional Local, Removable or Network drives.
 <a name="AdditionalDrivesAttached-collapsed"></a>
 
-Only the C drive can be present on an Amazon Machine Image that is being used for importing BYOL WorkSpace Image. Remove all other drives, including virtual drives.<a name="OSNotSupported"></a>
+Only the C drive can be present on an Amazon Machine Image that is being used for importing BYOL WorkSpace Image. Remove all other drives, including virtual drives.
+
+<a name="OSNotSupported"></a>
 
 ## BYOL import requires Windows 10 or Windows 11.
 <a name="OSNotSupported-collapsed"></a>
 
-Use a Windows 10 or Windows 11 operating system.<a name="DomainJoined"></a>
+Use a Windows 10 or Windows 11 operating system.
+
+<a name="DomainJoined"></a>
 
 ## BYOL import requires systems that are not AD domain joined.
 <a name="DomainJoined-collapsed"></a>
 
-System must be unjoined from AD domain. For more information, see [ Azure Active Directory device management FAQ](https://learn.microsoft.com/en-us/azure/active-directory/devices/faq#how-do-i-unjoin-an-azure-ad-joined-device-locally-on-the-device).<a name="AzureDomainJoined"></a>
+System must be unjoined from AD domain. For more information, see [ Azure Active Directory device management FAQ](https://learn.microsoft.com/en-us/azure/active-directory/devices/faq#how-do-i-unjoin-an-azure-ad-joined-device-locally-on-the-device).
+
+<a name="AzureDomainJoined"></a>
 
 ## BYOL import requires systems that are not Azure domain joined.
 <a name="AzureDomainJoined-collapsed"></a>
 
-System must be unjoined from Azure domain. For more information, see [ Azure Active Directory device management FAQ](https://learn.microsoft.com/en-us/azure/active-directory/devices/faq#how-do-i-unjoin-an-azure-ad-joined-device-locally-on-the-device).<a name="FirewallEnabled"></a>
+System must be unjoined from Azure domain. For more information, see [ Azure Active Directory device management FAQ](https://learn.microsoft.com/en-us/azure/active-directory/devices/faq#how-do-i-unjoin-an-azure-ad-joined-device-locally-on-the-device).
+
+<a name="FirewallEnabled"></a>
 
 ## BYOL import requires Windows Public Firewall disabled.
 <a name="FirewallEnabled-collapsed"></a>
 
-Public firewall profile must be disabled. For more information, see [ Turn Microsoft Defender Firewall on or off](https://support.microsoft.com/en-us/windows/turn-microsoft-defender-firewall-on-or-off-ec0844f7-aebd-0583-67fe-601ecf5d774f).<a name="VMWareToolsInstalled"></a>
+Public firewall profile must be disabled. For more information, see [ Turn Microsoft Defender Firewall on or off](https://support.microsoft.com/en-us/windows/turn-microsoft-defender-firewall-on-or-off-ec0844f7-aebd-0583-67fe-601ecf5d774f).
+
+<a name="VMWareToolsInstalled"></a>
 
 ## BYOL import requires a system without VMware tools.
 <a name="VMWareToolsInstalled-collapsed"></a>
 
-VMWare tools must be uninstalled. For more information, see [ Uninstalling and manually installing VMware Tools in VMware Fusion (1014522)](https://kb.vmware.com/s/article/1014522#:~:text=reinstall%20VMware%20Tools.-,Uninstalling%20VMware%20Tools,-To%20uninstall%20VMware).<a name="DiskSizeExceeded"></a>
+VMWare tools must be uninstalled. For more information, see [ Uninstalling and manually installing VMware Tools in VMware Fusion (1014522)](https://kb.vmware.com/s/article/1014522#:~:text=reinstall%20VMware%20Tools.-,Uninstalling%20VMware%20Tools,-To%20uninstall%20VMware).
+
+<a name="DiskSizeExceeded"></a>
 
 ## BYOL import requires the local disk to be less than 80 GB.
 <a name="DiskSizeExceeded-collapsed"></a>
 
-The disk must be smaller than 80 GB. Reduce the disk size.<a name="IncompatiblePartitioning"></a>
+The disk must be smaller than 80 GB. Reduce the disk size.
+
+<a name="IncompatiblePartitioning"></a>
 
 ## BYOL import requires less than 2 partitions on the local drive. In addition, all Windows 10 partitions must be MBR partitioned and all Windows 11 partitions must be GPT partitioned.
 <a name="IncompatiblePartitioning-collapsed"></a>
 
-Volumes must be MBR partitioned for Windows 10 and GPT partitioned for Windows 11. For more information, see [Manage disks](https://learn.microsoft.com/en-us/windows-server/storage/disk-management/manage-disks).<a name="PendingReboot"></a>
+Volumes must be MBR partitioned for Windows 10 and GPT partitioned for Windows 11. For more information, see [Manage disks](https://learn.microsoft.com/en-us/windows-server/storage/disk-management/manage-disks).
+
+<a name="PendingReboot"></a>
 
 ## BYOL import requires all pending updates that require reboots are complete.
 <a name="PendingReboot-collapsed"></a>
 
-Install all updates and reboot the operating system.<a name="AutoLogonEnabled"></a>
+Install all updates and reboot the operating system.
+
+<a name="AutoLogonEnabled"></a>
 
 ## BYOL import requires that AutoLogon is disabled.
 <a name="AutoLogonEnabled-collapsed"></a>
@@ -119,12 +154,16 @@ Install all updates and reboot the operating system.<a name="AutoLogonEnabled"><
 
 **Note**  
 The value `DontDisplayLastUserName` determines whether the logon dialog box displays the username of the last user that logged onto the PC.
-The value does not exist by default. If it exists, you must set it to `0` or the value of `DefaultUser` will be wiped and AutoLogon will fail.<a name="RealTimeUniversalDisabled"></a>
+The value does not exist by default. If it exists, you must set it to `0` or the value of `DefaultUser` will be wiped and AutoLogon will fail.
+
+<a name="RealTimeUniversalDisabled"></a>
 
 ## BYOL import requires `RealTimeIsUniversal` to be enabled.
 <a name="RealTimeUniversalDisabled-collapsed"></a>
 
-RealTimeUniversal Registry Key must be enabled. For more information, see [ Configure time settings for Windows Server 2008 and later](https://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/windows-set-time.html#windows-persisting-time-changes-w2k8).<a name="MultipleBootPartition"></a>
+RealTimeUniversal Registry Key must be enabled. For more information, see [ Configure time settings for Windows Server 2008 and later](https://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/windows-set-time.html#windows-persisting-time-changes-w2k8).
+
+<a name="MultipleBootPartition"></a>
 
 ## BYOL import requires a system with one bootable partition.
 <a name="MultipleBootPartition-collapsed"></a>
@@ -147,22 +186,30 @@ Number of bootable partitions must not exceed one.
 
 1. On the **Advanced options** screen, choose **Command Prompts**.
 
-1. In the command prompt, enter `bootrec.exe /fixmbr`, then press **Enter**.<a name="Requires64BitOS"></a>
+1. In the command prompt, enter `bootrec.exe /fixmbr`, then press **Enter**.
+
+<a name="Requires64BitOS"></a>
 
 ## BYOL import requires a 64 bit system.
 <a name="Requires64BitOS-collapsed"></a>
 
-Use an x64 OS image. For more information, see [ Windows versions supported for BYOL](https://docs.aws.amazon.com/workspaces/latest/adminguide/byol-windows-images.html#windows_images_supported_versions).<a name="InPlaceUpgrade"></a>
+Use an x64 OS image. For more information, see [ Windows versions supported for BYOL](https://docs.aws.amazon.com/workspaces/latest/adminguide/byol-windows-images.html#windows_images_supported_versions).
+
+<a name="InPlaceUpgrade"></a>
 
 ## BYOL import requires a system that has not been upgraded in-place. This system has been upgraded in-place.
 <a name="InPlaceUpgrade-collapsed"></a>
 
-Windows must not have been upgraded from a previous version.<a name="AntiVirusInstalled"></a>
+Windows must not have been upgraded from a previous version.
+
+<a name="AntiVirusInstalled"></a>
 
 ## BYOL import requires that no antivirus is installed on the system.
 <a name="AntiVirusInstalled-collapsed"></a>
 
-You must uninstall your antivirus software. Run Image Compatibility Checker to get details for the antivirus software to uninstall.<a name="UEFINotSupported"></a>
+You must uninstall your antivirus software. Run Image Compatibility Checker to get details for the antivirus software to uninstall.
+
+<a name="UEFINotSupported"></a>
 
 ## BYOL import requires Windows 10 systems to have a legacy Boot mode.
 <a name="UEFINotSupported-collapsed"></a>
@@ -235,7 +282,9 @@ To Disable Bitlocker:
    + **Percentage Encrypted** – 0.0%
    + **Encryption Method** – None
    + **Protection Status** – Protection Off
-   + **Lock Status** – Unlocked<a name="NTPConfigurationError"></a>
+   + **Lock Status** – Unlocked
+
+<a name="NTPConfigurationError"></a>
 
 ## WorkSpaces creation fails due to time synchronization issues with custom images
 <a name="NTPConfigurationError-collapsed"></a>

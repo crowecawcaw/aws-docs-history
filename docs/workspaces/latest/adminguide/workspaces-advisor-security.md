@@ -116,10 +116,10 @@ To view the setting, the administrator also needs `workspaces:DescribeWorkspaceD
 <a name="workspaces-advisor-security-users-availability"></a>
 + If End User Advisor is turned off or unavailable, users connect to and use their WorkSpaces as usual. They don't see recommendations.
 
-## Cross-Region Inference
+## Cross-Region inference
 <a name="workspaces-advisor-cross-region-inference"></a>
 
-Model inference is the process of a model generating an output (response) from a given input (prompt). To use an optimal model for each feature, WorkSpaces Advisor might use [cross-region inference](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html) for data processing. This means WorkSpaces Advisor will automatically select the optimal AWS Region to process inference requests. The available AWS Regions vary based on the region of your WorkSpaces resource. All data is transmitted encrypted across Amazon's secure network and does not traverse the public internet.
+Model inference is the process of a model generating an output (response) from a given input (prompt). To use an optimal model for each feature, WorkSpaces Advisor might use [cross-Region inference](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html) for data processing. This means WorkSpaces Advisor will automatically select the optimal AWS Region to process inference requests. The available AWS Regions vary based on the region of your WorkSpaces resource. All data is transmitted encrypted across Amazon's secure network and does not traverse the public internet.
 
 The following table lists the inference regions that WorkSpaces Advisor might use:
 
@@ -138,7 +138,7 @@ The following table lists the inference regions that WorkSpaces Advisor might us
 | Europe (Frankfurt) (eu-central-1)<br />Europe (Ireland) (eu-west-1)<br />Europe (Paris) (eu-west-3) | Europe (Frankfurt) (eu-central-1)<br />Europe (Ireland) (eu-west-1)<br />Europe (Milan) (eu-south-1)<br />Europe (Paris) (eu-west-3)<br />Europe (Spain) (eu-south-2)<br />Europe (Stockholm) (eu-north-1) | 
 | Europe (London) (eu-west-2) | Europe (London) (eu-west-2)<br />Europe (Frankfurt) (eu-central-1)<br />Europe (Ireland) (eu-west-1)<br />Europe (Milan) (eu-south-1)<br />Europe (Paris) (eu-west-3)<br />Europe (Spain) (eu-south-2)<br />Europe (Stockholm) (eu-north-1) | 
 | Israel (Tel Aviv) (il-central-1) | Israel (Tel Aviv) (il-central-1)<br />[Commercial AWS Regions](https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html#available-regions) | 
-| South America (Sao Paulo) (sa-east-1) | South America (Sao Paulo) (sa-east-1)<br />[Commercial AWS Regions](https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html#available-regions) | 
+| South America (São Paulo) (sa-east-1) | South America (São Paulo) (sa-east-1)<br />[Commercial AWS Regions](https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html#available-regions) | 
 
 ## Opting out of using your content for service improvement
 <a name="workspaces-advisor-opt-out"></a>

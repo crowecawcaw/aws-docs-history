@@ -251,8 +251,8 @@ The following table lists the relay state endpoints for the Regions where WorkSp
 | Europe (London) Region | workspaces.euc-sso.eu-west-2.aws.amazon.com | 
 | South America (São Paulo) Region | workspaces.euc-sso.sa-east-1.aws.amazon.com | 
 | Israel (Tel Aviv) Region | workspaces.euc-sso.il-central-1.aws.amazon.com | 
-| AWS GovCloud (US-West) |  +  workspaces.euc-sso.us-gov-west-1.amazonaws-us-gov.com <br />+  (FIPS) workspaces.euc-sso-fips.us-gov-west-1.amazonaws-us-gov.com   For more information about, see [ Amazon WorkSpaces](https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-workspaces.html) in the *AWS GovCloud (US) User Guide*.   | 
-| AWS GovCloud (US-East) |  +  workspaces.euc-sso.us-gov-east-1.amazonaws-us-gov.com <br />+  (FIPS) workspaces.euc-sso-fips.us-gov-east-1.amazonaws-us-gov.com   For more information about, see [ Amazon WorkSpaces](https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-workspaces.html) in the *AWS GovCloud (US) User Guide*.   | 
+| AWS GovCloud (US-West) |  +  workspaces.euc-sso.us-gov-west-1.amazonaws-us-gov.com <br />+  (FIPS) workspaces.euc-sso-fips.us-gov-west-1.amazonaws-us-gov.com <br />  For more information about, see [ Amazon WorkSpaces](https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-workspaces.html) in the *AWS GovCloud (US) User Guide*.   | 
+| AWS GovCloud (US-East) |  +  workspaces.euc-sso.us-gov-east-1.amazonaws-us-gov.com <br />+  (FIPS) workspaces.euc-sso-fips.us-gov-east-1.amazonaws-us-gov.com <br />  For more information about, see [ Amazon WorkSpaces](https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-workspaces.html) in the *AWS GovCloud (US) User Guide*.   | 
 
 With an identity provider (IdP)-initiated flow, you can opt to specify the client you want to use for SAML 2.0 federation. To do so, specify either `native` or `web` at end of the relay state URL, after `&client=`. When the parameter is specified in a relay state URL, the corresponding sessions will automatically start in the specified client.
 

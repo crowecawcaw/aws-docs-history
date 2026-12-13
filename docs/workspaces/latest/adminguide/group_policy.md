@@ -75,7 +75,9 @@ The following procedure describes how to create the Central Store and add the ad
 
 1. Open the `en-US` folder.
 
-1. Copy the `wsp.adml` file into the `\\{{FQDN}}\sysvol\{{FQDN}}\Policies\PolicyDefinitions\en-US` folder.<a name="verify-admin-template"></a>
+1. Copy the `wsp.adml` file into the `\\{{FQDN}}\sysvol\{{FQDN}}\Policies\PolicyDefinitions\en-US` folder.
+
+<a name="verify-admin-template"></a>
 
 **To verify that the administrative template files are correctly installed**
 

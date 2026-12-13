@@ -37,10 +37,8 @@ The following requirements apply when setting up SAML for a WorkSpaces Pools dir
 
 Complete the following prerequisites before configuring your SAML 2.0 IdP connection to a WorkSpaces Pool directory.
 + Configure your IdP to establish a trust relationship with AWS.
-+ See [Integrating third-party SAML solution providers with AWS](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml_3rd-party.html) for more information on configuring AWS federation. Relevant examples include IdP integration with IAM to access the AWS Management Console.
++ For more information about configuring AWS federation, see [Integrating third-party SAML solution providers with AWS](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml_3rd-party.html) in the *AWS Identity and Access Management User Guide*. Relevant examples include IdP integration with IAM to access the AWS Management Console.
 + Use your IdP to generate and download a federation metadata document that describes your organization as an IdP. This signed XML document is used to establish the relying party trust. Save this file to a location that you can access from the IAM console later.
-+ Create a WorkSpaces Pool directory by using the WorkSpaces console. For more information, see [Using Active Directory with WorkSpaces Pools](active-directory.md).
-+ Create a WorkSpaces Pool for users who can sign in to the IdP using a supported directory type. For more information, see [Create a WorkSpaces Pool](set-up-pools-create.md).
 
 ## Step 3: Create a SAML identity provider in IAM
 <a name="saml-directory-create-saml-idp"></a>
@@ -62,15 +60,15 @@ Complete the following procedure to create a WorkSpaces Pool directory.
 
 1. In the **User identity source** section of the page:
 
-   1. Enter a placeholder value into the **User access URL** text box. For example, enter `placeholder` into the text box. You will edit this later after setting up the application entitlement in your IdP.
+   1. In the **User access URL** text box, enter `https://placeholder` as a placeholder value. You edit this value later, after you set up the application entitlement in your IdP.
 
    1. Leave the **Relay state parameter name** text box blank. You will edit this later after setting up the application entitlement in your IdP.
 
-1. In the **Directory information** section of the page, enter a name and a description for the directory. The directory name and description must be less than 128 characters, can contain alphanumeric characters and the following special characters: `_ @ # % * + = : ? . / ! \ -`. The directory name and description cannot start with a special character.
+1. In the **Directory information** section of the page, enter a name and a description for the directory. The directory name and description must be fewer than 128 characters and can contain alphanumeric characters and the following special characters: `_ @ # % * + = : ? . / ! \ -`. The directory name and description cannot start with a special character.
 
 1. In the **Networking and security** section of the page:
 
-   1. Choose a VPC and 2 subnets that have access to the network resources that your application needs. For increased fault tolerance, you should choose two subnets in different Availability Zones.
+   1. Choose a virtual private cloud (VPC) and two subnets that have access to the network resources that your application needs. For increased fault tolerance, you should choose two subnets in different Availability Zones.
 
    1. Choose a security group that allows WorkSpaces to create network links in your VPC. Security groups control what network traffic is allowed to flow from WorkSpaces to your VPC. For example, if your security group restricts all inbound HTTPS connections, users accessing your web portal won't be able to load HTTPS websites from the WorkSpaces.
 
@@ -82,57 +80,78 @@ Complete the following procedure to create a WorkSpaces Pool directory.
    + Choose the clipboard permissions behavior, and enter a copy to local character limit (optional), and paste to remote session character limit (optional).
    + Choose to allow or not allow print to local device.
    + Choose to allow or not allow diagnostic logging.
-   + Choose to allow or not allow smart card sign in. This feature applies only if you enabled AD configuration earlier in this procedure.
+   + Choose to allow or not allow smart card sign-in. This feature applies only if you enabled AD configuration earlier in this procedure.
 
 1. In the **Storage** section of the page, you can choose to enable home folders.
 
-1. In the **IAM role section** of the page, choose an IAM role to be available to all desktop streaming instances. To create a new one, choose **Create new IAM role**.
+1. In the **IAM role** section of the page, choose an IAM role to be available to all desktop streaming instances. To create a new one, choose **Create new IAM role**.
 
-   When you apply an IAM role from your account to a WorkSpace Pool directory, you can make AWS API requests from a WorkSpace in the WorkSpace Pool without manually managing AWS credentials. For more information, see [Creating a role to delegate permissions to an IAM user](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-user.html) in *AWS Identity and Access Management User Guide*.
+   When you apply an IAM role from your account to a WorkSpace Pool directory, you can make AWS API requests from a WorkSpace in the WorkSpace Pool without manually managing AWS credentials. For more information, see [Creating a role to delegate permissions to an IAM user](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-user.html) in the *AWS Identity and Access Management User Guide*.
 
 1. Choose **Create directory**.
 
 ## Step 5: Create a SAML 2.0 federation IAM role
 <a name="saml-directory-saml-federation-role-in-iam"></a>
 
-Complete the following procedure to create a SAML 2.0 federation IAM role in the IAM console.
+Next, create a SAML 2.0 federation IAM role. This step establishes a trust relationship between IAM and your organization's IdP, which identifies your IdP as a trusted entity for federation.
 
-1. Open the IAM console at [https://console.aws.amazon.com/iam/](https://console.aws.amazon.com/secretsmanager/).
+1. Open the [Roles page in the IAM console](https://console.aws.amazon.com/iam/home#/roles), and then choose **Create role**.
 
-1. Choose **Roles** in the navigation pane.
+1.  For **Role type**, choose **SAML 2.0 federation**. 
 
-1. Choose Create role.
+1.  For **SAML Provider**, select the SAML IdP that you created. 
 
-1. Choose **SAML 2.0 federation** for the trusted entity type.
+1. For **Condition**, choose **Add condition**, and then do the following:
 
-1. For SAML 2.0-based provider, choose the identity provider you created in IAM. For more information, see [Create a SAML identity provider in IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_saml.html?).
+   1. For **Key**, choose **SAML:sub\_type**.
 
-1. Choose **Allow programmatic access only** for the access to be allowed.
+   1. For **Condition**, choose **StringEquals**.
 
-1. Choose ** SAML:sub\_type** for the attribute.
+   1. For **Value**, enter `persistent`.
 
-1. For **Value**, enter `https://signin.aws.amazon.com/saml`. This value restricts role access to SAML user streaming requests that include a SAML subject type assertion with a value of `persistent`. If the SAML:sub\_type is persistent, your IdP sends the same unique value for the `NameID` element in all SAML requests from a particular user. For more information, see [Uniquely identifying users in SAML-based federation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html#CreatingSAML-userid) in *AWS Identity and Access Management User Guide*.
+   This value restricts role access to SAML user streaming requests. The request must include a SAML subject type assertion with a value of `persistent`. If `SAML:sub_type` is `persistent`, your IdP sends the same unique `NameID` value in all SAML requests from a particular user. For more information about the SAML:sub\_type assertion, see the **Uniquely identifying users in SAML-based federation** section in [ Using SAML-based federation for API access to AWS](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html#CreatingSAML-configuring).
 
-1. Choose **Next** to continue.
+1. Choose **Next**.
 
-1. Don't make changes or selections in the **Add permissions** page. Choose **Next** to continue.
+1. On the **Add permissions** page, choose **Next**. Don't add a permissions policy here. You embed an inline policy for this role later in this procedure.
 
-1. Enter a name and a description for the role. 
+1. On the **Name, review, and create** page, for **Role name**, enter a name that identifies the purpose of this role. Because multiple entities might reference the role, you can't edit the role's name after it is created.
+
+1. (Optional) For **Description**, enter a description for the new role.
+
+1. (Optional) Under **Step 3: Add tags**, choose **Add new tag** and enter a key and value for each tag that you want to add. For more information, see [Tagging IAM users and roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html).
 
 1. Choose **Create role**.
 
-1. In the **Roles** page, choose the role you must created.
+1. Add the `sts:TagSession` permission to your new IAM role's trust policy. For more information, see [Passing session tags in AWS STS](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_session-tags.html). In your new IAM role's details, choose the **Trust relationships** tab, and then choose **Edit trust policy**. When the Edit trust policy editor opens, add the `sts:TagSession` permission so that the policy matches the following:
 
-1. Choose the **Trust relationships** tab.
+   ```json
+   {
+       "Version": "2012-10-17",
+       "Statement": [
+           {
+               "Effect": "Allow",
+               "Principal": {
+                   "Federated": "arn:aws:iam::{{111122223333}}:saml-provider/{{IDENTITY-PROVIDER}}"
+               },
+               "Action": [
+                   "sts:AssumeRoleWithSAML",
+                   "sts:TagSession"
+               ],
+               "Condition": {
+                   "StringEquals": {
+                       "SAML:sub_type": "persistent"
+                   },
+                   "StringLike": {
+                       "SAML:aud": "https://*signin.aws.amazon.com/saml*"
+                   }
+               }
+           }
+       ]
+   }
+   ```
 
-1. Choose **Edit trust policy**.
-
-1. In the **Edit trust policy** JSON text box, add the **sts:TagSession** action to the trust policy. For more information, see [Passing session tags in AWS STS](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_session-tags.html) in *AWS Identity and Access Management User Guide*.
-
-   The result should look like the following example.  
-![An example of a trust policy.](https://docs.aws.amazon.com/workspaces/latest/adminguide/images/iam-saml-federation-policy-sts-tagsession.png)
-
-1. Choose **Update policy**.
+   In the policy, {{IDENTITY-PROVIDER}} matches the name of the SAML IdP that you selected in Step 3, and {{111122223333}} is your AWS account ID. After you add the `sts:TagSession` permission, choose **Update policy**.
 
 1. Choose the **Permissions** tab.
 
@@ -141,9 +160,9 @@ Complete the following procedure to create a SAML 2.0 federation IAM role in the
 1. In the **Policy editor** section of the page, choose **JSON**.
 
 1. In the **Policy editor** JSON text box, enter the following policy. Be sure to replace:
-   + {{<region-code>}} with the code of the AWS Region in which you created your WorkSpace Pool directory.
-   + {{<account-id>}} with the AWS account ID.
-   + {{<directory-id>}} with the ID of the directory you created earlier. You can get this in the WorkSpaces console.
+   + `{{us-east-1}}` with the code of the AWS Region in which you created your WorkSpace Pool directory.
+   + `{{111122223333}}` with the AWS account ID.
+   + `{{<directory-id>}}` with the ID of the directory you created earlier. You can get this in the WorkSpaces console.
 
    For resources in AWS GovCloud (US) Regions, use the following format for the ARN: `arn:aws-us-gov:workspaces:{{<region-code>}}:{{<account-id>}}:directory/{{<directory-id>}}`.
 
@@ -161,7 +180,9 @@ Complete the following procedure to create a SAML 2.0 federation IAM role in the
                "Action": "workspaces:Stream",
                "Resource": "arn:aws:workspaces:{{us-east-1}}:{{111122223333}}:directory/{{<directory-id>}}",
                "Condition": {
-                   "StringEquals": {"workspaces:userId": "${saml:sub}"}
+                   "StringEquals": {
+                       "workspaces:userId": "${saml:sub}"
+                   }
                }
            }
        ]
@@ -170,33 +191,30 @@ Complete the following procedure to create a SAML 2.0 federation IAM role in the
 
 ------
 
-1. Choose Next.
+1. Choose **Next**.
 
 1. Enter a name for the policy, and then choose **Create policy**.
 
 ## Step 6: Configure your SAML 2.0 identity provider
 <a name="saml-directory-configure-saml-idp"></a>
 
-Depending on your SAML 2.0 IdP, you might need to manually update your IdP to trust AWS as a service provider. You do this by downloading the `saml-metadata.xml` file found at [https://signin.aws.amazon.com/static/saml-metadata.xml](https://signin.aws.amazon.com/static/saml-metadata.xml), and then uploading it to your IdP. This updates your IdP’s metadata.
+Depending on your SAML 2.0 IdP, you might need to manually update your IdP to trust AWS as a service provider. You do this by downloading the `saml-metadata.xml` file found at [https://signin.aws.amazon.com/static/saml-metadata.xml](https://signin.aws.amazon.com/static/saml-metadata.xml), and then uploading it to your IdP. This updates your IdP's metadata.
 
 For some IdPs, the update might already be configured. You can skip this step if it's already configured. If the update isn't already configured in your IdP, review the documentation provided by your IdP for information about how to update the metadata. Some providers give you the option to type the URL of the XML file into their dashboard, and the IdP obtains and installs the file for you. Others require you to download the file from the URL and then upload it to their dashboard.
-
-**Important**  
-At this time, you can also authorize users in your IdP to access the WorkSpaces application you have configured in your IdP. Users who are authorized to access the WorkSpaces application for your directory don't automatically have a WorkSpace created for them. Likewise, users that have a WorkSpace created for them are not automatically authorized to access the WorkSpaces application. To successfully connect to a WorkSpace using SAML 2.0 authentication, a user must be authorized by the IdP and must have a WorkSpace created.
 
 ## Step 7: Create assertions for the SAML authentication response
 <a name="saml-directory-create-assertions"></a>
 
-Configure the information that your IdP sends to AWS as SAML attributes in its authentication response. Depending on your IdP, this is might already be configured. You can skip this step if it's already configured. If it's not already configured, provide the following:
-+ **SAML Subject NameID** — The unique identifier for the user who is signing in. Don't change the format/value of this field. Otherwise, the home folder feature will not work as expected because the user will be treated as different user.
+Configure the information that your IdP sends to AWS as SAML attributes in its authentication response. Depending on your IdP, this might already be configured. You can skip this step if it's already configured. If it's not already configured, provide the following:
++ **SAML Subject NameID** — The unique identifier for the user who is signing in. Don't change the format or value of this field. Otherwise, the home folder feature doesn't work as expected because the user is treated as a different user.
 **Note**  
-For domain-joined WorkSpaces Pools, the `NameID` value for the user must be provided in the `domain\username` format using the `sAMAccountName`, or in the `username@domain.com` format using `userPrincipalName`, or just `userName`. If you are using the `sAMAccountName` format, you can specify the domain by using either the NetBIOS name or the fully qualified domain name (FQDN). The `sAMAccountName` format is required for Active Directory one-way trust scenarios. For more information, see [Using Active Directory with WorkSpaces Pools](active-directory.md). if just `userName` is provided, the user will be logged in to the primary-domain
+For domain-joined WorkSpaces Pools, the `NameID` value for the user must be provided in the `domain\username` format using the `sAMAccountName`, or in the `username@domain.com` format using `userPrincipalName`, or just `userName`. If you are using the `sAMAccountName` format, you can specify the domain by using either the NetBIOS name or the fully qualified domain name (FQDN). The `sAMAccountName` format is required for Active Directory one-way trust scenarios. For more information, see [Using Active Directory with WorkSpaces Pools](active-directory.md). If only `userName` is provided, the user is signed in to the primary domain.
 + **SAML Subject Type (with a value set to `persistent`)** — Setting the value to `persistent` ensures that your IdP sends the same unique value for the `NameID` element in all SAML requests from a particular user. Make sure that your IAM policy includes a condition to only allow SAML requests with a SAML `sub_type` set to `persistent`, as described in the [Step 5: Create a SAML 2.0 federation IAM role](#saml-directory-saml-federation-role-in-iam) section.
 + **`Attribute` element with the `Name` attribute set to https://aws.amazon.com/SAML/Attributes/Role** — This element contains one or more `AttributeValue` elements that list the IAM role and SAML IdP to which the user is mapped by your IdP. The role and IdP are specified as a comma-delimited pair of ARNs. An example of the expected value is `arn:aws:iam::{{<account-id>}}:role/{{<role-name>}},arn:aws:iam::{{<account-id>}}:saml-provider/{{<provider-name>}}`.
 + **`Attribute` element with the `Name` attribute set to https://aws.amazon.com/SAML/Attributes/RoleSessionName** — This element contains one `AttributeValue` element that provides an identifier for the AWS temporary credentials that are issued for SSO. The value in the `AttributeValue` element must be between 2 and 64 characters long, can contain alphanumeric characters and the following special characters: `_ . : / = + - @`. It can't contain spaces. The value is typically an email address or a user principal name (UPN). It shouldn't be a value that includes a space, such as a user's display name.
-+ **`Attribute` element with the `Name` attribute set to https://aws.amazon.com/SAML/Attributes/PrincipalTag:Email** — This element contains one `AttributeValue` element that provides the email address of the user. The value must match the WorkSpaces user email address as defined in the WorkSpaces directory. Tag values may include combinations of letters, numbers, spaces, and `_ . : / = + - @` characters. For more information, see [Rules for tagging in IAM and AWS STS](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html#id_tags_rules) in the *AWS Identity and Access Management User Guide*.
++ **`Attribute` element with the `Name` attribute set to https://aws.amazon.com/SAML/Attributes/PrincipalTag:Email** — This element contains one `AttributeValue` element that provides the email address of the user. The value must match the WorkSpaces user email address as defined in the WorkSpaces directory. Tag values can include combinations of letters, numbers, spaces, and `_ . : / = + - @` characters. For more information, see [Rules for tagging in IAM and AWS STS](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html#id_tags_rules) in the *AWS Identity and Access Management User Guide*.
 + (Optional) **`Attribute` element with the `Name` attribute set to https://aws.amazon.com/SAML/Attributes/PrincipalTag:UserPrincipalName** — This element contains one `AttributeValue` element that provides the Active Directory `userPrincipalName` for the user who is signing in. The value must be provided in the `username@domain.com` format. This parameter is used with certificate-based authentication as the Subject Alternative Name in the end user certificate. For more information, see [Certificate-based authentication and WorkSpaces Personal](certificate-based-authentication.md).
-+ (Optional) **`Attribute` element with the `Name` attribute set to https://aws.amazon.com/SAML/Attributes/PrincipalTag:ObjectSid (optional) ** — This element contains one `AttributeValue` element that provides the Active Directory security identifier (SID) for the user who is signing in. This parameter is used with certificate-based authentication to enable strong mapping to the Active Directory user. For more information, see [Certificate-based authentication and WorkSpaces Personal](certificate-based-authentication.md).
++ (Optional) **`Attribute` element with the `Name` attribute set to https://aws.amazon.com/SAML/Attributes/PrincipalTag:ObjectSid** — This element contains one `AttributeValue` element that provides the Active Directory security identifier (SID) for the user who is signing in. This parameter is used with certificate-based authentication to enable strong mapping to the Active Directory user. For more information, see [Certificate-based authentication and WorkSpaces Personal](certificate-based-authentication.md).
 + (Optional) **`Attribute` element with the `Name` attribute set to https://aws.amazon.com/SAML/Attributes/PrincipalTag:Domain** — This element contains one `AttributeValue` element that provides the Active Directory DNS fully qualified domain name (FQDN) for users signing in. This parameter is used with certificate-based authentication when the Active Directory `userPrincipalName` for the user contains an alternative suffix. The value must be provided in the `domain.com` format, and must include any subdomains.
 + (Optional) **`Attribute` element with the `Name` attribute set to https://aws.amazon.com/SAML/Attributes/SessionDuration** — This element contains one `AttributeValue` element that specifies the maximum amount of time that a federated streaming session for a user can remain active before re-authentication is required. The default value is `3600` seconds (60 minutes). For more information, see the [SAML SessionDurationAttribute](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_saml_assertions.html#saml_role-session-duration) in the *AWS Identity and Access Management User Guide*.
 **Note**  
@@ -232,8 +250,8 @@ The following table lists the relay state endpoints for the AWS Regions where Wo
 | Europe (Ireland) Region | workspaces.euc-sso.eu-west-1.aws.amazon.com | 
 | Europe (London) Region | workspaces.euc-sso.eu-west-2.aws.amazon.com | 
 | South America (São Paulo) Region | workspaces.euc-sso.sa-east-1.aws.amazon.com | 
-| AWS GovCloud (US-West) |  +  workspaces.euc-sso.us-gov-west-1.amazonaws-us-gov.com <br />+  (FIPS) workspaces.euc-sso-fips.us-gov-west-1.amazonaws-us-gov.com   For information about working with SAML IdPs in AWS GovCloud (US) Regions, see [ Amazon WorkSpaces](https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-workspaces.html) in the *AWS GovCloud (US) User Guide*.   | 
-| AWS GovCloud (US-East) |  +  workspaces.euc-sso.us-gov-east-1.amazonaws-us-gov.com <br />+  (FIPS) workspaces.euc-sso-fips.us-gov-east-1.amazonaws-us-gov.com   For information about working with SAML IdPs in AWS GovCloud (US) Regions, see [ Amazon WorkSpaces](https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-workspaces.html) in the *AWS GovCloud (US) User Guide*.   | 
+| AWS GovCloud (US-West) |  +  workspaces.euc-sso.us-gov-west-1.amazonaws-us-gov.com <br />+  (FIPS) workspaces.euc-sso-fips.us-gov-west-1.amazonaws-us-gov.com <br />  For information about working with SAML IdPs in AWS GovCloud (US) Regions, see [ Amazon WorkSpaces](https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-workspaces.html) in the *AWS GovCloud (US) User Guide*.   | 
+| AWS GovCloud (US-East) |  +  workspaces.euc-sso.us-gov-east-1.amazonaws-us-gov.com <br />+  (FIPS) workspaces.euc-sso-fips.us-gov-east-1.amazonaws-us-gov.com <br />  For information about working with SAML IdPs in AWS GovCloud (US) Regions, see [ Amazon WorkSpaces](https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-workspaces.html) in the *AWS GovCloud (US) User Guide*.   | 
 
 ## Step 9: Enable integration with SAML 2.0 on your WorkSpace Pool directory
 <a name="saml-directory-enable-saml-integration"></a>
@@ -252,7 +270,7 @@ Complete the following procedure to enable SAML 2.0 authentication for the WorkS
 
 1. Choose **Edit SAML 2.0 Identity Provider**.
 
-1. For the **User Access URL**, which is sometimes know as the "SSO URL", replace the placeholder value with the SSO URL provided to you by your IdP.
+1. For the **User Access URL**, which is sometimes known as the "SSO URL", replace the placeholder value with the SSO URL provided to you by your IdP.
 
 1. For the **IdP deep link parameter name**, enter the parameter that is applicable to your IdP and the application you have configured. The default value is `RelayState` if you omit the parameter name.
 
@@ -280,7 +298,7 @@ Complete the following procedure to enable SAML 2.0 authentication for the WorkS
 1. Choose **Save**.
 
 **Important**  
-Revoking SAML 2.0 from a user won't directly disconnect their session. They will be removed only after the timeout kicks in. They can also terminate it using the [ TerminateWorkspacesPoolSession](https://docs.aws.amazon.com/workspaces/latest/api/API_TerminateWorkspacesPoolSession.html) API.
+Revoking a user's SAML 2.0 access doesn't disconnect their active session. The session ends when it times out. To end the session sooner, use the [ TerminateWorkspacesPoolSession](https://docs.aws.amazon.com/workspaces/latest/api/API_TerminateWorkspacesPoolSession.html) API.
 
 ## Troubleshooting
 <a name="saml-pools-troubleshooting"></a>
@@ -290,4 +308,4 @@ The following information can help you troubleshoot specific issues with your Wo
 ### I am receiving an "Unable to login" message in the WorkSpaces Pools client after completing SAML authentication
 <a name="pools-unable-to-login"></a>
 
-The `nameID` and `PrincipalTag:Email` in the SAML claims need to match the username and email configured in Active Directory. Some IdP's may require an update, refresh, or redeploy after adjusting certain attributes. If you make an adjustment and it is not reflected in your SAML capture, refer to your IdP's documentation or support program regarding the specific steps required to make the change take effect.
+The `nameID` and `PrincipalTag:Email` in the SAML claims need to match the username and email configured in Active Directory. Some IdPs might require an update, refresh, or redeploy after adjusting certain attributes. If you make an adjustment and it is not reflected in your SAML capture, see your IdP's documentation or support program regarding the specific steps required to make the change take effect.

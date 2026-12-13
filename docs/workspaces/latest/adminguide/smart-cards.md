@@ -167,7 +167,7 @@ To enable the use of smart cards on Linux WorkSpaces, you need to include the ro
 
 To assist you with enabling smart cards, we've added the `enable_smartcard` script to our Linux WorkSpaces DCV bundles. This script performs the following actions:
 + Imports your CA certificates into a private PEM bundle that defines the trust root for SSSD on Linux WorkSpaces).
-+ Updates SSSD, PAM, and Kerberos configuration, which includes enabling `PKINIT` (Kerberos authentication using certificate instead of password) during WorkSpace provisioning.
++ Checks operating system prerequisites and configures SSSD, PAM, Kerberos, and OpenSC for PKINIT (Kerberos authentication with a certificate instead of a password). The WorkSpace remains in password mode until a smart card connection activates smart card authentication.
 
 The following procedure explains how to use the `enable_smartcard` script to import your CA certificates and to enable smart card authentication for your Linux WorkSpaces.
 
@@ -188,23 +188,30 @@ If not all your users are yet configured to use strong `altSecurityIdentities` c
    /usr/lib/skylight/enable_smartcard --ca-cert {{pem-path1}} {{pem-path2}} {{pem-path3}} {{...}}
    ```
 **Note**  
-Make sure additional dependency packages are installed on the WorkSpace before running the above command, using following commands as root.  
-For Rocky Linux and Red Hat Enterprise Linux WorkSpaces:   
+The script installs the Amazon DCV Smart Card Accelerator package, `pcscaccel`, which reduces smart card network round trips. If the package can't be installed, the script reports a warning and setup continues without it. On Ubuntu, the script also installs any missing dependencies.  
+On existing WorkSpaces and custom images where you enabled smart cards earlier, the accelerator might not be installed. For faster smart card sign-in on those WorkSpaces, or if the script couldn't install it, install the accelerator manually. On Ubuntu WorkSpaces, run:  
 
    ```
-   dnf install sssd-dbus libsss_simpleifp sssd-tools krb5-pkinit opensc
+   sudo apt-get update
+   sudo apt-get install pcscaccel
    ```
- For Ubuntu WorkSpaces:   
+On Red Hat Enterprise Linux and Rocky Linux WorkSpaces, run:  
 
    ```
-   apt install krb5-pkinit opensc
+   sudo dnf --disablerepo="*" --enablerepo="workspaces-*-skylight" install pcscaccel
    ```
+To verify the installation, run `sudo pcscaccel-status` and check that the `active` line shows `yes`.
+**Important**  
+On Red Hat Enterprise Linux 9 and 10 and Rocky Linux 9 and 10, the script sets the `DEFAULT:AD-SUPPORT:SHA1` cryptographic policy for Active Directory PKINIT compatibility. This policy allows SHA-1 signatures system-wide. If the current policy is not `DEFAULT:AD-SUPPORT` or `DEFAULT:AD-SUPPORT:SHA1`, for example, a FIPS policy, the script doesn't change it, and setup fails.
 
 1. Perform any additional customizations on the WorkSpace. For example, you might want to add a system-wide policy to [enable users to use smart cards in Firefox](#smart-cards-firefox-linux). (Chrome users must enable smart cards on their clients themselves. For more information, see [ Smart Card Support](https://docs.aws.amazon.com/workspaces/latest/userguide/smart_card_support.html) in the *Amazon WorkSpaces User Guide*.) 
 
 1. [Create a custom WorkSpace image and bundle](create-custom-bundle.md) from the WorkSpace.
 
 1. Use the new custom bundle to launch WorkSpaces for your users.
+
+**Note**  
+After a smart card connection, sign-in and unlock require the card on every supported Linux distribution, so users must keep the card inserted. Ubuntu also requires the card for administrative prompts, such as `sudo`. Red Hat Enterprise Linux and Rocky Linux follow their operating system policy and accept the account password for those prompts when the card isn't inserted.
 
 You can enable your users to use smart cards in Firefox by adding a SecurityDevices policy to your Linux WorkSpace image. For more information about adding system-wide policies to Firefox, see the [Mozilla policy templates](https://github.com/mozilla/policy-templates/releases) on GitHub.
 
@@ -225,7 +232,9 @@ You can enable your users to use smart cards in Firefox by adding a SecurityDevi
    ```
 
 **Troubleshooting**  
-Troubleshooting of smart card authentication is easier when pre-session is set to use password authentication - during session provisioning Linux WorkSpaces automatically switch on-host authentication mode preference to password-based or smartcard-based depending on pre-session authentication method used. If there are any issues with smart card authentication, disconnecting and reconnecting using password pre-session authentication resets the workspace back to password on-host authentication. To manually switch Linux WorkSpaces instance to smart card authentication run `/usr/lib/skylight/resume_smartcard` command as root.
+When a user connects with a smart card, the Linux WorkSpace switches to smart card authentication. If the switch can't finish, the WorkSpace doesn't fall back to password sign-in. If users can't sign in with the card, correct the problem logged in `resume_smartcard.log`, and then reconnect with the card. A password connection, or running `/usr/lib/skylight/suspend_smartcard` as root, returns the WorkSpace to password authentication. To test the switch while the card is redirected, run `/usr/lib/skylight/resume_smartcard` as root.
+
+Setup details are in `/var/log/skylight/enable_smartcard.log`. Connection-time transitions are logged in `/var/log/skylight/resume_smartcard.log` and `/var/log/skylight/suspend_smartcard.log`. The WorkSpaces agent later moves these logs to `/var/log/skylight/TRANSMITTED/` and adds a prefix to each file name.
 
 Linux WorkSpaces use OpenSC software for working with smart cards. That software comes with tools like `pkcs11-tool` and `pkcs15-tool` which can be useful in troubleshooting issues with smart cards. These tools can be used for inspecting smart card readers, individual tokens, and PIV slots or certificates on each smart card token.
 
