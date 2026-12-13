@@ -31,7 +31,9 @@ Global Accelerator supports the tag-based access control feature of AWS Identity
 
 The following procedure explains how to add, edit, and delete tags for accelerators in the Global Accelerator console.
 
-You can add or remove tags using the console, the AWS CLI, or Global Accelerator API operations. For more information, including CLI examples, see [TagResource](https://docs.aws.amazon.com/global-accelerator/latest/api/API_TagResource.html) in the *AWS Global Accelerator API Reference*.<a name="tagging-add-edit-delete-procedure"></a>
+You can add or remove tags using the console, the AWS CLI, or Global Accelerator API operations. For more information, including CLI examples, see [TagResource](https://docs.aws.amazon.com/global-accelerator/latest/api/API_TagResource.html) in the *AWS Global Accelerator API Reference*.
+
+<a name="tagging-add-edit-delete-procedure"></a>
 
 **To add tags, edit, or delete tags in Global Accelerator**
 
