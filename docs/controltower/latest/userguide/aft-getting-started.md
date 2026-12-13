@@ -165,6 +165,60 @@ Custom tags can be added at any time, not just during initial deployment.
 This parameter is only applicable to Terraform Enterprise or HCP Terraform deployments.
 **Note**  
 If you are currently leveraging an OIDC provider for Terraform in the AFT management account, you must delete that provider prior to opting-in to this integration. AFT will re-create that provider for you upon deployment.
++ **Optionally choose an account vending method**
+
+  The AFT module includes an `account_vending_method` parameter, which specifies how AFT creates accounts. By default, the parameter is set to `service_catalog`, and AFT creates accounts with AWS Service Catalog Account Factory. If you set this parameter to `organizations`, AFT creates accounts with the AWS Organizations `CreateAccount` API and moves them into the target OU, where AWS Control Tower enrolls them through account auto-enrollment.
+
+  Because the `organizations` method doesn't use AWS Service Catalog, AFT can vend accounts in an AWS Control Tower home Region where AWS Service Catalog isn't available. With the `service_catalog` method, the Terraform plan fails in a Region where AWS Service Catalog isn't available.
+
+  The `organizations` method has the following prerequisites:
+  + A AWS Control Tower landing zone at version 3.1 or later, with auto-enrollment turned on.
+  + Target OUs that are registered with AWS Control Tower.
+  + The target OU can't be a controls-only OU.
+
+  This method is available in AWS Regions where AFT is supported.
+
+  Accounts that are created with the AWS Organizations `CreateAccount` API start with all opt-in AWS Regions disabled and rely on auto-enrollment, so review the opt-in home Region prerequisite before you use this method. For more information about opt-in home Region considerations, see [Considerations for activating AWS opt-in Regions](opt-in-region-considerations.md).
+
+  When you use the `organizations` method, AFT doesn't use the `SSOUserEmail`, `SSOUserFirstName`, or `SSOUserLastName` fields to create the account.
+
+  Unlike Account Factory, the `organizations` method doesn't delete the account's default VPCs. To delete them, set `aft_feature_delete_vended_account_default_vpcs_enabled` to `true`. This applies only to newly created accounts, not to updates of existing accounts, and deletes the default VPCs in every Region the landing zone governs. The `aft_feature_delete_default_vpcs_enabled` parameter covers only the AFT management account, not vended accounts.
+
+  You can adjust how long AFT allows one account request to take with `aft_organizations_provisioning_timeout_seconds`. This includes the wait for AWS Control Tower to enroll the account and apply its OU's controls. Raise it when many accounts move at the same time or when OUs have many controls.
+
+  For the full list of AFT module inputs, including default values and valid ranges, see the [AFT repository](https://github.com/aws-ia/terraform-aws-control_tower_account_factory) on GitHub.
+
+  Example configuration:
+
+  ```
+  module "aft" {
+    source = "github.com/aws-ia/terraform-aws-control_tower_account_factory"
+  
+    # Account vending method
+    account_vending_method = "organizations"
+  
+    # Delete the default VPCs in vended accounts
+    aft_feature_delete_vended_account_default_vpcs_enabled = true
+  
+    # Other AFT parameters...
+  }
+  ```
++ **Optionally configure governance validation**
+
+  When you use the `organizations` vending method, AFT compares the baselines and controls enabled on each account's OU with those the account inherited, after AWS Control Tower enrolls the account and before AFT runs customizations. The `governance_validation_mode` parameter controls what happens when AFT finds a gap. By default (`warn`), AFT logs the gap, publishes it to the `aft-notifications` SNS topic, and continues. If you set `governance_validation_mode` to `fail`, AFT fails the account request. To turn off the check, set `aft_feature_governance_validation` to `false`.
+
+  Example configuration:
+
+  ```
+  module "aft" {
+    source = "github.com/aws-ia/terraform-aws-control_tower_account_factory"
+  
+    # Governance validation
+    governance_validation_mode = "fail"
+  
+    # Other AFT parameters...
+  }
+  ```
 
 **Step 6: Call the Account Factory for Terraform module to deploy AFT** 
 

@@ -7,6 +7,7 @@ The following table describes important changes to the *AWS Control Tower User G
 
 | Change | Description | Date | 
 | --- |--- |--- |
+| [Account Factory for Terraform (AFT) supports account vending without AWS Service Catalog](doc-history.md) | AFT 1.24.0 adds the optional `account_vending_method = "organizations"` input. With this method, AFT creates accounts with the AWS Organizations `CreateAccount` API and enrolls them through account auto-enrollment, instead of AWS Service Catalog. | November 30, 2026 | 
 | [Account Factory for Terraform (AFT) supports plan-only customization runs](doc-history.md) | AFT now supports plan-only (read-only) customization runs through the `plan_only` input to the `aft-invoke-customizations` state machine. AFT exports the plan output to an encrypted Amazon S3 bucket by default on the Community Edition (open source) distribution. Export is opt-in on Terraform Cloud and Terraform Enterprise. | September 16, 2026 | 
 | [Update to managed policy](doc-history.md) | Updated [AWSControlTowerServiceRolePolicy](https://docs.aws.amazon.com/controltower/latest/userguide/managed-policies-table.html). | May 19, 2026 | 
 | [Update to managed policy](doc-history.md) | Updated [AWSControlTowerAccountServiceRolePolicy](https://docs.aws.amazon.com/controltower/latest/userguide/managed-policies-table.html). | May 19, 2026 | 

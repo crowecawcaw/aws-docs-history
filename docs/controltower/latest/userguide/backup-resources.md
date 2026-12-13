@@ -22,7 +22,7 @@ The following table shows the resources that AWS Control Tower creates in the AW
 | --- | --- | 
 | Which OU contains the account? | Security OU | 
 | What action created the resource? | Landing zone Create or Update | 
-| What resources are created? | Backup Audit Manager (BAM) +  `aws_controltower_copy_report` <br />+  `aws_controltower_backup_report` <br />+  `aws_controltower_restore_report` Amazon S3 bucket for storing BAM logs—`aws-controltower-backup-reports-{{{accountId}}}-*`<br />Amazon S3 access logging bucket—`aws-controltower-backup-reports-log-{{{accountId}}}-*` | 
+| What resources are created? | Backup Audit Manager (BAM) <br />+  `aws_controltower_copy_report` <br />+  `aws_controltower_backup_report` <br />+  `aws_controltower_restore_report` <br />Amazon S3 bucket for storing BAM logs—`aws-controltower-backup-reports-{{{accountId}}}-*`<br />Amazon S3 access logging bucket—`aws-controltower-backup-reports-log-{{{accountId}}}-*` | 
 | What Regions are included? | Home Region | 
 | What controls are related to these resources? | +  `CT.BACKUP.PV.2` <br />+  `CT.S3.PV.1` <br />+  `CT.S3.PV.1`  | 
 

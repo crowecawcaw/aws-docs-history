@@ -5,7 +5,9 @@
 After you launch AWS CloudShell from the AWS Management Console, you can immediately start to interact with AWS Control Tower from the command line interface. AWS CLI commands work in the standard way in CloudShell.
 
 **Note**  
-When using AWS CLI in AWS CloudShell, you don't need to download or install any additional resources. You're already authenticated within the shell, so you don't need to configure credentials before making calls.<a name="cloudshell-and-controltower"></a>
+When using AWS CLI in AWS CloudShell, you don't need to download or install any additional resources. You're already authenticated within the shell, so you don't need to configure credentials before making calls.
+
+<a name="cloudshell-and-controltower"></a>
 
 # Use AWS CloudShell to help set up AWS Control Tower
 <a name="cloudshell-and-controltower"></a>
@@ -41,7 +43,9 @@ Do not delete the AWS Control Tower resources for AWS Config. Loss of these reso
 
 **Example: Enable or disable trusted service access**
    + `aws organizations enable-aws-service-access`
-   + `aws organizations disable-aws-service-access`<a name="cloudshell-and-s3"></a>
+   + `aws organizations disable-aws-service-access`
+
+<a name="cloudshell-and-s3"></a>
 
 # Example: Create an Amazon S3 bucket with AWS CloudShell
 <a name="cloudshell-and-s3"></a>
