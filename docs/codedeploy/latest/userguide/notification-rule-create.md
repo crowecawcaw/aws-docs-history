@@ -4,7 +4,9 @@
 
 You can use notification rules to notify users when there are changes to deployment applications, such as deployment successes and failures. Notification rules specify both the events and the Amazon SNS topic that is used to send notifications. For more information, see [What are notifications?](https://docs.aws.amazon.com/codestar-notifications/latest/userguide/welcome.html)
 
-You can use the console or the AWS CLI to create notification rules for AWS CodeDeploy. <a name="notification-rule-create-console"></a>
+You can use the console or the AWS CLI to create notification rules for AWS CodeDeploy. 
+
+<a name="notification-rule-create-console"></a>
 
 # To create a notification rule (console)
 <a name="notification-rule-create-console"></a>
@@ -44,7 +46,9 @@ If you want to use an existing Amazon SNS topic instead of creating a new one, i
 
 1. To finish creating the rule, choose **Submit**.
 
-1. You must subscribe users to the Amazon SNS topic for the rule before they can receive notifications. For more information, see [Subscribe users to Amazon SNS topics that are targets](https://docs.aws.amazon.com/codestar-notifications/latest/userguide/subscribe-users-sns.html). You can also set up integration between notifications and Amazon Q Developer in chat applications to send notifications to Amazon Chime chatrooms or Slack channels. For more information, see [Configure integration between notifications and Amazon Q Developer in chat applications](https://docs.aws.amazon.com/codestar-notifications/latest/userguide/notifications-chatbot.html).<a name="notification-rule-create-cli"></a>
+1. You must subscribe users to the Amazon SNS topic for the rule before they can receive notifications. For more information, see [Subscribe users to Amazon SNS topics that are targets](https://docs.aws.amazon.com/codestar-notifications/latest/userguide/subscribe-users-sns.html). You can also set up integration between notifications and Amazon Q Developer in chat applications to send notifications to Amazon Chime chatrooms or Slack channels. For more information, see [Configure integration between notifications and Amazon Q Developer in chat applications](https://docs.aws.amazon.com/codestar-notifications/latest/userguide/notifications-chatbot.html).
+
+<a name="notification-rule-create-cli"></a>
 
 # To create a notification rule (AWS CLI)
 <a name="notification-rule-create-cli"></a>

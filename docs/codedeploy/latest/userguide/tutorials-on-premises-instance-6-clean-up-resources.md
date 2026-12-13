@@ -21,7 +21,9 @@ You can use the AWS CLI or a combination of the CodeDeploy and Amazon S3 console
 
   ```
   aws deploy delete-application --application-name {{your-application-name}}
-  ```<a name="tutorials-on-premises-instance-6-clean-up-resources-deregister-cli"></a>
+  ```
+
+<a name="tutorials-on-premises-instance-6-clean-up-resources-deregister-cli"></a>
 
 **To deregister the on-premises instance and delete the IAM user**
 + Call the [deregister](https://docs.aws.amazon.com/cli/latest/reference/deploy/deregister.html) command against the on-premises instance and region:
