@@ -2,9 +2,9 @@
 
 # What is Nitro Enclaves?
 
-AWS Nitro Enclaves is an Amazon EC2 feature that allows you to create isolated execution environments, called *enclaves*, from Amazon EC2 instances. Enclaves are separate, hardened, and highly-constrained virtual machines. They provide only secure local socket connectivity with their parent instance. They have no persistent storage, interactive access, or external networking. Users cannot SSH into an enclave, and the data and applications inside the enclave cannot be accessed by the processes, applications, or users (root or admin) of the parent instance. Using Nitro Enclaves, you can secure your most sensitive data, such as personally identifiable information (PII), and your data processing applications.
+AWS Nitro Enclaves is an Amazon EC2 feature that allows you to create isolated execution environments, called *enclaves*, from Amazon EC2 instances. Enclaves are separate, hardened, and highly-constrained virtual machines. They provide only secure local socket connectivity with their parent instance. They have no persistent storage, interactive access, or external networking. Users cannot SSH into an enclave, and the data and applications inside the enclave cannot be accessed by the processes, applications, or users (root or admin) of the parent instance. Using Nitro Enclaves, you can secure your most sensitive data, such as personally identifiable information (PII), and your data processing applications. The following diagram shows how an enclave is isolated from its parent instance:
 
-![Overview](https://docs.aws.amazon.com/enclaves/latest/user/images/enclave-overview.png)
+![A parent Amazon EC2 instance, a rich compute environment holding Users, 3rd Party Libraries, Applications, and OS, connected by a secure local channel to a Nitro Enclave, an isolated compute environment. Inside the enclave, encrypted data flows to plaintext for processing. The enclave provides CPU and memory isolation.](https://docs.aws.amazon.com/enclaves/latest/user/images/enclave-overview.png)
 
 
 **Note**  
