@@ -6,7 +6,9 @@ The following table describes the required and optional schema elements that mat
 
 CloudTrail event record contents are described in more detail in [CloudTrail record contents for management, data, and network activity events](cloudtrail-event-reference-record-contents.md).
 + [Fields that are provided by CloudTrail after ingestion](#fields-cloudtrail)
-+ [Fields that are provided by your events](#fields-event)<a name="fields-cloudtrail"></a>
++ [Fields that are provided by your events](#fields-event)
+
+<a name="fields-cloudtrail"></a>
 
 The following fields are provided by CloudTrail after ingestion:
 
@@ -27,7 +29,9 @@ The following fields are provided by CloudTrail after ingestion:
 |  +  originalEventID   | string | Optional | The original event ID. This is only provided if the reason is `UPDATED_DATA`. | 
 | metadata | - | Required | Information about the channel that the event used. | 
 |  +  ingestionTime   | string | Required | The timestamp when the event was processed, in `yyyy-MM-DDTHH:mm:ss` format, in Universal Coordinated Time (UTC). | 
-|  +  channelARN   | string | Required | The ARN of the channel that the event used. | <a name="fields-event"></a>
+|  +  channelARN   | string | Required | The ARN of the channel that the event used. | 
+
+<a name="fields-event"></a>
 
 The following fields are provided by customer events:
 

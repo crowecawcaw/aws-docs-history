@@ -7,6 +7,8 @@ CloudTrail network activity events enable VPC endpoint owners to record AWS API 
 You can log network activity events for the following services:
 + Amazon Aurora DSQL
 + Amazon Bedrock
++ Amazon Budgets
++ Amazon Chime
 + Amazon Connect Voice ID
 + Amazon EventBridge Scheduler
 + Amazon Fraud Detector
@@ -22,6 +24,8 @@ You can log network activity events for the following services:
 + Amazon Verified Permissions
 + Amazon WorkMail
 + Anthropic Claude Developer Platform on AWS
++ Application Recovery Controller - Zonal Shift
++ AppStream
 + Athena
 + AWS Agent Registry
 + AWS AppConfig
@@ -67,6 +71,7 @@ You can log network activity events for the following services:
 + IoT
 + Key Management Service (KMS)
 + Lambda
++ Network Firewall
 + Relational Database Service (RDS) Core Control Plane
 + Route 53 Public DNS
 + S3 Vectors
@@ -114,11 +119,15 @@ The following advanced event selector fields are required to log network activit
 + `eventSource` – The event source for which you want to log network activity events. `eventSource` can only use the `Equals` operator. If you want to log network activity events for multiple event sources, you must create a separate field selector for each event source.
 
   Valid values include:
+  + `acm.amazonaws.com`
   + `aco-automation.amazonaws.com`
   + `agent-registry.amazonaws.com`
+  + `aoss.amazonaws.com`
   + `appconfig.amazonaws.com`
   + `application-signals.amazonaws.com`
   + `appmesh.amazonaws.com`
+  + `appstream.amazonaws.com`
+  + `arc-zonal-shift.amazonaws.com`
   + `assurance.amazonaws.com`
   + `athena.amazonaws.com`
   + `autoscaling.amazonaws.com`
@@ -130,15 +139,18 @@ The following advanced event selector fields are required to log network activit
   + `bedrock-agentcore.amazonaws.com`
   + `bedrock.amazonaws.com`
   + `billing.amazonaws.com`
+  + `budgets.amazonaws.com`
   + `cassandra.amazonaws.com`
   + `ce.amazonaws.com`
   + `chime-sdk-media-pipelines.amazonaws.com`
   + `chime-sdk-voice.amazonaws.com`
+  + `chime.amazonaws.com`
   + `cloudcontrolapi.amazonaws.com`
   + `cloudformation.amazonaws.com`
   + `cloudhsm.amazonaws.com`
   + `cloudtrail.amazonaws.com`
   + `codedeploy.amazonaws.com`
+  + `cognito-identity.amazonaws.com`
   + `comprehend.amazonaws.com`
   + `comprehendmedical.amazonaws.com`
   + `config.amazonaws.com`
@@ -174,9 +186,11 @@ The following advanced event selector fields are required to log network activit
   + `lakeformation.amazonaws.com`
   + `lambda.amazonaws.com`
   + `license-manager.amazonaws.com`
+  + `logs.amazonaws.com`
   + `lookoutequipment.amazonaws.com`
   + `lookoutvision.amazonaws.com`
   + `monitoring.amazonaws.com`
+  + `network-firewall.amazonaws.com`
   + `partnercentral-marketing.amazonaws.com`
   + `partnercentral-prm.amazonaws.com`
   + `personalize.amazonaws.com`

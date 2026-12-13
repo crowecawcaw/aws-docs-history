@@ -208,7 +208,9 @@ Create the following role policy document for CloudTrail. This document grants C
 
 ------
 
-Save the policy document in a file called `role-policy-document.json`.<a name="policy-cwl-org"></a>
+Save the policy document in a file called `role-policy-document.json`.
+
+<a name="policy-cwl-org"></a>
 
 If you're creating a policy that might be used for organization trails as well, you will need to configure it slightly differently. For example, the following policy grants CloudTrail the permissions required to create a CloudWatch Logs log stream in the log group you specify and to deliver CloudTrail events to that log stream for both trails in the AWS account 111111111111 and for organization trails created in the 111111111111 account that are applied to the AWS Organizations organization with the ID of {{o-exampleorgid}}:
 

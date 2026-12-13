@@ -11,7 +11,9 @@ This topic describes how to enable and disable SSE-KMS encryption for CloudTrail
 ## Enabling encryption for CloudTrail log files, digest files, and event data stores by using the AWS CLI
 <a name="cloudtrail-log-file-encryption-cli-enable"></a>
 + [Enable log file and digest file encryption for a trail](#log-encryption-trail)
-+ [Enable encryption for an event data store](#log-encryption-eds)<a name="log-encryption-trail"></a>
++ [Enable encryption for an event data store](#log-encryption-eds)
+
+<a name="log-encryption-trail"></a>
 
 **Enable encryption for log files and digest files for a trail**
 
@@ -48,7 +50,9 @@ This topic describes how to enable and disable SSE-KMS encryption for CloudTrail
    }
    ```
 
-   The presence of the `KmsKeyId` element indicates that encryption for your log files has been enabled. If log file validation has been enabled (indicated by the `LogFileValidationEnabled` element being set to true), this also indicates that encryption has been enabled for your digest files. The encrypted log files and digest files should appear in the S3 bucket configured for the trail within approximately 5 minutes.<a name="log-encryption-eds"></a>
+   The presence of the `KmsKeyId` element indicates that encryption for your log files has been enabled. If log file validation has been enabled (indicated by the `LogFileValidationEnabled` element being set to true), this also indicates that encryption has been enabled for your digest files. The encrypted log files and digest files should appear in the S3 bucket configured for the trail within approximately 5 minutes.
+
+<a name="log-encryption-eds"></a>
 
 **Enable encryption for an event data store**
 

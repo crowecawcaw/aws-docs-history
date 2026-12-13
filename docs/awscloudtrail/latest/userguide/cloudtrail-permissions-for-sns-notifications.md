@@ -38,7 +38,9 @@ The following policy allows CloudTrail to send notifications about log file deli
 }
 ```
 
-------<a name="kms-key-policy"></a>
+------
+
+<a name="kms-key-policy"></a>
 
 To use an AWS KMS-encrypted Amazon SNS topic to send notifications, you must also enable compatibility between the event source (CloudTrail) and the encrypted topic by adding the following statement to the policy of the AWS KMS key.
 

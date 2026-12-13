@@ -313,6 +313,7 @@ For event data stores, you can use only advanced event selectors to include data
 | Amazon SageMaker AI | Amazon SageMaker AI InvokeEndpointWithResponseStream activity on endpoints. For more information, see [Amazon SageMaker AI](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_runtime_InvokeEndpointWithResponseStream.html). | SageMaker endpoint | `AWS::SageMaker::Endpoint` | 
 | Amazon SageMaker AI | Amazon SageMaker AI API activity on experiment trial components. For more information, see [Amazon SageMaker AI](https://docs.aws.amazon.com/sagemaker/latest/dg/experiments-monitoring.html). | SageMaker metrics experiment trial component | `AWS::SageMaker::ExperimentTrialComponent` | 
 | Amazon SageMaker AI | Amazon SageMaker AI API activity on feature stores. | SageMaker Feature Store | `AWS::SageMaker::FeatureGroup` | 
+| Amazon SageMaker AI | Data events for invocations of a SageMaker global inference gateway (InvokeGlobalInferenceGateway, InvokeGlobalInferenceGatewayWithResponseStream). | SageMaker global inference gateway | `AWS::SageMaker::GlobalInferenceGateway` | 
 | SageMaker hub | API activity on `AWS::SageMaker::Hub` resources. | SageMaker hub | `AWS::SageMaker::Hub` | 
 | Amazon SageMaker | SageMaker inference router that routes real-time and asynchronous inference requests across Regions to backing SageMaker endpoints. | SageMaker inference router | `AWS::SageMaker::InferenceRouter` | 
 | SageMaker jobs | API activity on `AWS::SageMaker::Job` resources. | SageMaker jobs | `AWS::SageMaker::Job` | 
@@ -371,6 +372,7 @@ For event data stores, you can use only advanced event selectors to include data
 | Amazon Transform Custom | Transform Custom API activity on packages. | Transform-Custom package | `AWS::TransformCustom::Package` | 
 | UXC account customization | API activity on `AWS::UXC::AccountCustomization` resources. | UXC account customization | `AWS::UXC::AccountCustomization` | 
 | Amazon Verified Permissions | Amazon Verified Permissions API activity on a policy store. | Amazon Verified Permissions | `AWS::VerifiedPermissions::PolicyStore` | 
+| Amazon Verified Permissions | Amazon Verified Permissions API activity on a policy store alias. | Verified Permissions Policy Store Alias | `AWS::VerifiedPermissions::PolicyStoreAlias` | 
 | Well-Architected agent recommendation | API activity on `AWS::WellArchitected::AgentRecommendation` resources. | Well-Architected agent recommendation | `AWS::WellArchitected::AgentRecommendation` | 
 | AWS Workload Telemetry Service | Certificate discovery and automation telemetry that AWS Workload Credentials Provider agents send for an AWS account in a Region. | Workload Telemetry certificate telemetry | `AWS::WorkloadTelemetry::CertificateTelemetry` | 
 | AWS X-Ray | X-Ray API activity on traces. For more information, see [AWS X-Ray](https://docs.aws.amazon.com/xray/latest/devguide/xray-api-cloudtrail.html#cloudtrail-data-events). | X-Ray trace | `AWS::XRay::Trace` | 
