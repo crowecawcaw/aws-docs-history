@@ -4,7 +4,9 @@ The SiteWise Monitor feature is not available to new customers. Existing custome
 
 # Assign project owners
 
-<a name="add-owners-project-intro"></a>As a portal administrator, after you create a project, you can assign project owners. Project owners create dashboards to provide a consistent way to view your asset data. You can send an invitation email to assigned project owners when you are ready for them to work with the project.<a name="add-owners-project"></a>
+<a name="add-owners-project-intro"></a>As a portal administrator, after you create a project, you can assign project owners. Project owners create dashboards to provide a consistent way to view your asset data. You can send an invitation email to assigned project owners when you are ready for them to work with the project.
+
+<a name="add-owners-project"></a>
 
 **To assign owners to a project**
 
@@ -26,7 +28,9 @@ You can only add project owners if they're portal users. If you don't see a user
 
 1. Choose **Save** to save your changes.
 
-<a name="invite-owners-project-intro"></a>Next, you can send emails to your project owners so they can sign in and start managing the project.<a name="invite-owners-project"></a>
+<a name="invite-owners-project-intro"></a>Next, you can send emails to your project owners so they can sign in and start managing the project.
+
+<a name="invite-owners-project"></a>
 
 **To send email invitations to project owners**
 

@@ -26,7 +26,9 @@ The following procedures describe how to view asset data on the **Assets** page 
 1. Choose the arrow next to an asset to view all children of that asset, then choose an equipment asset. AWS IoT SiteWise Monitor shows attributes, such as installation date, and time series data, such as availability or overall equipment effectiveness (OEE).  
 ![The "Assets" page, with an equipment asset and its properties.](https://docs.aws.amazon.com/iot-sitewise/latest/appguide/images/asset-library-choose-child-asset-console.png)
 
-1. Do any of the following actions to adjust the displayed time range for your data:<a name="modify-visualization-time-range"></a>
+1. Do any of the following actions to adjust the displayed time range for your data:
+
+   <a name="modify-visualization-time-range"></a>
    + <a name="modify-visualization-zoom-in-selected"></a>Click and drag a time range on one of the line or bar charts to zoom in to the selected time range.
    + <a name="modify-visualization-zoom-in-point"></a>Double-click on a time range to zoom in on the selected point.
    + <a name="modify-visualization-zoom-out-point"></a>Press **Shift** and then double-click on a time range to zoom out from the selected point.

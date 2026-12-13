@@ -41,7 +41,9 @@ Users other than the AWS administrator can access portals when they receive a li
 ## SiteWise Monitor concepts
 <a name="monitor-concepts"></a>
 
-If you received an invitation to sign in to an AWS IoT SiteWise Monitor portal, then you already have access to data from AWS IoT SiteWise. To get the most benefit from the AWS IoT SiteWise Monitor portal, you should be familiar with the following concepts:<a name="monitor-concepts-list"></a>
+If you received an invitation to sign in to an AWS IoT SiteWise Monitor portal, then you already have access to data from AWS IoT SiteWise. To get the most benefit from the AWS IoT SiteWise Monitor portal, you should be familiar with the following concepts:
+
+<a name="monitor-concepts-list"></a>
 
 **Portal**  <a name="monitor-concept-portal"></a>
 An AWS IoT SiteWise Monitor portal is a web application that you can use to visualize and share your AWS IoT SiteWise data. A portal has one or more administrators and contains zero or more projects.

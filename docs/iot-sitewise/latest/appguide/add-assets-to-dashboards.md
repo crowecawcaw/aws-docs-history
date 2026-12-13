@@ -28,7 +28,9 @@ You can add asset properties to a new dashboard or an existing dashboard.
 1. Drag a property or alarm from the asset hierarchy to the dashboard. You can add multiple properties and alarms to one visualization.  
 ![A dashboard with a callout highlighting an asset property that you can drag onto the dashboard.](https://docs.aws.amazon.com/iot-sitewise/latest/appguide/images/dashboard-add-visualization-console.png)
 
-   The asset property appears on the dashboard with a default visualization type:<a name="default-visualization-types"></a>
+   The asset property appears on the dashboard with a default visualization type:
+
+   <a name="default-visualization-types"></a>
    + The default visualization type for non-string properties is the [line chart](choose-visualization-types.md#line-charts).
    + The default visualization type for string properties is the [KPI widget](choose-visualization-types.md#kpi-charts).
    + The default visualization type for alarms is the [status grid widget](choose-visualization-types.md#status-grid-chart).

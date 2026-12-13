@@ -34,7 +34,9 @@ The following procedure assumes that you are signed in the AWS IoT SiteWise Moni
 1. You can browse the visualizations in the dashboard.  
 ![An example dashboard with time range dropdown highlighted.](https://docs.aws.amazon.com/iot-sitewise/latest/appguide/images/dashboard-project-viewer-view-dashboard-console.png)
 
-   Do any of the following actions to adjust the displayed time range for your data:<a name="modify-visualization-time-range"></a>
+   Do any of the following actions to adjust the displayed time range for your data:
+
+   <a name="modify-visualization-time-range"></a>
    + <a name="modify-visualization-zoom-in-selected"></a>Click and drag a time range on one of the line or bar charts to zoom in to the selected time range.
    + <a name="modify-visualization-zoom-in-point"></a>Double-click on a time range to zoom in on the selected point.
    + <a name="modify-visualization-zoom-out-point"></a>Press **Shift** and then double-click on a time range to zoom out from the selected point.

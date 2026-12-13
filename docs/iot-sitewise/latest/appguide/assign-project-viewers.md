@@ -7,7 +7,9 @@ The SiteWise Monitor feature is not available to new customers. Existing custome
 As a project owner or portal administrator, you typically assign viewers to your project after you define a set of dashboards to provide a common view of asset properties and alarms to those viewers.
 
 **Note**  
-You must be a project owner or portal administrator to assign viewers to a project.<a name="add-viewers-project"></a>
+You must be a project owner or portal administrator to assign viewers to a project.
+
+<a name="add-viewers-project"></a>
 
 **To assign viewers to a project**
 
@@ -29,7 +31,9 @@ You can only add viewers if they're portal users. If you don't see a user listed
 
 1. Choose **Save** to save your changes.
 
-<a name="invite-viewers-project-intro"></a>Next, you can send emails to your project viewers so they can sign in and start exploring the dashboards in the project.<a name="invite-viewers-project"></a>
+<a name="invite-viewers-project-intro"></a>Next, you can send emails to your project viewers so they can sign in and start exploring the dashboards in the project.
+
+<a name="invite-viewers-project"></a>
 
 **To send email invitations to project viewers**
 

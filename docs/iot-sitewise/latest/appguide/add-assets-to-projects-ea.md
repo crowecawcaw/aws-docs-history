@@ -12,7 +12,9 @@ You can only add assets to a project if you're a portal administrator. Project o
 You can add assets to an existing project or you can create a project for the chosen assets.
 
 ## Add assets to a new project
-<a name="add-assets-new-project-ea"></a><a name="add-assets-new-project"></a>
+<a name="add-assets-new-project-ea"></a>
+
+<a name="add-assets-new-project"></a>
 
 1. In the navigation bar, choose the **Assets** icon.  
 ![The "Assets" icon in the navigation bar.](https://docs.aws.amazon.com/iot-sitewise/latest/appguide/images/portal-navigation-asset-library-console.png)
@@ -40,7 +42,9 @@ You can add only a single node hierarchy (an asset and all assets that are subor
    The **Create new project** dialog box closes, and the new project's page opens.
 
 ## Add assets to an existing project
-<a name="add-assets-existing-project-ea"></a><a name="add-assets-existing-project"></a>
+<a name="add-assets-existing-project-ea"></a>
+
+<a name="add-assets-existing-project"></a>
 
 1. In the navigation bar, choose the **Assets** icon.  
 ![The "Assets" icon in the navigation bar.](https://docs.aws.amazon.com/iot-sitewise/latest/appguide/images/portal-navigation-asset-library-console.png)
@@ -63,7 +67,9 @@ You can add only a single node hierarchy (an asset and all assets that are subor
 ## Remove assets from a project
 <a name="remove-project-assets-ea"></a>
 
-<a name="remove-assets-project-intro"></a>As a portal administrator, you can remove assets from projects if you no longer need them.<a name="remove-assets-project-procedure"></a>
+<a name="remove-assets-project-intro"></a>As a portal administrator, you can remove assets from projects if you no longer need them.
+
+<a name="remove-assets-project-procedure"></a>
 
 **To remove assets from a project**
 

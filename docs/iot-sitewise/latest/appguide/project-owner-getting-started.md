@@ -103,7 +103,9 @@ When you're ready to share your dashboard, you can add viewers to your project t
 ## Assign viewers to the project
 <a name="project-owner-inviting-viewers"></a>
 
-You can assign viewers to your project from the project details page.<a name="add-viewers-project"></a>
+You can assign viewers to your project from the project details page.
+
+<a name="add-viewers-project"></a>
 
 **To assign viewers to a project**
 
@@ -125,7 +127,9 @@ You can only add viewers if they're portal users. If you don't see a user listed
 
 1. Choose **Save** to save your changes.
 
-<a name="invite-viewers-project-intro"></a>Next, you can send emails to your project viewers so they can sign in and start exploring the dashboards in the project.<a name="invite-viewers-project"></a>
+<a name="invite-viewers-project-intro"></a>Next, you can send emails to your project viewers so they can sign in and start exploring the dashboards in the project.
+
+<a name="invite-viewers-project"></a>
 
 **To send email invitations to project viewers**
 
