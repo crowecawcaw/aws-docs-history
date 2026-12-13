@@ -1,6 +1,7 @@
 
 
 # Connecting to your Amazon RDS for Db2 DB instance with IBM Db2 CLP
+
 <a name="db2-downloading-package"></a>
 
 You can use a command line utility such as IBM Db2 CLP to connect to Amazon RDS for Db2 DB instances. This utility is part of IBM Data Server Runtime Client. To download the client** **from IBM Fix Central, see [IBM Data Server Client Packages Version 11.5 Mod 8 Fix Pack 0](https://www.ibm.com/support/pages/node/6830885) in IBM Support. 

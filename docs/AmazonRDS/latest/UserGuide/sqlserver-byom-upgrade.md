@@ -1,17 +1,37 @@
 
 
-# Upgrading a BYOM DB instance for RDS for SQL Server
+# Upgrading and converting BYOM DB instances
 
-You can apply minor engine version upgrades to your BYOM DB instances on RDS for SQL Server. Minor version upgrades include Microsoft cumulative updates that contain security patches, bug fixes, and performance improvements.
+You can apply minor and major engine version upgrades to your BYOM DB instances on RDS for SQL Server. Minor version upgrades include Microsoft cumulative updates that contain security patches, bug fixes, and performance improvements. A major version upgrade moves your DB instance to a later SQL Server release, for example from SQL Server 2019 to SQL Server 2022.
 
-Unlike License Included instances, upgrading a BYOM instance requires a BYOM engine version to be available before you initiate the upgrade.
+Unlike License Included instances, you must make a BYOM engine version available before you upgrade a BYOM instance. For a major version upgrade, this BYOM engine version must be for the target major version, which requires the installation media for that major version.
 
 You can identify upgrade targets, apply the upgrade, and verify it by using the AWS Management Console, the [AWS CLI](https://aws.amazon.com/cli/), [AWS Tools for PowerShell](https://aws.amazon.com/powershell/), or the [Amazon RDS API](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/Welcome.html). The AWS CLI and AWS Tools for PowerShell come preinstalled in [AWS CloudShell](https://aws.amazon.com/cloudshell/).
+
+## Comparing major and minor versions
+<a name="sqlserver-byom-upgrade.major-minor"></a>
+
+A major version is a full release of SQL Server, for example SQL Server 2022 (engine version `16.00`). Major versions introduce new features and engine-level changes that might not be backward-compatible with your applications. A minor version is a Microsoft cumulative update (CU) within a major version.
+
+Before you upgrade, review the following topics:
++ For information about compatibility levels, deprecated features, collation changes, linked servers, and other factors that might affect your workloads after an upgrade, see [Considerations for upgrading the SQL Server DB engine](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.SQLServer.Considerations.html).
++ For information about testing a major version upgrade on a snapshot restore before you apply it to your production instance, see [Testing an upgrade](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.SQLServer.UpgradeTesting.html).
+
+## Preparing for a major version upgrade
+<a name="sqlserver-byom-upgrade.major-prereq"></a>
+
+A target major version is a valid upgrade target only after you create a BYOM engine version for it in the same AWS account and AWS Region. That BYOM engine version must also have the `available` status. Because Amazon RDS reuses installation media only within the same major version and edition, you must create a separate BYOM engine version for the target major version.
+
+1. Download the installation media for the target major version and the same edition as your DB instance, and upload it to an Amazon S3 bucket. For more information, see [Before you begin](sqlserver-byom-creating-cev.md#sqlserver-byom-creating-cev.before-you-begin).
+
+1. Create a BYOM engine version for the target minor engine version, and wait for it to reach the `available` status. For more information, see [Creating and managing BYOM engine versions for RDS for SQL Server](sqlserver-byom-creating-cev.md).
+
+1. Confirm that the target minor engine version is a valid upgrade target. For more information, see [Identifying valid upgrade targets](#sqlserver-byom-upgrade.targets).
 
 ## Identifying valid upgrade targets
 <a name="sqlserver-byom-upgrade.targets"></a>
 
-Before you upgrade, identify which engine versions are available as valid upgrade targets for your current version.
+Before you upgrade, identify which engine versions are available as valid upgrade targets for your current version. A target appears only after you create a BYOM engine version for it and the version has the `available` status.
 
 ### Console
 <a name="sqlserver-byom-upgrade.targets.console"></a>
@@ -22,14 +42,14 @@ Before you upgrade, identify which engine versions are available as valid upgrad
 
 1. Select your BYOM DB instance, and then choose **Modify**.
 
-1. Open the **Minor engine version** list. The list shows the minor versions that are available for your DB instance.
+1. Open the **Major engine version** and **Minor engine version** lists. The lists show the major and minor versions that are available for your DB instance.
 
 1. Choose **Cancel**.
 
 ### AWS CLI
 <a name="sqlserver-byom-upgrade.targets.cli"></a>
 
-Use the [describe-db-engine-versions](https://docs.aws.amazon.com/cli/latest/reference/rds/describe-db-engine-versions.html) command to list valid minor version upgrade targets.
+Use the [describe-db-engine-versions](https://docs.aws.amazon.com/cli/latest/reference/rds/describe-db-engine-versions.html) command to list valid upgrade targets. The `IsMajorVersionUpgrade` value is `false` for a minor version upgrade and `true` for a major version upgrade. The following example lists the minor version upgrade targets.
 
 ```bash
 aws rds describe-db-engine-versions \
@@ -56,10 +76,12 @@ The output looks like the following.
 
 The output shows that you can upgrade from `17.00.4075.5.v1` to `17.00.5005.3.v1`.
 
+To list major version upgrade targets, change `false` to `true` in the query. For the target minor engine version to appear in the list, its BYOM engine version must have the `available` status. For more information, see [Creating and managing BYOM engine versions for RDS for SQL Server](sqlserver-byom-creating-cev.md).
+
 ### PowerShell
 <a name="sqlserver-byom-upgrade.targets.powershell"></a>
 
-Use the [Get-RDSDBEngineVersion](https://docs.aws.amazon.com/powershell/latest/reference/items/Get-RDSDBEngineVersion.html) cmdlet to list valid minor version upgrade targets.
+Use the [Get-RDSDBEngineVersion](https://docs.aws.amazon.com/powershell/latest/reference/items/Get-RDSDBEngineVersion.html) cmdlet to list valid upgrade targets. The `IsMajorVersionUpgrade` value is `false` for a minor version upgrade and `true` for a major version upgrade. The following example lists the minor version upgrade targets.
 
 ```powershell
 (Get-RDSDBEngineVersion `
@@ -82,10 +104,14 @@ sqlserver-ee 17.00.5005.3.v1       False                 False
 
 The output shows that you can upgrade from `17.00.4075.5.v1` to `17.00.5005.3.v1`.
 
+To list major version upgrade targets, remove `-not` from the `Where-Object` filter.
+
 ## Applying a BYOM version upgrade
 <a name="sqlserver-byom-upgrade.applying"></a>
 
-Before you initiate a version upgrade, take a manual snapshot. Amazon RDS creates automated snapshots, but a manual snapshot gives you a known restore point.
+This procedure applies a minor or major version upgrade to your BYOM DB instance. Before you initiate a version upgrade, take a manual snapshot. Amazon RDS creates automated snapshots, but a manual snapshot gives you a known restore point. You can't downgrade or roll back an upgrade, so to return to the previous version, restore from the snapshot instead. A major version upgrade also requires that you explicitly allow it.
+
+Downtime, Multi-AZ behavior, and read replica behavior during a BYOM upgrade are the same as for License Included instances. For more information, see [Considerations for SQL Server upgrades](USER_UpgradeDBInstance.SQLServer.Considerations.md).
 
 ### Console
 <a name="sqlserver-byom-upgrade.applying.console"></a>
@@ -95,6 +121,8 @@ Before you initiate a version upgrade, take a manual snapshot. Amazon RDS create
 1. In the navigation pane, choose **Databases**.
 
 1. Select your BYOM DB instance, and then choose **Modify**.
+
+1. For a major version upgrade, for **Major engine version**, choose the target major version.
 
 1. For **Minor engine version**, choose the target version, for example `17.00.5005.3.v1`.
 
@@ -117,6 +145,8 @@ aws rds modify-db-instance \
     --region {{us-west-2}}
 ```
 
+For a major version upgrade, also include `--allow-major-version-upgrade`.
+
 ### PowerShell
 <a name="sqlserver-byom-upgrade.applying.powershell"></a>
 
@@ -129,6 +159,8 @@ Edit-RDSDBInstance `
     -ApplyImmediately $false `
     -Region {{us-west-2}}
 ```
+
+For a major version upgrade, also include `-AllowMajorVersionUpgrade $true`.
 
 **Note**  
 By default, Amazon RDS applies the change during the next maintenance window. You can also choose to apply the change immediately. For more information, see [Using the schedule modifications setting](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ModifyInstance.ApplyImmediately.html).
@@ -200,7 +232,7 @@ my-byom-instance     17.00.5005.3.v1 available        bring-your-own-media
 ## Converting a License Included instance to Bring Your Own Media
 <a name="sqlserver-byom-upgrade.converting"></a>
 
-You can convert an existing RDS for SQL Server instance from the License Included model to BYOM. This lets you use your own SQL Server licenses instead of paying the AWS-included license fee.
+You can convert an existing RDS for SQL Server instance from the License Included model to BYOM. This lets you use your own SQL Server licenses instead of paying for the license through AWS.
 
 **Note**  
 You must have a BYOM engine version in `available` status for the instance's current engine version.
@@ -253,8 +285,9 @@ By default, Amazon RDS applies the change during the next maintenance window. Yo
 
 To verify the current license model of your DB instance, check the `LicenseModel` field in the output. If a modification is in progress, check the `PendingModifiedValues` field for the pending license model. After the modification completes, the `LicenseModel` field reflects the new value. For more information, see [describe-db-instances](https://docs.aws.amazon.com/cli/latest/reference/rds/describe-db-instances.html) (AWS CLI) and [Get-RDSDBInstance](https://docs.aws.amazon.com/powershell/latest/reference/items/Get-RDSDBInstance.html) (AWS Tools for PowerShell).
 
-## Considerations
+## Considerations for converting to BYOM
 <a name="sqlserver-byom-upgrade.considerations"></a>
++ Converting the license model causes downtime similar to that of an engine version upgrade.
 + Converting from BYOM to License Included is not supported.
-+ If your License-Included (LI) instance has read replicas, remove them before converting license model to BYOM, then recreate them after. The new replicas will automatically inherit the BYOM licensing model.
++ You can't convert the license model of a DB instance that is a read replica or that actively has read replicas. If your License Included (LI) instance has read replicas, delete them before converting the license model to BYOM, and then recreate them after. The new replicas will automatically use the BYOM licensing model.
 + If your License Included DB instance runs on an instance class that doesn't support BYOM (for example, `db.m5` or `db.r6i`), you can't convert it directly to BYOM. First, modify your DB instance to an instance class that supports BYOM for your engine version, and then convert the license model as a separate modify operation. To find supported instance classes, see [Amazon RDS for SQL Server pricing](https://aws.amazon.com/rds/sqlserver/pricing/) (for **License Model**, choose **Bring your own media**) or [DB instance class support for Microsoft SQL Server](SQLServer.Concepts.General.InstanceClasses.md).

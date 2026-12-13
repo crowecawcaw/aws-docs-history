@@ -307,7 +307,9 @@ Amazon RDS doesn't upgrade read replicas for Multi-AZ DB clusters. If you perfor
 
 1. **Upgrade your production database** – When the dry-run major version upgrade is successful, you should be able to upgrade your production database with confidence. For more information, see [Manually upgrading the engine version](USER_UpgradeDBInstance.Upgrading.md#USER_UpgradeDBInstance.Upgrading.Manual).
 
-1. Run the `ANALYZE` operation to refresh the `pg_statistic` table. You should do this for every database on all your PostgreSQL databases. Optimizer statistics aren't transferred during a major version upgrade, so you need to regenerate all statistics to avoid performance issues. Run the command without any parameters to generate statistics for all regular tables in the current database, as follows:
+1. Run the `ANALYZE` operation to refresh the `pg_statistic` table. If you upgrade to PostgreSQL 17 or lower, optimizer statistics aren't transferred during a major version upgrade, so you must regenerate all statistics for every database to avoid performance issues. If you upgrade to PostgreSQL 18 or higher, most optimizer statistics are transferred, but some aren't, such as extended statistics created with `CREATE STATISTICS` and statistics added by extensions. A major version upgrade also resets the cumulative statistics that autovacuum and autoanalyze use. Even though most statistics are transferred, we recommend that you run `ANALYZE` after the upgrade to regenerate the statistics that weren't transferred and to refresh these cumulative statistics.
+
+   To generate statistics for all regular tables in the current database, run the command without any parameters, as follows:
 
    ```
    ANALYZE VERBOSE;
@@ -328,7 +330,7 @@ Amazon RDS doesn't upgrade read replicas for Multi-AZ DB clusters. If you perfor
 
    While parent tables store no actual data, analyzing them is vital for query optimization. Running ANALYZE only on individual partitions can lead to poor query performance since the optimizer won't have the comprehensive statistics needed for efficient cross-partition planning.
 **Note**  
-Run ANALYZE on your system after the upgrade to avoid performance issues.
+After a major version upgrade, run the `ANALYZE` operation as described in this step. This is required when you upgrade to PostgreSQL 17 or lower and recommended when you upgrade to PostgreSQL 18 or higher.
 
 After the major version upgrade is complete, we recommend the following:
 + A PostgreSQL upgrade doesn't upgrade any PostgreSQL extensions. To upgrade extensions, see [Upgrading PostgreSQL extensions in RDS for PostgreSQL databases](USER_UpgradeDBInstance.PostgreSQL.ExtensionUpgrades.md). 

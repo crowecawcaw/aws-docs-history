@@ -2,19 +2,22 @@
 
 # Working with SQL Server Developer Edition on RDS for SQL Server
 
-RDS for SQL Server supports SQL Server Developer Edition. Developer Edition includes all SQL Server Enterprise Edition features but is licensed only for non-production use. Developer Edition supports both single-AZ and Multi-AZ deployments. You can create RDS for SQL Server Developer Edition instances using your own installation media through the custom engine version (CEV) feature. Amazon RDS SQL Server also supports Bring Your Own Media (BYOM) for Standard Edition and Enterprise Edition, however, there are some feature differences between them. For more details, see [Differences between Developer Edition and BYOM](sqlserver-byom-comparison.md).
+SQL Server Developer Edition is a free edition of SQL Server, licensed only for development and testing. RDS for SQL Server supports two Developer Edition variants:
++ **Enterprise Developer Edition (`sqlserver-dev-ee`)** includes all SQL Server Enterprise Edition features. It's available for SQL Server 2019, 2022, and 2025, and it supports Single-AZ and Multi-AZ deployments.
++ **Standard Developer Edition (`sqlserver-dev-se`)** includes all SQL Server Standard Edition features. It's available starting with SQL Server 2025, and it supports only Single-AZ deployments.
+
+To create a Developer Edition DB instance, you provide your own installation media and create a custom engine version (CEV) from it.
+
+With RDS for SQL Server, you can also use Bring Your Own Media (BYOM) for Standard Edition and Enterprise Edition. BYOM is for production workloads that use your own SQL Server licenses. For feature differences, see [Differences between Developer Edition and BYOM](sqlserver-byom-comparison.md).
 
 ## Benefits
 <a name="sqlserver-dev-edition.benefits"></a>
 
-You can use RDS for SQL Server Developer Edition to:
-+ Lower costs in development and test environments while maintaining feature parity with production databases.
-+ Access Enterprise Edition capabilities in non-production environments without Enterprise licensing fees.
-+ Use Amazon RDS-automated management features, including backups, patching, and monitoring.
-+ Test high availability and automatic failover configurations in non-production environments using Multi-AZ deployments.
-
-**Note**  
-SQL Server Developer Edition is licensed for development and testing purposes only and cannot be used in production environments.
+With RDS for SQL Server Developer Edition, you can:
++ **Reduce development and test costs.** You pay only for AWS infrastructure. There's no SQL Server licensing fee.
++ **Match your production edition.** Test against Enterprise Edition or Standard Edition features, so your non-production environments behave like production.
++ **Offload database management.** Amazon RDS handles backups, patching, and monitoring.
++ **Test high availability.** Use Multi-AZ deployments to test automatic failover. (Multi-AZ is available for Enterprise Developer Edition only.)
 
 ## Region availability
 <a name="sqlserver-dev-edition.regions"></a>
@@ -61,6 +64,9 @@ RDS for SQL Server Developer Edition is available in the following AWS Regions:
 <a name="sqlserver-dev-edition.licensing"></a>
 
 SQL Server Developer Edition is licensed by Microsoft for development and test environments only. You cannot use Developer Edition as a production server. When you use SQL Server Developer Edition on Amazon RDS, you are responsible for complying with Microsoft's SQL Server Developer Edition licensing terms. You pay only for the AWS infrastructure costs - there is no additional SQL Server licensing fee. For pricing details, see [RDS for SQL Server pricing](https://aws.amazon.com/rds/sqlserver/pricing/).
+
+**Note**  
+You can change the license model when you do a snapshot restore. For more information, see [Microsoft SQL Server considerations](USER_RestoreFromSnapshot.md#USER_RestoreFromSnapshot.MSSQL).
 
 ## Prerequisites
 <a name="sqlserver-dev-edition.prerequisites"></a>

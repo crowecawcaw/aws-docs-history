@@ -31,7 +31,7 @@ Take note of the following features and limitations when using additional storag
 + You can only add General Purpose SSD (gp3) and Provisioned IOPS SSD (io2) storage types.
 + The minimum storage size of additional storage volumes is the same as the limit set for the default `D:` drive. The maximum storage size for your DB instance is 256 TiB total across all volumes.
 + Adding storage volumes to instances with read replicas or to read replica instances isn't supported.
-+ Adding storage volumes to instances enabled for cross-region automated backup isn't supported.
++ You can replicate automated backups of DB instances with additional storage volumes to another AWS Region. For more information, see [Replicating automated backups to another AWS Region](USER_ReplicateBackups.md).
 + Moving files between volumes after creation isn't supported.
 + You can't delete the `D:` volume, but you can delete other storage volumes as long as they're empty.
 + Modifying the size of existing volumes during snapshot restore or point-in-time recovery (PITR) isn't supported. However, you can add new storage volumes during restore operations.
@@ -42,7 +42,7 @@ Take note of the following features and limitations when using additional storag
 You can add, modify, and remove additional storage volumes using the AWS CLI or AWS Management Console. All operations use the `modify-db-instance` API operation with the `additional-storage-volumes` parameter.
 
 **Important**  
-Adding or removing additional storage volumes creates a backup pending action and a point-in-time restore blackout window. This window closes when the backup workflow completes.
+Adding or removing additional storage volumes creates a backup pending action and a point-in-time restore blackout window. This window closes when the backup workflow completes. If you replicate automated backups to another AWS Region, the blackout window also applies to point-in-time recovery in the destination Region.
 
 **Topics**
 + [Adding storage volumes](#SQLServer.ASV.Adding)

@@ -30,3 +30,4 @@ When working with a SQL Server DB instance, you can run scripts to modify a newl
 + [Working with Amazon RDS for Microsoft SQL Server logs](Appendix.SQLServer.CommonDBATasks.Logs.md)
 + [Working with trace and dump files for Amazon RDS for SQL Server](Appendix.SQLServer.CommonDBATasks.TraceFiles.md)
 + [Setting trace flags in RDS for Microsoft SQL Server](Appendix.SQLServer.CommonDBATasks.TraceFlags.md)
++ [Changing the owner of a SQL Server Agent job](SQLServer.ChangeAgentJobOwner.md)

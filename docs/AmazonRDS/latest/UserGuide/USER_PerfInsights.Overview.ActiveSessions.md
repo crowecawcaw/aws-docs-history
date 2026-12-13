@@ -87,6 +87,9 @@ Wait events vary by DB engine:
 + For information about all SQL Server wait events, see [ Types of Waits](https://docs.microsoft.com/en-us/sql/relational-databases/system-dynamic-management-views/sys-dm-os-wait-stats-transact-sql?view=sql-server-2017#WaitTypes) in the SQL Server documentation.
 
 **Note**  
+For MySQL and MariaDB, Database Insights uses prepared statements to collect monitoring information. If you set the `max_prepared_stmt_count` parameter to `0` or to a very low value, Database Insights might not collect all monitoring information.
+
+**Note**  
 For Oracle, background processes sometimes do work without an associated SQL statement. In these cases, Database Insights reports the type of background process concatenated with a colon and the wait class associated with that background process. Types of background process include `LGWR`, `ARC0`, `PMON`, and so on.   
 For example, when the archiver is performing I/O, the Database Insights report for it is similar to `ARC1:System I/O`. Occasionally, the background process type is also missing, and Database Insights only reports the wait class, for example `:System I/O`.
 

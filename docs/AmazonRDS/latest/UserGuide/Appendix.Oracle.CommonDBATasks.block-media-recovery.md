@@ -15,10 +15,10 @@ This procedure uses the following additional parameters.
 
 | Parameter name | Data type | Valid values | Default | Required | Description | 
 | --- | --- | --- | --- | --- | --- | 
-| `p_datafile` | `NUMBER` | A valid data file ID number. | — | Yes | The data file containing the corrupt blocks. Specify the data file in either of the following ways:+  The data file ID number, which is located in `V$DATAFILE.FILE#` <br />+  The full data file name, including the path, located in `V$DATAFILE.NAME`  | 
-| `p_block` | `NUMBER` | A valid integer. | — | Yes | The number of an individual block to be recovered.<br />The following parameters are mutually exclusive:+  `p_block` <br />+  `p_from_block` and `p_to_block`  | 
-| `p_from_block` | `NUMBER` | A valid integer. | — | Yes | The first block number in a range of blocks to be recovered.<br />The following parameters are mutually exclusive:+  `p_block` <br />+  `p_from_block` and `p_to_block`  | 
-| `p_to_block` | `NUMBER` | A valid integer. | — | Yes | The last block number in a range of blocks to be recovered.<br />The following parameters are mutually exclusive:+  `p_block` <br />+  `p_from_block` and `p_to_block`  | 
+| `p_datafile` | `NUMBER` | A valid data file ID number. | — | Yes | The data file containing the corrupt blocks. Specify the data file in either of the following ways:<br />+  The data file ID number, which is located in `V$DATAFILE.FILE#` <br />+  The full data file name, including the path, located in `V$DATAFILE.NAME`  | 
+| `p_block` | `NUMBER` | A valid integer. | — | Yes | The number of an individual block to be recovered.<br />The following parameters are mutually exclusive:<br />+  `p_block` <br />+  `p_from_block` and `p_to_block`  | 
+| `p_from_block` | `NUMBER` | A valid integer. | — | Yes | The first block number in a range of blocks to be recovered.<br />The following parameters are mutually exclusive:<br />+  `p_block` <br />+  `p_from_block` and `p_to_block`  | 
+| `p_to_block` | `NUMBER` | A valid integer. | — | Yes | The last block number in a range of blocks to be recovered.<br />The following parameters are mutually exclusive:<br />+  `p_block` <br />+  `p_from_block` and `p_to_block`  | 
 
 This procedure is supported for the following Amazon RDS for Oracle DB engine versions:
 + Oracle Database 26ai (26.0.0)

@@ -22,7 +22,6 @@ In RDS, starting with SQL Server 2012 (version 11.00.5058.0.v1 and later), all e
 + [Using transactions](#Appendix.SQLServer.Options.MSDTC.Using)
   + [Using distributed transactions](#Appendix.SQLServer.Options.MSDTC.UsingXA)
   + [Using XA transactions](#MSDTC.XA)
-  + [Using transaction tracing](#MSDTC.Tracing)
 + [Disabling MSDTC](Appendix.SQLServer.Options.MSDTC.Disable.md)
 + [Troubleshooting MSDTC for RDS for SQL Server](Appendix.SQLServer.Options.MSDTC.Troubleshooting.md)
 
@@ -57,85 +56,3 @@ In Amazon RDS for SQL Server, you run distributed transactions in the same way a
 <a name="MSDTC.XA"></a>
 
 Starting from RDS for SQL Server 2017 version14.00.3223.3, you can control distributed transactions using JDBC. When you set the `Enable XA` option setting to `true` in the `MSDTC` option, RDS automatically enables JDBC transactions and grants the `SqlJDBCXAUser` role to the `guest` user. This allows executing distributed transactions through JDBC. For more information, including a code example, see [Understanding XA transactions](https://docs.microsoft.com/en-us/sql/connect/jdbc/understanding-xa-transactions) in the Microsoft documentation.
-
-### Using transaction tracing
-<a name="MSDTC.Tracing"></a>
-
-RDS supports controlling MSDTC transaction traces and downloading them from the RDS DB instance for troubleshooting. You can control transaction tracing sessions by running the following RDS stored procedure.
-
-```
-exec msdb.dbo.rds_msdtc_transaction_tracing '{{trace_action}}',
-[@traceall='{{0|1}}'],
-[@traceaborted='{{0|1}}'],
-[@tracelong='{{0|1}}'];
-```
-
-The following parameter is required:
-+ `trace_action` – The tracing action. It can be `START`, `STOP`, or `STATUS`.
-
-The following parameters are optional:
-+ `@traceall` – Set to 1 to trace all distributed transactions. The default is 0.
-+ `@traceaborted` – Set to 1 to trace canceled distributed transactions. The default is 0.
-+ `@tracelong` – Set to 1 to trace long-running distributed transactions. The default is 0.
-
-**Example of START tracing action**  
-To start a new transaction tracing session, run the following example statement.  
-
-```
-exec msdb.dbo.rds_msdtc_transaction_tracing 'START',
-@traceall='{{0}}',
-@traceaborted='{{1}}',
-@tracelong='{{1}}';
-```
-Only one transaction tracing session can be active at one time. If a new tracing session `START` command is issued while a tracing session is active, an error is returned and the active tracing session remains unchanged.
-
-**Example of STOP tracing action**  
-To stop a transaction tracing session, run the following statement.  
-
-```
-exec msdb.dbo.rds_msdtc_transaction_tracing 'STOP'
-```
-This statement stops the active transaction tracing session and saves the transaction trace data into the log directory on the RDS DB instance. The first row of the output contains the overall result, and the following lines indicate details of the operation.  
-The following is an example of a successful tracing session stop.  
-
-```
-OK: Trace session has been successfully stopped.
-Setting log file to: D:\rdsdbdata\MSDTC\Trace\dtctrace.log
-Examining D:\rdsdbdata\MSDTC\Trace\msdtctr.mof for message formats,  8 found.
-Searching for TMF files on path: (null)
-Logfile D:\rdsdbdata\MSDTC\Trace\dtctrace.log:
- OS version    10.0.14393  (Currently running on 6.2.9200)
- Start Time    <timestamp>
- End Time      <timestamp>
- Timezone is   @tzres.dll,-932 (Bias is 0mins)
- BufferSize            16384 B
- Maximum File Size     10 MB
- Buffers  Written      Not set (Logger may not have been stopped).
- Logger Mode Settings (11000002) ( circular paged
- ProcessorCount         1 
-Processing completed   Buffers: 1, Events: 3, EventsLost: 0 :: Format Errors: 0, Unknowns: 3
-Event traces dumped to d:\rdsdbdata\Log\msdtc_<{{timestamp}}>.log
-```
-You can use the detailed information to query the name of the generated log file. For more information about downloading log files from the RDS DB instance, see [Monitoring Amazon RDS log files](USER_LogAccess.md).  
-The trace session logs remain on the instance for 35 days. Any older trace session logs are automatically deleted.
-
-**Example of STATUS tracing action**  
-To trace the status of a transaction tracing session, run the following statement.  
-
-```
-exec msdb.dbo.rds_msdtc_transaction_tracing 'STATUS'
-```
-This statement outputs the following as separate rows of the result set.  
-
-```
-OK
-SessionStatus: <{{Started|Stopped}}>
-TraceAll: <{{True|False}}>
-TraceAborted: <{{True|False}}>
-TraceLongLived: <{{True|False}}>
-```
-The first line indicates the overall result of the operation: `OK` or `ERROR` with details, if applicable. The subsequent lines indicate details about the tracing session status:   
-+ `SessionStatus` can be one of the following:
-  + `Started` if a tracing session is running.
-  + `Stopped` if no tracing session is running.
-+ The tracing session flags can be `True` or `False` depending on how they were set in the `START` command.

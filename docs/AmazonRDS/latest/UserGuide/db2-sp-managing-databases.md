@@ -38,6 +38,7 @@ Refer to the following built-in stored procedures for information about their sy
 + [rdsadmin.disable\_archive\_log\_copy](#db2-sp-disable_archive_log_copy)
 + [rdsadmin.fgac\_command](#db2-sp-fgac-command)
 + [rdsadmin.db2support\_command](#db2-sp-db2support-command)
++ [rdsadmin.alter\_stogroup](#db2-sp-alter-stogroup)
 
 ## rdsadmin.create\_database
 <a name="db2-sp-create-database"></a>
@@ -1791,4 +1792,112 @@ db2 "call rdsadmin.db2support_command(
     'MYDB',
     'amzn-s3-demo-bucket',
     'support/2024/01/15')"
+```
+
+## rdsadmin.alter\_stogroup
+<a name="db2-sp-alter-stogroup"></a>
+
+This procedure alters the I/O cost settings that the Db2 optimizer uses for the storage groups of a database. These settings are the overhead (the time to read data from storage) and the device read rate (the throughput of the storage device). For more information, see [ALTER STOGROUP statement](https://www.ibm.com/docs/en/db2/11.5?topic=statements-alter-stogroup) in the IBM Db2 documentation.
+
+### Syntax
+<a name="db2-sp-alter-stogroup-syntax"></a>
+
+In the following Db2 CLP command syntax, replace {{database\_name}}, {{overhead}}, {{device\_read\_rate}}, and {{storage\_group\_name}} with your own values.
+
+```
+db2 "call rdsadmin.alter_stogroup(
+    ?,
+    '{{database_name}}'
+    [, {{overhead}}
+    [, {{device_read_rate}}
+    [, '{{storage_group_name}}']]])"
+```
+
+### Parameters
+<a name="db2-sp-alter-stogroup-parameters"></a>
+
+The following output parameter is required:
+
+?  
+A parameter marker that outputs an error message. This parameter only accepts `?`.
+
+The following input parameter is required:
+
+{{database\_name}}  
+The name of the database to run the command on. The data type is `varchar`.
+
+The following parameters are optional:
+
+{{overhead}}  
+The time, in milliseconds, to read data from storage. The data type is `decimal(9,4)`. Valid values: `0` to `6.75`. Pass `0` to leave the value unchanged (the other value must then be greater than `0`). If you pass `NULL`, the value is set to `2.0`. The default is `0`.
+
+{{device\_read\_rate}}  
+The throughput of the storage device, in megabytes per second. The data type is `integer`. Valid values: `0` to `1000000`. Pass `0` to leave the value unchanged (the other value must then be greater than `0`). If you pass `NULL`, the value is set to `125`. The default is `0`.
+
+{{storage\_group\_name}}  
+The storage group to alter. The data type is `varchar`.  
+Valid values:  
++ `IBMSTOGROUP` - The main storage group used for database data.
++ `RDSTEMPGROUP` - The storage group used for temporary data.
++ `ALL` - Alters both storage groups. This is the default.
+
+### Usage notes
+<a name="db2-sp-alter-stogroup-usage-notes"></a>
+
+The {{overhead}} and {{device\_read\_rate}} parameters behave as follows:
++ Pass the new value to change it.
++ Pass `0`, or omit the parameter, to leave only that value unchanged while setting the other value to a number greater than `0`. Pass `0` instead of `NULL` for this purpose.
++ Pass `NULL` for {{overhead}} to set the overhead to `2.0` milliseconds. Pass `NULL` for {{device\_read\_rate}} to set the device read rate to `125` megabytes per second.
++ Pass `0` for both values, or omit both, to set both to these defaults: an overhead of `2.0` milliseconds and a device read rate of `125` megabytes per second.
+
+  The Db2 defaults differ from these RDS for Db2 defaults: Db2 defaults to an overhead of `6.725` milliseconds and a device read rate of `100` megabytes per second.
+
+The new values affect how the optimizer estimates I/O cost for statements that compile after the change.
+
+For information about checking the status of altering a storage group, see [rdsadmin.get\_task\_status](db2-user-defined-functions.md#db2-udf-get-task-status).
+
+To see the current values, run the following statement while connected to your database:
+
+```
+db2 "select sgname, overhead, devicereadrate from syscat.stogroups"
+```
+
+### Examples
+<a name="db2-sp-alter-stogroup-examples"></a>
+
+The following example sets the overhead to 1.5 milliseconds and the device read rate to 250 megabytes per second for both storage groups of a database called `TESTDB`.
+
+```
+db2 connect to rdsadmin user {{master_username}} using {{master_password}}
+
+db2 "call rdsadmin.alter_stogroup(
+    ?,
+    'TESTDB',
+    1.5,
+    250)"
+```
+
+The following example changes only the device read rate, for only the `IBMSTOGROUP` storage group. Passing `0` for the overhead leaves it unchanged.
+
+```
+db2 connect to rdsadmin user {{master_username}} using {{master_password}}
+
+db2 "call rdsadmin.alter_stogroup(
+    ?,
+    'TESTDB',
+    0,
+    300,
+    'IBMSTOGROUP')"
+```
+
+The following example sets both values to the defaults for both storage groups by passing `NULL`.
+
+```
+db2 connect to rdsadmin user {{master_username}} using {{master_password}}
+
+db2 "call rdsadmin.alter_stogroup(
+    ?,
+    'TESTDB',
+    NULL,
+    NULL)"
 ```

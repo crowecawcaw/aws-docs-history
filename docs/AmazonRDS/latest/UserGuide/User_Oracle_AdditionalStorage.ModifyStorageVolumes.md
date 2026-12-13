@@ -5,7 +5,7 @@
 You can add, modify, and remove additional storage volumes using the AWS Management Console or AWS CLI. All operations use the `modify-db-instance` command with the `additional-storage-volumes` parameter.
 
 **Important**  
-Adding or removing additional storage volumes creates a backup pending action and a blackout window. The blackout window closes when the backup workflow completes.
+Adding or removing additional storage volumes creates a backup pending action and a blackout window. The blackout window closes when the backup workflow completes. If you replicate automated backups to another AWS Region, the blackout window also applies to point-in-time recovery in the destination Region.
 
 
 

@@ -77,6 +77,7 @@ Minor versions can reach end of Extended Support before major versions do. RDS w
 
 | MySQL engine version | Community release date | RDS release date | RDS end of Extended Support date | 
 | --- | --- | --- | --- | 
+| 8.0.46-RDS.20261202\* | Not applicable | 8 December 2026 | 31 December 2027 | 
 | 8.0.46-RDS.20260908\* | Not applicable | 23 September 2026 | 30 September 2027 | 
 | 8.0.46-RDS.20260624\* | Not applicable | 15 July 2026 | 31 July 2027 | 
 
@@ -90,6 +91,7 @@ Minor versions can reach end of Extended Support before major versions do. For e
 
 | MySQL engine version | Community release date | RDS release date | RDS end of Extended Support date | 
 | --- | --- | --- | --- | 
+| 5.7.44-RDS.20261202\* | Not applicable | 8 December 2026 | 31 December 2027 | 
 | 5.7.44-RDS.20260902\* | Not applicable | 16 September 2026 | 30 September 2027 | 
 | 5.7.44-RDS.20260624\* | Not applicable | 15 July 2026 | 31 July 2027 | 
 | 5.7.44-RDS.20260521\* | Not applicable | 4 June 2026 | 30 June 2027 | 
@@ -335,8 +337,10 @@ You can also view information about support dates for major engine versions by u
 The following content lists all releases of RDS Extended Support for RDS for MySQL versions.
 
 **Topics**
++ [RDS Extended Support for RDS for MySQL version 8.0.46-RDS.20261202](#mysql-extended-support-releases-version-8.0.46-RDS.20261202)
 + [RDS Extended Support for RDS for MySQL version 8.0.46-RDS.20260908](#mysql-extended-support-releases-version-8.0.46-RDS.20260908)
 + [RDS Extended Support for RDS for MySQL version 8.0.46-RDS.20260624](#mysql-extended-support-releases-version-8.0.46-RDS.20260624)
++ [RDS Extended Support for RDS for MySQL version 5.7.44-RDS.20261202](#mysql-extended-support-releases-version-5.7.44-RDS.20261202)
 + [RDS Extended Support for RDS for MySQL version 5.7.44-RDS.20260902](#mysql-extended-support-releases-version-5.7.44-RDS.20260902)
 + [RDS Extended Support for RDS for MySQL version 5.7.44-RDS.20260624](#mysql-extended-support-releases-version-5.7.44-RDS.20260624)
 + [RDS Extended Support for RDS for MySQL version 5.7.44-RDS.20260521](#mysql-extended-support-releases-version-5.7.44-RDS.20260521)
@@ -349,6 +353,81 @@ The following content lists all releases of RDS Extended Support for RDS for MyS
 + [RDS Extended Support for RDS for MySQL version 5.7.44-RDS.20240808](#mysql-extended-support-releases-version-5.7.44-20240808)
 + [RDS Extended Support for RDS for MySQL version 5.7.44-RDS.20240529](#mysql-extended-support-releases-version-5.7.44-20240529)
 + [RDS Extended Support for RDS for MySQL version 5.7.44-RDS.20240408](#mysql-extended-support-releases-version-5.7.44-20240408)
+
+### RDS Extended Support for RDS for MySQL version 8.0.46-RDS.20261202
+<a name="mysql-extended-support-releases-version-8.0.46-RDS.20261202"></a>
+
+RDS Extended Support for RDS for MySQL version 8.0.46-RDS.20261202 is available.
+
+**New features and enhancements**
++ Updated the time zone information to base it on `tzdata2026f`.
+
+**CVEs fixed**
++ [CVE-2026-101733](https://nvd.nist.gov/vuln/detail/CVE-2026-101733)
++ [CVE-2026-101785](https://nvd.nist.gov/vuln/detail/CVE-2026-101785)
++ [CVE-2026-101803](https://nvd.nist.gov/vuln/detail/CVE-2026-101803)
++ [CVE-2026-101786](https://nvd.nist.gov/vuln/detail/CVE-2026-101786)
++ [CVE-2026-101775](https://nvd.nist.gov/vuln/detail/CVE-2026-101775)
++ [CVE-2026-101796](https://nvd.nist.gov/vuln/detail/CVE-2026-101796)
++ [CVE-2026-101773](https://nvd.nist.gov/vuln/detail/CVE-2026-101773)
++ [CVE-2026-101781](https://nvd.nist.gov/vuln/detail/CVE-2026-101781)
++ [CVE-2026-101679](https://nvd.nist.gov/vuln/detail/CVE-2026-101679)
++ [CVE-2026-101770](https://nvd.nist.gov/vuln/detail/CVE-2026-101770)
++ [CVE-2026-101771](https://nvd.nist.gov/vuln/detail/CVE-2026-101771)
++ [CVE-2026-101772](https://nvd.nist.gov/vuln/detail/CVE-2026-101772)
++ [CVE-2026-101788](https://nvd.nist.gov/vuln/detail/CVE-2026-101788)
++ [CVE-2026-101797](https://nvd.nist.gov/vuln/detail/CVE-2026-101797)
++ [CVE-2026-101810](https://nvd.nist.gov/vuln/detail/CVE-2026-101810)
++ [CVE-2026-101611](https://nvd.nist.gov/vuln/detail/CVE-2026-101611)
++ [CVE-2026-101614](https://nvd.nist.gov/vuln/detail/CVE-2026-101614)
++ [CVE-2026-101615](https://nvd.nist.gov/vuln/detail/CVE-2026-101615)
++ [CVE-2026-101617](https://nvd.nist.gov/vuln/detail/CVE-2026-101617)
++ [CVE-2026-101618](https://nvd.nist.gov/vuln/detail/CVE-2026-101618)
++ [CVE-2026-101619](https://nvd.nist.gov/vuln/detail/CVE-2026-101619)
++ [CVE-2026-101621](https://nvd.nist.gov/vuln/detail/CVE-2026-101621)
++ [CVE-2026-101622](https://nvd.nist.gov/vuln/detail/CVE-2026-101622)
++ [CVE-2026-101624](https://nvd.nist.gov/vuln/detail/CVE-2026-101624)
++ [CVE-2026-101627](https://nvd.nist.gov/vuln/detail/CVE-2026-101627)
++ [CVE-2026-101724](https://nvd.nist.gov/vuln/detail/CVE-2026-101724)
++ [CVE-2026-101747](https://nvd.nist.gov/vuln/detail/CVE-2026-101747)
++ [CVE-2026-101760](https://nvd.nist.gov/vuln/detail/CVE-2026-101760)
++ [CVE-2026-101607](https://nvd.nist.gov/vuln/detail/CVE-2026-101607)
++ [CVE-2026-101623](https://nvd.nist.gov/vuln/detail/CVE-2026-101623)
++ [CVE-2026-101730](https://nvd.nist.gov/vuln/detail/CVE-2026-101730)
++ [CVE-2026-101731](https://nvd.nist.gov/vuln/detail/CVE-2026-101731)
++ [CVE-2026-101732](https://nvd.nist.gov/vuln/detail/CVE-2026-101732)
++ [CVE-2026-101784](https://nvd.nist.gov/vuln/detail/CVE-2026-101784)
++ [CVE-2026-101787](https://nvd.nist.gov/vuln/detail/CVE-2026-101787)
++ [CVE-2026-101789](https://nvd.nist.gov/vuln/detail/CVE-2026-101789)
++ [CVE-2026-101798](https://nvd.nist.gov/vuln/detail/CVE-2026-101798)
++ [CVE-2026-101721](https://nvd.nist.gov/vuln/detail/CVE-2026-101721)
++ [CVE-2026-101778](https://nvd.nist.gov/vuln/detail/CVE-2026-101778)
++ [CVE-2026-101795](https://nvd.nist.gov/vuln/detail/CVE-2026-101795)
++ [CVE-2026-101776](https://nvd.nist.gov/vuln/detail/CVE-2026-101776)
++ [CVE-2026-101799](https://nvd.nist.gov/vuln/detail/CVE-2026-101799)
++ [CVE-2026-101728](https://nvd.nist.gov/vuln/detail/CVE-2026-101728)
++ [CVE-2026-101774](https://nvd.nist.gov/vuln/detail/CVE-2026-101774)
++ [CVE-2026-101761](https://nvd.nist.gov/vuln/detail/CVE-2026-101761)
++ [CVE-2026-101762](https://nvd.nist.gov/vuln/detail/CVE-2026-101762)
++ [CVE-2026-101800](https://nvd.nist.gov/vuln/detail/CVE-2026-101800)
++ [CVE-2026-101725](https://nvd.nist.gov/vuln/detail/CVE-2026-101725)
++ [CVE-2026-101726](https://nvd.nist.gov/vuln/detail/CVE-2026-101726)
++ [CVE-2026-101755](https://nvd.nist.gov/vuln/detail/CVE-2026-101755)
++ [CVE-2026-101750](https://nvd.nist.gov/vuln/detail/CVE-2026-101750)
++ [CVE-2026-101613](https://nvd.nist.gov/vuln/detail/CVE-2026-101613)
++ [CVE-2026-101743](https://nvd.nist.gov/vuln/detail/CVE-2026-101743)
++ [CVE-2026-101616](https://nvd.nist.gov/vuln/detail/CVE-2026-101616)
++ [CVE-2026-101802](https://nvd.nist.gov/vuln/detail/CVE-2026-101802)
++ [CVE-2026-101727](https://nvd.nist.gov/vuln/detail/CVE-2026-101727)
++ [CVE-2026-101748](https://nvd.nist.gov/vuln/detail/CVE-2026-101748)
++ [CVE-2026-101780](https://nvd.nist.gov/vuln/detail/CVE-2026-101780)
++ [CVE-2026-101794](https://nvd.nist.gov/vuln/detail/CVE-2026-101794)
++ [CVE-2026-114953](https://nvd.nist.gov/vuln/detail/CVE-2026-114953)
++ [CVE-2026-114949](https://nvd.nist.gov/vuln/detail/CVE-2026-114949)
++ [CVE-2026-114952](https://nvd.nist.gov/vuln/detail/CVE-2026-114952)
++ [CVE-2026-114951](https://nvd.nist.gov/vuln/detail/CVE-2026-114951)
++ [CVE-2026-114950](https://nvd.nist.gov/vuln/detail/CVE-2026-114950)
++ [CVE-2026-127428](https://nvd.nist.gov/vuln/detail/CVE-2026-127428)
 
 ### RDS Extended Support for RDS for MySQL version 8.0.46-RDS.20260908
 <a name="mysql-extended-support-releases-version-8.0.46-RDS.20260908"></a>
@@ -401,6 +480,53 @@ RDS Extended Support for RDS for MySQL version 8.0.46-RDS.20260624 is available.
 
 **CVEs fixed**
 + [CVE-2026-46863](https://nvd.nist.gov/vuln/detail/CVE-2026-46863)
+
+### RDS Extended Support for RDS for MySQL version 5.7.44-RDS.20261202
+<a name="mysql-extended-support-releases-version-5.7.44-RDS.20261202"></a>
+
+RDS Extended Support for RDS for MySQL version 5.7.44-RDS.20261202 is available.
+
+**New features and enhancements**
++ Updated the time zone information to base it on `tzdata2026f`.
+
+**CVEs fixed**
++ [CVE-2026-101679](https://nvd.nist.gov/vuln/detail/CVE-2026-101679)
++ [CVE-2026-101770](https://nvd.nist.gov/vuln/detail/CVE-2026-101770)
++ [CVE-2026-101771](https://nvd.nist.gov/vuln/detail/CVE-2026-101771)
++ [CVE-2026-101772](https://nvd.nist.gov/vuln/detail/CVE-2026-101772)
++ [CVE-2026-101788](https://nvd.nist.gov/vuln/detail/CVE-2026-101788)
++ [CVE-2026-101797](https://nvd.nist.gov/vuln/detail/CVE-2026-101797)
++ [CVE-2026-101775](https://nvd.nist.gov/vuln/detail/CVE-2026-101775)
++ [CVE-2026-101796](https://nvd.nist.gov/vuln/detail/CVE-2026-101796)
++ [CVE-2026-101773](https://nvd.nist.gov/vuln/detail/CVE-2026-101773)
++ [CVE-2026-101781](https://nvd.nist.gov/vuln/detail/CVE-2026-101781)
++ [CVE-2026-101733](https://nvd.nist.gov/vuln/detail/CVE-2026-101733)
++ [CVE-2026-101785](https://nvd.nist.gov/vuln/detail/CVE-2026-101785)
++ [CVE-2026-101611](https://nvd.nist.gov/vuln/detail/CVE-2026-101611)
++ [CVE-2026-101614](https://nvd.nist.gov/vuln/detail/CVE-2026-101614)
++ [CVE-2026-101617](https://nvd.nist.gov/vuln/detail/CVE-2026-101617)
++ [CVE-2026-101618](https://nvd.nist.gov/vuln/detail/CVE-2026-101618)
++ [CVE-2026-101621](https://nvd.nist.gov/vuln/detail/CVE-2026-101621)
++ [CVE-2026-101624](https://nvd.nist.gov/vuln/detail/CVE-2026-101624)
++ [CVE-2026-101724](https://nvd.nist.gov/vuln/detail/CVE-2026-101724)
++ [CVE-2026-101760](https://nvd.nist.gov/vuln/detail/CVE-2026-101760)
++ [CVE-2026-101730](https://nvd.nist.gov/vuln/detail/CVE-2026-101730)
++ [CVE-2026-101731](https://nvd.nist.gov/vuln/detail/CVE-2026-101731)
++ [CVE-2026-101784](https://nvd.nist.gov/vuln/detail/CVE-2026-101784)
++ [CVE-2026-101789](https://nvd.nist.gov/vuln/detail/CVE-2026-101789)
++ [CVE-2026-101725](https://nvd.nist.gov/vuln/detail/CVE-2026-101725)
++ [CVE-2026-101726](https://nvd.nist.gov/vuln/detail/CVE-2026-101726)
++ [CVE-2026-101721](https://nvd.nist.gov/vuln/detail/CVE-2026-101721)
++ [CVE-2026-101743](https://nvd.nist.gov/vuln/detail/CVE-2026-101743)
++ [CVE-2026-101799](https://nvd.nist.gov/vuln/detail/CVE-2026-101799)
++ [CVE-2026-101802](https://nvd.nist.gov/vuln/detail/CVE-2026-101802)
++ [CVE-2026-101762](https://nvd.nist.gov/vuln/detail/CVE-2026-101762)
++ [CVE-2026-101794](https://nvd.nist.gov/vuln/detail/CVE-2026-101794)
++ [CVE-2026-114953](https://nvd.nist.gov/vuln/detail/CVE-2026-114953)
++ [CVE-2026-114949](https://nvd.nist.gov/vuln/detail/CVE-2026-114949)
++ [CVE-2026-114952](https://nvd.nist.gov/vuln/detail/CVE-2026-114952)
++ [CVE-2026-114951](https://nvd.nist.gov/vuln/detail/CVE-2026-114951)
++ [CVE-2026-127428](https://nvd.nist.gov/vuln/detail/CVE-2026-127428)
 
 ### RDS Extended Support for RDS for MySQL version 5.7.44-RDS.20260902
 <a name="mysql-extended-support-releases-version-5.7.44-RDS.20260902"></a>

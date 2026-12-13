@@ -1,6 +1,7 @@
 
 
 # Restoring to a DB instance
+
 <a name="restore_snapshot"></a>
 
 This section shows how to restore to a DB instance. This page shows how to restore to an Amazon RDS DB instance from a DB snapshot.
@@ -187,6 +188,9 @@ When you restore an RDS for Microsoft SQL Server DB snapshot to a new instance, 
   + From Standard Edition to Enterprise Edition
   + From Web Edition to Standard Edition or Enterprise Edition
   + From Express Edition to Web Edition, Standard Edition, or Enterprise Edition
+
+**Note**  
+When you restore a snapshot, you can change the license model while keeping the same edition, between License Included or BYOM and Developer Edition (either direction). To restore to Developer Edition, you must have an active Developer Edition CEV for the snapshot's engine version in the same Region. To restore to BYOM, you must have a matching BYOM engine version (CEV) for the snapshot's engine version in the same Region.
 
 If you want to change from one edition to a new edition that isn't supported by restoring a snapshot, you can try using the native backup and restore feature. SQL Server verifies whether your database is compatible with the new edition based on what SQL Server features you have enabled on the database. For more information, see [Importing and exporting SQL Server databases using native backup and restore](SQLServer.Procedural.Importing.md).
 

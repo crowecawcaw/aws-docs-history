@@ -6,6 +6,8 @@ You can restore a DB instance to a specific point in time from a replicated back
 
 For general information on point-in-time recovery (PITR), see [Restoring a DB instance to a specified time for Amazon RDS](USER_PIT.md).
 
+If your DB instance has additional storage volumes, the restored DB instance has the same storage volume configuration as the source DB instance at the restore time. When you add or remove an additional storage volume on the source DB instance, point-in-time recovery is unavailable until the next backup completes. This blackout window also applies to the replicated backups, so you can't restore to a time within that window in the destination AWS Region. For more information, see [Additional storage volumes](CHAP_Storage.md#Welcome.AdditionalStorageVolumes).
+
 **Note**  
 Note the following DB engine restrictions when automated backups are replicated across AWS Regions:  
 On RDS for SQL Server, option groups aren't copied.

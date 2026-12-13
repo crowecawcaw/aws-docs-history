@@ -67,3 +67,6 @@ The following considerations apply when using Kerberos authentication with your 
   When you enable Kerberos authentication, your DB instance prioritizes AWS Managed Microsoft AD DNS servers over Amazon DNS resolvers. If your AWS Managed Microsoft AD DNS contains endpoint records for AWS services (such as Lambda VPC endpoints), your database may resolve these services to IP addresses in your Active Directory VPC rather than your database VPC. This configuration prevents successful connections from your DB instance to these AWS services.
 **Note**  
 This limitation applies only if you have AWS service VPC endpoints configured in your AWS Managed Microsoft AD VPC.
++ **The `gss_accept_delegation` parameter isn't required for authentication**
+
+  PostgreSQL 16 and higher versions include the `gss_accept_delegation` parameter, which is turned off by default. This parameter controls whether the server accepts Kerberos credentials that a client delegates to it, for example so that `postgres_fdw` or `dblink` can connect to another server as the authenticated user. You don't need to turn on this parameter for Kerberos authentication to your DB instance, including authentication of users from an on-premises Active Directory through a forest trust. Turn it on only if your applications rely on credential delegation.

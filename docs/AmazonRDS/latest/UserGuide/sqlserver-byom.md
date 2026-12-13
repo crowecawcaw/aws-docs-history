@@ -54,6 +54,16 @@ Amazon RDS manages all other database operations the same way it does for Licens
 | Engine version management | AWS manages all engine versions. You select which version to use. | You create a BYOM engine version for each target minor version, then you create or modify your instance to use it. The RTM file is reused across minor engine versions. | 
 | License compliance | AWS manages | You maintain compliance through License Mobility. AWS License Manager provides usage tracking. | 
 
+## Changing the license model
+<a name="sqlserver-byom.changing-license-model"></a>
+
+You can change a DB instance's license model in two ways:
++ **Modify an existing instance.** You can convert a License Included instance to BYOM. For more information, see [Converting a License Included instance to Bring Your Own Media](sqlserver-byom-upgrade.md#sqlserver-byom-upgrade.converting) section on the [Upgrading and converting BYOM DB instances](sqlserver-byom-upgrade.md) page.
++ **Restore from a snapshot.** When you restore a DB snapshot, you can choose a different license model for the restored DB instance. For more information, see [Microsoft SQL Server considerations](USER_RestoreFromSnapshot.md#USER_RestoreFromSnapshot.MSSQL) section on the [Restoring to a DB instance](USER_RestoreFromSnapshot.md) page.
+
+**Note**  
+You can't modify a BYOM instance to use License Included.
+
 ## Supported editions and major versions
 <a name="sqlserver-byom.supported-editions"></a>
 
@@ -128,7 +138,6 @@ There is no additional charge for AWS License Manager. For pricing information, 
 
 ## Current limitations
 <a name="sqlserver-byom.limitations"></a>
-+ **Major version upgrades** In-place major version upgrades are not supported. For example, you cannot upgrade a BYOM instance from SQL Server 2019 to SQL Server 2022 or SQL Server 2025 directly. To move to a newer major version, create a new BYOM DB instance with the target version and migrate your data using native backup and restore.
 + A BYOM engine version is specific to your AWS account and Region. Each account must create its own BYOM engine versions independently. Cross-account operations are currently not supported.
 + **Cross-region operations** BYOM engine versions are Region-specific. To perform cross-region operations, you must first create a BYOM engine version for the same engine version in the target Region. This applies to: 
   + Cross-region read replicas

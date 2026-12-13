@@ -38,7 +38,7 @@ When you choose an EFS file system over alternative data transfer solutions, you
 <a name="oracle-efs-integration.overview.requirements"></a>
 
 Make sure that you meet the following requirements:
-+ Your database must run database version 19.0.0.0.ru-2022-07.rur-2022-07.r1 or higher.
++ Amazon EFS integration is currently supported only for RDS for Oracle running Oracle Database 19c (version 19.0.0.0.ru-2022-07.rur-2022-07.r1 or later). It is not currently supported for Oracle Database 21c or 26ai.
 + Your DB instance and your EFS file system must be in the same AWS Region, VPC, and AWS account. RDS for Oracle doesn't support cross-account and cross-Region access for EFS.
 + Your VPC must have both **DNS Resolution** and **DNS Hostnames** enabled. For more information, see [DNS attributes in your VPC](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-dns.html#vpc-dns-support) in the *Amazon Virtual Private Cloud User Guide*.
 + If you use a DNS name in the `mount` command, make sure your VPC configured to use the DNS server provided by Amazon. Custom DNS servers aren't supported.

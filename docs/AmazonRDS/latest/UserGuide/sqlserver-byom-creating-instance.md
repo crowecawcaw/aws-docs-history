@@ -8,7 +8,7 @@ Create a BYOM DB instance by using the AWS Management Console, the [AWS CLI](htt
 
 To avoid this additional wait, you can pre-create the BYOM engine version from the Custom engine versions page. After the engine version is created, launching instances against it follows the same timeline as LI instances.
 
-**AWS CLI and AWS Tools for PowerShell** – When you use the AWS CLI or AWS Tools for PowerShell, you first create the BYOM engine version (the `CreateCustomDBEngineVersion` operation), and then create your DB instance (the `CreateDBInstance` operation). The same two steps apply when you upgrade a BYOM DB instance to a new minor version. First, create the target BYOM engine version and wait for it to reach `available` status. Then, modify the DB instance (the `ModifyDBInstance` operation).
+**AWS CLI and AWS Tools for PowerShell** – When you use the AWS CLI or AWS Tools for PowerShell, you first create the BYOM engine version (the `CreateCustomDBEngineVersion` operation), and then create your DB instance (the `CreateDBInstance` operation). The same two steps apply when you upgrade a BYOM DB instance to a new minor or major version. First, create the target BYOM engine version and wait for it to reach `available` status. Then, modify the DB instance (the `ModifyDBInstance` operation).
 
 ## Prerequisites
 <a name="sqlserver-byom-creating-instance.prerequisites"></a>

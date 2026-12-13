@@ -47,7 +47,7 @@ The following table lists the resources and their quotas per AWS Region.
 | Reserved DB instances | ap-south-1: 20<br />Each of the other supported Regions: 40 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/rds/quotas/L-78E853F4)  | The maximum number of reserved DB instances allowed in this account in the current AWS Region | 
 | Security groups | ap-south-1: 20<br />Each of the other supported Regions: 25 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/rds/quotas/L-732153D0)  | The maximum number of DB security groups | 
 | Subnets per DB subnet group | Each supported Region: 20 | No | The maximum number of subnets per DB subnet group | 
-| Total storage for all DB instances | Each supported Region: 100,000 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/rds/quotas/L-7ADDB58A)  | The maximum total storage (in GB) on EBS volumes for all Amazon RDS DB instances added together. This quota does not apply to Amazon Aurora, which has a maximum cluster volume of 128 TiB for each DB cluster. | 
+| Total storage for all DB instances | Each supported Region: 100,000 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/rds/quotas/L-7ADDB58A)  | The maximum total storage (in GB) on EBS volumes for all Amazon RDS DB instances added together. This quota does not apply to Amazon Aurora, which has a maximum cluster volume of up to 256 TiB for each DB cluster, depending on the engine version. | 
 
 **Note**  
 By default, you can have up to a total of 40 DB instances. RDS DB instances, Aurora DB instances, Amazon Neptune instances, and Amazon DocumentDB instances apply to this quota.  
@@ -64,6 +64,8 @@ Backups managed by AWS Backup are considered manual DB snapshots, but don't coun
 Note that the default quota for cross-Region automated backups is 20 for an AWS account, the default quota for the number of concurrent snapshot copy requests is 20 for each Region for an AWS account, and the default quota for the number of concurrent cross-Region read replica requests is 20 for each Region for an AWS account.
 
 Amazon RDS also limits the rate of API requests for each AWS account in each AWS Region. These limits are separate from the resource quotas in the table and don't appear in Service Quotas. If you exceed them, API requests fail with a `ThrottlingException` error and the message `Rate exceeded`. For the default limits and how to request an increase, see [Request throttling for the Amazon RDS API](rds-api-throttling.md).
+
+RDS Proxy endpoints, including the default endpoint of each proxy, are interface VPC endpoints in your VPC. They count toward the *Interface VPC endpoints per VPC* quota for your AWS account, which is a VPC quota rather than an Amazon RDS quota. For more information, see [Limitations for proxy endpoints](rds-proxy-endpoints.md#rds-proxy-endpoints-limits).
 
 ## Naming constraints in Amazon RDS
 <a name="RDS_Limits.Constraints"></a>
@@ -114,7 +116,7 @@ The following table shows information about the maximum database connections for
 | DB engine | Parameter | Allowed values | Default value | Description | 
 | --- | --- | --- | --- | --- | 
 | MariaDB | max\_connections | 1–100000 |  +  For MariaDB 10.5 and higher versions, the default is: <br />LEAST({DBInstanceClassMemory/25165760},12000) <br />The formula is effectively equivalent to MB/25. <br />If the default value calculation results in a value greater than 12,000, Amazon RDS sets the limit to 12,000. <br />+  For MariaDB version 10.4: <br />{DBInstanceClassMemory/12582880} <br />The formula is effectively equivalent to MB/12.   | Number of simultaneous client connections allowed | 
-| MySQL | max\_connections | 1–100000 | {DBInstanceClassMemory/12582880}<br />The formula is effectively equivalent to MB/12. | Number of simultaneous client connections allowed | 
+| MySQL | max\_connections | 1–100000 | {DBInstanceClassMemory/12582880}<br />The formula is effectively equivalent to MB/12.<br />If the default value calculation results in a value greater than 16,000, Amazon RDS sets the limit to 16,000. | Number of simultaneous client connections allowed | 
 | Oracle | processes | 80–20000 | LEAST({DBInstanceClassMemory/9868951}, 20000) | User processes | 
 | Oracle | sessions | 100–65535 | Not applicable | User and system sessions | 
 | PostgreSQL | max\_connections | 6–262143 | LEAST({DBInstanceClassMemory/9531392}, 5000) | Maximum number of concurrent connections | 

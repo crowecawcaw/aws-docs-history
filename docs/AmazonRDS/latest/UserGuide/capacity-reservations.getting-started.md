@@ -57,6 +57,7 @@ Keep in mind the following limitations:
 + A reservation covers one DB instance class and one engine, plus one license model for engines that offer more than one, across one or more Availability Zones. To reserve different combinations, create multiple reservations.
 + A reservation reserves the same capacity in each Availability Zone you specify, up to the number of Availability Zones in the Region. To place Multi-AZ DB instances, reserve capacity in at least two Availability Zones so that both the primary and the standby can be placed.
 + Reserved capacity applies to matching DB instances in the same account.
++ Capacity Reservations support only DB instances in a Amazon VPC whose instance tenancy attribute is `default`. You can't place a DB instance in a Amazon VPC with dedicated instance tenancy into a Capacity Reservation. Before you create a reservation, make sure that the DB instances you plan to place in it are in a Amazon VPC with default instance tenancy.
 + Capacity Reservations don't support Amazon RDS Custom DB instances (the `custom-oracle-*` and `custom-sqlserver-*` engines).
 + Future-dated reservations:
   + Can be scheduled between 5 and 120 days ahead of the current date.

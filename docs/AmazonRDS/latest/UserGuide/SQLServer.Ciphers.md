@@ -11,7 +11,7 @@ You can turn certain security protocols and ciphers on and off using DB paramete
 | rds.tls10 | default, enabled, disabled | TLS 1.0. | 
 | rds.tls11 | default, enabled, disabled | TLS 1.1. | 
 | rds.tls12 | default | TLS 1.2. You can't modify this value. | 
-| rds.fips | 0, 1 | When you set the parameter to 1, RDS forces the use of modules that are compliant with the Federal Information Processing Standard (FIPS) 140-2 standard.<br />For more information, see [Use SQL Server 2016 in FIPS 140-2-compliant mode](https://docs.microsoft.com/en-us/troubleshoot/sql/security/sql-2016-fips-140-2-compliant-mode) in the Microsoft documentation. | 
+| rds.fips | 0, 1 | When you set the parameter to 1, Amazon RDS forces the use of modules that are compliant with the Federal Information Processing Standard (FIPS) 140-2 standard.<br />For more information, see [Use SQL Server 2016 in FIPS 140-2-compliant mode](https://docs.microsoft.com/en-us/troubleshoot/sql/security/sql-2016-fips-140-2-compliant-mode) in the Microsoft documentation. | 
 | rds.rc4 | default, enabled, disabled | RC4 stream cipher. | 
 | rds.diffie-hellman | default, enabled, disabled | Diffie-Hellman key-exchange encryption. | 
 | rds.diffie-hellman-min-key-bit-length | default, 1024, 2048, 3072, 4096 | Minimum bit length for Diffie-Hellman keys. | 
@@ -20,7 +20,7 @@ You can turn certain security protocols and ciphers on and off using DB paramete
 
 **Note**  
 For minor engine versions after 16.00.4120.1, 15.00.4365.2, 14.00.3465.1, 13.00.6435.1, and 12.00.6449.1, the default setting for the DB parameters `rds.tls10`, `rds.tls11`, `rds.rc4`, `rds.curve25519`, and `rds.3des168` is *disabled*. Otherwise the default setting is *enabled*.  
-For minor engine versions after 16.00.4120.1, 15.00.4365.2, 14.00.3465.1, 13.00.6435.1, and 12.00.6449.1, the default setting for `rds.diffie-hellman-min-key-bit-length`is 3072. Otherwise the default setting is 2048.
+For minor engine versions after 16.00.4120.1, 15.00.4365.2, 14.00.3465.1, 13.00.6435.1, and 12.00.6449.1, the default setting for `rds.diffie-hellman-min-key-bit-length` is 3072. Otherwise the default setting is 2048.
 
 Use the following process to configure the security protocols and ciphers:
 
@@ -32,15 +32,17 @@ Use the following process to configure the security protocols and ciphers:
 
 For more information on DB parameter groups, see [Parameter groups for Amazon RDS](USER_WorkingWithParamGroups.md).
 
+Configure the security protocols and ciphers by using the AWS Management Console, the [AWS CLI](https://aws.amazon.com/cli/), [AWS Tools for PowerShell](https://aws.amazon.com/powershell/), or the [Amazon RDS API](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/Welcome.html). The AWS CLI and AWS Tools for PowerShell come preinstalled in [AWS CloudShell](https://aws.amazon.com/cloudshell/).
+
 ## Creating the security-related parameter group
 <a name="CreateParamGroup.Ciphers"></a>
 
 Create a parameter group for your security-related parameters that corresponds to the SQL Server edition and version of your DB instance.
 
+The following procedures create a parameter group for SQL Server Standard Edition 2022.
+
 ### Console
 <a name="CreateParamGroup.Ciphers.Console"></a>
-
-The following procedure creates a parameter group for SQL Server Standard Edition 2016.
 
 **To create the parameter group**
 
@@ -52,39 +54,40 @@ The following procedure creates a parameter group for SQL Server Standard Editio
 
 1. In the **Create parameter group** pane, do the following:
 
-   1. For **Parameter group family**, choose **sqlserver-se-13.0**.
-
-   1. For **Group name**, enter an identifier for the parameter group, such as **sqlserver-ciphers-se-13**.
+   1. For **Parameter group name**, enter an identifier for the parameter group, such as **sqlserver-ciphers-se-16**.
 
    1. For **Description**, enter **Parameter group for security protocols and ciphers**.
 
+   1. For **Engine type**, choose **SQL Server Standard Edition**.
+
+   1. For **Parameter group family**, choose **sqlserver-se-16.0**.
+
 1. Choose **Create**.
 
-### CLI
+### AWS CLI
 <a name="CreateParamGroup.Ciphers.CLI"></a>
 
-The following procedure creates a parameter group for SQL Server Standard Edition 2016.
+**To create the parameter group**
++ Use the [create-db-parameter-group](https://docs.aws.amazon.com/cli/latest/reference/rds/create-db-parameter-group.html) command.
+
+  ```bash
+  aws rds create-db-parameter-group \
+      --db-parameter-group-name {{sqlserver-ciphers-se-16}} \
+      --db-parameter-group-family "sqlserver-se-16.0" \
+      --description "{{Parameter group for security protocols and ciphers}}"
+  ```
+
+### PowerShell
+<a name="CreateParamGroup.Ciphers.PS"></a>
 
 **To create the parameter group**
-+ Run one of the following commands.  
-**Example**  
++ Use the [New-RDSDBParameterGroup](https://docs.aws.amazon.com/powershell/latest/reference/items/New-RDSDBParameterGroup.html) cmdlet.
 
-  For Linux, macOS, or Unix:
-
-  ```
-  aws rds create-db-parameter-group \
-      --db-parameter-group-name {{sqlserver-ciphers-se-13}} \
-      --db-parameter-group-family "{{sqlserver-se-13.0}}" \
-      --description "{{Parameter group for security protocols and ciphers}}"
-  ```
-
-  For Windows:
-
-  ```
-  aws rds create-db-parameter-group ^
-      --db-parameter-group-name {{sqlserver-ciphers-se-13}} ^
-      --db-parameter-group-family "{{sqlserver-se-13.0}}" ^
-      --description "{{Parameter group for security protocols and ciphers}}"
+  ```powershell
+  New-RDSDBParameterGroup `
+      -DBParameterGroupName {{sqlserver-ciphers-se-16}} `
+      -DBParameterGroupFamily "sqlserver-se-16.0" `
+      -Description "{{Parameter group for security protocols and ciphers}}"
   ```
 
 ## Modifying security-related parameters
@@ -92,10 +95,10 @@ The following procedure creates a parameter group for SQL Server Standard Editio
 
 Modify the security-related parameters in the parameter group that corresponds to the SQL Server edition and version of your DB instance.
 
+The following procedures modify the parameter group that you created for SQL Server Standard Edition 2022. This example turns on FIPS 140-2 mode.
+
 ### Console
 <a name="ModifyParams.Ciphers.Console"></a>
-
-The following procedure modifies the parameter group that you created for SQL Server Standard Edition 2016. This example turns off TLS version 1.0.
 
 **To modify the parameter group**
 
@@ -103,116 +106,116 @@ The following procedure modifies the parameter group that you created for SQL Se
 
 1. In the navigation pane, choose **Parameter groups**.
 
-1. Choose the parameter group, such as **sqlserver-ciphers-se-13**.
+1. Choose the parameter group, such as **sqlserver-ciphers-se-16**.
 
-1. Under **Parameters**, filter the parameter list for **rds**.
+1. Choose **Edit**.
 
-1. Choose **Edit parameters**.
+1. Under **Modifiable parameters**, filter the parameter list for **rds**.
 
-1. Choose **rds.tls10**.
+1. Select **rds.fips**, and then choose **1**.
 
-1. For **Values**, choose **disabled**.
+1. Choose **Save Changes**.
 
-1. Choose **Save changes**.
-
-### CLI
+### AWS CLI
 <a name="ModifyParams.Ciphers.CLI"></a>
 
-The following procedure modifies the parameter group that you created for SQL Server Standard Edition 2016. This example turns off TLS version 1.0.
+**To modify the parameter group**
++ Use the [modify-db-parameter-group](https://docs.aws.amazon.com/cli/latest/reference/rds/modify-db-parameter-group.html) command.
+
+  ```bash
+  aws rds modify-db-parameter-group \
+      --db-parameter-group-name {{sqlserver-ciphers-se-16}} \
+      --parameters "ParameterName='rds.fips',ParameterValue='1',ApplyMethod=pending-reboot"
+  ```
+
+### PowerShell
+<a name="ModifyParams.Ciphers.PS"></a>
 
 **To modify the parameter group**
-+ Run one of the following commands.  
-**Example**  
++ Use the [Edit-RDSDBParameterGroup](https://docs.aws.amazon.com/powershell/latest/reference/items/Edit-RDSDBParameterGroup.html) cmdlet.
 
-  For Linux, macOS, or Unix:
-
-  ```
-  aws rds modify-db-parameter-group \
-      --db-parameter-group-name {{sqlserver-ciphers-se-13}} \
-      --parameters "ParameterName='{{rds.tls10}}',ParameterValue='{{disabled}}',ApplyMethod=pending-reboot"
-  ```
-
-  For Windows:
-
-  ```
-  aws rds modify-db-parameter-group ^
-      --db-parameter-group-name {{sqlserver-ciphers-se-13}} ^
-      --parameters "ParameterName='{{rds.tls10}}',ParameterValue='{{disabled}}',ApplyMethod=pending-reboot"
+  ```powershell
+  Edit-RDSDBParameterGroup `
+      -DBParameterGroupName {{sqlserver-ciphers-se-16}} `
+      -Parameter @{ParameterName='rds.fips';ParameterValue='1';ApplyMethod='pending-reboot'}
   ```
 
 ## Associating the security-related parameter group with your DB instance
 <a name="AssocParamGroup.Ciphers"></a>
 
-To associate the parameter group with your DB instance, use the AWS Management Console or the AWS CLI.
+You can associate the parameter group with a new or existing DB instance by using the AWS Management Console, the AWS CLI, or AWS Tools for PowerShell.
 
 ### Console
 <a name="AssocParamGroup.Ciphers.Console"></a>
 
-You can associate the parameter group with a new or existing DB instance:
+Do one of the following:
 + For a new DB instance, associate it when you launch the instance. For more information, see [Creating an Amazon RDS DB instance](USER_CreateDBInstance.md).
 + For an existing DB instance, associate it by modifying the instance. For more information, see [Modifying an Amazon RDS DB instance](Overview.DBInstance.Modifying.md).
 
-### CLI
+### AWS CLI
 <a name="AssocParamGroup.Ciphers.CLI"></a>
 
-You can associate the parameter group with a new or existing DB instance.
-
 **To create a DB instance with the parameter group**
-+ Specify the same DB engine type and major version as you used when creating the parameter group.  
-**Example**  
++ Specify the same DB engine type and major version as you used when creating the parameter group. Use the [create-db-instance](https://docs.aws.amazon.com/cli/latest/reference/rds/create-db-instance.html) command.
 
-  For Linux, macOS, or Unix:
-
-  ```
+  ```bash
   aws rds create-db-instance \
       --db-instance-identifier {{mydbinstance}} \
-      --db-instance-class {{db.m5.2xlarge}} \
-      --engine {{sqlserver-se}} \
-      --engine-version {{13.00.5426.0.v1}} \
+      --db-instance-class db.m8i.2xlarge \
+      --engine sqlserver-se \
+      --engine-version 16.00.4120.1.v1 \
       --allocated-storage {{100}} \
-      --master-user-password {{secret123}} \
       --master-username {{admin}} \
-      --storage-type {{gp2}} \
-      --license-model {{li}} \
-      --db-parameter-group-name {{sqlserver-ciphers-se-13}}
+      --manage-master-user-password \
+      --storage-type gp3 \
+      --license-model license-included \
+      --db-parameter-group-name {{sqlserver-ciphers-se-16}}
   ```
 
-  For Windows:
+  This example uses `--manage-master-user-password` to store the master user password in AWS Secrets Manager. For more information, see [Password management with Amazon RDS and AWS Secrets Manager](rds-secrets-manager.md).
 
-  ```
-  aws rds create-db-instance ^
-      --db-instance-identifier {{mydbinstance}} ^
-      --db-instance-class {{db.m5.2xlarge}} ^
-      --engine {{sqlserver-se}} ^
-      --engine-version {{13.00.5426.0.v1}} ^
-      --allocated-storage {{100}} ^
-      --master-user-password {{secret123}} ^
-      --master-username {{admin}} ^
-      --storage-type {{gp2}} ^
-      --license-model {{li}} ^
-      --db-parameter-group-name {{sqlserver-ciphers-se-13}}
-  ```
-**Note**  
-Specify a password other than the prompt shown here as a security best practice.
+  To set your own password instead, replace `--manage-master-user-password` with `--master-user-password {{password}}`.
 
 **To modify a DB instance and associate the parameter group**
-+ Run one of the following commands.  
-**Example**  
++ Use the [modify-db-instance](https://docs.aws.amazon.com/cli/latest/reference/rds/modify-db-instance.html) command.
 
-  For Linux, macOS, or Unix:
-
-  ```
+  ```bash
   aws rds modify-db-instance \
       --db-instance-identifier {{mydbinstance}} \
-      --db-parameter-group-name {{sqlserver-ciphers-se-13}} \
+      --db-parameter-group-name {{sqlserver-ciphers-se-16}} \
       --apply-immediately
   ```
 
-  For Windows:
+### PowerShell
+<a name="AssocParamGroup.Ciphers.PS"></a>
 
+**To create a DB instance with the parameter group**
++ Specify the same DB engine type and major version as you used when creating the parameter group. Use the [New-RDSDBInstance](https://docs.aws.amazon.com/powershell/latest/reference/items/New-RDSDBInstance.html) cmdlet.
+
+  ```powershell
+  New-RDSDBInstance `
+      -DBInstanceIdentifier {{mydbinstance}} `
+      -DBInstanceClass db.m8i.2xlarge `
+      -Engine sqlserver-se `
+      -EngineVersion 16.00.4120.1.v1 `
+      -AllocatedStorage {{100}} `
+      -MasterUsername {{admin}} `
+      -ManageMasterUserPassword $true `
+      -StorageType gp3 `
+      -LicenseModel license-included `
+      -DBParameterGroupName {{sqlserver-ciphers-se-16}}
   ```
-  aws rds modify-db-instance ^
-      --db-instance-identifier {{mydbinstance}} ^
-      --db-parameter-group-name {{sqlserver-ciphers-se-13}} ^
-      --apply-immediately
+
+  This example uses `-ManageMasterUserPassword $true` to store the master user password in AWS Secrets Manager. For more information, see [Password management with Amazon RDS and AWS Secrets Manager](rds-secrets-manager.md).
+
+  To set your own password instead, replace `-ManageMasterUserPassword $true` with `-MasterUserPassword {{password}}`.
+
+**To modify a DB instance and associate the parameter group**
++ Use the [Edit-RDSDBInstance](https://docs.aws.amazon.com/powershell/latest/reference/items/Edit-RDSDBInstance.html) cmdlet.
+
+  ```powershell
+  Edit-RDSDBInstance `
+      -DBInstanceIdentifier {{mydbinstance}} `
+      -DBParameterGroupName {{sqlserver-ciphers-se-16}} `
+      -ApplyImmediately $true
   ```

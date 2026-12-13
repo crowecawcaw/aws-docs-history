@@ -10,7 +10,9 @@ You can set up replication based on global transaction identifiers (GTIDs) from 
 **Note**  
 The permissions required to start replication on a MariaDB DB instance are restricted and not available to your Amazon RDS master user. Because of this, you must use the Amazon RDS [mysql.rds\_set\_external\_master\_gtid](mysql_rds_set_external_master_gtid.md) and [mysql.rds\_start\_replication](mysql-stored-proc-replicating.md#mysql_rds_start_replication) commands to set up replication between your live database and your RDS for MariaDB database. 
 
-To start replication between an external source instance and a MariaDB DB instance on Amazon RDS, use the following procedure. <a name="MariaDB.Procedural.Importing.External.Repl.Procedure"></a>
+To start replication between an external source instance and a MariaDB DB instance on Amazon RDS, use the following procedure. 
+
+<a name="MariaDB.Procedural.Importing.External.Repl.Procedure"></a>
 
 **To start replication**
 

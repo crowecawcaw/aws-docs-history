@@ -10,7 +10,7 @@ The pgAudit extension redacts sensitive data such as cleartext passwords from th
 
 You can configure auditing on your database instances with a great degree of specificity. You can audit all databases and all users. Or, you can choose to audit only certain databases, users, and other objects. You can also explicitly exclude certain users and databases from being audited. For more information, see [Excluding users or databases from audit logging](Appendix.PostgreSQL.CommonDBATasks.pgaudit.exclude-user-db.md). 
 
-Given the amount of detail that can be captured, we recommend that if you do use pgAudit, you monitor your storage consumption. 
+Given the amount of detail that can be captured, we recommend that if you do use pgAudit, you monitor your storage consumption. As your workload and number of connections increase, auditing adds performance overhead to the database. We recommend that you test workload and connection changes when using pgAudit to avoid unexpected impact to your production environment. 
 
 The pgAudit extension is supported on all available RDS for PostgreSQL versions. For a list of pgAudit versions supported by available RDS for PostgreSQL versions, see [Extension versions for Amazon RDS for PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-extensions.html) in the *Amazon RDS for PostgreSQL Release Notes.* 
 

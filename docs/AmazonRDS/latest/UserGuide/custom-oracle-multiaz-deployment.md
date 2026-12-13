@@ -8,7 +8,9 @@ End of support notice: On March 31, 2027, AWS will end support for Amazon RDS Cu
 Automate your RDS Custom for Oracle deployment using the provided AWS CloudFormation template. Complete the following prerequisites before deploying the resources.
 
 ## Prerequisites
-<a name="custom-oracle-prerequisites"></a><a name="custom-oracle-required-files"></a>
+<a name="custom-oracle-prerequisites"></a>
+
+<a name="custom-oracle-required-files"></a>
 
 **Download required Oracle files**
 

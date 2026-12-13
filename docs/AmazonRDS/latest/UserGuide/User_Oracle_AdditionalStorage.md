@@ -60,9 +60,7 @@ When using additional storage volumes with replicas:
 The following limitations apply to using additional storage volumes with RDS for Oracle:
 + You can’t add a storage volume to the instance types with less than 64GiB memory because they don’t have sufficient memory to support large storage volumes.
 + The minimum storage size is 200GiB for additional storage volumes. The primary storage volume of your DB instance should be equal to or larger than 200GiB to attach additional storage volumes. The maximum storage size for your DB instance is 256 TiB total across all volumes.
-+ The following capabilities aren’t supported for DB instances with additional storage volumes:
-  + Cross-region automated backups
-  + Public snapshots
++ Public snapshots aren't supported for DB instances with additional storage volumes.
 + You can't delete the primary storage volume (`rdsdbdata`), but you can delete other additional storage volumes as long as they're empty.
 + You can't store the online redo logs, archived redo logs, and control files in additional storage volumes. These files can only be stored in the primary storage volume (`rdsdbdata`).
 

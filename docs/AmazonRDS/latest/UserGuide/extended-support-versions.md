@@ -4,6 +4,9 @@
 
 RDS Extended Support is only available for major versions. It isn't available for minor versions.
 
+**Important**  
+Each minor engine version has its own support dates. When the minor version that you run reaches the end of its support, Amazon RDS upgrades your DB instance to a supported minor version of the same major version. This upgrade occurs even if automatic minor version upgrade is turned off for your DB instance.
+
 RDS Extended Support is available for RDS for MySQL and for RDS for PostgreSQL. For more information, see [Major versions](MySQL.Concepts.VersionMgmt.md#MySQL.Concepts.VersionMgmt.ReleaseCalendar) and [Release calendar for Amazon RDS for PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html) in the *Amazon RDS for PostgreSQL Release Notes*.
 
 You can also view information about support dates for engine versions by using the AWS CLI or the RDS API. For more information, see [Viewing support dates for engine versions in Amazon RDS Extended Support](extended-support-viewing-support-dates.md).
