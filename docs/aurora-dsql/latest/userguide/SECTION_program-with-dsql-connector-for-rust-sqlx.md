@@ -6,12 +6,12 @@ The [Aurora DSQL Connector for Rust](https://github.com/awslabs/aurora-dsql-conn
 
 The connector handles token generation, SSL configuration, and connection management so you can focus on your application logic.
 
-## About the connector
+## Connector overview
 <a name="SECTION_program-with-dsql-connector-for-rust-sqlx-about"></a>
 
 The Aurora DSQL Connector for Rust adds an authentication layer on top of SQLx that handles IAM token generation, allowing you to connect to Aurora DSQL without changing your existing SQLx workflows.
 
-### What is Aurora DSQL authentication?
+### Aurora DSQL authentication
 <a name="SECTION_program-with-dsql-connector-for-rust-sqlx-authentication"></a>
 
 In Aurora DSQL, **authentication** involves:

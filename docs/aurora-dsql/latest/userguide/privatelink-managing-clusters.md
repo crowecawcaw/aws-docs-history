@@ -196,7 +196,9 @@ System.out.println("Service Name: " + serviceName);
 
 ------
 
-The service identifier is cluster-specific. Different clusters can return different identifiers, even in the same AWS Region or account. Always use the service name returned for the cluster that you want to connect to.<a name="create-vpc-endpoint"></a>
+The service identifier is cluster-specific. Different clusters can return different identifiers, even in the same AWS Region or account. Always use the service name returned for the cluster that you want to connect to.
+
+<a name="create-vpc-endpoint"></a>
 
 **Step 2: Create the Amazon VPC endpoint**
 
@@ -315,7 +317,9 @@ String vpcEndpointId = response.vpcEndpoint().vpcEndpointId();
 System.out.println("VPC Endpoint created with ID: " + vpcEndpointId);
 ```
 
-------<a name="additional-setup-for-peering"></a>
+------
+
+<a name="additional-setup-for-peering"></a>
 
 **Additional setup when connecting via Direct Connect or Amazon VPC peering**
 

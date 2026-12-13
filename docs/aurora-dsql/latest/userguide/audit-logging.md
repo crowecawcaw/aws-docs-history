@@ -37,7 +37,7 @@ In a multi-Region cluster, all clusters in the cluster group share the same audi
 ## Audit logging for restored clusters
 <a name="audit-logging-restored-clusters"></a>
 
-When you restore a backup to a new cluster, the new cluster has the audit settings of the backup, but not its audit log delivery. Set up delivery for the restored cluster. Until you do, audit records aren't generated for the restored cluster. The `AuditLogDeliveryNotConfigured` metric counts the affected transactions. For more information about restoring clusters, see [Restoring your backups](backup-aurora-dsql.md#restore-operations).
+When you restore a backup to a new cluster, the new cluster has the audit settings of the backup, but not its audit log delivery. Set up delivery for the restored cluster. Until you do, audit records aren't generated for the restored cluster. The `AuditLogDeliveryNotConfigured` metric counts the affected transactions. For more information about restoring clusters, see [Restoring your backups](aws-backup.md#restore-operations).
 
 ## Pricing
 <a name="audit-logging-pricing"></a>

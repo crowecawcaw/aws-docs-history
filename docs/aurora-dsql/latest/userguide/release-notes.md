@@ -7,6 +7,19 @@ This page describes new features, service launches, and important updates for Au
 ## 2026
 <a name="release-notes-2026"></a>
 
+### December 2026
+<a name="release-notes-2026-12"></a>
+
+December 10, 2026  
+🌍 *Region Expansion* — **Multi-Region clusters in two additional Regions** — You can use multi-Region clusters in the following additional AWS Regions: Asia Pacific (Melbourne) and Asia Pacific (Sydney). Either Region can serve as a peer or witness Region with any other Region that supports multi-Region clusters. For more information about supported Regions, see [Multi-Region cluster availability for Aurora DSQL](what-is-aurora-dsql.html#aurora-dsql-multi-region-availability).
+
+December 10, 2026  
+✨ *Feature* — **Point-in-time recovery** — Aurora DSQL now supports point-in-time recovery (PITR). You can restore a cluster to a new cluster as it was at any point in time within its recovery window, up to 35 days. You can also restore a deleted cluster until its recoverable-until time. Use it to recover from accidental write or delete operations, such as a bad deployment or an accidental `DROP TABLE`.  
+Point-in-time recovery is off by default. For more information about point-in-time recovery, see [Point-in-time recovery for Amazon Aurora DSQL](point-in-time-recovery.html).
+
+December 9, 2026  
+🔌 *Developer Tools* — **AWS CloudFormation support for CDC streams** — You can now create and manage Aurora DSQL CDC streams with the `AWS::DSQL::Stream` CloudFormation resource. For more information, see [Configuring Aurora DSQL CDC streams using AWS CloudFormation](cdc-setup-cfn.html).
+
 ### November 2026
 <a name="release-notes-2026-11"></a>
 

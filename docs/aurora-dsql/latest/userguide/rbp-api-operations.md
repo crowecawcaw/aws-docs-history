@@ -74,9 +74,9 @@ The *Supports RBP* column indicates whether the API operation is subject to reso
 
 | API Operation | Description | Supports RBP | 
 | --- | --- | --- | 
-| [GetBackupJob](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/backup-aurora-dsql.html) | Retrieves information about a backup job | No | 
-| [GetRestoreJob](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/backup-aurora-dsql.html) | Retrieves information about a restore job | No | 
-| [StartBackupJob](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/backup-aurora-dsql.html) | Starts a backup job for a cluster | Yes | 
-| [StartRestoreJob](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/backup-aurora-dsql.html) | Starts a restore job from a backup | No | 
-| [StopBackupJob](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/backup-aurora-dsql.html) | Stops a running backup job | No | 
-| [StopRestoreJob](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/backup-aurora-dsql.html) | Stops a running restore job | No | 
+| [GetBackupJob](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/aws-backup.html) | Retrieves information about a backup job | No | 
+| [GetRestoreJob](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/aws-backup.html) | Retrieves information about a restore job | No | 
+| [StartBackupJob](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/aws-backup.html) | Starts a backup job for a cluster | Yes | 
+| [StartRestoreJob](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/aws-backup.html) | Starts a restore job from a backup | No | 
+| [StopBackupJob](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/aws-backup.html) | Stops a running backup job | No | 
+| [StopRestoreJob](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/aws-backup.html) | Stops a running restore job | No | 

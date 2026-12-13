@@ -25,12 +25,40 @@ Choose the setup path for your AI tool:
 + [Codex plugin](#codex-plugin)
 + [Cursor plugin](#cursor-plugin)
 + [Kiro Power](#kiro-power)
-+ [Other AI tools: Standalone skill](#other-ai-tools)<a name="claude-skill"></a><a name="claude-skill.title"></a>
++ [Other AI tools: Standalone skill](#other-ai-tools)
+
+<a name="claude-skill"></a>
+
+<a name="claude-skill.title"></a>
 
 ## Claude Code plugin
 <a name="claude-code-plugin"></a>
 
-Install the `databases-on-aws` plugin in Claude Code.<a name="claude-skill-direct-setup"></a><a name="claude-skill-direct-setup.title"></a><a name="claude-skill-prerequisites"></a><a name="claude-skill-prerequisites.title"></a><a name="claude-skill-setup"></a><a name="claude-skill-setup.title"></a><a name="claude-skill-updating"></a><a name="claude-skill-updating.title"></a><a name="claude-skill-directory-structure"></a><a name="claude-skill-directory-structure.title"></a><a name="claude-skill-simple-setup"></a><a name="claude-skill-simple-setup.title"></a>
+Install the `databases-on-aws` plugin in Claude Code.
+
+<a name="claude-skill-direct-setup"></a>
+
+<a name="claude-skill-direct-setup.title"></a>
+
+<a name="claude-skill-prerequisites"></a>
+
+<a name="claude-skill-prerequisites.title"></a>
+
+<a name="claude-skill-setup"></a>
+
+<a name="claude-skill-setup.title"></a>
+
+<a name="claude-skill-updating"></a>
+
+<a name="claude-skill-updating.title"></a>
+
+<a name="claude-skill-directory-structure"></a>
+
+<a name="claude-skill-directory-structure.title"></a>
+
+<a name="claude-skill-simple-setup"></a>
+
+<a name="claude-skill-simple-setup.title"></a>
 
 ### Setup
 <a name="claude-code-plugin-setup"></a>
@@ -42,7 +70,15 @@ Run these commands in Claude Code to add the marketplace and install the plugin:
 /plugin install databases-on-aws@agent-plugins-for-aws
 ```
 
- For more information, see [Claude Code](https://github.com/awslabs/agent-plugins/blob/main/README.md#claude-code) in *Agent Plugins for AWS* on the GitHub website. <a name="codex-skill"></a><a name="codex-skill.title"></a><a name="codex-skill-setup"></a><a name="codex-skill-setup.title"></a>
+ For more information, see [Claude Code](https://github.com/awslabs/agent-plugins/blob/main/README.md#claude-code) in *Agent Plugins for AWS* on the GitHub website. 
+
+<a name="codex-skill"></a>
+
+<a name="codex-skill.title"></a>
+
+<a name="codex-skill-setup"></a>
+
+<a name="codex-skill-setup.title"></a>
 
 ## Codex plugin
 <a name="codex-plugin"></a>
@@ -82,12 +118,28 @@ Use the Aurora DSQL power for guidance and MCP tools in the Kiro IDE.
 
 1. Choose **Try power** for guided MCP server setup, or open a new Kiro chat and describe an Aurora DSQL task.
 
-1. (Optional) To connect to an existing cluster, add your cluster details to the power's MCP configuration. Test the connection. For more information, see [AWS Labs Aurora DSQL MCP Server](SECTION_aurora-dsql-mcp-server.md).<a name="gemini-skill"></a><a name="gemini-skill.title"></a><a name="other-skill"></a><a name="other-skill.title"></a>
+1. (Optional) To connect to an existing cluster, add your cluster details to the power's MCP configuration. Test the connection. For more information, see [AWS Labs Aurora DSQL MCP Server](SECTION_aurora-dsql-mcp-server.md).
+
+<a name="gemini-skill"></a>
+
+<a name="gemini-skill.title"></a>
+
+<a name="other-skill"></a>
+
+<a name="other-skill.title"></a>
 
 ## Other AI tools: Standalone skill
 <a name="other-ai-tools"></a>
 
- Use the Skills CLI to install the `dsql` skill in other supported AI tools. You can also choose this path when you want only the skill. It installs instructions and reference files, without the plugin's MCP servers or hooks. To set up database tools, see [AWS Labs Aurora DSQL MCP Server](SECTION_aurora-dsql-mcp-server.md). <a name="gemini-skill-setup"></a><a name="gemini-skill-setup.title"></a><a name="other-skill-setup"></a><a name="other-skill-setup.title"></a>
+ Use the Skills CLI to install the `dsql` skill in other supported AI tools. You can also choose this path when you want only the skill. It installs instructions and reference files, without the plugin's MCP servers or hooks. To set up database tools, see [AWS Labs Aurora DSQL MCP Server](SECTION_aurora-dsql-mcp-server.md). 
+
+<a name="gemini-skill-setup"></a>
+
+<a name="gemini-skill-setup.title"></a>
+
+<a name="other-skill-setup"></a>
+
+<a name="other-skill-setup.title"></a>
 
 ### Skills CLI
 <a name="skills-cli"></a>

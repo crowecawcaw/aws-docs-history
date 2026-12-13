@@ -6,12 +6,12 @@ The [Aurora DSQL Connector for Ruby](https://github.com/awslabs/aurora-dsql-conn
 
 The connector handles token generation, SSL configuration, and connection pooling so you can focus on your application logic.
 
-## About the connector
+## Connector overview
 <a name="SECTION_program-with-dsql-connector-for-ruby-pg-about"></a>
 
 Amazon Aurora DSQL requires IAM authentication with time-limited tokens that existing Ruby PostgreSQL drivers do not natively support. The Aurora DSQL Connector for Ruby adds an authentication layer on top of the pg gem that handles IAM token generation, allowing you to connect to Aurora DSQL without changing your existing pg workflows.
 
-### What is Aurora DSQL authentication?
+### Aurora DSQL authentication
 <a name="SECTION_program-with-dsql-connector-for-ruby-pg-authentication"></a>
 
 In Aurora DSQL, **authentication** involves:

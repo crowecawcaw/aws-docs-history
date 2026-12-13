@@ -2,21 +2,28 @@
 
 # Aurora DSQL adapter for Django
 
-The Amazon Aurora DSQL adapter for Django (`aurora-dsql-django`) integrates Django object-relational mapping (ORM) with Aurora DSQL. It handles IAM authentication, Secure Sockets Layer (SSL) configuration, DDL generation differences (async indexes, identity/sequence columns), and connection management, so you can use the full Django ORM against a distributed Aurora DSQL cluster with minimal configuration. For more information, see the [Aurora DSQL adapter for Django](https://github.com/awslabs/aurora-dsql-orms/tree/main/python/django) and the [Django pet clinic example application](https://github.com/awslabs/aurora-dsql-orms/tree/main/python/django/examples/pet-clinic-app) on the GitHub website.
+The Amazon Aurora DSQL adapter for Django (`aurora-dsql-django`) integrates Django object-relational mapping (ORM) with Aurora DSQL. It handles AWS Identity and Access Management (IAM) authentication, SSL configuration, data definition language (DDL) generation differences (async indexes, identity or sequence columns), and connection management. You can use the full Django ORM against a distributed Aurora DSQL cluster with minimal configuration. For more information, see the [Aurora DSQL adapter for Django](https://github.com/awslabs/aurora-dsql-orms/tree/main/python/django) and the [Django pet clinic example application](https://github.com/awslabs/aurora-dsql-orms/tree/main/python/django/examples/pet-clinic-app) on the GitHub website.
 
-## About the adapter
+**Topics**
++ [Adapter overview](#SECTION_program-with-dsql-adapter-for-django-about-the-adapter)
++ [Getting started with the Aurora DSQL adapter for Django](#SECTION_program-with-dsql-adapter-for-django-getting-started)
++ [OCC retry pattern](#SECTION_program-with-dsql-adapter-for-django-occ-retry-pattern)
++ [`settings.py` checklist for Aurora DSQL](#SECTION_program-with-dsql-adapter-for-django-settings-py-checklist-for-aurora-dsql)
++ [Adapter features reference](#SECTION_program-with-dsql-adapter-for-django-adapter-features-reference)
+
+## Adapter overview
 <a name="SECTION_program-with-dsql-adapter-for-django-about-the-adapter"></a>
 
-Amazon Aurora DSQL is a serverless, distributed relational database service optimized for transactional workloads. Aurora DSQL has specific requirements, including IAM-based authentication and asynchronous index creation. Aurora DSQL supports foreign key constraints enforced through optimistic concurrency control (OCC): foreign key (FK) conflicts raise a serialization error that your application can retry. As of v0.7.0, the Django adapter enables `supports_foreign_keys = True` and emits `REFERENCES` constraints in migrations and DDL.
+Amazon Aurora DSQL is a serverless, distributed relational database service optimized for transactional workloads. Aurora DSQL has specific requirements, including IAM authentication and asynchronous index creation. Aurora DSQL supports foreign key constraints enforced through optimistic concurrency control (OCC): foreign key (FK) conflicts raise a serialization error that your application can retry. As of v0.7.0, the Django adapter enables `supports_foreign_keys = True` and emits `REFERENCES` constraints in migrations and DDL.
 
 With the Aurora DSQL adapter for Django, you can use the full Django ORM against Aurora DSQL without manually accounting for its behavioral differences. The adapter addresses these requirements by customizing the Django database backend.
 
-### What is Aurora DSQL authentication?
+### Aurora DSQL authentication
 <a name="SECTION_program-with-dsql-adapter-for-django-what-is-aurora-dsql-authentication"></a>
 
 In Aurora DSQL, authentication involves:
-+ **IAM authentication:** All connections use IAM-based authentication with time-limited tokens.
-+ **Token generation:** The connector generates authentication tokens from your AWS credentials. Tokens have configurable lifetimes.
++ **IAM authentication** – All connections use IAM authentication with time-limited tokens.
++ **Token generation** – The connector generates authentication tokens from your AWS credentials. Tokens have configurable lifetimes.
 
 The Aurora DSQL adapter for Django automatically generates IAM authentication tokens when establishing connections, using the `aurora-dsql-python-connector`.
 
@@ -33,75 +40,98 @@ The adapter provides the following features:
 + **OCC error handling** – Surfaces `OC000` (data conflict) and `OC001` (schema conflict) so that your application can retry.
 + **Django compatibility** – Works with Django 4.2 long-term support (LTS), 5.0, 5.1, and 5.2 LTS.
 
-## Prerequisites
+## Getting started with the Aurora DSQL adapter for Django
+<a name="SECTION_program-with-dsql-adapter-for-django-getting-started"></a>
+
+This guide covers the prerequisites, installation, configuration, model definitions, and migrations that you need to connect to Aurora DSQL and build a working Django application.
+
+### Prerequisites
 <a name="SECTION_program-with-dsql-adapter-for-django-prerequisites"></a>
 
 Before you use the adapter, make sure that you have the following:
-+ Python 3.10 or higher
-+ Django 4.2 or higher
++ Python 3.10 or later
++ Django 4.2 or later
 + `psycopg` (v3) or `psycopg2`
 + AWS credentials with `dsql:DbConnectAdmin` permission (admin) or `dsql:DbConnect` (non-admin)
 
-## Installation
+### Installing the adapter
 <a name="SECTION_program-with-dsql-adapter-for-django-installation"></a>
 
-Use Python 3.10 or newer. Install the adapter, the Python connector, and the recommended psycopg v3 driver in the same environment:
+Install the adapter in the same environment as the Python connector and a PostgreSQL driver, using Python 3.10 or later. Use the procedure for your driver; psycopg (v3) is recommended.
 
-```bash
-PROMPT> python3 -m pip install aurora-dsql-django
-PROMPT> python3 -m pip install "aurora-dsql-python-connector[psycopg]>=0.2.7" "psycopg[binary]"
-```
+**To install the adapter with psycopg (v3)**
 
-If you use psycopg2 instead, install the connector and psycopg2 driver without the psycopg v3 extra:
+1. Install the adapter:
 
-```bash
-PROMPT> python3 -m pip install aurora-dsql-django
-PROMPT> python3 -m pip install "aurora-dsql-python-connector>=0.2.7" psycopg2-binary
-```
+   ```bash
+   PROMPT> python3 -m pip install aurora-dsql-django
+   ```
 
-## Configuration
+1. Install the Python connector and the psycopg (v3) driver:
+
+   ```bash
+   PROMPT> python3 -m pip install "aurora-dsql-python-connector[psycopg]>=0.2.7" "psycopg[binary]"
+   ```
+
+**To install the adapter with psycopg2**
+
+1. Install the adapter:
+
+   ```bash
+   PROMPT> python3 -m pip install aurora-dsql-django
+   ```
+
+1. Install the Python connector and the psycopg2 driver:
+
+   ```bash
+   PROMPT> python3 -m pip install "aurora-dsql-python-connector>=0.2.7" psycopg2-binary
+   ```
+
+### Configuring the adapter
 <a name="SECTION_program-with-dsql-adapter-for-django-configuration"></a>
 
-### `settings.py` — minimal
-<a name="SECTION_program-with-dsql-adapter-for-django-settings-py-minimal"></a>
+Configure the adapter in your project's `settings.py` file.
 
-In the following example, replace {{cluster-id}} and {{region}} with the values for your cluster, and `admin` with your database user.
+**To configure the adapter**
 
-```python
-DATABASES = {
-    'default': {
-        'ENGINE': 'aurora_dsql_django',
-        'HOST':   '{{cluster-id}}.dsql.{{region}}.on.aws',
-        'USER':   'admin',
-        'NAME':   'postgres',
-        'OPTIONS': {
-            'sslmode': 'verify-full',
-        }
-    }
-}
-```
+1. In the `settings.py` file, define the database connection. Replace `{{cluster-id}}` and `{{region}}` with the values for your cluster, and `admin` with your database user:
 
-With `verify-full`, the adapter defaults to `sslrootcert="system"`, which requires libpq 16 or later. On Linux, the `psycopg[binary]` and `psycopg2-binary` wheels also can't locate the system trust store, so set the `SSL_CERT_FILE` environment variable to your certificate authority (CA) bundle. Alternatively, pass the bundle path as `sslrootcert`, as shown in the next example. This works with any libpq version.
+   ```python
+   DATABASES = {
+       'default': {
+           'ENGINE': 'aurora_dsql_django',
+           'HOST':   '{{cluster-id}}.dsql.{{region}}.on.aws',
+           'USER':   'admin',
+           'NAME':   'postgres',
+           'OPTIONS': {
+               'sslmode': 'verify-full',
+           }
+       }
+   }
+   ```
+**Note**  
+With `verify-full`, the adapter defaults to `sslrootcert="system"`, which requires libpq 16 or later. On Linux, the `psycopg[binary]` and `psycopg2-binary` wheels also can't locate the system trust store. Set the `SSL_CERT_FILE` environment variable to your certificate authority (CA) bundle, or specify a custom bundle with `sslrootcert` as shown in the next step, which works with any libpq version.
 
-### `settings.py` — with a custom certificate bundle
-<a name="SECTION_program-with-dsql-adapter-for-django-settings-py-with-certificate-verification"></a>
+1. To verify the server certificate against a custom CA bundle, add the `sslrootcert` option to `OPTIONS`:
 
-```python
-DATABASES = {
-    'default': {
-        'ENGINE': 'aurora_dsql_django',
-        'HOST':   '{{cluster-id}}.dsql.{{region}}.on.aws',
-        'USER':   'admin',
-        'NAME':   'postgres',
-        'OPTIONS': {
-            'sslmode':    'verify-full',
-            'sslrootcert': '/path/to/cert.pem',  # omit to use the system trust store
-        }
-    }
-}
-```
+   ```python
+   DATABASES = {
+       'default': {
+           'ENGINE': 'aurora_dsql_django',
+           'HOST':   '{{cluster-id}}.dsql.{{region}}.on.aws',
+           'USER':   'admin',
+           'NAME':   'postgres',
+           'OPTIONS': {
+               'sslmode':    'verify-full',
+               'sslrootcert': '/path/to/cert.pem',  # omit to use the system trust store
+           }
+       }
+   }
+   ```
 
-### `settings.py` — optional parameters
+After you complete these steps, your Django application connects to the Aurora DSQL cluster with IAM authentication.
+
+#### Optional `settings.py` parameters
 <a name="SECTION_program-with-dsql-adapter-for-django-settings-py-optional-parameters"></a>
 
 The following table describes the keys that you can set inside the `OPTIONS` dictionary.
@@ -109,24 +139,28 @@ The following table describes the keys that you can set inside the `OPTIONS` dic
 
 | Key | Default | Description | 
 | --- | --- | --- | 
-| sslmode | libpq default (prefer) | SSL verification level. Aurora DSQL requires TLS. Use verify-full for production. require encrypts the connection without verifying the certificate, so use it only outside production. | 
-| sslrootcert | system CA | Path to CA certificate for verify-full | 
-| profile | default credential chain | AWS profile name for credential resolution | 
-| token\_duration\_secs | 60 | IAM token lifetime in seconds (connector default) | 
+| `sslmode` | libpq default (`prefer`) | SSL verification level. Aurora DSQL requires TLS. Use `verify-full` for production. `require` encrypts the connection without verifying the certificate, so use it only outside production. | 
+| `sslrootcert` | system CA | Path to CA certificate for `verify-full` | 
+| `profile` | default credential chain | AWS profile name for credential resolution | 
+| `token_duration_secs` | `60` | IAM token lifetime in seconds (connector default) | 
 
 The following table describes the top-level keys of the database dictionary. Set these keys alongside `ENGINE` and `HOST`, not inside `OPTIONS`.
 
 
 | Key | Default | Description | 
 | --- | --- | --- | 
-| USE\_SEQUENCE\_AUTOFIELDS | False | If True, AutoField/BigAutoField use IDENTITY columns instead of UUID | 
-| SEQUENCE\_CACHE\_SIZE | 65536 | Cache size used when USE\_SEQUENCE\_AUTOFIELDS is True | 
+| `USE_SEQUENCE_AUTOFIELDS` | `False` | If `True`, `AutoField` and `BigAutoField` use IDENTITY columns instead of UUID | 
+| `SEQUENCE_CACHE_SIZE` | `65536` | Cache size used when `USE_SEQUENCE_AUTOFIELDS` is `True` | 
 
-## Primary key strategies
+### Primary key strategies
 <a name="SECTION_program-with-dsql-adapter-for-django-primary-key-strategies"></a>
 
-### UUID (default — recommended)
+The adapter supports several primary key strategies for Aurora DSQL, including UUID defaults, opt-in identity or sequence keys, and explicit sequences for each model.
+
+#### UUID (recommended default)
 <a name="SECTION_program-with-dsql-adapter-for-django-uuid-default-recommended"></a>
+
+The following example defines a model with a UUID primary key:
 
 ```python
 import uuid
@@ -140,10 +174,10 @@ class Owner(models.Model):
 
 `uuid.uuid4` generates the UUID client-side before the INSERT. When you keep the default `AutoField` or `BigAutoField` (no explicit `id` field), the adapter uses server-generated UUIDs (`gen_random_uuid()`).
 
-### Identity / sequence keys (opt-in)
+#### Identity/sequence keys (opt-in)
 <a name="SECTION_program-with-dsql-adapter-for-django-identity-sequence-keys-opt-in"></a>
 
-Enable in `settings.py`:
+The following `settings.py` example enables identity and sequence keys:
 
 ```python
 DATABASES = {
@@ -158,8 +192,10 @@ DATABASES = {
 
 With this flag set, `AutoField` and `BigAutoField` generate `BIGINT GENERATED BY DEFAULT AS IDENTITY (CACHE 65536)` columns instead of UUID.
 
-### `SequenceAutoField` (per-model explicit sequences)
+#### `SequenceAutoField` (explicit sequences for each model)
 <a name="SECTION_program-with-dsql-adapter-for-django-sequenceautofield-per-model-explicit-sequences"></a>
+
+The following Python code example uses `SequenceAutoField` to define an explicit sequence for each model as the primary key:
 
 ```python
 from aurora_dsql_django import SequenceAutoField
@@ -169,15 +205,17 @@ class Owner(models.Model):
     name = models.CharField(max_length=30)
 ```
 
-## Defining models
+### Defining models
 <a name="SECTION_program-with-dsql-adapter-for-django-defining-models"></a>
 
-### Foreign key fields
+When you define models, you can use foreign key fields, many-to-many relationships, and one-to-one relationships with Aurora DSQL.
+
+#### Foreign key fields
 <a name="SECTION_program-with-dsql-adapter-for-django-foreign-key-fields"></a>
 
-Aurora DSQL supports foreign key constraints with OCC-based enforcement — conflicts raise a serialization error (`OC000` / `SQLSTATE 40001`) that your application can retry — and supports `NO ACTION`, `RESTRICT`, `CASCADE`, `SET NULL`, `SET DEFAULT`, `MATCH SIMPLE`, `MATCH FULL`, and deferrable foreign keys.
+Aurora DSQL supports foreign key constraints with OCC-based enforcement. Conflicts raise a serialization error (`OC000`/`SQLSTATE 40001`) that your application can retry. Aurora DSQL also supports `NO ACTION`, `RESTRICT`, `CASCADE`, `SET NULL`, `SET DEFAULT`, `MATCH SIMPLE`, `MATCH FULL`, and deferrable foreign keys.
 
-Django generates `REFERENCES` constraints in migrations. Define FK fields normally — `db_constraint=True` (the default):
+Django generates `REFERENCES` constraints in migrations. Define FK fields normally—`db_constraint=True` (the default):
 
 ```python
 class Pet(models.Model):
@@ -186,9 +224,9 @@ class Pet(models.Model):
     owner = models.ForeignKey(Owner, on_delete=models.CASCADE, null=True)
 ```
 
-When adding FK constraints to existing tables, the adapter automatically issues `ALTER TABLE ... ADD CONSTRAINT ... NOT VALID` followed by `ALTER TABLE ASYNC ... VALIDATE CONSTRAINT` — you don't need to run these manually.
+When adding FK constraints to existing tables, the adapter automatically issues `ALTER TABLE ... ADD CONSTRAINT ... NOT VALID` followed by `ALTER TABLE ASYNC ... VALIDATE CONSTRAINT`. You don't need to run these manually.
 
-For CHECK constraints added via `ALTER TABLE`, the adapter issues the `NOT VALID` and `VALIDATE CONSTRAINT` calls, but the migration doesn't wait for the async validation job. Check the corresponding job in `sys.jobs` promptly and confirm that it succeeded. The constraint becomes valid only after the job succeeds.
+For CHECK constraints added through `ALTER TABLE`, the adapter issues the `NOT VALID` and `VALIDATE CONSTRAINT` calls. However, the migration doesn't wait for the async validation job. Check the corresponding job in `sys.jobs` promptly and confirm that it succeeded. The constraint becomes valid only after the job succeeds.
 
 **Important**  
 To add an FK column to an existing table, add the column with `null=True`, backfill all rows, and keep the column nullable. Adding the column as non-nullable raises `NotSupportedError`. The following example shows the supported steps:  
@@ -199,10 +237,10 @@ owner = models.ForeignKey(Owner, on_delete=models.CASCADE, null=True)
 # Step 2: backfill owner_id for existing rows; keep the column nullable
 ```
 
-### Many-to-many relationships — use a custom intermediate table
+#### Many-to-many relationships with a custom intermediate table
 <a name="SECTION_program-with-dsql-adapter-for-django-many-to-many-relationships-use-a-custom-intermediate-table"></a>
 
-Define the intermediate table explicitly rather than relying on Django's auto-generated one. An explicit through-model gives you full control over the primary key type, ensuring it's compatible with Aurora DSQL:
+Define the intermediate table explicitly rather than relying on the one that Django generates automatically. An explicit through-model gives you full control over the primary key type, ensuring it's compatible with Aurora DSQL:
 
 ```python
 class VetSpecialties(models.Model):
@@ -221,8 +259,10 @@ class Vet(models.Model):
     specialties = models.ManyToManyField('Specialty', through='VetSpecialties')
 ```
 
-### One-to-one relationships
+#### One-to-one relationships
 <a name="SECTION_program-with-dsql-adapter-for-django-one-to-one-relationships"></a>
+
+The following example defines a one-to-one relationship:
 
 ```python
 class Vet(models.Model):
@@ -235,21 +275,30 @@ class Vet(models.Model):
     )
 ```
 
-## Migrations
+### Creating and applying migrations
 <a name="SECTION_program-with-dsql-adapter-for-django-migrations"></a>
 
-```bash
-PROMPT> python3 manage.py makemigrations pet_clinic
-PROMPT> python3 manage.py migrate pet_clinic 0001
-```
+**To create and apply migrations**
+
+1. Create the migrations for your app:
+
+   ```bash
+   PROMPT> python3 manage.py makemigrations pet_clinic
+   ```
+
+1. Apply the migrations:
+
+   ```bash
+   PROMPT> python3 manage.py migrate pet_clinic 0001
+   ```
 
 **Important**  
-Remove the default `django.contrib.admin` and `django.contrib.auth` apps from `INSTALLED_APPS` if you aren't using them — they depend on integer auto-increment primary keys (PKs) and may fail with Aurora DSQL's UUID default.
+Remove the default `django.contrib.admin` and `django.contrib.auth` apps from `INSTALLED_APPS` if you aren't using them. They depend on integer auto-increment primary keys (PKs) and might fail with the UUID default of Aurora DSQL.
 
 ## OCC retry pattern
 <a name="SECTION_program-with-dsql-adapter-for-django-occ-retry-pattern"></a>
 
-Aurora DSQL uses optimistic concurrency control (OCC). Conflicting concurrent transactions raise a `django.db.Error` with one of two error codes — `OC000` (data conflict: two transactions modified the same row) or `OC001` (schema conflict: cached schema catalog is out of date). Wrap write views in a retry decorator:
+Aurora DSQL uses optimistic concurrency control (OCC). Conflicting concurrent transactions raise a `django.db.Error` with one of two error codes. `OC000` is a data conflict, where two transactions modified the same row. `OC001` is a schema conflict, where the cached schema catalog is out of date. Wrap write views in a retry decorator:
 
 ```python
 import random
@@ -285,7 +334,7 @@ def with_retries(retries=3, initial_wait=1, delay_factor=2):
     return decorator
 ```
 
-Apply to view methods:
+Apply the decorator to your view methods:
 
 ```python
 from django.db.transaction import atomic
@@ -299,7 +348,7 @@ def post(self, request, *args, **kwargs):
 ## `settings.py` checklist for Aurora DSQL
 <a name="SECTION_program-with-dsql-adapter-for-django-settings-py-checklist-for-aurora-dsql"></a>
 
-The following example shows the `settings.py` values to review for Aurora DSQL:
+The following example shows the `settings.py` values to review for Aurora DSQL. Replace `{{cluster-id}}` and `{{region}}` with the values for your cluster:
 
 ```python
 INSTALLED_APPS = [
@@ -319,7 +368,7 @@ DATABASES = {
 }
 ```
 
-If you turn on persistent connections, set `CONN_MAX_AGE` below 3600 seconds (for example, `3300`). Aurora DSQL closes connections after one hour.
+If you turn on persistent connections, set `CONN_MAX_AGE` below 3,600 seconds (for example, `3300`). Aurora DSQL closes connections after 1 hour.
 
 ## Adapter features reference
 <a name="SECTION_program-with-dsql-adapter-for-django-adapter-features-reference"></a>
@@ -329,30 +378,30 @@ The following table lists adapter support for indexes and constraints.
 
 | Capability | Supported | Notes | 
 | --- | --- | --- | 
-| CREATE INDEX ASYNC | Yes | All index creation uses async syntax | 
-| CREATE UNIQUE INDEX ASYNC | Yes | The adapter creates unique constraints as async unique indexes | 
-| Foreign key enforcement | Yes | supports\_foreign\_keys = True; the adapter emits REFERENCES constraints in migrations. Aurora DSQL enforces FKs via OCC: conflicts raise OC000 (SQLSTATE 40001), which your application can retry | 
-| Deferrable unique constraints | No | Aurora DSQL supports deferral for foreign keys; unique constraints use immediate enforcement. supports\_deferrable\_unique\_constraints = False reflects this platform behavior. | 
-| Check constraints | Yes | supports\_table\_check\_constraints is True, so the adapter emits CHECK constraints in model Meta.constraints. For CHECK constraints added to existing tables, inspect the async validation job, because the migration doesn't wait for it | 
-| SET CONSTRAINTS | Yes | Supported for foreign keys | 
-| Index opclasses | No | The adapter creates standard indexes. | 
+| `CREATE INDEX ASYNC` | Yes | All index creation uses async syntax | 
+| `CREATE UNIQUE INDEX ASYNC` | Yes | The adapter creates unique constraints as async unique indexes | 
+| Foreign key enforcement | Yes | `supports_foreign_keys = True`; the adapter emits `REFERENCES` constraints in migrations. Aurora DSQL enforces FKs through OCC: conflicts raise `OC000` (`SQLSTATE 40001`), which your application can retry | 
+| Deferrable unique constraints | No | Aurora DSQL supports deferral for foreign keys; unique constraints use immediate enforcement. `supports_deferrable_unique_constraints = False` reflects this platform behavior. | 
+| Check constraints | Yes | `supports_table_check_constraints` is `True`, so the adapter emits CHECK constraints in model `Meta.constraints`. For CHECK constraints added to existing tables, inspect the async validation job, because the migration doesn't wait for it | 
+| `SET CONSTRAINTS` | Yes | Supported for foreign keys | 
+| Index `opclasses` | No | The adapter creates standard indexes. | 
 
 The following table lists adapter support for primary keys.
 
 
 | Capability | Supported | Notes | 
 | --- | --- | --- | 
-| UUID auto PKs | Yes (default) | AutoField/BigAutoField → uuid \+ gen\_random\_uuid() | 
-| Identity/sequence PKs | Yes (opt-in) | USE\_SEQUENCE\_AUTOFIELDS = True | 
-| SequenceAutoField | Yes | Custom field for explicit sequence-backed integer PKs | 
+| UUID auto PKs | Yes (default) | `AutoField` and `BigAutoField` → `uuid` \+ `gen_random_uuid()` | 
+| Identity/sequence PKs | Yes (opt-in) | `USE_SEQUENCE_AUTOFIELDS = True` | 
+| `SequenceAutoField` | Yes | Custom field for explicit sequence-backed integer PKs | 
 
 The following table lists adapter support for transactions and errors.
 
 
 | Capability | Supported | Notes | 
 | --- | --- | --- | 
-| SAVEPOINT | No | The adapter sets the uses\_savepoints and can\_release\_savepoints feature flags to False | 
-| OCC error codes | OC000 (data conflict), OC001 (schema conflict) | Catch django.db.Error and retry | 
+| `SAVEPOINT` | No | The adapter sets the `uses_savepoints` and `can_release_savepoints` feature flags to `False` | 
+| OCC error codes | `OC000` (data conflict), `OC001` (schema conflict) | Catch `django.db.Error` and retry | 
 
 The following table lists adapter support for Django versions.
 

@@ -25,8 +25,8 @@ To disable deletion protection during creation, include the `--no-deletion-prote
 
 ```
 {
-    "identifier": "abc0def1baz2quux3quuux4",
-    "arn": "arn:aws:dsql:us-east-1:111122223333:cluster/abc0def1baz2quux3quuux4",
+    "identifier": "abc0def1baz2quux3quuxquux4",
+    "arn": "arn:aws:dsql:us-east-1:111122223333:cluster/abc0def1baz2quux3quuxquux4",
     "status": "CREATING",
     "creationTime": "2024-05-25T16:56:49.784000-07:00",
     "deletionProtectionEnabled": true,
@@ -55,8 +55,8 @@ aws dsql get-cluster \
 
 ```
 {
-    "identifier": "abc0def1baz2quux3quuux4",
-    "arn": "arn:aws:dsql:us-east-1:111122223333:cluster/abc0def1baz2quux3quuux4",
+    "identifier": "abc0def1baz2quux3quuxquux4",
+    "arn": "arn:aws:dsql:us-east-1:111122223333:cluster/abc0def1baz2quux3quuxquux4",
     "status": "ACTIVE",
     "creationTime": "2024-11-27T00:32:14.434000-08:00",
     "deletionProtectionEnabled": false,
@@ -89,8 +89,8 @@ aws dsql update-cluster \
 
 ```
 {
-    "identifier": "abc0def1baz2quux3quuux4",
-    "arn": "arn:aws:dsql:us-east-1:111122223333:cluster/abc0def1baz2quux3quuux4",
+    "identifier": "abc0def1baz2quux3quuxquux4",
+    "arn": "arn:aws:dsql:us-east-1:111122223333:cluster/abc0def1baz2quux3quuxquux4",
     "status": "UPDATING",
     "creationTime": "2024-05-24T09:15:32.708000-07:00"
 }
@@ -116,8 +116,8 @@ aws dsql delete-cluster \
 
 ```
 {
-    "identifier": "abc0def1baz2quux3quuux4",
-    "arn": "arn:aws:dsql:us-east-1:111122223333:cluster/abc0def1baz2quux3quuux4",
+    "identifier": "abc0def1baz2quux3quuxquux4",
+    "arn": "arn:aws:dsql:us-east-1:111122223333:cluster/abc0def1baz2quux3quuxquux4",
     "status": "DELETING",
     "creationTime": "2024-05-24T09:16:43.778000-07:00"
 }
@@ -140,12 +140,12 @@ aws dsql list-clusters --region us-east-1
 {
     "clusters": [
         {
-            "identifier": "abc0def1baz2quux3quux4quuux",
-            "arn": "arn:aws:dsql:us-east-1:111122223333:cluster/abc0def1baz2quux3quux4quuux"
+            "identifier": "abc0def1baz2quux3quuxquux4",
+            "arn": "arn:aws:dsql:us-east-1:111122223333:cluster/abc0def1baz2quux3quuxquux4"
         },
         {
-            "identifier": "abc0def1baz2quux3quux5quuuux",
-            "arn": "arn:aws:dsql:us-east-1:111122223333:cluster/abc0def1baz2quux3quux5quuuux"
+            "identifier": "bar9foo8quux0baz1zuquzuuz9",
+            "arn": "arn:aws:dsql:us-east-1:111122223333:cluster/bar9foo8quux0baz1zuquzuuz9"
         }
     ]
 }

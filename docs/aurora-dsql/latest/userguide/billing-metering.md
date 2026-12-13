@@ -8,6 +8,7 @@ With Amazon Aurora DSQL, you only pay for what you use with no upfront costs. Th
 + [How metering works](#billing-how-metering-works)
 + [DPU component metering explained](#billing-dpu-components)
 + [Multi-Region billing](#billing-multiregion-write-dpu)
++ [Point-in-time recovery billing](#billing-pitr)
 + [Monitoring DPU usage with CloudWatch](#billing-cloudwatch-monitoring)
 + [Finding high-load queries with Aurora DSQL Database Insights](#billing-db-insights)
 + [Using EXPLAIN ANALYZE VERBOSE for cost awareness](#billing-explain-analyze)
@@ -16,11 +17,13 @@ With Amazon Aurora DSQL, you only pay for what you use with no upfront costs. Th
 ## How metering works
 <a name="billing-how-metering-works"></a>
 
-Aurora DSQL charges only for work performed, including work done by transactions that are aborted or fail. Aurora DSQL meters two primary components: database activity, measured in Distributed Processing Units (DPUs), and storage, measured in GiB-month.
+Aurora DSQL charges only for work performed, including work done by transactions that are aborted or fail. Aurora DSQL meters two primary components: database activity, measured in Distributed Processing Units (DPUs), and storage, measured in GB-month.
 
 DPUs measure how much work the system does to run your SQL workload and are comprised of three components for single-Region clusters: Compute DPUs, Read DPUs, and Write DPUs. Multi-Region clusters incur an additional MultiRegion Write DPU component. For more information about Multi-Region billing, see [Multi-Region billing](#billing-multiregion-write-dpu). Clusters with change data capture (CDC) enabled incur an additional Stream DPU component. For more information about CDC billing, see [Stream DPU](#billing-stream-dpu).
 
-The following table summarizes the components that Aurora DSQL uses to meter your database activity. On your bill, you see only two line items: one for storage and one for DPU, which is the sum of each of the individual components.
+If you turn on point-in-time recovery (PITR), Aurora DSQL also meters PITR storage and restores. For more information, see [Point-in-time recovery billing](#billing-pitr).
+
+The following table summarizes the components that Aurora DSQL uses to meter your database activity. On your bill, you see one line item for storage and one for DPU, which is the sum of each of the individual DPU components. If you use point-in-time recovery, you also see a line item for PITR storage and one for restores.
 
 
 | Metering unit | Activity type | Measurement | 
@@ -29,7 +32,9 @@ The following table summarizes the components that Aurora DSQL uses to meter you
 | Read DPU | Read data from your database | Bytes read from storage | 
 | Write DPU | Write data to your database | Bytes written to storage | 
 | Stream DPU | CDC streaming (when enabled) | Bytes streamed | 
-| Storage | Table storage | GiB-month | 
+| Storage | Table storage | GB-month | 
+| PITR storage | Point-in-time recovery backups (when enabled) | GB-month | 
+| Restore | Restoring a cluster to a point in time | GB restored | 
 
 ## DPU component metering explained
 <a name="billing-dpu-components"></a>
@@ -352,6 +357,93 @@ All clusters in the multi-Region configuration incur storage size charge. Becaus
 MultiRegionWriteDPU = WriteDPU
 ```
 
+## Point-in-time recovery billing
+<a name="billing-pitr"></a>
+
+Point-in-time recovery (PITR) charges apply only when you turn on point-in-time recovery for your cluster. Aurora DSQL meters PITR storage and restores separately from DPUs and cluster storage. After you turn off point-in-time recovery, PITR storage charges stop after the current hour.
+
+### PITR storage
+<a name="billing-pitr-storage"></a>
+
+Aurora DSQL measures PITR storage by the size of your cluster plus the incremental writes in the current recovery window. Aurora DSQL measures PITR storage every hour and bills it in GB-month.
+
+The following formula shows how to calculate PITR storage:
+
+```
+PITR storage = Cluster storage size + Incremental writes in the current recovery window
+```
+
+A longer recovery period keeps more incremental writes, so it increases PITR storage. Aurora DSQL counts only the writes within the current recovery window toward PITR storage. When you reduce the recovery period, Aurora DSQL keeps only the writes within the new recovery window and charges only for those writes.
+
+The following table shows how PITR storage changes over time for a cluster with a 7-day recovery period. Each value is a size at the end of the day.
+
+
+**PITR storage over time**  
+
+| End of day | New rows inserted | Existing rows updated (same size) | Cluster storage size | Data changed that day (incremental writes) | Changes leaving the window | Changes in the recovery window (incremental writes in the recovery window) | PITR storage | 
+| --- | --- | --- | --- | --- | --- | --- | --- | 
+| Start | — | — | 100 GB | — | — | 0 GB | 100 GB | 
+| 1 | 1 GB | 2 GB | 101 GB | 3 GB | 0 GB | 3 GB | 104 GB | 
+| 2 | 1 GB | 2 GB | 102 GB | 3 GB | 0 GB | 6 GB | 108 GB | 
+| 3 | 1 GB | 2 GB | 103 GB | 3 GB | 0 GB | 9 GB | 112 GB | 
+| - | - | - | - | - | - | - | - | 
+| 7 | 1 GB | 2 GB | 107 GB | 3 GB | 0 GB | 21 GB | 128 GB | 
+| 8 | 1 GB | 2 GB | 108 GB | 3 GB | 3 GB (day 1) | 21 GB | 129 GB | 
+| 9 | 1 GB | 2 GB | 109 GB | 3 GB | 3 GB (day 2) | 21 GB | 130 GB | 
+
+Aurora DSQL continuously monitors the cluster storage size and the incremental writes in the recovery window. Each month, Aurora DSQL bills PITR storage from this continuous monitoring.
+
+When you delete a cluster, Aurora DSQL continues to bill PITR storage for the recovery period after the deletion time. For a deleted cluster, PITR storage is the cluster's last recorded storage size before deletion plus the incremental writes still in the recovery window.
+
+To avoid these charges, set `recoveryPeriodInDays` to `0` with the [UpdateCluster](https://docs.aws.amazon.com/aurora-dsql/latest/APIReference/API_UpdateCluster.html) API operation before you delete the cluster.
+
+We don't recommend this. You can't restore a deleted cluster that has a recovery period of `0`.
+
+Each peer of a multi-Region cluster has its own recovery period. Aurora DSQL bills PITR storage for each peer in its own Region.
+
+### Restores
+<a name="billing-pitr-restore"></a>
+
+Aurora DSQL measures each restore in bytes of data in the restored cluster and bills it once, on the new cluster. The restore price is per GB. Aurora DSQL charges only for restores that become active. After the restore, the new cluster incurs DPU, storage, and PITR charges like any other cluster.
+
+The following formula shows how to calculate a restore:
+
+```
+Restore = Bytes of data in the restored cluster
+```
+
+### PITR billing example
+<a name="billing-pitr-examples"></a>
+
+The following example demonstrates how Aurora DSQL calculates PITR usage. To get the cost, multiply the usage by the prices for your Region. For more information about pricing, see the [Aurora DSQL pricing page](https://aws.amazon.com/rds/aurora/dsql/pricing/) on the AWS website.
+
+#### Example: PITR storage and a restore
+<a name="billing-pitr-example-storage-restore"></a>
+
+This example demonstrates a cluster with a 7-day recovery period. Across the month, the cluster has a consistent storage of 100 GB and a total of 20 GB of incremental writes in its recovery window. You restore the cluster once.
+
+First, calculate PITR storage:
+
+```
+PITR storage = Cluster storage size + Incremental writes in the recovery window
+             = 100 GB                + 20 GB
+             = 120 GB-month
+```
+
+Next, calculate the restore:
+
+```
+Restore = Bytes of data in the restored cluster
+        = 100 GB
+```
+
+The total PITR usage for the month is the following:
+
+```
+PITR storage:  120 GB-month
+Restore:       100 GB
+```
+
 ## Monitoring DPU usage with CloudWatch
 <a name="billing-cloudwatch-monitoring"></a>
 
@@ -397,6 +489,10 @@ For a complete list of Aurora DSQL metrics and monitoring capabilities, see [Mon
 | Metric | Description | 
 | --- | --- | 
 | ClusterStorageSize | Current storage size in bytes | 
+| PITRStorageBytes | PITR storage in bytes (cluster storage plus incremental writes) | 
+| PITRClusterStorageBytes | Cluster storage part of PITR storage in bytes | 
+| PITRIncrementalStorageBytes | Incremental writes in the current recovery window in bytes | 
+| RestoreBytes | Bytes restored. Aurora DSQL publishes this metric once, on the new cluster | 
 | TotalTransactions | Total transactions executed | 
 | ReadOnlyTransactions | Read-only transactions executed | 
 | QueryTimeouts | Queries that exceeded time limit | 

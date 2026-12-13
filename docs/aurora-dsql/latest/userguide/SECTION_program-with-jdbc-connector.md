@@ -8,7 +8,7 @@ The Aurora DSQL Connector for JDBC is built to work with the [PostgreSQL JDBC Dr
 
 In conjunction with the PostgreSQL JDBC Driver, the Aurora DSQL Connector for JDBC enables IAM-based authentication for Aurora DSQL. It introduces deep integration with AWS authentication services such as [AWS Identity and Access Management](https://aws.amazon.com/iam/) (IAM).
 
-## About the connector
+## Connector overview
 <a name="SECTION_program-with-jdbc-connector-about"></a>
 
 Aurora DSQL is a distributed SQL database service that provides high availability and scalability for PostgreSQL-compatible applications. Aurora DSQL requires IAM-based authentication with time-limited tokens that existing JDBC drivers do not natively support.
@@ -57,7 +57,7 @@ Works seamlessly with connection pooling libraries like HikariCP.
 
 Before you begin, make sure that you have completed the following prerequisites:
 + [Created a cluster in Aurora DSQL](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/getting-started.html).
-+ Installed the Java Development Kit (JDK). Make sure that you have version 17 or higher.
++ Installed the Java Development Kit (JDK). Make sure that you have version 17 or later.
 + Set up appropriate IAM permissions to allow your application to connect to Aurora DSQL.
 + AWS credentials configured (via AWS CLI, environment variables, or IAM roles).
 

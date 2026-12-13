@@ -52,7 +52,7 @@ Amazon Aurora DSQL logs the following Aurora DSQL backup and restore operations 
 + `StopRestoreJob`
 + `GetRestoreJob`
 
-For more on protecting your Aurora DSQL clusters using AWS Backup, see [Backup and restore for Amazon Aurora DSQL](backup-aurora-dsql.md) .
+For more on protecting your Aurora DSQL clusters using AWS Backup, see [Using AWS Backup with Amazon Aurora DSQL](aws-backup.md).
 
 **AWS KMS** logs
 

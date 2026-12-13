@@ -2,23 +2,31 @@
 
 # Aurora DSQL adapter for Tortoise ORM
 
-Like the other adapters and dialects for Amazon Aurora DSQL, the Aurora DSQL adapter for Tortoise ORM (`aurora-dsql-tortoise-orm`) integrates an object-relational mapping (ORM) framework with Aurora DSQL. It provides custom backends for both `asyncpg` and `psycopg` drivers, with Aurora DSQL-aware schema generators for asynchronous index creation, IDENTITY columns, and foreign key enforcement through optimistic concurrency control (OCC), and IAM authentication, so you can use the full Tortoise ORM API against a distributed Aurora DSQL cluster. For more information, see the [Aurora DSQL adapter for Tortoise ORM](https://github.com/awslabs/aurora-dsql-orms/tree/main/python/tortoise-orm) and the [Tortoise ORM pet clinic example application](https://github.com/awslabs/aurora-dsql-orms/tree/main/python/tortoise-orm/example) on the GitHub website.
+Like the other adapters and dialects for Amazon Aurora DSQL, the Aurora DSQL adapter for Tortoise ORM (`aurora-dsql-tortoise-orm`) integrates an object-relational mapping (ORM) framework with Aurora DSQL. It provides custom backends for both `asyncpg` and `psycopg` drivers. It also provides schema generators aware of Aurora DSQL for asynchronous index creation, IDENTITY columns, and foreign key enforcement through optimistic concurrency control (OCC), and AWS Identity and Access Management (IAM) authentication. You can then use the full Tortoise ORM API against a distributed Aurora DSQL cluster. For more information, see the [Aurora DSQL adapter for Tortoise ORM](https://github.com/awslabs/aurora-dsql-orms/tree/main/python/tortoise-orm) and the [Tortoise ORM pet clinic example application](https://github.com/awslabs/aurora-dsql-orms/tree/main/python/tortoise-orm/example) on the GitHub website.
 
-## About the adapter
+**Topics**
++ [Adapter overview](#SECTION_program-with-dsql-adapter-for-tortoise-orm-about-the-adapter)
++ [Getting started with the Aurora DSQL adapter for Tortoise ORM](#SECTION_program-with-dsql-adapter-for-tortoise-orm-getting-started)
++ [OCC retry pattern](#SECTION_program-with-dsql-adapter-for-tortoise-orm-occ-retry-pattern)
++ [Setting up aerich migrations](#SECTION_program-with-dsql-adapter-for-tortoise-orm-aerich-migrations)
++ [SQL splitting](#SECTION_program-with-dsql-adapter-for-tortoise-orm-sql-splitting)
++ [Adapter features reference](#SECTION_program-with-dsql-adapter-for-tortoise-orm-adapter-features-reference)
+
+## Adapter overview
 <a name="SECTION_program-with-dsql-adapter-for-tortoise-orm-about-the-adapter"></a>
 
-Amazon Aurora DSQL is a serverless, distributed relational database service optimized for transactional workloads. Aurora DSQL has specific requirements, including IAM-based authentication, asynchronous index creation, universally unique identifier (UUID) primary keys by default, and OCC-based foreign key enforcement. Foreign key (FK) conflicts raise a serialization error that your application can retry.
+Amazon Aurora DSQL is a serverless, distributed relational database service optimized for transactional workloads. Aurora DSQL has specific requirements, including IAM authentication, asynchronous index creation, universally unique identifier (UUID) primary keys by default, and OCC-based foreign key enforcement. Foreign key (FK) conflicts raise a serialization error that your application can retry.
 
 With the Aurora DSQL adapter for Tortoise ORM, you can use the full Tortoise ORM API against Aurora DSQL without manually accounting for its behavioral differences. The adapter addresses these requirements with custom Tortoise ORM backends and schema generators.
 
-### What is Aurora DSQL authentication?
+### Aurora DSQL authentication
 <a name="SECTION_program-with-dsql-adapter-for-tortoise-orm-what-is-aurora-dsql-authentication"></a>
 
 In Aurora DSQL, authentication involves:
-+ **IAM authentication:** All connections use IAM-based authentication with time-limited tokens.
-+ **Token generation:** The connector generates authentication tokens from your AWS credentials. Tokens have configurable lifetimes.
++ **IAM authentication** – All connections use IAM authentication with time-limited tokens.
++ **Token generation** – The connector generates authentication tokens from your AWS credentials. Tokens have configurable lifetimes.
 
-The adapter uses a password factory that calls `aurora-dsql-python-connector` for each connection to generate IAM tokens automatically. Connections use Secure Sockets Layer (SSL), but the connector doesn't verify the server certificate by default. To turn on verification, see [SSL configuration](#SECTION_program-with-dsql-adapter-for-tortoise-orm-ssl-configuration).
+The adapter uses a password factory that calls `aurora-dsql-python-connector` for each connection to generate IAM tokens automatically. Connections use SSL, but the connector doesn't verify the server certificate by default. To turn on verification, see [Configuring the adapter](#SECTION_program-with-dsql-adapter-for-tortoise-orm-configuration).
 
 ### Features
 <a name="SECTION_program-with-dsql-adapter-for-tortoise-orm-features"></a>
@@ -27,92 +35,109 @@ The adapter provides the following features:
 + **Automatic IAM authentication** – Generates IAM tokens automatically from your AWS credentials.
 + **Driver support** – Provides custom backends for both the `asyncpg` and `psycopg` drivers.
 + **Async index creation** – Creates all indexes with `CREATE INDEX ASYNC`.
-+ **Foreign key support** – The adapter emits `REFERENCES` constraints in generated DDL, with OCC-based enforcement. For the foreign key options that Aurora DSQL supports, see [Working with foreign key constraints in Aurora DSQL](working-with-foreign-key-constraints.md).
++ **Foreign key support** – The adapter emits `REFERENCES` constraints in generated data definition language (DDL), with OCC-based enforcement. For the foreign key options that Aurora DSQL supports, see [Working with foreign key constraints in Aurora DSQL](working-with-foreign-key-constraints.md).
 + **UUID primary keys** – `UUIDField` with `uuid.uuid4` is the recommended primary key strategy.
 + **BigInt identity columns** – `BigIntField` primary keys use `GENERATED BY DEFAULT AS IDENTITY` with `CACHE 65536`.
 + **aerich migrations** – Works with aerich migration tooling.
-+ **Connection uniform resource locator (URL) support** – Supports the `dsql+asyncpg://` and `dsql+psycopg://` URL schemes.
++ **Connection URL support** – Supports the `dsql+asyncpg://` and `dsql+psycopg://` URL schemes.
 + **OCC error handling** – Surfaces `OC000` (data conflict) and `OC001` (schema conflict) so that your application can retry.
 
-## Prerequisites
+## Getting started with the Aurora DSQL adapter for Tortoise ORM
+<a name="SECTION_program-with-dsql-adapter-for-tortoise-orm-getting-started"></a>
+
+This guide covers the prerequisites, installation, configuration, model definitions, schema generation, and basic operations that you need to connect to Aurora DSQL and build a working Tortoise ORM application.
+
+### Prerequisites
 <a name="SECTION_program-with-dsql-adapter-for-tortoise-orm-prerequisites"></a>
 
 Before you use the adapter, make sure that you have the following:
-+ Python 3.10 or higher
++ Python 3.10 or later
 + AWS credentials with `dsql:DbConnectAdmin` permission (admin) or `dsql:DbConnect` (non-admin)
-+ Your cluster endpoint and user — the code examples below read these from `CLUSTER_ENDPOINT` and `CLUSTER_USER` environment variables, but you can supply them any way you prefer
++ Your cluster endpoint and user—the following code examples read these from `CLUSTER_ENDPOINT` and `CLUSTER_USER` environment variables, but you can supply them any way you prefer
 
-## Installation
+### Installing the adapter
 <a name="SECTION_program-with-dsql-adapter-for-tortoise-orm-installation"></a>
 
-```bash
-PROMPT> pip install "aurora-dsql-python-connector>=0.2.7"  # provides is_occ_error for the retry example
+**To install the adapter**
 
-# Install the adapter with one or both drivers:
-PROMPT> pip install "aurora-dsql-tortoise-orm[asyncpg]"  # asyncpg backend
-PROMPT> pip install "aurora-dsql-tortoise-orm[psycopg]"  # psycopg backend
-```
+1. Install the Aurora DSQL Python connector. This package provides `is_occ_error` for the retry example.
 
-## Configuration
+   ```bash
+   PROMPT> pip install "aurora-dsql-python-connector>=0.2.7"
+   ```
+
+1. Install the adapter with a driver. Choose the backend for the driver that you use:
+   + **asyncpg backend**
+
+     ```bash
+     PROMPT> pip install "aurora-dsql-tortoise-orm[asyncpg]"
+     ```
+   + **psycopg backend**
+
+     ```bash
+     PROMPT> pip install "aurora-dsql-tortoise-orm[psycopg]"
+     ```
+
+### Configuring the adapter
 <a name="SECTION_program-with-dsql-adapter-for-tortoise-orm-configuration"></a>
 
-### Tortoise.init() — programmatic
-<a name="SECTION_program-with-dsql-adapter-for-tortoise-orm-tortoise-init-programmatic"></a>
+Configure the Aurora DSQL adapter for Tortoise ORM with either programmatic or URL-based connection settings.
 
-```python
-import os
-from tortoise import Tortoise
+**To configure the adapter**
 
-CLUSTER_ENDPOINT = os.environ["CLUSTER_ENDPOINT"]
-CLUSTER_USER = os.environ.get("CLUSTER_USER", "admin")
+1. Initialize Tortoise ORM programmatically with an Aurora DSQL backend.
 
-await Tortoise.init(
-    config={
-        "connections": {
-            "default": {
-                "engine": "aurora_dsql_tortoise.asyncpg",   # or .psycopg
-                "credentials": {
-                    "host": CLUSTER_ENDPOINT,
-                    "user": CLUSTER_USER,
-                },
-            }
-        },
-        "apps": {
-            "models": {
-                "models": ["myapp.models"],
-                "default_connection": "default",
-            }
-        },
-    }
-)
-```
+   ```python
+   import os
+   from tortoise import Tortoise
+   
+   CLUSTER_ENDPOINT = os.environ["CLUSTER_ENDPOINT"]
+   CLUSTER_USER = os.environ.get("CLUSTER_USER", "admin")
+   
+   await Tortoise.init(
+       config={
+           "connections": {
+               "default": {
+                   "engine": "aurora_dsql_tortoise.asyncpg",   # or .psycopg
+                   "credentials": {
+                       "host": CLUSTER_ENDPOINT,
+                       "user": CLUSTER_USER,
+                   },
+               }
+           },
+           "apps": {
+               "models": {
+                   "models": ["myapp.models"],
+                   "default_connection": "default",
+               }
+           },
+       }
+   )
+   ```
 
-### SSL configuration
-<a name="SECTION_program-with-dsql-adapter-for-tortoise-orm-ssl-configuration"></a>
+1. Configure TLS/SSL verification. Aurora DSQL requires Transport Layer Security (TLS) for all connections. To verify the server certificate, set `sslmode` to `verify-full` and `sslrootcert` to a certificate authority (CA) certificate file, such as Amazon Root CA 1. For more information, see [Configuring SSL/TLS certificates for Aurora DSQL connections](configure-root-certificates.md). The asyncpg backend takes these keys in `credentials` and doesn't accept `sslrootcert="system"`. The psycopg backend takes them in `server_settings`:
 
-Aurora DSQL requires TLS for all connections. To verify the server certificate, set `sslmode` to `verify-full` and `sslrootcert` to a certificate authority (CA) certificate file, such as Amazon Root CA 1. For more information, see [Configuring SSL/TLS certificates for Aurora DSQL connections](configure-root-certificates.md). The asyncpg backend takes these keys in `credentials` and doesn't accept `sslrootcert="system"`. The psycopg backend takes them in `server_settings`:
+   ```python
+   # asyncpg
+   "credentials": {
+       "host": CLUSTER_ENDPOINT,
+       "user": CLUSTER_USER,
+       "sslmode": "verify-full",
+       "sslrootcert": "/path/to/custom-ca.pem",
+   },
+   
+   # psycopg
+   "credentials": {
+       "host": CLUSTER_ENDPOINT,
+       "user": CLUSTER_USER,
+       "server_settings": {"sslmode": "verify-full", "sslrootcert": "/path/to/custom-ca.pem"},
+   },
+   ```
 
-```python
-# asyncpg
-"credentials": {
-    "host": CLUSTER_ENDPOINT,
-    "user": CLUSTER_USER,
-    "sslmode": "verify-full",
-    "sslrootcert": "/path/to/custom-ca.pem",
-},
-
-# psycopg
-"credentials": {
-    "host": CLUSTER_ENDPOINT,
-    "user": CLUSTER_USER,
-    "server_settings": {"sslmode": "verify-full", "sslrootcert": "/path/to/custom-ca.pem"},
-},
-```
-
-### URL format
+#### URL format
 <a name="SECTION_program-with-dsql-adapter-for-tortoise-orm-url-format"></a>
 
-Before use, call `register_asyncpg()` to register the `dsql+asyncpg://` URL scheme, or `register_psycopg()` to register `dsql+psycopg://`. `register_backends()` registers both and requires both drivers. In the following example, replace {{cluster-id}} and {{region}} with the values for your cluster:
+Before use, call `register_asyncpg()` to register the `dsql+asyncpg://` URL scheme, or `register_psycopg()` to register `dsql+psycopg://`. `register_backends()` registers both and requires both drivers. In the following example, replace `{{cluster-id}}` and `{{region}}` with the values for your cluster:
 
 ```python
 from aurora_dsql_tortoise import register_asyncpg
@@ -128,15 +153,15 @@ db_url = "dsql+psycopg://admin@{{cluster-id}}.dsql.{{region}}.on.aws/postgres"
 
 The adapter type-casts URL query parameters automatically (for example, `?max_size=10&timeout=30`).
 
-### Connection duration
+#### Connection duration
 <a name="SECTION_program-with-dsql-adapter-for-tortoise-orm-connection-duration"></a>
 
-Aurora DSQL enforces a **one-hour maximum connection duration**. The cluster closes long-lived connections.
+Aurora DSQL enforces a **1-hour maximum connection duration**. The cluster closes long-lived connections.
 
-**asyncpg:** `max_inactive_connection_lifetime` controls how long an *idle* connection stays in the pool before the pool closes it. It applies only to idle connections, so a continuously busy connection can still reach the one-hour limit. For workloads with long-running or continuously-used connections, recycle connections in application logic. Alternatively, switch to the **psycopg** backend. Its pool supports a `max_lifetime` parameter that caps total connection age regardless of activity.
+**asyncpg:** `max_inactive_connection_lifetime` controls how long an *idle* connection stays in the pool before the pool closes it. It applies only to idle connections, so a continuously busy connection can still reach the 1-hour limit. For workloads with long-running or continuously used connections, recycle connections in application logic. Alternatively, switch to the **psycopg** backend. Its pool supports a `max_lifetime` parameter that caps total connection age regardless of activity.
 
 **psycopg backend**  
-`psycopg_pool` defaults `max_lifetime` to `3600.0` seconds — exactly Aurora DSQL's hard limit. Set it explicitly to a lower value (for example, `3300`) to give the pool time to recycle connections before the cluster closes them:  
+`psycopg_pool` defaults `max_lifetime` to `3600.0` seconds—exactly the Aurora DSQL hard limit. Set it explicitly to a lower value (for example, `3300`) to give the pool time to recycle connections before the cluster closes them:  
 
 ```python
 "credentials": {
@@ -146,16 +171,20 @@ Aurora DSQL enforces a **one-hour maximum connection duration**. The cluster clo
 }
 ```
 
-### Schema per user
+#### Schema for each user
 <a name="SECTION_program-with-dsql-adapter-for-tortoise-orm-schema-per-user"></a>
 
-For non-admin users, set `CLUSTER_USER` to the non-admin user name. The adapter uses `dsql:DbConnect` instead of `dsql:DbConnectAdmin` for token generation automatically.
+For non-admin users, set `CLUSTER_USER` to the non-admin user name. The adapter uses `dsql:DbConnect` instead of `dsql:DbConnectAdmin` to generate tokens automatically.
 
-## Defining models
+### Defining models
 <a name="SECTION_program-with-dsql-adapter-for-tortoise-orm-defining-models"></a>
 
-### UUID primary key (recommended)
+When you define models, you can use UUID or identity primary keys and the relationships that Aurora DSQL supports.
+
+#### UUID primary key (recommended)
 <a name="SECTION_program-with-dsql-adapter-for-tortoise-orm-uuid-primary-key-recommended"></a>
+
+The following example defines a model that uses a UUID primary key:
 
 ```python
 import uuid
@@ -171,8 +200,10 @@ class Owner(Model):
         table = "owner"
 ```
 
-### BigInt identity column (opt-in)
+#### BigInt identity column (opt-in)
 <a name="SECTION_program-with-dsql-adapter-for-tortoise-orm-bigint-identity-column-opt-in"></a>
+
+The following example defines a model that uses a BigInt identity primary key:
 
 ```python
 from tortoise import fields
@@ -186,13 +217,15 @@ class Owner(Model):
         table = "owner"
 ```
 
-**Important**  
+**Primary key field types**  
 Use `UUIDField` or `BigIntField` as primary keys. `IntField` and `SmallIntField` primary keys raise a `ValueError` at schema generation time.
 
-### Foreign key relations
+#### Foreign key relations
 <a name="SECTION_program-with-dsql-adapter-for-tortoise-orm-foreign-key-relations"></a>
 
-Aurora DSQL supports `NO ACTION`, `RESTRICT`, `CASCADE`, `SET NULL`, `SET DEFAULT`, `MATCH SIMPLE`, `MATCH FULL`, and deferrable foreign keys, and supports `SET CONSTRAINTS` for foreign keys only. Enforcement is OCC-based: FK conflicts raise a serialization error (`OC000` / `SQLSTATE 40001`), which you can detect with `is_occ_error` and retry. FK constraint violations (referencing a non-existent row) raise a distinct exception and aren't retryable. All DML on referenced or referencing tables incurs extra reads, and constraints added to existing tables use `ALTER TABLE ... ADD CONSTRAINT ... NOT VALID` followed by `ALTER TABLE ASYNC ... VALIDATE CONSTRAINT`; the adapter's aerich integration handles this automatically.
+Aurora DSQL supports `NO ACTION`, `RESTRICT`, `CASCADE`, `SET NULL`, `SET DEFAULT`, `MATCH SIMPLE`, `MATCH FULL`, and deferrable foreign keys, and supports `SET CONSTRAINTS` for foreign keys only. Enforcement is OCC-based: FK conflicts raise a serialization error (`OC000`/`SQLSTATE 40001`), which you can detect with `is_occ_error` and retry. FK constraint violations (referencing a non-existent row) raise a distinct exception and aren't retryable. All data manipulation language (DML) on referenced or referencing tables incurs extra reads, and constraints added to existing tables use `ALTER TABLE ... ADD CONSTRAINT ... NOT VALID` followed by `ALTER TABLE ASYNC ... VALIDATE CONSTRAINT`. The adapter's aerich integration handles this automatically.
+
+The following example defines a model that has a foreign key relation:
 
 ```python
 class Pet(Model):
@@ -204,10 +237,12 @@ class Pet(Model):
         table = "pet"
 ```
 
-The generated DDL includes an `owner_id` column with a `REFERENCES owner(id)` constraint. Enforcement is OCC-based — FK conflicts raise `OC000`, which your application can retry.
+The generated DDL includes an `owner_id` column with a `REFERENCES owner(id)` constraint. Enforcement is OCC-based—FK conflicts raise `OC000`, which your application can retry.
 
-### Many-to-many
+#### Many-to-many
 <a name="SECTION_program-with-dsql-adapter-for-tortoise-orm-many-to-many"></a>
+
+The following example defines a many-to-many relation between two models:
 
 ```python
 class Vet(Model):
@@ -226,7 +261,7 @@ class Specialty(Model):
         table = "specialty"
 ```
 
-## Schema generation
+### Schema generation
 <a name="SECTION_program-with-dsql-adapter-for-tortoise-orm-schema-generation"></a>
 
 `generate_schemas()` splits the DDL on `;` (respecting quoted strings, dollar-quoted blocks, and comments) and executes each statement individually:
@@ -235,36 +270,39 @@ class Specialty(Model):
 await Tortoise.generate_schemas()
 ```
 
-This is safe to call — the splitter is quote/comment/dollar-quote aware.
+This is safe to call—the splitter is quote, comment, and dollar-quote aware.
 
-## Basic usage
+### Running a basic operation
 <a name="SECTION_program-with-dsql-adapter-for-tortoise-orm-basic-usage"></a>
 
-```python
-from tortoise import Tortoise
-import uuid
+**To run a basic operation**
++ The following example shows create, read, update, and delete operations:
 
-# Create
-owner = await Owner.create(name="John Doe", city="Seattle")
-pet   = await Pet.create(name="Buddy", owner=owner)
-
-# Query
-found = await Pet.get(id=pet.id).prefetch_related("owner")
-print(found.owner.name)
-
-# Filter
-owners = await Owner.filter(city="Seattle").all()
-
-# Update
-await Owner.filter(id=owner.id).update(city="Portland")
-
-# Delete
-await pet.delete()
-await owner.delete()
-
-# Close
-await Tortoise.close_connections()
-```
+  ```python
+  from tortoise import Tortoise
+  import uuid
+  
+  # Create
+  owner = await Owner.create(name="John Doe", city="Seattle")
+  pet   = await Pet.create(name="Buddy", owner=owner)
+  
+  # Query
+  found = await Pet.get(id=pet.id).prefetch_related("owner")
+  print(found.owner.name)
+  
+  # Filter
+  owners = await Owner.filter(city="Seattle").all()
+  
+  # Update
+  await Owner.filter(id=owner.id).update(city="Portland")
+  
+  # Delete
+  await pet.delete()
+  await owner.delete()
+  
+  # Close
+  await Tortoise.close_connections()
+  ```
 
 ## OCC retry pattern
 <a name="SECTION_program-with-dsql-adapter-for-tortoise-orm-occ-retry-pattern"></a>
@@ -292,35 +330,39 @@ async def with_retry(coro_fn, max_retries=5, base_delay=0.1):
 result = await with_retry(lambda: Owner.create(name="Jane", city="Seattle"))
 ```
 
-## aerich migrations
+## Setting up aerich migrations
 <a name="SECTION_program-with-dsql-adapter-for-tortoise-orm-aerich-migrations"></a>
 
-aerich works with the Aurora DSQL backends. Install aerich, and then run `aerich init` to point aerich at an Aurora DSQL backend:
+**To set up aerich migrations**
 
-```bash
-PROMPT> pip install "aerich>=0.9.2"
-PROMPT> aerich init -t myapp.config.TORTOISE_ORM
-```
+1. aerich works with the Aurora DSQL backends. Install aerich, and then run `aerich init` to point aerich at an Aurora DSQL backend:
 
-```python
-# myapp/config.py
-TORTOISE_ORM = {
-    "connections": {
-        "default": {
-            "engine": "aurora_dsql_tortoise.asyncpg",
-            "credentials": {"host": CLUSTER_ENDPOINT, "user": CLUSTER_USER},
-        }
-    },
-    "apps": {
-        "models": {
-            "models": ["myapp.models", "aerich.models", "aurora_dsql_tortoise.aerich"],
-            "default_connection": "default",
-        }
-    },
-}
-```
+   ```bash
+   PROMPT> pip install "aerich>=0.9.2"
+   PROMPT> aerich init -t myapp.config.TORTOISE_ORM
+   ```
 
-Include the `aurora_dsql_tortoise.aerich` module in the `models` list so that migrations succeed on Aurora DSQL. It applies the Aurora DSQL-specific patches to aerich: UUID primary key for the Aerich table, `RUN_IN_TRANSACTION=False`, and single-DDL statement splitting.
+1. The following example shows a sample aerich configuration that uses an Aurora DSQL backend:
+
+   ```python
+   # myapp/config.py
+   TORTOISE_ORM = {
+       "connections": {
+           "default": {
+               "engine": "aurora_dsql_tortoise.asyncpg",
+               "credentials": {"host": CLUSTER_ENDPOINT, "user": CLUSTER_USER},
+           }
+       },
+       "apps": {
+           "models": {
+               "models": ["myapp.models", "aerich.models", "aurora_dsql_tortoise.aerich"],
+               "default_connection": "default",
+           }
+       },
+   }
+   ```
+
+Include the `aurora_dsql_tortoise.aerich` module in the `models` list so that migrations succeed on Aurora DSQL. It applies the patches specific to Aurora DSQL to aerich: UUID primary key for the Aerich table, `RUN_IN_TRANSACTION=False`, and single-DDL statement splitting.
 
 ## SQL splitting
 <a name="SECTION_program-with-dsql-adapter-for-tortoise-orm-sql-splitting"></a>
@@ -331,7 +373,7 @@ The adapter includes a `split_sql(sql: str) -> list[str]` utility. It correctly 
 + Dollar-quoted strings (`$$...$$` and `$tag$...$tag$`)
 + Single-line comments (`-- ...`)
 + Multi-line comments (`/* ... */`)
-+ Trailing/consecutive semicolons
++ Trailing or consecutive semicolons
 
 The following Python code example splits a multi-statement SQL script into individual statements:
 
@@ -349,20 +391,22 @@ statements = split_sql("""
 ## Adapter features reference
 <a name="SECTION_program-with-dsql-adapter-for-tortoise-orm-adapter-features-reference"></a>
 
+The following table lists the adapter's capabilities, whether each is supported, and related notes.
+
 
 | Capability | Supported | Notes | 
 | --- | --- | --- | 
-| asyncpg backend | Yes | aurora\_dsql\_tortoise.asyncpg | 
-| psycopg backend | Yes | aurora\_dsql\_tortoise.psycopg | 
-| CREATE INDEX ASYNC | Yes | All indexes use async creation | 
-| REFERENCES constraints | Yes | The adapter emits these in generated DDL. Aurora DSQL supports referential actions, match types, and deferrable foreign keys, and OCC-based enforcement raises OC000, which your application can retry | 
-| UUID primary keys | Yes | Recommended — UUIDField(primary\_key=True, default=uuid.uuid4) | 
-| BigInt identity primary keys (PKs) | Yes | BigIntField(primary\_key=True) → GENERATED BY DEFAULT AS IDENTITY (CACHE 65536) | 
-| IntField / SmallIntField PKs | No | Raises ValueError at schema generation | 
-| generate\_schemas() | Yes | The adapter splits the SQL into single statements before execution | 
+| asyncpg backend | Yes | `aurora_dsql_tortoise.asyncpg` | 
+| psycopg backend | Yes | `aurora_dsql_tortoise.psycopg` | 
+| `CREATE INDEX ASYNC` | Yes | All indexes use async creation | 
+| `REFERENCES` constraints | Yes | The adapter emits these in generated DDL. Aurora DSQL supports referential actions, match types, and deferrable foreign keys, and OCC-based enforcement raises `OC000`, which your application can retry | 
+| UUID primary keys | Yes | Recommended—`UUIDField(primary_key=True, default=uuid.uuid4)` | 
+| BigInt identity primary keys (PKs) | Yes | `BigIntField(primary_key=True)` → `GENERATED BY DEFAULT AS IDENTITY (CACHE 65536)` | 
+| IntField or SmallIntField PKs | No | Raises `ValueError` at schema generation | 
+| `generate_schemas()` | Yes | The adapter splits the SQL into single statements before execution | 
 | aerich migrations | Yes | Works with the standard aerich config | 
-| URL scheme | Yes | dsql\+asyncpg:// and dsql\+psycopg:// | 
+| URL scheme | Yes | `dsql+asyncpg://` and `dsql+psycopg://` | 
 | URL parameter type casting | Yes | int, float, bool params cast automatically | 
-| SELECT ... FOR UPDATE | Yes | Adds the selected rows to the commit-time conflict check instead of locking them. The transaction that commits second fails with SQLSTATE 40001, so retry the whole transaction. Added in v0.3.0 | 
-| OCC error codes | OC000 (data conflict), OC001 (schema conflict) | SQLSTATE 40001; catch and retry | 
+| `SELECT ... FOR UPDATE` | Yes | Adds the selected rows to the commit-time conflict check instead of locking them. The transaction that commits second fails with SQLSTATE `40001`, so retry the whole transaction. Added in v0.3.0 | 
+| OCC error codes | `OC000` (data conflict), `OC001` (schema conflict) | SQLSTATE `40001`. Catch and retry | 
 | Python version | 3.10\+ | Not applicable | 

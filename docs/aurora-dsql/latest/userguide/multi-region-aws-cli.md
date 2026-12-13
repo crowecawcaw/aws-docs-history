@@ -58,15 +58,15 @@ aws dsql create-cluster \
 
 ```
 {
-    "identifier": "foo0bar1baz2quux3quuxquux5",
-    "arn": "arn:aws:dsql:us-east-2:111122223333:cluster/foo0bar1baz2quux3quuxquux5",
+    "identifier": "bar9foo8quux0baz1zuquzuuz9",
+    "arn": "arn:aws:dsql:us-east-2:111122223333:cluster/bar9foo8quux0baz1zuquzuuz9",
     "status": "PENDING_SETUP",
     "creationTime": "2025-05-06T06:51:16.145000-07:00",
     "deletionProtectionEnabled": true,
     "multiRegionProperties": {
         "witnessRegion": "us-west-2",
         "clusters": [
-            "arn:aws:dsql:us-east-2:111122223333:cluster/foo0bar1baz2quux3quuxquux5"
+            "arn:aws:dsql:us-east-2:111122223333:cluster/bar9foo8quux0baz1zuquzuuz9"
         ]
     }
 }
@@ -83,7 +83,7 @@ To peer your US East (N. Virginia) cluster with your US East (Ohio) cluster, use
 aws dsql update-cluster \
 --region us-east-1 \
 --identifier 'foo0bar1baz2quux3quuxquux4' \
---multi-region-properties '{"witnessRegion": "us-west-2","clusters": ["arn:aws:dsql:us-east-2:111122223333:cluster/foo0bar1baz2quux3quuxquux5"]}'
+--multi-region-properties '{"witnessRegion": "us-west-2","clusters": ["arn:aws:dsql:us-east-2:111122223333:cluster/bar9foo8quux0baz1zuquzuuz9"]}'
 ```
 
 **Example Response**  
@@ -107,7 +107,7 @@ To peer your US East (Ohio) cluster with your US East (N. Virginia) cluster, use
 ```shell
 aws dsql update-cluster \
 --region us-east-2 \
---identifier 'foo0bar1baz2quux3quuxquux5' \
+--identifier 'bar9foo8quux0baz1zuquzuuz9' \
 --multi-region-properties '{"witnessRegion": "us-west-2", "clusters": ["arn:aws:dsql:us-east-1:111122223333:cluster/foo0bar1baz2quux3quuxquux4"]}'
 ```
 
@@ -115,8 +115,8 @@ aws dsql update-cluster \
 
 ```
 {
-    "identifier": "foo0bar1baz2quux3quuxquux5",
-    "arn": "arn:aws:dsql:us-east-2:111122223333:cluster/foo0bar1baz2quux3quuxquux5",
+    "identifier": "bar9foo8quux0baz1zuquzuuz9",
+    "arn": "arn:aws:dsql:us-east-2:111122223333:cluster/bar9foo8quux0baz1zuquzuuz9",
     "status": "UPDATING",
     "creationTime": "2025-05-06T06:51:16.145000-07:00"
 }
@@ -155,7 +155,7 @@ aws dsql get-cluster \
        "witnessRegion": "us-west-2",
        "clusters": [
           "arn:aws:dsql:us-east-1:111122223333:cluster/foo0bar1baz2quux3quuxquux4",
-          "arn:aws:dsql:us-east-2:111122223333:cluster/foo0bar1baz2quux3quuxquux5"
+          "arn:aws:dsql:us-east-2:111122223333:cluster/bar9foo8quux0baz1zuquzuuz9"
        ]
     }
 }
@@ -226,7 +226,7 @@ The cluster transitions to `PENDING_DELETE` status. The deletion isn't complete 
    ```shell
    aws dsql update-cluster \
    --region us-east-2 \
-   --identifier 'foo0bar1baz2quux3quuxquux5' \
+   --identifier 'bar9foo8quux0baz1zuquzuuz9' \
    --no-deletion-protection-enabled
    ```
 
@@ -235,15 +235,15 @@ The cluster transitions to `PENDING_DELETE` status. The deletion isn't complete 
    ```shell
    aws dsql delete-cluster \
    --region us-east-2 \
-   --identifier 'foo0bar1baz2quux3quuxquux5'
+   --identifier 'bar9foo8quux0baz1zuquzuuz9'
    ```
 
    The command returns the following response:
 
    ```
    {
-       "identifier": "foo0bar1baz2quux3quuxquux5",
-       "arn": "arn:aws:dsql:us-east-2:111122223333:cluster/foo0bar1baz2quux3quuxquux5",
+       "identifier": "bar9foo8quux0baz1zuquzuuz9",
+       "arn": "arn:aws:dsql:us-east-2:111122223333:cluster/bar9foo8quux0baz1zuquzuuz9",
        "status": "PENDING_DELETE",
        "creationTime": "2025-05-06T06:46:10.745000-07:00"
    }

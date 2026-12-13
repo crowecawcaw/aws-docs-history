@@ -95,7 +95,7 @@ Token generation is a local operation that signs the request using your current 
 + If you are connecting with a custom database role, use the `generate-db-connect-auth-token` option.
 
 The following example uses the following attributes to generate an authentication token for the `admin` role.
-+ {{your\_cluster\_endpoint}} – The endpoint of the cluster. It follows the format `{{your_cluster_identifier}}.dsql.{{region}}.on.aws`, as in the example `01abc2ldefg3hijklmnopqurstu.dsql.us-east-1.on.aws`.
++ {{your\_cluster\_endpoint}} – The endpoint of the cluster. It follows the format `{{your_cluster_identifier}}.dsql.{{region}}.on.aws`, as in the example `01abc2ldefg3hijklmnopqrstu.dsql.us-east-1.on.aws`.
 + {{region}} – The AWS Region, such as `us-east-2` or `us-east-1`.
 
 The following examples set the expiration time for the token to expire in 3600 seconds (1 hour).
@@ -126,7 +126,7 @@ aws dsql generate-db-connect-admin-auth-token ^
 <a name="authentication-token-sdks"></a>
 
 You can generate an authentication token for your cluster when it is in `ACTIVE` status. The SDK examples use the following attributes to generate an authentication token for the `admin` role:
-+ {{your\_cluster\_endpoint}} (or {{yourClusterEndpoint}}) – The endpoint of your Aurora DSQL cluster. The naming format is `{{your_cluster_identifier}}.dsql.{{region}}.on.aws`, as in the example `01abc2ldefg3hijklmnopqurstu.dsql.us-east-1.on.aws`.
++ {{your\_cluster\_endpoint}} (or {{yourClusterEndpoint}}) – The endpoint of your Aurora DSQL cluster. The naming format is `{{your_cluster_identifier}}.dsql.{{region}}.on.aws`, as in the example `01abc2ldefg3hijklmnopqrstu.dsql.us-east-1.on.aws`.
 + {{region}} (or {{RegionEndpoint}}) – The AWS Region in which your cluster is located, such as `us-east-2` or `us-east-1`.
 
 ------

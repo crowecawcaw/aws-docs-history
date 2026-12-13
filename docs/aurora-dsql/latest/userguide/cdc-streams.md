@@ -32,6 +32,7 @@ CDC streams use a bring-your-own-target model. You create and manage the Kinesis
 ## Related topics
 <a name="cdc-related-topics"></a>
 + [Getting started with CDC streams](cdc-setup.md)
++ [Configuring Aurora DSQL CDC streams using AWS CloudFormation](cdc-setup-cfn.md)
 + [Configuring IAM](cdc-iam.md)
 + [Understanding CDC records](cdc-record-format.md)
 + [Monitoring streams](cdc-monitoring.md)

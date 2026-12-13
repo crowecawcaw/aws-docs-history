@@ -6,12 +6,12 @@ The [Aurora DSQL Connector for PHP](https://github.com/awslabs/aurora-dsql-conne
 
 The connector handles token generation, SSL configuration, and connection management so you can focus on your application logic.
 
-## About the connector
+## Connector overview
 <a name="SECTION_program-with-dsql-connector-for-php-pdo-pgsql-about"></a>
 
 The Aurora DSQL Connector for PHP adds an authentication layer on top of `PDO_PGSQL` that handles IAM token generation, allowing you to connect to Aurora DSQL using your existing PDO workflows. Amazon Aurora DSQL requires IAM authentication with time-limited tokens, and the connector automatically manages token generation for you.
 
-### What is Aurora DSQL authentication?
+### Aurora DSQL authentication
 <a name="SECTION_program-with-dsql-connector-for-php-pdo-pgsql-authentication"></a>
 
 In Aurora DSQL, **authentication** involves:

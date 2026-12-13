@@ -63,7 +63,10 @@ When you specify a customer managed key for cluster-level encryption, Aurora DSQ
 For multi-Region clusters, customers can configure each region's AWS KMS encryption key separately, and each regional cluster uses its own cluster-level encryption key. If Aurora DSQL can't access the encryption key for a peer in a multi-Region cluster, the status for that peer becomes `KMS_KEY_INACCESSIBLE` and it becomes unavailable for read and write operations. Other peers continue normal operations.
 
 **Note**  
-If Aurora DSQL can't access your customer managed key, your cluster encryption status changes to `KMS_KEY_INACCESSIBLE`. After you restore key access, service will automatically detect the restoration within 15 minutes. For more information, see Cluster idling.  
+If you can use a cluster as a point-in-time recovery source, revoking its customer managed AWS KMS key has special considerations. For more information, see [Revoking customer managed keys for clusters restored with point-in-time recovery](#pitr-cmk-revocation).
+
+**Note**  
+If Aurora DSQL can't access your customer managed key, your cluster encryption status changes to `KMS_KEY_INACCESSIBLE`. After you restore key access, the service automatically detects the restoration within 15 minutes. For more information, see Cluster idling.  
 For multi-Region clusters, if key access is lost for an extended time, the cluster restoration time depends on how much data was written while the key was inaccessible.
 
 ## Using AWS KMS and data keys with Aurora DSQL
@@ -155,8 +158,8 @@ Before using an example key policy, replace the example principals with actual p
   "Resource": "*",
   "Condition": {
     "StringLike": {
-      "kms:EncryptionContext:aws:dsql:ClusterId": "w4abucpbwuxx",
-      "aws:SourceArn": "arn:aws:dsql:us-east-2:111122223333:cluster/w4abucpbwuxx"
+      "kms:EncryptionContext:aws:dsql:ClusterId": "w4abucpbwuxx6keexyl76lfy12",
+      "aws:SourceArn": "arn:aws:dsql:us-east-2:111122223333:cluster/w4abucpbwuxx6keexyl76lfy12"
     }
   }
 },
@@ -170,7 +173,7 @@ Before using an example key policy, replace the example principals with actual p
   "Resource": "*",
   "Condition": {
     "StringLike": {
-      "aws:SourceArn": "arn:aws:dsql:us-east-2:111122223333:cluster/w4abucpbwuxx"
+      "aws:SourceArn": "arn:aws:dsql:us-east-2:111122223333:cluster/w4abucpbwuxx6keexyl76lfy12"
     }
   }
 }
@@ -189,7 +192,7 @@ In its requests to AWS KMS, Aurora DSQL uses an encryption context with a key-va
 
 ```
 "encryptionContext": {
-  "aws:dsql:ClusterId": "w4abucpbwuxx"
+  "aws:dsql:ClusterId": "w4abucpbwuxx6keexyl76lfy12"
 },
 ```
 
@@ -224,7 +227,7 @@ The event that records the `GenerateDataKey` operation is similar to the followi
     "userAgent": "dsql.amazonaws.com",
     "requestParameters": {
         "encryptionContext": {
-            "aws:dsql:ClusterId": "w4abucpbwuxx"
+            "aws:dsql:ClusterId": "w4abucpbwuxx6keexyl76lfy12"
         },
         "keySpec": "AES_256",
         "keyId": "arn:aws:kms:us-east-1:982127530226:key/8b60dd9f-2ff8-4b1f-8a9c-bf570cbfdb5e"
@@ -273,7 +276,7 @@ The event that records the `Decrypt` operation is similar to the following examp
   "requestParameters": {
     "keyId": "arn:aws:kms:us-east-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab",
     "encryptionContext": {
-      "aws:dsql:ClusterId": "w4abucpbwuxx"
+      "aws:dsql:ClusterId": "w4abucpbwuxx6keexyl76lfy12"
     },
     "encryptionAlgorithm": "SYMMETRIC_DEFAULT"
   },
@@ -403,7 +406,7 @@ To update an encrypted cluster with the default AWS owned key
 
 ```bash,sh,zsh
 aws dsql update-cluster \
---identifier aiabtx6icfp6d53snkhseduiqq \
+--identifier abc0def1baz2quux3quuxquux4 \
 --kms-encryption-key "AWS_OWNED_KMS_KEY"
 ```
 
@@ -424,7 +427,7 @@ Update the encrypted cluster, as in the following example:
 
 ```bash,sh,zsh
 aws dsql update-cluster \
---identifier aiabtx6icfp6d53snkhseduiqq \
+--identifier abc0def1baz2quux3quuxquux4 \
 --kms-encryption-key arn:aws:kms:us-east-1:123456789012:key/abcd1234-abcd-1234-a123-ab1234a1b234
 ```
 
@@ -457,3 +460,78 @@ If you select to own and manage your own key, make sure you set the KMS key poli
   + API – The Amazon Aurora DSQL API uses `CUSTOMER_MANAGED_KMS_KEY` for customer managed keys, and `AWS_OWNED_KMS_KEY` for AWS owned keys.
 + If you don't specify an encryption key during cluster creation, Aurora DSQL automatically encrypts your data using the AWS owned key.
 + You can switch between an AWS owned key and a Customer managed key at any time. Make this change using the AWS Management Console, AWS CLI, or the Amazon Aurora DSQL API.
+
+### Revoking customer managed keys for clusters restored with point-in-time recovery
+<a name="pitr-cmk-revocation"></a>
+
+When you create a cluster from a point-in-time recovery source, the new cluster shares data encryption keys with the source cluster. The sharing extends through every restore in a chain. For example, you create cluster B from cluster A, and then create cluster C from cluster B. Cluster C carries data keys from both A and B.
+
+To fully revoke Aurora DSQL access to the data, revoke the customer managed key for every cluster in the restore lineage. This includes the clusters restored from the source cluster, because they keep access to its data.
+
+**Warning**  
+Don't rely on automatic re-encryption to stop key sharing. When you decide how to revoke a customer managed key, treat all clusters in the restore lineage as sharing data keys indefinitely.
+
+#### Controlling which clusters you can restore from
+<a name="pitr-cmk-revocation-iam"></a>
+
+Restoring from a cluster requires the `dsql:CreateClusterFromSource` permission on the source cluster's ARN. To limit which clusters you can restore from, deny this action. For example, you can deny it for clusters with a `Sensitivity` tag value of `high` by using the `aws:ResourceTag/Sensitivity` condition key, or allow it only for specific cluster ARNs.
+
+This way, you can allow general cluster creation with `dsql:CreateCluster` while you restrict which clusters you can restore from.
+
+The following identity-based policy denies restoring from any cluster that has a `Sensitivity` tag with the value `high`:
+
+```json
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "DenyRestoreFromSensitiveClusters",
+            "Effect": "Deny",
+            "Action": "dsql:CreateClusterFromSource",
+            "Resource": "arn:aws:dsql:*:*:cluster/*",
+            "Condition": {
+                "StringEquals": {
+                    "aws:ResourceTag/Sensitivity": "high"
+                }
+            }
+        }
+    ]
+}
+```
+
+The following identity-based policy allows restoring from only one cluster. Replace `{{source-cluster-id}}` with the ID of the cluster that you want to allow as a source:
+
+```json
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "AllowRestoreFromOneCluster",
+            "Effect": "Allow",
+            "Action": "dsql:CreateClusterFromSource",
+            "Resource": "arn:aws:dsql:aa-example-1:111122223333:cluster/{{source-cluster-id}}"
+        }
+    ]
+}
+```
+
+#### Finding restored clusters before you revoke a key
+<a name="pitr-cmk-revocation-lineage"></a>
+
+Every cluster created from a point-in-time recovery source permanently records its source. Call `GetCluster` and check the `source` field:
+
+```json
+"source": {
+    "pointInTime": {
+        "sourceClusterArn": "arn:aws:dsql:aa-example-1:111122223333:cluster/{{source-cluster-id}}"
+    }
+}
+```
+
+The `sourceClusterArn` value is the ARN of the cluster that this cluster was restored from. A cluster that wasn't created from a source doesn't have this field. To find the full restore lineage of a cluster whose key you plan to revoke, do the following:
+
+1. List all clusters in the account with `ListClusters`. Include deleted clusters that are still within their recovery period by setting `includeDeleted`.
+
+1. For each cluster, call `GetCluster` and check whether `source.pointInTime.sourceClusterArn` is the cluster whose key you plan to revoke.
+
+1. Repeat for each cluster that you find. Any cluster whose source traces back to the original cluster, at any depth, shares data keys with it. Revoke the key for each of these clusters too.

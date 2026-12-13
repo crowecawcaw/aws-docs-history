@@ -36,6 +36,7 @@ This policy grants permissions that allows full administrative access to Aurora 
 + Pass IAM roles to CDC streams for data delivery to target destinations
 + Perform backup and restore operations for Aurora DSQL clusters, including starting, stopping, and monitoring backup and restore jobs
 + Set up audit log delivery for Aurora DSQL clusters through Amazon CloudWatch Logs
++ Turn on point-in-time recovery for clusters, change their recovery period, and restore clusters to a point in time
 + Use customer-managed AWS KMS keys for cluster encryption
 + View any metrics from CloudWatch for their account
 + Use AWS Fault Injection Service (AWS FIS) to inject failures into Aurora DSQL clusters for fault tolerance testing
@@ -96,6 +97,7 @@ Allows full administrative access to Amazon Aurora DSQL via the AWS Management C
 + Connect to the database as any user, including the admin
 + Perform backup and restore operations for Aurora DSQL clusters, including starting, stopping, and monitoring backup and restore jobs
 + Set up audit log delivery for Aurora DSQL clusters through Amazon CloudWatch Logs
++ Turn on point-in-time recovery for clusters, change their recovery period, and restore clusters to a point in time
 + Use customer-managed AWS KMS keys for cluster encryption
 + Launch AWS CloudShell from the AWS Management Console
 + View any metrics from CloudWatch on your account
@@ -155,6 +157,7 @@ View details about updates to AWS managed policies for Aurora DSQL since this se
 
 | Change | Description | Date | 
 | --- | --- | --- | 
+| AmazonAuroraDSQLFullAccess and AmazonAuroraDSQLConsoleFullAccess update | Added the `dsql:CreateClusterFromSource` permission, which you need to restore a cluster to a point in time, and the `dsql:UpdateClusterRecoveryConfiguration` permission, which you need to turn on point-in-time recovery for a cluster or change its recovery period.<br />For more information, see [AmazonAuroraDSQLFullAccess](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/security-iam-awsmanpol.html#security-iam-awsmanpol-AmazonAuroraDSQLFullAccess) and [AmazonAuroraDSQLConsoleFullAccess](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/security-iam-awsmanpol.html#security-iam-awsmanpol-AmazonAuroraDSQLConsoleFullAccess). | December 10, 2026 | 
 | AuroraDsqlServiceLinkedRolePolicy update | Added the `logs:CreateLogGroup`, `logs:CreateLogStream`, `logs:PutLogEvents`, and `logs:PutRetentionPolicy` permissions on the `/aws/dsql/normalized-sql-text` log group and its log streams in your own account. With these permissions, you can use Aurora DSQL statement statistics to deliver normalized SQL text to your account. | November 11, 2026 | 
 | AmazonAuroraDSQLFullAccess and AmazonAuroraDSQLConsoleFullAccess update | Added the `AllowVendedLogDeliveryForResource` permission. With this permission, you can set up audit log delivery for Aurora DSQL clusters through Amazon CloudWatch Logs.<br />For more information about these policies, see [AmazonAuroraDSQLFullAccess](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/security-iam-awsmanpol.html#security-iam-awsmanpol-AmazonAuroraDSQLFullAccess) and [AmazonAuroraDSQLConsoleFullAccess](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/security-iam-awsmanpol.html#security-iam-awsmanpol-AmazonAuroraDSQLConsoleFullAccess). | November 9, 2026 | 
 | AmazonAuroraDSQLFullAccess and AmazonAuroraDSQLConsoleFullAccess update | Added support for AWS Fault Injection Service (AWS FIS) integration with Aurora DSQL. This allows you to inject failures into single-Region and multi-Region Aurora DSQL clusters to test fault tolerance of your applications. You can create experiment templates in the AWS FIS console to define failure scenarios and target specific Aurora DSQL clusters for testing.<br />For more on these policies, see [AmazonAuroraDSQLFullAccess](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/security-iam-awsmanpol.html#security-iam-awsmanpol-AmazonAuroraDSQLFullAccess) and [AmazonAuroraDSQLConsoleFullAccess](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/security-iam-awsmanpol.html#security-iam-awsmanpol-AmazonAuroraDSQLConsoleFullAccess). | August 19, 2025 | 

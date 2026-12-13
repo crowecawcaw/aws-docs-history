@@ -75,9 +75,9 @@ Aurora DSQL encourages modern application development patterns that improve main
 For trigger-like functionality, implement event-driven logic in your application layer.  
 **Migration strategy:** Move trigger logic to application code, use event-driven architectures with AWS services like EventBridge, or implement audit trails using application logging.
 
-**SQL functions for data processing**  
-Aurora DSQL supports SQL-based functions but not procedural languages like PL/pgSQL.  
-**Alternative:** Use SQL functions for data transformations, or move complex logic to your application layer or AWS Lambda functions.
+**Functions and procedures**  
+Aurora DSQL supports functions written in SQL or PL/pgSQL, and procedures written in PL/pgSQL. For more information about PL/pgSQL, see [PL/pgSQL in Aurora DSQL](working-with-plpgsql.md).  
+Use functions to compute values that you use in queries. Use procedures to combine multiple SQL steps, such as data transformation and validation. This reduces round trips between your application and the database. A procedure called at the top level can also run `COMMIT` and `ROLLBACK`.
 
 **Optimistic concurrency control instead of pessimistic locking**  
 Aurora DSQL uses optimistic concurrency control (OCC), a lock-free approach that differs from traditional database locking mechanisms. Instead of acquiring locks that block other transactions, Aurora DSQL allows transactions to proceed without blocking and detects conflicts at commit time. This eliminates deadlocks and prevents slow transactions from blocking other operations.  

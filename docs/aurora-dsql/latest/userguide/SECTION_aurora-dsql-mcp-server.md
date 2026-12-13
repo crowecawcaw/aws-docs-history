@@ -289,7 +289,7 @@ FASTMCP_LOG_LEVEL = "ERROR"
 ### `--cluster_endpoint`
 <a name="cluster_endpoint"></a>
 
- This is mandatory parameter to specify the cluster to connect to. This should be the full endpoint of your cluster, e.g., `01abc2ldefg3hijklmnopqurstu.dsql.us-east-1.on.aws` 
+ This is mandatory parameter to specify the cluster to connect to. This should be the full endpoint of your cluster, e.g., `01abc2ldefg3hijklmnopqrstu.dsql.us-east-1.on.aws` 
 
 ### `--database_user`
 <a name="database_user"></a>

@@ -21,6 +21,7 @@ Your AWS account has the following cluster quotas in Aurora DSQL. To request an 
 | Maximum concurrent restore jobs | 4 | No | No error code | No error message | 
 | Connection Refill Rate  | 100 connections per second | No | No error code | No error message | 
 | Maximum CDC streams per cluster | 5 streams | No | API error code `ServiceQuotaExceededException : 402` | `You have reached the stream limit.` | 
+| Maximum successive point-in-time restores per restore chain | 25 restores | Yes | API error code `ServiceQuotaExceededException : 402` | `Aurora DSQL can't create the cluster from the source because the source cluster has reached the limit of 25 successive point-in-time recoveries. Recover from a cluster earlier in the chain of recoveries, or contact AWS Support to request a limit increase.` | 
 
 ## Database limits in Aurora DSQL
 <a name="SECTION_database-limits"></a>

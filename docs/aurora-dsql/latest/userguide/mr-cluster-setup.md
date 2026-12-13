@@ -48,7 +48,7 @@ aws cloudformation describe-stack-resources --region us-east-2 \
     --stack-name MRCluster \
     --query 'StackResources[].PhysicalResourceId'
 [
-  "auabudrks5jwh4mjt6o5xxhr4y"
+  "bar9foo8quux0baz1zuquzuuz9"
 ]
 ```
 
@@ -57,7 +57,7 @@ aws cloudformation describe-stack-resources --region us-east-1 \
     --stack-name MRCluster \
     --query 'StackResources[].PhysicalResourceId'
 [
-  "imabudrfon4p2z3nv2jo4rlajm"
+  "foo0bar1baz2quux3quuxquux4"
 ]
 ```
 
@@ -76,8 +76,8 @@ Resources:
       MultiRegionProperties:
         WitnessRegion: us-west-2
         Clusters:
-        - arn:aws:dsql:us-east-2:123456789012:cluster/auabudrks5jwh4mjt6o5xxhr4y
-        - arn:aws:dsql:us-east-1:123456789012:cluster/imabudrfon4p2z3nv2jo4rlajm
+        - arn:aws:dsql:us-east-2:123456789012:cluster/bar9foo8quux0baz1zuquzuuz9
+        - arn:aws:dsql:us-east-1:123456789012:cluster/foo0bar1baz2quux3quuxquux4
 ```
 
 Apply the updated configuration to both Regions:
