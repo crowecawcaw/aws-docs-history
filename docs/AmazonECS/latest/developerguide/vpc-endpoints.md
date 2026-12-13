@@ -107,7 +107,9 @@ When you create endpoints, Amazon ECS also creates a private DNS name for the en
 
 The `ecs-agent` endpoint uses the `ecs:poll` API, and the `ecs-telemetry` endpoint uses the `ecs:poll` and `ecs:StartTelemetrySession` API.
 
-If you have existing tasks that are using the EC2 launch type, after you have created the VPC endpoints, each container instance needs to pick up the new configuration. For this to happen, you must either reboot each container instance or restart the Amazon ECS container agent on each container instance. To restart the container agent, do the following.<a name="procedure_restart_ecs_agent"></a>
+If you have existing tasks that are using the EC2 launch type, after you have created the VPC endpoints, each container instance needs to pick up the new configuration. For this to happen, you must either reboot each container instance or restart the Amazon ECS container agent on each container instance. To restart the container agent, do the following.
+
+<a name="procedure_restart_ecs_agent"></a>
 
 **To restart the Amazon ECS container agent**
 

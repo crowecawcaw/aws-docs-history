@@ -8,7 +8,9 @@ If you are using an Amazon ECS-optimized AMI, you have several options to get th
 + Update the container agent with the `UpdateContainerAgent` API operation, either through the console or with the AWS CLI or AWS SDKs. For more information, see [Updating the Amazon ECS container agent with the `UpdateContainerAgent` API operation](#agent-update-api).
 
 **Note**  
-Agent updates do not apply to Windows container instances. We recommend that you launch new container instances to update the agent version in your Windows clusters.<a name="procedure_update_ecs-init"></a>
+Agent updates do not apply to Windows container instances. We recommend that you launch new container instances to update the agent version in your Windows clusters.
+
+<a name="procedure_update_ecs-init"></a>
 
 **To update the `ecs-init` package on an Amazon ECS-optimized AMI**
 
