@@ -36,7 +36,9 @@ We strongly recommend that you avoid using OS versions that have reached End-of-
 ### Linux/Unix
 <a name="vmimport-operating-systems-linux"></a>
 
-The following Linux/Unix operating systems are support by VM Import/Export.<a name="linux-operating-systems"></a>
+The following Linux/Unix operating systems are support by VM Import/Export.
+
+<a name="linux-operating-systems"></a>
 
 
 
@@ -138,7 +140,9 @@ The following Linux/Unix operating systems are support by VM Import/Export.<a na
 ### Windows
 <a name="vmimport-operating-systems-windows"></a>
 
-The following Windows operating systems are supported by VM Import/Export.<a name="windows-operating-systems"></a>
+The following Windows operating systems are supported by VM Import/Export.
+
+<a name="windows-operating-systems"></a>
 
 
 | Operating system | Edition | Bit version | Available with non-default Regions | 
