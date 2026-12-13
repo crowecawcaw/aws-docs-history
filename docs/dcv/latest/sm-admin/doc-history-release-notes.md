@@ -193,7 +193,7 @@ This section provides an overview of the major updates, feature releases, and bu
 
 | Build numbers | Changes and bug fixes | 
 | --- | --- | 
-|  + Broker: 382<br />+ Agent: 612<br />+ CLI: 123  |  + Added a `Substate` field in `DescribeSessions` response. + Fixed a problem that could cause the CLI to fail to connect to the broker depending on the URL in use.  | 
+|  + Broker: 382<br />+ Agent: 612<br />+ CLI: 123  |  + Added a `Substate` field in `DescribeSessions` response. <br />+ Fixed a problem that could cause the CLI to fail to connect to the broker depending on the URL in use.  | 
 
 ### 2022.1-13067— June 29, 2022
 <a name="sm-2022.1-13067"></a>

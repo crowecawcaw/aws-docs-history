@@ -104,6 +104,16 @@ The broker must be installed on a Linux host. For more information about the sup
      ```
    + RHEL 10 and Rocky Linux 10
 
+     RHEL 10 and Rocky Linux 10 don't provide Java 11, which the broker requires. Before you install the broker, install Amazon Corretto 11. Add the Amazon Corretto repository and install Corretto 11:
+
+     ```
+     $ sudo rpm --import https://yum.corretto.aws/corretto.key
+     $ sudo curl -L -o /etc/yum.repos.d/corretto.repo https://yum.corretto.aws/corretto.repo
+     $ sudo yum install -y java-11-amazon-corretto-devel
+     ```
+
+     For more information, see [Amazon Corretto 11 Installation Instructions for Debian-Based, RPM-Based and Alpine Linux Distributions](https://docs.aws.amazon.com/corretto/latest/corretto-11-ug/generic-linux-install.html). Then install the broker package:
+
      ```
      $ sudo yum install -y ./nice-dcv-session-manager-broker-2026.0.577-1.el10.noarch.rpm
      ```
@@ -135,6 +145,8 @@ The broker must be installed on a Linux host. For more information about the sup
    ```
 
     If not, you can explicitly set the Java home directory that the broker will use to target the right Java version. This is done setting the parameter `broker-java-home` in the broker configuration file. For more information, see [broker Configuration File](https://docs.aws.amazon.com/dcv/latest/sm-admin/broker-file.html). 
+**Note**  
+Install Java 11 from a package repository, not from an archive. When the broker starts for the first time, it uses the Java `keytool` command to create its default configuration and keystores, and it looks for `keytool` in the system path. Java installed from an archive is usually not in the system path, so the broker can't create these files and fails to start.
 
 1. Start the broker service and ensure that it starts automatically every time the instance starts.
 
