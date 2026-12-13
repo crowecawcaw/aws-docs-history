@@ -21,7 +21,7 @@ If you have data repositories linked to your FSx for Lustre file system, you can
 You can configure the log levels that Amazon FSx logs; that is, whether Amazon FSx will log only error events, only warning events, or both error and warning events. You can also turn event logging off at any time.
 
 **Note**  
-We highly recommend that you enable logs for file systems that have any level of critical functionality associated with them.
+We highly recommend that you enable logs for file systems that have any level of critical functionality associated with them. Logs are emitted only for events that happen after logging is enabled and are not backfilled.
 
 ## Log destinations
 <a name="event-log-destinations"></a>

@@ -186,7 +186,7 @@ installonlypkgs=kernel, kernel-PAE, installonlypkg(kernel), installonlypkg(kerne
 
  This list includes the default install only packages, specified in the `yum.conf` man page, and the `kmod-lustre-client` package.
 
-### To install the Lustre client on Red Hat and Rocky Linux 9.0 or 9.3–9.8
+### To install the Lustre client on Red Hat and Rocky Linux 9.0 or 9.3–9.9
 <a name="install-lustre-client-RH9"></a>
 
 You can install and update Lustre client packages that are compatible with Red Hat Enterprise Linux (RHEL) and Rocky Linux from the Amazon FSx Lustre client yum package repository. These packages are signed to help ensure that they have not been tampered with before or during download. The repository installation fails if you don't install the corresponding public key on your system.
@@ -226,7 +226,8 @@ This section describes how to determine which kernel you are running, whether yo
    ```
 
 1. Do one of the following:
-   + If the command returns `5.14.0-687*`, you don't need to modify the repository configuration. Continue to the **To install the Lustre client** procedure.
+   + If the command returns `5.14.0-741*`, you don't need to modify the repository configuration. Continue to the **To install the Lustre client** procedure.
+   +  If the command returns `5.14.0-687*`, you must edit the repository configuration so that it points to the Lustre client for the Rocky Linux and RHEL 9.8 release.
    +  If the command returns `5.14.0-611*`, you must edit the repository configuration so that it points to the Lustre client for the Rocky Linux and RHEL 9.7 release.
    +  If the command returns `5.14.0-570*`, you must edit the repository configuration so that it points to the Lustre client for the Rocky Linux and RHEL 9.6 release.
    +  If the command returns `5.14.0-503*`, you must edit the repository configuration so that it points to the Lustre client for the Rocky Linux and RHEL 9.5 release.

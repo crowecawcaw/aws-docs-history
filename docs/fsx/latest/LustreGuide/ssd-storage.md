@@ -11,54 +11,55 @@ The following tables show performance that the FSx for Lustre deployment options
 
 **File system performance for SSD storage options**  
 
-| Deployment Type | **Network throughput (MBps/TiB of storage provisioned)** |  **Network IOPS (IOPS/TiB of storage provisioned)** |  **Cache storage (GiB of RAM/TiB of storage provisioned)** |  **Disk latencies per file operation (milliseconds, P50)** | **Disk throughput (MBps/TiB of storage or SSD cache provisioned)** | 
-| --- |--- |--- |--- |--- |--- |
-| **** | **Baseline** | **Burst** | **** | **** | **** | **Baseline** | **Burst** | 
-| --- |--- |--- |--- |--- |--- |--- |--- |
-| SCRATCH\_2 | 200 | 1300 | Tens of thousands baselineHundreds of thousands burst | 6.7 |  Metadata: sub-ms Data: sub-ms  |  200 (read) 100 (write)  | ‐ | 
-| --- |--- |--- |--- |--- |--- |--- |--- |
-| PERSISTENT-125 | 320 | 1300 | 3.4 |  125  | 500 | 
-| --- |--- |--- |--- |--- |--- |
-| PERSISTENT-250 | 640 | 1300 | 6.8 |  250  | 500 | 
-| --- |--- |--- |--- |--- |--- |
-| PERSISTENT-500 | 1300 | ‐ | 13.7 | 500 | ‐ | 
-| --- |--- |--- |--- |--- |--- |
-| PERSISTENT-1000 | 2600 | ‐ | 27.3 | 1000 | ‐ | 
-| --- |--- |--- |--- |--- |--- |
+<table>
+<thead>
+  <tr><th>Deployment Type</th><th colspan="2"><b>Network throughput (MBps/TiB of storage provisioned)</b></th><th> <b>Network IOPS (IOPS/TiB of storage provisioned)</b></th><th> <b>Cache storage (GiB of RAM/TiB of storage provisioned)</b></th><th> <b>Disk latencies per file operation (milliseconds, P50)</b></th><th colspan="2"><b>Disk throughput (MBps/TiB of storage or SSD cache provisioned)</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b></b></th><th><b>Baseline</b></th><th><b>Burst</b></th><th><b></b></th><th><b></b></th><th><b></b></th><th><b>Baseline</b></th><th><b>Burst</b></th></tr>
+  <tr><th>SCRATCH_2</th><td>200</td><td>1300</td><td rowspan="5">Tens of thousands baseline<br />Hundreds of thousands burst</td><td>6.7</td><td rowspan="5">Metadata: sub-ms<br />Data: sub-ms</td><td>200 (read)<br />100 (write)</td><td>‐</td></tr>
+  <tr><th>PERSISTENT-125</th><td>320</td><td>1300</td><td>3.4</td><td>125</td><td>500</td></tr>
+  <tr><th>PERSISTENT-250</th><td>640</td><td>1300</td><td>6.8</td><td>250</td><td>500</td></tr>
+  <tr><th>PERSISTENT-500</th><td>1300</td><td>‐</td><td>13.7</td><td>500</td><td>‐</td></tr>
+  <tr><th>PERSISTENT-1000</th><td>2600</td><td>‐</td><td>27.3</td><td>1000</td><td>‐</td></tr>
+</tbody>
+</table>
+
 
 
 **File system performance for HDD storage options**  
 
-| Deployment Type | **Network throughput (MBps/TiB of storage or SSD cache provisioned)** |  **Network IOPS (IOPS/TiB of storage provisioned)** | **Cache storage (GiB of RAM/TiB of storage provisioned)** | **Disk latencies per file operation (milliseconds, P50) ** | **Disk throughput (MBps/TiB of storage or SSD cache provisioned)** | 
-| --- |--- |--- |--- |--- |--- |
-| **** | **Baseline** | **Burst** |  | **Baseline** | **Burst** | 
-| --- |--- |--- |--- |--- |--- |
-| PERSISTENT-12 | 
-| --- |
-| HDD storage | 40 | 375\*  |  Tens of thousands baseline Hundreds of thousands burst  | 0.4 memory |  Metadata: sub-ms Data: single-digit ms  | 12 |  80 (read) 50 (write)  | 
-| --- |--- |--- |--- |--- |--- |--- |--- |
-| SSD read cache |  200  | 1,900 |  200 SSD cache  |  Data: sub-ms  | 200 |  -  | 
-| --- |--- |--- |--- |--- |--- |--- |
-|  PERSISTENT-40 | 
-| --- |
-| HDD storage | 150 | 1,300\*  |  Tens of thousands baseline Hundreds of thousands burst  | 1.5 |  Metadata: sub-ms Data: single-digit ms  | 40 |  250 (read) 150 (write)  | 
-| --- |--- |--- |--- |--- |--- |--- |--- |
-| SSD read cache |  750  |  6500  | 200 SSD cache |  Data: sub-ms  | 200 |  -  | 
-| --- |--- |--- |--- |--- |--- |--- |
+<table>
+<thead>
+  <tr><th>Deployment Type</th><th colspan="2"><b>Network throughput (MBps/TiB of storage or SSD cache provisioned)</b></th><th> <b>Network IOPS (IOPS/TiB of storage provisioned)</b></th><th><b>Cache storage (GiB of RAM/TiB of storage provisioned)</b></th><th><b>Disk latencies per file operation (milliseconds, P50) </b></th><th colspan="2"><b>Disk throughput (MBps/TiB of storage or SSD cache provisioned)</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b></b></th><th><b>Baseline</b></th><th><b>Burst</b></th><th colspan="3"></th><th><b>Baseline</b></th><th><b>Burst</b></th></tr>
+  <tr><th colspan="8">PERSISTENT-12</th></tr>
+  <tr><th>HDD storage</th><td>40</td><td>375* </td><td rowspan="2">Tens of thousands baseline<br />Hundreds of thousands burst</td><td>0.4 memory</td><td>Metadata: sub-ms<br />Data: single-digit ms</td><td>12</td><td>80 (read)<br />50 (write)</td></tr>
+  <tr><th>SSD read cache</th><td>200</td><td>1,900</td><td>200 SSD cache</td><td>Data: sub-ms</td><td>200</td><td>-</td></tr>
+  <tr><th colspan="8"> PERSISTENT-40</th></tr>
+  <tr><th>HDD storage</th><td>150</td><td>1,300* </td><td rowspan="2">Tens of thousands baseline<br />Hundreds of thousands burst</td><td>1.5</td><td>Metadata: sub-ms<br />Data: single-digit ms</td><td>40</td><td>250 (read)<br />150 (write)</td></tr>
+  <tr><th>SSD read cache</th><td>750</td><td>6500</td><td>200 SSD cache</td><td>Data: sub-ms</td><td>200</td><td>-</td></tr>
+</tbody>
+</table>
+
 
 
 **File system performance for previous generation SSD storage options**  
 
-| Deployment Type | **Network throughput (MBps per TiB of storage provisioned)** |  **Network IOPS (IOPS per TiB of storage provisioned)** |  **Cache storage (GiB per TiB of storage provisioned)** |  **Disk latencies per file operation (milliseconds, P50)** | **Disk throughput (MBps per TiB of storage or SSD cache provisioned)** | 
-| --- |--- |--- |--- |--- |--- |
-| **** | **Baseline** | **Burst** | **** | **** | **** | **Baseline** | **Burst** | 
-| --- |--- |--- |--- |--- |--- |--- |--- |
-| PERSISTENT-50 | 250 | 1,300\* | Tens of thousands baselineHundreds of thousands burst | 2.2 RAM |  Metadata: sub-ms Data: sub-ms  | 50 | 240 | 
-| --- |--- |--- |--- |--- |--- |--- |--- |
-| PERSISTENT-100 | 500 | 1,300\* | 4.4 RAM | 100 | 240 | 
-| --- |--- |--- |--- |--- |--- |
-| PERSISTENT-200 | 750 | 1,300\* | 8.8 RAM | 200 | 240 | 
-| --- |--- |--- |--- |--- |--- |
+<table>
+<thead>
+  <tr><th>Deployment Type</th><th colspan="2"><b>Network throughput (MBps per TiB of storage provisioned)</b></th><th> <b>Network IOPS (IOPS per TiB of storage provisioned)</b></th><th> <b>Cache storage (GiB per TiB of storage provisioned)</b></th><th> <b>Disk latencies per file operation (milliseconds, P50)</b></th><th colspan="2"><b>Disk throughput (MBps per TiB of storage or SSD cache provisioned)</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b></b></th><th><b>Baseline</b></th><th><b>Burst</b></th><th><b></b></th><th><b></b></th><th><b></b></th><th><b>Baseline</b></th><th><b>Burst</b></th></tr>
+  <tr><th>PERSISTENT-50</th><td>250</td><td>1,300*</td><td rowspan="3">Tens of thousands baseline<br />Hundreds of thousands burst</td><td>2.2 RAM</td><td rowspan="3">Metadata: sub-ms<br />Data: sub-ms</td><td>50</td><td>240</td></tr>
+  <tr><th>PERSISTENT-100</th><td>500</td><td>1,300*</td><td>4.4 RAM</td><td>100</td><td>240</td></tr>
+  <tr><th>PERSISTENT-200</th><td>750</td><td>1,300*</td><td>8.8 RAM</td><td>200</td><td>240</td></tr>
+</tbody>
+</table>
+
 
 **Note**  
 \* Persistent file systems in the following AWS Regions provide network burst up to 530 MBps per TiB of storage: Africa (Cape Town), Asia Pacific (Hong Kong), Asia Pacific (Osaka), Asia Pacific (Singapore), Canada (Central), Europe (Frankfurt), Europe (London), Europe (Milan), Europe (Stockholm), Middle East (Bahrain), South America (São Paulo), China, and US West (Los Angeles).

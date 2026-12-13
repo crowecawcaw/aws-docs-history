@@ -67,7 +67,8 @@ The FSx for Lustre client is compatible with kernels from the standard RHEL Base
   <tr><td></td><td></td><td></td><td></td><td></td><td></td><td><b>2.10</b></td><td><b>2.12</b></td><td><b>2.15</b></td><td></td></tr>
   <tr><td>RHEL/Rocky Linux</td><td>10.2</td><td>Arm + x86</td><td>6.12.0-211.18.1</td><td>6.12.0-211*</td><td>2.15</td><td>no</td><td>no</td><td>yes</td><td></td></tr>
   <tr><td></td><td>10.1</td><td>Arm + x86</td><td>6.12.0-124.8.1</td><td>6.12.0-124*</td><td>2.15</td><td>no</td><td>no</td><td>yes</td><td></td></tr>
-  <tr><td>RHEL/Rocky Linux</td><td>9.8</td><td>Arm + x86</td><td>5.14.0-687.5.3</td><td>5.14.0-687*</td><td>2.15</td><td>no</td><td>yes</td><td>yes</td><td></td></tr>
+  <tr><td>RHEL/Rocky Linux</td><td>9.9</td><td>Arm + x86</td><td>5.14.0-741.22.1</td><td>5.14.0-741*</td><td>2.15</td><td>no</td><td>yes</td><td>yes</td><td></td></tr>
+  <tr><td></td><td>9.8</td><td>Arm + x86</td><td>5.14.0-687.5.3</td><td>5.14.0-687*</td><td>2.15</td><td>no</td><td>yes</td><td>yes</td><td></td></tr>
   <tr><td></td><td>9.7</td><td>Arm + x86</td><td>5.14.0-611.5.1</td><td>5.14.0-611*</td><td>2.15</td><td>no</td><td>yes</td><td>yes</td><td></td></tr>
   <tr><td></td><td>9.6</td><td>Arm + x86</td><td>5.14.0-570.12.1</td><td>5.14.0-570*</td><td>2.15</td><td>no</td><td>yes</td><td>yes</td><td></td></tr>
   <tr><td></td><td>9.5</td><td>Arm + x86</td><td>5.14.0-503.19.1</td><td>5.14.0-503*</td><td>2.15</td><td>no</td><td>yes</td><td>yes</td><td></td></tr>

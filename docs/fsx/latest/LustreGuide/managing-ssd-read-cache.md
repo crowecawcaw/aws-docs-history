@@ -12,16 +12,18 @@ You can configure your SSD read cache for frequently-accessed data with one of t
 In Automatic (proportional to throughput capacity) mode, Amazon FSx automatically provisions the following default read cache size based on the throughput capacity of your file system.
 
 
-| Provisioned throughput capacity (MBps) |  **SSD read cache in Automatic (proportional to throughput capacity) mode (GiB)** | **Supported SSD read cache size** | 
-| --- |--- |--- |
-| **** | **** | **minimum (GiB)** | **maximum (GiB)** | 
-| --- |--- |--- |--- |
-| 1000 | 5000 | 8 | 32768 | 
-| --- |--- |--- |--- |
-| 2000 | 10000 | 16 | 65536 | 
-| --- |--- |--- |--- |
-| Every 4000 | 20000 | 32 | 131072 | 
-| --- |--- |--- |--- |
+<table>
+<thead>
+  <tr><th>Provisioned throughput capacity (MBps)</th><th> <b>SSD read cache in Automatic (proportional to throughput capacity) mode (GiB)</b></th><th colspan="2"><b>Supported SSD read cache size</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b></b></th><th><b></b></th><th><b>minimum (GiB)</b></th><th><b>maximum (GiB)</b></th></tr>
+  <tr><th>1000</th><td>5000</td><td>8</td><td>32768</td></tr>
+  <tr><th>2000</th><td>10000</td><td>16</td><td>65536</td></tr>
+  <tr><th>Every 4000</th><td>20000</td><td>32</td><td>131072</td></tr>
+</tbody>
+</table>
+
 
 After your file system is created, you can modify your read cache's sizing mode and storage capacity at any time.
 
