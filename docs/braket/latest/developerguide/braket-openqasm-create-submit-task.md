@@ -42,7 +42,7 @@ with open("ghz.qasm", "r") as ghz:
 # Import the device module
 from braket.aws import AwsDevice
 # Choose the Rigetti device
-device = AwsDevice("arn:aws:braket:us-west-1::device/qpu/rigetti/Ankaa-3")
+device = AwsDevice("arn:aws:braket:us-west-1::device/qpu/rigetti/Cepheus-1-108Q")
 from braket.ir.openqasm import Program
 
 program = Program(source=ghz_qasm_string)
@@ -80,7 +80,7 @@ action = {
     "source": source
 }
 device_parameters = {}
-device_arn = "arn:aws:braket:us-west-1::device/qpu/rigetti/Ankaa-3"
+device_arn = "arn:aws:braket:us-west-1::device/qpu/rigetti/Cepheus-1-108Q"
 shots = 100
 
 braket_client = boto3.client('braket', region_name='us-west-1')
@@ -106,7 +106,7 @@ The [AWS Command Line Interface (CLI)](https://aws.amazon.com/cli/) can also be 
 ```python
 aws braket create-quantum-task \
     --region "us-west-1" \
-    --device-arn "arn:aws:braket:us-west-1::device/qpu/rigetti/Ankaa-3" \
+    --device-arn "arn:aws:braket:us-west-1::device/qpu/rigetti/Cepheus-1-108Q" \
     --shots 100 \
     --output-s3-bucket "amzn-s3-demo-bucket" \
     --output-s3-key-prefix "openqasm-tasks" \

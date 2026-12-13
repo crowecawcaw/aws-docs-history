@@ -53,29 +53,15 @@ If you are accessing Amazon Braket from your own client, verify your [AWS Region
 ## Hybrid job fails due to ServiceQuotaExceededException
 <a name="braket-jobs-quota-troubleshoot"></a>
 
-A hybrid job running quantum tasks against the Amazon Braket simulators can fail to be created if you exceed the concurrent quantum task limit for the simulator device you are targeting. For more information on the service limits, see the [Quotas](braket-quotas.md) topic.
-
- If you are running concurrent tasks against a simulator device in multiple hybrid jobs from your account, you could encounter this error.
-
-To see the number of concurrent quantum tasks against a specific simulator device, use the `search-quantum-tasks` API, as shown in the following code example.
-
-```python
-DEVICE_ARN=arn:aws:braket:::device/quantum-simulator/amazon/sv1
-task_list=""
-for status_value in "CREATED" "QUEUED" "RUNNING" "CANCELLING"; do
-    tasks=$(aws braket search-quantum-tasks --filters name=status,operator=EQUAL,values=${status_value} name=deviceArn,operator=EQUAL,values=$DEVICE_ARN --max-results 100 --query 'quantumTasks[*].quantumTaskArn' --output text)
-    task_list="$task_list $tasks"
-done;
-echo "$task_list" | tr -s ' \t' '[\n*]' | sort | uniq
-```
-
-You can also view the created quantum tasks against a device using Amazon CloudWatch metrics: ** Braket ** > **By Device**.
+A hybrid job can fail to be created with a `ServiceQuotaExceededException` if your account exceeds the quota for the number of concurrent hybrid jobs or for hybrid job instances in the current Region. For more information on the service quotas, see the [Quotas](braket-quotas.md) topic.
 
 **To avoid running into these errors:**
 
-1. Request a service quota increase for the number of concurrent quantum tasks for the simulator device. This is only applicable to the SV1 device.
+1. Check the hybrid jobs that are running in your account, and wait for them to complete or cancel the ones you no longer need.
 
-1. Handle `ServiceQuotaExceeded` exceptions in your code and retry.
+1. Request a quota increase for the number of concurrent hybrid jobs or for the hybrid job instance type from the [Service Quotas](https://console.aws.amazon.com/servicequotas/home/) console.
+
+1. Handle `ServiceQuotaExceededException` exceptions in your code and retry.
 
 ## Components stopped working in notebook instance
 <a name="braket-troubleshooting-notebook-issue"></a>

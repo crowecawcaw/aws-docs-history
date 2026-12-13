@@ -4,12 +4,15 @@
 
 The following table describes the documentation releases for Amazon Braket.
 + **Latest API Reference update:** November 18, 2026
-+ **Latest documentation update:** November 18, 2026
++ **Latest documentation update:** December 10, 2026
 
 
 |  |  |  | 
 | --- |--- |--- |
 |  **Change**  |  **Description**  |  **Date**  | 
+| Simulator quota removal | Removed the SV1 and DM1 concurrent quantum task quotas, which Braket no longer enforces. For more information, see [Quotas](braket-quotas.md). | December 10, 2026 | 
+| Python 3.10 container tags | Removed the Python 3.10 CUDA-Q and PyTorch container tags from [Troubleshooting Python 3.12 Upgrade](braket-troubleshooting-python312.md). | December 7, 2026 | 
+| Rigetti Ankaa-3 device retirement | Removed support for the Rigetti Ankaa-3 device. Updated code examples to use the Rigetti Cepheus-1-108Q device. | November 20, 2026 | 
 | Agents | Amazon Braket notebook instances now include the Kiro CLI, the `amazon-braket` skill, the AWS MCP Server, and the Jupyter MCP Server. For more information, see [Use agents in Amazon Braket notebook instances](braket-notebook-agents.md). | November 19, 2026 | 
 | Added the `PAUSED` device status | Added documentation updates for the new `PAUSED` device status. | November 18, 2026 | 
 | Updated the [ AmazonBraketServiceRolePolicy](security-iam-aws-managed-policies.md#about-amazonbraketservicerolepolicy) policy | Added the **"arn:aws:logs:\*:\*:log-group:/aws/braket"** log group ARN to the Amazon CloudWatch Logs statement. See [Amazon Braket updates to AWS managed policies](security-iam-aws-managed-policies.md#braket-aws-managed-policy-updates). | November 13, 2026 | 
@@ -51,10 +54,10 @@ The following table describes the documentation releases for Amazon Braket.
 | Local detuning released | [Experimental capabilities](https://docs.aws.amazon.com/braket/latest/developerguide/braket-experimental-capabilities.html) now include the local detuning feature of QuEra's Aquila QPU. | April 11, 2024 | 
 | Notebook inactivity manager released | When [creating a notebook instance](https://docs.aws.amazon.com/braket/latest/developerguide/braket-get-started-create-notebook.html), enable the inactivity manager and set an idle duration time to automatically reset the Braket notebook instance. | March 27, 2024 | 
 | Table of contents rework | Reorganized the Amazon Braket table of contents to abide by the AWS style guide requirements and improve the flow of content for customer experience. | December 12, 2023 | 
-| Braket direct released | Added support for Braket direct features, including:+  [Working with reservations](braket-reservations.md) <br />+  [Getting Expert advice](braket-expert-advice.md) <br />+  [Explore Experimental Capabilities](braket-experimental-capabilities.md)  | November 27, 2023 | 
+| Braket direct released | Added support for Braket direct features, including:<br />+  [Working with reservations](braket-reservations.md) <br />+  [Getting Expert advice](braket-expert-advice.md) <br />+  [Explore Experimental Capabilities](braket-experimental-capabilities.md)  | November 27, 2023 | 
 | Updated [Create an Amazon Braket notebook instance](braket-get-started-create-notebook.md)  | Updated the documentation to add information to create a notebook instance for new and existing Amazon Braket customers. | November 27, 2023 | 
 | Updated [Bring your own container (BYOC)](braket-jobs-byoc.md)  | Updated the documentation to add information about when to BYOC, the recipe to BYOC, and running Braket Hybrid Jobs on the container. | October 18, 2023 | 
-| Hybrid jobs decorator released  | Added [Run your local code as a hybrid job](braket-hybrid-job-decorator.md) page. Contains examples:+  Create a hybrid job from local Python code <br />+  Install additional Python packages and source code <br />+  Save and load data into a hybrid job instance <br />+  Best practices for hybrid job decorators  | October 16, 2023 | 
+| Hybrid jobs decorator released  | Added [Run your local code as a hybrid job](braket-hybrid-job-decorator.md) page. Contains examples:<br />+  Create a hybrid job from local Python code <br />+  Install additional Python packages and source code <br />+  Save and load data into a hybrid job instance <br />+  Best practices for hybrid job decorators  | October 16, 2023 | 
 | Added [Queue visibility](braket-task-when.md)  | Updated the Developer's Guide documentation to include queue depth and queue position.<br />Updated the API documnetation to reflect new API changes for queue visibility. | September 25, 2023 | 
 | Standardize naming in documentation  | Updated the documentation to change any instances of "job" to "hybrid job" and "task" to "quantum task" | September 11, 2023 | 
 | New device IonQ Aria 2  | Added support for the IonQ Aria 2 device | September 8, 2023 | 

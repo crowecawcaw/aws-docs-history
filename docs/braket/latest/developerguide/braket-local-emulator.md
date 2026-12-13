@@ -26,16 +26,16 @@ For more information on using a local emulator, see [ Local emulation for verbat
 ## Create a local emulator
 <a name="braket-create-local-emulator"></a>
 
-A local quantum device emulator can be created directly from a quantum device or a set of device properties. When directly emulating a device, the emulator uses the most recent calibration data from the instantiated device. The following code example demonstrates how to directly emulate Rigetti's Ankaa-3 device.
+A local quantum device emulator can be created directly from a quantum device or a set of device properties. When directly emulating a device, the emulator uses the most recent calibration data from the instantiated device. The following code example demonstrates how to directly emulate Rigetti's Cepheus-1-108Q device.
 
 ```python
 from braket.aws.aws_device import AwsDevice
 
-ankaa3 = AwsDevice("arn:aws:braket:us-west-1::device/qpu/rigetti/Ankaa-3")
-ankaa3_emulator = ankaa3.emulator()
+device = AwsDevice("arn:aws:braket:us-west-1::device/qpu/rigetti/Cepheus-1-108Q")
+emulator = device.emulator()
 ```
 
-The following example shows creating a local device emulator from a set of Ankaa-3 device properties in the JSON format. 
+The following example shows creating a local device emulator from a set of Cepheus-1-108Q device properties in the JSON format. 
 
 ```python
 from braket.aws import AwsDevice
@@ -43,19 +43,19 @@ from braket.emulation.local_emulator import LocalEmulator
 import json
 
 # Instantiate the device
-ankaa3 = AwsDevice("arn:aws:braket:us-west-1::device/qpu/rigetti/Ankaa-3")
-ankaa3_properties = ankaa3.properties
+device = AwsDevice("arn:aws:braket:us-west-1::device/qpu/rigetti/Cepheus-1-108Q")
+device_properties = device.properties
 
-# Put the Ankaa-3 properties in a file named ankaa3_device_properties.json
-with open("ankaa3_device_properties.json", "w") as f:
-    json.dump(ankaa3_properties.json(), f)
+# Put the device properties in a file named device_properties.json.
+with open("device_properties.json", "w") as f:
+    json.dump(device_properties.json(), f)
 
-# Load the json into the ankaa3_data_json variable
-with open("ankaa3_device_properties.json", "r") as json_file:
-    ankaa3_data_json = json.load(json_file)
+# Load the json into the device_data_json variable.
+with open("device_properties.json", "r") as json_file:
+    device_data_json = json.load(json_file)
 
-# Create the Ankaa-3 local emulator from the json file you created
-ankaa3_emulator = LocalEmulator.from_json(ankaa3_data_json)
+# Create the local emulator from the json file you created.
+emulator = LocalEmulator.from_json(device_data_json)
 ```
 
 You can customize the example by:

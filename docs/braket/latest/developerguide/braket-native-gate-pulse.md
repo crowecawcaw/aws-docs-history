@@ -12,7 +12,7 @@ from braket.aws import AwsDevice
 from braket.circuits import Circuit, GateCalibrations, QubitSet
 from braket.circuits.gates import Rx
 
-device = AwsDevice("arn:aws:braket:us-west-1::device/qpu/rigetti/Ankaa-3")
+device = AwsDevice("arn:aws:braket:us-west-1::device/qpu/rigetti/Cepheus-1-108Q")
 
 calibrations = device.gate_calibrations
 print(f"Downloaded {len(calibrations)} calibrations.")
@@ -25,7 +25,7 @@ Hardware providers periodically calibrate the QPU, often more than once a day. T
 device.refresh_gate_calibrations()
 ```
 
-To retrieve a given native gate, such as the RX or XY gate, you need to pass the `Gate` object and the qubits of interest. For example, you can inspect the pulse implementation of the RX(π/2) applied on qubit 0.
+To retrieve a given native gate, such as the RX or CZ gate, you need to pass the `Gate` object and the qubits of interest. For example, you can inspect the pulse implementation of the RX(π/2) applied on qubit 0.
 
 ```python
 rx_pi_2_q0 = (Rx(math.pi/2), QubitSet(0))
@@ -47,7 +47,7 @@ bell_circuit = (
     Circuit()
     .rx(0, math.pi/2)
     .rx(1, math.pi/2)
-    .iswap(0, 1)
+    .cz(0, 1)
     .rx(1, -math.pi/2)
 )
 ```

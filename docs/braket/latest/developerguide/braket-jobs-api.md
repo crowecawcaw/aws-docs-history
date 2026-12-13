@@ -77,7 +77,7 @@ job = client.create_job(
     deviceConfig={
         "priorityAccess": {
             "devices": [
-                "arn:aws:braket:us-west-1::device/qpu/rigetti/Ankaa-3"
+                "arn:aws:braket:us-west-1::device/qpu/rigetti/Cepheus-1-108Q"
             ]
         }
     },

@@ -126,7 +126,9 @@ Amazon Braket supports dynamic circuits through OpenQASM, the Amazon Braket SDK,
 
 1. A `cc_prx` must happen after `measure_ff` with the same feedback key.
 
-1. In a single circuit, the feed-forward on a qubit can only be controlled by one qubit, either by itself or by another qubit. In different circuits, you can have different pairs of control.<a name="lower"></a>
+1. In a single circuit, the feed-forward on a qubit can only be controlled by one qubit, either by itself or by another qubit. In different circuits, you can have different pairs of control.
+
+   <a name="lower"></a>
 
    1. For example, if qubit 1 is controlled by qubit 2, it cannot be controlled by qubit 3 in the same circuit. There is no constraint on how many times the control is applied between qubit 1 and qubit 2. Qubit 2 can be controlled by qubit 3 (or qubit 1), unless an active reset was performed on qubit 2. 
 

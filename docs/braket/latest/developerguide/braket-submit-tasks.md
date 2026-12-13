@@ -13,7 +13,6 @@ You can submit quantum tasks to a QPU when the device is `ONLINE` or `PAUSED`. W
 +  ** IQM Garnet ** : `arn:aws:braket:eu-north-1::device/qpu/iqm/Garnet` 
 +  ** IQM Emerald ** : `arn:aws:braket:eu-north-1::device/qpu/iqm/Emerald` 
 +  ** QuEra Aquila ** : `arn:aws:braket:us-east-1::device/qpu/quera/Aquila` 
-+  ** Rigetti Ankaa-3 ** : `arn:aws:braket:us-west-1::device/qpu/rigetti/Ankaa-3` 
 +  ** Rigetti Cepheus-1-108Q ** : `arn:aws:braket:us-west-1::device/qpu/rigetti/Cepheus-1-108Q` 
 
 **Note**  
@@ -95,7 +94,6 @@ With verbatim compilation, the IQM devices support the following native gates.
 <a name="braket-qpu-partner-rigetti"></a>
 
 Rigetti quantum processors are universal, gate-model machines based on all-tunable superconducting qubits.
-+ The Ankaa-3 system is an 84-qubit device that utilizes scalable multi-chip technology.
 + The Cepheus-1-108Q system is a 108-qubit device that utilizes scalable multi-chip technology.
 
 The Rigetti device supports the following quantum gates.
@@ -104,21 +102,21 @@ The Rigetti device supports the following quantum gates.
 'cz', 'xy', 'ccnot', 'cnot', 'cphaseshift', 'cphaseshift00', 'cphaseshift01', 'cphaseshift10', 'cswap', 'h', 'i', 'iswap', 'phaseshift', 'pswap', 'rx', 'ry', 'rz', 's', 'si', 'swap', 't', 'ti', 'x', 'y', 'z'
 ```
 
-With verbatim compilation, Ankaa-3 supports the following native gates.
+With verbatim compilation, Cepheus-1-108Q supports the following native gates.
 
 ```
-'rx', 'rz', 'iswap'
+'rx', 'rz', 'cz'
 ```
 
  Rigetti superconducting quantum processors can run the 'rx' gate with only the angles of ±π/2 or ±π.
 
-Pulse-level control is available on the Rigetti devices, which support a set of predefined frames of the following types for the Ankaa-3 system.
+Pulse-level control is available on the Rigetti devices, which support a set of predefined frames of the following types for the Cepheus-1-108Q system.
 
 ```
-`flux_tx`, `charge_tx`, `readout_rx`, `readout_tx`
+`flux_tx_cz`, `charge_tx`, `readout_rx`, `readout_tx`
 ```
 
-The Ankaa-3 device has a maximum limit of 20,000 gates per circuit. Circuits that exceed this limit are rejected with a validation error. This is a fixed limit that cannot be increased. The gate count refers to the compiled circuit, which may differ from the gate count of the original uncompiled circuit. To estimate the compiled gate count before submitting to the QPU, you can use verbatim compilation locally or transpile your circuit to the native gate set (`rx`, `rz`, `iswap`).
+The Cepheus-1-108Q device has a maximum limit of 20,000 gates per circuit. Circuits that exceed this limit are rejected with a validation error. This is a fixed limit that cannot be increased. The gate count refers to the compiled circuit, which may differ from the gate count of the original uncompiled circuit. To estimate the compiled gate count before submitting to the QPU, you can use verbatim compilation locally or transpile your circuit to the native gate set (`rx`, `rz`, `cz`).
 
 ## QuEra
 <a name="braket-qpu-partner-quera"></a>

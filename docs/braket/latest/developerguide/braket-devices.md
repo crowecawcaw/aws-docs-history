@@ -18,7 +18,6 @@ For information on supported quantum hardware providers, see [Submitting quantum
 |  [IQM](braket-submit-tasks.md#braket-qpu-partner-iqm)  |  Garnet  | gate-based | QPU | arn:aws:braket:eu-north-1::device/qpu/iqm/Garnet | eu-north-1 | 
 |  [IQM](braket-submit-tasks.md#braket-qpu-partner-iqm)  |  Emerald  | gate-based | QPU | arn:aws:braket:eu-north-1::device/qpu/iqm/Emerald | eu-north-1 | 
 |  [QuEra](braket-submit-tasks.md#braket-qpu-partner-quera)  |  Aquila  | Analog Hamiltonian Simulation | QPU | arn:aws:braket:us-east-1::device/qpu/quera/Aquila | us-east-1 | 
-|  [Rigetti](braket-submit-tasks.md#braket-qpu-partner-rigetti)  |  Ankaa-3  | gate-based | QPU | arn:aws:braket:us-west-1::device/qpu/rigetti/Ankaa-3 | us-west-1 | 
 |  [Rigetti](braket-submit-tasks.md#braket-qpu-partner-rigetti)  |  Cepheus-1-108Q  | gate-based | QPU | arn:aws:braket:us-west-1::device/qpu/rigetti/Cepheus-1-108Q | us-west-1 | 
 |  AWS  |  [braket\_sv](braket-submit-tasks-simulators.md#braket-simulator-sv)  | gate-based | Local simulator | N/A (local simulator in Braket SDK) | N/A | 
 |  AWS  |  [braket\_dm](braket-submit-tasks-simulators.md#braket-simulator-dm)  | gate-based | Local simulator | N/A (local simulator in Braket SDK) | N/A | 
@@ -53,7 +52,6 @@ device = AwsDevice('arn:aws:braket:::device/quantum-simulator/amazon/sv1')      
 # device = AwsDevice('arn:aws:braket:eu-north-1::device/qpu/iqm/Garnet')                # IQM Garnet
 # device = AwsDevice('arn:aws:braket:eu-north-1::device/qpu/iqm/Emerald')               # IQM Emerald
 # device = AwsDevice('arn:aws:braket:us-east-1::device/qpu/quera/Aquila')               # QuEra Aquila
-# device = AwsDevice('arn:aws:braket:us-west-1::device/qpu/rigetti/Ankaa-3')            # Rigetti Ankaa-3
 # device = AwsDevice('arn:aws:braket:us-west-1::device/qpu/rigetti/Cepheus-1-108Q')     # Rigetti Cepheus-1-108Q
 
 # Get device properties

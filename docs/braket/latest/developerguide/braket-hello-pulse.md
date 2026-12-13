@@ -15,10 +15,10 @@ from braket.pulse import PulseSequence, GaussianWaveform
 import numpy as np
 ```
 
-Next, instantiate a new Braket device using the Amazon Resource Name (ARN) of the QPU. The following code block uses Rigetti Ankaa-3.
+Next, instantiate a new Braket device using the Amazon Resource Name (ARN) of the QPU. The following code block uses Rigetti Cepheus-1-108Q.
 
 ```python
-device = AwsDevice(Devices.Rigetti.Ankaa3)
+device = AwsDevice(Devices.Rigetti.Cepheus1108Q)
 ```
 
 The following pulse sequence includes two components: Playing a waveform and measuring a qubit. Pulse sequence can usually be applied to frames. With some exceptions such as barrier and delay, which can be applied to qubits. Before constructing the pulse sequence you must retrieve the available frames. The drive frame is used for applying the pulse for Rabi oscillation, and the readout frame is for measuring the qubit state. This example, uses the frames of qubit 25.
@@ -106,6 +106,6 @@ from braket.ir.openqasm import Program
 
 program = Program(source=openpulse_script)
 
-device = AwsDevice(Devices.Rigetti.Ankaa3)
+device = AwsDevice(Devices.Rigetti.Cepheus1108Q)
 task = device.run(program, shots=100)
 ```

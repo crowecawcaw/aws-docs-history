@@ -32,7 +32,7 @@ You can check whether a device supports partial measurement by inspecting the `r
 ```python
 from braket.devices import Devices
             
-AwsDevice(Devices.Rigetti.Ankaa3).properties.action['braket.ir.openqasm.program'].requiresAllQubitsMeasurement
+AwsDevice(Devices.Rigetti.Cepheus1108Q).properties.action['braket.ir.openqasm.program'].requiresAllQubitsMeasurement
 ```
 
 Here, `requiresAllQubitsMeasurement` is `False`, which indicates that not all qubits must be measured.

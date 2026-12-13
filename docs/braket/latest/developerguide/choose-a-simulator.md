@@ -36,4 +36,4 @@ For **noise simulations**:
 
  **Concurrency** 
 
-All Braket simulators give you the ability to run multiple circuits concurrently. Concurrency limits vary by simulator and region. For more information on concurrency limits, see the [Quotas](https://docs.aws.amazon.com/braket/latest/developerguide/braket-quotas.html) page.
+With all Braket simulators, you can run multiple circuits concurrently.

@@ -31,7 +31,7 @@ RuntimeError: Python version must match between local environment and container.
 
 **Cause:** The Braket SDK detected your notebook is running Python 3.10 but the Hybrid Job container is running Python 3.12.
 
-**Solution:** Either [upgrade your notebook to Python 3.12](#braket-troubleshooting-python312-notebook-upgrade) or [pin to Python 3.10 containers](#braket-troubleshooting-python312-option2).
+**Solution:** Either [upgrade your notebook to Python 3.12](#braket-troubleshooting-python312-notebook-upgrade) or [pin to Python 3.10 Base or TensorFlow containers](#braket-troubleshooting-python312-option2).
 
 ### Cloudpickle Serialization Error
 <a name="braket-troubleshooting-python312-cloudpickle"></a>
@@ -55,7 +55,7 @@ You have two options:
 
 1. [Recommended] Create a new Notebook Instance with Python 3.12 - see [Braket Notebook Instance Upgrade](#braket-troubleshooting-python312-notebook-upgrade)
 
-1. Pin to Python 3.10 containers - see [Hybrid Job Decorator](#braket-troubleshooting-python312-hybrid-job)
+1. Pin to Python 3.10 Base or TensorFlow containers - see [Hybrid Job Decorator](#braket-troubleshooting-python312-hybrid-job)
 
 ## Hybrid Job Decorator
 <a name="braket-troubleshooting-python312-hybrid-job"></a>
@@ -70,6 +70,8 @@ If you've upgraded your environment to Python 3.12, it uses the latest tag (defa
 ### Option 2: Use Python 3.10 Containers
 <a name="braket-troubleshooting-python312-option2"></a>
 
+Amazon Braket doesn't provide Python 3.10 CUDA-Q and PyTorch containers. For those images, use Python 3.12 and set `image_uri` to the latest image, as shown in [Define the environment for your algorithm script](braket-jobs-script-environment.md).
+
 If you must stay on Python 3.10, explicitly specify the `image_uri` parameter in `@hybrid_job` decorator.
 
 **Python 3.10 Container Tags:**
@@ -78,8 +80,6 @@ If you must stay on Python 3.10, explicitly specify the `image_uri` parameter in
 |  Image Name  |  Tag  | 
 | --- | --- | 
 | Base | 1.0-cpu-py310-ubuntu22.04 | 
-| CUDA-Q | 0.12.0-cpu-py310-0.12.0 | 
-| PyTorch | 2.2.0-gpu-py310-cu121-ubuntu20.04 | 
 | TensorFlow | 2.14.1-gpu-py310-cu118-ubuntu20.04 | 
 
 The following example is for the us-west-2 Region.
@@ -88,8 +88,6 @@ The following example is for the us-west-2 Region.
 
 ```
 Base:       292282985366.dkr.ecr.us-west-2.amazonaws.com/amazon-braket-base-jobs:1.0-cpu-py310-ubuntu22.04
-CUDA-Q:     292282985366.dkr.ecr.us-west-2.amazonaws.com/amazon-braket-cudaq-jobs:0.12.0-cpu-py310-0.12.0
-PyTorch:    292282985366.dkr.ecr.us-west-2.amazonaws.com/amazon-braket-pytorch-jobs:2.2.0-gpu-py310-cu121-ubuntu20.04
 TensorFlow: 292282985366.dkr.ecr.us-west-2.amazonaws.com/amazon-braket-tensorflow-jobs:2.14.1-gpu-py310-cu118-ubuntu20.04
 ```
 
@@ -110,7 +108,7 @@ def my_job():
 ```
 
 **Note**  
-Python 3.10 containers will remain available but will not receive updates.
+Python 3.10 Base and TensorFlow containers remain available but do not receive updates.
 See [Define the environment for your algorithm script](https://docs.aws.amazon.com/braket/latest/developerguide/braket-jobs-script-environment.html).
 
 ## Bring-Your-Own-Container (BYOC)
@@ -118,23 +116,19 @@ See [Define the environment for your algorithm script](https://docs.aws.amazon.c
 
 If your Dockerfile uses a Braket managed image with the latest tag, rebuilding after January 21, 2026 will pull Python 3.12 supported images.
 
-To stay on Python 3.10 supported Braket managed images, update your Dockerfile:
+Amazon Braket doesn't provide Python 3.10 CUDA-Q and PyTorch images, so keep the latest tag for those images. To stay on Python 3.10 with Base or TensorFlow images, update your Dockerfile:
 
 **Before (gets Python 3.12 after upgrade):**
 
 ```
 FROM 292282985366.dkr.ecr.us-west-2.amazonaws.com/amazon-braket-base-jobs:latest
-FROM 292282985366.dkr.ecr.us-west-2.amazonaws.com/amazon-braket-cudaq-jobs:latest
 FROM 292282985366.dkr.ecr.us-west-2.amazonaws.com/amazon-braket-tensorflow-jobs:latest
-FROM 292282985366.dkr.ecr.us-west-2.amazonaws.com/amazon-braket-pytorch-jobs:latest
 ```
 
 **After (stays on Python 3.10):**
 
 ```
 FROM 292282985366.dkr.ecr.us-west-2.amazonaws.com/amazon-braket-base-jobs:1.0-cpu-py310-ubuntu22.04
-FROM 292282985366.dkr.ecr.us-west-2.amazonaws.com/amazon-braket-cudaq-jobs:0.12.0-cpu-py310-0.12.0
-FROM 292282985366.dkr.ecr.us-west-2.amazonaws.com/amazon-braket-pytorch-jobs:2.2.0-gpu-py310-cu121-ubuntu20.04
 FROM 292282985366.dkr.ecr.us-west-2.amazonaws.com/amazon-braket-tensorflow-jobs:2.14.1-gpu-py310-cu118-ubuntu20.04
 ```
 

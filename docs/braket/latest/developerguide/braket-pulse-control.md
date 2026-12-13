@@ -21,7 +21,7 @@ from braket.aws import AwsDevice
 from braket.pulse import Frame, Port
 
 # Predefined frame from a device
-device = AwsDevice("arn:aws:braket:us-west-1::device/qpu/rigetti/Ankaa-3")
+device = AwsDevice("arn:aws:braket:us-west-1::device/qpu/rigetti/Cepheus-1-108Q")
 drive_frame = device.frames["Transmon_5_charge_tx"]
 
 # Create a custom frame

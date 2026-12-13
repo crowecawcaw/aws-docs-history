@@ -64,7 +64,7 @@ To learn more about the local AHS simulator, see the [Hello AHS: Run your first 
 
 SV1 is an on-demand, high-performance, universal state vector simulator. It can simulate circuits of up to 34 qubits. You can expect a 34-qubit, dense, and square circuit (circuit depth = 34) to take approximately 1–2 hours to complete, depending on the type of gates used and other factors. Circuits with all-to-all gates are well suited for SV1. It returns results in forms such as a full state vector or an array of amplitudes.
 
- SV1 has a maximum runtime of 6 hours. It has a default of 35 concurrent quantum tasks, and a maximum of 100 (50 in us-west-1 and eu-west-2) concurrent quantum tasks.
+ SV1 has a maximum runtime of 6 hours.
 
  ** SV1 results** 
 
@@ -87,7 +87,7 @@ Simulators support all gates in the Braket SDK, but QPU devices support a smalle
 
 DM1 is an on-demand, high-performance, density matrix simulator. It can simulate circuits of up to 17 qubits.
 
- DM1 has a maximum runtime of 6 hours, a default of 35 concurrent quantum tasks, and a maximum of 50 concurrent quantum tasks.
+ DM1 has a maximum runtime of 6 hours.
 
  ** DM1 results** 
 

@@ -7,7 +7,6 @@ The following table lists the service quotas for Amazon Braket. Service quotas, 
 Some quotas can be increased. For more information, see [AWS service quotas](https://docs.aws.amazon.com/general/latest/gr/aws_service_limits.html).
 + Burst rate quotas cannot be increased.
 + The maximum rate increase for adjustable quotas (except burst rate, which cannot be adjusted) is 2X the specified default rate limit. For example, a default quota of 60 can be adjusted to a maximum of 120.
-+ The adjustable quota for concurrent SV1 (DM1) quantum tasks allows a maximum of 60 per AWS Region.
 + The maximum allowed number of compute instances for a hybrid job is 1, and the quotas are adjustable.
 
 
@@ -43,8 +42,6 @@ Some quotas can be increased. For more information, see [AWS service quotas](htt
 | Burst rate of `UpdateSpendingLimit` requests | The maximum number of additional `UpdateSpendingLimit` requests per second (RPS) that you can send in one burst in this account in the current Region. | 5 | No | 
 | Rate of `DeleteSpendingLimit` requests | The maximum number of `DeleteSpendingLimit` requests you can send per second in this account per Region. | 2 per second | Yes | 
 | Burst rate of `DeleteSpendingLimit` requests | The maximum number of additional `DeleteSpendingLimit` requests per second (RPS) that you can send in one burst in this account in the current Region. | 5 | No | 
-| Number of concurrent ** SV1 ** quantum tasks | The maximum number of concurrent quantum tasks running on the state vector simulator (SV1) in the current Region. | 100 us-east-1,<br />50 us-west-1,<br />100 us-west-2,<br />50 eu-west-2 | No | 
-| Number of concurrent ** DM1 ** quantum tasks | The maximum number of concurrent quantum tasks running on the density matrix simulator (DM1) in the current Region. | 100 us-east-1,<br />50 us-west-1,<br />100 us-west-2,<br />50 eu-west-2 | No | 
 | Number of concurrent hybrid jobs | The maximum number of concurrent hybrid jobs in the current Region. | 3 | Yes | 
 | Hybrid jobs runtime limit | The maximum amount of time in days that a hybrid job can run. | 5 | No | 
 

@@ -170,20 +170,24 @@ Decimal('0.0037500000')
 
  **Using the cost tracker to set maximum costs** 
 
-You can use the cost tracker to set maximum costs on a program. You may have a maximum threshold for how much you want to spend on a given program. In this way, you can use the cost tracker to build out cost control logic in your execution code. The following example takes the same circuit on a Rigetti QPU and limits the cost to 1 USD. The cost to run one iteration of the circuit in our code is 0.30 USD. We have set the logic to repeat the iterations until the total cost exceeds 1 USD; hence, the code snippet will run three times until the next iteration exceeds 1 USD. Generally, a program would continue to iterate until it reaches your desired maximum cost, in this case - three iterations.
+You can use the cost tracker to set maximum costs on a program. You might have a maximum threshold for how much you want to spend on a given program. You can use the cost tracker to build cost control logic in your execution code. The following example runs the same circuit on the Rigetti Cepheus-1-108Q QPU in the US West (N. California) Region and limits the total cost of the program to USD $1.00.
+
+Each iteration of the circuit is one quantum task of 200 shots. The code runs another task while the total cost is less than USD $1.00. For current prices, see the [pricing page](https://aws.amazon.com/braket/pricing/).
 
 ```python
-device = AwsDevice("arn:aws:braket:us-west-1::device/qpu/rigetti/Ankaa-3")
+device = AwsDevice("arn:aws:braket:us-west-1::device/qpu/rigetti/Cepheus-1-108Q")
 with Tracker() as tracker:
     while tracker.qpu_tasks_cost() < 1:
         result = device.run(circ, shots=200).result()
 print(tracker.quantum_tasks_statistics())
-print(tracker.qpu_tasks_cost(), "USD")
+print(f"USD ${tracker.qpu_tasks_cost():.2f}")
 ```
 
+The code prints the following quantum task statistics and the total cost, rounded to two decimal places:
+
 ```python
-{'arn:aws:braket:us-west-1::device/qpu/rigetti/Ankaa-3': {'shots': 600, 'tasks': {'COMPLETED': 3}}}
-1.4400000000 USD
+{'arn:aws:braket:us-west-1::device/qpu/rigetti/Cepheus-1-108Q': {'shots': 600, 'tasks': {'COMPLETED': 3}}}
+USD $1.16
 ```
 
 ## Best practices for cost savings

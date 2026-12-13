@@ -32,7 +32,7 @@ You can check the supported result types by examining the device properties, as 
 ```python
 from braket.aws import AwsDevice
 
-device = AwsDevice("arn:aws:braket:us-west-1::device/qpu/rigetti/Ankaa-3")
+device = AwsDevice("arn:aws:braket:us-west-1::device/qpu/rigetti/Cepheus-1-108Q")
 
 # Print the result types supported by this device
 for iter in device.properties.action['braket.ir.openqasm.program'].supportedResultTypes:
