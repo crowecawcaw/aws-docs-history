@@ -121,11 +121,11 @@ Turn off the **Camera** toggle.
 Windows 10 provides built-in privacy settings that manage access to the device camera. If you're running Windows 10 on your client computer, these privacy settings might prevent use of the webcam.
 
 **Note**  
-If you're connecting to a Windows 2019 Amazon DCV server, you might need to perform these steps on the Amazon DCV server as well.
+If you're connecting to a Windows Amazon DCV server, you might need to perform these steps on the Amazon DCV server as well.
 
 To modify the privacy settings on your computer, do the following:
 
-1. Choose the search icon on the toolbar.
+1. Choose the search icon on the taskbar.
 
 1. Enter `Settings` and press **Enter**.
 
