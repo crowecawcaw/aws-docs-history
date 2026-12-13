@@ -37,9 +37,9 @@ The preceding image is a screenshot taken in edit mode. To exit edit mode, choos
 | **12. Content outline** | Navigate a dashboard using the content outline. | 
 | **13. Dashboard insights** | Choose to view analytics about your dashboard, including information about users, activity, and query counts. For more information, see [Assessing dashboard usage](v13-dash-assess-dashboard-usage.md). | 
 | **14. Hide** | Click to hide the sidebar and toolbar. | 
-| **15. Dashboard panel** | The primary building block of a dashboard is the panel. To add a new panel, dashboard row, or dashboard controls, select **Add**.+  Library panels can be shared among many dashboards. <br />+  To move a panel, drag the panel header to another location. <br />+  To resize a panel, select and drag the lower right corner of the panel.  | 
+| **15. Dashboard panel** | The primary building block of a dashboard is the panel. To add a new panel, dashboard row, or dashboard controls, select **Add**.<br />+  Library panels can be shared among many dashboards. <br />+  To move a panel, drag the panel header to another location. <br />+  To resize a panel, select and drag the lower right corner of the panel.  | 
 | **16. Graph legend** | Change series colors, y-axis, and series visibility directly from the legend. | 
-| **17. Dashboard row** | A dashboard row is a logical divider within a dashboard that groups panels together.+  Rows can be collapsed or expanded to hide parts of the dashboard. <br />+  Panels inside a collapsed row do not issue queries.  <br />+  Use repeating rows to create rows dynamically based on a template variable. For more information about repeating rows, see [Creating dashboards](v13-dash-creating.md).  | 
+| **17. Dashboard row** | A dashboard row is a logical divider within a dashboard that groups panels together.<br />+  Rows can be collapsed or expanded to hide parts of the dashboard. <br />+  Panels inside a collapsed row do not issue queries.  <br />+  Use repeating rows to create rows dynamically based on a template variable. For more information about repeating rows, see [Creating dashboards](v13-dash-creating.md).  | 
 
 ## Keyboard shortcuts
 <a name="v13-dash-keyboard-shortcuts"></a>

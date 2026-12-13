@@ -50,7 +50,7 @@ The **Start playlist** dialog box provides the following options.
 | **Autofit** | Adjusts panel heights to fit the screen size. Available in both modes. | 
 | **Hide logo** | Available in **Kiosk** mode only. Hides the branding footer from the dashboard. | 
 | **Navigation buttons** | Shows the previous and next buttons so that you can manually navigate between the dashboards in the playlist. | 
-| **Display dashboard controls** | Controls which dashboard elements remain visible. Each option is enabled by default; clear an option to hide that element.+  **Time and refresh** – The time picker and refresh control. <br />+  **Variables** – The dashboard variable dropdown lists. <br />+  **Dashboard links** – The dashboard links.  | 
+| **Display dashboard controls** | Controls which dashboard elements remain visible. Each option is enabled by default; clear an option to hide that element.<br />+  **Time and refresh** – The time picker and refresh control. <br />+  **Variables** – The dashboard variable dropdown lists. <br />+  **Dashboard links** – The dashboard links.  | 
 
 **Controlling a playlist**
 
