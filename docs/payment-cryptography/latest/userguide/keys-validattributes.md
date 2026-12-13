@@ -9,7 +9,7 @@ A tenet of proper key management is that keys are appropriately scoped and can o
 ## Symmetric Keys
 <a name="w2aac12c39b7"></a>
 + TR31\_B0\_BASE\_DERIVATION\_KEY
-  + **Allowed Key Algorithms**: TDES\_2KEY ,TDES\_3KEY ,AES\_128 ,AES\_192 ,AES\_256
+  + **Allowed Key Algorithms**: TDES\_2KEY ,TDES\_3KEY\* ,AES\_128 ,AES\_192 ,AES\_256
   + **Allowed combination of key modes of use**: { DeriveKey = true },{ NoRestrictions = true }
 + TR31\_C0\_CARD\_VERIFICATION\_KEY
   + **Allowed Key Algorithms**: TDES\_2KEY ,TDES\_3KEY ,AES\_128\* ,AES\_192\* ,AES\_256\*
@@ -18,7 +18,7 @@ A tenet of proper key management is that keys are appropriately scoped and can o
   + **Allowed Key Algorithms**: TDES\_2KEY ,TDES\_3KEY ,AES\_128 ,AES\_192 ,AES\_256
   + **Allowed combination of key modes of use**: { Encrypt = true, Decrypt = true, Wrap = true, Unwrap = true } , { Encrypt = true, Wrap = true } ,{ Decrypt = true, Unwrap = true } ,{ NoRestrictions = true }
 + TR31\_E0\_EMV\_MKEY\_APP\_CRYPTOGRAMS
-  + **Allowed Key Algorithms**: TDES\_2KEY ,TDES\_3KEY\*, AES\_128\* ,AES\_192\* ,AES\_256\*
+  + **Allowed Key Algorithms**: TDES\_2KEY ,TDES\_3KEY, AES\_128\* ,AES\_192\* ,AES\_256\*
   + **Allowed combination of key modes of use**: { DeriveKey = true }, { NoRestrictions = true }
 + TR31\_E1\_EMV\_MKEY\_CONFIDENTIALITY
   + **Allowed Key Algorithms**: TDES\_2KEY ,TDES\_3KEY, AES\_128\*,AES\_192\*,AES\_256\*

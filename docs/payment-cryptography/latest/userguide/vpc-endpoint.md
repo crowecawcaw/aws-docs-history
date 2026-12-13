@@ -6,7 +6,9 @@ You can connect directly to AWS Payment Cryptography through a private interface
 
 AWS Payment Cryptography supports Amazon Virtual Private Cloud (Amazon VPC) endpoints powered by [AWS PrivateLink](https://docs.aws.amazon.com/vpc/latest/privatelink/). Each VPC endpoint is represented by one or more [Elastic Network Interfaces](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html) (ENIs) with private IP addresses in your VPC subnets. 
 
-The interface VPC endpoint connects your VPC directly to AWS Payment Cryptography without an internet gateway, NAT device, VPN connection, or AWS Direct Connect connection. The instances in your VPC do not need public IP addresses to communicate with AWS Payment Cryptography. <a name="vpc-regions"></a>
+The interface VPC endpoint connects your VPC directly to AWS Payment Cryptography without an internet gateway, NAT device, VPN connection, or AWS Direct Connect connection. The instances in your VPC do not need public IP addresses to communicate with AWS Payment Cryptography. 
+
+<a name="vpc-regions"></a>
 
 **Regions**  
 AWS Payment Cryptography supports VPC endpoints and VPC endpoint policies in all AWS Regions in which [AWS Payment Cryptography](https://docs.aws.amazon.com/general/latest/gr/payment-cryptography.html) is supported.

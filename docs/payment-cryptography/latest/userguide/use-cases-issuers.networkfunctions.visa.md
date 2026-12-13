@@ -198,7 +198,7 @@ The three-digit service code carried in the card's track 2 (equivalent) data.
 <a name="use-cases-issuers.networkfunctions.visa.dcvv.setup"></a>
 
 ```
-$ aws payment-cryptography create-key --exportable --key-attributes KeyAlgorithm=TDES_2KEY,KeyUsage=TR31_E4_EMV_MKEY_DYNAMIC_NUMBERS,KeyClass=SYMMETRIC_KEY,KeyModesOfUse='{Generate=true,Verify=true}' --tags='[{"Key":"KEY_PURPOSE","Value":"DCVV"},{"Key":"CARD_BIN","Value":"12345678"}]'
+$ aws payment-cryptography create-key --exportable --key-attributes KeyAlgorithm=TDES_2KEY,KeyUsage=TR31_E6_EMV_MKEY_OTHER,KeyClass=SYMMETRIC_KEY,KeyModesOfUse='{DeriveKey=true}' --tags='[{"Key":"KEY_PURPOSE","Value":"DCVV"},{"Key":"CARD_BIN","Value":"12345678"}]'
 ```
 
 The response echoes back the request parameters, including an ARN for subsequent calls as well as a Key Check Value (KCV).
@@ -208,7 +208,7 @@ The response echoes back the request parameters, including an ARN for subsequent
             "Key": {
                 "KeyArn": "arn:aws:payment-cryptography:us-east-2:111122223333:key/mw7dn3qxvkfh8ztc",
                 "KeyAttributes": {
-                    "KeyUsage": "TR31_E4_EMV_MKEY_DYNAMIC_NUMBERS",
+                    "KeyUsage": "TR31_E6_EMV_MKEY_OTHER",
                     "KeyClass": "SYMMETRIC_KEY",
                     "KeyAlgorithm": "TDES_2KEY",
                     "KeyModesOfUse": {
@@ -216,10 +216,10 @@ The response echoes back the request parameters, including an ARN for subsequent
                         "Decrypt": false,
                         "Wrap": false,
                         "Unwrap": false,
-                        "Generate": true,
+                        "Generate": false,
                         "Sign": false,
-                        "Verify": true,
-                        "DeriveKey": false,
+                        "Verify": false,
+                        "DeriveKey": true,
                         "NoRestrictions": false
                     }
                 },
@@ -246,15 +246,14 @@ In this example, we will generate a dCVV for a contactless EMV transaction. The 
 ```
 $ aws payment-cryptography-data generate-card-validation-data --key-identifier arn:aws:payment-cryptography:us-east-2:111122223333:key/mw7dn3qxvkfh8ztc \
     --primary-account-number=4111112627662122 \
-    --generation-attributes DynamicCardVerificationValue='{ApplicationTransactionCounter=01,PanSequenceNumber=00,CardExpiryDate=1226,ServiceCode=201}' \
-    --validation-data-length 5
+    --generation-attributes DynamicCardVerificationValue='{ApplicationTransactionCounter=0001,PanSequenceNumber=00,CardExpiryDate=1226,ServiceCode=201}'
 ```
 
 ```
 {
     "KeyArn": "arn:aws:payment-cryptography:us-east-2:111122223333:key/mw7dn3qxvkfh8ztc",
     "KeyCheckValue": "A8E4D2",
-    "ValidationData": "36667"
+    "ValidationData": "330"
 }
 ```
 
@@ -268,8 +267,8 @@ If AWS Payment Cryptography is able to validate, an http/200 is returned. If the
 ```
 $ aws payment-cryptography-data verify-card-validation-data --key-identifier arn:aws:payment-cryptography:us-east-2:111122223333:key/mw7dn3qxvkfh8ztc \
     --primary-account-number=4111112627662122 \
-    --validation-data=36667 \
-    --verification-attributes DynamicCardVerificationValue='{ApplicationTransactionCounter=01,PanSequenceNumber=00,CardExpiryDate=1226,ServiceCode=201}'
+    --validation-data=330 \
+    --verification-attributes DynamicCardVerificationValue='{ApplicationTransactionCounter=0001,PanSequenceNumber=00,CardExpiryDate=1226,ServiceCode=201}'
 ```
 
 ```

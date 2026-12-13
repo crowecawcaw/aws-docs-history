@@ -2,7 +2,7 @@
 
 # Generate MAC
 
-Generate MAC API is used to authenticate card-related data, such as track data from a card magnetic stripe, by using known cryptographic keys to generate a MAC (Message Authentication Code) for data validation between sending and receiving parties. The data used to generate MAC includes message data, secret MAC encryption key and MAC algorithm to generate a unique MAC value for transmission. The receiving party of the MAC will use the same MAC message data, MAC encryption key, and algorithm to reproduce another MAC value for comparison and data authentication. Even if one character of the message changes or the MAC key used for verification is not identical, the resulting MAC value is different. The API supports ISO 9797-1 Algorithm 1 and ISO 9797-1 Algorithm 3 MAC (using a static MAC key and a Derived Unique Key Per Transaction (DUKPT) key), HMAC and EMV MAC encryption keys for this operation.
+Generate MAC API is used to authenticate card-related data, such as track data from a card magnetic stripe, by using known cryptographic keys to generate a MAC (Message Authentication Code) for data validation between sending and receiving parties. The data used to generate MAC includes message data, secret MAC encryption key and MAC algorithm to generate a unique MAC value for transmission. The receiving party of the MAC will use the same MAC message data, MAC encryption key, and algorithm to reproduce another MAC value for comparison and data authentication. Even if one character of the message changes or the MAC key used for verification is not identical, the resulting MAC value is different. The API supports static MAC keys, Derived Unique Key Per Transaction (DUKPT) keys, HMAC keys, and EMV MAC keys for this operation. A static MAC key supports CMAC (ISO 9797-1 Algorithm 5), ISO 9797-1 Algorithm 1, and ISO 9797-1 Algorithm 3. A DUKPT key supports CMAC (`DukptCmac`), `DukptIso9797Algorithm1`, and `DukptIso9797Algorithm3`. For a TDES DUKPT (BDK) key, set `DukptKeyVariant` to `REQUEST` or `RESPONSE`. `BIDIRECTIONAL` is supported only with an AES DUKPT key.
 
 The input value for `message-data` must be hexBinary data.
 
@@ -116,7 +116,7 @@ $ aws payment-cryptography-data generate-mac --key-identifier arn:aws:payment-cr
        
 {
     "KeyArn": "arn:aws:payment-cryptography:us-east-2:111122223333:key/qnobl5lghrzunce6",
-    "KeyCheckValue": "C1EB8F",
-    "Mac": "1F8C36E63F91E4E93DF7842BF5E2E5F7"
+    "KeyCheckValue": "1D299E",
+    "Mac": "1ED1EB01"
 }
 ```

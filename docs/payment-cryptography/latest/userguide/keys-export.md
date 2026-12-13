@@ -440,13 +440,13 @@ You can modify or append key block information when exporting in ASC TR-31 or TR
 
 | Key Block Attribute | Purpose | Can you modify during export? | Notes | 
 | --- | --- | --- | --- | 
-| Version ID | Defines the method used to protect the key material. The standard includes: +  Version A and C (key variant - deprecated) <br />+  Version B (derivation using TDES) <br />+  Version D (key derivation using AES)  | No | We use version B for TDES wrapping keys and version D for AES wrapping keys. We support versions A and C only for import operations. | 
+| Version ID | Defines the method used to protect the key material. The standard includes: <br />+  Version A and C (key variant - deprecated) <br />+  Version B (derivation using TDES) <br />+  Version D (key derivation using AES)  | No | We use version B for TDES wrapping keys and version D for AES wrapping keys. We support versions A and C only for import operations. | 
 | Key Block Length | Specifies the length of the remaining message | No | We calculate this value automatically. The length might appear incorrect before decrypting the payload because we may add key padding as required by the specification. | 
-| Key Usage | Defines the permitted purposes for the key, such as: +  C0 (Card Verification) <br />+  B0 (Base Derivation Key)  | No |  | 
-| Algorithm | Specifies the algorithm of the underlying key. We support:+  T (TDES) <br />+  H (HMAC) <br />+  A (AES)  | No | We export this value as-is. | 
-| Key Usage | Defines allowed operations, such as: +  Generate and Verify (C) <br />+  Encrypt/Decrypt/Wrap/Unwrap (B)  | Yes\* |  | 
+| Key Usage | Defines the permitted purposes for the key, such as: <br />+  C0 (Card Verification) <br />+  B0 (Base Derivation Key)  | No |  | 
+| Algorithm | Specifies the algorithm of the underlying key. We support:<br />+  T (TDES) <br />+  H (HMAC) <br />+  A (AES)  | No | We export this value as-is. | 
+| Key Usage | Defines allowed operations, such as: <br />+  Generate and Verify (C) <br />+  Encrypt/Decrypt/Wrap/Unwrap (B)  | Yes\* |  | 
 | Key Version | Indicates the version number for key replacement/rotation. Defaults to 00 if not specified. | Yes - Can append |  | 
-| Key Exportability | Controls whether the key can be exported: +  N - No Exportability <br />+  E - Export according to X9.24 (key blocks) <br />+  S - Export under key block or non-key block formats  | Yes\* |  | 
+| Key Exportability | Controls whether the key can be exported: <br />+  N - No Exportability <br />+  E - Export according to X9.24 (key blocks) <br />+  S - Export under key block or non-key block formats  | Yes\* |  | 
 | Optional Key Blocks | Yes - Can append | Optional key blocks are name/value pairs cryptographically bound to the key. For example, KeySetID for DUKPT keys. We automatically calculate the number of blocks, length of each block, and padding block (PB) based on your name/value pair input. For more information about optional headers, see [Key block optional headers](key-block-optional-headers.md). |  | 
 
 *\*When modifying values, your new value must be more restrictive than the current value in AWS Payment Cryptography.* For example: 
