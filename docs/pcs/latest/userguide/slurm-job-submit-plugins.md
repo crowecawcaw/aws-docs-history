@@ -4,9 +4,6 @@
 
 AWS PCS supports Slurm Job Submit Plugins to run custom Starlark scripts that validate and modify jobs on the Slurm controller. Unlike [Slurm CLI Filter Plugins](slurm-cli-filter-plugins.md), Job Submit Plugins can't be bypassed by users. For detailed information about Job Submit Plugins, see the [job\_submit Plugin API documentation](https://slurm.schedmd.com/job_submit_plugins.html) on the SchedMD website.
 
-**Important**  
-CloudFormation support for Job Submit Plugins is coming soon.
-
 ## Requirements
 <a name="slurm-job-submit-plugins-requirements"></a>
 

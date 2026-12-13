@@ -46,6 +46,8 @@ Split cost allocation data for AWS PCS is available in all AWS Regions where AWS
 
 Note the following about how AWS PCS jobs appear in your cost data.
 + Costs are based on the resources that a job requests.
++ A job's cost is its share of the Amazon EC2 instance usage cost only.
++ Your Cost and Usage Report also includes line items for AWS PCS fees, such as the cluster controller, Slurm accounting, and node management fees. Split cost allocation data doesn't allocate these fees to jobs. For more information about AWS PCS fees, see [AWS PCS pricing](https://aws.amazon.com/pcs/pricing/).
 + Time that a job spends suspended is not billed.
 + Split cost allocation data for AWS PCS covers usage starting November 17, 2026. A job that was already running then is billed from that date.
 + There is no minimum job duration.
