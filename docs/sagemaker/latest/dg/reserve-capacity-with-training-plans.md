@@ -17,7 +17,6 @@ SageMaker training plans consist of one or more Reserved Capacity blocks, each d
 + Start and end times
 
 **Note**  
-Training plans are specific to their target resource (SageMaker Training Job, SageMaker HyperPod, SageMaker Inference endpoints, or SageMaker Studio apps) and cannot be interchanged.
 Multiple Reserved Capacity blocks in a single training plan may be discontinuous. This means there can be gaps between the Reserved Capacity blocks.
 
 ## Benefits of SageMaker training plans
@@ -27,7 +26,7 @@ SageMaker training plans offer the following benefits:
 + **Predictable Access**: Reserve GPU capacity for your machine learning workloads within specified time frames.
 + **Cost Management**: Plan and budget for your ML workload requirements in advance.
 + **Automated Resource Management**: SageMaker training plans handle the provisioning and management of infrastructure.
-+ **Flexibility**: Create training plans for various resources, including SageMaker training jobs, SageMaker HyperPod clusters, SageMaker Inference endpoints, and SageMaker Studio apps.
++ **Flexibility**: Create training plans for various resources, including SageMaker training jobs, SageMaker HyperPod clusters, SageMaker Inference endpoints, and SageMaker Studio apps. You can associate training plans with eligible resources.
 + **Fault Tolerance**: Benefit from automatic recovery from infrastructure failures and workload migration across Availability Zones for SageMaker training jobs.
 
 ## SageMaker training plans advance reservation and flexible start times

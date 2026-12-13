@@ -23,7 +23,9 @@ Before using the `%%ai` and `%ai` commands to invoke a language model, load the 
 + **For models hosted by AWS:**
   + To invoke a model deployed in SageMaker AI, pass the string `sagemaker-endpoint:{{endpoint-name}}` to the `%%ai` magic command with the required parameters below, then add your prompt in the following lines.
 
-    The following table lists the required and optional parameters when invoking models hosted by SageMaker AI or Amazon Bedrock.<a name="sagemaker-jupyterai-jumpstart-inference-params"></a>
+    The following table lists the required and optional parameters when invoking models hosted by SageMaker AI or Amazon Bedrock.
+
+    <a name="sagemaker-jupyterai-jumpstart-inference-params"></a>
 
 
 <table>

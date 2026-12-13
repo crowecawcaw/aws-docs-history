@@ -61,7 +61,7 @@ The `ml.p4d.24xlarge` instance incurs charges while the endpoint runs, whether o
     --query 'ProductionVariants[0].AcceleratorPartitionLayouts'
   ```
 
-  The output lists the partition types that you sent, in order. If the output is `null`, the endpoint won't be partitioned. For more information, see [Troubleshooting](inference-components-accelerator-partitioning-troubleshoot.md).
+  The output lists the partition types that you sent, in order. If the output is `null`, the endpoint won't be partitioned. For more information, see [Troubleshoot GPU partitioned endpoints](inference-components-accelerator-partitioning-troubleshoot.md).
 
 ## Create the endpoint
 <a name="accelerator-partitioning-create-endpoint"></a>

@@ -54,6 +54,7 @@ Keep the following tips in mind:
 | Mistral AI | Ministral 3 Instruct 2512 BF16 3B | huggingface-vlm-ministral-3-3b-instruct-2512-bf16 | 16K | 16K | 16K | 16K | 32K | 32K | 32K | 32K | 
 | NVIDIA | Nemotron 3 Super 120B (A12B) | huggingface-llm-nvidia-nemotron-3-super-120b-a12b-bf16 | 16K | — | 8K | — | 8K | — | 16K | — | 
 | NVIDIA | Nemotron 3 Nano 30B (A3B) | huggingface-reasoning-nvidia-nemotron-3-nano-30b-a3b-bf16 | 32K | 16K | 8K | 16K | 16K | 16K | 16K | 16K | 
+| NVIDIA | Nemotron 3 Nano 4B | huggingface-reasoning-nvidia-nemotron-3-nano-4b-bf16 | 64K | 64K | 64K | 64K | 64K | 64K | 64K | 64K | 
 | NVIDIA | Nemotron 3.5 Lightning 30B (A3B) | huggingface-reasoning-nemotron-3-5-lightning-30b-a3b-bf16 | 16K | 16K | 8K | 16K | 16K | 16K | 16K | 16K | 
 | OpenAI | GPT OSS 120B | openai-reasoning-gpt-oss-120b | \*4K | — | \*4K | — | 32K | — | 32K | — | 
 | OpenAI | GPT OSS 20B | openai-reasoning-gpt-oss-20b | \*4K | \*4K | \*4K | \*4K | 16K | 8K | 16K | 8K | 

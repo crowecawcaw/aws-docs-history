@@ -1,6 +1,6 @@
 
 
-# Troubleshooting
+# Troubleshoot GPU partitioned endpoints
 
 Use the following information to resolve common problems with partitioned endpoints.
 

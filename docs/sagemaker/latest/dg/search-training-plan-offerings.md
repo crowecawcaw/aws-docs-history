@@ -26,13 +26,14 @@ SageMaker training plans search for offerings that match your capacity requireme
 
   Hover over the price to view the detailed breakdown of instance hourly rate, instance count, and total hours
 + Total number of plan segments
++ Eligible resources that can use the plan
 
 Clicking the segment detail link opens a modal view with segment-specific details:
 + Duration
 + Start and end dates
 + Availability zone
 
-![SageMaker AI console showing the Search training plan offerings page with input fields for plan requirements and the Available plans section displaying details of three found plans with varying durations, prices, and availability status.](https://docs.aws.amazon.com/sagemaker/latest/dg/images/training-plans/tp-available-offerings.png)
+![SageMaker AI console showing the Search training plan offerings page with input fields for plan requirements, including the target resource type, and the Available plans section displaying a found plan with its start date, duration, end date, total price, segment details, and eligible resources.](https://docs.aws.amazon.com/sagemaker/latest/dg/images/training-plans/tp-available-offerings.png)
 
 
 If no suitable plans are found or the available plans don't meet your needs, adjust your search criteria by modifying the parameters in the **Training plans requirements** form. Once you find a suitable offering, select it and choose **Next** to continue to the plan reservation page. On this page, you can name your plan, and then review and confirm your selection before finalizing your reservation.

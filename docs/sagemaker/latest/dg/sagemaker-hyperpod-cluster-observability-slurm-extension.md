@@ -157,7 +157,7 @@ The extension accepts the following configuration values.
 | Key | Description | 
 | --- | --- | 
 | prometheus.remoteWriteUrl | The remote write URL of your Amazon Managed Service for Prometheus workspace, for example `https://aps-workspaces.{{us-west-2}}.amazonaws.com/workspaces/{{ws-11111111-2222-3333-4444-555555555555}}/api/v1/remote_write`. The workspace must be in the same AWS Region as the cluster.<br />If you don't specify `prometheus` when you install the extension, the extension sends metrics to Amazon CloudWatch. To change an installed extension to Amazon CloudWatch, set `prometheus` to `null`. | 
-| metricsProvider.{{type}}.level | The collection level for a metric type:+  `nodeMetrics` and `acceleratedComputeMetrics`—`BASIC` (default), `ADVANCED`, or `DISABLED`. <br />+  `clusterMetrics`, `networkMetrics`, and `jobMetrics`—`ENABLED` (default) or `DISABLED`. <br />+  `ncclMetrics`—`ENABLED` or `DISABLED` (default). When `ncclMetrics` is `ENABLED`, `nodeMetrics` can't be `DISABLED`.  | 
+| metricsProvider.{{type}}.level | The collection level for a metric type:<br />+  `nodeMetrics` and `acceleratedComputeMetrics`—`BASIC` (default), `ADVANCED`, or `DISABLED`. <br />+  `clusterMetrics`, `networkMetrics`, and `jobMetrics`—`ENABLED` (default) or `DISABLED`. <br />+  `ncclMetrics`—`ENABLED` or `DISABLED` (default). When `ncclMetrics` is `ENABLED`, `nodeMetrics` can't be `DISABLED`.  | 
 | metricsProvider.{{type}}.collectionIntervalSeconds | The collection interval for a metric type, from 30 to 300 seconds. The default is 30. | 
 | profilesProvider.hostProfiling.enabled | Set to `true` to turn on host profiling. The default is `false`. | 
 
@@ -200,32 +200,142 @@ To move to a later version, add `--extension-version`.
 ## Host profiling with the observability extension
 <a name="sagemaker-hyperpod-cluster-observability-slurm-extension-host-profiling"></a>
 
-With host profiling, the extension samples the CPU stack traces of the processes on each worker node and sends the profiles to Amazon CloudWatch. Host profiling samples only code that runs on the CPU. It doesn't profile code that runs on the GPU. Host profiling is available in extension version `1.0.0` and later.
+With host profiling, the extension samples the CPU stack traces of the processes on each worker node and sends the profiles to Amazon CloudWatch. Use the profiles to find which functions use the most CPU time in your jobs. For example, you can find a data loader that slows down training. You don't need to change your code or restart your jobs.
 
-When you turn on host profiling, the extension does the following:
-+ Profiles only the nodes in worker instance groups. The extension doesn't profile the controller nodes, the login nodes, or the nodes in restricted instance groups.
-+ Runs an extended Berkeley Packet Filter (eBPF) profiler as the systemd service `hyperpod-host-profiler`. The profiler samples the processes 20 times each second and sends the profiles every 60 seconds to a separate collector service, `hyperpod-profile-collector`.
-+ Runs the profiler as the user `hyperpod-profiler` with the Linux capabilities `CAP_PERFMON`, `CAP_BPF`, `CAP_SYS_PTRACE`, `CAP_SYSLOG`, `CAP_DAC_READ_SEARCH`, and `CAP_CHECKPOINT_RESTORE`. The profiler needs Linux kernel version 5.9 or later.
-+ Limits the memory of the profiler to 512 MiB and the memory of the collector service to 384 MiB.
+**Note**  
+The extension stores the profiles in Amazon CloudWatch Profiles, which is in preview and might change.
 
-Each profile has the following attributes, which you can use to find the profiles of a job:
-+ `service.name` – The Slurm job name (`SLURM_JOB_NAME`) of the process. For a process that isn't in a Slurm job, the value is `host-system`.
-+ `host.id` – The Amazon EC2 instance ID of the node.
-+ `slurm.node.name` – The Slurm name of the node.
-+ `aws.sagemaker.hyperpod.cluster.name` and `aws.sagemaker.hyperpod.instance_group.name` – The cluster and the instance group.
+### Requirements
+<a name="sagemaker-hyperpod-cluster-observability-slurm-extension-host-profiling-requirements"></a>
 
-On each worker node, the profiler typically uses a few hundredths of a CPU core.
+Host profiling has the following requirements:
++ **Extension version** – Host profiling is available in extension version `1.0.0` and later.
++ **Linux kernel** – The worker nodes need Linux kernel version 5.9 or later.
++ **Permissions** – The execution role of each instance group needs the `cloudwatch:PutProfileRecords` action. For more information, see [Permissions for the observability extension](#sagemaker-hyperpod-cluster-observability-slurm-extension-iam).
 
-Each worker node sends its profiles to Amazon CloudWatch every 60 seconds, so your CloudWatch quotas limit how many nodes you can profile in each AWS account and AWS Region. For more information, see [CloudWatch service quotas](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_limits.html) in the *Amazon CloudWatch User Guide*.
+### How host profiling works
+<a name="sagemaker-hyperpod-cluster-observability-slurm-extension-host-profiling-how-it-works"></a>
 
-To turn host profiling on or off for an installed extension on the console, edit the extension and select or clear **Enable host profiling**. For more information, see [Installing the observability extension with the console](#sagemaker-hyperpod-cluster-observability-slurm-extension-console). To turn it off with the API, set `profilesProvider.hostProfiling.enabled` to `false` with `UpdateClusterExtension`. For an example, see [Installing the observability extension with the API](#sagemaker-hyperpod-cluster-observability-slurm-extension-api).
+When you turn on host profiling, the extension runs an extended Berkeley Packet Filter (eBPF) profiler on each worker node. The profiler samples the processes 20 times each second and sends the profiles to Amazon CloudWatch every 60 seconds.
 
-You can also turn on host profiling from SageMaker HyperPod Insights on the Amazon CloudWatch console. On the **Workload** tab of your cluster, select a job, choose **Profile CPU (eBPF)**, and then choose **Start profiling**. This turns on host profiling for the whole cluster, not only for that job, and host profiling stays on until you turn it off. To use it, the cluster needs extension version `1.0.0` or later, and your console role needs the `sagemaker:ListClusterExtensions`, `sagemaker:DescribeClusterExtension`, and `sagemaker:UpdateClusterExtension` actions.
+Host profiling has the following characteristics:
++ Host profiling samples only code that runs on the CPU. It doesn't profile code that runs on the GPU.
++ The extension profiles only the nodes in worker instance groups. It doesn't profile the controller nodes, the login nodes, or the nodes in restricted instance groups.
++ On each worker node, the profiler typically uses a few hundredths of a CPU core.
 
-To view the profiles, open the Amazon CloudWatch console and choose **Profiles** in the navigation pane. Then choose the service that has the name of your Slurm job, or `host-system`.
+The following table shows what the extension adds to each worker node when you turn on host profiling.
 
+
+| Item | Details | 
+| --- | --- | 
+| Services | The profiler runs as the systemd service hyperpod-host-profiler and sends the profiles through a separate collector service, hyperpod-profile-collector. | 
+| User and Linux capabilities | The profiler runs as the user hyperpod-profiler with the capabilities CAP\_PERFMON, CAP\_BPF, CAP\_SYS\_PTRACE, CAP\_SYSLOG, CAP\_DAC\_READ\_SEARCH, and CAP\_CHECKPOINT\_RESTORE. | 
+| Memory | The extension limits the memory of the profiler to 512 MiB and the memory of the collector service to 384 MiB. | 
+
+### Profile attributes
+<a name="sagemaker-hyperpod-cluster-observability-slurm-extension-host-profiling-attributes"></a>
+
+Each profile has the following attributes. Use them to find the profiles of a job or a node.
+
+
+| Attribute | Description | 
+| --- | --- | 
+| service.name | The Slurm job name (SLURM\_JOB\_NAME) of the process. For a process that isn't in a Slurm job, the value is host-system. | 
+| host.id | The Amazon EC2 instance ID of the node. | 
+| slurm.node.name | The Slurm name of the node. | 
+| aws.sagemaker.hyperpod.cluster.name and aws.sagemaker.hyperpod.instance\_group.name | The names of the cluster and the instance group that the node belongs to. | 
+
+### Turn host profiling on or off
+<a name="sagemaker-hyperpod-cluster-observability-slurm-extension-host-profiling-turn-on"></a>
+
+Host profiling is off by default. To turn it on when you install the extension on the SageMaker AI console, select **Enable host profiling**. For more information, see [Installing the observability extension with the console](#sagemaker-hyperpod-cluster-observability-slurm-extension-console).
+
+For an installed extension, use one of the following methods.
+
+**To turn host profiling on or off on the SageMaker AI console**
+
+1. Open the Amazon SageMaker AI console at [https://console.aws.amazon.com/sagemaker/](https://console.aws.amazon.com/sagemaker/).
+
+1. In the navigation pane, choose **HyperPod clusters**, and then choose the name of your cluster.
+
+1. On the cluster details page, choose the **Extensions** tab.
+
+1. On the **Amazon SageMaker HyperPod observability** card, choose **Actions**, and then choose **Edit**.
+
+1. Under **Host profiling**, select **Enable host profiling** to turn on host profiling, or clear it to turn off host profiling.
+
+1. Choose **Submit**.
+
+To turn host profiling on or off with the API, call the `UpdateClusterExtension` API operation and set `profilesProvider.hostProfiling.enabled` to `true` or `false`. For an example, see [Installing the observability extension with the API](#sagemaker-hyperpod-cluster-observability-slurm-extension-api).
+
+You can also turn on host profiling from SageMaker HyperPod Insights on the Amazon CloudWatch console. Your IAM identity needs permission to perform the `sagemaker:ListClusterExtensions`, `sagemaker:DescribeClusterExtension`, and `sagemaker:UpdateClusterExtension` actions.
+
+**Important**  
+When you start profiling from SageMaker HyperPod Insights, you turn on host profiling for the whole cluster, not only for that job. Host profiling stays on after the profiling run ends, and you might keep incurring CloudWatch charges until you turn it off. You can't turn it off from SageMaker HyperPod Insights. To turn it off, use the SageMaker AI console or the API.  
+For more information about the charges for the profiles that the extension sends, see [Costs, quotas, and availability](#sagemaker-hyperpod-cluster-observability-slurm-extension-host-profiling-costs).
+
+**To turn on host profiling from SageMaker HyperPod Insights**
+
+1. On the CloudWatch console, in the navigation pane, choose **Infrastructure Monitoring**, and then choose **SageMaker Insights**.
+
+1. Choose **Show filters**. For **Dashboard view**, choose **HyperPod insights**. For **HyperPod cluster name**, choose your cluster.
+
+1. On the **Workload** tab, select a job. A new job can take a few minutes to appear in the list. Then choose **Profile CPU (eBPF)**.
+
+1. Choose **Start profiling**.
+
+   If host profiling is off, turning it on can take a few minutes. Keep the page open until the run starts.
+
+When the run starts, SageMaker HyperPod Insights opens the **Profiling** tab, which lists the run with the status **Running**.
+
+### View host profiles
+<a name="sagemaker-hyperpod-cluster-observability-slurm-extension-host-profiling-view"></a>
+
+**To view the flame graph of a job**
+
+1. Open the [Profiles page of the CloudWatch console](https://console.aws.amazon.com/cloudwatch/home#profiling).
+
+1. In the navigation bar at the top, choose the AWS Region of your cluster.
+
+1. For **Service**, choose the name of your Slurm job. To see the processes that aren't in a Slurm job, choose `host-system`.
+
+1. For **Profile type**, choose `process_cpu`.
+
+1. At the top of the page, choose a time range when the job ran.
+
+1. Choose **Run**.
+
+The page shows a chart of the CPU cores that the job used over time and the flame graph of the job. The following image shows the flame graph of a ResNet-50 training job named `resnet-train`. The graph has the following structure, from the top down. The percentages are approximate shares of the job's CPU time.
++ The top bar, `total`, is 100%. Below it, the Python interpreter start-up functions lead to `main`, the training script, at about 90%. The narrow bars next to `main` use little CPU time.
++ Below `main`, on the left, the training step (`GradScaler.step`) is about 25%. Almost all of it is `cudaStreamSynchronize`, where the training loop waits for the GPU.
++ Below `main`, on the right, the data loader workers (`_worker_loop`) are about 65%. Within them, the image transforms (`Compose.__call__`) are about 45%, and the JPEG decoding (`ImagingJpegDecode`) is about 10%.
+
+In this example, the data loader workers use more than twice as much CPU time as the training step, and the image transforms use the most CPU time.
+
+![Flame graph of the resnet-train job: the training step waits on the GPU while data loader workers decode JPEG images.](https://docs.aws.amazon.com/sagemaker/latest/dg/images/hyperpod-host-profiling-resnet-train-flamegraph.png)
+
+
+To read the flame graph, use the following guidelines:
++ Each bar is a function. The width of a bar shows the share of CPU time that the function and the functions that it called used. The bars below a bar are the functions that it called, so the top bar, `total`, contains all the samples.
++ Self time is the CPU time that a function itself used, not counting the functions that it called. The color of a bar shows the self time of its function, and the legend below the flame graph lists the self time that each color represents. The legend labels four self-time ranges: 10% or more, 3% or more, 0.5% or more, and less than 0.5%. To see the exact self time of each function, choose the **Top Functions** tab. A wide bar with a high self time is usually a good place to start.
++ To find a function, enter its name in **Search frames**.
++ A native function from a library without symbols shows as the name of the library and an offset, such as `libpython3.12.so.1.0+0x1a2b3c`. The names of Python functions aren't affected.
++ To see the samples of one node, in the **Label** row, choose `host.id` for **Label name** and the node for **Label value**, and then choose **Run**.
+
+For more information about filtering profiles by labels, or about comparing two time ranges or two sets of labels, see [Query profile data in the CloudWatch console](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Profiles-query.html#CloudWatch-Profiles-query-console) in the *Amazon CloudWatch User Guide*. For more information about how profiles, samples, and profile types work, see [Profiles overview](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Profiles-overview.html).
+
+### Costs, quotas, and availability
+<a name="sagemaker-hyperpod-cluster-observability-slurm-extension-host-profiling-costs"></a>
+
+Consider the following costs, quotas, and Regional availability when you use host profiling.
+
+Costs  
 You might incur CloudWatch charges for the host profiles that the extension sends. For more information, see [Amazon CloudWatch Pricing](https://aws.amazon.com/cloudwatch/pricing/).
 
+Quotas  
+Each worker node sends its profiles to Amazon CloudWatch every 60 seconds, so your CloudWatch quotas limit how many nodes you can profile in each AWS account and AWS Region. For more information, see [CloudWatch service quotas](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_limits.html) in the *Amazon CloudWatch User Guide*.
+
+AWS Regions  
 Host profiling is available in the AWS Regions where both the observability extension and CloudWatch Profiles are available.
 
 ## Permissions for the observability extension

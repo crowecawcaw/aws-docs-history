@@ -137,4 +137,4 @@ For more information about MIG, see the following NVIDIA documentation:
 + [Create an endpoint with GPU partitions](inference-components-accelerator-partitioning-create.md)
 + [Deploy models to GPU partitions with inference components](inference-components-accelerator-partitioning-deploy.md)
 + [Manage GPU partitioned endpoints](inference-components-accelerator-partitioning-manage.md)
-+ [Troubleshooting](inference-components-accelerator-partitioning-troubleshoot.md)
++ [Troubleshoot GPU partitioned endpoints](inference-components-accelerator-partitioning-troubleshoot.md)

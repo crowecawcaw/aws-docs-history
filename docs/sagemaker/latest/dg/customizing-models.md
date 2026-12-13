@@ -54,7 +54,7 @@ Serverless customization jobs, SageMaker AI Training Jobs, and HyperPod support 
 + For multi-turn RL jobs, see [Configure a VPC for multi-turn RL jobs](model-customize-mtrl-vpc.md).
 + For HyperPod in your own VPC, see [IAM role for SageMaker HyperPod](sagemaker-hyperpod-prerequisites-iam.md#sagemaker-hyperpod-prerequisites-iam-role-for-hyperpod) for the additional permissions required to create and manage network interfaces.
 
-If you use customer-managed KMS key encryption for model customization inputs, outputs, or artifacts, make sure the relevant execution role can use that key and that the key policy trusts the role you pass to the job. If your input data in Amazon S3 is encrypted with a customer-managed key, the execution role also needs permission to decrypt that data. For multi-turn RL encryption guidance, see [Encryption at rest for multi-turn reinforcement learning](model-customize-mtrl-encryption-at-rest.md). If you do not specify a customer-managed key, SageMaker AI uses its default encryption settings.
+If you use customer-managed KMS key encryption for model customization inputs, outputs, or artifacts, make sure the relevant execution role can use that key and that the key policy trusts the role you pass to the job. If your input data in Amazon S3 is encrypted with a customer-managed key, the execution role also needs permission to decrypt that data. For the key parameters, key policy, and permissions for training jobs, see [Use AWS KMS keys with SageMaker AI training jobs](encryption-at-rest-training.md). Serverless fine-tuning jobs support only the output key (`OutputDataConfig.KmsKeyId`, or `kms_key_id` in the SageMaker AI Python SDK) and reject `VolumeKmsKeyId`. Serverless evaluation jobs accept `VolumeKmsKeyId` only for LLM-as-a-judge evaluations. These evaluations must run on CPU instances. For multi-turn RL encryption guidance, see [Encryption at rest for multi-turn reinforcement learning](model-customize-mtrl-encryption-at-rest.md). If you do not specify a customer-managed key, SageMaker AI uses its default encryption settings.
 
 For serverless and training job flows, the execution role also needs permission to discover available VPCs, roles, and KMS keys when you configure these advanced settings. The recommended managed policy already covers this; if you manage permissions manually, include the advanced-settings permissions described under [Setting up permissions manually](model-customize-open-weight-prereq.md#model-customize-open-weight-iam-manual).
 
@@ -101,6 +101,7 @@ The following models are available for customization across serverless, SageMake
 | Mistral AI | Ministral 3 Instruct 2512 BF16 3B | huggingface-vlm-ministral-3-3b-instruct-2512-bf16 | ✓ | ✓ | ✓ | 
 | NVIDIA | Nemotron 3 Super 120B (A12B) | huggingface-llm-nvidia-nemotron-3-super-120b-a12b-bf16 | ✓ | ✓ | ✓ | 
 | NVIDIA | Nemotron 3 Nano 30B (A3B) | huggingface-reasoning-nvidia-nemotron-3-nano-30b-a3b-bf16 | ✓ | ✓ | ✓ | 
+| NVIDIA | Nemotron 3 Nano 4B | huggingface-reasoning-nvidia-nemotron-3-nano-4b-bf16 | ✓ | ✓ | ✓ | 
 | NVIDIA | Nemotron 3.5 Lightning 30B (A3B) | huggingface-reasoning-nemotron-3-5-lightning-30b-a3b-bf16 | ✓ | ✓ | ✓ | 
 | OpenAI | GPT OSS 120B | openai-reasoning-gpt-oss-120b | ✓ | ✓ | ✓ | 
 | OpenAI | GPT OSS 20B | openai-reasoning-gpt-oss-20b | ✓ | ✓ | ✓ | 

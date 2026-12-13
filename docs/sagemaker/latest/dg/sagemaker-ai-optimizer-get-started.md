@@ -42,6 +42,23 @@ Some features need an add-on managed policy. Add-on policies are named `AmazonSa
 
 For more information, see [AWS managed policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html#aws-managed-policies) in the *IAM User Guide*.
 
+## Set up VPC endpoints
+<a name="sagemaker-ai-optimizer-get-started-vpc"></a>
+
+Resources in your virtual private cloud (VPC) can use interface VPC endpoints to reach AWS services through AWS PrivateLink instead of the public internet. Set up the following endpoints before you open SageMaker AI optimizer if your SageMaker AI domain uses `VPC only` mode with no internet access. Also set them up if you connect to Studio through interface VPC endpoints.
+
+Endpoints for Studio  
+Because Amazon SageMaker Studio includes SageMaker AI optimizer, the VPC endpoint setup and requirements for Studio also apply to SageMaker AI optimizer. For instructions on setting up these endpoints, see [Connect to Amazon SageMaker Studio and Studio Classic Through an Interface VPC Endpoint](studio-interface-endpoint.md) and [Connect Amazon SageMaker Studio in a VPC to External Resources](studio-updated-and-internet-access.md).
+
+Endpoints for Amazon Bedrock  
+The agent uses Amazon Bedrock models for its reasoning. Create an interface endpoint for each of the following service names. In each service name, replace {{Region}} with the AWS Region where you use SageMaker AI optimizer.  
++ `com.amazonaws.{{Region}}.bedrock` – for the Amazon Bedrock control plane API
++ `com.amazonaws.{{Region}}.bedrock-runtime` – for the Amazon Bedrock Runtime API
+For more information, see [Use interface VPC endpoints (AWS PrivateLink)](https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html) in the *Amazon Bedrock User Guide*.
+
+Endpoints for other services  
+When you use other SageMaker AI features or AWS services through SageMaker AI optimizer, also set up the VPC endpoints that each one requires. For SageMaker AI features, see [Connect to SageMaker AI Within your VPC](interface-vpc-endpoint.md), and check the documentation of each feature that you use for its VPC requirements. For other AWS services, see [AWS services that integrate with AWS PrivateLink](https://docs.aws.amazon.com/vpc/latest/privatelink/aws-services-privatelink-support.html) in the *AWS PrivateLink Guide*.
+
 ## Open SageMaker AI optimizer
 <a name="sagemaker-ai-optimizer-get-started-open"></a>
 

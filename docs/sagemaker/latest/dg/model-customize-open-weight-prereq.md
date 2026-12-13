@@ -544,6 +544,15 @@ If you use MLflow tracking during customization or evaluation, see [Set up IAM p
 **Important**  
 The MLflow App IAM service role must remain valid for the lifetime of the MLflow App. SageMaker AI assumes this role not only when you create the app, but also whenever a customization job, evaluation job, or other client logs runs, experiments, or models to the app. Don't delete this role or remove `sagemaker.amazonaws.com` from its trust policy while the app is in use, or MLflow operations through the app fail.
 
+### Permissions for a customer managed AWS KMS key
+<a name="model-customize-open-weight-iam-kms"></a>
+
+If you specify a customer managed KMS key for the job output (`kms_key_id` in the SageMaker AI Python SDK, or `OutputDataConfig.KmsKeyId` in the API), add the following permissions. Neither the `AmazonSageMakerModelCustomizationCoreAccess` managed policy nor the Option 2 inline policy includes these permissions.
++ The execution role needs `kms:GenerateDataKey` and `kms:Decrypt` on the output key, and `kms:Decrypt` on any key that encrypts your input data in Amazon S3.
++ The key policy must allow the execution role to use the key.
+
+Serverless fine-tuning jobs don't support `VolumeKmsKeyId`. For an example key policy, see [Permissions for AWS KMS keys](encryption-at-rest-training-permissions.md).
+
 ## Roles for Lambda and Bedrock
 <a name="model-customize-open-weight-roles"></a>
 

@@ -27,16 +27,43 @@ Before you enable dynamic ENI attachment, make sure that your environment meets 
 + Your SageMaker HyperPod cluster is orchestrated by Amazon EKS.
 + Your nodes run the updated SageMaker HyperPod AMI. The updated AMI sets `maxPods` automatically. Nodes that are not updated keep the previous one-ENI limit.
 + Your Amazon VPC CNI add-on is version `v1.23.3-eksbuild.1` or later.
++ The `ENABLE_SUBNET_DISCOVERY` environment variable is set to `false` on the `aws-node` DaemonSet.
 + The instance group execution role has the `sagemaker:AttachClusterNodeNetworkInterface`, `ec2:AttachNetworkInterface`, and `ec2:CreateNetworkInterfacePermission` permissions. For the full policy, see [IAM role for SageMaker HyperPod](sagemaker-hyperpod-prerequisites-iam.md#sagemaker-hyperpod-prerequisites-iam-role-for-hyperpod).
 
 ## Enable dynamic ENI attachment
 <a name="sagemaker-hyperpod-eks-dynamic-eni-attachment-enable"></a>
 
-To enable dynamic ENI attachment, update your instance group execution role, update your cluster software, and update your Amazon VPC CNI add-on.
+To enable dynamic ENI attachment, update your instance group execution role, make sure that your Amazon VPC CNI add-on is version `v1.23.3-eksbuild.1` or later with subnet discovery turned off, and then update your cluster software or replace your nodes. The updated `maxPods` value applies only to nodes that launch after SageMaker HyperPod detects the new Amazon VPC CNI version.
 
 **To enable dynamic ENI attachment**
 
 1. Make sure that the instance group execution role has the `sagemaker:AttachClusterNodeNetworkInterface`, `ec2:AttachNetworkInterface`, and `ec2:CreateNetworkInterfacePermission` permissions. For the full policy, see [IAM role for SageMaker HyperPod](sagemaker-hyperpod-prerequisites-iam.md#sagemaker-hyperpod-prerequisites-iam-role-for-hyperpod).
+
+1. Check the version of your Amazon VPC CNI add-on. Dynamic ENI attachment requires version `v1.23.3-eksbuild.1` or later.
+
+   ```
+   aws eks describe-addon --cluster-name {{my-eks-cluster}} --addon-name vpc-cni --query addon.addonVersion --output text
+   ```
+
+   If the version is `v1.23.3-eksbuild.1` or later, skip to the next step. Otherwise, update the add-on, and then wait at least one hour before you continue. SageMaker HyperPod detects the new Amazon VPC CNI version periodically, which can take up to one hour.
+
+   ```
+   aws eks update-addon --cluster-name {{my-eks-cluster}} --addon-name vpc-cni --addon-version v1.23.3-eksbuild.1 --resolve-conflicts PRESERVE
+   ```
+**Note**  
+Nodes that launch before SageMaker HyperPod detects the new Amazon VPC CNI version keep the previous `maxPods` value. This includes nodes that you replace, nodes that SageMaker HyperPod replaces during automatic node recovery, and nodes that scale up during this time. To apply the higher `maxPods` value to these nodes, replace them after the wait period.
+
+1. Turn off subnet discovery by setting the `ENABLE_SUBNET_DISCOVERY` environment variable to `false` on the `aws-node` DaemonSet.
+
+   ```
+   kubectl set env daemonset aws-node -n kube-system ENABLE_SUBNET_DISCOVERY=false
+   ```
+
+   To confirm the setting, run the following command. The output should be `false`.
+
+   ```
+   kubectl get daemonset aws-node -n kube-system -o jsonpath='{.spec.template.spec.containers[?(@.name=="aws-node")].env[?(@.name=="ENABLE_SUBNET_DISCOVERY")].value}'
+   ```
 
 1. Update your cluster software to the latest AMI, or create a new cluster. For more information, see [Updating the SageMaker HyperPod platform software](sagemaker-hyperpod-eks-operate-cli-command-update-cluster-software.md).
 
@@ -44,11 +71,19 @@ To enable dynamic ENI attachment, update your instance group execution role, upd
    aws sagemaker update-cluster-software --cluster-name {{my-cluster}}
    ```
 
-1. Update the Amazon VPC CNI add-on to version `v1.23.3-eksbuild.1` or later.
+   If your nodes already run the updated AMI, replace the existing nodes so that they launch with the higher `maxPods` value. For more information, see [BatchReplaceClusterNodes](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_BatchReplaceClusterNodes.html).
 
    ```
-   aws eks update-addon --cluster-name {{my-eks-cluster}} --addon-name vpc-cni --addon-version v1.23.3-eksbuild.1 --resolve-conflicts PRESERVE
+   aws sagemaker batch-replace-cluster-nodes --cluster-name {{my-cluster}} --node-ids {{i-111222333444555aa}}
    ```
+
+1. Verify that the node reports the expected maximum number of pods for its instance type.
+
+   ```
+   kubectl get node {{hyperpod-i-111222333444555aa}} -o jsonpath='{.status.allocatable.pods}'
+   ```
+
+   If the value is still the previous limit, check that the Amazon VPC CNI add-on is version `v1.23.3-eksbuild.1` or later and that `ENABLE_SUBNET_DISCOVERY` is set to `false` on the `aws-node` DaemonSet. If you updated the add-on, confirm that at least one hour has passed since the update, and then replace the node again.
 
 ## Considerations and limitations
 <a name="sagemaker-hyperpod-eks-dynamic-eni-attachment-considerations"></a>

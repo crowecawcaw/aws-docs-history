@@ -10,7 +10,9 @@ This section walks through the SageMaker Profiler UI and provides tips for how t
 ## Load profile
 <a name="profiler-explore-viz-load"></a>
 
-When you open the SageMaker Profiler UI, the **Load profile** page opens up. To load and generate the **Dashboard** and **Timeline**, go through the following procedure.<a name="profiler-explore-viz-load-procedure"></a>
+When you open the SageMaker Profiler UI, the **Load profile** page opens up. To load and generate the **Dashboard** and **Timeline**, go through the following procedure.
+
+<a name="profiler-explore-viz-load-procedure"></a>
 
 **To load the profile of a training job**
 

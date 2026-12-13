@@ -909,7 +909,7 @@ The following policies show how to restrict access to a work team using the `sag
 ### Enforce encryption of input data
 <a name="sagemaker-condition-kms"></a>
 
-The following policy restricts a user to specify a AWS KMS key to encrypt input data using the `sagemaker:VolumeKmsKey` condition key when creating:
+The following policy restricts a user to specify a AWS KMS key to encrypt input data using the `sagemaker:VolumeKmsKeyArn` condition key when creating:
 + training
 + hyperparameter tuning
 + labeling jobs

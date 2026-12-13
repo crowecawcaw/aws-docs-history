@@ -159,9 +159,9 @@ SageMaker HyperPod releases the following for [Orchestrating SageMaker HyperPod 
   <tr><th>Condition key</th><th>Description</th><th></th><th></th><th></th></tr>
 </thead>
 <tbody>
-  <tr><td><a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonsagemaker.html#amazonsagemaker-sagemaker_InstanceTypes">https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonsagemaker.html#amazonsagemaker-sagemaker_InstanceTypes</a></td><td>Control access based on the specified instance types.</td><td></td><td></td><td></td></tr>
-  <tr><td><a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonsagemaker.html#amazonsagemaker-sagemaker_VpcSubnets">https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonsagemaker.html#amazonsagemaker-sagemaker_VpcSubnets</a></td><td>Restrict cluster creation or updates to specific Amazon VPC subnets.</td><td></td><td></td><td></td></tr>
-  <tr><td><a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonsagemaker.html#amazonsagemaker-sagemaker_VpcSecurityGroupIds">https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonsagemaker.html#amazonsagemaker-sagemaker_VpcSecurityGroupIds</a></td><td>Manage access based on Amazon VPC security group IDs.</td><td></td><td></td><td></td></tr>
+  <tr><td><a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonsagemaker.html#amazonsagemaker-sagemaker_InstanceTypes"><code>sagemaker:InstanceTypes</code></a></td><td>Control access based on the specified instance types.</td><td></td><td></td><td></td></tr>
+  <tr><td><a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonsagemaker.html#amazonsagemaker-sagemaker_VpcSubnets"><code>sagemaker:VpcSubnets</code></a></td><td>Restrict cluster creation or updates to specific Amazon VPC subnets.</td><td></td><td></td><td></td></tr>
+  <tr><td><a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonsagemaker.html#amazonsagemaker-sagemaker_VpcSecurityGroupIds"><code>sagemaker:VpcSecurityGroupIds</code></a></td><td>Manage access based on Amazon VPC security group IDs.</td><td></td><td></td><td></td></tr>
 </tbody>
 </table>
 

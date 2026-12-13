@@ -147,7 +147,12 @@ Configure how nodes in your cluster are provisioned. Your choice affects Amazon 
 
 
 <table>
+<thead>
+  <tr><th>Option</th><th>What HyperPod does</th><th>Amazon S3 bucket needed?</th><th>Internet access needed?</th></tr>
+</thead>
 <tbody>
+  <tr><td><b>AMI-based configuration</b></td><td>Configures nodes automatically with Slurm and essential packages</td><td>No</td><td>No</td></tr>
+  <tr><td><b>Custom lifecycle scripts</b></td><td>Runs your scripts from Amazon S3; you own the full provisioning sequence</td><td>Yes</td><td>Depends on your scripts</td></tr>
 </tbody>
 </table>
 

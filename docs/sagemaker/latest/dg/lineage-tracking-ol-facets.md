@@ -142,7 +142,7 @@ The compute configuration of a training job, from its `ResourceConfig`.
 
 | Field | Type | Description | 
 | --- | --- | --- | 
-| parameters | Array of objects | Key-value pairs. Each object has a `key` (string) and a `value`. The keys are the following:+  `instanceType` (string): the ML compute instance type, for example `ml.m5.xlarge`. <br />+  `instanceCount` (integer): the number of instances. <br />+  `volumeSizeInGB` (integer): the size of the storage volume attached to each instance, in GB.  | 
+| parameters | Array of objects | Key-value pairs. Each object has a `key` (string) and a `value`. The keys are the following:<br />+  `instanceType` (string): the ML compute instance type, for example `ml.m5.xlarge`. <br />+  `instanceCount` (integer): the number of instances. <br />+  `volumeSizeInGB` (integer): the size of the storage volume attached to each instance, in GB.  | 
 
 The following JSON Schema defines this facet.
 
@@ -212,7 +212,7 @@ The endpoint configuration that an endpoint runs, and the models that each produ
 | --- | --- | --- | 
 | endpointConfigName | String | The name of the endpoint configuration. | 
 | endpointConfigArn | String | The ARN of the endpoint configuration. | 
-| productionVariants | Array of objects | One object for each production variant, with the following fields:+  `variantName` (string): the name of the variant. <br />+  `modelName` (string): the name of the model that the variant serves. <br />+  `modelArn` (string): the ARN of the model. <br />+  `modelPackage` (string): the ARN of the model package that the model was created from, if any. <br />+  `instanceType` (string): the ML compute instance type. <br />+  `initialInstanceCount` (integer): the initial number of instances. <br />+  `initialVariantWeight` (number): the initial traffic weight of the variant. <br />A field that doesn't apply to the variant is `null`. | 
+| productionVariants | Array of objects | One object for each production variant, with the following fields:<br />+  `variantName` (string): the name of the variant. <br />+  `modelName` (string): the name of the model that the variant serves. <br />+  `modelArn` (string): the ARN of the model. <br />+  `modelPackage` (string): the ARN of the model package that the model was created from, if any. <br />+  `instanceType` (string): the ML compute instance type. <br />+  `initialInstanceCount` (integer): the initial number of instances. <br />+  `initialVariantWeight` (number): the initial traffic weight of the variant. <br />A field that doesn't apply to the variant is `null`. | 
 | shadowProductionVariants | Array of objects | Shadow variants, with the same fields as productionVariants. Reserved. This array is currently empty. | 
 
 The following JSON Schema defines this facet.
@@ -321,7 +321,7 @@ The approval status and lifecycle stage of a model package version.
 
 | Field | Type | Description | 
 | --- | --- | --- | 
-| stages | Array of objects | The current stages of the model package. Each object has the following fields:+  `stage` (string): `Approval` for the approval status, or the name of the model lifecycle stage, for example `Staging`. <br />+  `status` (string): for `Approval`, the model approval status, such as `Approved`, `PendingManualApproval`, or `Rejected`. For a lifecycle stage, the stage status, or `Unknown` if none is set. <br />+  `description` (string): reserved.  | 
+| stages | Array of objects | The current stages of the model package. Each object has the following fields:<br />+  `stage` (string): `Approval` for the approval status, or the name of the model lifecycle stage, for example `Staging`. <br />+  `status` (string): for `Approval`, the model approval status, such as `Approved`, `PendingManualApproval`, or `Rejected`. For a lifecycle stage, the stage status, or `Unknown` if none is set. <br />+  `description` (string): reserved.  | 
 
 The following JSON Schema defines this facet.
 
