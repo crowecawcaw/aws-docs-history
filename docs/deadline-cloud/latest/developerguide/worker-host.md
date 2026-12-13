@@ -16,13 +16,21 @@ To complete the tasks in the following sections, you need the following:
 #### [ Linux ]
 + A Linux-based Amazon Elastic Compute Cloud (Amazon EC2) instance. We recommend Amazon Linux 2023.
 + `sudo` privileges
-+ Python 3.9 or above
++ Python 3.10 or later. On Amazon Linux 2023, the default `python3` is Python 3.9, so install a newer version, for example with `sudo dnf install python3.11`.
 
 ------
 #### [ Windows ]
 + A Windows-based Amazon Elastic Compute Cloud (Amazon EC2) instance. We recommend Windows Server 2022.
 + Administrator access to the worker host
-+ Python 3.9 or above installed for all users
++ Python 3.10 or later installed for all users
+
+------
+#### [ macOS ]
++ An `arm64` (Apple silicon) Mac
++ `sudo` privileges
++ Python 3.10 or later, readable by all users. The `/usr/bin/python3` that ships with macOS is Python 3.9.
+
+A macOS host uses directory services accounts and a `launchd` daemon, so its setup differs from the sections that follow instead of varying by a few commands. For the complete procedure, see [Set up a macOS worker host](worker-host-macos.md).
 
 ------
 
@@ -38,7 +46,7 @@ On Windows, agent files must be installed into Python's global site-packages dir
 
 1. Open a terminal as the `root` user (or use `sudo` / `su`).
 
-1. Create and activate a Python virtual environment.
+1. Create and activate a Python virtual environment. Use a Python 3.10 or later interpreter, because worker agent 0.33.7 and later don't install on Python 3.9. On Amazon Linux 2023, replace `python3` with `python3.11`.
 
    ```screen
    python3 -m venv /opt/deadline/worker
@@ -52,7 +60,7 @@ On Windows, agent files must be installed into Python's global site-packages dir
 After you've set up your Python and created a virtual environment on Linux, install the Deadline Cloud worker agent Python packages.
 
 ### To install the worker agent Python packages
-<a name="w2aac42c18c19b5"></a>
+<a name="w2aac42c19c19b5"></a>
 
 ------
 #### [ Linux ]
@@ -167,6 +175,12 @@ As a **root** user:
 
 ------
 
+For Linux worker hosts, you use the `--allow-shutdown` option to give the worker agent user permission to run one command as the `root` user: the system shutdown command `/usr/sbin/shutdown now`. The worker agent user has no other `root` permissions.
+
+Don't grant the worker agent user more than this. For example, don't add the user to the `sudo` or `wheel` group, and don't create a sudoers rule that allows it to run `ALL` commands as `root`.
+
+The worker agent runs jobs on behalf of your queue users, so limiting the agent to shutdown keeps a clear boundary between those jobs and the rest of the host. To list the sudo permissions of the worker agent user, run `sudo -l -U deadline-worker-agent`.
+
 When the worker agent stops, the worker's status changes to `STOPPED` and you stop incurring the Deadline Cloud charge for that worker. For more information, see [Worker states and lifecycle](worker-states.md) and [Charges for workers](https://docs.aws.amazon.com/deadline-cloud/latest/userguide/cost-management.html#worker-charges) in the *Deadline Cloud User Guide*.
 
 ## Create job users and groups
@@ -210,7 +224,7 @@ Commands should be run as the root user.
   ```bash
   sudo -u {{jobRunAsUser}} aws configure set default.region {{aws-region}}
   ```
-+ The worker agent user must be able to run `sudo` commands as the `jobRunAsUser`. Run the following command to open an editor to create a new sudoers rule:
++ The worker agent user must be able to run `sudo` commands as the `jobRunAsUser`, and only as that user. Run the following command to open an editor to create a new sudoers rule:
 
   ```bash
   visudo -f /etc/sudoers.d/deadline-worker-job-user
@@ -221,13 +235,20 @@ Commands should be run as the root user.
   ```bash
   # Allows the Deadline Cloud worker agent OS user to run commands
    # as the queue OS user without requiring a password.
+   # This rule does not grant root access.
   deadline-worker-agent ALL=(jobRunAsUser) NOPASSWD:ALL
   ```
+
+  Name each `jobRunAsUser` in the parentheses, and separate multiple users with commas. Don't use `ALL` or `root` as the target user. The only `root` permission that the worker agent user needs is the shutdown command that the `--allow-shutdown` option configures. For more information, see [Configure the Deadline Cloud worker agent](#worker-agent-config).
 
 The following diagram illustrates the relationship between the agent user and the `jobRunAsUser` users and groups for queues associated with the fleet.
 
 ![An illustration of the relationship between agent-users and the jobRunAsUser on queues.](https://docs.aws.amazon.com/deadline-cloud/latest/developerguide/images/worker_users_and_groups.png)
 
+
+**macOS users**
+
+On macOS, every queue `jobRunAsUser` must be a member of the shared job group, because the session root directory is nested under a directory that the job group owns. Each job user also needs a home directory and a valid login shell. For the commands that create the users and the group membership, see [Set up a macOS worker host](worker-host-macos.md).
 
 **Windows users**
 
