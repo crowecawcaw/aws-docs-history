@@ -2,7 +2,7 @@
 
 # SageMaker Browser IDC Credentials Provider
 
-An authentication plugin that connects to Amazon Athena through SageMaker Unified Studio. It opens a browser for AWS Identity and Access Management Identity Center sign-in using the OAuth 2.0 Authorization Code flow with PKCE, then exchanges the resulting token for temporary credentials scoped to your SageMaker Unified Studio domain and Athena project environment.
+An authentication plugin that connects to Amazon Athena through SageMaker Unified Studio. It opens a browser for AWS Identity and Access Management Identity Center sign-in using the OAuth 2.0 Authorization Code flow with PKCE, then exchanges the resulting token for temporary credentials scoped to your SageMaker Unified Studio domain and Athena project environment. The token exchange uses the sign-in host `signin.datazone.{{<region>}}.on.aws`, so firewalls and proxies must allow outbound HTTPS to this host.
 
 For information on enabling and using IAM Identity Center, see [Step 1: Enable IAM Identity Center](https://docs.aws.amazon.com/singlesignon/latest/userguide/get-started-enable-identity-center.html) in the *AWS IAM Identity Center User Guide*.
 
@@ -75,6 +75,17 @@ The AWS Region where your DataZone environment and Athena workgroup are provisio
 | --- | --- | --- | --- | 
 | Region | none | Required | none | 
 
+## Workgroup
+<a name="jdbc-v3-driver-datazone-idc-workgroup"></a>
+
+The workgroup name of the project's Athena connection, not the connection name such as `project.athena`. If the project has more than one Athena connection, the driver uses the connection whose workgroup matches this value. Queries run in this workgroup. For more information, see [Workgroup](jdbc-v3-driver-basic-connection-parameters.md#jdbc-v3-driver-workgroup).
+
+
+
+| Parameter name | Alias | Parameter type | Default value | 
+| --- | --- | --- | --- | 
+| WorkGroup | none | Optional | primary | 
+
 ## IAM Identity Center issuer URL
 <a name="jdbc-v3-driver-datazone-idc-iam-identity-center-issuer-url"></a>
 
@@ -96,6 +107,17 @@ The DataZone API endpoint to be used instead of the default for the provided AWS
 | Parameter name | Alias | Parameter type | Default value | 
 | --- | --- | --- | --- | 
 | DataZoneEndpointOverride | none | Optional | none | 
+
+## DataZone sign-in endpoint override
+<a name="jdbc-v3-driver-datazone-idc-datazone-sign-in-endpoint-override"></a>
+
+The DataZone sign-in endpoint to be used for the token exchange instead of the default for the provided AWS Region. The value must be an HTTPS URL with a host and no path. This parameter takes precedence over `DataZoneEndpointOverride`.
+
+
+
+| Parameter name | Alias | Parameter type | Default value | 
+| --- | --- | --- | --- | 
+| DataZoneSignInEndpointOverride | none | Optional | none | 
 
 ## Enable token caching
 <a name="jdbc-v3-driver-datazone-idc-enable-token-caching"></a>

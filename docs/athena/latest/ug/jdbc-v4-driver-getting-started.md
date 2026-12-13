@@ -38,6 +38,31 @@ public class AthenaExample {
 
 For an S3 query result location, set `OutputLocation` to the result bucket and prefix, or configure the workgroup result location.
 
+## Install with Apache Maven
+<a name="jdbc-v4-driver-installation-with-maven"></a>
+
+Use Maven to download the Amazon Athena JDBC 4.x driver from Maven Central and manage its dependencies for your application. Add the following dependency to the `dependencies` section of your project's `pom.xml` file.
+
+```xml
+<dependency>
+    <groupId>software.amazon.athena</groupId>
+    <artifactId>athena-jdbc</artifactId>
+    <version>4.0.0</version>
+</dependency>
+```
+
+Maven Central is the default repository for Maven projects. You don't need to add a repository to your `pom.xml` file unless your project overrides the default repository configuration.
+
+With the Maven dependency, you get the Amazon Athena streaming client, and Maven resolves the driver's other dependencies, including Apache Arrow, from its published dependency metadata. You don't need to download the lean jar package or add its `runtime-dependencies` files separately when you use the Maven dependency.
+
+To verify the resolved driver and dependency versions, run the following command from your project directory.
+
+```bash
+mvn dependency:tree
+```
+
+To upgrade the driver, change the `version` value in the dependency and rebuild your application. For instructions on configuring the JVM for Arrow, see [Configure the JVM for Arrow](#jdbc-v4-driver-arrow-jvm-configuration).
+
 ## Configure the JVM for Arrow
 <a name="jdbc-v4-driver-arrow-jvm-configuration"></a>
 

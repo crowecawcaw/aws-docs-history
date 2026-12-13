@@ -130,6 +130,131 @@ For Account A to share its connector with Account B, Account B must create a rol
 
 1. Add the policy that allows the `CreateDataCatalog` action to the `AthenaCrossAccountCreate-{{account-A-id}}` role that you created using Account B. 
 
+### Restrict connector invocation to Athena with aws:CalledVia
+<a name="xacct-fed-query-enable-required-permissions-calledvia"></a>
+
+With the resource-based policy that you add in step 1, Account B can call `lambda:InvokeFunction` on your connector from anywhere, not just through Athena. Account B can then invoke your connector directly with the Lambda API or the AWS CLI. Direct calls skip the controls that you set in Athena, such as workgroup settings, catalog permissions, and query history.
+
+When Athena runs a federated query, it calls the connector with the credentials of the user who runs the query and adds `athena.amazonaws.com` to the `aws:CalledVia` key in the request. A direct call to the connector doesn't carry that key. Add an `aws:CalledVia` condition so that the permission works only when the request comes through Athena.
+
+The location of the condition depends on the location of the caller.
+
+
+| Caller | Where to add the condition | Why | 
+| --- | --- | --- | 
+| Cross-account (Account B) | Lambda resource-based policy in Account A | A cross-account request needs an Allow in both policies: the caller's identity policy and the function's resource policy. Account A controls the resource policy. The condition applies regardless of Account B's identity policies. | 
+| Same-account (Account A) | Identity-based policy of the calling principal | Within one account, an Allow in either policy is enough. An identity policy that grants lambda:InvokeFunction without the condition gets around a conditioned Allow in the resource policy. | 
+
+#### Cross-account callers: resource-based policy (Account A)
+<a name="xacct-fed-query-enable-required-permissions-calledvia-cross-account"></a>
+
+With the following resource-based policy, a role in Account B can invoke the connector only when the request comes through Athena.
+
+```json
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "CrossAccountInvocationViaAthenaOnly",
+            "Effect": "Allow",
+            "Principal": {
+                "AWS": [
+                    "arn:aws:iam::{{111122223333}}:role/{{role-name}}"
+                ]
+            },
+            "Action": "lambda:InvokeFunction",
+            "Resource": "arn:aws:lambda:{{us-east-1}}:{{444455556666}}:function:{{lambda-function-name}}",
+            "Condition": {
+                "ForAnyValue:StringEquals": {
+                    "aws:CalledVia": "athena.amazonaws.com"
+                }
+            }
+        }
+    ]
+}
+```
+
+In the policy, replace the following values.
+
+{{role-name}}  
+The name of the IAM role in Account B that runs the queries.
+
+{{lambda-function-name}}  
+The name of your connector function.
++ Apply it as a full JSON policy with the Lambda console's JSON editor, `put-resource-policy`, or `PutResourcePolicy`. `add-permission` only supports `aws:SourceArn`, `aws:SourceAccount`, and `aws:PrincipalOrgID`, so it can't express this condition.
++ `put-resource-policy` replaces the whole existing policy. For steps to update the policy without losing its existing statements, see [Updating the connector's resource-based policy with the AWS CLI](#xacct-fed-query-enable-required-permissions-calledvia-update-policy).
++ Name specific role ARNs as principals. Don't use the account root principal unless you mean to hand access decisions to every principal in Account B.
++ For more protection, ask the Account B administrator to add the same condition to the identity policies of the principals that run these queries. For an example, see [Same-account callers: identity-based policy (Account A)](#xacct-fed-query-enable-required-permissions-calledvia-same-account).
+
+#### Updating the connector's resource-based policy with the AWS CLI
+<a name="xacct-fed-query-enable-required-permissions-calledvia-update-policy"></a>
+
+Because `put-resource-policy` replaces the whole existing policy, get the current policy first and merge your changes into it. In the following commands, replace {{lambda-function-name}} with the name of your connector function.
+
+**To update the resource-based policy of a connector function**
+
+1. Get the current policy and its revision ID.
+
+   ```
+   aws lambda get-resource-policy \
+       --function-name {{lambda-function-name}}
+   ```
+
+1. From the output, copy the value of the `Policy` field. The AWS CLI returns the policy document as an escaped JSON string, so remove the escape characters and save the document to a file named `policy.json`. Add the `CrossAccountInvocationViaAthenaOnly` statement to the existing statements, and note the `RevisionId` value from the output.
+
+1. Apply the merged policy. Replace {{RevisionId}} with the revision ID from step 1.
+
+   ```
+   aws lambda put-resource-policy \
+       --function-name {{lambda-function-name}} \
+       --policy file://policy.json \
+       --revision-id {{RevisionId}}
+   ```
+
+#### Same-account callers: identity-based policy (Account A)
+<a name="xacct-fed-query-enable-required-permissions-calledvia-same-account"></a>
+
+With the following identity-based policy, the principal can invoke the connector through Athena and is denied direct invocation. In the policy, replace {{lambda-function-name}} with the name of your connector function.
+
+```json
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "AllowConnectorInvokeViaAthenaOnly",
+            "Effect": "Allow",
+            "Action": "lambda:InvokeFunction",
+            "Resource": "arn:aws:lambda:{{us-east-1}}:{{444455556666}}:function:{{lambda-function-name}}",
+            "Condition": {
+                "ForAnyValue:StringEquals": {
+                    "aws:CalledVia": "athena.amazonaws.com"
+                }
+            }
+        },
+        {
+            "Sid": "DenyDirectConnectorInvoke",
+            "Effect": "Deny",
+            "Action": "lambda:InvokeFunction",
+            "Resource": "arn:aws:lambda:{{us-east-1}}:{{444455556666}}:function:{{lambda-function-name}}",
+            "Condition": {
+                "ForAllValues:StringNotEquals": {
+                    "aws:CalledVia": "athena.amazonaws.com"
+                }
+            }
+        }
+    ]
+}
+```
++ The Allow alone isn't enough if another policy attached to the principal grants `lambda:InvokeFunction` with no condition, for example a broad managed policy. The Deny blocks direct calls even then. When `aws:CalledVia` is missing, which is the case for a direct call, the `ForAllValues` condition evaluates to true, so the Deny applies.
++ Leave the Deny off principals that need to invoke the connector directly, such as deployment or test roles.
++ A Deny statement in the function's resource-based policy also applies to principals in the same account. You can use one as an account-wide guardrail, but it also blocks legitimate direct calls, such as console tests.
+
+#### Considerations
+<a name="xacct-fed-query-enable-required-permissions-calledvia-considerations"></a>
++ `aws:CalledVia` doesn't work with trusted identity propagation in IAM Identity Center enabled workgroups.
++ To verify the setup, run a query in Athena that uses the connector. The query succeeds, and a direct `aws lambda invoke` on the connector by the same principal fails with `AccessDenied`.
++ For more information about `aws:CalledVia`, see [Use CalledVia context keys for Athena](security-iam-athena-calledvia.md) and [AWS global condition context keys](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html) in the *IAM User Guide*.
+
 ## Sharing a data source in Account A with Account B
 <a name="xacct-fed-query-enable-sharing-a-lambda-data-source-in-account-a-with-account-b"></a>
 

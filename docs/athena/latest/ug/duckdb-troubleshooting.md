@@ -57,6 +57,29 @@
 + Multi-node execution is limited to data in the Parquet format at this time.
 + If a workgroup uses a query result location in your own Amazon S3 bucket and has **Assign bucket owner full control over query results** enabled, a query whose results are larger than 5 MB fails when it writes the results. To avoid this, use managed query results for the workgroup.
 
+### DuckDB slowdowns and failures on shuffle-heavy queries
+<a name="athena-duckdb-troubleshooting-shuffle-heavy-queries"></a>
+
+ Under very high request volume, the processes that store intermediate query result data can experience latency. A fix for this issue is in progress. When the fix is available, you can find it in the [Release notes](release-notes.md). 
+
+ When this issue occurs, you might see the following: 
++  Queries run slower or fail intermittently. 
++  In rare cases, a query fails with an error such as `S3 request failed: service error`. 
++  A query fails after it reaches the query runtime quota. For more information about this quota, see [Query timeouts](duckdb-quotas.md#athena-duckdb-quotas-query-timeouts). 
++  Fetching results for a completed query fails or takes longer. 
+
+ **When you may see this** 
++  You run queries that process hundreds of GB or more and move large amounts of data between processing stages. Examples are uniqueness checks such as `GROUP BY {{key}} HAVING COUNT(*) > 1`, `COUNT(DISTINCT ...)` on high-cardinality columns, large joins, and window functions over large inputs. 
++  You run several of these queries at the same time in the same Athena workgroup. 
+
+ **What you can do** 
+
+1.  Retry the query after a few minutes. 
+
+1.  Run queries that process hundreds of GB or more serially rather than at the same time. 
+
+1.  If the problem continues, contact us through an AWS Support case. Include the query execution IDs, the Region, and the times. 
+
 ### Iceberg reads
 <a name="athena-duckdb-troubleshooting-known-issues-iceberg-reads"></a>
 

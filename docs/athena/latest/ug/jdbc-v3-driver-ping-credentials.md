@@ -110,3 +110,17 @@ Specifies whether to use the [AssumeDecoratedRoleWithSAML](https://docs.aws.amaz
 | Parameter name | Alias | Parameter type | Default value | 
 | --- | --- | --- | --- | 
 | LakeFormationEnabled | none | Optional | FALSE | 
+
+## Enable token caching
+<a name="jdbc-v3-driver-ping-enable-token-caching"></a>
+
+When enabled, caches the temporary credentials in memory across driver connections that use the same sign-in parameters. This prevents SQL tools that create multiple driver connections from signing in to the identity provider for each connection.
+
+**Important**  
+When `EnableTokenCaching` is set to `true`, later connections in the same JVM that use the same sign-in parameters reuse the cached credentials until they expire without signing in to the identity provider again. Do not enable `EnableTokenCaching` on servers shared by several users.
+
+
+
+| Parameter name | Alias | Parameter type | Default value | 
+| --- | --- | --- | --- | 
+| EnableTokenCaching | none | Optional | FALSE | 

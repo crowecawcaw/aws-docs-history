@@ -12,7 +12,7 @@ You migrate in two phases:
 + **Onboard Athena notebooks to SageMaker Unified Studio** – A CLI migration script exports your Athena notebooks attached to the PySpark engine version 3 workgroups and imports them into your SageMaker Unified Studio project.
 + **Upgrade the notebooks** – Once imported, you prompt the SageMaker Unified Studio Data Agent to upgrade each notebook to Amazon Athena for Apache Spark 3.5 and to fix any compatibility issues.
 
-SageMaker Unified Studio brings data preparation, analytics, and machine learning into a single governed experience. Amazon Apache Spark version 3.5 is the default Spark runtime and is automatically available in SageMaker Unified Studio notebooks. You can migrate Apache Spark (PySpark) notebooks running in Amazon Athena Spark workgroups (PySpark engine version 3) to SageMaker Unified Studio projects. Migrating preserves your work while unlocking the latest Spark capabilities, integrated AI assistance, and project-level governance.
+SageMaker Unified Studio brings data preparation, analytics, and machine learning into a single governed experience. Apache Spark version 3.5 is the default Spark runtime and is automatically available in SageMaker Unified Studio notebooks. You can migrate Apache Spark (PySpark) notebooks running in Amazon Athena Spark workgroups (PySpark engine version 3) to SageMaker Unified Studio projects. Migrating preserves your work while unlocking the latest Spark capabilities, integrated AI assistance, and project-level governance.
 
 **Note**  
 You might also see PySpark engine version 3 referred to as Amazon Athena PySpark engine version 3 or Athena Spark version 3. The Athena console and API show it as PySpark engine version 3, and this guide uses that name throughout.
@@ -251,7 +251,7 @@ Deleting a workgroup deletes its notebooks.
 
 1. Remove unused infrastructure-as-code definitions and IAM permissions, such as permissions for the Calculation APIs.
 
-## Troubleshooting
+## Troubleshooting Apache Spark version 3.5 migration
 <a name="notebooks-spark-migration-troubleshooting"></a>
 
 Use the following information to diagnose and fix issues that you might encounter when you migrate notebooks to SageMaker Unified Studio and run them on Apache Spark version 3.5.

@@ -376,6 +376,34 @@ The path to a directory on the computer that runs the driver where driver logs w
 | --- | --- | --- | --- | 
 | LogPath | none | Optional | none | 
 
+### Max file size
+<a name="jdbc-v3-driver-logging-parameters-max-file-size"></a>
+
+The maximum size of a driver log file, specified as a whole number followed by `k`, `m`, or `g` (for example, `20m` for 20 megabytes). When the log file reaches this size, the driver renames it with a timestamp and starts a new log file. A size of zero (for example, `0m`) turns off log file rotation.
+
+**Note**  
+The driver rotates log files only if `MaxFileSize` or `MaxFileCount` is set. If only `MaxFileCount` is set, the driver uses the default value for `MaxFileSize`.
+
+
+
+| Parameter name | Alias | Parameter type | Default value | 
+| --- | --- | --- | --- | 
+| MaxFileSize | none | Optional | 20m | 
+
+### Max file count
+<a name="jdbc-v3-driver-logging-parameters-max-file-count"></a>
+
+The maximum number of log files that the driver keeps for each connection, including the file that it is writing to, before it deletes the oldest file. A value of `0` or `1` turns off log file rotation.
+
+**Note**  
+The driver rotates log files only if `MaxFileSize` or `MaxFileCount` is set. If only `MaxFileSize` is set, the driver uses the default value for `MaxFileCount`.
+
+
+
+| Parameter name | Alias | Parameter type | Default value | 
+| --- | --- | --- | --- | 
+| MaxFileCount | none | Optional | 50 | 
+
 ## Application name
 <a name="jdbc-v3-driver-application-name"></a>
 

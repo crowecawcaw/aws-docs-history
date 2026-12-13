@@ -2,7 +2,9 @@
 
 # Create CTAS queries in the Athena console
 
-In the Athena console, you can create a CTAS query from another query.<a name="ctas-create-from-query"></a>
+In the Athena console, you can create a CTAS query from another query.
+
+<a name="ctas-create-from-query"></a>
 
 **To create a CTAS query from another query**
 
@@ -35,7 +37,9 @@ In the Athena console, you can create a CTAS query from another query.<a name="c
 
    1. Choose **Create table**.
 
-The Athena console has a SQL template that you can also use to create a CTAS query.<a name="ctas-create-new"></a>
+The Athena console has a SQL template that you can also use to create a CTAS query.
+
+<a name="ctas-create-new"></a>
 
 **To create a CTAS query using a SQL template**
 

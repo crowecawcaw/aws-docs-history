@@ -4,6 +4,38 @@
 
 These release notes provide details of improvements and fixes in the Amazon Athena JDBC 3.x driver.
 
+## 3.9.0
+<a name="jdbc-v3-driver-release-notes-2026-12-10"></a>
+
+Released 2026-12-10
+
+### Improvements
+<a name="jdbc-v3-driver-release-notes-2026-12-10-improvements"></a>
++ **Faster database and table listing** – The `getSchemas` method now requests only database names from Athena, and the `getTables` method now requests only table names and types. This shortens listing times for catalogs that have many databases or tables with many columns.
++ **AWS Glue sub-catalog metadata** – The driver now reads the metadata of an AWS Glue sub-catalog, such as an Amazon S3 Tables catalog, through AWS Glue when Athena denies access.
++ **Log file rotation** – Added the `MaxFileSize` and `MaxFileCount` connection parameters, which limit the size and number of the log files that the driver writes. For more information, see [Max file size](jdbc-v3-driver-advanced-connection-parameters.md#jdbc-v3-driver-logging-parameters-max-file-size) and [Max file count](jdbc-v3-driver-advanced-connection-parameters.md#jdbc-v3-driver-logging-parameters-max-file-count).
++ **Credential caching for AD FS, Okta, and Ping** – Added `EnableTokenCaching` support to the AD FS, Okta, and Ping authentication plugins. When `EnableTokenCaching` is `true` (the default is `false`), later connections in the same JVM reuse the cached credentials without signing in again, including MFA. For more information, see [Enable token caching (AD FS)](jdbc-v3-driver-adfs-credentials.md#jdbc-v3-driver-adfs-credentials-enable-token-caching), [Enable token caching (Okta)](jdbc-v3-driver-okta-credentials.md#jdbc-v3-driver-okta-enable-token-caching), and [Enable token caching (Ping)](jdbc-v3-driver-ping-credentials.md#jdbc-v3-driver-ping-enable-token-caching).
++ **SageMaker sign-in endpoint** – The SageMaker Browser IDC credentials provider now exchanges the sign-in token at `signin.datazone.{{<region>}}.on.aws`. Firewalls and proxies must allow outbound HTTPS to this host. To use a different endpoint, see [DataZone sign-in endpoint override](jdbc-v3-driver-datazone-idc.md#jdbc-v3-driver-datazone-idc-datazone-sign-in-endpoint-override).
++ **Typed getObject** – `ResultSet.getObject` with a requested class now converts values to `String`, `Boolean`, the numeric wrapper classes, `BigDecimal`, `BigInteger`, `byte[]`, `Date`, `Time`, and `Timestamp`.
++ **supportsConvert** – `DatabaseMetaData.supportsConvert` now reports the type conversions that the driver supports.
++ **CONVERT escape function** – The `CONVERT` escape function now accepts the `SQL_BIT`, `SQL_REAL`, `SQL_NUMERIC`, `SQL_LONGVARCHAR`, `SQL_BINARY`, and `SQL_LONGVARBINARY` types.
++ **AWS SDK version update** – The AWS SDK version used in the driver has been updated to 2.59.12.
+
+### Fixes
+<a name="jdbc-v3-driver-release-notes-2026-12-10-fixes"></a>
++ **Result fetching** – Fixed an issue where a result set could stop returning rows and wait indefinitely while the driver was still fetching results.
++ **Integer getters** – Fixed an issue where the `getByte`, `getShort`, `getInt`, and `getLong` methods read only the digits before the first period of a value. Values that are not numbers now cause an `SQLException` with SQLState `22018`.
++ **TIME WITH TIME ZONE values** – Fixed an issue where the driver could not read `TIME WITH TIME ZONE` values that include a UTC offset.
++ **File logging** – A failure to write to the driver log file no longer interrupts driver operations.
++ **ProfileName with static credentials** – The driver now logs a warning when `ProfileName` is set together with `User` and `Password` but without `CredentialsProvider`. In this case, the driver ignores `ProfileName`. For more information, see [Profile name](jdbc-v3-driver-aws-configuration-profile-credentials.md#jdbc-v3-driver-profile-name).
++ **Region in the hostname** – Fixed an issue where the driver did not derive the AWS Region from an `awsathena` hostname that contains uppercase letters.
++ **Numeric type precision** – Fixed an issue where `getTypeInfo` `PRECISION` and `getColumns` `COLUMN_SIZE` reported the byte size of the integer and floating-point types instead of their decimal precision.
++ **Metadata across catalogs** – Fixed an issue where `getSchemas`, `getTables`, and `getColumns` across all catalogs failed when Athena denied access to one catalog.
++ **Query timeout** – Fixed an issue where a query timeout that expired before the driver received the first query status caused a `NullPointerException`. The driver now throws an `SQLTimeoutException` with SQLState `HYT00`.
++ **WorkGroup with SageMaker connections** – Fixed an issue where the SageMaker credentials providers matched `WorkGroup` against the name of the project's Athena connection instead of the connection's workgroup. For more information, see [Workgroup (SageMaker Browser IDC)](jdbc-v3-driver-datazone-idc.md#jdbc-v3-driver-datazone-idc-workgroup) and [Workgroup (SageMaker IAM)](jdbc-v3-driver-datazone-iamcp.md#jdbc-v3-driver-datazone-iamcp-workgroup).
++ **SageMaker Browser IDC credentials** – Fixed an issue where the first query after a browser sign-in with the SageMaker Browser IDC credentials provider could fail. The driver now reuses the project credentials until shortly before they expire.
++ **Browser sign-in after a timeout** – Fixed an issue where a new browser sign-in on the same callback port failed after an earlier sign-in timed out. This fix applies to all browser-based authentication plugins.
+
 ## 3.8.2
 <a name="jdbc-v3-driver-release-notes-2026-10-09"></a>
 

@@ -8,6 +8,7 @@ We highly recommended that you use the [latest version](jdbc-v3-driver.md) of th
 <a name="jdbc-v3-driver-download-uber-jar-previous"></a>
 
 To download an uber jar that packages the driver and all its dependencies in the same `.jar` file, choose a driver version. This package is commonly used for third-party SQL clients.
++ [3.8.2 uber jar](https://aws-analytics-downloads-us-east-1.s3.us-east-1.amazonaws.com/athena/JDBC/3.8.2/athena-jdbc-3.8.2-with-dependencies.jar)
 + [3.8.1 uber jar](https://aws-analytics-downloads-us-east-1.s3.us-east-1.amazonaws.com/athena/JDBC/3.8.1/athena-jdbc-3.8.1-with-dependencies.jar)
 + [3.8.0 uber jar](https://aws-analytics-downloads-us-east-1.s3.us-east-1.amazonaws.com/athena/JDBC/3.8.0/athena-jdbc-3.8.0-with-dependencies.jar)
 + [3.7.0 uber jar](https://aws-analytics-downloads-us-east-1.s3.us-east-1.amazonaws.com/athena/JDBC/3.7.0/athena-jdbc-3.7.0-with-dependencies.jar)
@@ -26,6 +27,7 @@ To download an uber jar that packages the driver and all its dependencies in the
 <a name="jdbc-v3-driver-download-lean-jar"></a>
 
 To download a `.zip` file that contains the lean `.jar` for the driver and separate `.jar` files for its dependencies, choose a driver version. This package is commonly used for custom applications that might have dependencies that conflict with the driver's dependencies. It lets you choose which driver dependencies to include and which to exclude if your application already contains one or more of them.
++ [3.8.2 lean jar](https://aws-analytics-downloads-us-east-1.s3.us-east-1.amazonaws.com/athena/JDBC/3.8.2/athena-jdbc-3.8.2-lean-jar-and-separate-dependencies-jars.zip)
 + [3.8.1 lean jar](https://aws-analytics-downloads-us-east-1.s3.us-east-1.amazonaws.com/athena/JDBC/3.8.1/athena-jdbc-3.8.1-lean-jar-and-separate-dependencies-jars.zip)
 + [3.8.0 lean jar](https://aws-analytics-downloads-us-east-1.s3.us-east-1.amazonaws.com/athena/JDBC/3.8.0/athena-jdbc-3.8.0-lean-jar-and-separate-dependencies-jars.zip)
 + [3.7.0 lean jar](https://aws-analytics-downloads-us-east-1.s3.us-east-1.amazonaws.com/athena/JDBC/3.7.0/athena-jdbc-3.7.0-lean-jar-and-separate-dependencies-jars.zip)

@@ -59,6 +59,17 @@ The AWS Region where your DataZone domain is provisioned.
 | --- | --- | --- | --- | 
 | DataZoneDomainRegion | none | Required | none | 
 
+## Workgroup
+<a name="jdbc-v3-driver-datazone-iamcp-workgroup"></a>
+
+The workgroup name of the project's Athena connection, not the connection name such as `project.athena`. If the project has more than one Athena connection, the driver uses the connection whose workgroup matches this value. Queries run in this workgroup. For more information, see [Workgroup](jdbc-v3-driver-basic-connection-parameters.md#jdbc-v3-driver-workgroup).
+
+
+
+| Parameter name | Alias | Parameter type | Default value | 
+| --- | --- | --- | --- | 
+| WorkGroup | none | Optional | primary | 
+
 ## DataZone endpoint override
 <a name="jdbc-v3-driver-datazone-iamcp-datazone-endpoint-override"></a>
 

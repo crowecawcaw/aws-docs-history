@@ -34,21 +34,26 @@ To download the Amazon Athena 3.x JDBC driver, visit the following links.
 
 The following download packages the driver and all its dependencies in the same `.jar` file. This download is commonly used for third-party SQL clients.
 
-[3.8.2 uber jar](https://aws-analytics-downloads-us-east-1.s3.us-east-1.amazonaws.com/athena/JDBC/3.8.2/athena-jdbc-3.8.2-with-dependencies.jar)
+[3.9.0 uber jar](https://aws-analytics-downloads-us-east-1.s3.us-east-1.amazonaws.com/athena/JDBC/3.9.0/athena-jdbc-3.9.0-with-dependencies.jar)
 
 ### JDBC driver lean jar
 <a name="jdbc-v3-driver-download-lean-jar"></a>
 
 The following download is a `.zip` file that contains the lean `.jar` for the driver and separate `.jar` files for the driver's dependencies. This download is commonly used for custom applications that might have dependencies that conflict with the dependencies that the driver uses. This download is useful if you want to choose which of the driver dependencies to include with the lean jar, and which to exclude if your custom application already contains one or more of them.
 
-[3.8.2 lean jar](https://aws-analytics-downloads-us-east-1.s3.us-east-1.amazonaws.com/athena/JDBC/3.8.2/athena-jdbc-3.8.2-lean-jar-and-separate-dependencies-jars.zip)
+[3.9.0 lean jar](https://aws-analytics-downloads-us-east-1.s3.us-east-1.amazonaws.com/athena/JDBC/3.9.0/athena-jdbc-3.9.0-lean-jar-and-separate-dependencies-jars.zip)
+
+### JDBC driver from Maven Central
+<a name="jdbc-v3-driver-download-maven"></a>
+
+For applications that use Apache Maven, add the driver as a dependency in your project's `pom.xml` file. For instructions, see [With Apache Maven](jdbc-v3-driver-getting-started.md#jdbc-v3-driver-installation-with-maven).
 
 ### License
 <a name="jdbc-v3-driver-license"></a>
 
 The following link contains the license agreement for the JDBC 3.x driver.
 
-[License](https://aws-analytics-downloads-us-east-1.s3.us-east-1.amazonaws.com/athena/JDBC/3.8.2/LICENSE.txt)
+[License](https://aws-analytics-downloads-us-east-1.s3.us-east-1.amazonaws.com/athena/JDBC/3.9.0/LICENSE.txt)
 
 ## Trusted identity propagation with JDBC
 <a name="jdbc-v3-driver-trusted-identity"></a>

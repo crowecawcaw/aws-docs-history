@@ -15,7 +15,9 @@
 The per-query and per-workgroup limits are independent of each other. A specified action is taken whenever either limit is exceeded. If two or more users run queries at the same time in the same workgroup, it is possible that each query does not exceed any of the specified limits, but the total sum of data scanned exceeds the data usage limit per workgroup. In this case, an Amazon SNS alarm is sent to the user. 
 
 ## Create a per-query data usage control
-<a name="create-a-per-query-data-usage-control"></a><a name="configure-control-limit-per-query"></a>
+<a name="create-a-per-query-data-usage-control"></a>
+
+<a name="configure-control-limit-per-query"></a>
 
 **To create a per-query data usage control**
 
@@ -43,7 +45,9 @@ The default action is to cancel the query if it exceeds the limit. This setting 
 1. Choose **Save** to immediatly apply your changes.
 
 ## Create or edit a per-workgroup data usage alert
-<a name="create-a-per-workgroup-data-usage-alert"></a><a name="configure-control-limit-per-workgroup"></a>
+<a name="create-a-per-workgroup-data-usage-alert"></a>
+
+<a name="configure-control-limit-per-workgroup"></a>
 
 **To create or edit a per-workgroup data usage alert**
 

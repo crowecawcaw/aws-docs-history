@@ -20,6 +20,8 @@ The following table describes driver downloads.
 | JAR with dependencies | [JDBC 4.0.0 JAR with dependencies](https://aws-analytics-downloads-us-east-1.s3.us-east-1.amazonaws.com/athena/JDBC/4.0.0/athena-jdbc-4.0.0-with-dependencies.jar) | 
 | Lean JAR and separate dependency JARs | [JDBC 4.0.0 lean distribution ZIP](https://aws-analytics-downloads-us-east-1.s3.us-east-1.amazonaws.com/athena/JDBC/4.0.0/athena-jdbc-4.0.0-lean-jar-and-separate-dependencies-jars.zip) | 
 
+For applications that use Apache Maven, add the driver as a dependency in your project's `pom.xml` file. For instructions on adding the driver as a Maven dependency, see [Install with Apache Maven](jdbc-v4-driver-getting-started.md#jdbc-v4-driver-installation-with-maven).
+
 [License agreement](https://aws-analytics-downloads-us-east-1.s3.us-east-1.amazonaws.com/athena/JDBC/4.0.0/LICENSE.txt)
 
 The driver class is `com.amazon.athena.jdbc.AthenaDriver`; use the `jdbc:athena://` URL prefix.

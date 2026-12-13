@@ -19,6 +19,11 @@ Describes Amazon Athena features, improvements, and bug fixes by release date.
 ## Athena release notes for 2026
 <a name="release-notes-2026"></a>
 
+### December 10, 2026
+<a name="release-note-2026-12-10"></a>
+
+AWS releases the Athena JDBC driver version 3.9.0. This release includes faster database and table listing, log file rotation, and credential caching for the AD FS, Okta, and Ping authentication plugins, along with additional improvements and fixes. For more information about this version of the driver, see [Amazon Athena JDBC 3.x release notes](jdbc-v3-driver-release-notes.md). To download the latest JDBC driver, see [JDBC 3.x driver download](jdbc-v3-driver.md#jdbc-v3-driver-download).
+
 ### December 1, 2026
 <a name="release-note-2026-12-01"></a>
 
@@ -38,6 +43,11 @@ This release includes the following features.
 + **Trusted identity propagation** – Athena now supports trusted identity propagation with IAM federation and the IAM Identity Center simplified experience, requiring no additional configuration in Athena workgroups, on both DuckDB and Athena engine version 3. For more information, see [Use IAM Identity Center enabled Athena workgroups](workgroups-identity-center.md).
 
 The preview is available in the US East (N. Virginia), US East (Ohio), US West (Oregon), Europe (Ireland), and Asia Pacific (Tokyo) Regions. To get started, create a DuckDB workgroup or switch an existing one, and then run queries from the Athena console, the AWS CLI and SDKs, SageMaker Unified Studio, the Athena extension for DuckDB, or the ADBC, JDBC, and ODBC drivers.
+
+### November 20, 2026
+<a name="release-note-2026-11-20"></a>
+
+AWS releases Amazon Athena ODBC driver version 2.6.0.0. This release adds support for all ODBC interval C types and fixes interval reads, metadata sizes, and SQLSTATEs to follow the ODBC specification. Some interval reads return different results. Review the interval read changes in the release notes before you upgrade. This driver version is available in all AWS Regions where Athena is supported. For more information about this version of the driver, see [Amazon Athena ODBC 2.x release notes](odbc-v2-driver-release-notes.md). To download the ODBC 2.x driver, see [ODBC 2.x driver download](odbc-v2-driver.md#odbc-v2-driver-download).
 
 ### November 6, 2026
 <a name="release-note-2026-11-06"></a>

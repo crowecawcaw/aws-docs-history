@@ -20,6 +20,31 @@ You can use the JDBC 3.x driver in custom application or from a third-party SQL 
 
 Download the `.zip` file that contains the driver and its dependencies. Add the driver `.jar` file and every other `.jar` file in the `runtime-dependencies` directory to your custom application's Java classpath. Only omit a `.jar` file if your application already provides a compatible version of that dependency. The `AthenaStreamingJavaClient-2.0.jar` file provides the `software.amazon.awssdk.services.athenastreaming.AthenaStreamingAsyncClient` class. Include this file unless your application already provides that class.
 
+### With Apache Maven
+<a name="jdbc-v3-driver-installation-with-maven"></a>
+
+Starting with version 3.8.2, you can add the Amazon Athena JDBC driver to your application from Maven Central. Add the following dependency to the `dependencies` section of your project's `pom.xml` file.
+
+```xml
+<dependency>
+    <groupId>software.amazon.athena</groupId>
+    <artifactId>athena-jdbc</artifactId>
+    <version>3.9.0</version>
+</dependency>
+```
+
+Maven Central is the default repository for Maven projects. You don't need to add a repository to your `pom.xml` file unless your project overrides the default repository configuration.
+
+The Maven artifact includes the Amazon Athena streaming client. Maven resolves the driver's other dependencies from its published dependency metadata. You don't need to download the lean jar package or add its `runtime-dependencies` files separately when you use the Maven dependency.
+
+To verify the resolved driver and dependency versions, run the following command from your project directory.
+
+```bash
+mvn dependency:tree
+```
+
+To upgrade the driver, change the `version` value in the dependency and rebuild your application. For connection configuration, see [Configuring the driver](#jdbc-v3-driver-configuring-the-driver).
+
 ### In a third-party SQL client
 <a name="jdbc-v3-driver-installation-in-a-third-party-sql-client"></a>
 

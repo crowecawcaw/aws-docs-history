@@ -31,6 +31,42 @@ Managed query results are encrypted at rest. Choose one of the following options
 
 If you use a customer managed key, the key policy must allow the `encryption.athena.amazonaws.com` service principal to use `kms:Decrypt`, `kms:GenerateDataKey`, and `kms:DescribeKey`.
 
+The following key policy statements allow Athena to use the key for managed query results in one workgroup. Replace {{us-east-1}}, {{111122223333}}, {{key-id}}, and {{my-duckdb-workgroup}} with your own values.
+
+```json
+{
+    "Sid": "AllowAthenaManagedQueryResults",
+    "Effect": "Allow",
+    "Principal": { "Service": "encryption.athena.amazonaws.com" },
+    "Action": [ "kms:Decrypt", "kms:GenerateDataKey" ],
+    "Resource": "arn:aws:kms:{{us-east-1}}:{{111122223333}}:key/{{key-id}}",
+    "Condition": {
+        "StringEquals": {
+            "kms:EncryptionContext:aws:athena:arn": "arn:aws:athena:{{us-east-1}}:{{111122223333}}:workgroup/{{my-duckdb-workgroup}}",
+            "aws:SourceAccount": "{{111122223333}}"
+        },
+        "ArnLike": {
+            "aws:SourceArn": "arn:aws:athena:{{us-east-1}}:{{111122223333}}:workgroup/{{my-duckdb-workgroup}}"
+        }
+    }
+},
+{
+    "Sid": "AllowAthenaDescribeKey",
+    "Effect": "Allow",
+    "Principal": { "Service": "encryption.athena.amazonaws.com" },
+    "Action": "kms:DescribeKey",
+    "Resource": "arn:aws:kms:{{us-east-1}}:{{111122223333}}:key/{{key-id}}",
+    "Condition": {
+        "StringEquals": { "aws:SourceAccount": "{{111122223333}}" },
+        "ArnLike": {
+            "aws:SourceArn": "arn:aws:athena:{{us-east-1}}:{{111122223333}}:workgroup/{{my-duckdb-workgroup}}"
+        }
+    }
+}
+```
+
+Athena checks the key policy when a query runs, not when you save the workgroup. If the policy doesn't allow the workgroup, queries fail with the message `Athena is not authorized to perform kms:GenerateDataKey on KMS key under Managed Query Result configuration`.
+
 The principal that runs the query and reads its results must also be allowed to use the key. Athena checks access to the key when you submit the query, and rejects the query if the key can't be used.
 
 With managed query results, you can't access results as files in Amazon S3. To read results, use `GetQueryResults` or `GetQueryResultStream`. To create files, see [Download and export query results](duckdb-query-results-export.md).

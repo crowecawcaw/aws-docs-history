@@ -23,11 +23,11 @@
 
 | Region | Largest size for a single query | 
 | --- | --- | 
-| US East (N. Virginia) | 124 DPUs | 
+| US East (N. Virginia) | 120 DPUs | 
 | US East (Ohio) | 60 DPUs | 
-| US West (Oregon) | 124 DPUs | 
+| US West (Oregon) | 120 DPUs | 
 | Asia Pacific (Tokyo) | 60 DPUs | 
-| Europe (Ireland) | 124 DPUs | 
+| Europe (Ireland) | 120 DPUs | 
 
  You can set the DPU range for the queries in a workgroup or for a single query. With Athena, most queries then run on a compute size that is inside your DPU range. Some queries run on a single worker and use at most 4 DPUs, regardless of the DPU range. For more information, see [Query execution](duckdb-query-execution.md). If your minimum is larger than the largest size for your Region, the query runs on the largest size. For instructions on setting the DPU range, see [Set DPU limits](#athena-duckdb-usage-and-costs-set-dpu-limits). 
 
