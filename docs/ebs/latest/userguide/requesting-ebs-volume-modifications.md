@@ -28,7 +28,9 @@ Before you begin, see the following:
 + [Requirements](modify-volume-requirements.md)
 
 ------
-#### [ Console ]<a name="console-modify-size"></a>
+#### [ Console ]
+
+<a name="console-modify-size"></a>
 
 **To modify an EBS volume**
 

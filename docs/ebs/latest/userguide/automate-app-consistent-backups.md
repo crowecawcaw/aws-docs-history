@@ -23,17 +23,22 @@ Using Amazon Data Lifecycle Manager, you can automate application-consistent sna
 The following table outlines the requirements for using pre and post scripts with Amazon Data Lifecycle Manager.
 
 
-|  | Application-consistent snapshots |  | 
-| --- |--- |--- |
-| Requirement | VSS Backup | Custom SSM document | Other use cases | 
-| --- |--- |--- |--- |
-| SSM Agent installed and running on target instances | ✓ | ✓ | ✓ | 
-| VSS system requirements met on target instances | ✓ |  |  | 
-| VSS enabled instance profile associated with target instances | ✓ |  |  | 
-| VSS components installed on target instances | ✓ |  |  | 
-| Prepare SSM document with pre and post script commands |  | ✓ | ✓ | 
-| Prepare Amazon Data Lifecycle Manager IAM role run pre and post scripts | ✓ | ✓ | ✓ | 
-| Create snapshot policy that targets instances and is configured for pre and post scripts | ✓ | ✓ | ✓ | 
+<table>
+<thead>
+  <tr><th></th><th colspan="2">Application-consistent snapshots</th><th></th></tr>
+</thead>
+<tbody>
+  <tr><th>Requirement</th><th>VSS Backup</th><th>Custom SSM document</th><th>Other use cases</th></tr>
+  <tr><td>SSM Agent installed and running on target instances</td><td>✓</td><td>✓</td><td>✓</td></tr>
+  <tr><td>VSS system requirements met on target instances</td><td>✓</td><td></td><td></td></tr>
+  <tr><td>VSS enabled instance profile associated with target instances</td><td>✓</td><td></td><td></td></tr>
+  <tr><td>VSS components installed on target instances</td><td>✓</td><td></td><td></td></tr>
+  <tr><td>Prepare SSM document with pre and post script commands</td><td></td><td>✓</td><td>✓</td></tr>
+  <tr><td>Prepare Amazon Data Lifecycle Manager IAM role run pre and post scripts</td><td>✓</td><td>✓</td><td>✓</td></tr>
+  <tr><td>Create snapshot policy that targets instances and is configured for pre and post scripts</td><td>✓</td><td>✓</td><td>✓</td></tr>
+</tbody>
+</table>
+
 
 ## Getting started with application-consistent snapshots
 <a name="app-consistent-get-started"></a>
