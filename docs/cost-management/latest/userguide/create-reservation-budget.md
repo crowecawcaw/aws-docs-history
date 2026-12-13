@@ -5,7 +5,9 @@
 Use this procedure to create a budget for RI utilization or coverage.
 
 **Note**  
-It can take up to 48 hours for Reservations utilization and coverage metrics to generate, which is longer than the time frame for cost and usage data.<a name="reservation-budget"></a>
+It can take up to 48 hours for Reservations utilization and coverage metrics to generate, which is longer than the time frame for cost and usage data.
+
+<a name="reservation-budget"></a>
 
 **To create a reservation budget**
 

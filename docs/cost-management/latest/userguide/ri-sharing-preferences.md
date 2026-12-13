@@ -13,7 +13,9 @@ Level sharing works within your account-level sharing preferences. It can narrow
 Level sharing uses a Cost Category with the Benefit level sharing association. Each Cost Category rule defines a set of accounts that can use a commitment. Only the **Accounts** dimension can be used in Cost Category rules for sharing. For all Cost Category requirements, see [Cost Category requirements for sharing](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ri-turn-off.html#sharing-cost-category-requirements) in the *AWS Billing and Cost Management User Guide*.
 
 **Note**  
-Only the management account can set up level sharing. Retired Reserved Instances don't have a **Sharing preferences** section.<a name="manage-ri-sharing-preference-howto"></a>
+Only the management account can set up level sharing. Retired Reserved Instances don't have a **Sharing preferences** section.
+
+<a name="manage-ri-sharing-preference-howto"></a>
 
 **To configure level sharing for a Reserved Instance**
 
@@ -31,7 +33,9 @@ Only the management account can set up level sharing. Retired Reserved Instances
 
 1. For **Rule**, select the rule that defines the accounts that can use this commitment. The rule must include the account that owns the Reserved Instance.
 
-1. Review **Selected rule details** to confirm the Cost Category, rule and accounts, and then choose **Save**.<a name="remove-ri-sharing-preference-howto"></a>
+1. Review **Selected rule details** to confirm the Cost Category, rule and accounts, and then choose **Save**.
+
+<a name="remove-ri-sharing-preference-howto"></a>
 
 **To remove a level sharing preference**
 

@@ -2,7 +2,9 @@
 
 # Getting started with Cost Explorer
 
-After you enable Cost Explorer, you can launch it from the AWS Cost Management console.<a name="ce-start"></a>
+After you enable Cost Explorer, you can launch it from the AWS Cost Management console.
+
+<a name="ce-start"></a>
 
 **To open Cost Explorer**
 + Open the Billing and Cost Management console at [https://console.aws.amazon.com/costmanagement/](https://console.aws.amazon.com/costmanagement/).

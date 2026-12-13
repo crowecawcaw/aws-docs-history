@@ -107,7 +107,9 @@ You can also use IAM policies to manage AWS KMS key permissions. For more inform
 
 **Note**  
 You can configure global permissions to send and receive message from Amazon SNS. However, AWS KMS requires that you name the full Amazon Resource Name (ARN) of the AWS KMS keys (KMS keys) in the specific AWS Regions. You can find this in the **Resource** section of an IAM policy.  
-Ensure that the key policies of the KMS key allow the necessary permissions. To do this, name the principals that produce and consume encrypted messages in Amazon SNS as users in the KMS key policy.<a name="enable-compatiblility"></a>
+Ensure that the key policies of the KMS key allow the necessary permissions. To do this, name the principals that produce and consume encrypted messages in Amazon SNS as users in the KMS key policy.
+
+<a name="enable-compatiblility"></a>
 
 **To enable compatibility between AWS Cost Anomaly Detection and encrypted Amazon SNS topics**
 

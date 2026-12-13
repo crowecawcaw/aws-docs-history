@@ -4,7 +4,9 @@
 
 You can set up an AI budget to block new Amazon Bedrock requests when the budget's spend reaches 100 percent of its limit. When blocking takes effect, AWS Budgets also sends you an alert.
 
-Blocking is available for account-level AI budgets. AI cost budgets for users and groups support notifications and don't block usage.<a name="budgets-action-block-bedrock-turn-on"></a>
+Blocking is available for account-level AI budgets. AI cost budgets for users and groups support notifications and don't block usage.
+
+<a name="budgets-action-block-bedrock-turn-on"></a>
 
 **To turn on blocking for an AI cost budget**
 

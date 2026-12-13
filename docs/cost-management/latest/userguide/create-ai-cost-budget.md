@@ -6,7 +6,9 @@ An AI cost budget tracks your spend on Amazon Bedrock, Kiro, and AWS Quick withi
 
 You can also create an AI cost budget from a template. The steps are the same, with the settings filled in for you. After you create a budget from a template, you can change only its amount.
 
-The following steps create an AI cost budget for accounts. To create a budget for users, groups, or IAM principals, see [Creating an AI cost budget for users, groups, or IAM principals](#create-ai-cost-budget-identities) later on this page.<a name="ai-cost-budget"></a>
+The following steps create an AI cost budget for accounts. To create a budget for users, groups, or IAM principals, see [Creating an AI cost budget for users, groups, or IAM principals](#create-ai-cost-budget-identities) later on this page.
+
+<a name="ai-cost-budget"></a>
 
 **To create an AI cost budget for accounts**
 
@@ -78,7 +80,9 @@ For Amazon Bedrock, budgets for users and groups include only token-priced model
 
 To create a budget for IAM Identity Center users or a group, first set up AI tracking at the user level. For more information, see [Setting up AI tracking at the user level](ai-cost-dashboard-getting-started.md#ai-cost-dashboard-user-setup). You don't need these steps for budgets for IAM principals and accounts. You can create a budget without finishing the last step, trusted identity propagation. However, spend that goes through a shared application role doesn't count toward each person's budget.
 
-A member account can also create an AI cost budget for users, groups, or IAM principals. The budget uses the IAM Identity Center instance of the management account. It counts the spend of the users in that instance who operate within the linked account, and this spend also appears in the AI cost dashboard.<a name="create-ai-cost-budget-identities-steps"></a>
+A member account can also create an AI cost budget for users, groups, or IAM principals. The budget uses the IAM Identity Center instance of the management account. It counts the spend of the users in that instance who operate within the linked account, and this spend also appears in the AI cost dashboard.
+
+<a name="create-ai-cost-budget-identities-steps"></a>
 
 **To create an AI cost budget for users, groups, or IAM principals**
 

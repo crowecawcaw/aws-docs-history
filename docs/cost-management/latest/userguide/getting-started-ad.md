@@ -21,7 +21,9 @@ To start monitoring your spend, AWS Cost Anomaly Detection requires setting up a
 You can only access cost monitors and alert subscriptions under the account that created them. Cost monitors for linked accounts, cost allocation tags, and cost categories can only be created in the management account
 
 ------
-#### [ Cost monitors ]<a name="ad-alert-process"></a>
+#### [ Cost monitors ]
+
+<a name="ad-alert-process"></a>
 
 **To create a cost monitor**
 
@@ -116,7 +118,9 @@ Even if an anomaly is below the alert threshold, the machine learning model cont
 AWS managed monitors can track up to 5,000 values within a dimension. If your organization has more than 5,000 values (for example, more than 5,000 member accounts or tag values), the monitor will track the top 5,000 values based on their total spend.
 
 ------
-#### [ Alert subscriptions ]<a name="ad-create-a-subscription"></a>
+#### [ Alert subscriptions ]
+
+<a name="ad-create-a-subscription"></a>
 
 **To create an alert subscription**
 
@@ -220,7 +224,9 @@ Represents how abnormal a certain anomaly is accounting for historical spending 
 ## Viewing your detected anomalies and potential root causes
 <a name="view-ad-monitor"></a>
 
-After you create your monitors, AWS Cost Anomaly Detection evaluates your future spend. Based on your defined alert subscriptions, you might start receiving alerts within 24 hours.<a name="view-email-process"></a>
+After you create your monitors, AWS Cost Anomaly Detection evaluates your future spend. Based on your defined alert subscriptions, you might start receiving alerts within 24 hours.
+
+<a name="view-email-process"></a>
 
 **To view your anomalies from an email alert**
 
@@ -232,7 +238,9 @@ After you create your monitors, AWS Cost Anomaly Detection evaluates your future
 
 1. (Optional) Choose **View root cause** in the **Top ranked potential root causes** table for a root cause of interest to see a time series graph that's filtered by that root cause.
 
-1. (Optional) Choose **Submit assessment** in the **Did you find this detected anomaly to be helpful?** information alert to provide feedback and help improve our detection accuracy.<a name="view-console-process"></a>
+1. (Optional) Choose **Submit assessment** in the **Did you find this detected anomaly to be helpful?** information alert to provide feedback and help improve our detection accuracy.
+
+<a name="view-console-process"></a>
 
 **To view your anomalies from the AWS Billing and Cost Management console**
 
@@ -250,7 +258,9 @@ After you create your monitors, AWS Cost Anomaly Detection evaluates your future
 
 1. (Optional) Choose **View root cause** in the **Top ranked potential root causes** table to see a time series graph that's filtered by the root cause.
 
-1. (Optional) Choose **Submit assessment** in the **Did you find this detected anomaly to be helpful?** information alert to provide feedback and help improve our detection accuracy.<a name="view-anomaly-sns"></a>
+1. (Optional) Choose **Submit assessment** in the **Did you find this detected anomaly to be helpful?** information alert to provide feedback and help improve our detection accuracy.
+
+<a name="view-anomaly-sns"></a>
 
 **To view your anomalies from an Amazon SNS topic**
 

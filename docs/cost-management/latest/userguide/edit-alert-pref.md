@@ -13,7 +13,9 @@ Use AWS User Notifications to filter and route alerts based on anomaly attribute
 Configure Amazon Amazon SNS topics with custom logic for alert routing 
 
 ------
-#### [ Cost monitors ]<a name="edit-cost-monitor"></a>
+#### [ Cost monitors ]
+
+<a name="edit-cost-monitor"></a>
 
 **To edit your cost monitors**
 
@@ -36,7 +38,9 @@ Configure Amazon Amazon SNS topics with custom logic for alert routing
 1. Choose **Save**.
 
 ------
-#### [ Alert subscriptions ]<a name="edit-alert-process"></a>
+#### [ Alert subscriptions ]
+
+<a name="edit-alert-process"></a>
 
 **To edit your alert subscriptions**
 

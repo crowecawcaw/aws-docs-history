@@ -97,10 +97,17 @@ For a list of quotas and restrictions for features in the AWS Billing console, s
 ## Billing View
 <a name="limits-billing-view"></a>
 
+You can adjust the **Custom billing views** and **Source views per billing view** quotas from Service Quotas. For more information, see [Requesting a quota increase](https://docs.aws.amazon.com/servicequotas/latest/userguide/request-quota-increase.html) in the *Service Quotas User Guide*. You can't adjust the other Billing View quotas.
+
+See the following quotas for Billing View.
+
 
 |  |  | 
 | --- |--- |
-| Maximum number of billing views that you can create per account | 3000 | 
+| Maximum number of custom billing views that you can create per account (**Custom billing views**) | 3000 | 
+| Maximum number of data filter expression keys per account (**Data filter expression keys**) | 200 | 
+| Maximum number of custom billing views that can use the same billing view as a source view (**Number of times a billing view is used as a source view**) | 10 | 
+| Maximum number of source views in a custom billing view (**Source views per billing view**) | 20 | 
 
 ## AWS Billing and Cost Management Dashboards
 <a name="limits-dashboards"></a>

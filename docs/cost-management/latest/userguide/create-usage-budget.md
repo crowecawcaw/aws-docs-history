@@ -2,7 +2,9 @@
 
 # Creating a usage budget
 
-Use this procedure to create a budget that's based on your usage.<a name="usage-budget"></a>
+Use this procedure to create a budget that's based on your usage.
+
+<a name="usage-budget"></a>
 
 **To create a usage budget**
 

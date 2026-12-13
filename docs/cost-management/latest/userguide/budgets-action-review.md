@@ -4,7 +4,9 @@
 
 You receive a notification to inform you that an action is pending or has already run on your behalf, regardless of your action preferences. The notification includes a link to the **Budget details** page of the action. You can also navigate to the **Budget details** page by choosing the budget name on the AWS Budgets page.
 
-On the **Budget details** page, you can review and approve your budget action.<a name="approve-budget-action"></a>
+On the **Budget details** page, you can review and approve your budget action.
+
+<a name="approve-budget-action"></a>
 
 **To review and approve your budget action**
 

@@ -4,7 +4,9 @@
 
 The Reserved Instances **Inventory** page shows a detailed overview of the Reserved Instances that you own.
 
-If you're a user in a linked account of AWS Organizations, you can view the Reserved Instances owned by your linked account. If you're a user in the payer account of an organization, you can view Reserved Instances owned only by the payer account or Reserved Instances owned by all accounts in the organization. To change views, choose **Account inventory** or **Organization inventory**.<a name="view-ri-inventory-howto"></a>
+If you're a user in a linked account of AWS Organizations, you can view the Reserved Instances owned by your linked account. If you're a user in the payer account of an organization, you can view Reserved Instances owned only by the payer account or Reserved Instances owned by all accounts in the organization. To change views, choose **Account inventory** or **Organization inventory**.
+
+<a name="view-ri-inventory-howto"></a>
 
 **To view your Reserved Instances inventory**
 

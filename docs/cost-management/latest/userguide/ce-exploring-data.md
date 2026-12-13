@@ -52,7 +52,9 @@ In the center of the Cost Explorer dashboard, Cost Explorer shows a graph of you
 ### Monthly granularity
 <a name="monthly-granularity"></a>
 
-You can view your unblended costs at the monthly granularity and see the discounts applied to your monthly bill. When forecasting costs, discounts are included by default. To view your unblended costs, open the Cost Explorer page and choose **Cost Explorer** from the navigation pane. Discounts appear as the **RI Volume Discount** in the chart. The discount amount aligns with the discount amount shown in your Billing and Cost Management console.<a name="see-details-in-BCM"></a>
+You can view your unblended costs at the monthly granularity and see the discounts applied to your monthly bill. When forecasting costs, discounts are included by default. To view your unblended costs, open the Cost Explorer page and choose **Cost Explorer** from the navigation pane. Discounts appear as the **RI Volume Discount** in the chart. The discount amount aligns with the discount amount shown in your Billing and Cost Management console.
+
+<a name="see-details-in-BCM"></a>
 
 **To see the details in your Billing and Cost Management console**
 
@@ -65,7 +67,9 @@ You can view your unblended costs at the monthly granularity and see the discoun
 #### Monthly gross charges
 <a name="monthly-gross-charges"></a>
 
-You can view your gross monthly charges by excluding the **RI Volume Discount**. <a name="exclude"></a>
+You can view your gross monthly charges by excluding the **RI Volume Discount**. 
+
+<a name="exclude"></a>
 
 **To exclude RI volume discounts in your monthly view**
 

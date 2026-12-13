@@ -7,7 +7,9 @@
 
 To view the AI cost dashboard, your IAM user or role needs permission for the following actions:
 + `ce:GetCostAndUsage`
-+ `ce:GetDimensionValues`<a name="ai-cost-dashboard-open"></a>
++ `ce:GetDimensionValues`
+
+<a name="ai-cost-dashboard-open"></a>
 
 **To open the AI cost dashboard**
 
@@ -36,7 +38,9 @@ When you turn on user-level attribution, you can use the new dimensions, such as
 ## Setting up AI tracking at the user level
 <a name="ai-cost-dashboard-user-setup"></a>
 
-To track and budget AI spend by person, finish three setup steps. The dashboard shows them in the **Set up AI tracking at the user level** banner, with a count of the steps that are done. You don't need these steps for budgets for IAM principals and accounts.<a name="ai-cost-dashboard-user-setup-steps"></a>
+To track and budget AI spend by person, finish three setup steps. The dashboard shows them in the **Set up AI tracking at the user level** banner, with a count of the steps that are done. You don't need these steps for budgets for IAM principals and accounts.
+
+<a name="ai-cost-dashboard-user-setup-steps"></a>
 
 **To set up AI tracking at the user level**
 

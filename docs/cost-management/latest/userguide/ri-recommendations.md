@@ -87,7 +87,9 @@ You can sort your recommendations by **Monthly estimated savings**, **Upfront RI
 You can change the information that Cost Explorer uses when it creates your recommendations, and you can also change the types of recommendations that you want. This allows you to see recommendations for the reservations that work best for you, such as All upfront reservations with a one-year term, based on your last 30 days of usage.
 
 **Note**  
-Instead of forecasting your future usage, Cost Explorer assumes that your future usage is the same as your previous usage. Cost Explorer also assumes that you are renewing any expiring reservations.<a name="modify-rex"></a>
+Instead of forecasting your future usage, Cost Explorer assumes that your future usage is the same as your previous usage. Cost Explorer also assumes that you are renewing any expiring reservations.
+
+<a name="modify-rex"></a>
 
 **To modify your reservation recommendations**
 
@@ -110,7 +112,9 @@ Instead of forecasting your future usage, Cost Explorer assumes that your future
 ## Saving reservation recommendations
 <a name="saving-rex"></a>
 
-You can save reservation recommendations as a CSV file.<a name="save-rex"></a>
+You can save reservation recommendations as a CSV file.
+
+<a name="save-rex"></a>
 
 **To save your reservation recommendations**
 
@@ -164,37 +168,49 @@ The CSV file contains the following columns.
 ## Using reservation recommendations
 <a name="using-rex"></a>
 
-To purchase the recommended reservations, go to the purchase page in a service console. You can also save a CSV file of your recommendations and purchase the reservations at a later date.<a name="use-rex-ec2"></a>
+To purchase the recommended reservations, go to the purchase page in a service console. You can also save a CSV file of your recommendations and purchase the reservations at a later date.
+
+<a name="use-rex-ec2"></a>
 
 **To use Amazon Elastic Compute Cloud recommendations**
 
 1. On the **Reserved Instance Recommendations** page, choose [Amazon EC2 RI Purchase Console](https://console.aws.amazon.com/ec2/v2/home?region=us-east-1#ReservedInstances:sort=reservedInstancesId).
 
-1. Purchase your RIs by following the instructions at [Buy Reserved Instances for Amazon EC2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ri-market-concepts-buying.html) in the *Amazon Elastic Compute Cloud User Guide*.<a name="use-rex-rds"></a>
+1. Purchase your RIs by following the instructions at [Buy Reserved Instances for Amazon EC2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ri-market-concepts-buying.html) in the *Amazon Elastic Compute Cloud User Guide*.
+
+<a name="use-rex-rds"></a>
 
 **To use Amazon Relational Database Service recommendations**
 
 1. On the **Reserved instances** page in the Amazon RDS console, choose **Purchase Reserved DB Instance**. 
 
-1. Purchase your reservations by following the instructions at [Purchasing reserved DB instances for Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithReservedDBInstances.WorkingWith.html) in the *Amazon RDS User Guide*.<a name="use-rex-rs"></a>
+1. Purchase your reservations by following the instructions at [Purchasing reserved DB instances for Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithReservedDBInstances.WorkingWith.html) in the *Amazon RDS User Guide*.
+
+<a name="use-rex-rs"></a>
 
 **To use Amazon Redshift recommendations**
 
 1. On the **Reserved nodes** page in the Amazon Redshift console, choose **Purchase reserved nodes**. 
 
-1. Purchase your reservations by following the instructions at [Purchasing a reserved node](https://docs.aws.amazon.com/redshift/latest/mgmt/purchase-reserved-node-offering-console.html) in the *Amazon Redshift Management Guide*.<a name="use-rex-es"></a>
+1. Purchase your reservations by following the instructions at [Purchasing a reserved node](https://docs.aws.amazon.com/redshift/latest/mgmt/purchase-reserved-node-offering-console.html) in the *Amazon Redshift Management Guide*.
+
+<a name="use-rex-es"></a>
 
 **To use Amazon OpenSearch Service recommendations**
 
 1. On the **Reserved Instance Leases** page in the OpenSearch Service console, choose **Order Reserved Instance**.
 
-1. Purchase your reservations by following the instructions at [ Reserved Instances in Amazon OpenSearch Service](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/ri.html) in the *Amazon OpenSearch Service Developer Guide*.<a name="use-rex-elc"></a>
+1. Purchase your reservations by following the instructions at [ Reserved Instances in Amazon OpenSearch Service](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/ri.html) in the *Amazon OpenSearch Service Developer Guide*.
+
+<a name="use-rex-elc"></a>
 
 **To use Amazon ElastiCache recommendations**
 
 1. On the **Reserved Nodes** page in the ElastiCache console, choose **Purchase reserved nodes**.
 
-1. Purchase your reservations by following the instructions at [Purchasing a reserved node](https://docs.aws.amazon.com/AmazonElastiCache/latest/UserGuide/CacheNodes.Reserved.html#reserved-nodes-purchasing) in the *Amazon ElastiCache User Guide*.<a name="use-rex-mdb"></a>
+1. Purchase your reservations by following the instructions at [Purchasing a reserved node](https://docs.aws.amazon.com/AmazonElastiCache/latest/UserGuide/CacheNodes.Reserved.html#reserved-nodes-purchasing) in the *Amazon ElastiCache User Guide*.
+
+<a name="use-rex-mdb"></a>
 
 **To use Amazon MemoryDB recommendations**
 

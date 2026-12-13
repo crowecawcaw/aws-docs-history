@@ -27,7 +27,9 @@ For more information about using resource-level access and attribute-based acces
 ## Accessing the console
 <a name="access-ad"></a>
 
-When your setup is complete, access AWS Cost Anomaly Detection.<a name="access-ad-process"></a>
+When your setup is complete, access AWS Cost Anomaly Detection.
+
+<a name="access-ad-process"></a>
 
 **To access AWS Cost Anomaly Detection**
 

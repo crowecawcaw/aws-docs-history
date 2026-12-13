@@ -14,6 +14,8 @@ Use features in the Billing and Cost Management console to view your current AWS
 
    Choose **Data Exports** to create exports of your billing and cost management data, such as cost and usage or cost optimization recommendations.
 
+For more information about the **Bills** page, see [Using the Bills page to understand your monthly charges and invoice](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/getting-viewing-bill.html#invoice) in the *AWS Billing User Guide*.
+
 For information about Billing console features, see the [AWS Billing User Guide](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-what-is.html).
 
 For more information about setting up and using AWS Data Exports, see the [AWS Data Exports User Guide](https://docs.aws.amazon.com/cur/latest/userguide/what-is-data-exports.html).

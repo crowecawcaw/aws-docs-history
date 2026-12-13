@@ -47,7 +47,7 @@ To create custom billing views, you must use fine-grained AWS Cost Management ac
 
 1. Choose **Create multi-source view**.
 
-1. Choose up to 20 source views. Your new view will include the cost management data from each selected source view.
+1. Choose your source views. You can choose up to the number set by your account's **Source views per billing view** quota (default 20). For more information, see [Quotas and restrictions](management-limits.md). Your new view will include the cost management data from each selected source view.
 
 1. Choose **Next**.
 
