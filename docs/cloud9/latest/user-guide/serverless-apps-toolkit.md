@@ -87,7 +87,9 @@ In this procedure, use the example application that was created in [Creating a s
 If your SAM application fails to run, check the **Output** window to see if the error is caused by a Docker image not building. You might need to free up disk space in your environment.   
 For more information, see [Error running SAM applications locally in AWS Toolkit because the AWS Cloud9 environment doesn't have enough disk space](troubleshooting.md#troubleshooting-dockerimage-toolkit). 
 
-   When the debugging sessions starts, the **DEBUG CONSOLE** panel shows debugging output and displays any values that are returned by the Lambda function. When debugging SAM applications, the **AWS Toolkit** is selected as the **Output** channel in the **Output** panel.<a name="docker-problem"></a>
+   When the debugging sessions starts, the **DEBUG CONSOLE** panel shows debugging output and displays any values that are returned by the Lambda function. When debugging SAM applications, the **AWS Toolkit** is selected as the **Output** channel in the **Output** panel.
+
+   <a name="docker-problem"></a>
 **Note**  
 For Windows users, if you see a Docker mounting error during this process, you might need to refresh the credentials for your shared drives in **Docker Settings**. A Docker mounting error looks similar to the following.   
 
@@ -108,8 +110,8 @@ The Lambda handlers that are detected by context-aware links depend on the langu
 
 |  Language/runtime  | Conditions for Lambda functions to be identified by context-aware links | 
 | --- | --- | 
-| JavaScript (Node.js 10.x, 12.x, and 14.x) |  The function has the following features: +  It's an exported function with up to three parameters. <br />+  It has a `package.json` file in its parent folder within the workspace folder.   | 
-| Python (3.7, 3.8, 3.9, and 3.10) |  The function has the following features: +  It's a top-level function. <br />+  It has a `requirements.txt` file in its parent folder within the workspace folder.   | 
+| JavaScript (Node.js 10.x, 12.x, and 14.x) |  The function has the following features: <br />+  It's an exported function with up to three parameters. <br />+  It has a `package.json` file in its parent folder within the workspace folder.   | 
+| Python (3.7, 3.8, 3.9, and 3.10) |  The function has the following features: <br />+  It's a top-level function. <br />+  It has a `requirements.txt` file in its parent folder within the workspace folder.   | 
 
 ### To run and debug a serverless application directly from the application code
 

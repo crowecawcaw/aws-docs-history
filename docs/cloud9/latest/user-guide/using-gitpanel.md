@@ -34,7 +34,9 @@ Git panel supports both ways of obtaining a Git repository:
 
 
 **Note**  
-The interface options for initializing or cloning a repo are available only if you don't already have a Git repository added to workspace folder in your environment. If you already have a working directory for a repository, the Git panel window displays the status of the working directory and the staging area. The **Git panel** menu is also available to provide access to Git commands that you can run against the repository.<a name="initialize-repo-proc"></a>
+The interface options for initializing or cloning a repo are available only if you don't already have a Git repository added to workspace folder in your environment. If you already have a working directory for a repository, the Git panel window displays the status of the working directory and the staging area. The **Git panel** menu is also available to provide access to Git commands that you can run against the repository.
+
+<a name="initialize-repo-proc"></a>
 
 ## To initialize or clone a repository
 <a name="initialize-repo-proc"></a>
@@ -134,7 +136,9 @@ After you choose "M", an IDE window displays the differences between the two ver
 ## Working with branches
 <a name="working-with-branches"></a>
 
-Git greatly facilitates workflow management by allowing you to work on new features in branches that are independent of the repo's main branch. You can switch seamlessly between multiple branches while ensuring you always have ready-to-build source code in the main branch.<a name="create-branch-proc"></a>
+Git greatly facilitates workflow management by allowing you to work on new features in branches that are independent of the repo's main branch. You can switch seamlessly between multiple branches while ensuring you always have ready-to-build source code in the main branch.
+
+<a name="create-branch-proc"></a>
 
 ## Create a branch
 <a name="create-branch-proc"></a>
@@ -155,7 +159,9 @@ Creating a branch involves naming the branch and selecting its starting point.
 After switching to the new branch, you can check the name of the current branch by viewing the bottom of the Git panel.
 
 **Note**  
-If you're working with a remote repository, [publish the new branch](#publish-branch-proc) to the upstream remote repository to allow others to access your content.<a name="switch-branches-proc"></a>
+If you're working with a remote repository, [publish the new branch](#publish-branch-proc) to the upstream remote repository to allow others to access your content.
+
+<a name="switch-branches-proc"></a>
 
 ## Switch branches
 <a name="switch-branches-proc"></a>
@@ -168,7 +174,9 @@ You can't switch branches if you have files in the current branch that haven't b
 
 1. Choose a branch from the list displayed.
 
-After you switch, the repository's working directory is updated with file versions that were most recently committed to the selected branch. <a name="merge-branch-proc"></a>
+After you switch, the repository's working directory is updated with file versions that were most recently committed to the selected branch. 
+
+<a name="merge-branch-proc"></a>
 
 ## Merge branches
 <a name="merge-branch-proc"></a>
@@ -200,7 +208,9 @@ You can use the IDE's code editor window to identify the conflicting content in 
 ## Working with remote repositories
 <a name="working-with-remote-repos"></a>
 
-Remote repositories that are hosted on the Internet or a network facilitate collaboration by allowing team members to share the changes they've committed to their local responsibilities. By using Git commands that upload and download data, you ensure the contents of the "downstream" (local) repository are synched with those of the "upstream" (remote) repository. <a name="publish-branch-proc"></a>
+Remote repositories that are hosted on the Internet or a network facilitate collaboration by allowing team members to share the changes they've committed to their local responsibilities. By using Git commands that upload and download data, you ensure the contents of the "downstream" (local) repository are synched with those of the "upstream" (remote) repository. 
+
+<a name="publish-branch-proc"></a>
 
 ## Publish a branch to a remote repository
 <a name="publish-branch-proc"></a>
@@ -260,7 +270,9 @@ After doing a push, other team members can access your changes by pulling them d
 ## Stashing and retrieving files
 <a name="stashing-work"></a>
 
-With the stash feature of Git, you can switch branches without first having to commit staged or modified files. The stash feature captures the current status of the working directory and staging area and saves it for later use. This feature is useful whenever you're still working on unfinished content and need to switch branches without delay.<a name="stash-work-proc"></a>
+With the stash feature of Git, you can switch branches without first having to commit staged or modified files. The stash feature captures the current status of the working directory and staging area and saves it for later use. This feature is useful whenever you're still working on unfinished content and need to switch branches without delay.
+
+<a name="stash-work-proc"></a>
 
 **Stash work**
 
@@ -270,7 +282,9 @@ With the stash feature of Git, you can switch branches without first having to c
 
 1. Enter an optional message that will help you identify the stash for future retrieval. 
 
-After stashing, the Git panel interface refreshes to display the working directory that's been cleaned.<a name="retrieve-work-proc"></a>
+After stashing, the Git panel interface refreshes to display the working directory that's been cleaned.
+
+<a name="retrieve-work-proc"></a>
 
 **Retrieve a stash**
 

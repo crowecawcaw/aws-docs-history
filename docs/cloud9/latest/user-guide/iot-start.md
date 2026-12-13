@@ -23,7 +23,9 @@ The AWS Cloud9 IDE has several features that make your thing management efficien
 + [Create a thing](#thing-create)
 + [Attach a certificate to a thing](#thing-certificate-attach)
 + [Detach a certificate from a thing](#thing-certificate-detach)
-+ [Delete a thing](#thing-delete)<a name="thing-create"></a>
++ [Delete a thing](#thing-delete)
+
+<a name="thing-create"></a>
 
 **To create a thing**
 
@@ -33,7 +35,9 @@ The AWS Cloud9 IDE has several features that make your thing management efficien
 
 1. Enter a name for the **thing** in the **Thing Name** field and follow the prompt.
 
-1. When this step is complete, a **thing icon** followed by the name that you specified is visible in the **Thing** section.<a name="thing-certificate-attach"></a>
+1. When this step is complete, a **thing icon** followed by the name that you specified is visible in the **Thing** section.
+
+<a name="thing-certificate-attach"></a>
 
 **To attach a certificate to a thing**
 
@@ -45,7 +49,9 @@ The AWS Cloud9 IDE has several features that make your thing management efficien
 
 1. From the list, choose the **certificate ID** that corresponds to the certificate that you want to attach to your thing.
 
-1. After this step is complete, your certificate is accessible in the AWS Explorer as an item of the thing that you attached it to.<a name="thing-certificate-detach"></a>
+1. After this step is complete, your certificate is accessible in the AWS Explorer as an item of the thing that you attached it to.
+
+<a name="thing-certificate-detach"></a>
 
 **To detach a certificate from a thing**
 
@@ -55,7 +61,9 @@ The AWS Cloud9 IDE has several features that make your thing management efficien
 
 1. Open the context (right-click) menu for the **thing** and choose **Attach Certificate**.
 
-1. After this step is complete, the detached certificate is no longer displayed under the thing in the AWS Explorer. However, it's still accessible from the **Certificates** subsection.<a name="thing-delete"></a>
+1. After this step is complete, the detached certificate is no longer displayed under the thing in the AWS Explorer. However, it's still accessible from the **Certificates** subsection.
+
+<a name="thing-delete"></a>
 
 **To delete a thing**
 
@@ -81,7 +89,9 @@ The AWS toolkit offers a variety of ways for you to manage your AWS IoT certific
 + [Create a certificate](#cert-create)
 + [Change a certificate status](#cert-status)
 + [Attach a policy to a certificate](#cert-attach-policy)
-+ [Delete a certificate](#cert-delete)<a name="cert-create"></a>
++ [Delete a certificate](#cert-delete)
+
+<a name="cert-create"></a>
 
 **To create an AWS IoT certificate**
 
@@ -96,7 +106,9 @@ An X.509 certificate is used to connect with your instance of AWS IoT.
 The default file names contain the certificate ID as a prefix.
 Only the X.509 certificate is stored with your AWS account, through the AWS IoT service.
 Your RSA key pair can only be issued once, save them to a secure location in your file system when you're prompted.
-If the certificate or the key pair can't be saved to your file system, then the AWS Toolkit deletes the certificate from your AWS account.<a name="cert-status"></a>
+If the certificate or the key pair can't be saved to your file system, then the AWS Toolkit deletes the certificate from your AWS account.
+
+<a name="cert-status"></a>
 
 **To modify a certificate status**
 
@@ -116,7 +128,9 @@ A certificate that has been **revoked** can't be reactivated.
 + If a certificate has either an **active** or **inactive** status, choose **revoke** to change the status to **revoked**.
 
 **Note**  
-Each of these status-changing actions is available if you select a certificate that is attached to a thing while displayed in the **Things** subsection.<a name="cert-attach-policy"></a>
+Each of these status-changing actions is available if you select a certificate that is attached to a thing while displayed in the **Things** subsection.
+
+<a name="cert-attach-policy"></a>
 
 **To attach an IoT policy to a certificate**
 
@@ -128,7 +142,9 @@ Each of these status-changing actions is available if you select a certificate t
 
 1. Choose the policy that you want to attach to the certificate.
 
-1. When this step is completed, the policy that you selected is added to the certificate as a sub-menu item.<a name="cert-detach-policy"></a>
+1. When this step is completed, the policy that you selected is added to the certificate as a sub-menu item.
+
+<a name="cert-detach-policy"></a>
 
 **To detach an IoT policy from a certificate**
 
@@ -140,7 +156,9 @@ Each of these status-changing actions is available if you select a certificate t
 
 1. Open the context (right-click) menu for the policy and choose **Detach** from the context menu.
 
-1. When this step is completed, the policy is no longer accessible from your certificate, it's available from the **Policy** subsection.<a name="cert-delete"></a>
+1. When this step is completed, the policy is no longer accessible from your certificate, it's available from the **Policy** subsection.
+
+<a name="cert-delete"></a>
 
 **To delete a certificate**
 
@@ -168,7 +186,9 @@ The AWS Cloud9 IDE offers several ways for you to manage your AWS IoT service po
 + [Upload a new policy version](#policy-version-upload)
 + [Edit a policy version](#policy-version-edit)
 + [Change the policy version defualt](#policy-version-default)
-+ [Change the policy version defualt](#policy-delete)<a name="policy-create"></a>
++ [Change the policy version defualt](#policy-delete)
+
+<a name="policy-create"></a>
 
 **To create an AWS IoT policy**
 **Note**  
@@ -180,7 +200,9 @@ You can create a new policy from the AWS Explorer. However, the JSON document th
 
 1. Enter a name and follow the prompts to open a dialog asking you to select a JSON document from your file system.
 
-1. Choose the JSON file that contains your policy definitions, the policy is available in the AWS explorer after this is complete.<a name="policy-version-upload"></a>
+1. Choose the JSON file that contains your policy definitions, the policy is available in the AWS explorer after this is complete.
+
+<a name="policy-version-upload"></a>
 
 **To upload a new AWS IoT policy version**
 
@@ -196,7 +218,9 @@ The new JSON document must be present on your file system to create a new versio
 
 1. When the dialog opens, choose the JSON file that contains the updates to your policy definitions. 
 
-   The new version is accessible from your policy in the AWS Explorer.<a name="policy-version-edit"></a>
+   The new version is accessible from your policy in the AWS Explorer.
+
+<a name="policy-version-edit"></a>
 
 **To edit an AWS IoT policy version**
 
@@ -214,7 +238,9 @@ You can open and edit a policy document using AWS Cloud9. When you finished edit
 
 1. When the policy document is opened, edit and save the changes.
 **Note**  
-At this point, the changes that you made to the policy are only saved to your local file system. To update the version and track it with the AWS Explorer, repeat the steps in [Upload a new policy version](#policy-version-upload).<a name="policy-version-default"></a>
+At this point, the changes that you made to the policy are only saved to your local file system. To update the version and track it with the AWS Explorer, repeat the steps in [Upload a new policy version](#policy-version-upload).
+
+<a name="policy-version-default"></a>
 
 **To select a new policy version default**
 
@@ -224,7 +250,9 @@ At this point, the changes that you made to the policy are only saved to your lo
 
 1. Expand the policy that you want to update, and then open the context (right-click) menu for the policy version that you want to set and choose **Set as Default**. 
 
-   When this is complete, the new default version that you selected has a star next to it.<a name="policy-delete"></a>
+   When this is complete, the new default version that you selected has a star next to it.
+
+<a name="policy-delete"></a>
 
 **To delete policies**
 **Note**  

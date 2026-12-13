@@ -489,7 +489,9 @@ If you followed the previous procedure to create a VPC for AWS Cloud9, you don't
 **Important**  
 The AWS account must already have a compatible VPC in the same AWS Region for the environment. For more information, see the VPC requirements in [Amazon VPC requirements for AWS Cloud9](#vpc-settings-requirements).
 For this procedure, we recommend that you sign in to the AWS Management Console and open the Amazon VPC console using credentials for an IAM administrator in your AWS account. If you can't do this, check with your AWS account administrator.
-Some organizations might not allow you to create subnets on your own. If you cannot create a subnet, check with your AWS account administrator or network administrator.<a name="create-subnet-proc"></a>
+Some organizations might not allow you to create subnets on your own. If you cannot create a subnet, check with your AWS account administrator or network administrator.
+
+<a name="create-subnet-proc"></a>
 
 **To create a subnet**
 

@@ -40,7 +40,9 @@ At present, the following AWS services and resources can be accessed through the
 ## Enabling AWS Toolkit
 <a name="access-toolkit"></a>
 
-If the AWS Toolkit isn't available in your environment, you can enable it in the **Preferences** tab.<a name="enabling-toolkit"></a>
+If the AWS Toolkit isn't available in your environment, you can enable it in the **Preferences** tab.
+
+<a name="enabling-toolkit"></a>
 
 **To enable the AWS Toolkit**
 
@@ -64,7 +66,9 @@ For more information, see [Configuring VPC endpoints for Amazon S3 to download d
 
 AWS Toolkit interacts with a wide range of AWS services. To manage access control, make sure that the IAM entity for your AWS Toolkit service has the necessary permissions for this range of services. As a quick start, use [AWS managed temporary credentials](security-iam.md#auth-and-access-control-temporary-managed-credentials) to obtain the necessary permission. These managed credentials work by granting your EC2 environment access to AWS services on behalf of an AWS entity, such as an IAM user.
 
-However, if you've launched your development environment's EC2 instance into a **private subnet**, AWS managed temporary credentials aren't available to you. So, as an alternative, you can allow AWS Toolkit to access your AWS services by manually creating your own set of credentials. This set is called a *profile*. Profiles feature long-term credentials called access keys. You can get these access keys from the IAM console.<a name="manual-credentials"></a>
+However, if you've launched your development environment's EC2 instance into a **private subnet**, AWS managed temporary credentials aren't available to you. So, as an alternative, you can allow AWS Toolkit to access your AWS services by manually creating your own set of credentials. This set is called a *profile*. Profiles feature long-term credentials called access keys. You can get these access keys from the IAM console.
+
+<a name="manual-credentials"></a>
 
 **Create a profile to provide access credential for AWS Toolkit**
 
@@ -126,7 +130,9 @@ The following screenshot shows three key UI components of the AWS Toolkit.
 ## Disabling AWS Toolkit
 <a name="disable-toolkit"></a>
 
-You can disable the AWS Toolkit in the **Preferences** tab.<a name="disabling-toolkit"></a>
+You can disable the AWS Toolkit in the **Preferences** tab.
+
+<a name="disabling-toolkit"></a>
 
 **To disable the AWS Toolkit**
 

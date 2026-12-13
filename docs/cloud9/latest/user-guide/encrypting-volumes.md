@@ -30,7 +30,9 @@ Next, you create an encrypted volume with that snapshot. Then, you replace the u
 Finally, you must update the key policy for the customer managed key to enable access for the AWS Cloud9 service role. 
 
 **Note**  
-The following procedure focuses on using a customer managed key to encrypt a volume. You can also use an AWS managed key for an AWS service in your account. The alias for Amazon EBS is `aws/ebs`. If you choose this default option for encryption, skip step 1 where you create a customer managed key. Also, skip step 8 where you update the key policy. This is because you can't change the key policy for an AWS managed key.<a name="creating-encrypted-volume"></a>
+The following procedure focuses on using a customer managed key to encrypt a volume. You can also use an AWS managed key for an AWS service in your account. The alias for Amazon EBS is `aws/ebs`. If you choose this default option for encryption, skip step 1 where you create a customer managed key. Also, skip step 8 where you update the key policy. This is because you can't change the key policy for an AWS managed key.
+
+<a name="creating-encrypted-volume"></a>
 
 **To encrypt an existing Amazon EBS volume**
 

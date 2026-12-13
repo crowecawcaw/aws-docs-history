@@ -82,7 +82,9 @@ To change the configuration of a Dev Environment, edit the devfile. You can used
 You can only include public container images in your devfile.
 
 **Note**  
-If dependencies are missing, some AWS Cloud9 IDE features might not work in custom devfile. It might require additional effort to make them work on some platforms other than Linux x64. <a name="ide-toolkits-edit-devfile-cloud9-steps"></a>
+If dependencies are missing, some AWS Cloud9 IDE features might not work in custom devfile. It might require additional effort to make them work on some platforms other than Linux x64. 
+
+<a name="ide-toolkits-edit-devfile-cloud9-steps"></a>
 
 **To edit the repository devfile for a Dev Environment in AWS Cloud9**
 

@@ -6,7 +6,9 @@
 
 You can create an App Runner service in AWS Toolkit by using the **AWS Explorer**. After you choose to create a service in a specific AWS Region, the AWS Toolkit's command pane describe how to configure the service instance where your application runs. 
 
-Before you create an App Runner service, make sure that you completed the [prerequisites](using-apprunner.md#apprunner-prereqs). This includes providing the relevant IAM permissions and confirming the specific source repository that you want to deploy.<a name="create-service"></a>
+Before you create an App Runner service, make sure that you completed the [prerequisites](using-apprunner.md#apprunner-prereqs). This includes providing the relevant IAM permissions and confirming the specific source repository that you want to deploy.
+
+<a name="create-service"></a>
 
 # To create an App Runner service
 <a name="create-service"></a>
