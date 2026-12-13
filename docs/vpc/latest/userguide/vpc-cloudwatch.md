@@ -23,18 +23,18 @@ The `AWS/EC2`namespace includes the following metrics for monitoring NAU.
 
 | Metric | Description | 
 | --- | --- | 
-|  NetworkAddressUsage  | The NAU count per VPC.<br />**Reporting criteria**+  Every 24 hours. <br />**Dimensions**+  Name: `Per-VPC Metrics`, Value: The VPC ID.  | 
-|  NetworkAddressUsagePeered  | The NAU count for the VPC and all VPCs that it's peered with.**Reporting criteria**+  Every 24 hours. <br />**Dimensions**+  Name: `Per-VPC Metrics`, Value: The VPC ID.  | 
+|  NetworkAddressUsage  | The NAU count per VPC.<br />**Reporting criteria**<br />+  Every 24 hours. <br />**Dimensions**<br />+  Name: `Per-VPC Metrics`, Value: The VPC ID.  | 
+|  NetworkAddressUsagePeered  | The NAU count for the VPC and all VPCs that it's peered with.**Reporting criteria**<br />+  Every 24 hours. <br />**Dimensions**<br />+  Name: `Per-VPC Metrics`, Value: The VPC ID.  | 
 
 The `AWS/Usage`namespace includes the following metrics for monitoring NAU.
 
 
 | Metric | Description | 
 | --- | --- | 
-|  ResourceCount  | The NAU count per VPC.<br />**Reporting criteria**+  Every 24 hours. <br />**Dimensions**+ Name: `Service`, Value: `EC2`<br />+ Name: `Type`, Value: `Resource`<br />+ Name: `Resource`, Value: The VPC ID.<br />+ Name: `Class`, Value: `NetworkAddressUsage` | 
-|  ResourceCount  | The NAU count for the VPC and all VPCs that it's peered with.<br />**Reporting criteria**+  Every 24 hours. <br />**Dimensions**+ Name: `Service`, Value: `EC2`<br />+ Name: `Type`, Value: `Resource`<br />+ Name: `Resource`, Value: The VPC ID.<br />+ Name: `Class`, Value: `NetworkAddressUsagePeered` | 
-|  ResourceCount  | A combined view of NAU usage across VPCs.<br />**Reporting criteria**+  Every 24 hours. <br />**Dimensions**+ Name: `Service`, Value: `EC2`<br />+ Name: `Type`, Value: `Resource`<br />+ Name: `Resource`, Value: `VPC`<br />+ Name: `Class`, Value: `NetworkAddressUsage` | 
-|  ResourceCount  | A combined view of NAU usage across peered VPCs.<br />**Reporting criteria**+  Every 24 hours. <br />**Dimensions**+ Name: `Service`, Value: `EC2`<br />+ Name: `Type`, Value: `Resource`<br />+ Name: `Resource`, Value: `VPC`<br />+ Name: `Class`, Value: `NetworkAddressUsagePeered` | 
+|  ResourceCount  | The NAU count per VPC.<br />**Reporting criteria**<br />+  Every 24 hours. <br />**Dimensions**<br />+ Name: `Service`, Value: `EC2`<br />+ Name: `Type`, Value: `Resource`<br />+ Name: `Resource`, Value: The VPC ID.<br />+ Name: `Class`, Value: `NetworkAddressUsage` | 
+|  ResourceCount  | The NAU count for the VPC and all VPCs that it's peered with.<br />**Reporting criteria**<br />+  Every 24 hours. <br />**Dimensions**<br />+ Name: `Service`, Value: `EC2`<br />+ Name: `Type`, Value: `Resource`<br />+ Name: `Resource`, Value: The VPC ID.<br />+ Name: `Class`, Value: `NetworkAddressUsagePeered` | 
+|  ResourceCount  | A combined view of NAU usage across VPCs.<br />**Reporting criteria**<br />+  Every 24 hours. <br />**Dimensions**<br />+ Name: `Service`, Value: `EC2`<br />+ Name: `Type`, Value: `Resource`<br />+ Name: `Resource`, Value: `VPC`<br />+ Name: `Class`, Value: `NetworkAddressUsage` | 
+|  ResourceCount  | A combined view of NAU usage across peered VPCs.<br />**Reporting criteria**<br />+  Every 24 hours. <br />**Dimensions**<br />+ Name: `Service`, Value: `EC2`<br />+ Name: `Type`, Value: `Resource`<br />+ Name: `Resource`, Value: `VPC`<br />+ Name: `Class`, Value: `NetworkAddressUsagePeered` | 
 
 ## Enable or disable NAU monitoring
 <a name="nau-monitoring-enable"></a>

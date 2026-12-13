@@ -91,7 +91,9 @@ The following example demonstrates how to test whether an instance in a private 
 
 1. Configure SSH agent forwarding on your local computer, and connect to your bastion host in the public subnet. For more information, see [To configure SSH agent forwarding for Linux or macOS](#ssh-forwarding-linux) or [To configure SSH agent forwarding for Windows](#ssh-forwarding-windows).
 
-1. From your bastion host, connect to your instance in the private subnet, and then test the internet connection from your instance in the private subnet. For more information, see [To test the internet connection](#test-internet-connection).<a name="ssh-forwarding-linux"></a>
+1. From your bastion host, connect to your instance in the private subnet, and then test the internet connection from your instance in the private subnet. For more information, see [To test the internet connection](#test-internet-connection).
+
+<a name="ssh-forwarding-linux"></a>
 
 **To configure SSH agent forwarding for Linux or macOS**
 
@@ -113,7 +115,9 @@ The following example demonstrates how to test whether an instance in a private 
 
    ```
    ssh -A ec2-user@{{54.0.0.123}}
-   ```<a name="ssh-forwarding-windows"></a>
+   ```
+
+<a name="ssh-forwarding-windows"></a>
 
 **To configure SSH agent forwarding for Windows**  
 You can use the OpenSSH client available in Windows, or install your preferred SSH client (for example, PuTTY).
@@ -134,7 +138,9 @@ Install OpenSSH for Windows as described in this article: [Getting started with 
 
 1. Start a PuTTY session and connect to your instance in the public subnet using its public IP address. For more information, see [Connect to your Linux instance using PuTTY](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-linux-inst-from-windows.html). In the **Auth** category, ensure that you select the **Allow agent forwarding** option, and leave the **Private key file for authentication** box blank.
 
-------<a name="test-internet-connection"></a>
+------
+
+<a name="test-internet-connection"></a>
 
 **To test the internet connection**
 
