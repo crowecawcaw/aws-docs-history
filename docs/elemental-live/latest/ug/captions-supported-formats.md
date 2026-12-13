@@ -98,7 +98,7 @@
   - **Supported in input:** √
   - **Supported in output:** √
   - **Description:**
-    - From SDI input. Captions in:+  OP42 teletext format. SMPTE 2031 field is unchecked in source. <br />+   OP47 teletext format wrapped in a SMPTE-2031 envelope. SMPTE 2031 field is checked in source.  <br />+  OP47 teletext format, also known as SMPTE RDD-08 (compliant with ITU-R BT.1120-7). SMPTE 2031 field is unchecked in source. <br />From TS input: Captions in the EBU Teletext format.<br />From MXF file input: OP47 teletext format, also known as SMPTE RDD-08 (compliant with ITU-R BT.1120-7). SMPTE 2031 field is unchecked in source. 
+    - From SDI input. Captions in:<br />+  OP42 teletext format. SMPTE 2031 field is unchecked in source. <br />+   OP47 teletext format wrapped in a SMPTE-2031 envelope. SMPTE 2031 field is checked in source.  <br />+  OP47 teletext format, also known as SMPTE RDD-08 (compliant with ITU-R BT.1120-7). SMPTE 2031 field is unchecked in source. <br />From TS input: Captions in the EBU Teletext format.<br />From MXF file input: OP47 teletext format, also known as SMPTE RDD-08 (compliant with ITU-R BT.1120-7). SMPTE 2031 field is unchecked in source. 
     - For output: Captions in the EBU Teletext format.
 
 - **TTML**

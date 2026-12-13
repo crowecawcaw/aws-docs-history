@@ -45,7 +45,9 @@ POST http://198.51.100.22/live_events/33/motion_image_inserter
     <action_time></action_time>
     <active>false</active>
 </motion_image_inserter>
-```<a name="mov_api_changes"></a>
+```
+
+<a name="mov_api_changes"></a>
 
 **Types of changes**
 
