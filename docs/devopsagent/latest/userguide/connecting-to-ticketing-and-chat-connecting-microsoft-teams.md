@@ -29,6 +29,8 @@ Follow these steps to register Microsoft Teams, add the app to your channel, ass
 ### Step 1: Open the AWS Ops Agent console
 <a name="step-1-open-the-aws-ops-agent-console"></a>
 
+**To open the AWS Ops Agent console**
+
 1. Open the [AWS Ops Agent console](https://console.aws.amazon.com/aidevops/home).
 
 1. In the left navigation panel, choose **Capability Providers**.
@@ -37,6 +39,8 @@ Follow these steps to register Microsoft Teams, add the app to your channel, ass
 
 ### Step 2: Register Microsoft Teams
 <a name="step-2-register-microsoft-teams"></a>
+
+**To register Microsoft Teams**
 
 1. In the **Available** section, find the **Microsoft Teams** card and choose **Register**. You can also start from an Agent Space: on the **Capabilities** tab, in the **Communications** section, choose **Add**, then choose **Register** next to **Microsoft Teams**.
 
@@ -47,6 +51,8 @@ Follow these steps to register Microsoft Teams, add the app to your channel, ass
 
 ### Step 3: Grant administrator consent
 <a name="step-3-grant-administrator-consent"></a>
+
+**To grant administrator consent**
 
 1. Under **Step 1: Grant administrator consent**, choose **Grant administrator consent**.
 
@@ -67,7 +73,9 @@ Sign in with a Microsoft Entra ID account that has the Global Administrator or P
 ### Step 4: Authorize the bot account
 <a name="step-4-authorize-the-bot-account"></a>
 
-1. After Step 3 is complete, the **Grant bot account permissions** button becomes active. Choose it.
+**To authorize the bot account**
+
+1. Choose **Grant bot account permissions**. (This button becomes active after you complete Step 3.)
 
 1. The browser goes to a Microsoft sign-in page. Sign in with an account in the same Microsoft 365 tenant.
 
@@ -89,6 +97,8 @@ Confirm that a **Microsoft Teams** card appears in the **Currently registered** 
 <a name="step-5-add-the-app-to-your-teams-channel"></a>
 
 Add the app before you create the association. When you create the association, AWS Ops Agent posts an authorization request to the channel, and it can post only to a channel that already has the app.
+
+**To add the app to your Teams channel**
 
 1. Open [Microsoft Teams](https://teams.cloud.microsoft/).
 
@@ -124,6 +134,8 @@ Confirm that you see a message in the Teams channel activity that says AWS Ops A
 ### Step 6: Confirm the welcome message
 <a name="step-6-confirm-the-welcome-message"></a>
 
+**To confirm the welcome message**
+
 1. Open the channel where you added the app.
 
 1. Wait 15 seconds to 2 minutes for the welcome message to appear.
@@ -139,6 +151,8 @@ If the welcome message does not appear after 2 minutes, see [Troubleshooting](#t
 <a name="step-7-create-the-microsoft-teams-association"></a>
 
 When you create the association, the channel receives an authorization request, and any channel member can approve it. Read [Step 9](#step-9-authorize-the-channel) before you continue.
+
+**To create the Microsoft Teams association**
 
 1. In the left navigation panel, choose **Agent Spaces**.
 
@@ -169,7 +183,9 @@ The following image shows the **Channel link** field on the **Associate this Age
 
 This step applies only to bidirectional communication. If you chose **Submit** in Step 7 for one-way notifications, skip to [Step 9](#step-9-authorize-the-channel).
 
-To enable bidirectional communication, turn on **Bidirectional mode** and configure the IAM role that AWS Ops Agent assumes when it handles requests from the channel:
+For bidirectional communication, you turn on **Bidirectional mode** and configure the IAM role that AWS Ops Agent assumes when it handles requests from the channel.
+
+**To enable bidirectional communication**
 
 1. Under **Bidirectional communication**, turn on **Bidirectional mode**.
 
@@ -196,6 +212,8 @@ The following image shows the authorization request card in the channel.
 ![Authorization request card in Microsoft Teams with the Authorize and Deny buttons.](https://docs.aws.amazon.com/devopsagent/latest/userguide/images/teams-step9-authorization-request.png)
 
 
+**To authorize the channel**
+
 1. In Microsoft Teams, open the channel and find the card titled **AWS DevOps Agent authorization request**.
 
 1. Confirm that the AWS account ID and the Agent Space ID on the card are the ones you expect.
@@ -219,6 +237,8 @@ Any member of the channel can approve or deny the request, not only the person w
 
 ### Step 10: Verify the association
 <a name="step-10-verify-the-association"></a>
+
+**To verify the association**
 
 1. Return to the [AWS Ops Agent console](https://console.aws.amazon.com/aidevops/home).
 

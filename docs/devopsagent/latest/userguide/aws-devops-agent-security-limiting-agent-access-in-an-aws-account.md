@@ -182,8 +182,8 @@ This example limits the agent to accessing only Lambda functions with names that
     {
       "Effect": "Allow",
       "Action": [
-        "ec2:DescribeInstances",
-        "ec2:DescribeInstanceStatus"
+        "lambda:GetFunction",
+        "lambda:GetFunctionConfiguration"
       ],
       "Resource": "*",
       "Condition": {
@@ -196,7 +196,9 @@ This example limits the agent to accessing only Lambda functions with names that
 }
 ```
 
-This example limits the agent to accessing only EC2 instances tagged with `Environment=production`.
+This example limits the agent to accessing only Lambda functions tagged with `Environment=production`.
+
+IAM controls the agent's access, so the usual IAM rules apply. A condition key such as `aws:ResourceTag` takes effect only for actions that support it. For example, Amazon EC2 `DescribeInstances` and `DescribeInstanceStatus` don't support resource-level permissions. For more information about which resources and condition keys an action supports, see the [Service Authorization Reference](https://docs.aws.amazon.com/service-authorization/latest/reference/reference_policies_actions-resources-contextkeys.html).
 
 ## Restricting regional access
 <a name="restricting-regional-access"></a>
@@ -250,5 +252,5 @@ From the Ops Agent console in the AWS Management Console...
 ## Custom policy best practices
 <a name="custom-policy-best-practices"></a>
 + **Grant only read-only permissions** – Avoid permissions that allow resource modification or deletion
-+ **Use resource-level permissions when possible** – Restrict access to specific resources using ARN patterns or tags
++ **Use resource-level permissions when possible** – Restrict access to specific resources using ARN patterns or, for actions that support it, tags
 + **Regularly review and audit permissions** – Periodically review the agent's IAM policies to ensure they still align with your security requirements

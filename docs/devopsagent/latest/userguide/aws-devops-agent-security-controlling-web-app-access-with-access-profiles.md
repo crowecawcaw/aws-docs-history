@@ -2,7 +2,7 @@
 
 # Controlling web app access with access profiles
 
-Access profiles control what each person can do in the [web app](about-aws-devops-agent-what-is-a-devops-agent-web-app.md) for an Agent Space. Each profile assigns an AWS Identity and Access Management (IAM) role to a set of AWS IAM Identity Center groups and users. When a person signs in to the web app, AWS Ops Agent uses the IAM role from their [highest matching profile](#how-aws-devops-agent-chooses-a-profile).
+Access profiles control what each person can do in the [web app](about-aws-devops-agent-what-is-a-devops-agent-web-app.md) for an Agent Space. Each profile assigns an AWS Identity and Access Management (IAM) role to a set of AWS IAM Identity Center groups and users. When a person signs in to the web app, AWS Ops Agent uses the IAM role from their [highest matching profile](#how-aws-ops-agent-chooses-a-profile).
 
 This topic explains how access profiles work, how AWS Ops Agent chooses a profile, and how to create, edit, reorder, and delete profiles.
 

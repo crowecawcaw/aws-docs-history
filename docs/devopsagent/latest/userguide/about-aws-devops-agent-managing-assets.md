@@ -913,7 +913,11 @@ The `AgentSpaceId`, `Type`, `Condition`, and `Action` properties are create-only
 
 The skill walkthrough above applies to every other asset type. The only difference is the `metadata` block and, for attachments, the choice of binary content. The minimal `CreateAsset` calls below illustrate each type.
 
-Memory stores and memories use the same `CreateAsset` operation—create the store first, then a memory in it. For the metadata each accepts, see [memory\_store](#memory_store) and [memory](#memory) ; for a memory-store example with the AWS CLI, see the [CLI onboarding guide](getting-started-with-aws-devops-agent-cli-onboarding-guide.md). The following creates a memory in an existing store, using the store's `assetId` as `memory_store_id`:
+Memory stores and memories use the same `CreateAsset` operation. Create the store first, then a memory in it.
+
+For more information about the metadata each accepts, see [memory\_store](#memory-store) and [memory](#memory). For more information about creating a memory store with the AWS CLI, see the [CLI onboarding guide](getting-started-with-aws-devops-agent-cli-onboarding-guide.md).
+
+The following AWS CLI command shows how to create a memory in an existing store. Replace `<MEMORY_STORE_ASSET_ID>` with the `assetId` of your memory store:
 
 ```
 aws devops-agent create-asset \

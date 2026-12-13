@@ -320,7 +320,7 @@ If the web app role does not have the managed policy attached, add the following
 
 | Resource | Actions | 
 | --- | --- | 
-| Assets: AGENTS.md files, attachments, custom agents, feedback, memories, memory stores, skills, and test profiles. For more information about each asset type, see [Managing assets](managing-assets.md). | aidevops:CreateAsset, aidevops:UpdateAsset, aidevops:DeleteAsset, aidevops:CreateAssetFile, aidevops:UpdateAssetFile, aidevops:DeleteAssetFile, aidevops:GetAsset, aidevops:GetAssetFile, aidevops:ListAssets, aidevops:ListAssetFiles | 
+| Assets: AGENTS.md files, attachments, custom agents, feedback, memories, memory stores, skills, and test profiles. For more information about each asset type, see [Managing assets](about-aws-devops-agent-managing-assets.html). | aidevops:CreateAsset, aidevops:UpdateAsset, aidevops:DeleteAsset, aidevops:CreateAssetFile, aidevops:UpdateAssetFile, aidevops:DeleteAssetFile, aidevops:GetAsset, aidevops:GetAssetFile, aidevops:ListAssets, aidevops:ListAssetFiles | 
 
 Chat uses operator permissions only for the actions in the preceding table. For other actions, operator permissions do not control what Chat can do. This includes an explicit Deny. These actions are:
 + Start, stop, steer and read investigations

@@ -88,6 +88,8 @@ Chat requires the following IAM permissions to function:
 + **aidevops:GetChat** – Allows users to retrieve a chat conversation and its metadata, including the current title and archive status.
 + **aidevops:UpdateChat** – Allows users to rename or archive a chat conversation. This permission is required for both rename and archive actions in the web app.
 
+For some actions in your Agent Space, Chat uses its own permissions, so operator permissions do not control them. For more information about these actions and how to control who can do them, see [Operator permissions that Chat uses](working-with-devops-agent-on-demand-devops-tasks.html#operator-permissions-that-chat-uses).
+
 ## Topology and discovery actions
 <a name="topology-and-discovery-actions"></a>
 
