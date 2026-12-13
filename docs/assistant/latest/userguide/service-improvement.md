@@ -11,7 +11,7 @@ We may use certain content from the AWS assistant Free tier for service improvem
 
 Content that AWS may use for service improvement includes, for example, your questions to the AWS assistant and the responses that the AWS assistant generates.
 
-We do not use content from Amazon Q Developer Pro for service improvement.
+AWS doesn't use content from Limited access or the Pro tier for service improvement. For more information about Limited access, see [Data storage in Limited access](data-storage.md#data-storage-limited-access).
 
 ## How to opt out
 <a name="opt-out"></a>

@@ -10,7 +10,7 @@ To chat with the AWS assistant, an IAM identity needs permissions for the follow
 `q:SendMessage`
 `q:GetConversation` (AWS Management Console only)
 `q:ListConversations` (AWS Management Console only)
-If one of these actions isn't explicitly allowed by an attached policy, an IAM permissions error is returned when you try to chat with the AWS assistant.
+If one of these actions isn't explicitly allowed by an attached policy, the AWS assistant runs in Limited access in the AWS Management Console and you get answers from public AWS knowledge only. For more information, see [Step 2: Verify required permissions](getting-started.md#permissions-overview) in [Getting started with the AWS assistant](getting-started.md).
 
 
 **AWS assistant permissions**  

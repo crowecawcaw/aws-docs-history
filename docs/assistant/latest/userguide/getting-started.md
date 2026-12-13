@@ -34,7 +34,9 @@ Choose where you want to use the AWS assistant.
 
 Your IAM identity needs permission to use the AWS assistant. The existing `AmazonQDeveloperAccess` AWS managed policy provides quick access to the base conversational features.
 
-To chat, your IAM identity needs permission for `q:StartConversation`, `q:SendMessage`, `q:GetConversation`, and `q:ListConversations`. If one of these actions isn't allowed, you get a permissions error. For all AWS assistant permissions, see [Permissions reference for the AWS assistant](permissions-reference.md).
+To chat, your IAM identity needs permission for `q:StartConversation`, `q:SendMessage`, `q:GetConversation`, and `q:ListConversations`. If your IAM policy doesn't include these permissions, the AWS assistant runs in Limited access in the AWS Management Console. In Limited access, you get answers from public AWS knowledge only. The AWS assistant can't access your AWS account, your resources, or any account-specific information. For all AWS assistant permissions, see [Permissions reference for the AWS assistant](permissions-reference.md).
+
+To get full access, choose the **Settings** icon in the AWS assistant chat panel, and then choose **Add permission** to attach the `AmazonQDeveloperAccess` policy to your role. If you can't add permissions yourself, choose **Copy request to admin** and send the request to your administrator. For information about where Limited access requests are processed and how conversations are stored, see [Request-processing Regions](cross-region-processing.md#request-processing-regions) and [Data storage in Limited access](data-storage.md#data-storage-limited-access).
 
 You need additional permissions when the AWS assistant accesses service APIs or resources on your behalf. These permissions can cover cost data, support cases, or customer managed AWS Key Management Service (AWS KMS) keys.
 

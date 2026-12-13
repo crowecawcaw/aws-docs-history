@@ -6,6 +6,7 @@
 <a name="request-processing-regions"></a>
 
 The AWS assistant processes your requests in the following Regions:
++ In Limited access, the AWS assistant processes requests in US East (N. Virginia). Limited access applies when your IAM policy doesn't include the permissions to chat with the AWS assistant, and you get answers from public AWS knowledge only. For more information, see [Step 2: Verify required permissions](getting-started.md#permissions-overview) in [Getting started with the AWS assistant](getting-started.md).
 + At the Free tier, the AWS assistant processes requests in US East (N. Virginia).
 + At the Pro tier, the AWS assistant processes requests in US East (N. Virginia) by default. You can choose to process requests in Europe (Frankfurt) instead.
 
