@@ -94,7 +94,9 @@ For more information about cluster maintenance, see the following documentation:
 + [Modifying a cluster](modify-cluster.md)
 
 ### Choosing cluster maintenance tracks
-<a name="rs-mgmt-maintenance-tracks"></a><a name="rs-maintenance-tracks"></a>
+<a name="rs-mgmt-maintenance-tracks"></a>
+
+<a name="rs-maintenance-tracks"></a>
 
 When Amazon Redshift releases a new cluster version, your cluster is updated during its maintenance window. You can control whether your cluster is updated to the most recent release or to the previous release. 
 

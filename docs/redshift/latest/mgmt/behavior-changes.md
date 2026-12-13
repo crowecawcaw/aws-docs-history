@@ -12,6 +12,7 @@ As Amazon Redshift continues to evolve and improve, certain changes in behavior 
 The following describes upcoming behavior changes.
 
 **Topics**
++ [Changes to Text and CSV external table scan behavior starting with Patch 208](#text-csv-scan-changes-patch208)
 + [Enhancements to Amazon Redshift materialized views (MVs) starting with patch release P206](#mv-enhancements-patch206)
 + [Amazon Redshift copies the most recent existing snapshot when cross-region snapshot copy is enabled after October 30, 2026](#crc-autocopy-existing-backup)
 + [SUPER data type supports larger individual strings starting with Patch 206](#super-large-strings-patch206)
@@ -25,6 +26,94 @@ The following describes upcoming behavior changes.
 + [Amazon Redshift won’t support functions that access consumer information through datasharing after February 16, 2026](#datasharing-feb2026)
 + [Minimum Transport Layer Security (TLS) version changes effective starting October 31, 2026](#tls-changes-oct2026)
 + [Amazon Redshift won’t support the creation of new scalar Python UDFs after October 30, 2025](#python-udf-oct2025)
+
+### Changes to Text and CSV external table scan behavior starting with Patch 208
+<a name="text-csv-scan-changes-patch208"></a>
+
+Starting with [Amazon Redshift patch 208](https://docs.aws.amazon.com/redshift/latest/mgmt/cluster-versions.html), Amazon Redshift begins rolling out changes to eligible Text and OpenCSV external-table scans on Serverless workgroups and RG provisioned clusters. When these changes apply, field-conversion and parsing results follow the behaviors described below. Unless otherwise noted, the changes apply to both Text and OpenCSV external tables. The changes to OpenCSV field and record handling align with OpenCSV format standards. If you experience unexpected results, contact [AWS Support](https://console.aws.amazon.com/support/home#/case/create).
+
+#### 1. Additional field values and formats are supported
+<a name="text-csv-additional-values-patch208"></a>
+
+**Additional Boolean values are accepted.**
+
+Text and OpenCSV fields mapped to a `BOOLEAN` column now also recognize `1/y/yes` as `true` and `0/n/no` as `false`. Previously, only `t/true` and `f/false` were recognized. For example, `yes` and `0` now return `TRUE` and `FALSE`, respectively, instead of `NULL`.
+
+**Additional DATE and TIMESTAMP formats and ranges are accepted.**
+
+Text and OpenCSV fields mapped to `DATE` or `TIMESTAMP` columns now accept additional [automatically recognized date and time formats](https://docs.aws.amazon.com/redshift/latest/dg/automatic-recognition.html). Values with years greater than 32767 are also accepted when they are within the [supported range](https://docs.aws.amazon.com/redshift/latest/dg/r_Datetime_types.html) of the data type. Previously, the scan returned `NULL` for fields using these additional formats and for valid values with years greater than 32767. For example, `Dec 25 2017` in a `DATE` column now returns `2017-12-25` instead of `NULL`.
+
+#### 2. Data conversion and error handling changes
+<a name="text-csv-conversion-error-patch208"></a>
+
+**TIMESTAMP values without a date now return NULL.**
+
+A time without a date in a Text or OpenCSV field mapped to `TIMESTAMP` previously returned an incorrect timestamp. For example, `12:30:45` now returns `NULL` instead of a full `TIMESTAMP` value with year `36040`.
+
+**Out-of-range integer and floating-point values return an error.**
+
+Previously, the scan returned the minimum or maximum supported value, `NULL`, or infinity, depending on the file format and column type. Decimal columns are unchanged. For example, `40000` in a `SMALLINT` column and `1e400` in a `DOUBLE PRECISION` column now results in the query failing with an `Overflow` or `Numeric value ... out of range` error, depending on the column type.
+
+#### 3. Returned field and row values changes
+<a name="text-csv-field-row-values-patch208"></a>
+
+**Missing trailing string fields return NULL.**
+
+When a Text or OpenCSV row has fewer fields than the target table, all missing trailing string fields now return `NULL`. Previously, only the first missing field returned `NULL`, while subsequent missing fields returned empty strings (`''`). For example, scanning the row `'abc'` into a four-column `VARCHAR` table now returns `('abc', NULL, NULL, NULL)` instead of `('abc', NULL, '', '')`.
+
+**OpenCSV character fields preserve leading whitespace in field values.**
+
+Previously, leading spaces were removed. For example, a `VARCHAR` field containing `' hello'` now returns `' hello'` instead of `'hello'`. The existing behavior for external tables that use the Text file format is unchanged.
+
+**Empty unquoted OpenCSV string fields return an empty string.**
+
+This change applies only to unquoted interior or trailing fields mapped to character columns. Unquoted empty fields mapped to non-character columns continue to return `NULL`. For example, with four `VARCHAR` columns, the row `a,,c,` now returns empty strings for the second and fourth fields instead of `NULL`. To return `NULL` for empty character fields, set the `serialization.null.format` table property to an empty string. The existing behavior for external tables that use the Text file format is unchanged.
+
+#### 4. Quote, escape, and line-ending behavior changes
+<a name="text-csv-quote-escape-patch208"></a>
+
+**A dangling Text escape at the end of a file is preserved.**
+
+For Text tables that use `escape.delim`, an escape character that is the file's final byte is treated as literal data. Previously, the final escape character was removed. For example, a file ending in `a\` now returns `a\` instead of `a`.
+
+**Doubled quotes return one literal quote.**
+
+In an OpenCSV field, each doubled quote (`""`) now returns one literal quote (`"`), including at field boundaries. Previously, some interior doubled quotes were returned as two quotes, while doubled quotes at field boundaries were removed. For example, `"a""b"` now returns `a"b` instead of `a""b`, and `"""hello"""` now returns `"hello"` instead of `hello`.
+
+**Unmatched quotes return NULL for the remaining fields.**
+
+For OpenCSV tables, if the `wholeFile` SerDe property isn't set to `true`, an unescaped quote that remains unmatched at the end of a physical record causes that field and every subsequent field to return `NULL`. Earlier fields are preserved, and parsing resumes after the record terminator. When `wholeFile` is set to `true`, an open quote can span physical lines. For example, `a,b"c,d` now returns `('a', NULL, NULL)`. Previously, the unmatched field consumed the following delimiter and returned `('a', 'b"c,d', NULL)`.
+
+**A dangling escape in an unquoted OpenCSV field is removed.**
+
+For OpenCSV tables configured with an escape character, a trailing escape character in an unquoted field is removed, and the preceding data is returned. Inside an unclosed quoted field, that field and all subsequent fields return `NULL`. For example, an unquoted field containing `a\` now returns `a` instead of `NULL`.
+
+**OpenCSV line terminators end the record after an escape character.**
+
+CR, LF, or CRLF immediately following an escape character now ends the physical record. For example, if one line contains `a\` and the next contains `b,c`, a two-column table returns `(a, NULL)` and `(b, c)`.
+
+#### 5. External table property precedence and validation changes
+<a name="text-csv-property-precedence-patch208"></a>
+
+**`line.delim="0"` uses CR, LF, and CRLF as record terminators.**
+
+Previously, the scan failed when this property resolved to the NUL byte. NUL is now ignored and the standard record terminators are used. This change applies to Text and OpenCSV tables.
+
+**Conflicting delimiter, quote, and escape properties cause an error.**
+
+Text and OpenCSV Table scans now fail with an error if the same character is configured for conflicting delimiter, quote, or escape roles. For example, an OpenCSV table can no longer use `,` for both `separatorChar` and `quoteChar`.
+
+**OpenCSV tables use one escape property.**
+
+Previously, both properties were processed when both were configured. Now, a nonempty `escapeChar` takes precedence over `escape.delim`. If `escapeChar` is not configured or is empty, `escape.delim` is used. If neither property is configured, backslash (`\`) is used as the default escape character. Setting `escapeChar` to `0` disables escaping and still takes precedence over `escape.delim`. For example, if `escapeChar` is backslash and `escape.delim` is `~`, only backslash is used.
+
+**Text tables use serialization.format when field.delim is empty or not set.**
+
+A nonempty `field.delim` takes precedence. Previously, the default Ctrl-A (`0x01`) delimiter was used instead of `serialization.format`. These properties don't apply to OpenCSV tables. For example, with `serialization.format="|"` and no `field.delim`, the Text row `a|b` now returns `a` and `b` as separate fields instead of returning `a|b` as one field.
+
+**Recommended action**
+
+The Text and OpenCSV changes are rolling out with Amazon Redshift patch 208. Before querying Text or OpenCSV external tables on patch 208 or later, review the behavior changes, verify your external-table properties, and test affected queries and downstream applications. If you experience unexpected results, contact [AWS Support](https://console.aws.amazon.com/support/home#/case/create).
 
 ### Enhancements to Amazon Redshift materialized views (MVs) starting with patch release P206
 <a name="mv-enhancements-patch206"></a>

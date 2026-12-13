@@ -205,7 +205,9 @@ If you use an identity provider for authentication, specify the name of a creden
 + Okta
 + Microsoft Azure AD
 
-  For the steps to set up Microsoft Azure AD as an identity provider, see [Setting up JDBC or ODBC single sign-on authentication](setup-azure-ad-identity-provider.md). <a name="to-configure-a-jdbc-connection"></a>
+  For the steps to set up Microsoft Azure AD as an identity provider, see [Setting up JDBC or ODBC single sign-on authentication](setup-azure-ad-identity-provider.md). 
+
+<a name="to-configure-a-jdbc-connection"></a>
 
 **To configure a JDBC connection to use IAM credentials**
 
@@ -243,7 +245,9 @@ If you use an identity provider for authentication, specify the name of a creden
 
    ```
    jdbc:redshift:iam://examplecluster:us-west-2/dev?plugin_name=com.amazon.redshift.plugin.AzureCredentialsProvider&UID=user&PWD=password&idp_tenant=my_tenant&client_secret=my_secret&client_id=my_id
-   ```<a name="to-configure-an-odbc-connection"></a>
+   ```
+
+<a name="to-configure-an-odbc-connection"></a>
 
 **To configure an ODBC connection to use IAM credentials**
 

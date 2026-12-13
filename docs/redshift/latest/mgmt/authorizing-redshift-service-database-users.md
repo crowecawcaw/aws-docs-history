@@ -6,7 +6,9 @@
 
 By default, IAM roles that are available to an Amazon Redshift cluster are available to all users on that cluster. You can choose to restrict IAM roles to specific Amazon Redshift database users on specific clusters or to specific regions. 
 
-To permit only specific database users to use an IAM role, take the following steps.<a name="identify-db-users-for-iam-role"></a>
+To permit only specific database users to use an IAM role, take the following steps.
+
+<a name="identify-db-users-for-iam-role"></a>
 
 **To identify specific database users with access to an IAM role**
 

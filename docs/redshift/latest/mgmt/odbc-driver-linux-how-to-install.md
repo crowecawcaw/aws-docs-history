@@ -8,7 +8,9 @@ Use the steps in this section to download and install the Amazon Redshift ODBC d
 + `/opt/amazon/redshiftodbc/lib/64` (for the 64-bit driver)
 + `/opt/amazon/redshiftodbc/ErrorMessages`
 + `/opt/amazon/redshiftodbc/Setup`
-+  `/opt/amazon/redshiftodbc/lib/32` (for the 32-bit driver)<a name="rs-mgmt-install-odbc-drivers-linux"></a>
++  `/opt/amazon/redshiftodbc/lib/32` (for the 32-bit driver)
+
+<a name="rs-mgmt-install-odbc-drivers-linux"></a>
 
 **To install the Amazon Redshift ODBC driver**
 

@@ -56,7 +56,7 @@ The following table shows the fields of an asset of type `amazon.redshift::Datab
 - **`catalog::Database`**
   - **Field:** databaseType
   - **Type:** String
-  - **Description:** The coarse, source-agnostic database classification.<br />Valid values:+  `Managed` 
+  - **Description:** The coarse, source-agnostic database classification.<br />Valid values:<br />+  `Managed` 
 
 - **`catalog::RelatedTo`**
   - **Field:** belongsTo
@@ -99,7 +99,7 @@ The following table shows the fields of an asset of type `amazon.redshift::Schem
 - **`amazon.redshift::RedshiftSchema`**
   - **Field:** schemaType
   - **Type:** String
-  - **Description:** Whether the schema's objects are stored by Amazon Redshift, resolved from an external metastore, or consumed from a datashare.<br />Valid values:+  `Local` – The schema's objects are stored by Amazon Redshift. 
+  - **Description:** Whether the schema's objects are stored by Amazon Redshift, resolved from an external metastore, or consumed from a datashare.<br />Valid values:<br />+  `Local` – The schema's objects are stored by Amazon Redshift. 
 
 
 
@@ -129,13 +129,13 @@ The following table shows the fields of an asset of type `amazon.redshift::Relat
   - **Field:** ownerId / **Type:** Integer / **Description:** The internal identifier (usesysid) of the database user that owns this object.
 
 - **`amazon.redshift::RedshiftRelation`**
-  - **Field:** relationType / **Type:** String / **Description:** The kind of relation: a table, a view, a late-binding view, or a materialized view.<br />Valid values:+  `Table` – The relation is a table. <br />+  `View` – The relation is an ordinary view. <br />+  `LateBindingView` – The relation is a late-binding view, whose column shape is resolved after the view is created. <br />+  `MaterializedView` – The relation is a materialized view. 
+  - **Field:** relationType / **Type:** String / **Description:** The kind of relation: a table, a view, a late-binding view, or a materialized view.<br />Valid values:<br />+  `Table` – The relation is a table. <br />+  `View` – The relation is an ordinary view. <br />+  `LateBindingView` – The relation is a late-binding view, whose column shape is resolved after the view is created. <br />+  `MaterializedView` – The relation is a materialized view. 
   - **Field:** columnCount / **Type:** Integer / **Description:** The number of columns in the relation.
   - **Field:** databaseOid / **Type:** Integer / **Description:** The catalog OID of the Amazon Redshift database that contains this relation.
   - **Field:** schemaOid / **Type:** Integer / **Description:** The catalog OID of the Amazon Redshift schema that contains this relation.
-  - **Field:** distributionStyle / **Type:** String / **Description:** The style by which the relation's stored rows are distributed across compute slices. Absent on a relation with no backing storage, such as a view.<br />Valid values:+  `Even` – Rows are distributed evenly across the compute slices. <br />+  `Key` – Rows are distributed by the hash of a declared distribution key. <br />+  `All` – A full copy of the relation is stored on every compute node. <br />+  `Auto` – Amazon Redshift manages the distribution style automatically and has not yet chosen one. <br />+  `None` – Rows are not distributed across compute slices. <br />+  `AutoAll` – Amazon Redshift manages the distribution style automatically and has chosen to store a full copy of the relation on every compute node. <br />+  `AutoEven` – Amazon Redshift manages the distribution style automatically and has chosen to distribute rows evenly across the compute slices. <br />+  `AutoKey` – Amazon Redshift manages the distribution style automatically and has chosen to distribute rows by the hash of a distribution key. 
+  - **Field:** distributionStyle / **Type:** String / **Description:** The style by which the relation's stored rows are distributed across compute slices. Absent on a relation with no backing storage, such as a view.<br />Valid values:<br />+  `Even` – Rows are distributed evenly across the compute slices. <br />+  `Key` – Rows are distributed by the hash of a declared distribution key. <br />+  `All` – A full copy of the relation is stored on every compute node. <br />+  `Auto` – Amazon Redshift manages the distribution style automatically and has not yet chosen one. <br />+  `None` – Rows are not distributed across compute slices. <br />+  `AutoAll` – Amazon Redshift manages the distribution style automatically and has chosen to store a full copy of the relation on every compute node. <br />+  `AutoEven` – Amazon Redshift manages the distribution style automatically and has chosen to distribute rows evenly across the compute slices. <br />+  `AutoKey` – Amazon Redshift manages the distribution style automatically and has chosen to distribute rows by the hash of a distribution key. 
   - **Field:** sortKeys / **Type:** Array of strings / **Description:** The names of the columns comprising the relation's sort key, in sort-key order. Absent on a relation with no backing storage, such as a view.
-  - **Field:** sortKeyStyle / **Type:** String / **Description:** How the sort key is organized. Absent on a relation with no sort key or no backing storage.<br />Valid values:+  `Auto` – Amazon Redshift manages the sort key automatically. <br />+  `Compound` – The sort key is compound: rows are sorted by the key columns in the order the key declares them. <br />+  `Interleaved` – The sort key is interleaved: each key column carries equal weight. 
+  - **Field:** sortKeyStyle / **Type:** String / **Description:** How the sort key is organized. Absent on a relation with no sort key or no backing storage.<br />Valid values:<br />+  `Auto` – Amazon Redshift manages the sort key automatically. <br />+  `Compound` – The sort key is compound: rows are sorted by the key columns in the order the key declares them. <br />+  `Interleaved` – The sort key is interleaved: each key column carries equal weight. 
 
 
 

@@ -7,7 +7,9 @@
 Use the steps in this section to download and install the Amazon Redshift ODBC driver on a supported version of macOS. The installation process installs the driver files in the following directories: 
 + `/opt/amazon/redshift/lib/universal`
 + `/opt/amazon/redshift/ErrorMessages`
-+ `/opt/amazon/redshift/Setup`<a name="rs-mgmt-install-odbc-drivers-mac"></a>
++ `/opt/amazon/redshift/Setup`
+
+<a name="rs-mgmt-install-odbc-drivers-mac"></a>
 
 **To install the Amazon Redshift ODBC driver on macOS**
 

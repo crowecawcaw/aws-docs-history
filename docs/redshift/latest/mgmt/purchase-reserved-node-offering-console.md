@@ -26,7 +26,9 @@ To upgrade a reserved node, use the AWS CLI.
 You can't convert all node types to reserved nodes, and it's also possible that an existing reserved node isn't available for renewal. This might be because the node type is discontinued. Contact customer support to renew a discontinued node type.
 
 ------
-#### [ AWS CLI ]<a name="upgrade-reserved-nodes-cli"></a>
+#### [ AWS CLI ]
+
+<a name="upgrade-reserved-nodes-cli"></a>
 
 **To upgrade a reserved node reservation with the AWS CLI**
 

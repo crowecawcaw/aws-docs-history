@@ -61,6 +61,8 @@ Critical updates that affect Amazon Redshift behavior are introduced as Amazon R
 <a name="cluster-version-207"></a>
 
 Cluster versions in this patch:
++ 1.0.608197 – **CURRENT Track** Amazon Redshift provisioned cluster version and Amazon Redshift Serverless workgroup version – Released December 7, 2026
++ 1.0.608249 – **CURRENT Track** Amazon Redshift provisioned cluster version and Amazon Redshift Serverless workgroup version – Released December 7, 2026
 + 1.0.567997 – **CURRENT Track** Amazon Redshift provisioned cluster version and Amazon Redshift Serverless workgroup version – Released November 17, 2026
 + 1.0.567987 – **CURRENT Track** Amazon Redshift provisioned cluster version and Amazon Redshift Serverless workgroup version – Released November 17, 2026
 + 1.0.539508 – **CURRENT Track** Amazon Redshift provisioned cluster version and Amazon Redshift Serverless workgroup version – Released November 10, 2026
@@ -90,7 +92,9 @@ Cluster versions in this patch:
 <a name="cluster-version-206"></a>
 
 Cluster versions in this patch:
-+ 1.0.563144 – **TRAILING Track** Amazon Redshift provisioned cluster version and Amazon Redshift Serverless workgroup version – Released November 17, 2026
++ 1.0.585772 – **TRAILING Track** Amazon Redshift provisioned cluster version and Amazon Redshift Serverless workgroup version – Released December 4, 2026
+
+  1.0.563144 – **TRAILING Track** Amazon Redshift provisioned cluster version and Amazon Redshift Serverless workgroup version – Released November 17, 2026
 
   1.0.563144 – **CURRENT Track** Amazon Redshift provisioned cluster version and Amazon Redshift Serverless workgroup version – Released November 17, 2026
 

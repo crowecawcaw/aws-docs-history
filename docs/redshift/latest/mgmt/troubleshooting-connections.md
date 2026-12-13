@@ -158,7 +158,9 @@ You experience an issue with queries completing, where the queries appear to be 
 ### Configuring the MTU of an instance
 <a name="set-mtu"></a>
 
-In some cases, your cluster might use the EC2-Classic platform or you can't allow the custom ICMP rule for inbound traffic. In these cases, we recommend that you adjust the MTU to 1500 on the network interface (NIC) of the EC2 instances you connect to your Amazon Redshift cluster from. This adjustment disables TCP/IP jumbo frames to ensure that connections consistently use the same packet size. However, this option reduces your maximum network throughput for the instance entirely, not just for connections to Amazon Redshift. For more information, see the following procedures. <a name="set-mtu-win-os"></a>
+In some cases, your cluster might use the EC2-Classic platform or you can't allow the custom ICMP rule for inbound traffic. In these cases, we recommend that you adjust the MTU to 1500 on the network interface (NIC) of the EC2 instances you connect to your Amazon Redshift cluster from. This adjustment disables TCP/IP jumbo frames to ensure that connections consistently use the same packet size. However, this option reduces your maximum network throughput for the instance entirely, not just for connections to Amazon Redshift. For more information, see the following procedures. 
+
+<a name="set-mtu-win-os"></a>
 
 **To set MTU on a Microsoft Windows operating system**
 
@@ -178,7 +180,9 @@ If your client runs in a Microsoft Windows operating system, you can review and 
    netsh interface ipv4 set subinterface "Ethernet" mtu=1500 store=persistent
    ```
 
-   After you set this value, restart your computer for the changes to take effect.<a name="set-mtu-linux-os"></a>
+   After you set this value, restart your computer for the changes to take effect.
+
+<a name="set-mtu-linux-os"></a>
 
 **To set MTU on a Linux operating system**
 
@@ -196,7 +200,9 @@ If your client runs in a Microsoft Windows operating system, you can review and 
 
    ```
    $ sudo ip link set dev eth0 mtu 1500
-   ```<a name="set-mtu-mac-os"></a>
+   ```
+
+<a name="set-mtu-mac-os"></a>
 
 **To set MTU on a Mac operating system**
 + Follow instructions on the macOS support site about `How to change the MTU for troubleshooting purposes`. For more information, search the [support site. ](https://support.apple.com) 
