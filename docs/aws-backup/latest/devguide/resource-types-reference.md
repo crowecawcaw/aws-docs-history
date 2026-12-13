@@ -1,13 +1,13 @@
 
 
-# Resource types reference
+# Supported resource types reference
 
 When you register a resource provider, AWS Backup discovers the resource targets beneath it and assigns each a standard AWS ARN. This section lists the provider-to-target pairs supported and the resource type identifiers and ARN formats you use in IAM policies, backup plans, and API calls.
 
 ## Resource providers and resource targets
 <a name="resource-types-provider-target"></a>
 
-The following table shows each resource provider you register and the resource that AWS Backup discovers and protects beneath it (the resource target).
+The following table shows each resource provider you register and the resource that AWS Backup helps protect beneath it (the resource target).
 
 
 | Workload | Resource provider (what you register) | Resource target (what gets backed up) | 
@@ -27,11 +27,11 @@ Each protected resource type has an identifier that you use in backup plans and 
 
 | Resource type | Resource provider types | Resource target type | 
 | --- | --- | --- | 
-| VMware virtual machines | VMWARE\_VCENTER, VMWARE\_ESXI | VMWARE\_VM | 
-| NAS file shares | NAS\_SHARE | NAS\_FILESYSTEM | 
-| SQL Server databases | MSSQL\_SERVER | MSSQL\_DATABASE | 
-| Oracle databases | ORACLEDB\_SERVER, ORACLEDB\_CLUSTER | ORACLEDB\_DATABASE | 
-| Linux and Windows servers | SERVER\_HOST | SERVER\_FILESYSTEM | 
+| VMware virtual machines | `VMWARE_VCENTER`, `VMWARE_ESXI` | `VMWARE_VM` | 
+| NAS file shares | `NAS_SHARE` | `NAS_FILESYSTEM` | 
+| SQL Server databases | `MSSQL_SERVER` | `MSSQL_DATABASE` | 
+| Oracle databases | `ORACLEDB_SERVER`, `ORACLEDB_CLUSTER` | `ORACLEDB_DATABASE` | 
+| Linux and Windows servers | `SERVER_HOST` | `SERVER_FILESYSTEM` | 
 
 Resource provider ARNs use the format `arn:aws:backup-external:region:account-id:resource-provider:type/id`. Resource target ARNs use the format `arn:aws:backup-external:region:account-id:resource-target:type/id`.
 

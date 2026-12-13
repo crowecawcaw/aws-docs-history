@@ -11,8 +11,8 @@ You start every restore with the standard AWS Backup `StartRestoreJob` operation
 Restores are non-destructive by default. AWS Backup doesn't overwrite existing data at the destination. How a conflict is handled depends on the resource type, as described in the following topics. You can stop a restore job before it completes, but the stop is best-effort.
 
 **Topics**
-+ [VMware virtual machine restore](restore-onprem-vmware.md)
-+ [NAS file share restore](restore-onprem-nas.md)
-+ [SQL Server database restore](restore-onprem-sqlserver.md)
-+ [Oracle database restore](restore-onprem-oracle.md)
-+ [Linux and Windows server restore](restore-onprem-servers.md)
++ [Restoring on-premises VMware virtual machines](restore-onprem-vmware.md)
++ [Restoring on-premises NAS file shares](restore-onprem-nas.md)
++ [Restoring on-premises SQL Server databases](restore-onprem-sqlserver.md)
++ [Restoring on-premises Oracle databases](restore-onprem-oracle.md)
++ [Restoring on-premises Linux and Windows servers](restore-onprem-servers.md)

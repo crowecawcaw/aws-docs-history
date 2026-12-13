@@ -35,7 +35,7 @@ See [Assigning resources](assigning-resources.md) for information on choosing wh
 ## Working with on-premises and self-managed resources
 <a name="working-with-onprem"></a>
 
-AWS Backup protects VMware virtual machines, NAS file shares, SQL Server and Oracle databases, and Linux and Windows server resources that run in your data center or that you manage yourself on Amazon EC2. You protect them through a backup appliance. To learn more, see [On-premises and self-managed resources](backup-onprem.md).
+AWS Backup protects VMware virtual machines, NAS file shares, SQL Server and Oracle databases, and Linux and Windows server resources that run in your data center or that you manage yourself on Amazon EC2. You protect them through a backup appliance. To learn more, see [Using AWS Backup for on-premises and self-managed resources](backup-onprem.md).
 
 ## Working with Amazon S3 data
 <a name="working-with-s3"></a>

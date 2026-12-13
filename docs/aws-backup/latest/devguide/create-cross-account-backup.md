@@ -87,7 +87,9 @@ Amazon EC2 offers [EC2 Allowed AMIs](https://docs.aws.amazon.com/AWSEC2/latest/U
 ## Scheduling cross-account backup
 <a name="scheduled-cab"></a>
 
-You can use a scheduled backup plan to copy backups across AWS accounts.<a name="copy-with-backup-plan"></a>
+You can use a scheduled backup plan to copy backups across AWS accounts.
+
+<a name="copy-with-backup-plan"></a>
 
 **To copy a backup using a scheduled backup plan**
 

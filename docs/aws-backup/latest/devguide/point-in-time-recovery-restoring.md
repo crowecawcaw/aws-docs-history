@@ -13,6 +13,6 @@
 
 1. For Amazon RDS see [ Use the AWS Backup API, CLI, or SDK to restore Amazon RDS recovery points](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-rds.html).
 
-1. For SQL Server database resources, see [SQL Server database restore](restore-onprem-sqlserver.md).
+1. For SQL Server database resources, see [Restoring on-premises SQL Server databases](restore-onprem-sqlserver.md).
 
-1. For Oracle database resources, see [Oracle database restore](restore-onprem-oracle.md).
+1. For Oracle database resources, see [Restoring on-premises Oracle databases](restore-onprem-oracle.md).

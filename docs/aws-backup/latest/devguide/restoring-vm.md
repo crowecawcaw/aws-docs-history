@@ -38,7 +38,9 @@ If you need to restore a virtual machine that no longer has a connection with Ba
 **Options**
 + [Restore to VMware](#restore-vm-vmware)
 + [Restore to an Amazon EBS volume](#restore-vm-ebs)
-+ [Restore to an Amazon EC2 instance](#restore-vm-ec2)<a name="restore-vm-vmware"></a>
++ [Restore to an Amazon EC2 instance](#restore-vm-ec2)
+
+<a name="restore-vm-vmware"></a>
 
 **To restore a virtual machine to VMware, VMware Cloud on AWS, and VMware Cloud on AWS Outposts**
 
@@ -81,7 +83,9 @@ If role manager is enabled in your account, AWS Backup selects the default servi
 1. *Optional*: Check when your restore job has the status `Completed`. In the left navigation menu, choose **Jobs**.
 
 **Note**  
-Restoring to an Amazon EBS volume is a data-level (disk) restore. AWS Backup writes the selected disk's contents to a new Amazon EBS volume, but it does not perform the guest operating system conversion required to boot on Amazon EC2. An Amazon EBS volume restored from a VM recovery point is not bootable and cannot be used on its own to launch a working Amazon EC2 instance. To restore a virtual machine as a bootable Amazon EC2 instance, use the procedure to restore to an Amazon EC2 instance instead, which performs a full restore and prepares the instance to boot on Amazon EC2. Use a restore to Amazon EBS when you need to access or recover data from individual disks.<a name="restore-vm-ebs"></a>
+Restoring to an Amazon EBS volume is a data-level (disk) restore. AWS Backup writes the selected disk's contents to a new Amazon EBS volume, but it does not perform the guest operating system conversion required to boot on Amazon EC2. An Amazon EBS volume restored from a VM recovery point is not bootable and cannot be used on its own to launch a working Amazon EC2 instance. To restore a virtual machine as a bootable Amazon EC2 instance, use the procedure to restore to an Amazon EC2 instance instead, which performs a full restore and prepares the instance to boot on Amazon EC2. Use a restore to Amazon EBS when you need to access or recover data from individual disks.
+
+<a name="restore-vm-ebs"></a>
 
 **To restore a virtual machine to an Amazon EBS volume**
 
@@ -115,7 +119,9 @@ If role manager is enabled in your account, AWS Backup selects the default servi
 
 1. *Optional*: Check when your restore job has the status `Completed`. In the left navigation menu, choose **Jobs**.
 
-1. *Optional*: Visit [How do I use LVM to create a logical volume on an Amazon EBS volume's partition?](https://repost.aws/knowledge-center/create-lv-on-ebs-partition) to learn more on how to mount managed volumes and access data on the restored Amazon EBS volume.<a name="restore-vm-ec2"></a>
+1. *Optional*: Visit [How do I use LVM to create a logical volume on an Amazon EBS volume's partition?](https://repost.aws/knowledge-center/create-lv-on-ebs-partition) to learn more on how to mount managed volumes and access data on the restored Amazon EBS volume.
+
+<a name="restore-vm-ec2"></a>
 
 **To restore a virtual machine to an Amazon EC2 instance**
 

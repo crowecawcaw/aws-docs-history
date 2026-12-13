@@ -1,15 +1,15 @@
 
 
-# Delete an appliance
+# Deleting a backup appliance
 
 Deleting an appliance removes it from AWS Backup. Follow the steps in order, and then clean up the resources in your environment.
 
-## Steps to delete an appliance
+## Deleting an appliance
 <a name="appliance-delete-preconditions"></a>
 
 You can't delete an appliance while a software update is in progress or while one of its nodes is being deleted.
 
-**To delete an appliance**
+**To delete appliances**
 
 1. Copy the local recovery points that you want to keep to a cloud vault.
 
@@ -21,16 +21,19 @@ You can't delete an appliance while a software update is in progress or while on
 
 1. Delete the appliance. On the appliance details page in the AWS Backup console, choose **Delete appliance**, type **delete**, and then choose **Delete**. Or call `DeleteAppliance`.
 
-1. Wait until the management status is `DELETED`, and then remove the VMs or instances and their disks. See [Clean up your environment](#appliance-delete-cleanup).
+1. Wait until the management status is `DELETED`, and then remove the VMs or instances and their disks. See [Cleaning up your environment](#appliance-delete-cleanup).
 
-## If the deletion fails or the appliance is disconnected
+## Forcing deletion of an appliance
 <a name="appliance-delete-force"></a>
 
 If a deletion fails, the management status changes to `DELETE_FAILED`, and you can't run or change the appliance. If the appliance's nodes are running and reachable, retry the deletion.
 
 If the appliance is `DISCONNECTED` or `DELETE_FAILED` and its nodes can't be reached, force delete it.
 
-**To force delete an appliance**
+**Warning**  
+Force delete removes the appliance from AWS Backup right away, without contacting its nodes and without checking for a local vault. It can't be undone. You lose any recovery points that exist only in the local vault. Within a few minutes, AWS Backup marks them `EXPIRED`, and you can't restore them.
+
+**To force delete appliances (console)**
 
 1. On the appliance details page in the AWS Backup console, choose **Delete appliance**.
 
@@ -38,18 +41,19 @@ If the appliance is `DISCONNECTED` or `DELETE_FAILED` and its nodes can't be rea
 
 1. Turn on **Force delete appliance**. This option applies only to appliances with a management status of Disconnected or Delete failed.
 
-1. Select the acknowledgement that force delete deletes the appliance and its contents, and can affect related resources.
+1. Select the acknowledgment that force delete deletes the appliance and its contents, and can affect related resources.
 
 1. Choose **Delete**.
 
-With the API, call `DeleteAppliance` with `Force` set to `true`.
+**To force delete appliances (API)**
++ With the API, call `DeleteAppliance` with `Force` set to `true`.
 
-Force delete removes the appliance from AWS Backup right away, without contacting its nodes and without checking for a local vault. It can't be undone. Recovery points that exist only in the local vault are lost: within a few minutes, they're marked `EXPIRED` and can't be restored. After a force delete, do the following:
+After a force delete, do the following:
 + Delete the expired recovery points and the local vault.
 + Migrate or delete the appliance's resource providers.
-+ Remove the VMs or instances yourself. Force delete doesn't remove the software from them. See [Clean up your environment](#appliance-delete-cleanup).
++ Remove the VMs or instances yourself. Force delete doesn't remove the software from them. See [Cleaning up your environment](#appliance-delete-cleanup).
 
-## Clean up your environment
+## Cleaning up your environment
 <a name="appliance-delete-cleanup"></a>
 
 After AWS deletes the appliance, remove the underlying VMs (on-premises) or Amazon EC2 instances and their disks (in-cloud) from your environment.

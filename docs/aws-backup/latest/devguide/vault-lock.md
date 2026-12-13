@@ -10,6 +10,8 @@ AWS Backup Vault Lock is available at no additional charge. Standard AWS Backup 
 AWS Backup Vault Lock is an optional feature of a backup vault, which can be helpful in giving you additional security and control over your backup vaults. When a lock is active in Compliance mode and the grace time is over, the vault configuration cannot be altered or deleted by a customer, account/data owner, or AWS as long as it contains recovery points. Each vault can have one vault lock in place.
 
 AWS Backup ensures that your backups are available for you until they reach the expiration of their backup lifecycle retention periods. These retention periods are defined when each backup is created and are independent of the vault lock minimum and maximum retention settings. If any user (including the root user) attempts to delete a backup or change the lifecycle properties in a locked vault, AWS Backup will deny the operation.
+
+If a recovery point reaches the end of its retention period but AWS Backup can't delete it, AWS Backup marks the recovery point as `EXPIRED`. If you have permission to call `backup:DeleteRecoveryPoint`, you can delete an `EXPIRED` recovery point, even in a locked vault. Before deleting it, AWS Backup verifies that the recovery point is `EXPIRED` and that its configured retention period has ended. For more information, see [Backup deletion](deleting-backups.md).
 + Vaults locked in **governance mode** can have the lock removed by users with sufficient IAM permissions.
 + Vaults locked in **compliance mode** *cannot be deleted* once the cooling-off period ("**grace time**") expires if any recovery points are in the vault. During grace time, you can still remove the vault lock and change the lock configuration.
 

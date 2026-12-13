@@ -109,7 +109,7 @@ The **Top problematic reasons** widget shows the message code category to which 
 
 ### "CONCURRENT\_JOB"
 <a name="messagecode-concurrent-job"></a>
-+ "Backup job failed because there was a running job for the same resource."
++ "Backup job cannot start because another backup job for the same resource is already in progress."
 + "There are too many copy jobs running for resource."
 
 ### "FEATURE\_NOT\_ENABLED"

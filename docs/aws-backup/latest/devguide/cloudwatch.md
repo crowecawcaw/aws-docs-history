@@ -6,6 +6,7 @@
 + [CloudWatch Dashboard](#cloudwatch-dashboard)
 + [Metrics with CloudWatch](#monitoring-metrics-with-cloudwatch)
 + [Backup appliance metrics](#cloudwatch-appliance-metrics)
++ [Best-effort CloudWatch metrics delivery](#cloudwatch-best-effort-delivery)
 
 ## CloudWatch Dashboard
 <a name="cloudwatch-dashboard"></a>
@@ -98,7 +99,7 @@ AWS Backup publishes metrics for each backup appliance and its nodes to CloudWat
 
 An appliance that is disconnected or offline doesn't publish utilization metrics, and the most recent values become stale until it reconnects. Utilization metrics stop shortly after you delete an appliance.
 
-**Health metrics.** AWS Backup publishes the four health metrics together each time the health of an appliance or node changes. For what each health status means, see [Monitor appliance health](appliance-monitor.md). The metric for the current state is 1, and the other three are 0. To be notified of a problem, create an alarm on `HealthStatusCritical` or `HealthStatusWarning` greater than or equal to 1.
+**Health metrics.** AWS Backup publishes the four health metrics together each time the health of an appliance or node changes. For what each health status means, see [Monitoring backup appliance status and health](appliance-monitor.md). The metric for the current state is 1, and the other three are 0. To be notified of a problem, create an alarm on `HealthStatusCritical` or `HealthStatusWarning` greater than or equal to 1.
 
 
 | Metric | Dimension | Unit | Description | 
@@ -126,3 +127,10 @@ An appliance that is disconnected or offline doesn't publish utilization metrics
 | DataDiskUsage | NodeArn | Bytes | The data disk space in use on the node, in bytes. Compare it with the node's DataDiskCapacity to see how much storage is left on the node. | 
 | ReadIo | NodeArn | Count | The number of read I/O operations on the node's disks. | 
 | WriteIo | NodeArn | Count | The number of write I/O operations on the node's disks. | 
+
+## Best-effort CloudWatch metrics delivery
+<a name="cloudwatch-best-effort-delivery"></a>
+
+AWS Backup delivers CloudWatch metrics on a best-effort basis and does not guarantee their completeness or timeliness. The data point for a particular event might be delivered with a timestamp that is later than when the event was processed. A data point for a given period might be delayed before it is available through CloudWatch, or it might not be delivered at all. CloudWatch metrics give you a near-real-time view of your backup, copy, and restore activity. They are not intended to be a complete accounting of all jobs or recovery points.
+
+For a complete record of your jobs, use the [ListBackupJobs](https://docs.aws.amazon.com/aws-backup/latest/APIReference/API_ListBackupJobs.html), [ListCopyJobs](https://docs.aws.amazon.com/aws-backup/latest/APIReference/API_ListCopyJobs.html), and [ListRestoreJobs](https://docs.aws.amazon.com/aws-backup/latest/APIReference/API_ListRestoreJobs.html) APIs.

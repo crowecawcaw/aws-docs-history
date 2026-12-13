@@ -22,13 +22,11 @@ See [Encryption for a backup copy to a different account or AWS Region](encrypti
 <a name="cross-region-considerations"></a>
 
 **Amazon RDS**  
-AWS Backup does not pass the option group when performing a cross-Region copy. Instead, AWS Backup copies the default option group, even if you have configured a custom option group.
+When AWS Backup copies an Amazon RDS snapshot to another AWS Region, it doesn't copy the source option group or specify an option group in the destination Region. AWS Backup doesn't use an option group that exists in the destination Region, even one with the same name and options as the source option group.
 
-If your custom option group uses persistent options, the cross-Region copy job fails unless the destination Region has the same option group as the source Region. In this case, AWS Backup still copies the default option group.
+If the source snapshot's option group includes persistent or permanent options, such as Transparent Data Encryption (TDE) or the Oracle time zone option, the cross-Region copy job fails. The job fails with an error message such as "The snapshot requires a target option group with the following options: ...." Creating a matching option group in the destination Region doesn't prevent this failure. To copy these snapshots to another Region, use the Amazon RDS [CopyDBSnapshot](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CopyDBSnapshot.html) operation and specify an option group in the destination Region. For more information, see [Considerations for option groups](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_CopySnapshot.html#USER_CopySnapshot.Options) in the *Amazon RDS User Guide*.
 
-You can't copy an option group to a different AWS Region. You must manually create the same option group in the destination AWS Region before performing the cross-Region copy.
-
-If you attempt a cross-Region copy without a matching option group in the target Region, the copy job fails with an error message such as "The snapshot requires a target option group with the following options: ...."
+If the option group doesn't include persistent or permanent options, the copy job can complete, and the copy is stored as a recovery point in the destination backup vault. However, the copied snapshot isn't associated with an option group. To restore a DB instance with the same options as the source, create an option group with the same settings in the destination Region. Then specify it with the `OptionGroupName` restore metadata, or add it to the DB instance after the restore. For more information, see [Restore an RDS database](restoring-rds.md).
 
 ## Performing on-demand cross-Region backup
 <a name="on-demand-crb"></a>
@@ -63,7 +61,9 @@ Choose the IAM role that AWS Backup will use when creating the copy. The role mu
 ## Scheduling cross-Region backup
 <a name="scheduled-crb"></a>
 
-You can use a scheduled backup plan to copy backups across AWS Regions.<a name="copy-with-backup-plan"></a>
+You can use a scheduled backup plan to copy backups across AWS Regions.
+
+<a name="copy-with-backup-plan"></a>
 
 **To copy a backup using a scheduled backup plan**
 

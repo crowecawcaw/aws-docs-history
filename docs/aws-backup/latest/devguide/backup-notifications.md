@@ -626,7 +626,7 @@ To configure reports, use the `ReportsInS3` parameter of the [PutBackupVaultNoti
 
 ### Considerations
 <a name="backup-notifications-reports-s3-considerations"></a>
-+ Only local vaults support file-level error reports. For more information, see [Local vault](local-backup-vault.md).
++ Only local vaults support file-level error reports. For more information, see [Local vaults for backup appliances](local-backup-vault.md).
 + AWS Backup checks that the bucket owner is your account or in your organization when you configure reports, and again each time a report is delivered. If the account that owns the vault or the bucket leaves the organization, AWS Backup stops delivering reports.
 + `PutBackupVaultNotifications` still requires `SNSTopicArn` and `BackupVaultEvents`. Each call replaces the vault's notification configuration. To keep reports turned on, include `ReportsInS3` every time you call `PutBackupVaultNotifications` for the vault.
 
@@ -634,7 +634,7 @@ To configure reports, use the `ReportsInS3` parameter of the [PutBackupVaultNoti
 <a name="backup-notifications-reports-s3-permissions"></a>
 
 The appliance uploads reports with the appliance IAM role. For each report, AWS Backup limits the role's credentials to uploading that one report object to your bucket. Make sure that the following permissions are in place:
-+ The appliance role allows the upload. The `AWSBackupServiceRolePolicyForBackupAppliance` managed policy includes these permissions. If you use your own policy instead, allow `s3:PutObject`, `s3:AbortMultipartUpload`, and `s3:ListMultipartUploadParts` on the report objects. For more information, see [Create the appliance IAM role](appliance-deploy.md#appliance-deploy-iam-role).
++ The appliance role allows the upload. The `AWSBackupServiceRolePolicyForBackupAppliance` managed policy includes these permissions. If you use your own policy instead, allow `s3:PutObject`, `s3:AbortMultipartUpload`, and `s3:ListMultipartUploadParts` on the report objects. For more information, see [Creating the appliance IAM role](appliance-deploy.md#appliance-deploy-iam-role).
 + If the bucket is in a different account than the appliance role, the bucket policy allows the appliance role to upload objects to the report keys.
 + If the bucket uses default encryption with a customer managed AWS KMS key, the key policy allows the appliance role to use the key through Amazon S3 (`kms:GenerateDataKey` and `kms:Decrypt`).
 

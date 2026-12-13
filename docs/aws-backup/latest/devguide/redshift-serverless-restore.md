@@ -14,7 +14,7 @@ Redshift Serverless and AWS Backup support *interchangeable restore* for data wa
 | Type of snapshot | Manual | Manual | 
 | Information needed |  +  Source snapshot <br />+  Target namespace <br />+  Workgroup   |  +  Source snapshot <br />+  Source database <br />+  Source table name <br />+  Target database <br />+  New table name   | 
 | Restore target effect | Restores to an existing namespace through a destructive restore that overwrites existing data | Restores to a new table | 
-| Interchangeable restore? | Yes.+  Redshift Serverless backups can be restored to Amazon Redshift provisioned clusters. <br />+  Amazon Redshift provisioned backups can be restored to Redshift Serverless clusters.  | Not supported. | 
+| Interchangeable restore? | Yes.<br />+  Redshift Serverless backups can be restored to Amazon Redshift provisioned clusters. <br />+  Amazon Redshift provisioned backups can be restored to Redshift Serverless clusters.  | Not supported. | 
 
 For more information about configurations, see [Snapshots and recovery points](https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-snapshots-recovery-points.html) in the *Amazon Redshift Management Guide*.
 

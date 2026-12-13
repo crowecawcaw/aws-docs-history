@@ -203,7 +203,7 @@ The following are example events.
     "resourceArn": "arn:aws:service:us-west-2:1112233445566:resource-type/resource-id",
     "resourceType": "type",
     "state": "EXPIRED",
-    "statusMessage": "\"Backup job failed because there was a running job for the same resource.\"",
+    "statusMessage": "\"Backup job cannot start because another backup job for the same resource is already in progress.\"",
     "completionDate": "2020-07-29T13:02:15.234Z",
     "startBy": "2020-07-29T13:00:00Z",
     "percentDone": 0,
@@ -1252,22 +1252,22 @@ The following are example events.
 ```json
 {
   "version": "0",
-  "id": "a0fd85ed-6c8f-f0a4-9da0-d741d81f4a7e",
+  "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
   "detail-type": "Log Backup Pending",
   "source": "aws.backup",
   "account": "123456789012",
-  "time": "2026-11-19T04:53:23Z",
+  "time": "2026-01-01T00:00:00Z",
   "region": "us-east-1",
   "resources": [
-    "arn:aws:backup-external:us-east-1:123456789012:resource-target:oracledb-database/6afe7c288c762500f8d2ad4f7",
-    "arn:aws:backup:us-east-1:123456789012:recovery-point:change-log:oracledb-database/6afe80b3c9a201d6da40635a2"
+    "arn:aws:backup-external:us-east-1:123456789012:resource-target:oracledb-database/aaaaaaaaaaaaaaaaaaaaaaaaa",
+    "arn:aws:backup:us-east-1:123456789012:recovery-point:change-log:oracledb-database/aaaaaaaaaaaaaaaaaaaaaaaaa"
   ],
   "detail": {
-    "backupJobId": "67740078-C2A3-E0FD-75C1-E41ED5F5C926",
-    "backupVaultArn": "arn:aws:backup:us-east-1:123456789012:backup-vault:1775e2a4-28de-4f96-95a1-91f591f5827c",
-    "resourceArn": "arn:aws:backup-external:us-east-1:123456789012:resource-target:oracledb-database/6afe7c288c762500f8d2ad4f7",
+    "backupJobId": "AAAAAAAA-AAAA-AAAA-AAAA-AAAAAAAAAAAA",
+    "backupVaultArn": "arn:aws:backup:us-east-1:123456789012:backup-vault:aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+    "resourceArn": "arn:aws:backup-external:us-east-1:123456789012:resource-target:oracledb-database/aaaaaaaaaaaaaaaaaaaaaaaaa",
     "resourceType": "BackupExternal-ORACLEDB_DATABASE",
-    "recoveryPointArn": "arn:aws:backup:us-east-1:123456789012:recovery-point:change-log:oracledb-database/6afe80b3c9a201d6da40635a2"
+    "recoveryPointArn": "arn:aws:backup:us-east-1:123456789012:recovery-point:change-log:oracledb-database/aaaaaaaaaaaaaaaaaaaaaaaaa"
   }
 }
 ```
@@ -1278,22 +1278,22 @@ The following are example events.
 ```json
 {
   "version": "0",
-  "id": "64ccd44b-07fc-46ed-3f69-159046e46c4b",
+  "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
   "detail-type": "Log Backup Capturing",
   "source": "aws.backup",
   "account": "123456789012",
-  "time": "2026-11-19T06:06:23Z",
+  "time": "2026-01-01T00:00:00Z",
   "region": "us-east-1",
   "resources": [
-    "arn:aws:backup-external:us-east-1:123456789012:resource-target:oracledb-database/6af770d71b7eaeea354d752e6",
-    "arn:aws:backup:us-east-1:123456789012:recovery-point:change-log:oracledb-database/6af77bc5122fadb2b8a5e4e79"
+    "arn:aws:backup-external:us-east-1:123456789012:resource-target:oracledb-database/aaaaaaaaaaaaaaaaaaaaaaaaa",
+    "arn:aws:backup:us-east-1:123456789012:recovery-point:change-log:oracledb-database/aaaaaaaaaaaaaaaaaaaaaaaaa"
   ],
   "detail": {
-    "backupJobId": "4834B761-7949-DE5F-3993-113630C2FFD2",
-    "backupVaultArn": "arn:aws:backup:us-east-1:123456789012:backup-vault:4987c538-0cea-4f6d-b2a4-9e265cb14853",
-    "resourceArn": "arn:aws:backup-external:us-east-1:123456789012:resource-target:oracledb-database/6af770d71b7eaeea354d752e6",
+    "backupJobId": "AAAAAAAA-AAAA-AAAA-AAAA-AAAAAAAAAAAA",
+    "backupVaultArn": "arn:aws:backup:us-east-1:123456789012:backup-vault:aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+    "resourceArn": "arn:aws:backup-external:us-east-1:123456789012:resource-target:oracledb-database/aaaaaaaaaaaaaaaaaaaaaaaaa",
     "resourceType": "BackupExternal-ORACLEDB_DATABASE",
-    "recoveryPointArn": "arn:aws:backup:us-east-1:123456789012:recovery-point:change-log:oracledb-database/6af77bc5122fadb2b8a5e4e79"
+    "recoveryPointArn": "arn:aws:backup:us-east-1:123456789012:recovery-point:change-log:oracledb-database/aaaaaaaaaaaaaaaaaaaaaaaaa"
   }
 }
 ```
@@ -1304,22 +1304,22 @@ The following are example events.
 ```json
 {
   "version": "0",
-  "id": "b7fce9ff-7c4c-b360-93cd-5f7a4a335422",
+  "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
   "detail-type": "Log Backup Not Capturing",
   "source": "aws.backup",
   "account": "123456789012",
-  "time": "2026-11-18T21:07:11Z",
+  "time": "2026-01-01T00:00:00Z",
   "region": "us-east-1",
   "resources": [
-    "arn:aws:backup-external:us-east-1:123456789012:resource-target:mssql-database/6af77157c2ebe0b8fe1935e77",
-    "arn:aws:backup:us-east-1:123456789012:recovery-point:change-log:mssql-database/6af77bb8a4b67e8f8404e2185"
+    "arn:aws:backup-external:us-east-1:123456789012:resource-target:mssql-database/aaaaaaaaaaaaaaaaaaaaaaaaa",
+    "arn:aws:backup:us-east-1:123456789012:recovery-point:change-log:mssql-database/aaaaaaaaaaaaaaaaaaaaaaaaa"
   ],
   "detail": {
-    "backupJobId": "D2A80853-8509-2150-4C06-8F08ECBE3BE4",
-    "backupVaultArn": "arn:aws:backup:us-east-1:123456789012:backup-vault:4987c538-0cea-4f6d-b2a4-9e265cb14853",
-    "resourceArn": "arn:aws:backup-external:us-east-1:123456789012:resource-target:mssql-database/6af77157c2ebe0b8fe1935e77",
+    "backupJobId": "AAAAAAAA-AAAA-AAAA-AAAA-AAAAAAAAAAAA",
+    "backupVaultArn": "arn:aws:backup:us-east-1:123456789012:backup-vault:aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+    "resourceArn": "arn:aws:backup-external:us-east-1:123456789012:resource-target:mssql-database/aaaaaaaaaaaaaaaaaaaaaaaaa",
     "resourceType": "BackupExternal-MSSQL_DATABASE",
-    "recoveryPointArn": "arn:aws:backup:us-east-1:123456789012:recovery-point:change-log:mssql-database/6af77bb8a4b67e8f8404e2185",
+    "recoveryPointArn": "arn:aws:backup:us-east-1:123456789012:recovery-point:change-log:mssql-database/aaaaaaaaaaaaaaaaaaaaaaaaa",
     "statusMessage": "[1-1-4] Discovered a break in the logchain for following databases: MSSQLSERVER/YourDatabase, on Host 192.0.2.10. Please make sure there is no other product backing up these databases."
   }
 }
@@ -1331,23 +1331,23 @@ The following are example events.
 ```json
 {
   "version": "0",
-  "id": "f3e6a284-875c-3340-4bf8-5102fa7e6382",
+  "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
   "detail-type": "Log Backup Unknown",
   "source": "aws.backup",
   "account": "123456789012",
-  "time": "2026-11-19T06:06:30Z",
+  "time": "2026-01-01T00:00:00Z",
   "region": "us-east-1",
   "resources": [
-    "arn:aws:backup-external:us-east-1:123456789012:resource-target:oracledb-database/6ae79df7b3bdc6a33be8f394c",
-    "arn:aws:backup:us-east-1:123456789012:recovery-point:change-log:oracledb-database/6ae7a9ba3747b854095539aec"
+    "arn:aws:backup-external:us-east-1:123456789012:resource-target:oracledb-database/aaaaaaaaaaaaaaaaaaaaaaaaa",
+    "arn:aws:backup:us-east-1:123456789012:recovery-point:change-log:oracledb-database/aaaaaaaaaaaaaaaaaaaaaaaaa"
   ],
   "detail": {
-    "backupJobId": "E15FAFFC-0107-0F2D-B2AE-A52469E374EB",
-    "backupVaultArn": "arn:aws:backup:us-east-1:123456789012:backup-vault:4df0a01f-d777-403b-8d50-56981b7176c8",
-    "resourceArn": "arn:aws:backup-external:us-east-1:123456789012:resource-target:oracledb-database/6ae79df7b3bdc6a33be8f394c",
+    "backupJobId": "AAAAAAAA-AAAA-AAAA-AAAA-AAAAAAAAAAAA",
+    "backupVaultArn": "arn:aws:backup:us-east-1:123456789012:backup-vault:aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+    "resourceArn": "arn:aws:backup-external:us-east-1:123456789012:resource-target:oracledb-database/aaaaaaaaaaaaaaaaaaaaaaaaa",
     "resourceType": "BackupExternal-ORACLEDB_DATABASE",
-    "recoveryPointArn": "arn:aws:backup:us-east-1:123456789012:recovery-point:change-log:oracledb-database/6ae7a9ba3747b854095539aec",
-    "statusMessage": "Backup of 0 objects out of 1 objects failed, check task logs for details"
+    "recoveryPointArn": "arn:aws:backup:us-east-1:123456789012:recovery-point:change-log:oracledb-database/aaaaaaaaaaaaaaaaaaaaaaaaa",
+    "statusMessage": "Backup of 0 objects out of 1 objects failed. Check the task logs for details."
   }
 }
 ```
@@ -1358,24 +1358,24 @@ The following are example events.
 ```json
 {
   "version": "0",
-  "id": "ffe6a5ca-de34-086d-94a9-e5866870c4e4",
+  "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
   "detail-type": "Log Backup Range Break",
   "source": "aws.backup",
   "account": "123456789012",
-  "time": "2026-11-18T21:21:51Z",
+  "time": "2026-01-01T00:00:00Z",
   "region": "us-east-1",
   "resources": [
-    "arn:aws:backup-external:us-east-1:123456789012:resource-target:mssql-database/6af77157c2ebe0b8fe1935e77",
-    "arn:aws:backup:us-east-1:123456789012:recovery-point:change-log:mssql-database/6af77bb8a4b67e8f8404e2185"
+    "arn:aws:backup-external:us-east-1:123456789012:resource-target:mssql-database/aaaaaaaaaaaaaaaaaaaaaaaaa",
+    "arn:aws:backup:us-east-1:123456789012:recovery-point:change-log:mssql-database/aaaaaaaaaaaaaaaaaaaaaaaaa"
   ],
   "detail": {
-    "recoveryPointArn": "arn:aws:backup:us-east-1:123456789012:recovery-point:change-log:mssql-database/6af77bb8a4b67e8f8404e2185",
-    "backupJobId": "D2A80853-8509-2150-4C06-8F08ECBE3BE4",
-    "backupVaultArn": "arn:aws:backup:us-east-1:123456789012:backup-vault:4987c538-0cea-4f6d-b2a4-9e265cb14853",
-    "logBreakStartAt": "2026-11-18T20:51:33Z",
-    "resourceArn": "arn:aws:backup-external:us-east-1:123456789012:resource-target:mssql-database/6af77157c2ebe0b8fe1935e77",
-    "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:4987c538-0cea-4f6d-b2a4-9e265cb14853",
-    "resourceType": "MSSQL_DATABASE"
+    "recoveryPointArn": "arn:aws:backup:us-east-1:123456789012:recovery-point:change-log:mssql-database/aaaaaaaaaaaaaaaaaaaaaaaaa",
+    "backupJobId": "AAAAAAAA-AAAA-AAAA-AAAA-AAAAAAAAAAAA",
+    "backupVaultArn": "arn:aws:backup:us-east-1:123456789012:backup-vault:aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+    "logBreakStartAt": "2025-12-31T23:00:00Z",
+    "resourceArn": "arn:aws:backup-external:us-east-1:123456789012:resource-target:mssql-database/aaaaaaaaaaaaaaaaaaaaaaaaa",
+    "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+    "resourceType": "BackupExternal-MSSQL_DATABASE"
   }
 }
 ```
@@ -1393,21 +1393,21 @@ The following are example events.
 ```json
 {
   "version": "0",
-  "id": "5ca962d2-3a60-a26a-d936-f1ed12c75d09",
+  "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
   "detail-type": "Resource Provider Syncing",
   "source": "aws.backup-external",
   "account": "123456789012",
-  "time": "2026-11-19T06:34:29Z",
+  "time": "2026-01-01T00:00:00Z",
   "region": "us-east-1",
   "resources": [
-    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:vmware-esxi/6afe986b85e70c89adbcbeb37"
+    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:vmware-esxi/aaaaaaaaaaaaaaaaaaaaaaaaa"
   ],
   "detail": {
     "version": "1.0.0",
     "metadata": {
-      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:vmware-esxi/6afe986b85e70c89adbcbeb37",
+      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:vmware-esxi/aaaaaaaaaaaaaaaaaaaaaaaaa",
       "resourceProviderType": "VMWARE_ESXI",
-      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:d0bf474f-b4b5-4e17-9d4e-6c7206762fc4"
+      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
     },
     "data": {}
   }
@@ -1420,21 +1420,21 @@ The following are example events.
 ```json
 {
   "version": "0",
-  "id": "abb5fcaf-c326-ecc6-c8f1-d759046068d3",
+  "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
   "detail-type": "Resource Provider Sync Completed",
   "source": "aws.backup-external",
   "account": "123456789012",
-  "time": "2026-11-19T06:37:43Z",
+  "time": "2026-01-01T00:00:00Z",
   "region": "us-east-1",
   "resources": [
-    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:vmware-esxi/6afe986b85e70c89adbcbeb37"
+    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:vmware-esxi/aaaaaaaaaaaaaaaaaaaaaaaaa"
   ],
   "detail": {
     "version": "1.0.0",
     "metadata": {
-      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:vmware-esxi/6afe986b85e70c89adbcbeb37",
+      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:vmware-esxi/aaaaaaaaaaaaaaaaaaaaaaaaa",
       "resourceProviderType": "VMWARE_ESXI",
-      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:d0bf474f-b4b5-4e17-9d4e-6c7206762fc4"
+      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
     },
     "data": {}
   }
@@ -1447,21 +1447,21 @@ The following are example events.
 ```json
 {
   "version": "0",
-  "id": "abfb158f-e63f-5685-c3e0-119ab24a6014",
+  "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
   "detail-type": "Resource Provider Sync Failed",
   "source": "aws.backup-external",
   "account": "123456789012",
-  "time": "2026-11-19T06:33:58Z",
+  "time": "2026-01-01T00:00:00Z",
   "region": "us-east-1",
   "resources": [
-    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:mssql-server/6afdf9cf1c4f496682ad8a22e"
+    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:mssql-server/aaaaaaaaaaaaaaaaaaaaaaaaa"
   ],
   "detail": {
     "version": "1.0.0",
     "metadata": {
-      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:mssql-server/6afdf9cf1c4f496682ad8a22e",
+      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:mssql-server/aaaaaaaaaaaaaaaaaaaaaaaaa",
       "resourceProviderType": "MSSQL_SERVER",
-      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:73b55a45-1c96-4b56-a39a-1e7a4afc1c66"
+      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
     },
     "data": {
       "statusMessage": "Resource sync timed out"
@@ -1476,21 +1476,21 @@ The following are example events.
 ```json
 {
   "version": "0",
-  "id": "91ad09e8-b0b1-ca6e-b458-e074f8c82045",
+  "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
   "detail-type": "Resource Provider Migrating",
   "source": "aws.backup-external",
   "account": "123456789012",
-  "time": "2026-11-08T22:30:25Z",
+  "time": "2026-01-01T00:00:00Z",
   "region": "us-east-1",
   "resources": [
-    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:vmware-esxi/6af0f742d5697c62bf7e44b54"
+    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:vmware-esxi/aaaaaaaaaaaaaaaaaaaaaaaaa"
   ],
   "detail": {
     "version": "1.0.0",
     "metadata": {
-      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:vmware-esxi/6af0f742d5697c62bf7e44b54",
+      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:vmware-esxi/aaaaaaaaaaaaaaaaaaaaaaaaa",
       "resourceProviderType": "VMWARE_ESXI",
-      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:e1c32640-31dd-41a0-914a-80839b997956"
+      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
     },
     "data": {}
   }
@@ -1503,21 +1503,21 @@ The following are example events.
 ```json
 {
   "version": "0",
-  "id": "9d435963-bea0-7e8b-8fc6-c635e3f94bc3",
+  "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
   "detail-type": "Resource Provider Migration Completed",
   "source": "aws.backup-external",
   "account": "123456789012",
-  "time": "2026-11-08T22:30:55Z",
+  "time": "2026-01-01T00:00:00Z",
   "region": "us-east-1",
   "resources": [
-    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:vmware-esxi/6af0f742d5697c62bf7e44b54"
+    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:vmware-esxi/aaaaaaaaaaaaaaaaaaaaaaaaa"
   ],
   "detail": {
     "version": "1.0.0",
     "metadata": {
-      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:vmware-esxi/6af0f742d5697c62bf7e44b54",
+      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:vmware-esxi/aaaaaaaaaaaaaaaaaaaaaaaaa",
       "resourceProviderType": "VMWARE_ESXI",
-      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:a4d2138b-2042-4f03-b94d-04fa9a90610b"
+      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
     },
     "data": {}
   }
@@ -1530,21 +1530,21 @@ The following are example events.
 ```json
 {
   "version": "0",
-  "id": "00000000-0000-0000-0000-123456789012",
+  "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
   "detail-type": "Resource Provider Migration Failed",
   "source": "aws.backup-external",
   "account": "123456789012",
-  "time": "2026-11-19T06:33:58Z",
+  "time": "2026-01-01T00:00:00Z",
   "region": "us-east-1",
   "resources": [
-    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:mssql-server/6afdf9cf1c4f496682ad8a22e"
+    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:mssql-server/aaaaaaaaaaaaaaaaaaaaaaaaa"
   ],
   "detail": {
     "version": "1.0.0",
     "metadata": {
-      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:mssql-server/6afdf9cf1c4f496682ad8a22e",
+      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:mssql-server/aaaaaaaaaaaaaaaaaaaaaaaaa",
       "resourceProviderType": "MSSQL_SERVER",
-      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:73b55a45-1c96-4b56-a39a-1e7a4afc1c66"
+      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
     },
     "data": {
       "statusMessage": "Source appliance did not respond to the release request in time."
@@ -1559,21 +1559,21 @@ The following are example events.
 ```json
 {
   "version": "0",
-  "id": "97424ffa-e2eb-c68d-1fce-99b8a80ab018",
+  "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
   "detail-type": "Resource Provider Deleting",
   "source": "aws.backup-external",
   "account": "123456789012",
-  "time": "2026-11-19T06:33:15Z",
+  "time": "2026-01-01T00:00:00Z",
   "region": "us-east-1",
   "resources": [
-    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-cluster/6afe7062f9b9f0a40b38e5caf"
+    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-cluster/aaaaaaaaaaaaaaaaaaaaaaaaa"
   ],
   "detail": {
     "version": "1.0.0",
     "metadata": {
-      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-cluster/6afe7062f9b9f0a40b38e5caf",
+      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-cluster/aaaaaaaaaaaaaaaaaaaaaaaaa",
       "resourceProviderType": "ORACLEDB_CLUSTER",
-      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:d0bf474f-b4b5-4e17-9d4e-6c7206762fc4"
+      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
     },
     "data": {}
   }
@@ -1586,21 +1586,21 @@ The following are example events.
 ```json
 {
   "version": "0",
-  "id": "570d945d-49fa-fc6f-4666-4d2fedae9978",
+  "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
   "detail-type": "Resource Provider Deletion Completed",
   "source": "aws.backup-external",
   "account": "123456789012",
-  "time": "2026-11-19T06:37:57Z",
+  "time": "2026-01-01T00:00:00Z",
   "region": "us-east-1",
   "resources": [
-    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-cluster/6afe7062f9b9f0a40b38e5caf"
+    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-cluster/aaaaaaaaaaaaaaaaaaaaaaaaa"
   ],
   "detail": {
     "version": "1.0.0",
     "metadata": {
-      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-cluster/6afe7062f9b9f0a40b38e5caf",
+      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-cluster/aaaaaaaaaaaaaaaaaaaaaaaaa",
       "resourceProviderType": "ORACLEDB_CLUSTER",
-      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:d0bf474f-b4b5-4e17-9d4e-6c7206762fc4"
+      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
     },
     "data": {}
   }
@@ -1613,24 +1613,24 @@ The following are example events.
 ```json
 {
   "version": "0",
-  "id": "20419266-dbc7-3888-17c4-246452e15f1b",
+  "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
   "detail-type": "Resource Provider Deletion Failed",
   "source": "aws.backup-external",
   "account": "123456789012",
-  "time": "2026-11-07T14:59:44Z",
+  "time": "2026-01-01T00:00:00Z",
   "region": "us-east-1",
   "resources": [
-    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:server-host/6aef217feb52bb6a3a5b7e17d"
+    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:server-host/aaaaaaaaaaaaaaaaaaaaaaaaa"
   ],
   "detail": {
     "version": "1.0.0",
     "metadata": {
-      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:server-host/6aef217feb52bb6a3a5b7e17d",
+      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:server-host/aaaaaaaaaaaaaaaaaaaaaaaaa",
       "resourceProviderType": "SERVER_HOST",
-      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:4471700e-0582-4a6b-81a4-3ad161471504"
+      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
     },
     "data": {
-      "statusMessage": "Resource deletion failed, check provider for detailed message"
+      "statusMessage": "Resource deletion failed. Check the resource provider for a detailed message."
     }
   }
 }
@@ -1647,23 +1647,23 @@ The following are example events.
 ```json
 {
   "version": "0",
-  "id": "0ccf5f55-45a5-d472-cd69-cfa102538ad5",
+  "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
   "detail-type": "Resource Target Created",
   "source": "aws.backup-external",
   "account": "123456789012",
-  "time": "2026-11-19T06:37:23Z",
+  "time": "2026-01-01T00:00:00Z",
   "region": "us-east-1",
   "resources": [
-    "arn:aws:backup-external:us-east-1:123456789012:resource-target:vmware-vm/6afe99042fcc23938be302138"
+    "arn:aws:backup-external:us-east-1:123456789012:resource-target:vmware-vm/aaaaaaaaaaaaaaaaaaaaaaaaa"
   ],
   "detail": {
     "version": "1.0.0",
     "metadata": {
-      "resourceTargetArn": "arn:aws:backup-external:us-east-1:123456789012:resource-target:vmware-vm/6afe99042fcc23938be302138",
+      "resourceTargetArn": "arn:aws:backup-external:us-east-1:123456789012:resource-target:vmware-vm/aaaaaaaaaaaaaaaaaaaaaaaaa",
       "resourceTargetType": "VMWARE_VM",
-      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:vmware-esxi/6afe986b85e70c89adbcbeb37",
+      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:vmware-esxi/aaaaaaaaaaaaaaaaaaaaaaaaa",
       "resourceProviderType": "VMWARE_ESXI",
-      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:d0bf474f-b4b5-4e17-9d4e-6c7206762fc4"
+      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
     },
     "data": {}
   }
@@ -1676,23 +1676,23 @@ The following are example events.
 ```json
 {
   "version": "0",
-  "id": "81446e8b-580a-e7ce-64c4-8f65920f06ce",
+  "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
   "detail-type": "Resource Target Available",
   "source": "aws.backup-external",
   "account": "123456789012",
-  "time": "2026-11-19T06:37:23Z",
+  "time": "2026-01-01T00:00:00Z",
   "region": "us-east-1",
   "resources": [
-    "arn:aws:backup-external:us-east-1:123456789012:resource-target:vmware-vm/6afe99042fcc23938be302138"
+    "arn:aws:backup-external:us-east-1:123456789012:resource-target:vmware-vm/aaaaaaaaaaaaaaaaaaaaaaaaa"
   ],
   "detail": {
     "version": "1.0.0",
     "metadata": {
-      "resourceTargetArn": "arn:aws:backup-external:us-east-1:123456789012:resource-target:vmware-vm/6afe99042fcc23938be302138",
+      "resourceTargetArn": "arn:aws:backup-external:us-east-1:123456789012:resource-target:vmware-vm/aaaaaaaaaaaaaaaaaaaaaaaaa",
       "resourceTargetType": "VMWARE_VM",
-      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:vmware-esxi/6afe986b85e70c89adbcbeb37",
+      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:vmware-esxi/aaaaaaaaaaaaaaaaaaaaaaaaa",
       "resourceProviderType": "VMWARE_ESXI",
-      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:d0bf474f-b4b5-4e17-9d4e-6c7206762fc4"
+      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
     },
     "data": {}
   }
@@ -1705,23 +1705,23 @@ The following are example events.
 ```json
 {
   "version": "0",
-  "id": "9f0f1650-0879-ec62-9028-d19f17a164e7",
+  "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
   "detail-type": "Resource Target Unavailable",
   "source": "aws.backup-external",
   "account": "123456789012",
-  "time": "2026-11-07T04:54:16Z",
+  "time": "2026-01-01T00:00:00Z",
   "region": "us-east-1",
   "resources": [
-    "arn:aws:backup-external:us-east-1:123456789012:resource-target:mssql-database/6aee069b266c8d424437bdc4e"
+    "arn:aws:backup-external:us-east-1:123456789012:resource-target:mssql-database/aaaaaaaaaaaaaaaaaaaaaaaaa"
   ],
   "detail": {
     "version": "1.0.0",
     "metadata": {
-      "resourceTargetArn": "arn:aws:backup-external:us-east-1:123456789012:resource-target:mssql-database/6aee069b266c8d424437bdc4e",
+      "resourceTargetArn": "arn:aws:backup-external:us-east-1:123456789012:resource-target:mssql-database/aaaaaaaaaaaaaaaaaaaaaaaaa",
       "resourceTargetType": "MSSQL_DATABASE",
-      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:mssql-server/6aee03e3541f1f4163ec7d664",
+      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:mssql-server/aaaaaaaaaaaaaaaaaaaaaaaaa",
       "resourceProviderType": "MSSQL_SERVER",
-      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:4df0a01f-d777-403b-8d50-56981b7176c8"
+      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
     },
     "data": {
       "statusMessage": "Could not connect to the source. Verify that the source is powered on and reachable from the appliance on the ports its resource type requires."
@@ -1736,23 +1736,23 @@ The following are example events.
 ```json
 {
   "version": "0",
-  "id": "54537cac-0046-f447-ee8e-2c0f2d440d93",
+  "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
   "detail-type": "Resource Target Deleting",
   "source": "aws.backup-external",
   "account": "123456789012",
-  "time": "2026-11-19T06:33:25Z",
+  "time": "2026-01-01T00:00:00Z",
   "region": "us-east-1",
   "resources": [
-    "arn:aws:backup-external:us-east-1:123456789012:resource-target:oracledb-database/6afe70b148da197d816bb9110"
+    "arn:aws:backup-external:us-east-1:123456789012:resource-target:oracledb-database/aaaaaaaaaaaaaaaaaaaaaaaaa"
   ],
   "detail": {
     "version": "1.0.0",
     "metadata": {
-      "resourceTargetArn": "arn:aws:backup-external:us-east-1:123456789012:resource-target:oracledb-database/6afe70b148da197d816bb9110",
+      "resourceTargetArn": "arn:aws:backup-external:us-east-1:123456789012:resource-target:oracledb-database/aaaaaaaaaaaaaaaaaaaaaaaaa",
       "resourceTargetType": "ORACLEDB_DATABASE",
-      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-cluster/6afe7062f9b9f0a40b38e5caf",
+      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-cluster/aaaaaaaaaaaaaaaaaaaaaaaaa",
       "resourceProviderType": "ORACLEDB_CLUSTER",
-      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:d0bf474f-b4b5-4e17-9d4e-6c7206762fc4"
+      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
     },
     "data": {}
   }
@@ -1765,23 +1765,23 @@ The following are example events.
 ```json
 {
   "version": "0",
-  "id": "23877fed-5ae6-a5a2-5835-1dc4471e0c9a",
+  "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
   "detail-type": "Resource Target Deleted",
   "source": "aws.backup-external",
   "account": "123456789012",
-  "time": "2026-11-19T06:37:46Z",
+  "time": "2026-01-01T00:00:00Z",
   "region": "us-east-1",
   "resources": [
-    "arn:aws:backup-external:us-east-1:123456789012:resource-target:oracledb-database/6afe70b148da197d816bb9110"
+    "arn:aws:backup-external:us-east-1:123456789012:resource-target:oracledb-database/aaaaaaaaaaaaaaaaaaaaaaaaa"
   ],
   "detail": {
     "version": "1.0.0",
     "metadata": {
-      "resourceTargetArn": "arn:aws:backup-external:us-east-1:123456789012:resource-target:oracledb-database/6afe70b148da197d816bb9110",
+      "resourceTargetArn": "arn:aws:backup-external:us-east-1:123456789012:resource-target:oracledb-database/aaaaaaaaaaaaaaaaaaaaaaaaa",
       "resourceTargetType": "ORACLEDB_DATABASE",
-      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-cluster/6afe7062f9b9f0a40b38e5caf",
+      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-cluster/aaaaaaaaaaaaaaaaaaaaaaaaa",
       "resourceProviderType": "ORACLEDB_CLUSTER",
-      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:d0bf474f-b4b5-4e17-9d4e-6c7206762fc4"
+      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
     },
     "data": {
       "deleteInitiatedBy": "API"
@@ -1796,23 +1796,23 @@ The following are example events.
 ```json
 {
   "version": "0",
-  "id": "0b81ccdf-a6b5-03e9-2ca5-c6ece7b93753",
+  "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
   "detail-type": "Resource Target Migrating",
   "source": "aws.backup-external",
   "account": "123456789012",
-  "time": "2026-11-08T22:30:25Z",
+  "time": "2026-01-01T00:00:00Z",
   "region": "us-east-1",
   "resources": [
-    "arn:aws:backup-external:us-east-1:123456789012:resource-target:vmware-vm/6af0f77b46351d774d20e76e6"
+    "arn:aws:backup-external:us-east-1:123456789012:resource-target:vmware-vm/aaaaaaaaaaaaaaaaaaaaaaaaa"
   ],
   "detail": {
     "version": "1.0.0",
     "metadata": {
-      "resourceTargetArn": "arn:aws:backup-external:us-east-1:123456789012:resource-target:vmware-vm/6af0f77b46351d774d20e76e6",
+      "resourceTargetArn": "arn:aws:backup-external:us-east-1:123456789012:resource-target:vmware-vm/aaaaaaaaaaaaaaaaaaaaaaaaa",
       "resourceTargetType": "VMWARE_VM",
-      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:vmware-esxi/6af0f742d5697c62bf7e44b54",
+      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:vmware-esxi/aaaaaaaaaaaaaaaaaaaaaaaaa",
       "resourceProviderType": "VMWARE_ESXI",
-      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:e1c32640-31dd-41a0-914a-80839b997956"
+      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
     },
     "data": {
       "statusMessage": "Resource target in the process of being migrated to another appliance"
@@ -1827,23 +1827,23 @@ The following are example events.
 ```json
 {
   "version": "0",
-  "id": "c759b175-dd57-6633-a4a9-1bed2ab6b61e",
+  "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
   "detail-type": "Resource Target Not Found",
   "source": "aws.backup-external",
   "account": "123456789012",
-  "time": "2026-11-07T09:17:18Z",
+  "time": "2026-01-01T00:00:00Z",
   "region": "us-east-1",
   "resources": [
-    "arn:aws:backup-external:us-east-1:123456789012:resource-target:vmware-vm/6aeb9e1d980424559e0793b4f"
+    "arn:aws:backup-external:us-east-1:123456789012:resource-target:vmware-vm/aaaaaaaaaaaaaaaaaaaaaaaaa"
   ],
   "detail": {
     "version": "1.0.0",
     "metadata": {
-      "resourceTargetArn": "arn:aws:backup-external:us-east-1:123456789012:resource-target:vmware-vm/6aeb9e1d980424559e0793b4f",
+      "resourceTargetArn": "arn:aws:backup-external:us-east-1:123456789012:resource-target:vmware-vm/aaaaaaaaaaaaaaaaaaaaaaaaa",
       "resourceTargetType": "VMWARE_VM",
-      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:vmware-esxi/6aeb9d30ef93e6f7570bfadc0",
+      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:vmware-esxi/aaaaaaaaaaaaaaaaaaaaaaaaa",
       "resourceProviderType": "VMWARE_ESXI",
-      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:4df0a01f-d777-403b-8d50-56981b7176c8"
+      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
     },
     "data": {
       "statusMessage": "The backup source reported an error. Verify that the source is online and accepting connections, then retry."
@@ -1863,27 +1863,25 @@ The following are example events.
 ```json
 {
   "version": "0",
-  "id": "e97a1571-30a0-55d6-ffe9-9478990095fc",
+  "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
   "detail-type": "Resource Provider Agent Upgrade Pending",
   "source": "aws.backup-external",
   "account": "123456789012",
-  "time": "2026-11-19T03:27:30Z",
+  "time": "2026-01-01T00:00:00Z",
   "region": "us-east-1",
   "resources": [
-    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-server/6afe6b89f9e020ada9959ad30"
+    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-server/aaaaaaaaaaaaaaaaaaaaaaaaa"
   ],
   "detail": {
     "version": "1.0.0",
     "metadata": {
-      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-server/6afe6b89f9e020ada9959ad30",
+      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-server/aaaaaaaaaaaaaaaaaaaaaaaaa",
       "resourceProviderType": "ORACLEDB_SERVER",
-      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:ebde3e07-f1a7-4c0c-9a61-ebe19d56e6a1"
+      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
     },
     "data": {
-      "agentVersionCurrent": "7.5.0.0_20261111_release",
-      "agentVersionLatest": "7.5.0.0_20261113_release",
-      "agentUpgradeStatusCode": "APPLIANCE_FAILED_UNKNOWN_RESOURCE",
-      "agentUpgradeStatusMessage": "Root source was not found for agent upgrade"
+      "agentVersionCurrent": "1.0.0.0_20260101_release",
+      "agentVersionLatest": "1.0.0.0_20260102_release"
     }
   }
 }
@@ -1895,27 +1893,25 @@ The following are example events.
 ```json
 {
   "version": "0",
-  "id": "431fd376-090c-5557-9cae-40a4b99a72e3",
+  "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
   "detail-type": "Resource Provider Agent Upgrade Running",
   "source": "aws.backup-external",
   "account": "123456789012",
-  "time": "2026-11-19T03:27:51Z",
+  "time": "2026-01-01T00:00:00Z",
   "region": "us-east-1",
   "resources": [
-    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-server/6afe6b89f9e020ada9959ad30"
+    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-server/aaaaaaaaaaaaaaaaaaaaaaaaa"
   ],
   "detail": {
     "version": "1.0.0",
     "metadata": {
-      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-server/6afe6b89f9e020ada9959ad30",
+      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-server/aaaaaaaaaaaaaaaaaaaaaaaaa",
       "resourceProviderType": "ORACLEDB_SERVER",
-      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:ebde3e07-f1a7-4c0c-9a61-ebe19d56e6a1"
+      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
     },
     "data": {
-      "agentVersionCurrent": "7.5.0.0_20261111_release",
-      "agentVersionLatest": "7.5.0.0_20261113_release",
-      "agentUpgradeStatusCode": "APPLIANCE_FAILED_UNKNOWN_RESOURCE",
-      "agentUpgradeStatusMessage": "Root source was not found for agent upgrade"
+      "agentVersionCurrent": "1.0.0.0_20260101_release",
+      "agentVersionLatest": "1.0.0.0_20260102_release"
     }
   }
 }
@@ -1927,27 +1923,25 @@ The following are example events.
 ```json
 {
   "version": "0",
-  "id": "563631fb-4e82-7b29-3e34-6800cb8f87ed",
+  "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
   "detail-type": "Resource Provider Agent Upgrade Completed",
   "source": "aws.backup-external",
   "account": "123456789012",
-  "time": "2026-11-19T03:31:21Z",
+  "time": "2026-01-01T00:00:00Z",
   "region": "us-east-1",
   "resources": [
-    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-server/6afe6b89f9e020ada9959ad30"
+    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-server/aaaaaaaaaaaaaaaaaaaaaaaaa"
   ],
   "detail": {
     "version": "1.0.0",
     "metadata": {
-      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-server/6afe6b89f9e020ada9959ad30",
+      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-server/aaaaaaaaaaaaaaaaaaaaaaaaa",
       "resourceProviderType": "ORACLEDB_SERVER",
-      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:ebde3e07-f1a7-4c0c-9a61-ebe19d56e6a1"
+      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
     },
     "data": {
-      "agentVersionCurrent": "7.5.0.0_20261113_release",
-      "agentVersionLatest": "7.5.0.0_20261113_release",
-      "agentUpgradeStatusCode": "APPLIANCE_FAILED_UNKNOWN_RESOURCE",
-      "agentUpgradeStatusMessage": "Root source was not found for agent upgrade"
+      "agentVersionCurrent": "1.0.0.0_20260102_release",
+      "agentVersionLatest": "1.0.0.0_20260102_release"
     }
   }
 }
@@ -1959,27 +1953,27 @@ The following are example events.
 ```json
 {
   "version": "0",
-  "id": "6fc1d455-2778-ea9c-d94f-399a1ec07a14",
+  "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
   "detail-type": "Resource Provider Agent Upgrade Failed",
   "source": "aws.backup-external",
   "account": "123456789012",
-  "time": "2026-11-03T20:58:44Z",
+  "time": "2026-01-01T00:00:00Z",
   "region": "us-east-1",
   "resources": [
-    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:server-host/6aea48cf3348079925f590b23"
+    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:server-host/aaaaaaaaaaaaaaaaaaaaaaaaa"
   ],
   "detail": {
     "version": "1.0.0",
     "metadata": {
-      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:server-host/6aea48cf3348079925f590b23",
+      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:server-host/aaaaaaaaaaaaaaaaaaaaaaaaa",
       "resourceProviderType": "SERVER_HOST",
-      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:4df0a01f-d777-403b-8d50-56981b7176c8"
+      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
     },
     "data": {
       "agentUpgradeStatusCode": "APPLIANCE_FAILED_UNKNOWN_RESOURCE",
       "agentUpgradeStatusMessage": "Root source was not found for agent upgrade",
-      "agentVersionCurrent": "7.5.0.0_20261111_release",
-      "agentVersionLatest": "7.5.0.0_20261113_release"
+      "agentVersionCurrent": "1.0.0.0_20260101_release",
+      "agentVersionLatest": "1.0.0.0_20260102_release"
     }
   }
 }
@@ -1996,25 +1990,25 @@ The following are example events.
 ```json
 {
   "version": "0",
-  "id": "19be8829-7325-89ff-d2ad-52992c818dc5",
+  "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
   "detail-type": "Resource Provider Agent Up To Date",
   "source": "aws.backup-external",
   "account": "123456789012",
-  "time": "2026-11-19T06:05:31Z",
+  "time": "2026-01-01T00:00:00Z",
   "region": "us-east-1",
   "resources": [
-    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-server/6afe91177d6e9bba88f66652e"
+    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-server/aaaaaaaaaaaaaaaaaaaaaaaaa"
   ],
   "detail": {
     "version": "1.0.0",
     "metadata": {
-      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-server/6afe91177d6e9bba88f66652e",
+      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-server/aaaaaaaaaaaaaaaaaaaaaaaaa",
       "resourceProviderType": "ORACLEDB_SERVER",
-      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:d0bf474f-b4b5-4e17-9d4e-6c7206762fc4"
+      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
     },
     "data": {
-      "agentVersionCurrent": "7.5.0.0_20261113_release",
-      "agentVersionLatest": "7.5.0.0_20261113_release"
+      "agentVersionCurrent": "1.0.0.0_20260102_release",
+      "agentVersionLatest": "1.0.0.0_20260102_release"
     }
   }
 }
@@ -2026,25 +2020,25 @@ The following are example events.
 ```json
 {
   "version": "0",
-  "id": "00000000-0000-0000-0000-123456789012",
+  "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
   "detail-type": "Resource Provider Agent Non Compliant",
   "source": "aws.backup-external",
   "account": "123456789012",
-  "time": "2026-11-19T06:05:31Z",
+  "time": "2026-01-01T00:00:00Z",
   "region": "us-east-1",
   "resources": [
-    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-server/6afe91177d6e9bba88f66652e"
+    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-server/aaaaaaaaaaaaaaaaaaaaaaaaa"
   ],
   "detail": {
     "version": "1.0.0",
     "metadata": {
-      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-server/6afe91177d6e9bba88f66652e",
+      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-server/aaaaaaaaaaaaaaaaaaaaaaaaa",
       "resourceProviderType": "ORACLEDB_SERVER",
-      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:d0bf474f-b4b5-4e17-9d4e-6c7206762fc4"
+      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
     },
     "data": {
-      "agentVersionCurrent": "7.4.0.0_20260601_release",
-      "agentVersionLatest": "7.5.0.0_20261113_release"
+      "agentVersionCurrent": "1.0.0.0_20260101_release",
+      "agentVersionLatest": "1.0.0.0_20260102_release"
     }
   }
 }
@@ -2056,25 +2050,25 @@ The following are example events.
 ```json
 {
   "version": "0",
-  "id": "a75e3b94-f971-a4e0-8a14-0abb2dae6ece",
+  "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
   "detail-type": "Resource Provider Agent Upgrade Available",
   "source": "aws.backup-external",
   "account": "123456789012",
-  "time": "2026-11-19T03:25:38Z",
+  "time": "2026-01-01T00:00:00Z",
   "region": "us-east-1",
   "resources": [
-    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-server/6afe6b89f9e020ada9959ad30"
+    "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-server/aaaaaaaaaaaaaaaaaaaaaaaaa"
   ],
   "detail": {
     "version": "1.0.0",
     "metadata": {
-      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-server/6afe6b89f9e020ada9959ad30",
+      "resourceProviderArn": "arn:aws:backup-external:us-east-1:123456789012:resource-provider:oracledb-server/aaaaaaaaaaaaaaaaaaaaaaaaa",
       "resourceProviderType": "ORACLEDB_SERVER",
-      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:ebde3e07-f1a7-4c0c-9a61-ebe19d56e6a1"
+      "applianceArn": "arn:aws:backup-external:us-east-1:123456789012:appliance:aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
     },
     "data": {
-      "agentVersionCurrent": "7.5.0.0_20261111_release",
-      "agentVersionLatest": "7.5.0.0_20261113_release"
+      "agentVersionCurrent": "1.0.0.0_20260101_release",
+      "agentVersionLatest": "1.0.0.0_20260102_release"
     }
   }
 }

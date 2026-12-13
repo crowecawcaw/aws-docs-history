@@ -694,7 +694,9 @@ To prevent job failures, review your AWS KMS key policy to ensure it includes al
         }  
     } 
 }
-```<a name="key-policy-lag-source-resource"></a>
+```
+
+<a name="key-policy-lag-source-resource"></a>
 
 **Key policy for CMK encrypted source resources**
 

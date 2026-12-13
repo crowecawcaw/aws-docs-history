@@ -38,6 +38,9 @@ The following terms are used throughout the Amazon EKS backup documentation. For
 **EKS backup setup and prerequisites ("Before you backup")**
 + **EKS Cluster Settings:**
   + EKS Cluster [authorization mode](https://docs.aws.amazon.com/eks/latest/userguide/setting-up-access-entries.html) set to API or API\_AND\_CONFIG\_MAP for AWS Backup to create [Access Entries](https://docs.aws.amazon.com/eks/latest/userguide/access-entries.html) to access the EKS cluster.
++ **Custom resource requirements**
+
+  Namespaced custom resources must support listing across all namespaces through the Kubernetes API (`GET /apis/{{{group}}}/{{{version}}}/{{{plural}}}`). If the request fails, the backup job fails.
 + **Permissions:**
   + AWS Backup's managed policy [AWSBackupServiceRolePolicyForBackup](https://docs.aws.amazon.com/aws-backup/latest/devguide/security-iam-awsmanpol.html#AWSBackupServiceRolePolicyForBackup) contains the required permissions to backup your Amazon EKS cluster and EBS and EFS persistent storage
   + If your EKS Cluster contains an S3 bucket you will need to ensure the following policies and prerequisites for your S3 bucket are added and enabled as documented:
