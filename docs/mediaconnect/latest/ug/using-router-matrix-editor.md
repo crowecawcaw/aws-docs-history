@@ -26,7 +26,9 @@ Also, router outputs are only compatible with router inputs of equal or lesser m
 ## Procedure
 <a name="matrix-editor-procedure"></a>
 
-Follow these procedures to open the router matrix view and perform bulk takes.<a name="review-router-matrix-procedure"></a>
+Follow these procedures to open the router matrix view and perform bulk takes.
+
+<a name="review-router-matrix-procedure"></a>
 
 **To review the router matrix**
 
@@ -43,6 +45,8 @@ The router matrix view shows your available outputs and inputs in a grid format:
 + Each cell represents a potential output assignment
 
 ![MediaConnect router matrix showing a routing grid with inputs as rows and outputs as columns. Active routes are marked with blue dots.](https://docs.aws.amazon.com/mediaconnect/latest/ug/images/router-matrix-editor.png)
+
+
 <a name="bulk-take-update-procedure"></a>
 
 **To perform a bulk take update**

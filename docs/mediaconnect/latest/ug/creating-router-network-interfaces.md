@@ -20,7 +20,9 @@ For VPC network interfaces:
 ## Procedure
 <a name="create-router-network-interfaces-procedure"></a>
 
-Follow these steps to create a router network interface.b<a name="create-primary-network-interface-procedure"></a>
+Follow these steps to create a router network interface.b
+
+<a name="create-primary-network-interface-procedure"></a>
 
 **To create a router network interface**
 

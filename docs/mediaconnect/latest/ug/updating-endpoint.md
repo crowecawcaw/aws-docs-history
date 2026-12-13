@@ -13,7 +13,9 @@ The following procedures assume that you have at least one endpoint in your AWS 
 <a name="updating-endpoint-procedure"></a>
 
 ### To update a source endpoint
-<a name="update-source-endpoint-section"></a><a name="update-source-endpoint-procedure"></a>
+<a name="update-source-endpoint-section"></a>
+
+<a name="update-source-endpoint-procedure"></a>
 
 1. Open the [MediaConnect console](https://console.aws.amazon.com/mediaconnect/).
 
@@ -28,7 +30,9 @@ The following procedures assume that you have at least one endpoint in your AWS 
 1. Choose **Save changes**.
 
 ### To update a destination endpoint
-<a name="update-destination-endpoint-section"></a><a name="update-destination-endpoint-procedure"></a>
+<a name="update-destination-endpoint-section"></a>
+
+<a name="update-destination-endpoint-procedure"></a>
 
 1. Open the [MediaConnect console](https://console.aws.amazon.com/mediaconnect/).
 

@@ -17,7 +17,9 @@ The following procedures assume that you have a source endpoint and a destinatio
 <a name="connecting-endpoints-procedure"></a>
 
 ### To connect a source endpoint to a destination endpoint
-<a name="connect-source-endpoint-section"></a><a name="connect-source-endpoint-procedure"></a>
+<a name="connect-source-endpoint-section"></a>
+
+<a name="connect-source-endpoint-procedure"></a>
 
 1. Open the [MediaConnect console](https://console.aws.amazon.com/mediaconnect/).
 
@@ -32,7 +34,9 @@ The following procedures assume that you have a source endpoint and a destinatio
 1. Choose **Connect**.
 
 ### To connect a destination endpoint to a source endpoint
-<a name="connect-destination-endpoint-section"></a><a name="connect-destination-endpoint-procedure"></a>
+<a name="connect-destination-endpoint-section"></a>
+
+<a name="connect-destination-endpoint-procedure"></a>
 
 1. Open the [MediaConnect console](https://console.aws.amazon.com/mediaconnect/).
 
@@ -47,7 +51,9 @@ The following procedures assume that you have a source endpoint and a destinatio
 1. Choose **Connect**.
 
 ### To disconnect a source endpoint
-<a name="disconnect-source-endpoint-section"></a><a name="disconnect-source-endpoint-procedure"></a>
+<a name="disconnect-source-endpoint-section"></a>
+
+<a name="disconnect-source-endpoint-procedure"></a>
 
 1. Open the [MediaConnect console](https://console.aws.amazon.com/mediaconnect/).
 
@@ -60,7 +66,9 @@ The following procedures assume that you have a source endpoint and a destinatio
 1. In the **Disconnect endpoints** dialog box, choose **Disconnect**.
 
 ### To disconnect a destination endpoint
-<a name="disconnect-destination-endpoint-section"></a><a name="disconnect-destination-endpoint-procedure"></a>
+<a name="disconnect-destination-endpoint-section"></a>
+
+<a name="disconnect-destination-endpoint-procedure"></a>
 
 1. Open the [MediaConnect console](https://console.aws.amazon.com/mediaconnect/).
 

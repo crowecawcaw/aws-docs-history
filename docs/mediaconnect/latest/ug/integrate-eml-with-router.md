@@ -62,7 +62,9 @@ If you use AWS Secrets Manager encryption, make sure the encryption configuratio
 Follow the steps for the direction of integration that you want to set up.
 
 ### Connecting a router output to a MediaLive input
-<a name="integrate-eml-with-router-output-section"></a><a name="integrate-eml-with-router-output-procedure"></a>
+<a name="integrate-eml-with-router-output-section"></a>
+
+<a name="integrate-eml-with-router-output-procedure"></a>
 
 **To connect a router output to a MediaLive input**
 
@@ -91,7 +93,9 @@ Follow the steps for the direction of integration that you want to set up.
    The MediaLive operator must create a MediaLive channel and attach the MediaLive input from step 1. With this setup in place, you can send video from the MediaConnect router to MediaLive.
 
 ### Disconnecting a router output from a MediaLive input
-<a name="disconnect-eml-input-from-router-output-section"></a><a name="disconnect-eml-input-from-router-output-procedure"></a>
+<a name="disconnect-eml-input-from-router-output-section"></a>
+
+<a name="disconnect-eml-input-from-router-output-procedure"></a>
 
 **To disconnect a router output from a MediaLive input**
 
@@ -104,7 +108,9 @@ Follow the steps for the direction of integration that you want to set up.
 The router output keeps its other settings and returns to a disconnected state. You can connect it to a MediaLive input again at any time.
 
 ### Connecting a router input to a MediaLive channel output
-<a name="integrate-eml-with-router-input-section"></a><a name="integrate-eml-with-router-input-procedure"></a>
+<a name="integrate-eml-with-router-input-section"></a>
+
+<a name="integrate-eml-with-router-input-procedure"></a>
 
 **To connect a router input to a MediaLive channel output**
 
@@ -131,7 +137,9 @@ You can create the router input in a disconnected state and connect it to the Me
    Start both the MediaLive channel and the router input. With this setup in place, you can send processed content from MediaLive to the MediaConnect router.
 
 ### Disconnecting a router input from a MediaLive channel output
-<a name="disconnect-eml-channel-from-router-input-section"></a><a name="disconnect-eml-channel-from-router-input-procedure"></a>
+<a name="disconnect-eml-channel-from-router-input-section"></a>
+
+<a name="disconnect-eml-channel-from-router-input-procedure"></a>
 
 **To disconnect a router input from a MediaLive channel output**
 

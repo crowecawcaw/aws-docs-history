@@ -40,7 +40,9 @@ Before you start, review these important considerations:
 <a name="integrate-flow-with-router-procedure"></a>
 
 ### Connecting a router input to a flow
-<a name="integrate-flow-with-router-input-section"></a><a name="integrate-flow-with-router-input-procedure"></a>
+<a name="integrate-flow-with-router-input-section"></a>
+
+<a name="integrate-flow-with-router-input-procedure"></a>
 
 **To connect a router input to a flow output**
 
@@ -57,7 +59,9 @@ Before you start, review these important considerations:
 When the router input and the flow are running, and the router input is assigned to an active router output, the stream is forwarded from the flow through the router.
 
 ### Disconnecting a router input from a flow
-<a name="disconnect-flow-from-router-input-section"></a><a name="disconnect-flow-from-router-input-procedure"></a>
+<a name="disconnect-flow-from-router-input-section"></a>
+
+<a name="disconnect-flow-from-router-input-procedure"></a>
 
 **To disconnect a router input from a flow output**
 
@@ -70,7 +74,9 @@ When the router input and the flow are running, and the router input is assigned
 The router input keeps its other settings and returns to a disconnected state. You can connect it to a flow output again at any time.
 
 ### Connecting a router output to a flow
-<a name="integrate-flow-with-router-output-section"></a><a name="integrate-flow-with-router-output-procedure"></a>
+<a name="integrate-flow-with-router-output-section"></a>
+
+<a name="integrate-flow-with-router-output-procedure"></a>
 
 **To connect a router output to a flow source**
 
@@ -87,7 +93,9 @@ The router input keeps its other settings and returns to a disconnected state. Y
 When the router output and the flow are running, and the router output is taking an active router input, the stream is forwarded through the router to the flow.
 
 ### Disconnecting a router output from a flow
-<a name="disconnect-flow-from-router-output-section"></a><a name="disconnect-flow-from-router-output-procedure"></a>
+<a name="disconnect-flow-from-router-output-section"></a>
+
+<a name="disconnect-flow-from-router-output-procedure"></a>
 
 **To disconnect a router output from a flow source**
 

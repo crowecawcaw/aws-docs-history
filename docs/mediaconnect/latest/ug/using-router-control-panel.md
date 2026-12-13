@@ -26,7 +26,9 @@ Also, router outputs are only compatible with router inputs of equal or lesser m
 ## Procedure
 <a name="control-panel-procedure"></a>
 
-Follow these procedures to review and assign routes in the control panel.<a name="review-control-panel-procedure"></a>
+Follow these procedures to review and assign routes in the control panel.
+
+<a name="review-control-panel-procedure"></a>
 
 **To review the router control panel**
 
@@ -49,6 +51,8 @@ Be careful when enabling real-time control. All changes take effect immediately,
 The following image shows the control panel with no active routes.
 
 ![MediaConnect router control panel showing input tiles and output tiles in the us-east-1 and us-west-2 Regions. All tiles show the I/O state ("Active" or "Standby").](https://docs.aws.amazon.com/mediaconnect/latest/ug/images/router-control-panel-no-active-routes.png)
+
+
 <a name="make-changes-control-panel-procedure"></a>
 
 **To make changes on the router control panel**

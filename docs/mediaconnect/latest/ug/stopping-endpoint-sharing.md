@@ -10,7 +10,9 @@ You can stop sharing an endpoint when you no longer want consuming accounts to u
 Your account owns one or more endpoints that it shares with other accounts. Only the sharing account can unshare an endpoint.
 
 ## Procedure
-<a name="stopping-endpoint-sharing-procedure"></a><a name="stop-endpoint-sharing-procedure"></a>
+<a name="stopping-endpoint-sharing-procedure"></a>
+
+<a name="stop-endpoint-sharing-procedure"></a>
 
 **To stop sharing an endpoint**
 

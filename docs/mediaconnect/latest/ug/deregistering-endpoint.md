@@ -16,7 +16,9 @@ Deregistering an endpoint is permanent and can't be undone. When you deregister 
 <a name="deregistering-endpoint-procedure"></a>
 
 ### To deregister a source endpoint
-<a name="deregister-source-endpoint-section"></a><a name="deregister-source-endpoint-procedure"></a>
+<a name="deregister-source-endpoint-section"></a>
+
+<a name="deregister-source-endpoint-procedure"></a>
 
 1. Open the [MediaConnect console](https://console.aws.amazon.com/mediaconnect/).
 
@@ -29,7 +31,9 @@ Deregistering an endpoint is permanent and can't be undone. When you deregister 
 1. In the confirmation dialog box, choose **Deregister source endpoint**.
 
 ### To deregister a destination endpoint
-<a name="deregister-destination-endpoint-section"></a><a name="deregister-destination-endpoint-procedure"></a>
+<a name="deregister-destination-endpoint-section"></a>
+
+<a name="deregister-destination-endpoint-procedure"></a>
 
 1. Open the [MediaConnect console](https://console.aws.amazon.com/mediaconnect/).
 

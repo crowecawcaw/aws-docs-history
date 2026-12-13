@@ -15,7 +15,9 @@ Before you begin:
 + Consider documenting the router network interface's configuration in case you need to recreate it later.
 
 ## Procedure
-<a name="deleting-router-network-interface-procedure"></a><a name="delete-router-network-interface-procedure"></a>
+<a name="deleting-router-network-interface-procedure"></a>
+
+<a name="delete-router-network-interface-procedure"></a>
 
 **To delete a router network interface**
 

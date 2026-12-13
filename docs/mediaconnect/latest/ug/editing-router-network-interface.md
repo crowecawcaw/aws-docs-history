@@ -10,7 +10,9 @@ After creating a router network interface in MediaConnect, you can modify its co
 + For VPC interfaces only: If you plan to change your VPC or security group settings, make sure that the VPC interface you're updating isn't currently associated with any router inputs or outputs. 
 
 ## Procedure
-<a name="editing-router-network-interface-procedure"></a><a name="edit-router-network-interface-procedure"></a>
+<a name="editing-router-network-interface-procedure"></a>
+
+<a name="edit-router-network-interface-procedure"></a>
 
 **To update a router network interface**
 

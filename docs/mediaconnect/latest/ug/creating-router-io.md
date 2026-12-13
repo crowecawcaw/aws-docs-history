@@ -39,7 +39,9 @@ For router outputs, the maximum bitrate must be greater than or equal to the inp
 Follow these procedures to create a router input or a router output.
 
 ### To create a router input
-<a name="create-router-input-section"></a><a name="create-router-input-procedure"></a>
+<a name="create-router-input-section"></a>
+
+<a name="create-router-input-procedure"></a>
 
 1. Open the MediaConnect console at [https://console.aws.amazon.com/mediaconnect/](https://console.aws.amazon.com/mediaconnect/).
 
@@ -392,7 +394,9 @@ This encryption applies only to content moving through the router fabric. It is 
 1. Choose **Create router input**.
 
 ### To create a router output
-<a name="create-router-output-section"></a><a name="create-router-output-procedure"></a>
+<a name="create-router-output-section"></a>
+
+<a name="create-router-output-procedure"></a>
 
 1. Open the MediaConnect console at [https://console.aws.amazon.com/mediaconnect/](https://console.aws.amazon.com/mediaconnect/).
 

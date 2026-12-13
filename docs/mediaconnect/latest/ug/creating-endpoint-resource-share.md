@@ -10,7 +10,9 @@ You share a source endpoint or a destination endpoint by adding it to a resource
 + You have the AWS account ID, organization Amazon Resource Name (ARN), or organizational unit ARN of each principal that you want to share with.
 
 ## Procedure
-<a name="creating-endpoint-resource-share-procedure"></a><a name="create-endpoint-resource-share-procedure"></a>
+<a name="creating-endpoint-resource-share-procedure"></a>
+
+<a name="create-endpoint-resource-share-procedure"></a>
 
 **To create a resource share**
 

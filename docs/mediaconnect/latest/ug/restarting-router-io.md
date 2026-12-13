@@ -18,7 +18,9 @@ Before you start, ensure that you have an active router input or output.
 Follow these steps to restart a router input or output.
 
 ### To restart a router input
-<a name="restart-router-input-section"></a><a name="restart-router-input-procedure"></a>
+<a name="restart-router-input-section"></a>
+
+<a name="restart-router-input-procedure"></a>
 
 1. Open the MediaConnect console at [https://console.aws.amazon.com/mediaconnect/](https://console.aws.amazon.com/mediaconnect/).
 
@@ -31,7 +33,9 @@ Follow these steps to restart a router input or output.
 1. The router input status changes to **Migrating** while it restarts, and then returns to **Active**.
 
 ### To restart a router output
-<a name="restart-router-output-section"></a><a name="start-router-output-procedure"></a>
+<a name="restart-router-output-section"></a>
+
+<a name="start-router-output-procedure"></a>
 
 1. Open the MediaConnect console at [https://console.aws.amazon.com/mediaconnect/](https://console.aws.amazon.com/mediaconnect/).
 

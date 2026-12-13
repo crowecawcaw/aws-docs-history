@@ -12,7 +12,9 @@ You can configure PID remapping when you create or update a router output.
 <a name="configuring-pid-remapping-procedure"></a>
 
 ### To configure PID remapping on a router output
-<a name="configure-pid-remapping-section"></a><a name="configure-pid-remapping-procedure"></a>
+<a name="configure-pid-remapping-section"></a>
+
+<a name="configure-pid-remapping-procedure"></a>
 
 1. Open the MediaConnect console at [https://console.aws.amazon.com/mediaconnect/](https://console.aws.amazon.com/mediaconnect/).
 
@@ -37,7 +39,9 @@ You can configure PID remapping when you create or update a router output.
 1. Choose **Create router output** or **Save changes**.
 
 ### To turn off PID remapping on a router output
-<a name="turn-off-pid-remapping-section"></a><a name="turn-off-pid-remapping-procedure"></a>
+<a name="turn-off-pid-remapping-section"></a>
+
+<a name="turn-off-pid-remapping-procedure"></a>
 
 1. Open the MediaConnect console at [https://console.aws.amazon.com/mediaconnect/](https://console.aws.amazon.com/mediaconnect/).
 

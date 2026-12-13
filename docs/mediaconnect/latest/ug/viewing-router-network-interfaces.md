@@ -12,7 +12,9 @@ The following procedure assumes you have at least one router network interface i
 ## Procedure
 <a name="viewing-router-network-interfaces-procedure"></a>
 
-Follow these steps to view the network interfaces that are available in your AWS account.<a name="view-router-network-interfaces-procedure"></a>
+Follow these steps to view the network interfaces that are available in your AWS account.
+
+<a name="view-router-network-interfaces-procedure"></a>
 
 **To view your router network interfaces**
 

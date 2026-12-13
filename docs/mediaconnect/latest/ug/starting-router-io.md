@@ -15,7 +15,9 @@ The following procedure assumes that you've already created a router input or a 
 Follow these steps to start a router input or output.
 
 ### To start a router input
-<a name="start-router-input-section"></a><a name="start-router-input-procedure"></a>
+<a name="start-router-input-section"></a>
+
+<a name="start-router-input-procedure"></a>
 
 1. Open the MediaConnect console at [https://console.aws.amazon.com/mediaconnect/](https://console.aws.amazon.com/mediaconnect/).
 
@@ -32,7 +34,9 @@ Follow these steps to start a router input or output.
    1. If unsuccessful: You'll see an error message explaining what went wrong.
 
 ### To start a router output
-<a name="start-router-output-section"></a><a name="start-router-output-procedure"></a>
+<a name="start-router-output-section"></a>
+
+<a name="start-router-output-procedure"></a>
 
 1. Open the MediaConnect console at [https://console.aws.amazon.com/mediaconnect/](https://console.aws.amazon.com/mediaconnect/).
 

@@ -10,7 +10,9 @@ You can review endpoint sharing in three places in the MediaConnect console. **O
 You own a resource share, or another AWS account has shared one or more endpoints with your account.
 
 ## Procedure
-<a name="viewing-shared-endpoints-procedure"></a><a name="view-outbound-shares-procedure"></a>
+<a name="viewing-shared-endpoints-procedure"></a>
+
+<a name="view-outbound-shares-procedure"></a>
 
 **To view the resource shares that your account owns**
 
@@ -18,7 +20,9 @@ You own a resource share, or another AWS account has shared one or more endpoint
 
 1. In the navigation pane, under **Cross-account sharing**, choose **Outbound shares**.
 
-1. Review the resource shares that you own. Each resource share shows the endpoints that you share and the accounts that you share them with.<a name="view-inbound-shares-procedure"></a>
+1. Review the resource shares that you own. Each resource share shows the endpoints that you share and the accounts that you share them with.
+
+<a name="view-inbound-shares-procedure"></a>
 
 **To view the resource shares that other accounts share with your account**
 
@@ -26,7 +30,9 @@ You own a resource share, or another AWS account has shared one or more endpoint
 
 1. In the navigation pane, under **Cross-account sharing**, choose **Inbound shares**.
 
-1. Review the resource shares that other accounts share with your account.<a name="view-endpoint-sharing-procedure"></a>
+1. Review the resource shares that other accounts share with your account.
+
+<a name="view-endpoint-sharing-procedure"></a>
 
 **To view how an endpoint is shared**
 

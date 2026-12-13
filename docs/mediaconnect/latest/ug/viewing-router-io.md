@@ -15,7 +15,9 @@ The following procedure assumes you have at least one router I/O in your AWS acc
 Follow these steps to view the router I/Os that are available in your AWS account.
 
 ### To view your router inputs
-<a name="view-router-inputs-section"></a><a name="view-router-inputs-procedure"></a>
+<a name="view-router-inputs-section"></a>
+
+<a name="view-router-inputs-procedure"></a>
 
 1. Open the MediaConnect console at [https://console.aws.amazon.com/mediaconnect/](https://console.aws.amazon.com/mediaconnect/).
 
@@ -63,7 +65,9 @@ Follow these steps to view the router I/Os that are available in your AWS accoun
 
 
 ### To view your router outputs
-<a name="view-router-outputs-section"></a><a name="view-router-outputs-procedure"></a>
+<a name="view-router-outputs-section"></a>
+
+<a name="view-router-outputs-procedure"></a>
 
 1. Open the MediaConnect console at [https://console.aws.amazon.com/mediaconnect/](https://console.aws.amazon.com/mediaconnect/).
 

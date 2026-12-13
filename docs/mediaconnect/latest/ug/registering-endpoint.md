@@ -18,7 +18,9 @@ You can register endpoints to represent the senders and receivers in your media 
 <a name="registering-endpoint-procedure"></a>
 
 ### To register a source endpoint
-<a name="register-source-endpoint-section"></a><a name="register-source-endpoint-procedure"></a>
+<a name="register-source-endpoint-section"></a>
+
+<a name="register-source-endpoint-procedure"></a>
 
 1. Open the [MediaConnect console](https://console.aws.amazon.com/mediaconnect/).
 
@@ -57,7 +59,9 @@ You can register endpoints to represent the senders and receivers in your media 
 1. Choose **Register**.
 
 ### To register a destination endpoint
-<a name="register-destination-endpoint-section"></a><a name="register-destination-endpoint-procedure"></a>
+<a name="register-destination-endpoint-section"></a>
+
+<a name="register-destination-endpoint-procedure"></a>
 
 1. Open the [MediaConnect console](https://console.aws.amazon.com/mediaconnect/).
 

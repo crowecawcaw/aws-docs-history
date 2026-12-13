@@ -26,7 +26,9 @@ Before you start, ensure you have:
 Follow these steps to stop a router input or a router output.
 
 ### To stop a router input
-<a name="stop-router-input-section"></a><a name="deactivate-router-io-procedure"></a>
+<a name="stop-router-input-section"></a>
+
+<a name="deactivate-router-io-procedure"></a>
 
 1. Open the MediaConnect console at [https://console.aws.amazon.com/mediaconnect/](https://console.aws.amazon.com/mediaconnect/).
 
@@ -43,7 +45,9 @@ Follow these steps to stop a router input or a router output.
    1. If unsuccessful: You'll see an error message explaining what went wrong.
 
 ### To stop a router output
-<a name="stop-router-output-section"></a><a name="deactivate-router-io-procedure"></a>
+<a name="stop-router-output-section"></a>
+
+<a name="deactivate-router-io-procedure"></a>
 
 1. Open the MediaConnect console at [https://console.aws.amazon.com/mediaconnect/](https://console.aws.amazon.com/mediaconnect/).
 

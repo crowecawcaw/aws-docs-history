@@ -20,7 +20,9 @@ Before you start:
 <a name="deleting-router-io-procedure"></a>
 
 ### To delete a router input
-<a name="delete-router-input-section"></a><a name="delete-router-input-procedure"></a>
+<a name="delete-router-input-section"></a>
+
+<a name="delete-router-input-procedure"></a>
 
 **To delete a router input**
 
@@ -41,7 +43,9 @@ Before you start:
    1. If unsuccessful: You'll see an error message explaining what went wrong.
 
 ### To delete a router output
-<a name="delete-router-output-section"></a><a name="delete-router-output-procedure"></a>
+<a name="delete-router-output-section"></a>
+
+<a name="delete-router-output-procedure"></a>
 
 **To delete a router output**
 

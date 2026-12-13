@@ -16,7 +16,9 @@ When your requirements change, you can edit existing router I/Os to meet your ne
 <a name="editing-router-io-procedure"></a>
 
 ### To update a router input
-<a name="edit-router-input-section"></a><a name="edit-router-input-procedure"></a>
+<a name="edit-router-input-section"></a>
+
+<a name="edit-router-input-procedure"></a>
 
 1. Open the MediaConnect console at [https://console.aws.amazon.com/mediaconnect/](https://console.aws.amazon.com/mediaconnect/).
 
@@ -35,7 +37,9 @@ When your requirements change, you can edit existing router I/Os to meet your ne
    1. If unsuccessful: You'll see an error message explaining what went wrong.
 
 ### To update a router output
-<a name="edit-router-output-section"></a><a name="edit-router-output-procedure"></a>
+<a name="edit-router-output-section"></a>
+
+<a name="edit-router-output-procedure"></a>
 
 1. Open the MediaConnect console at [https://console.aws.amazon.com/mediaconnect/](https://console.aws.amazon.com/mediaconnect/).
 

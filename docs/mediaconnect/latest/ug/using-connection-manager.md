@@ -13,7 +13,9 @@ The following procedures assume that you have one or more endpoints in your endp
 <a name="using-connection-manager-procedure"></a>
 
 ### Choosing endpoints to work with
-<a name="connection-manager-choosing-endpoints"></a><a name="open-connection-manager-procedure"></a>
+<a name="connection-manager-choosing-endpoints"></a>
+
+<a name="open-connection-manager-procedure"></a>
 
 **To choose endpoints**
 
@@ -28,7 +30,9 @@ The following procedures assume that you have one or more endpoints in your endp
 The Connection manager shows the endpoints that you choose and how they connect. Each endpoint appears as a card that shows its name, state, type, and Availability Zone or Region. Router inputs and outputs also show any messages they report, and router inputs show a preview of their signal.
 
 ### Connecting and disconnecting endpoints
-<a name="connection-manager-connecting"></a><a name="make-connection-procedure"></a>
+<a name="connection-manager-connecting"></a>
+
+<a name="make-connection-procedure"></a>
 
 **To connect endpoints**
 
@@ -36,7 +40,9 @@ The Connection manager shows the endpoints that you choose and how they connect.
 
 1. If the **Make connection** dialog box opens, review the changes, and then choose **Make connection**.
 
-The connection is made as soon as you release the drag. The **Make connection** dialog box opens only when MediaConnect must release existing connections first, or when the change creates router inputs and outputs. To move a connection, connect one of its endpoints to a different endpoint.<a name="disconnect-connection-procedure"></a>
+The connection is made as soon as you release the drag. The **Make connection** dialog box opens only when MediaConnect must release existing connections first, or when the change creates router inputs and outputs. To move a connection, connect one of its endpoints to a different endpoint.
+
+<a name="disconnect-connection-procedure"></a>
 
 **To disconnect endpoints**
 
@@ -47,7 +53,9 @@ The connection is made as soon as you release the drag. The **Make connection** 
 ### Creating router inputs and outputs as you connect
 <a name="connection-manager-creating-router-io"></a>
 
-You can create a router input or router output in the Connection manager while you connect endpoints. MediaConnect names the new router input or output after the endpoint and places it in the same Availability Zone.<a name="quick-create-router-io-procedure"></a>
+You can create a router input or router output in the Connection manager while you connect endpoints. MediaConnect names the new router input or output after the endpoint and places it in the same Availability Zone.
+
+<a name="quick-create-router-io-procedure"></a>
 
 **To create a router input or output as you connect**
 
@@ -68,10 +76,14 @@ You pay for the router input and router output that the Connection manager creat
 ### Routing between router inputs and outputs
 <a name="connection-manager-routing"></a>
 
-You can also route content between router inputs and router outputs in the Connection manager. For other ways to manage routes, see [Managing routes in MediaConnect](assigning-route.md).<a name="route-connection-manager-procedure"></a>
+You can also route content between router inputs and router outputs in the Connection manager. For other ways to manage routes, see [Managing routes in MediaConnect](assigning-route.md).
+
+<a name="route-connection-manager-procedure"></a>
 
 **To route a router input to a router output**
-+ Drag from the connection point on the router side of a router input's card to a router output. The route takes effect immediately.<a name="unroute-connection-manager-procedure"></a>
++ Drag from the connection point on the router side of a router input's card to a router output. The route takes effect immediately.
+
+<a name="unroute-connection-manager-procedure"></a>
 
 **To unroute a router output**
 
@@ -80,7 +92,9 @@ You can also route content between router inputs and router outputs in the Conne
 1. In the **Unroute router output** dialog box, choose **Unroute**.
 
 ### Highlighting a signal path
-<a name="connection-manager-highlighting"></a><a name="highlight-signal-path-procedure"></a>
+<a name="connection-manager-highlighting"></a>
+
+<a name="highlight-signal-path-procedure"></a>
 
 **To highlight a signal path**
 

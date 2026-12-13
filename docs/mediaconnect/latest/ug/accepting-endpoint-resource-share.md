@@ -10,7 +10,9 @@ You can accept a resource share invitation to use endpoints that another AWS acc
 Another AWS account has shared one or more endpoints with your account.
 
 ## Procedure
-<a name="accepting-endpoint-resource-share-procedure"></a><a name="accept-endpoint-resource-share-procedure"></a>
+<a name="accepting-endpoint-resource-share-procedure"></a>
+
+<a name="accept-endpoint-resource-share-procedure"></a>
 
 **To accept or reject a resource share invitation**
 

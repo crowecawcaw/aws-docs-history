@@ -13,7 +13,9 @@ The following procedures assume that you have at least one endpoint in your AWS 
 <a name="viewing-endpoints-procedure"></a>
 
 ### To view your source endpoints
-<a name="view-source-endpoints-section"></a><a name="view-source-endpoints-procedure"></a>
+<a name="view-source-endpoints-section"></a>
+
+<a name="view-source-endpoints-procedure"></a>
 
 1. Open the [MediaConnect console](https://console.aws.amazon.com/mediaconnect/).
 
@@ -24,7 +26,9 @@ The following procedures assume that you have at least one endpoint in your AWS 
 1. Select a source endpoint to see its details.
 
 ### To view your destination endpoints
-<a name="view-destination-endpoints-section"></a><a name="view-destination-endpoints-procedure"></a>
+<a name="view-destination-endpoints-section"></a>
+
+<a name="view-destination-endpoints-procedure"></a>
 
 1. Open the [MediaConnect console](https://console.aws.amazon.com/mediaconnect/).
 
