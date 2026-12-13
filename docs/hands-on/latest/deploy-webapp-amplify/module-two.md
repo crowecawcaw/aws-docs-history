@@ -6,7 +6,7 @@
 |  |  | 
 | --- |--- |
 | **Time to complete** | 10 minutes  | 
-| **Requires** |  +  AWS profile [configured](https://docs.amplify.aws/react/start/account-setup/) for local development   +  A text editor. Here are a few free ones:    [Atom](https://atom.io/)    [Notepad\+\+](https://notepad-plus-plus.org/)    [Sublime](https://www.sublimetext.com/)    [Vim](https://www.vim.org/)    [Visual Studio Code](https://code.visualstudio.com/)      | 
+| **Requires** |  +  AWS profile [configured](https://docs.amplify.aws/react/start/account-setup/) for local development   <br />+  A text editor. Here are a few free ones:    [Atom](https://atom.io/)    [Notepad\+\+](https://notepad-plus-plus.org/)    [Sublime](https://www.sublimetext.com/)    [Vim](https://www.vim.org/)    [Visual Studio Code](https://code.visualstudio.com/)      | 
 | **Get help** | [Troubleshooting Amplify](https://docs.amplify.aws/react/build-a-backend/troubleshooting/)  | 
 
 ## Overview
