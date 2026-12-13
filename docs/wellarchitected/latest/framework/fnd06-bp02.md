@@ -40,7 +40,9 @@
 
  Cost Categories work through rules that use dimensions such as account, tag, service, or charge type. Multiple categories can apply to a single resource, and a resource can appear across several categories. After you define cost categories, they appear as additional billing dimensions in [AWS Cost Explorer](https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html), [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html), [AWS Data Exports](https://docs.aws.amazon.com/cur/latest/userguide/what-is-data-exports.html), and [AWS Cost Anomaly Detection](https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html). Up to 24 hours might pass after a cost category is created before usage records reflect its values. 
 
- Figure 1 shows how AWS Cost Categories group cost and usage information in your organization. Categories map to teams, rules map to environments, and dimensions map to the resources and assets within each environment. <a name="fnd06-bp02-fig1"></a>
+ Figure 1 shows how AWS Cost Categories group cost and usage information in your organization. Categories map to teams, rules map to environments, and dimensions map to the resources and assets within each environment. 
+
+<a name="fnd06-bp02-fig1"></a>
 
 ![Hierarchy for Team A branching into production, testing, and staging environments, each mapped to a separate account ID and tagged with the same cost allocation tags for project1 and project2.](https://docs.aws.amazon.com/wellarchitected/latest/framework/images/cost-usage-organization-chart.png)
 

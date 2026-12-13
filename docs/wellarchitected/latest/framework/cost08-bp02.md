@@ -29,7 +29,9 @@
 ## Implementation guidance
 <a name="implementation-guidance"></a>
 
- Figure 1 shows a demand curve with two peaks and the capacity line provisioned to cover them. Cost follows the provisioned capacity line, so the gap above the demand curve is waste. Buffering and throttling flatten the peaks and lower required capacity and cost. <a name="cost08-bp02-fig1"></a>
+ Figure 1 shows a demand curve with two peaks and the capacity line provisioned to cover them. Cost follows the provisioned capacity line, so the gap above the demand curve is waste. Buffering and throttling flatten the peaks and lower required capacity and cost. 
+
+<a name="cost08-bp02-fig1"></a>
 
 ![Chart showing a demand curve with two peaks and the capacity line provisioned to cover them, with the gap above the demand curve highlighted as waste.](https://docs.aws.amazon.com/wellarchitected/latest/framework/images/provisioned-capacity-1.png)
 

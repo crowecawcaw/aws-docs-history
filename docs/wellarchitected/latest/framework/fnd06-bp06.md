@@ -33,7 +33,9 @@
 
  Savings Plans offer flexibility across multiple services (Compute Savings Plans or Database Savings Plans), specific instance families (EC2 Instance Savings Plans), or specific services (SageMaker AI Savings Plans). Reserved Instances provide service-specific savings for services such as Amazon RDS, Amazon Redshift, Amazon ElastiCache, Amazon OpenSearch Service, Amazon DynamoDB, and Amazon MemoryDB. AWS Elemental reservations are available for Amazon MediaLive, Amazon MediaConvert, and Amazon MediaConnect. The Security Savings Bundle offers combined savings on Amazon CloudFront and AWS WAF. Volume-based and tiered pricing for services like Amazon S3 and AWS DataSync provides additional benefit when consolidated within an AWS Organization. 
 
- Figure 1 illustrates how a sample web application workload (built on services such as Amazon Route 53, AWS WAF, Amazon CloudFront, Amazon EC2, Amazon RDS, Elastic Load Balancing, Amazon S3, and Amazon EFS) maps to the commitment options available. <a name="fnd06-bp06-fig1"></a>
+ Figure 1 illustrates how a sample web application workload (built on services such as Amazon Route 53, AWS WAF, Amazon CloudFront, Amazon EC2, Amazon RDS, Elastic Load Balancing, Amazon S3, and Amazon EFS) maps to the commitment options available. 
+
+<a name="fnd06-bp06-fig1"></a>
 
 ![Diagram showing a sample web application built on Amazon Route 53, AWS WAF, Amazon CloudFront, Amazon EC2, Amazon RDS, Elastic Load Balancing, Amazon S3, and Amazon EFS, with each service mapped to the Reserved Instance or Savings Plans commitment options available.](https://docs.aws.amazon.com/wellarchitected/latest/framework/images/ri-sp-services.png)
 

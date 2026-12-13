@@ -30,7 +30,9 @@
 ## Implementation guidance
 <a name="implementation-guidance"></a>
 
- Centralized network protection controls build on an existing connectivity foundation. With a hub-and-spoke topology in place (either using [AWS Transit Gateway](https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html) or [AWS Cloud WAN](https://aws.amazon.com/cloud-wan/) in a dedicated Network Services account), you can place protection controls at strategic inspection points that all traffic flows through, as shown in Figure 1. This gives security teams predictable places to enforce policy, collect telemetry, and respond to incidents. <a name="fnd07-bp02-fig1"></a>
+ Centralized network protection controls build on an existing connectivity foundation. With a hub-and-spoke topology in place (either using [AWS Transit Gateway](https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html) or [AWS Cloud WAN](https://aws.amazon.com/cloud-wan/) in a dedicated Network Services account), you can place protection controls at strategic inspection points that all traffic flows through, as shown in Figure 1. This gives security teams predictable places to enforce policy, collect telemetry, and respond to incidents. 
+
+<a name="fnd07-bp02-fig1"></a>
 
 ![Network diagram of a hub-and-spoke topology where spoke VPCs connect through a central hub that hosts shared protection and inspection controls.](https://docs.aws.amazon.com/wellarchitected/latest/framework/images/hub-and-spoke.png)
 

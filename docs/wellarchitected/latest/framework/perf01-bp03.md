@@ -28,7 +28,9 @@
 ## Implementation guidance
 <a name="implementation-guidance"></a>
 
- A metric is a raw measurement: CPU utilization, queue depth, disk I/O, request count. A KPI is a business-oriented indicator built from one or more metrics. It answers a stakeholder question, such as whether users get a responsive experience or whether the daily batch completes within its window. Figure 1 shows this relationship. <a name="perf01-bp03-fig1"></a>
+ A metric is a raw measurement: CPU utilization, queue depth, disk I/O, request count. A KPI is a business-oriented indicator built from one or more metrics. It answers a stakeholder question, such as whether users get a responsive experience or whether the daily batch completes within its window. Figure 1 shows this relationship. 
+
+<a name="perf01-bp03-fig1"></a>
 
 ![Diagram showing how one or more raw metrics combine into a KPI that answers a business-oriented question.](https://docs.aws.amazon.com/wellarchitected/latest/framework/images/bp03.png)
 

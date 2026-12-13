@@ -36,7 +36,9 @@
 +  **Analysis:** Analyze the data to understand the incident and draw conclusions. 
 +  **Reporting:** Present the information resulting from the analysis phase. 
 
- Isolate forensics accounts from production workloads. Use either a single dedicated account or one account per Region, depending on your data sovereignty requirements. With per-Region accounts, you can apply SCPs that block resources from being copied outside the intended Region. Because provisioning accounts takes time, create forensics accounts before you need them. Figure 1 shows an example per-Region forensics account structure alongside a security OU. <a name="fnd05-bp10-fig1"></a>
+ Isolate forensics accounts from production workloads. Use either a single dedicated account or one account per Region, depending on your data sovereignty requirements. With per-Region accounts, you can apply SCPs that block resources from being copied outside the intended Region. Because provisioning accounts takes time, create forensics accounts before you need them. Figure 1 shows an example per-Region forensics account structure alongside a security OU. 
+
+<a name="fnd05-bp10-fig1"></a>
 
 ![AWS Organizations hierarchy with an organization root over two organizational units: a Security OU containing a security tooling account and a log archival account, and a Forensics OU containing forensics accounts for two Regions.](https://docs.aws.amazon.com/wellarchitected/latest/framework/images/region-account-structure.png)
 

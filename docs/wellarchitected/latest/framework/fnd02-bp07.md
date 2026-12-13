@@ -44,7 +44,9 @@
 
  Define trust boundaries as narrowly as you can maintain them. Explicit lists of approved services provide stronger, more granular control. Broaden the definition, for example by treating all AWS service principals as trusted, only when maintaining the list becomes prohibitive. 
 
- Implementing data perimeter controls follows an iterative process of six main phases, shown in Figure 1. <a name="fnd02-bp07-fig1"></a>
+ Implementing data perimeter controls follows an iterative process of six main phases, shown in Figure 1. 
+
+<a name="fnd02-bp07-fig1"></a>
 
 ![Flow diagram of the six iterative phases a team moves through when implementing data perimeter controls.](https://docs.aws.amazon.com/wellarchitected/latest/framework/images/data_perimeter_phases.png)
 

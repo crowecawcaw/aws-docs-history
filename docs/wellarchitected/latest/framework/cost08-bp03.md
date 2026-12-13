@@ -28,7 +28,9 @@
 ## Implementation guidance
 <a name="implementation-guidance"></a>
 
- You supply resources to meet demand in two forms: start and stop fixed resources on a schedule, or scale a managed group of resources up or down. [AWS Instance Scheduler](https://docs.aws.amazon.com/solutions/instance-scheduler-on-aws/) handles the first form. It starts and stops existing Amazon EC2 and Amazon RDS instances at set times. This suits resources with consistent daily patterns, such as instances that staff use during business hours. Instance Scheduler does not manage instances inside an Auto Scaling group or services such as Amazon Redshift and Amazon OpenSearch Service, because those manage their own capacity. You can configure schedules across accounts and Regions with AWS Systems Manager Quick Setup. <a name="cost08-bp03-fig1"></a>
+ You supply resources to meet demand in two forms: start and stop fixed resources on a schedule, or scale a managed group of resources up or down. [AWS Instance Scheduler](https://docs.aws.amazon.com/solutions/instance-scheduler-on-aws/) handles the first form. It starts and stops existing Amazon EC2 and Amazon RDS instances at set times. This suits resources with consistent daily patterns, such as instances that staff use during business hours. Instance Scheduler does not manage instances inside an Auto Scaling group or services such as Amazon Redshift and Amazon OpenSearch Service, because those manage their own capacity. You can configure schedules across accounts and Regions with AWS Systems Manager Quick Setup. 
+
+<a name="cost08-bp03-fig1"></a>
 
 ![Architecture diagram showing AWS Instance Scheduler starting and stopping Amazon EC2 and Amazon RDS instances at scheduled times across accounts and Regions.](https://docs.aws.amazon.com/wellarchitected/latest/framework/images/instance-scheduler-diagram.png)
 
@@ -37,14 +39,18 @@
 
  [AWS Auto Scaling](https://aws.amazon.com/autoscaling/) handles the second form. It adjusts capacity to hold performance and keep cost low, and works with Amazon EC2, Spot Fleet, Amazon ECS, Amazon DynamoDB, and Amazon Aurora. A group can maintain a fixed number of instances, or it can scale through manual, scheduled, dynamic, or predictive [scaling options](https://docs.aws.amazon.com/autoscaling/ec2/userguide/scaling-overview.html). 
 
- *Demand-based supply* reacts to near real-time demand. It uses metrics to vary resource count, adding capacity during spikes to hold performance and removing capacity when demand falls to save cost. Simple or step scaling adds or removes instances according to thresholds you define. Target tracking adjusts capacity to keep a metric at a target value. Weigh how quickly you can provision new resources and how wide the supply-demand gap will grow during that delay. <a name="cost08-bp03-fig2"></a>
+ *Demand-based supply* reacts to near real-time demand. It uses metrics to vary resource count, adding capacity during spikes to hold performance and removing capacity when demand falls to save cost. Simple or step scaling adds or removes instances according to thresholds you define. Target tracking adjusts capacity to keep a metric at a target value. Weigh how quickly you can provision new resources and how wide the supply-demand gap will grow during that delay. 
+
+<a name="cost08-bp03-fig2"></a>
 
 ![Chart showing capacity scaling up and down in response to near real-time demand metrics such as request rate or utilization.](https://docs.aws.amazon.com/wellarchitected/latest/framework/images/demand-based-supply.png)
 
 *Demand-based supply reacting to real-time demand*
 
 
- *Time-based supply* aligns capacity to demand that is predictable by time, independent of current utilization. It makes resources available exactly when they are needed, without waiting for start-up and health checks. Scheduled scaling changes capacity at set times, such as the start of business hours. Predictive scaling learns daily and weekly patterns and scales ahead of them. Assess how consistent the pattern is, plan for pattern changes, and refine the schedule as monitoring reveals drift. <a name="cost08-bp03-fig3"></a>
+ *Time-based supply* aligns capacity to demand that is predictable by time, independent of current utilization. It makes resources available exactly when they are needed, without waiting for start-up and health checks. Scheduled scaling changes capacity at set times, such as the start of business hours. Predictive scaling learns daily and weekly patterns and scales ahead of them. Assess how consistent the pattern is, plan for pattern changes, and refine the schedule as monitoring reveals drift. 
+
+<a name="cost08-bp03-fig3"></a>
 
 ![Chart showing scheduled or predictive scaling that aligns capacity with predictable daily or weekly demand patterns.](https://docs.aws.amazon.com/wellarchitected/latest/framework/images/time-based-supply.png)
 

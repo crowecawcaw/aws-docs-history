@@ -31,7 +31,9 @@
 
  A delivery pipeline is the path a change travels from a developer's commit to a running production system. Each stage (source control, build, test, and deploy) adds a guarantee about the change before it moves forward. 
 
- Figure 1 shows how these stages connect into a single tooling chain. <a name="ops03-bp01-fig1"></a>
+ Figure 1 shows how these stages connect into a single tooling chain. 
+
+<a name="ops03-bp01-fig1"></a>
 
 ![Pipeline diagram showing a change moving through source control, build, test, and deploy stages on its path from developer commit to production.](https://docs.aws.amazon.com/wellarchitected/latest/framework/images/deployment-pipeline-tooling.png)
 

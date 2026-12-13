@@ -33,7 +33,9 @@
 
  Over-specifying performance has a cost. An aggressive latency target on a component that doesn't need one drives up spend, adds complexity, and diverts engineering time from higher-value work. Rank requirements by business impact so teams invest effort where performance affects the outcome, and accept looser targets where it does not. 
 
- Requirements drift as the business changes. Treat them as living artifacts with defined ownership and a change history, and update them when business direction shifts. Figure 1 shows an example process flow for validating requirements against business needs. <a name="perf01-bp01-fig1"></a>
+ Requirements drift as the business changes. Treat them as living artifacts with defined ownership and a change history, and update them when business direction shifts. Figure 1 shows an example process flow for validating requirements against business needs. 
+
+<a name="perf01-bp01-fig1"></a>
 
 ![Flow diagram showing an iterative process for validating performance requirements against business needs.](https://docs.aws.amazon.com/wellarchitected/latest/framework/images/bp01.png)
 

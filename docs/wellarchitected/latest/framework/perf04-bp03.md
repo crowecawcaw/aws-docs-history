@@ -27,7 +27,9 @@
 
  A dedicated connection requires provisioning at a colocation facility and can take weeks to establish. A VPN comes up in minutes over the public internet. A VPN chosen for its short lead time might not meet your workload's throughput or jitter requirements under real traffic. 
 
- The choice depends on whether your workload needs deterministic performance. A dedicated connection gives you private, consistent bandwidth and predictable latency, because traffic never touches the public internet. A VPN encrypts traffic and sends it over the internet, so its performance varies with internet conditions. Use a dedicated connection when you need high bandwidth, low latency, and consistent performance. Use a VPN when the connection is temporary, when cost is the deciding factor, or as a contingency while a dedicated connection is being provisioned. Figure 1 shows this decision flow. <a name="perf04-bp03-fig1"></a>
+ The choice depends on whether your workload needs deterministic performance. A dedicated connection gives you private, consistent bandwidth and predictable latency, because traffic never touches the public internet. A VPN encrypts traffic and sends it over the internet, so its performance varies with internet conditions. Use a dedicated connection when you need high bandwidth, low latency, and consistent performance. Use a VPN when the connection is temporary, when cost is the deciding factor, or as a contingency while a dedicated connection is being provisioned. Figure 1 shows this decision flow. 
+
+<a name="perf04-bp03-fig1"></a>
 
 ![Flowchart showing a decision between a dedicated connection and a VPN for hybrid connectivity, based on bandwidth, latency, cost, and whether the connection is temporary.](https://docs.aws.amazon.com/wellarchitected/latest/framework/images/deterministic-networking-flowchart.png)
 

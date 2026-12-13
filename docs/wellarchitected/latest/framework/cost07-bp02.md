@@ -31,7 +31,9 @@
 
  Data transfer is the cost that most often erases regional savings. A cheaper Region far from your users or other resources can cost more overall once cross-Region and internet egress charges are counted. Weigh the resource-price saving against the data transfer it creates before committing to a move. Service availability limits Region choice. Not every service or feature is available in every Region, so a low-cost Region that lacks a required service is not an option. 
 
- Compare candidate Regions across all requirements at once. Figure 1 shows a matrix that scores Regions on compliance, latency, service availability, and cost. <a name="cost07-bp02-fig1"></a>
+ Compare candidate Regions across all requirements at once. Figure 1 shows a matrix that scores Regions on compliance, latency, service availability, and cost. 
+
+<a name="cost07-bp02-fig1"></a>
 
 ![Comparison matrix scoring candidate AWS Regions across compliance, latency, service availability, and cost.](https://docs.aws.amazon.com/wellarchitected/latest/framework/images/region-feature-matrix.png)
 

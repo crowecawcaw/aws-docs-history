@@ -35,7 +35,9 @@
 
  Removing a resource can break components that depend on it. Workloads that expect resources to disappear, through health checks, retries, and stateless components, absorb termination without an issue. Workloads that assume permanence fail when a resource is removed. Automating teardown lowers cost and error rate, and defining resources in infrastructure as code makes the operation reversible: a resource defined in a template can be recreated if the decision proves wrong. 
 
- A standardized decommissioning process reduces the risk that teams will resist to remove their resources. The process confirms the resource is unused, records the metadata needed to recreate it, backs up data where required, restricts access for a cooling-off period, and only then removes the resource. Figure 1 shows this sequence. Restricting access before deletion lets you confirm nothing breaks while retaining the ability to restore the resource. <a name="cost03-bp02-fig1"></a>
+ A standardized decommissioning process reduces the risk that teams will resist to remove their resources. The process confirms the resource is unused, records the metadata needed to recreate it, backs up data where required, restricts access for a cooling-off period, and only then removes the resource. Figure 1 shows this sequence. Restricting access before deletion lets you confirm nothing breaks while retaining the ability to restore the resource. 
+
+<a name="cost03-bp02-fig1"></a>
 
 ![Flowchart of the decommissioning sequence: confirm the resource is unused, record metadata, back up data, restrict access during a cooling-off period, then remove the resource.](https://docs.aws.amazon.com/wellarchitected/latest/framework/images/decommissioning-process-flowchart.png)
 
