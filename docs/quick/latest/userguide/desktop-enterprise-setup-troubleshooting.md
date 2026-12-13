@@ -2,16 +2,6 @@
 
 # Troubleshooting enterprise sign-in for AWS Quick on desktop
 
-
-|  | 
-| --- |
-|  Applies to:  Enterprise Edition  | 
-
-
-|  | 
-| --- |
-|    Intended audience:  System administrators  | 
-
 If a user can't sign in to the desktop application, check the following:
 + The user can sign in to AWS Quick on the web in the same browser.
 + The user has version 1.1.4053 or later of the desktop application. To check, choose **AWS Quick** > **About AWS Quick** in the menu bar.
@@ -24,7 +14,7 @@ Use the following guidance to resolve common enterprise sign-in issues, regardle
 To help diagnose a sign-in problem, you can export application logs from the sign-in screen. Include these logs when you contact your administrator or AWS Support.
 
 **Note**  
-If the application cannot reach the sign-in page, complete authentication, or load content, the issue might be network related. In restricted environments, confirm that the required domains are on your allow list and that firewall and VPN settings are not blocking the connections. For the list of required domains, see [Network access and required domains](desktop-security.md#desktop-network-access).
+If the application cannot reach the sign-in page, complete authentication, or load content, the issue might be network related. In restricted environments, confirm that the required domains are on your allow list and that firewall and VPN settings are not blocking the connections. For the list of required domains, see [Domains for AWS Quick on desktop](allowlisting-domains.md#desktop-network-access).
 
 `redirect_mismatch` error  
 Verify that the redirect URI in your IdP is exactly `http://localhost:18080` and is configured as a public client or native platform.
@@ -54,7 +44,7 @@ Enterprise sign-in for Quick Desktop has not been configured for this account. C
 + If your administrator moved to the desktop connector, update the application to version 1.1.4053 or later.
 
 User info request failed (HTTP 504)  
-This is a transient backend timeout. Sign in to your AWS Quick account via the web browser first, then retry the desktop sign-in. If the error persists, verify network connectivity to the AWS Quick service endpoint. For the list of required domains, see [Network access and required domains](desktop-security.md#desktop-network-access).
+This is a transient backend timeout. Sign in to your AWS Quick account via the web browser first, then retry the desktop sign-in. If the error persists, verify network connectivity to the AWS Quick service endpoint. For the list of required domains, see [Domains for AWS Quick on desktop](allowlisting-domains.md#desktop-network-access).
 
 Consent or permission errors (Microsoft Entra ID)  
 Grant admin consent for the required API permissions in the Azure portal. Navigate to the app registration's **API permissions** page and choose **Grant admin consent for [your organization]**.

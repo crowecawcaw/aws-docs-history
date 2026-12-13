@@ -1,6 +1,6 @@
 
 
-# Setting a default theme for AWS Quick analyses with the AWS Quick APIs
+# Setting the default analysis theme with the API
 
 **To set a default theme by using the API**
 

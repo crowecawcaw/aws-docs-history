@@ -1,6 +1,6 @@
 
 
-# AWS Quick Microsoft Outlook extension
+# Deploying the Microsoft Outlook extension
 
 The Quick extension for Microsoft Outlook integrates AI-powered assistance directly into your email workflows. Users can leverage Quick within Outlook to streamline their inbox and calendar management, draft contextual emails using their Quick data, and perform external actions without switching applications.
 
@@ -25,11 +25,6 @@ To understand Office add-in runtimes and install Microsoft Edge WebView2, see [U
 When users use the extension, the time AWS Quick spends working on their requests is metered per second and counts toward agent hours. For more information, see the [AWS Quick pricing page](https://aws.amazon.com/quick/pricing/).
 
 The following procedures are for IT administrators who want to automatically deploy the AWS Quick Outlook extension across their organization on behalf of their users.
-
-**Topics**
-+ [Prerequisites for deploying the Microsoft Outlook extension to your organization](#outlook-prerequisites)
-+ [Microsoft Outlook extension permissions](#outlook-permissions)
-+ [Deploying the Microsoft Outlook extension to your organization](#outlook-deployment)
 
 ## Prerequisites for deploying the Microsoft Outlook extension to your organization
 <a name="outlook-prerequisites"></a>

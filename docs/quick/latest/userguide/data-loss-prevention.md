@@ -1,11 +1,6 @@
 
 
-# Data loss prevention
-
-
-|  | 
-| --- |
-|    Intended audience:  System administrators and AWS Quick administrators  | 
+# Managing data loss prevention in AWS Quick
 
 AWS Quick integrates with Microsoft Purview to enforce your organization's data loss prevention (DLP) policies. After you connect your Microsoft Purview tenant, Quick classifies and protects sensitive files shared through spaces, chat, and knowledge bases. Sensitive data stays within the boundaries that your organization's information governance policies define.
 
@@ -212,7 +207,7 @@ Allow
 The file proceeds normally. Quick applies no restrictions.
 
 Warn  
-The file proceeds, but Quick notifies you in interactive capabilities (Chat and Spaces) if it carries a sensitive label.
+The file proceeds, but Quick notifies you in interactive capabilities (Chat and Spaces) if it carries a sensitive label. Connector actions don't support Warn and block the file instead. For more information, see [Enforcement by capability](#dlp-enforcement-by-capability).
 
 Block  
 Quick rejects the file and doesn't ingest it into the Quick index.
@@ -253,6 +248,9 @@ For a knowledge base that holds sensitive material, we recommend that you set bo
 <a name="dlp-enforcement-by-capability"></a>
 
 DLP enforcement applies to three capabilities: **Chat**, **Spaces**, and **Knowledge bases**. The same actions apply in all three. What you see, and where Quick records the result, depends on whether Quick scans the file interactively or during a background sync.
+
+**Connector actions**  
+Connector actions support only the **Allow** and **Block** enforcement actions. If a file's label is mapped to **Warn**, Quick blocks the file in connector actions. This applies to all connector action invocations in AWS Quick.
 
 ### Interactive capabilities: Chat and Spaces
 <a name="dlp-enforcement-interactive"></a>
@@ -344,7 +342,7 @@ To reduce the risk for files with no detected label or an unsupported file type,
 + **Use a dedicated app registration for DLP.** Register a separate Microsoft Entra ID application for Quick DLP rather than reusing an app registration that serves other integrations. A dedicated registration lets you rotate or revoke its credentials independently and keeps its permission scope narrow.
 + **Grant only the permissions that DLP needs.** Scope the app registration to `SensitivityLabels.Read.All` and `UnifiedPolicy.Tenant.Read`. If you use knowledge bases backed by SharePoint or OneDrive, add `Sites.Selected` to limit access to specific site collections (or `Sites.Read.All` for tenant-wide site access). These permissions are not required to list or map labels, and `Files.Read.All` is not required.
 + **Keep credentials in Secrets Manager.** Quick stores only the ARN of your secret. Quick reads your credentials at runtime and never displays them in the console, returns them from the API, or writes them to logs.
-+ **Monitor data loss prevention (DLP) activity.** Quick delivers a `DLP_LOGS` vended log to CloudWatch Logs, Amazon S3, or Firehose. Use it to audit DLP policy changes, including when enforcement was enabled or disabled and which principal made the change (`DLP_SETTING_*` events, `status`, and `last_updated_by`). You can also identify blocked, warned, or inspection-failed files by filtering on `event_type` and `failure_type`. For setup and the full schema, see [Monitoring AWS Quick using CloudWatch Logs](monitoring-cloudwatch-logs.md).
++ **Monitor data loss prevention (DLP) activity.** Quick delivers a `DLP_LOGS` vended log to CloudWatch Logs, Amazon S3, or Firehose. Use it to audit DLP policy changes, including when enforcement was enabled or disabled and which principal made the change (`DLP_SETTING_*` events, `status`, and `last_updated_by`). You can also identify blocked, warned, or inspection-failed files by filtering on `event_type` and `failure_type`. For setup and the full schema, see [Monitoring with CloudWatch Logs in AWS Quick](monitoring-cloudwatch-logs.md).
 
 ## API reference
 <a name="dlp-api-reference"></a>

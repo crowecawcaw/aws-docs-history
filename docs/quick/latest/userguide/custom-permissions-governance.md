@@ -1,6 +1,6 @@
 
 
-# Deny by Default
+# Restricting capability categories with Deny by Default
 
 **Important**  
 Test Deny by Default configurations in a development or staging account before applying them to production users. Verify that the behavior matches your expectations before broad deployment.

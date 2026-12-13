@@ -1,6 +1,6 @@
 
 
-# AWS Quick Microsoft Word extension
+# Deploying the Microsoft Word extension
 
 The Quick extension for Microsoft Word integrates AI-powered assistance directly in your Word document. Users can leverage Quick within Word to draft content, make formatted edits, and perform reviews with track changes and comments enabled.
 
@@ -24,11 +24,6 @@ To understand Office add-in runtimes and install Microsoft Edge WebView2, see [U
 When users use the extension, the time AWS Quick spends working on their requests is metered per second and counts toward agent hours. For more information, see the [AWS Quick pricing page](https://aws.amazon.com/quick/pricing/).
 
 The following procedures are for IT administrators who want to automatically deploy the AWS Quick Word extension across their organization on behalf of their users.
-
-**Topics**
-+ [Prerequisites for deploying the Microsoft Word extension to your organization](#word-prerequisites)
-+ [Deploying the Microsoft Word extension to your organization](#word-deployment)
-+ [Microsoft Word extension permissions](#word-permissions)
 
 ## Prerequisites for deploying the Microsoft Word extension to your organization
 <a name="word-prerequisites"></a>

@@ -2,16 +2,6 @@
 
 # Setting up AWS Quick on desktop for enterprise deployments
 
-
-|  | 
-| --- |
-|  Applies to:  Enterprise Edition  | 
-
-
-|  | 
-| --- |
-|    Intended audience:  System administrators  | 
-
 Users in your organization sign in to AWS Quick on desktop with the sign-in method your Quick account already uses on the web. By default, you don't register an OpenID Connect (OIDC) application in your identity provider, create a client ID, or add extension access. If a user can sign in to Quick on the web, that user can sign in to the desktop application.
 
 To turn on desktop access, an administrator adds the desktop connector one time. For instructions, see [Turning on desktop access](#desktop-enterprise-turn-on). If you need to manage desktop sign-in separately in your identity provider, you can set up a dedicated identity provider configuration instead. For more information, see [Using a dedicated identity provider configuration (advanced)](desktop-enterprise-advanced-idp.md).
@@ -31,7 +21,7 @@ Before you begin, verify that you have the following:
 + An AWS account with an active AWS Quick subscription. The account's home Region (identity Region) must be a supported AWS Region. For a list of supported Regions, see [URLs, endpoints, and IP addresses](regions.md#regions-qs).
 + Administrator access to your AWS Quick account.
 + Version 1.1.4053 or later of the desktop application.
-+ In restricted network environments, the ability to reach the required AWS Quick and identity provider domains. For the list of domains to add to your allow list, see [Network access and required domains](desktop-security.md#desktop-network-access).
++ In restricted network environments, the ability to reach the required AWS Quick and identity provider domains. For the list of domains to add to your allow list, see [Domains for AWS Quick on desktop](allowlisting-domains.md#desktop-network-access).
 
 **Important**  
 AWS Quick on desktop is available only in AWS Regions that support agentic features. To check your Region, see the **Agentic Features** column in [URLs, endpoints, and IP addresses](regions.md#regions-qs).
@@ -40,7 +30,7 @@ AWS Quick on desktop is available only in AWS Regions that support agentic featu
 <a name="desktop-enterprise-turn-on"></a>
 
 **Important**  
-Adding the desktop connector turns on desktop access for all users in your account right away. To roll out desktop in stages, first restrict the **Quick desktop** capability in a custom permissions profile for the users or roles that shouldn't have access yet, and then add the connector. To give more users access later, update the profile. For more information, see [Custom permissions](custom-permissions.md). You can also restrict the capability after you add the connector.
+Adding the desktop connector turns on desktop access for all users in your account right away. To roll out desktop in stages, first restrict the **Quick desktop** capability in a custom permissions profile for the users or roles that shouldn't have access yet, and then add the connector. To give more users access later, update the profile. For more information, see [Managing custom permissions in AWS Quick](custom-permissions.md). You can also restrict the capability after you add the connector.
 
 **To add the desktop connector**
 

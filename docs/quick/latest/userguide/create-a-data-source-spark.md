@@ -10,4 +10,4 @@ Quick Sight requires your Spark server to be secured and authenticated using LDA
 
 The Spark documentation contains information on how to set this up. To start, you need to configure it to enable front-end LDAP authentication over HTTPS. For general information on Spark, see [the Apache spark website](http://spark.apache.org/). For information specifically on Spark and security, see [Spark security documentation](http://spark.apache.org/docs/latest/security.html). 
 
-To make sure that you have configured your server for Quick Sight access, follow the instructions in [Network and database configuration requirements](configure-access.md).
+To make sure that you have configured your server for Quick Sight access, follow the instructions in [Network and database requirements for AWS Quick](network-and-database-requirements.md).

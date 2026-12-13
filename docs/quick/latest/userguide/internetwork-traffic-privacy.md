@@ -22,4 +22,4 @@ If you are using AWS API operations to interact with AWS Quick through the netwo
 
 An Amazon Virtual Private Cloud (Amazon VPC) endpoint for AWS Quick is a logical entity within a VPC that allows connectivity only to AWS Quick. The VPC routes requests to AWS Quick and routes responses back to the VPC. For more information, see the following:
 + [VPC endpoints](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-endpoints.html) in the *Amazon VPC User Guide*
-+ [Connecting to a Amazon VPC with AWS Quick](https://docs.aws.amazon.com/quicksight/latest/user/working-with-aws-vpc.html)
++ [Connecting to a Amazon VPC with AWS Quick](https://docs.aws.amazon.com/quick/latest/userguide/configuring-vpc-connections.html)

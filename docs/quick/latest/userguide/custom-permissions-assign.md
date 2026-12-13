@@ -1,6 +1,6 @@
 
 
-# Assigning custom permissions profiles
+# Assigning custom permissions profiles in AWS Quick
 
 After you create a custom permissions profile, you can assign it to users, roles, or accounts. Users with sufficient permissions can also use the [`AWS::QuickSight::CustomPermissions`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-quicksight-custompermissions.html) CloudFormation resource to manage AWS Quick custom permissions profiles.
 

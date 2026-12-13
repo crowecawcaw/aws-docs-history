@@ -2,16 +2,6 @@
 
 # Setting up role-based sign-in for an IAM-federated account
 
-
-|  | 
-| --- |
-|  Applies to:  Enterprise Edition  | 
-
-
-|  | 
-| --- |
-|    Intended audience:  System administrators  | 
-
 With this option, AWS Quick uses each user's ID token from your identity provider to assume an IAM role in your account, and issues the desktop session from that role. To also pass each user's identity to supported AWS services, configure trusted identity propagation on your OIDC identity provider in Step 6.
 
 You don't need this setup if your account uses IAM Identity Center, or if your desktop connector uses **Use Quick's existing configured sign-in method**.
@@ -137,7 +127,7 @@ Without trusted identity propagation, every user's desktop session uses only the
 
 1. For **Start from a template**, choose your identity provider's template, or **Custom**.
 
-1. For **Subject**, choose a claim whose value is stable and unique to each user. Use the same value that you use as the Subject for web sign-in. The claim must be in every token. Otherwise, federation fails with `InvalidIdentityToken`. AWS CloudTrail records the Subject, so review the Subject guidance in [Step 6 (recommended): Configure trusted identity propagation](external-identity-providers-setting-up-saml.md#external-identity-providers-tip).
+1. For **Subject**, choose a claim whose value is stable and unique to each user. Use the same value that you use as the Subject for web sign-in. The claim must be in every token. Otherwise, federation fails with `InvalidIdentityToken`. AWS CloudTrail records the Subject, so review the Subject guidance in [Step 6 (recommended): Configure trusted identity propagation](setting-up-saml-identity-provider.md#external-identity-providers-tip).
 
 1. For **Subject type**, keep **Include in the session context** selected, and choose **user**.
 
@@ -145,7 +135,7 @@ Without trusted identity propagation, every user's desktop session uses only the
 
 1. Choose **Configure**, and confirm that **Propagation status** reads **Configured**.
 
-Then turn on trusted identity propagation for each data source or knowledge base, and verify in AWS CloudTrail, as described in [Step 6 (recommended): Configure trusted identity propagation](external-identity-providers-setting-up-saml.md#external-identity-providers-tip). For more information, see [Configure TIP for an OIDC provider](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation_configure_oidc.html) in the *IAM User Guide*.
+Then turn on trusted identity propagation for each data source or knowledge base, and verify in AWS CloudTrail, as described in [Step 6 (recommended): Configure trusted identity propagation](setting-up-saml-identity-provider.md#external-identity-providers-tip). For more information, see [Configure TIP for an OIDC provider](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation_configure_oidc.html) in the *IAM User Guide*.
 
 **Note**  
 Web and desktop sign in through different identity providers, so the same person has a different `Issuer` on each. Include both issuers in your IAM policies.

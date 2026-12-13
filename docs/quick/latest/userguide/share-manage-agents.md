@@ -49,7 +49,7 @@ Installed by default
 When an agent is published as installed by default and then shared, it is installed automatically. Users can't uninstall it while the setting is on.
 
 Quick system agent owners  
-Administrators own the Quick system agent. To assign owners, use [Manage assets](https://docs.aws.amazon.com/quicksuite/latest/userguide/manage-qs-assets.html) in the admin console.
+Administrators own the Quick system agent. To assign owners, use [Manage assets](https://docs.aws.amazon.com/quick/latest/userguide/managing-assets.html) in the admin console.
 
 Permissions for agents  
 Administrators set permissions for agents with [custom permissions](https://docs.aws.amazon.com/quicksuite/latest/userguide/create-custom-permissions-profile.html) in the admin console. If you restrict **Agents**, you turn off agents, including chat and creation. If you restrict **Create agents**, users can chat with agents but can't create them. When you restrict spaces, knowledge bases, or actions, agents follow the same restrictions. Users without access to agents don't see agents in the navigation pane.

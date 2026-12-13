@@ -9,21 +9,16 @@ IAM is used with AWS Quick in several ways, including the following:
 + If you want your AWS Quick users to be automatically created at first sign-in, you can use IAM to create a policy for users who are preauthorized to use AWS Quick.
 + If you want to create specialized access for specific groups of AWS Quick users or to specific resources, you can use IAM policies to accomplish this.
 
-**Topics**
-+ [Audience](#security_iam_audience)
-+ [Authenticating with identities](#security_iam_authentication)
-+ [Managing access using policies](#security_iam_access-manage)
-
 ## Audience
 <a name="security_iam_audience"></a>
 
 Use the following to help understand the context of the information provided in this section, and how it applies to your role. How you use AWS Identity and Access Management (IAM) differs depending on the work that you do in AWS Quick.
 
-**Service user** – In some cases, you might use AWS Quick as an Author or Essentials (Reader) to interact with data, analyses, and dashboards, spaces, and agents through the AWS Quick by using the browser interface. In these cases, this section provides only background information for you. You don't directly interact with the IAM service, except if you use IAM to sign into AWS Quick.
+**Service user** – In some cases, you might use AWS Quick as an Author or Essentials (Reader) to interact with data, analyses, dashboards, spaces, and agents. In these cases, this section provides only background information for you. You don't directly interact with the IAM service, except if you use IAM to sign into AWS Quick.
 
-**AWS Quick administrator** – If you're in charge of AWS Quick resources at your company, you probably have full access to AWS Quick. It's your job to determine which AWS Quick features and resources your team members should access. If you have specialized requirements that you can't solve by using the AWS Quick admin panel, then you can work with your administrator to create permissions policies for your AWS Quick users. To learn more about IAM, read this page to understand the basic concepts of IAM. To learn more about how your company can use IAM with AWS Quick, see [Using AWS Quick with IAM](https://docs.aws.amazon.com/quicksight/latest/user/security_iam_service-with-iam.html).
+**AWS Quick administrator** – If you're in charge of AWS Quick resources at your company, you probably have full access to AWS Quick. It's your job to determine which AWS Quick features and resources your team members should access. If you have specialized requirements that you can't solve by using the AWS Quick admin panel, then you can work with your administrator to create permissions policies for your AWS Quick users. To learn more about IAM, read this page to understand the basic concepts of IAM. To learn more about how your company can use IAM with AWS Quick, see [Using Quick with IAM](security_iam_service-with-iam.md).
 
-**Administrator** – If you're a system administrator, you might want to learn details about how you can write policies to manage access to AWS Quick. To view examples of AWS Quick identity-based policies that you can use in IAM, see [IAM identity-based policies for AWS Quick](https://docs.aws.amazon.com/quicksight/latest/user/iam-policy-examples.html#security_iam_id-based-policy-examples).
+**Administrator** – If you're a system administrator, you might want to learn details about how you can write policies to manage access to AWS Quick. To view examples of AWS Quick identity-based policies that you can use in IAM, see [IAM identity-based policies for Quick](iam-policy-examples.md#security_iam_id-based-policy-examples).
 
 ## Authenticating with identities
 <a name="security_iam_authentication"></a>
@@ -33,11 +28,6 @@ Authentication is how you sign in to AWS using your identity credentials. You mu
 You can sign in as a federated identity using credentials from an identity source like AWS IAM Identity Center (IAM Identity Center), single sign-on authentication, or Google/Facebook credentials. For more information about signing in, see [How to sign in to your AWS account](https://docs.aws.amazon.com/signin/latest/userguide/how-to-sign-in.html) in the *AWS Sign-In User Guide*.
 
 For programmatic access, AWS provides an SDK and CLI to cryptographically sign requests. For more information, see [AWS Signature Version 4 for API requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html) in the *IAM User Guide*.
-
-**Topics**
-+ [AWS account root user](#security_iam_authentication-rootuser)
-+ [IAM users and groups](#security_iam_authentication-iamuser)
-+ [IAM roles](#security_iam_authentication-iamrole)
 
 ### AWS account root user
 <a name="security_iam_authentication-rootuser"></a>

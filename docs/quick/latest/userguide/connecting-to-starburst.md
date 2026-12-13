@@ -21,7 +21,7 @@ Quick Sight offers two ways to connect to Starburst: with your Starburst login c
 
 1. For **Data source name**, enter a descriptive name for your Starburst data source connection. Because you can create many datasets from a connection to Starburst, it's best to keep the name simple.
 
-1. For **Connection type**, select the type of network you're using. Choose **Public network** if your data is shared publicly. Choose **VPC** if your data is inside a VPC. To configure a VPC connection in AWS Quick Sight, see [ Configuring the VPC connection in AWS Quick Sight](https://docs.aws.amazon.com/quicksight/latest/user/vpc-creating-a-connection-in-quicksight.html). This connection type is not available for Starburst Galaxy.
+1. For **Connection type**, select the type of network you're using. Choose **Public network** if your data is shared publicly. Choose **VPC** if your data is inside a VPC. To configure a VPC connection in AWS Quick Sight, see [ Configuring the VPC connection in AWS Quick Sight](https://docs.aws.amazon.com/quick/latest/userguide/configuring-vpc-connections.html#vpc-creating-a-connection-in-quicksight). This connection type is not available for Starburst Galaxy.
 
 1. For **Database server** enter the hostname specified in your Starburst connection details.
 
@@ -58,7 +58,7 @@ Quick Sight has validated OAuth connections with the following Identity provider
 ### Storing OAuth credentials in Secrets Manager
 <a name="create-connection-to-starburst-oauth-store-credentials"></a>
 
-OAuth client credentials are meant for machine-to-machine use cases and are not designed to be interactive. To create a datasource connection between Quick Sight and Starburst, create a new secret in Secrets Manager that contains your credentials for the OAuth client app. The secret ARN that is created with the new secret can be used to create datasets that contain Starburst data in Quick Sight. For more information about using Secrets Manager keys in Quick Sight, see [Using AWS Secrets Manager secrets instead of database credentials in Quick](secrets-manager-integration.md).
+OAuth client credentials are meant for machine-to-machine use cases and are not designed to be interactive. To create a datasource connection between Quick Sight and Starburst, create a new secret in Secrets Manager that contains your credentials for the OAuth client app. The secret ARN that is created with the new secret can be used to create datasets that contain Starburst data in Quick Sight. For more information about using Secrets Manager keys in Quick Sight, see [Using Secrets Manager secrets instead of database credentials in AWS Quick](using-secrets-manager-secrets-instead-of-database-credentials.md).
 
 The credentials that you need to store in Secrets Manager are determined by the OAuth mechanism that you use. The following key/value pairs are required for X509-based OAuth secrets:
 + `username`: The Starburst account username to be used when connecting to Starburst

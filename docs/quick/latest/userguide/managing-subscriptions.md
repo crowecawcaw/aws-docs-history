@@ -1,10 +1,9 @@
 
 
-# Managing Quick subscriptions
+# Managing subscriptions in AWS Quick
 
-Subscription management in AWS Quick involves configuring and optimizing your service usage to meet your organization's needs while controlling costs. This section covers essential subscription-related tasks including upgrading or downgrading user subscriptions between Quick Professional and Enterprise, managing SPICE memory capacity to ensure optimal performance for your in-memory datasets, and configuring data capacity limits for unstructured data storage. Proper subscription management helps you balance performance, functionality, and cost while ensuring your users have the resources they need to create and share insights effectively.
+With subscriptions, you control which AWS Quick features each user can use. You assign each user a *subscription*, such as Professional or Enterprise, and you pay a monthly rate for each subscription. You can buy subscriptions in advance at a discount. You can also turn on upgrade requests, so that users can ask for a higher subscription when their work needs it.
 
 **Topics**
-+ [Configure AWS Quick subscriptions](managing-qbs-subscriptions.md)
-+ [Configure SPICE memory capacity](managing-spice-capacity.md)
-+ [Index capacity](manage-data-capacity.md)
++ [Purchasing and changing subscriptions in AWS Quick](purchasing-and-changing-subscriptions.md)
++ [Managing user-driven subscription upgrades in AWS Quick](managing-user-driven-subscription-upgrades.md)

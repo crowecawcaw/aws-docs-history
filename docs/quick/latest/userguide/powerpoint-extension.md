@@ -1,6 +1,6 @@
 
 
-# AWS Quick Microsoft PowerPoint extension
+# Deploying the Microsoft PowerPoint extension
 
 The AWS Quick extension for PowerPoint integrates AI-powered assistance directly in your slide deck. Users can leverage Quick within PowerPoint to create presentations, add new slides, and make formatted edits to slides using their Quick enterprise data and apps.
 
@@ -23,11 +23,6 @@ To understand Office add-in runtimes and install Microsoft Edge WebView2, see [U
 When users use the extension, the time AWS Quick spends working on their requests is metered per second and counts toward agent hours. For more information, see the [AWS Quick pricing page](https://aws.amazon.com/quick/pricing/).
 
 The following procedures are for IT administrators who want to automatically deploy the AWS Quick PowerPoint extension across their organization on behalf of their users.
-
-**Topics**
-+ [Prerequisites for deploying the Microsoft PowerPoint extension to your organization](#powerpoint-prerequisites)
-+ [Deploying the Microsoft PowerPoint extension to your organization](#powerpoint-deployment)
-+ [Microsoft PowerPoint extension permissions](#powerpoint-permissions)
 
 ## Prerequisites for deploying the Microsoft PowerPoint extension to your organization
 <a name="powerpoint-prerequisites"></a>

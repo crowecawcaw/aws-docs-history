@@ -57,7 +57,7 @@ AWS Quick Automate provides granular role based access: Viewer, Contributor, and
 ### Set up Virtual Private Cloud (VPC) connections
 <a name="automate-setup-vpc"></a>
 
-AWS Quick Automate can access publicly hosted internet endpoints by default. For more complex setups, including accessing privately hosted websites, AWS Quick Automate automation jobs can optionally be associated with your VPC. For more information, see [Setting up a VPC to use with AWS Quick](vpc-setup-for-quicksight.md).
+AWS Quick Automate can access publicly hosted internet endpoints by default. For more complex setups, including accessing privately hosted websites, AWS Quick Automate automation jobs can optionally be associated with your VPC. For more information, see [Setting up a VPC for AWS Quick](setting-up-vpc.md).
 
 With this configuration in place, all outbound network traffic from the managed browser is routed through an ENI in your configured VPC. From there, you can send that traffic to privately hosted resources or use it to obtain a persistent IP for IP allow listing.
 

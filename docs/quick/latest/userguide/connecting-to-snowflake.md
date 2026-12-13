@@ -28,7 +28,7 @@ AWS Quick Sight offers multiple ways to connect to Snowflake: with your Snowflak
 
    1. For **Data source name**, enter a descriptive name for your Snowflake data source connection. Because you can create many datasets from a connection to Snowflake, it's bets to keep the name simple.
 
-   1. For **Connection type**, choose the type of network that you're using. Choose **Public network** if your data is shared publicly. Choose **VPC** if your data is located inside a VPC. To configure a VPC connection in Quick Sight, see [Managing VPC connection in AWS Quick](vpc-creating-a-connection-in-quicksight.md).
+   1. For **Connection type**, choose the type of network that you're using. Choose **Public network** if your data is shared publicly. Choose **VPC** if your data is located inside a VPC. To configure a VPC connection in Quick Sight, see [Creating and managing VPC connections](configuring-vpc-connections.md#vpc-creating-a-connection-in-quicksight).
 
    1. For **Database server** enter the hostname specified in your Snowflake connection details.
 
@@ -56,7 +56,7 @@ Quick Sight has validated OAuth connections with the following Identity provider
 ### Storing OAuth credentials in Secrets Manager
 <a name="create-connection-to-snowflake-oauth-store-credentials"></a>
 
-OAuth client credentials are meant for machine-to-machine use cases and are not designed to be interactive. To create a datasource connection between Quick Sight and Snowflake, create a new secret in Secrets Manager that contains your credentials for the OAuth client app. The secret ARN that is created with the new secret can be used to create datasets that contain Snowflake data in Quick Sight. For more information about using Secrets Manager keys in Quick Sight, see [Using AWS Secrets Manager secrets instead of database credentials in Quick](secrets-manager-integration.md).
+OAuth client credentials are meant for machine-to-machine use cases and are not designed to be interactive. To create a datasource connection between Quick Sight and Snowflake, create a new secret in Secrets Manager that contains your credentials for the OAuth client app. The secret ARN that is created with the new secret can be used to create datasets that contain Snowflake data in Quick Sight. For more information about using Secrets Manager keys in Quick Sight, see [Using Secrets Manager secrets instead of database credentials in AWS Quick](using-secrets-manager-secrets-instead-of-database-credentials.md).
 
 The credentials that you need to store in Secrets Manager are determined by the OAuth mechanism that you use. The following key/value pairs are required for X509-based OAuth secrets:
 + `username`: The Snowflake account username to be used when connecting to Snowflake

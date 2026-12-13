@@ -2,23 +2,7 @@
 
 # Using Quick with IAM
 
-
-|  | 
-| --- |
-|    Applies to: Enterprise Edition and Standard Edition  | 
-
-
-|  | 
-| --- |
-|    Intended audience:  System administrators  | 
-
 Before you use IAM to manage access to AWS Quick, you should understand what IAM features are available to use with AWS Quick. To get a high-level view of how AWS Quick and other AWS services work with IAM, see [AWS Services That Work with IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-services-that-work-with-iam.html) in the *IAM User Guide*.
-
-**Topics**
-+ [AWS Quick Policies (identity-based)](#security_iam_service-with-iam-id-based-policies)
-+ [AWS Quick policies (resource-based)](#security_iam_service-with-iam-resource-based-policies)
-+ [Authorization based on AWS Quick tags](#security_iam_service-with-iam-tags)
-+ [AWS Quick IAM roles](#security_iam_service-with-iam-roles)
 
 ## AWS Quick Policies (identity-based)
 <a name="security_iam_service-with-iam-id-based-policies"></a>
@@ -33,13 +17,7 @@ However, we recommend that you protect your root credentials, and instead use IA
 Be aware of the following when working with Quick and IAM policies:  
 Avoid directly modifying a policy that was created by Quick. When you modify it yourself, Quick can't edit it. This inability can cause an issue with the policy. To fix this issue, delete the previously modified policy. 
 If you get an error on permissions when you try to create an AWS Quick account, see [Actions Defined by AWS Quick](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonquicksight.html#amazonquicksight-actions-as-permissions) in the *IAM User Guide*. 
-In some cases, you might have an AWS Quick account that you can't access even from the root account (for example, if you accidentally deleted its directory service). In this case, you can delete your old AWS Quick account, then recreate it. For more information, see [Deleting your AWS Quick subscription and closing the account](https://docs.aws.amazon.com/quicksight/latest/user/closing-account.html).
-
-**Topics**
-+ [Actions](#security_iam_service-with-iam-id-based-policies-actions)
-+ [Resources](#security_iam_service-with-iam-id-based-policies-resources)
-+ [Condition keys](#security_iam_service-with-iam-id-based-policies-conditionkeys)
-+ [Examples](#security_iam_service-with-iam-id-based-policies-examples)
+In some cases, you might have an AWS Quick account that you can't access even from the root account (for example, if you accidentally deleted its directory service). In this case, you can delete your old AWS Quick account, then recreate it. For more information, see [Deleting your AWS Quick subscription and closing your account](managing-account-settings.md#closing-account).
 
 ### Actions
 <a name="security_iam_service-with-iam-id-based-policies-actions"></a>
@@ -66,7 +44,7 @@ You can specify multiple actions using wildcards (\*). For example, to specify a
 
 
 
-AWS Quick provides a number of AWS Identity and Access Management (IAM) actions. All AWS Quick actions are prefixed with `quicksight:`, such as `quicksight:Subscribe`. For information about using AWS Quick actions in an IAM policy, see [IAM policy examples for AWS Quick](https://docs.aws.amazon.com/quicksight/latest/user/iam-policy-examples.html).
+AWS Quick provides a number of AWS Identity and Access Management (IAM) actions. All AWS Quick actions are prefixed with `quicksight:`, such as `quicksight:Subscribe`. For information about using AWS Quick actions in an IAM policy, see [IAM policy examples for Quick](iam-policy-examples.md).
 
 To see the most up-to-date list of AWS Quick actions, see [Actions Defined by AWS Quick](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonquicksight.html#amazonquicksight-actions-as-permissions) in the *IAM User Guide*. 
 
@@ -128,7 +106,7 @@ AWS Quick does not provide any service-specific condition keys, but it does supp
 
 
 
-To view examples of AWS Quick identity-based policies, see [AWS Quick Policies (identity-based)](https://docs.aws.amazon.com/quicksight/latest/user/security_iam_service-with-iam-id-based-policies.html).
+To view examples of AWS Quick identity-based policies, see [IAM policy examples for Quick](iam-policy-examples.md).
 
 ## AWS Quick policies (resource-based)
 <a name="security_iam_service-with-iam-resource-based-policies"></a>
@@ -150,4 +128,4 @@ AWS Quick doesn't support the following role features:
 + Service roles.
 + Temporary credentials (direct use): However, AWS Quick uses temporary credentials to allow users to assume an IAM role to access embedded dashboards. For more information, see [Embedded analytics for AWS Quick](https://docs.aws.amazon.com/quicksight/latest/user/embedded-analytics.html).
 
-For more information on how AWS Quick uses IAM roles, see [Using AWS Quick with IAM](https://docs.aws.amazon.com/quicksight/latest/user/security_iam_service-with-iam.html) and [IAM policy examples for AWS Quick](https://docs.aws.amazon.com/quicksight/latest/user/iam-policy-examples.html).
+For more information on how AWS Quick uses IAM roles, see [Using Quick with IAM](security_iam_service-with-iam.md) and [IAM policy examples for Quick](iam-policy-examples.md).

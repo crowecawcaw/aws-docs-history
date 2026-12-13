@@ -2,16 +2,6 @@
 
 # Administering AWS Quick on desktop
 
-
-|  | 
-| --- |
-|  Applies to:  Enterprise Edition  | 
-
-
-|  | 
-| --- |
-|    Intended audience:  System administrators  | 
-
 As an administrator, you decide who in your organization can use AWS Quick on desktop, how the application reaches their devices, and which capabilities they can use. You do this work in the AWS Quick console and in your device management tools.
 
 Use this section to do the following:

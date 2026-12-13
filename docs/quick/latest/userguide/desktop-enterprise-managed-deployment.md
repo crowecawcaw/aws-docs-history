@@ -2,16 +2,6 @@
 
 # Managed deployment configuration
 
-
-|  | 
-| --- |
-|  Applies to:  Enterprise Edition  | 
-
-
-|  | 
-| --- |
-|    Intended audience:  System administrators  | 
-
 Administrators can configure and deploy AWS Quick on desktop across an enterprise fleet using the following options.
 
 ## Managed policies

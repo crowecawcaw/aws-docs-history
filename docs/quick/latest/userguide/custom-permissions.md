@@ -1,10 +1,6 @@
 
 
-# Custom permissions
-
-**Applies to**  
-Applies to: Enterprise Edition  
-Intended audience: Administrators and AWS Quick developers
+# Managing custom permissions in AWS Quick
 
 In Enterprise edition, you can use custom permissions profiles to restrict the capabilities and features that people can access in AWS Quick. Custom permissions is a scope-down policy. It can only restrict what a user has access to based on the default set of capabilities available to their role. It cannot be used to grant capabilities that a user does not already have.
 
@@ -58,7 +54,7 @@ You can create custom permission profiles to restrict access to any combination 
 **Parent capability overrides child features**  
 You can't allow an individual child feature while its parent capability is denied. If you set a parent capability to `DENY` and one of its child features to `ALLOW`, the child feature remains restricted. Quick accepts this combination without an error, so verify the result in the console after you apply it. To allow specific child features, leave the parent capability allowed and deny only the child features you want to restrict.
 
-Features that show **Not applicable** in the **Parent capability** column have no parent capability. Restrict them individually, or restrict their whole category. For more information, see [Deny by Default](custom-permissions-governance.md).
+Features that show **Not applicable** in the **Parent capability** column have no parent capability. Restrict them individually, or restrict their whole category. For more information, see [Restricting capability categories with Deny by Default](custom-permissions-governance.md).
 
 ## Quick capabilities and features
 <a name="quicksuite-features"></a>

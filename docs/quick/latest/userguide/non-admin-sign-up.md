@@ -1,27 +1,7 @@
 
 
-# Non-admin sign-up process
+# How users get access after you sign up
 
-If you are not an administrator, you can sign up for Quick using a link provided by your admin. This process allows you to create your account and configure your Quick environment.
+People in your organization don't sign up for AWS Quick themselves. With IAM Identity Center, you add their groups to Quick roles, such as Admin Pro, Author Pro, and Reader Pro. Each member of a mapped group can then sign in with their existing credentials and gets the capabilities of that role. Assigning a group to Quick gives its members access to Quick only, not to your AWS account.
 
-**To sign up as a non-admin user**
-
-1. **Getting your sign-up link**
-
-   Sign up for AWS Quick with the link provided by your admin.
-
-1. **Account creation and Quick access**
-
-   After you've created your account, from within Quick, search for AWS Quick.
-
-1. **Account configuration**
-
-   Enter your Account name, Email, Region, and Authentication method.
-
-   You can't change the authentication method after the account is created.
-   + For authentication, AWS Quick supports Pro license integration with start URL format: https://amzn.awsapps.com/start
-   + Default Region is us-east-1
-
-1. **Plan selection**
-
-   Select the plan and storage options you are using for your instance of AWS Quick.
+For how to add groups, invite users, and change roles for each identity method, see [Managing user access in AWS Quick](managing-users.md).

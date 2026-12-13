@@ -1,6 +1,6 @@
 
 
-# AWS Quick brand customization
+# Customizing your brand in AWS Quick
 
 AWS Quick allows account admins to customize their application's branding and visual theme to align with their organization's guidelines. This customization includes the following visual elements to create a cohesive look and feel across all non-administrative AWS Quick console pages, schedules, alerts, and email reports.
 + Logo
@@ -41,12 +41,12 @@ Use the following sections to get started with brand customization in AWS Quick.
 **Topics**
 + [Permisisons for AWS Quick brand customization](#brand-customization-permissions)
 + [Create a custom brand in AWS Quick](#brand-customization-create)
-+ [Setting a default theme for AWS Quick analyses with the AWS Quick APIs](customizing-quicksight-default-theme.md)
++ [Setting the default analysis theme with the API](customizing-quicksight-default-theme.md)
 
 ## Permisisons for AWS Quick brand customization
 <a name="brand-customization-permissions"></a>
 
-To set up a brand, you must be granted an Admin role through IAM Identity Center or IAM. Admins whose roles are granted to them within AWS Quick can't create brands. To learn more about integrating your account with IAM Identity Center, see [Configure your AWS Quick account with IAM Identity Center](https://docs.aws.amazon.com/quicksight/latest/user/sec-identity-management-identity-center.html). For information about admin roles and capabilities, see [Understanding AWS Quick subscriptions and roles](https://docs.aws.amazon.com/quicksight/latest/user/user-types.html#subscription-role-mapping).
+To set up a brand, you must be granted an Admin role through IAM Identity Center or IAM. Admins whose roles are granted to them within AWS Quick can't create brands. To learn more about integrating your account with IAM Identity Center, see [Configure your AWS Quick account with IAM Identity Center](https://docs.aws.amazon.com/quicksight/latest/user/sec-identity-management-identity-center.html). For information about admin roles and capabilities, see [Understanding AWS Quick subscriptions and roles](https://docs.aws.amazon.com/quick/latest/userguide/user-roles-and-subscription-types.html#subscription-role-mapping).
 
 Admin users can only manage brands that are in the same capacity Region as their AWS Quick account.
 

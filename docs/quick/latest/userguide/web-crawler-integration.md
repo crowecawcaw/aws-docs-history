@@ -105,7 +105,7 @@ After preparing your website access requirements, create the Web Crawler integra
 
    1. Enter the required details based on your chosen authentication method.
 
-   1. (Optional) Choose a VPC connection to crawl sites hosted in your private network. The VPC connection must be configured in admin settings before you can choose it here. For more information, see [Setting up a VPC to use with AWS Quick](vpc-setup-for-quicksight.md).
+   1. (Optional) Choose a VPC connection to crawl sites hosted in your private network. The VPC connection must be configured in admin settings before you can choose it here. For more information, see [Setting up a VPC for AWS Quick](setting-up-vpc.md).
 **Note**  
 You can't change the VPC connection after the integration is created. To use a different VPC connection, create a new integration.
 
@@ -318,7 +318,7 @@ The Web Crawler uses DNS to resolve website hostnames (for example, `www.example
 
 When crawling sites inside a VPC, you may need to configure a private DNS server so the crawler can resolve hostnames for internal sites. Choose one of the following options based on your VPC configuration:
 
-1. **Use the VPC-provided DNS server** — If your VPC has both **DNS hostnames** and **DNS resolution** enabled, you can use the default VPC DNS resolver (typically 10.0.0.2, or more generally the VPC CIDR base\+2). For more information, see [VPC](vpc-amazon-virtual-private-cloud.md).
+1. **Use the VPC-provided DNS server** — If your VPC has both **DNS hostnames** and **DNS resolution** enabled, you can use the default VPC DNS resolver (typically 10.0.0.2, or more generally the VPC CIDR base\+2). For more information, see [VPC](setting-up-vpc.md#vpc-amazon-virtual-private-cloud).
 
 1. **Use a custom DNS server** — If your VPC uses a custom DNS resolver, provide the IP address of your organization's internal DNS server. Work with your network administrator to obtain this address.
 

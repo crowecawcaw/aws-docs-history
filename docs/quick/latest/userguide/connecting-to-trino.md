@@ -13,7 +13,7 @@ Trino is a massively parallel processing (MPP) query engine built to quickly que
 
 1. For **Data source name**, enter a descriptive name for your Trino data source connection. Because you can create many datasets from a connection to Trino, it's best to keep the name simple.
 
-1. For **Connection type**, select the type of network you're using. Choose **Public network** if your data is shared publicly. Choose **VPC** if your data is inside a VPC. To configure a VPC connection in AWS Quick Sight, see [ Configuring the VPC connection in AWS Quick Sight](https://docs.aws.amazon.com/quicksight/latest/user/vpc-creating-a-connection-in-quicksight.html).
+1. For **Connection type**, select the type of network you're using. Choose **Public network** if your data is shared publicly. Choose **VPC** if your data is inside a VPC. To configure a VPC connection in AWS Quick Sight, see [ Configuring the VPC connection in AWS Quick Sight](https://docs.aws.amazon.com/quick/latest/userguide/configuring-vpc-connections.html#vpc-creating-a-connection-in-quicksight).
 
 1. For **Database server**, enter the hostname specified in your Trino connection details.
 

@@ -16,8 +16,8 @@ Use the following controls to decide what your users can install and share.
 | Which connectors users can create, use, and share | [Connectors](custom-permissions.md#custom-permissions-connectors) | 
 | Who can use and share flows | [Administrator controls](working-with-flows.md#flows-admin-controls) | 
 | Who can use and share plugins | [Administrator controls](working-with-plugins.md#plugin-admin-controls) | 
-| All AI capabilities, including ones Quick releases later | [Deny by Default](custom-permissions-governance.md) | 
-| Which users, groups, or roles a profile applies to | [Creating custom permissions profiles](custom-permissions-create.md) | 
+| All AI capabilities, including ones Quick releases later | [Restricting capability categories with Deny by Default](custom-permissions-governance.md) | 
+| Which users, groups, or roles a profile applies to | [Creating custom permissions profiles in AWS Quick](custom-permissions-create.md) | 
 
 Keep the following in mind when you set custom permissions for templates:
 + Quick for industries doesn't have a custom permission of its own. You can't allow or deny template installs as one decision, and you can't allow or deny the specific agents, skills, or connectors in a template. Custom permissions apply to each capability as a whole. For example, if you deny skills, the user can't install any template that includes skills.
@@ -25,7 +25,7 @@ Keep the following in mind when you set custom permissions for templates:
 + A plugin holds agents, skills, and connectors. Each part needs its own permission in addition to the permission for plugins.
 + If a user is missing a permission that a template needs, the install can stop partway.
 
-For how custom permissions work and how Quick resolves them across the account, role, group, and user levels, see [Custom permissions](custom-permissions.md).
+For how custom permissions work and how Quick resolves them across the account, role, group, and user levels, see [Managing custom permissions in AWS Quick](custom-permissions.md).
 
 ## Permission errors
 <a name="quick-for-industries-governance-errors"></a>

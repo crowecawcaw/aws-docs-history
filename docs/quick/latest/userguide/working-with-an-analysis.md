@@ -9,6 +9,8 @@ Use the following sections to learn how to interact with a Quick Sight analysis.
 **Topics**
 + [Starting an analysis in Quick Sight](creating-an-analysis.md)
 + [Generating an analysis with natural language prompts](generating-an-analysis.md)
++ [Editing an analysis with chat](editing-analysis-with-chat.md)
++ [Migrating Tableau and Power BI dashboards with chat](migrating-dashboards-with-chat.md)
 + [Adding a title and description to an analysis](adding-a-title-and-description.md)
 + [Sharing Quick Sight analyses](sharing-analyses.md)
 + [Renaming an analysis](renaming-an-analysis.md)

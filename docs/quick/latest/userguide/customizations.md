@@ -1,6 +1,6 @@
 
 
-# Customizations
+# Managing customization in AWS Quick
 
 Using AWS Quick, you can create a customized experience for people using either the AWS Management Console or Quick consoles embedded in your application. 
 
@@ -38,5 +38,5 @@ To check your Region setting, you can use one of the following procedures.
 To keep your default Region, you can add the `--region` parameter to most CLI commands.
 
 **Topics**
-+ [AWS Quick brand customization](brand-customization.md)
-+ [Chat agent customization in AWS Quick](manage-agent.md)
++ [Customizing your brand in AWS Quick](brand-customization.md)
++ [Managing chat customization in AWS Quick](manage-agent.md)

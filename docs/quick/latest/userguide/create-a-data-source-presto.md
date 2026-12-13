@@ -33,7 +33,7 @@ In most browsers, you can use Ctrl-F or Cmd-F to open a search box and enter **p
 
      To connect through a virtual private connection, choose the appropriate VPC name from the **VPC connections** list. 
 
-     If your Presto server allows unauthenticated access, AWS requires that you connect to it securely by using a private VPC connection. For information on configuring a new VPC, see [Configuring VPC connections in AWS Quick Sight](working-with-aws-vpc.md).
+     If your Presto server allows unauthenticated access, AWS requires that you connect to it securely by using a private VPC connection. For information on configuring a new VPC, see [Configuring VPC connections in AWS Quick](configuring-vpc-connections.md).
    + ****Database server**** – The name of the database server. 
    + ****Port**** – The port that the server using to accept incoming connections from AWS Quick Sight 
    + ****Catalog**** – The name of the catalog that you want to use. 

@@ -2,16 +2,6 @@
 
 # Deploying AWS Quick on desktop to a managed fleet with MDM
 
-
-|  | 
-| --- |
-|  Applies to:  Enterprise Edition  | 
-
-
-|  | 
-| --- |
-|    Intended audience:  System administrators  | 
-
 As an administrator, you can distribute the AWS Quick desktop application to a managed fleet with mobile device management (MDM), without any per-machine interaction. This page describes the deployment using Microsoft Intune for both macOS and Windows. The artifacts it describes – a signed macOS `.pkg` and a per-machine Windows `.exe` – also work with other MDM solutions, such as Jamf, Kandji, and VMware Workspace ONE. Only the upload mechanics differ between solutions.
 
 This page describes how to complete the following tasks:

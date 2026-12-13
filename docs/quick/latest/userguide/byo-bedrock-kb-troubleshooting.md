@@ -39,4 +39,4 @@ First, check AWS CloudTrail for the `AccessDenied` event to identify which princ
 
    1. Add the affected users or groups to the assignment, and then save and enable it.
 
-   For more information about IAM policy assignments, see [IAM policy assignments](iam-policy-assignments.md).
+   For more information about IAM policy assignments, see [Assigning IAM policies to users and groups in AWS Quick](assigning-iam-policies-to-users-and-groups.md).

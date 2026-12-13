@@ -84,7 +84,7 @@ Example trust policy:
 After preparing your IAM role and permissions, follow these steps to set up AWS Actions in Quick.
 
 **Note**  
-You need administrative access to AWS Quick to perform the following steps. See documentation on [Configure AWS Quick subscriptions](managing-qbs-subscriptions.md) to learn more.
+You need administrative access to AWS Quick to perform the following steps. See documentation on [Purchasing and changing subscriptions in AWS Quick](purchasing-and-changing-subscriptions.md) to learn more.
 
 ### Steps to create a new AWS integration
 <a name="aws-builtin-services-setup-steps"></a>

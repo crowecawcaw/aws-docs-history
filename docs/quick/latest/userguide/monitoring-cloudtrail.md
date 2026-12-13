@@ -1,11 +1,11 @@
 
 
-# Monitoring AWS Quick using CloudTrail
+# Monitoring with AWS CloudTrail in AWS Quick
 
 AWS Quick is integrated with AWS CloudTrail. This service provides a record of actions taken by a user, role, or an AWS service in AWS Quick. CloudTrail captures API calls for AWS Quick as events. The calls captured include some calls from the console and all code calls to API operations. If you create a trail, you can enable continuous delivery of CloudTrail events to an Amazon S3 bucket, including events for AWS Quick. If you don't configure a trail, you can still view the most recent events in the CloudTrail console in **Event history**. Using the information collected by CloudTrail, you can determine who made a request to AWS Quick and when. You can also identify the source IP address, the specific request, and other details. 
 
 **Note**  
-CloudTrail records supported AWS Quick API operations and the non-API events documented on this page. When you examine event samples, event records include selected metadata such as account ID, resource ID, and user identity. For chat conversations and feedback, use [Monitoring AWS Quick using CloudWatch Logs](monitoring-cloudwatch-logs.md). For the full signal-by-capability model, see [Incident response, logging, and monitoring in AWS Quick](incident-response-logging-and-monitoring.md).
+CloudTrail records supported AWS Quick API operations and the non-API events documented on this page. When you examine event samples, event records include selected metadata such as account ID, resource ID, and user identity. For chat conversations and feedback, use [Monitoring with CloudWatch Logs in AWS Quick](monitoring-cloudwatch-logs.md). For the full signal-by-capability model, see [Incident response, logging, and monitoring in AWS Quick](incident-response-logging-and-monitoring.md).
 
 AWS Quick publishes operational metrics to CloudWatch, and you can create CloudWatch alarms on those metrics. For more information, see [Creating alarms with the Amazon CloudWatch console](monitoring-cloudwatch-metrics.md#cw-alerts). To alert on individual CloudTrail events, you can develop a custom solution that processes CloudTrail logs.
 
@@ -15,20 +15,8 @@ By default, CloudTrail encrypts the log files it delivers to your bucket using [
 
 To learn more about CloudTrail, including how to configure and enable it, see the [AWS CloudTrail User Guide](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/).
 
-**Topics**
-+ [Logging AWS Quick operations with AWS CloudTrail](#logging-using-cloudtrail)
-+ [Discovering AWS Quick events in your trail](#logging-discovering-events)
-+ [Example: AWS Quick log file entries](#understanding-quicksight-entries)
-+ [Logging AWS Quick data events in CloudTrail](#logging-data-events)
-+ [Tracking non-API events by using CloudTrail logs](#logging-non-api)
-
 ## Logging AWS Quick operations with AWS CloudTrail
 <a name="logging-using-cloudtrail"></a>
-
-
-|  | 
-| --- |
-|    Intended audience:  System administrators  | 
 
 CloudTrail is enabled on your AWS account when you create the account. When supported event activity occurs in AWS Quick, that activity is recorded in a CloudTrail event along with other AWS service events in **Event history**. You can view, search, and download recent events in your AWS account. For more information, see [Viewing Events with CloudTrail Event History](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html). 
 

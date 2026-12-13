@@ -1,6 +1,6 @@
 
 
-# AWS Quick Microsoft Teams extension
+# Setting up the Microsoft Teams extension
 
 The Quick extension for Microsoft Teams integrates AI-powered assistance directly into your team communication workflows. Users can mention @AWS Quick in conversations to access company knowledge, use configured action connectors, and get contextual assistance without leaving their Teams environment.
 
@@ -15,7 +15,7 @@ AWS Quick does not use your user data for service improvement or for training it
 
 **Topics**
 + [Prerequisites for Microsoft Teams extension](#teams-prerequisites)
-+ [Microsoft Teams extension permissions](teams-extension-permissions.md)
++ [Microsoft Teams extension permissions in AWS Quick](teams-extension-permissions.md)
 + [Configure Microsoft Teams extension access](#configure-teams-extension)
 
 ## Prerequisites for Microsoft Teams extension

@@ -2,28 +2,12 @@
 
 # Creating and managing groups in AWS Quick
 
-
-|  | 
-| --- |
-|    Intended audience:  System administrators  | 
-
-
-|  | 
-| --- |
-|  Applies to:  Enterprise Edition  | 
-
 **Note**  
 If your AWS Quick account is integrated with IAM Identity Center (recommended), groups are not managed in the Quick application. Instead, groups are managed in IAM Identity Center or in the third-party identity provider that you configured in IAM Identity Center. Groups are synced automatically between Quick and IAM Identity Center.
 
-Admins with IAM credentials who have access to the Quick console can organize sets of users into groups that make it easier to manage access and security. For example, you can create a group of users that you can share AWS Quick assets with all at once. You can create and manage groups using the AWS Quick console or the AWS Command Line Interface (AWS CLI). You can create up to 10,000 groups in a namespace. If you want to create more than 10,000 groups in a namespace, contact [AWS Support](https://aws.amazon.com/contact-us/).
+Groups let you manage access and security for many users at once instead of one user at a time. Admins with IAM credentials who have access to the Quick console can organize sets of users into groups. For example, you can create a group of users that you can share AWS Quick assets with all at once. You can create and manage groups using the AWS Quick console or the AWS Command Line Interface (AWS CLI). You can create up to 10,000 groups in a namespace. If you want to create more than 10,000 groups in a namespace, contact [AWS Support](https://aws.amazon.com/contact-us/).
 
-Use the topics below to create, and modify groups with in the AWS Quick console or with the AWS Quick APIs.
-
-**Topics**
-+ [Create a group with the AWS Quick console](#creating-groups-console)
-+ [Change a group description with the AWS Quick console](#group-description-console)
-+ [Manage group membership in the AWS Quick console](#group-add-users-console)
-+ [Create and manage groups with the AWS CLI](#creating-groups-cli)
+You can create and modify groups in the AWS Quick console or with the AWS CLI.
 
 ## Create a group with the AWS Quick console
 <a name="creating-groups-console"></a>
@@ -32,7 +16,7 @@ Use the following procedure to create a group in the Quick console.
 
 **To create a user group in the AWS Quick console:**
 
-1. On the AWS Quick start page, choose **Manage Quick**, and then choose **Manage groups**.
+1. On the AWS Quick start page, choose **Manage account**, and then under **Identity**, choose **Manage groups**.
 
 1. Choose **NEW GROUP**.
 
@@ -41,7 +25,7 @@ Use the following procedure to create a group in the Quick console.
 1. When you're finished, choose **Create** to create the new group.
 
 **Note**  
-You can't delete a group from the AWS Quick console, but you can delete a group with the AWS CLI. For more information on deleting a AWS Quick group with the AWS CLI, see [Create and manage groups with the AWS CLI](https://docs.aws.amazon.com/quicksight/latest/user/creating-groups-cli.html).
+You can't delete a group from the AWS Quick console, but you can delete a group with the AWS CLI. For more information on deleting a AWS Quick group with the AWS CLI, see [Create and manage groups with the AWS CLI](#creating-groups-cli).
 
 ## Change a group description with the AWS Quick console
 <a name="group-description-console"></a>
@@ -50,7 +34,7 @@ After you have created a new group, you can't change the group's title but you c
 
 **To change the description of a group:**
 
-1. On the AWS Quick start page, choose **Manage Quick**, and then choose **Manage groups**.
+1. On the AWS Quick start page, choose **Manage account**, and then under **Identity**, choose **Manage groups**.
 
 1. Choose the group that you want to change, and then choose the **Edit** link next to the group description.
 
@@ -59,11 +43,11 @@ After you have created a new group, you can't change the group's title but you c
 ## Manage group membership in the AWS Quick console
 <a name="group-add-users-console"></a>
 
-After you create a group, you can add and remove users from the **Manage groups** page. You can't add a user to a group if you haven't added the user to your account. For more information on adding users to your AWS Quick account, see [Managing user access inside AWS Quick](https://docs.aws.amazon.com/quicksight/latest/user/managing-users.html).
+After you create a group, you can add and remove users from the **Manage groups** page. You can't add a user to a group if you haven't added the user to your account. For more information on adding users to your AWS Quick account, see [Managing user access in AWS Quick](managing-users.md).
 
 **To add a user to a group**
 
-1. On the AWS Quick start page, choose **Manage Quick**, and then choose **Manage groups**.
+1. On the AWS Quick start page, choose **Manage account**, and then under **Identity**, choose **Manage groups**.
 
 1. Choose the group that you want to add a user to, and choose **ADD USER** at the page's upper right.
 
@@ -71,7 +55,7 @@ After you create a group, you can add and remove users from the **Manage groups*
 
 **To remove a user from a group:**
 
-1. On the AWS Quick start page, choose **Manage Quick**, and then choose **Manage groups**.
+1. On the AWS Quick start page, choose **Manage account**, and then under **Identity**, choose **Manage groups**.
 
 1. Choose the group that you want to remove a user from.
 

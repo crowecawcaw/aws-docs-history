@@ -1,6 +1,6 @@
 
 
-# Monitoring AWS Quick using CloudWatch metrics
+# Monitoring with CloudWatch metrics in AWS Quick
 
 AWS Quick sends metrics to Amazon CloudWatch in the `AWS/QuickSight` namespace. These metrics cover dashboards, visuals, dataset ingestions, SPICE capacity, knowledge base indexing, connectors, and automations. Use them to observe availability and performance, and to create alarms for your AWS Quick environment.
 
@@ -19,14 +19,6 @@ Use the following procedure to access AWS Quick metrics in Amazon CloudWatch.
 
 1. In the navigation pane, choose **Metrics**, **All metrics**, **QuickSight**.
 
-**Topics**
-+ [Graph metrics with the Amazon CloudWatch console](#cw-graph)
-+ [Creating alarms with the Amazon CloudWatch console](#cw-alerts)
-+ [AWS Quick metrics](#cw-metrics)
-+ [Aggregate metrics](#cw-aggregate-metrics)
-+ [Aggregate SPICE metrics](#aggregate-spice-metrics)
-+ [Dimensions](#cw-dimensions)
-
 ### Graph metrics with the Amazon CloudWatch console
 <a name="cw-graph"></a>
 
@@ -41,14 +33,6 @@ You can create a Amazon CloudWatch alarm that monitors CloudWatch metrics for yo
 <a name="cw-metrics"></a>
 
 The `AWS/QuickSight` namespace includes the following metrics for monitoring traffic and latency of your AWS Quick assets.
-
-**Topics**
-+ [Per-dashboard metrics](#per-dashboard-metrics)
-+ [Per-dataset ingestion metrics](#per-ingestion-metrics)
-+ [Per-visual metrics](#per-visual-metrics)
-+ [Per-unstructured dataset metrics](#per-unstructured-dataset-metrics)
-+ [Per-connector metrics](#per-action-connector-metrics)
-+ [Per-automation metrics](#per-automation-metrics)
 
 #### Per-dashboard metrics
 <a name="per-dashboard-metrics"></a>
@@ -134,13 +118,6 @@ The following metrics track automation run counts and duration. You can find the
 <a name="cw-aggregate-metrics"></a>
 
 The `AWS/QuickSight` namespace includes the following aggregate metrics for monitoring traffic and latency of your AWS Quick assets.
-
-**Topics**
-+ [Aggregate dashboard metrics](#aggregate-dashboard-metrics)
-+ [Aggregate ingestion metrics](#aggregate-ingestion-metrics)
-+ [Aggregate visual metrics](#aggregate-visual-metrics)
-+ [Aggregate unstructured dataset metrics](#aggregate-unstructured-dataset-metrics)
-+ [Aggregate connector metrics](#aggregate-action-connector-metrics)
 
 #### Aggregate dashboard metrics
 <a name="aggregate-dashboard-metrics"></a>

@@ -2,11 +2,11 @@
 
 # Generating an analysis with natural language prompts
 
-With Quick Sight, you can use artificial intelligence (AI) to author analyses in three ways within the analysis authoring experience. You can generate a full, multi-sheet analysis from a natural language prompt (Generate Analysis). You can generate a single sheet within an open analysis (Generate Sheet). You can also generate an analysis from an image. This topic describes the full-analysis flow. The following sections describe the two additional flows.
+With Quick Sight, you can use artificial intelligence (AI) to author analyses in four ways within the analysis authoring experience. You can generate a full, multi-sheet analysis from a natural language prompt (Generate analysis). You can generate a single sheet within an open analysis (Generate sheet). You can also generate an analysis from an image. You can create or edit an analysis by describing the changes you want in chat. This topic describes the full-analysis flow (Generate analysis). The following sections in this topic describe the Generate sheet and image flows. The chat flow is described on a separate page. For more information, see [Editing an analysis with chat](editing-analysis-with-chat.md).
 
 To generate a full analysis, describe the analysis or dashboard that you want, and select up to three datasets. Before generation begins, you can review and modify an interactive plan that outlines the proposed structure. When you generate, Quick Sight creates multiple organized sheets with visuals, filter controls, and calculated fields such as year-over-year growth and month-over-month comparisons.
 
-The generated output is a native Quick Sight analysis. It works with existing publishing workflows, embedding patterns, CI/CD pipelines, and point-and-click editing in the analysis surface. After generation, you can refine each visual.
+The generated output is a native Quick Sight analysis. It works with existing publishing workflows, embedding patterns, CI/CD pipelines, and point-and-click editing in the analysis surface. After generation, you can refine each visual by hand or describe changes in chat. For more information, see [Editing an analysis with chat](editing-analysis-with-chat.md).
 
 ## Prerequisites
 <a name="generate-analysis-prerequisites"></a>
@@ -97,3 +97,5 @@ You can generate an analysis from an image of a dashboard, including dashboards 
 1. From the **Visualize your data with AI** prompt, choose **Add image** (located next to **\+ Add data**) to attach an image of a dashboard.
 
 1. Quick Sight reads the image and builds the sheets and visuals that Quick Sight supports.
+
+To rebuild a Tableau or Power BI dashboard from its source file, with its filters, parameters, and calculated fields, see [Migrating Tableau and Power BI dashboards with chat](migrating-dashboards-with-chat.md).

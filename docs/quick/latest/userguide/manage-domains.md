@@ -2,23 +2,9 @@
 
 # Managing domains
 
-
-|  | 
-| --- |
-|  Applies to:  Enterprise Edition  | 
-
-
-|  | 
-| --- |
-|    Intended audience:  AWS Quick administrators  | 
-
 In AWS Quick Enterprise edition, you can embed AWS Quick Sight dashboards, visuals, consoles, and Q search bars in an app or web page. Domains that are going to host these embedded assets must be on an *allow list*, the list of approved domains for your Quick subscription. This requirement protects your data by preventing unapproved domains from hosting embedded dashboards. To embed a AWS Quick Sight dashboard, visual, console, or Q search bar to a web page or app, add approved domains to a static allow list in the Quick console. Alternatively, add them at runtime with the Quick API.
 
 Use the following sections to learn more about adding domains for embedded analytics.
-
-**Topics**
-+ [Allow listing static domains](#embedding-static)
-+ [Allow listing domains at runtime with the AWS Quick API](#embedding-run-time)
 
 ## Allow listing static domains
 <a name="embedding-static"></a>

@@ -1,11 +1,6 @@
 
 
-# Smart Approvals
-
-
-|  | 
-| --- |
-|    Intended audience:  System administrators and AWS Quick administrators  | 
+# Managing Smart approvals in AWS Quick
 
 **Important**  
 Smart Approvals is available in the AWS Quick desktop app and mobile app. It is not currently available in the web version.
@@ -38,7 +33,7 @@ In all other cases, the action follows its configured **Action permissions** set
 ## Enabling or disabling Smart Approvals for users
 <a name="smart-approvals-admin"></a>
 
-Smart Approvals is on by default for all users. As an administrator, you control whether users can use Smart Approvals with custom permissions profiles. When you restrict the Smart Approvals feature in a profile, users assigned to that profile cannot use Smart Approvals, and their eligible actions go to a person for review. For more information about custom permissions, see [Custom permissions](custom-permissions.md).
+Smart Approvals is on by default for all users. As an administrator, you control whether users can use Smart Approvals with custom permissions profiles. When you restrict the Smart Approvals feature in a profile, users assigned to that profile cannot use Smart Approvals, and their eligible actions go to a person for review. For more information about custom permissions, see [Managing custom permissions in AWS Quick](custom-permissions.md).
 
 **To enable or disable Smart Approvals in a custom permissions profile**
 
@@ -56,7 +51,7 @@ Smart Approvals is on by default for all users. As an administrator, you control
    + To **disable** Smart Approvals for users assigned to this profile, restrict the feature.
    + To **enable** Smart Approvals, leave the feature unrestricted.
 
-1. Save the profile, and assign it to the users, roles, or account as needed. For more information, see [Assigning custom permissions profiles](custom-permissions-assign.md).
+1. Save the profile, and assign it to the users, roles, or account as needed. For more information, see [Assigning custom permissions profiles in AWS Quick](custom-permissions-assign.md).
 
 ## Turning Smart Approvals on or off as a user
 <a name="smart-approvals-user"></a>

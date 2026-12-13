@@ -1,6 +1,6 @@
 
 
-# AWS Quick Microsoft Excel extension
+# Deploying the Microsoft Excel extension
 
 The Quick extension for Microsoft Excel integrates AI-powered assistance directly into your spreadsheet workflows. Users can leverage Quick within Excel to perform analysis, import data and build workbooks, and streamline spreadsheet operations like creation of tables, charts, and formatting.
 
@@ -25,11 +25,6 @@ To understand Office add-in runtimes and install Microsoft Edge WebView2, see [U
 When users use the extension, the time AWS Quick spends working on their requests is metered per second and counts toward agent hours. For more information, see the [AWS Quick pricing page](https://aws.amazon.com/quick/pricing/).
 
 The following procedures are for IT administrators who want to automatically deploy the AWS Quick Excel extension across their organization on behalf of their users.
-
-**Topics**
-+ [Prerequisites for deploying the Microsoft Excel extension to your organization](#excel-prerequisites)
-+ [Deploying the Microsoft Excel extension to your organization](#excel-deployment)
-+ [Microsoft Excel extension permissions](#excel-permissions)
 
 ## Prerequisites for deploying the Microsoft Excel extension to your organization
 <a name="excel-prerequisites"></a>

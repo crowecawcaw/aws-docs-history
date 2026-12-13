@@ -6,7 +6,7 @@
  Powered by Amazon Bedrock: Amazon Q in Quick is built on Amazon Bedrock and includes [automated abuse detection](https://docs.aws.amazon.com/bedrock/latest/userguide/abuse-detection.html) implemented in Amazon Bedrock to enforce safety, security, and the responsible use of AI. 
 
 **Important**  
-For the latest AWS Quick chat experience — including cross-dataset Q&A with multi-dataset Topics, agentic workflows, and LLM-powered natural language querying — see [Ask questions, explore data, and get insights with chat in AWS Quick](using-quick-chat.md). To learn about the new multi-dataset Topics that serve as the semantic layer for both chat and analysis, see [Working with AWS Quick Sight Topics](topics.md).  
+For the latest AWS Quick chat experience — including cross-dataset Q&A with multi-dataset Topics, agentic workflows, and LLM-powered natural language querying — see [Ask questions, explore data, and get insights with chat in AWS Quick](using-quick-chat.md). To learn about the new multi-dataset Topics that serve as the semantic layer for both chat and analysis, see [Working with AWS Quick Sight Topics](topics.md). To create and edit analyses with chat, see [Editing an analysis with chat](editing-analysis-with-chat.md).  
 The Generative BI features described on this page represent the earlier experience. They continue to work as before.
 
 With AWS Quick chat, you can utilize the Generative BI authoring experience, create executive summaries of your data, ask and answer questions of data, and generate data stories.

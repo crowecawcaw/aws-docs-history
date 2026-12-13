@@ -1,6 +1,6 @@
 
 
-# Using the AWS Quick analytics dashboard
+# Monitoring usage with the analytics dashboard in AWS Quick
 
 Analytics in AWS Quick provides insights into how users interact with your instance across all features and capabilities. The analytics dashboard delivers the data-driven insights you need to make informed decisions about security, performance, and user experience.
 
@@ -16,13 +16,6 @@ You can use analytics to:
 + Understand resource utilization patterns and identify your most valuable content
 + Make data-driven decisions about feature deployment, training needs, and resource allocation
 + Monitor security-related events such as blocked messages and failed queries
-
-**Topics**
-+ [Analytics access and permissions](#analytics-access-permissions)
-+ [Analytics dashboard overview](#analytics-dashboard-overview)
-+ [Accessing the analytics dashboard](#accessing-analytics)
-+ [Understanding analytics metrics](#understanding-analytics-metrics)
-+ [Analytics limitations](#analytics-limitations)
 
 ## Analytics access and permissions
 <a name="analytics-access-permissions"></a>

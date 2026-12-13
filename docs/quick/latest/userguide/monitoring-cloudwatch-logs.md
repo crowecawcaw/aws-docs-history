@@ -1,6 +1,6 @@
 
 
-# Monitoring AWS Quick using CloudWatch Logs
+# Monitoring with CloudWatch Logs in AWS Quick
 
 You can use [Amazon CloudWatch Logs](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AWS-logs-and-resource-policy.html) to deliver chat conversations, user feedback, agent hours usage, index storage usage, and activity in apps in Quick for you to analyze. These logs can be delivered to multiple destinations, such as CloudWatch, Amazon S3, or Amazon Data Firehose (standard rates apply).
 
@@ -55,12 +55,6 @@ Before you can enable logging, make sure that you have the following:
 <a name="quicksuite-chat-feedback-configure-logging"></a>
 
 To enable logging for AWS Quick chat and feedback, configure IAM permissions, create a delivery source and destination, and verify log delivery.
-
-**Topics**
-+ [Set up IAM permissions](#quicksuite-chat-feedback-setup-iam-permissions)
-+ [Configure log subscription](#quicksuite-chat-feedback-configure-log-subscription)
-+ [Choose or change the fields in a delivery](#quicksuite-vended-logs-change-fields)
-+ [Verify log delivery](#quicksuite-chat-feedback-verify-log-delivery)
 
 ### Set up IAM permissions
 <a name="quicksuite-chat-feedback-setup-iam-permissions"></a>

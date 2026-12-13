@@ -2,15 +2,12 @@
 
 # IAM policy examples for Quick
 
-This section provides examples of IAM policies that you can use with Quick.
+Use the following example IAM policies as a starting point when you grant administrators and developers permissions for Quick tasks.
 
 ## IAM identity-based policies for Quick
 <a name="security_iam_id-based-policy-examples"></a>
 
 This section shows examples of identity-based policies to use with Quick.
-
-**Topics**
-+ [IAM identity-based policies for AWS Quick IAM console administration](#security_iam_conosole-administration)
 
 ### IAM identity-based policies for AWS Quick IAM console administration
 <a name="security_iam_conosole-administration"></a>
@@ -51,7 +48,7 @@ The following example shows the IAM permissions needed for AWS Quick IAM console
 }
 ```
 
-## IAM identity-based policies for Quick: dashboards
+### IAM identity-based policies for Quick: dashboards
 <a name="security_iam_id-based-policy-examples-dashboards"></a>
 
 The following example shows an IAM policy that allows dashboard sharing and embedding for specific dashboards.
@@ -74,7 +71,7 @@ The following example shows an IAM policy that allows dashboard sharing and embe
 }
 ```
 
-## IAM identity-based policies for Quick: namespaces
+### IAM identity-based policies for Quick: namespaces
 <a name="security_iam_id-based-policy-examples-namespaces"></a>
 
 The following examples show IAM policies that allow a AWS Quick administrator to create or delete namespaces.
@@ -121,7 +118,7 @@ The following examples show IAM policies that allow a AWS Quick administrator to
 }
 ```
 
-## IAM identity-based policies for Quick: custom permissions
+### IAM identity-based policies for Quick: custom permissions
 <a name="security_iam_id-based-policy-examples-custom-permissions"></a>
 
 The following example shows an IAM policy that allows a AWS Quick administrator or a developer to manage custom permissions.
@@ -155,7 +152,7 @@ The following example shows another way to grant the same permissions as shown i
                 "quicksight:ListCustomPermissions",
                 "quicksight:UpdateCustomPermissions",
                 "quicksight:DeleteCustomPermissions"
- 
+
             ],
             "Resource": "*"
         }
@@ -163,7 +160,7 @@ The following example shows another way to grant the same permissions as shown i
 }
 ```
 
-## IAM identity-based policies for Quick: customizing email report templates
+### IAM identity-based policies for Quick: customizing email report templates
 <a name="security_iam_id-based-policy-examples-email-customizations"></a>
 
 The following example shows a policy that allows viewing, updating, and creating email report templates in AWS Quick, as well as obtaining verification attributes for an Amazon Simple Email Service identity. This policy allows a AWS Quick administrator to create and update custom email report templates, and to confirm that any custom email address they want to send email reports from is a verified identity in SES.
@@ -189,7 +186,7 @@ The following example shows a policy that allows viewing, updating, and creating
 }
 ```
 
-## IAM identity-based policies for Quick: create an Enterprise account with AWS Quick managed users
+### IAM identity-based policies for Quick: create an Enterprise account with AWS Quick managed users
 <a name="security_iam_id-based-policy-examples-create-enterprise-account-managed-users"></a>
 
 The following example shows a policy that allows AWS Quick admins to create an Enterprise edition AWS Quick account with AWS Quick managed users.
@@ -236,10 +233,10 @@ The following example shows a policy that allows AWS Quick admins to create an E
 }
 ```
 
-## IAM identity-based policies for Quick: creating users
+### IAM identity-based policies for Quick: creating users
 <a name="security_iam_id-based-policy-examples-create-users"></a>
 
-The following example shows a policy that allows creating AWS Quick users only. For `quicksight:CreateReader`, `quicksight:CreateUser`, and `quicksight:CreateAdmin`, you can limit the permissions to **"Resource": "arn:aws:quicksight::{{<YOUR\_AWS\_ACCOUNTID>}}:user/${aws:userid}"**. For all other permissions described in this guide, use **"Resource": "\*"**. The resource you specify limits the scope of the permissions to the specified resource.
+The following example shows a policy that allows creating AWS Quick users only. For `quicksight:CreateReader`, `quicksight:CreateUser`, and `quicksight:CreateAdmin`, you can limit the permissions to **"Resource": "arn:aws:quicksight::{{111122223333}}:user/${aws:userid}"**. For all other permissions described in this guide, use **"Resource": "\*"**. The resource you specify limits the scope of the permissions to the specified resource.
 
 ```json
 {
@@ -256,7 +253,7 @@ The following example shows a policy that allows creating AWS Quick users only. 
 }
 ```
 
-## IAM identity-based policies for Quick: creating and managing groups
+### IAM identity-based policies for Quick: creating and managing groups
 <a name="security_iam_id-based-policy-examples-create-groups"></a>
 
 The following example shows a policy that allows AWS Quick administrators and developers to create and manage groups.
@@ -283,7 +280,7 @@ The following example shows a policy that allows AWS Quick administrators and de
 }
 ```
 
-## IAM identity-based policies for Quick: All access for Standard edition
+### IAM identity-based policies for Quick: All access for Standard edition
 <a name="security_iam_id-based-policy-examples-all-access-standard-edition"></a>
 
 The following example for AWS Quick Standard edition shows a policy that allows subscribing and creating authors and readers. This example explicitly denies permission to unsubscribe from AWS Quick.
@@ -322,12 +319,12 @@ The following example for AWS Quick Standard edition shows a policy that allows 
 }
 ```
 
-## IAM identity-based policies for Quick: All access for Enterprise edition with IAM Identity Center (Pro roles)
+### IAM identity-based policies for Quick: All access for Enterprise edition with IAM Identity Center (Pro roles)
 <a name="security_iam_id-based-policy-examples-all-access-enterprise-edition-sso-pro"></a>
 
 The following example for AWS Quick Enterprise edition shows a policy that allows a AWS Quick user to subscribe to AWS Quick, create users, and manage Active Directory in a AWS Quick account that is integrated with IAM Identity Center.
 
-This policy also allows users to subscribe to AWS Quick Pro roles that grant access to Amazon Q in Quick Generative BI capabilities. For more information about Pro roles in AWS Quick, see [Get started with Generative BI](https://docs.aws.amazon.com/quicksight/latest/user/generative-bi-get-started.html).
+This policy also allows users to subscribe to AWS Quick Pro roles that grant access to Amazon Q in Quick Generative BI capabilities. For more information about Pro roles in AWS Quick, see [Get started with Generative BI](generative-bi-get-started.md).
 
 This example explicitly denies permission to unsubscribe from AWS Quick.
 
@@ -386,12 +383,12 @@ This example explicitly denies permission to unsubscribe from AWS Quick.
 }
 ```
 
-## IAM identity-based policies for Quick: All access for Enterprise edition with IAM Identity Center
+### IAM identity-based policies for Quick: All access for Enterprise edition with IAM Identity Center
 <a name="security_iam_id-based-policy-examples-all-access-enterprise-edition-sso"></a>
 
 The following example for AWS Quick Enterprise edition shows a policy that allows subscribing, creating users, and managing Active Directory in a AWS Quick account that is integrated with IAM Identity Center.
 
-This policy does not grant permissions to create Pro roles in AWS Quick. To create a policy that grants permission to subscribe to Pro roles in AWS Quick, see [IAM identity-based policies for AWS Quick: All access for Enterprise edition with IAM Identity Center (Pro roles)](https://docs.aws.amazon.com/quicksight/latest/user/iam-policy-examples.html#security_iam_id-based-policy-examples-all-access-enterprise-edition-sso-pro).
+This policy does not grant permissions to create Pro roles in AWS Quick. To create a policy that grants permission to subscribe to Pro roles in AWS Quick, see [IAM identity-based policies for Quick: All access for Enterprise edition with IAM Identity Center (Pro roles)](#security_iam_id-based-policy-examples-all-access-enterprise-edition-sso-pro).
 
 This example explicitly denies permission to unsubscribe from AWS Quick.
 
@@ -441,7 +438,7 @@ This example explicitly denies permission to unsubscribe from AWS Quick.
 }
 ```
 
-## IAM identity-based policies for Quick: all access for Enterprise edition with Active Directory
+### IAM identity-based policies for Quick: all access for Enterprise edition with Active Directory
 <a name="security_iam_id-based-policy-examples-all-access-enterprise-edition"></a>
 
 The following example for AWS Quick Enterprise edition shows a policy that allows subscribing, creating users, and managing Active Directory in a AWS Quick account that uses Active Directory for identity management. This example explicitly denies permission to unsubscribe from AWS Quick.
@@ -482,7 +479,7 @@ The following example for AWS Quick Enterprise edition shows a policy that allow
 }
 ```
 
-## IAM identity-based policies for Quick: active directory groups
+### IAM identity-based policies for Quick: active directory groups
 <a name="security_iam_id-based-policy-examples-active-directory-groups"></a>
 
 The following example shows an IAM policy that allows Active Directory group management for an AWS Quick Enterprise edition account.
@@ -505,7 +502,7 @@ The following example shows an IAM policy that allows Active Directory group man
 }
 ```
 
-## IAM identity-based policies for Quick: using the admin asset management console
+### IAM identity-based policies for Quick: using the admin asset management console
 <a name="security_iam_id-based-policy-examples-asset-management-console"></a>
 
 The following example shows an IAM policy that allows access to the admin asset management console.
@@ -547,7 +544,7 @@ The following example shows an IAM policy that allows access to the admin asset 
 }
 ```
 
-## IAM identity-based policies for Quick: using the admin key management console
+### IAM identity-based policies for Quick: using the admin key management console
 <a name="security_iam_id-based-policy-examples-admin-key-management-console"></a>
 
 The following example shows an IAM policy that allows access to the admin key management console.
@@ -576,7 +573,7 @@ The `"quicksight:ListKMSKeysForUser"` and `"kms:ListAliases"` permissions are re
 
 To specify which keys you want a user to be able to access, add the ARNs of the keys that you want the user to access to the `UpdateKeyRegistration` condition with the `quicksight:KmsKeyArns` condition key. Users can only access the keys specified in `UpdateKeyRegistration`. For more information about supported condition keys for AWS Quick, see [Condition keys for AWS Quick](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonquicksight.html#amazonquicksight-policy-keys).
 
-The example below grants `Describe` permissions for all CMKs that are registered to a AWS Quick account and `Update` permissons to specific CMKs that are registered to the AWS Quick account.
+The following example grants `Describe` permissions for all AWS Key Management Service (AWS KMS) keys that are registered to a AWS Quick account and `Update` permissions to specific AWS KMS keys that are registered to the AWS Quick account.
 
 ```json
 {
@@ -617,7 +614,7 @@ The example below grants `Describe` permissions for all CMKs that are registered
 }
 ```
 
-## AWS resources Quick: scoping policies in Enterprise edition
+### AWS resources Quick: scoping policies in Enterprise edition
 <a name="security_iam_id-based-policy-examples-scoping-policies"></a>
 
 The following example for AWS Quick Enterprise edition shows a policy that allows setting default access to AWS resources and scoping policies for permissions to AWS resources.

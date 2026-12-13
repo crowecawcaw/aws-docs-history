@@ -2,16 +2,6 @@
 
 # Using a dedicated identity provider configuration (advanced)
 
-
-|  | 
-| --- |
-|  Applies to:  Enterprise Edition  | 
-
-
-|  | 
-| --- |
-|    Intended audience:  System administrators  | 
-
 Choose **Configure Identity Provider** when you add the desktop connector if you want to manage desktop sign-in separately from web and mobile sign-in in your identity provider.
 
 If your users already sign in to Quick on the web through your identity provider, such as Okta or Microsoft Entra ID, the default option, **Use Quick's existing configured sign-in method**, already uses it, and you don't need **Configure Identity Provider**.

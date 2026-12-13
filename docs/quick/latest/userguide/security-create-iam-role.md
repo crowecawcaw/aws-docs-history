@@ -1,20 +1,10 @@
 
 
-# Passing IAM roles to Quick
-
-
-|  | 
-| --- |
-|  Applies to:  Enterprise Edition  | 
+# Passing IAM roles to AWS Quick
 
 When your IAM users sign up for Quick, they can choose to use the AWS Quick-managed role (this is the default role). Or they can pass an existing IAM role to AWS Quick.
 
-Use the sections below to pass existing IAM roles to AWS Quick
-
-**Topics**
-+ [Prerequisites](#security-create-iam-role-prerequisites)
-+ [Attaching additional policies](#security-create-iam-role-athena-s3)
-+ [Using existing IAM roles in Quick](#security-create-iam-role-use)
+To pass an existing role, complete the prerequisites, attach any additional policies that the role needs, and then choose the role in AWS Quick.
 
 ## Prerequisites
 <a name="security-create-iam-role-prerequisites"></a>
@@ -76,7 +66,7 @@ For your users to pass IAM roles to AWS Quick, your administrator needs to compl
   }
   ```
 
-  For more examples of IAM policies that you can use with AWS Quick, see [IAM policy examples for AWS Quick](https://docs.aws.amazon.com/quicksight/latest/user/iam-policy-examples.html).
+  For more examples of IAM policies that you can use with AWS Quick, see [IAM policy examples for Quick](iam-policy-examples.md).
 
 For more information about assigning permissions policies to users or user groups, see [Changing permissions for an IAM user](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_change-permissions.html) in the *IAM User Guide*.
 
@@ -85,11 +75,9 @@ For more information about assigning permissions policies to users or user group
 
 If you're using another AWS service, such as Amazon Athena or Amazon S3, you can create a permissions policy that grants AWS Quick permission to perform specific actions. You can then attach the policy to the IAM roles that you later pass to AWS Quick. The following are examples of how you can set up and attach additional permissions policies to your IAM roles.
 
-For an example managed policy for AWS Quick in Athena, see [AWSQuicksightAthenaAccess Managed Policy](https://docs.aws.amazon.com/athena/latest/ug/awsquicksightathenaaccess-managed-policy.html) in the *Amazon Athena User Guide*. IAM users can access this role in AWS Quick using the following ARN: `arn:aws:iam::aws:policy/service-role/AWSQuicksightAthenaAccess`.
+For an example managed policy for AWS Quick in Athena, see [AWSQuicksightAthenaAccess Managed Policy](https://docs.aws.amazon.com/athena/latest/ug/awsquicksightathenaaccess-managed-policy.html) in the *Amazon Athena User Guide*. IAM users can access this managed policy in AWS Quick using the following ARN: `arn:aws:iam::aws:policy/service-role/AWSQuicksightAthenaAccess`.
 
 The following is an example of a permissions policy for AWS Quick in Amazon S3. For more information about using IAM with Amazon S3, see [Identity and access management in Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html) in the *Amazon S3 User Guide*.
-
-For information on how to create cross-account access from AWS Quick to an Amazon S3 bucket in another account, see [How do I set up cross-account access from Quick to an Amazon S3 bucket in another account?](https://aws.amazon.com/premiumsupport/knowledge-center/quicksight-cross-account-s3/) in the AWS Knowledge Center.
 
 ```json
 {
@@ -144,20 +132,22 @@ For information on how to create cross-account access from AWS Quick to an Amazo
 }
 ```
 
+For information about how to create cross-account access from AWS Quick to an Amazon S3 bucket in another account, see [How do I set up cross-account access from Quick to an Amazon S3 bucket in another account?](https://aws.amazon.com/premiumsupport/knowledge-center/quicksight-cross-account-s3/) in the AWS Knowledge Center.
+
 ## Using existing IAM roles in Quick
 <a name="security-create-iam-role-use"></a>
 
-If you're a AWS Quick administrator and have permissions to update AWS Quick resources and pass IAM roles, you can use existing IAM roles in AWS Quick. To learn more about the prerequisites for passing IAM roles in AWS Quick, see the [Prerequisites](https://docs.aws.amazon.com/quicksight/latest/user/security-create-iam-role-prerequisites.html#byor-prereq) outlined in the previous list.
+If you're a AWS Quick administrator and have permissions to update AWS Quick resources and pass IAM roles, you can use existing IAM roles in AWS Quick. For more information about the prerequisites for passing IAM roles in AWS Quick, see [Prerequisites](#security-create-iam-role-prerequisites). 
 
 Use the following procedure to learn how to pass IAM roles in AWS Quick.
 
 **To use an existing IAM role in AWS Quick**
 
-1. In AWS Quick, choose your account name in the navigation bar at top right and choose **Manage QuickSight**.
+1. In AWS Quick, choose your account name in the navigation bar at top right, and then choose **Manage account**.
 
-1. On the **Manage AWS Quick** page that opens, choose **Security & Permissions** in the menu at left.
+1. On the **Manage account** page that opens, under **Permissions**, choose **AWS resources** in the navigation pane.
 
-1. In the **Security & Permissions** page that opens, under **AWS Quick access to AWS services**, choose **Manage**.
+1. On the **AWS resources** page that opens, under **AWS Quick access to AWS services**, choose **Manage**.
 
 1. For **IAM role**, choose **Use an existing role**, and then do one of the following:
    + Choose the role that you want to use from the list.

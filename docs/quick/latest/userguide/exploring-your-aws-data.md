@@ -1,0 +1,29 @@
+
+
+# Exploring your AWS data in AWS Quick
+
+With the explore shortcut in the Amazon S3 console, you can open a customizable AWS Quick Sight dashboard template that shows your Amazon S3 storage class analysis data. As with any AWS Quick Sight dashboard, you can refresh this dashboard on a schedule, publish it, and share it with other users in your organization.
+
+To use this feature, you must first enable Amazon S3 analytics storage class analysis for your Amazon S3 buckets. For more on enabling storage class analysis in Amazon S3, see [Amazon S3 analytics – Storage class analysis](https://docs.aws.amazon.com/AmazonS3/latest/userguide/analytics-storage-class.html) in the *Amazon S3 Developer Guide*.
+
+After you have enabled storage class analysis, you can use AWS Quick to explore your Amazon S3 analytics data.
+
+**To explore Amazon S3 analytics data in AWS Quick**
+
+1. Open the Amazon S3 console at [https://console.aws.amazon.com/s3/](https://console.aws.amazon.com/s3/).
+
+1. Choose a bucket to explore. The bucket must have storage class analysis enabled, with at least one filter.
+
+1. Choose the **Management** tab.
+
+1. Then choose **Analytics**.
+
+1. Choose **Explore in QuickSight**.
+**Note**  
+If you don't have an AWS Quick account, you're prompted to create one before you can use the dashboard.
+
+When you choose the option to explore in AWS Quick, your Amazon S3 analytics data is automatically loaded into the dashboard template. The dashboard contains multiple visualizations to help you to understand the storage access pattern of your bucket. 
+
+Use the template as is, or customize it to suit your needs. For example, one visual on the default template helps you identify infrequently accessed data. It compares the amount of data retrieved to the amount of storage consumed, for objects of different ages.
+
+You can also add your own visualizations to the dashboard. For example, you can break down the data access patterns, using filters for storage class analysis that you already have defined in Amazon S3 analytics. 

@@ -7,7 +7,7 @@ AWS Quick authors can export data into SageMaker AI Canvas to build ML models th
 **Prerequisites**
 + A Quick account that's integrated with IAM Identity Center. If your Quick account isn't integrated with IAM Identity Center, create a new Quick account and choose **Use IAM Identity Center enabled application** as the identity provider.
   + For more information on IAM Identity Center, see [Getting started](https://docs.aws.amazon.com/singlesignon/latest/userguide/getting-started.html).
-  + To learn more about integrating your Quick with IAM Identity Center, see [Configure your AWS Quick account with IAM Identity Center](setting-up-sso.md#sec-identity-management-identity-center).
+  + To learn more about integrating your Quick with IAM Identity Center, see [Configure your AWS Quick account with IAM Identity Center](configuring-iam-identity-center.md#sec-identity-management-identity-center).
   + To import assets from an existing Quick account to a new Quick account that's integrated with IAM Identity Center, see [Asset bundle operations](https://docs.aws.amazon.com/quicksight/latest/developerguide/asset-bundle-ops.html).
 + A new SageMaker AI domain that is integrated with IAM Identity Center. For more information about onboarding to SageMaker AI Domain with IAM Identity Center, see [Onboard to SageMaker AI Domain using IAM Identity Center](https://docs.aws.amazon.com/sagemaker/latest/dg/onboard-sso-users.html).
 

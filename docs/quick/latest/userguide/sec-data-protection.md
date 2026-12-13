@@ -16,10 +16,10 @@ We strongly recommend that you never put confidential or sensitive information, 
 
 AWS Quick does not use customer data for training or improving underlying LLMs.
 
-For information about safety controls for AI-powered chat interactions, see [AI guardrails in AWS Quick](guardrails.md).
+For information about safety controls for AI-powered chat interactions, see [Managing guardrails in AWS Quick](guardrails.md).
 
 **Topics**
 + [Data encryption in AWS Quick](data-encryption.md)
 + [Inter-network traffic privacy in AWS Quick](internetwork-traffic-privacy.md)
 + [Outbound connections and data egress in AWS Quick](outbound-connections.md)
-+ [User lifecycle and data handling in AWS Quick](user-lifecycle-data-handling.md)
++ [Removing users and handling their data in AWS Quick](user-lifecycle-data-handling.md)

@@ -30,9 +30,9 @@ To establish a connection, you'll need to configure SSL settings in your Impala 
 
    1. Coordinate with your administrator to set up a VPC connection before entering connection details.
 
-     You or your administrator can [configure the VPC connection in Quick](vpc-creating-a-connection-in-quicksight.md). SSL is enabled by default to ensure secure data transmission. If you encounter connection validation errors, please verify your connection and VPC details.
+     You or your administrator can [configure the VPC connection in Quick](configuring-vpc-connections.md#vpc-creating-a-connection-in-quicksight). SSL is enabled by default to ensure secure data transmission. If you encounter connection validation errors, please verify your connection and VPC details.
 
-     If issues persist, consult your administrator to confirm that your Certificate Authority is included in Quick Sight's [approved list of certificates](configure-access.md#ca-certificates).
+     If issues persist, consult your administrator to confirm that your Certificate Authority is included in Quick Sight's [approved list of certificates](network-and-database-requirements.md#ca-certificates).
 
 1. In the **Choose your table** menu, you can either:
 

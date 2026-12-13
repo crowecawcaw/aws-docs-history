@@ -42,7 +42,7 @@ Use the following procedure to create a new dataset that connects to Amazon Athe
       + To write a SQL query, choose **Use custom SQL**. 
       + To choose a database and table, choose your catalog that contains your databases from the dropdown under **Catalog**. Then, choose a database from the dropdown under **Database** and choose a table from the **Tables** list that appears for your database.
 
-   If you don't have the right permissions, you receive the following error message: "You don't have sufficient permissions to connect to this dataset or run this query." Contact your Quick administrator for assistance. For more information, see [Authorizing connections to Amazon Athena](athena.md). 
+   If you don't have the right permissions, you receive the following error message: "You don't have sufficient permissions to connect to this dataset or run this query." Contact your Quick administrator for assistance. For more information, see [Configuring access to Amazon Athena](configuring-access-to-amazon-athena.md). 
 
 1. Choose **Edit/preview data**. 
 

@@ -2,16 +2,6 @@
 
 # Set up enterprise sign-in with Ping Identity for AWS Quick on desktop
 
-
-|  | 
-| --- |
-|  Applies to:  Enterprise Edition  | 
-
-
-|  | 
-| --- |
-|    Intended audience:  System administrators  | 
-
 Use these steps only if you choose **Configure Identity Provider** when you add the desktop connector. Most organizations don't need a separate identity provider configuration for the desktop application. For the default setup, see [Turning on desktop access](desktop-enterprise-setup.md#desktop-enterprise-turn-on).
 
 This page walks you through the three steps to set up enterprise sign-in with Ping Identity:
@@ -142,7 +132,7 @@ Record the following OIDC endpoints. You enter these values, together with the *
 For the JSON Web Key Set (JWKS) URI, use the `/as/jwks` path shown in the preceding table. Do not use `/.well-known/jwks.json`, which can appear as a placeholder in some PingOne forms. PingOne does not use this path, and sign-in token validation fails if you enter it.
 
 ## Step 2: Add the desktop connector with your identity provider configuration
-<a name="w2aac60c15c15c27c31c19"></a>
+<a name="w2aac60c15c11c23c27c15"></a>
 
 In the AWS Quick console, add the desktop connector and enter the values that you recorded in Step 1.
 
@@ -186,7 +176,7 @@ Adding the desktop connector turns on desktop access for all users in your accou
 Adding the desktop connector is a one-time, account-level action. After the connector is enabled, all users in your account can sign in with your identity provider. Users don't need to turn anything on themselves.
 
 ## Step 3: Download, verify, and distribute the desktop application
-<a name="w2aac60c15c15c27c31c21"></a>
+<a name="w2aac60c15c11c23c27c17"></a>
 
 In this step, you install the desktop application, verify that enterprise sign-in works, and then distribute the application to your users.
 

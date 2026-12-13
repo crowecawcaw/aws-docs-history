@@ -64,7 +64,7 @@ Brand assets are available only in AWS Quick Enterprise edition.
 
 Before your organization can use brand assets, make sure that:
 + Users sign in to Quick with your organization's credentials.
-+ Users have access to create Word documents and PowerPoint presentations in Quick. For an overview of document generation, see [Create documents and business visuals](document-and-visual-creation.md). For access controls, see [Custom permissions](custom-permissions.md).
++ Users have access to create Word documents and PowerPoint presentations in Quick. For an overview of document generation, see [Create documents and business visuals](document-and-visual-creation.md). For access controls, see [Managing custom permissions in AWS Quick](custom-permissions.md).
 + To extract a template directly from a file store, brand managers have access to that service and have enabled its connector in their account.
 
 ### Assigning brand managers
@@ -75,7 +75,7 @@ Administrators configure [custom permissions](custom-permissions.md) for the **C
 **Most users are unaffected**  
 This affects only an edge case today, because almost all Quick users already have a profile assigned, either explicitly or implicitly through the account or role profile.
 
-For guidance on restricting capabilities by default, see [Deny by Default](custom-permissions-governance.md).
+For guidance on restricting capabilities by default, see [Restricting capability categories with Deny by Default](custom-permissions-governance.md).
 
 ## Extracting, refining, and publishing templates
 <a name="ba-manager"></a>
@@ -89,7 +89,9 @@ Curating a brand has three stages: extract a template from a real file, review a
 
 Extraction runs as a guided conversation. Quick asks where the template belongs, extracts it, and opens the result in a panel beside the chat, where you review and edit it before publishing. You can start from a file you upload or from a template stored in a service you have connected. Both paths use the same extraction and review steps.
 
-Quick accepts PowerPoint presentations and templates (`.pptx`, `.potx`) and Word documents and templates (`.docx`, `.dotx`). For details, see [Supported source files](#ba-reference-files).<a name="ba-manager-extract-procedure"></a>
+Quick accepts PowerPoint presentations and templates (`.pptx`, `.potx`) and Word documents and templates (`.docx`, `.dotx`). For details, see [Supported source files](#ba-reference-files).
+
+<a name="ba-manager-extract-procedure"></a>
 
 **To extract a template from a file**
 

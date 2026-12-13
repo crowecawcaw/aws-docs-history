@@ -1,12 +1,8 @@
 
 
-# Browser extension
+# Deploying the browser extension
 
 The AWS Quick browser extension is available within AWS Quick to all users by default and requires no administrative setup for user access. Users can find the browser extension installation link under **Connections** > **Extensions**. The following procedures are for IT administrators who want to automatically deploy or disable the AWS Quick browser extension across all browsers in their organization using managed device policies.
-
-**Topics**
-+ [Deploy the browser extension](#browser-extension-deployment)
-+ [Disable the browser extension](#disable-browser-extension)
 
 ## Deploy the browser extension
 <a name="browser-extension-deployment"></a>
@@ -15,10 +11,6 @@ The AWS Quick browser extension is available within AWS Quick to all users by de
 The following deployment guide applies only when you have a managed device fleet with managed browsers.
 
 To deploy the browser extension to all users in your organization, you can define an **ExtensionSettings** policy and distribute this policy to your managed devices.
-
-**Topics**
-+ [Install using ExtensionSettings policy](#install-by-extensionsettings)
-+ [Distribute ExtensionSettings policy](#distributing-extensionsettings)
 
 ### Install using ExtensionSettings policy
 <a name="install-by-extensionsettings"></a>
@@ -47,10 +39,6 @@ Distributing the **ExtensionSettings** policy depends on the device and browser 
 The following deployment guide applies only when you have a managed device fleet with managed browsers.
 
 To disable the browser extension for all users in your organization, you can define an **ExtensionSettings** policy and distribute this policy to your managed devices.
-
-**Topics**
-+ [Disable using ExtensionSettings policy](#disable-by-extensionsettings)
-+ [Distribute ExtensionSettings policy](#distributing-extensionsettings-disable)
 
 ### Disable using ExtensionSettings policy
 <a name="disable-by-extensionsettings"></a>

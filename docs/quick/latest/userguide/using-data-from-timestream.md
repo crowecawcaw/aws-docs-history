@@ -9,7 +9,7 @@ Following, you can find how to connect to your Amazon Timestream data using AWS 
 
 Following, you can find how to connect to Amazon Timestream from AWS Quick Sight.
 
-Before you can proceed, AWS Quick Sight needs to be authorized to connect to Amazon Timestream. If connections aren't enabled, you get an error when you try to connect. A Quick Sight administrator can authorize connections to AWS resources. To authorize, open the menu by clicking on your profile icon at top right. Choose **Manage QuickSight**, **Security & permissions**, **Add or remove**. Then enable the check box for Amazon Timestream, then choose **Update** to confirm. For more information, see [Configuring AWS Quick Sight access to AWS data sources](access-to-aws-resources.md).
+Before you can proceed, AWS Quick Sight needs to be authorized to connect to Amazon Timestream. If connections aren't enabled, you get an error when you try to connect. A Quick Sight administrator can authorize connections to AWS resources. To authorize, open the menu by clicking on your profile icon at top right. Choose **Manage QuickSight**, **Security & permissions**, **Add or remove**. Then enable the check box for Amazon Timestream, then choose **Update** to confirm. For more information, see [Granting access to AWS resources in AWS Quick](granting-access-to-aws-resources.md).
 
 **To connect to Amazon Timestream**
 

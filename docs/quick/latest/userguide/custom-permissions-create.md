@@ -1,6 +1,6 @@
 
 
-# Creating custom permissions profiles
+# Creating custom permissions profiles in AWS Quick
 
 Custom permissions profiles can be created for AWS Quick accounts that are integrated with IAM Identity Center, Active Directory, or for Quick accounts that have Quick managed users. The identity type that an Quick account uses determines the way an Quick admin configures a custom permissions profile.
 
@@ -21,18 +21,20 @@ Custom permissions profiles can be created for AWS Quick accounts that are integ
 
 1. (Optional) For **Description**, enter a description.
 
-1. (Optional) To restrict a whole capability category, turn on the corresponding toggle in the **Restrict capabilities** section – for example, **Restrict AI capabilities**. Quick restricts all capabilities in that category for users assigned to this profile, including capabilities that it launches later. Allow any capabilities in the category that your users need in the **Capabilities & features** section. For more information, see [Deny by Default](custom-permissions-governance.md).
+1. (Optional) To restrict a whole capability category, turn on the corresponding toggle in the **Restrict capabilities** section – for example, **Restrict AI capabilities**. Quick restricts all capabilities in that category for users assigned to this profile, including capabilities that it launches later. Allow any capabilities in the category that your users need in the **Capabilities & features** section. For more information, see [Restricting capability categories with Deny by Default](custom-permissions-governance.md).
 
-1. In the **Capabilities & features** section, choose which capabilities to restrict. Capabilities are organized into four groups: **AI capabilities**, **BI capabilities**, **Connectors**, and **Administration**. Expand a capability to view and configure its individual features. Review the preview panel on the right to see the effect of your selections.
-   + To restrict an entire group of features, select the parent capability.
-   + To restrict specific features, expand the parent capability and select only the features you want to restrict.
+1. In the **Capabilities & features** section, choose which capabilities users with this profile can use. Capabilities are organized into four groups: **AI capabilities**, **BI capabilities**, **Connectors**, and **Administration**. Expand a capability to view and configure its individual features. Review the preview panel on the right to see the effect of your selections.
+   + Select a capability to allow it.
+   + Clear a capability to restrict it.
+   + To restrict an entire group of features, clear the parent capability.
+   + To restrict specific features, expand the parent capability and clear only the features you want to restrict.
 
 1. Choose **Create**.
 
 **Important**  
 Test custom permissions configurations in a development or staging account before applying them to production users to verify the behavior matches your expectations.
 
-After you create the profile, Quick takes you to the assignment page where you can assign it to users, roles, or the account. For more information, see [Assigning custom permissions profiles](custom-permissions-assign.md).
+After you create the profile, Quick takes you to the assignment page where you can assign it to users, roles, or the account. For more information, see [Assigning custom permissions profiles in AWS Quick](custom-permissions-assign.md).
 
 **To edit an existing custom permissions profile**
 

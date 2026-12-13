@@ -2,7 +2,7 @@
 
 # AI and agent security in AWS Quick
 
-AWS Quick includes AI capabilities that read content, take actions, and run automated workflows. These capabilities introduce properties that differ from traditional BI features. Use this page to understand what makes these capabilities different, how to apply the available controls, and where those controls have limits. For the corresponding security checklist, see [Security in Quick](best-practices-security.md).
+AWS Quick includes AI capabilities that read content, take actions, and run automated workflows. These capabilities introduce properties that differ from traditional BI features. Use this page to understand what makes these capabilities different, how to apply the available controls, and where those controls have limits. For the corresponding security checklist, see [Security best practices in AWS Quick](best-practices-security.md).
 
 ## What makes these capabilities different
 <a name="sec-agentic-security-what-is-different"></a>
@@ -82,11 +82,11 @@ To add a review step to an automated workflow, use the human-in-the-loop task ce
 
 You can apply human approval gates at five points in the lifecycle of AI and agent capabilities. Together, they form a layered model for human oversight.
 
-1. **Capability approval (Deny by Default)** – New AI capabilities in a restricted category are denied on launch until an administrator explicitly allows them. This gate applies before a capability is available to any user. For more information, see [Deny by Default](custom-permissions-governance.md).
+1. **Capability approval (Deny by Default)** – New AI capabilities in a restricted category are denied on launch until an administrator explicitly allows them. This gate applies before a capability is available to any user. For more information, see [Restricting capability categories with Deny by Default](custom-permissions-governance.md).
 
 1. **Build-time consent (Apps integration consent)** – When the Apps agent adds an integration to an app (connector, space, dashboard visual, or AI inference), it prompts the author for approval. The published app never includes unapproved integrations, and app viewers inherit the approved integration scope rather than broader access. For more information, see [Integration consent model](security-sandbox-apps.md#apps-integration-consent).
 
-1. **Share approval (Flows)** – Custom permissions control which users can review and approve flow sharing requests, and whether creators can share flows without approval. Administrators configure these capabilities through custom permissions profiles. For more information, see [Custom permissions](custom-permissions.md).
+1. **Share approval (Flows)** – Custom permissions control which users can review and approve flow sharing requests, and whether creators can share flows without approval. Administrators configure these capabilities through custom permissions profiles. For more information, see [Managing custom permissions in AWS Quick](custom-permissions.md).
 
 1. **Runtime review (human-in-the-loop task center)** – For workflows where you want a person to approve an action before it executes, the human-in-the-loop task center pauses execution and collects approval. This gate is optional and per-workflow. For more information, see [Human-in-the-loop task center](hitl-task-center.md).
 
@@ -115,15 +115,15 @@ For knowledge bases with document-level access control list (ACL) support enable
 
 Custom permissions restrict the capabilities available to each role. They cannot grant capabilities that a user does not already have. The most specific level wins: user-level overrides role-level, which overrides account-level. The deny-by-default option for the AI capability category restricts all AI capabilities, current and future, so that new capabilities are denied on launch day until you explicitly allow them.
 
-**Limit** – Custom permissions require an Enterprise subscription. They scope down access but cannot extend it. For more information, see [Custom permissions](custom-permissions.md) and [Deny by Default](custom-permissions-governance.md).
+**Limit** – Custom permissions require an Enterprise subscription. They scope down access but cannot extend it. For more information, see [Managing custom permissions in AWS Quick](custom-permissions.md) and [Restricting capability categories with Deny by Default](custom-permissions-governance.md).
 
 ### Organization-level controls and their limits
 <a name="sec-agentic-security-org-controls"></a>
 
 Custom permissions apply at the account level, and an administrator of that account can change them. If you manage many accounts with AWS Organizations, you can add organization-level controls that individual account administrators cannot override. These controls act on AWS API operations and account sign-up. Understand what they reach and what they do not.
-+ **Restrict who signs up for Quick** – A service control policy (SCP) controls which accounts, editions, and identity types can create a Quick subscription, so new accounts cannot start a subscription outside your approved set. For more information, see [Using service control policies to restrict AWS Quick sign-up options](security-scp-admin.md).
++ **Restrict who signs up for Quick** – A service control policy (SCP) controls which accounts, editions, and identity types can create a Quick subscription, so new accounts cannot start a subscription outside your approved set. For more information, see [Restricting sign-up with service control policies in AWS Quick](restricting-sign-up-with-service-control-policies.md).
 + **Restrict the management API operations** – An SCP denies the Quick API operations that create and manage agents, flows, spaces, and knowledge bases. Where the policy applies, principals cannot create those resources through the AWS Command Line Interface, the AWS SDKs, or CloudFormation.
-+ **Restrict AI feature availability with custom permissions, not SCPs** – SCPs act on AWS API operations and account sign-up. They do not control which AI features a user sees or can use within the product. To restrict AI features for your users, use custom permissions with the deny-by-default option for the AI capability category. For more information, see [Deny by Default](custom-permissions-governance.md).
++ **Restrict AI feature availability with custom permissions, not SCPs** – SCPs act on AWS API operations and account sign-up. They do not control which AI features a user sees or can use within the product. To restrict AI features for your users, use custom permissions with the deny-by-default option for the AI capability category. For more information, see [Restricting capability categories with Deny by Default](custom-permissions-governance.md).
 
 **Limit** – Each control enforces a different layer. An SCP controls account sign-up and API-based management across your organization, and no account administrator can override it. Custom permissions control which AI features your users can use, and an account administrator can change them. To detect a custom permissions change, record the Quick management API operations with AWS CloudTrail and review them. For more information, see [Incident response, logging, and monitoring in AWS Quick](incident-response-logging-and-monitoring.md).
 
@@ -134,7 +134,7 @@ Tools reach the AI assistant only through integrations that an administrator cre
 + Only remote MCP servers are supported. Local stdio connections are not supported.
 + During connection, AWS Quick discovers and registers the tools that the MCP server provides. After discovery completes, each tool is listed as an action that you can review and turn on. Tools do not become available automatically.
 + You can connect to private MCP servers through a VPC connection that has network access to the server.
-+ Administrators can restrict individual connectors through custom permissions. Each connector supports three permissions: **Create and Update action**, **Share action**, and **Use action**. For more information, see [Custom permissions](custom-permissions.md).
++ Administrators can restrict individual connectors through custom permissions. Each connector supports three permissions: **Create and Update action**, **Share action**, and **Use action**. For more information, see [Managing custom permissions in AWS Quick](custom-permissions.md).
 
 For more information about configuring an MCP integration, see [Model Context Protocol (MCP) integration](mcp-integration.md).
 
@@ -156,7 +156,7 @@ The AI assistant can write and run Python code on four surfaces. Each surface ru
 + **Automated workflows (Quick Automate)** – Code actions and custom agent code run within a restricted Python environment. Code actions are not the path for reaching external systems: external API calls belong to REST API integrations, and file system or database access belongs to the appropriate integrations. For more information, see [Code](actions-code.md).
 + **Office extensions** – The assistant creates and executes code within the Office application sandbox (Outlook, Excel, Word, and PowerPoint). For more information, see [Connect AWS Quick to your existing tools with extensions](working-with-extensions-detail.md).
 
-The Execute code locally capability in custom permissions restricts code execution in Quick Desktop for the users a profile applies to. Extension capabilities, including code execution within Office applications, can be restricted through extension access controls. For more information, see [Custom permissions](custom-permissions.md) and [Extension access](extension-access.md).
+The Execute code locally capability in custom permissions restricts code execution in Quick Desktop for the users a profile applies to. Extension capabilities, including code execution within Office applications, can be restricted through extension access controls. For more information, see [Managing custom permissions in AWS Quick](custom-permissions.md) and [Configuring extensions in AWS Quick](extension-access.md).
 
 **Limit** – On desktop, the sandbox always has access to the system temporary directories regardless of the configured folder permissions. On desktop, the persistent namespace means data loaded by an earlier code run remains available to later code runs in the same conversation. Sandboxing contains what code can reach; it does not evaluate what the code does with content already in the conversation context. Review generated code output like any other assistant output.
 
@@ -191,7 +191,7 @@ Retained context is part of the read surface described in [Two-condition model f
 <a name="sec-agentic-security-memory-controls"></a>
 + **Isolation** – Memories are specific to the individual user and are not shared with other users.
 + **User control** – You can review your chat memory through **Conversation History**. On desktop, you can additionally manage whether Quick learns from your conversations, searches your conversation history, and extracts entities from connected services. You can also view, edit, and delete individual memories. For more information, see [Privacy controls](settings.md#settings-privacy-controls).
-+ **Administrator control** – Custom permissions include capabilities that restrict building and managing engrams (profiles of a user's writing style and patterns) and creating and accessing knowledge memory in Quick Desktop. For more information, see [Custom permissions](custom-permissions.md).
++ **Administrator control** – Custom permissions include capabilities that restrict building and managing engrams (profiles of a user's writing style and patterns) and creating and accessing knowledge memory in Quick Desktop. For more information, see [Managing custom permissions in AWS Quick](custom-permissions.md).
 + **No training** – Quick does not use your conversations, files, or personal context to train or improve AI models.
 
 ### Limitations
@@ -201,8 +201,8 @@ Retained context is part of the read surface described in [Two-condition model f
 
 ## Where to go next
 <a name="sec-agentic-security-next-steps"></a>
-+ [Security in Quick](best-practices-security.md) – The security checklist with actionable practices for configuring AWS Quick.
++ [Security best practices in AWS Quick](best-practices-security.md) – The security checklist with actionable practices for configuring AWS Quick.
 + [Outbound connections and data egress in AWS Quick](outbound-connections.md) – The complete inventory of outbound paths, what data can leave through each, and who controls it.
-+ [AI guardrails in AWS Quick](guardrails.md) – Built-in content safety screening and administrator-configured blocked words.
-+ [Custom permissions](custom-permissions.md) – Role-based capability restriction and deny-by-default governance.
++ [Managing guardrails in AWS Quick](guardrails.md) – Built-in content safety screening and administrator-configured blocked words.
++ [Managing custom permissions in AWS Quick](custom-permissions.md) – Role-based capability restriction and deny-by-default governance.
 + [Best practices for managing ACLs in knowledge bases](acl-best-practices-kb.md) – Document-level access control for knowledge bases, including fail-closed retrieval behavior.

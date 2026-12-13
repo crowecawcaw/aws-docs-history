@@ -21,5 +21,6 @@ AWS Quick enables you to manage your users and content using a comprehensive set
 + [Compliance validation for AWS Quick](sec-compliance.md)
 + [Resilience in AWS Quick](disaster-recovery-resiliency.md)
 + [Infrastructure security in AWS Quick](infrastructure-and-network-access.md)
-+ [Security in Quick](best-practices-security.md)
++ [Security best practices in AWS Quick](best-practices-security.md)
 + [AWS managed policies for AWS Quick](security-iam-quicksight.md)
++ [Using IAM with AWS Quick](iam.md)

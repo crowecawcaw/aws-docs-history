@@ -1,14 +1,14 @@
 
 
-# Configure SPICE memory capacity
+# Managing SPICE capacity in AWS Quick
 
-*SPICE (Super-fast, Parallel, In-memory Calculation Engine)* is the robust in-memory engine that AWS Quick uses. It's engineered to rapidly perform advanced calculations and serve data. In Enterprise edition, data stored in SPICE is encrypted at rest. For more information, see [Data encryption in Quick](https://docs.aws.amazon.com/quicksight/latest/user/data-encryption.html).
+*Super-fast, Parallel, In-memory Calculation Engine (SPICE)* is the in-memory engine that AWS Quick Sight uses to perform calculations and serve data quickly. AWS Quick Sight datasets that are stored in SPICE use the SPICE capacity of your account. You manage that capacity to give users room for their data and to control what you pay for it. In Enterprise edition, data stored in SPICE is encrypted at rest. For more information, see [Data encryption in Quick](https://docs.aws.amazon.com/quicksight/latest/user/data-encryption.html).
 
 SPICE capacity is allocated separately per AWS Region. For each AWS account, SPICE capacity is shared by all the people using Quick in a single AWS Region. The other AWS Regions have no SPICE capacity unless you choose to purchase some. 
 
-Quick administrators can view how much [SPICE](https://docs.aws.amazon.com/quicksight/latest/user/spice.html) capacity you have in each AWS Region and how much of it is currently in use. Administrators can also purchase additional SPICE capacity or release unused SPICE capacity. You can only release SPICE capacity that isn't currently used by a dataset. Datasets in SPICE stay there until someone remove them from SPICE. To change that, you can either delete the datasets or change them so they aren't stored in SPICE. 
+Quick administrators can view how much [SPICE](https://docs.aws.amazon.com/quicksight/latest/user/spice.html) capacity you have in each AWS Region and how much of it is currently in use. Administrators can also purchase additional SPICE capacity or release unused SPICE capacity. You can only release SPICE capacity that isn't currently used by a dataset. Datasets in SPICE stay there until someone removes them from SPICE. To change that, you can either delete the datasets or change them so they aren't stored in SPICE. 
 
-Purchasing or releasing SPICE capacity only affects the capacity for the currently selected AWS Region. Each AWS account can have a separate AWS Quick subscription and can be used in multiple AWS Regions.
+Purchasing or releasing SPICE capacity only affects the capacity for the currently selected AWS Region. Each AWS account can have one AWS Quick subscription, and that subscription can be used in multiple AWS Regions.
 
 Before you make any changes to SPICE capacity, make sure that you're using the correct AWS account and AWS Region. It's possible to be using different AWS accounts or AWS Regions at the same time in different contexts, as follows:
 + If you open AWS Quick using the `http://quicksight.aws.amazon.com` URL, AWS Quick automatically selects your account and AWS Region. You can't view your AWS account from AWS Quick. We recommend using a different method to open AWS Quick when you want to work with SPICE capacity. 
@@ -16,14 +16,6 @@ Before you make any changes to SPICE capacity, make sure that you're using the c
 + If you use the AWS Command Line Interface (AWS CLI) to run AWS Quick commands, make sure to provide the relevant AWS account for each AWS Quick API operation you use. The AWS Region isn't always required, and if you don't provide it, the AWS CLI uses your default AWS Region from your AWS configuration. We recommend that you always explicitly provide the AWS Region, to make sure you apply the command to the correct AWS Region. 
 
 You must be signed in as a AWS Quick administrator to view or manage SPICE capacity. 
-
-**Topics**
-+ [Finding your current AWS account and AWS Region](#current-aws-account-and-default-aws-region)
-+ [Viewing SPICE capacity and usage in an AWS Region](#spice-current-capacity-and-usage)
-+ [Hiding SPICE capacity labels](#spice-capacity-hide)
-+ [Purchasing SPICE capacity in an AWS Region](#spice-capacity-purchasing)
-+ [Turning on SPICE auto capacity purchasing](#spice-auto-capacity)
-+ [Releasing SPICE capacity in an AWS Region](#spice-capacity-releasing)
 
 ## Finding your current AWS account and AWS Region
 <a name="current-aws-account-and-default-aws-region"></a>
@@ -53,11 +45,11 @@ You must be signed in as a AWS Quick administrator to view or manage SPICE capac
 
 **To view current SPICE capacity and usage (console)**
 
-1. Open AWS Quick. Make sure that you're using the correct AWS account and AWS Region as described previously in [Finding your current AWS account and AWS Region](https://docs.aws.amazon.com/quicksight/latest/user/current-aws-account-and-default-aws-region.html).
+1. Open AWS Quick. Make sure that you're using the correct AWS account and AWS Region as described previously in [Finding your current AWS account and AWS Region](#current-aws-account-and-default-aws-region).
 
-1. Open the administration page by choosing **Manage Quick** from your profile menu. 
+1. Open the administration page by choosing **Manage account** from your profile menu. 
 
-1. Choose **SPICE capacity** from the left navigation pane . The following information displays:
+1. Under **Subscriptions**, choose **SPICE capacity**. The following information displays:
    + The **Total SPICE capacity** section displays the total amount of used and unused SPICE capacity. A bar graph shows how much of this storage space is in each of the following categories for this AWS account in the AWS Region that's currently selected in AWS Quick:
      + Purchased SPICE capacity – This is the additional SPICE capacity.
      + SPICE capacity bundled with AWS Quick – This is the total default capacity associated with your paid users.
@@ -71,21 +63,21 @@ You must be signed in as a AWS Quick administrator to view or manage SPICE capac
 ## Hiding SPICE capacity labels
 <a name="spice-capacity-hide"></a>
 
-AWS Quick account admins can choose to hide the account-wide SPICE capacity usage and remaining size labels from AWS Quick authors. This feature is available to all enterprise accounts that use custom permissions. For more information about custom permissions in AWS Quick, see [Customizing access to AWS Quick capabilities](https://docs.aws.amazon.com/quicksight/latest/user/customizing-permissions-to-the-quicksight-console.html)
+AWS Quick account admins can choose to hide the account-wide SPICE capacity usage and remaining size labels from AWS Quick authors. This feature is available to all enterprise accounts that use custom permissions. For more information about custom permissions in AWS Quick, see [Customizing access to AWS Quick capabilities](https://docs.aws.amazon.com/quicksight/latest/user/customizing-permissions-to-the-quicksight-console.html).
 
 Use the following procedure to hide SPICE capacity usage from the AWS Quick console.
 
 1. Open the [Quick console](https://quicksight.aws.amazon.com/).
 
-1. From any page in the AWS Quick console, choose your profile name, and then choose **Manage Quick**.
+1. From any page in the AWS Quick console, choose your profile name, and then choose **Manage account**.
 
-   The **Manage Quick** menu is only available to AWS Quick admins. If you are unable to acces this menu, contact your AWS Quick account admin for assistance.
+   Only AWS Quick admins can access the **Manage account** menu. If you are unable to access this menu, contact your AWS Quick account admin for assistance.
 
 1. Choose **Manage users**, and then choose **Manage permissions**.
 
 1. Edit or create a new custom permission. For **Restrict access to**, under **Datasets**, select **Viewing account SPICE capacity**.
 
-1. When you are finished creating or changing the custom permission, chose **Create** or **Update**.
+1. When you are finished creating or changing the custom permission, choose **Create** or **Update**.
 
 After you create or update a custom permission to hide SPICE capacity usage, assign the new permission to users with the `UpdateUser` API.
 
@@ -94,11 +86,11 @@ After you create or update a custom permission to hide SPICE capacity usage, ass
 
 **To purchase more SPICE capacity (console)**
 
-1. Open AWS Quick. Make sure that you're using the correct AWS account and AWS Region as described previously in [Finding your current AWS account and AWS Region](https://docs.aws.amazon.com/quicksight/latest/user/current-aws-account-and-default-aws-region.html). 
+1. Open AWS Quick. Make sure that you're using the correct AWS account and AWS Region as described previously in [Finding your current AWS account and AWS Region](#current-aws-account-and-default-aws-region). 
 
-1. Open the administration page by choosing **Manage Quick** from your profile menu. 
+1. Open the administration page by choosing **Manage account** from your profile menu. 
 
-1. Choose **SPICE capacity** from the left navigation pane . 
+1. Under **Subscriptions**, choose **SPICE capacity**. 
 
 1. Choose the **Purchase more capacity** button.
 
@@ -109,11 +101,11 @@ After you create or update a custom permission to hide SPICE capacity usage, ass
 ## Turning on SPICE auto capacity purchasing
 <a name="spice-auto-capacity"></a>
 
-Turn on SPICE auto capacity purchasing to allow AWS Quick to automatically manage your AWS Quick account's SPICE capacity. When you turn auto capacity purchasing on, AWS Quick evaluates how much capacity is needed based on your account's usage. As your account uses more SPICE storage, AWS Quick automatically purchases SPICE capacity as needed on your behalf. This allows users to ingest data as needed without the need to estimate usage or manually purchase SPICE data. Auto capacity purchasing makes it easier for new customers, ISVs, and larger companies to directly access SPICE without needing to understand, track, or manually purchase their account's SPICE capacity. AWS Quick admins can still purchase and release SPICE capacity manually.
+Turn on SPICE auto capacity purchasing to allow AWS Quick to automatically manage your AWS Quick account's SPICE capacity. When you turn auto capacity purchasing on, AWS Quick evaluates how much capacity is needed based on your account's usage. As your account uses more SPICE storage, AWS Quick automatically purchases SPICE capacity as needed on your behalf. This allows users to ingest data as needed without the need to estimate usage or manually purchase SPICE capacity. Auto capacity purchasing makes it easier for new customers, ISVs, and larger companies to directly access SPICE without needing to understand, track, or manually purchase their account's SPICE capacity. AWS Quick admins can still purchase and release SPICE capacity manually.
 
 Auto capacity purchasing doesn't support auto-decrement. If users want to reduce their SPICE usage, capacity release must be done manually.
 
-By default, all new AWS Quick accounts that are created in the AWS Quick console have auto capacity purchasing turned on in the region that their capacity is located. To turn on auto capacity purchasing for other regions, AWS Quick account admins can manually turn on auto capacity from the **SPICE capacity** management page.
+By default, all new AWS Quick accounts that are created in the AWS Quick console have auto capacity purchasing turned on in the Region where their capacity is located. To turn on auto capacity purchasing for other Regions, AWS Quick account admins can manually turn on auto capacity from the **SPICE capacity** management page.
 
 By default, all new AWS Quick accounts that were created with the AWS Quick API and all existing AWS Quick accounts have auto capacity purchasing turned off. To turn on auto capacity purchasing, AWS Quick account admins can manually turn on auto capacity from the **SPICE capacity** management page.
 
@@ -121,17 +113,17 @@ By default, all new AWS Quick accounts that were created with the AWS Quick API 
 
 1. Open the [Quick console](https://quicksight.aws.amazon.com/).
 
-1. From any page in the AWS Quick console, choose your profile name, and then choose **Manage Quick**.
+1. From any page in the AWS Quick console, choose your profile name, and then choose **Manage account**.
 
-   The **Manage Quick** menu is only available to AWS Quick admins. If you are unable to acces this menu, contact your AWS Quick account admin for assistance.
+   Only AWS Quick admins can access the **Manage account** menu. If you are unable to access this menu, contact your AWS Quick account admin for assistance.
 
-1. Choose **SPICE capacity**.
+1. Under **Subscriptions**, choose **SPICE capacity**.
 
 1. On the **SPICE Capacity** page that opens, toggle the **Auto-purchase capacity** on.
 
-To turn auto capacity purchasing off, follow the procedure above and toggle **Auto-purchase capacity** off. When auto purchase capacity is turned off, ingestions or refreshes that exceed the account's SPICE capacity automatically fail.
+To turn auto capacity purchasing off, follow the previous procedure and toggle **Auto-purchase capacity** off. When auto purchase capacity is turned off, ingestions or refreshes that exceed the account's SPICE capacity automatically fail.
 
-AWS Quick admins can turn auto capacity pricing on or off at any time. If you turn auto capacity purchasing off after it's been in use, your account's current capacity becomes your account's purchased capacity. If your account has no remaining capacity when you turn auto purchase off, the next ingestion or refresh will fail.
+AWS Quick admins can turn auto capacity purchasing on or off at any time. If you turn auto capacity purchasing off after it's been in use, your account's current capacity becomes your account's purchased capacity. If your account has no remaining capacity when you turn auto purchase off, the next ingestion or refresh will fail.
 
 If your account already exceeds its SPICE capacity when you turn auto capacity purchasing on, AWS Quick automatically matches your account's capacity to your current usage. After AWS Quick matches your account's capacity, the auto-purchase logic starts.
 
@@ -140,16 +132,16 @@ If your account already exceeds its SPICE capacity when you turn auto capacity p
 
 **To release unused SPICE capacity (console)**
 
-1. Open AWS Quick. Make sure that you're using the correct AWS account and AWS Region as described previously in [Finding your current AWS account and AWS Region](https://docs.aws.amazon.com/quicksight/latest/user/current-aws-account-and-default-aws-region.html). 
+1. Open AWS Quick. Make sure that you're using the correct AWS account and AWS Region as described previously in [Finding your current AWS account and AWS Region](#current-aws-account-and-default-aws-region). 
 
-1. Open the administration page by choosing **Manage Quick** from your profile menu. 
+1. Open the administration page by choosing **Manage account** from your profile menu. 
 
-1. Choose **SPICE capacity** from the left navigation pane . 
+1. Under **Subscriptions**, choose **SPICE capacity**. 
 
 1. Choose **Release unused purchased capacity**.
 
 1. Do one of the following:
    + To release all SPICE capacity from the AWS Region that is currently selected in AWS Quick, choose **Release all**.
-   + To release some of gigabytes of SPICE capacity from the AWS Region that is currently selected in AWS Quick, enter the number of gigabytes to release.
+   + To release some gigabytes of SPICE capacity from the AWS Region that is currently selected in AWS Quick, enter the number of gigabytes to release.
 
 1. To confirm your choice, choose **Release SPICE capacity**. To exit without making any changes, choose **Cancel**.

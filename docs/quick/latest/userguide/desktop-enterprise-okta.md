@@ -2,16 +2,6 @@
 
 # Set up enterprise sign-in with Okta for AWS Quick on desktop
 
-
-|  | 
-| --- |
-|  Applies to:  Enterprise Edition  | 
-
-
-|  | 
-| --- |
-|    Intended audience:  System administrators  | 
-
 Use these steps only if you choose **Configure Identity Provider** when you add the desktop connector. Most organizations don't need a separate identity provider configuration for the desktop application. For the default setup, see [Turning on desktop access](desktop-enterprise-setup.md#desktop-enterprise-turn-on).
 
 This page walks you through the three steps to set up enterprise sign-in with Okta:
@@ -89,7 +79,7 @@ Record the following OIDC endpoints. You enter these values, together with the *
 Use your standard Okta domain (for example, `your-org.okta.com`) in these endpoints, not the `-admin` subdomain (`your-org-admin.okta.com`) shown in the address bar of the admin console. The `-admin` subdomain does not host the OAuth endpoints, so using it causes sign-in to fail with an HTTP 404 error.
 
 ## Step 2: Add the desktop connector with your identity provider configuration
-<a name="w2aac60c15c15c27c29c19"></a>
+<a name="w2aac60c15c11c23c25c15"></a>
 
 In the AWS Quick console, add the desktop connector and enter the values that you recorded in Step 1.
 
@@ -133,7 +123,7 @@ Adding the desktop connector turns on desktop access for all users in your accou
 Adding the desktop connector is a one-time, account-level action. After the connector is enabled, all users in your account can sign in with your identity provider. Users don't need to turn anything on themselves.
 
 ## Step 3: Download, verify, and distribute the desktop application
-<a name="w2aac60c15c15c27c29c21"></a>
+<a name="w2aac60c15c11c23c25c17"></a>
 
 In this step, you install the desktop application, verify that enterprise sign-in works, and then distribute the application to your users.
 

@@ -1,17 +1,12 @@
 
 
-# AI guardrails in AWS Quick
+# Managing guardrails in AWS Quick
 
 AWS Quick takes a defense-in-depth approach to help keep chat interactions safe and responsible in the AWS Quick web experience. Multiple safety layers work together, each addressing different risks at different points in an interaction. No single layer is designed to catch every risk on its own.
 
 Usage of AWS Quick AI features is subject to the [AWS Responsible AI Policy](https://aws.amazon.com/ai/responsible-ai/policy/) on the AWS website.
 
 The following topics describe how these controls work and how to configure them.
-
-**Topics**
-+ [How AI safety controls work together](#guardrails-how-controls-work-together)
-+ [Enterprise Guardrails (preview)](#guardrails-enterprise)
-+ [Blocked words and phrases](#guardrails-blocked-phrases)
 
 ## How AI safety controls work together
 <a name="guardrails-how-controls-work-together"></a>
@@ -31,7 +26,7 @@ Response rendering
 Quick is designed to remove disallowed HTML from chat responses and to limit the types of links and images that a response can include. You can also choose whether links in responses are clickable. For more information, see [Configure clickable external links in chat responses](manage-agent.md#configure-clickable-links).
 
 Access and permission controls  
-Identity, data-access, and action-permission controls limit what data and operations are available during an interaction. These limits match the signed-in person's permissions. For more information about identity and permissions, see [Identity and access management in Quick](identity.md) and [Custom permissions](custom-permissions.md).
+Identity, data-access, and action-permission controls limit what data and operations are available during an interaction. These limits match the signed-in person's permissions. For more information about identity and permissions, see [Choosing an identity method in AWS Quick](choosing-an-identity-method.md) and [Managing custom permissions in AWS Quick](custom-permissions.md).
 
 Administrator-configured controls  
 You can create guardrail policies that screen user prompts for harmful content, denied topics, filtered words and phrases, prompt attacks, and sensitive information, and then assign those policies to users, groups, or your whole account. You can also set up blocked words and phrases for chat interactions in the AWS Quick web experience. For more information, see [Enterprise Guardrails (preview)](#guardrails-enterprise) and [Blocked words and phrases](#guardrails-blocked-phrases).

@@ -83,7 +83,7 @@ https://us-east-1.quicksight.aws.amazon.com/sn/console/account/123456789012-abc1
 ## IAM SSO federation with multi-account
 <a name="multi-account-iam-sso-federation"></a>
 
-For more information about setting up identity federation, see [Initiating sign-on from Quick](federated-identities-sp-to-idp.md).
+For more information about setting up identity federation, see [How Quick-initiated sign-in works](setting-up-quick-initiated-sign-in.md#federated-identities-sp-to-idp).
 
 ### Service Provider (SP) initiated federation
 <a name="multi-account-sp-initiated"></a>

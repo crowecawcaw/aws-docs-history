@@ -6,7 +6,7 @@ Model Context Protocol (MCP) is an open standard that defines how AI application
 
 With MCP integration in AWS Quick, you can connect to remote MCP servers so that your AI assistant can use the tools that those servers provide. For example, you can connect to an MCP server that provides access to your project management system. This connection allows the assistant to create tickets, look up issues, or update statuses as part of a conversation. Because MCP is an open standard, you can connect to any compatible server without building custom integrations for each tool.
 
-You can connect to MCP servers that are reachable over the public internet. You can also connect to private MCP servers that are reachable from a virtual private cloud (VPC) in your AWS account by using a AWS Quick VPC connection. The MCP server can be in the VPC, in another VPC reachable through peering or transit gateway, or on-premises reachable through AWS Direct Connect or VPN. For information about creating a VPC connection in AWS Quick, see [Configuring VPC connections in AWS Quick Sight](working-with-aws-vpc.md).
+You can connect to MCP servers that are reachable over the public internet. You can also connect to private MCP servers that are reachable from a virtual private cloud (VPC) in your AWS account by using a AWS Quick VPC connection. The MCP server can be in the VPC, in another VPC reachable through peering or transit gateway, or on-premises reachable through AWS Direct Connect or VPN. For information about creating a VPC connection in AWS Quick, see [Configuring VPC connections in AWS Quick](configuring-vpc-connections.md).
 
 **Important**  
 When you connect to a private MCP server through a VPC connection, you can configure two independent VPC connections:  
@@ -29,7 +29,7 @@ Before you set up MCP integration, make sure that you have the following:
 + An MCP server endpoint with appropriate access.
 + Authentication credentials for the MCP server, if required. For more information, see [Prepare MCP server setup and authentication](#mcp-integration-authentication).
 + An AWS Quick Enterprise subscription.
-+ If you are connecting to a private MCP server, an active AWS Quick VPC connection that has network access to the MCP server. For more information, see [Configuring VPC connections in AWS Quick Sight](working-with-aws-vpc.md).
++ If you are connecting to a private MCP server, an active AWS Quick VPC connection that has network access to the MCP server. For more information, see [Configuring VPC connections in AWS Quick](configuring-vpc-connections.md).
 
 **Note**  
 MCP integration supports remote servers only. HTTP streaming is preferred over Server-Sent Events (SSE). Local stdio connections are not supported.
@@ -69,6 +69,15 @@ Gather the following information from your MCP server configuration:
 + **Client Secret** – The service client secret.
 + **Token URL** – The service token endpoint.
 
+### Custom header authentication
+<a name="mcp-integration-auth-custom-header"></a>
+
+Use custom header authentication when your MCP server expects a credential, such as an API key or a token, in an HTTP request header. AWS Quick sends the header with its requests to the MCP server.
+
+Gather the following information from your MCP server configuration:
++ The header name that your MCP server expects, for example `X-API-Key`.
++ The header value, such as the API key or token that your MCP server issues.
+
 ### No authentication
 <a name="mcp-integration-auth-none"></a>
 
@@ -91,7 +100,7 @@ After you prepare your MCP server configuration and authentication credentials, 
    + **MCP server endpoint** – The URL of the MCP server.
    + **Connection type** – Choose how AWS Quick connects to the MCP server (resource server):
      + **Public network** – Use this option for MCP servers that are reachable over the public internet.
-     + A named VPC connection – Use this option for private MCP servers. The dropdown lists the VPC connections that are configured on your AWS Quick account. Choose the connection that has network access to your MCP server. If you don't see your VPC connection in the list, confirm that it is fully provisioned and active. For more information, see [Configuring VPC connections in AWS Quick Sight](working-with-aws-vpc.md).
+     + A named VPC connection – Use this option for private MCP servers. The dropdown lists the VPC connections that are configured on your AWS Quick account. Choose the connection that has network access to your MCP server. If you don't see your VPC connection in the list, confirm that it is fully provisioned and active. For more information, see [Configuring VPC connections in AWS Quick](configuring-vpc-connections.md).
    + **Auth server connection type** – Choose how AWS Quick connects to the OAuth authorization server. This setting is independent of the resource-server connection type.
      + **Public network** (default) – Use this option when the OAuth endpoints (authorization, token, and registration endpoints) are reachable over the public internet. This preserves the default behavior for existing integrations.
      + A named VPC connection – Use this option when the OAuth provider is reachable only from within a VPC. Choose the VPC connection that has network access to the authorization server. The auth-server VPC connection can be the same as or different from the resource-server VPC connection. For example, your MCP server and OAuth provider might reside in separate VPCs.
@@ -217,22 +226,22 @@ You might also notice that connector creation hangs for two to five minutes befo
 ### VPC connection is not listed in the **Connection type** dropdown, or MCP creation fails immediately after you select it
 <a name="mcp-integration-troubleshooting-vpc"></a>
 
-The VPC connection might appear in the dropdown before provisioning is complete. Wait until the VPC connection shows as available on the AWS Quick admin page before you create an MCP integration against it. For more information, see [Configuring VPC connections in AWS Quick Sight](working-with-aws-vpc.md).
+The VPC connection might appear in the dropdown before provisioning is complete. Wait until the VPC connection shows as available on the AWS Quick admin page before you create an MCP integration against it. For more information, see [Configuring VPC connections in AWS Quick](configuring-vpc-connections.md).
 
 ### MCP creation fails because the MCP server hostname cannot be resolved
 <a name="mcp-integration-troubleshooting-vpc-dns"></a>
 
-AWS Quick does not use the default VPC DNS resolver for MCP integrations. You must populate the **DNS resolver endpoints** field on the VPC connection with Route 53 Resolver inbound endpoint IP addresses that can resolve your MCP server hostname. This requirement applies to both private hostnames and to public hostnames that you want to resolve to a private address from within the VPC, such as endpoints fronted by AWS PrivateLink or a Route 53 private hosted zone. Without these resolver endpoints, the MCP server hostname cannot be resolved and integration creation fails. For more information, see [Configuring VPC connections in AWS Quick Sight](working-with-aws-vpc.md).
+AWS Quick does not use the default VPC DNS resolver for MCP integrations. You must populate the **DNS resolver endpoints** field on the VPC connection with Route 53 Resolver inbound endpoint IP addresses that can resolve your MCP server hostname. This requirement applies to both private hostnames and to public hostnames that you want to resolve to a private address from within the VPC, such as endpoints fronted by AWS PrivateLink or a Route 53 private hosted zone. Without these resolver endpoints, the MCP server hostname cannot be resolved and integration creation fails. For more information, see [Configuring VPC connections in AWS Quick](configuring-vpc-connections.md).
 
 ### MCP server is unreachable from the VPC connection
 <a name="mcp-integration-troubleshooting-vpc-unreachable"></a>
 
-Traffic from AWS Quick to your MCP server originates from the subnets that you selected during VPC connection setup. Confirm that route tables, network ACLs, and security groups allow traffic between those subnets and the MCP server endpoint. For general VPC networking guidance, see [Configuring VPC connections in AWS Quick Sight](working-with-aws-vpc.md).
+Traffic from AWS Quick to your MCP server originates from the subnets that you selected during VPC connection setup. Confirm that route tables, network ACLs, and security groups allow traffic between those subnets and the MCP server endpoint. For general VPC networking guidance, see [Configuring VPC connections in AWS Quick](configuring-vpc-connections.md).
 
 ### Authorization server hostname cannot be resolved from the auth-server VPC connection
 <a name="mcp-integration-troubleshooting-auth-server-dns"></a>
 
-The same DNS resolver requirement that applies to the resource-server VPC connection also applies to the auth-server VPC connection. You must populate the **DNS resolver endpoints** field on the auth-server VPC connection with Route 53 Resolver inbound endpoint IP addresses that can resolve the authorization server hostname. If the resource server and authorization server are in different VPCs, each VPC connection needs its own DNS resolver endpoints. For more information, see [Configuring VPC connections in AWS Quick Sight](working-with-aws-vpc.md).
+The same DNS resolver requirement that applies to the resource-server VPC connection also applies to the auth-server VPC connection. You must populate the **DNS resolver endpoints** field on the auth-server VPC connection with Route 53 Resolver inbound endpoint IP addresses that can resolve the authorization server hostname. If the resource server and authorization server are in different VPCs, each VPC connection needs its own DNS resolver endpoints. For more information, see [Configuring VPC connections in AWS Quick](configuring-vpc-connections.md).
 
 ### Authorization server is unreachable from the auth-server VPC connection
 <a name="mcp-integration-troubleshooting-auth-server-unreachable"></a>
@@ -290,7 +299,6 @@ Replace {{account-identifier}} with your Snowflake account identifier and {{regi
 When you use MCP integrations in AWS Quick, be aware of the following limitations:
 + MCP operations have a fixed 5-minute timeout. Operations that exceed this limit automatically fail with an HTTP 424 error.
 + For MCP servers that you reach through a VPC connection, DNS resolution for the authorization server hostname must be reachable from the auth-server VPC connection's subnets and DNS resolver endpoints. This is the same constraint that applies to the resource-server VPC connection for the MCP server hostname. If you do not configure an auth-server VPC connection, the OAuth endpoints must be reachable over the public internet.
-+ Custom HTTP headers are not supported in MCP operations. Only standard system headers are transmitted.
 + For custom MCP connectors, tool lists do not update automatically. To pick up server-side tool changes, open the connector details page and choose **Sync**. Built-in MCP connectors sync automatically. For more information, see [MCP Sync](#mcp-integration-sync).
 + Sync is not supported for custom MCP connectors that use a VPC connection. To update the tool list for one of these connectors, delete the connector and create it again.
 + AWS Quick supports a maximum of 100 tools per MCP server connection. If the MCP server exposes more than 100 tools, only the first 100 are registered.

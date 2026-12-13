@@ -151,4 +151,4 @@ Administrators can restrict skills through custom permissions. Custom permission
 + Share skills with all: a child of the Skills capability. When denied, users cannot share skills with their entire account; they can still share with specific people or groups if that is allowed.
 + Require approval to share skills: a child of the Skills capability. When enabled, a skill must be approved before it is shared.
 
-For how administrators configure custom permissions profiles and how precedence is resolved across the account, role, and user levels, see [Custom permissions](custom-permissions.md).
+For how administrators configure custom permissions profiles and how precedence is resolved across the account, role, and user levels, see [Managing custom permissions in AWS Quick](custom-permissions.md).

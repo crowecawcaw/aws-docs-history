@@ -85,7 +85,9 @@ A validation has the following settings:
 ## Creating a flow
 <a name="flows-creating"></a>
 
-To create a flow, describe the process in chat. Quick builds the flow, you test and refine it, and then you publish it. Flow runs do not use memory, so each run starts fresh.<a name="flows-create-from-tab"></a>
+To create a flow, describe the process in chat. Quick builds the flow, you test and refine it, and then you publish it. Flow runs do not use memory, so each run starts fresh.
+
+<a name="flows-create-from-tab"></a>
 
 **To create a flow from the Flows tab**
 
@@ -100,7 +102,9 @@ To create a flow, describe the process in chat. Quick builds the flow, you test 
 1. Publish the flow when you are ready to run or share it.
 
 **A test run takes real actions**  
-A test run takes real actions, so review the steps before you run it.<a name="flows-create-from-chat"></a>
+A test run takes real actions, so review the steps before you run it.
+
+<a name="flows-create-from-chat"></a>
 
 **To create a flow from chat**
 
@@ -123,7 +127,9 @@ Keep the following points in mind as you design a flow:
 ## Editing a flow
 <a name="flows-editing"></a>
 
-You can change any part of a flow in chat, and you can change some step settings on the flowchart. Only the owner can edit a flow. Your changes are saved to your draft until you publish them.<a name="flows-edit-in-chat"></a>
+You can change any part of a flow in chat, and you can change some step settings on the flowchart. Only the owner can edit a flow. Your changes are saved to your draft until you publish them.
+
+<a name="flows-edit-in-chat"></a>
 
 **To edit a flow in chat**
 
@@ -150,7 +156,9 @@ For each step, you choose what it can use:
 + **All**, with **Let agent choose** – The agent picks from all available capabilities.
 + **Specific items** – The step uses only the capabilities you select.
 
-Agent steps always include a set of core tools: code execution, file operations, date and time, transcription, image generation, and document-creation skills. Web search and browser automation are available only when you give them to the step.<a name="flows-change-step-capabilities"></a>
+Agent steps always include a set of core tools: code execution, file operations, date and time, transcription, image generation, and document-creation skills. Web search and browser automation are available only when you give them to the step.
+
+<a name="flows-change-step-capabilities"></a>
 
 **To change the capabilities a step can use**
 
@@ -163,7 +171,9 @@ Agent steps always include a set of core tools: code execution, file operations,
 1. Save your change to your draft.
 
 ### Adding validations
-<a name="flows-adding-validations"></a><a name="flows-add-validation"></a>
+<a name="flows-adding-validations"></a>
+
+<a name="flows-add-validation"></a>
 
 **To add a validation**
 
@@ -185,7 +195,9 @@ Each change you make in chat shows an **Undo** option, so you can reverse a chan
 ## Running and monitoring a flow
 <a name="flows-running-monitoring"></a>
 
-You can run a flow on demand or on a routine. A flow runs as the user who runs it, and it uses that user's access. When a step needs your approval, the run shows **Needs input** and pauses until you respond. If Smart Approvals is turned on, Quick can approve some actions for you based on your past choices.<a name="flows-run-from-page"></a>
+You can run a flow on demand or on a routine. A flow runs as the user who runs it, and it uses that user's access. When a step needs your approval, the run shows **Needs input** and pauses until you respond. If Smart Approvals is turned on, Quick can approve some actions for you based on your past choices.
+
+<a name="flows-run-from-page"></a>
 
 **To run a flow from its page**
 
@@ -228,7 +240,9 @@ When a run fails, it starts from the first step when you run it again. To fix th
 A flow has a draft version and a published (live) version. You must publish a flow before you can share it or run it on a routine. Only the owner can publish a flow, and every skill the flow uses must be published first.
 
 **Publishing clears your draft**  
-Publishing clears your draft and its version history. You can't restore an earlier published version, so test the flow before you publish it.<a name="flows-publish"></a>
+Publishing clears your draft and its version history. You can't restore an earlier published version, so test the flow before you publish it.
+
+<a name="flows-publish"></a>
 
 **To publish a flow**
 
@@ -243,7 +257,9 @@ To continue working after you publish, choose **Copy to draft** to start a new d
 ## Sharing a flow
 <a name="flows-sharing"></a>
 
-You must publish a flow before you can share it. When you share a flow, you give each person the **Viewer** or **Owner** role. Viewers can install and run the flow, and owners can also edit, publish, and share it.<a name="flows-share"></a>
+You must publish a flow before you can share it. When you share a flow, you give each person the **Viewer** or **Owner** role. Viewers can install and run the flow, and owners can also edit, publish, and share it.
+
+<a name="flows-share"></a>
 
 **To share a flow**
 
@@ -268,7 +284,9 @@ You can bundle a flow with other capabilities in a plugin so that people install
 ## Browsing and installing a flow
 <a name="flows-browsing-installing"></a>
 
-You can find flows that other people share through **Browse all** or through Discover. For more information, see [Discover](working-with-discover.md).<a name="flows-install"></a>
+You can find flows that other people share through **Browse all** or through Discover. For more information, see [Discover](working-with-discover.md).
+
+<a name="flows-install"></a>
 
 **To install a flow**
 
@@ -314,7 +332,7 @@ The following table describes the actions you can take on a flow.
 ## Administrator controls
 <a name="flows-admin-controls"></a>
 
-Administrators use custom permissions to control how people work with flows. The **Flows** permission is the parent permission, and it includes **Share flows with individuals** and **Share flows with all**. For more information, see [Custom permissions](custom-permissions.md).
+Administrators use custom permissions to control how people work with flows. The **Flows** permission is the parent permission, and it includes **Share flows with individuals** and **Share flows with all**. For more information, see [Managing custom permissions in AWS Quick](custom-permissions.md).
 
 Administrators can also share a flow on behalf of a user, transfer ownership of a flow, and unlist a flow.
 

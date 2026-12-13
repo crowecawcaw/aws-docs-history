@@ -27,7 +27,7 @@ With an embedded AWS Quick Sight console, you embed the full AWS Quick Sight exp
 
 With an embedded AWS Quick Sight dashboard or visual, readers get the same functionality and interactivity as they do in a published dashboard or visual. To use an embedded dashboard or visual, readers (viewers) can include any of the following:
 + AWS Quick Sight users authenticated in your AWS account by any method supported by AWS Quick Sight.
-+ Unauthenticated visitors to a website or application – This option requires session packs with capacity pricing . For information about subscription types, see [Understanding AWS Quick Sight subscriptions and roles](https://docs.aws.amazon.com/quicksight/latest/user/user-types.html#subscription-role-mapping).
++ Unauthenticated visitors to a website or application – This option requires session packs with capacity pricing . For information about subscription types, see [Understanding AWS Quick Sight subscriptions and roles](https://docs.aws.amazon.com/quick/latest/userguide/user-roles-and-subscription-types.html#subscription-role-mapping).
 + Multiple end users viewing a display on monitors or large screens by programmatic access.
 
 If your app also resides in AWS, the app doesn't need to reside on the same AWS account as the AWS Quick Sight subscription. However, the app needs to be able to assume the AWS Identity and Access Management (IAM) role that you use for the API calls. 

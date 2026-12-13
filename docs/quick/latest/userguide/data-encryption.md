@@ -7,11 +7,7 @@ AWS Quick uses the following data encryption features:
 +  Encryption in transit
 +  Key management
 
-You can find more details about data encryption at rest and data encryption in transit in the following topics. For more information about key management in AWS Quick, see [Encrypting your AWS Quick data with AWS Key Management Service customer managed keys](customer-managed-keys.md).
-
-**Topics**
-+ [Encryption at rest](#data-encryption-at-rest)
-+ [Encryption in transit](#data-encryption-in-transit)
+You can find more details about data encryption at rest and data encryption in transit in the following topics. For more information about key management in AWS Quick, see [Managing AWS KMS keys in AWS Quick](customer-managed-keys.md).
 
 ## Encryption at rest
 <a name="data-encryption-at-rest"></a>
@@ -43,7 +39,7 @@ AWS Quick securely stores your AWS Quick data. This includes the following:
   Report artifacts (including email reports) can be encrypted with your default customer managed KMS key when one is registered. For more information, see [Customer managed KMS key scope](customer-managed-keys.md#customer-managed-keys-scope).
 + AWS Quick encrypts cached query results at rest. AWS Quick caches query results from a SPICE dataset that your customer managed KMS key protects under that same key, and encrypts other cached results with a service-managed key.
 
-When you delete a user, AWS Quick permanently deletes that user's metadata. What happens to the assets that the user owned, and to data such as the user's conversation history, depends on how the user is removed. For more information, see [User lifecycle and data handling in AWS Quick](user-lifecycle-data-handling.md).
+When you delete a user, AWS Quick permanently deletes that user's metadata. What happens to the assets that the user owned, and to data such as the user's conversation history, depends on how the user is removed. For more information, see [Removing users and handling their data in AWS Quick](user-lifecycle-data-handling.md).
 
 When you unsubscribe from AWS Quick, all of your AWS Quick data is completely and permanently deleted. This includes all metadata, any data you have in SPICE, and Amazon Q data, including the Quick index. This deletion is immediate; there is no retention period during which the data can be recovered.
 

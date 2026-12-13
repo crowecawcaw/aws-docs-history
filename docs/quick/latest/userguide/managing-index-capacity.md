@@ -1,0 +1,126 @@
+
+
+# Managing index capacity in AWS Quick
+
+With index capacity, you set how much content your Quick Index can hold. The index holds the content that agents answer from in chat, such as files that users upload to spaces and data that knowledge bases ingest. AWS Quick stores, prepares, and syncs this content in the index so that it can search it quickly.
+
+## Storage allocation
+<a name="storage-allocation"></a>
+
+You get index capacity measured as the original file size of documents at their source location (such as SharePoint, S3, Confluence) before any processing by Quick. Quick automatically creates an index when you sign up in your home Region with auto scaling turned on (a mechanism where your index capacity is adjusted automatically based on usage). Your Quick Index storage allocation is based on your user count and subscription tier. **Professional users** get 25 GB of storage per user and **Enterprise users** get 50 GB per user. Quick Sight authors with promotional access to Quick Enterprise capabilities don't receive a Quick Index storage allocation. Overages are billed at $5 per GB per month. Allocated storage and overages are pooled on a payer account level. This replaces the previously auto-provisioned 50 MB (extracted text) default index capability.
+
+## Regional allocation
+<a name="regional-allocation"></a>
+
+Your Quick Index storage allocation is billed as a discount to your home Region, the Region you selected during your Quick subscription setup. If you provision Quick Index capacity in additional Regions beyond your home Region, that storage counts as overage and is billed at $5 per GB per month.
+
+## Manual scaling & autoscaling
+<a name="manual-scaling-autoscaling"></a>
+
+You can purchase additional capacity in the Quick console automatically or manually. Auto-purchase is turned on by default for all accounts. When your usage approaches your organizational allocation, the system automatically purchases additional capacity in 0.25 GB increments up to a maximum of 2 TB. You can also manually purchase capacity from 0.25 GB, up to 2 TB in 0.25 GB increments. The pre-populated auto-purchase limit is set to 2 TB, which you can adjust in the console. The default manual purchase amount is set to 0.25 GB. For manual purchase mode, you will be billed based on the storage capacity you have purchased, while in auto scale mode you will be billed based on 0.25 GB increment bundles, depending on how much you have consumed.
+
+Quick Index has an auto-scaling limit currently set at 2 TB of storage per account, replacing the previous limit of 60 GB of extracted text. If you need to index more than 2 TB, open a ticket with AWS support to extend this limit.
+
+## Total index capacity
+<a name="index-data-capacity"></a>
+
+You must purchase data storage capacity for your AWS Quick index to ingest data from knowledge bases and upload files to spaces. In the index capacity page, the first horizontal bar shows your total index capacity. This is the current capacity available in your index to support file uploads and knowledge bases. You can switch between manual and auto-scaled index capacity modes as your needs change. When auto scaling mode is **ON**, this capacity automatically adjusts to reflect the latest available capacity based on your ingestion needs. When manual mode is **ON**, this total capacity represents the actual capacity you have purchased for your account based on your estimate of the ingestion needs.
+
+If you previously purchased Index capacity measured in extracted MBs of storage, your existing purchased capacity will be converted to the new Raw Storage dimension automatically. When buying capacity manually, you can also release unused capacity. If you want to release all provisioned index capacity, you can do so after deleting the corresponding data in your AWS Quick instance, such as file uploads in spaces and knowledge bases.
+
+**Note**  
+With auto scaling turned on, AWS Quick might temporarily provision capacity above your maximum purchase limit during periods of high concurrent usage to maintain performance. However, you are only charged for capacity up to your configured maximum purchase limit, not for any temporary over-provisioning that occurs.
+
+**To manage purchase options**
+
+1. Log in to the AWS Quick console.
+
+1. Choose **Manage account**.
+
+1. In the navigation pane, choose **Subscriptions**, and then choose **Index capacity**.
+
+1. In **Index capacity**, from **Total index capacity**, choose **Manage capacity**, and do the following:
+
+   1. In **Manage purchase options**, do one of the following:
+
+      1. To automatically scale index capacity as per usage, select **Auto-scale (Recommended)**. This automatically adjusts index capacity in 0.25 GB increments based on your usage, purchasing or releasing as needed. Then, in **Maximum purchase limit** set the limit at which auto-purchase stops. The value of the maximum purchase limit must be between 0.25 GB and 2 TB. Maximum purchase limit cannot be lower than current used capacity.
+
+      1. To manually purchase capacity, select **Manual**. Then, in **Index capacity**, set the total capacity you want your index to hold. The capacity must be between 0.25 GB-2 TB and you can increase it in 0.25 GB increments. When you want to lower the current capacity held by the index, it can't be lowered below the used capacity. Since capacity is managed in 0.25 GB increments, you can only decrease to the next 0.25 GB unit above your current usage. For example, if your index has 2 GB capacity with 1.1 GB consumed, you can reduce capacity to 1.25 GB but not to 1 GB since part of the 1-1.25 GB unit is already in use.
+
+   1. Choose **Confirm**.
+
+## To view index capacity usage
+<a name="used-index-data-capacity"></a>
+
+The AWS Quick admin console displays both your purchased index capacity and your index capacity usage. The following procedure shows you how to view them.
+
+**To view index data capacity usage**
+
+1. Log in to the AWS Quick console.
+
+1. Choose **Manage account**.
+
+1. In the navigation pane, choose **Subscriptions**, and then choose **Index capacity**.
+
+1. In **Index capacity**, you'll find your capacity usage under **Index capacity usage**. The first bar shows your total purchased capacity, and the second bar shows your index capacity usage.
+
+## Release unused index capacity
+<a name="release-index-data-capacity"></a>
+
+The AWS Quick admin console displays both your purchased index capacity and your index capacity usage. If you've manually provisioned capacity, you can choose to release unused index capacity. If you've turned on auto scaling for your index, you don't need to release index capacity as AWS Quick automatically scales index capacity to your usage. The following procedure shows you how to release unused index capacity.
+
+**Note**  
+To release all provisioned index capacity, you must delete all knowledge bases and files uploaded to spaces. Then, follow the steps to release unused index capacity.
+
+**To release index data capacity**
+
+1. Log in to the AWS Quick console.
+
+1. Choose **Manage account**.
+
+1. In the navigation pane, choose **Subscriptions**, and then choose **Index capacity**.
+
+1. In **Index capacity**, choose **Manage capacity**.
+
+1. In **Manage index capacity**, reduce the **Index capacity** to your desired value.
+
+## Switch between capacity modes
+<a name="switch-capacity-modes"></a>
+
+You can switch between manual and auto-scale index capacity modes at any time. When switching from auto-scale to manual, your current capacity becomes your fixed manual capacity. When switching from manual to auto-scale, you set a maximum purchase limit and AWS Quick automatically adjusts capacity based on usage.
+
+------
+#### [ To switch from auto-scale to manual capacity ]
+
+1. Log in to the AWS Quick console.
+
+1. Choose **Manage account**.
+
+1. In the navigation pane, choose **Subscriptions**, and then choose **Index capacity**.
+
+1. In **Index capacity**, from **Total index capacity**, choose **Manage capacity**.
+
+1. In **Manage index capacity**, select **Manual**.
+
+1. In **Index capacity**, set your desired manual capacity. The value must be between 0.25 GB-2 TB in 0.25 GB increments and can't be less than current usage.
+
+1. Choose **Confirm**.
+
+------
+#### [ To switch from manual to auto-scale capacity ]
+
+1. Log in to the AWS Quick console.
+
+1. Choose **Manage account**.
+
+1. In the navigation pane, choose **Subscriptions**, and then choose **Index capacity**.
+
+1. In **Index capacity**, from **Total index capacity**, choose **Manage capacity**.
+
+1. In **Manage index capacity**, select **Auto-scale (Recommended)**.
+
+1. In **Maximum purchase limit**, set your maximum purchase limit. The value must be between 0.25 GB-2 TB in 0.25 GB increments and can't be less than current usage.
+
+1. Choose **Confirm**.
+
+------

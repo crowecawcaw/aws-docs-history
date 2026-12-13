@@ -4,7 +4,7 @@
 
 Stored customer data in AWS Quick does not leave its AWS Region. The documented exceptions are AI inference processed within a defined geography (cross-Region inference) and the outbound paths that you or your administrator enables. Every path described on this page is either off by default or requires explicit configuration before data can leave the service boundary.
 
-For related guidance on evaluating these paths before you enable them, see [Security in Quick](best-practices-security.md).
+For related guidance on evaluating these paths before you enable them, see [Security best practices in AWS Quick](best-practices-security.md).
 
 Code execution is not an outbound path in the web experience. Python code that the AI assistant writes and runs in web chat executes in an isolated sandbox with no internet access. Automation code actions run in a restricted Python environment. External API calls belong to REST API integrations, which are connectors described on this page. For more information, see [Code execution isolation](sec-agentic-security.md#sec-agentic-security-code-execution).
 
@@ -28,7 +28,7 @@ The following table summarizes each outbound path, the data that can leave, and 
 
 Connectors create secure connections between AWS Quick and third-party or AWS services. After an administrator configures a connector, it sends conversational context, user requests, and structured parameters to the target service.
 + **What triggers it** – On-demand connectors execute when a user initiates them. Automated workflow connectors execute on a schedule or in response to an event, without user interaction.
-+ **Who controls it** – An administrator creates and configures each connector, choosing the authentication method (managed OAuth, custom user OAuth, API key, or service-to-service) and the scopes granted. A user can invoke only the connectors that an administrator shares with that user. Administrators can additionally restrict individual connectors through custom permissions. Each connector supports three permissions: **Create and Update action**, **Share action**, and **Use action**. Custom permissions profiles apply at the user, role, or account level. The most specific level takes precedence. For more information, see [Custom permissions](custom-permissions.md).
++ **Who controls it** – An administrator creates and configures each connector, choosing the authentication method (managed OAuth, custom user OAuth, API key, or service-to-service) and the scopes granted. A user can invoke only the connectors that an administrator shares with that user. Administrators can additionally restrict individual connectors through custom permissions. Each connector supports three permissions: **Create and Update action**, **Share action**, and **Use action**. Custom permissions profiles apply at the user, role, or account level. The most specific level takes precedence. For more information, see [Managing custom permissions in AWS Quick](custom-permissions.md).
 + **What to verify** – Before enabling a connector, verify the authentication method and OAuth scopes granted, whether the connector is shared broadly or narrowly, whether it is on-demand or automated, and what the service-level authorization permits. The credential you configure defines the connector's reach into the connected system. The connector can act on whatever the granted scopes and the service-level authorization permit, and nothing more.
 
 For more information about action types, see [On-demand tools](int-actions-types.md#qbs-actions-types-qbs-actions-on-demand) and [Automated workflows](int-actions-types.md#qbs-actions-types-qbs-actions-automated-workflows). For details on authentication methods, see [Authentication methods](quick-action-auth.md).
@@ -38,7 +38,7 @@ For more information about action types, see [On-demand tools](int-actions-types
 
 With remote Model Context Protocol (MCP) server integrations, the AI assistant can invoke tools that those servers provide. When the assistant invokes a tool, it sends tool invocation parameters derived from conversational context to the MCP server endpoint.
 + **What triggers it** – The AI assistant selects a tool during a user-initiated or automated conversation. During connection, AWS Quick discovers and registers the tools that the MCP server provides. After discovery completes, each tool is listed as an action that you can review and turn on.
-+ **Who controls it** – An administrator creates the MCP integration in the console. The integration specifies the endpoint URL, the connection type (public internet or private VPC), and the authentication method. You need an Enterprise subscription. Administrators can restrict individual MCP connectors through custom permissions. Each connector supports three permissions: **Create and Update action**, **Share action**, and **Use action**. For more information, see [Custom permissions](custom-permissions.md).
++ **Who controls it** – An administrator creates the MCP integration in the console. The integration specifies the endpoint URL, the connection type (public internet or private VPC), and the authentication method. You need an Enterprise subscription. Administrators can restrict individual MCP connectors through custom permissions. Each connector supports three permissions: **Create and Update action**, **Share action**, and **Use action**. For more information, see [Managing custom permissions in AWS Quick](custom-permissions.md).
 + **Transport restriction** – MCP integration supports remote servers only. Local stdio connections are not supported. An MCP integration cannot invoke a process running on a local machine.
 + **What to verify** – Before enabling an MCP integration, verify whether authentication is enabled (unauthenticated access is a selectable option), the OAuth scope if user authentication is selected, the network path (public internet or private VPC), and what tools the server exposes. Confirm that only the tools required for the intended use case are turned on.
 
@@ -62,7 +62,7 @@ For more information about cross-Region routing for web search, see [Cross-Regio
 AWS Quick Research integrates with third-party data providers such as FactSet, IDC, and S&P Global. When a user runs a research session, the agent determines which providers to use based on relevance to the research objective and sends queries to those providers.
 + **What triggers it** – The research agent selects providers automatically based on relevance. Users choose which provider categories to include for each research session.
 + **Who controls it** – Access to third-party research providers is layered across multiple controls. An administrator sets up each integration individually and shares it only with the users who need access. Unshared integrations are unavailable. Premium providers (FactSet, IDC, S&P Global Energy, S&P Global Market Intelligence) additionally require an administrator-provisioned license. If you don't provision a license, those providers stay unavailable. The Research capability in custom permissions removes access to Research – and therefore all third-party providers – for a given profile. Restricting the "Use internet to enhance results" capability separately removes web-based search in chat agents and Research.
-+ **What to verify** – Verify that each third-party data integration is shared only with authorized users. For premium providers, verify that licenses are provisioned only where needed. For public providers, verify that your acceptable-use policies permit sending research queries to external sources. Use the Research capability in custom permissions to remove Research entirely for profiles that must not reach any external provider. For more information about custom permissions, see [Custom permissions](custom-permissions.md).
++ **What to verify** – Verify that each third-party data integration is shared only with authorized users. For premium providers, verify that licenses are provisioned only where needed. For public providers, verify that your acceptable-use policies permit sending research queries to external sources. Use the Research capability in custom permissions to remove Research entirely for profiles that must not reach any external provider. For more information about custom permissions, see [Managing custom permissions in AWS Quick](custom-permissions.md).
 
 For more information, see [Using third party data in AWS Quick Research](third-party-data.md) and [Select research materials](select-research-materials.md).
 
@@ -94,7 +94,7 @@ Users can export dashboard data as PDF or CSV files, download research reports, 
 + **Who controls it** – An administrator can restrict export capabilities through custom permissions. For example, you can disable access to the export-to-PDF option on analyses and dashboards. An Enterprise subscription is required for custom permissions.
 + **What to verify** – No single consolidated export-security configuration exists. Verify whether export capabilities are restricted through custom permissions for the relevant roles, whether scheduled email reports are limited to intended recipients, and whether your compliance requirements impose constraints on where exported data can be stored.
 
-For more information about restricting capabilities, see [Custom permissions](custom-permissions.md).
+For more information about restricting capabilities, see [Managing custom permissions in AWS Quick](custom-permissions.md).
 
 ## Log and metric delivery
 <a name="outbound-connections-logging"></a>
@@ -107,7 +107,7 @@ Chat logs can contain sensitive or personally identifiable data.
 + **Who controls it** – An administrator configures the delivery destination (CloudWatch Logs, Amazon S3, or Firehose). IAM permissions are required to set up delivery. When a destination uses a customer managed KMS key, the key policy must allow the delivery service principal.
 + **What to verify** – Before configuring log delivery, verify the encryption and access policies at the destination, the retention policies at the destination, and that personnel with access to the destination understand that chat logs can contain sensitive data.
 
-For more information, see [Monitoring AWS Quick using CloudWatch Logs](monitoring-cloudwatch-logs.md).
+For more information, see [Monitoring with CloudWatch Logs in AWS Quick](monitoring-cloudwatch-logs.md).
 
 ## Cross-Region inference
 <a name="outbound-connections-cross-region-inference"></a>

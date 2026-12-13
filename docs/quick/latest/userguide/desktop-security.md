@@ -2,16 +2,6 @@
 
 # Security, privacy, and architecture of AWS Quick on desktop
 
-
-|  | 
-| --- |
-|  Applies to:  Enterprise Edition  | 
-
-
-|  | 
-| --- |
-|    Intended audience:  System administrators  | 
-
 AWS Quick on desktop is a native application that runs on the user's device and connects to the AWS Quick service in the cloud. The service processes each request and stores the user's data in your AWS Quick account. The application gives the service access to the device, such as the folders that the user grants.
 
 AWS doesn't use your conversations, files, or personal context to train or improve AI models.
@@ -67,7 +57,7 @@ The desktop application opens its own connections to AWS Quick, so the device ne
 
 During sign-in, the application opens a local port to receive the identity provider's response from the browser, and it closes the port when sign-in completes. For more information, see [Sign-in and credentials](#desktop-security-sign-in).
 
-Calls to cloud connectors and data sources start in the AWS Quick service and go over the public internet or a virtual private cloud (VPC) connection. They don't come from the user's device. For information about connecting to data sources in your VPC, see [Configuring VPC connections in AWS Quick Sight](working-with-aws-vpc.md).
+Calls to cloud connectors and data sources start in the AWS Quick service and go over the public internet or a virtual private cloud (VPC) connection. They don't come from the user's device. For information about connecting to data sources in your VPC, see [Configuring VPC connections in AWS Quick](configuring-vpc-connections.md).
 
 Some system tools run in the AWS Quick agent runtime rather than on the device. Web search (including fetch URL), file download, and remote managed browser automation send their requests to the internet from AWS-managed infrastructure, so your proxy, firewall, DNS filtering, and endpoint controls don't see these requests. Fetch URL can return a cached copy of a page instead of retrieving it live. When a user downloads a file, the agent runtime retrieves it and syncs it to the device.
 
@@ -75,26 +65,7 @@ Administrators can turn off web search and remote managed browser automation in 
 
 For information about proxies, see [Proxy support](desktop-enterprise-managed-deployment.md#desktop-enterprise-proxy-support). For information about traffic inspection, see [Trusting a corporate certificate authority](desktop-enterprise-mdm.md#desktop-mdm-tls).
 
-### Network access and required domains
-<a name="desktop-network-access"></a>
-
-The application connects to AWS Quick for discovery and data-plane operations, remote configuration, updates, and identity provider sign-in. In restricted networks, add the following domains to your allowlist.
-
-
-| Category | Domain | Wildcard meaning | Purpose | 
-| --- | --- | --- | --- | 
-| AWS Quick console | \*.quicksight.aws.amazon.com | \* = AWS Region (for example, us-east-1) | Web console, resource discovery | 
-| AWS Quick data plane | \*.dp.appintegrations | First \* = per-account cell ID; second \* = AWS Region | Inference, streaming, search | 
-| AWS Quick desktop sign-in | `<tenant-id>.<region>.enterprise.quick.aws.com`<br />`<tenant-id>.*.<region>.enterprise.quick.aws.com` | \* = cell ID, which can change | Desktop sign-in, and token issuance and renewal | 
-| AWS Quick enterprise resource server for AWS Quick on desktop | `<tenant-id>.<region>.enterprise.quick.aws.com`<br />`<tenant-id>.*.<region>.enterprise.quick.aws.com` | \* = cell ID, which can change | Desktop API access | 
-| Remote configuration and updates | \*.cloudfront.net | \* = Amazon CloudFront distribution ID | Feature flags, application updates, Apps in AWS Quick content | 
-| Telemetry | cognito-identity.\*.amazonaws.com | \* = AWS Region | Operational telemetry | 
-| Identity provider | Customer-specific (for example, login.microsoftonline.com) | Not applicable | Sign-in through your organization's identity provider | 
-+ For strict proxy environments that can't use wildcards, you can determine the account-specific cell hostname after you first sign in. It follows the pattern `<cell-id>.dp.appintegrations.<region>`. In that pattern, `<cell-id>` is a stable identifier for each account, and `<region>` is the account's home Region.
-+ If your organization inspects encrypted traffic, add the inspection certificate authority to the operating system trust store, or exclude the Quick domains from inspection. The application doesn't pin certificates, so it trusts any certificate authority in that store.
-+ In the desktop sign-in and resource server domains, replace `<tenant-id>` with your tenant ID and `<region>` with your account's home Region. Allow both patterns for each domain. To find your tenant ID, do one of the following:
-  + In the AWS Quick console, go to **Inbound connectors**, choose the **Quick Desktop** tab, and open the desktop connector.
-  + Use the AWS Quick API. Call `DescribeInboundConnector`, `ListInboundConnectors`, `DescribeAccessControlApplication`, or `ListAccessControlApplications`.
+For the domains to allowlist for AWS Quick on desktop, see [Domains for AWS Quick on desktop](allowlisting-domains.md#desktop-network-access).
 
 ## Sign-in and credentials
 <a name="desktop-security-sign-in"></a>
@@ -138,13 +109,13 @@ Administrators set controls in the AWS Quick account, which apply to every surfa
 + [Turn on desktop access](desktop-enterprise-setup.md#desktop-enterprise-turn-on) and choose the [sign-in method](desktop-enterprise-advanced-idp.md).
 + Allow or deny desktop capabilities with [custom permissions](custom-permissions.md), and deny new capabilities with [Deny by Default](custom-permissions-governance.md).
 + Set [managed policies](desktop-enterprise-managed-deployment.md#desktop-enterprise-mdm-policies) and control [application updates](desktop-enterprise-managed-deployment.md#desktop-enterprise-updates).
-+ Cap usage with [limit profiles](limit-profiles.md).
++ Cap usage with [limit profiles](managing-limit-profiles.md).
 + Configure [AI guardrails](guardrails.md).
 + Deliver chat logs with [vended logs](monitoring-cloudwatch-logs.md).
 + Encrypt data with [customer managed keys](customer-managed-keys.md).
 + Block or warn about files based on sensitivity labels with [data loss prevention](data-loss-prevention.md).
 
-To revoke one user's access, remove or delete the user. For more information, see [User lifecycle and data handling in AWS Quick](user-lifecycle-data-handling.md). To revoke desktop access for a group or for every user, restrict the **Quick desktop** capability with custom permissions.
+To revoke one user's access, remove or delete the user. For more information, see [Removing users and handling their data in AWS Quick](user-lifecycle-data-handling.md). To revoke desktop access for a group or for every user, restrict the **Quick desktop** capability with custom permissions.
 
 ### Connector owner controls
 <a name="desktop-connector-owner-controls"></a>
@@ -179,11 +150,11 @@ The desktop application doesn't host or run models. Inference runs in the agent 
 ## Monitoring and auditing
 <a name="desktop-monitoring"></a>
 
-You audit AWS Quick on desktop with the same tools as the rest of AWS Quick. AWS CloudTrail records API calls, and it records connector actions when you turn on data events. For more information, see [Monitoring AWS Quick using CloudTrail](monitoring-cloudtrail.md).
+You audit AWS Quick on desktop with the same tools as the rest of AWS Quick. AWS CloudTrail records API calls, and it records connector actions when you turn on data events. For more information, see [Monitoring with AWS CloudTrail in AWS Quick](monitoring-cloudtrail.md).
 
-Vended logs deliver chat conversations, including incognito conversations, to a destination in your AWS account. For more information, see [Monitoring AWS Quick using CloudWatch Logs](monitoring-cloudwatch-logs.md). Users can also export diagnostic logs from the device. For more information, see [Exporting diagnostics](desktop-troubleshooting.md#desktop-ts-diagnostics).
+Vended logs deliver chat conversations, including incognito conversations, to a destination in your AWS account. For more information, see [Monitoring with CloudWatch Logs in AWS Quick](monitoring-cloudwatch-logs.md). Users can also export diagnostic logs from the device. For more information, see [Exporting diagnostics](desktop-troubleshooting.md#desktop-ts-diagnostics).
 
 ## Data retention and deletion
 <a name="desktop-data-retention"></a>
 
-AWS Quick sets the retention periods for data in your AWS Quick account. For information about the periods, see [Usage limits](usage-limits.md). You set retention for the logs that you deliver to your own destinations. For more information, see [Security best practices](best-practices-security.md). For information about what happens to a user's data when you remove the user, see [User lifecycle and data handling in AWS Quick](user-lifecycle-data-handling.md).
+AWS Quick sets the retention periods for data in your AWS Quick account. For information about the periods, see [Usage limits](usage-limits.md). You set retention for the logs that you deliver to your own destinations. For more information, see [Security best practices](best-practices-security.md). For information about what happens to a user's data when you remove the user, see [Removing users and handling their data in AWS Quick](user-lifecycle-data-handling.md).

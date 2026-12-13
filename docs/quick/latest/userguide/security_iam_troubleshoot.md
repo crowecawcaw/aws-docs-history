@@ -1,23 +1,8 @@
 
 
-# Troubleshooting Quick identity and access
-
-
-|  | 
-| --- |
-|    Applies to: Enterprise Edition and Standard Edition  | 
-
-
-|  | 
-| --- |
-|    Intended audience:  System administrators  | 
+# Troubleshooting IAM access in AWS Quick
 
 Use the following information to help you diagnose and fix common issues that you might encounter when working with AWS Quick and IAM.
-
-**Topics**
-+ [I am not authorized to perform an action in AWS Quick](#security_iam_troubleshoot-no-permissions)
-+ [I am not authorized to perform iam:PassRole](#security_iam_troubleshoot-passrole)
-+ [I want to allow people outside of my AWS account to access my AWS Quick resources](#security_iam_troubleshoot-cross-account-access)
 
 ## I am not authorized to perform an action in AWS Quick
 <a name="security_iam_troubleshoot-no-permissions"></a>

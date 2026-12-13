@@ -1,32 +1,24 @@
 
 
-# Administration for AWS Quick
+# Enterprise accounts in AWS Quick
 
-As an administrator, you decide who can access your AWS Quick account and what those users can do in it. You also configure the security and encryption settings that protect your data. You do this work in the AWS Quick administration console. Some sections require AWS Identity and Access Management (IAM) permissions, and you can perform some tasks programmatically with the AWS Quick API.
+Enterprise accounts are AWS Quick accounts that you create through the AWS Management Console. As an administrator, you decide who can sign in and which role each person has. You also decide which data and applications they can connect. You choose the security, encryption, permission, and governance settings that apply to everyone in the account. You manage these settings using the AWS Quick administration console, the AWS Quick API, or both. Some tasks require AWS Identity and Access Management (IAM) permissions.
 
-If you created your account with email or social on [aws.com/quick](https://aws.com/quick), see [Administering AWS Quick (Free/Plus/Max)](https://docs.aws.amazon.com/quicksuite/latest/userguide/standalone-admin-guide.html) instead.
-
-Use this section to do the following:
-+ Set up identity and access, including IAM Identity Center, IAM federation, Active Directory, external identity providers, and multi-factor authentication.
-+ Manage users, groups, and subscriptions.
-+ Provision SPICE capacity and index capacity for unstructured data.
-+ Connect to your data through VPC connections and AWS data sources.
-+ Secure your account with domain allowlisting, namespaces, IP and VPC restrictions, and AWS Key Management Service customer managed keys.
-+ Control permissions with default access settings, custom permissions, IAM policy assignments, and limit profiles.
-+ Govern usage with approval workflows and data loss prevention.
-+ Customize branding and agent settings, and monitor usage metrics.
+If you created your account with an email address or a social sign-in at [AWS Quick](https://aws.amazon.com/quick/) on the AWS website, see [Administering AWS Quick (Free/Plus/Max)](https://docs.aws.amazon.com/quicksuite/latest/userguide/standalone-admin-guide.html) instead.
 
 **Topics**
-+ [Key concepts for AWS Quick administrators](getting-started-admin.md)
-+ [Setting up for Quick](admin-setting-up.md)
-+ [Configuring VPC connections in AWS Quick Sight](working-with-aws-vpc.md)
-+ [Configuring AWS Quick Sight access to AWS data sources](access-to-aws-resources.md)
-+ [AWS Quick account management](manage-account.md)
-+ [Managing Quick subscriptions](managing-subscriptions.md)
-+ [Managing identities](qbs-identity.md)
-+ [Managing security](manage-security.md)
-+ [Permissions](permissions.md)
-+ [Governance](governance.md)
-+ [Customizations](customizations.md)
-+ [Using the AWS Quick analytics dashboard](incident-response-logging-and-monitoring-quick-suite.md)
++ [Planning your account in AWS Quick](planning-your-account.md)
++ [Setting up AWS Quick](admin-setting-up.md)
++ [Configuring access to data sources in AWS Quick](configuring-access-to-data-sources.md)
++ [Managing account settings in AWS Quick](managing-account-settings.md)
++ [Managing assets in AWS Quick](managing-assets.md)
++ [Managing subscriptions in AWS Quick](managing-subscriptions.md)
++ [Managing capacity and user limits in AWS Quick](managing-capacity-and-user-limits.md)
++ [Managing users and groups in AWS Quick](managing-users-and-groups.md)
++ [Managing security settings in AWS Quick](manage-security.md)
++ [Managing permissions in AWS Quick](permissions.md)
++ [Managing governance in AWS Quick](governance.md)
++ [Managing customization in AWS Quick](customizations.md)
++ [Monitoring usage with the analytics dashboard in AWS Quick](incident-response-logging-and-monitoring-quick-suite.md)
++ [AWS Regions and related information](regions.md)
 + [AWS security in Quick](security.md)

@@ -42,7 +42,7 @@ After OpenSearch Service is accessible, you create a data source so people can u
 1. For **Tables**, choose the one you want to use, then choose **Select** to continue. 
 
 1. Do one of the following:
-   + To import your data into the Quick Sight in-memory engine (called SPICE), choose **Import to SPICE for quicker analytics**. For information about how to enable importing OpenSearch data, see [Authorizing connections to Amazon OpenSearch Service](opensearch.md).
+   + To import your data into the Quick Sight in-memory engine (called SPICE), choose **Import to SPICE for quicker analytics**. For information about how to enable importing OpenSearch data, see [Configuring access to Amazon OpenSearch Service](configuring-access-to-amazon-opensearch-service.md).
    + To allow Quick Sight to run a query against your data each time you refresh the dataset or use the analysis or dashboard, choose **Directly query your data**. 
 
      To enable autorefresh on a published dashboard that uses OpenSearch Service data, the OpenSearch Service dataset needs to use a direct query.

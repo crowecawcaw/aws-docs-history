@@ -1,16 +1,6 @@
 
 
-# Approval workflows
-
-
-|  | 
-| --- |
-|  Applies to:  Enterprise Edition  | 
-
-
-|  | 
-| --- |
-|    Intended audience:  System administrators and AWS Quick administrators  | 
+# Managing approval workflows in AWS Quick
 
 ## Approval workflow overview
 <a name="approval-workflows-overview"></a>

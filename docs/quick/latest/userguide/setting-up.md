@@ -10,7 +10,7 @@ AWS Quick offers two ways to get started, depending on your needs:
 
 **AWS Console accounts:** If your organization uses AWS, you can provision AWS Quick through the AWS Management Console. This path supports IAM Identity Center and other authentication methods and integrates with your existing AWS billing and governance.
 
-If your IAM Identity Center instance is replicated to multiple AWS Regions, you can create your Quick Enterprise subscription in an active additional Region. For more information, see [Set up AWS Quick with IAM Identity Center multi-Region](setting-up-sso.md#idc-multi-region).
+If your IAM Identity Center instance is replicated to multiple AWS Regions, you can create your Quick Enterprise subscription in an active additional Region. For more information, see [Set up AWS Quick with IAM Identity Center multi-Region](configuring-iam-identity-center.md#idc-multi-region).
 
 For a comparison of features available with each account type, see [Pricing and availability](https://docs.aws.amazon.com/quicksuite/latest/userguide/what-is.html#pricing).
 
@@ -21,6 +21,7 @@ For more information on administering your account after setup, see [Administeri
 + [Signing up at aws.com/quick](standalone-signup.md)
 + [Signing up through the AWS Console](signing-up.md)
 + [Signing in to AWS Quick](signing-in.md)
++ [Supported browsers](supported-browsers.md)
 
 ## Complete initial configuration tasks
 <a name="setting-up-create-iam-user"></a>

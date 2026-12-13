@@ -56,7 +56,7 @@ When an employee leaves, clean up their access promptly:
 
 This prevents potential security issues if the email is later reassigned to someone else.
 
-Updating knowledge base ACLs is separate from removing the user from Quick. For the full model of how user removal affects a user's assets and data, see [User lifecycle and data handling in AWS Quick](user-lifecycle-data-handling.md).
+Updating knowledge base ACLs is separate from removing the user from Quick. For the full model of how user removal affects a user's assets and data, see [Removing users and handling their data in AWS Quick](user-lifecycle-data-handling.md).
 
 **Share admin-managed knowledge bases with co-owners**
 

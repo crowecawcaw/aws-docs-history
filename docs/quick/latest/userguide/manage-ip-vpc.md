@@ -1,14 +1,9 @@
 
 
-# Managing IP/VPC restrictions
+# Managing IP and VPC endpoint restrictions in AWS Quick
 
 ## Turning on Internet Protocol (IP) and VPC endpoint restrictions in AWS Quick
 <a name="enabling-ip-restrictions"></a>
-
-
-|  | 
-| --- |
-|  Applies to:  Enterprise Edition  | 
 
 You can limit access to your organization's AWS Quick account to a predefined list of IP ranges, VPC IDs, and VPC endpoint IDs. For example, you can create an IP rule that allows users to access your Quick account only from IP addresses associated with your company's office or remote virtual private network (VPN). You can also create a VPC endpoint rule that allows users access to your Quick account only from the VPC that is used for Direct Connect.
 
@@ -18,12 +13,6 @@ For more information about setting up VPC endpoints in Quick, see [Quick Interfa
 For Quick accounts integrated with IAM Identity Center, browser-based authentication requires access to the public AWS sign-in and IAM Identity Center endpoints. VPC endpoints do not provide this browser sign-in path. You don't need public IP addresses. Outbound internet connectivity, such as a network address translation (NAT) gateway or proxy, can provide access to these endpoints. For more information, see [Enable access to the IAM Identity Center access portal](https://docs.aws.amazon.com/singlesignon/latest/userguide/enable-identity-center-portal-access.html) and [Considerations for private access](https://docs.aws.amazon.com/singlesignon/latest/userguide/private-access-considerations.html) in the *IAM Identity Center User Guide*.
 
 Only admins with AWS Identity and Access Management (IAM) credentials who have access to the Quick console pages can access the IP and VPC endpoint restrictions table.
-
-**Topics**
-+ [Adding an IP or VPC endpoint rule](#adding-a-rule)
-+ [Update an existing rule](#update-a-rule)
-+ [Delete a rule](#delete-a-rule)
-+ [Turning on your IP and VPC endpoint rules](#enabling-ip-rules)
 
 ### Adding an IP or VPC endpoint rule
 <a name="adding-a-rule"></a>

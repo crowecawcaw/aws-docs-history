@@ -4,7 +4,7 @@
 
 Index usage logs provide visibility into how your AWS Quick index storage is consumed across knowledge bases and Spaces, including file uploads. You can use these logs to track growth trends, identify the largest sources, detect unexpected spikes, and plan capacity.
 
-Before you query index usage data, you must configure `INDEX_USAGE_LOGS` delivery. For instructions on setting up delivery, see [Monitoring AWS Quick using CloudWatch Logs](monitoring-cloudwatch-logs.md).
+Before you query index usage data, you must configure `INDEX_USAGE_LOGS` delivery. For instructions on setting up delivery, see [Monitoring with CloudWatch Logs in AWS Quick](monitoring-cloudwatch-logs.md).
 
 ## Log schema
 <a name="index-usage-monitoring-schema"></a>

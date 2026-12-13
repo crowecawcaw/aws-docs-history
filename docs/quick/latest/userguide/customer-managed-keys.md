@@ -1,6 +1,6 @@
 
 
-# Encrypting your AWS Quick data with AWS Key Management Service customer managed keys
+# Managing AWS KMS keys in AWS Quick
 
 AWS Quick enables you to encrypt your AWS Quick data with the keys you have stored in AWS Key Management Service. This provides you with the tools to audit access to data and satisfy regulatory security requirements. If you need to do so, you have the option to immediately lock down access to your data by revoking access to AWS KMS keys. The use of your AWS KMS keys by AWS Quick is logged in AWS CloudTrail. You can use these events to verify which key protects a resource. These events record AWS KMS key use. Administrators and auditors can use these events to trace when and where your AWS KMS keys were used. For application-level activity in AWS Quick, see [Incident response, logging, and monitoring in AWS Quick](incident-response-logging-and-monitoring.md). 
 
@@ -20,20 +20,9 @@ If you use AWS Key Management Service with AWS Quick, you are billed for access 
 
 Where a customer managed KMS key does not apply, AWS Quick protects data with AWS owned or service-managed keys.
 
-Database server certificates that are not managed by AWS are the responsibility of the customer and should be signed by a trusted CA. For more information, see [Network and database configuration requirements](configure-access.md).
+Database server certificates that are not managed by AWS are the responsibility of the customer and should be signed by a trusted CA. For more information, see [Network and database requirements for AWS Quick](network-and-database-requirements.md).
 
 Use the following topics to learn more about using customer managed KMS keys with AWS Quick. To learn more about data encryption in AWS Quick, see [Data protection in AWS Quick](sec-data-protection.md).
-
-**Topics**
-+ [Customer managed KMS key scope](#customer-managed-keys-scope)
-+ [Amazon Q data key](#customer-managed-keys-q-data-key)
-+ [Add a customer managed KMS key to your account](#customer-managed-keys-create-key)
-+ [Verify the key used by AWS Quick](#customer-managed-keys-verify-key)
-+ [Changing the default customer managed KMS key](#customer-managed-keys-change-default-key)
-+ [Removing the default customer managed KMS key](#customer-managed-keys-remove-cmks)
-+ [Auditing customer managed KMS key usage in CloudTrail](#customer-managed-key-audit)
-+ [Revoking access to a customer managed KMS key](#customer-managed-key-revoke-access)
-+ [Recovering encrypted AWS Quick data](#customer-managed-key-recovery)
 
 ## Customer managed KMS key scope
 <a name="customer-managed-keys-scope"></a>
@@ -117,7 +106,7 @@ To learn more about how you can create a key to use in AWS Quick, see the [AWS K
 
 When a key is used, an audit log is created in AWS CloudTrail. You can use the log to track the key's usage. If you need to know which key the AWS Quick data is encrypted by, you can find this information in CloudTrail.
 
-To learn more about which data can be managed with the key, see [Encrypting your AWS Quick data with AWS Key Management Service customer managed keys](customer-managed-keys.md).
+To learn more about which data can be managed with the key, see [Managing AWS KMS keys in AWS Quick](customer-managed-keys.md).
 
 **Verify the customer managed KMS key that's currently used by a SPICE dataset**
 
@@ -241,7 +230,7 @@ To learn more about which data can be managed with the key, see [Encrypting your
 
 You can change the default key to another key that already exists in the **KMS keys** dashboard. When you change the default key, new writes and new resources for participating resource types use the new key. Existing content remains encrypted with the key that was in effect when it was written; how and whether it moves to the new key differs by resource type – for example, a SPICE dataset moves on its next full refresh, data-source credentials move on their next update or token refresh, and report artifacts are never re-encrypted. The Amazon Q data key is not affected. For more information, see [Customer managed KMS key scope](#customer-managed-keys-scope).
 
-To learn more about which data can be managed with the key, see [Encrypting your AWS Quick data with AWS Key Management Service customer managed keys](customer-managed-keys.md).
+To learn more about which data can be managed with the key, see [Managing AWS KMS keys in AWS Quick](customer-managed-keys.md).
 
 **To change the default key to an existing key**
 
@@ -293,7 +282,7 @@ You can revoke access to your customer managed KMS keys. When you revoke access 
 **Important**  
 Before you revoke access to a AWS KMS key, call `DescribeKeyRegistration` and confirm the key is not your Amazon Q data key. If you revoke access to your Amazon Q data key, Amazon Q data becomes inaccessible and creating new Amazon Q resources fails. This is not reversible by registering a different customer managed KMS key. For more information, see [Amazon Q data key](#customer-managed-keys-q-data-key).
 
-To learn more about which data can be managed with the key, see [Encrypting your AWS Quick data with AWS Key Management Service customer managed keys](customer-managed-keys.md).
+To learn more about which data can be managed with the key, see [Managing AWS KMS keys in AWS Quick](customer-managed-keys.md).
 
 Use the following procedure to revoke access to your customer managed KMS keys in AWS KMS.
 
@@ -326,4 +315,4 @@ If the AWS KMS key has been permanently deleted, data encrypted with it cannot b
 
 1. (Optional) If a SPICE dataset is not fully recovered even after you restore access to the customer managed KMS key, perform a full refresh on the dataset. Full refresh applies only to SPICE datasets; it is not applicable to other resource types such as conversations, spaces, agents, or actions.
 
-To learn more about which data can be managed with the key, see [Encrypting your AWS Quick data with AWS Key Management Service customer managed keys](customer-managed-keys.md).
+To learn more about which data can be managed with the key, see [Managing AWS KMS keys in AWS Quick](customer-managed-keys.md).

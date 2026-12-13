@@ -1,10 +1,10 @@
 
 
-# Chat agent customization in AWS Quick
+# Managing chat customization in AWS Quick
 
 When a user account subscribes to Quick, the service automatically creates a system default chat agent. This agent powers the default chat experience, allowing AWS Quick users to leverage all chat functionalities (such as uploading files to chat, using large language model (LLM) parametric knowledge, and answering from their enterprise data) out of the box. The system default chat agent can be updated in the AWS Quick agent section by a select set of users who are designated as owners for the agent by the admin.
 
-AWS Quick uses multiple safety controls for chat interactions in the AWS Quick web experience. You can configure blocked words and phrases under **Guardrails and safety controls**. For information about built-in safeguards and blocked words and phrases, see [AI guardrails in AWS Quick](guardrails.md).
+AWS Quick uses multiple safety controls for chat interactions in the AWS Quick web experience. You can configure blocked words and phrases under **Guardrails and safety controls**. For information about built-in safeguards and blocked words and phrases, see [Managing guardrails in AWS Quick](guardrails.md).
 
 Admins can also configure whether URLs in chat responses appear as clickable hyperlinks or plain text. This setting applies across all chat agents and flows in your instance, allowing you to control how links are presented to users.
 
@@ -12,11 +12,6 @@ Admins can also configure whether URLs in chat responses appear as clickable hyp
 Admins can also control permissions for whether users can create and use chat agents and flows. For instructions on how to do that, see [Custom permissions](https://docs.aws.amazon.com/quicksuite/latest/userguide/create-custom-permissions-profile.html).
 
 The following sections outline how to edit the system default agent and configure clickable external links in chat responses.
-
-**Topics**
-+ [Grant user permissions to edit system default chat agent](#edit-default-agent-permissions)
-+ [Edit system chat agent settings](#edit-default-agent)
-+ [Configure clickable external links in chat responses](#configure-clickable-links)
 
 ## Grant user permissions to edit system default chat agent
 <a name="edit-default-agent-permissions"></a>

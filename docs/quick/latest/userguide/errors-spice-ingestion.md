@@ -13,7 +13,7 @@ The following list of errors codes and descriptions can help you understand and 
 
 ****ENCODING\_EXCEPTION**** – An unknown exception occurred while converting and encoding data to SPICE.
 
-****OPENSEARCH\_CURSOR\_NOT\_ENABLED**** – The OpenSearch domain doesn't have SQL cursors enabled (`"opendistro.sql.cursor.enabled" : "true"`). For more information, see [Authorizing connections to Amazon OpenSearch Service](opensearch.md).
+****OPENSEARCH\_CURSOR\_NOT\_ENABLED**** – The OpenSearch domain doesn't have SQL cursors enabled (`"opendistro.sql.cursor.enabled" : "true"`). For more information, see [Configuring access to Amazon OpenSearch Service](configuring-access-to-amazon-opensearch-service.md).
 
 ****INCORRECT\_FIELD\_COUNT**** – One or more rows have too many fields. Make sure that the number of fields in each row matches the number of fields defined in the schema.
 

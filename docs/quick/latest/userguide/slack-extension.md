@@ -1,6 +1,6 @@
 
 
-# AWS Quick Slack extension
+# Setting up the Slack extension
 
 The Quick extension for Slack integrates AI-powered assistance directly into your team communication workflows. Users can access Quick knowledge and capabilities within Slack channels and direct messages without switching between applications.
 
@@ -14,10 +14,6 @@ The Slack extension enables users to:
 **Important**  
 When AWS Quick is used in public Slack channels, responses are based on the invoking user's permissions. This may include content that other channel members aren't authorized to access. Carefully evaluate using AWS Quick in public channels to prevent unintended exposure of sensitive information.
 AWS Quick does not use your user data for service improvement or for training its underlying large language models (LLMs).
-
-**Topics**
-+ [Prerequisites for Slack extension](#slack-prerequisites)
-+ [Configure Slack extension access](#configure-slack-extension)
 
 ## Prerequisites for Slack extension
 <a name="slack-prerequisites"></a>
@@ -49,13 +45,6 @@ When you configure a Slack extension, user identity is mapped by default using t
 + **Slack user attribute** - User Profile Email is used to match against Slack user accounts. This maps to the email address associated with the user's Slack profile.
 
 These default mappings ensure secure and accurate user identification across both platforms without requiring additional configuration.
-
-**Topics**
-+ [User attribute mapping](#slack-user-attributes)
-+ [Add Slack extension access for accounts using IAM Identity Center](#add-slack-extension-access-idc)
-+ [Add Slack extension access for accounts using other authentication methods](#add-slack-extension-access)
-+ [Edit Slack extension access](#edit-slack-extension-access)
-+ [Delete Slack extension access](#delete-slack-extension-access)
 
 ### Add Slack extension access for accounts using IAM Identity Center
 <a name="add-slack-extension-access-idc"></a>
