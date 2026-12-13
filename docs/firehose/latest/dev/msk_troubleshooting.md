@@ -26,11 +26,11 @@ Check the following if your hose is in SUSPENDED state
 + Check that the source MSK cluster is in Active state.
 + Check that the source topic exists. In case the topic was deleted and re-created, you will have to delete and re-create the Firehose stream as well.
 
-## Hose Backpresurred
+## Hose Backpressured
 <a name="hose-backpressured"></a>
 
-The value of DataReadFromSource.Backpressured will be 1 when BytesPerSecondLimit per partition is exceeded or that the normal flow of delivery is slow or stopped.
-+ If you are hitting BytesPerSecondLimit please check DataReadFromSource.Bytes metric and request a limit increase.
+Firehose reads up to BytesPerSecondLimit from each partition. DataReadFromSource.Backpressured reports 1 when Firehose is attempting to read past this limit, either because producers write to it faster than the limit or because Firehose is reading a backlog of existing data.
++ If producers exceed the limit, add partitions to the topic and distribute records evenly so no partition receives more than BytesPerSecondLimit.
 + Check the CloudWatch logs, destination metrics, Data Transformation metrics and Format Conversion metrics to identify the bottlenecks.
 
 ## Incorrect Data Freshness

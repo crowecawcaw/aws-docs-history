@@ -25,6 +25,11 @@ The following section shows Amazon Data Firehose has the following quota.
 
   If a Direct PUT stream experiences throttling due to higher data ingest volumes that exceed the throughput capacity of a Firehose stream, Amazon Data Firehose automatically increases the throughput limit of the stream until the throttling is contained. Depending on increased throughput and throttling, it might take longer for Firehose to increase the throughput of a stream to the desired levels. Because of this, continue to retry the failed data ingest records. If you expect the data volume to increase in sudden large bursts, or if your new stream needs a higher throughput than the default throughput limit, request to increase the throughput limit. 
 
+  You can request a throughput limit increase through Service Quotas. The following quotas are available to request an increase:
+  + [Rate of Put requests](https://console.aws.amazon.com/servicequotas/home/services/firehose/quotas/L-7681C790)
+  + [Rate of data](https://console.aws.amazon.com/servicequotas/home/services/firehose/quotas/L-937C879B)
+  + [Rate of records](https://console.aws.amazon.com/servicequotas/home/services/firehose/quotas/L-17D4EADE)
+
   There is three quota scale proportionally for quotas. For example, if you increase the throughput quota in US East (N. Virginia), US West (Oregon), or Europe (Ireland) to 10 MiB/second, the other two quota increase to 4,000 requests/second and 1,000,000 records/second.
 **Note**  
 Do not use resource-level limits and quotas as a way to control your usage of the service.

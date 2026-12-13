@@ -21,10 +21,10 @@
      + Amazon API Gateway - Access logs
      + Amazon Pinpoint
      + Amazon MSK Broker Logs
-     + Amazon Route 53 Resolver query logs
+     + Amazon Route 53 Resolver query logs
      + AWS Network Firewall Alerts Logs
      + AWS Network Firewall Flow Logs
-     + Amazon Elasticache Redis SLOWLOG
+     + Amazon ElastiCache (Redis OSS) SLOWLOG
      + Kinesis Agent (linux)
      + Kinesis Tap (windows)
      + Fluentbit

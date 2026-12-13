@@ -31,7 +31,7 @@ For dynamic partitioning, you must use the following expression format in your S
 **Note**  
 You can also specify the S3 bucket prefix value using the hive style format, for example customer\_id=\!{partitionKeyFromQuery:customer\_id}. 
 
- For more information, see the "Choose Amazon S3 for Your Destination" in [Creating an Amazon Firehose stream](basic-create.md) and [Custom Prefixes for Amazon S3 Objects](s3-prefixes.md).
+ For more information, see "Configure destination settings for Amazon S3" in [Configure destination settings](create-destination.md) and [Understand custom prefixes for Amazon S3 objects](s3-prefixes.md).
 
 ## Add a new line delimiter when delivering data to Amazon S3
 <a name="dynamic-partitioning-new-line-delimiter"></a>
