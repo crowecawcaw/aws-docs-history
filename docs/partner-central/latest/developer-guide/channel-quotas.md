@@ -28,6 +28,13 @@ The AWS Partner Central Channel API has the following quotas.
 | ListRelationships | 5 per second | 
 | UpdateRelationship | 3 per second | 
 | DeleteRelationship | 3 per second | 
+| CreateChannelContract | 3 per second | 
+| GetChannelContract | 5 per second | 
+| ListChannelContracts | 5 per second | 
+| CancelChannelContract | 3 per second | 
+| TagResource | 3 per second | 
+| UntagResource | 3 per second | 
+| ListTagsForResource | 5 per second | 
 
 ## Additional quotas
 <a name="channel-additional-quotas"></a>
@@ -45,6 +52,7 @@ The AWS Partner Central Channel API has the following quotas.
 | Rate of program management account handshakes per day | AWS | The maximum number of program management account handshakes you can send to the same AWS account per day in the AWS catalog | 5 | 
 | Rate of start service period handshakes per day | AWS | The maximum number of start service period handshakes you can send to the same AWS account per day in the AWS catalog | 5 | 
 | Rate of revoke service period handshakes per day | AWS | The maximum number of revoke service period handshakes you can send to the same AWS account per day in the AWS catalog | 5 | 
+| Rate of managed services attestation contracts per day | AWS | The maximum number of managed services attestation contracts you can send to any one relationship in any 24-hour period in the AWS catalog | 10 | 
 | Program management accounts | Sandbox | The maximum number of program management accounts you can create in the Sandbox catalog | 50 | 
 | Relationships per program management account | Sandbox | The maximum number of relationships you can establish per program management account in the Sandbox catalog | 1,000 | 
 | Program management account handshakes per account | Sandbox | The maximum number of active program management account handshakes in the Sandbox catalog | 100 | 
@@ -53,6 +61,7 @@ The AWS Partner Central Channel API has the following quotas.
 | Rate of program management account handshakes per day | Sandbox | The maximum number of program management account handshakes you can send to the same AWS account per day in the Sandbox catalog | 5 | 
 | Rate of start service period handshakes per day | Sandbox | The maximum number of start service period handshakes you can send to the same AWS account per day in the Sandbox catalog | 5 | 
 | Rate of revoke service period handshakes per day | Sandbox | The maximum number of revoke service period handshakes you can send to the same AWS account per day in the Sandbox catalog | 5 | 
+| Rate of managed services attestation contracts per day | Sandbox | The maximum number of managed services attestation contracts you can send to any one relationship in any 24-hour period in the Sandbox catalog | 10 | 
 
 ## Understanding and managing quotas
 <a name="understanding-and-managing-quotas"></a>

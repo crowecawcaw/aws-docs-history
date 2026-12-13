@@ -41,7 +41,11 @@ To use the sandbox, complete the following steps:
            "partnercentral:AcceptChannelHandshake",
            "partnercentral:RejectChannelHandshake",
            "partnercentral:CancelChannelHandshake",
-           "partnercentral:ListChannelHandshakes"
+           "partnercentral:ListChannelHandshakes",
+           "partnercentral:CreateChannelContract",
+           "partnercentral:CancelChannelContract",
+           "partnercentral:GetChannelContract",
+           "partnercentral:ListChannelContracts"
          ],
          "Resource": "*",
          "Condition": {
@@ -62,7 +66,8 @@ To use the sandbox, complete the following steps:
          ],
          "Resource": [
            "arn:aws:partnercentral:*:*:catalog/Sandbox/program-management-account/*",
-           "arn:aws:partnercentral:*:*:catalog/Sandbox/channel-handshake/*"
+           "arn:aws:partnercentral:*:*:catalog/Sandbox/channel-handshake/*",
+           "arn:aws:partnercentral:*:*:catalog/Sandbox/channel-contract/*"
          ],
          "Condition": {
            "StringEquals": {

@@ -51,3 +51,17 @@ When you create a relationship, all usage from the associated AWS organization r
 + `ListRelationships`: View all relationships
 + `UpdateRelationship`: Modify existing relationships
 + `DeleteRelationship`: Remove relationships
+
+## Working with channel contracts
+<a name="working-with-channel-contracts"></a>
+
+A channel contract is an agreement between a partner and AWS under an AWS program. You request a channel contract for a relationship, and AWS sends it to the signatory that you name for signature. There is one type:
++ `MANAGED_SERVICES_ATTESTATION`: Use a Managed Services Attestation to attest that your organization provides managed services to a relationship with the `MANAGED_SERVICES_END_CUSTOMER` association type. The request names your legal entity name and address, the relationship and the program management account it belongs to, the member accounts that the attestation covers (optional), the end date of the attestation, the managed services that you provide, and the name and email address of the signatory.
+
+A channel contract has one of the following statuses: `PENDING` after you request it, `ACCEPTED` after the signatory signs it, `EXPIRED` if it is not signed before the signature request expires, `CANCELED` if you cancel it or the signature request is voided, and `INACTIVE` if a later channel contract that the signatory accepts for the same relationship replaces it. Only one pending Managed Services Attestation can exist for a relationship at a time.
+
+Use these APIs to manage channel contracts:
++ `CreateChannelContract`: Request a channel contract of a given type for a relationship
++ `GetChannelContract`: View the details and status of a channel contract
++ `ListChannelContracts`: List channel contracts of a given type, filtered by status, relationship, or legal entity name
++ `CancelChannelContract`: Cancel a pending channel contract, optionally with a reason

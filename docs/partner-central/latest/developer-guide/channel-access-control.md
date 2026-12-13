@@ -166,7 +166,11 @@ This policy grants full access to Partner Central channel management actions.
         "partnercentral:AcceptChannelHandshake",
         "partnercentral:RejectChannelHandshake",
         "partnercentral:CancelChannelHandshake",
-        "partnercentral:ListChannelHandshakes"
+        "partnercentral:ListChannelHandshakes",
+        "partnercentral:CreateChannelContract",
+        "partnercentral:CancelChannelContract",
+        "partnercentral:GetChannelContract",
+        "partnercentral:ListChannelContracts"
       ],
       "Resource": "*",
       "Condition": {
@@ -199,7 +203,8 @@ This policy grants full access to Partner Central channel management actions.
       ],
       "Resource": [
         "arn:aws:partnercentral:*:*:catalog/*/program-management-account/*",
-        "arn:aws:partnercentral:*:*:catalog/*/channel-handshake/*"
+        "arn:aws:partnercentral:*:*:catalog/*/channel-handshake/*",
+        "arn:aws:partnercentral:*:*:catalog/*/channel-contract/*"
       ],
       "Condition": {
         "StringEquals": {
@@ -274,6 +279,7 @@ For more information, see [IAM JSON policy elements: Condition operators](https:
 | --- | --- | --- | --- | 
 | partnercentral:Catalog | Filters access by the type of the associated catalog entity | All Channel Management actions | AWS, Sandbox | 
 | partnercentral:ChannelHandshakeType | Filters access based on the type of channel handshake | CreateChannelHandshake, AcceptChannelHandshake, RejectChannelHandshake, CancelChannelHandshake, ListChannelHandshakes | PROGRAM\_MANAGEMENT\_ACCOUNT, START\_SERVICE\_PERIOD, REVOKE\_SERVICE\_PERIOD | 
+| partnercentral:ChannelContractType | Filters access based on the type of channel contract | CreateChannelContract, GetChannelContract, ListChannelContracts, CancelChannelContract | MANAGED\_SERVICES\_ATTESTATION | 
 
 ## Summary of required permissions
 <a name="channel-summary-of-required-permissions"></a>
@@ -298,3 +304,7 @@ For more information, see [IAM JSON policy elements: Condition operators](https:
 | partnercentral:RejectChannelHandshake | allows rejecting channel handshakes | 
 | partnercentral:CancelChannelHandshake | allows canceling channel handshakes | 
 | partnercentral:ListChannelHandshakes | allows listing channel handshakes | 
+| partnercentral:CreateChannelContract | You can create channel contracts. | 
+| partnercentral:CancelChannelContract | You can cancel channel contracts. | 
+| partnercentral:GetChannelContract | You can retrieve channel contract details. | 
+| partnercentral:ListChannelContracts | You can list channel contracts. | 

@@ -92,6 +92,12 @@ Following are the event types and their triggers.
 + [Channel Handshake Created](#channel-handshake-created): Triggered when a new channel handshake is created.
 + [Channel Handshake Accepted](#channel-handshake-accepted): Triggered when a new channel handshake is accepted.
 + [Channel Handshake Rejected](#channel-handshake-rejected): Triggered when a new channel handshake is rejected.
++ [Channel Contract Created](#channel-contract-created): Triggered when a new channel contract is created.
++ [Channel Contract Accepted](#channel-contract-accepted): Triggered when the signatory signs and accepts a channel contract.
++ [Channel Contract Expired](#channel-contract-expired): Triggered when a channel contract expires before it is signed.
++ [Channel Contract Inactivated](#channel-contract-inactivated): Triggered when a later accepted channel contract for the same relationship replaces an accepted channel contract.
+
+AWS delivers channel contract events to the account that owns the channel contract. AWS does not send an event when a channel contract is canceled.
 
 ### Channel Handshake Created
 <a name="channel-handshake-created"></a>
@@ -425,6 +431,134 @@ The following examples show typical Channel Handshake Rejected events for differ
                 "program": "SOLUTION_PROVIDER"
             }
         }
+    }
+}
+```
+
+### Channel Contract Created
+<a name="channel-contract-created"></a>
+
+The following example shows a typical Channel Contract Created event. AWS sends the event when you request a channel contract and its status is `PENDING`.
+
+```json
+{
+    "version": "0",
+    "id": "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+    "detail-type": "Channel Contract Created",
+    "source": "aws.partnercentral-channel",
+    "account": "123123123123",
+    "time": "2026-07-15T10:30:00Z",
+    "region": "us-east-1",
+    "resources": [
+        "arn:aws:partnercentral:us-east-1:123123123123:catalog/AWS/channel-contract/cc-4fj3bd2o3vb91"
+    ],
+    "detail": {
+        "requestId": "12345678-1234-1234-1234-123456789abc",
+        "catalog": "AWS",
+        "id": "cc-4fj3bd2o3vb91",
+        "ownerAccountId": "123123123123",
+        "contractType": "MANAGED_SERVICES_ATTESTATION",
+        "status": "PENDING",
+        "legalEntityName": "Example Corp",
+        "createdAt": "2026-07-15T10:30:00Z",
+        "updatedAt": "2026-07-15T10:30:00Z",
+        "respondedAt": null
+    }
+}
+```
+
+### Channel Contract Accepted
+<a name="channel-contract-accepted"></a>
+
+The following example shows a typical Channel Contract Accepted event. AWS sends the event when the signatory signs the channel contract and its status becomes `ACCEPTED`. In the sandbox, AWS accepts a pending channel contract automatically.
+
+```json
+{
+    "version": "0",
+    "id": "a1b2c3d4-5678-90ab-cdef-EXAMPLE22222",
+    "detail-type": "Channel Contract Accepted",
+    "source": "aws.partnercentral-channel",
+    "account": "123123123123",
+    "time": "2026-07-16T14:22:00Z",
+    "region": "us-east-1",
+    "resources": [
+        "arn:aws:partnercentral:us-east-1:123123123123:catalog/AWS/channel-contract/cc-4fj3bd2o3vb91"
+    ],
+    "detail": {
+        "requestId": "12345678-1234-1234-1234-123456789abc",
+        "catalog": "AWS",
+        "id": "cc-4fj3bd2o3vb91",
+        "ownerAccountId": "123123123123",
+        "contractType": "MANAGED_SERVICES_ATTESTATION",
+        "status": "ACCEPTED",
+        "legalEntityName": "Example Corp",
+        "createdAt": "2026-07-15T10:30:00Z",
+        "updatedAt": "2026-07-16T14:22:00Z",
+        "respondedAt": "2026-07-16T14:22:00Z"
+    }
+}
+```
+
+### Channel Contract Expired
+<a name="channel-contract-expired"></a>
+
+The following example shows a typical Channel Contract Expired event. AWS sends the event when the signature request expires before the signatory signs the channel contract and its status becomes `EXPIRED`.
+
+```json
+{
+    "version": "0",
+    "id": "a1b2c3d4-5678-90ab-cdef-EXAMPLE33333",
+    "detail-type": "Channel Contract Expired",
+    "source": "aws.partnercentral-channel",
+    "account": "123123123123",
+    "time": "2026-08-14T10:30:00Z",
+    "region": "us-east-1",
+    "resources": [
+        "arn:aws:partnercentral:us-east-1:123123123123:catalog/AWS/channel-contract/cc-4fj3bd2o3vb91"
+    ],
+    "detail": {
+        "requestId": "12345678-1234-1234-1234-123456789abc",
+        "catalog": "AWS",
+        "id": "cc-4fj3bd2o3vb91",
+        "ownerAccountId": "123123123123",
+        "contractType": "MANAGED_SERVICES_ATTESTATION",
+        "status": "EXPIRED",
+        "legalEntityName": "Example Corp",
+        "createdAt": "2026-07-15T10:30:00Z",
+        "updatedAt": "2026-08-14T10:30:00Z",
+        "respondedAt": null
+    }
+}
+```
+
+### Channel Contract Inactivated
+<a name="channel-contract-inactivated"></a>
+
+The following example shows a typical Channel Contract Inactivated event. AWS sends the event for a previously accepted channel contract when the signatory accepts a later channel contract for the same relationship, and its status becomes `INACTIVE`.
+
+```json
+{
+    "version": "0",
+    "id": "a1b2c3d4-5678-90ab-cdef-EXAMPLE44444",
+    "detail-type": "Channel Contract Inactivated",
+    "source": "aws.partnercentral-channel",
+    "account": "123123123123",
+    "time": "2026-09-01T09:00:00Z",
+    "region": "us-east-1",
+    "resources": [
+        "arn:aws:partnercentral:us-east-1:123123123123:catalog/AWS/channel-contract/cc-4fj3bd2o3vb91"
+    ],
+    "detail": {
+        "requestId": "12345678-1234-1234-1234-123456789abc",
+        "catalog": "AWS",
+        "id": "cc-4fj3bd2o3vb91",
+        "ownerAccountId": "123123123123",
+        "contractType": "MANAGED_SERVICES_ATTESTATION",
+        "status": "INACTIVE",
+        "legalEntityName": "Example Corp",
+        "createdAt": "2026-07-15T10:30:00Z",
+        "updatedAt": "2026-09-01T09:00:00Z",
+        "respondedAt": "2026-07-16T14:22:00Z"
     }
 }
 ```
