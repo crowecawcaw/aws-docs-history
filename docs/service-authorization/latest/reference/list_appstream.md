@@ -125,6 +125,7 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   CreateImportedImage  **
   - **IAM action:**  [appstream:CreateImportedImage](#list_appstream-action-CreateImportedImage)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [appstream:TagResource](#list_appstream-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** appstream.amazonaws.com / **Access level:** Write
 
 - **   CreateStack  **
@@ -251,6 +252,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   DescribeAppBlocks  **
   - **IAM action:**  [appstream:DescribeAppBlocks](#list_appstream-action-DescribeAppBlocks) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   DescribeAppLicenseUsage  **
+  - **IAM action:**  [appstream:DescribeAppLicenseUsage](#list_appstream-action-DescribeAppLicenseUsage) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** List

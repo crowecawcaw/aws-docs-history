@@ -610,6 +610,20 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Read
 
+- **   GetResilienceScore  **
+  - **SDK client:** resiliencehubv2
+  - **IAM action:**  [resiliencehub:GetResilienceScore](#list_resilience-hub-action-GetResilienceScore) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetScoringConfiguration  **
+  - **SDK client:** resiliencehubv2
+  - **IAM action:**  [resiliencehub:GetScoringConfiguration](#list_resilience-hub-action-GetScoringConfiguration) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
 - **   GetService  **
   - **SDK client:** resiliencehubv2
   - **IAM action:**  [resiliencehub:GetService](#list_resilience-hub-action-GetService) 
@@ -746,6 +760,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Read
 
+- **   ListServiceScoreEvents  **
+  - **SDK client:** resiliencehubv2
+  - **IAM action:**  [resiliencehub:ListServiceScoreEvents](#list_resilience-hub-action-ListServiceScoreEvents) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
 - **   ListServiceTopologyEdges  **
   - **SDK client:** resiliencehubv2
   - **IAM action:**  [resiliencehub:ListServiceTopologyEdges](#list_resilience-hub-action-ListServiceTopologyEdges) 
@@ -843,6 +864,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Read
+
+- **   PutScoringConfiguration  **
+  - **SDK client:** resiliencehubv2
+  - **IAM action:**  [resiliencehub:PutScoringConfiguration](#list_resilience-hub-action-PutScoringConfiguration) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
 
 - **   PutTestSources  **
   - **SDK client:** resiliencehubv2
@@ -1257,6 +1285,18 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_resilience-hub-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
+- **   [GetResilienceScore](https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_GetResilienceScore.html)  **
+  - **Description:** Grants permission to get the resilience score of a service, or its score under a proposed scoring configuration
+  - **Resource types (\*required):** [service\*](#list_resilience-hub-resource-service)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_resilience-hub-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
+
+- **   [GetScoringConfiguration](https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_GetScoringConfiguration.html)  **
+  - **Description:** Grants permission to get the active resilience scoring configuration for the account
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** Read
+
 - **   [GetService](https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_GetService.html)  **
   - **Description:** Grants permission to retrieve a service
   - **Resource types (\*required):** [service\*](#list_resilience-hub-resource-service)
@@ -1479,6 +1519,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_resilience-hub-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
+- **   [ListServiceScoreEvents](https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_ListServiceScoreEvents.html)  **
+  - **Description:** Grants permission to list the resilience score events of a service
+  - **Resource types (\*required):** [service\*](#list_resilience-hub-resource-service)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_resilience-hub-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
+
 - **   [ListServiceTopologyEdges](https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_ListServiceTopologyEdges.html)  **
   - **Description:** Grants permission to list service topology edges
   - **Resource types (\*required):** [service\*](#list_resilience-hub-resource-service)
@@ -1602,6 +1648,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to put draft application version template
   - **Resource types (\*required):** [application\*](#list_resilience-hub-resource-application)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_resilience-hub-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [PutScoringConfiguration](https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_PutScoringConfiguration.html)  **
+  - **Description:** Grants permission to set the resilience scoring configuration for the account
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
   - **Access level:** Write
 
 - **   [PutTestSources](https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_PutTestSources.html)  **

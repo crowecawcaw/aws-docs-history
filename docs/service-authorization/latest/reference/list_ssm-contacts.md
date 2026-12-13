@@ -526,7 +526,7 @@ The following resource types are defined by this service and can be used in the 
 | Resource types | ARN | Condition keys | 
 | --- | --- | --- | 
 |  [contact](https://docs.aws.amazon.com/incident-manager/latest/userguide/contacts.html)  | arn:${Partition}:ssm-contacts:${Region}:${Account}:contact/${ContactAlias} | [aws:ResourceTag/${TagKey}](#list_ssm-contacts-aws_ResourceTag___TagKey_) | 
-|  [contactchannel](https://docs.aws.amazon.com/incident-manager/latest/userguide/contacts.html)  | arn:${Partition}:ssm-contacts:${Region}:${Account}:contactchannel/${ContactAlias}/${ContactChannelId} |   | 
+|  [contactchannel](https://docs.aws.amazon.com/incident-manager/latest/userguide/contacts.html)  | arn:${Partition}:ssm-contacts:${Region}:${Account}:contact-channel/${ContactAlias}/${ContactChannelId} |   | 
 |  [engagement](https://docs.aws.amazon.com/incident-manager/latest/userguide/escalation.html)  | arn:${Partition}:ssm-contacts:${Region}:${Account}:engagement/${ContactAlias}/${EngagementId} |   | 
 |  [page](https://docs.aws.amazon.com/incident-manager/latest/userguide/escalation.html)  | arn:${Partition}:ssm-contacts:${Region}:${Account}:page/${ContactAlias}/${PageId} |   | 
 |  [rotation](https://docs.aws.amazon.com/incident-manager/latest/userguide/incident-manager-on-call-schedule.html)  | arn:${Partition}:ssm-contacts:${Region}:${Account}:rotation/${RotationId} | [aws:ResourceTag/${TagKey}](#list_ssm-contacts-aws_ResourceTag___TagKey_) | 

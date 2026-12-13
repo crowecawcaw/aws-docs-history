@@ -206,19 +206,19 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [ListAssessments](https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/API_ListAssessments.html)  **
   - **Description:** Grants permission to list existing assessments
   - **Resource types (\*required):** 
-  - **Condition keys:**  
+  - **Condition keys:** [aws-marketplace:Catalog](#list_marketplace-catalog-aws-marketplace_Catalog)
   - **Access level:** List
 
 - **   [ListChangeSets](https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/API_ListChangeSets.html)  **
   - **Description:** Grants permission to list existing change sets
   - **Resource types (\*required):** 
-  - **Condition keys:**  
+  - **Condition keys:** [aws-marketplace:Catalog](#list_marketplace-catalog-aws-marketplace_Catalog)
   - **Access level:** List
 
 - **   [ListEntities](https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/API_ListEntities.html)  **
   - **Description:** Grants permission to list existing entities
   - **Resource types (\*required):** 
-  - **Condition keys:**  
+  - **Condition keys:** [aws-marketplace:Catalog](#list_marketplace-catalog-aws-marketplace_Catalog)
   - **Access level:** List
 
 - **   [ListInvoiceSubmissionTasks](https://docs.aws.amazon.com/marketplace/latest/APIReference/compliance-api-access-control.html)  **
@@ -370,6 +370,7 @@ AWS Marketplace Catalog defines the following condition keys that can be used in
 
 | Condition keys | Description | Type | 
 | --- | --- | --- | 
+|   [aws-marketplace:Catalog](https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/api-access-control.html)  | Filters access by the catalog the request is made against (the Catalog parameter in the request) | String | 
 |   [aws-marketplace:Intent](https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/api-access-control.html)  | Filters access by the Intent parameter in the StartChangeSet request | String | 
 |   [aws-marketplace:VerificationType](https://docs.aws.amazon.com/marketplace/latest/APIReference/compliance-api-access-control.html)  | Filters access by the verification type for verification process operations (StartVerification, GetVerification, ListVerifications). Valid values: BusinessVerification | String | 
 |   [aws:RequestTag/${TagKey}](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-requesttag)  | Filters access by the tags that are passed in the request | String | 

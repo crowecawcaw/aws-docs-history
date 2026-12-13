@@ -96,6 +96,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [health:DescribeHealthServiceStatusForOrganization](#list_health-action-DescribeHealthServiceStatusForOrganization)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
   - **IAM action:**  [organizations:ListAccounts](https://docs.aws.amazon.com/organizations/latest/APIReference/API_ListAccounts.html)  / **Condition key:**  / **Possible value(s):**  / **Access level:** List
 
+- **   DescribeServiceLifecycle  **
+  - **IAM action:**  [health:DescribeServiceLifecycle](#list_health-action-DescribeServiceLifecycle) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
 - **   DescribeTagKeys  **
   - **IAM action:**  [health:DescribeTagKeys](#list_health-action-DescribeTagKeys) 
   - **Condition key:** 
@@ -249,6 +255,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [DescribeHealthServiceStatusForOrganization](https://docs.aws.amazon.com/health/latest/APIReference/API_DescribeHealthServiceStatusForOrganization.html)  **
   - **Description:** Grants permission to retrieve the status of enabling or disabling the Organizational View feature
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** Read
+
+- **   [DescribeServiceLifecycle](https://docs.aws.amazon.com/health/latest/APIReference/API_DescribeServiceLifecycle.html)  **
+  - **Description:** Grants permission to retrieve lifecycle information for AWS services
   - **Resource types (\*required):** 
   - **Condition keys:**  
   - **Access level:** Read

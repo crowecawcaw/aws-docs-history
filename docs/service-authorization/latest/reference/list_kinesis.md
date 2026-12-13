@@ -32,10 +32,8 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Access level:** Write
 
 - **   AcknowledgeQueueRecords  **
-  - **IAM action:**  [kinesis:AcknowledgeQueueRecords](#list_kinesis-action-AcknowledgeQueueRecords) 
-  - **Condition key:** 
-  - **Possible value(s):** 
-  - **Access level:** Write
+  - **IAM action:**  [kinesis:AcknowledgeQueueRecords](#list_kinesis-action-AcknowledgeQueueRecords)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [kinesis:AcknowledgeQueueRecords](#list_kinesis-action-AcknowledgeQueueRecords)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
 
 - **   AddTagsToStream  **
   - **IAM action:**  [kinesis:AddTagsToStream](#list_kinesis-action-AddTagsToStream) 
@@ -331,10 +329,8 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Access level:** Write
 
 - **   UpdateQueueRecordsVisibility  **
-  - **IAM action:**  [kinesis:UpdateQueueRecordsVisibility](#list_kinesis-action-UpdateQueueRecordsVisibility) 
-  - **Condition key:** 
-  - **Possible value(s):** 
-  - **Access level:** Write
+  - **IAM action:**  [kinesis:UpdateQueueRecordsVisibility](#list_kinesis-action-UpdateQueueRecordsVisibility)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [kinesis:UpdateQueueRecordsVisibility](#list_kinesis-action-UpdateQueueRecordsVisibility)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
 
 - **   UpdateShardCount  **
   - **IAM action:**  [kinesis:UpdateShardCount](#list_kinesis-action-UpdateShardCount) 

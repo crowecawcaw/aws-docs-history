@@ -31,6 +31,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Write
 
+- **   CancelGradualRollout  **
+  - **IAM action:**  [amplifygen3:CancelGradualRollout](#list_amplifygen3-action-CancelGradualRollout) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   CreateApp  **
   - **IAM action:**  [amplifygen3:CreateApp](#list_amplifygen3-action-CreateApp)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [amplifygen3:TagResource](#list_amplifygen3-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write

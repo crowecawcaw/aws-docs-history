@@ -124,6 +124,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Write
 
+- **   DeleteTypePolicy  **
+  - **IAM action:**  [cloudformation:DeleteTypePolicy](#list_cloudformation-action-DeleteTypePolicy) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Permissions management, Write
+
 - **   DeregisterType  **
   - **IAM action:**  [cloudformation:DeregisterType](#list_cloudformation-action-DeregisterType) 
   - **Condition key:** 
@@ -311,6 +317,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Read
 
+- **   GetTypePolicy  **
+  - **IAM action:**  [cloudformation:GetTypePolicy](#list_cloudformation-action-GetTypePolicy) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
 - **   ImportStacksToStackSet  **
   - **IAM action:**  [cloudformation:ImportStacksToStackSet](#list_cloudformation-action-ImportStacksToStackSet) 
   - **Condition key:** 
@@ -446,6 +458,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
+
+- **   PutTypePolicy  **
+  - **IAM action:**  [cloudformation:PutTypePolicy](#list_cloudformation-action-PutTypePolicy) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Permissions management, Write
 
 - **   RecordHandlerProgress  **
   - **IAM action:**  [cloudformation:RecordHandlerProgress](#list_cloudformation-action-RecordHandlerProgress) 
@@ -617,10 +635,10 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Access level:** Write
 
 - **   [CreateStackInstances](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_CreateStackInstances.html)  **
-  - **Description:** Grants permission to create stack instances for the specified accounts, within the specified regions
-  - **Resource types (\*required):** [stackset\*](#list_cloudformation-resource-stackset) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_cloudformation-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_cloudformation-aws_TagKeys)<br />[cloudformation:TargetRegion](#list_cloudformation-cloudformation_TargetRegion)
-  - **Resource types (\*required):** [stackset-target](#list_cloudformation-resource-stackset-target) / **Condition keys:** [aws:TagKeys](#list_cloudformation-aws_TagKeys)<br />[cloudformation:TargetRegion](#list_cloudformation-cloudformation_TargetRegion)
-  - **Resource types (\*required):** [type](#list_cloudformation-resource-type) / **Condition keys:** [aws:TagKeys](#list_cloudformation-aws_TagKeys)<br />[cloudformation:TargetRegion](#list_cloudformation-cloudformation_TargetRegion)
+  - **Description:** Grants permission to create stack instances for the specified accounts, within the specified regions. The stackset-target resource type applies only to service-managed StackSets
+  - **Resource types (\*required):** [stackset\*](#list_cloudformation-resource-stackset) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_cloudformation-aws_ResourceTag___TagKey_)<br />[cloudformation:TargetRegion](#list_cloudformation-cloudformation_TargetRegion)
+  - **Resource types (\*required):** [stackset-target](#list_cloudformation-resource-stackset-target) / **Condition keys:** [cloudformation:TargetRegion](#list_cloudformation-cloudformation_TargetRegion)
+  - **Resource types (\*required):** [type](#list_cloudformation-resource-type) / **Condition keys:** [cloudformation:TargetRegion](#list_cloudformation-cloudformation_TargetRegion)
   - **Access level:** Write
 
 - **   [CreateStackRefactor](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_CreateStackRefactor.html)  **
@@ -666,7 +684,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Access level:** Write
 
 - **   [DeleteStackInstances](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_DeleteStackInstances.html)  **
-  - **Description:** Grants permission to delete stack instances for the specified accounts, in the specified regions
+  - **Description:** Grants permission to delete stack instances for the specified accounts, in the specified regions. The stackset-target resource type applies only to service-managed StackSets
   - **Resource types (\*required):** [stackset\*](#list_cloudformation-resource-stackset) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_cloudformation-aws_ResourceTag___TagKey_)<br />[cloudformation:TargetRegion](#list_cloudformation-cloudformation_TargetRegion)
   - **Resource types (\*required):** [stackset-target](#list_cloudformation-resource-stackset-target) / **Condition keys:** [cloudformation:TargetRegion](#list_cloudformation-cloudformation_TargetRegion)
   - **Resource types (\*required):** [type](#list_cloudformation-resource-type) / **Condition keys:** [cloudformation:TargetRegion](#list_cloudformation-cloudformation_TargetRegion)
@@ -677,6 +695,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [stackset\*](#list_cloudformation-resource-stackset)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_cloudformation-aws_ResourceTag___TagKey_)
   - **Access level:** Write
+
+- **   [DeleteTypePolicy](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_DeleteTypePolicy.html)  **
+  - **Description:** Grants permission to delete the policy that shares a private CloudFormation resource type with accounts in the caller's organization
+  - **Resource types (\*required):** [type\*](#list_cloudformation-resource-type)
+  - **Condition keys:**  
+  - **Access level:** Permissions management, Write
 
 - **   [DeregisterType](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_DeregisterType.html)  **
   - **Description:** Grants permission to deregister an existing CloudFormation type or type version
@@ -870,6 +894,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [stackset](#list_cloudformation-resource-stackset) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_cloudformation-aws_ResourceTag___TagKey_)<br />[cloudformation:TemplateUrl](#list_cloudformation-cloudformation_TemplateUrl)
   - **Access level:** Read
 
+- **   [GetTypePolicy](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_GetTypePolicy.html)  **
+  - **Description:** Grants permission to return the policy that shares a private CloudFormation resource type with accounts in the caller's organization
+  - **Resource types (\*required):** [type\*](#list_cloudformation-resource-type)
+  - **Condition keys:**  
+  - **Access level:** Read
+
 - **   [ImportStacksToStackSet](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ImportStacksToStackSet.html)  **
   - **Description:** Grants permission to enable users to import existing stacks to a new or existing stackset
   - **Resource types (\*required):** [stackset\*](#list_cloudformation-resource-stackset)
@@ -1014,6 +1044,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:**  
   - **Access level:** Write
 
+- **   [PutTypePolicy](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_PutTypePolicy.html)  **
+  - **Description:** Grants permission to create or update the policy that shares a private CloudFormation resource type with accounts in the caller's organization
+  - **Resource types (\*required):** [type\*](#list_cloudformation-resource-type)
+  - **Condition keys:**  
+  - **Access level:** Permissions management, Write
+
 - **   [RecordHandlerProgress](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_RecordHandlerProgress.html)  **
   - **Description:** Grants permission to record the handler progress
   - **Resource types (\*required):** [stack\*](#list_cloudformation-resource-stack)
@@ -1119,14 +1155,14 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Access level:** Write
 
 - **   [UpdateStackInstances](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_UpdateStackInstances.html)  **
-  - **Description:** Grants permission to update the parameter values for stack instances for the specified accounts, within the specified regions
+  - **Description:** Grants permission to update the parameter values for stack instances for the specified accounts, within the specified regions. The stackset-target resource type applies only to service-managed StackSets
   - **Resource types (\*required):** [stackset\*](#list_cloudformation-resource-stackset) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_cloudformation-aws_ResourceTag___TagKey_)<br />[cloudformation:TargetRegion](#list_cloudformation-cloudformation_TargetRegion)
   - **Resource types (\*required):** [stackset-target](#list_cloudformation-resource-stackset-target) / **Condition keys:** [cloudformation:TargetRegion](#list_cloudformation-cloudformation_TargetRegion)
   - **Resource types (\*required):** [type](#list_cloudformation-resource-type) / **Condition keys:** [cloudformation:TargetRegion](#list_cloudformation-cloudformation_TargetRegion)
   - **Access level:** Write
 
 - **   [UpdateStackSet](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_UpdateStackSet.html)  **
-  - **Description:** Grants permission to update a stackset as specified in the template
+  - **Description:** Grants permission to update a stackset as specified in the template. The stackset-target resource type applies only to service-managed StackSets
   - **Resource types (\*required):** [stackset\*](#list_cloudformation-resource-stackset) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_cloudformation-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_cloudformation-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_cloudformation-aws_TagKeys)<br />[cloudformation:RoleArn](#list_cloudformation-cloudformation_RoleArn)<br />[cloudformation:TargetRegion](#list_cloudformation-cloudformation_TargetRegion)<br />[cloudformation:TemplateUrl](#list_cloudformation-cloudformation_TemplateUrl)
   - **Resource types (\*required):** [stackset-target](#list_cloudformation-resource-stackset-target) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_cloudformation-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_cloudformation-aws_TagKeys)<br />[cloudformation:RoleArn](#list_cloudformation-cloudformation_RoleArn)<br />[cloudformation:TargetRegion](#list_cloudformation-cloudformation_TargetRegion)<br />[cloudformation:TemplateUrl](#list_cloudformation-cloudformation_TemplateUrl)
   - **Resource types (\*required):** [type](#list_cloudformation-resource-type) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_cloudformation-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_cloudformation-aws_TagKeys)<br />[cloudformation:RoleArn](#list_cloudformation-cloudformation_RoleArn)<br />[cloudformation:TargetRegion](#list_cloudformation-cloudformation_TargetRegion)<br />[cloudformation:TemplateUrl](#list_cloudformation-cloudformation_TemplateUrl)
@@ -1171,7 +1207,7 @@ The following resource types are defined by this service and can be used in the 
 |  [resourcescan](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/generate-IaC.html)  | arn:${Partition}:cloudformation:${Region}:${Account}:resourceScan/${Id} |   | 
 |  [stack](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-whatis-concepts.html#w2ab1b5c15b9)  | arn:${Partition}:cloudformation:${Region}:${Account}:stack/${StackName}/${Id} | [aws:ResourceTag/${TagKey}](#list_cloudformation-aws_ResourceTag___TagKey_) | 
 |  [stackset](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-concepts.html#stacksets-concepts-stackset)  | arn:${Partition}:cloudformation:${Region}:${Account}:stackset/${StackSetName}:${Id} | [aws:ResourceTag/${TagKey}](#list_cloudformation-aws_ResourceTag___TagKey_) | 
-|  [stackset-target](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-iam-template.html)  | arn:${Partition}:cloudformation:${Region}:${Account}:stackset-target/${StackSetTarget} |   | 
+|  [stackset-target](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/security_iam_id-based-policy-examples.html#resource-level-permissions-service-managed-stack-set)  | arn:${Partition}:cloudformation:${Region}:${Account}:stackset-target/${StackSetTarget} |   | 
 |  [type](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-iam-template.html)  | arn:${Partition}:cloudformation:${Region}:${Account}:type/resource/${Type} |   | 
 |  [typeHook](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-iam-template.html)  | arn:${Partition}:cloudformation:${Region}:${Account}:type/hook/${Type} |   | 
 

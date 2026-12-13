@@ -39,6 +39,20 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Write
 
+- **   CancelBusinessPlan  **
+  - **SDK client:** partnercentral-account
+  - **IAM action:**  [partnercentral:CancelBusinessPlan](#list_partner-central-action-CancelBusinessPlan) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   CancelBusinessPlanSubmissionTask  **
+  - **SDK client:** partnercentral-account
+  - **IAM action:**  [partnercentral:CancelBusinessPlanSubmissionTask](#list_partner-central-action-CancelBusinessPlanSubmissionTask) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   CancelConnection  **
   - **SDK client:** partnercentral-account
   - **IAM action:**  [partnercentral:CancelConnection](#list_partner-central-action-CancelConnection) 
@@ -60,6 +74,18 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Write
 
+- **   CreateBusinessPlan  **
+  - **SDK client:** partnercentral-account
+  - **IAM action:**  [partnercentral:CreateBusinessPlan](#list_partner-central-action-CreateBusinessPlan)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [partnercentral:TagResource](#list_partner-central-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+
+- **   CreateBusinessPlanItem  **
+  - **SDK client:** partnercentral-account
+  - **IAM action:**  [partnercentral:CreateBusinessPlanItem](#list_partner-central-action-CreateBusinessPlanItem) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   CreateConnectionInvitation  **
   - **SDK client:** partnercentral-account
   - **IAM action:**  [partnercentral:CreateConnectionInvitation](#list_partner-central-action-CreateConnectionInvitation) 
@@ -72,6 +98,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [partnercentral:CreatePartner](#list_partner-central-action-CreatePartner)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [partnercentral:TagResource](#list_partner-central-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
 
+- **   DeleteBusinessPlanAttachment  **
+  - **SDK client:** partnercentral-account
+  - **IAM action:**  [partnercentral:DeleteBusinessPlanAttachment](#list_partner-central-action-DeleteBusinessPlanAttachment) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   DisassociateAwsTrainingCertificationEmailDomain  **
   - **SDK client:** partnercentral-account
   - **IAM action:**  [partnercentral:DisassociateAwsTrainingCertificationEmailDomain](#list_partner-central-action-DisassociateAwsTrainingCertificationEmailDomain) 
@@ -82,6 +115,55 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   GetAllianceLeadContact  **
   - **SDK client:** partnercentral-account
   - **IAM action:**  [partnercentral:GetAllianceLeadContact](#list_partner-central-action-GetAllianceLeadContact) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetBusinessPlan  **
+  - **SDK client:** partnercentral-account
+  - **IAM action:**  [partnercentral:GetBusinessPlan](#list_partner-central-action-GetBusinessPlan) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetBusinessPlanAttachment  **
+  - **SDK client:** partnercentral-account
+  - **IAM action:**  [partnercentral:GetBusinessPlanAttachment](#list_partner-central-action-GetBusinessPlanAttachment) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetBusinessPlanAttachmentImportTask  **
+  - **SDK client:** partnercentral-account
+  - **IAM action:**  [partnercentral:GetBusinessPlanAttachmentImportTask](#list_partner-central-action-GetBusinessPlanAttachmentImportTask) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetBusinessPlanItem  **
+  - **SDK client:** partnercentral-account
+  - **IAM action:**  [partnercentral:GetBusinessPlanItem](#list_partner-central-action-GetBusinessPlanItem) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetBusinessPlanItemSchema  **
+  - **SDK client:** partnercentral-account
+  - **IAM action:**  [partnercentral:GetBusinessPlanItemSchema](#list_partner-central-action-GetBusinessPlanItemSchema) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetBusinessPlanSettings  **
+  - **SDK client:** partnercentral-account
+  - **IAM action:**  [partnercentral:GetBusinessPlanSettings](#list_partner-central-action-GetBusinessPlanSettings) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetBusinessPlanSubmissionTask  **
+  - **SDK client:** partnercentral-account
+  - **IAM action:**  [partnercentral:GetBusinessPlanSubmissionTask](#list_partner-central-action-GetBusinessPlanSubmissionTask) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Read
@@ -156,6 +238,55 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Read
 
+- **   ListBusinessPlanAssociations  **
+  - **SDK client:** partnercentral-account
+  - **IAM action:**  [partnercentral:ListBusinessPlanAssociations](#list_partner-central-action-ListBusinessPlanAssociations) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListBusinessPlanAttachmentImportTasks  **
+  - **SDK client:** partnercentral-account
+  - **IAM action:**  [partnercentral:ListBusinessPlanAttachmentImportTasks](#list_partner-central-action-ListBusinessPlanAttachmentImportTasks) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListBusinessPlanAttachments  **
+  - **SDK client:** partnercentral-account
+  - **IAM action:**  [partnercentral:ListBusinessPlanAttachments](#list_partner-central-action-ListBusinessPlanAttachments) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListBusinessPlanHistory  **
+  - **SDK client:** partnercentral-account
+  - **IAM action:**  [partnercentral:ListBusinessPlanHistory](#list_partner-central-action-ListBusinessPlanHistory) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListBusinessPlanItems  **
+  - **SDK client:** partnercentral-account
+  - **IAM action:**  [partnercentral:ListBusinessPlanItems](#list_partner-central-action-ListBusinessPlanItems) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListBusinessPlanSubmissionTasks  **
+  - **SDK client:** partnercentral-account
+  - **IAM action:**  [partnercentral:ListBusinessPlanSubmissionTasks](#list_partner-central-action-ListBusinessPlanSubmissionTasks) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListBusinessPlans  **
+  - **SDK client:** partnercentral-account
+  - **IAM action:**  [partnercentral:ListBusinessPlans](#list_partner-central-action-ListBusinessPlans) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
 - **   ListConnectionInvitations  **
   - **SDK client:** partnercentral-account
   - **IAM action:**  [partnercentral:ListConnectionInvitations](#list_partner-central-action-ListConnectionInvitations) 
@@ -191,6 +322,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Write
 
+- **   PutBusinessPlanSettings  **
+  - **SDK client:** partnercentral-account
+  - **IAM action:**  [partnercentral:PutBusinessPlanSettings](#list_partner-central-action-PutBusinessPlanSettings) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   PutProfileVisibility  **
   - **SDK client:** partnercentral-account
   - **IAM action:**  [partnercentral:PutProfileVisibility](#list_partner-central-action-PutProfileVisibility) 
@@ -208,6 +346,20 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   SendEmailVerificationCode  **
   - **SDK client:** partnercentral-account
   - **IAM action:**  [partnercentral:SendEmailVerificationCode](#list_partner-central-action-SendEmailVerificationCode) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   StartBusinessPlanAttachmentImportTask  **
+  - **SDK client:** partnercentral-account
+  - **IAM action:**  [partnercentral:StartBusinessPlanAttachmentImportTask](#list_partner-central-action-StartBusinessPlanAttachmentImportTask) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   StartBusinessPlanSubmissionTask  **
+  - **SDK client:** partnercentral-account
+  - **IAM action:**  [partnercentral:StartBusinessPlanSubmissionTask](#list_partner-central-action-StartBusinessPlanSubmissionTask) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
@@ -253,6 +405,20 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Tagging, Write
+
+- **   UpdateBusinessPlan  **
+  - **SDK client:** partnercentral-account
+  - **IAM action:**  [partnercentral:UpdateBusinessPlan](#list_partner-central-action-UpdateBusinessPlan) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   UpdateBusinessPlanItem  **
+  - **SDK client:** partnercentral-account
+  - **IAM action:**  [partnercentral:UpdateBusinessPlanItem](#list_partner-central-action-UpdateBusinessPlanItem) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
 
 - **   UpdateConnectionPreferences  **
   - **SDK client:** partnercentral-account
@@ -1666,6 +1832,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [GetBenefitApplication](https://docs.aws.amazon.com/partner-central/latest/APIReference/API_benefits_GetBenefitApplication.html)  **
   - **Description:** Grants permission to retrieve benefit application details in AWS Partner Central
   - **Resource types (\*required):** [BenefitApplication\*](#list_partner-central-resource-BenefitApplication)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_partner-central-aws_ResourceTag___TagKey_)<br />[partnercentral:Catalog](#list_partner-central-partnercentral_Catalog)<br />[partnercentral:FulfillmentTypes](#list_partner-central-partnercentral_FulfillmentTypes)<br />[partnercentral:Programs](#list_partner-central-partnercentral_Programs)
+  - **Access level:** Read
+
+- **   [GetBenefitQualification](https://docs.aws.amazon.com/partner-central/latest/APIReference/API_benefits_GetBenefitQualification.html)  **
+  - **Description:** Grants permission to get the qualification status of a benefit in AWS Partner Central
+  - **Resource types (\*required):** [Benefit\*](#list_partner-central-resource-Benefit)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_partner-central-aws_ResourceTag___TagKey_)<br />[partnercentral:Catalog](#list_partner-central-partnercentral_Catalog)<br />[partnercentral:FulfillmentTypes](#list_partner-central-partnercentral_FulfillmentTypes)<br />[partnercentral:Programs](#list_partner-central-partnercentral_Programs)
   - **Access level:** Read
 

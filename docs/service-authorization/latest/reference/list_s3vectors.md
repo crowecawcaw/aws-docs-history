@@ -71,6 +71,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_s3vectors-aws_ResourceTag___TagKey_)<br />[s3vectors:VectorBucketTag/${TagKey}](#list_s3vectors-s3vectors_VectorBucketTag___TagKey_)
   - **Access level:** Read
 
+- **   [GetVectorBucketLogging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_GetVectorBucketLogging.html)  **
+  - **Description:** Grants permission to get the server access logging configuration for a vector bucket
+  - **Resource types (\*required):** [VectorBucket\*](#list_s3vectors-resource-VectorBucket)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_s3vectors-aws_ResourceTag___TagKey_)<br />[s3vectors:VectorBucketTag/${TagKey}](#list_s3vectors-s3vectors_VectorBucketTag___TagKey_)
+  - **Access level:** Read
+
 - **   [GetVectorBucketPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_GetVectorBucketPolicy.html)  **
   - **Description:** Grants permission to get the IAM resource policy for a specific vector bucket
   - **Resource types (\*required):** [VectorBucket\*](#list_s3vectors-resource-VectorBucket)
@@ -109,6 +115,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [PutVectorBucketDefaultIndexMode](https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_PutVectorBucketDefaultIndexMode.html)  **
   - **Description:** Grants permission to update the default index mode for a specified vector bucket
+  - **Resource types (\*required):** [VectorBucket\*](#list_s3vectors-resource-VectorBucket)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_s3vectors-aws_ResourceTag___TagKey_)<br />[s3vectors:VectorBucketTag/${TagKey}](#list_s3vectors-s3vectors_VectorBucketTag___TagKey_)
+  - **Access level:** Write
+
+- **   [PutVectorBucketLogging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_PutVectorBucketLogging.html)  **
+  - **Description:** Grants permission to enable, update, or disable server access logging for a vector bucket
   - **Resource types (\*required):** [VectorBucket\*](#list_s3vectors-resource-VectorBucket)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_s3vectors-aws_ResourceTag___TagKey_)<br />[s3vectors:VectorBucketTag/${TagKey}](#list_s3vectors-s3vectors_VectorBucketTag___TagKey_)
   - **Access level:** Write

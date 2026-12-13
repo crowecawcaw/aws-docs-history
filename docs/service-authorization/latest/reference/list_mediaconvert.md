@@ -103,6 +103,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [mediaconvert:GetJobTemplate](#list_mediaconvert-action-GetJobTemplate)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
   - **IAM action:**  [mediaconvert:ListJobTemplates](#list_mediaconvert-action-ListJobTemplates)  / **Condition key:**  / **Possible value(s):**  / **Access level:** List
 
+- **   GetJobsQueryResults  **
+  - **IAM action:**  [mediaconvert:GetJobsQueryResults](#list_mediaconvert-action-GetJobsQueryResults) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
 - **   GetPolicy  **
   - **IAM action:**  [mediaconvert:GetPolicy](#list_mediaconvert-action-GetPolicy) 
   - **Condition key:** 
@@ -172,6 +178,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** List
+
+- **   StartJobsQuery  **
+  - **IAM action:**  [mediaconvert:StartJobsQuery](#list_mediaconvert-action-StartJobsQuery) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
 
 - **   TagResource  **
   - **IAM action:**  [mediaconvert:TagResource](#list_mediaconvert-action-TagResource) 
@@ -304,6 +316,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_mediaconvert-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
+- **   [GetJobsQueryResults](https://docs.aws.amazon.com/mediaconvert/latest/apireference/jobsqueries-id.html)  **
+  - **Description:** Grants permission to get AWS Elemental MediaConvert jobs queries
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** List
+
 - **   [GetPolicy](https://docs.aws.amazon.com/mediaconvert/latest/apireference/policy.html)  **
   - **Description:** Grants permission to get an AWS Elemental MediaConvert policy
   - **Resource types (\*required):** 
@@ -377,6 +395,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [Queue](#list_mediaconvert-resource-Queue)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_mediaconvert-aws_ResourceTag___TagKey_)
   - **Access level:** List
+
+- **   [StartJobsQuery](https://docs.aws.amazon.com/mediaconvert/latest/apireference/jobsqueries.html)  **
+  - **Description:** Grants permission to start AWS Elemental MediaConvert jobs queries
+  - **Resource types (\*required):** [Queue](#list_mediaconvert-resource-Queue)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_mediaconvert-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
 
 - **   [TagResource](https://docs.aws.amazon.com/mediaconvert/latest/apireference/tags.html)  **
   - **Description:** Grants permission to add tags to a MediaConvert queue, preset, or job template

@@ -80,6 +80,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Write
 
+- **   CancelIngestionJob  **
+  - **IAM action:**  [es:CancelIngestionJob](https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_CancelIngestionJob.html) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   CancelServiceSoftwareUpdate  **
   - **IAM action:**  [es:CancelElasticsearchServiceSoftwareUpdate](https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_CancelServiceSoftwareUpdate.html)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [es:CancelServiceSoftwareUpdate](https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_CancelServiceSoftwareUpdate.html)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
@@ -106,6 +112,15 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
+
+- **   CreateIngestionJob  **
+  - **IAM action:**  [es:AddTags](https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_AddTags.html)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+  - **IAM action:**  [es:CreateIngestionJob](https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_CreateIngestionJob.html)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+
+- **   CreateIngestionStream  **
+  - **IAM action:**  [es:AddTags](https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_AddTags.html)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+  - **IAM action:**  [es:CreateIngestionStream](https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_CreateIngestionStream.html)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** es.amazonaws.com / **Access level:** Write
 
 - **   CreateOutboundConnection  **
   - **IAM action:**  [es:CreateOutboundConnection](https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_CreateOutboundConnection.html)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
@@ -153,6 +168,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   DeleteIndex  **
   - **IAM action:**  [es:DeleteIndex](https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_DeleteIndex.html) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteIngestionStream  **
+  - **IAM action:**  [es:DeleteIngestionStream](https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_DeleteIngestionStream.html) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
@@ -341,6 +362,18 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Read
 
+- **   GetIngestionJob  **
+  - **IAM action:**  [es:GetIngestionJob](https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_GetIngestionJob.html) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetIngestionStream  **
+  - **IAM action:**  [es:GetIngestionStream](https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_GetIngestionStream.html) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
 - **   GetMigration  **
   - **IAM action:**  [es:GetMigration](https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_GetMigration.html) 
   - **Condition key:** 
@@ -409,6 +442,18 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   ListDomainsForPackage  **
   - **IAM action:**  [es:ListDomainsForPackage](https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_ListDomainsForPackage.html) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListIngestionJobs  **
+  - **IAM action:**  [es:ListIngestionJobs](https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_ListIngestionJobs.html) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListIngestionStreams  **
+  - **IAM action:**  [es:ListIngestionStreams](https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_ListIngestionStreams.html) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** List

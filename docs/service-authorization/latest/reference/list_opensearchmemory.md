@@ -43,8 +43,8 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [CreateSpace](https://docs.aws.amazon.com/opensearch-service/latest/MemoryAPIReference/API_CreateSpace.html)  **
   - **Description:** Grants permission to create an OpenSearch Memory space
-  - **Resource types (\*required):** [space\*](#list_opensearchmemory-resource-space)
-  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_opensearchmemory-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_opensearchmemory-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_opensearchmemory-aws_TagKeys)
+  - **Resource types (\*required):** 
+  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_opensearchmemory-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_opensearchmemory-aws_TagKeys)
   - **Access level:** Write
 
 - **   [DeleteEvent](https://docs.aws.amazon.com/opensearch-service/latest/MemoryAPIReference/API_DeleteEvent.html)  **
@@ -97,8 +97,8 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [ListSpaces](https://docs.aws.amazon.com/opensearch-service/latest/MemoryAPIReference/API_ListSpaces.html)  **
   - **Description:** Grants permission to list the OpenSearch Memory spaces in the account
-  - **Resource types (\*required):** [space\*](#list_opensearchmemory-resource-space)
-  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_opensearchmemory-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
   - **Access level:** List
 
 - **   [ListTagsForResource](https://docs.aws.amazon.com/opensearch-service/latest/MemoryAPIReference/API_ListTagsForResource.html)  **

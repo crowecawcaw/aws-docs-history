@@ -94,10 +94,9 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Access level:** Write
 
 - **   CreateImportJob  **
-  - **IAM action:**  [ses:CreateImportJob](#list_sesv2-action-CreateImportJob) 
-  - **Condition key:** 
-  - **Possible value(s):** 
-  - **Access level:** Write
+  - **IAM action:**  [ses:CreateImportJob](#list_sesv2-action-CreateImportJob)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [ses:GetEmailAddressInsights](#list_sesv2-action-GetEmailAddressInsights)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
+  - **IAM action:**  [ses:GetSuppressedDestination](#list_sesv2-action-GetSuppressedDestination)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
 
 - **   CreateMultiRegionEndpoint  **
   - **IAM action:**  [ses:CreateMultiRegionEndpoint](#list_sesv2-action-CreateMultiRegionEndpoint)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
@@ -360,10 +359,8 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Access level:** List
 
 - **   ListContacts  **
-  - **IAM action:**  [ses:ListContacts](#list_sesv2-action-ListContacts) 
-  - **Condition key:** 
-  - **Possible value(s):** 
-  - **Access level:** List
+  - **IAM action:**  [ses:GetContact](#list_sesv2-action-GetContact)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
+  - **IAM action:**  [ses:ListContacts](#list_sesv2-action-ListContacts)  / **Condition key:**  / **Possible value(s):**  / **Access level:** List
 
 - **   ListCustomVerificationEmailTemplates  **
   - **IAM action:**  [ses:ListCustomVerificationEmailTemplates](#list_sesv2-action-ListCustomVerificationEmailTemplates) 

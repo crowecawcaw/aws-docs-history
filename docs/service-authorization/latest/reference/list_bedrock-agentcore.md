@@ -585,7 +585,7 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [bedrock-agentcore:PassCapacityProvider](#list_bedrock-agentcore-action-PassCapacityProvider)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [bedrock-agentcore:TagResource](#list_bedrock-agentcore-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** bedrock-agentcore.amazonaws.com / **Access level:** Write
-  - **IAM action:**  [iam:PassWorkloadIdentityTemplate](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_workload-identities.html#pass-workload-identity-template)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [iam:PassWorkloadIdentityTemplate](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-control-access.html#wi-ca-manage-pass)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
 
 - **   CreateAgentRuntimeEndpoint  **
   - **SDK client:** bedrock-agentcore-control
@@ -654,7 +654,7 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [bedrock-agentcore:SynchronizeGatewayTargets](#list_bedrock-agentcore-action-SynchronizeGatewayTargets)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Permissions management, Write
   - **IAM action:**  [bedrock-agentcore:TagResource](#list_bedrock-agentcore-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** bedrock-agentcore.amazonaws.com / **Access level:** Write
-  - **IAM action:**  [iam:PassWorkloadIdentityTemplate](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_workload-identities.html#pass-workload-identity-template)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [iam:PassWorkloadIdentityTemplate](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-control-access.html#wi-ca-manage-pass)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
 
 - **   CreateGatewayRateLimit  **
   - **SDK client:** bedrock-agentcore-control
@@ -678,6 +678,7 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   CreateHarness  **
   - **SDK client:** bedrock-agentcore-control
   - **IAM action:**  [bedrock-agentcore:CreateAgentRuntime](#list_bedrock-agentcore-action-CreateAgentRuntime)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [bedrock-agentcore:CreateAgentRuntimeEndpoint](#list_bedrock-agentcore-action-CreateAgentRuntimeEndpoint)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [bedrock-agentcore:CreateHarness](#list_bedrock-agentcore-action-CreateHarness)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [bedrock-agentcore:CreateMemory](#list_bedrock-agentcore-action-CreateMemory)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [bedrock-agentcore:GetMemory](#list_bedrock-agentcore-action-GetMemory)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
@@ -1574,7 +1575,7 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [bedrock-agentcore:PassCapacityProvider](#list_bedrock-agentcore-action-PassCapacityProvider)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [bedrock-agentcore:UpdateAgentRuntime](#list_bedrock-agentcore-action-UpdateAgentRuntime)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** bedrock-agentcore.amazonaws.com / **Access level:** Write
-  - **IAM action:**  [iam:PassWorkloadIdentityTemplate](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_workload-identities.html#pass-workload-identity-template)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [iam:PassWorkloadIdentityTemplate](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-control-access.html#wi-ca-manage-pass)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
 
 - **   UpdateAgentRuntimeEndpoint  **
   - **SDK client:** bedrock-agentcore-control
@@ -1637,7 +1638,7 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [bedrock-agentcore:CreateGateway](#list_bedrock-agentcore-action-CreateGateway)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [bedrock-agentcore:UpdateGateway](#list_bedrock-agentcore-action-UpdateGateway)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** bedrock-agentcore.amazonaws.com / **Access level:** Write
-  - **IAM action:**  [iam:PassWorkloadIdentityTemplate](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_workload-identities.html#pass-workload-identity-template)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [iam:PassWorkloadIdentityTemplate](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-control-access.html#wi-ca-manage-pass)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
 
 - **   UpdateGatewayRateLimit  **
   - **SDK client:** bedrock-agentcore-control
@@ -1661,6 +1662,7 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   UpdateHarness  **
   - **SDK client:** bedrock-agentcore-control
   - **IAM action:**  [bedrock-agentcore:CreateAgentRuntime](#list_bedrock-agentcore-action-CreateAgentRuntime)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [bedrock-agentcore:CreateAgentRuntimeEndpoint](#list_bedrock-agentcore-action-CreateAgentRuntimeEndpoint)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [bedrock-agentcore:GetMemory](#list_bedrock-agentcore-action-GetMemory)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
   - **IAM action:**  [bedrock-agentcore:UpdateAgentRuntime](#list_bedrock-agentcore-action-UpdateAgentRuntime)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [bedrock-agentcore:UpdateHarness](#list_bedrock-agentcore-action-UpdateHarness)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write

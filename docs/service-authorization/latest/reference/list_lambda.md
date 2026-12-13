@@ -93,6 +93,11 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Write
 
+- **   CreateLayer  **
+  - **SDK client:** lambda
+  - **IAM action:**  [lambda:CreateLayer](#list_lambda-action-CreateLayer)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [lambda:TagResource](#list_lambda-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+
 - **   DeleteAlias  **
   - **SDK client:** lambda
   - **IAM action:**  [lambda:DeleteAlias](#list_lambda-action-DeleteAlias) 
@@ -110,6 +115,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   DeleteCodeSigningConfig  **
   - **SDK client:** lambda
   - **IAM action:**  [lambda:DeleteCodeSigningConfig](#list_lambda-action-DeleteCodeSigningConfig) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteDurableExecution  **
+  - **SDK client:** lambda
+  - **IAM action:**  [lambda:DeleteDurableExecution](#list_lambda-action-DeleteDurableExecution) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
@@ -152,6 +164,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   DeleteFunctionUrlConfig  **
   - **SDK client:** lambda
   - **IAM action:**  [lambda:DeleteFunctionUrlConfig](#list_lambda-action-DeleteFunctionUrlConfig) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteLayer  **
+  - **SDK client:** lambda
+  - **IAM action:**  [lambda:DeleteLayer](#list_lambda-action-DeleteLayer) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
@@ -281,6 +300,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   GetFunctionUrlConfig  **
   - **SDK client:** lambda
   - **IAM action:**  [lambda:GetFunctionUrlConfig](#list_lambda-action-GetFunctionUrlConfig) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetLayer  **
+  - **SDK client:** lambda
+  - **IAM action:**  [lambda:GetLayer](#list_lambda-action-GetLayer) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Read
@@ -458,6 +484,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** List
 
+- **   PauseDurableExecution  **
+  - **SDK client:** lambda
+  - **IAM action:**  [lambda:PauseDurableExecution](#list_lambda-action-PauseDurableExecution) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   PublishLayerVersion  **
   - **SDK client:** lambda
   - **IAM action:**  [lambda:PublishLayerVersion](#list_lambda-action-PublishLayerVersion) 
@@ -540,6 +573,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Permissions management, Write
+
+- **   ResumeDurableExecution  **
+  - **SDK client:** lambda
+  - **IAM action:**  [lambda:ResumeDurableExecution](#list_lambda-action-ResumeDurableExecution) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
 
 - **   SendDurableExecutionCallbackFailure  **
   - **SDK client:** lambda
@@ -637,6 +677,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   UpdateFunctionUrlConfig  **
   - **SDK client:** lambda
   - **IAM action:**  [lambda:UpdateFunctionUrlConfig](#list_lambda-action-UpdateFunctionUrlConfig) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   UpdateLayer  **
+  - **SDK client:** lambda
+  - **IAM action:**  [lambda:UpdateLayer](#list_lambda-action-UpdateLayer) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
@@ -1103,7 +1150,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [AddLayerVersionPermission](https://docs.aws.amazon.com/lambda/latest/dg/API_AddLayerVersionPermission.html)  **
   - **Description:** Grants permission to add permissions to the resource-based policy of a version of an AWS Lambda layer
   - **Resource types (\*required):** [layerVersion\*](#list_lambda-resource-layerVersion)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)
   - **Access level:** Permissions management, Write
 
 - **   [AddPermission](https://docs.aws.amazon.com/lambda/latest/dg/API_AddPermission.html)  **
@@ -1152,6 +1199,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to create a function url configuration for a Lambda function
   - **Resource types (\*required):** [function\*](#list_lambda-resource-function)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)<br />[lambda:FunctionArn](#list_lambda-lambda_FunctionArn)<br />[lambda:FunctionUrlAuthType](#list_lambda-lambda_FunctionUrlAuthType)
+  - **Access level:** Write
+
+- **   [CreateLayer](https://docs.aws.amazon.com/lambda/latest/dg/API_CreateLayer.html)  **
+  - **Description:** Grants permission to create an AWS Lambda layer
+  - **Resource types (\*required):** [layer\*](#list_lambda-resource-layer)
+  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_lambda-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_lambda-aws_TagKeys)
   - **Access level:** Write
 
 - **   [CreateMicrovmAuthToken](https://docs.aws.amazon.com/lambda/latest/microvm-api/API_CreateMicrovmAuthToken.html)  **
@@ -1274,10 +1327,16 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)<br />[lambda:FunctionArn](#list_lambda-lambda_FunctionArn)<br />[lambda:FunctionUrlAuthType](#list_lambda-lambda_FunctionUrlAuthType)
   - **Access level:** Write
 
+- **   [DeleteLayer](https://docs.aws.amazon.com/lambda/latest/dg/API_DeleteLayer.html)  **
+  - **Description:** Grants permission to delete an AWS Lambda layer and all of its versions
+  - **Resource types (\*required):** [layer\*](#list_lambda-resource-layer)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
 - **   [DeleteLayerVersion](https://docs.aws.amazon.com/lambda/latest/dg/API_DeleteLayerVersion.html)  **
   - **Description:** Grants permission to delete a version of an AWS Lambda layer
   - **Resource types (\*required):** [layerVersion\*](#list_lambda-resource-layerVersion)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [DeleteMicrovmImage](https://docs.aws.amazon.com/lambda/latest/microvm-api/API_DeleteMicrovmImage.html)  **
@@ -1443,16 +1502,22 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)<br />[lambda:FunctionArn](#list_lambda-lambda_FunctionArn)<br />[lambda:FunctionUrlAuthType](#list_lambda-lambda_FunctionUrlAuthType)
   - **Access level:** Read
 
+- **   [GetLayer](https://docs.aws.amazon.com/lambda/latest/dg/API_GetLayer.html)  **
+  - **Description:** Grants permission to view details about an AWS Lambda layer
+  - **Resource types (\*required):** [layer\*](#list_lambda-resource-layer)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
+
 - **   [GetLayerVersion](https://docs.aws.amazon.com/lambda/latest/dg/API_GetLayerVersion.html)  **
   - **Description:** Grants permission to view details about a version of an AWS Lambda layer. Note this action also supports GetLayerVersionByArn API
   - **Resource types (\*required):** [layerVersion\*](#list_lambda-resource-layerVersion)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
 - **   [GetLayerVersionPolicy](https://docs.aws.amazon.com/lambda/latest/dg/API_GetLayerVersionPolicy.html)  **
   - **Description:** Grants permission to view the resource-based policy for a version of an AWS Lambda layer
   - **Resource types (\*required):** [layerVersion\*](#list_lambda-resource-layerVersion)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
 - **   [GetMicrovm](https://docs.aws.amazon.com/lambda/latest/microvm-api/API_GetMicrovm.html)  **
@@ -1626,8 +1691,8 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [ListLayerVersions](https://docs.aws.amazon.com/lambda/latest/dg/API_ListLayerVersions.html)  **
   - **Description:** Grants permission to retrieve a list of versions of an AWS Lambda layer
-  - **Resource types (\*required):** 
-  - **Condition keys:**  
+  - **Resource types (\*required):** [layer\*](#list_lambda-resource-layer)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)
   - **Access level:** List
 
 - **   [ListLayers](https://docs.aws.amazon.com/lambda/latest/dg/API_ListLayers.html)  **
@@ -1709,11 +1774,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Access level:** List
 
 - **   [ListTags](https://docs.aws.amazon.com/lambda/latest/dg/API_ListTags.html)  **
-  - **Description:** Grants permission to retrieve a list of tags for an AWS Lambda function, event source mapping, capacity provider, code signing configuration, network connector, MicroVM image resource, a web function resource, or a runtime resource
+  - **Description:** Grants permission to retrieve a list of tags for an AWS Lambda function, event source mapping, capacity provider, code signing configuration, layer, network connector, MicroVM image resource, a web function resource, or a runtime resource
   - **Resource types (\*required):** [capacityProvider](#list_lambda-resource-capacityProvider) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [code signing config](#list_lambda-resource-codesigningconfig) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [eventSourceMapping](#list_lambda-resource-eventSourceMapping) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [function](#list_lambda-resource-function) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [layer](#list_lambda-resource-layer) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [microvmImage](#list_lambda-resource-microvmImage) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [networkConnector](#list_lambda-resource-networkConnector) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [runtime](#list_lambda-resource-runtime) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)
@@ -1753,7 +1819,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [PublishLayerVersion](https://docs.aws.amazon.com/lambda/latest/dg/API_PublishLayerVersion.html)  **
   - **Description:** Grants permission to create an AWS Lambda layer
   - **Resource types (\*required):** [layer\*](#list_lambda-resource-layer)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [PublishVersion](https://docs.aws.amazon.com/lambda/latest/dg/API_PublishVersion.html)  **
@@ -1814,7 +1880,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [RemoveLayerVersionPermission](https://docs.aws.amazon.com/lambda/latest/dg/API_RemoveLayerVersionPermission.html)  **
   - **Description:** Grants permission to remove a statement from the permissions policy for a version of an AWS Lambda layer
   - **Resource types (\*required):** [layerVersion\*](#list_lambda-resource-layerVersion)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)
   - **Access level:** Permissions management, Write
 
 - **   [RemovePermission](https://docs.aws.amazon.com/lambda/latest/dg/API_RemovePermission.html)  **
@@ -1878,11 +1944,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Access level:** Write
 
 - **   [TagResource](https://docs.aws.amazon.com/lambda/latest/dg/API_TagResources.html)  **
-  - **Description:** Grants permission to add tags to an AWS Lambda function, event source mapping, capacity provider, code signing configuration, network connector, MicroVM image resource, a web function resource, or a runtime resource
+  - **Description:** Grants permission to add tags to an AWS Lambda function, event source mapping, capacity provider, code signing configuration, layer, network connector, MicroVM image resource, a web function resource, or a runtime resource
   - **Resource types (\*required):** [capacityProvider](#list_lambda-resource-capacityProvider) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_lambda-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_lambda-aws_TagKeys)
   - **Resource types (\*required):** [code signing config](#list_lambda-resource-codesigningconfig) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_lambda-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_lambda-aws_TagKeys)
   - **Resource types (\*required):** [eventSourceMapping](#list_lambda-resource-eventSourceMapping) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_lambda-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_lambda-aws_TagKeys)
   - **Resource types (\*required):** [function](#list_lambda-resource-function) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_lambda-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_lambda-aws_TagKeys)
+  - **Resource types (\*required):** [layer](#list_lambda-resource-layer) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_lambda-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_lambda-aws_TagKeys)
   - **Resource types (\*required):** [microvmImage](#list_lambda-resource-microvmImage) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_lambda-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_lambda-aws_TagKeys)
   - **Resource types (\*required):** [networkConnector](#list_lambda-resource-networkConnector) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_lambda-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_lambda-aws_TagKeys)
   - **Resource types (\*required):** [runtime](#list_lambda-resource-runtime) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_lambda-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_lambda-aws_TagKeys)
@@ -1896,11 +1963,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Access level:** Write
 
 - **   [UntagResource](https://docs.aws.amazon.com/lambda/latest/dg/API_UntagResource.html)  **
-  - **Description:** Grants permission to remove tags from an AWS Lambda function, event source mapping, capacity provider, code signing configuration, network connector, MicroVM image resource, a web function resource, or a runtime resource
+  - **Description:** Grants permission to remove tags from an AWS Lambda function, event source mapping, capacity provider, code signing configuration, layer, network connector, MicroVM image resource, a web function resource, or a runtime resource
   - **Resource types (\*required):** [capacityProvider](#list_lambda-resource-capacityProvider) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_lambda-aws_TagKeys)
   - **Resource types (\*required):** [code signing config](#list_lambda-resource-codesigningconfig) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_lambda-aws_TagKeys)
   - **Resource types (\*required):** [eventSourceMapping](#list_lambda-resource-eventSourceMapping) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_lambda-aws_TagKeys)
   - **Resource types (\*required):** [function](#list_lambda-resource-function) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_lambda-aws_TagKeys)
+  - **Resource types (\*required):** [layer](#list_lambda-resource-layer) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_lambda-aws_TagKeys)
   - **Resource types (\*required):** [microvmImage](#list_lambda-resource-microvmImage) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_lambda-aws_TagKeys)
   - **Resource types (\*required):** [networkConnector](#list_lambda-resource-networkConnector) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_lambda-aws_TagKeys)
   - **Resource types (\*required):** [runtime](#list_lambda-resource-runtime) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_lambda-aws_TagKeys)
@@ -1959,6 +2027,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to update a function url configuration for a Lambda function
   - **Resource types (\*required):** [function\*](#list_lambda-resource-function)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)<br />[lambda:FunctionArn](#list_lambda-lambda_FunctionArn)<br />[lambda:FunctionUrlAuthType](#list_lambda-lambda_FunctionUrlAuthType)
+  - **Access level:** Write
+
+- **   [UpdateLayer](https://docs.aws.amazon.com/lambda/latest/dg/API_UpdateLayer.html)  **
+  - **Description:** Grants permission to update the configuration of an AWS Lambda layer
+  - **Resource types (\*required):** [layer\*](#list_lambda-resource-layer)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [UpdateMicrovmImage](https://docs.aws.amazon.com/lambda/latest/microvm-api/API_UpdateMicrovmImage.html)  **
@@ -2085,8 +2159,8 @@ The following resource types are defined by this service and can be used in the 
 |  [function](https://docs.aws.amazon.com/lambda/latest/dg/lambda-api-permissions-ref.html)  | arn:${Partition}:lambda:${Region}:${Account}:function:${FunctionName} | [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_) | 
 |  [function alias](https://docs.aws.amazon.com/lambda/latest/dg/lambda-api-permissions-ref.html)  | arn:${Partition}:lambda:${Region}:${Account}:function:${FunctionName}:${Alias} | [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_) | 
 |  [function version](https://docs.aws.amazon.com/lambda/latest/dg/lambda-api-permissions-ref.html)  | arn:${Partition}:lambda:${Region}:${Account}:function:${FunctionName}:${Version} | [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_) | 
-|  [layer](https://docs.aws.amazon.com/lambda/latest/dg/lambda-api-permissions-ref.html)  | arn:${Partition}:lambda:${Region}:${Account}:layer:${LayerName} |   | 
-|  [layerVersion](https://docs.aws.amazon.com/lambda/latest/dg/lambda-api-permissions-ref.html)  | arn:${Partition}:lambda:${Region}:${Account}:layer:${LayerName}:${LayerVersion} |   | 
+|  [layer](https://docs.aws.amazon.com/lambda/latest/dg/lambda-api-permissions-ref.html)  | arn:${Partition}:lambda:${Region}:${Account}:layer:${LayerName} | [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_) | 
+|  [layerVersion](https://docs.aws.amazon.com/lambda/latest/dg/lambda-api-permissions-ref.html)  | arn:${Partition}:lambda:${Region}:${Account}:layer:${LayerName}:${LayerVersion} | [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_) | 
 |  [microvmImage](https://docs.aws.amazon.com/lambda/latest/dg/lambda-api-permissions-ref.html)  | arn:${Partition}:lambda:${Region}:${Account}:microvm-image:${MicrovmImageName} | [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_) | 
 |  [networkConnector](https://docs.aws.amazon.com/lambda/latest/dg/lambda-api-permissions-ref.html)  | arn:${Partition}:lambda:${Region}:${Account}:network-connector:${NetworkConnectorId} | [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_) | 
 |  [runtime](https://docs.aws.amazon.com/lambda/latest/dg/lambda-api-permissions-ref.html)  | arn:${Partition}:lambda:${Region}:${Account}:runtime/${RuntimeName} | [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_) | 

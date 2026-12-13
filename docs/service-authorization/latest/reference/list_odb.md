@@ -253,6 +253,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** List
 
+- **   ListAutonomousDatabaseRefreshableClones  **
+  - **IAM action:**  [odb:ListAutonomousDatabaseRefreshableClones](#list_odb-action-ListAutonomousDatabaseRefreshableClones) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
 - **   ListAutonomousDatabaseVersions  **
   - **IAM action:**  [odb:ListAutonomousDatabaseVersions](#list_odb-action-ListAutonomousDatabaseVersions) 
   - **Condition key:** 
@@ -780,6 +786,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_odb-aws_ResourceTag___TagKey_)
   - **Access level:** List
 
+- **   [ListAutonomousDatabaseRefreshableClones](https://docs.aws.amazon.com/odb/latest/APIReference/API_ListAutonomousDatabaseRefreshableClones.html)  **
+  - **Description:** Grants permission to list the refreshable clones of the specified Autonomous Database
+  - **Resource types (\*required):** [autonomous-database\*](#list_odb-resource-autonomous-database)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_odb-aws_ResourceTag___TagKey_)
+  - **Access level:** List
+
 - **   [ListAutonomousDatabaseVersions](https://docs.aws.amazon.com/odb/latest/APIReference/API_ListAutonomousDatabaseVersions.html)  **
   - **Description:** Grants permission to list information about the Oracle Database software versions that are available for Autonomous Databases
   - **Resource types (\*required):** 
@@ -922,6 +934,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [StartAutonomousDatabase](https://docs.aws.amazon.com/odb/latest/APIReference/API_StartAutonomousDatabase.html)  **
   - **Description:** Grants permission to start the specified Autonomous Database
+  - **Resource types (\*required):** [autonomous-database\*](#list_odb-resource-autonomous-database)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_odb-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [StartAutonomousDatabaseRefresh](https://docs.aws.amazon.com/odb/latest/APIReference/API_StartAutonomousDatabaseRefresh.html)  **
+  - **Description:** Grants permission to start a refresh of the specified refreshable clone Autonomous Database with data from its source database
   - **Resource types (\*required):** [autonomous-database\*](#list_odb-resource-autonomous-database)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_odb-aws_ResourceTag___TagKey_)
   - **Access level:** Write

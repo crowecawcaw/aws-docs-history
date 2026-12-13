@@ -28,11 +28,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   CreateCluster  **
   - **IAM action:**  [dsql:AddPeerCluster](#list_dsql-action-AddPeerCluster)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [dsql:CreateCluster](#list_dsql-action-CreateCluster)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [dsql:CreateClusterFromSource](#list_dsql-action-CreateClusterFromSource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [dsql:DeleteClusterPolicy](#list_dsql-action-DeleteClusterPolicy)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [dsql:PutClusterPolicy](#list_dsql-action-PutClusterPolicy)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [dsql:PutMultiRegionProperties](#list_dsql-action-PutMultiRegionProperties)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [dsql:PutWitnessRegion](#list_dsql-action-PutWitnessRegion)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [dsql:TagResource](#list_dsql-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+  - **IAM action:**  [dsql:UpdateClusterRecoveryConfiguration](#list_dsql-action-UpdateClusterRecoveryConfiguration)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
 
 - **   CreateStream  **
   - **IAM action:**  [dsql:CreateStream](#list_dsql-action-CreateStream)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
@@ -122,6 +124,7 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [dsql:PutWitnessRegion](#list_dsql-action-PutWitnessRegion)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [dsql:RemovePeerCluster](#list_dsql-action-RemovePeerCluster)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [dsql:UpdateCluster](#list_dsql-action-UpdateCluster)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [dsql:UpdateClusterRecoveryConfiguration](#list_dsql-action-UpdateClusterRecoveryConfiguration)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
 
 
 
@@ -305,6 +308,12 @@ The following actions are defined by Amazon Aurora DSQL but are not directly inv
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_dsql-aws_ResourceTag___TagKey_)
   - **Access level:** Permissions management, Write
 
+- **   [CreateClusterFromSource](https://docs.aws.amazon.com/aurora-dsql/latest/APIReference/API_CreateCluster.html)  **
+  - **Description:** Grants permission to create a cluster from a source cluster's data at a specific point in time
+  - **Resource types (\*required):** [Cluster\*](#list_dsql-resource-Cluster)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_dsql-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
 - **   [InjectError](https://docs.aws.amazon.com/fis/latest/userguide/fis-actions-reference.html)  **
   - **Description:** Grants permission to inject errors in targeted clusters
   - **Resource types (\*required):** 
@@ -325,6 +334,12 @@ The following actions are defined by Amazon Aurora DSQL but are not directly inv
 
 - **   [RemovePeerCluster](https://docs.aws.amazon.com/aurora-dsql/latest/APIReference/API_UpdateCluster.html)  **
   - **Description:** Grants permission to remove a peer cluster from a multi-Region cluster
+  - **Resource types (\*required):** [Cluster\*](#list_dsql-resource-Cluster)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_dsql-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [UpdateClusterRecoveryConfiguration](https://docs.aws.amazon.com/aurora-dsql/latest/APIReference/API_UpdateCluster.html)  **
+  - **Description:** Grants permission to set the point-in-time recovery period of a cluster
   - **Resource types (\*required):** [Cluster\*](#list_dsql-resource-Cluster)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_dsql-aws_ResourceTag___TagKey_)
   - **Access level:** Write

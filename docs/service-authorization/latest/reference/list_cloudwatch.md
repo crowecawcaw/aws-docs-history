@@ -464,6 +464,11 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [cloudwatch:CreateOmniDashboard](#list_cloudwatch-action-CreateOmniDashboard)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [cloudwatch:TagResource](#list_cloudwatch-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
 
+- **   CreateOmniSlo  **
+  - **SDK client:** cloudwatchomni
+  - **IAM action:**  [cloudwatch:CreateOmniSlo](#list_cloudwatch-action-CreateOmniSlo)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [cloudwatch:TagResource](#list_cloudwatch-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+
 - **   CreateOneTimeDeepLinkCode  **
   - **SDK client:** cloudwatchomni
   - **IAM action:**  [cloudwatch:CreateOneTimeDeepLinkCode](#list_cloudwatch-action-CreateOneTimeDeepLinkCode) 
@@ -1073,12 +1078,6 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:RequestTag/${TagKey}](#list_cloudwatch-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_cloudwatch-aws_TagKeys)<br />[cloudwatch:HasAccessGrant](#list_cloudwatch-cloudwatch_HasAccessGrant)
   - **Access level:** Write
 
-- **   [CreateIngestionEndpoint](https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_CreateIngestionEndpoint.html)  **
-  - **Description:** Grants permission to create an ingestion endpoint
-  - **Resource types (\*required):** 
-  - **Condition keys:**  
-  - **Access level:** Write
-
 - **   [CreateIntegration](https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_CreateIntegration.html)  **
   - **Description:** Grants permission to create an integration
   - **Resource types (\*required):** 
@@ -1221,12 +1220,6 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to delete a run of an experiment
   - **Resource types (\*required):** [experiment\*](#list_cloudwatch-resource-experiment)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_cloudwatch-aws_ResourceTag___TagKey_)<br />[cloudwatch:HasAccessGrant](#list_cloudwatch-cloudwatch_HasAccessGrant)
-  - **Access level:** Write
-
-- **   [DeleteIngestionEndpoint](https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_DeleteIngestionEndpoint.html)  **
-  - **Description:** Grants permission to delete an ingestion endpoint
-  - **Resource types (\*required):** [ingestion-endpoint\*](#list_cloudwatch-resource-ingestion-endpoint)
-  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_cloudwatch-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [DeleteInsightRules](https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_DeleteInsightRules.html)  **
@@ -1455,12 +1448,6 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to get a run of an experiment
   - **Resource types (\*required):** [experiment\*](#list_cloudwatch-resource-experiment)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_cloudwatch-aws_ResourceTag___TagKey_)<br />[cloudwatch:HasAccessGrant](#list_cloudwatch-cloudwatch_HasAccessGrant)
-  - **Access level:** Read
-
-- **   [GetIngestionEndpoint](https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_GetIngestionEndpoint.html)  **
-  - **Description:** Grants permission to get an ingestion endpoint
-  - **Resource types (\*required):** [ingestion-endpoint\*](#list_cloudwatch-resource-ingestion-endpoint)
-  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_cloudwatch-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
 - **   [GetInsightRuleReport](https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_GetInsightRuleReport.html)  **
@@ -1695,12 +1682,6 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to list experiments
   - **Resource types (\*required):** 
   - **Condition keys:** [cloudwatch:HasAccessGrant](#list_cloudwatch-cloudwatch_HasAccessGrant)
-  - **Access level:** List
-
-- **   [ListIngestionEndpoints](https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_ListIngestionEndpoints.html)  **
-  - **Description:** Grants permission to list ingestion endpoints
-  - **Resource types (\*required):** 
-  - **Condition keys:**  
   - **Access level:** List
 
 - **   [ListIntegrationTargets](https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_ListIntegrationTargets.html)  **
@@ -2108,12 +2089,6 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_cloudwatch-aws_ResourceTag___TagKey_)<br />[cloudwatch:HasAccessGrant](#list_cloudwatch-cloudwatch_HasAccessGrant)
   - **Access level:** Write
 
-- **   [UpdateIngestionEndpoint](https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_UpdateIngestionEndpoint.html)  **
-  - **Description:** Grants permission to update an ingestion endpoint
-  - **Resource types (\*required):** [ingestion-endpoint\*](#list_cloudwatch-resource-ingestion-endpoint)
-  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_cloudwatch-aws_ResourceTag___TagKey_)
-  - **Access level:** Write
-
 - **   [UpdateIntegration](https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_UpdateIntegration.html)  **
   - **Description:** Grants permission to update an integration
   - **Resource types (\*required):** [integration\*](#list_cloudwatch-resource-integration)
@@ -2288,7 +2263,6 @@ The following resource types are defined by this service and can be used in the 
 |  [dataset](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/auth-and-access-control-cw.html)  | arn:${Partition}:cloudwatch:${Region}:${Account}:dataset/${DatasetId} | [aws:ResourceTag/${TagKey}](#list_cloudwatch-aws_ResourceTag___TagKey_) | 
 |  [domain](https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/Welcome.html)  | arn:${Partition}:cloudwatch:${Region}:${Account}:domain/${DomainId} | [aws:ResourceTag/${TagKey}](#list_cloudwatch-aws_ResourceTag___TagKey_) | 
 |  [experiment](https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/Welcome.html)  | arn:${Partition}:cloudwatch:${Region}:${Account}:experiment/${ExperimentId} | [aws:ResourceTag/${TagKey}](#list_cloudwatch-aws_ResourceTag___TagKey_) | 
-|  [ingestion-endpoint](https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/Welcome.html)  | arn:${Partition}:cloudwatch:${Region}:${Account}:ingestion-endpoint/${IngestionEndpointName}/${IngestionEndpointId} | [aws:ResourceTag/${TagKey}](#list_cloudwatch-aws_ResourceTag___TagKey_) | 
 |  [insight-rule](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/auth-and-access-control-cw.html)  | arn:${Partition}:cloudwatch:${Region}:${Account}:insight-rule/${InsightRuleName} | [aws:ResourceTag/${TagKey}](#list_cloudwatch-aws_ResourceTag___TagKey_) | 
 |  [integration](https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/Welcome.html)  | arn:${Partition}:cloudwatch:${Region}:${Account}:integration/${IntegrationId} | [aws:ResourceTag/${TagKey}](#list_cloudwatch-aws_ResourceTag___TagKey_) | 
 |  [lookup](https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/Welcome.html)  | arn:${Partition}:cloudwatch:${Region}:${Account}:lookup/${LookupName}/${LookupId} | [aws:ResourceTag/${TagKey}](#list_cloudwatch-aws_ResourceTag___TagKey_) | 

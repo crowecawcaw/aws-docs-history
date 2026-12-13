@@ -555,6 +555,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Write
 
+- **   UpdateSMBLdapsSettings  **
+  - **IAM action:**  [storagegateway:UpdateSMBLdapsSettings](#list_storagegateway-action-UpdateSMBLdapsSettings) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   UpdateSMBLocalGroups  **
   - **IAM action:**  [storagegateway:UpdateSMBLocalGroups](#list_storagegateway-action-UpdateSMBLocalGroups) 
   - **Condition key:** 
@@ -1155,6 +1161,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [UpdateSMBFileShareVisibility](https://docs.aws.amazon.com/storagegateway/latest/APIReference/API_UpdateSMBFileShareVisibility.html)  **
   - **Description:** Grants permission to update whether the shares on a gateway are visible in a net view or browse list
+  - **Resource types (\*required):** [gateway\*](#list_storagegateway-resource-gateway)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_storagegateway-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [UpdateSMBLdapsSettings](https://docs.aws.amazon.com/storagegateway/latest/APIReference/API_UpdateSMBLdapsSettings.html)  **
+  - **Description:** Grants permission to update the LDAP settings for Active Directory on a file gateway
   - **Resource types (\*required):** [gateway\*](#list_storagegateway-resource-gateway)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_storagegateway-aws_ResourceTag___TagKey_)
   - **Access level:** Write

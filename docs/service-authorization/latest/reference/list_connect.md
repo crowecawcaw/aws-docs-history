@@ -81,6 +81,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Write
 
+- **   AssociateHoursOfOperations  **
+  - **SDK client:** connect
+  - **IAM action:**  [connect:AssociateHoursOfOperations](#list_connect-action-AssociateHoursOfOperations) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   AssociateInstanceStorageConfig  **
   - **SDK client:** connect
   - **IAM action:**  [connect:AssociateInstanceStorageConfig](#list_connect-action-AssociateInstanceStorageConfig) 
@@ -1012,6 +1019,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Write
 
+- **   DisassociateHoursOfOperations  **
+  - **SDK client:** connect
+  - **IAM action:**  [connect:DisassociateHoursOfOperations](#list_connect-action-DisassociateHoursOfOperations) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   DisassociateInstanceStorageConfig  **
   - **SDK client:** connect
   - **IAM action:**  [connect:DisassociateInstanceStorageConfig](#list_connect-action-DisassociateInstanceStorageConfig) 
@@ -1279,6 +1293,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   ListBots  **
   - **SDK client:** connect
   - **IAM action:**  [connect:ListBots](#list_connect-action-ListBots) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListChildHoursOfOperations  **
+  - **SDK client:** connect
+  - **IAM action:**  [connect:ListChildHoursOfOperations](#list_connect-action-ListChildHoursOfOperations) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** List
@@ -2706,6 +2727,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [wildcard-phone-number\*](#list_connect-resource-wildcard-phone-number) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[connect:InstanceId](#list_connect-connect_InstanceId)
   - **Access level:** Write
 
+- **   [AssociateHoursOfOperations](https://docs.aws.amazon.com/connect/latest/APIReference/API_AssociateHoursOfOperations.html)  **
+  - **Description:** Grants permission to associate parent hours of operation with a child hours of operation in an Amazon Connect instance
+  - **Resource types (\*required):** [hours-of-operation\*](#list_connect-resource-hours-of-operation) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[connect:InstanceId](#list_connect-connect_InstanceId)
+  - **Resource types (\*required):** [instance\*](#list_connect-resource-instance) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[connect:InstanceId](#list_connect-connect_InstanceId)
+  - **Access level:** Write
+
 - **   [AssociateInstanceStorageConfig](https://docs.aws.amazon.com/console/connect/amazon-connect-console/grant-instance-permissions)  **
   - **Description:** Grants permission to associate instance storage for an existing Amazon Connect instance
   - **Resource types (\*required):** [instance\*](#list_connect-resource-instance)
@@ -3582,6 +3609,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[connect:InstanceId](#list_connect-connect_InstanceId)
   - **Access level:** Write
 
+- **   [DisassociateHoursOfOperations](https://docs.aws.amazon.com/connect/latest/APIReference/API_DisassociateHoursOfOperations.html)  **
+  - **Description:** Grants permission to disassociate parent hours of operation from a child hours of operation in an Amazon Connect instance
+  - **Resource types (\*required):** [hours-of-operation\*](#list_connect-resource-hours-of-operation) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[connect:InstanceId](#list_connect-connect_InstanceId)
+  - **Resource types (\*required):** [instance\*](#list_connect-resource-instance) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[connect:InstanceId](#list_connect-connect_InstanceId)
+  - **Access level:** Write
+
 - **   [DisassociateInstanceStorageConfig](https://docs.aws.amazon.com/console/connect/amazon-connect-console/grant-instance-permissions)  **
   - **Description:** Grants permission to disassociate instance storage for an existing Amazon Connect instance
   - **Resource types (\*required):** [instance\*](#list_connect-resource-instance)
@@ -3671,7 +3704,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [GetAttachedFile](https://docs.aws.amazon.com/connect/latest/APIReference/API_GetAttachedFile.html)  **
   - **Description:** Grants permission to get an attached file from an Amazon Connect instance
   - **Resource types (\*required):** [attached-file\*](#list_connect-resource-attached-file)
-  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_connect-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_connect-aws_TagKeys)<br />[connect:InstanceId](#list_connect-connect_InstanceId)
+  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_connect-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_connect-aws_TagKeys)<br />[connect:FileUseCaseType](#list_connect-connect_FileUseCaseType)<br />[connect:InstanceId](#list_connect-connect_InstanceId)
   - **Access level:** Read
 
 - **   [GetContactAttributes](https://docs.aws.amazon.com/connect/latest/APIReference/API_GetContactAttributes.html)  **
@@ -3828,6 +3861,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[connect:InstanceId](#list_connect-connect_InstanceId)
   - **Access level:** List
 
+- **   [ListChildHoursOfOperations](https://docs.aws.amazon.com/connect/latest/APIReference/API_ListChildHoursOfOperations.html)  **
+  - **Description:** Grants permission to list the child hours of operation of a parent hours of operation in an Amazon Connect instance
+  - **Resource types (\*required):** [hours-of-operation\*](#list_connect-resource-hours-of-operation) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[connect:InstanceId](#list_connect-connect_InstanceId)
+  - **Resource types (\*required):** [instance\*](#list_connect-resource-instance) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[connect:InstanceId](#list_connect-connect_InstanceId)
+  - **Access level:** List
+
 - **   [ListContactEvaluations](https://docs.aws.amazon.com/connect/latest/APIReference/API_ListContactEvaluations.html)  **
   - **Description:** Grants permission to list contact evaluations in the specified Amazon Connect instance
   - **Resource types (\*required):** [instance\*](#list_connect-resource-instance)
@@ -3867,7 +3906,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [ListContactReferences](https://docs.aws.amazon.com/connect/latest/APIReference/API_ListContactReferences.html)  **
   - **Description:** Grants permission to list references associated with a contact in an Amazon Connect instance
   - **Resource types (\*required):** [contact\*](#list_connect-resource-contact)
-  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[connect:Channel](#list_connect-connect_Channel)<br />[connect:ContactAssociationId](#list_connect-connect_ContactAssociationId)<br />[connect:InstanceId](#list_connect-connect_InstanceId)<br />[connect:UserArn](#list_connect-connect_UserArn)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[connect:Channel](#list_connect-connect_Channel)<br />[connect:ContactAssociationId](#list_connect-connect_ContactAssociationId)<br />[connect:InstanceId](#list_connect-connect_InstanceId)<br />[connect:ReferenceType](#list_connect-connect_ReferenceType)<br />[connect:UserArn](#list_connect-connect_UserArn)
   - **Access level:** List
 
 - **   [ListDataTableAttributes](https://docs.aws.amazon.com/connect/latest/APIReference/API_ListDataTableAttributes.html)  **
@@ -4429,8 +4468,8 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [SearchWorkspaceAssociations](https://docs.aws.amazon.com/connect/latest/APIReference/API_SearchWorkspaceAssociations.html)  **
   - **Description:** Grants permission to search workspace associations in an Amazon Connect instance
-  - **Resource types (\*required):** [workspace\*](#list_connect-resource-workspace)
-  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[connect:InstanceId](#list_connect-connect_InstanceId)
+  - **Resource types (\*required):** [instance\*](#list_connect-resource-instance)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[connect:InstanceId](#list_connect-connect_InstanceId)<br />[connect:SearchTag/${TagKey}](#list_connect-connect_SearchTag___TagKey_)
   - **Access level:** Read
 
 - **   [SearchWorkspaces](https://docs.aws.amazon.com/connect/latest/APIReference/API_SearchWorkspaces.html)  **
@@ -4447,8 +4486,8 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [SendOutboundEmail](https://docs.aws.amazon.com/connect/latest/APIReference/API_SendOutboundEmail.html)  **
   - **Description:** Grants permission to send outbound email using the Amazon Connect API
-  - **Resource types (\*required):** [instance\*](#list_connect-resource-instance)
-  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[connect:InstanceId](#list_connect-connect_InstanceId)
+  - **Resource types (\*required):** 
+  - **Condition keys:** [connect:InstanceId](#list_connect-connect_InstanceId)
   - **Access level:** Write
 
 - **   [StartAttachedFileUpload](https://docs.aws.amazon.com/connect/latest/APIReference/API_StartAttachedFileUpload.html)  **
@@ -5204,6 +5243,7 @@ Amazon Connect defines the following condition keys that can be used in the `Con
 |   [connect:ContactAssociationId](https://docs.aws.amazon.com/connect/latest/adminguide/security_iam_service-with-iam.html)  | Filters access by ContactAssociationId | String | 
 |   [connect:ContactInitiationMethod](https://docs.aws.amazon.com/connect/latest/adminguide/security_iam_service-with-iam.html)  | Filters access by restricting access to create contacts based on the initiation method of the contact | String | 
 |   [connect:ExpressionValue](https://docs.aws.amazon.com/connect/latest/adminguide/security_iam_service-with-iam.html)  | Filters access by restricting data table operations based on expression type | String | 
+|   [connect:FileUseCaseType](https://docs.aws.amazon.com/connect/latest/adminguide/security_iam_service-with-iam.html)  | Filters access by file use case types | ArrayOfString | 
 |   [connect:FlowType](https://docs.aws.amazon.com/connect/latest/adminguide/security_iam_service-with-iam.html)  | Filters access by Flow type | ArrayOfString | 
 |   [connect:InstanceId](https://docs.aws.amazon.com/connect/latest/adminguide/security_iam_service-with-iam.html)  | Filters access by restricting federation into specified Amazon Connect instances | String | 
 |   [connect:ListRealtimeContactAnalysisSegmentsByOutputType](https://docs.aws.amazon.com/connect/latest/adminguide/security_iam_service-with-iam.html)  | Filters access by restricting the listed segments using the output type of the Amazon Connect Contact Lens real-time segment | String | 
@@ -5211,6 +5251,7 @@ Amazon Connect defines the following condition keys that can be used in the `Con
 |   [connect:MonitorCapabilities](https://docs.aws.amazon.com/connect/latest/adminguide/security_iam_service-with-iam.html)  | Filters access by restricting the monitor capabilities of the user in the request | ArrayOfString | 
 |   [connect:PreferredUserArn](https://docs.aws.amazon.com/connect/latest/adminguide/security_iam_service-with-iam.html)  | Filters access by PreferredUserArn | ARN | 
 |   [connect:PrimaryAttribute/${PrimaryAttribute}](https://docs.aws.amazon.com/connect/latest/adminguide/security_iam_service-with-iam.html)  | Filters access by restricting which primary attributes the user can manage | String | 
+|   [connect:ReferenceType](https://docs.aws.amazon.com/connect/latest/adminguide/security_iam_service-with-iam.html)  | Filters access by contact reference types | ArrayOfString | 
 |   [connect:SearchContactsByContactAnalysis](https://docs.aws.amazon.com/connect/latest/adminguide/security_iam_service-with-iam.html)  | Filters access by restricting searches using analysis outputs from Amazon Connect Contact Lens | ArrayOfString | 
 |   [connect:SearchTag/${TagKey}](https://docs.aws.amazon.com/connect/latest/adminguide/security_iam_service-with-iam.html)  | Filters access by TagFilter condition passed in the search request | String | 
 |   [connect:StorageResourceType](https://docs.aws.amazon.com/connect/latest/adminguide/security_iam_service-with-iam.html)  | Filters access by restricting the storage resource type of the Amazon Connect instance storage configuration | String | 

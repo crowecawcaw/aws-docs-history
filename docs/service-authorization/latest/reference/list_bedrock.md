@@ -432,10 +432,8 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   GetProjectDataRetentionStorage  **
   - **SDK client:** bedrock
-  - **IAM action:**  [bedrock:GetProjectDataRetentionStorage](#list_bedrock-action-GetProjectDataRetentionStorage) 
-  - **Condition key:** 
-  - **Possible value(s):** 
-  - **Access level:** Read
+  - **IAM action:**  [bedrock:CallWithBearerToken](#list_bedrock-action-CallWithBearerToken)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
+  - **IAM action:**  [bedrock:GetProjectDataRetentionStorage](#list_bedrock-action-GetProjectDataRetentionStorage)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
 
 - **   GetPromptRouter  **
   - **SDK client:** bedrock

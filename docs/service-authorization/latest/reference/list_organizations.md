@@ -350,6 +350,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Write
 
+- **   ResendOneTimePasscode  **
+  - **IAM action:**  [organizations:ResendOneTimePasscode](#list_organizations-action-ResendOneTimePasscode) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   TagResource  **
   - **IAM action:**  [organizations:TagResource](#list_organizations-action-TagResource) 
   - **Condition key:** 
@@ -746,6 +752,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to remove the specified account from the organization
   - **Resource types (\*required):** [account\*](#list_organizations-resource-account)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_organizations-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [ResendOneTimePasscode](https://docs.aws.amazon.com/organizations/latest/APIReference/API_ResendOneTimePasscode.html)  **
+  - **Description:** Grants permission to resend the one-time passcode
+  - **Resource types (\*required):** [handshake](#list_organizations-resource-handshake)
+  - **Condition keys:**  
   - **Access level:** Write
 
 - **   [TagResource](https://docs.aws.amazon.com/organizations/latest/APIReference/API_TagResource.html)  **

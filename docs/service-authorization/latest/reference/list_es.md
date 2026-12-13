@@ -336,10 +336,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Access level:** Write
 
 - **   [AddTags](https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_AddTags.html)  **
-  - **Description:** Grants permission to attach resource tags to an OpenSearch Service domain, data source, or application
-  - **Resource types (\*required):** [application\*](#list_es-resource-application) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_es-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_es-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_es-aws_TagKeys)
-  - **Resource types (\*required):** [datasource\*](#list_es-resource-datasource) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_es-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_es-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_es-aws_TagKeys)
-  - **Resource types (\*required):** [domain\*](#list_es-resource-domain) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_es-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_es-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_es-aws_TagKeys)
+  - **Description:** Grants permission to attach resource tags to an OpenSearch Service domain, data source, application, ingestion job, or ingestion stream
+  - **Resource types (\*required):** [application](#list_es-resource-application) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_es-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_es-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_es-aws_TagKeys)
+  - **Resource types (\*required):** [datasource](#list_es-resource-datasource) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_es-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_es-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_es-aws_TagKeys)
+  - **Resource types (\*required):** [domain](#list_es-resource-domain) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_es-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_es-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_es-aws_TagKeys)
+  - **Resource types (\*required):** [ingestion-job](#list_es-resource-ingestion-job) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_es-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_es-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_es-aws_TagKeys)
+  - **Resource types (\*required):** [ingestion-stream](#list_es-resource-ingestion-stream) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_es-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_es-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_es-aws_TagKeys)
   - **Access level:** Tagging, Write
 
 - **   [AssociatePackage](https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_AssociatePackage.html)  **
@@ -375,6 +377,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [CancelElasticsearchServiceSoftwareUpdate](https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_CancelServiceSoftwareUpdate.html)  **
   - **Description:** Grants permission to cancel a service software update of a domain. This permission is deprecated. Use CancelServiceSoftwareUpdate instead
   - **Resource types (\*required):** [domain\*](#list_es-resource-domain)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_es-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [CancelIngestionJob](https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_CancelIngestionJob.html)  **
+  - **Description:** Grants permission to cancel an ingestion job on an OpenSearch Service domain
+  - **Resource types (\*required):** [ingestion-job\*](#list_es-resource-ingestion-job)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_es-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
@@ -418,6 +426,18 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to create index for the OpenSearch Service domain
   - **Resource types (\*required):** [domain\*](#list_es-resource-domain)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_es-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [CreateIngestionJob](https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_CreateIngestionJob.html)  **
+  - **Description:** Grants permission to create an ingestion job on an OpenSearch Service domain
+  - **Resource types (\*required):** [domain\*](#list_es-resource-domain)
+  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_es-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_es-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_es-aws_TagKeys)
+  - **Access level:** Write
+
+- **   [CreateIngestionStream](https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_CreateIngestionStream.html)  **
+  - **Description:** Grants permission to create an ingestion stream on an OpenSearch Service domain
+  - **Resource types (\*required):** [domain\*](#list_es-resource-domain)
+  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_es-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_es-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_es-aws_TagKeys)
   - **Access level:** Write
 
 - **   [CreateOutboundConnection](https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_CreateOutboundConnection.html)  **
@@ -501,6 +521,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [DeleteIndex](https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_DeleteIndex.html)  **
   - **Description:** Grants permission to delete Index for the OpenSearch Service domain
   - **Resource types (\*required):** [domain\*](#list_es-resource-domain)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_es-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [DeleteIngestionStream](https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_DeleteIngestionStream.html)  **
+  - **Description:** Grants permission to delete an ingestion stream on an OpenSearch Service domain
+  - **Resource types (\*required):** [ingestion-stream\*](#list_es-resource-ingestion-stream)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_es-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
@@ -810,6 +836,18 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_es-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
+- **   [GetIngestionJob](https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_GetIngestionJob.html)  **
+  - **Description:** Grants permission to retrieve an ingestion job on an OpenSearch Service domain
+  - **Resource types (\*required):** [ingestion-job\*](#list_es-resource-ingestion-job)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_es-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
+
+- **   [GetIngestionStream](https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_GetIngestionStream.html)  **
+  - **Description:** Grants permission to retrieve an ingestion stream on an OpenSearch Service domain
+  - **Resource types (\*required):** [ingestion-stream\*](#list_es-resource-ingestion-stream)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_es-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
+
 - **   [GetMigration](https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_GetMigration.html)  **
   - **Description:** Grants permission to get the status and progress of a migration job for an OpenSearch Application
   - **Resource types (\*required):** [application\*](#list_es-resource-application)
@@ -900,6 +938,18 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:**  
   - **Access level:** List
 
+- **   [ListIngestionJobs](https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_ListIngestionJobs.html)  **
+  - **Description:** Grants permission to list the ingestion jobs on an OpenSearch Service domain
+  - **Resource types (\*required):** [domain\*](#list_es-resource-domain)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_es-aws_ResourceTag___TagKey_)
+  - **Access level:** List
+
+- **   [ListIngestionStreams](https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_ListIngestionStreams.html)  **
+  - **Description:** Grants permission to list the ingestion streams on an OpenSearch Service domain
+  - **Resource types (\*required):** [domain\*](#list_es-resource-domain)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_es-aws_ResourceTag___TagKey_)
+  - **Access level:** List
+
 - **   [ListInsights](https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_ListInsights.html)  **
   - **Description:** Grants permission to list insights for OpenSearch Service domains in the account
   - **Resource types (\*required):** [domain](#list_es-resource-domain)
@@ -931,10 +981,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Access level:** List
 
 - **   [ListTags](https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_ListTags.html)  **
-  - **Description:** Grants permission to display all resource tags for an OpenSearch Service domain, data source, or application
-  - **Resource types (\*required):** [application\*](#list_es-resource-application) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_es-aws_ResourceTag___TagKey_)
-  - **Resource types (\*required):** [datasource\*](#list_es-resource-datasource) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_es-aws_ResourceTag___TagKey_)
-  - **Resource types (\*required):** [domain\*](#list_es-resource-domain) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_es-aws_ResourceTag___TagKey_)
+  - **Description:** Grants permission to display all resource tags for an OpenSearch Service domain, data source, application, ingestion job, or ingestion stream
+  - **Resource types (\*required):** [application](#list_es-resource-application) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_es-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [datasource](#list_es-resource-datasource) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_es-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [domain](#list_es-resource-domain) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_es-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [ingestion-job](#list_es-resource-ingestion-job) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_es-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [ingestion-stream](#list_es-resource-ingestion-stream) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_es-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
 - **   [ListVersions](https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_ListVersions.html)  **
@@ -1004,10 +1056,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Access level:** Write
 
 - **   [RemoveTags](https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_RemoveTags.html)  **
-  - **Description:** Grants permission to remove resource tags from an OpenSearch Service domain, data source, or application
-  - **Resource types (\*required):** [application\*](#list_es-resource-application) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_es-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_es-aws_TagKeys)
-  - **Resource types (\*required):** [datasource\*](#list_es-resource-datasource) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_es-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_es-aws_TagKeys)
-  - **Resource types (\*required):** [domain\*](#list_es-resource-domain) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_es-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_es-aws_TagKeys)
+  - **Description:** Grants permission to remove resource tags from an OpenSearch Service domain, data source, application, ingestion job, or ingestion stream
+  - **Resource types (\*required):** [application](#list_es-resource-application) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_es-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_es-aws_TagKeys)
+  - **Resource types (\*required):** [datasource](#list_es-resource-datasource) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_es-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_es-aws_TagKeys)
+  - **Resource types (\*required):** [domain](#list_es-resource-domain) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_es-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_es-aws_TagKeys)
+  - **Resource types (\*required):** [ingestion-job](#list_es-resource-ingestion-job) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_es-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_es-aws_TagKeys)
+  - **Resource types (\*required):** [ingestion-stream](#list_es-resource-ingestion-stream) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_es-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_es-aws_TagKeys)
   - **Access level:** Tagging, Write
 
 - **   [RevokeVpcEndpointAccess](https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_RevokeVpcEndpointAccess.html)  **
@@ -1151,6 +1205,8 @@ The following resource types are defined by this service and can be used in the 
 |  [datasource](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/datasource.html)  | arn:${Partition}:opensearch:${Region}:${Account}:datasource/${DataSourceName} | [aws:ResourceTag/${TagKey}](#list_es-aws_ResourceTag___TagKey_) | 
 |  [domain](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/ac.html)  | arn:${Partition}:es:${Region}:${Account}:domain/${DomainName} | [aws:ResourceTag/${TagKey}](#list_es-aws_ResourceTag___TagKey_) | 
 |  [es\_role](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/slr.html)  | arn:${Partition}:iam::${Account}:role/aws-service-role/es.amazonaws.com/AWSServiceRoleForAmazonOpenSearchService | [aws:ResourceTag/${TagKey}](#list_es-aws_ResourceTag___TagKey_) | 
+|  [ingestion-job](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/intelligent-ingestion.html)  | arn:${Partition}:es:${Region}:${Account}:domain/${DomainName}/ingestion-job/${IngestionJobId} | [aws:ResourceTag/${TagKey}](#list_es-aws_ResourceTag___TagKey_) | 
+|  [ingestion-stream](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/intelligent-ingestion.html)  | arn:${Partition}:es:${Region}:${Account}:domain/${DomainName}/ingestion-stream/${IngestionStreamId} | [aws:ResourceTag/${TagKey}](#list_es-aws_ResourceTag___TagKey_) | 
 |  [opensearchservice\_role](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/slr.html)  | arn:${Partition}:iam::${Account}:role/aws-service-role/opensearchservice.amazonaws.com/AWSServiceRoleForAmazonOpenSearchService | [aws:ResourceTag/${TagKey}](#list_es-aws_ResourceTag___TagKey_) | 
 
 ## Condition keys for Amazon OpenSearch Service

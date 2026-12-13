@@ -11,9 +11,26 @@ References:
 + View the [programmatic service authorization reference](https://servicereference.us-east-1.amazonaws.com/v1/startups/startups.json) for this service.
 
 **Topics**
++ [API operations defined by AWS Startups](#list_startups-operations)
 + [Actions defined by AWS Startups](#list_startups-actions-as-permissions)
 + [Resource types defined by AWS Startups](#list_startups-resources-for-iam-policies)
 + [Condition keys for AWS Startups](#list_startups-policy-keys)
+
+## API operations defined by AWS Startups
+<a name="list_startups-operations"></a>
+
+The following table maps API operations to the IAM actions they authorize. Only condition keys that have static values for the given API and action are listed; for the full set of condition keys supported by each action, see the [Actions table](#list_startups-actions-as-permissions).
+
+
+
+
+- **   GetSpendSummary  **
+  - **IAM action:**  [startups:GetSpendSummary](#list_startups-action-GetSpendSummary) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+
 
 ## Actions defined by AWS Startups
 <a name="list_startups-actions-as-permissions"></a>

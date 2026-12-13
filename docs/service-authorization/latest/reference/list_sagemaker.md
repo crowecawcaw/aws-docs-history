@@ -325,6 +325,11 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [sagemaker:CreateLabelingJob](#list_sagemaker-action-CreateLabelingJob)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** sagemaker.amazonaws.com / **Access level:** Write
 
+- **   CreateLeaderboard  **
+  - **SDK client:** sagemaker
+  - **IAM action:**  [sagemaker:AddTags](#list_sagemaker-action-AddTags)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+  - **IAM action:**  [sagemaker:CreateLeaderboard](#list_sagemaker-action-CreateLeaderboard)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+
 - **   CreateMlflowApp  **
   - **SDK client:** sagemaker
   - **IAM action:**  [sagemaker:AddTags](#list_sagemaker-action-AddTags)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
@@ -2862,6 +2867,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   UpdateTrainingJob  **
   - **SDK client:** sagemaker
   - **IAM action:**  [sagemaker:UpdateTrainingJob](#list_sagemaker-action-UpdateTrainingJob) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   UpdateTrainingPlan  **
+  - **SDK client:** sagemaker
+  - **IAM action:**  [sagemaker:UpdateTrainingPlan](#list_sagemaker-action-UpdateTrainingPlan) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
@@ -6197,6 +6209,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to update a training job
   - **Resource types (\*required):** [training-job\*](#list_sagemaker-resource-training-job)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:EnableRemoteDebug](#list_sagemaker-sagemaker_EnableRemoteDebug)<br />[sagemaker:InstanceTypes](#list_sagemaker-sagemaker_InstanceTypes)<br />[sagemaker:KeepAlivePeriod](#list_sagemaker-sagemaker_KeepAlivePeriod)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [UpdateTrainingPlan](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html)  **
+  - **Description:** Grants permission to update an existing training plan
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
   - **Access level:** Write
 
 - **   [UpdateTrial](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrial.html)  **

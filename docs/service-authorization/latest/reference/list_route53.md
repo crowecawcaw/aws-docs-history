@@ -13,6 +13,7 @@ References:
 **Topics**
 + [API operations defined by Amazon Route 53](#list_route53-operations)
 + [Actions defined by Amazon Route 53](#list_route53-actions-as-permissions)
++ [Permission-only actions for Amazon Route 53](#list_route53-permission-only-actions)
 + [Resource types defined by Amazon Route 53](#list_route53-resources-for-iam-policies)
 + [Condition keys for Amazon Route 53](#list_route53-policy-keys)
 
@@ -581,12 +582,6 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [route53:VPCs](#list_route53-route53_VPCs)
   - **Access level:** Write
 
-- **   [CreateIpGuardrailPolicy](https://docs.aws.amazon.com/Route53/latest/APIReference/API_CreateIpGuardrailPolicy.html)  **
-  - **Description:** Grants permission to create an IP guardrail policy
-  - **Resource types (\*required):** 
-  - **Condition keys:**  
-  - **Access level:** Write
-
 - **   [CreateKeySigningKey](https://docs.aws.amazon.com/Route53/latest/APIReference/API_CreateKeySigningKey.html)  **
   - **Description:** Grants permission to create a new key-signing key associated with a hosted zone
   - **Resource types (\*required):** [hostedzone\*](#list_route53-resource-hostedzone)
@@ -662,12 +657,6 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [DeleteHostedZone](https://docs.aws.amazon.com/Route53/latest/APIReference/API_DeleteHostedZone.html)  **
   - **Description:** Grants permission to delete a hosted zone
   - **Resource types (\*required):** [hostedzone\*](#list_route53-resource-hostedzone)
-  - **Condition keys:**  
-  - **Access level:** Write
-
-- **   [DeleteIpGuardrailPolicy](https://docs.aws.amazon.com/Route53/latest/APIReference/API_DeleteIpGuardrailPolicy.html)  **
-  - **Description:** Grants permission to delete an IP guardrail policy
-  - **Resource types (\*required):** 
   - **Condition keys:**  
   - **Access level:** Write
 
@@ -815,12 +804,6 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:**  
   - **Access level:** Read
 
-- **   [GetIpGuardrailPolicy](https://docs.aws.amazon.com/Route53/latest/APIReference/API_GetIpGuardrailPolicy.html)  **
-  - **Description:** Grants permission to get information about an IP guardrail policy
-  - **Resource types (\*required):** 
-  - **Condition keys:**  
-  - **Access level:** Read
-
 - **   [GetQueryLoggingConfig](https://docs.aws.amazon.com/Route53/latest/APIReference/API_GetQueryLoggingConfig.html)  **
   - **Description:** Grants permission to get information about a specified configuration for DNS query logging
   - **Resource types (\*required):** [queryloggingconfig\*](#list_route53-resource-queryloggingconfig)
@@ -921,12 +904,6 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to get a list of all the private hosted zones that a specified VPC is associated with
   - **Resource types (\*required):** 
   - **Condition keys:** [route53:VPCs](#list_route53-route53_VPCs)
-  - **Access level:** List
-
-- **   [ListIpGuardrailPolicies](https://docs.aws.amazon.com/Route53/latest/APIReference/API_ListIpGuardrailPolicies.html)  **
-  - **Description:** Grants permission to list the IP guardrail policies in an organization
-  - **Resource types (\*required):** 
-  - **Condition keys:**  
   - **Access level:** List
 
 - **   [ListQueryLoggingConfigs](https://docs.aws.amazon.com/Route53/latest/APIReference/API_ListQueryLoggingConfigs.html)  **
@@ -1033,12 +1010,6 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:**  
   - **Access level:** Write
 
-- **   [UpdateIpGuardrailPolicy](https://docs.aws.amazon.com/Route53/latest/APIReference/API_UpdateIpGuardrailPolicy.html)  **
-  - **Description:** Grants permission to update the rules of an IP guardrail policy
-  - **Resource types (\*required):** 
-  - **Condition keys:**  
-  - **Access level:** Write
-
 - **   [UpdateTrafficPolicyComment](https://docs.aws.amazon.com/Route53/latest/APIReference/API_UpdateTrafficPolicyComment.html)  **
   - **Description:** Grants permission to update the comment for a specified traffic policy version
   - **Resource types (\*required):** [trafficpolicy\*](#list_route53-resource-trafficpolicy)
@@ -1052,6 +1023,21 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Access level:** Write
 
 
+
+## Permission-only actions for Amazon Route 53
+<a name="list_route53-permission-only-actions"></a>
+
+The following actions are defined by Amazon Route 53 but are not directly invocable through any API operation. They can only be used in IAM policy statements to grant or deny permissions.
+
+
+
+| Actions | Description | Resource types (\*required) | Condition keys | Access level | 
+| --- | --- | --- | --- | --- | 
+|   [CreateIpGuardrailPolicy](https://docs.aws.amazon.com/vpc/latest/ipam/iam-ipam-managed-pol.html#iam-ipam-managed-pol-AWSIPAMServiceRolePolicy)  | Grants permission to create an IP guardrail policy |  |   | Write | 
+|   [DeleteIpGuardrailPolicy](https://docs.aws.amazon.com/vpc/latest/ipam/iam-ipam-managed-pol.html#iam-ipam-managed-pol-AWSIPAMServiceRolePolicy)  | Grants permission to delete an IP guardrail policy |  |   | Write | 
+|   [GetIpGuardrailPolicy](https://docs.aws.amazon.com/vpc/latest/ipam/iam-ipam-managed-pol.html#iam-ipam-managed-pol-AWSIPAMServiceRolePolicy)  | Grants permission to get information about an IP guardrail policy |  |   | Read | 
+|   [ListIpGuardrailPolicies](https://docs.aws.amazon.com/vpc/latest/ipam/iam-ipam-managed-pol.html#iam-ipam-managed-pol-AWSIPAMServiceRolePolicy)  | Grants permission to list the IP guardrail policies in an organization |  |   | List | 
+|   [UpdateIpGuardrailPolicy](https://docs.aws.amazon.com/vpc/latest/ipam/iam-ipam-managed-pol.html#iam-ipam-managed-pol-AWSIPAMServiceRolePolicy)  | Grants permission to update the rules of an IP guardrail policy |  |   | Write | 
 
 ## Resource types defined by Amazon Route 53
 <a name="list_route53-resources-for-iam-policies"></a>
@@ -1071,7 +1057,6 @@ The following resource types are defined by this service and can be used in the 
 |  [queryloggingconfig](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/query-logs.html)  | arn:${Partition}:route53:::queryloggingconfig/${Id} |   | 
 |  [trafficpolicy](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/traffic-policies.html)  | arn:${Partition}:route53:::trafficpolicy/${Id} |   | 
 |  [trafficpolicyinstance](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/traffic-policy-records.html)  | arn:${Partition}:route53:::trafficpolicyinstance/${Id} |   | 
-|  [vpc](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Subnets.html)  | arn:${Partition}:ec2:${Region}:${Account}:vpc/${VpcId} |   | 
 
 ## Condition keys for Amazon Route 53
 <a name="list_route53-policy-keys"></a>

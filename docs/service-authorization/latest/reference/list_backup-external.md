@@ -184,6 +184,10 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Tagging, Write
 
+- **   UpdateAppliance  **
+  - **IAM action:**  [backup-external:UpdateAppliance](#list_backup-external-action-UpdateAppliance)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** backup-external.amazonaws.com / **Access level:** Write
+
 - **   UpdateResourceProvider  **
   - **IAM action:**  [backup-external:TagResource](#list_backup-external-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
   - **IAM action:**  [backup-external:UpdateResourceProvider](#list_backup-external-action-UpdateResourceProvider)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write

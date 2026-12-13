@@ -4038,6 +4038,12 @@ The following actions are defined by AWS Glue but are not directly invocable thr
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_glue-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
+- **   [SendMetadata](https://docs.aws.amazon.com/context/latest/userguide/glue-data-catalog-source.html)  **
+  - **Description:** Grants permission to send Data Catalog metadata to AWS Context
+  - **Resource types (\*required):** [rootcatalog\*](#list_glue-resource-rootcatalog)
+  - **Condition keys:**  
+  - **Access level:** Write
+
 - **   [UseMLTransforms](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-machine-learning-api.html)  **
   - **Description:** Grants permission to use an ML Transform from within a Glue ETL Script
   - **Resource types (\*required):** [mlTransform\*](#list_glue-resource-mlTransform)

@@ -23,6 +23,18 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 
 
+- **   [CancelExportJob](https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#cancelexportjob)  **
+  - **Description:** Grants permission to cancel an export job
+  - **Resource types (\*required):** [database\*](#list_neptunedata-resource-database)
+  - **Condition keys:**  
+  - **Access level:** Write
+
+- **   [CancelIndexRebuild](https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#cancelindexrebuild)  **
+  - **Description:** Grants permission to cancel an index rebuild
+  - **Resource types (\*required):** [database\*](#list_neptunedata-resource-database)
+  - **Condition keys:**  
+  - **Access level:** Write
+
 - **   [CancelLoaderJob](https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#cancelloaderjob)  **
   - **Description:** Grants permission to cancel a loader job
   - **Resource types (\*required):** [database\*](#list_neptunedata-resource-database)
@@ -83,8 +95,20 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:**  
   - **Access level:** Read
 
+- **   [GetExportJobStatus](https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#getexportjobstatus)  **
+  - **Description:** Grants permission to check the status of an export job
+  - **Resource types (\*required):** [database\*](#list_neptunedata-resource-database)
+  - **Condition keys:**  
+  - **Access level:** Read
+
 - **   [GetGraphSummary](https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#getgraphsummary)  **
   - **Description:** Grants permission to get the graph summary from the database
+  - **Resource types (\*required):** [database\*](#list_neptunedata-resource-database)
+  - **Condition keys:**  
+  - **Access level:** Read
+
+- **   [GetIndexRebuildStatus](https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#getindexrebuildstatus)  **
+  - **Description:** Grants permission to check the status of an index rebuild
   - **Resource types (\*required):** [database\*](#list_neptunedata-resource-database)
   - **Condition keys:**  
   - **Access level:** Read
@@ -131,11 +155,29 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:**  
   - **Access level:** Read
 
+- **   [GetStorageInfo](https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#getstorageinfo)  **
+  - **Description:** Grants permission to get a breakdown of storage usage
+  - **Resource types (\*required):** [database\*](#list_neptunedata-resource-database)
+  - **Condition keys:**  
+  - **Access level:** Read
+
 - **   [GetStreamRecords](https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#getstreamrecords)  **
   - **Description:** Grants permission to fetch stream records from Neptune
   - **Resource types (\*required):** [database\*](#list_neptunedata-resource-database)
   - **Condition keys:** [neptune-db:QueryLanguage](#list_neptunedata-neptune-db_QueryLanguage)
   - **Access level:** Read
+
+- **   [ListExportJobs](https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#listexportjobs)  **
+  - **Description:** Grants permission to list all the export jobs
+  - **Resource types (\*required):** [database\*](#list_neptunedata-resource-database)
+  - **Condition keys:**  
+  - **Access level:** List
+
+- **   [ListIndexRebuilds](https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#listindexrebuilds)  **
+  - **Description:** Grants permission to list all the index rebuilds
+  - **Resource types (\*required):** [database\*](#list_neptunedata-resource-database)
+  - **Condition keys:**  
+  - **Access level:** List
 
 - **   [ListLoaderJobs](https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#listloaderjobs)  **
   - **Description:** Grants permission to list all the loader jobs
@@ -181,6 +223,18 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [ResetDatabase](https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#resetdatabase)  **
   - **Description:** Grants permission to get the token needed for reset and resets the Neptune database
+  - **Resource types (\*required):** [database\*](#list_neptunedata-resource-database)
+  - **Condition keys:**  
+  - **Access level:** Write
+
+- **   [StartExportJob](https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#startexportjob)  **
+  - **Description:** Grants permission to start an export job
+  - **Resource types (\*required):** [database\*](#list_neptunedata-resource-database)
+  - **Condition keys:**  
+  - **Access level:** Write
+
+- **   [StartIndexRebuild](https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#startindexrebuild)  **
+  - **Description:** Grants permission to start an index rebuild
   - **Resource types (\*required):** [database\*](#list_neptunedata-resource-database)
   - **Condition keys:**  
   - **Access level:** Write

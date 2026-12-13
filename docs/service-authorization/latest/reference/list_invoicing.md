@@ -51,6 +51,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Write
 
+- **   GetEinvoiceDocument  **
+  - **IAM action:**  [invoicing:GetEinvoiceDocument](#list_invoicing-action-GetEinvoiceDocument) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
 - **   GetInvoicePDF  **
   - **IAM action:**  [invoicing:GetInvoicePDF](#list_invoicing-action-GetInvoicePDF)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
   - **IAM action:**  [aws-portal:ViewBilling](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html#user-permissions)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
@@ -182,6 +188,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** 
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_invoicing-aws_ResourceTag___TagKey_)
   - **Access level:** Write
+
+- **   [GetEinvoiceDocument](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_invoicing_GetEinvoiceDocument.html)  **
+  - **Description:** Grants permission to get an e-invoice document in a standard e-invoicing format
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** Read
 
 - **   [GetInvoicePDF](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_invoicing_GetInvoicePDF.html)  **
   - **Description:** Grants permission to get downloadable Invoice document pre-signed URL with supplemental documents

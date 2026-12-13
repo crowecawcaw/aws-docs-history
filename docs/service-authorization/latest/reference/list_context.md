@@ -62,8 +62,11 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Access level:** Write
 
 - **   CreateAgentContext  **
+  - **IAM action:**  [context:AssociateCurationPolicy](#list_context-action-AssociateCurationPolicy)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [context:CreateAgentContext](#list_context-action-CreateAgentContext)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [context:PassConnection](#list_context-action-PassConnection)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [context:TagResource](#list_context-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+  - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** context.amazonaws.com / **Access level:** Write
 
 - **   CreateChangeSet  **
   - **IAM action:**  [context:CreateChangeSet](#list_context-action-CreateChangeSet) 
@@ -74,6 +77,7 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   CreateConnection  **
   - **IAM action:**  [context:CreateConnection](#list_context-action-CreateConnection)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [context:TagResource](#list_context-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+  - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** bedrock.amazonaws.com, context.amazonaws.com, glue.amazonaws.com / **Access level:** Write
 
 - **   CreateCurationPolicy  **
   - **IAM action:**  [context:CreateCurationPolicy](#list_context-action-CreateCurationPolicy)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
@@ -304,10 +308,9 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Access level:** Tagging, Write
 
 - **   UpdateAgentContext  **
-  - **IAM action:**  [context:UpdateAgentContext](#list_context-action-UpdateAgentContext) 
-  - **Condition key:** 
-  - **Possible value(s):** 
-  - **Access level:** Write
+  - **IAM action:**  [context:PassConnection](#list_context-action-PassConnection)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [context:UpdateAgentContext](#list_context-action-UpdateAgentContext)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** context.amazonaws.com / **Access level:** Write
 
 - **   UpdateChangeSet  **
   - **IAM action:**  [context:UpdateChangeSet](#list_context-action-UpdateChangeSet) 
@@ -316,10 +319,8 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Access level:** Write
 
 - **   UpdateConnection  **
-  - **IAM action:**  [context:UpdateConnection](#list_context-action-UpdateConnection) 
-  - **Condition key:** 
-  - **Possible value(s):** 
-  - **Access level:** Write
+  - **IAM action:**  [context:UpdateConnection](#list_context-action-UpdateConnection)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** bedrock.amazonaws.com, context.amazonaws.com, glue.amazonaws.com / **Access level:** Write
 
 - **   UpdateCurationPolicy  **
   - **IAM action:**  [context:UpdateCurationPolicy](#list_context-action-UpdateCurationPolicy) 

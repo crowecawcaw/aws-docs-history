@@ -166,6 +166,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Read
 
+- **   GetMergeCasesStatus  **
+  - **IAM action:**  [cases:GetMergeCasesStatus](#list_connectcases-action-GetMergeCasesStatus) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
 - **   GetTemplate  **
   - **IAM action:**  [cases:GetTemplate](#list_connectcases-action-GetTemplate) 
   - **Condition key:** 
@@ -243,6 +249,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Read
+
+- **   StartMergeCases  **
+  - **IAM action:**  [cases:StartMergeCases](#list_connectcases-action-StartMergeCases) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
 
 - **   TagResource  **
   - **IAM action:**  [cases:TagResource](#list_connectcases-action-TagResource) 
@@ -332,6 +344,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to create a case rule in the case domain
   - **Resource types (\*required):** [CaseRule\*](#list_connectcases-resource-CaseRule) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [Domain\*](#list_connectcases-resource-Domain) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [Field](#list_connectcases-resource-Field) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [CreateDomain](https://docs.aws.amazon.com/cases/latest/APIReference/API_CreateDomain.html)  **
@@ -349,20 +362,24 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [CreateLayout](https://docs.aws.amazon.com/cases/latest/APIReference/API_CreateLayout.html)  **
   - **Description:** Grants permission to create a layout in the case domain
   - **Resource types (\*required):** [Domain\*](#list_connectcases-resource-Domain) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [Field](#list_connectcases-resource-Field) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [Layout\*](#list_connectcases-resource-Layout) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [CreateRelatedItem](https://docs.aws.amazon.com/cases/latest/APIReference/API_CreateRelatedItem.html)  **
   - **Description:** Grants permission to create a related item associated to a case in the case domain
-  - **Resource types (\*required):** [Case\*](#list_connectcases-resource-Case) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)<br />[connect:UserArn](#list_connectcases-connect_UserArn)
-  - **Resource types (\*required):** [Domain\*](#list_connectcases-resource-Domain) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)<br />[connect:UserArn](#list_connectcases-connect_UserArn)
-  - **Resource types (\*required):** [RelatedItem\*](#list_connectcases-resource-RelatedItem) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)<br />[cases:CreatedBy](#list_connectcases-cases_CreatedBy)<br />[cases:RelatedItemType](#list_connectcases-cases_RelatedItemType)<br />[connect:UserArn](#list_connectcases-connect_UserArn)
+  - **Resource types (\*required):** [Case\*](#list_connectcases-resource-Case) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)<br />[cases:IsBatchAction](#list_connectcases-cases_IsBatchAction)<br />[connect:UserArn](#list_connectcases-connect_UserArn)
+  - **Resource types (\*required):** [Domain\*](#list_connectcases-resource-Domain) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)<br />[cases:IsBatchAction](#list_connectcases-cases_IsBatchAction)<br />[connect:UserArn](#list_connectcases-connect_UserArn)
+  - **Resource types (\*required):** [Field](#list_connectcases-resource-Field) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)<br />[cases:IsBatchAction](#list_connectcases-cases_IsBatchAction)<br />[connect:UserArn](#list_connectcases-connect_UserArn)
+  - **Resource types (\*required):** [RelatedItem\*](#list_connectcases-resource-RelatedItem) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)<br />[cases:CreatedBy](#list_connectcases-cases_CreatedBy)<br />[cases:IsBatchAction](#list_connectcases-cases_IsBatchAction)<br />[cases:RelatedItemType](#list_connectcases-cases_RelatedItemType)<br />[connect:UserArn](#list_connectcases-connect_UserArn)
   - **Access level:** Write
 
 - **   [CreateTemplate](https://docs.aws.amazon.com/cases/latest/APIReference/API_CreateTemplate.html)  **
   - **Description:** Grants permission to create a template in the case domain
+  - **Resource types (\*required):** [CaseRule](#list_connectcases-resource-CaseRule) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [Domain\*](#list_connectcases-resource-Domain) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)
-  - **Resource types (\*required):** [Layout\*](#list_connectcases-resource-Layout) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [Field](#list_connectcases-resource-Field) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [Layout](#list_connectcases-resource-Layout) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [Template\*](#list_connectcases-resource-Template) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
@@ -423,7 +440,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Access level:** Read
 
 - **   [GetCaseEventConfiguration](https://docs.aws.amazon.com/cases/latest/APIReference/API_GetCaseEventConfiguration.html)  **
-  - **Description:** Grants permission to retrieve information about the case event configuraton in the case domain
+  - **Description:** Grants permission to retrieve information about the case event configuration in the case domain
   - **Resource types (\*required):** [Domain\*](#list_connectcases-resource-Domain)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)
   - **Access level:** Read
@@ -438,6 +455,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to retrieve information about the layout in the case domain
   - **Resource types (\*required):** [Domain\*](#list_connectcases-resource-Domain) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [Layout\*](#list_connectcases-resource-Layout) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
+
+- **   [GetMergeCasesStatus](https://docs.aws.amazon.com/cases/latest/APIReference/API_GetMergeCasesStatus.html)  **
+  - **Description:** Grants permission to get the merge status of a case in the case domain
+  - **Resource types (\*required):** [Case\*](#list_connectcases-resource-Case) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [Domain\*](#list_connectcases-resource-Domain) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
 - **   [GetTemplate](https://docs.aws.amazon.com/cases/latest/APIReference/API_GetTemplate.html)  **
@@ -459,7 +482,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Access level:** List
 
 - **   [ListDomains](https://docs.aws.amazon.com/cases/latest/APIReference/API_ListDomains.html)  **
-  - **Description:** Grants permission to list all domains in the aws account
+  - **Description:** Grants permission to list all domains in the AWS account
   - **Resource types (\*required):** 
   - **Condition keys:**  
   - **Access level:** List
@@ -496,8 +519,8 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [PutCaseEventConfiguration](https://docs.aws.amazon.com/cases/latest/APIReference/API_PutCaseEventConfiguration.html)  **
   - **Description:** Grants permission to insert or update the case event configuration in the case domain
-  - **Resource types (\*required):** [Domain\*](#list_connectcases-resource-Domain)
-  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [Domain\*](#list_connectcases-resource-Domain) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [Field](#list_connectcases-resource-Field) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [SearchAllRelatedItems](https://docs.aws.amazon.com/cases/latest/APIReference/API_SearchAllRelatedItems.html)  **
@@ -508,8 +531,8 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [SearchCases](https://docs.aws.amazon.com/cases/latest/APIReference/API_SearchCases.html)  **
   - **Description:** Grants permission to search for cases in the case domain
-  - **Resource types (\*required):** [Domain\*](#list_connectcases-resource-Domain)
-  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [Domain\*](#list_connectcases-resource-Domain) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)<br />[cases:SearchTag/${TagKey}](#list_connectcases-cases_SearchTag___TagKey_)
+  - **Resource types (\*required):** [Field](#list_connectcases-resource-Field) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)<br />[cases:SearchTag/${TagKey}](#list_connectcases-cases_SearchTag___TagKey_)
   - **Access level:** Read
 
 - **   [SearchRelatedItems](https://docs.aws.amazon.com/cases/latest/APIReference/API_SearchRelatedItems.html)  **
@@ -517,6 +540,13 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [Case\*](#list_connectcases-resource-Case) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [Domain\*](#list_connectcases-resource-Domain) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)
   - **Access level:** Read
+
+- **   [StartMergeCases](https://docs.aws.amazon.com/cases/latest/APIReference/API_StartMergeCases.html)  **
+  - **Description:** Grants permission to merge cases in the case domain
+  - **Resource types (\*required):** [Case\*](#list_connectcases-resource-Case) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)<br />[connect:UserArn](#list_connectcases-connect_UserArn)
+  - **Resource types (\*required):** [Domain\*](#list_connectcases-resource-Domain) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)<br />[connect:UserArn](#list_connectcases-connect_UserArn)
+  - **Resource types (\*required):** [RelatedItem\*](#list_connectcases-resource-RelatedItem) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)<br />[cases:CreatedBy](#list_connectcases-cases_CreatedBy)<br />[cases:RelatedItemType](#list_connectcases-cases_RelatedItemType)<br />[connect:UserArn](#list_connectcases-connect_UserArn)
+  - **Access level:** Write
 
 - **   [TagResource](https://docs.aws.amazon.com/cases/latest/APIReference/API_TagResource.html)  **
   - **Description:** Grants permission to add the specified tags to the specified resource
@@ -542,15 +572,16 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [UpdateCase](https://docs.aws.amazon.com/cases/latest/APIReference/API_UpdateCase.html)  **
   - **Description:** Grants permission to update the field values on the case in the case domain
-  - **Resource types (\*required):** [Case\*](#list_connectcases-resource-Case) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)<br />[connect:UserArn](#list_connectcases-connect_UserArn)
-  - **Resource types (\*required):** [Domain\*](#list_connectcases-resource-Domain) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)<br />[connect:UserArn](#list_connectcases-connect_UserArn)
-  - **Resource types (\*required):** [Field\*](#list_connectcases-resource-Field) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)<br />[connect:UserArn](#list_connectcases-connect_UserArn)
+  - **Resource types (\*required):** [Case\*](#list_connectcases-resource-Case) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)<br />[cases:IsBatchAction](#list_connectcases-cases_IsBatchAction)<br />[connect:UserArn](#list_connectcases-connect_UserArn)
+  - **Resource types (\*required):** [Domain\*](#list_connectcases-resource-Domain) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)<br />[cases:IsBatchAction](#list_connectcases-cases_IsBatchAction)<br />[connect:UserArn](#list_connectcases-connect_UserArn)
+  - **Resource types (\*required):** [Field\*](#list_connectcases-resource-Field) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)<br />[cases:IsBatchAction](#list_connectcases-cases_IsBatchAction)<br />[connect:UserArn](#list_connectcases-connect_UserArn)
   - **Access level:** Write
 
 - **   [UpdateCaseRule](https://docs.aws.amazon.com/cases/latest/APIReference/API_UpdateCaseRule.html)  **
   - **Description:** Grants permission to update the case rule in the case domain
   - **Resource types (\*required):** [CaseRule\*](#list_connectcases-resource-CaseRule) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [Domain\*](#list_connectcases-resource-Domain) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [Field](#list_connectcases-resource-Field) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [UpdateField](https://docs.aws.amazon.com/cases/latest/APIReference/API_UpdateField.html)  **
@@ -562,6 +593,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [UpdateLayout](https://docs.aws.amazon.com/cases/latest/APIReference/API_UpdateLayout.html)  **
   - **Description:** Grants permission to update the layout in the case domain
   - **Resource types (\*required):** [Domain\*](#list_connectcases-resource-Domain) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [Field](#list_connectcases-resource-Field) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [Layout\*](#list_connectcases-resource-Layout) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
@@ -569,12 +601,16 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to update a related item associated to a case in the case domain
   - **Resource types (\*required):** [Case\*](#list_connectcases-resource-Case) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [Domain\*](#list_connectcases-resource-Domain) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [Field](#list_connectcases-resource-Field) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [RelatedItem\*](#list_connectcases-resource-RelatedItem) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)<br />[cases:CreatedBy](#list_connectcases-cases_CreatedBy)<br />[cases:RelatedItemType](#list_connectcases-cases_RelatedItemType)
   - **Access level:** Write
 
 - **   [UpdateTemplate](https://docs.aws.amazon.com/cases/latest/APIReference/API_UpdateTemplate.html)  **
   - **Description:** Grants permission to update the template in the case domain
+  - **Resource types (\*required):** [CaseRule](#list_connectcases-resource-CaseRule) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [Domain\*](#list_connectcases-resource-Domain) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [Field](#list_connectcases-resource-Field) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [Layout](#list_connectcases-resource-Layout) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [Template\*](#list_connectcases-resource-Template) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connectcases-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
@@ -609,6 +645,8 @@ Amazon Connect Cases defines the following condition keys that can be used in th
 |   [aws:RequestTag/${TagKey}](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-requesttag)  | Filters access by tags that are passed in the request | String | 
 |   [aws:ResourceTag/${TagKey}](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-resourcetag)  | Filters access by tags associated with the resource | String | 
 |   [aws:TagKeys](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-tagkeys)  | Filters access by tag keys that are passed in the request | ArrayOfString | 
-|   [cases:CreatedBy](https://docs.aws.amazon.com/connect/latest/adminguide/security_iam_service-with-iam.html)  | Filters access by who created the the resource (user ARN or custom entity) | String | 
+|   [cases:CreatedBy](https://docs.aws.amazon.com/connect/latest/adminguide/security_iam_service-with-iam.html)  | Filters access by who created the resource (user ARN or custom entity) | String | 
+|   [cases:IsBatchAction](https://docs.aws.amazon.com/connect/latest/adminguide/security_iam_service-with-iam.html)  | Filters access by whether the action is a batch operation | Bool | 
 |   [cases:RelatedItemType](https://docs.aws.amazon.com/connect/latest/adminguide/security_iam_service-with-iam.html)  | Filters access by the type of related item. Possible values: Contact, Comment, File, Sla, ConnectCase, Custom | String | 
+|   [cases:SearchTag/${TagKey}](https://docs.aws.amazon.com/connect/latest/adminguide/security_iam_service-with-iam.html)  | Filters access by the tag key-value pairs in the search filter of the request | String | 
 |   [connect:UserArn](https://docs.aws.amazon.com/connect/latest/APIReference/API_User.html)  | Filters access by connect's UserArn | ARN | 

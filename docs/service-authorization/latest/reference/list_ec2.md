@@ -59,6 +59,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Write
 
+- **   AcceptTransitGatewaySseConnectAttachment  **
+  - **IAM action:**  [ec2:AcceptTransitGatewaySseConnectAttachment](#list_ec2-action-AcceptTransitGatewaySseConnectAttachment) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   AcceptTransitGatewayVpcAttachment  **
   - **IAM action:**  [ec2:AcceptTransitGatewayVpcAttachment](#list_ec2-action-AcceptTransitGatewayVpcAttachment) 
   - **Condition key:** 
@@ -792,10 +798,8 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [ec2:CreateTransitGatewayMulticastDomain](#list_ec2-action-CreateTransitGatewayMulticastDomain)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
 
 - **   CreateTransitGatewayNetworkFunctionAttachment  **
-  - **IAM action:**  [ec2:CreateTags](#list_ec2-action-CreateTags) 
-  - **Condition key:** 
-  - **Possible value(s):** 
-  - **Access level:** Tagging, Write
+  - **IAM action:**  [ec2:CreateTags](#list_ec2-action-CreateTags)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+  - **IAM action:**  [ec2:CreateTransitGatewayNetworkFunctionAttachment](#list_ec2-action-CreateTransitGatewayNetworkFunctionAttachment)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
 
 - **   CreateTransitGatewayPeeringAttachment  **
   - **IAM action:**  [ec2:CreateTags](#list_ec2-action-CreateTags)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
@@ -1367,6 +1371,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   DeleteTransitGatewayMulticastDomain  **
   - **IAM action:**  [ec2:DeleteTransitGatewayMulticastDomain](#list_ec2-action-DeleteTransitGatewayMulticastDomain) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteTransitGatewayNetworkFunctionAttachment  **
+  - **IAM action:**  [ec2:DeleteTransitGatewayNetworkFunctionAttachment](#list_ec2-action-DeleteTransitGatewayNetworkFunctionAttachment) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
@@ -2511,6 +2521,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** List
 
+- **   DescribeTransitGatewayNetworkFunctionAttachments  **
+  - **IAM action:**  [ec2:DescribeTransitGatewayNetworkFunctionAttachments](#list_ec2-action-DescribeTransitGatewayNetworkFunctionAttachments) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
 - **   DescribeTransitGatewayPeeringAttachments  **
   - **IAM action:**  [ec2:DescribeTransitGatewayPeeringAttachments](#list_ec2-action-DescribeTransitGatewayPeeringAttachments) 
   - **Condition key:** 
@@ -3180,6 +3196,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Read
+
+- **   FailoverVolumes  **
+  - **IAM action:**  [ec2:FailoverVolumes](#list_ec2-action-FailoverVolumes) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
 
 - **   GetActiveVpnTunnelStatus  **
   - **IAM action:**  [ec2:GetActiveVpnTunnelStatus](#list_ec2-action-GetActiveVpnTunnelStatus) 
@@ -4063,6 +4085,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Write
 
+- **   ModifyTransitGatewayNetworkFunctionAttachment  **
+  - **IAM action:**  [ec2:ModifyTransitGatewayNetworkFunctionAttachment](#list_ec2-action-ModifyTransitGatewayNetworkFunctionAttachment) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   ModifyTransitGatewayPolicyTableEntry  **
   - **IAM action:**  [ec2:ModifyTransitGatewayPolicyTableEntry](#list_ec2-action-ModifyTransitGatewayPolicyTableEntry) 
   - **Condition key:** 
@@ -4347,6 +4375,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   RejectTransitGatewayPeeringAttachment  **
   - **IAM action:**  [ec2:RejectTransitGatewayPeeringAttachment](#list_ec2-action-RejectTransitGatewayPeeringAttachment) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   RejectTransitGatewaySseConnectAttachment  **
+  - **IAM action:**  [ec2:RejectTransitGatewaySseConnectAttachment](#list_ec2-action-RejectTransitGatewaySseConnectAttachment) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
@@ -4736,6 +4770,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [AcceptTransitGatewayPeeringAttachment](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_AcceptTransitGatewayPeeringAttachment.html)  **
   - **Description:** Grants permission to accept a transit gateway peering attachment request
+  - **Resource types (\*required):** [transit-gateway-attachment\*](#list_ec2-resource-transit-gateway-attachment)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_ec2-aws_ResourceTag___TagKey_)<br />[ec2:Region](#list_ec2-ec2_Region)<br />[ec2:ResourceTag/${TagKey}](#list_ec2-ec2_ResourceTag___TagKey_)<br />[ec2:transitGatewayAttachmentId](#list_ec2-ec2_transitGatewayAttachmentId)
+  - **Access level:** Write
+
+- **   [AcceptTransitGatewaySseConnectAttachment](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_AcceptTransitGatewaySseConnectAttachment.html)  **
+  - **Description:** Grants permission to accept a transit gateway SSE Connect attachment request
   - **Resource types (\*required):** [transit-gateway-attachment\*](#list_ec2-resource-transit-gateway-attachment)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_ec2-aws_ResourceTag___TagKey_)<br />[ec2:Region](#list_ec2-ec2_Region)<br />[ec2:ResourceTag/${TagKey}](#list_ec2-ec2_ResourceTag___TagKey_)<br />[ec2:transitGatewayAttachmentId](#list_ec2-ec2_transitGatewayAttachmentId)
   - **Access level:** Write
@@ -5143,8 +5183,8 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [CreateCapacityReservationFleet](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateCapacityReservationFleet.html)  **
   - **Description:** Grants permission to create a Capacity Reservation Fleet
-  - **Resource types (\*required):** [capacity-reservation-fleet\*](#list_ec2-resource-capacity-reservation-fleet)
-  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_ec2-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_ec2-aws_TagKeys)<br />[ec2:Region](#list_ec2-ec2_Region)
+  - **Resource types (\*required):** [capacity-reservation](#list_ec2-resource-capacity-reservation) / **Condition keys:** [ec2:InstanceType](#list_ec2-ec2_InstanceType)<br />[ec2:Region](#list_ec2-ec2_Region)
+  - **Resource types (\*required):** [capacity-reservation-fleet\*](#list_ec2-resource-capacity-reservation-fleet) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_ec2-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_ec2-aws_TagKeys)<br />[ec2:Region](#list_ec2-ec2_Region)
   - **Access level:** Write
 
 - **   [CreateCarrierGateway](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateCarrierGateway.html)  **
@@ -5766,6 +5806,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [transit-gateway-multicast-domain\*](#list_ec2-resource-transit-gateway-multicast-domain) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_ec2-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_ec2-aws_TagKeys)<br />[ec2:Region](#list_ec2-ec2_Region)<br />[ec2:transitGatewayMulticastDomainId](#list_ec2-ec2_transitGatewayMulticastDomainId)
   - **Access level:** Write
 
+- **   [CreateTransitGatewayNetworkFunctionAttachment](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateTransitGatewayNetworkFunctionAttachment.html)  **
+  - **Description:** Grants permission to create a network function attachment that connects a transit gateway to a Gateway Load Balancer endpoint service
+  - **Resource types (\*required):** [transit-gateway\*](#list_ec2-resource-transit-gateway) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_ec2-aws_ResourceTag___TagKey_)<br />[ec2:Region](#list_ec2-ec2_Region)<br />[ec2:ResourceTag/${TagKey}](#list_ec2-ec2_ResourceTag___TagKey_)<br />[ec2:transitGatewayId](#list_ec2-ec2_transitGatewayId)
+  - **Resource types (\*required):** [transit-gateway-attachment\*](#list_ec2-resource-transit-gateway-attachment) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_ec2-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_ec2-aws_TagKeys)<br />[ec2:Region](#list_ec2-ec2_Region)<br />[ec2:transitGatewayAttachmentId](#list_ec2-ec2_transitGatewayAttachmentId)
+  - **Access level:** Write
+
 - **   [CreateTransitGatewayPeeringAttachment](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateTransitGatewayPeeringAttachment.html)  **
   - **Description:** Grants permission to request a transit gateway peering attachment between a requester and accepter transit gateway
   - **Resource types (\*required):** [transit-gateway\*](#list_ec2-resource-transit-gateway) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_ec2-aws_ResourceTag___TagKey_)<br />[ec2:Region](#list_ec2-ec2_Region)<br />[ec2:ResourceTag/${TagKey}](#list_ec2-ec2_ResourceTag___TagKey_)<br />[ec2:transitGatewayId](#list_ec2-ec2_transitGatewayId)
@@ -5889,7 +5935,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [CreateVpcEndpointServiceConfiguration](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateVpcEndpointServiceConfiguration.html)  **
   - **Description:** Grants permission to create a VPC endpoint service configuration to which service consumers (AWS accounts, IAM users, and IAM roles) can connect
   - **Resource types (\*required):** [vpc-endpoint-service\*](#list_ec2-resource-vpc-endpoint-service)
-  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_ec2-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_ec2-aws_TagKeys)<br />[ec2:Region](#list_ec2-ec2_Region)<br />[ec2:VpceMultiRegion](#list_ec2-ec2_VpceMultiRegion)<br />[ec2:VpceServicePrivateDnsName](#list_ec2-ec2_VpceServicePrivateDnsName)<br />[ec2:VpceServiceRegion](#list_ec2-ec2_VpceServiceRegion)
+  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_ec2-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_ec2-aws_TagKeys)<br />[ec2:Region](#list_ec2-ec2_Region)<br />[ec2:VpceMultiRegion](#list_ec2-ec2_VpceMultiRegion)<br />[ec2:VpceServicePrivateDnsName](#list_ec2-ec2_VpceServicePrivateDnsName)<br />[ec2:VpceSupportedRegion](#list_ec2-ec2_VpceSupportedRegion)
   - **Access level:** Write
 
 - **   [CreateVpcPeeringConnection](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateVpcPeeringConnection.html)  **
@@ -6472,6 +6518,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to delete a transit gateway multicast domain
   - **Resource types (\*required):** [transit-gateway-multicast-domain\*](#list_ec2-resource-transit-gateway-multicast-domain)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_ec2-aws_ResourceTag___TagKey_)<br />[ec2:Region](#list_ec2-ec2_Region)<br />[ec2:ResourceTag/${TagKey}](#list_ec2-ec2_ResourceTag___TagKey_)<br />[ec2:transitGatewayMulticastDomainId](#list_ec2-ec2_transitGatewayMulticastDomainId)
+  - **Access level:** Write
+
+- **   [DeleteTransitGatewayNetworkFunctionAttachment](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DeleteTransitGatewayNetworkFunctionAttachment.html)  **
+  - **Description:** Grants permission to delete a transit gateway network function attachment
+  - **Resource types (\*required):** [transit-gateway-attachment\*](#list_ec2-resource-transit-gateway-attachment)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_ec2-aws_ResourceTag___TagKey_)<br />[ec2:Region](#list_ec2-ec2_Region)<br />[ec2:ResourceTag/${TagKey}](#list_ec2-ec2_ResourceTag___TagKey_)<br />[ec2:transitGatewayAttachmentId](#list_ec2-ec2_transitGatewayAttachmentId)
   - **Access level:** Write
 
 - **   [DeleteTransitGatewayPeeringAttachment](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DeleteTransitGatewayPeeringAttachment.html)  **
@@ -7620,6 +7672,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [ec2:Region](#list_ec2-ec2_Region)
   - **Access level:** List
 
+- **   [DescribeTransitGatewayNetworkFunctionAttachments](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeTransitGatewayNetworkFunctionAttachments.html)  **
+  - **Description:** Grants permission to describe one or more transit gateway network function attachments
+  - **Resource types (\*required):** 
+  - **Condition keys:** [ec2:Region](#list_ec2-ec2_Region)
+  - **Access level:** List
+
 - **   [DescribeTransitGatewayPeeringAttachments](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeTransitGatewayPeeringAttachments.html)  **
   - **Description:** Grants permission to describe one or more transit gateway peering attachments
   - **Resource types (\*required):** 
@@ -8299,6 +8357,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [verified-access-instance\*](#list_ec2-resource-verified-access-instance)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_ec2-aws_ResourceTag___TagKey_)<br />[ec2:Region](#list_ec2-ec2_Region)<br />[ec2:ResourceTag/${TagKey}](#list_ec2-ec2_ResourceTag___TagKey_)
   - **Access level:** Read
+
+- **   [FailoverVolumes](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_FailoverVolumes.html)  **
+  - **Description:** Grants permission to fail over a Multi-AZ volume, or all Multi-AZ volumes attached to an instance, to their standby Availability Zone
+  - **Resource types (\*required):** [instance](#list_ec2-resource-instance) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_ec2-aws_ResourceTag___TagKey_)<br />[ec2:AvailabilityZone](#list_ec2-ec2_AvailabilityZone)<br />[ec2:AvailabilityZoneId](#list_ec2-ec2_AvailabilityZoneId)<br />[ec2:CpuOptionsAmdSevSnp](#list_ec2-ec2_CpuOptionsAmdSevSnp)<br />[ec2:EbsOptimized](#list_ec2-ec2_EbsOptimized)<br />[ec2:InstanceAutoRecovery](#list_ec2-ec2_InstanceAutoRecovery)<br />[ec2:InstanceBandwidthWeighting](#list_ec2-ec2_InstanceBandwidthWeighting)<br />[ec2:InstanceID](#list_ec2-ec2_InstanceID)<br />[ec2:InstanceMarketType](#list_ec2-ec2_InstanceMarketType)<br />[ec2:InstanceMetadataTags](#list_ec2-ec2_InstanceMetadataTags)<br />[ec2:InstanceProfile](#list_ec2-ec2_InstanceProfile)<br />[ec2:InstanceType](#list_ec2-ec2_InstanceType)<br />[ec2:ManagedResourceOperator](#list_ec2-ec2_ManagedResourceOperator)<br />[ec2:MetadataHttpEndpoint](#list_ec2-ec2_MetadataHttpEndpoint)<br />[ec2:MetadataHttpPutResponseHopLimit](#list_ec2-ec2_MetadataHttpPutResponseHopLimit)<br />[ec2:MetadataHttpTokens](#list_ec2-ec2_MetadataHttpTokens)<br />[ec2:PlacementGroup](#list_ec2-ec2_PlacementGroup)<br />[ec2:ProductCode](#list_ec2-ec2_ProductCode)<br />[ec2:Region](#list_ec2-ec2_Region)<br />[ec2:ResourceTag/${TagKey}](#list_ec2-ec2_ResourceTag___TagKey_)<br />[ec2:RootDeviceType](#list_ec2-ec2_RootDeviceType)<br />[ec2:Tenancy](#list_ec2-ec2_Tenancy)
+  - **Resource types (\*required):** [volume\*](#list_ec2-resource-volume) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_ec2-aws_ResourceTag___TagKey_)<br />[ec2:AvailabilityZone](#list_ec2-ec2_AvailabilityZone)<br />[ec2:AvailabilityZoneId](#list_ec2-ec2_AvailabilityZoneId)<br />[ec2:Encrypted](#list_ec2-ec2_Encrypted)<br />[ec2:ManagedResourceOperator](#list_ec2-ec2_ManagedResourceOperator)<br />[ec2:ParentSnapshot](#list_ec2-ec2_ParentSnapshot)<br />[ec2:ParentVolume](#list_ec2-ec2_ParentVolume)<br />[ec2:Region](#list_ec2-ec2_Region)<br />[ec2:ResourceTag/${TagKey}](#list_ec2-ec2_ResourceTag___TagKey_)<br />[ec2:VolumeID](#list_ec2-ec2_VolumeID)<br />[ec2:VolumeInitializationRate](#list_ec2-ec2_VolumeInitializationRate)<br />[ec2:VolumeIops](#list_ec2-ec2_VolumeIops)<br />[ec2:VolumeSize](#list_ec2-ec2_VolumeSize)<br />[ec2:VolumeThroughput](#list_ec2-ec2_VolumeThroughput)<br />[ec2:VolumeType](#list_ec2-ec2_VolumeType)
+  - **Access level:** Write
 
 - **   [GetActiveVpnTunnelStatus](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetActiveVpnTunnelStatus.html)  **
   - **Description:** Grants permission to retrieve the current security parameters for an active VPN tunnel
@@ -9205,6 +9269,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [transit-gateway-metering-policy\*](#list_ec2-resource-transit-gateway-metering-policy) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_ec2-aws_ResourceTag___TagKey_)<br />[ec2:Attribute/${AttributeName}](#list_ec2-ec2_Attribute___AttributeName_)<br />[ec2:Region](#list_ec2-ec2_Region)<br />[ec2:ResourceTag/${TagKey}](#list_ec2-ec2_ResourceTag___TagKey_)<br />[ec2:transitGatewayMeteringPolicyId](#list_ec2-ec2_transitGatewayMeteringPolicyId)
   - **Access level:** Write
 
+- **   [ModifyTransitGatewayNetworkFunctionAttachment](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ModifyTransitGatewayNetworkFunctionAttachment.html)  **
+  - **Description:** Grants permission to add Availability Zones to or remove Availability Zones from a transit gateway network function attachment
+  - **Resource types (\*required):** [transit-gateway-attachment\*](#list_ec2-resource-transit-gateway-attachment)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_ec2-aws_ResourceTag___TagKey_)<br />[ec2:Attribute](#list_ec2-ec2_Attribute)<br />[ec2:Attribute/${AttributeName}](#list_ec2-ec2_Attribute___AttributeName_)<br />[ec2:Region](#list_ec2-ec2_Region)<br />[ec2:ResourceTag/${TagKey}](#list_ec2-ec2_ResourceTag___TagKey_)<br />[ec2:transitGatewayAttachmentId](#list_ec2-ec2_transitGatewayAttachmentId)
+  - **Access level:** Write
+
 - **   [ModifyTransitGatewayPolicyTableEntry](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ModifyTransitGatewayPolicyTableEntry.html)  **
   - **Description:** Grants permission to modify a transit gateway policy table entry
   - **Resource types (\*required):** [transit-gateway-policy-table\*](#list_ec2-resource-transit-gateway-policy-table) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_ec2-aws_ResourceTag___TagKey_)<br />[ec2:Region](#list_ec2-ec2_Region)<br />[ec2:ResourceTag/${TagKey}](#list_ec2-ec2_ResourceTag___TagKey_)<br />[ec2:transitGatewayPolicyTableId](#list_ec2-ec2_transitGatewayPolicyTableId)
@@ -9509,6 +9579,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_ec2-aws_ResourceTag___TagKey_)<br />[ec2:Region](#list_ec2-ec2_Region)<br />[ec2:ResourceTag/${TagKey}](#list_ec2-ec2_ResourceTag___TagKey_)<br />[ec2:transitGatewayAttachmentId](#list_ec2-ec2_transitGatewayAttachmentId)
   - **Access level:** Write
 
+- **   [RejectTransitGatewaySseConnectAttachment](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RejectTransitGatewaySseConnectAttachment.html)  **
+  - **Description:** Grants permission to reject a transit gateway SSE Connect attachment request
+  - **Resource types (\*required):** [transit-gateway-attachment\*](#list_ec2-resource-transit-gateway-attachment)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_ec2-aws_ResourceTag___TagKey_)<br />[ec2:Region](#list_ec2-ec2_Region)<br />[ec2:ResourceTag/${TagKey}](#list_ec2-ec2_ResourceTag___TagKey_)<br />[ec2:transitGatewayAttachmentId](#list_ec2-ec2_transitGatewayAttachmentId)
+  - **Access level:** Write
+
 - **   [RejectTransitGatewayVpcAttachment](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RejectTransitGatewayVpcAttachment.html)  **
   - **Description:** Grants permission to reject a request to attach a VPC to a transit gateway
   - **Resource types (\*required):** [transit-gateway-attachment\*](#list_ec2-resource-transit-gateway-attachment)
@@ -9636,7 +9712,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [ResetAddressAttribute](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ResetAddressAttribute.html)  **
   - **Description:** Grants permission to reset the attribute of the specified IP address
   - **Resource types (\*required):** [elastic-ip\*](#list_ec2-resource-elastic-ip)
-  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_ec2-aws_ResourceTag___TagKey_)<br />[ec2:AllocationId](#list_ec2-ec2_AllocationId)<br />[ec2:Attribute](#list_ec2-ec2_Attribute)<br />[ec2:Attribute/${AttributeName}](#list_ec2-ec2_Attribute___AttributeName_)<br />[ec2:Domain](#list_ec2-ec2_Domain)<br />[ec2:PublicIpAddress](#list_ec2-ec2_PublicIpAddress)<br />[ec2:Region](#list_ec2-ec2_Region)<br />[ec2:ResourceTag/${TagKey}](#list_ec2-ec2_ResourceTag___TagKey_)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_ec2-aws_ResourceTag___TagKey_)<br />[ec2:AllocationId](#list_ec2-ec2_AllocationId)<br />[ec2:Attribute](#list_ec2-ec2_Attribute)<br />[ec2:Domain](#list_ec2-ec2_Domain)<br />[ec2:PublicIpAddress](#list_ec2-ec2_PublicIpAddress)<br />[ec2:Region](#list_ec2-ec2_Region)<br />[ec2:ResourceTag/${TagKey}](#list_ec2-ec2_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [ResetEbsDefaultKmsKeyId](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ResetEbsDefaultKmsKeyId.html)  **
@@ -9648,13 +9724,13 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [ResetFpgaImageAttribute](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ResetFpgaImageAttribute.html)  **
   - **Description:** Grants permission to reset an attribute of an Amazon FPGA Image (AFI) to its default value
   - **Resource types (\*required):** [fpga-image\*](#list_ec2-resource-fpga-image)
-  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_ec2-aws_ResourceTag___TagKey_)<br />[ec2:Attribute](#list_ec2-ec2_Attribute)<br />[ec2:Attribute/${AttributeName}](#list_ec2-ec2_Attribute___AttributeName_)<br />[ec2:Owner](#list_ec2-ec2_Owner)<br />[ec2:Public](#list_ec2-ec2_Public)<br />[ec2:Region](#list_ec2-ec2_Region)<br />[ec2:ResourceTag/${TagKey}](#list_ec2-ec2_ResourceTag___TagKey_)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_ec2-aws_ResourceTag___TagKey_)<br />[ec2:Attribute](#list_ec2-ec2_Attribute)<br />[ec2:Owner](#list_ec2-ec2_Owner)<br />[ec2:Public](#list_ec2-ec2_Public)<br />[ec2:Region](#list_ec2-ec2_Region)<br />[ec2:ResourceTag/${TagKey}](#list_ec2-ec2_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [ResetImageAttribute](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ResetImageAttribute.html)  **
   - **Description:** Grants permission to reset an attribute of an Amazon Machine Image (AMI) to its default value
   - **Resource types (\*required):** [image\*](#list_ec2-resource-image)
-  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_ec2-aws_ResourceTag___TagKey_)<br />[ec2:Attribute](#list_ec2-ec2_Attribute)<br />[ec2:Attribute/${AttributeName}](#list_ec2-ec2_Attribute___AttributeName_)<br />[ec2:ImageID](#list_ec2-ec2_ImageID)<br />[ec2:ImageType](#list_ec2-ec2_ImageType)<br />[ec2:ImageWatermarkKeys](#list_ec2-ec2_ImageWatermarkKeys)<br />[ec2:Owner](#list_ec2-ec2_Owner)<br />[ec2:Public](#list_ec2-ec2_Public)<br />[ec2:Region](#list_ec2-ec2_Region)<br />[ec2:ResourceTag/${TagKey}](#list_ec2-ec2_ResourceTag___TagKey_)<br />[ec2:RootDeviceType](#list_ec2-ec2_RootDeviceType)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_ec2-aws_ResourceTag___TagKey_)<br />[ec2:Attribute](#list_ec2-ec2_Attribute)<br />[ec2:ImageID](#list_ec2-ec2_ImageID)<br />[ec2:ImageType](#list_ec2-ec2_ImageType)<br />[ec2:ImageWatermarkKeys](#list_ec2-ec2_ImageWatermarkKeys)<br />[ec2:Owner](#list_ec2-ec2_Owner)<br />[ec2:Public](#list_ec2-ec2_Public)<br />[ec2:Region](#list_ec2-ec2_Region)<br />[ec2:ResourceTag/${TagKey}](#list_ec2-ec2_ResourceTag___TagKey_)<br />[ec2:RootDeviceType](#list_ec2-ec2_RootDeviceType)
   - **Access level:** Write
 
 - **   [ResetInstanceAttribute](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ResetInstanceAttribute.html)  **
@@ -9672,7 +9748,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [ResetSnapshotAttribute](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ResetSnapshotAttribute.html)  **
   - **Description:** Grants permission to reset permission settings for a snapshot
   - **Resource types (\*required):** [snapshot\*](#list_ec2-resource-snapshot)
-  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_ec2-aws_ResourceTag___TagKey_)<br />[ec2:Attribute](#list_ec2-ec2_Attribute)<br />[ec2:Attribute/${AttributeName}](#list_ec2-ec2_Attribute___AttributeName_)<br />[ec2:Owner](#list_ec2-ec2_Owner)<br />[ec2:ParentVolume](#list_ec2-ec2_ParentVolume)<br />[ec2:Region](#list_ec2-ec2_Region)<br />[ec2:ResourceTag/${TagKey}](#list_ec2-ec2_ResourceTag___TagKey_)<br />[ec2:SnapshotID](#list_ec2-ec2_SnapshotID)<br />[ec2:SnapshotTime](#list_ec2-ec2_SnapshotTime)<br />[ec2:VolumeSize](#list_ec2-ec2_VolumeSize)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_ec2-aws_ResourceTag___TagKey_)<br />[ec2:Attribute](#list_ec2-ec2_Attribute)<br />[ec2:Owner](#list_ec2-ec2_Owner)<br />[ec2:ParentVolume](#list_ec2-ec2_ParentVolume)<br />[ec2:Region](#list_ec2-ec2_Region)<br />[ec2:ResourceTag/${TagKey}](#list_ec2-ec2_ResourceTag___TagKey_)<br />[ec2:SnapshotID](#list_ec2-ec2_SnapshotID)<br />[ec2:SnapshotTime](#list_ec2-ec2_SnapshotTime)<br />[ec2:VolumeSize](#list_ec2-ec2_VolumeSize)
   - **Access level:** Permissions management, Write
 
 - **   [RestoreAddressToClassic](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RestoreAddressToClassic.html)  **
@@ -10207,8 +10283,8 @@ Amazon EC2 defines the following condition keys that can be used in the `Conditi
 |   [ec2:Add/userId](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-policies-for-amazon-ec2.html#amazon-ec2-keys)  | Filters access by the account id being added to a snapshot | String | 
 |   [ec2:AllocationId](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-policies-for-amazon-ec2.html#amazon-ec2-keys)  | Filters access by the allocation ID of the Elastic IP address | String | 
 |   [ec2:AssociatePublicIpAddress](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-policies-for-amazon-ec2.html#amazon-ec2-keys)  | Filters access by whether the user wants to associate a public IP address with the instance | Bool | 
-|   [ec2:Attribute](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-policies-for-amazon-ec2.html#attribute-key)  | Filters access by an attribute of a resource | String | 
-|   [ec2:Attribute/${AttributeName}](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-policies-for-amazon-ec2.html#attribute-key)  | Filters access by an attribute being set on a resource | String | 
+|   [ec2:Attribute](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-policies-for-amazon-ec2.html#attribute-key)  | Filters access by an attribute of a resource, this condition key is only present when updating a single attribute | String | 
+|   [ec2:Attribute/${AttributeName}](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-policies-for-amazon-ec2.html#attribute-key)  | Filters access by an attribute being set on a resource. This condition key only supports primitive top-level fields | String | 
 |   [ec2:AuthenticationType](https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-authentication-access-control.html)  | Filters access by the authentication type for the VPN tunnel endpoints | String | 
 |   [ec2:AuthorizedService](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-policies-for-amazon-ec2.html#amazon-ec2-keys)  | Filters access by the AWS service that has permission to use a resource | String | 
 |   [ec2:AuthorizedUser](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-policies-for-amazon-ec2.html#amazon-ec2-keys)  | Filters access by an IAM principal that has permission to use a resource | String | 
