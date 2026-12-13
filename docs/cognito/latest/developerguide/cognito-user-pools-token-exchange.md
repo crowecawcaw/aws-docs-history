@@ -40,7 +40,11 @@ To learn where the `act` claim appears in an access token, see [Access token def
 Token exchange is designed so that an exchanged token can never grant more access than the user's original token, and can't outlive the credential that it was derived from.
 
 **Down-scoping only**  
-The scopes in the issued token are the intersection of three sets: the scopes you request, the scopes in the subject token, and the scopes the app client is allowed to issue. Token exchange can never add a scope that the subject token didn't already carry. For example, if you request scopes A and B but the subject token carries only A, the issued token includes only A.
+Token exchange never issues a scope that is broader than the subject token or the app client allows. The scopes in the issued token depend on whether you request scopes:  
++ When you request scopes, every requested scope must be in both the subject token's scopes and the app client's allowed scopes. If any requested scope is not in both sets, the request fails. Amazon Cognito doesn't issue a token with the remaining scopes.
++ When you don't request scopes, the issued token receives every scope that is in both the subject token's scopes and the app client's allowed scopes.
++ A subject token that is an access token contributes its own scopes. An ID token, SAML assertion, or external OIDC token carries no OAuth scopes. From these tokens, Amazon Cognito can issue only the standard OIDC scopes (`openid`, `email`, `phone`, and `profile`).
+For example, if you request scopes A and B but the subject token carries only A, the request fails. To get a token scoped to A, request A, or request no scopes at all.
 
 **No refresh token**  
 A token exchange never issues a refresh token. The issued token is short lived and expires on its own, so an exchanged token can't be used to mint new tokens after the original credential is no longer valid.

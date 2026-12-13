@@ -23,7 +23,9 @@ After Amazon Cognito creates a profile for your federated user, it changes its f
 You must design an app that integrates with Amazon Cognito to authenticate and authorize your users, whether federated or local.
 
 ## The responsibilities of an app as a service provider with Amazon Cognito
-<a name="cognito-user-pools-identity-federation-how-it-works-app-responsibilities"></a><a name="cognito-user-pools-identity-federation-how-it-works-app-responsibilities"></a>
+<a name="cognito-user-pools-identity-federation-how-it-works-app-responsibilities"></a>
+
+<a name="cognito-user-pools-identity-federation-how-it-works-app-responsibilities"></a>
 
 **Verify and process the information in the tokens**  
 In most scenarios, Amazon Cognito redirects your authenticated user to an app URL that it appends with an authorization code. Your app [exchanges the code](https://docs.aws.amazon.com/cognito/latest/developerguide/token-endpoint.html) for access, ID, and refresh tokens. Then, it must [check the validity of the tokens](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-tokens-verifying-a-jwt.html) and serve information to your user based on the claims in the tokens.
@@ -32,7 +34,9 @@ In most scenarios, Amazon Cognito redirects your authenticated user to an app UR
 Your app must integrate with the [Amazon Cognito user pools API](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/Welcome.html) and the [ authentication API endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-userpools-server-contract-reference.html). The authentication API signs your user in and out, and manages tokens. The user pools API has a variety of operations that manage your user pool, your users, and the security of your authentication environment. Your app must know what to do next when it receives a response from Amazon Cognito.
 
 ## Things to know about Amazon Cognito user pools third-party sign-in
-<a name="cognito-user-pools-identity-federation-how-it-works-considerations"></a><a name="cognito-user-pools-identity-federation-how-it-works-considerations"></a>
+<a name="cognito-user-pools-identity-federation-how-it-works-considerations"></a>
+
+<a name="cognito-user-pools-identity-federation-how-it-works-considerations"></a>
 + If you want your users to sign in with federated providers, you must choose a domain. This sets up the pages for [managed login](cognito-userpools-server-contract-reference.md). For more information, see [Using your own domain for managed login](cognito-user-pools-add-custom-domain.md).
 + You can't sign in federated users with API operations like [ InitiateAuth](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_InitiateAuth.html) and [AdminInitiateAuth](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminInitiateAuth.html). When you use the built-in authentication flows of Amazon Cognito, federated users can only sign in with the [Login endpoint](login-endpoint.md) or the [Authorize endpoint](authorization-endpoint.md). If you use `CUSTOM_AUTH`, your triggers control the outcome. They are responsible for whether the service issues a token to any user (federated or not).
 

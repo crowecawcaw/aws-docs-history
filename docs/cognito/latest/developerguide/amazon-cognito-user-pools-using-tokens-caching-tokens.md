@@ -36,7 +36,9 @@ The cache key is a combination of the OAuth scopes that you request in the `scop
 You can also implement token caching with [ElastiCache (Redis OSS)](https://docs.aws.amazon.com/elasticache/index.html). For fine-grained control with AWS Identity and Access Management (IAM) policies, consider an [Amazon DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/authentication-and-access-control.html#authentication) cache.
 
 **Note**  
-Caching in API Gateway is subject to additional cost. [See pricing for more details.](https://aws.amazon.com/api-gateway/pricing)<a name="amazon-cognito-user-pools-using-tokens-caching-tokens-API-gateway-how-to"></a>
+Caching in API Gateway is subject to additional cost. [See pricing for more details.](https://aws.amazon.com/api-gateway/pricing)
+
+<a name="amazon-cognito-user-pools-using-tokens-caching-tokens-API-gateway-how-to"></a>
 
 **To set up a caching proxy with API Gateway**
 
