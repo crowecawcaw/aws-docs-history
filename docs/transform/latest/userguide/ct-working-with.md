@@ -50,13 +50,15 @@ AWS Transform stores access tokens in AWS Secrets Manager in your account. Anyon
 
 The **Get started** page connects your first source. To connect another one:
 
+The **Organization / group / workspace** field is optional for GitHub and GitLab. If you leave it blank, you can discover every repository that the token can access. If you enter a name, you limit discovery to that organization, group, or user, even when the name is the same as the source name. The field is required for Bitbucket.
+
 1. On the **Sources** tab, choose **Connect new source**. You can also choose **Connect a new source** in **Run new analysis**.
 
 1. For **Provider**, choose **GitHub (OAuth)**, **GitHub**, **GitLab (OAuth)**, **GitLab**, or **Bitbucket**. Use an OAuth entry when you can, because no token is stored.
 
 1. Enter a **Source name**.
 
-1. (Optional) For **Organization / group / workspace**, enter where to discover repositories. If you leave it blank, it defaults to the source name. For Bitbucket, enter the Cloud workspace or the Data Center project key.
+1. For **Organization / group / workspace**, enter where to discover repositories. For Bitbucket, enter the Cloud workspace or the Data Center project key.
 
 1. For a token provider, paste the **Access token** with the scopes in the table above. For a self-managed GitLab host or Bitbucket Data Center, also enter the **Instance URL**. For GitHub, clear **Include public repositories** to list only private repositories.
 

@@ -35,7 +35,7 @@ All analysis and remediation run in your AWS account with your credentials, and 
 ## Get started
 <a name="ct-overview-get-started"></a>
 
-Setup is one page in the AWS Transform web application: connect GitHub, GitLab, or Bitbucket, and choose which analyses keep running. Analyses run with nothing to deploy. To remediate, you deploy a stack in your account once. See [Getting started](ct-getting-started.md).
+Setup is one page in the AWS Transform web application: connect GitHub, GitLab, or Bitbucket, and choose which analyses keep running. Analyses run with nothing to deploy, except security analyses, which need a stack in your account. To remediate, you deploy a stack in your account once. See [Getting started](ct-getting-started.md).
 
 You can also start from the AWS Health Dashboard (see [Starting from the AWS Health console](ct-aws-health.md#ct-aws-health-start)) or from your IDE or terminal (see [Developer tools](ct-developer-tools.md)).
 
@@ -77,4 +77,4 @@ All three work on the same sources, analyses, findings, and remediations.
 + **Transformation definition:** The instructions for a code change. AWS managed definitions start with `AWS/`, for example `AWS/java-version-upgrade`. Custom definitions are ones that you publish to your account.
 + **Specialized skill:** Instructions that AWS Transform generates for a group when no transformation covers it.
 
-Analyses run on AWS managed infrastructure with nothing to deploy. Remediation runs on a stack that you deploy in your account. See [Infrastructure](ct-working-with.md#ct-infrastructure).
+Analyses, except `security` analyses, run on infrastructure that AWS Transform manages, with nothing to deploy. Security analyses and remediations run on a stack that you deploy in your account. See [Infrastructure](ct-working-with.md#ct-infrastructure).

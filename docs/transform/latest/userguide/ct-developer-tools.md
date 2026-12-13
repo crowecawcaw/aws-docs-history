@@ -280,7 +280,7 @@ If the command fails because the transformation definition was not found, check 
 With the AWS Transform CLI, use `atx ct schedule`. Its job options are the same as `atx ct remote analysis`.
 
 Schedules run remotely, in one of two ways:
-+ **AWS Transform-managed** (`--mode aws-managed`)—a server-side schedule that fires analyses on AWS Transform-managed infrastructure. There is no Amazon EventBridge schedule and nothing to provision. It requires an execution role (`--execution-role`) that AWS Transform assumes at each run (see [Execution role for AWS managed schedules](ct-working-with.md#ct-schedule-execution-role)).
++ **AWS Transform-managed** (`--mode aws-managed`)—a server-side schedule that fires analyses on AWS Transform-managed infrastructure. There is no Amazon EventBridge schedule and nothing to provision. It requires an execution role (`--execution-role`) that AWS Transform assumes at each run (see [Execution role for AWS managed schedules](ct-working-with.md#ct-schedule-execution-role)). It runs every analysis type except `security`. To schedule a security analysis, use `--mode ec2` or `--mode batch`.
 + **Customer-managed** (`--mode ec2|batch`)—an Amazon EventBridge Scheduler schedule in your account dispatches each run to a persistent Amazon EC2 instance or AWS Batch stack that you provision first (see [Remote execution](#ct-remote-execution)).
 
 The `--recurrence` value accepts `daily`, `weekly:{{DAY}}` (for example, `weekly:MONDAY`), or `monthly:{{N}}` where {{N}} is a day from 1 to 28. A schedule that you create with the CLI runs at about the time of day that you create it. In the web application, an AWS Transform-managed schedule runs at the time of day that you create it, and a customer-owned schedule runs at the hour that you choose.
@@ -386,7 +386,7 @@ atx ct setup security-agent --delete
 ## Remote execution
 <a name="ct-remote-execution"></a>
 
-By default, analyses and remediations run on your local machine. For larger portfolios, you can offload work to remote infrastructure. You can run on AWS Transform-managed infrastructure with nothing to provision (analyses only), or on infrastructure you provision and manage in your AWS account—a persistent Amazon EC2 instance or AWS Batch (Fargate) jobs. The `atx ct remote` commands provision, run, monitor, and tear down customer-managed infrastructure. Regardless of where execution happens, you create all resources in your AWS account and your source code stays under your control.
+By default, analyses and remediations run on your local machine. For larger portfolios, you can offload work to remote infrastructure. You can run on AWS Transform-managed infrastructure with nothing to provision (analyses only, except `security`), or on infrastructure you provision and manage in your AWS account—a persistent Amazon EC2 instance or AWS Batch (Fargate) jobs. The `atx ct remote` commands provision, run, monitor, and tear down customer-managed infrastructure. Regardless of where execution happens, you create all resources in your AWS account and your source code stays under your control.
 
 With the `atx ct remote` analysis and remediation commands, you choose which repositories to process using `--sources` and `--repos` (both comma-separated). `--sources` selects every repository in the named sources. `--repos` selects specific repositories, each written as {{source}}::{{repo}}. If you provide both, the command processes the union of the two sets: every repository in the named sources, plus the named repositories. To scope a run to specific repositories, pass only `--repos`.
 
@@ -406,7 +406,7 @@ atx ct remote analysis --type {{type}} --mode aws-managed --sources {{name}} [--
 atx ct analysis get --id {{id}} --json
 ```
 
-This mode runs analyses only. In this mode, you can't run remediations or use local sources. Because there is no stack, the `--stack-name`, `--tags`, `--existing-instance`, and `--batch-name` options don't apply. You can include up to 5,000 repositories in a single analysis submission. To cover larger scopes, split them across multiple submissions with `--repos`. Unlike Amazon EC2 and Batch runs, you monitor progress with `atx ct analysis get` rather than `atx ct remote status`.
+This mode runs analyses only. In this mode, you can't run `security` analyses or remediations, or use local sources. A security analysis runs on AWS Security Agent in your account. Run it with `--mode ec2` or `--mode batch`, or locally with `atx ct analysis run --type security`. Because there is no stack, the `--stack-name`, `--tags`, `--existing-instance`, and `--batch-name` options don't apply. You can include up to 5,000 repositories in a single analysis submission. To cover larger scopes, split them across multiple submissions with `--repos`. Unlike Amazon EC2 and Batch runs, you monitor progress with `atx ct analysis get` rather than `atx ct remote status`.
 
 To run a custom analysis on AWS Transform-managed infrastructure, add `--type custom` and the name of a transformation definition that you published with the `analysis` category in the same AWS account and Region. For more information about custom analyses, see [Custom analysis](ct-working-with.md#ct-custom-analysis). In the following command, replace {{transformation-name}} and {{source-name}} with your own values:
 

@@ -59,7 +59,7 @@ Gold, silver, and titanium are standard service tier names. If your document omi
 
 If no template fits, as for a two-tier application without Citrix, AWS Transform tells you which answers decided it. You can then correct an answer, supply your own template and pattern card, or continue without the diagram.
 
-For each kind of file that you don't supply, AWS Transform uses its standard one. If you supply any architecture templates, AWS Transform uses only your templates. It doesn't use the standard templates or the standard pattern cards.
+For each kind of file that you don't supply, AWS Transform uses its standard one. Your files replace identically named standard files. AWS Transform tries your templates and pattern cards first. It falls back to the standard templates only when none of yours fits. When it then finds a match, it tells you that none of yours matched, which answers decided it, and which standard template it used. You can correct answers or supply matching templates or pattern cards.
 
 Pattern cards are optional, short Markdown files describing when to use each template. Without cards, AWS Transform selects by words in the file name, such as `3-tier`, `citrix`, or `exadata`. It ignores the service tier, so if you supply more than one template, supply a card for each. You can supply:
 + A questionnaire template: a text file with each question ending in a colon.

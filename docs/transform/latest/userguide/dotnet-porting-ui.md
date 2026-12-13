@@ -76,6 +76,5 @@ The following features are not supported at present. If your workloads use these
 + Service references & web references (reference.map, reference.cs, .wsdl files)
 + Mixtures of .aspx (Web Forms) files and .cshtml (Razor) files in the same project
 + Dependencies on project types not yet supported by AWS Transform for .NET
-+ Web Site projects
 
-Only Web Application projects (containing a .csproj file) are supported. To convert a Web Site project to a Web Application project, see [Converting a Web Site Project to a Web Application Project](https://devblogs.microsoft.com/dotnet/converting-a-web-site-project-to-a-web-application-project/) on the Microsoft website.
+Both Web Application projects (containing a .csproj or .vbproj project file) and Web Sites (without a project file) can be transformed.

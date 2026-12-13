@@ -2,7 +2,7 @@
 
 # Getting started
 
-This walkthrough takes you from a new account to your first pull requests in the AWS Transform web application. Analyses run with nothing to deploy. To work from the CLI or your IDE instead, see [Developer tools](ct-developer-tools.md).
+This walkthrough takes you from a new account to your first pull requests in the AWS Transform web application. Analyses run with nothing to deploy, except security analyses, which need a stack in your account. To work from the CLI or your IDE instead, see [Developer tools](ct-developer-tools.md).
 
 ## Before you begin
 <a name="ct-prerequisites"></a>

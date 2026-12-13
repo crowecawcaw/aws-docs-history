@@ -20,7 +20,7 @@ AWS Transform for .NET has these capabilities:
 + Modernize legacy .NET Framework applications to modern cross-platform .NET
 + Update modern .NET applications to later versions
 + Convert Azure cloud-native application code to use AWS equivalents for popular services
-+ Validate transformed code with local build verification and unit test execution
++ Validate transformed code with local build verification, unit test execution, and UI & functional validation
 + Produce a transformation report and next steps guidance after transformation
 
 ## Supported versions and project types
