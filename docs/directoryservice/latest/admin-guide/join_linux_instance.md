@@ -26,7 +26,9 @@ Some of the following procedures, if not performed correctly, can render your in
 Follow the steps for your specific Linux instance using one of the following tabs:
 
 ------
-#### [ Amazon Linux ]<a name="amazonlinux"></a>
+#### [ Amazon Linux ]
+
+<a name="amazonlinux"></a>
 
 1. Connect to the instance using any SSH client.
 
@@ -109,7 +111,9 @@ The fully qualified DNS name of your directory.
       (The above example uses "\\<space>" to create the Linux space character.)
 
 ------
-#### [ CentOS ]<a name="centos"></a>
+#### [ CentOS ]
+
+<a name="centos"></a>
 
 1. Connect to the instance using any SSH client.
 
@@ -189,7 +193,9 @@ The fully qualified DNS name of your directory.
       (The above example uses "\\<space>" to create the Linux space character.)
 
 ------
-#### [ Red Hat ]<a name="redhat"></a>
+#### [ Red Hat ]
+
+<a name="redhat"></a>
 
 1. Connect to the instance using any SSH client.
 
@@ -269,7 +275,9 @@ The fully qualified DNS name of your directory.
       (The above example uses "\\<space>" to create the Linux space character.)
 
 ------
-#### [ SUSE ]<a name="suse"></a>
+#### [ SUSE ]
+
+<a name="suse"></a>
 
 1. Connect to the instance using any SSH client.
 
@@ -457,7 +465,9 @@ The fully-qualified DNS name of your directory.
       ```
 
 ------
-#### [ Ubuntu ]<a name="ubuntu"></a>
+#### [ Ubuntu ]
+
+<a name="ubuntu"></a>
 
 1. Connect to the instance using any SSH client.
 

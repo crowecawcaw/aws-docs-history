@@ -10,7 +10,9 @@ AWS Directory Service provides multiple ways to use Microsoft Active Directory (
 AWS Directory Service includes several directory types to choose from. For more information, select one of the following tabs:
 
 ------
-#### [ AWS Directory Service for Microsoft Active Directory ]<a name="microsoftad"></a>
+#### [ AWS Directory Service for Microsoft Active Directory ]
+
+<a name="microsoftad"></a>
 
 Also known as AWS Managed Microsoft AD, AWS Directory Service for Microsoft Active Directory is powered by an actual Microsoft Windows Server Active Directory (AD), managed by AWS in the AWS Cloud. It enables you to migrate a broad range of Active Directory–aware applications to the AWS Cloud. AWS Managed Microsoft AD works with Microsoft SharePoint, Microsoft SQL Server Always On Availability Groups, and many .NET applications. It also supports AWS managed applications and services including [Amazon WorkSpaces](https://aws.amazon.com/workspaces/), [Amazon WorkDocs](https://aws.amazon.com/workdocs/), [AWS Quick](https://aws.amazon.com/quicksight/), [Amazon Chime](https://aws.amazon.com/chime/), [Connect Customer](https://aws.amazon.com/connect/), and [Amazon Relational Database Service for Microsoft SQL Server](https://aws.amazon.com/rds/sqlserver/) (Amazon RDS for SQL Server, Amazon RDS for Oracle, and Amazon RDS for PostgreSQL).
 
@@ -35,7 +37,9 @@ AWS Managed Microsoft AD is available in two editions: Standard and Enterprise.
 AWS Managed Microsoft AD is your best choice if you need actual Active Directory features to support AWS applications or Windows workloads, including Amazon Relational Database Service for Microsoft SQL Server. It's also best if you want a standalone Active Directory in the AWS Cloud that supports Office 365 or you need an LDAP directory to support your Linux applications. For more information, see [AWS Managed Microsoft AD](directory_microsoft_ad.md). 
 
 ------
-#### [ AD Connector ]<a name="adconnector"></a>
+#### [ AD Connector ]
+
+<a name="adconnector"></a>
 
 AD Connector is a proxy service that provides an easy way to connect compatible AWS applications, such as Amazon WorkSpaces, AWS Quick, and [Amazon EC2](https://aws.amazon.com/ec2/) for Windows Server instances, to your existing on-premises Microsoft Active Directory. With AD Connector , you can simply [add one service account](https://docs.aws.amazon.com/directoryservice/latest/admin-guide/prereq_connector.html#connect_delegate_privileges) to your Active Directory. AD Connector also eliminates the need of directory synchronization or the cost and complexity of hosting a federation infrastructure.
 
@@ -50,7 +54,9 @@ With AD Connector, you continue to manage your Active Directory as you do now. F
 AD Connector is your best choice when you want to use your existing on-premises directory with compatible AWS services. For more information, see [AD Connector](directory_ad_connector.md). 
 
 ------
-#### [ Simple AD ]<a name="simplead"></a>
+#### [ Simple AD ]
+
+<a name="simplead"></a>
 
 Simple AD is a Microsoft Active Directory–*compatible* directory from AWS Directory Service that is powered by Samba 4. Simple AD supports basic Active Directory features such as user accounts, group memberships, joining a Linux domain or Windows based EC2 instances, Kerberos-based SSO, and group policies. AWS provides monitoring, daily snap-shots, and recovery as part of the service.
 
