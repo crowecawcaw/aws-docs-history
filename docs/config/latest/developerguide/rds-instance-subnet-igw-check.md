@@ -12,7 +12,7 @@ Checks if RDS DB instances are deployed in a public subnet with a route to the i
 
 **Trigger type:** Periodic
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

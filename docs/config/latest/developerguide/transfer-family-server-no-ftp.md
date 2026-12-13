@@ -12,7 +12,7 @@ Checks if a server created with AWS Transfer Family uses FTP for endpoint connec
 
 **Trigger type:** Periodic
 
-**AWS Region:** All supported AWS regions except China (Beijing), Canada West (Calgary), China (Ningxia) Region
+**AWS Region:** All supported AWS regions except China (Beijing), South America (Chile), Canada West (Calgary), China (Ningxia) Region
 
 **Parameters:**
 

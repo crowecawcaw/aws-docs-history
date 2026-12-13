@@ -12,7 +12,7 @@ Checks if Amazon S3 Events Notifications are enabled on an S3 bucket. The rule i
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except Mexico (Central) Region
+**AWS Region:** All supported AWS regions except Mexico (Central), South America (Chile) Region
 
 **Parameters:**
 

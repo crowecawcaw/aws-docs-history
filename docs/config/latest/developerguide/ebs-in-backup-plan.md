@@ -12,7 +12,7 @@ Check if Amazon Elastic Block Store (Amazon EBS) volumes are added in backup pla
 
 **Trigger type:** Periodic
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

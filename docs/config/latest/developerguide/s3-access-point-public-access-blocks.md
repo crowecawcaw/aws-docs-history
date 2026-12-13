@@ -12,7 +12,7 @@ Checks if Amazon S3 access points have block public access settings enabled. The
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except Canada West (Calgary) Region
+**AWS Region:** All supported AWS regions except South America (Chile), Canada West (Calgary) Region
 
 **Parameters:**
 

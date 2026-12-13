@@ -10,7 +10,7 @@ Checks if Amazon GuardDuty has findings that are non-archived. The rule is NON\_
 
 **Trigger type:** Periodic
 
-**AWS Region:** All supported AWS regions except Asia Pacific (New Zealand), Asia Pacific (Thailand), Mexico (Central), Asia Pacific (Taipei) Region
+**AWS Region:** All supported AWS regions except Asia Pacific (New Zealand), Asia Pacific (Thailand), Mexico (Central), South America (Chile), Asia Pacific (Taipei) Region
 
 **Parameters:**
 

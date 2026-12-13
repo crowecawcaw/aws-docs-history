@@ -12,7 +12,7 @@ Checks if AWS Lambda functions have tags. Optionally, you can specify tag keys. 
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except Middle East (Bahrain), Middle East (UAE), AWS GovCloud (US-East), AWS GovCloud (US-West) Region
+**AWS Region:** All supported AWS regions except Middle East (Bahrain), Middle East (UAE), AWS GovCloud (US-East), AWS GovCloud (US-West), South America (Chile) Region
 
 **Parameters:**
 

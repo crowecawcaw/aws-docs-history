@@ -12,7 +12,7 @@ Checks whether Amazon EC2 launch templates have encryption enabled for all attac
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except Middle East (UAE), Asia Pacific (Hyderabad), Asia Pacific (Melbourne), Mexico (Central), Canada West (Calgary), Europe (Spain), Europe (Zurich) Region
+**AWS Region:** All supported AWS regions except Middle East (UAE), Asia Pacific (Hyderabad), Asia Pacific (Melbourne), Mexico (Central), South America (Chile), Canada West (Calgary), Europe (Spain), Europe (Zurich) Region
 
 **Parameters:**
 

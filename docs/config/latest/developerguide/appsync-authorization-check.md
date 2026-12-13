@@ -12,7 +12,7 @@ Checks if an AWS AppSync API is using allowed authorization mechanisms. The rule
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except Asia Pacific (New Zealand), Asia Pacific (Melbourne), AWS GovCloud (US-East), AWS GovCloud (US-West), Mexico (Central), Asia Pacific (Taipei), Canada West (Calgary) Region
+**AWS Region:** All supported AWS regions except Asia Pacific (New Zealand), Asia Pacific (Melbourne), AWS GovCloud (US-East), AWS GovCloud (US-West), Mexico (Central), South America (Chile), Asia Pacific (Taipei), Canada West (Calgary) Region
 
 **Parameters:**
 

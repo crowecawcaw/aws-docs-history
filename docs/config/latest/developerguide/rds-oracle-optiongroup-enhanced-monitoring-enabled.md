@@ -12,7 +12,7 @@ Checks if Amazon RDS Oracle option groups have enhanced monitoring enabled. The 
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except Asia Pacific (New Zealand), Middle East (Bahrain), Asia Pacific (Thailand), Middle East (UAE), AWS GovCloud (US-East), AWS GovCloud (US-West), Mexico (Central), Asia Pacific (Taipei) Region
+**AWS Region:** All supported AWS regions except Asia Pacific (New Zealand), Middle East (Bahrain), Asia Pacific (Thailand), Middle East (UAE), AWS GovCloud (US-East), AWS GovCloud (US-West), Mexico (Central), South America (Chile), Asia Pacific (Taipei) Region
 
 **Parameters:**
 

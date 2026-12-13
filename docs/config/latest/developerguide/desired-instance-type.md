@@ -12,7 +12,7 @@ Checks if your EC2 instances are of a specific instance type. The rule is NON\_C
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

@@ -12,7 +12,7 @@ Checks if Web Application Firewall (WAF) is enabled on Application Load Balancer
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

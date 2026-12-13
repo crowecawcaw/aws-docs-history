@@ -12,7 +12,7 @@ Checks if Amazon Simple Storage Service (Amazon S3) Buckets allow user permissio
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

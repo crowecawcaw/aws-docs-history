@@ -12,7 +12,7 @@ Checks if a Stateless Network Firewall Rule Group contains rules. The rule is NO
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except China (Beijing), Mexico (Central), Canada West (Calgary), China (Ningxia) Region
+**AWS Region:** All supported AWS regions except China (Beijing), Mexico (Central), South America (Chile), Canada West (Calgary), China (Ningxia) Region
 
 **Parameters:**
 

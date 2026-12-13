@@ -12,7 +12,7 @@ Checks if an Application Load Balancer (ALB) is configured with a user defined d
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

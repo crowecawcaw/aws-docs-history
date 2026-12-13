@@ -12,7 +12,7 @@ Checks if none of the specified applications are installed on the instance. Opti
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

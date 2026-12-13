@@ -12,7 +12,7 @@ Checks if an AWS CloudTrail multi-Region trail is enabled and logs all read S3 d
 
 **Trigger type:** Periodic
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

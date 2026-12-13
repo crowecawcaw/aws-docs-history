@@ -12,7 +12,7 @@ Checks if Amazon Inspector V2 Lambda standard scanning is activated for your sin
 
 **Trigger type:** Periodic
 
-**AWS Region:** All supported AWS regions except Asia Pacific (New Zealand), China (Beijing), Middle East (UAE), Asia Pacific (Hyderabad), Asia Pacific (Melbourne), Canada West (Calgary), Europe (Spain), China (Ningxia) Region
+**AWS Region:** All supported AWS regions except Asia Pacific (New Zealand), China (Beijing), Middle East (UAE), Asia Pacific (Hyderabad), Asia Pacific (Melbourne), South America (Chile), Canada West (Calgary), Europe (Spain), China (Ningxia) Region
 
 **Parameters:**
 

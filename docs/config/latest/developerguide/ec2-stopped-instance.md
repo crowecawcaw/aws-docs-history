@@ -12,7 +12,7 @@ Checks if there are Amazon Elastic Compute Cloud (Amazon EC2) instances stopped 
 
 **Trigger type:** Periodic
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

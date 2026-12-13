@@ -19,7 +19,7 @@ This rule reports NON\_COMPLIANT for Amazon EC2 instances launched from Amazon-o
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

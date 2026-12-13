@@ -13,7 +13,7 @@ This rule only evaluates the latest active revision of an Amazon ECS task defini
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

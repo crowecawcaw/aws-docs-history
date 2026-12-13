@@ -14,7 +14,7 @@ This rule does not check logging done with Security Lake for AWS WAFV2 web ACLs.
 
 **Trigger type:** Periodic
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

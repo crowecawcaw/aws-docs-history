@@ -12,7 +12,7 @@ Checks whether your Classic Load Balancer SSL listeners are using a custom polic
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

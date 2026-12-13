@@ -12,7 +12,7 @@ Checks if S3 buckets have replication rules enabled. The rule is NON\_COMPLIANT 
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

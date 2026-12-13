@@ -12,7 +12,7 @@ Checks if the Classic Load Balancers use SSL certificates provided by AWS Certif
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except Asia Pacific (New Zealand), Africa (Cape Town), Asia Pacific (Osaka), Europe (Milan), Israel (Tel Aviv), Canada West (Calgary), Europe (Spain), Europe (Zurich) Region
+**AWS Region:** All supported AWS regions except Asia Pacific (New Zealand), Africa (Cape Town), Asia Pacific (Osaka), Europe (Milan), South America (Chile), Israel (Tel Aviv), Canada West (Calgary), Europe (Spain), Europe (Zurich) Region
 
 **Parameters:**
 

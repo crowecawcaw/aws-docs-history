@@ -12,7 +12,7 @@ Checks if EC2 ENIs managed by users have source/destination check enabled. The r
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

@@ -12,7 +12,7 @@ Checks if Amazon Redshift clusters are using a specified AWS Key Management Serv
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except Mexico (Central) Region
+**AWS Region:** All supported AWS regions except Mexico (Central), South America (Chile) Region
 
 **Parameters:**
 

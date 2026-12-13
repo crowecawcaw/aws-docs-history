@@ -12,7 +12,7 @@ Checks if an Amazon Redshift cluster has changed the admin username from its def
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except Canada West (Calgary) Region
+**AWS Region:** All supported AWS regions except South America (Chile), Canada West (Calgary) Region
 
 **Parameters:**
 

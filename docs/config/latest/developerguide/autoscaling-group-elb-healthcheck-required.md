@@ -12,7 +12,7 @@ Checks if your Amazon EC2 Auto Scaling groups that are associated with an Elasti
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

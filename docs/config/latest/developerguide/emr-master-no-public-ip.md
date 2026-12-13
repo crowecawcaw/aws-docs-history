@@ -13,7 +13,7 @@ This rule checks clusters that are in RUNNING or WAITING state. This rule requir
 
 **Trigger type:** Periodic
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

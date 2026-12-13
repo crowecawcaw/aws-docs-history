@@ -12,7 +12,7 @@ Checks if the project contains environment variables AWS\_ACCESS\_KEY\_ID and AW
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except Asia Pacific (New Zealand), Asia Pacific (Thailand), Asia Pacific (Jakarta), Asia Pacific (Malaysia), Mexico (Central), Asia Pacific (Taipei), Canada West (Calgary) Region
+**AWS Region:** All supported AWS regions except Asia Pacific (New Zealand), Asia Pacific (Thailand), Asia Pacific (Jakarta), Asia Pacific (Malaysia), Mexico (Central), South America (Chile), Asia Pacific (Taipei), Canada West (Calgary) Region
 
 **Parameters:**
 

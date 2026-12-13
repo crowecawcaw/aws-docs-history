@@ -19,7 +19,7 @@ Have multiple instances of this rule in your account, each scoped by a different
 
 **Trigger type:** Configuration changes and Periodic
 
-**AWS Region:** All supported AWS regions except Middle East (UAE), Asia Pacific (Hyderabad), Asia Pacific (Melbourne), Israel (Tel Aviv), Europe (Spain) Region
+**AWS Region:** All supported AWS regions except Middle East (UAE), Asia Pacific (Hyderabad), Asia Pacific (Melbourne), South America (Chile), Israel (Tel Aviv), Europe (Spain) Region
 
 **Parameters:**
 

@@ -15,7 +15,7 @@ Ensure that SSM agent is running on the EC2 instance and an association to gathe
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

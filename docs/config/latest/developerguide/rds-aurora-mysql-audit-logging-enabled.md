@@ -12,7 +12,7 @@ Checks if Amazon Aurora MySQL-Compatible Edition clusters are configured to publ
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except China (Beijing) Region
+**AWS Region:** All supported AWS regions except China (Beijing), South America (Chile) Region
 
 **Parameters:**
 

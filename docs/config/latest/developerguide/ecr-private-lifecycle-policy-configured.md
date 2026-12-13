@@ -12,7 +12,7 @@ Checks if a private Amazon Elastic Container Registry (ECR) repository has at le
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

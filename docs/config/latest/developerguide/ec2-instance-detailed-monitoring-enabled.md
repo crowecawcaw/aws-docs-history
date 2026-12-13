@@ -12,7 +12,7 @@ Checks if detailed monitoring is enabled for EC2 instances. The rule is NON\_COM
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

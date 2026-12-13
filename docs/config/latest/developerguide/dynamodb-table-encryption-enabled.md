@@ -12,7 +12,7 @@ Checks if the Amazon DynamoDB tables are encrypted and checks their status. The 
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except Asia Pacific (New Zealand), China (Ningxia) Region
+**AWS Region:** All supported AWS regions except Asia Pacific (New Zealand), South America (Chile), China (Ningxia) Region
 
 **Parameters:**
 

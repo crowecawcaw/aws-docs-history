@@ -12,7 +12,7 @@ Checks if Amazon API Gateway V2 stages have a description. The rule is NON\_COMP
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except Asia Pacific (New Zealand), China (Beijing), AWS GovCloud (US-East), AWS GovCloud (US-West), Asia Pacific (Taipei), China (Ningxia) Region
+**AWS Region:** All supported AWS regions except Asia Pacific (New Zealand), China (Beijing), AWS GovCloud (US-East), AWS GovCloud (US-West), South America (Chile), Asia Pacific (Taipei), China (Ningxia) Region
 
 **Parameters:**
 

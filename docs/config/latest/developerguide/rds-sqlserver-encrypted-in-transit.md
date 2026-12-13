@@ -12,7 +12,7 @@ Checks if connections to Amazon RDS SQL server database instances are configured
 
 **Trigger type:** Periodic
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

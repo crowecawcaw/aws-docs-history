@@ -12,7 +12,7 @@ Checks if there are public routes in the route table to an Internet gateway (IGW
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

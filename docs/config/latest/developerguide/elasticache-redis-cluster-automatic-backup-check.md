@@ -12,7 +12,7 @@ Check if the Amazon ElastiCache Redis clusters have automatic backup turned on. 
 
 **Trigger type:** Periodic
 
-**AWS Region:** All supported AWS regions except Asia Pacific (Taipei) Region
+**AWS Region:** All supported AWS regions except South America (Chile), Asia Pacific (Taipei) Region
 
 **Parameters:**
 

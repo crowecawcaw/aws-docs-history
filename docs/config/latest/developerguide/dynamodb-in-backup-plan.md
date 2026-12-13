@@ -12,7 +12,7 @@ Checks if an Amazon DynamoDB table is present in AWS Backup plans. The rule is N
 
 **Trigger type:** Periodic
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

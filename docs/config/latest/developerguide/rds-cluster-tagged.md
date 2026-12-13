@@ -12,7 +12,7 @@ Checks if Amazon RDS database clusters have tags. Optionally, you can specify ta
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except Middle East (Bahrain), China (Beijing), Middle East (UAE), AWS GovCloud (US-East), AWS GovCloud (US-West) Region
+**AWS Region:** All supported AWS regions except Middle East (Bahrain), China (Beijing), Middle East (UAE), AWS GovCloud (US-East), AWS GovCloud (US-West), South America (Chile) Region
 
 **Parameters:**
 

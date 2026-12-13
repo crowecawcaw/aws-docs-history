@@ -12,7 +12,7 @@ Checks if Lambda has more than 1 availability zone associated. The rule is NON\_
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except AWS GovCloud (US-East), AWS GovCloud (US-West), China (Ningxia) Region
+**AWS Region:** All supported AWS regions except AWS GovCloud (US-East), AWS GovCloud (US-West), South America (Chile), China (Ningxia) Region
 
 **Parameters:**
 

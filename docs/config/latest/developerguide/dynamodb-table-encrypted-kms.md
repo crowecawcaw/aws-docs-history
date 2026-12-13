@@ -12,7 +12,7 @@ Checks if Amazon DynamoDB table is encrypted with AWS Key Management Service (KM
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

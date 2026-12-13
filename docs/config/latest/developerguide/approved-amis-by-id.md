@@ -12,7 +12,7 @@ Checks if EC2 instances are using specified Amazon Machine Images (AMIs). Specif
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

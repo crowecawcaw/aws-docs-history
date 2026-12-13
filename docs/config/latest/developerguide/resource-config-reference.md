@@ -454,7 +454,7 @@ To learn more about how AWS Config integrates with Amazon API Gateway, see [Moni
 
 - **Amazon Elastic Container Service**
   - **Resource Type Value:** AWS::ECS::Cluster / **Relationship:** NA / **Related Resource:** NA / **Notes:** 
-  - **Resource Type Value:** AWS::ECS::TaskDefinition / **Relationship:** NA / **Related Resource:** NA / **Notes:** 
+  - **Resource Type Value:** AWS::ECS::TaskDefinition / **Relationship:** NA / **Related Resource:** NA / **Notes:** Recording configuration items for resource creation events might take up to 24 hours to reflect in AWS Config.
   - **Resource Type Value:** AWS::ECS::Service\* / **Relationship:** NA / **Related Resource:** NA / **Notes:** 
   - **Resource Type Value:** AWS::ECS::TaskSet / **Relationship:** NA / **Related Resource:** NA / **Notes:** 
   - **Resource Type Value:** AWS::ECS::CapacityProvider / **Relationship:** NA / **Related Resource:** NA / **Notes:** 

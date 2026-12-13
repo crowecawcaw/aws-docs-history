@@ -12,7 +12,7 @@ Checks if an AWS Elastic Beanstalk environment is configured for enhanced health
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except Mexico (Central), Israel (Tel Aviv), Asia Pacific (Taipei) Region
+**AWS Region:** All supported AWS regions except Mexico (Central), South America (Chile), Israel (Tel Aviv), Asia Pacific (Taipei) Region
 
 **Parameters:**
 

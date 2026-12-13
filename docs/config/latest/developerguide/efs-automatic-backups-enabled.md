@@ -12,7 +12,7 @@ Checks if an Amazon Elastic File System (Amazon EFS) file system has automatic b
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

@@ -12,7 +12,7 @@ Checks if the status of the AWS Systems Manager association compliance is COMPLI
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except Asia Pacific (New Zealand), Asia Pacific (Thailand), Asia Pacific (Osaka), Mexico (Central), Asia Pacific (Taipei) Region
+**AWS Region:** All supported AWS regions except Asia Pacific (New Zealand), Asia Pacific (Thailand), Asia Pacific (Osaka), Mexico (Central), South America (Chile), Asia Pacific (Taipei) Region
 
 **Parameters:**
 

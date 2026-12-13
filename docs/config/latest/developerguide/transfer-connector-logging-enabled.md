@@ -12,7 +12,7 @@ Checks if AWS Transfer Family Connector publishes logs to Amazon CloudWatch. The
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except Asia Pacific (Hyderabad), Asia Pacific (Melbourne), Canada West (Calgary), Europe (Spain), Europe (Zurich) Region
+**AWS Region:** All supported AWS regions except Asia Pacific (Hyderabad), Asia Pacific (Melbourne), South America (Chile), Canada West (Calgary), Europe (Spain), Europe (Zurich) Region
 
 **Parameters:**
 

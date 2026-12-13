@@ -12,7 +12,7 @@ Checks EC2 instances for a 'tenancy' value. Also checks if AMI IDs are specified
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

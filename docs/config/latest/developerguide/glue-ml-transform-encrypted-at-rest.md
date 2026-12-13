@@ -12,7 +12,7 @@ Checks if an AWS Glue ML Transform has encryption at rest enabled. The rule is N
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except AWS GovCloud (US-East), China (Ningxia) Region
+**AWS Region:** All supported AWS regions except AWS GovCloud (US-East), South America (Chile), China (Ningxia) Region
 
 **Parameters:**
 

@@ -12,7 +12,7 @@ Checks if Amazon Kinesis Data Firehose delivery streams are encrypted at rest wi
 
 **Trigger type:** Periodic
 
-**AWS Region:** All supported AWS regions except China (Beijing), China (Ningxia) Region
+**AWS Region:** All supported AWS regions except China (Beijing), South America (Chile), China (Ningxia) Region
 
 **Parameters:**
 

@@ -12,7 +12,7 @@ Checks if Amazon ECS Task Definitions with EFS volumes have in-transit encryptio
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

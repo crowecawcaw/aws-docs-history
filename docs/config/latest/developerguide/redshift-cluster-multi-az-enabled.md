@@ -12,7 +12,7 @@ Checks if an Amazon Redshift cluster has multiple Availability Zones deployments
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except Mexico (Central), US West (N. California) Region
+**AWS Region:** All supported AWS regions except Mexico (Central), South America (Chile), US West (N. California) Region
 
 **Parameters:**
 

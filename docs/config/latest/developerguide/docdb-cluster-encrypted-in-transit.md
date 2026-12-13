@@ -12,7 +12,7 @@ Checks if connections to Amazon DocumentDB clusters are configured to use encryp
 
 **Trigger type:** Periodic
 
-**AWS Region:** All supported AWS regions except Asia Pacific (New Zealand), Europe (Stockholm), Middle East (Bahrain), Africa (Cape Town), Asia Pacific (Osaka), Asia Pacific (Melbourne), US West (N. California), Asia Pacific (Taipei), Canada West (Calgary), Europe (Spain), Europe (Zurich) Region
+**AWS Region:** All supported AWS regions except Asia Pacific (New Zealand), Europe (Stockholm), Middle East (Bahrain), Africa (Cape Town), Asia Pacific (Osaka), Asia Pacific (Melbourne), South America (Chile), US West (N. California), Asia Pacific (Taipei), Canada West (Calgary), Europe (Spain), Europe (Zurich) Region
 
 **Parameters:**
 

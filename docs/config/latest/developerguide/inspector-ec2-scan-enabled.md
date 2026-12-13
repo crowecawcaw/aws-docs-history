@@ -12,7 +12,7 @@ Checks if Amazon Inspector V2 EC2 scanning is activated for your single or multi
 
 **Trigger type:** Periodic
 
-**AWS Region:** All supported AWS regions except Asia Pacific (New Zealand), China (Beijing), Middle East (UAE), Asia Pacific (Hyderabad), Asia Pacific (Melbourne), Mexico (Central), Canada West (Calgary), Europe (Spain), China (Ningxia) Region
+**AWS Region:** All supported AWS regions except Asia Pacific (New Zealand), China (Beijing), Middle East (UAE), Asia Pacific (Hyderabad), Asia Pacific (Melbourne), Mexico (Central), South America (Chile), Canada West (Calgary), Europe (Spain), China (Ningxia) Region
 
 **Parameters:**
 

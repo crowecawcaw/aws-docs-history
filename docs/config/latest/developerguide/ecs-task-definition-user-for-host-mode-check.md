@@ -18,7 +18,7 @@ This means that only one of these conditions need to be met for the rule to retu
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

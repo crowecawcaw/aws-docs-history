@@ -12,7 +12,7 @@ Checks if an Elastic Load Balancer V2 (Application, Network, or Gateway Load Bal
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except AWS GovCloud (US-East), AWS GovCloud (US-West) Region
+**AWS Region:** All supported AWS regions except AWS GovCloud (US-East), AWS GovCloud (US-West), South America (Chile) Region
 
 **Parameters:**
 

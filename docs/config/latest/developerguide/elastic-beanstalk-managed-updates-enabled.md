@@ -12,7 +12,7 @@ Checks if managed platform updates in an AWS Elastic Beanstalk environment is en
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except Mexico (Central), Israel (Tel Aviv), Asia Pacific (Taipei) Region
+**AWS Region:** All supported AWS regions except Mexico (Central), South America (Chile), Israel (Tel Aviv), Asia Pacific (Taipei) Region
 
 **Parameters:**
 

@@ -12,7 +12,7 @@ Checks if listeners for Application Load Balancers (ALBs) or Network Load Balanc
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except Middle East (UAE), Asia Pacific (Hyderabad), Asia Pacific (Melbourne), Canada West (Calgary), Europe (Spain), Europe (Zurich) Region
+**AWS Region:** All supported AWS regions except Middle East (UAE), Asia Pacific (Hyderabad), Asia Pacific (Melbourne), South America (Chile), Canada West (Calgary), Europe (Spain), Europe (Zurich) Region
 
 **Parameters:**
 

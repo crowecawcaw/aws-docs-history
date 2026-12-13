@@ -19,7 +19,7 @@ This rule is NON\_COMPLIANT if no trails meet all of the criteria mentioned abov
 
 **Trigger type:** Periodic
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

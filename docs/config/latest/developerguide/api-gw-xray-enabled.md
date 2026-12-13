@@ -12,7 +12,7 @@ Checks if AWS X-Ray tracing is enabled on Amazon API Gateway REST APIs. The rule
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except Asia Pacific (New Zealand), Asia Pacific (Taipei) Region
+**AWS Region:** All supported AWS regions except Asia Pacific (New Zealand), South America (Chile), Asia Pacific (Taipei) Region
 
 **Parameters:**
 

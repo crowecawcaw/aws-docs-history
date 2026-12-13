@@ -13,7 +13,7 @@ This rule returns `NOT_APPLICABLE` if the [GetIntegration](https://docs.aws.amaz
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except Asia Pacific (New Zealand), Asia Pacific (Taipei) Region
+**AWS Region:** All supported AWS regions except Asia Pacific (New Zealand), South America (Chile), Asia Pacific (Taipei) Region
 
 **Parameters:**
 

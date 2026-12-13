@@ -12,7 +12,7 @@ Checks whether Amazon Redshift clusters are not publicly accessible. The rule is
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except Mexico (Central) Region
+**AWS Region:** All supported AWS regions except Mexico (Central), South America (Chile) Region
 
 **Parameters:**
 

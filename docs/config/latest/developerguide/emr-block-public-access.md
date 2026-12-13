@@ -12,7 +12,7 @@ Checks if an account with Amazon EMR has block public access settings enabled. T
 
 **Trigger type:** Periodic
 
-**AWS Region:** All supported AWS regions except China (Beijing), AWS GovCloud (US-East), AWS GovCloud (US-West), Canada West (Calgary), China (Ningxia) Region
+**AWS Region:** All supported AWS regions except China (Beijing), AWS GovCloud (US-East), AWS GovCloud (US-West), South America (Chile), Canada West (Calgary), China (Ningxia) Region
 
 **Parameters:**
 

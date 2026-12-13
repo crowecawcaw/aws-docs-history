@@ -16,7 +16,7 @@ If a single value in a KMS Key policy (for example, one Resource or Condition va
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except AWS GovCloud (US-East), AWS GovCloud (US-West), Canada West (Calgary) Region
+**AWS Region:** All supported AWS regions except AWS GovCloud (US-East), AWS GovCloud (US-West), South America (Chile), Canada West (Calgary) Region
 
 **Parameters:**
 

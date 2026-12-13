@@ -12,7 +12,7 @@ Checks if AWS Private Certificate Authority (AWS Private CA) has a root CA that 
 
 **Trigger type:** Periodic
 
-**AWS Region:** All supported AWS regions except China (Beijing), AWS GovCloud (US-East), AWS GovCloud (US-West), Mexico (Central), Canada West (Calgary), China (Ningxia) Region
+**AWS Region:** All supported AWS regions except China (Beijing), AWS GovCloud (US-East), AWS GovCloud (US-West), Mexico (Central), South America (Chile), Canada West (Calgary), China (Ningxia) Region
 
 **Parameters:**
 

@@ -12,7 +12,7 @@ Checks if an AWS Glue job has logging enabled. The rule is NON\_COMPLIANT if an 
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except Asia Pacific (New Zealand), Asia Pacific (Thailand), Asia Pacific (Malaysia), Mexico (Central), Asia Pacific (Taipei), Canada West (Calgary) Region
+**AWS Region:** All supported AWS regions except Asia Pacific (New Zealand), Asia Pacific (Thailand), Asia Pacific (Malaysia), Mexico (Central), South America (Chile), Asia Pacific (Taipei), Canada West (Calgary) Region
 
 **Parameters:**
 

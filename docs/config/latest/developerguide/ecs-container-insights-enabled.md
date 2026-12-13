@@ -12,7 +12,7 @@ Checks if Amazon Elastic Container Service clusters have container insights enab
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

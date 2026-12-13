@@ -12,7 +12,7 @@ Checks if a lifecycle rule is configured for an Amazon Simple Storage Service (A
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

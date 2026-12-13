@@ -12,7 +12,7 @@ Checks if each service specified in the parameter has an Amazon VPC endpoint. Th
 
 **Trigger type:** Periodic
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

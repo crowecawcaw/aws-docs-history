@@ -12,7 +12,7 @@ Checks if an AWS Network Firewall policy is configured with a user defined state
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except China (Beijing), AWS GovCloud (US-East), AWS GovCloud (US-West), Mexico (Central), Canada West (Calgary), China (Ningxia) Region
+**AWS Region:** All supported AWS regions except China (Beijing), AWS GovCloud (US-East), AWS GovCloud (US-West), Mexico (Central), South America (Chile), Canada West (Calgary), China (Ningxia) Region
 
 **Parameters:**
 

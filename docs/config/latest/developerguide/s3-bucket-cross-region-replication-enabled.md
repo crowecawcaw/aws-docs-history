@@ -12,7 +12,7 @@ Checks if you have enabled S3 Cross-Region Replication for your Amazon S3 bucket
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

@@ -12,7 +12,7 @@ Checks if Amazon EMR clusters have Kerberos enabled. The rule is NON\_COMPLIANT 
 
 **Trigger type:** Periodic
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

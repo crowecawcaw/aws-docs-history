@@ -12,7 +12,7 @@ Checks if AWS Lambda functions with JSON structured logs are configured with a s
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except Asia Pacific (New Zealand), China (Beijing), AWS GovCloud (US-East), AWS GovCloud (US-West), China (Ningxia) Region
+**AWS Region:** All supported AWS regions except Asia Pacific (New Zealand), China (Beijing), AWS GovCloud (US-East), AWS GovCloud (US-West), South America (Chile), China (Ningxia) Region
 
 **Parameters:**
 

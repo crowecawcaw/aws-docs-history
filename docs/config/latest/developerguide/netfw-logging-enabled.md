@@ -12,7 +12,7 @@ Checks if AWS Network Firewall firewalls have logging enabled. The rule is NON\_
 
 **Trigger type:** Periodic
 
-**AWS Region:** All supported AWS regions except China (Beijing), Asia Pacific (Thailand), AWS GovCloud (US-East), AWS GovCloud (US-West), Mexico (Central), Canada West (Calgary), China (Ningxia) Region
+**AWS Region:** All supported AWS regions except China (Beijing), Asia Pacific (Thailand), AWS GovCloud (US-East), AWS GovCloud (US-West), Mexico (Central), South America (Chile), Canada West (Calgary), China (Ningxia) Region
 
 **Parameters:**
 

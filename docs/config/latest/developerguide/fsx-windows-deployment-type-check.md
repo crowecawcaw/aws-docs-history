@@ -12,7 +12,7 @@ Checks if the Amazon FSx for WINDOWS file systems are configured with certain de
 
 **Trigger type:** Periodic
 
-**AWS Region:** All supported AWS regions except Canada West (Calgary) Region
+**AWS Region:** All supported AWS regions except South America (Chile), Canada West (Calgary) Region
 
 **Parameters:**
 

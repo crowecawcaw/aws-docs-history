@@ -12,7 +12,7 @@ Checks if AWS Systems Manager documents owned by the account are public. The rul
 
 **Trigger type:** Periodic
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

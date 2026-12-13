@@ -12,7 +12,7 @@ Checks if Amazon ElastiCache clusters have auto minor version upgrades enabled. 
 
 **Trigger type:** Periodic
 
-**AWS Region:** All supported AWS regions except Middle East (UAE), Asia Pacific (Melbourne), AWS GovCloud (US-East), AWS GovCloud (US-West), Canada West (Calgary) Region
+**AWS Region:** All supported AWS regions except Middle East (UAE), Asia Pacific (Melbourne), AWS GovCloud (US-East), AWS GovCloud (US-West), South America (Chile), Canada West (Calgary) Region
 
 **Parameters:**
 

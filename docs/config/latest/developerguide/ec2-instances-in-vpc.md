@@ -15,7 +15,7 @@ Checks if your EC2 instances belong to a virtual private cloud (VPC). Optionally
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

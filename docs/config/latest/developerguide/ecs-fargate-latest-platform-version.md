@@ -12,7 +12,7 @@ Checks if ECS Fargate services is set to the latest platform version. The rule i
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

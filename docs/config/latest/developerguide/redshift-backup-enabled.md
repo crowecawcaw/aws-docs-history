@@ -12,7 +12,7 @@ Checks that Amazon Redshift automated snapshots are enabled for clusters. The ru
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except Mexico (Central) Region
+**AWS Region:** All supported AWS regions except Mexico (Central), South America (Chile) Region
 
 **Parameters:**
 

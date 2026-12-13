@@ -12,7 +12,7 @@ Checks if Amazon CloudWatch Log Groups are encrypted with any AWS KMS key or a s
 
 **Trigger type:** Periodic
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

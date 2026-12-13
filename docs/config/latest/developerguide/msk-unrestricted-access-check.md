@@ -12,7 +12,7 @@ Checks if an Amazon MSK Cluster has unauthenticated access disabled. The rule is
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except Asia Pacific (New Zealand), Asia Pacific (Malaysia), Mexico (Central), Canada West (Calgary) Region
+**AWS Region:** All supported AWS regions except Asia Pacific (New Zealand), Asia Pacific (Malaysia), Mexico (Central), South America (Chile), Canada West (Calgary) Region
 
 **Parameters:**
 

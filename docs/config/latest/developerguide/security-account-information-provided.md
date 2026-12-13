@@ -12,7 +12,7 @@ Checks if you have provided security contact information for your AWS account co
 
 **Trigger type:** Periodic
 
-**AWS Region:** All supported AWS regions except AWS GovCloud (US-East), AWS GovCloud (US-West), Mexico (Central), Canada West (Calgary) Region
+**AWS Region:** All supported AWS regions except AWS GovCloud (US-East), AWS GovCloud (US-West), Mexico (Central), South America (Chile), Canada West (Calgary) Region
 
 **Parameters:**
 

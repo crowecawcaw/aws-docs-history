@@ -12,7 +12,7 @@ Checks if ECR repository is encrypted at rest using customer-managed KMS key. Th
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except Canada West (Calgary) Region
+**AWS Region:** All supported AWS regions except South America (Chile), Canada West (Calgary) Region
 
 **Parameters:**
 

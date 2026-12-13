@@ -12,7 +12,7 @@ Checks if AWS Certificate Manager Certificates in your account are marked for ex
 
 **Trigger type:** Configuration changes and Periodic
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

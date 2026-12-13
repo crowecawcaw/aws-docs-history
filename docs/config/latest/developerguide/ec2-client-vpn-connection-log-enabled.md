@@ -12,7 +12,7 @@ Checks if AWS Client VPN endpoint has client connection logging enabled. The rul
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except China (Beijing), Middle East (UAE), Asia Pacific (Hyderabad), Mexico (Central), Canada West (Calgary), Europe (Spain), China (Ningxia) Region
+**AWS Region:** All supported AWS regions except China (Beijing), Middle East (UAE), Asia Pacific (Hyderabad), Mexico (Central), South America (Chile), Canada West (Calgary), Europe (Spain), China (Ningxia) Region
 
 **Parameters:**
 

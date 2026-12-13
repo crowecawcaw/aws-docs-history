@@ -12,7 +12,7 @@ Checks if a Classic Load Balancer spans multiple Availability Zones (AZs). The r
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except AWS GovCloud (US-East), AWS GovCloud (US-West) Region
+**AWS Region:** All supported AWS regions except AWS GovCloud (US-East), AWS GovCloud (US-West), South America (Chile) Region
 
 **Parameters:**
 

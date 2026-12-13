@@ -12,7 +12,7 @@ Check AWS Network Firewall policy is associated with stateful OR stateless rule 
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except China (Beijing), Mexico (Central), Canada West (Calgary), China (Ningxia) Region
+**AWS Region:** All supported AWS regions except China (Beijing), Mexico (Central), South America (Chile), Canada West (Calgary), China (Ningxia) Region
 
 **Parameters:**
 

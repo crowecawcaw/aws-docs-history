@@ -12,7 +12,7 @@ Checks if AWS Systems Manager Documents has block public sharing enabled. The ru
 
 **Trigger type:** Periodic
 
-**AWS Region:** All supported AWS regions except Asia Pacific (Melbourne) Region
+**AWS Region:** All supported AWS regions except Asia Pacific (Melbourne), South America (Chile) Region
 
 **Parameters:**
 

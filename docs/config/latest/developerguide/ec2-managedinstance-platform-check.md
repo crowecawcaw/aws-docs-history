@@ -12,7 +12,7 @@ Checks whether EC2 managed instances have the desired configurations.
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

@@ -12,7 +12,7 @@ Checks if AWS Step Functions machine has logging enabled. The rule is NON\_COMPL
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except Asia Pacific (Melbourne), AWS GovCloud (US-East), AWS GovCloud (US-West), Mexico (Central), Canada West (Calgary) Region
+**AWS Region:** All supported AWS regions except Asia Pacific (Melbourne), AWS GovCloud (US-East), AWS GovCloud (US-West), Mexico (Central), South America (Chile), Canada West (Calgary) Region
 
 **Parameters:**
 

@@ -12,7 +12,7 @@ Checks if an Amazon DynamoDB table have deletion protection set to enabled. The 
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

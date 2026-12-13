@@ -12,7 +12,7 @@ Checks if an EC2 instance has an AWS Identity and Access Management (IAM) profil
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

@@ -12,7 +12,7 @@ Checks if Amazon Athena WorkGroup publishes usage metrics to Amazon CloudWatch. 
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except Mexico (Central) Region
+**AWS Region:** All supported AWS regions except Mexico (Central), South America (Chile) Region
 
 **Parameters:**
 

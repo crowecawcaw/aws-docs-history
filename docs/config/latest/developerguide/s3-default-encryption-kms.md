@@ -12,7 +12,7 @@ Checks if the S3 buckets are encrypted with AWS Key Management Service (AWS KMS)
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

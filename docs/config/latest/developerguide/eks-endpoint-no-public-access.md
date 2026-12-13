@@ -12,7 +12,7 @@ Checks if the Amazon Elastic Kubernetes Service (Amazon EKS) endpoint is not pub
 
 **Trigger type:** Periodic
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

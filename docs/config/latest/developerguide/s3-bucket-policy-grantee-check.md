@@ -20,7 +20,7 @@ If a single value in an S3 bucket policy (for example, one Resource or Condition
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

@@ -12,7 +12,7 @@ Checks if Amazon RDS cluster snapshots have tags. Optionally, you can specify ta
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except Middle East (Bahrain), Middle East (UAE), AWS GovCloud (US-East), AWS GovCloud (US-West), Israel (Tel Aviv) Region
+**AWS Region:** All supported AWS regions except Middle East (Bahrain), Middle East (UAE), AWS GovCloud (US-East), AWS GovCloud (US-West), South America (Chile), Israel (Tel Aviv) Region
 
 **Parameters:**
 

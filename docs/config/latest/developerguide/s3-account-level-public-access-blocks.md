@@ -18,7 +18,7 @@ If you are using this rule, ensure that S3 Block Public Access is enabled. The r
 **Note**  
 This rule is only triggered by configuration changes for the specific region where the S3 endpoint is located. In all other regions, the rule is checked periodically. If a change was made in another region, there could be a delay before the rule returns NON\_COMPLIANT. 
 
-**AWS Region:** All supported AWS regions except Asia Pacific (New Zealand), Asia Pacific (Thailand), Asia Pacific (Malaysia), Mexico (Central), Asia Pacific (Taipei), Canada West (Calgary) Region
+**AWS Region:** All supported AWS regions except Asia Pacific (New Zealand), Asia Pacific (Thailand), Asia Pacific (Malaysia), Mexico (Central), South America (Chile), Asia Pacific (Taipei), Canada West (Calgary) Region
 
 **Parameters:**
 

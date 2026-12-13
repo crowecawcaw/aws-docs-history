@@ -12,7 +12,7 @@ Checks if the compliance status of the AWS Systems Manager patch compliance is C
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except Asia Pacific (Osaka), Europe (Milan) Region
+**AWS Region:** All supported AWS regions except Asia Pacific (Osaka), Europe (Milan), South America (Chile) Region
 
 **Parameters:**
 

@@ -12,7 +12,7 @@ Checks if public access is disabled on Amazon MSK clusters. The rule is NON\_COM
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except Asia Pacific (Malaysia), Mexico (Central), Canada West (Calgary) Region
+**AWS Region:** All supported AWS regions except Asia Pacific (Malaysia), Mexico (Central), South America (Chile), Canada West (Calgary) Region
 
 **Parameters:**
 

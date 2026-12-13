@@ -12,7 +12,7 @@ Checks if Amazon Kinesis streams are encrypted at rest with server-side encrypti
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except Canada West (Calgary) Region
+**AWS Region:** All supported AWS regions except South America (Chile), Canada West (Calgary) Region
 
 **Parameters:**
 

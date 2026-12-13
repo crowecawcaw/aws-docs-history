@@ -10,7 +10,7 @@ Checks if Amazon GuardDuty is enabled in your AWS account and AWS Region. If you
 
 **Trigger type:** Periodic
 
-**AWS Region:** All supported AWS regions except Asia Pacific (New Zealand), Asia Pacific (Thailand), Mexico (Central), Asia Pacific (Taipei) Region
+**AWS Region:** All supported AWS regions except Asia Pacific (New Zealand), Asia Pacific (Thailand), Mexico (Central), South America (Chile), Asia Pacific (Taipei) Region
 
 **Parameters:**
 

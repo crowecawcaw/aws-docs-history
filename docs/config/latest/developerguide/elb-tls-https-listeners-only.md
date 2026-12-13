@@ -13,7 +13,7 @@ Checks if your Classic Load Balancer is configured with SSL or HTTPS listeners. 
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

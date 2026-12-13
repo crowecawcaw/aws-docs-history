@@ -12,7 +12,7 @@ Checks if an Amazon EC2 VPN connection is configured to use only IKEv2 protocol.
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except Middle East (Bahrain), China (Beijing), Middle East (UAE), Canada West (Calgary), China (Ningxia) Region
+**AWS Region:** All supported AWS regions except Middle East (Bahrain), China (Beijing), Middle East (UAE), South America (Chile), Canada West (Calgary), China (Ningxia) Region
 
 **Parameters:**
 

@@ -12,7 +12,7 @@ Checks if running or stopped EC2 instances were launched with Amazon Machine Ima
 
 **Trigger type:** Configuration changes and Periodic
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

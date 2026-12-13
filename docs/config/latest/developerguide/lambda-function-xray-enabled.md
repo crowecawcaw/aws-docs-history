@@ -12,7 +12,7 @@ Checks if AWS X-Ray is enabled on AWS Lambda functions.The rule is NON\_COMPLIAN
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except China (Ningxia) Region
+**AWS Region:** All supported AWS regions except South America (Chile), China (Ningxia) Region
 
 **Parameters:**
 

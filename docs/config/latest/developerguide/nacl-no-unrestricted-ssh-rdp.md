@@ -12,7 +12,7 @@ Checks if default ports for SSH/RDP ingress traffic for network access control l
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

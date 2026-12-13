@@ -12,7 +12,7 @@ Checks if OpenSearch Service (previously called Elasticsearch) domains are confi
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

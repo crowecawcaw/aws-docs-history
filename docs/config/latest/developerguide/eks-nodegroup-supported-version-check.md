@@ -12,7 +12,7 @@ Checks if an Amazon Elastic Kubernetes Service (EKS) nodegroup is running the ol
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except Middle East (Bahrain), Middle East (UAE) Region
+**AWS Region:** All supported AWS regions except Middle East (Bahrain), Middle East (UAE), South America (Chile) Region
 
 **Parameters:**
 

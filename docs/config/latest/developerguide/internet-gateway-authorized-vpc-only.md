@@ -12,7 +12,7 @@ Checks if internet gateways are attached to an authorized virtual private cloud 
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

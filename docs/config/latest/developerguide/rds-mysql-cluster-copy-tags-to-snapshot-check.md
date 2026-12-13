@@ -12,7 +12,7 @@ Checks if Amazon Relational Database Service (Amazon RDS) MySQL DB clusters are 
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except Asia Pacific (New Zealand), China (Beijing), AWS GovCloud (US-East), AWS GovCloud (US-West), Mexico (Central), US West (N. California), Asia Pacific (Taipei) Region
+**AWS Region:** All supported AWS regions except Asia Pacific (New Zealand), China (Beijing), AWS GovCloud (US-East), AWS GovCloud (US-West), Mexico (Central), South America (Chile), US West (N. California), Asia Pacific (Taipei) Region
 
 **Parameters:**
 

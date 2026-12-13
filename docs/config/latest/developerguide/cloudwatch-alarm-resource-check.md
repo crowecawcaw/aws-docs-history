@@ -12,7 +12,7 @@ Checks if a resource type has a CloudWatch alarm for the named metric. For resou
 
 **Trigger type:** Periodic
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

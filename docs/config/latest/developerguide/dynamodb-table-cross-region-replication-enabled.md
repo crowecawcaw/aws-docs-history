@@ -12,7 +12,7 @@ Checks if an Amazon DynamoDB table has an active cross-Region replica through gl
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except Middle East (Bahrain), Middle East (UAE), AWS GovCloud (US-East), AWS GovCloud (US-West) Region
+**AWS Region:** All supported AWS regions except Middle East (Bahrain), Middle East (UAE), AWS GovCloud (US-East), AWS GovCloud (US-West), South America (Chile) Region
 
 **Parameters:**
 

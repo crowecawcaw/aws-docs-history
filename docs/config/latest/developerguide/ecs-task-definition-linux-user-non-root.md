@@ -12,7 +12,7 @@ Checks if the latest active revision of an Amazon ECS task definition configures
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

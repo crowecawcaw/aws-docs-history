@@ -12,7 +12,7 @@ Check that Amazon OpenSearch Service nodes are encrypted end to end. The rule is
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

@@ -12,7 +12,7 @@ Checks if your Classic Load Balancer SSL listeners use a predefined policy. The 
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

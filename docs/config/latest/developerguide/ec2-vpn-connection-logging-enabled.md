@@ -12,7 +12,7 @@ Checks if AWS Site-to-Site VPN connections have Amazon CloudWatch logging enable
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except China (Beijing), Canada West (Calgary), China (Ningxia) Region
+**AWS Region:** All supported AWS regions except China (Beijing), South America (Chile), Canada West (Calgary), China (Ningxia) Region
 
 **Parameters:**
 

@@ -12,7 +12,7 @@ Checks whether CloudWatch alarms with the given metric name have the specified s
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

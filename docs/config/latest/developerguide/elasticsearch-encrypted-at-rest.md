@@ -12,7 +12,7 @@ Checks if Amazon OpenSearch Service (previously called Elasticsearch) domains ha
 
 **Trigger type:** Periodic
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

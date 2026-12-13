@@ -12,7 +12,7 @@ Checks if an Amazon Aurora PostgreSQL DB cluster is configured to publish Postgr
 
 **Trigger type:** Configuration changes
 
-**AWS Region:** All supported AWS regions except China (Beijing), Asia Pacific (Hyderabad), Asia Pacific (Melbourne), Canada West (Calgary), Europe (Spain) Region
+**AWS Region:** All supported AWS regions except China (Beijing), Asia Pacific (Hyderabad), Asia Pacific (Melbourne), South America (Chile), Canada West (Calgary), Europe (Spain) Region
 
 **Parameters:**
 

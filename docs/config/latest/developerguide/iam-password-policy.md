@@ -19,7 +19,7 @@ To avoid unnecessary evaluations, you should only deploy periodic rules that rep
 
 **Trigger type:** Periodic
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 

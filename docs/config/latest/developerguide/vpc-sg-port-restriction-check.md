@@ -12,7 +12,7 @@ Checks if security groups restrict incoming traffic to restricted ports explicit
 
 **Trigger type:** Periodic
 
-**AWS Region:** All supported AWS regions
+**AWS Region:** All supported AWS regions except South America (Chile) Region
 
 **Parameters:**
 
