@@ -25,6 +25,7 @@ For information about the latest features released for OpenSearch UI, see [Amazo
 + [Amazon OpenSearch Service user interface release history](application-release-history.md)
 + [Getting started with the OpenSearch user interface in Amazon OpenSearch Service](application-getting-started.md)
 + [AI Assistant in Amazon OpenSearch Service](application-ai-assistant.md)
++ [Scheduling jobs](application-scheduler.md)
 + [Administering OpenSearch UI](application-admin.md)
 + [Authentication and access control for OpenSearch UI](application-auth.md)
 + [Managing data source associations and Virtual Private Cloud access permissions](application-data-sources-and-vpc.md)

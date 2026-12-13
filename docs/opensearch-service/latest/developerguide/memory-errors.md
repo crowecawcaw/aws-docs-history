@@ -68,6 +68,17 @@ The caller doesn't have permission for the `osm:` action on the space, or, for a
 
 OK to retry? No
 
+### HTTP status code 413
+<a name="memory-errors-413"></a>
+
+An HTTP `413` status code indicates that the request body is too large. Reduce the size of the request before submitting it again.
+
+**RequestEntityTooLargeException**
+
+The request body is larger than 5 MiB, counting the JSON around the message text. The service gateway rejects the request before it reaches OpenSearch Memory. The response has no exception name, `reason`, or message. The AWS SDKs report only the status code, for example error code `413`. For [CreateEvent](https://docs.aws.amazon.com/opensearch-service/latest/MemoryAPIReference/API_CreateEvent.html), the largest amount of text you can send is slightly under the 5 MiB shown for *Text per event* in [Endpoints and quotas for Amazon OpenSearch Memory](memory-quotas.md). Split the conversation into more than one event.
+
+OK to retry? No
+
 ### HTTP status code 500
 <a name="memory-errors-500"></a>
 

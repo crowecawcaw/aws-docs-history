@@ -1,14 +1,12 @@
 
 
-# Ingesting from Amazon S3
+# Setting up Amazon S3 sources
 
-Intelligent ingestion reads structured data and unstructured documents from Amazon Simple Storage Service (Amazon S3), processes their content, and indexes the results in your Amazon OpenSearch Serverless (OpenSearch Serverless) NextGen collection. This topic explains how intelligent ingestion works with Amazon S3 and the content that it processes.
+Intelligent ingestion reads structured data and unstructured documents from Amazon Simple Storage Service (Amazon S3), processes their content, and indexes the results in your Amazon OpenSearch Serverless (OpenSearch Serverless) NextGen collection. This topic explains how intelligent ingestion works with Amazon S3, the permissions that ingestion jobs and streams require, and how to create and manage them. For the processing that applies to your content, see [Building knowledge bases with intelligent ingestion](serverless-intelligent-ingestion-knowledge-bases.md) and [Ingesting structured data for analytics and observability](serverless-intelligent-ingestion-structured.md).
 
 **Topics**
 + [How it works](#serverless-intelligent-ingestion-s3-how-it-works)
-+ [Supported content](#serverless-intelligent-ingestion-s3-supported-content)
 + [Availability](#serverless-intelligent-ingestion-s3-availability)
-+ [Preparing an index for document extraction](#serverless-intelligent-ingestion-s3-document-index)
 + [Ingestion jobs](#serverless-intelligent-ingestion-s3-jobs)
 + [Ingestion streams](#serverless-intelligent-ingestion-s3-streams)
 + [Limitations for ingesting from Amazon S3](#serverless-intelligent-ingestion-s3-limitations)
@@ -38,121 +36,12 @@ Intelligent ingestion then performs the applicable stages of the following workf
 
 Monitor the ingestion status and the number of objects scanned, indexed, and failed from the Amazon OpenSearch Service console.
 
-## Supported content
-<a name="serverless-intelligent-ingestion-s3-supported-content"></a>
-
-The processing behavior depends on the source content and the options that you select.
-
-### Structured data
-<a name="serverless-intelligent-ingestion-s3-structured-data"></a>
-
-For supported structured formats, intelligent ingestion can:
-+ Read records from JSON, newline-delimited JSON (NDJSON), and JSON array objects.
-+ Apply supported field and document transformations.
-+ Generate vector embeddings for configured text fields.
-+ Index the transformed documents and associated vectors.
-
-### Documents
-<a name="serverless-intelligent-ingestion-s3-documents"></a>
-
-For supported input document formats, intelligent ingestion can:
-+ Extract text from PDF, Word, Markdown, and plain text documents.
-+ Preserve useful document organization, including headings, reading order, and tables.
-+ Divide extracted content into chunks for retrieval.
-+ Generate sparse embeddings and create documents suitable for a vector index.
-+ Retain source information as metadata so applications can identify the original Amazon S3 object.
-
-Sparse-embedding generation requires a target index with automatic semantic enrichment enabled on the `text` field. Create this index before you run the ingestion. For more information, see [Preparing an index for document extraction](#serverless-intelligent-ingestion-s3-document-index).
-
-### Images in documents
-<a name="serverless-intelligent-ingestion-s3-images"></a>
-
-In AWS Regions that support image understanding, intelligent ingestion uses a vision-language model to generate text descriptions of supported images found in documents. Intelligent ingestion indexes the generated descriptions with the surrounding document content. This helps search and retrieval applications find information that appears only in charts, diagrams, screenshots, or photographs.
-
-Intelligent ingestion uses image understanding only for documents that contain images selected for processing.
-
-**Important**  
-Model inference charges are separate from ingestion and document-processing charges.
-
 ## Availability
 <a name="serverless-intelligent-ingestion-s3-availability"></a>
 
 With intelligent ingestion, you can use Amazon S3 as a source and OpenSearch Serverless NextGen collections as destinations. You can place the source bucket in the same AWS account as the collection or in another AWS account. Cross-account sources require an AWS Identity and Access Management (IAM) role and resource policies that grant access to the source resources.
 
 For continuous ingestion, configure Amazon S3 event notifications to send supported object events to an Amazon SQS queue. Intelligent ingestion currently doesn't support OpenSearch Serverless Classic collections or OpenSearch Service managed domains as destinations.
-
-## Preparing an index for document extraction
-<a name="serverless-intelligent-ingestion-s3-document-index"></a>
-
-For document extraction use cases, intelligent ingestion generates sparse embeddings by using automatic semantic enrichment. To generate the embeddings, the target index must have semantic enrichment enabled on the `text` field, which is where intelligent ingestion writes the extracted content. Create the index before you run the ingestion job or stream. If the index doesn't exist when ingestion starts, intelligent ingestion creates it without semantic enrichment, and the extracted content is indexed without sparse embeddings.
-
-Automatic semantic enrichment requires additional permissions beyond the ingestion permissions described in the following sections. To configure these permissions, and for more information about semantic enrichment, see [Automatic semantic enrichment for Serverless](serverless-semantic-enrichment.md).
-
-The following AWS CLI command creates an index with semantic enrichment enabled on the `text` field. Replace the {{placeholder values}} with your own information:
-
-```sh
-aws opensearchserverless create-index \
-    --id {{collection-id}} \
-    --index-name {{my-index}} \
-    --index-schema '{
-      "mappings": {
-        "properties": {
-          "text": {
-            "type": "text",
-            "semantic_enrichment": {
-              "status": "ENABLED",
-              "language_options": "english"
-            }
-          }
-        }
-      }
-    }' \
-    --region {{region}}
-```
-
-This command includes the following placeholders:
-+ {{collection-id}} – The ID of the target OpenSearch Serverless NextGen collection.
-+ {{my-index}} – The index where intelligent ingestion writes the processed data.
-+ {{region}} – The AWS Region of the collection.
-
-Set `language_options` to `english` for English content or `multi-lingual` for other supported languages. For the list of supported languages, see [Languages supported](serverless-semantic-enrichment.md#serverless-semantic-enrichment-languages).
-
-### Document extraction fields
-<a name="serverless-intelligent-ingestion-s3-document-fields"></a>
-
-Intelligent ingestion divides each source document into chunks and indexes each chunk as a separate document. Each indexed document contains the following fields:
-+ `text` – The text content extracted from the chunk. When semantic enrichment is enabled on this field, the service generates a sparse embedding for the chunk during ingestion.
-+ `text_embedding` – The sparse embedding that semantic enrichment generates from the `text` field. The embedding maps expanded terms to their significance weights. Semantic enrichment stores the embedding for each enriched field in a companion `{{field}}_embedding` field.
-+ `headings` – The document headings that apply to the chunk, which preserve the position of the chunk in the document structure.
-+ `ingestionSource` – Source metadata that identifies the original Amazon S3 object, including the full object URI (`s3_uri`) and the bucket name (`s3_bucket`).
-
-Intelligent ingestion also sets the document routing value (`_routing`) based on the source bucket and object key, so chunks from the same source object are stored together.
-
-The following example shows an indexed document that intelligent ingestion created from a PDF document. The `text_embedding` field is truncated for readability:
-
-```json
-{
-  "_index": "my-index",
-  "_id": "04f19ce9-66d3-314f-9b4c-2ab3dfe00b3c",
-  "_source": {
-    "text": "ANNUAL REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934\nFor the fiscal year ended December 31, 2023 ...",
-    "headings": [
-      "FORM 10-K"
-    ],
-    "text_embedding": {
-      "annual": 0.5791626,
-      "report": 0.7689024,
-      "securities": 0.5554248,
-      "fiscal": 0.43134204,
-      "exchange": 0.52630055
-    },
-    "ingestionSource": {
-      "s3_uri": "s3://amzn-s3-demo-bucket/documents/annual-report.pdf",
-      "s3_bucket": "amzn-s3-demo-bucket"
-    }
-  }
-}
-```
 
 ## Ingestion jobs
 <a name="serverless-intelligent-ingestion-s3-jobs"></a>
@@ -311,7 +200,7 @@ The ingestion role must trust the intelligent ingestion service so the service c
       "Principal": { "Service": "aoss.amazonaws.com" },
       "Action": "sts:AssumeRole",
       "Condition": {
-        "StringLike": {
+        "ArnLike": {
           "aws:SourceArn": "arn:aws:aoss:{{region}}:{{111122223333}}:collection/{{collection-id}}/ingestion-stream/*"
         }
       }
@@ -503,12 +392,6 @@ Deleting a stream stops ingestion of new objects. It doesn't delete the data tha
 ## Limitations for ingesting from Amazon S3
 <a name="serverless-intelligent-ingestion-s3-limitations"></a>
 
-The following table describes the limitations of intelligent ingestion from Amazon S3.
-
-
-| Limitation | Details | 
-| --- | --- | 
-| Unstructured document types | Supports only PDF, Word, plain text, and Markdown | 
-| Structured data formats | Supports only JSON, NDJSON, and JSON array | 
-| Compressed objects | Supports only uncompressed structured and unstructured objects | 
-| Object size for vector-embedding generation | A single unstructured object can be no larger than 60 MB and no more than 150 pages | 
+Intelligent ingestion from Amazon S3 has the following limitations:
++ Source objects must be uncompressed.
++ Supported content formats and size limits depend on the use case. For more information, see [Limitations for document ingestion](serverless-intelligent-ingestion-knowledge-bases.md#serverless-intelligent-ingestion-kb-limitations) and [Limitations for structured data](serverless-intelligent-ingestion-structured.md#serverless-intelligent-ingestion-structured-limitations).

@@ -10,6 +10,8 @@ Because OpenSearch Ingestion is serverless, you don’t have to manage infrastru
 
 As a component of Amazon OpenSearch Service, OpenSearch Ingestion is powered by Data Prepper—an open-source data collector that filters, enriches, transforms, normalizes, and aggregates data for downstream analysis and visualization.
 
+To make structured data from Amazon S3 searchable on a domain without creating and managing a pipeline, you can also use [Overview of Amazon OpenSearch Service intelligent ingestion](intelligent-ingestion.md).
+
 ![Data sources flow through ingest pipelines to store data in OpenSearch Service domains.](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/images/Ingestion.png)
 
 

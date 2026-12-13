@@ -8,10 +8,13 @@ Intelligent ingestion supports both structured data and documents. For structure
 
 You create and manage ingestion directly from your OpenSearch Serverless NextGen collection. You don't have to create and manage a separate ingestion pipeline or provision document-processing infrastructure to get started. Intelligent ingestion automatically scales capacity with your workload, up to the collection's maximum OpenSearch Compute Unit (OCU) limit. If you want to manage the ingestion infrastructure yourself, you can get started with [Overview of Amazon OpenSearch Ingestion](ingestion.md).
 
-**Supported data sources**
+**Choose your use case**
 
-Before you configure ingestion, confirm that your source is supported. Intelligent ingestion supports the following data sources:
-+ [Ingesting from Amazon S3](serverless-intelligent-ingestion-s3.md)
+The documentation for intelligent ingestion is organized by use case. Start with the topic that matches what you want to build:
++ [Building knowledge bases with intelligent ingestion](serverless-intelligent-ingestion-knowledge-bases.md) – Ingest documents such as PDFs, describe their images with a vision-language model, and generate vector embeddings so your applications can run semantic search and retrieval augmented generation (RAG).
++ [Ingesting structured data for analytics and observability](serverless-intelligent-ingestion-structured.md) – Ingest structured records such as logs, events, and business data for analytics, observability, and search.
+
+Both use cases currently read data from Amazon Simple Storage Service (Amazon S3). For the source permissions and setup, see [Setting up Amazon S3 sources](serverless-intelligent-ingestion-s3.md).
 
 **Topics**
 + [Getting started with intelligent ingestion](#serverless-intelligent-ingestion-getting-started)
@@ -21,14 +24,19 @@ Before you configure ingestion, confirm that your source is supported. Intellige
 + [Intelligent ingestion pricing](#serverless-intelligent-ingestion-pricing)
 + [Supported AWS Regions](#serverless-intelligent-ingestion-regions)
 + [Limitations](#serverless-intelligent-ingestion-limitations)
-+ [Ingesting from Amazon S3](serverless-intelligent-ingestion-s3.md)
++ [Building knowledge bases with intelligent ingestion](serverless-intelligent-ingestion-knowledge-bases.md)
++ [Ingesting structured data for analytics and observability](serverless-intelligent-ingestion-structured.md)
++ [Setting up Amazon S3 sources](serverless-intelligent-ingestion-s3.md)
 
 ## Getting started with intelligent ingestion
 <a name="serverless-intelligent-ingestion-getting-started"></a>
 
 This topic walks you through creating your first ingestion job, which loads an existing dataset into your collection so that you can start querying it without building a custom pipeline.
 
-Before you begin, you need an AWS account, an OpenSearch Serverless NextGen collection, and an AWS Identity and Access Management (IAM) identity with permissions to call the ingestion APIs and access the source and destination. For more information, see [Ingesting from Amazon S3](serverless-intelligent-ingestion-s3.md).
+Before you begin, you need an AWS account, an OpenSearch Serverless NextGen collection, and an AWS Identity and Access Management (IAM) identity with permissions to call the ingestion APIs and access the source and destination. For more information, see [Setting up Amazon S3 sources](serverless-intelligent-ingestion-s3.md).
+
+**Note**  
+If you plan to ingest documents for a knowledge base, create the target index with semantic enrichment enabled before you create the ingestion job. For more information, see [Step 2: Create an index with embeddings enabled](serverless-intelligent-ingestion-knowledge-bases.md#serverless-intelligent-ingestion-kb-index).
 
 **To prepare the prerequisites**
 
@@ -50,10 +58,12 @@ Before you begin, you need an AWS account, an OpenSearch Serverless NextGen coll
 
 You don't need to clean up an ingestion job. After a job ingests all of the data, it completes on its own, stops ingestion, and stops consuming ingestion capacity. To stop a job before it completes, cancel it with the `cancel-ingestion-job` command. Documents that the job indexed before the cancellation remain in the index.
 
-To keep an index synchronized as new data arrives, create an ingestion stream by using **Continuous streaming** or **Backfill then stream**. For source-specific setup, such as configuring event notifications, see [Ingesting from Amazon S3](serverless-intelligent-ingestion-s3.md). Unlike a job, an ingestion stream continues to run until you delete it. When you no longer need a stream, delete it with the `delete-ingestion-stream` command to avoid incurring further charges.
+To keep an index synchronized as new data arrives, create an ingestion stream by using **Continuous streaming** or **Backfill then stream**. For source-specific setup, such as configuring event notifications, see [Setting up Amazon S3 sources](serverless-intelligent-ingestion-s3.md). Unlike a job, an ingestion stream continues to run until you delete it. When you no longer need a stream, delete it with the `delete-ingestion-stream` command to avoid incurring further charges.
 
 For more information, see the following topics:
-+ [Ingesting from Amazon S3](serverless-intelligent-ingestion-s3.md)
++ [Building knowledge bases with intelligent ingestion](serverless-intelligent-ingestion-knowledge-bases.md)
++ [Ingesting structured data for analytics and observability](serverless-intelligent-ingestion-structured.md)
++ [Setting up Amazon S3 sources](serverless-intelligent-ingestion-s3.md)
 
 ## Benefits of intelligent ingestion
 <a name="serverless-intelligent-ingestion-benefits"></a>

@@ -82,7 +82,7 @@ The following are policy statement examples you can add for OpenSearch Service c
     "Resource" : "*",
     "Condition" : {
       "StringEquals" : {
-        "kms:ViaService" : "custom-packages.region.amazonaws.com"
+        "kms:ViaService" : "{{custom-packages}}.{{region}}.amazonaws.com"
       },
       "StringEquals" : {
         "kms:EncryptionContext:packageId": "Id of the package"
@@ -101,7 +101,7 @@ The following are policy statement examples you can add for OpenSearch Service c
     "Resource" : "*",
     "Condition" : {
       "StringEquals" : {
-        "kms:ViaService" : "custom-packages.region.amazonaws.com"
+        "kms:ViaService" : "{{custom-packages}}.{{region}}.amazonaws.com"
       }
     }
   }

@@ -10,6 +10,7 @@
 + [Features by engine version in Amazon OpenSearch Service](features-by-version.md)
 + [Plugins by engine version in Amazon OpenSearch Service](supported-plugins.md)
 + [Supported operations in Amazon OpenSearch Service](supported-operations.md)
++ [Version release notes for Amazon OpenSearch Service](opensearch-version-release-notes.md)
 + [Amazon OpenSearch Service quotas](limits.md)
 + [Reserved Instances in Amazon OpenSearch Service](ri.md)
 + [Other supported resources in Amazon OpenSearch Service](supported-resources.md)
