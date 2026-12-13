@@ -140,7 +140,11 @@ aws amscm create-rfc --change-type-id "ct-2052miu12d8fn" --change-type-version "
 
 
 <table>
+<thead>
+  <tr><th>CT Parameter</th><th>Value</th></tr>
+</thead>
 <tbody>
+  <tr><td>SSMParameter</td><td>"{{my_ssm_parameter_name}}"</td></tr>
 </tbody>
 </table>
 
@@ -148,7 +152,12 @@ aws amscm create-rfc --change-type-id "ct-2052miu12d8fn" --change-type-version "
 
 
 <table>
+<thead>
+  <tr><th>CT Parameter</th><th>Value</th></tr>
+</thead>
 <tbody>
+  <tr><td>SecretName</td><td>"{{my_secret_name}}"</td></tr>
+  <tr><td>SecretKey</td><td>"{{my_secret_key}}"</td></tr>
 </tbody>
 </table>
 
