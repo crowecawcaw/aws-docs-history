@@ -19,7 +19,9 @@ The backup node is dedicated to one redundancy group. One backup node can't act 
 ## What happens in a failure
 <a name="redundancy-11-plus-failure"></a>
 
-If one of the nodes fails, the other node continues to process the content. There is a delay of a few seconds before the output resumes. In addition, if the failure is in an Elemental Statmux node, Conductor Live redirects the Elemental Live output to the new Elemental Statmux node.
+If one of the nodes fails, the result depends on the type of channel:
++ **SPTS channels and MPTSes** – The other node continues to process them. There is a delay of a few seconds before the output resumes. In addition, if the failure is in an Elemental Statmux node, Conductor Live redirects the Elemental Live output to the new Elemental Statmux node.
++ **Other channels** – These channels run on only one node. If their node fails, Conductor Live moves them to the backup node, then starts the channels that were active. As with an N-to-M redundancy group, there is no output for these channels until they restart.
 
 After Conductor Live has switched to delivering from the second node, the backup node becomes an active node. Therefore, immediately after the failure, there are three nodes in the Active nodes list—the two active nodes and the failed node.
 
