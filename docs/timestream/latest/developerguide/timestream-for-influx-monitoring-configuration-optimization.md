@@ -51,7 +51,7 @@ Amazon CloudWatch provides detailed metrics for monitoring your Timestream for I
 
 | CloudWatch Metric Name | Dimensions | Description | Unit | Recommended Thresholds | 
 | --- | --- | --- | --- | --- | 
-| APIRequestRate | DbInstanceName, Endpoint, Status | Rate of API requests to specific endpoints with status codes (2xx, 4xx, 5xx) | Count/Second | Error rates:+ 4xx errors: < 1% of requests<br />+ 5xx errors: < 0.1% of requests<br />+ Alert: Sudden spikes in error rates | 
+| APIRequestRate | DbInstanceName, Endpoint, Status | Rate of API requests to specific endpoints with status codes (2xx, 4xx, 5xx) | Count/Second | Error rates:<br />+ 4xx errors: < 1% of requests<br />+ 5xx errors: < 0.1% of requests<br />+ Alert: Sudden spikes in error rates | 
 | QueryResponseVolume | DbInstanceName, Endpoint, Status | Volume of query responses by endpoint and status code | Bytes |  + Monitor for unusually large responses<br />+ Alert: Responses > 10MB consistently  | 
 
 ### Query Execution Metrics
@@ -60,7 +60,7 @@ Amazon CloudWatch provides detailed metrics for monitoring your Timestream for I
 
 | CloudWatch Metric Name | Dimensions | Description | Unit | Recommended Thresholds | 
 | --- | --- | --- | --- | --- | 
-| QueryRequestsTotal | DbInstanceName, Result | Total count of query requests by result type (success, runtime\_error, compile\_error, queue\_error) | Count | Success rate: > 99%<br />Error rates:+ runtime\_error: < 0.5%<br />+ compile\_error: < 0.1%<br />+ queue\_error: < 0.1% | 
+| QueryRequestsTotal | DbInstanceName, Result | Total count of query requests by result type (success, runtime\_error, compile\_error, queue\_error) | Count | Success rate: > 99%<br />Error rates:<br />+ runtime\_error: < 0.5%<br />+ compile\_error: < 0.1%<br />+ queue\_error: < 0.1% | 
 
 ### Data Organization Metrics
 <a name="data-organization-metrics"></a>
