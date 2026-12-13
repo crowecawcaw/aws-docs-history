@@ -54,7 +54,12 @@ You can either manually create the database first or you can let Managed Service
 
 
 <table>
+<thead>
+  <tr><th>Column name</th><th>Data type</th></tr>
+</thead>
 <tbody>
+  <tr><td><b>ticker</b></td><td><b>string</b></td></tr>
+  <tr><td><b>price</b></td><td><b>double</b></td></tr>
 </tbody>
 </table>
 
@@ -184,6 +189,9 @@ To send test data to your Kinesis data stream, do the following:
 
 <table>
 <tbody>
+  <tr><td><b>Region</b></td><td><b>us-east-1</b></td></tr>
+  <tr><td><b>Stream/Firehose stream</b></td><td><b>ExampleInputStream</b></td></tr>
+  <tr><td><b>Records per second</b></td><td><b>1</b></td></tr>
 </tbody>
 </table>
 

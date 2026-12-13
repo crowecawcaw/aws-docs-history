@@ -122,7 +122,7 @@ The trust policy lets the Managed Service for Apache Flink service principal `ki
                     "aws:SourceAccount": "111122223333"
                 },
                 "ArnEquals": {
-                    "aws:SourceArn": "arn:aws:kinesisanalytics:aa-example-1:111122223333:snapshot/MyApplication-snapshot-1"
+                    "aws:SourceArn": "arn:aws:kinesisanalytics:{{us-east-1}}:111122223333:snapshot/MyApplication-snapshot-1"
                 }
             }
         }
@@ -225,11 +225,11 @@ Use this policy when a customer managed key encrypts the source objects. This po
                 "kms:Decrypt"
             ],
             "Resource": [
-                "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111"
+                "arn:aws:kms:{{us-east-1}}:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111"
             ],
             "Condition": {
                 "StringEquals": {
-                    "kms:ViaService": "s3.aa-example-1.amazonaws.com",
+                    "kms:ViaService": "s3.{{us-east-1}}.amazonaws.com",
                     "aws:ResourceAccount": "111122223333"
                 },
                 "StringLike": {
@@ -245,7 +245,7 @@ Use this policy when a customer managed key encrypts the source objects. This po
                 "kms:GenerateDataKey"
             ],
             "Resource": [
-                "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111"
+                "arn:aws:kms:{{us-east-1}}:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111"
             ],
             "Condition": {
                 "StringEquals": {
@@ -253,7 +253,7 @@ Use this policy when a customer managed key encrypts the source objects. This po
                     "aws:ResourceAccount": "111122223333"
                 },
                 "StringEqualsIfExists": {
-                    "kms:ViaService": "s3.aa-example-1.amazonaws.com"
+                    "kms:ViaService": "s3.{{us-east-1}}.amazonaws.com"
                 }
             }
         },
@@ -264,11 +264,11 @@ Use this policy when a customer managed key encrypts the source objects. This po
                 "kms:DescribeKey"
             ],
             "Resource": [
-                "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111"
+                "arn:aws:kms:{{us-east-1}}:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111"
             ],
             "Condition": {
                 "StringEquals": {
-                    "kms:ViaService": "s3.aa-example-1.amazonaws.com",
+                    "kms:ViaService": "s3.{{us-east-1}}.amazonaws.com",
                     "aws:ResourceAccount": "111122223333"
                 }
             }
@@ -407,11 +407,11 @@ Use this policy when a customer managed key encrypts the exported objects. This 
                 "kms:Decrypt"
             ],
             "Resource": [
-                "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111"
+                "arn:aws:kms:{{us-east-1}}:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111"
             ],
             "Condition": {
                 "StringEquals": {
-                    "kms:ViaService": "s3.aa-example-1.amazonaws.com",
+                    "kms:ViaService": "s3.{{us-east-1}}.amazonaws.com",
                     "aws:ResourceAccount": "111122223333",
                     "kms:EncryptionContext:aws:kinesisanalytics:arn": "arn:aws:kinesisanalytics:aa-example-1:111122223333:snapshot/MyApplication-snapshot-1"
                 },
@@ -428,7 +428,7 @@ Use this policy when a customer managed key encrypts the exported objects. This 
                 "kms:GenerateDataKey"
             ],
             "Resource": [
-                "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111"
+                "arn:aws:kms:{{us-east-1}}:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111"
             ],
             "Condition": {
                 "StringEquals": {
@@ -436,7 +436,7 @@ Use this policy when a customer managed key encrypts the exported objects. This 
                     "aws:ResourceAccount": "111122223333"
                 },
                 "StringEqualsIfExists": {
-                    "kms:ViaService": "s3.aa-example-1.amazonaws.com"
+                    "kms:ViaService": "s3.{{us-east-1}}.amazonaws.com"
                 }
             }
         },
@@ -447,11 +447,11 @@ Use this policy when a customer managed key encrypts the exported objects. This 
                 "kms:DescribeKey"
             ],
             "Resource": [
-                "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111"
+                "arn:aws:kms:{{us-east-1}}:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111"
             ],
             "Condition": {
                 "StringEquals": {
-                    "kms:ViaService": "s3.aa-example-1.amazonaws.com",
+                    "kms:ViaService": "s3.{{us-east-1}}.amazonaws.com",
                     "aws:ResourceAccount": "111122223333"
                 }
             }
@@ -483,7 +483,7 @@ The following policy lets a caller create enhanced snapshots of `MyApplication`.
       "Sid": "CreateSnapshots",
       "Effect": "Allow",
       "Action": "kinesisanalytics:CreateSnapshot",
-      "Resource": "arn:aws:kinesisanalytics:aa-example-1:111122223333:application/MyApplication"
+      "Resource": "arn:aws:kinesisanalytics:{{us-east-1}}:111122223333:application/MyApplication"
     },
     {
       "Sid": "ManageSnapshots",
@@ -494,7 +494,7 @@ The following policy lets a caller create enhanced snapshots of `MyApplication`.
         "kinesisanalytics:DescribeSnapshotOperation",
         "kinesisanalytics:ListSnapshotOperations"
       ],
-      "Resource": "arn:aws:kinesisanalytics:aa-example-1:111122223333:snapshot/MyApplication-*"
+      "Resource": "arn:aws:kinesisanalytics:{{us-east-1}}:111122223333:snapshot/MyApplication-*"
     },
     {
       "Sid": "ListSnapshots",
@@ -521,13 +521,13 @@ The following policy lets a caller create enhanced snapshots of `MyApplication` 
       "Sid": "CreateSnapshots",
       "Effect": "Allow",
       "Action": "kinesisanalytics:CreateSnapshot",
-      "Resource": "arn:aws:kinesisanalytics:aa-example-1:111122223333:application/MyApplication"
+      "Resource": "arn:aws:kinesisanalytics:{{us-east-1}}:111122223333:application/MyApplication"
     },
     {
       "Sid": "DenyCreateWithoutEnvironmentTag",
       "Effect": "Deny",
       "Action": "kinesisanalytics:CreateSnapshot",
-      "Resource": "arn:aws:kinesisanalytics:aa-example-1:111122223333:application/MyApplication",
+      "Resource": "arn:aws:kinesisanalytics:{{us-east-1}}:111122223333:application/MyApplication",
       "Condition": {
         "Null": { "aws:RequestTag/Environment": "true" }
       }
@@ -536,7 +536,7 @@ The following policy lets a caller create enhanced snapshots of `MyApplication` 
       "Sid": "TagNewSnapshots",
       "Effect": "Allow",
       "Action": "kinesisanalytics:TagResource",
-      "Resource": "arn:aws:kinesisanalytics:aa-example-1:111122223333:snapshot/MyApplication-*",
+      "Resource": "arn:aws:kinesisanalytics:{{us-east-1}}:111122223333:snapshot/MyApplication-*",
       "Condition": {
         "StringEquals": { "aws:RequestTag/Environment": [ "dev", "prod" ] }
       }
@@ -564,13 +564,13 @@ The following policy lets a caller start or update `MyApplication` from the enha
         "kinesisanalytics:UpdateApplication",
         "kinesisanalytics:CreateSystemSnapshot"
       ],
-      "Resource": "arn:aws:kinesisanalytics:aa-example-1:111122223333:application/MyApplication"
+      "Resource": "arn:aws:kinesisanalytics:{{us-east-1}}:111122223333:application/MyApplication"
     },
     {
       "Sid": "RestoreFromOneSnapshot",
       "Effect": "Allow",
       "Action": "kinesisanalytics:RestoreFromSnapshot",
-      "Resource": "arn:aws:kinesisanalytics:aa-example-1:111122223333:snapshot/MyApplication-snapshot-1"
+      "Resource": "arn:aws:kinesisanalytics:{{us-east-1}}:111122223333:snapshot/MyApplication-snapshot-1"
     }
   ]
 }
@@ -598,19 +598,19 @@ The following policy lets a caller import a savepoint as the enhanced snapshot `
       "Sid": "ImportSnapshot",
       "Effect": "Allow",
       "Action": "kinesisanalytics:ImportSnapshot",
-      "Resource": "arn:aws:kinesisanalytics:aa-example-1:111122223333:snapshot/MyApplication-snapshot-imported"
+      "Resource": "arn:aws:kinesisanalytics:{{us-east-1}}:111122223333:snapshot/MyApplication-snapshot-imported"
     },
     {
       "Sid": "TagImportedSnapshot",
       "Effect": "Allow",
       "Action": "kinesisanalytics:TagResource",
-      "Resource": "arn:aws:kinesisanalytics:aa-example-1:111122223333:snapshot/MyApplication-snapshot-imported"
+      "Resource": "arn:aws:kinesisanalytics:{{us-east-1}}:111122223333:snapshot/MyApplication-snapshot-imported"
     },
     {
       "Sid": "ExportSnapshot",
       "Effect": "Allow",
       "Action": "kinesisanalytics:ExportSnapshot",
-      "Resource": "arn:aws:kinesisanalytics:aa-example-1:111122223333:snapshot/MyApplication-snapshot-1"
+      "Resource": "arn:aws:kinesisanalytics:{{us-east-1}}:111122223333:snapshot/MyApplication-snapshot-1"
     },
     {
       "Sid": "PassImportExportRoles",
@@ -646,7 +646,7 @@ Managed Service for Apache Flink also needs a key policy on the key of the enhan
       "Action": "kms:DescribeKey",
       "Resource": "*",
       "Condition": {
-        "StringEquals": { "kms:ViaService": "kinesisanalytics.aa-example-1.amazonaws.com" }
+        "StringEquals": { "kms:ViaService": "kinesisanalytics.{{us-east-1}}.amazonaws.com" }
       }
     },
     {
@@ -658,7 +658,7 @@ Managed Service for Apache Flink also needs a key policy on the key of the enhan
       "Condition": {
         "StringEquals": {
           "kms:EncryptionContext:aws:kinesisanalytics:arn": "arn:aws:kinesisanalytics:aa-example-1:111122223333:snapshot/MyApplication-snapshot-imported",
-          "kms:ViaService": "kinesisanalytics.aa-example-1.amazonaws.com"
+          "kms:ViaService": "kinesisanalytics.{{us-east-1}}.amazonaws.com"
         }
       }
     },
@@ -709,7 +709,7 @@ The following key policy allows the caller role `Operator` to export the enhance
       "Action": "kms:DescribeKey",
       "Resource": "*",
       "Condition": {
-        "StringEquals": { "kms:ViaService": "kinesisanalytics.aa-example-1.amazonaws.com" }
+        "StringEquals": { "kms:ViaService": "kinesisanalytics.{{us-east-1}}.amazonaws.com" }
       }
     },
     {
@@ -721,7 +721,7 @@ The following key policy allows the caller role `Operator` to export the enhance
       "Condition": {
         "StringEquals": {
           "kms:EncryptionContext:aws:kinesisanalytics:arn": "arn:aws:kinesisanalytics:aa-example-1:111122223333:application/MyApplication",
-          "kms:ViaService": "kinesisanalytics.aa-example-1.amazonaws.com"
+          "kms:ViaService": "kinesisanalytics.{{us-east-1}}.amazonaws.com"
         }
       }
     },

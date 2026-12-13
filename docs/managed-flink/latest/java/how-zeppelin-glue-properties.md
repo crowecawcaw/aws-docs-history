@@ -22,11 +22,17 @@ Apache Flink provides time values that describe when stream processing events oc
 The keys and values you use in your table properties are as follows:
 
 
-| Timestamp Type | Key | Value | 
-| --- |--- |--- |
-| [ Processing Time](https://nightlies.apache.org/flink/flink-docs-release-1.15/dev/table/streaming/time_attributes.html#processing-time) | managed-flink.proctime | The column name that AWS Glue will use to expose the value. This column name does not correspond to an existing table column. | 
-| [ Event Time](https://nightlies.apache.org/flink/flink-docs-release-1.15/dev/table/streaming/time_attributes.html#event-time) | managed-flink.rowtime | The column name that AWS Glue will use to expose the value. This column name corresponds to an existing table column. | 
-| managed-flink.watermark.{{column\_name}}.milliseconds | The watermark interval in milliseconds | 
+<table>
+<thead>
+  <tr><th>Timestamp Type</th><th>Key</th><th>Value</th></tr>
+</thead>
+<tbody>
+  <tr><td><a href="https://nightlies.apache.org/flink/flink-docs-release-1.15/dev/table/streaming/time_attributes.html#processing-time"> Processing Time</a></td><td>managed-flink.proctime</td><td>The column name that AWS Glue will use to expose the value. This column name does not correspond to an existing table column.</td></tr>
+  <tr><td rowspan="2"><a href="https://nightlies.apache.org/flink/flink-docs-release-1.15/dev/table/streaming/time_attributes.html#event-time"> Event Time</a></td><td>managed-flink.rowtime</td><td>The column name that AWS Glue will use to expose the value. This column name corresponds to an existing table column.</td></tr>
+  <tr><td>managed-flink.watermark.{{column_name}}.milliseconds</td><td>The watermark interval in milliseconds</td></tr>
+</tbody>
+</table>
+
 
 ## Use Flink connector and format properties
 <a name="how-zeppelin-glue-connector"></a>
@@ -34,13 +40,19 @@ The keys and values you use in your table properties are as follows:
 You provide information about your data sources to your application's Flink connectors using AWS Glue table properties. Some examples of the properties that Managed Service for Apache Flink uses for connectors are as follows:
 
 
-| Connector Type | Key | Value | 
-| --- |--- |--- |
-| [ Kafka](https://nightlies.apache.org/flink/flink-docs-release-1.15/dev/table/connectors/kafka.html#connector-options) | format | The format used to deserialize and serialize Kafka messages, e.g. json or csv. | 
-| scan.startup.mode | The startup mode for the Kafka consumer, e.g. earliest-offset or timestamp. | 
-| [ Kinesis](https://ci.apache.org/projects/flink/flink-docs-release-1.12/dev/table/connectors/kinesis.html#connector-options) | format | The format used to deserialize and serialize Kinesis data stream records, e.g. json or csv. | 
-| aws.region | The AWS region where the stream is defined.  | 
-| [ S3 (Filesystem)](https://ci.apache.org/projects/flink/flink-docs-release-1.12/dev/table/connectors/filesystem.html) | format | The format used to deserialize and serialize files, e.g. json or csv. | 
-| path | The Amazon S3 path, e.g. s3://mybucket/. | 
+<table>
+<thead>
+  <tr><th>Connector Type</th><th>Key</th><th>Value</th></tr>
+</thead>
+<tbody>
+  <tr><td rowspan="2"><a href="https://nightlies.apache.org/flink/flink-docs-release-1.15/dev/table/connectors/kafka.html#connector-options"> Kafka</a></td><td><code>format</code></td><td>The format used to deserialize and serialize Kafka messages, e.g. <code>json</code> or <code>csv</code>.</td></tr>
+  <tr><td><code>scan.startup.mode</code></td><td>The startup mode for the Kafka consumer, e.g. <code>earliest-offset</code> or <code>timestamp</code>.</td></tr>
+  <tr><td rowspan="2"><a href="https://ci.apache.org/projects/flink/flink-docs-release-1.12/dev/table/connectors/kinesis.html#connector-options"> Kinesis</a></td><td><code>format</code></td><td>The format used to deserialize and serialize Kinesis data stream records, e.g. <code>json</code> or <code>csv</code>.</td></tr>
+  <tr><td><code>aws.region</code></td><td>The AWS region where the stream is defined. </td></tr>
+  <tr><td rowspan="2"><a href="https://ci.apache.org/projects/flink/flink-docs-release-1.12/dev/table/connectors/filesystem.html"> S3 (Filesystem)</a></td><td>format</td><td>The format used to deserialize and serialize files, e.g. <code>json</code> or <code>csv</code>.</td></tr>
+  <tr><td><code>path</code></td><td>The Amazon S3 path, e.g. <code>s3://mybucket/</code>.</td></tr>
+</tbody>
+</table>
+
 
 For more information about other connectors besides Kinesis and Apache Kafka, see your connector's documentation.

@@ -223,7 +223,7 @@ The following key policy statements are large because they are intended to be ex
             "Action": "kms:DescribeKey",
             "Resource": "*",
             "Condition": {
-                "StringLike": {
+                "ArnLike": {
                     "aws:SourceArn": "arn:aws:kinesisanalytics:{{us-east-1}}:{{123456789012}}:snapshot/*"
                 },
                 "StringEquals": {

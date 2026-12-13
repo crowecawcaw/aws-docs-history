@@ -47,17 +47,17 @@ The IAM principal that calls `ImportSnapshot` or `ExportSnapshot` needs a caller
         {
             "Effect": "Allow",
             "Action": "kinesisanalytics:ImportSnapshot",
-            "Resource": "arn:aws:kinesisanalytics:aa-example-1:111122223333:snapshot/MyApplication-snapshot-imported"
+            "Resource": "arn:aws:kinesisanalytics:{{us-east-1}}:111122223333:snapshot/MyApplication-snapshot-imported"
         },
         {
             "Effect": "Allow",
             "Action": "kinesisanalytics:TagResource",
-            "Resource": "arn:aws:kinesisanalytics:aa-example-1:111122223333:snapshot/MyApplication-snapshot-imported"
+            "Resource": "arn:aws:kinesisanalytics:{{us-east-1}}:111122223333:snapshot/MyApplication-snapshot-imported"
         },
         {
             "Effect": "Allow",
             "Action": "kinesisanalytics:ExportSnapshot",
-            "Resource": "arn:aws:kinesisanalytics:aa-example-1:111122223333:snapshot/MyApplication-snapshot-1"
+            "Resource": "arn:aws:kinesisanalytics:{{us-east-1}}:111122223333:snapshot/MyApplication-snapshot-1"
         },
         {
             "Effect": "Allow",

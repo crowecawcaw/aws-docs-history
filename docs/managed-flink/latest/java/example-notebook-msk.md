@@ -41,6 +41,9 @@ To create a NAT gateway for your Amazon VPC, do the following:
 
 <table>
 <tbody>
+  <tr><td><b>Name - <i>optional</i></b></td><td><b>ZeppelinGateway</b></td></tr>
+  <tr><td><b>Subnet</b></td><td><b>AWSKafkaTutorialSubnet1</b></td></tr>
+  <tr><td><b>Elastic IP allocation ID</b></td><td>Choose an available Elastic IP. If there are no Elastic IPs available, choose <b>Allocate Elastic IP</b>, and then choose the Elasic IP that the console creates.</td></tr>
 </tbody>
 </table>
 
@@ -117,7 +120,12 @@ You can either manually create the table as described in the following steps, or
 
 
 <table>
+<thead>
+  <tr><th>Column name</th><th>Data type</th></tr>
+</thead>
 <tbody>
+  <tr><td><b>ticker</b></td><td><b>string</b></td></tr>
+  <tr><td><b>price</b></td><td><b>double</b></td></tr>
 </tbody>
 </table>
 
