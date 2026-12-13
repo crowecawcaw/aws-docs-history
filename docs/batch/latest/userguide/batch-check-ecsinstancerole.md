@@ -2,7 +2,9 @@
 
 # Check your account's Amazon ECS instance role
 
-The Amazon ECS instance role and instance profile are automatically created for you in the console first-run experience. However, you can follow these steps to check if your account already has the Amazon ECS instance role and instance profile. The following steps also cover how to attach the managed IAM policy.<a name="procedure_check_instance_role"></a>
+The Amazon ECS instance role and instance profile are automatically created for you in the console first-run experience. However, you can follow these steps to check if your account already has the Amazon ECS instance role and instance profile. The following steps also cover how to attach the managed IAM policy.
+
+<a name="procedure_check_instance_role"></a>
 
 **Tutorial: Check for the `ecsInstanceRole` in the IAM console**
 
@@ -28,7 +30,9 @@ The Amazon ECS instance role and instance profile are automatically created for 
 **Note**  
 If you use the AWS Management Console to create a role for Amazon EC2, the console creates an instance profile with the same name as the role.
 
-Alternatively, you can use the AWS CLI to create the `ecsInstanceRole` IAM role. The following example creates an IAM role with a trust policy and an AWS managed policy.<a name="create-iam-role-cli"></a>
+Alternatively, you can use the AWS CLI to create the `ecsInstanceRole` IAM role. The following example creates an IAM role with a trust policy and an AWS managed policy.
+
+<a name="create-iam-role-cli"></a>
 
 **Tutorial: Create an IAM role and instance profile (AWS CLI)**
 
