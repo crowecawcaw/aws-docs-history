@@ -39,7 +39,9 @@ You must configure permissions to allow your users, groups, or roles to create, 
 To create the `AWSServiceRoleForPartnerCentralAccount` service-linked role, you need the following permissions:
 + `iam:CreateServiceLinkedRole`, to create the role
 + `iam:GetRole`, to view the role status
-+ `partnercentral:GetBusinessPlanSettings` and `partnercentral:PutBusinessPlanSettings`, to view and turn on AWS collaboration<a name="create-slr-console"></a>
++ `partnercentral:GetBusinessPlanSettings` and `partnercentral:PutBusinessPlanSettings`, to view and turn on AWS collaboration
+
+<a name="create-slr-console"></a>
 
 **To create a service-linked role (console)**
 
