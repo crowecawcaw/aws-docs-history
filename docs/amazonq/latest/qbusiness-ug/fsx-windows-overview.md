@@ -19,7 +19,7 @@ The following table gives an overview of the Amazon FSx (Windows) connector and 
 - ****Crawl features****
   - **Feature:** Custom metadata / **Support:** Yes
   - **Feature:** [Field mappings](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/connector-concepts.html#connector-field-mappings) / **Support:** Yes. Supports both default and custom field mappings. For more information, see [Field mappings](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/fsx-field-mappings.html).
-  - **Feature:** Filters / **Support:** Yes. The following filters are supported: +  Include/exclude by file name <br />+  Include/exclude by file type <br />+  Include/exclude by file path 
+  - **Feature:** Filters / **Support:** Yes. The following filters are supported: <br />+  Include/exclude by file name <br />+  Include/exclude by file type <br />+  Include/exclude by file path 
   - **Feature:** [Sync mode](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/connector-concepts.html#connector-sync-mode) / **Support:** Supports full and incremental sync.
   - **Feature:** [File types](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/doc-types.html) / **Support:** Supports all files supported by Amazon Q.
 

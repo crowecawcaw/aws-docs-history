@@ -16,8 +16,8 @@ The following table gives an overview of the Amazon Q Business Asana connector a
 | [Identity crawling](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/connector-concepts.html#connector-identity-crawler) | No | 
 | [VPC](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/connector-concepts.html#connector-vpc) | Yes | 
 | Crawl features | Custom metadata | No | 
-| Entities | Yes. The following entities are supported: +  Project <br />+  Tasks <br />+  Comments   Each instance of an entity is crawled as a single document.  | 
+| Entities | Yes. The following entities are supported: <br />+  Project <br />+  Tasks <br />+  Comments <br />  Each instance of an entity is crawled as a single document.  | 
 | [Field mappings](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/connector-concepts.html#connector-field-mappings) | Yes. For more information, see [Field mappings](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/zendesk-field-mappings.html). | 
-| Filters | Yes. The following filters are supported: +  Specific Projects <br />+  Project inclusion regex pattern <br />+  Project exclusion regex pattern  | 
+| Filters | Yes. The following filters are supported: <br />+  Specific Projects <br />+  Project inclusion regex pattern <br />+  Project exclusion regex pattern  | 
 | [Sync mode](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/connector-concepts.html#connector-sync-mode) | Supports full and incremental sync. | 
 | [Crawled as a document](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/doc-types.html#connector-doc-crawl) | +  Project <br />+  Task <br />+  Comment  | 
