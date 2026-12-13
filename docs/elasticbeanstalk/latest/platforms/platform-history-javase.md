@@ -6,10 +6,40 @@ This page lists the current and previous versions of AWS Elastic Beanstalk's Jav
 
 See the [Supported platforms](platforms-supported.md) page for information on the latest version of each platform supported by Elastic Beanstalk. Detailed release notes are available for recent releases at [AWS Elastic Beanstalk Release Notes](https://docs.aws.amazon.com/elasticbeanstalk/latest/relnotes/). 
 
-## December 4, 2026 – present
+## December 11, 2026 – present
+<a name="platform-history-2026-12-11"></a>
+
+The following Elastic Beanstalk platform versions for Java SE have been current since December 11, 2026:
+
+
+
+|  Platform Version and *Solution Stack Name*   |  AMI  |  Language  |  Tools  |  AWS X-Ray  |  Proxy Server  | 
+| --- | --- | --- | --- | --- | --- | 
+|  ** Corretto 25 AL2023 version 4.14.7** <br /> * 64bit Amazon Linux 2023 v4.14.7 running Corretto 25 *  | 2023.12.20261211 | Corretto 25.0.5.1.2 | Ant 1.10.18, Gradle 9.9.4, Maven 3.10.3 | 3.7.2 | nginx 1.30.8 | 
+|  ** Corretto 21 AL2023 version 4.14.7** <br /> * 64bit Amazon Linux 2023 v4.14.7 running Corretto 21 *  | 2023.12.20261211 | Corretto 21.0.13.1.2 | Ant 1.10.18, Gradle 9.9.4, Maven 3.10.3 | 3.7.2 | nginx 1.30.8 | 
+|  ** Corretto 17 AL2023 version 4.14.7** <br /> * 64bit Amazon Linux 2023 v4.14.7 running Corretto 17 *  | 2023.12.20261211 | Corretto 17.0.21.1.2 | Ant 1.10.18, Gradle 9.9.4, Maven 3.10.3 | 3.7.2 | nginx 1.30.8 | 
+|  ** Corretto 11 AL2023 version 4.14.7** <br /> * 64bit Amazon Linux 2023 v4.14.7 running Corretto 11 *  | 2023.12.20261211 | Corretto 11.0.33.1.1 | Ant 1.10.18, Gradle 8.14.9, Maven 3.10.3 | 3.7.2 | nginx 1.30.8 | 
+|  ** Corretto 8 AL2023 version 4.14.7** <br /> * 64bit Amazon Linux 2023 v4.14.7 running Corretto 8 *  | 2023.12.20261211 | Corretto 8.514.01.1 | Ant 1.10.18, Gradle 8.14.9, Maven 3.10.3 | 3.7.2 | nginx 1.30.8 | 
+
+## December 10, 2026 – December 10, 2026
+<a name="platform-history-2026-12-10"></a>
+
+The following Elastic Beanstalk platform versions for Java SE were current between December 10, 2026 and December 10, 2026:
+
+
+
+|  Platform Version and *Solution Stack Name*   |  AMI  |  Language  |  Tools  |  AWS X-Ray  |  Proxy Server  | 
+| --- | --- | --- | --- | --- | --- | 
+|  ** Corretto 25 AL2023 version 4.14.6** <br /> * 64bit Amazon Linux 2023 v4.14.6 running Corretto 25 *  | 2023.12.20261209 | Corretto 25.0.5.1.2 | Ant 1.10.18, Gradle 9.9.3, Maven 3.10.2 | 3.7.2 | nginx 1.30.8 | 
+|  ** Corretto 21 AL2023 version 4.14.6** <br /> * 64bit Amazon Linux 2023 v4.14.6 running Corretto 21 *  | 2023.12.20261209 | Corretto 21.0.13.1.2 | Ant 1.10.18, Gradle 9.9.3, Maven 3.10.2 | 3.7.2 | nginx 1.30.8 | 
+|  ** Corretto 17 AL2023 version 4.14.6** <br /> * 64bit Amazon Linux 2023 v4.14.6 running Corretto 17 *  | 2023.12.20261209 | Corretto 17.0.21.1.2 | Ant 1.10.18, Gradle 9.9.3, Maven 3.10.2 | 3.7.2 | nginx 1.30.8 | 
+|  ** Corretto 11 AL2023 version 4.14.6** <br /> * 64bit Amazon Linux 2023 v4.14.6 running Corretto 11 *  | 2023.12.20261209 | Corretto 11.0.33.1.1 | Ant 1.10.18, Gradle 8.14.8, Maven 3.10.2 | 3.7.2 | nginx 1.30.8 | 
+|  ** Corretto 8 AL2023 version 4.14.6** <br /> * 64bit Amazon Linux 2023 v4.14.6 running Corretto 8 *  | 2023.12.20261209 | Corretto 8.514.01.1 | Ant 1.10.18, Gradle 8.14.8, Maven 3.10.2 | 3.7.2 | nginx 1.30.8 | 
+
+## December 4, 2026 – December 9, 2026
 <a name="platform-history-2026-12-04"></a>
 
-The following Elastic Beanstalk platform versions for Java SE have been current since December 4, 2026:
+The following Elastic Beanstalk platform versions for Java SE were current between December 4, 2026 and December 9, 2026:
 
 
 

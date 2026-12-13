@@ -6,10 +6,40 @@ This page lists the current and previous versions of AWS Elastic Beanstalk's Pyt
 
 See the [Supported platforms](platforms-supported.md) page for information on the latest version of each platform supported by Elastic Beanstalk. Detailed release notes are available for recent releases at [AWS Elastic Beanstalk Release Notes](https://docs.aws.amazon.com/elasticbeanstalk/latest/relnotes/). 
 
-## December 4, 2026 – present
+## December 11, 2026 – present
+<a name="platform-history-2026-12-11"></a>
+
+The following Elastic Beanstalk platform versions for Python have been current since December 11, 2026:
+
+
+
+|  Platform Version and *Solution Stack Name*   |  AMI  |  Language  |  Package Manager  |  AWS X-Ray  |  Proxy Server  | 
+| --- | --- | --- | --- | --- | --- | 
+|  ** Python 3.15 AL2023 version 4.15.1** <br /> * 64bit Amazon Linux 2023 v4.15.1 running Python 3.15 *  | 2023.12.20261211 | Python 3.15.3 | pip 26.3.1, pipenv 2026.12.6, uv 0.13.14 | 3.7.2 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** Python 3.14 AL2023 version 4.15.1** <br /> * 64bit Amazon Linux 2023 v4.15.1 running Python 3.14 *  | 2023.12.20261211 | Python 3.14.11 | pip 26.3.1, pipenv 2026.12.6, uv 0.13.14 | 3.7.2 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** Python 3.13 AL2023 version 4.15.1** <br /> * 64bit Amazon Linux 2023 v4.15.1 running Python 3.13 *  | 2023.12.20261211 | Python 3.13.18 | pip 26.3.1, pipenv 2026.12.6, uv 0.13.14 | 3.7.2 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** Python 3.12 AL2023 version 4.15.1** <br /> * 64bit Amazon Linux 2023 v4.15.1 running Python 3.12 *  | 2023.12.20261211 | Python 3.12.16 | pip 26.3.1, pipenv 2026.12.6, uv 0.13.14 | 3.7.2 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** Python 3.11 AL2023 version 4.15.1** <br /> * 64bit Amazon Linux 2023 v4.15.1 running Python 3.11 *  | 2023.12.20261211 | Python 3.11.18 | pip 26.3.1, pipenv 2026.12.6, uv 0.13.14 | 3.7.2 | nginx 1.30.8 (default), Apache 2.4.72 | 
+
+## December 10, 2026 – December 10, 2026
+<a name="platform-history-2026-12-10"></a>
+
+The following Elastic Beanstalk platform versions for Python were current between December 10, 2026 and December 10, 2026:
+
+
+
+|  Platform Version and *Solution Stack Name*   |  AMI  |  Language  |  Package Manager  |  AWS X-Ray  |  Proxy Server  | 
+| --- | --- | --- | --- | --- | --- | 
+|  ** Python 3.15 AL2023 version 4.15.0** <br /> * 64bit Amazon Linux 2023 v4.15.0 running Python 3.15 *  | 2023.12.20261209 | Python 3.15.3 | pip 26.3, pipenv 2026.12.6, uv 0.13.13 | 3.7.2 | nginx 1.30.8 (default), Apache 2.4.71 | 
+|  ** Python 3.14 AL2023 version 4.15.0** <br /> * 64bit Amazon Linux 2023 v4.15.0 running Python 3.14 *  | 2023.12.20261209 | Python 3.14.11 | pip 26.3, pipenv 2026.12.6, uv 0.13.13 | 3.7.2 | nginx 1.30.8 (default), Apache 2.4.71 | 
+|  ** Python 3.13 AL2023 version 4.15.0** <br /> * 64bit Amazon Linux 2023 v4.15.0 running Python 3.13 *  | 2023.12.20261209 | Python 3.13.18 | pip 26.3, pipenv 2026.12.6, uv 0.13.13 | 3.7.2 | nginx 1.30.8 (default), Apache 2.4.71 | 
+|  ** Python 3.12 AL2023 version 4.15.0** <br /> * 64bit Amazon Linux 2023 v4.15.0 running Python 3.12 *  | 2023.12.20261209 | Python 3.12.16 | pip 26.3, pipenv 2026.12.6, uv 0.13.13 | 3.7.2 | nginx 1.30.8 (default), Apache 2.4.71 | 
+|  ** Python 3.11 AL2023 version 4.15.0** <br /> * 64bit Amazon Linux 2023 v4.15.0 running Python 3.11 *  | 2023.12.20261209 | Python 3.11.18 | pip 26.3, pipenv 2026.12.6, uv 0.13.13 | 3.7.2 | nginx 1.30.8 (default), Apache 2.4.71 | 
+
+## December 4, 2026 – December 9, 2026
 <a name="platform-history-2026-12-04"></a>
 
-The following Elastic Beanstalk platform versions for Python have been current since December 4, 2026:
+The following Elastic Beanstalk platform versions for Python were current between December 4, 2026 and December 9, 2026:
 
 
 
@@ -2674,63 +2704,88 @@ The following Elastic Beanstalk platform versions for Python were current betwee
 
 
 
-|  **Python Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Web Server** | 
-| --- |--- |--- |--- |
-| 64bit Amazon Linux 2015.03 v1.4.1 running Python 3.4 | 2015.03 | Python 3.4.3 | Apache 2.4.12 with mod\_wsgi 3.5 | 
-| 64bit Amazon Linux 2015.03 v1.4.1 running Python 2.7 | 2015.03 | Python 2.7.9 | Apache 2.4.12 with mod\_wsgi 3.5 | 
-| 64bit Amazon Linux 2015.03 v1.4.1 running Python 2.6 | 2015.03 | Python 2.6.9 | Apache 2.4.12 with mod\_wsgi 3.5 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Python Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.4.1 running Python 3.4</td><td>2015.03</td><td>Python 3.4.3</td><td>Apache 2.4.12 with mod_wsgi 3.5</td></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.4.1 running Python 2.7</td><td>2015.03</td><td>Python 2.7.9</td><td>Apache 2.4.12 with mod_wsgi 3.5</td></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.4.1 running Python 2.6</td><td>2015.03</td><td>Python 2.6.9</td><td>Apache 2.4.12 with mod_wsgi 3.5</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for Python were current between April 22, 2015 and May 26, 2015:
 
 
 
-|  **Python Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Web Server** | 
-| --- |--- |--- |--- |
-| 64bit Amazon Linux 2015.03 v1.3.1 running Python 3.4 | 2015.03 | Python 3.4.3 | Apache 2.4.12 with mod\_wsgi 3.5 | 
-| 64bit Amazon Linux 2015.03 v1.3.1 running Python 2.7 | 2015.03 | Python 2.7.9 | Apache 2.4.12 with mod\_wsgi 3.5 | 
-| 64bit Amazon Linux 2015.03 v1.3.1 running Python 2.6 | 2015.03 | Python 2.6.9 | Apache 2.4.12 with mod\_wsgi 3.5 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Python Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.3.1 running Python 3.4</td><td>2015.03</td><td>Python 3.4.3</td><td>Apache 2.4.12 with mod_wsgi 3.5</td></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.3.1 running Python 2.7</td><td>2015.03</td><td>Python 2.7.9</td><td>Apache 2.4.12 with mod_wsgi 3.5</td></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.3.1 running Python 2.6</td><td>2015.03</td><td>Python 2.6.9</td><td>Apache 2.4.12 with mod_wsgi 3.5</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for Python were current between April 8, 2015 and April 21, 2015:
 
 
 
-|  **Python Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Web Server** | 
-| --- |--- |--- |--- |
-| 64bit Amazon Linux 2015.03 v1.3.0 running Python 3.4 | 2015.03 | Python 3.4.3 | Apache 2.4.12 with mod\_wsgi 3.5 | 
-| 64bit Amazon Linux 2015.03 v1.3.0 running Python 2.7 | 2015.03 | Python 2.7.9 | Apache 2.4.12 with mod\_wsgi 3.5 | 
-| 64bit Amazon Linux 2015.03 v1.3.0 running Python 2.6 | 2015.03 | Python 2.6.9 | Apache 2.4.12 with mod\_wsgi 3.5 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Python Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.3.0 running Python 3.4</td><td>2015.03</td><td>Python 3.4.3</td><td>Apache 2.4.12 with mod_wsgi 3.5</td></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.3.0 running Python 2.7</td><td>2015.03</td><td>Python 2.7.9</td><td>Apache 2.4.12 with mod_wsgi 3.5</td></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.3.0 running Python 2.6</td><td>2015.03</td><td>Python 2.6.9</td><td>Apache 2.4.12 with mod_wsgi 3.5</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for Python were current between February 17, 2015 and April 7, 2015:
 
 
 
-|  **Python Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Web Server** | 
-| --- |--- |--- |--- |
-| 64bit Amazon Linux 2014.09 v1.2.0 running Python 2.7 | 2014.09 | Python 2.7.8 | Apache 2.4.10 with mod\_wsgi 3.5 | 
-| 64bit Amazon Linux 2014.09 v1.2.0 running Python 2.6 | 2014.09 | Python 2.6.9 | Apache 2.4.10 with mod\_wsgi 3.5 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Python Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.2.0 running Python 2.7</td><td>2014.09</td><td>Python 2.7.8</td><td>Apache 2.4.10 with mod_wsgi 3.5</td></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.2.0 running Python 2.6</td><td>2014.09</td><td>Python 2.6.9</td><td>Apache 2.4.10 with mod_wsgi 3.5</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for Python were current between January 28, 2015 and February 16, 2015:
 
 
 
-|  **Python Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Web Server** | 
-| --- |--- |--- |--- |
-| 64bit Amazon Linux 2014.09 v1.1.01 running Python 2.7 | 2014.09 | Python 2.7.5 | Apache 2.4.10 with mod\_wsgi 3.5 | 
-| 64bit Amazon Linux 2014.09 v1.1.01 running Python | 2014.09 | Python 2.6.9 | Apache 2.4.10 with mod\_wsgi 3.5 | 
-| 32bit Amazon Linux 2014.03 v1.1.01 running Python 2.7 | 2014.03 | Python 2.7.5 | Apache 2.4.10 with mod\_wsgi 3.2 | 
-| 64bit Amazon Linux 2014.03 v1.1.01 running Python 2.7 | 2014.03 | Python 2.7.5 | Apache 2.4.10 with mod\_wsgi 3.2 | 
-| 32bit Amazon Linux 2014.03 v1.1.01 running Python | 2014.03 | Python 2.6.9 | Apache 2.4.10 with mod\_wsgi 3.2 | 
-| 64bit Amazon Linux 2014.03 v1.1.01 running Python | 2014.03 | Python 2.6.9 | Apache 2.4.10 with mod\_wsgi 3.2 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Python Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.1.01 running Python 2.7</td><td>2014.09</td><td>Python 2.7.5</td><td>Apache 2.4.10 with mod_wsgi 3.5</td></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.1.01 running Python</td><td>2014.09</td><td>Python 2.6.9</td><td>Apache 2.4.10 with mod_wsgi 3.5</td></tr>
+  <tr><td>32bit Amazon Linux 2014.03 v1.1.01 running Python 2.7</td><td>2014.03</td><td>Python 2.7.5</td><td>Apache 2.4.10 with mod_wsgi 3.2</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.1.01 running Python 2.7</td><td>2014.03</td><td>Python 2.7.5</td><td>Apache 2.4.10 with mod_wsgi 3.2</td></tr>
+  <tr><td>32bit Amazon Linux 2014.03 v1.1.01 running Python</td><td>2014.03</td><td>Python 2.6.9</td><td>Apache 2.4.10 with mod_wsgi 3.2</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.1.01 running Python</td><td>2014.03</td><td>Python 2.6.9</td><td>Apache 2.4.10 with mod_wsgi 3.2</td></tr>
+</tbody>
+</table>
+
 
 1[CVE-2015-0235 Advisory (Ghost)](http://aws.amazon.com/security/security-bulletins/cve-2015-0235-advisory--ghost-/)
 
@@ -2738,25 +2793,35 @@ The following Elastic Beanstalk platform versions for Python were current betwee
 
 
 
-|  **Python Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Web Server** | 
-| --- |--- |--- |--- |
-| 64bit Amazon Linux 2014.09 v1.0.9 running Python 2.7 | 2014.09 | Python 2.7.5 | Apache 2.4.10 with mod\_wsgi 3.5 | 
-| 64bit Amazon Linux 2014.09 v1.0.9 running Python | 2014.09 | Python 2.6.9 | Apache 2.4.10 with mod\_wsgi 3.5 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Python Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.0.9 running Python 2.7</td><td>2014.09</td><td>Python 2.7.5</td><td>Apache 2.4.10 with mod_wsgi 3.5</td></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.0.9 running Python</td><td>2014.09</td><td>Python 2.6.9</td><td>Apache 2.4.10 with mod_wsgi 3.5</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for Python were current between October 16, 2014 and October 30, 2014:
 
 
 
-|  **Python Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Web Server** | 
-| --- |--- |--- |--- |
-| 32bit Amazon Linux 2014.03 v1.0.91 running Python 2.7 | 2014.03 | Python 2.7 | Apache with mod\_wsgi 3.2 | 
-| 64bit Amazon Linux 2014.03 v1.0.91 running Python 2.7 | 2014.03 | Python 2.7 | Apache with mod\_wsgi 3.2 | 
-| 32bit Amazon Linux 2014.03 v1.0.91 running Python | 2014.03 | Python 2.6 | Apache with mod\_wsgi 3.2 | 
-| 64bit Amazon Linux 2014.03 v1.0.91 running Python | 2014.03 | Python 2.6 | Apache with mod\_wsgi 3.2 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Python Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>32bit Amazon Linux 2014.03 v1.0.91 running Python 2.7</td><td>2014.03</td><td>Python 2.7</td><td>Apache with mod_wsgi 3.2</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.91 running Python 2.7</td><td>2014.03</td><td>Python 2.7</td><td>Apache with mod_wsgi 3.2</td></tr>
+  <tr><td>32bit Amazon Linux 2014.03 v1.0.91 running Python</td><td>2014.03</td><td>Python 2.6</td><td>Apache with mod_wsgi 3.2</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.91 running Python</td><td>2014.03</td><td>Python 2.6</td><td>Apache with mod_wsgi 3.2</td></tr>
+</tbody>
+</table>
+
 
 1[CVE-2014-3566 Advisory](https://aws.amazon.com/security/security-bulletins/CVE-2014-3566-advisory/)
 
@@ -2764,14 +2829,19 @@ The following Elastic Beanstalk platform versions for Python were current betwee
 
 
 
-|  **Python Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Web Server** | 
-| --- |--- |--- |--- |
-| 32bit Amazon Linux 2014.03 v1.0.71 running Python 2.7 | 2014.03 | Python 2.7 | Apache with mod\_wsgi 3.2 | 
-| 64bit Amazon Linux 2014.03 v1.0.71 running Python 2.7 | 2014.03 | Python 2.7 | Apache with mod\_wsgi 3.2 | 
-| 32bit Amazon Linux 2014.03 v1.0.71 running Python | 2014.03 | Python 2.6 | Apache with mod\_wsgi 3.2 | 
-| 64bit Amazon Linux 2014.03 v1.0.71 running Python | 2014.03 | Python 2.6 | Apache with mod\_wsgi 3.2 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Python Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>32bit Amazon Linux 2014.03 v1.0.71 running Python 2.7</td><td>2014.03</td><td>Python 2.7</td><td>Apache with mod_wsgi 3.2</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.71 running Python 2.7</td><td>2014.03</td><td>Python 2.7</td><td>Apache with mod_wsgi 3.2</td></tr>
+  <tr><td>32bit Amazon Linux 2014.03 v1.0.71 running Python</td><td>2014.03</td><td>Python 2.6</td><td>Apache with mod_wsgi 3.2</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.71 running Python</td><td>2014.03</td><td>Python 2.6</td><td>Apache with mod_wsgi 3.2</td></tr>
+</tbody>
+</table>
+
 
 1 [CVE-2014-6271 Advisory](http://aws.amazon.com/security/security-bulletins/CVE_2014_6271_advisory/) and [ALAS-2014-419](https://alas.aws.amazon.com/ALAS-2014-419.html)
 
@@ -2779,25 +2849,35 @@ The following Elastic Beanstalk platform versions for Python were current betwee
 
 
 
-|  **Python Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Web Server** | 
-| --- |--- |--- |--- |
-| 64bit Amazon Linux 2014.03 v1.0.4 running Python 2.7 | 2014.03 | Python 2.7 | Apache with mod\_wsgi 3.2 | 
-| 64bit Amazon Linux 2014.03 v1.0.4 running Python | 2014.03 | Python 2.6 | Apache with mod\_wsgi 3.2 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Python Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.4 running Python 2.7</td><td>2014.03</td><td>Python 2.7</td><td>Apache with mod_wsgi 3.2</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.4 running Python</td><td>2014.03</td><td>Python 2.6</td><td>Apache with mod_wsgi 3.2</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for Python were current between June 5, 2014 and June 29, 2014:
 
 
 
-|  **Python Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Web Server** | 
-| --- |--- |--- |--- |
-| 32bit Amazon Linux 2014.03 v1.0.31 running Python 2.7 | 2014.03 | Python 2.7 | Apache with mod\_wsgi 3.2 | 
-| 64bit Amazon Linux 2014.03 v1.0.31 running Python 2.7 | 2014.03 | Python 2.7 | Apache with mod\_wsgi 3.2 | 
-| 32bit Amazon Linux 2014.03 v1.0.31 running Python | 2014.03 | Python 2.6 | Apache with mod\_wsgi 3.2 | 
-| 64bit Amazon Linux 2014.03 v1.0.31 running Python | 2014.03 | Python 2.6 | Apache with mod\_wsgi 3.2 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Python Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>32bit Amazon Linux 2014.03 v1.0.31 running Python 2.7</td><td>2014.03</td><td>Python 2.7</td><td>Apache with mod_wsgi 3.2</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.31 running Python 2.7</td><td>2014.03</td><td>Python 2.7</td><td>Apache with mod_wsgi 3.2</td></tr>
+  <tr><td>32bit Amazon Linux 2014.03 v1.0.31 running Python</td><td>2014.03</td><td>Python 2.6</td><td>Apache with mod_wsgi 3.2</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.31 running Python</td><td>2014.03</td><td>Python 2.6</td><td>Apache with mod_wsgi 3.2</td></tr>
+</tbody>
+</table>
+
 
 1 [OpenSSL Security Advisory](http://aws.amazon.com/security/security-bulletins/openssl-security-advisory/)
 
@@ -2805,27 +2885,37 @@ The following Elastic Beanstalk platform versions for Python were current betwee
 
 
 
-|  **Python Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Web Server** | 
-| --- |--- |--- |--- |
-| 32bit Amazon Linux 2014.03 v1.0.2 running Python 2.7 | 2014.03 | Python 2.7 | Apache with mod\_wsgi 3.2 | 
-| 64bit Amazon Linux 2014.03 v1.0.2 running Python 2.7 | 2014.03 | Python 2.7 | Apache with mod\_wsgi 3.2 | 
-| 32bit Amazon Linux 2014.03 v1.0.2 running Python | 2014.03 | Python 2.6 | Apache with mod\_wsgi 3.2 | 
-| 64bit Amazon Linux 2014.03 v1.0.2 running Python | 2014.03 | Python 2.6 | Apache with mod\_wsgi 3.2 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Python Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>32bit Amazon Linux 2014.03 v1.0.2 running Python 2.7</td><td>2014.03</td><td>Python 2.7</td><td>Apache with mod_wsgi 3.2</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.2 running Python 2.7</td><td>2014.03</td><td>Python 2.7</td><td>Apache with mod_wsgi 3.2</td></tr>
+  <tr><td>32bit Amazon Linux 2014.03 v1.0.2 running Python</td><td>2014.03</td><td>Python 2.6</td><td>Apache with mod_wsgi 3.2</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.2 running Python</td><td>2014.03</td><td>Python 2.6</td><td>Apache with mod_wsgi 3.2</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for Python were current between April 7, 2014 and May 4, 2014:
 
 
 
-|  **Python Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Web Server** | 
-| --- |--- |--- |--- |
-| 32bit Amazon Linux 2013.09 v1.0.11 running Python 2.7 | 2013.09 | Python 2.7 | Apache with mod\_wsgi 3.2 | 
-| 64bit Amazon Linux 2013.09 v1.0.11 running Python 2.7 | 2013.09 | Python 2.7 | Apache with mod\_wsgi 3.2 | 
-| 32bit Amazon Linux 2013.09 v1.0.11 running Python | 2013.09 | Python 2.6 | Apache with mod\_wsgi 3.2 | 
-| 64bit Amazon Linux 2013.09 v1.0.11 running Python | 2013.09 | Python 2.6 | Apache with mod\_wsgi 3.2 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Python Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>32bit Amazon Linux 2013.09 v1.0.11 running Python 2.7</td><td>2013.09</td><td>Python 2.7</td><td>Apache with mod_wsgi 3.2</td></tr>
+  <tr><td>64bit Amazon Linux 2013.09 v1.0.11 running Python 2.7</td><td>2013.09</td><td>Python 2.7</td><td>Apache with mod_wsgi 3.2</td></tr>
+  <tr><td>32bit Amazon Linux 2013.09 v1.0.11 running Python</td><td>2013.09</td><td>Python 2.6</td><td>Apache with mod_wsgi 3.2</td></tr>
+  <tr><td>64bit Amazon Linux 2013.09 v1.0.11 running Python</td><td>2013.09</td><td>Python 2.6</td><td>Apache with mod_wsgi 3.2</td></tr>
+</tbody>
+</table>
+
 
 1 [openssl-1.0.1e-4.58.amzn1](https://forums.aws.amazon.com/message.jspa?messageID=535563#535563)
 
@@ -2833,22 +2923,31 @@ The following Elastic Beanstalk platform versions for Python were current betwee
 
 
 
-|  **Python Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Web Server** | 
-| --- |--- |--- |--- |
-| 32bit Amazon Linux 2013.09 running Python 2.7 | 2013.09 | Python 2.7 | Apache with mod\_wsgi 3.2 | 
-| 64bit Amazon Linux 2013.09 running Python 2.7 | 2013.09 | Python 2.7 | Apache with mod\_wsgi 3.2 | 
-| 32bit Amazon Linux 2013.09 running Python | 2013.09 | Python 2.6 | Apache with mod\_wsgi 3.2 | 
-| 64bit Amazon Linux 2013.09 running Python | 2013.09 | Python 2.6 | Apache with mod\_wsgi 3.2 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Python Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>32bit Amazon Linux 2013.09 running Python 2.7</td><td>2013.09</td><td>Python 2.7</td><td>Apache with mod_wsgi 3.2</td></tr>
+  <tr><td>64bit Amazon Linux 2013.09 running Python 2.7</td><td>2013.09</td><td>Python 2.7</td><td>Apache with mod_wsgi 3.2</td></tr>
+  <tr><td>32bit Amazon Linux 2013.09 running Python</td><td>2013.09</td><td>Python 2.6</td><td>Apache with mod_wsgi 3.2</td></tr>
+  <tr><td>64bit Amazon Linux 2013.09 running Python</td><td>2013.09</td><td>Python 2.6</td><td>Apache with mod_wsgi 3.2</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for Python were current prior to November 7, 2013:
 
 
 
-|  **Python Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Web Server** | 
-| --- |--- |--- |--- |
-| 32bit Amazon Linux running Python | 2012.09 | Python 2.6 | Apache with mod\_wsgi 3.2 | 
-| 64bit Amazon Linux running Python | 2012.09 | Python 2.6 | Apache with mod\_wsgi 3.2 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Python Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>32bit Amazon Linux running Python</td><td>2012.09</td><td>Python 2.6</td><td>Apache with mod_wsgi 3.2</td></tr>
+  <tr><td>64bit Amazon Linux running Python</td><td>2012.09</td><td>Python 2.6</td><td>Apache with mod_wsgi 3.2</td></tr>
+</tbody>
+</table>

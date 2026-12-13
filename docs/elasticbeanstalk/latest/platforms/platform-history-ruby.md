@@ -6,10 +6,36 @@ This page lists the current and previous versions of AWS Elastic Beanstalk's Rub
 
 See the [Supported platforms](platforms-supported.md) page for information on the latest version of each platform supported by Elastic Beanstalk. Detailed release notes are available for recent releases at [AWS Elastic Beanstalk Release Notes](https://docs.aws.amazon.com/elasticbeanstalk/latest/relnotes/). 
 
-## December 4, 2026 – present
+## December 11, 2026 – present
+<a name="platform-history-2026-12-11"></a>
+
+The following Elastic Beanstalk platform versions for Ruby have been current since December 11, 2026:
+
+
+
+|  Platform Version and *Solution Stack Name*   |  AMI  |  Language  |  Package Manager  |  Application Server  |  AWS X-Ray  |  Proxy Server  | 
+| --- | --- | --- | --- | --- | --- | --- | 
+|  ** Ruby 4.0 AL2023 version 4.15.7** <br /> * 64bit Amazon Linux 2023 v4.15.7 running Ruby 4.0 *  | 2023.12.20261211 | Ruby 4.0.10 | RubyGems 4.0.20 | Puma 8.2.0 | 3.7.2 | nginx 1.30.8 | 
+|  ** Ruby 3.4 AL2023 version 4.15.7** <br /> * 64bit Amazon Linux 2023 v4.15.7 running Ruby 3.4 *  | 2023.12.20261211 | Ruby 3.4.13-p195 | RubyGems 3.6.9 | Puma 8.2.0 | 3.7.2 | nginx 1.30.8 | 
+|  ** Ruby 3.3 AL2023 version 4.15.7** <br /> * 64bit Amazon Linux 2023 v4.15.7 running Ruby 3.3 *  | 2023.12.20261211 | Ruby 3.3.14-p208 | RubyGems 3.5.22 | Puma 8.2.0 | 3.7.2 | nginx 1.30.8 | 
+
+## December 10, 2026 – December 10, 2026
+<a name="platform-history-2026-12-10"></a>
+
+The following Elastic Beanstalk platform versions for Ruby were current between December 10, 2026 and December 10, 2026:
+
+
+
+|  Platform Version and *Solution Stack Name*   |  AMI  |  Language  |  Package Manager  |  Application Server  |  AWS X-Ray  |  Proxy Server  | 
+| --- | --- | --- | --- | --- | --- | --- | 
+|  ** Ruby 4.0 AL2023 version 4.15.6** <br /> * 64bit Amazon Linux 2023 v4.15.6 running Ruby 4.0 *  | 2023.12.20261209 | Ruby 4.0.10 | RubyGems 4.0.20 | Puma 8.2.0 | 3.7.2 | nginx 1.30.8 | 
+|  ** Ruby 3.4 AL2023 version 4.15.6** <br /> * 64bit Amazon Linux 2023 v4.15.6 running Ruby 3.4 *  | 2023.12.20261209 | Ruby 3.4.13-p195 | RubyGems 3.6.9 | Puma 8.2.0 | 3.7.2 | nginx 1.30.8 | 
+|  ** Ruby 3.3 AL2023 version 4.15.6** <br /> * 64bit Amazon Linux 2023 v4.15.6 running Ruby 3.3 *  | 2023.12.20261209 | Ruby 3.3.14-p208 | RubyGems 3.5.22 | Puma 8.2.0 | 3.7.2 | nginx 1.30.8 | 
+
+## December 4, 2026 – December 9, 2026
 <a name="platform-history-2026-12-04"></a>
 
-The following Elastic Beanstalk platform versions for Ruby have been current since December 4, 2026:
+The following Elastic Beanstalk platform versions for Ruby were current between December 4, 2026 and December 9, 2026:
 
 
 
@@ -3357,128 +3383,168 @@ The following Elastic Beanstalk platform versions for Ruby were current between 
 
 
 
-|  **Ruby Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Application/Web Server** | 
-| --- |--- |--- |--- |
-| 64bit Amazon Linux 2015.03 v1.4.1 running Ruby 2.2 (Puma) | 2015.03 | Ruby 2.2.2 | Puma 2.10.2 and nginx 1.6.2 | 
-| 64bit Amazon Linux 2015.03 v1.4.1 running Ruby 2.2 (Passenger Standalone) | 2015.03 | Ruby 2.2.2 | Passenger 4.0.59 and nginx 1.6.2 | 
-| 64bit Amazon Linux 2015.03 v1.4.1 running Ruby 2.1 (Puma) | 2015.03 | Ruby 2.1.5-p273 | Puma 2.10.2 and nginx 1.6.2 | 
-| 64bit Amazon Linux 2015.03 v1.4.1 running Ruby 2.1 (Passenger Standalone) | 2015.03 | Ruby 2.1.5-p273 | Passenger 4.0.59 and nginx 1.6.2 | 
-| 64bit Amazon Linux 2015.03 v1.4.1 running Ruby 2.0 (Puma) | 2015.03 | Ruby 2.0.0-p598 | Puma 2.10.2 and nginx 1.6.2 | 
-| 64bit Amazon Linux 2015.03 v1.4.1 running Ruby 2.0 (Passenger Standalone) | 2015.03 | Ruby 2.0.0-p598 | Passenger 4.0.59 and nginx 1.6.2 | 
-| 64bit Amazon Linux 2015.03 v1.4.1 running Ruby 1.9.3 | 2015.03 | Ruby 1.9.3-p551 | Passenger 4.0.59 and nginx 1.6.2 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Ruby Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Application/Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.4.1 running Ruby 2.2 (Puma)</td><td>2015.03</td><td>Ruby 2.2.2</td><td>Puma 2.10.2 and nginx 1.6.2</td></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.4.1 running Ruby 2.2 (Passenger Standalone)</td><td>2015.03</td><td>Ruby 2.2.2</td><td>Passenger 4.0.59 and nginx 1.6.2</td></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.4.1 running Ruby 2.1 (Puma)</td><td>2015.03</td><td>Ruby 2.1.5-p273</td><td>Puma 2.10.2 and nginx 1.6.2</td></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.4.1 running Ruby 2.1 (Passenger Standalone)</td><td>2015.03</td><td>Ruby 2.1.5-p273</td><td>Passenger 4.0.59 and nginx 1.6.2</td></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.4.1 running Ruby 2.0 (Puma)</td><td>2015.03</td><td>Ruby 2.0.0-p598</td><td>Puma 2.10.2 and nginx 1.6.2</td></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.4.1 running Ruby 2.0 (Passenger Standalone)</td><td>2015.03</td><td>Ruby 2.0.0-p598</td><td>Passenger 4.0.59 and nginx 1.6.2</td></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.4.1 running Ruby 1.9.3</td><td>2015.03</td><td>Ruby 1.9.3-p551</td><td>Passenger 4.0.59 and nginx 1.6.2</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for Ruby were current between April 22, 2015 and May 26, 2015:
 
 
 
-|  **Ruby Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Application/Web Server** | 
-| --- |--- |--- |--- |
-| 64bit Amazon Linux 2015.03 v1.3.1 running Ruby 2.2 (Puma) | 2015.03 | Ruby 2.2.2 | Puma 2.10.2 and nginx 1.6.2 | 
-| 64bit Amazon Linux 2015.03 v1.3.1 running Ruby 2.2 (Passenger Standalone) | 2015.03 | Ruby 2.2.2 | Passenger 4.0.59 and nginx 1.6.2 | 
-| 64bit Amazon Linux 2015.03 v1.3.1 running Ruby 2.1 (Puma) | 2015.03 | Ruby 2.1.5-p273 | Puma 2.10.2 and nginx 1.6.2 | 
-| 64bit Amazon Linux 2015.03 v1.3.1 running Ruby 2.1 (Passenger Standalone) | 2015.03 | Ruby 2.1.5-p273 | Passenger 4.0.59 and nginx 1.6.2 | 
-| 64bit Amazon Linux 2015.03 v1.3.1 running Ruby 2.0 (Puma) | 2015.03 | Ruby 2.0.0-p598 | Puma 2.10.2 and nginx 1.6.2 | 
-| 64bit Amazon Linux 2015.03 v1.3.1 running Ruby 2.0 (Passenger Standalone) | 2015.03 | Ruby 2.0.0-p598 | Passenger 4.0.59 and nginx 1.6.2 | 
-| 64bit Amazon Linux 2015.03 v1.3.1 running Ruby 1.9.3 | 2015.03 | Ruby 1.9.3-p551 | Passenger 4.0.59 and nginx 1.6.2 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Ruby Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Application/Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.3.1 running Ruby 2.2 (Puma)</td><td>2015.03</td><td>Ruby 2.2.2</td><td>Puma 2.10.2 and nginx 1.6.2</td></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.3.1 running Ruby 2.2 (Passenger Standalone)</td><td>2015.03</td><td>Ruby 2.2.2</td><td>Passenger 4.0.59 and nginx 1.6.2</td></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.3.1 running Ruby 2.1 (Puma)</td><td>2015.03</td><td>Ruby 2.1.5-p273</td><td>Puma 2.10.2 and nginx 1.6.2</td></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.3.1 running Ruby 2.1 (Passenger Standalone)</td><td>2015.03</td><td>Ruby 2.1.5-p273</td><td>Passenger 4.0.59 and nginx 1.6.2</td></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.3.1 running Ruby 2.0 (Puma)</td><td>2015.03</td><td>Ruby 2.0.0-p598</td><td>Puma 2.10.2 and nginx 1.6.2</td></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.3.1 running Ruby 2.0 (Passenger Standalone)</td><td>2015.03</td><td>Ruby 2.0.0-p598</td><td>Passenger 4.0.59 and nginx 1.6.2</td></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.3.1 running Ruby 1.9.3</td><td>2015.03</td><td>Ruby 1.9.3-p551</td><td>Passenger 4.0.59 and nginx 1.6.2</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for Ruby were current between April 8, 2015 and April 21, 2015:
 
 
 
-|  **Ruby Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Application/Web Server** | 
-| --- |--- |--- |--- |
-| 64bit Amazon Linux 2015.03 v1.3.1 running Ruby 2.2 (Puma) | 2015.03 | Ruby 2.2.2 | Puma 2.9.1 and nginx 1.6.2 | 
-| 64bit Amazon Linux 2015.03 v1.3.1 running Ruby 2.2 (Passenger Standalone) | 2015.03 | Ruby 2.2.2 | Passenger 4.0.59 and nginx 1.6.2 | 
-| 64bit Amazon Linux 2015.03 v1.3.1 running Ruby 2.1 (Puma) | 2015.03 | Ruby 2.1.5-p273 | Puma 2.9.1 and nginx 1.6.2 | 
-| 64bit Amazon Linux 2015.03 v1.3.1 running Ruby 2.1 (Passenger Standalone) | 2015.03 | Ruby 2.1.5-p273 | Passenger 4.0.59 and nginx 1.6.2 | 
-| 64bit Amazon Linux 2015.03 v1.3.1 running Ruby 2.0 (Puma) | 2015.03 | Ruby 2.0.0-p598 | Puma 2.9.1 and nginx 1.6.2 | 
-| 64bit Amazon Linux 2015.03 v1.3.1 running Ruby 2.0 (Passenger Standalone) | 2015.03 | Ruby 2.0.0-p598 | Passenger 4.0.59 and nginx 1.6.2 | 
-| 64bit Amazon Linux 2015.03 v1.3.1 running Ruby 1.9.3 | 2015.03 | Ruby 1.9.3-p551 | Passenger 4.0.59 and nginx 1.6.2 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Ruby Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Application/Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.3.1 running Ruby 2.2 (Puma)</td><td>2015.03</td><td>Ruby 2.2.2</td><td>Puma 2.9.1 and nginx 1.6.2</td></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.3.1 running Ruby 2.2 (Passenger Standalone)</td><td>2015.03</td><td>Ruby 2.2.2</td><td>Passenger 4.0.59 and nginx 1.6.2</td></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.3.1 running Ruby 2.1 (Puma)</td><td>2015.03</td><td>Ruby 2.1.5-p273</td><td>Puma 2.9.1 and nginx 1.6.2</td></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.3.1 running Ruby 2.1 (Passenger Standalone)</td><td>2015.03</td><td>Ruby 2.1.5-p273</td><td>Passenger 4.0.59 and nginx 1.6.2</td></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.3.1 running Ruby 2.0 (Puma)</td><td>2015.03</td><td>Ruby 2.0.0-p598</td><td>Puma 2.9.1 and nginx 1.6.2</td></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.3.1 running Ruby 2.0 (Passenger Standalone)</td><td>2015.03</td><td>Ruby 2.0.0-p598</td><td>Passenger 4.0.59 and nginx 1.6.2</td></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.3.1 running Ruby 1.9.3</td><td>2015.03</td><td>Ruby 1.9.3-p551</td><td>Passenger 4.0.59 and nginx 1.6.2</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for Ruby were current between March 24, 2015 and April 7, 2015:
 
 
 
-|  **Ruby Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Application/Web Server** | 
-| --- |--- |--- |--- |
-| 64bit Amazon Linux 2014.09 v1.2.1 running Ruby 2.2 (Puma) | 2014.09 | Ruby 2.2.0 | Puma 2.9.1 and nginx 1.6.2 | 
-| 64bit Amazon Linux 2014.09 v1.2.1 running Ruby 2.2 (Passenger Standalone) | 2014.09 | Ruby 2.2.0 | Passenger 4.0.59 and nginx 1.6.2 | 
-| 64bit Amazon Linux 2014.09 v1.2.0 running Ruby 2.1 (Puma) | 2014.09 | Ruby 2.1.5-p273 | Puma 2.9.1 and nginx 1.6.2 | 
-| 64bit Amazon Linux 2014.09 v1.2.0 running Ruby 2.1 (Passenger Standalone) | 2014.09 | Ruby 2.1.5-p273 | Passenger 4.0.53 and nginx 1.6.2 | 
-| 64bit Amazon Linux 2014.09 v1.2.0 running Ruby 2.0 (Puma) | 2014.09 | Ruby 2.0.0-p598 | Puma 2.9.1 and nginx 1.6.2 | 
-| 64bit Amazon Linux 2014.09 v1.2.0 running Ruby 2.0 (Passenger Standalone) | 2014.09 | Ruby 2.0.0-p598 | Passenger 4.0.53 and nginx 1.6.2 | 
-| 64bit Amazon Linux 2014.09 v1.2.0 running Ruby 1.9.3 | 2014.09 | Ruby 1.9.3-p551 | Passenger 4.0.53 and nginx 1.6.2 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Ruby Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Application/Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.2.1 running Ruby 2.2 (Puma)</td><td>2014.09</td><td>Ruby 2.2.0</td><td>Puma 2.9.1 and nginx 1.6.2</td></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.2.1 running Ruby 2.2 (Passenger Standalone)</td><td>2014.09</td><td>Ruby 2.2.0</td><td>Passenger 4.0.59 and nginx 1.6.2</td></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.2.0 running Ruby 2.1 (Puma)</td><td>2014.09</td><td>Ruby 2.1.5-p273</td><td>Puma 2.9.1 and nginx 1.6.2</td></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.2.0 running Ruby 2.1 (Passenger Standalone)</td><td>2014.09</td><td>Ruby 2.1.5-p273</td><td>Passenger 4.0.53 and nginx 1.6.2</td></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.2.0 running Ruby 2.0 (Puma)</td><td>2014.09</td><td>Ruby 2.0.0-p598</td><td>Puma 2.9.1 and nginx 1.6.2</td></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.2.0 running Ruby 2.0 (Passenger Standalone)</td><td>2014.09</td><td>Ruby 2.0.0-p598</td><td>Passenger 4.0.53 and nginx 1.6.2</td></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.2.0 running Ruby 1.9.3</td><td>2014.09</td><td>Ruby 1.9.3-p551</td><td>Passenger 4.0.53 and nginx 1.6.2</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for Ruby were current between February 17, 2015 and March 23, 2015:
 
 
 
-|  **Ruby Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Application/Web Server** | 
-| --- |--- |--- |--- |
-| 64bit Amazon Linux 2014.09 v1.2.0 running Ruby 2.1 (Puma) | 2014.09 | Ruby 2.1.5-p273 | Puma 2.9.1 and nginx 1.6.2 | 
-| 64bit Amazon Linux 2014.09 v1.2.0 running Ruby 2.1 (Passenger Standalone) | 2014.09 | Ruby 2.1.5-p273 | Passenger 4.0.53 and nginx 1.6.2 | 
-| 64bit Amazon Linux 2014.09 v1.2.0 running Ruby 2.0 (Puma) | 2014.09 | Ruby 2.0.0-p598 | Puma 2.9.1 and nginx 1.6.2 | 
-| 64bit Amazon Linux 2014.09 v1.2.0 running Ruby 2.0 (Passenger Standalone) | 2014.09 | Ruby 2.0.0-p598 | Passenger 4.0.53 and nginx 1.6.2 | 
-| 64bit Amazon Linux 2014.09 v1.2.0 running Ruby 1.9.3 | 2014.09 | Ruby 1.9.3-p551 | Passenger 4.0.53 and nginx 1.6.2 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Ruby Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Application/Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.2.0 running Ruby 2.1 (Puma)</td><td>2014.09</td><td>Ruby 2.1.5-p273</td><td>Puma 2.9.1 and nginx 1.6.2</td></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.2.0 running Ruby 2.1 (Passenger Standalone)</td><td>2014.09</td><td>Ruby 2.1.5-p273</td><td>Passenger 4.0.53 and nginx 1.6.2</td></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.2.0 running Ruby 2.0 (Puma)</td><td>2014.09</td><td>Ruby 2.0.0-p598</td><td>Puma 2.9.1 and nginx 1.6.2</td></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.2.0 running Ruby 2.0 (Passenger Standalone)</td><td>2014.09</td><td>Ruby 2.0.0-p598</td><td>Passenger 4.0.53 and nginx 1.6.2</td></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.2.0 running Ruby 1.9.3</td><td>2014.09</td><td>Ruby 1.9.3-p551</td><td>Passenger 4.0.53 and nginx 1.6.2</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for Ruby were current between January 28, 2015 and February 16, 2015:
 
 
 
-|  **Ruby Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Application/Web Server** | 
-| --- |--- |--- |--- |
-| 64bit Amazon Linux 2014.09 v1.1.01 running Ruby 2.1 (Puma) | 2014.09 | Ruby 2.1.4 | Puma 2.9.1 and nginx 1.6.2 | 
-| 64bit Amazon Linux 2014.09 v1.1.01 running Ruby 2.1 (Passenger Standalone) | 2014.09 | Ruby 2.1.4 | Passenger 4.0.53 | 
-| 64bit Amazon Linux 2014.09 v1.1.01 running Ruby 2.0 (Puma) | 2014.09 | Ruby 2.0.0-p594 | Puma 2.9.1 and nginx 1.6.2 | 
-| 64bit Amazon Linux 2014.09 v1.1.01 running Ruby 2.0 (Passenger Standalone) | 2014.09 | Ruby 2.0.0-p594 | Passenger 4.0.53 | 
-| 64bit Amazon Linux 2014.09 v1.1.01 running Ruby 1.9.3 | 2014.09 | Ruby 1.9.3-p550 | Passenger 4.0.53 | 
-| 64bit Amazon Linux 2014.03 v1.1.01 running Ruby 2.1 (Puma) | 2014.03 | Ruby 2.1.2-p95 | Puma 2.8.1 and nginx 1.4.7 | 
-| 64bit Amazon Linux 2014.03 v1.1.01 running Ruby 2.1 (Passenger Standalone) | 2014.03 | Ruby 2.1.2 | Passenger 4.0.37 | 
-| 64bit Amazon Linux 2014.03 v1.1.01 running Ruby 2.0 (Puma) | 2014.03 | Ruby 2.0.0-p481 | Puma 2.8.1 and nginx 1.4.7 | 
-| 64bit Amazon Linux 2014.03 v1.1.01 running Ruby 2.0 (Passenger Standalone) | 2014.03 | Ruby 2.0.0 | Passenger 4.0.37 | 
-| 32bit Amazon Linux 2014.03 v1.1.01 running Ruby 1.9.3 | 2014.03 | Ruby 1.9.3 | Passenger 4.0.37 | 
-| 64bit Amazon Linux 2014.03 v1.1.01 running Ruby 1.9.3 | 2014.03 | Ruby 1.9.3 | Passenger 4.0.37 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Ruby Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Application/Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.1.01 running Ruby 2.1 (Puma)</td><td>2014.09</td><td>Ruby 2.1.4</td><td>Puma 2.9.1 and nginx 1.6.2</td></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.1.01 running Ruby 2.1 (Passenger Standalone)</td><td>2014.09</td><td>Ruby 2.1.4</td><td>Passenger 4.0.53</td></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.1.01 running Ruby 2.0 (Puma)</td><td>2014.09</td><td>Ruby 2.0.0-p594</td><td>Puma 2.9.1 and nginx 1.6.2</td></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.1.01 running Ruby 2.0 (Passenger Standalone)</td><td>2014.09</td><td>Ruby 2.0.0-p594</td><td>Passenger 4.0.53</td></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.1.01 running Ruby 1.9.3</td><td>2014.09</td><td>Ruby 1.9.3-p550</td><td>Passenger 4.0.53</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.1.01 running Ruby 2.1 (Puma)</td><td>2014.03</td><td>Ruby 2.1.2-p95</td><td>Puma 2.8.1 and nginx 1.4.7</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.1.01 running Ruby 2.1 (Passenger Standalone)</td><td>2014.03</td><td>Ruby 2.1.2</td><td>Passenger 4.0.37</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.1.01 running Ruby 2.0 (Puma)</td><td>2014.03</td><td>Ruby 2.0.0-p481</td><td>Puma 2.8.1 and nginx 1.4.7</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.1.01 running Ruby 2.0 (Passenger Standalone)</td><td>2014.03</td><td>Ruby 2.0.0</td><td>Passenger 4.0.37</td></tr>
+  <tr><td>32bit Amazon Linux 2014.03 v1.1.01 running Ruby 1.9.3</td><td>2014.03</td><td>Ruby 1.9.3</td><td>Passenger 4.0.37</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.1.01 running Ruby 1.9.3</td><td>2014.03</td><td>Ruby 1.9.3</td><td>Passenger 4.0.37</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for Ruby were current between October 31, 2014 and January 27, 2015:
 
 
 
-|  **Ruby Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Application/Web Server** | 
-| --- |--- |--- |--- |
-| 64bit Amazon Linux 2014.09 v1.0.9 running Ruby 2.1 (Puma) | 2014.09 | Ruby 2.1.4 | Puma 2.9.1 and nginx 1.6.2 | 
-| 64bit Amazon Linux 2014.09 v1.0.9 running Ruby 2.1 (Passenger Standalone) | 2014.09 | Ruby 2.1.4 | Passenger 4.0.53 | 
-| 64bit Amazon Linux 2014.09 v1.0.9 running Ruby 2.0 (Puma) | 2014.09 | Ruby 2.0.0-p594 | Puma 2.9.1 and nginx 1.6.2 | 
-| 64bit Amazon Linux 2014.09 v1.0.9 running Ruby 2.0 (Passenger Standalone) | 2014.09 | Ruby 2.0.0-p594 | Passenger 4.0.53 | 
-| 64bit Amazon Linux 2014.09 v1.0.9 running Ruby 1.9.3 | 2014.09 | Ruby 1.9.3-p550 | Passenger 4.0.53 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Ruby Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Application/Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.0.9 running Ruby 2.1 (Puma)</td><td>2014.09</td><td>Ruby 2.1.4</td><td>Puma 2.9.1 and nginx 1.6.2</td></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.0.9 running Ruby 2.1 (Passenger Standalone)</td><td>2014.09</td><td>Ruby 2.1.4</td><td>Passenger 4.0.53</td></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.0.9 running Ruby 2.0 (Puma)</td><td>2014.09</td><td>Ruby 2.0.0-p594</td><td>Puma 2.9.1 and nginx 1.6.2</td></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.0.9 running Ruby 2.0 (Passenger Standalone)</td><td>2014.09</td><td>Ruby 2.0.0-p594</td><td>Passenger 4.0.53</td></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.0.9 running Ruby 1.9.3</td><td>2014.09</td><td>Ruby 1.9.3-p550</td><td>Passenger 4.0.53</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for Ruby were current between October 16, 2014 and October 30, 2014:
 
 
 
-|  **Ruby Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Application/Web Server** | 
-| --- |--- |--- |--- |
-| 64bit Amazon Linux 2014.03 v1.0.91 running Ruby 2.1 (Puma) | 2014.03 | Ruby 2.1.2 | Puma 2.8.1 and nginx 1.4.7 | 
-| 64bit Amazon Linux 2014.03 v1.0.91 running Ruby 2.1 (Passenger Standalone) | 2014.03 | Ruby 2.1.2 | Passenger 4.0.37 | 
-| 64bit Amazon Linux 2014.03 v1.0.91 running Ruby 2.0 (Puma) | 2014.03 | Ruby 2.0.0 | Puma 2.8.1 and nginx 1.4.7 | 
-| 64bit Amazon Linux 2014.03 v1.0.91 running Ruby 2.0 (Passenger Standalone) | 2014.03 | Ruby 2.0.0 | Passenger 4.0.37 | 
-| 32bit Amazon Linux 2014.03 v1.0.91 running Ruby 1.9.3 | 2014.03 | Ruby 1.9.3 | Passenger 4.0.37 | 
-| 64bit Amazon Linux 2014.03 v1.0.91 running Ruby 1.9.3 | 2014.03 | Ruby 1.9.3 | Passenger 4.0.37 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Ruby Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Application/Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.91 running Ruby 2.1 (Puma)</td><td>2014.03</td><td>Ruby 2.1.2</td><td>Puma 2.8.1 and nginx 1.4.7</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.91 running Ruby 2.1 (Passenger Standalone)</td><td>2014.03</td><td>Ruby 2.1.2</td><td>Passenger 4.0.37</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.91 running Ruby 2.0 (Puma)</td><td>2014.03</td><td>Ruby 2.0.0</td><td>Puma 2.8.1 and nginx 1.4.7</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.91 running Ruby 2.0 (Passenger Standalone)</td><td>2014.03</td><td>Ruby 2.0.0</td><td>Passenger 4.0.37</td></tr>
+  <tr><td>32bit Amazon Linux 2014.03 v1.0.91 running Ruby 1.9.3</td><td>2014.03</td><td>Ruby 1.9.3</td><td>Passenger 4.0.37</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.91 running Ruby 1.9.3</td><td>2014.03</td><td>Ruby 1.9.3</td><td>Passenger 4.0.37</td></tr>
+</tbody>
+</table>
+
 
 1[CVE-2014-3566 Advisory](https://aws.amazon.com/security/security-bulletins/CVE-2014-3566-advisory/)
 
@@ -3486,16 +3552,21 @@ The following Elastic Beanstalk platform versions for Ruby were current between 
 
 
 
-|  **Ruby Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Application/Web Server** | 
-| --- |--- |--- |--- |
-| 64bit Amazon Linux 2014.03 v1.0.71 running Ruby 2.1 (Puma) | 2014.03 | Ruby 2.1.2 | Puma 2.8.1 and nginx 1.4.7 | 
-| 64bit Amazon Linux 2014.03 v1.0.71 running Ruby 2.1 (Passenger Standalone) | 2014.03 | Ruby 2.1.2 | Passenger 4.0.37 | 
-| 64bit Amazon Linux 2014.03 v1.0.71 running Ruby 2.0 (Puma) | 2014.03 | Ruby 2.0.0 | Puma 2.8.1 and nginx 1.4.7 | 
-| 64bit Amazon Linux 2014.03 v1.0.71 running Ruby 2.0 (Passenger Standalone) | 2014.03 | Ruby 2.0.0 | Passenger 4.0.37 | 
-| 32bit Amazon Linux 2014.03 v1.0.71 running Ruby 1.9.3 | 2014.03 | Ruby 1.9.3 | Passenger 4.0.37 | 
-| 64bit Amazon Linux 2014.03 v1.0.71 running Ruby 1.9.3 | 2014.03 | Ruby 1.9.3 | Passenger 4.0.37 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Ruby Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Application/Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.71 running Ruby 2.1 (Puma)</td><td>2014.03</td><td>Ruby 2.1.2</td><td>Puma 2.8.1 and nginx 1.4.7</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.71 running Ruby 2.1 (Passenger Standalone)</td><td>2014.03</td><td>Ruby 2.1.2</td><td>Passenger 4.0.37</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.71 running Ruby 2.0 (Puma)</td><td>2014.03</td><td>Ruby 2.0.0</td><td>Puma 2.8.1 and nginx 1.4.7</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.71 running Ruby 2.0 (Passenger Standalone)</td><td>2014.03</td><td>Ruby 2.0.0</td><td>Passenger 4.0.37</td></tr>
+  <tr><td>32bit Amazon Linux 2014.03 v1.0.71 running Ruby 1.9.3</td><td>2014.03</td><td>Ruby 1.9.3</td><td>Passenger 4.0.37</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.71 running Ruby 1.9.3</td><td>2014.03</td><td>Ruby 1.9.3</td><td>Passenger 4.0.37</td></tr>
+</tbody>
+</table>
+
 
 1 [CVE-2014-6271 Advisory](http://aws.amazon.com/security/security-bulletins/CVE_2014_6271_advisory/) and [ALAS-2014-419](https://alas.aws.amazon.com/ALAS-2014-419.html)
 
@@ -3503,40 +3574,55 @@ The following Elastic Beanstalk platform versions for Ruby were current between 
 
 
 
-|  **Ruby Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Application/Web Server** | 
-| --- |--- |--- |--- |
-| 64bit Amazon Linux 2014.03 v1.0.0 running Ruby 2.1 (Puma) | 2014.03 | Ruby 2.1.2 | Puma 2.8.1 and nginx 1.4.7 | 
-| 64bit Amazon Linux 2014.03 v1.0.0 running Ruby 2.1 (Passenger Standalone) | 2014.03 | Ruby 2.1.2 | Passenger 4.0.37 | 
-| 64bit Amazon Linux 2014.03 v1.0.5 running Ruby 2.0 (Puma) | 2014.03 | Ruby 2.0.0 | Puma 2.8.1 and nginx 1.4.7 | 
-| 64bit Amazon Linux 2014.03 v1.0.4 running Ruby 2.0 (Passenger Standalone) | 2014.03 | Ruby 2.0.0 | Passenger 4.0.37 | 
-| 64bit Amazon Linux 2014.03 v1.0.4 running Ruby 1.9.3 | 2014.03 | Ruby 1.9.3 | Passenger 4.0.37 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Ruby Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Application/Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.0 running Ruby 2.1 (Puma)</td><td>2014.03</td><td>Ruby 2.1.2</td><td>Puma 2.8.1 and nginx 1.4.7</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.0 running Ruby 2.1 (Passenger Standalone)</td><td>2014.03</td><td>Ruby 2.1.2</td><td>Passenger 4.0.37</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.5 running Ruby 2.0 (Puma)</td><td>2014.03</td><td>Ruby 2.0.0</td><td>Puma 2.8.1 and nginx 1.4.7</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.4 running Ruby 2.0 (Passenger Standalone)</td><td>2014.03</td><td>Ruby 2.0.0</td><td>Passenger 4.0.37</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.4 running Ruby 1.9.3</td><td>2014.03</td><td>Ruby 1.9.3</td><td>Passenger 4.0.37</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for Ruby were current between June 30, 2014 and August 13, 2014:
 
 
 
-|  **Ruby Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Application/Web Server** | 
-| --- |--- |--- |--- |
-| 64bit Amazon Linux 2014.03 v1.0.5 running Ruby 2.0 (Puma) | 2014.03 | Ruby 2.0.0 | Puma 2.8.1 and nginx 1.4.7 | 
-| 64bit Amazon Linux 2014.03 v1.0.4 running Ruby 2.0 (Passenger Standalone) | 2014.03 | Ruby 2.0.0 | Passenger 4.0.37 | 
-| 64bit Amazon Linux 2014.03 v1.0.4 running Ruby 1.9.3 | 2014.03 | Ruby 1.9.3 | Passenger 4.0.37 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Ruby Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Application/Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.5 running Ruby 2.0 (Puma)</td><td>2014.03</td><td>Ruby 2.0.0</td><td>Puma 2.8.1 and nginx 1.4.7</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.4 running Ruby 2.0 (Passenger Standalone)</td><td>2014.03</td><td>Ruby 2.0.0</td><td>Passenger 4.0.37</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.4 running Ruby 1.9.3</td><td>2014.03</td><td>Ruby 1.9.3</td><td>Passenger 4.0.37</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for Ruby were current between June 5, 2014 and June 29, 2014:
 
 
 
-|  **Ruby Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Application/Web Server** | 
-| --- |--- |--- |--- |
-| 64bit Amazon Linux 2014.03 v1.0.41 running Ruby 2.0 (Puma) | 2014.03 | Ruby 2.0.0 | Puma 2.8.1 and nginx 1.4.7 | 
-| 64bit Amazon Linux 2014.03 v1.0.31 running Ruby 2.0 (Passenger Standalone) | 2014.03 | Ruby 2.0.0 | Passenger 4.0.37 | 
-| 32bit Amazon Linux 2014.03 v1.0.31 running Ruby 1.9.3 | 2014.03 | Ruby 1.9.3 | Passenger 4.0.37 | 
-| 64bit Amazon Linux 2014.03 v1.0.31 running Ruby 1.9.3 | 2014.03 | Ruby 1.9.3 | Passenger 4.0.37 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Ruby Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Application/Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.41 running Ruby 2.0 (Puma)</td><td>2014.03</td><td>Ruby 2.0.0</td><td>Puma 2.8.1 and nginx 1.4.7</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.31 running Ruby 2.0 (Passenger Standalone)</td><td>2014.03</td><td>Ruby 2.0.0</td><td>Passenger 4.0.37</td></tr>
+  <tr><td>32bit Amazon Linux 2014.03 v1.0.31 running Ruby 1.9.3</td><td>2014.03</td><td>Ruby 1.9.3</td><td>Passenger 4.0.37</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.31 running Ruby 1.9.3</td><td>2014.03</td><td>Ruby 1.9.3</td><td>Passenger 4.0.37</td></tr>
+</tbody>
+</table>
+
 
 1 [OpenSSL Security Advisory](http://aws.amazon.com/security/security-bulletins/openssl-security-advisory/)
 
@@ -3544,43 +3630,58 @@ The following Elastic Beanstalk platform versions for Ruby were current between 
 
 
 
-|  **Ruby Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Application/Web Server** | 
-| --- |--- |--- |--- |
-| 64bit Amazon Linux 2014.03 v1.0.3 running Ruby 2.0 (Puma) | 2014.03 | Ruby 2.0.0 | Puma 2.8.1 and nginx 1.4.7 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Ruby Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Application/Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.3 running Ruby 2.0 (Puma)</td><td>2014.03</td><td>Ruby 2.0.0</td><td>Puma 2.8.1 and nginx 1.4.7</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for Ruby were current between May 5, 2014 and May 13, 2014:
 
 
 
-|  **Ruby Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Application/Web Server** | 
-| --- |--- |--- |--- |
-| 64bit Amazon Linux 2014.03 v1.0.2 running Ruby 2.0 (Puma) | 2014.03 | Ruby 2.0.0 | Puma 2.8.1 and nginx 1.4.7 | 
-| 64bit Amazon Linux 2014.03 v1.0.2 running Ruby 2.0 (Passenger Standalone) | 2014.03 | Ruby 2.0.0 | Passenger 4.0.37 | 
-| 32bit Amazon Linux 2014.03 v1.0.2 running Ruby 1.9.3 | 2014.03 | Ruby 1.9.3 | Passenger 4.0.37 | 
-| 64bit Amazon Linux 2014.03 v1.0.2 running Ruby 1.9.3 | 2014.03 | Ruby 1.9.3 | Passenger 4.0.37 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Ruby Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Application/Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.2 running Ruby 2.0 (Puma)</td><td>2014.03</td><td>Ruby 2.0.0</td><td>Puma 2.8.1 and nginx 1.4.7</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.2 running Ruby 2.0 (Passenger Standalone)</td><td>2014.03</td><td>Ruby 2.0.0</td><td>Passenger 4.0.37</td></tr>
+  <tr><td>32bit Amazon Linux 2014.03 v1.0.2 running Ruby 1.9.3</td><td>2014.03</td><td>Ruby 1.9.3</td><td>Passenger 4.0.37</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.2 running Ruby 1.9.3</td><td>2014.03</td><td>Ruby 1.9.3</td><td>Passenger 4.0.37</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for Ruby were current between April 7, 2014 and May 4, 2014:
 
 
 
-|  **Ruby Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Application/Web Server** | 
-| --- |--- |--- |--- |
-| 64bit Amazon Linux 2014.03 v1.0.12 running Ruby 2.0 (Puma) | 2014.03 | Ruby 2.0.0 | Puma 2.8.1 and nginx 1.4.7 | 
-| 64bit Amazon Linux 2014.03 v1.0.12 running Ruby 2.0 (Passenger Standalone) | 2014.03 | Ruby 2.0.0 | Passenger 4.0.37 | 
-| 32bit Amazon Linux 2014.02 v1.0.11 running Ruby 1.9.3 | 2013.09 | Ruby 1.9.3 | Passenger 4.0.37 | 
-| 64bit Amazon Linux 2014.02 v1.0.11 running Ruby 1.9.3 | 2013.09 | Ruby 1.9.3 | Passenger 4.0.37 | 
-| 32bit Amazon Linux 2014.02 v1.0.11 running Ruby 1.8.7 | 2013.09 | Ruby 1.8.7 | Passenger 4.0.37 | 
-| 64bit Amazon Linux 2014.02 v1.0.11 running Ruby 1.8.7 | 2013.09 | Ruby 1.8.7 | Passenger 4.0.37 | 
-| 32bit Amazon Linux 2013.09 v1.0.11 running Ruby 1.9.3 | 2013.09 | Ruby 1.9.3 | Passenger 4.0.20 | 
-| 64bit Amazon Linux 2013.09 v1.0.11 running Ruby 1.9.3 | 2013.09 | Ruby 1.9.3 | Passenger 4.0.20 | 
-| 32bit Amazon Linux 2013.09 v1.0.11 running Ruby 1.8.7 | 2013.09 | Ruby 1.8.7 | Passenger 4.0.20 | 
-| 64bit Amazon Linux 2013.09 v1.0.11 running Ruby 1.8.7 | 2013.09 | Ruby 1.8.7 | Passenger 4.0.20 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Ruby Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Application/Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.12 running Ruby 2.0 (Puma)</td><td>2014.03</td><td>Ruby 2.0.0</td><td>Puma 2.8.1 and nginx 1.4.7</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.12 running Ruby 2.0 (Passenger Standalone)</td><td>2014.03</td><td>Ruby 2.0.0</td><td>Passenger 4.0.37</td></tr>
+  <tr><td>32bit Amazon Linux 2014.02 v1.0.11 running Ruby 1.9.3</td><td>2013.09</td><td>Ruby 1.9.3</td><td>Passenger 4.0.37</td></tr>
+  <tr><td>64bit Amazon Linux 2014.02 v1.0.11 running Ruby 1.9.3</td><td>2013.09</td><td>Ruby 1.9.3</td><td>Passenger 4.0.37</td></tr>
+  <tr><td>32bit Amazon Linux 2014.02 v1.0.11 running Ruby 1.8.7</td><td>2013.09</td><td>Ruby 1.8.7</td><td>Passenger 4.0.37</td></tr>
+  <tr><td>64bit Amazon Linux 2014.02 v1.0.11 running Ruby 1.8.7</td><td>2013.09</td><td>Ruby 1.8.7</td><td>Passenger 4.0.37</td></tr>
+  <tr><td>32bit Amazon Linux 2013.09 v1.0.11 running Ruby 1.9.3</td><td>2013.09</td><td>Ruby 1.9.3</td><td>Passenger 4.0.20</td></tr>
+  <tr><td>64bit Amazon Linux 2013.09 v1.0.11 running Ruby 1.9.3</td><td>2013.09</td><td>Ruby 1.9.3</td><td>Passenger 4.0.20</td></tr>
+  <tr><td>32bit Amazon Linux 2013.09 v1.0.11 running Ruby 1.8.7</td><td>2013.09</td><td>Ruby 1.8.7</td><td>Passenger 4.0.20</td></tr>
+  <tr><td>64bit Amazon Linux 2013.09 v1.0.11 running Ruby 1.8.7</td><td>2013.09</td><td>Ruby 1.8.7</td><td>Passenger 4.0.20</td></tr>
+</tbody>
+</table>
+
 
 1 [openssl-1.0.1e-4.58.amzn1](https://forums.aws.amazon.com/message.jspa?messageID=535563#535563)
 
@@ -3590,60 +3691,79 @@ The following Elastic Beanstalk platform versions for Ruby were current between 
 
 
 
-|  **Ruby Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Application/Web Server** | 
-| --- |--- |--- |--- |
-| 64bit Amazon Linux 2014.03 running Ruby 2.0 (Puma) | 2014.03 | Ruby 2.0.0 | Puma 2.8.1 and nginx 1.4.7 | 
-| 64bit Amazon Linux 2014.03 running Ruby 2.0 (Passenger Standalone) | 2014.03 | Ruby 2.0.0 | Passenger 4.0.37 | 
-| 32bit Amazon Linux 2014.02 running Ruby 1.9.3 | 2013.09 | Ruby 1.9.3 | Passenger 4.0.37 | 
-| 64bit Amazon Linux 2014.02 running Ruby 1.9.3 | 2013.09 | Ruby 1.9.3 | Passenger 4.0.37 | 
-| 32bit Amazon Linux 2014.02 running Ruby 1.8.7 | 2013.09 | Ruby 1.8.7 | Passenger 4.0.37 | 
-| 64bit Amazon Linux 2014.02 running Ruby 1.8.7 | 2013.09 | Ruby 1.8.7 | Passenger 4.0.37 | 
-| 32bit Amazon Linux 2013.09 running Ruby 1.9.3 | 2013.09 | Ruby 1.9.3 | Passenger 4.0.20 | 
-| 64bit Amazon Linux 2013.09 running Ruby 1.9.3 | 2013.09 | Ruby 1.9.3 | Passenger 4.0.20 | 
-| 32bit Amazon Linux 2013.09 running Ruby 1.8.7 | 2013.09 | Ruby 1.8.7 | Passenger 4.0.20 | 
-| 64bit Amazon Linux 2013.09 running Ruby 1.8.7 | 2013.09 | Ruby 1.8.7 | Passenger 4.0.20 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Ruby Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Application/Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2014.03 running Ruby 2.0 (Puma)</td><td>2014.03</td><td>Ruby 2.0.0</td><td>Puma 2.8.1 and nginx 1.4.7</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 running Ruby 2.0 (Passenger Standalone)</td><td>2014.03</td><td>Ruby 2.0.0</td><td>Passenger 4.0.37</td></tr>
+  <tr><td>32bit Amazon Linux 2014.02 running Ruby 1.9.3</td><td>2013.09</td><td>Ruby 1.9.3</td><td>Passenger 4.0.37</td></tr>
+  <tr><td>64bit Amazon Linux 2014.02 running Ruby 1.9.3</td><td>2013.09</td><td>Ruby 1.9.3</td><td>Passenger 4.0.37</td></tr>
+  <tr><td>32bit Amazon Linux 2014.02 running Ruby 1.8.7</td><td>2013.09</td><td>Ruby 1.8.7</td><td>Passenger 4.0.37</td></tr>
+  <tr><td>64bit Amazon Linux 2014.02 running Ruby 1.8.7</td><td>2013.09</td><td>Ruby 1.8.7</td><td>Passenger 4.0.37</td></tr>
+  <tr><td>32bit Amazon Linux 2013.09 running Ruby 1.9.3</td><td>2013.09</td><td>Ruby 1.9.3</td><td>Passenger 4.0.20</td></tr>
+  <tr><td>64bit Amazon Linux 2013.09 running Ruby 1.9.3</td><td>2013.09</td><td>Ruby 1.9.3</td><td>Passenger 4.0.20</td></tr>
+  <tr><td>32bit Amazon Linux 2013.09 running Ruby 1.8.7</td><td>2013.09</td><td>Ruby 1.8.7</td><td>Passenger 4.0.20</td></tr>
+  <tr><td>64bit Amazon Linux 2013.09 running Ruby 1.8.7</td><td>2013.09</td><td>Ruby 1.8.7</td><td>Passenger 4.0.20</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for Ruby were current between March 18, 2014 and April 1, 2014:
 
 
 
-|  **Ruby Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Application/Web Server** | 
-| --- |--- |--- |--- |
-| 32bit Amazon Linux 2014.02 running Ruby 1.9.3 | 2013.09 | Ruby 1.9.3 | Passenger 4.0.37 | 
-| 64bit Amazon Linux 2014.02 running Ruby 1.9.3 | 2013.09 | Ruby 1.9.3 | Passenger 4.0.37 | 
-| 32bit Amazon Linux 2014.02 running Ruby 1.8.7 | 2013.09 | Ruby 1.8.7 | Passenger 4.0.37 | 
-| 64bit Amazon Linux 2014.02 running Ruby 1.8.7 | 2013.09 | Ruby 1.8.7 | Passenger 4.0.37 | 
-| 32bit Amazon Linux 2013.09 running Ruby 1.9.3 | 2013.09 | Ruby 1.9.3 | Passenger 4.0.20 | 
-| 64bit Amazon Linux 2013.09 running Ruby 1.9.3 | 2013.09 | Ruby 1.9.3 | Passenger 4.0.20 | 
-| 32bit Amazon Linux 2013.09 running Ruby 1.8.7 | 2013.09 | Ruby 1.8.7 | Passenger 4.0.20 | 
-| 64bit Amazon Linux 2013.09 running Ruby 1.8.7 | 2013.09 | Ruby 1.8.7 | Passenger 4.0.20 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Ruby Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Application/Web Server</b></th></tr>
+  <tr><td>32bit Amazon Linux 2014.02 running Ruby 1.9.3</td><td>2013.09</td><td>Ruby 1.9.3</td><td>Passenger 4.0.37</td></tr>
+  <tr><td>64bit Amazon Linux 2014.02 running Ruby 1.9.3</td><td>2013.09</td><td>Ruby 1.9.3</td><td>Passenger 4.0.37</td></tr>
+  <tr><td>32bit Amazon Linux 2014.02 running Ruby 1.8.7</td><td>2013.09</td><td>Ruby 1.8.7</td><td>Passenger 4.0.37</td></tr>
+  <tr><td>64bit Amazon Linux 2014.02 running Ruby 1.8.7</td><td>2013.09</td><td>Ruby 1.8.7</td><td>Passenger 4.0.37</td></tr>
+  <tr><td>32bit Amazon Linux 2013.09 running Ruby 1.9.3</td><td>2013.09</td><td>Ruby 1.9.3</td><td>Passenger 4.0.20</td></tr>
+  <tr><td>64bit Amazon Linux 2013.09 running Ruby 1.9.3</td><td>2013.09</td><td>Ruby 1.9.3</td><td>Passenger 4.0.20</td></tr>
+  <tr><td>32bit Amazon Linux 2013.09 running Ruby 1.8.7</td><td>2013.09</td><td>Ruby 1.8.7</td><td>Passenger 4.0.20</td></tr>
+  <tr><td>64bit Amazon Linux 2013.09 running Ruby 1.8.7</td><td>2013.09</td><td>Ruby 1.8.7</td><td>Passenger 4.0.20</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for Ruby were current between November 9, 2013 and March 17, 2014:
 
 
 
-|  **Ruby Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Application/Web Server** | 
-| --- |--- |--- |--- |
-| 32bit Amazon Linux 2013.09 running Ruby 1.9.3 | 2013.09 | Ruby 1.9.3 | Passenger 4.0.20 | 
-| 64bit Amazon Linux 2013.09 running Ruby 1.9.3 | 2013.09 | Ruby 1.9.3 | Passenger 4.0.20 | 
-| 32bit Amazon Linux 2013.09 running Ruby 1.8.7 | 2013.09 | Ruby 1.8.7 | Passenger 4.0.20 | 
-| 64bit Amazon Linux 2013.09 running Ruby 1.8.7 | 2013.09 | Ruby 1.8.7 | Passenger 4.0.20 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Ruby Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Application/Web Server</b></th></tr>
+  <tr><td>32bit Amazon Linux 2013.09 running Ruby 1.9.3</td><td>2013.09</td><td>Ruby 1.9.3</td><td>Passenger 4.0.20</td></tr>
+  <tr><td>64bit Amazon Linux 2013.09 running Ruby 1.9.3</td><td>2013.09</td><td>Ruby 1.9.3</td><td>Passenger 4.0.20</td></tr>
+  <tr><td>32bit Amazon Linux 2013.09 running Ruby 1.8.7</td><td>2013.09</td><td>Ruby 1.8.7</td><td>Passenger 4.0.20</td></tr>
+  <tr><td>64bit Amazon Linux 2013.09 running Ruby 1.8.7</td><td>2013.09</td><td>Ruby 1.8.7</td><td>Passenger 4.0.20</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for Ruby were current prior to November 9, 2013:
 
 
 
-|  **Ruby Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Application/Web Server** | 
-| --- |--- |--- |--- |
-| 32bit Amazon Linux running Ruby 1.9.3 | 2012.09 | Ruby 1.9.3 | Passenger 3.0.17 | 
-| 64bit Amazon Linux running Ruby 1.9.3 | 2012.09 | Ruby 1.9.3 | Passenger 3.0.17 | 
-| 32bit Amazon Linux running Ruby 1.8.7 | 2012.09 | Ruby 1.8.7 | Passenger 3.0.17 | 
-| 64bit Amazon Linux running Ruby 1.8.7 | 2012.09 | Ruby 1.8.7 | Passenger 3.0.17 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Ruby Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Application/Web Server</b></th></tr>
+  <tr><td>32bit Amazon Linux running Ruby 1.9.3</td><td>2012.09</td><td>Ruby 1.9.3</td><td>Passenger 3.0.17</td></tr>
+  <tr><td>64bit Amazon Linux running Ruby 1.9.3</td><td>2012.09</td><td>Ruby 1.9.3</td><td>Passenger 3.0.17</td></tr>
+  <tr><td>32bit Amazon Linux running Ruby 1.8.7</td><td>2012.09</td><td>Ruby 1.8.7</td><td>Passenger 3.0.17</td></tr>
+  <tr><td>64bit Amazon Linux running Ruby 1.8.7</td><td>2012.09</td><td>Ruby 1.8.7</td><td>Passenger 3.0.17</td></tr>
+</tbody>
+</table>

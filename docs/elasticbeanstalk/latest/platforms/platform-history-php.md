@@ -6,10 +6,40 @@ This page lists the current and previous versions of AWS Elastic Beanstalk's PHP
 
 See the [Supported platforms](platforms-supported.md) page for information on the latest version of each platform supported by Elastic Beanstalk. Detailed release notes are available for recent releases at [AWS Elastic Beanstalk Release Notes](https://docs.aws.amazon.com/elasticbeanstalk/latest/relnotes/). 
 
-## December 4, 2026 – present
+## December 11, 2026 – present
+<a name="platform-history-2026-12-11"></a>
+
+The following Elastic Beanstalk platform versions for PHP have been current since December 11, 2026:
+
+
+
+|  Platform Version and *Solution Stack Name*   |  AMI  |  Language  |  Package Manager  |  Proxy Server  | 
+| --- | --- | --- | --- | --- | 
+|  ** PHP 8.6 AL2023 version 4.15.1** <br /> * 64bit Amazon Linux 2023 v4.15.1 running PHP 8.6 *  | 2023.12.20261211 | PHP 8.6.0 | Composer 2.11.4, PIE 1.6.4 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** PHP 8.5 AL2023 version 4.15.1** <br /> * 64bit Amazon Linux 2023 v4.15.1 running PHP 8.5 *  | 2023.12.20261211 | PHP 8.5.13 | Composer 2.11.4, PIE 1.6.4 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** PHP 8.4 AL2023 version 4.15.1** <br /> * 64bit Amazon Linux 2023 v4.15.1 running PHP 8.4 *  | 2023.12.20261211 | PHP 8.4.28 | Composer 2.11.4, PIE 1.6.4 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** PHP 8.3 AL2023 version 4.15.1** <br /> * 64bit Amazon Linux 2023 v4.15.1 running PHP 8.3 *  | 2023.12.20261211 | PHP 8.3.37 | Composer 2.11.4, PIE 1.6.4 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** PHP 8.2 AL2023 version 4.15.1** <br /> * 64bit Amazon Linux 2023 v4.15.1 running PHP 8.2 *  | 2023.12.20261211 | PHP 8.2.36 | Composer 2.11.4, PIE 1.6.4 | nginx 1.30.8 (default), Apache 2.4.72 | 
+
+## December 10, 2026 – December 10, 2026
+<a name="platform-history-2026-12-10"></a>
+
+The following Elastic Beanstalk platform versions for PHP were current between December 10, 2026 and December 10, 2026:
+
+
+
+|  Platform Version and *Solution Stack Name*   |  AMI  |  Language  |  Package Manager  |  Proxy Server  | 
+| --- | --- | --- | --- | --- | 
+|  ** PHP 8.6 AL2023 version 4.15.0** <br /> * 64bit Amazon Linux 2023 v4.15.0 running PHP 8.6 *  | 2023.12.20261209 | PHP 8.6.0 | Composer 2.11.4, PIE 1.6.3 | nginx 1.30.8 (default), Apache 2.4.71 | 
+|  ** PHP 8.5 AL2023 version 4.15.0** <br /> * 64bit Amazon Linux 2023 v4.15.0 running PHP 8.5 *  | 2023.12.20261209 | PHP 8.5.13 | Composer 2.11.4, PIE 1.6.3 | nginx 1.30.8 (default), Apache 2.4.71 | 
+|  ** PHP 8.4 AL2023 version 4.15.0** <br /> * 64bit Amazon Linux 2023 v4.15.0 running PHP 8.4 *  | 2023.12.20261209 | PHP 8.4.28 | Composer 2.11.4, PIE 1.6.3 | nginx 1.30.8 (default), Apache 2.4.71 | 
+|  ** PHP 8.3 AL2023 version 4.15.0** <br /> * 64bit Amazon Linux 2023 v4.15.0 running PHP 8.3 *  | 2023.12.20261209 | PHP 8.3.37 | Composer 2.11.4, PIE 1.6.3 | nginx 1.30.8 (default), Apache 2.4.71 | 
+|  ** PHP 8.2 AL2023 version 4.15.0** <br /> * 64bit Amazon Linux 2023 v4.15.0 running PHP 8.2 *  | 2023.12.20261209 | PHP 8.2.36 | Composer 2.11.4, PIE 1.6.3 | nginx 1.30.8 (default), Apache 2.4.71 | 
+
+## December 4, 2026 – December 9, 2026
 <a name="platform-history-2026-12-04"></a>
 
-The following Elastic Beanstalk platform versions for PHP have been current since December 4, 2026:
+The following Elastic Beanstalk platform versions for PHP were current between December 4, 2026 and December 9, 2026:
 
 
 
@@ -2985,85 +3015,120 @@ The following Elastic Beanstalk platform versions for PHP were current between M
 
 
 
-|  **PHP Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Web Server** | **Composer** | 
-| --- |--- |--- |--- |--- |
-| 64bit Amazon Linux 2015.03 v1.4.2 running PHP 5.6 | 2015.03 | PHP 5.6.8 | Apache 2.4.12 | 1.0.0-alpha10 | 
-| 64bit Amazon Linux 2015.03 v1.4.2 running PHP 5.5 | 2015.03 | PHP 5.5.24 | Apache 2.4.12 | 1.0.0-alpha10 | 
-| 64bit Amazon Linux 2015.03 v1.4.2 running PHP 5.4 | 2015.03 | PHP 5.4.40 | Apache 2.4.12 | 1.0.0-alpha10 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>PHP Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Web Server</b></th><th><b>Composer</b></th></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.4.2 running PHP 5.6</td><td>2015.03</td><td>PHP 5.6.8</td><td>Apache 2.4.12</td><td>1.0.0-alpha10</td></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.4.2 running PHP 5.5</td><td>2015.03</td><td>PHP 5.5.24</td><td>Apache 2.4.12</td><td>1.0.0-alpha10</td></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.4.2 running PHP 5.4</td><td>2015.03</td><td>PHP 5.4.40</td><td>Apache 2.4.12</td><td>1.0.0-alpha10</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for PHP were current between May 27, 2015 and May 28, 2015:
 
 
 
-|  **PHP Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Web Server** | 
-| --- |--- |--- |--- |
-| 64bit Amazon Linux 2015.03 v1.4.1 running PHP 5.6 | 2015.03 | PHP 5.6.8 | Apache 2.4.12 | 
-| 64bit Amazon Linux 2015.03 v1.4.1 running PHP 5.5 | 2015.03 | PHP 5.5.24 | Apache 2.4.12 | 
-| 64bit Amazon Linux 2015.03 v1.4.1 running PHP 5.4 | 2015.03 | PHP 5.4.40 | Apache 2.4.12 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>PHP Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.4.1 running PHP 5.6</td><td>2015.03</td><td>PHP 5.6.8</td><td>Apache 2.4.12</td></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.4.1 running PHP 5.5</td><td>2015.03</td><td>PHP 5.5.24</td><td>Apache 2.4.12</td></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.4.1 running PHP 5.4</td><td>2015.03</td><td>PHP 5.4.40</td><td>Apache 2.4.12</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for PHP were current between May 1, 2015 and May 26, 2015:
 
 
 
-|  **PHP Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Web Server** | 
-| --- |--- |--- |--- |
-| 64bit Amazon Linux 2015.03 v1.3.2 running PHP 5.6 | 2015.03 | PHP 5.6.8 | Apache 2.4.12 | 
-| 64bit Amazon Linux 2015.03 v1.3.2 running PHP 5.5 | 2015.03 | PHP 5.5.24 | Apache 2.4.12 | 
-| 64bit Amazon Linux 2015.03 v1.3.2 running PHP 5.4 | 2015.03 | PHP 5.4.40 | Apache 2.4.12 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>PHP Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.3.2 running PHP 5.6</td><td>2015.03</td><td>PHP 5.6.8</td><td>Apache 2.4.12</td></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.3.2 running PHP 5.5</td><td>2015.03</td><td>PHP 5.5.24</td><td>Apache 2.4.12</td></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.3.2 running PHP 5.4</td><td>2015.03</td><td>PHP 5.4.40</td><td>Apache 2.4.12</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for PHP were current between April 22, 2015 and April 30, 2015:
 
 
 
-|  **PHP Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Web Server** | 
-| --- |--- |--- |--- |
-| 64bit Amazon Linux 2015.03 v1.3.1 running PHP 5.5 | 2015.03 | PHP 5.5.22 | Apache 2.4.12 | 
-| 64bit Amazon Linux 2015.03 v1.3.1 running PHP 5.4 | 2015.03 | PHP 5.4.38 | Apache 2.4.12 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>PHP Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.3.1 running PHP 5.5</td><td>2015.03</td><td>PHP 5.5.22</td><td>Apache 2.4.12</td></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.3.1 running PHP 5.4</td><td>2015.03</td><td>PHP 5.4.38</td><td>Apache 2.4.12</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for PHP were current between April 8, 2015 and April 21, 2015:
 
 
 
-|  **PHP Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Web Server** | 
-| --- |--- |--- |--- |
-| 64bit Amazon Linux 2015.03 v1.3.0 running PHP 5.5 | 2015.03 | PHP 5.5.22 | Apache 2.4.12 | 
-| 64bit Amazon Linux 2015.03 v1.3.0 running PHP 5.4 | 2015.03 | PHP 5.4.38 | Apache 2.4.12 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>PHP Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.3.0 running PHP 5.5</td><td>2015.03</td><td>PHP 5.5.22</td><td>Apache 2.4.12</td></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.3.0 running PHP 5.4</td><td>2015.03</td><td>PHP 5.4.38</td><td>Apache 2.4.12</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for PHP were current between February 17, 2015 and April 7, 2015:
 
 
 
-|  **PHP Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Web Server** | 
-| --- |--- |--- |--- |
-| 64bit Amazon Linux 2014.09 v1.2.0 running PHP 5.5 | 2014.09 | PHP 5.5.20 | Apache 2.4.10 | 
-| 64bit Amazon Linux 2014.09 v1.2.0 running PHP 5.4 | 2014.09 | PHP 5.4.36 | Apache 2.4.10 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>PHP Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.2.0 running PHP 5.5</td><td>2014.09</td><td>PHP 5.5.20</td><td>Apache 2.4.10</td></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.2.0 running PHP 5.4</td><td>2014.09</td><td>PHP 5.4.36</td><td>Apache 2.4.10</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for PHP were current between January 28, 2015 and February 16, 2015:
 
 
 
-|  **PHP Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Web Server** | 
-| --- |--- |--- |--- |
-| 64bit Amazon Linux 2014.09 v1.1.01 running PHP 5.5 | 2014.09 | PHP 5.5.7 | Apache 2.4.6 | 
-| 64bit Amazon Linux 2014.09 v1.1.01 running PHP 5.4 | 2014.09 | PHP 5.4.20 | Apache 2.4.6 | 
-| 32bit Amazon Linux 2014.03 v1.1.01 running PHP 5.5 | 2014.03 | PHP 5.5.14 | Apache 2.4.10 | 
-| 64bit Amazon Linux 2014.03 v1.1.01 running PHP 5.5 | 2014.03 | PHP 5.5.14 | Apache 2.4.10 | 
-| 32bit Amazon Linux 2014.03 v1.1.01 running PHP 5.4 | 2014.03 | PHP 5.4.30 | Apache 2.4.10 | 
-| 64bit Amazon Linux 2014.03 v1.1.01 running PHP 5.4 | 2014.03 | PHP 5.4.30 | Apache 2.4.10 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>PHP Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.1.01 running PHP 5.5</td><td>2014.09</td><td>PHP 5.5.7</td><td>Apache 2.4.6</td></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.1.01 running PHP 5.4</td><td>2014.09</td><td>PHP 5.4.20</td><td>Apache 2.4.6</td></tr>
+  <tr><td>32bit Amazon Linux 2014.03 v1.1.01 running PHP 5.5</td><td>2014.03</td><td>PHP 5.5.14</td><td>Apache 2.4.10</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.1.01 running PHP 5.5</td><td>2014.03</td><td>PHP 5.5.14</td><td>Apache 2.4.10</td></tr>
+  <tr><td>32bit Amazon Linux 2014.03 v1.1.01 running PHP 5.4</td><td>2014.03</td><td>PHP 5.4.30</td><td>Apache 2.4.10</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.1.01 running PHP 5.4</td><td>2014.03</td><td>PHP 5.4.30</td><td>Apache 2.4.10</td></tr>
+</tbody>
+</table>
+
 
 1[CVE-2015-0235 Advisory (Ghost)](http://aws.amazon.com/security/security-bulletins/cve-2015-0235-advisory--ghost-/)
 
@@ -3071,16 +3136,21 @@ The following Elastic Beanstalk platform versions for PHP were current between O
 
 
 
-|  **PHP Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Web Server** | 
-| --- |--- |--- |--- |
-| 64bit Amazon Linux 2014.09 v1.0.91 running PHP 5.5 | 2014.09 | PHP 5.5.7 | Apache 2.4.6 | 
-| 64bit Amazon Linux 2014.09 v1.0.91 running PHP 5.4 | 2014.09 | PHP 5.4.20 | Apache 2.4.6 | 
-| 32bit Amazon Linux 2014.03 v1.0.91 running PHP 5.5 | 2014.03 | PHP 5.5.7 | Apache 2.4.6 | 
-| 64bit Amazon Linux 2014.03 v1.0.91 running PHP 5.5 | 2014.03 | PHP 5.5.7 | Apache 2.4.6 | 
-| 32bit Amazon Linux 2014.03 v1.0.91 running PHP 5.4 | 2014.03 | PHP 5.4.20 | Apache 2.4.6 | 
-| 64bit Amazon Linux 2014.03 v1.0.91 running PHP 5.4 | 2014.03 | PHP 5.4.20 | Apache 2.4.6 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>PHP Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.0.91 running PHP 5.5</td><td>2014.09</td><td>PHP 5.5.7</td><td>Apache 2.4.6</td></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.0.91 running PHP 5.4</td><td>2014.09</td><td>PHP 5.4.20</td><td>Apache 2.4.6</td></tr>
+  <tr><td>32bit Amazon Linux 2014.03 v1.0.91 running PHP 5.5</td><td>2014.03</td><td>PHP 5.5.7</td><td>Apache 2.4.6</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.91 running PHP 5.5</td><td>2014.03</td><td>PHP 5.5.7</td><td>Apache 2.4.6</td></tr>
+  <tr><td>32bit Amazon Linux 2014.03 v1.0.91 running PHP 5.4</td><td>2014.03</td><td>PHP 5.4.20</td><td>Apache 2.4.6</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.91 running PHP 5.4</td><td>2014.03</td><td>PHP 5.4.20</td><td>Apache 2.4.6</td></tr>
+</tbody>
+</table>
+
 
 1[CVE-2014-3566 Advisory](https://aws.amazon.com/security/security-bulletins/CVE-2014-3566-advisory/)
 
@@ -3088,27 +3158,37 @@ The following Elastic Beanstalk platform versions for PHP were current between O
 
 
 
-|  **PHP Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Web Server** | 
-| --- |--- |--- |--- |
-| 32bit Amazon Linux 2014.09 v1.0.8 running PHP 5.5 | 2014.09 | PHP 5.5.7 | Apache 2.4.6 | 
-| 64bit Amazon Linux 2014.09 v1.0.8 running PHP 5.5 | 2014.09 | PHP 5.5.7 | Apache 2.4.6 | 
-| 32bit Amazon Linux 2014.09 v1.0.8 running PHP 5.4 | 2014.09 | PHP 5.4.20 | Apache 2.4.6 | 
-| 64bit Amazon Linux 2014.09 v1.0.8 running PHP 5.4 | 2014.09 | PHP 5.4.20 | Apache 2.4.6 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>PHP Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>32bit Amazon Linux 2014.09 v1.0.8 running PHP 5.5</td><td>2014.09</td><td>PHP 5.5.7</td><td>Apache 2.4.6</td></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.0.8 running PHP 5.5</td><td>2014.09</td><td>PHP 5.5.7</td><td>Apache 2.4.6</td></tr>
+  <tr><td>32bit Amazon Linux 2014.09 v1.0.8 running PHP 5.4</td><td>2014.09</td><td>PHP 5.4.20</td><td>Apache 2.4.6</td></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.0.8 running PHP 5.4</td><td>2014.09</td><td>PHP 5.4.20</td><td>Apache 2.4.6</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for PHP were current between September 24, 2014 and October 8, 2014:
 
 
 
-|  **PHP Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Web Server** | 
-| --- |--- |--- |--- |
-| 32bit Amazon Linux 2014.03 v1.0.71 running PHP 5.5 | 2014.03 | PHP 5.5.7 | Apache 2.4.6 | 
-| 64bit Amazon Linux 2014.03 v1.0.71 running PHP 5.5 | 2014.03 | PHP 5.5.7 | Apache 2.4.6 | 
-| 32bit Amazon Linux 2014.03 v1.0.71 running PHP 5.4 | 2014.03 | PHP 5.4.20 | Apache 2.4.6 | 
-| 64bit Amazon Linux 2014.03 v1.0.71 running PHP 5.4 | 2014.03 | PHP 5.4.20 | Apache 2.4.6 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>PHP Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>32bit Amazon Linux 2014.03 v1.0.71 running PHP 5.5</td><td>2014.03</td><td>PHP 5.5.7</td><td>Apache 2.4.6</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.71 running PHP 5.5</td><td>2014.03</td><td>PHP 5.5.7</td><td>Apache 2.4.6</td></tr>
+  <tr><td>32bit Amazon Linux 2014.03 v1.0.71 running PHP 5.4</td><td>2014.03</td><td>PHP 5.4.20</td><td>Apache 2.4.6</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.71 running PHP 5.4</td><td>2014.03</td><td>PHP 5.4.20</td><td>Apache 2.4.6</td></tr>
+</tbody>
+</table>
+
 
 1 [CVE-2014-6271 Advisory](http://aws.amazon.com/security/security-bulletins/CVE_2014_6271_advisory/) and [ALAS-2014-419](https://alas.aws.amazon.com/ALAS-2014-419.html)
 
@@ -3116,25 +3196,35 @@ The following Elastic Beanstalk platform versions for PHP were current between J
 
 
 
-|  **PHP Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Web Server** | 
-| --- |--- |--- |--- |
-| 64bit Amazon Linux 2014.03 v1.0.4 running PHP 5.5 | 2014.03 | PHP 5.5.7 | Apache 2.4.6 | 
-| 64bit Amazon Linux 2014.03 v1.0.4 running PHP 5.4 | 2014.03 | PHP 5.4.20 | Apache 2.4.6 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>PHP Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.4 running PHP 5.5</td><td>2014.03</td><td>PHP 5.5.7</td><td>Apache 2.4.6</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.4 running PHP 5.4</td><td>2014.03</td><td>PHP 5.4.20</td><td>Apache 2.4.6</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for PHP were current between June 5, 2014 and June 29, 2014:
 
 
 
-|  **PHP Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Web Server** | 
-| --- |--- |--- |--- |
-| 32bit Amazon Linux 2014.03 v1.0.31 running PHP 5.5 | 2014.03 | PHP 5.5.7 | Apache 2.4.6 | 
-| 64bit Amazon Linux 2014.03 v1.0.31 running PHP 5.5 | 2014.03 | PHP 5.5.7 | Apache 2.4.6 | 
-| 32bit Amazon Linux 2014.03 v1.0.31 running PHP 5.4 | 2014.03 | PHP 5.4.20 | Apache 2.4.6 | 
-| 64bit Amazon Linux 2014.03 v1.0.31 running PHP 5.4 | 2014.03 | PHP 5.4.20 | Apache 2.4.6 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>PHP Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>32bit Amazon Linux 2014.03 v1.0.31 running PHP 5.5</td><td>2014.03</td><td>PHP 5.5.7</td><td>Apache 2.4.6</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.31 running PHP 5.5</td><td>2014.03</td><td>PHP 5.5.7</td><td>Apache 2.4.6</td></tr>
+  <tr><td>32bit Amazon Linux 2014.03 v1.0.31 running PHP 5.4</td><td>2014.03</td><td>PHP 5.4.20</td><td>Apache 2.4.6</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.31 running PHP 5.4</td><td>2014.03</td><td>PHP 5.4.20</td><td>Apache 2.4.6</td></tr>
+</tbody>
+</table>
+
 
 1 [ OpenSSL Security Advisory](http://aws.amazon.com/security/security-bulletins/openssl-security-advisory/)
 
@@ -3142,33 +3232,43 @@ The following Elastic Beanstalk platform versions for PHP were current between M
 
 
 
-|  **PHP Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Web Server** | 
-| --- |--- |--- |--- |
-| 32bit Amazon Linux 2014.03 v1.0.2 running PHP 5.5 | 2014.03 | PHP 5.5.7 | Apache 2.4.6 | 
-| 64bit Amazon Linux 2014.03 v1.0.2 running PHP 5.5 | 2014.03 | PHP 5.5.7 | Apache 2.4.6 | 
-| 32bit Amazon Linux 2014.03 v1.0.2 running PHP 5.4 | 2014.03 | PHP 5.4.20 | Apache 2.4.6 | 
-| 64bit Amazon Linux 2014.03 v1.0.2 running PHP 5.4 | 2014.03 | PHP 5.4.20 | Apache 2.4.6 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>PHP Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>32bit Amazon Linux 2014.03 v1.0.2 running PHP 5.5</td><td>2014.03</td><td>PHP 5.5.7</td><td>Apache 2.4.6</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.2 running PHP 5.5</td><td>2014.03</td><td>PHP 5.5.7</td><td>Apache 2.4.6</td></tr>
+  <tr><td>32bit Amazon Linux 2014.03 v1.0.2 running PHP 5.4</td><td>2014.03</td><td>PHP 5.4.20</td><td>Apache 2.4.6</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.2 running PHP 5.4</td><td>2014.03</td><td>PHP 5.4.20</td><td>Apache 2.4.6</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for PHP were current between April 7, 2014 and May 4, 2014:
 
 
 
-|  **PHP Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Web Server** | 
-| --- |--- |--- |--- |
-| 32bit Amazon Linux 2014.02 v1.0.11 running PHP 5.5 | 2013.09 | PHP 5.5.7 | Apache 2.4.6 | 
-| 64bit Amazon Linux 2014.02 v1.0.11 running PHP 5.5 | 2013.09 | PHP 5.5.7 | Apache 2.4.6 | 
-| 32bit Amazon Linux 2014.02 v1.0.11 running PHP 5.4 | 2013.09 | PHP 5.4.20 | Apache 2.4.6 | 
-| 64bit Amazon Linux 2014.02 v1.0.11 running PHP 5.4 | 2013.09 | PHP 5.4.20 | Apache 2.4.6 | 
-| 32bit Amazon Linux 2013.09 v1.0.11 running PHP 5.5 | 2013.09 | PHP 5.5 | Apache 2.4.6 | 
-| 64bit Amazon Linux 2013.09 v1.0.11 running PHP 5.5 | 2013.09 | PHP 5.5 | Apache 2.4.6 | 
-| 32bit Amazon Linux 2013.09 v1.0.11 running PHP 5.4 | 2013.09 | PHP 5.4 | Apache 2.4.6 | 
-| 64bit Amazon Linux 2013.09 v1.0.11 running PHP 5.4 | 2013.09 | PHP 5.4 | Apache 2.4.6 | 
-| 32bit Amazon Linux running PHP 5.3 | 2013.03 | PHP 5.3 | Apache 2.4.6 | 
-| 64bit Amazon Linux running PHP 5.3 | 2013.03 | PHP 5.3 | Apache 2.4.6 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>PHP Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>32bit Amazon Linux 2014.02 v1.0.11 running PHP 5.5</td><td>2013.09</td><td>PHP 5.5.7</td><td>Apache 2.4.6</td></tr>
+  <tr><td>64bit Amazon Linux 2014.02 v1.0.11 running PHP 5.5</td><td>2013.09</td><td>PHP 5.5.7</td><td>Apache 2.4.6</td></tr>
+  <tr><td>32bit Amazon Linux 2014.02 v1.0.11 running PHP 5.4</td><td>2013.09</td><td>PHP 5.4.20</td><td>Apache 2.4.6</td></tr>
+  <tr><td>64bit Amazon Linux 2014.02 v1.0.11 running PHP 5.4</td><td>2013.09</td><td>PHP 5.4.20</td><td>Apache 2.4.6</td></tr>
+  <tr><td>32bit Amazon Linux 2013.09 v1.0.11 running PHP 5.5</td><td>2013.09</td><td>PHP 5.5</td><td>Apache 2.4.6</td></tr>
+  <tr><td>64bit Amazon Linux 2013.09 v1.0.11 running PHP 5.5</td><td>2013.09</td><td>PHP 5.5</td><td>Apache 2.4.6</td></tr>
+  <tr><td>32bit Amazon Linux 2013.09 v1.0.11 running PHP 5.4</td><td>2013.09</td><td>PHP 5.4</td><td>Apache 2.4.6</td></tr>
+  <tr><td>64bit Amazon Linux 2013.09 v1.0.11 running PHP 5.4</td><td>2013.09</td><td>PHP 5.4</td><td>Apache 2.4.6</td></tr>
+  <tr><td>32bit Amazon Linux running PHP 5.3</td><td>2013.03</td><td>PHP 5.3</td><td>Apache 2.4.6</td></tr>
+  <tr><td>64bit Amazon Linux running PHP 5.3</td><td>2013.03</td><td>PHP 5.3</td><td>Apache 2.4.6</td></tr>
+</tbody>
+</table>
+
 
 1 [openssl-1.0.1e-4.58.amzn1](https://forums.aws.amazon.com/message.jspa?messageID=535563#535563)
 
@@ -3176,56 +3276,75 @@ The following Elastic Beanstalk platform versions for PHP were current between M
 
 
 
-|  **PHP Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Web Server** | 
-| --- |--- |--- |--- |
-| 32bit Amazon Linux 2014.02 running PHP 5.5 | 2013.09 | PHP 5.5.7 | Apache 2.2.26 | 
-| 64bit Amazon Linux 2014.02 running PHP 5.5 | 2013.09 | PHP 5.5.7 | Apache 2.2.26 | 
-| 32bit Amazon Linux 2014.02 running PHP 5.4 | 2013.09 | PHP 5.4.20 | Apache 2.2.26 | 
-| 64bit Amazon Linux 2014.02 running PHP 5.4 | 2013.09 | PHP 5.4.20 | Apache 2.2.26 | 
-| 32bit Amazon Linux 2013.09 running PHP 5.5 | 2013.09 | PHP 5.5 | Apache 2.4.6 | 
-| 64bit Amazon Linux 2013.09 running PHP 5.5 | 2013.09 | PHP 5.5 | Apache 2.4.6 | 
-| 32bit Amazon Linux 2013.09 running PHP 5.4 | 2013.09 | PHP 5.4 | Apache 2.4.6 | 
-| 64bit Amazon Linux 2013.09 running PHP 5.4 | 2013.09 | PHP 5.4 | Apache 2.4.6 | 
-| 32bit Amazon Linux running PHP 5.3 | 2013.03 | PHP 5.3 | Apache 2.4.6 | 
-| 64bit Amazon Linux running PHP 5.3 | 2013.03 | PHP 5.3 | Apache 2.4.6 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>PHP Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>32bit Amazon Linux 2014.02 running PHP 5.5</td><td>2013.09</td><td>PHP 5.5.7</td><td>Apache 2.2.26</td></tr>
+  <tr><td>64bit Amazon Linux 2014.02 running PHP 5.5</td><td>2013.09</td><td>PHP 5.5.7</td><td>Apache 2.2.26</td></tr>
+  <tr><td>32bit Amazon Linux 2014.02 running PHP 5.4</td><td>2013.09</td><td>PHP 5.4.20</td><td>Apache 2.2.26</td></tr>
+  <tr><td>64bit Amazon Linux 2014.02 running PHP 5.4</td><td>2013.09</td><td>PHP 5.4.20</td><td>Apache 2.2.26</td></tr>
+  <tr><td>32bit Amazon Linux 2013.09 running PHP 5.5</td><td>2013.09</td><td>PHP 5.5</td><td>Apache 2.4.6</td></tr>
+  <tr><td>64bit Amazon Linux 2013.09 running PHP 5.5</td><td>2013.09</td><td>PHP 5.5</td><td>Apache 2.4.6</td></tr>
+  <tr><td>32bit Amazon Linux 2013.09 running PHP 5.4</td><td>2013.09</td><td>PHP 5.4</td><td>Apache 2.4.6</td></tr>
+  <tr><td>64bit Amazon Linux 2013.09 running PHP 5.4</td><td>2013.09</td><td>PHP 5.4</td><td>Apache 2.4.6</td></tr>
+  <tr><td>32bit Amazon Linux running PHP 5.3</td><td>2013.03</td><td>PHP 5.3</td><td>Apache 2.4.6</td></tr>
+  <tr><td>64bit Amazon Linux running PHP 5.3</td><td>2013.03</td><td>PHP 5.3</td><td>Apache 2.4.6</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for PHP were current between October 30, 2013 and March 17, 2014:
 
 
 
-|  **PHP Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Web Server** | 
-| --- |--- |--- |--- |
-| 32bit Amazon Linux 2013.09 running PHP 5.5 | 2013.09 | PHP 5.5 | Apache 2.4.6 | 
-| 64bit Amazon Linux 2013.09 running PHP 5.5 | 2013.09 | PHP 5.5 | Apache 2.4.6 | 
-| 32bit Amazon Linux 2013.09 running PHP 5.4 | 2013.09 | PHP 5.4 | Apache 2.4.6 | 
-| 64bit Amazon Linux 2013.09 running PHP 5.4 | 2013.09 | PHP 5.4 | Apache 2.4.6 | 
-| 32bit Amazon Linux running PHP 5.3 | 2013.03 | PHP 5.3 | Apache 2.4.6 | 
-| 64bit Amazon Linux running PHP 5.3 | 2013.03 | PHP 5.3 | Apache 2.4.6 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>PHP Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>32bit Amazon Linux 2013.09 running PHP 5.5</td><td>2013.09</td><td>PHP 5.5</td><td>Apache 2.4.6</td></tr>
+  <tr><td>64bit Amazon Linux 2013.09 running PHP 5.5</td><td>2013.09</td><td>PHP 5.5</td><td>Apache 2.4.6</td></tr>
+  <tr><td>32bit Amazon Linux 2013.09 running PHP 5.4</td><td>2013.09</td><td>PHP 5.4</td><td>Apache 2.4.6</td></tr>
+  <tr><td>64bit Amazon Linux 2013.09 running PHP 5.4</td><td>2013.09</td><td>PHP 5.4</td><td>Apache 2.4.6</td></tr>
+  <tr><td>32bit Amazon Linux running PHP 5.3</td><td>2013.03</td><td>PHP 5.3</td><td>Apache 2.4.6</td></tr>
+  <tr><td>64bit Amazon Linux running PHP 5.3</td><td>2013.03</td><td>PHP 5.3</td><td>Apache 2.4.6</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for PHP were current between August 29, 2013 and October 29, 2013:
 
 
 
-|  **PHP Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Web Server** | 
-| --- |--- |--- |--- |
-| 32bit Amazon Linux running PHP 5.4 | 2013.03 | PHP 5.4 | Apache 2.4.6 | 
-| 64bit Amazon Linux running PHP 5.4 | 2013.03 | PHP 5.4 | Apache 2.4.6 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>PHP Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>32bit Amazon Linux running PHP 5.4</td><td>2013.03</td><td>PHP 5.4</td><td>Apache 2.4.6</td></tr>
+  <tr><td>64bit Amazon Linux running PHP 5.4</td><td>2013.03</td><td>PHP 5.4</td><td>Apache 2.4.6</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for PHP were current prior to August 29, 2013:
 
 
 
-|  **PHP Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Web Server** | 
-| --- |--- |--- |--- |
-| 32bit Amazon Linux 2012.09 running PHP 5.4 | 2012.09 | PHP 5.4 | Apache 2.4.3 | 
-| 64bit Amazon Linux 2012.09 running PHP 5.4 | 2012.09 | PHP 5.4 | Apache 2.4.3 | 
-| 32bit Amazon Linux 2012.09 running PHP 5.3 | 2012.09 | PHP 5.3 | Apache 2.4.3 | 
-| 64bit Amazon Linux 2012.09 running PHP 5.3 | 2012.09 | PHP 5.3 | Apache 2.4.3 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>PHP Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>32bit Amazon Linux 2012.09 running PHP 5.4</td><td>2012.09</td><td>PHP 5.4</td><td>Apache 2.4.3</td></tr>
+  <tr><td>64bit Amazon Linux 2012.09 running PHP 5.4</td><td>2012.09</td><td>PHP 5.4</td><td>Apache 2.4.3</td></tr>
+  <tr><td>32bit Amazon Linux 2012.09 running PHP 5.3</td><td>2012.09</td><td>PHP 5.3</td><td>Apache 2.4.3</td></tr>
+  <tr><td>64bit Amazon Linux 2012.09 running PHP 5.3</td><td>2012.09</td><td>PHP 5.3</td><td>Apache 2.4.3</td></tr>
+</tbody>
+</table>

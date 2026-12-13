@@ -343,23 +343,33 @@ The following Elastic Beanstalk platform configurations for Docker were current 
 
 
 
-|  **Docker Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Docker Version** | 
-| --- |--- |--- |
-| 64bit Amazon Linux 2015.03 v1.4.1 running Single Container Docker 1.6.0 | 2015.03 | 1.6.0 | 
-| 64bit Amazon Linux 2015.03 v1.4.1 running Multi-container Docker 1.6.0 (Generic) | 2015.03 | 1.6.0 | 
+<table>
+<thead>
+  <tr><th colspan="3"><b>Docker Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Docker Version</b></th></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.4.1 running Single Container Docker 1.6.0</td><td>2015.03</td><td>1.6.0</td></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.4.1 running Multi-container Docker 1.6.0 (Generic)</td><td>2015.03</td><td>1.6.0</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform configurations for Docker were current between May 8, 2015 and May 26, 2015:
 
 
 
-|  **Docker Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Docker Version** | 
-| --- |--- |--- |
-| 64bit Amazon Linux 2015.03 v1.4.0 running Docker 1.6.01 | 2015.03 | 1.6.0 | 
-| 64bit Amazon Linux 2015.03 v1.4.0 running Multicontainer Docker 1.6.0 (Generic)1 | 2015.03 | 1.6.0 | 
+<table>
+<thead>
+  <tr><th colspan="3"><b>Docker Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Docker Version</b></th></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.4.0 running Docker 1.6.01</td><td>2015.03</td><td>1.6.0</td></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.4.0 running Multicontainer Docker 1.6.0 (Generic)1</td><td>2015.03</td><td>1.6.0</td></tr>
+</tbody>
+</table>
+
 
 1[ALAS-2015-522](https://alas.aws.amazon.com/ALAS-2015-522.html)
 
@@ -367,44 +377,64 @@ The following Elastic Beanstalk platform configurations for Docker were current 
 
 
 
-|  **Docker Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Docker Version** | 
-| --- |--- |--- |
-| 64bit Amazon Linux 2015.03 v1.3.1 running Docker 1.5.0 | 2015.03 | 1.5.0 | 
-| 64bit Amazon Linux 2014.09 v1.2.1 running Multicontainer Docker 1.3.3 (Generic) | 2014.09 | 1.3.3 | 
-| 64bit Amazon Linux 2014.09 v1.2.0 running Multicontainer Docker 1.3.3 (Generic) | 2014.09 | 1.3.3 | 
+<table>
+<thead>
+  <tr><th colspan="3"><b>Docker Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Docker Version</b></th></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.3.1 running Docker 1.5.0</td><td>2015.03</td><td>1.5.0</td></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.2.1 running Multicontainer Docker 1.3.3 (Generic)</td><td>2014.09</td><td>1.3.3</td></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.2.0 running Multicontainer Docker 1.3.3 (Generic)</td><td>2014.09</td><td>1.3.3</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform configurations for Docker were current between March 24, 2015 and April 21, 2015:
 
 
 
-|  **Docker Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Docker Version** | 
-| --- |--- |--- |
-| 64bit Amazon Linux 2014.09 v1.2.1 running Docker 1.5.0 | 2014.09 | 1.5.0 | 
-| 64bit Amazon Linux 2014.09 v1.2.0 running Multicontainer Docker 1.3.3 (Generic) | 2014.09 | 1.3.3 | 
+<table>
+<thead>
+  <tr><th colspan="3"><b>Docker Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Docker Version</b></th></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.2.1 running Docker 1.5.0</td><td>2014.09</td><td>1.5.0</td></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.2.0 running Multicontainer Docker 1.3.3 (Generic)</td><td>2014.09</td><td>1.3.3</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform configurations for Docker were current between February 17, 2015 and March 23, 2015:
 
 
 
-|  **Docker Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Docker Version** | 
-| --- |--- |--- |
-| 64bit Amazon Linux 2014.09 v1.2.0 running Docker 1.3.3 | 2014.09 | 1.3.3 | 
+<table>
+<thead>
+  <tr><th colspan="3"><b>Docker Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Docker Version</b></th></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.2.0 running Docker 1.3.3</td><td>2014.09</td><td>1.3.3</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform configurations for Docker were current between January 28, 2015 and February 16, 2015:
 
 
 
-|  **Docker Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Docker Version** | 
-| --- |--- |--- |
-| 64bit Amazon Linux 2014.091 v1.1.0 running Docker 1.3.3 | 2014.09 | 1.3.3 | 
+<table>
+<thead>
+  <tr><th colspan="3"><b>Docker Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Docker Version</b></th></tr>
+  <tr><td>64bit Amazon Linux 2014.091 v1.1.0 running Docker 1.3.3</td><td>2014.09</td><td>1.3.3</td></tr>
+</tbody>
+</table>
+
 
 1[CVE-2015-0235 Advisory (Ghost)](https://aws.amazon.com/security/security-bulletins/cve-2015-0235-advisory--ghost-/)
 
@@ -412,11 +442,16 @@ The following Elastic Beanstalk platform configurations for Docker were current 
 
 
 
-|  **Docker Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Docker Version** | 
-| --- |--- |--- |
-| 64bit Amazon Linux 2014.091 v1.0.11 running Docker 1.3.3 | 2014.09 | 1.3.3 | 
+<table>
+<thead>
+  <tr><th colspan="3"><b>Docker Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Docker Version</b></th></tr>
+  <tr><td>64bit Amazon Linux 2014.091 v1.0.11 running Docker 1.3.3</td><td>2014.09</td><td>1.3.3</td></tr>
+</tbody>
+</table>
+
 
 1[ALAS-2014-461](https://alas.aws.amazon.com/ALAS-2014-461.html)
 
@@ -424,22 +459,32 @@ The following Elastic Beanstalk platform configurations for Docker were current 
 
 
 
-|  **Docker Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Docker Version** | 
-| --- |--- |--- |
-| 64bit Amazon Linux 2014.09 v1.0.10 running Docker 1.3.2 | 2014.09 | 1.3.2 | 
+<table>
+<thead>
+  <tr><th colspan="3"><b>Docker Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Docker Version</b></th></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.0.10 running Docker 1.3.2</td><td>2014.09</td><td>1.3.2</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform configurations for Docker were current between October 16, 2014 and November 25, 2014:
 
 
 
-|  **Docker Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Docker Version** | 
-| --- |--- |--- |
-| 64bit Amazon Linux 2014.09 v1.0.91 running Docker 1.2.0 | 2014.09 | 1.2.0 | 
-| 64bit Amazon Linux 2014.03 v1.0.91 running Docker 1.0.0 | 2014.03 | 1.0.0 | 
+<table>
+<thead>
+  <tr><th colspan="3"><b>Docker Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Docker Version</b></th></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.0.91 running Docker 1.2.0</td><td>2014.09</td><td>1.2.0</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.91 running Docker 1.0.0</td><td>2014.03</td><td>1.0.0</td></tr>
+</tbody>
+</table>
+
 
 1[CVE-2014-3566 Advisory](https://aws.amazon.com/security/security-bulletins/CVE-2014-3566-advisory/)
 
@@ -447,21 +492,31 @@ The following Elastic Beanstalk platform configurations for Docker were current 
 
 
 
-|  **Docker Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Docker Version** | 
-| --- |--- |--- |
-| 64bit Amazon Linux 2014.09 v1.0.8 running Docker 1.2.0 | 2014.09 | 1.2.0 | 
+<table>
+<thead>
+  <tr><th colspan="3"><b>Docker Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Docker Version</b></th></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.0.8 running Docker 1.2.0</td><td>2014.09</td><td>1.2.0</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform configurations for Docker were current between September 24, 2014 and October 8, 2014:
 
 
 
-|  **Docker Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Docker Version** | 
-| --- |--- |--- |
-| 64bit Amazon Linux 2014.03 v1.0.71 running Docker 1.0.0 | 2014.03 | 1.0.0 | 
+<table>
+<thead>
+  <tr><th colspan="3"><b>Docker Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Docker Version</b></th></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.71 running Docker 1.0.0</td><td>2014.03</td><td>1.0.0</td></tr>
+</tbody>
+</table>
+
 
 1 [CVE-2014-6271 Advisory](https://aws.amazon.com/security/security-bulletins/CVE_2014_6271_advisory/) and [ALAS-2014-419](https://alas.aws.amazon.com/ALAS-2014-419.html)
 
@@ -469,31 +524,46 @@ The following Elastic Beanstalk platform configurations for Docker were current 
 
 
 
-|  **Docker Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Docker Version** | 
-| --- |--- |--- |
-| 64bit Amazon Linux 2014.03 v1.0.1 running Docker 1.0.0 | 2014.03 | 1.0.0 | 
+<table>
+<thead>
+  <tr><th colspan="3"><b>Docker Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Docker Version</b></th></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.1 running Docker 1.0.0</td><td>2014.03</td><td>1.0.0</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform configurations for Docker were current between June 16, 2014 and June 29, 2014:
 
 
 
-|  **Docker Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Docker Version** | 
-| --- |--- |--- |
-| 64bit Amazon Linux 2014.03 v1.0.0 running Docker 1.0.0 | 2014.03 | 1.0.0 | 
+<table>
+<thead>
+  <tr><th colspan="3"><b>Docker Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Docker Version</b></th></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.0 running Docker 1.0.0</td><td>2014.03</td><td>1.0.0</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform configurations for Docker were current between June 5, 2014 and June 15, 2014:
 
 
 
-|  **Docker Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Docker Version** | 
-| --- |--- |--- |
-| 64bit Amazon Linux 2014.03 v1.0.51 running Docker 0.9.0 | 2014.03 | 0.9.0 | 
+<table>
+<thead>
+  <tr><th colspan="3"><b>Docker Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Docker Version</b></th></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.51 running Docker 0.9.0</td><td>2014.03</td><td>0.9.0</td></tr>
+</tbody>
+</table>
+
 
 1 [OpenSSL Security Advisory](https://aws.amazon.com/security/security-bulletins/openssl-security-advisory/)
 
@@ -501,28 +571,42 @@ The following Elastic Beanstalk platform configurations for Docker were current 
 
 
 
-|  **Docker Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Docker Version** | 
-| --- |--- |--- |
-| 64bit Amazon Linux 2014.03 v1.0.4 running Docker 0.9.0 | 2014.03 | 0.9.0 | 
+<table>
+<thead>
+  <tr><th colspan="3"><b>Docker Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Docker Version</b></th></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.4 running Docker 0.9.0</td><td>2014.03</td><td>0.9.0</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform configurations for Docker were current between April 29, 2014 and May 4, 2014:
 
 
 
-|  **Docker Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Docker Version** | 
-| --- |--- |--- |
-| 64bit Amazon Linux 2014.03 v1.0.3 running Docker 0.9.0 | 2014.03 | 0.9.0 | 
+<table>
+<thead>
+  <tr><th colspan="3"><b>Docker Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Docker Version</b></th></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.3 running Docker 0.9.0</td><td>2014.03</td><td>0.9.0</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk Docker container types were current prior to April 28, 2014:
 
 
 
-|  **Docker Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Docker Version** | 
-| --- |--- |--- |
-| 64bit Amazon Linux 2014.03 v1.0.2 running Docker 0.9.0 | 2014.03 | 0.9.0 | 
+<table>
+<thead>
+  <tr><th colspan="3"><b>Docker Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Docker Version</b></th></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.2 running Docker 0.9.0</td><td>2014.03</td><td>0.9.0</td></tr>
+</tbody>
+</table>

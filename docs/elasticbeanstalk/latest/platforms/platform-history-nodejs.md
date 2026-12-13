@@ -6,10 +6,36 @@ This page lists the current and previous versions of AWS Elastic Beanstalk's Nod
 
 See the [Supported platforms](platforms-supported.md) page for information on the latest version of each platform supported by Elastic Beanstalk. Detailed release notes are available for recent releases at [AWS Elastic Beanstalk Release Notes](https://docs.aws.amazon.com/elasticbeanstalk/latest/relnotes/). 
 
-## December 4, 2026 – present
+## December 11, 2026 – present
+<a name="platform-history-2026-12-11"></a>
+
+The following Elastic Beanstalk platform versions for Node.js have been current since December 11, 2026:
+
+
+
+|  Platform Version and *Solution Stack Name*   |  AMI  |  Node.js versions (npm versions)  |  Proxy Server  |  Git  |  AWS X-Ray  | 
+| --- | --- | --- | --- | --- | --- | 
+|  ** Node.js 26 AL2023 version 6.12.7** <br /> * 64bit Amazon Linux 2023 v6.12.7 running Node.js 26 *  | 2023.12.20261211 | 26.15.0 (11.21.3)<br /> Default version: v26.15.0 | nginx 1.30.8 (default), Apache 2.4.72 | 2.50.1 | 3.7.2 | 
+|  ** Node.js 24 AL2023 version 6.12.7** <br /> * 64bit Amazon Linux 2023 v6.12.7 running Node.js 24 *  | 2023.12.20261211 | 24.24.0 (11.21.3)<br /> Default version: v24.24.0 | nginx 1.30.8 (default), Apache 2.4.72 | 2.50.1 | 3.7.2 | 
+|  ** Node.js 22 AL2023 version 6.12.7** <br /> * 64bit Amazon Linux 2023 v6.12.7 running Node.js 22 *  | 2023.12.20261211 | 22.24.0 (10.9.9)<br /> Default version: v22.24.0 | nginx 1.30.8 (default), Apache 2.4.72 | 2.50.1 | 3.7.2 | 
+
+## December 10, 2026 – December 10, 2026
+<a name="platform-history-2026-12-10"></a>
+
+The following Elastic Beanstalk platform versions for Node.js were current between December 10, 2026 and December 10, 2026:
+
+
+
+|  Platform Version and *Solution Stack Name*   |  AMI  |  Node.js versions (npm versions)  |  Proxy Server  |  Git  |  AWS X-Ray  | 
+| --- | --- | --- | --- | --- | --- | 
+|  ** Node.js 26 AL2023 version 6.12.6** <br /> * 64bit Amazon Linux 2023 v6.12.6 running Node.js 26 *  | 2023.12.20261209 | 26.15.0 (11.21.3)<br /> Default version: v26.15.0 | nginx 1.30.8 (default), Apache 2.4.71 | 2.50.1 | 3.7.2 | 
+|  ** Node.js 24 AL2023 version 6.12.6** <br /> * 64bit Amazon Linux 2023 v6.12.6 running Node.js 24 *  | 2023.12.20261209 | 24.24.0 (11.21.3)<br /> Default version: v24.24.0 | nginx 1.30.8 (default), Apache 2.4.71 | 2.50.1 | 3.7.2 | 
+|  ** Node.js 22 AL2023 version 6.12.6** <br /> * 64bit Amazon Linux 2023 v6.12.6 running Node.js 22 *  | 2023.12.20261209 | 22.24.0 (10.9.9)<br /> Default version: v22.24.0 | nginx 1.30.8 (default), Apache 2.4.71 | 2.50.1 | 3.7.2 | 
+
+## December 4, 2026 – December 9, 2026
 <a name="platform-history-2026-12-04"></a>
 
-The following Elastic Beanstalk platform versions for Node.js have been current since December 4, 2026:
+The following Elastic Beanstalk platform versions for Node.js were current between December 4, 2026 and December 9, 2026:
 
 
 
@@ -2526,63 +2552,93 @@ The following Elastic Beanstalk platform versions for Node.js were current betwe
 
 
 
-|  **Node.js Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Node.js Version** | **Web Server** | 
-| --- |--- |--- |--- |--- |
-| 64bit Amazon Linux 2015.03 v1.4.1 running Node.js | 2015.03 | JavaScript | 0.8.26<br />0.8.28<br />0.10.21<br />0.10.26<br />0.10.31<br />0.10.38<br />0.12.0<br />0.12.2 | nginx 1.6.2 or Apache 2.4.12 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Node.js Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Node.js Version</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.4.1 running Node.js</td><td>2015.03</td><td>JavaScript</td><td>0.8.26<br />0.8.28<br />0.10.21<br />0.10.26<br />0.10.31<br />0.10.38<br />0.12.0<br />0.12.2</td><td>nginx 1.6.2 or Apache 2.4.12</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for Node.js were current between April 22, 2015 and May 26, 2015:
 
 
 
-|  **Node.js Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Node.js Version** | **Web Server** | 
-| --- |--- |--- |--- |--- |
-| 64bit Amazon Linux 2015.03 v1.3.1 running Node.js | 2015.03 | JavaScript | 0.8.26<br />0.8.28<br />0.10.21<br />0.10.26<br />0.10.31<br />0.10.38<br />0.12.0<br />0.12.2 | nginx 1.6.2 or Apache 2.4.12 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Node.js Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Node.js Version</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.3.1 running Node.js</td><td>2015.03</td><td>JavaScript</td><td>0.8.26<br />0.8.28<br />0.10.21<br />0.10.26<br />0.10.31<br />0.10.38<br />0.12.0<br />0.12.2</td><td>nginx 1.6.2 or Apache 2.4.12</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for Node.js were current between April 8, 2015 and April 21, 2015:
 
 
 
-|  **Node.js Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Node.js Version** | **Web Server** | 
-| --- |--- |--- |--- |--- |
-| 64bit Amazon Linux 2015.03 v1.3.1 running Node.js | 2015.03 | JavaScript | 0.8.26<br />0.8.28<br />0.10.21<br />0.10.26<br />0.10.31<br />0.10.38<br />0.12.0<br />0.12.2 | nginx 1.6.2 or Apache 2.4.10 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Node.js Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Node.js Version</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.3.1 running Node.js</td><td>2015.03</td><td>JavaScript</td><td>0.8.26<br />0.8.28<br />0.10.21<br />0.10.26<br />0.10.31<br />0.10.38<br />0.12.0<br />0.12.2</td><td>nginx 1.6.2 or Apache 2.4.10</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for Node.js were current between March 24, 2015 and April 7, 2015:
 
 
 
-|  **Node.js Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Node.js Version** | **Web Server** | 
-| --- |--- |--- |--- |--- |
-| 64bit Amazon Linux 2014.09 v1.2.1 running Node.js | 2014.09 | JavaScript | 0.8.26<br />0.8.28<br />0.10.21<br />0.10.26<br />0.10.31<br />0.12.0 | nginx 1.6.2 or Apache 2.4.10 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Node.js Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Node.js Version</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.2.1 running Node.js</td><td>2014.09</td><td>JavaScript</td><td>0.8.26<br />0.8.28<br />0.10.21<br />0.10.26<br />0.10.31<br />0.12.0</td><td>nginx 1.6.2 or Apache 2.4.10</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for Node.js were current between February 17, 2015 and March 23, 2015:
 
 
 
-|  **Node.js Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Node.js Version** | **Web Server** | 
-| --- |--- |--- |--- |--- |
-| 64bit Amazon Linux 2014.09 v1.2.0 running Node.js | 2014.09 | JavaScript | 0.8.26<br />0.8.28<br />0.10.21<br />0.10.26<br />0.10.31 | nginx 1.6.2 or Apache 2.4.10 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Node.js Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Node.js Version</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.2.0 running Node.js</td><td>2014.09</td><td>JavaScript</td><td>0.8.26<br />0.8.28<br />0.10.21<br />0.10.26<br />0.10.31</td><td>nginx 1.6.2 or Apache 2.4.10</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for Node.js were current between January 28, 2015 and February 16, 2015:
 
 
 
-|  **Node.js Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Node.js Version** | **Web Server** | 
-| --- |--- |--- |--- |--- |
-| 64bit Amazon Linux 2014.09 v1.1.01 running Node.js | 2014.09 | JavaScript | 0.8.26<br />0.8.28<br />0.10.21<br />0.10.26<br />0.10.31 | nginx 1.6.2 or Apache 2.4.6 | 
-| 32bit Amazon Linux 2014.03 v1.1.01 running Node.js | 2014.03 | JavaScript | 0.8.26<br />0.8.28<br />0.10.21<br />0.10.26<br />0.10.31 | nginx 1.4.7 or Apache 2.4.10 | 
-| 64bit Amazon Linux 2014.03 v1.1.01 running Node.js | 2014.03 | JavaScript | 0.8.26<br />0.8.28<br />0.10.21<br />0.10.26<br />0.10.31 | nginx 1.4.7 or Apache 2.4.10 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Node.js Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Node.js Version</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.1.01 running Node.js</td><td>2014.09</td><td>JavaScript</td><td>0.8.26<br />0.8.28<br />0.10.21<br />0.10.26<br />0.10.31</td><td>nginx 1.6.2 or Apache 2.4.6</td></tr>
+  <tr><td>32bit Amazon Linux 2014.03 v1.1.01 running Node.js</td><td>2014.03</td><td>JavaScript</td><td>0.8.26<br />0.8.28<br />0.10.21<br />0.10.26<br />0.10.31</td><td>nginx 1.4.7 or Apache 2.4.10</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.1.01 running Node.js</td><td>2014.03</td><td>JavaScript</td><td>0.8.26<br />0.8.28<br />0.10.21<br />0.10.26<br />0.10.31</td><td>nginx 1.4.7 or Apache 2.4.10</td></tr>
+</tbody>
+</table>
+
 
 1[CVE-2015-0235 Advisory (Ghost)](http://aws.amazon.com/security/security-bulletins/cve-2015-0235-advisory--ghost-/)
 
@@ -2590,13 +2646,18 @@ The following Elastic Beanstalk platform versions for Node.js were current betwe
 
 
 
-|  **Node.js Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Node.js Version** | **Web Server** | 
-| --- |--- |--- |--- |--- |
-| 64bit Amazon Linux 2014.09 v1.0.91 running Node.js | 2014.09 | JavaScript | 0.8.26<br />0.8.28<br />0.10.21<br />0.10.26<br />0.10.31 | nginx 1.6.2 or Apache 2.4.6 | 
-| 32bit Amazon Linux 2014.03 v1.0.91 running Node.js | 2014.03 | JavaScript | 0.8.26<br />0.8.28<br />0.10.21<br />0.10.26<br />0.10.31 | nginx 1.6.2 or Apache 2.4.6 | 
-| 64bit Amazon Linux 2014.03 v1.0.91 running Node.js | 2014.03 | JavaScript | 0.8.26<br />0.8.28<br />0.10.21<br />0.10.26<br />0.10.31 | nginx 1.6.2 or Apache 2.4.6 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Node.js Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Node.js Version</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.0.91 running Node.js</td><td>2014.09</td><td>JavaScript</td><td>0.8.26<br />0.8.28<br />0.10.21<br />0.10.26<br />0.10.31</td><td>nginx 1.6.2 or Apache 2.4.6</td></tr>
+  <tr><td>32bit Amazon Linux 2014.03 v1.0.91 running Node.js</td><td>2014.03</td><td>JavaScript</td><td>0.8.26<br />0.8.28<br />0.10.21<br />0.10.26<br />0.10.31</td><td>nginx 1.6.2 or Apache 2.4.6</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.91 running Node.js</td><td>2014.03</td><td>JavaScript</td><td>0.8.26<br />0.8.28<br />0.10.21<br />0.10.26<br />0.10.31</td><td>nginx 1.6.2 or Apache 2.4.6</td></tr>
+</tbody>
+</table>
+
 
 1[CVE-2014-3566 Advisory](https://aws.amazon.com/security/security-bulletins/CVE-2014-3566-advisory/)
 
@@ -2604,22 +2665,32 @@ The following Elastic Beanstalk platform versions for Node.js were current betwe
 
 
 
-|  **Node.js Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Node.js Version** | **Web Server** | 
-| --- |--- |--- |--- |--- |
-| 64bit Amazon Linux 2014.09 v1.0.8 running Node.js | 2014.09 | JavaScript | 0.8.6 through 0.8.21<br />0.8.24<br />0.8.26<br />0.10.10<br />0.10.21<br />0.10.26 | nginx 1.4.7 or Apache 2.4.6 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Node.js Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Node.js Version</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.0.8 running Node.js</td><td>2014.09</td><td>JavaScript</td><td>0.8.6 through 0.8.21<br />0.8.24<br />0.8.26<br />0.10.10<br />0.10.21<br />0.10.26</td><td>nginx 1.4.7 or Apache 2.4.6</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for Node.js were current between September 24, 2014 and October 8, 2014:
 
 
 
-|  **Node.js Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Node.js Version** | **Web Server** | 
-| --- |--- |--- |--- |--- |
-| 32bit Amazon Linux 2014.03 v1.0.71 running Node.js | 2014.03 | JavaScript | 0.8.6 through 0.8.21<br />0.8.24<br />0.8.26<br />0.10.10<br />0.10.21<br />0.10.26 | nginx 1.4.7 or Apache 2.4.6 | 
-| 64bit Amazon Linux 2014.03 v1.0.71 running Node.js | 2014.03 | JavaScript | 0.8.6 through 0.8.21<br />0.8.24<br />0.8.26<br />0.10.10<br />0.10.21<br />0.10.26 | nginx 1.4.7 or Apache 2.4.6 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Node.js Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Node.js Version</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>32bit Amazon Linux 2014.03 v1.0.71 running Node.js</td><td>2014.03</td><td>JavaScript</td><td>0.8.6 through 0.8.21<br />0.8.24<br />0.8.26<br />0.10.10<br />0.10.21<br />0.10.26</td><td>nginx 1.4.7 or Apache 2.4.6</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.71 running Node.js</td><td>2014.03</td><td>JavaScript</td><td>0.8.6 through 0.8.21<br />0.8.24<br />0.8.26<br />0.10.10<br />0.10.21<br />0.10.26</td><td>nginx 1.4.7 or Apache 2.4.6</td></tr>
+</tbody>
+</table>
+
 
 1 [CVE-2014-6271 Advisory](http://aws.amazon.com/security/security-bulletins/CVE_2014_6271_advisory/) and [ALAS-2014-419](https://alas.aws.amazon.com/ALAS-2014-419.html)
 
@@ -2627,22 +2698,32 @@ The following Elastic Beanstalk platform versions for Node.js were current betwe
 
 
 
-|  **Node.js Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Node.js Version** | **Web Server** | 
-| --- |--- |--- |--- |--- |
-| 64bit Amazon Linux 2014.03 v1.0.4 running Node.js | 2014.03 | JavaScript | 0.8.6 through 0.8.21<br />0.8.24<br />0.8.26<br />0.10.10<br />0.10.21<br />0.10.26 | nginx 1.4.7 or Apache 2.4.6 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Node.js Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Node.js Version</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.4 running Node.js</td><td>2014.03</td><td>JavaScript</td><td>0.8.6 through 0.8.21<br />0.8.24<br />0.8.26<br />0.10.10<br />0.10.21<br />0.10.26</td><td>nginx 1.4.7 or Apache 2.4.6</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for Node.js were current between June 5, 2014 and June 29, 2014:
 
 
 
-|  **Node.js Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Node.js Version** | **Web Server** | 
-| --- |--- |--- |--- |--- |
-| 32bit Amazon Linux 2014.03 v1.0.31 running Node.js | 2014.03 | JavaScript | 0.8.6 through 0.8.21<br />0.8.24<br />0.8.26<br />0.10.10<br />0.10.21<br />0.10.26 | nginx 1.4.7 or Apache 2.4.6 | 
-| 64bit Amazon Linux 2014.03 v1.0.31 running Node.js | 2014.03 | JavaScript | 0.8.6 through 0.8.21<br />0.8.24<br />0.8.26<br />0.10.10<br />0.10.21<br />0.10.26 | nginx 1.4.7 or Apache 2.4.6 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Node.js Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Node.js Version</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>32bit Amazon Linux 2014.03 v1.0.31 running Node.js</td><td>2014.03</td><td>JavaScript</td><td>0.8.6 through 0.8.21<br />0.8.24<br />0.8.26<br />0.10.10<br />0.10.21<br />0.10.26</td><td>nginx 1.4.7 or Apache 2.4.6</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.31 running Node.js</td><td>2014.03</td><td>JavaScript</td><td>0.8.6 through 0.8.21<br />0.8.24<br />0.8.26<br />0.10.10<br />0.10.21<br />0.10.26</td><td>nginx 1.4.7 or Apache 2.4.6</td></tr>
+</tbody>
+</table>
+
 
 1 [OpenSSL Security Advisory](http://aws.amazon.com/security/security-bulletins/openssl-security-advisory/)
 
@@ -2650,25 +2731,35 @@ The following Elastic Beanstalk platform versions for Node.js were current betwe
 
 
 
-|  **Node.js Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Node.js Version** | **Web Server** | 
-| --- |--- |--- |--- |--- |
-| 32bit Amazon Linux 2014.03 v1.0.2 running Node.js | 2014.03 | JavaScript | 0.8.6 through 0.8.21<br />0.8.24<br />0.8.26<br />0.10.10<br />0.10.21<br />0.10.26 | nginx 1.4.7 or Apache 2.4.6 | 
-| 64bit Amazon Linux 2014.03 v1.0.2 running Node.js | 2014.03 | JavaScript | 0.8.6 through 0.8.21<br />0.8.24<br />0.8.26<br />0.10.10<br />0.10.21<br />0.10.26 | nginx 1.4.7 or Apache 2.4.6 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Node.js Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Node.js Version</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>32bit Amazon Linux 2014.03 v1.0.2 running Node.js</td><td>2014.03</td><td>JavaScript</td><td>0.8.6 through 0.8.21<br />0.8.24<br />0.8.26<br />0.10.10<br />0.10.21<br />0.10.26</td><td>nginx 1.4.7 or Apache 2.4.6</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.2 running Node.js</td><td>2014.03</td><td>JavaScript</td><td>0.8.6 through 0.8.21<br />0.8.24<br />0.8.26<br />0.10.10<br />0.10.21<br />0.10.26</td><td>nginx 1.4.7 or Apache 2.4.6</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for Node.js were current between April 7, 2014 and May 4, 2014:
 
 
 
-|  **Node.js Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Node.js Version** | **Web Server** | 
-| --- |--- |--- |--- |--- |
-| 32bit Amazon Linux 2014.02 v1.0.11 running Node.js | 2013.09 | JavaScript | 0.8.6 through 0.8.21<br />0.8.24<br />0.8.26<br />0.10.10<br />0.10.21<br />0.10.26 | nginx 1.4.3 or Apache 2.4.6 | 
-| 64bit Amazon Linux 2014.02 v1.0.11 running Node.js | 2013.09 | JavaScript | 0.8.6 through 0.8.21<br />0.8.24<br />0.8.26<br />0.10.10<br />0.10.21<br />0.10.26 | nginx 1.4.3 or Apache 2.4.6 | 
-| 32bit Amazon Linux 2013.09 v1.0.11 running Node.js | 2013.09 | JavaScript | 0.8.6 through 0.8.21<br />0.8.24<br />0.10.10<br />0.10.21 | nginx 1.4.3 or Apache 2.4.6 | 
-| 64bit Amazon Linux 2013.09 v1.0.11 running Node.js | 2013.09 | JavaScript | 0.8.6 through 0.8.21<br />0.8.24<br />0.10.10<br />0.10.21 | nginx 1.4.3 or Apache 2.4.6 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Node.js Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Node.js Version</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>32bit Amazon Linux 2014.02 v1.0.11 running Node.js</td><td>2013.09</td><td>JavaScript</td><td>0.8.6 through 0.8.21<br />0.8.24<br />0.8.26<br />0.10.10<br />0.10.21<br />0.10.26</td><td>nginx 1.4.3 or Apache 2.4.6</td></tr>
+  <tr><td>64bit Amazon Linux 2014.02 v1.0.11 running Node.js</td><td>2013.09</td><td>JavaScript</td><td>0.8.6 through 0.8.21<br />0.8.24<br />0.8.26<br />0.10.10<br />0.10.21<br />0.10.26</td><td>nginx 1.4.3 or Apache 2.4.6</td></tr>
+  <tr><td>32bit Amazon Linux 2013.09 v1.0.11 running Node.js</td><td>2013.09</td><td>JavaScript</td><td>0.8.6 through 0.8.21<br />0.8.24<br />0.10.10<br />0.10.21</td><td>nginx 1.4.3 or Apache 2.4.6</td></tr>
+  <tr><td>64bit Amazon Linux 2013.09 v1.0.11 running Node.js</td><td>2013.09</td><td>JavaScript</td><td>0.8.6 through 0.8.21<br />0.8.24<br />0.10.10<br />0.10.21</td><td>nginx 1.4.3 or Apache 2.4.6</td></tr>
+</tbody>
+</table>
+
 
 1 [openssl-1.0.1e-4.58.amzn1](https://forums.aws.amazon.com/message.jspa?messageID=535563#535563)
 
@@ -2676,44 +2767,63 @@ The following Elastic Beanstalk platform versions for Node.js were current betwe
 
 
 
-|  **Node.js Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Node.js Version** | **Web Server** | 
-| --- |--- |--- |--- |--- |
-| 32bit Amazon Linux 2014.02 running Node.js | 2013.09 | JavaScript | 0.8.6 through 0.8.21<br />0.8.24<br />0.8.26<br />0.10.10<br />0.10.21<br />0.10.26 | nginx 1.4.3 or Apache 2.4.6 | 
-| 64bit Amazon Linux 2014.02 running Node.js | 2013.09 | JavaScript | 0.8.6 through 0.8.21<br />0.8.24<br />0.8.26<br />0.10.10<br />0.10.21<br />0.10.26 | nginx 1.4.3 or Apache 2.4.6 | 
-| 32bit Amazon Linux 2013.09 running Node.js | 2013.09 | JavaScript | 0.8.6 through 0.8.21<br />0.8.24<br />0.10.10<br />0.10.21 | nginx 1.4.3 or Apache 2.4.6 | 
-| 64bit Amazon Linux 2013.09 running Node.js | 2013.09 | JavaScript | 0.8.6 through 0.8.21<br />0.8.24<br />0.10.10<br />0.10.21 | nginx 1.4.3 or Apache 2.4.6 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Node.js Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Node.js Version</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>32bit Amazon Linux 2014.02 running Node.js</td><td>2013.09</td><td>JavaScript</td><td>0.8.6 through 0.8.21<br />0.8.24<br />0.8.26<br />0.10.10<br />0.10.21<br />0.10.26</td><td>nginx 1.4.3 or Apache 2.4.6</td></tr>
+  <tr><td>64bit Amazon Linux 2014.02 running Node.js</td><td>2013.09</td><td>JavaScript</td><td>0.8.6 through 0.8.21<br />0.8.24<br />0.8.26<br />0.10.10<br />0.10.21<br />0.10.26</td><td>nginx 1.4.3 or Apache 2.4.6</td></tr>
+  <tr><td>32bit Amazon Linux 2013.09 running Node.js</td><td>2013.09</td><td>JavaScript</td><td>0.8.6 through 0.8.21<br />0.8.24<br />0.10.10<br />0.10.21</td><td>nginx 1.4.3 or Apache 2.4.6</td></tr>
+  <tr><td>64bit Amazon Linux 2013.09 running Node.js</td><td>2013.09</td><td>JavaScript</td><td>0.8.6 through 0.8.21<br />0.8.24<br />0.10.10<br />0.10.21</td><td>nginx 1.4.3 or Apache 2.4.6</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for Node.js were current between October 29, 2013 and March 17, 2014:
 
 
 
-|  **Node.js Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Node.js Version** | **Web Server** | 
-| --- |--- |--- |--- |--- |
-| 32bit Amazon Linux 2013.09 running Node.js | 2013.09 | JavaScript | 0.8.6 through 0.8.21<br />0.8.24<br />0.10.10<br />0.10.21 | nginx 1.4.3 or Apache 2.4.6 | 
-| 64bit Amazon Linux 2013.09 running Node.js | 2013.09 | JavaScript | 0.8.6 through 0.8.21<br />0.8.24<br />0.10.10<br />0.10.21 | nginx 1.4.3 or Apache 2.4.6 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Node.js Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Node.js Version</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>32bit Amazon Linux 2013.09 running Node.js</td><td>2013.09</td><td>JavaScript</td><td>0.8.6 through 0.8.21<br />0.8.24<br />0.10.10<br />0.10.21</td><td>nginx 1.4.3 or Apache 2.4.6</td></tr>
+  <tr><td>64bit Amazon Linux 2013.09 running Node.js</td><td>2013.09</td><td>JavaScript</td><td>0.8.6 through 0.8.21<br />0.8.24<br />0.10.10<br />0.10.21</td><td>nginx 1.4.3 or Apache 2.4.6</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for Node.js were current between August 15, 2013 and October 28, 2013:
 
 
 
-|  **Node.js Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Node.js Version** | **Web Server** | 
-| --- |--- |--- |--- |--- |
-| 32bit Amazon Linux running Node.js | 2013.03 | JavaScript | 0.8.6 through 0.8.21<br />0.8.24<br />0.10.10 | nginx 1.2.9 or Apache 2.4.4 | 
-| 64bit Amazon Linux running Node.js | 2013.03 | JavaScript | 0.8.6 through 0.8.21<br />0.8.24<br />0.10.10 | nginx 1.2.9 or Apache 2.4.4 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Node.js Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Node.js Version</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>32bit Amazon Linux running Node.js</td><td>2013.03</td><td>JavaScript</td><td>0.8.6 through 0.8.21<br />0.8.24<br />0.10.10</td><td>nginx 1.2.9 or Apache 2.4.4</td></tr>
+  <tr><td>64bit Amazon Linux running Node.js</td><td>2013.03</td><td>JavaScript</td><td>0.8.6 through 0.8.21<br />0.8.24<br />0.10.10</td><td>nginx 1.2.9 or Apache 2.4.4</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for Node.js were current prior to August 15, 2013:
 
 
 
-|  **Node.js Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Node.js Version** | **Web Server** | 
-| --- |--- |--- |--- |--- |
-| 32bit Amazon Linux 2012.09 running Node.js | 2012.09 | JavaScript | 0.8.6 through 0.8.21<br />0.8.24 | nginx 1.2.6 or Apache 2.4.3 | 
-| 64bit Amazon Linux 2012.09 running Node.js | 2012.09 | JavaScript | 0.8.6 through 0.8.21<br />0.8.24 | nginx 1.2.6 or Apache 2.4.3 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Node.js Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Node.js Version</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>32bit Amazon Linux 2012.09 running Node.js</td><td>2012.09</td><td>JavaScript</td><td>0.8.6 through 0.8.21<br />0.8.24</td><td>nginx 1.2.6 or Apache 2.4.3</td></tr>
+  <tr><td>64bit Amazon Linux 2012.09 running Node.js</td><td>2012.09</td><td>JavaScript</td><td>0.8.6 through 0.8.21<br />0.8.24</td><td>nginx 1.2.6 or Apache 2.4.3</td></tr>
+</tbody>
+</table>

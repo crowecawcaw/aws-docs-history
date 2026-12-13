@@ -1038,29 +1038,39 @@ The following Elastic Beanstalk platform versions for preconfigured Docker were 
 
 
 
-|  **Preconfigured Docker Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Container Operating System** | **Docker Version** | **Language** | **Proxy Server** | **Application Server** | **Docker Image Name** | 
-| --- |--- |--- |--- |--- |--- |--- |--- |
-| 64bit Debian Jessie v1.4.1 running Glassfish 4.1 Java 8 (Preconfigured - Docker) | 2015.03 | Debian Jessie | 1.6.0 | Java 8 | nginx 1.6.2 | Glassfish 4.1 | amazon/aws-eb-glassfish:4.1-jdk8-onbuild-3.5.1 | 
-| 64bit Debian Jessie v1.4.1 running Glassfish 4.0 Java 7 (Preconfigured - Docker) | 2015.03 | Debian Jessie | 1.6.0 | Java 7 | nginx 1.6.2 | Glassfish 4.0 | amazon/aws-eb-glassfish:4.0-jdk7-onbuild-3.5.1 | 
-| 64bit Debian Jessie v1.4.1 running Go 1.4 (Preconfigured - Docker) | 2015.03 | Debian Jessie | 1.6.0 | Go 1.4.1 | nginx 1.6.2 |  | golang:1.4.1-onbuild | 
-| 64bit Debian Jessie v1.4.1 running Go 1.3 (Preconfigured - Docker) | 2015.03 | Debian Jessie | 1.6.0 | Go 1.3.3 | nginx 1.6.2 |  | golang:1.3.3-onbuild | 
-| 64bit Debian Jessie v1.4.1 running Python 3.4 (Preconfigured - Docker) | 2015.03 | Debian Jessie | 1.6.0 | Python 3.4 | nginx 1.6.2 | uWSGI 2.0.8 | amazon/aws-eb-python:3.4.2-onbuild-3.5.1 | 
+<table>
+<thead>
+  <tr><th colspan="8"><b>Preconfigured Docker Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Container Operating System</b></th><th><b>Docker Version</b></th><th><b>Language</b></th><th><b>Proxy Server</b></th><th><b>Application Server</b></th><th><b>Docker Image Name</b></th></tr>
+  <tr><td>64bit Debian Jessie v1.4.1 running Glassfish 4.1 Java 8 (Preconfigured - Docker)</td><td>2015.03</td><td>Debian Jessie</td><td>1.6.0</td><td>Java 8</td><td>nginx 1.6.2</td><td>Glassfish 4.1</td><td>amazon/aws-eb-glassfish:4.1-jdk8-onbuild-3.5.1</td></tr>
+  <tr><td>64bit Debian Jessie v1.4.1 running Glassfish 4.0 Java 7 (Preconfigured - Docker)</td><td>2015.03</td><td>Debian Jessie</td><td>1.6.0</td><td>Java 7</td><td>nginx 1.6.2</td><td>Glassfish 4.0</td><td>amazon/aws-eb-glassfish:4.0-jdk7-onbuild-3.5.1</td></tr>
+  <tr><td>64bit Debian Jessie v1.4.1 running Go 1.4 (Preconfigured - Docker)</td><td>2015.03</td><td>Debian Jessie</td><td>1.6.0</td><td>Go 1.4.1</td><td>nginx 1.6.2</td><td></td><td>golang:1.4.1-onbuild</td></tr>
+  <tr><td>64bit Debian Jessie v1.4.1 running Go 1.3 (Preconfigured - Docker)</td><td>2015.03</td><td>Debian Jessie</td><td>1.6.0</td><td>Go 1.3.3</td><td>nginx 1.6.2</td><td></td><td>golang:1.3.3-onbuild</td></tr>
+  <tr><td>64bit Debian Jessie v1.4.1 running Python 3.4 (Preconfigured - Docker)</td><td>2015.03</td><td>Debian Jessie</td><td>1.6.0</td><td>Python 3.4</td><td>nginx 1.6.2</td><td>uWSGI 2.0.8</td><td>amazon/aws-eb-python:3.4.2-onbuild-3.5.1</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for preconfigured Docker were current between May 8, 2015 and May 26, 2015:
 
 
 
-|  **Preconfigured Docker Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Container Operating System** | **Docker Version** | **Language** | **Proxy Server** | **Application Server** | **Docker Image Name** | 
-| --- |--- |--- |--- |--- |--- |--- |--- |
-| 64bit Debian Jessie v1.4.0 running Glassfish 4.1 Java 8 (Preconfigured - Docker)1 | 2015.03 | Debian Jessie | 1.6.0 | Java 8 | nginx 1.6.2 | Glassfish 4.1 | amazon/aws-eb-glassfish:4.1-jdk8-onbuild-3.5.1 | 
-| 64bit Debian Jessie v1.4.0 running Glassfish 4.0 Java 7 (Preconfigured - Docker)1 | 2015.03 | Debian Jessie | 1.6.0 | Java 7 | nginx 1.6.2 | Glassfish 4.0 | amazon/aws-eb-glassfish:4.0-jdk7-onbuild-3.5.1 | 
-| 64bit Debian Jessie v1.4.0 running Go 1.4 (Preconfigured - Docker)1 | 2015.03 | Debian Jessie | 1.6.0 | Go 1.4.1 | nginx 1.6.2 |  | golang:1.4.1-onbuild | 
-| 64bit Debian Jessie v1.4.0 running Go 1.3 (Preconfigured - Docker)1 | 2015.03 | Debian Jessie | 1.6.0 | Go 1.3.3 | nginx 1.6.2 |  | golang:1.3.3-onbuild | 
-| 64bit Debian Jessie v1.3.1 running Python 3.4 (Preconfigured - Docker)1 | 2015.03 | Debian Jessie | 1.6.0 | Python 3.4 | nginx 1.6.2 | uWSGI 2.0.8 | amazon/aws-eb-python:3.4.2-onbuild-3.5.1 | 
+<table>
+<thead>
+  <tr><th colspan="8"><b>Preconfigured Docker Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Container Operating System</b></th><th><b>Docker Version</b></th><th><b>Language</b></th><th><b>Proxy Server</b></th><th><b>Application Server</b></th><th><b>Docker Image Name</b></th></tr>
+  <tr><td>64bit Debian Jessie v1.4.0 running Glassfish 4.1 Java 8 (Preconfigured - Docker)1</td><td>2015.03</td><td>Debian Jessie</td><td>1.6.0</td><td>Java 8</td><td>nginx 1.6.2</td><td>Glassfish 4.1</td><td>amazon/aws-eb-glassfish:4.1-jdk8-onbuild-3.5.1</td></tr>
+  <tr><td>64bit Debian Jessie v1.4.0 running Glassfish 4.0 Java 7 (Preconfigured - Docker)1</td><td>2015.03</td><td>Debian Jessie</td><td>1.6.0</td><td>Java 7</td><td>nginx 1.6.2</td><td>Glassfish 4.0</td><td>amazon/aws-eb-glassfish:4.0-jdk7-onbuild-3.5.1</td></tr>
+  <tr><td>64bit Debian Jessie v1.4.0 running Go 1.4 (Preconfigured - Docker)1</td><td>2015.03</td><td>Debian Jessie</td><td>1.6.0</td><td>Go 1.4.1</td><td>nginx 1.6.2</td><td></td><td>golang:1.4.1-onbuild</td></tr>
+  <tr><td>64bit Debian Jessie v1.4.0 running Go 1.3 (Preconfigured - Docker)1</td><td>2015.03</td><td>Debian Jessie</td><td>1.6.0</td><td>Go 1.3.3</td><td>nginx 1.6.2</td><td></td><td>golang:1.3.3-onbuild</td></tr>
+  <tr><td>64bit Debian Jessie v1.3.1 running Python 3.4 (Preconfigured - Docker)1</td><td>2015.03</td><td>Debian Jessie</td><td>1.6.0</td><td>Python 3.4</td><td>nginx 1.6.2</td><td>uWSGI 2.0.8</td><td>amazon/aws-eb-python:3.4.2-onbuild-3.5.1</td></tr>
+</tbody>
+</table>
+
 
 1[ALAS-2015-522](https://alas.aws.amazon.com/ALAS-2015-522.html)
 
@@ -1068,66 +1078,91 @@ The following Elastic Beanstalk platform versions for preconfigured Docker were 
 
 
 
-|  **Preconfigured Docker Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Container Operating System** | **Docker Version** | **Language** | **Proxy Server** | **Application Server** | **Docker Image Name** | 
-| --- |--- |--- |--- |--- |--- |--- |--- |
-| 64bit Debian Jessie v1.3.1 running Glassfish 4.1 Java 8 (Preconfigured - Docker) | 2015.03 | Debian Jessie | 1.5.0 | Java 8 | nginx 1.6.2 | Glassfish 4.1 | amazon/aws-eb-glassfish:4.1-jdk8-onbuild-3.5.1 | 
-| 64bit Debian Jessie v1.3.1 running Glassfish 4.0 Java 7 (Preconfigured - Docker) | 2015.03 | Debian Jessie | 1.5.0 | Java 7 | nginx 1.6.2 | Glassfish 4.0 | amazon/aws-eb-glassfish:4.0-jdk7-onbuild-3.5.1 | 
-| 64bit Debian Jessie v1.3.1 running Go 1.4 (Preconfigured - Docker) | 2015.03 | Debian Jessie | 1.5.0 | Go 1.4.1 | nginx 1.6.2 |  | golang:1.4.1-onbuild | 
-| 64bit Debian Jessie v1.3.1 running Go 1.3 (Preconfigured - Docker) | 2015.03 | Debian Jessie | 1.5.0 | Go 1.3.3 | nginx 1.6.2 |  | golang:1.3.3-onbuild | 
-| 64bit Debian Jessie v1.3.1 running Python 3.4 (Preconfigured - Docker) | 2015.03 | Debian Jessie | 1.5.0 | Python 3.4 | nginx 1.6.2 | uWSGI 2.0.8 | amazon/aws-eb-python:3.4.2-onbuild-3.5.1 | 
+<table>
+<thead>
+  <tr><th colspan="8"><b>Preconfigured Docker Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Container Operating System</b></th><th><b>Docker Version</b></th><th><b>Language</b></th><th><b>Proxy Server</b></th><th><b>Application Server</b></th><th><b>Docker Image Name</b></th></tr>
+  <tr><td>64bit Debian Jessie v1.3.1 running Glassfish 4.1 Java 8 (Preconfigured - Docker)</td><td>2015.03</td><td>Debian Jessie</td><td>1.5.0</td><td>Java 8</td><td>nginx 1.6.2</td><td>Glassfish 4.1</td><td>amazon/aws-eb-glassfish:4.1-jdk8-onbuild-3.5.1</td></tr>
+  <tr><td>64bit Debian Jessie v1.3.1 running Glassfish 4.0 Java 7 (Preconfigured - Docker)</td><td>2015.03</td><td>Debian Jessie</td><td>1.5.0</td><td>Java 7</td><td>nginx 1.6.2</td><td>Glassfish 4.0</td><td>amazon/aws-eb-glassfish:4.0-jdk7-onbuild-3.5.1</td></tr>
+  <tr><td>64bit Debian Jessie v1.3.1 running Go 1.4 (Preconfigured - Docker)</td><td>2015.03</td><td>Debian Jessie</td><td>1.5.0</td><td>Go 1.4.1</td><td>nginx 1.6.2</td><td></td><td>golang:1.4.1-onbuild</td></tr>
+  <tr><td>64bit Debian Jessie v1.3.1 running Go 1.3 (Preconfigured - Docker)</td><td>2015.03</td><td>Debian Jessie</td><td>1.5.0</td><td>Go 1.3.3</td><td>nginx 1.6.2</td><td></td><td>golang:1.3.3-onbuild</td></tr>
+  <tr><td>64bit Debian Jessie v1.3.1 running Python 3.4 (Preconfigured - Docker)</td><td>2015.03</td><td>Debian Jessie</td><td>1.5.0</td><td>Python 3.4</td><td>nginx 1.6.2</td><td>uWSGI 2.0.8</td><td>amazon/aws-eb-python:3.4.2-onbuild-3.5.1</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for preconfigured Docker were current between March 24, 2015 and April 21, 2015:
 
 
 
-|  **Preconfigured Docker Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Container Operating System** | **Docker Version** | **Language** | **Proxy Server** | **Application Server** | **Docker Image Name** | 
-| --- |--- |--- |--- |--- |--- |--- |--- |
-| 64bit Debian Jessie v1.2.1 running Glassfish 4.1 Java 8 (Preconfigured - Docker) | 2014.09 | Debian Jessie | 1.5.0 | Java 8 | nginx 1.6.2 | Glassfish 4.1 | amazon/aws-eb-glassfish:4.1-jdk8-onbuild-3.5.1 | 
-| 64bit Debian Jessie v1.2.1 running Glassfish 4.0 Java 7 (Preconfigured - Docker) | 2014.09 | Debian Jessie | 1.5.0 | Java 7 | nginx 1.6.2 | Glassfish 4.0 | amazon/aws-eb-glassfish:4.0-jdk7-onbuild-3.5.1 | 
-| 64bit Debian Jessie v1.2.1 running Go 1.4 (Preconfigured - Docker) | 2014.09 | Debian Jessie | 1.5.0 | Go 1.4.1 | nginx 1.6.2 |  | golang:1.4.1-onbuild | 
-| 64bit Debian Jessie v1.2.1 running Go 1.3 (Preconfigured - Docker) | 2014.09 | Debian Jessie | 1.5.0 | Go 1.3.3 | nginx 1.6.2 |  | golang:1.3.3-onbuild | 
-| 64bit Debian Jessie v1.2.1 running Python 3.4 (Preconfigured - Docker) | 2014.09 | Debian Jessie | 1.5.0 | Python 3.4 | nginx 1.6.2 | uWSGI 2.0.8 | amazon/aws-eb-python:3.4.2-onbuild-3.5.1 | 
+<table>
+<thead>
+  <tr><th colspan="8"><b>Preconfigured Docker Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Container Operating System</b></th><th><b>Docker Version</b></th><th><b>Language</b></th><th><b>Proxy Server</b></th><th><b>Application Server</b></th><th><b>Docker Image Name</b></th></tr>
+  <tr><td>64bit Debian Jessie v1.2.1 running Glassfish 4.1 Java 8 (Preconfigured - Docker)</td><td>2014.09</td><td>Debian Jessie</td><td>1.5.0</td><td>Java 8</td><td>nginx 1.6.2</td><td>Glassfish 4.1</td><td>amazon/aws-eb-glassfish:4.1-jdk8-onbuild-3.5.1</td></tr>
+  <tr><td>64bit Debian Jessie v1.2.1 running Glassfish 4.0 Java 7 (Preconfigured - Docker)</td><td>2014.09</td><td>Debian Jessie</td><td>1.5.0</td><td>Java 7</td><td>nginx 1.6.2</td><td>Glassfish 4.0</td><td>amazon/aws-eb-glassfish:4.0-jdk7-onbuild-3.5.1</td></tr>
+  <tr><td>64bit Debian Jessie v1.2.1 running Go 1.4 (Preconfigured - Docker)</td><td>2014.09</td><td>Debian Jessie</td><td>1.5.0</td><td>Go 1.4.1</td><td>nginx 1.6.2</td><td></td><td>golang:1.4.1-onbuild</td></tr>
+  <tr><td>64bit Debian Jessie v1.2.1 running Go 1.3 (Preconfigured - Docker)</td><td>2014.09</td><td>Debian Jessie</td><td>1.5.0</td><td>Go 1.3.3</td><td>nginx 1.6.2</td><td></td><td>golang:1.3.3-onbuild</td></tr>
+  <tr><td>64bit Debian Jessie v1.2.1 running Python 3.4 (Preconfigured - Docker)</td><td>2014.09</td><td>Debian Jessie</td><td>1.5.0</td><td>Python 3.4</td><td>nginx 1.6.2</td><td>uWSGI 2.0.8</td><td>amazon/aws-eb-python:3.4.2-onbuild-3.5.1</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for preconfigured Docker were current between February 17, 2015 and March 23, 2015:
 
 
 
-|  **Preconfigured Docker Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Container Operating System** | **Docker Version** | **Language** | **Proxy Server** | **Application Server** | **Docker Image Name** | 
-| --- |--- |--- |--- |--- |--- |--- |--- |
-| 64bit Debian Jessie v1.2.0 running Glassfish 4.1 Java 8 (Preconfigured - Docker) | 2014.09 | Debian Jessie | 1.3.3 | Java 8 | nginx 1.6.2 | Glassfish 4.1 | amazon/aws-eb-glassfish:4.1-jdk8-onbuild-3.5.1 | 
-| 64bit Debian Jessie v1.2.0 running Glassfish 4.0 Java 7 (Preconfigured - Docker) | 2014.09 | Debian Jessie | 1.3.3 | Java 7 | nginx 1.6.2 | Glassfish 4.0 | amazon/aws-eb-glassfish:4.0-jdk7-onbuild-3.5.1 | 
-| 64bit Debian Jessie v1.2.0 running Go 1.4 (Preconfigured - Docker) | 2014.09 | Debian Jessie | 1.3.3 | Go 1.4.1 | nginx 1.6.2 |  | golang:1.4.1-onbuild | 
-| 64bit Debian Jessie v1.2.0 running Go 1.3 (Preconfigured - Docker) | 2014.09 | Debian Jessie | 1.3.3 | Go 1.3.3 | nginx 1.6.2 |  | golang:1.3.3-onbuild | 
-| 64bit Debian Jessie v1.2.0 running Python 3.4 (Preconfigured - Docker) | 2014.09 | Debian Jessie | 1.3.3 | Python 3.4 | nginx 1.6.2 | uWSGI 2.0.8 | amazon/aws-eb-python:3.4.2-onbuild-3.5.1 | 
+<table>
+<thead>
+  <tr><th colspan="8"><b>Preconfigured Docker Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Container Operating System</b></th><th><b>Docker Version</b></th><th><b>Language</b></th><th><b>Proxy Server</b></th><th><b>Application Server</b></th><th><b>Docker Image Name</b></th></tr>
+  <tr><td>64bit Debian Jessie v1.2.0 running Glassfish 4.1 Java 8 (Preconfigured - Docker)</td><td>2014.09</td><td>Debian Jessie</td><td>1.3.3</td><td>Java 8</td><td>nginx 1.6.2</td><td>Glassfish 4.1</td><td>amazon/aws-eb-glassfish:4.1-jdk8-onbuild-3.5.1</td></tr>
+  <tr><td>64bit Debian Jessie v1.2.0 running Glassfish 4.0 Java 7 (Preconfigured - Docker)</td><td>2014.09</td><td>Debian Jessie</td><td>1.3.3</td><td>Java 7</td><td>nginx 1.6.2</td><td>Glassfish 4.0</td><td>amazon/aws-eb-glassfish:4.0-jdk7-onbuild-3.5.1</td></tr>
+  <tr><td>64bit Debian Jessie v1.2.0 running Go 1.4 (Preconfigured - Docker)</td><td>2014.09</td><td>Debian Jessie</td><td>1.3.3</td><td>Go 1.4.1</td><td>nginx 1.6.2</td><td></td><td>golang:1.4.1-onbuild</td></tr>
+  <tr><td>64bit Debian Jessie v1.2.0 running Go 1.3 (Preconfigured - Docker)</td><td>2014.09</td><td>Debian Jessie</td><td>1.3.3</td><td>Go 1.3.3</td><td>nginx 1.6.2</td><td></td><td>golang:1.3.3-onbuild</td></tr>
+  <tr><td>64bit Debian Jessie v1.2.0 running Python 3.4 (Preconfigured - Docker)</td><td>2014.09</td><td>Debian Jessie</td><td>1.3.3</td><td>Python 3.4</td><td>nginx 1.6.2</td><td>uWSGI 2.0.8</td><td>amazon/aws-eb-python:3.4.2-onbuild-3.5.1</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for preconfigured Docker were current between February 6, 2015 and February 16, 2015:
 
 
 
-|  **Preconfigured Docker Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Container Operating System** | **Docker Version** | **Language** | **Proxy Server** | **Docker Image Name** | 
-| --- |--- |--- |--- |--- |--- |--- |
-| 64bit Debian Jessie v1.1.0 running Go 1.3 (Preconfigured - Docker) | 2014.09 | Debian Jessie | 1.3.3 | Go 1.3.3 | nginx 1.6.2 | golang:1.3.3-onbuild | 
-| 64bit Debian Jessie v1.1.0 running Go 1.4 (Preconfigured - Docker) | 2014.09 | Debian Jessie | 1.3.3 | Go 1.4.1 | nginx 1.6.2 | golang:1.4.1-onbuild | 
+<table>
+<thead>
+  <tr><th colspan="8"><b>Preconfigured Docker Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Container Operating System</b></th><th><b>Docker Version</b></th><th><b>Language</b></th><th><b>Proxy Server</b></th><th><b>Docker Image Name</b></th></tr>
+  <tr><td>64bit Debian Jessie v1.1.0 running Go 1.3 (Preconfigured - Docker)</td><td>2014.09</td><td>Debian Jessie</td><td>1.3.3</td><td>Go 1.3.3</td><td>nginx 1.6.2</td><td>golang:1.3.3-onbuild</td></tr>
+  <tr><td>64bit Debian Jessie v1.1.0 running Go 1.4 (Preconfigured - Docker)</td><td>2014.09</td><td>Debian Jessie</td><td>1.3.3</td><td>Go 1.4.1</td><td>nginx 1.6.2</td><td>golang:1.4.1-onbuild</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for preconfigured Docker were current between January 28, 2015 and February 5, 2015:
 
 
 
-|  **Preconfigured Docker Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Container Operating System** | **Docker Version** | **Language** | **Proxy Server** | **Application Server** | **Docker Image Name** | 
-| --- |--- |--- |--- |--- |--- |--- |--- |
-| 64bit Debian Jessie v1.1.01 running Glassfish 4.1 Java 8 (Preconfigured - Docker) | 2014.09 | Debian Jessie | 1.3.3 | Java 8 | nginx 1.6.2 | Glassfish 4.1 | amazon/aws-eb-glassfish:4.1-jdk8-onbuild-3.5.1 | 
-| 64bit Debian Jessie v1.1.01 running Glassfish 4.0 Java 7 (Preconfigured - Docker) | 2014.09 | Debian Jessie | 1.3.3 | Java 7 | nginx 1.6.2 | Glassfish 4.0 | amazon/aws-eb-glassfish:4.0-jdk7-onbuild-3.5.1 | 
-| 64bit Debian Jessie v1.1.01 running Python 3.4 (Preconfigured - Docker) | 2014.09 | Debian Jessie | 1.3.3 | Python 3.4 | nginx 1.6.2 | uWSGI 2.0.8 | amazon/aws-eb-python:3.4.2-onbuild-3.5.1 | 
+<table>
+<thead>
+  <tr><th colspan="8"><b>Preconfigured Docker Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Container Operating System</b></th><th><b>Docker Version</b></th><th><b>Language</b></th><th><b>Proxy Server</b></th><th><b>Application Server</b></th><th><b>Docker Image Name</b></th></tr>
+  <tr><td>64bit Debian Jessie v1.1.01 running Glassfish 4.1 Java 8 (Preconfigured - Docker)</td><td>2014.09</td><td>Debian Jessie</td><td>1.3.3</td><td>Java 8</td><td>nginx 1.6.2</td><td>Glassfish 4.1</td><td>amazon/aws-eb-glassfish:4.1-jdk8-onbuild-3.5.1</td></tr>
+  <tr><td>64bit Debian Jessie v1.1.01 running Glassfish 4.0 Java 7 (Preconfigured - Docker)</td><td>2014.09</td><td>Debian Jessie</td><td>1.3.3</td><td>Java 7</td><td>nginx 1.6.2</td><td>Glassfish 4.0</td><td>amazon/aws-eb-glassfish:4.0-jdk7-onbuild-3.5.1</td></tr>
+  <tr><td>64bit Debian Jessie v1.1.01 running Python 3.4 (Preconfigured - Docker)</td><td>2014.09</td><td>Debian Jessie</td><td>1.3.3</td><td>Python 3.4</td><td>nginx 1.6.2</td><td>uWSGI 2.0.8</td><td>amazon/aws-eb-python:3.4.2-onbuild-3.5.1</td></tr>
+</tbody>
+</table>
+
 
 1[CVE-2015-0235 Advisory (Ghost)](http://aws.amazon.com/security/security-bulletins/cve-2015-0235-advisory--ghost-/)
 
@@ -1135,13 +1170,18 @@ The following Elastic Beanstalk platform versions for preconfigured Docker were 
 
 
 
-|  **Preconfigured Docker Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Container Operating System** | **Docker Version** | **Language** | **Proxy Server** | **Application Server** | **Docker Image Name** | 
-| --- |--- |--- |--- |--- |--- |--- |--- |
-| 64bit Debian Jessie v1.0.2 running Glassfish 4.1 Java 8 (Preconfigured - Docker) | 2014.09 | Debian Jessie | 1.3.31 | Java 8 | nginx 1.6.2 | Glassfish 4.1 | amazon/aws-eb-glassfish:4.1-jdk8-onbuild-3.5.1 | 
-| 64bit Debian Jessie v1.0.2 running Glassfish 4.0 Java 7 (Preconfigured - Docker) | 2014.09 | Debian Jessie | 1.3.31 | Java 7 | nginx 1.6.2 | Glassfish 4.0 | amazon/aws-eb-glassfish:4.0-jdk7-onbuild-3.5.1 | 
-| 64bit Debian Jessie v1.0.2 running Python 3.4 (Preconfigured - Docker) | 2014.09 | Debian Jessie | 1.3.31 | Python 3.4 | nginx 1.6.2 | uWSGI 2.0.8 | amazon/aws-eb-python:3.4.2-onbuild-3.5.1 | 
+<table>
+<thead>
+  <tr><th colspan="8"><b>Preconfigured Docker Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Container Operating System</b></th><th><b>Docker Version</b></th><th><b>Language</b></th><th><b>Proxy Server</b></th><th><b>Application Server</b></th><th><b>Docker Image Name</b></th></tr>
+  <tr><td>64bit Debian Jessie v1.0.2 running Glassfish 4.1 Java 8 (Preconfigured - Docker)</td><td>2014.09</td><td>Debian Jessie</td><td>1.3.31</td><td>Java 8</td><td>nginx 1.6.2</td><td>Glassfish 4.1</td><td>amazon/aws-eb-glassfish:4.1-jdk8-onbuild-3.5.1</td></tr>
+  <tr><td>64bit Debian Jessie v1.0.2 running Glassfish 4.0 Java 7 (Preconfigured - Docker)</td><td>2014.09</td><td>Debian Jessie</td><td>1.3.31</td><td>Java 7</td><td>nginx 1.6.2</td><td>Glassfish 4.0</td><td>amazon/aws-eb-glassfish:4.0-jdk7-onbuild-3.5.1</td></tr>
+  <tr><td>64bit Debian Jessie v1.0.2 running Python 3.4 (Preconfigured - Docker)</td><td>2014.09</td><td>Debian Jessie</td><td>1.3.31</td><td>Python 3.4</td><td>nginx 1.6.2</td><td>uWSGI 2.0.8</td><td>amazon/aws-eb-python:3.4.2-onbuild-3.5.1</td></tr>
+</tbody>
+</table>
+
 
 1[ALAS-2014-461](https://alas.aws.amazon.com/ALAS-2014-461.html)
 
@@ -1149,22 +1189,31 @@ The following Elastic Beanstalk platform versions for preconfigured Docker were 
 
 
 
-|  **Preconfigured Docker Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Container Operating System** | **Docker Version** | **Language** | **Proxy Server** | **Application Server** | **Docker Image Name** | 
-| --- |--- |--- |--- |--- |--- |--- |--- |
-| 64bit Debian Jessie v1.0.1 running Glassfish 4.1 Java 8 (Preconfigured - Docker) | 2014.09 | Debian Jessie | 1.3.2 | Java 8 | nginx 1.6.2 | Glassfish 4.1 | amazon/aws-eb-glassfish:4.1-jdk8-onbuild-3.5.1 | 
-| 64bit Debian Jessie v1.0.1 running Glassfish 4.0 Java 7 (Preconfigured - Docker) | 2014.09 | Debian Jessie | 1.3.2 | Java 7 | nginx 1.6.2 | Glassfish 4.0 | amazon/aws-eb-glassfish:4.0-jdk7-onbuild-3.5.1 | 
-| 64bit Debian Jessie v1.0.1 running Python 3.4 (Preconfigured - Docker) | 2014.09 | Debian Jessie | 1.3.2 | Python 3.4 | nginx 1.6.2 | uWSGI 2.0.8 | amazon/aws-eb-python:3.4.2-onbuild-3.5.1 | 
+<table>
+<thead>
+  <tr><th colspan="8"><b>Preconfigured Docker Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Container Operating System</b></th><th><b>Docker Version</b></th><th><b>Language</b></th><th><b>Proxy Server</b></th><th><b>Application Server</b></th><th><b>Docker Image Name</b></th></tr>
+  <tr><td>64bit Debian Jessie v1.0.1 running Glassfish 4.1 Java 8 (Preconfigured - Docker)</td><td>2014.09</td><td>Debian Jessie</td><td>1.3.2</td><td>Java 8</td><td>nginx 1.6.2</td><td>Glassfish 4.1</td><td>amazon/aws-eb-glassfish:4.1-jdk8-onbuild-3.5.1</td></tr>
+  <tr><td>64bit Debian Jessie v1.0.1 running Glassfish 4.0 Java 7 (Preconfigured - Docker)</td><td>2014.09</td><td>Debian Jessie</td><td>1.3.2</td><td>Java 7</td><td>nginx 1.6.2</td><td>Glassfish 4.0</td><td>amazon/aws-eb-glassfish:4.0-jdk7-onbuild-3.5.1</td></tr>
+  <tr><td>64bit Debian Jessie v1.0.1 running Python 3.4 (Preconfigured - Docker)</td><td>2014.09</td><td>Debian Jessie</td><td>1.3.2</td><td>Python 3.4</td><td>nginx 1.6.2</td><td>uWSGI 2.0.8</td><td>amazon/aws-eb-python:3.4.2-onbuild-3.5.1</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk preconfigured Docker container types were current prior to November 25, 2014:
 
 
 
-|  **Preconfigured Docker Container Types**  | 
-| --- |
-| **Name** | **AMI** | **Container Operating System** | **Docker Version** | **Language** | **Proxy Server** | **Application Server** | **Docker Image Name** | 
-| --- |--- |--- |--- |--- |--- |--- |--- |
-| 64bit Debian Jessie v1.0.0 running Glassfish 4.1 Java 8 (Preconfigured - Docker) | 2014.09 | Debian Jessie | 1.2.0 | Java 8 | nginx 1.6.2 | Glassfish 4.1 | amazon/aws-eb-glassfish:4.1-jdk8-onbuild-3.5.1 | 
-| 64bit Debian Jessie v1.0.0 running Glassfish 4.0 Java 7 (Preconfigured - Docker) | 2014.09 | Debian Jessie | 1.2.0 | Java 7 | nginx 1.6.2 | Glassfish 4.0 | amazon/aws-eb-glassfish:4.0-jdk7-onbuild-3.5.1 | 
-| 64bit Debian Jessie v1.0.0 running Python 3.4 (Preconfigured - Docker) | 2014.09 | Debian Jessie | 1.2.0 | Python 3.4 | nginx 1.6.2 | uWSGI 2.0.8 | amazon/aws-eb-python:3.4.2-onbuild-3.5.1 | 
+<table>
+<thead>
+  <tr><th colspan="8"><b>Preconfigured Docker Container Types</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Container Operating System</b></th><th><b>Docker Version</b></th><th><b>Language</b></th><th><b>Proxy Server</b></th><th><b>Application Server</b></th><th><b>Docker Image Name</b></th></tr>
+  <tr><td>64bit Debian Jessie v1.0.0 running Glassfish 4.1 Java 8 (Preconfigured - Docker)</td><td>2014.09</td><td>Debian Jessie</td><td>1.2.0</td><td>Java 8</td><td>nginx 1.6.2</td><td>Glassfish 4.1</td><td>amazon/aws-eb-glassfish:4.1-jdk8-onbuild-3.5.1</td></tr>
+  <tr><td>64bit Debian Jessie v1.0.0 running Glassfish 4.0 Java 7 (Preconfigured - Docker)</td><td>2014.09</td><td>Debian Jessie</td><td>1.2.0</td><td>Java 7</td><td>nginx 1.6.2</td><td>Glassfish 4.0</td><td>amazon/aws-eb-glassfish:4.0-jdk7-onbuild-3.5.1</td></tr>
+  <tr><td>64bit Debian Jessie v1.0.0 running Python 3.4 (Preconfigured - Docker)</td><td>2014.09</td><td>Debian Jessie</td><td>1.2.0</td><td>Python 3.4</td><td>nginx 1.6.2</td><td>uWSGI 2.0.8</td><td>amazon/aws-eb-python:3.4.2-onbuild-3.5.1</td></tr>
+</tbody>
+</table>

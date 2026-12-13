@@ -6,10 +6,38 @@ This page lists the current and previous versions of AWS Elastic Beanstalk's .NE
 
 See the [Supported platforms](platforms-supported.md) page for information on the latest version of each platform supported by Elastic Beanstalk. Detailed release notes are available for recent releases at [AWS Elastic Beanstalk Release Notes](https://docs.aws.amazon.com/elasticbeanstalk/latest/relnotes/). 
 
-## December 4, 2026 – present
+## December 11, 2026 – present
+<a name="platform-history-2026-12-11"></a>
+
+The following Elastic Beanstalk platform versions for .NET Core on Linux have been current since December 11, 2026:
+
+
+
+|  Platform Version and *Solution Stack Name*   |  Framework  |  Proxy Server  |  AMI  |  AWS X-Ray  | 
+| --- | --- | --- | --- | --- | 
+|  ** .NET 11 on AL2023 version 3.13.2** <br /> * 64bit Amazon Linux 2023 v3.13.2 running .NET 11 *  | .NET 11.0.1, supports 11.0.1 | nginx 1.30.8 | 2023.12.20261211 | 3.7.2 | 
+|  ** .NET 10 on AL2023 version 3.13.2** <br /> * 64bit Amazon Linux 2023 v3.13.2 running .NET 10 *  | .NET 10.0.16, supports 10.0.16 | nginx 1.30.8 | 2023.12.20261211 | 3.7.2 | 
+|  ** .NET 9 on AL2023 version 3.13.2** <br /> * 64bit Amazon Linux 2023 v3.13.2 running .NET 9 *  | .NET 9.0.23, supports 9.0.23 | nginx 1.30.8 | 2023.12.20261211 | 3.7.2 | 
+|  ** .NET 8 on AL2023 version 3.13.2** <br /> * 64bit Amazon Linux 2023 v3.13.2 running .NET 8 *  | .NET 8.0.34, supports 8.0.34 | nginx 1.30.8 | 2023.12.20261211 | 3.7.2 | 
+
+## December 10, 2026 – December 10, 2026
+<a name="platform-history-2026-12-10"></a>
+
+The following Elastic Beanstalk platform versions for .NET Core on Linux were current between December 10, 2026 and December 10, 2026:
+
+
+
+|  Platform Version and *Solution Stack Name*   |  Framework  |  Proxy Server  |  AMI  |  AWS X-Ray  | 
+| --- | --- | --- | --- | --- | 
+|  ** .NET 11 on AL2023 version 3.13.1** <br /> * 64bit Amazon Linux 2023 v3.13.1 running .NET 11 *  | .NET 11.0.1, supports 11.0.1 | nginx 1.30.8 | 2023.12.20261209 | 3.7.2 | 
+|  ** .NET 10 on AL2023 version 3.13.1** <br /> * 64bit Amazon Linux 2023 v3.13.1 running .NET 10 *  | .NET 10.0.16, supports 10.0.16 | nginx 1.30.8 | 2023.12.20261209 | 3.7.2 | 
+|  ** .NET 9 on AL2023 version 3.13.1** <br /> * 64bit Amazon Linux 2023 v3.13.1 running .NET 9 *  | .NET 9.0.23, supports 9.0.23 | nginx 1.30.8 | 2023.12.20261209 | 3.7.2 | 
+|  ** .NET 8 on AL2023 version 3.13.1** <br /> * 64bit Amazon Linux 2023 v3.13.1 running .NET 8 *  | .NET 8.0.34, supports 8.0.34 | nginx 1.30.8 | 2023.12.20261209 | 3.7.2 | 
+
+## December 4, 2026 – December 9, 2026
 <a name="platform-history-2026-12-04"></a>
 
-The following Elastic Beanstalk platform versions for .NET Core on Linux have been current since December 4, 2026:
+The following Elastic Beanstalk platform versions for .NET Core on Linux were current between December 4, 2026 and December 9, 2026:
 
 
 

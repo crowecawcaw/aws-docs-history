@@ -6,10 +6,76 @@ This page lists the current and previous versions of AWS Elastic Beanstalk's .NE
 
 See the [Supported platforms](platforms-supported.md) page for information on the latest version of each platform supported by Elastic Beanstalk. Detailed release notes are available for recent releases at [AWS Elastic Beanstalk Release Notes](https://docs.aws.amazon.com/elasticbeanstalk/latest/relnotes/). 
 
-## November 16, 2026 – present
+## December 11, 2026 – present
+<a name="platform-history-2026-12-11"></a>
+
+The following Elastic Beanstalk platform versions for .NET on Windows Server have been current since December 11, 2026:
+
+### Configuration basics
+<a name="platforms-supported.net.basics"></a>
+
+
+
+|  Platform Version  |  Solution Stack Name  |  Framework  |  Proxy Server  | 
+| --- | --- | --- | --- | 
+|  ** Windows Server 2025 with IIS 10.0 version 2.23.12**  |  * 64bit Windows Server 2025 v2.23.12 running IIS 10.0 *  | .NET 10.0.16, supports 10.0.16, 9.0.23, 8.0.34<br />.NET Framework 4.8.1, supports 4.x, 2.0 | IIS 10.0 | 
+|  ** Windows Server Core 2025 with IIS 10.0 version 2.23.12**  |  * 64bit Windows Server Core 2025 v2.23.12 running IIS 10.0 *  | .NET 10.0.16, supports 10.0.16, 9.0.23, 8.0.34<br />.NET Framework 4.8.1, supports 4.x, 2.0 | IIS 10.0 | 
+|  ** Windows Server 2022 with IIS 10.0 version 2.23.12**  |  * 64bit Windows Server 2022 v2.23.12 running IIS 10.0 *  | .NET 10.0.16, supports 10.0.16, 9.0.23, 8.0.34<br />.NET Framework 4.8.1, supports 4.x, 2.0 | IIS 10.0 | 
+|  ** Windows Server Core 2022 with IIS 10.0 version 2.23.12**  |  * 64bit Windows Server Core 2022 v2.23.12 running IIS 10.0 *  | .NET 10.0.16, supports 10.0.16, 9.0.23, 8.0.34<br />.NET Framework 4.8.1, supports 4.x, 2.0 | IIS 10.0 | 
+|  ** Windows Server 2019 with IIS 10.0 version 2.23.12**  |  * 64bit Windows Server 2019 v2.23.12 running IIS 10.0 *  | .NET 10.0.16, supports 10.0.16, 9.0.23, 8.0.34<br />.NET Framework 4.8, supports 4.x, 2.0 | IIS 10.0 | 
+|  ** Windows Server Core 2019 with IIS 10.0 version 2.23.12**  |  * 64bit Windows Server Core 2019 v2.23.12 running IIS 10.0 *  | .NET 10.0.16, supports 10.0.16, 9.0.23, 8.0.34<br />.NET Framework 4.8, supports 4.x, 2.0 | IIS 10.0 | 
+
+### More details
+<a name="platforms-supported.net.details"></a>
+
+
+
+|  Platform Version  |  AMI version  |  AWS SDK for .NET  |  EC2Launch  |  SSM Agent  |  Web Deploy  |  AWS X-Ray  | 
+| --- | --- | --- | --- | --- | --- | --- | 
+|  ** Windows Server 2025 with IIS 10.0 version 2.23.12**  | 2026.12.10 |  | 2.5.3 | 3.3.5828.0 | 4.0 | 3.7.2 | 
+|  ** Windows Server Core 2025 with IIS 10.0 version 2.23.12**  | 2026.12.10 |  | 2.5.3 | 3.3.5828.0 | 4.0 | 3.7.2 | 
+|  ** Windows Server 2022 with IIS 10.0 version 2.23.12**  | 2026.12.10 | 3.7.1252.1 | 2.5.3 | 3.3.5828.0 | 4.0 | 3.7.2 | 
+|  ** Windows Server Core 2022 with IIS 10.0 version 2.23.12**  | 2026.12.10 | 3.7.1252.1 | 2.5.3 | 3.3.5828.0 | 4.0 | 3.7.2 | 
+|  ** Windows Server 2019 with IIS 10.0 version 2.23.12**  | 2026.12.10 | 3.7.1252.1 | 2.5.3 | 3.3.5828.0 | 4.0 | 3.7.2 | 
+|  ** Windows Server Core 2019 with IIS 10.0 version 2.23.12**  | 2026.12.10 | 3.7.1252.1 | 2.5.3 | 3.3.5828.0 | 4.0 | 3.7.2 | 
+
+## December 10, 2026 – December 10, 2026
+<a name="platform-history-2026-12-10"></a>
+
+The following Elastic Beanstalk platform versions for .NET on Windows Server were current between December 10, 2026 and December 10, 2026:
+
+### Configuration basics
+<a name="platforms-supported.net.basics"></a>
+
+
+
+|  Platform Version  |  Solution Stack Name  |  Framework  |  Proxy Server  | 
+| --- | --- | --- | --- | 
+|  ** Windows Server 2025 with IIS 10.0 version 2.23.11**  |  * 64bit Windows Server 2025 v2.23.11 running IIS 10.0 *  | .NET 10.0.16, supports 10.0.16, 9.0.23, 8.0.34<br />.NET Framework 4.8.1, supports 4.x, 2.0 | IIS 10.0 | 
+|  ** Windows Server Core 2025 with IIS 10.0 version 2.23.11**  |  * 64bit Windows Server Core 2025 v2.23.11 running IIS 10.0 *  | .NET 10.0.16, supports 10.0.16, 9.0.23, 8.0.34<br />.NET Framework 4.8.1, supports 4.x, 2.0 | IIS 10.0 | 
+|  ** Windows Server 2022 with IIS 10.0 version 2.23.11**  |  * 64bit Windows Server 2022 v2.23.11 running IIS 10.0 *  | .NET 10.0.16, supports 10.0.16, 9.0.23, 8.0.34<br />.NET Framework 4.8.1, supports 4.x, 2.0 | IIS 10.0 | 
+|  ** Windows Server Core 2022 with IIS 10.0 version 2.23.11**  |  * 64bit Windows Server Core 2022 v2.23.11 running IIS 10.0 *  | .NET 10.0.16, supports 10.0.16, 9.0.23, 8.0.34<br />.NET Framework 4.8.1, supports 4.x, 2.0 | IIS 10.0 | 
+|  ** Windows Server 2019 with IIS 10.0 version 2.23.11**  |  * 64bit Windows Server 2019 v2.23.11 running IIS 10.0 *  | .NET 10.0.16, supports 10.0.16, 9.0.23, 8.0.34<br />.NET Framework 4.8, supports 4.x, 2.0 | IIS 10.0 | 
+|  ** Windows Server Core 2019 with IIS 10.0 version 2.23.11**  |  * 64bit Windows Server Core 2019 v2.23.11 running IIS 10.0 *  | .NET 10.0.16, supports 10.0.16, 9.0.23, 8.0.34<br />.NET Framework 4.8, supports 4.x, 2.0 | IIS 10.0 | 
+
+### More details
+<a name="platforms-supported.net.details"></a>
+
+
+
+|  Platform Version  |  AMI version  |  AWS SDK for .NET  |  EC2Launch  |  SSM Agent  |  Web Deploy  |  AWS X-Ray  | 
+| --- | --- | --- | --- | --- | --- | --- | 
+|  ** Windows Server 2025 with IIS 10.0 version 2.23.11**  | 2026.12.09 |  | 2.5.3 | 3.3.5828.0 | 4.0 | 3.7.2 | 
+|  ** Windows Server Core 2025 with IIS 10.0 version 2.23.11**  | 2026.12.09 |  | 2.5.3 | 3.3.5828.0 | 4.0 | 3.7.2 | 
+|  ** Windows Server 2022 with IIS 10.0 version 2.23.11**  | 2026.12.09 | 3.7.1252.1 | 2.5.3 | 3.3.5828.0 | 4.0 | 3.7.2 | 
+|  ** Windows Server Core 2022 with IIS 10.0 version 2.23.11**  | 2026.12.09 | 3.7.1252.1 | 2.5.3 | 3.3.5828.0 | 4.0 | 3.7.2 | 
+|  ** Windows Server 2019 with IIS 10.0 version 2.23.11**  | 2026.12.09 | 3.7.1252.1 | 2.5.3 | 3.3.5828.0 | 4.0 | 3.7.2 | 
+|  ** Windows Server Core 2019 with IIS 10.0 version 2.23.11**  | 2026.12.09 | 3.7.1252.1 | 2.5.3 | 3.3.5828.0 | 4.0 | 3.7.2 | 
+
+## November 16, 2026 – December 9, 2026
 <a name="platform-history-2026-11-16"></a>
 
-The following Elastic Beanstalk platform versions for .NET on Windows Server have been current since November 16, 2026:
+The following Elastic Beanstalk platform versions for .NET on Windows Server were current between November 16, 2026 and December 9, 2026:
 
 ### Configuration basics
 <a name="platforms-supported.net.basics"></a>
@@ -4856,14 +4922,19 @@ The following Elastic Beanstalk platform versions for .NET were current during t
 
 
 
-|  **IIS Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Web Server** | 
-| --- |--- |--- |--- |
-| 64bit Windows Server 2012 R21 running IIS 8.5 | Custom | .NET v4.5<br />Also supports 4.0, 3.5, 3.0, 2.0, 1.1 and 1.0 | IIS 8.5 | 
-| 64bit Windows Server Core 2012 R21 running IIS 8.5 | Custom | .NET v4.5<br />Also supports 4.0, 3.5, 3.0, 2.0, 1.1 and 1.0 | IIS 8.5 | 
-| 64bit Windows Server 20121 running IIS 8 | Custom | .NET v4.5<br />Also supports 4.0, 3.5, 3.0, 2.0, 1.1 and 1.0 | IIS 8 | 
-| 64bit Windows Server 2008 R21 running IIS 7.5 | Custom | .NET v4.5<br />Also supports 4.0, 3.5, 3.0, 2.0, 1.1 and 1.0 | IIS 7.5 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>IIS Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>64bit Windows Server 2012 R21 running IIS 8.5</td><td>Custom</td><td>.NET v4.5<br />Also supports 4.0, 3.5, 3.0, 2.0, 1.1 and 1.0</td><td>IIS 8.5</td></tr>
+  <tr><td>64bit Windows Server Core 2012 R21 running IIS 8.5</td><td>Custom</td><td>.NET v4.5<br />Also supports 4.0, 3.5, 3.0, 2.0, 1.1 and 1.0</td><td>IIS 8.5</td></tr>
+  <tr><td>64bit Windows Server 20121 running IIS 8</td><td>Custom</td><td>.NET v4.5<br />Also supports 4.0, 3.5, 3.0, 2.0, 1.1 and 1.0</td><td>IIS 8</td></tr>
+  <tr><td>64bit Windows Server 2008 R21 running IIS 7.5</td><td>Custom</td><td>.NET v4.5<br />Also supports 4.0, 3.5, 3.0, 2.0, 1.1 and 1.0</td><td>IIS 7.5</td></tr>
+</tbody>
+</table>
+
 
 1[Microsoft Security Bulletin Summary for May 2015](https://technet.microsoft.com/en-us/library/security/ms15-may.aspx)
 
@@ -4874,14 +4945,19 @@ The following Elastic Beanstalk platform versions for .NET were current during t
 
 
 
-|  **IIS Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Web Server** | 
-| --- |--- |--- |--- |
-| 64bit Windows Server 2012 R21 running IIS 8.5 | Custom | .NET v4.5<br />Also supports 4.0, 3.5, 3.0, 2.0, 1.1 and 1.0 | IIS 8.5 | 
-| 64bit Windows Server Core 2012 R21 running IIS 8.5 | Custom | .NET v4.5<br />Also supports 4.0, 3.5, 3.0, 2.0, 1.1 and 1.0 | IIS 8.5 | 
-| 64bit Windows Server 20121 running IIS 8 | Custom | .NET v4.5<br />Also supports 4.0, 3.5, 3.0, 2.0, 1.1 and 1.0 | IIS 8 | 
-| 64bit Windows Server 2008 R21 running IIS 7.5 | Custom | .NET v4.5<br />Also supports 4.0, 3.5, 3.0, 2.0, 1.1 and 1.0 | IIS 7.5 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>IIS Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>64bit Windows Server 2012 R21 running IIS 8.5</td><td>Custom</td><td>.NET v4.5<br />Also supports 4.0, 3.5, 3.0, 2.0, 1.1 and 1.0</td><td>IIS 8.5</td></tr>
+  <tr><td>64bit Windows Server Core 2012 R21 running IIS 8.5</td><td>Custom</td><td>.NET v4.5<br />Also supports 4.0, 3.5, 3.0, 2.0, 1.1 and 1.0</td><td>IIS 8.5</td></tr>
+  <tr><td>64bit Windows Server 20121 running IIS 8</td><td>Custom</td><td>.NET v4.5<br />Also supports 4.0, 3.5, 3.0, 2.0, 1.1 and 1.0</td><td>IIS 8</td></tr>
+  <tr><td>64bit Windows Server 2008 R21 running IIS 7.5</td><td>Custom</td><td>.NET v4.5<br />Also supports 4.0, 3.5, 3.0, 2.0, 1.1 and 1.0</td><td>IIS 7.5</td></tr>
+</tbody>
+</table>
+
 
 1[Microsoft Security Bulletin MS14-066 - Critical](https://technet.microsoft.com/library/security/ms14-066)
 
@@ -4892,11 +4968,16 @@ The following Elastic Beanstalk platform versions for .NET were current prior to
 
 
 
-|  **IIS Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Web Server** | 
-| --- |--- |--- |--- |
-| 64bit Windows Server 20121 running IIS 8 | Custom | .NET v4.5<br />Also supports 4.0, 3.5, 3.0, 2.0, 1.1 and 1.0 | IIS 8 | 
-| 64bit Windows Server 2008 R21 running IIS 7.5 | Custom | .NET v4.5<br />Also supports 4.0, 3.5, 3.0, 2.0, 1.1 and 1.0 | IIS 7.5 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>IIS Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>64bit Windows Server 20121 running IIS 8</td><td>Custom</td><td>.NET v4.5<br />Also supports 4.0, 3.5, 3.0, 2.0, 1.1 and 1.0</td><td>IIS 8</td></tr>
+  <tr><td>64bit Windows Server 2008 R21 running IIS 7.5</td><td>Custom</td><td>.NET v4.5<br />Also supports 4.0, 3.5, 3.0, 2.0, 1.1 and 1.0</td><td>IIS 7.5</td></tr>
+</tbody>
+</table>
+
 
 1[Microsoft Security Bulletin MS14-066 - Critical](https://technet.microsoft.com/library/security/ms14-066)

@@ -6,10 +6,46 @@ This page lists the current and previous versions of AWS Elastic Beanstalk's Tom
 
 See the [Supported platforms](platforms-supported.md) page for information on the latest version of each platform supported by Elastic Beanstalk. Detailed release notes are available for recent releases at [AWS Elastic Beanstalk Release Notes](https://docs.aws.amazon.com/elasticbeanstalk/latest/relnotes/). 
 
-## December 4, 2026 – present
+## December 11, 2026 – present
+<a name="platform-history-2026-12-11"></a>
+
+The following Elastic Beanstalk platform versions for Tomcat have been current since December 11, 2026:
+
+
+
+|  Platform Version and *Solution Stack Name*   |  AMI  |  Language  |  AWS X-Ray  |  Application Server  |  Proxy Server  | 
+| --- | --- | --- | --- | --- | --- | 
+|  ** Corretto 25 with Tomcat 11 AL2023 version 5.15.7** <br /> * 64bit Amazon Linux 2023 v5.15.7 running Tomcat 11 Corretto 25 *  | 2023.12.20261211 | Corretto 25.0.5.1.2 | 3.7.2 | Tomcat 11.0.30 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** Corretto 21 with Tomcat 11 AL2023 version 5.15.7** <br /> * 64bit Amazon Linux 2023 v5.15.7 running Tomcat 11 Corretto 21 *  | 2023.12.20261211 | Corretto 21.0.13.1.2 | 3.7.2 | Tomcat 11.0.30 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** Corretto 17 with Tomcat 11 AL2023 version 5.15.7** <br /> * 64bit Amazon Linux 2023 v5.15.7 running Tomcat 11 Corretto 17 *  | 2023.12.20261211 | Corretto 17.0.21.1.2 | 3.7.2 | Tomcat 11.0.30 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** Corretto 21 with Tomcat 10 AL2023 version 5.15.7** <br /> * 64bit Amazon Linux 2023 v5.15.7 running Tomcat 10 Corretto 21 *  | 2023.12.20261211 | Corretto 21.0.13.1.2 | 3.7.2 | Tomcat 10.1.63 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** Corretto 17 with Tomcat 10 AL2023 version 5.15.7** <br /> * 64bit Amazon Linux 2023 v5.15.7 running Tomcat 10 Corretto 17 *  | 2023.12.20261211 | Corretto 17.0.21.1.2 | 3.7.2 | Tomcat 10.1.63 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** Corretto 17 with Tomcat 9 AL2023 version 5.15.7** <br /> * 64bit Amazon Linux 2023 v5.15.7 running Tomcat 9 Corretto 17 *  | 2023.12.20261211 | Corretto 17.0.21.1.2 | 3.7.2 | Tomcat 9.0.124 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** Corretto 11 with Tomcat 9 AL2023 version 5.15.7** <br /> * 64bit Amazon Linux 2023 v5.15.7 running Tomcat 9 Corretto 11 *  | 2023.12.20261211 | Corretto 11.0.33.1.1 | 3.7.2 | Tomcat 9.0.124 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** Corretto 8 with Tomcat 9 AL2023 version 5.15.7** <br /> * 64bit Amazon Linux 2023 v5.15.7 running Tomcat 9 Corretto 8 *  | 2023.12.20261211 | Corretto 8.514.01.1 | 3.7.2 | Tomcat 9.0.125 | nginx 1.30.8 (default), Apache 2.4.72 | 
+
+## December 10, 2026 – December 10, 2026
+<a name="platform-history-2026-12-10"></a>
+
+The following Elastic Beanstalk platform versions for Tomcat were current between December 10, 2026 and December 10, 2026:
+
+
+
+|  Platform Version and *Solution Stack Name*   |  AMI  |  Language  |  AWS X-Ray  |  Application Server  |  Proxy Server  | 
+| --- | --- | --- | --- | --- | --- | 
+|  ** Corretto 25 with Tomcat 11 AL2023 version 5.15.6** <br /> * 64bit Amazon Linux 2023 v5.15.6 running Tomcat 11 Corretto 25 *  | 2023.12.20261209 | Corretto 25.0.5.1.2 | 3.7.2 | Tomcat 11.0.30 | nginx 1.30.8 (default), Apache 2.4.71 | 
+|  ** Corretto 21 with Tomcat 11 AL2023 version 5.15.6** <br /> * 64bit Amazon Linux 2023 v5.15.6 running Tomcat 11 Corretto 21 *  | 2023.12.20261209 | Corretto 21.0.13.1.2 | 3.7.2 | Tomcat 11.0.30 | nginx 1.30.8 (default), Apache 2.4.71 | 
+|  ** Corretto 17 with Tomcat 11 AL2023 version 5.15.6** <br /> * 64bit Amazon Linux 2023 v5.15.6 running Tomcat 11 Corretto 17 *  | 2023.12.20261209 | Corretto 17.0.21.1.2 | 3.7.2 | Tomcat 11.0.30 | nginx 1.30.8 (default), Apache 2.4.71 | 
+|  ** Corretto 21 with Tomcat 10 AL2023 version 5.15.6** <br /> * 64bit Amazon Linux 2023 v5.15.6 running Tomcat 10 Corretto 21 *  | 2023.12.20261209 | Corretto 21.0.13.1.2 | 3.7.2 | Tomcat 10.1.63 | nginx 1.30.8 (default), Apache 2.4.71 | 
+|  ** Corretto 17 with Tomcat 10 AL2023 version 5.15.6** <br /> * 64bit Amazon Linux 2023 v5.15.6 running Tomcat 10 Corretto 17 *  | 2023.12.20261209 | Corretto 17.0.21.1.2 | 3.7.2 | Tomcat 10.1.63 | nginx 1.30.8 (default), Apache 2.4.71 | 
+|  ** Corretto 17 with Tomcat 9 AL2023 version 5.15.6** <br /> * 64bit Amazon Linux 2023 v5.15.6 running Tomcat 9 Corretto 17 *  | 2023.12.20261209 | Corretto 17.0.21.1.2 | 3.7.2 | Tomcat 9.0.124 | nginx 1.30.8 (default), Apache 2.4.71 | 
+|  ** Corretto 11 with Tomcat 9 AL2023 version 5.15.6** <br /> * 64bit Amazon Linux 2023 v5.15.6 running Tomcat 9 Corretto 11 *  | 2023.12.20261209 | Corretto 11.0.33.1.1 | 3.7.2 | Tomcat 9.0.124 | nginx 1.30.8 (default), Apache 2.4.71 | 
+|  ** Corretto 8 with Tomcat 9 AL2023 version 5.15.6** <br /> * 64bit Amazon Linux 2023 v5.15.6 running Tomcat 9 Corretto 8 *  | 2023.12.20261209 | Corretto 8.514.01.1 | 3.7.2 | Tomcat 9.0.125 | nginx 1.30.8 (default), Apache 2.4.71 | 
+
+## December 4, 2026 – December 9, 2026
 <a name="platform-history-2026-12-04"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat have been current since December 4, 2026:
+The following Elastic Beanstalk platform versions for Tomcat were current between December 4, 2026 and December 9, 2026:
 
 
 
@@ -3101,67 +3137,92 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 
 
 
-|  **Java Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Application Server** | **Web Server** | 
-| --- |--- |--- |--- |--- |
-| 64bit Amazon Linux 2015.03 v1.4.1 running Tomcat 8 Java 8 | 2015.03 | Java 1.8.0\_31 | Tomcat 8.0.20 | Apache 2.2.29 | 
-| 64bit Amazon Linux 2015.03 v1.4.1 running Tomcat 7 Java 7 | 2015.03 | Java 1.7.0\_75 | Tomcat 7.0.59 | Apache 2.2.29 | 
-| 64bit Amazon Linux 2015.03 v1.4.1 running Tomcat 7 Java 6 | 2015.03 | Java 1.6.0\_34 | Tomcat 7.0.59 | Apache 2.2.29 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Java Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Application Server</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.4.1 running Tomcat 8 Java 8</td><td>2015.03</td><td>Java 1.8.0_31</td><td>Tomcat 8.0.20</td><td>Apache 2.2.29</td></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.4.1 running Tomcat 7 Java 7</td><td>2015.03</td><td>Java 1.7.0_75</td><td>Tomcat 7.0.59</td><td>Apache 2.2.29</td></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.4.1 running Tomcat 7 Java 6</td><td>2015.03</td><td>Java 1.6.0_34</td><td>Tomcat 7.0.59</td><td>Apache 2.2.29</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for Tomcat were current between April 22, 2015 and May 26, 2015:
 
 
 
-|  **Java Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Application Server** | **Web Server** | 
-| --- |--- |--- |--- |--- |
-| 64bit Amazon Linux 2015.03 v1.3.1 running Tomcat 8 Java 8 | 2015.03 | Java 1.8.0\_31 | Tomcat 8.0.20 | Apache 2.2.29 | 
-| 64bit Amazon Linux 2015.03 v1.3.1 running Tomcat 7 Java 7 | 2015.03 | Java 1.7.0\_75 | Tomcat 7.0.59 | Apache 2.2.29 | 
-| 64bit Amazon Linux 2015.03 v1.3.1 running Tomcat 7 Java 6 | 2015.03 | Java 1.6.0\_34 | Tomcat 7.0.59 | Apache 2.2.29 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Java Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Application Server</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.3.1 running Tomcat 8 Java 8</td><td>2015.03</td><td>Java 1.8.0_31</td><td>Tomcat 8.0.20</td><td>Apache 2.2.29</td></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.3.1 running Tomcat 7 Java 7</td><td>2015.03</td><td>Java 1.7.0_75</td><td>Tomcat 7.0.59</td><td>Apache 2.2.29</td></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.3.1 running Tomcat 7 Java 6</td><td>2015.03</td><td>Java 1.6.0_34</td><td>Tomcat 7.0.59</td><td>Apache 2.2.29</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for Tomcat were current between April 8, 2015 and April 21, 2015:
 
 
 
-|  **Java Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Application Server** | **Web Server** | 
-| --- |--- |--- |--- |--- |
-| 64bit Amazon Linux 2015.03 v1.3.0 running Tomcat 8 Java 8 | 2015.03 | Java 1.8.0\_31 | Tomcat 8.0.20 | Apache 2.2.29 | 
-| 64bit Amazon Linux 2015.03 v1.3.0 running Tomcat 7 Java 7 | 2015.03 | Java 1.7.0\_75 | Tomcat 7.0.59 | Apache 2.2.29 | 
-| 64bit Amazon Linux 2015.03 v1.3.0 running Tomcat 7 Java 6 | 2015.03 | Java 1.6.0\_34 | Tomcat 7.0.59 | Apache 2.2.29 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Java Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Application Server</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.3.0 running Tomcat 8 Java 8</td><td>2015.03</td><td>Java 1.8.0_31</td><td>Tomcat 8.0.20</td><td>Apache 2.2.29</td></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.3.0 running Tomcat 7 Java 7</td><td>2015.03</td><td>Java 1.7.0_75</td><td>Tomcat 7.0.59</td><td>Apache 2.2.29</td></tr>
+  <tr><td>64bit Amazon Linux 2015.03 v1.3.0 running Tomcat 7 Java 6</td><td>2015.03</td><td>Java 1.6.0_34</td><td>Tomcat 7.0.59</td><td>Apache 2.2.29</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for Tomcat were current between February 17, 2015 and April 7, 2015: 
 
 
 
-|  **Java Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Application Server** | **Web Server** | 
-| --- |--- |--- |--- |--- |
-| 64bit Amazon Linux 2014.09 v1.2.0 running Tomcat 8 Java 8 | 2014.09 | Java 1.8.0\_31 | Tomcat 8.0.15 | Apache 2.2.29 | 
-| 64bit Amazon Linux 2014.09 v1.2.0 running Tomcat 7 Java 7 | 2014.09 | Java 1.7.0.75 | Tomcat 7.0.57 | Apache 2.2.29 | 
-| 64bit Amazon Linux 2014.09 v1.2.0 running Tomcat 7 Java 6 | 2014.09 | Java 1.6.0\_33 | Tomcat 7.0.57 | Apache 2.2.29 | 
-| 32bit Amazon Linux 2014.03 v1.0.91 running Tomcat 7 Java 7 | 2014.03 | Java 1.7.0.51 | Tomcat 7.0.55 | Apache 2.2.26 | 
-| 32bit Amazon Linux 2014.03 v1.0.91 running Tomcat 7 Java 6 | 2014.03 | Java 1.6.0\_24 | Tomcat 7.0.55 | Apache 2.2.26 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Java Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Application Server</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.2.0 running Tomcat 8 Java 8</td><td>2014.09</td><td>Java 1.8.0_31</td><td>Tomcat 8.0.15</td><td>Apache 2.2.29</td></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.2.0 running Tomcat 7 Java 7</td><td>2014.09</td><td>Java 1.7.0.75</td><td>Tomcat 7.0.57</td><td>Apache 2.2.29</td></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.2.0 running Tomcat 7 Java 6</td><td>2014.09</td><td>Java 1.6.0_33</td><td>Tomcat 7.0.57</td><td>Apache 2.2.29</td></tr>
+  <tr><td>32bit Amazon Linux 2014.03 v1.0.91 running Tomcat 7 Java 7</td><td>2014.03</td><td>Java 1.7.0.51</td><td>Tomcat 7.0.55</td><td>Apache 2.2.26</td></tr>
+  <tr><td>32bit Amazon Linux 2014.03 v1.0.91 running Tomcat 7 Java 6</td><td>2014.03</td><td>Java 1.6.0_24</td><td>Tomcat 7.0.55</td><td>Apache 2.2.26</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for Tomcat were current between January 28, 2015 and February 16, 2015:
 
 
 
-|  **Java Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Application Server** | **Web Server** | 
-| --- |--- |--- |--- |--- |
-| 64bit Amazon Linux 2014.09 v1.1.01 running Tomcat 8 Java 8 | 2014.09 | Java 1.8.0\_31 | Tomcat 8 | Apache 2.2.29 | 
-| 64bit Amazon Linux 2014.09 v1.1.01 running Tomcat 7 Java 7 | 2014.09 | Java 1.7.0.51 | Tomcat 7.0.55 | Apache 2.2.26 | 
-| 64bit Amazon Linux 2014.09 v1.1.01 running Tomcat 7 Java 6 | 2014.09 | Java 1.6.0\_24 | Tomcat 7.0.55 | Apache 2.2.26 | 
-| 32bit Amazon Linux 2014.03 v1.1.01 running Tomcat 7 Java 7 | 2014.03 | Java 1.7.0.71 | Tomcat 7.0.55 | Apache 2.2.29 | 
-| 64bit Amazon Linux 2014.03 v1.1.01 running Tomcat 7 Java 7 | 2014.03 | Java 1.7.0.71 | Tomcat 7.0.55 | Apache 2.2.29 | 
-| 32bit Amazon Linux 2014.03 v1.1.01 running Tomcat 7 Java 6 | 2014.03 | Java 1.6.0\_33 | Tomcat 7.0.55 | Apache 2.2.29 | 
-| 64bit Amazon Linux 2014.03 v1.1.01 running Tomcat 7 Java 6 | 2014.03 | Java 1.6.0\_33 | Tomcat 7.0.55 | Apache 2.2.29 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Java Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Application Server</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.1.01 running Tomcat 8 Java 8</td><td>2014.09</td><td>Java 1.8.0_31</td><td>Tomcat 8</td><td>Apache 2.2.29</td></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.1.01 running Tomcat 7 Java 7</td><td>2014.09</td><td>Java 1.7.0.51</td><td>Tomcat 7.0.55</td><td>Apache 2.2.26</td></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.1.01 running Tomcat 7 Java 6</td><td>2014.09</td><td>Java 1.6.0_24</td><td>Tomcat 7.0.55</td><td>Apache 2.2.26</td></tr>
+  <tr><td>32bit Amazon Linux 2014.03 v1.1.01 running Tomcat 7 Java 7</td><td>2014.03</td><td>Java 1.7.0.71</td><td>Tomcat 7.0.55</td><td>Apache 2.2.29</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.1.01 running Tomcat 7 Java 7</td><td>2014.03</td><td>Java 1.7.0.71</td><td>Tomcat 7.0.55</td><td>Apache 2.2.29</td></tr>
+  <tr><td>32bit Amazon Linux 2014.03 v1.1.01 running Tomcat 7 Java 6</td><td>2014.03</td><td>Java 1.6.0_33</td><td>Tomcat 7.0.55</td><td>Apache 2.2.29</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.1.01 running Tomcat 7 Java 6</td><td>2014.03</td><td>Java 1.6.0_33</td><td>Tomcat 7.0.55</td><td>Apache 2.2.29</td></tr>
+</tbody>
+</table>
+
 
 1[CVE-2015-0235 Advisory (Ghost)](http://aws.amazon.com/security/security-bulletins/cve-2015-0235-advisory--ghost-/)
 
@@ -3169,32 +3230,42 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 
 
 
-|  **Java Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Application Server** | **Web Server** | 
-| --- |--- |--- |--- |--- |
-| 64bit Amazon Linux 2014.09 v1.0.0 running Tomcat 8 Java 8 | 2014.09 | Java 1.8.0\_25 | Tomcat 8 | Apache 2.2.29 | 
-| 64bit Amazon Linux 2014.09 v1.0.91 running Tomcat 7 Java 7 | 2014.09 | Java 1.7.0.51 | Tomcat 7.0.55 | Apache 2.2.26 | 
-| 64bit Amazon Linux 2014.09 v1.0.91 running Tomcat 7 Java 6 | 2014.09 | Java 1.6.0\_24 | Tomcat 7.0.55 | Apache 2.2.26 | 
-| 32bit Amazon Linux 2014.03 v1.0.91 running Tomcat 7 Java 7 | 2014.03 | Java 1.7.0.51 | Tomcat 7.0.55 | Apache 2.2.26 | 
-| 64bit Amazon Linux 2014.03 v1.0.91 running Tomcat 7 Java 7 | 2014.03 | Java 1.7.0.51 | Tomcat 7.0.55 | Apache 2.2.26 | 
-| 32bit Amazon Linux 2014.03 v1.0.91 running Tomcat 7 Java 6 | 2014.03 | Java 1.6.0\_24 | Tomcat 7.0.55 | Apache 2.2.26 | 
-| 64bit Amazon Linux 2014.03 v1.0.91 running Tomcat 7 Java 6 | 2014.03 | Java 1.6.0\_24 | Tomcat 7.0.55 | Apache 2.2.26 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Java Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Application Server</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.0.0 running Tomcat 8 Java 8</td><td>2014.09</td><td>Java 1.8.0_25</td><td>Tomcat 8</td><td>Apache 2.2.29</td></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.0.91 running Tomcat 7 Java 7</td><td>2014.09</td><td>Java 1.7.0.51</td><td>Tomcat 7.0.55</td><td>Apache 2.2.26</td></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.0.91 running Tomcat 7 Java 6</td><td>2014.09</td><td>Java 1.6.0_24</td><td>Tomcat 7.0.55</td><td>Apache 2.2.26</td></tr>
+  <tr><td>32bit Amazon Linux 2014.03 v1.0.91 running Tomcat 7 Java 7</td><td>2014.03</td><td>Java 1.7.0.51</td><td>Tomcat 7.0.55</td><td>Apache 2.2.26</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.91 running Tomcat 7 Java 7</td><td>2014.03</td><td>Java 1.7.0.51</td><td>Tomcat 7.0.55</td><td>Apache 2.2.26</td></tr>
+  <tr><td>32bit Amazon Linux 2014.03 v1.0.91 running Tomcat 7 Java 6</td><td>2014.03</td><td>Java 1.6.0_24</td><td>Tomcat 7.0.55</td><td>Apache 2.2.26</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.91 running Tomcat 7 Java 6</td><td>2014.03</td><td>Java 1.6.0_24</td><td>Tomcat 7.0.55</td><td>Apache 2.2.26</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for Tomcat were current between October 16, 2014 and November 5, 2014:
 
 
 
-|  **Java Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Application Server** | **Web Server** | 
-| --- |--- |--- |--- |--- |
-| 64bit Amazon Linux 2014.09 v1.0.91 running Tomcat 7 Java 7 | 2014.09 | Java 1.7.0.51 | Tomcat 7.0.55 | Apache 2.2.26 | 
-| 64bit Amazon Linux 2014.09 v1.0.91 running Tomcat 7 Java 6 | 2014.09 | Java 1.6.0\_24 | Tomcat 7.0.55 | Apache 2.2.26 | 
-| 32bit Amazon Linux 2014.03 v1.0.91 running Tomcat 7 Java 7 | 2014.03 | Java 1.7.0.51 | Tomcat 7.0.55 | Apache 2.2.26 | 
-| 64bit Amazon Linux 2014.03 v1.0.91 running Tomcat 7 Java 7 | 2014.03 | Java 1.7.0.51 | Tomcat 7.0.55 | Apache 2.2.26 | 
-| 32bit Amazon Linux 2014.03 v1.0.91 running Tomcat 7 Java 6 | 2014.03 | Java 1.6.0\_24 | Tomcat 7.0.55 | Apache 2.2.26 | 
-| 64bit Amazon Linux 2014.03 v1.0.91 running Tomcat 7 Java 6 | 2014.03 | Java 1.6.0\_24 | Tomcat 7.0.55 | Apache 2.2.26 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Java Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Application Server</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.0.91 running Tomcat 7 Java 7</td><td>2014.09</td><td>Java 1.7.0.51</td><td>Tomcat 7.0.55</td><td>Apache 2.2.26</td></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.0.91 running Tomcat 7 Java 6</td><td>2014.09</td><td>Java 1.6.0_24</td><td>Tomcat 7.0.55</td><td>Apache 2.2.26</td></tr>
+  <tr><td>32bit Amazon Linux 2014.03 v1.0.91 running Tomcat 7 Java 7</td><td>2014.03</td><td>Java 1.7.0.51</td><td>Tomcat 7.0.55</td><td>Apache 2.2.26</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.91 running Tomcat 7 Java 7</td><td>2014.03</td><td>Java 1.7.0.51</td><td>Tomcat 7.0.55</td><td>Apache 2.2.26</td></tr>
+  <tr><td>32bit Amazon Linux 2014.03 v1.0.91 running Tomcat 7 Java 6</td><td>2014.03</td><td>Java 1.6.0_24</td><td>Tomcat 7.0.55</td><td>Apache 2.2.26</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.91 running Tomcat 7 Java 6</td><td>2014.03</td><td>Java 1.6.0_24</td><td>Tomcat 7.0.55</td><td>Apache 2.2.26</td></tr>
+</tbody>
+</table>
+
 
 1[CVE-2014-3566 Advisory](https://aws.amazon.com/security/security-bulletins/CVE-2014-3566-advisory/)
 
@@ -3202,27 +3273,37 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 
 
 
-|  **Java Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Application Server** | **Web Server** | 
-| --- |--- |--- |--- |--- |
-| 32bit Amazon Linux 2014.09 v1.0.8 running Tomcat 7 Java 7 | 2014.09 | Java 1.7.0.51 | Tomcat 7.0.47 | Apache 2.2.26 | 
-| 64bit Amazon Linux 2014.09 v1.0.8 running Tomcat 7 Java 7 | 2014.09 | Java 1.7.0.51 | Tomcat 7.0.47 | Apache 2.2.26 | 
-| 32bit Amazon Linux 2014.09 v1.0.8 running Tomcat 7 Java 6 | 2014.09 | Java 1.6.0\_24 | Tomcat 7.0.47 | Apache 2.2.26 | 
-| 64bit Amazon Linux 2014.09 v1.0.8 running Tomcat 7 Java 6 | 2014.09 | Java 1.6.0\_24 | Tomcat 7.0.47 | Apache 2.2.26 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Java Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Application Server</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>32bit Amazon Linux 2014.09 v1.0.8 running Tomcat 7 Java 7</td><td>2014.09</td><td>Java 1.7.0.51</td><td>Tomcat 7.0.47</td><td>Apache 2.2.26</td></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.0.8 running Tomcat 7 Java 7</td><td>2014.09</td><td>Java 1.7.0.51</td><td>Tomcat 7.0.47</td><td>Apache 2.2.26</td></tr>
+  <tr><td>32bit Amazon Linux 2014.09 v1.0.8 running Tomcat 7 Java 6</td><td>2014.09</td><td>Java 1.6.0_24</td><td>Tomcat 7.0.47</td><td>Apache 2.2.26</td></tr>
+  <tr><td>64bit Amazon Linux 2014.09 v1.0.8 running Tomcat 7 Java 6</td><td>2014.09</td><td>Java 1.6.0_24</td><td>Tomcat 7.0.47</td><td>Apache 2.2.26</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for Tomcat were current between September 24, 2014 and October 8, 2014:
 
 
 
-|  **Java Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Application Server** | **Web Server** | 
-| --- |--- |--- |--- |--- |
-| 32bit Amazon Linux 2014.03 v1.0.71 running Tomcat 7 Java 7 | 2014.03 | Java 1.7.0.51 | Tomcat 7.0.47 | Apache 2.2.26 | 
-| 64bit Amazon Linux 2014.03 v1.0.71 running Tomcat 7 Java 7 | 2014.03 | Java 1.7.0.51 | Tomcat 7.0.47 | Apache 2.2.26 | 
-| 32bit Amazon Linux 2014.03 v1.0.71 running Tomcat 7 Java 6 | 2014.03 | Java 1.6.0\_24 | Tomcat 7.0.47 | Apache 2.2.26 | 
-| 64bit Amazon Linux 2014.03 v1.0.71 running Tomcat 7 Java 6 | 2014.03 | Java 1.6.0\_24 | Tomcat 7.0.47 | Apache 2.2.26 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Java Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Application Server</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>32bit Amazon Linux 2014.03 v1.0.71 running Tomcat 7 Java 7</td><td>2014.03</td><td>Java 1.7.0.51</td><td>Tomcat 7.0.47</td><td>Apache 2.2.26</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.71 running Tomcat 7 Java 7</td><td>2014.03</td><td>Java 1.7.0.51</td><td>Tomcat 7.0.47</td><td>Apache 2.2.26</td></tr>
+  <tr><td>32bit Amazon Linux 2014.03 v1.0.71 running Tomcat 7 Java 6</td><td>2014.03</td><td>Java 1.6.0_24</td><td>Tomcat 7.0.47</td><td>Apache 2.2.26</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.71 running Tomcat 7 Java 6</td><td>2014.03</td><td>Java 1.6.0_24</td><td>Tomcat 7.0.47</td><td>Apache 2.2.26</td></tr>
+</tbody>
+</table>
+
 
 1 [CVE-2014-6271 Advisory](http://aws.amazon.com/security/security-bulletins/CVE_2014_6271_advisory/) and [ALAS-2014-419](https://alas.aws.amazon.com/ALAS-2014-419.html)
 
@@ -3230,25 +3311,35 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 
 
 
-|  **Java Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Application Server** | **Web Server** | 
-| --- |--- |--- |--- |--- |
-| 64bit Amazon Linux 2014.03 v1.0.4 running Tomcat 7 Java 7 | 2014.03 | Java 1.7.0.51 | Tomcat 7.0.47 | Apache 2.2.26 | 
-| 64bit Amazon Linux 2014.03 v1.0.4 running Tomcat 7 Java 6 | 2014.03 | Java 1.6.0\_24 | Tomcat 7.0.47 | Apache 2.2.26 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Java Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Application Server</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.4 running Tomcat 7 Java 7</td><td>2014.03</td><td>Java 1.7.0.51</td><td>Tomcat 7.0.47</td><td>Apache 2.2.26</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.4 running Tomcat 7 Java 6</td><td>2014.03</td><td>Java 1.6.0_24</td><td>Tomcat 7.0.47</td><td>Apache 2.2.26</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for Tomcat were current between June 5, 2014 and June 29, 2014:
 
 
 
-|  **Java Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Application Server** | **Web Server** | 
-| --- |--- |--- |--- |--- |
-| 32bit Amazon Linux 2014.03 v1.0.31 running Tomcat 7 Java 7 | 2014.03 | Java 1.7.0.51 | Tomcat 7.0.47 | Apache 2.2.26 | 
-| 64bit Amazon Linux 2014.03 v1.0.31 running Tomcat 7 Java 7 | 2014.03 | Java 1.7.0.51 | Tomcat 7.0.47 | Apache 2.2.26 | 
-| 32bit Amazon Linux 2014.03 v1.0.31 running Tomcat 7 Java 6 | 2014.03 | Java 1.6.0\_24 | Tomcat 7.0.47 | Apache 2.2.26 | 
-| 64bit Amazon Linux 2014.03 v1.0.31 running Tomcat 7 Java 6 | 2014.03 | Java 1.6.0\_24 | Tomcat 7.0.47 | Apache 2.2.26 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Java Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Application Server</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>32bit Amazon Linux 2014.03 v1.0.31 running Tomcat 7 Java 7</td><td>2014.03</td><td>Java 1.7.0.51</td><td>Tomcat 7.0.47</td><td>Apache 2.2.26</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.31 running Tomcat 7 Java 7</td><td>2014.03</td><td>Java 1.7.0.51</td><td>Tomcat 7.0.47</td><td>Apache 2.2.26</td></tr>
+  <tr><td>32bit Amazon Linux 2014.03 v1.0.31 running Tomcat 7 Java 6</td><td>2014.03</td><td>Java 1.6.0_24</td><td>Tomcat 7.0.47</td><td>Apache 2.2.26</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.31 running Tomcat 7 Java 6</td><td>2014.03</td><td>Java 1.6.0_24</td><td>Tomcat 7.0.47</td><td>Apache 2.2.26</td></tr>
+</tbody>
+</table>
+
 
 1 [OpenSSL Security Advisory](http://aws.amazon.com/security/security-bulletins/openssl-security-advisory/)
 
@@ -3256,33 +3347,43 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 
 
 
-|  **Java Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Application Server** | **Web Server** | 
-| --- |--- |--- |--- |--- |
-| 32bit Amazon Linux 2014.03 v1.0.2 running Tomcat 7 Java 7 | 2014.03 | Java 1.7.0.51 | Tomcat 7.0.47 | Apache 2.2.26 | 
-| 64bit Amazon Linux 2014.03 v1.0.2 running Tomcat 7 Java 7 | 2014.03 | Java 1.7.0.51 | Tomcat 7.0.47 | Apache 2.2.26 | 
-| 32bit Amazon Linux 2014.03 v1.0.2 running Tomcat 7 Java 6 | 2014.03 | Java 1.6.0\_24 | Tomcat 7.0.47 | Apache 2.2.26 | 
-| 64bit Amazon Linux 2014.03 v1.0.2 running Tomcat 7 Java 6 | 2014.03 | Java 1.6.0\_24 | Tomcat 7.0.47 | Apache 2.2.26 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Java Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Application Server</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>32bit Amazon Linux 2014.03 v1.0.2 running Tomcat 7 Java 7</td><td>2014.03</td><td>Java 1.7.0.51</td><td>Tomcat 7.0.47</td><td>Apache 2.2.26</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.2 running Tomcat 7 Java 7</td><td>2014.03</td><td>Java 1.7.0.51</td><td>Tomcat 7.0.47</td><td>Apache 2.2.26</td></tr>
+  <tr><td>32bit Amazon Linux 2014.03 v1.0.2 running Tomcat 7 Java 6</td><td>2014.03</td><td>Java 1.6.0_24</td><td>Tomcat 7.0.47</td><td>Apache 2.2.26</td></tr>
+  <tr><td>64bit Amazon Linux 2014.03 v1.0.2 running Tomcat 7 Java 6</td><td>2014.03</td><td>Java 1.6.0_24</td><td>Tomcat 7.0.47</td><td>Apache 2.2.26</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for Tomcat were current between April 7, 2014 and May 4, 2014:
 
 
 
-|  **Java Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Application Server** | **Web Server** | 
-| --- |--- |--- |--- |--- |
-| 32bit Amazon Linux 2014.02 v1.0.11 running Tomcat 7 Java 7 | 2013.09 | Java 1.7.0.51 | Tomcat 7.0.47 | Apache 2.2.26 | 
-| 64bit Amazon Linux 2014.02 v1.0.11 running Tomcat 7 Java 7 | 2013.09 | Java 1.7.0.51 | Tomcat 7.0.47 | Apache 2.2.26 | 
-| 32bit Amazon Linux 2014.02 v1.0.11 running Tomcat 7 Java 6 | 2013.09 | Java 1.6.0\_24 | Tomcat 7.0.47 | Apache 2.2.26 | 
-| 64bit Amazon Linux 2014.02 v1.0.11 running Tomcat 7 Java 6 | 2013.09 | Java 1.6.0\_24 | Tomcat 7.0.47 | Apache 2.2.26 | 
-| 32bit Amazon Linux 2013.09 v1.0.11 running Tomcat 7 Java 7 | 2013.09 | Java 1.7.0\_25 | Tomcat 7.0.47 | Apache 2.2.26 | 
-| 64bit Amazon Linux 2013.09 v1.0.11 running Tomcat 7 Java 7 | 2013.09 | Java 1.7.0\_25 | Tomcat 7.0.47 | Apache 2.2.26 | 
-| 32bit Amazon Linux 2013.09 v1.0.11 running Tomcat 7 Java 6 | 2013.09 | Java 1.6.0\_62 | Tomcat 7.0.47 | Apache 2.2.26 | 
-| 64bit Amazon Linux 2013.09 v1.0.11 running Tomcat 7 Java 6 | 2013.09 | Java 1.6.0\_62 | Tomcat 7.0.47 | Apache 2.2.26 | 
-| 32bit Amazon Linux running Tomcat 6 | 2012.09 | Java 1.6.0\_24 | Tomcat 6.0.35 | Apache 2.2.22 | 
-| 64bit Amazon Linux running Tomcat 6 | 2012.09 | Java 1.6.0\_24 | Tomcat 6.0.35 | Apache 2.2.22 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Java Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Application Server</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>32bit Amazon Linux 2014.02 v1.0.11 running Tomcat 7 Java 7</td><td>2013.09</td><td>Java 1.7.0.51</td><td>Tomcat 7.0.47</td><td>Apache 2.2.26</td></tr>
+  <tr><td>64bit Amazon Linux 2014.02 v1.0.11 running Tomcat 7 Java 7</td><td>2013.09</td><td>Java 1.7.0.51</td><td>Tomcat 7.0.47</td><td>Apache 2.2.26</td></tr>
+  <tr><td>32bit Amazon Linux 2014.02 v1.0.11 running Tomcat 7 Java 6</td><td>2013.09</td><td>Java 1.6.0_24</td><td>Tomcat 7.0.47</td><td>Apache 2.2.26</td></tr>
+  <tr><td>64bit Amazon Linux 2014.02 v1.0.11 running Tomcat 7 Java 6</td><td>2013.09</td><td>Java 1.6.0_24</td><td>Tomcat 7.0.47</td><td>Apache 2.2.26</td></tr>
+  <tr><td>32bit Amazon Linux 2013.09 v1.0.11 running Tomcat 7 Java 7</td><td>2013.09</td><td>Java 1.7.0_25</td><td>Tomcat 7.0.47</td><td>Apache 2.2.26</td></tr>
+  <tr><td>64bit Amazon Linux 2013.09 v1.0.11 running Tomcat 7 Java 7</td><td>2013.09</td><td>Java 1.7.0_25</td><td>Tomcat 7.0.47</td><td>Apache 2.2.26</td></tr>
+  <tr><td>32bit Amazon Linux 2013.09 v1.0.11 running Tomcat 7 Java 6</td><td>2013.09</td><td>Java 1.6.0_62</td><td>Tomcat 7.0.47</td><td>Apache 2.2.26</td></tr>
+  <tr><td>64bit Amazon Linux 2013.09 v1.0.11 running Tomcat 7 Java 6</td><td>2013.09</td><td>Java 1.6.0_62</td><td>Tomcat 7.0.47</td><td>Apache 2.2.26</td></tr>
+  <tr><td>32bit Amazon Linux running Tomcat 6</td><td>2012.09</td><td>Java 1.6.0_24</td><td>Tomcat 6.0.35</td><td>Apache 2.2.22</td></tr>
+  <tr><td>64bit Amazon Linux running Tomcat 6</td><td>2012.09</td><td>Java 1.6.0_24</td><td>Tomcat 6.0.35</td><td>Apache 2.2.22</td></tr>
+</tbody>
+</table>
+
 
 1 [openssl-1.0.1e-4.58.amzn1](https://forums.aws.amazon.com/message.jspa?messageID=535563#535563)
 
@@ -3290,43 +3391,57 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 
 
 
-|  **Java Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Application Server** | **Web Server** | 
-| --- |--- |--- |--- |--- |
-| 32bit Amazon Linux 2014.02 running Tomcat 7 Java 7 | 2013.09 | Java 1.7.0.51 | Tomcat 7.0.47 | Apache 2.2.26 | 
-| 64bit Amazon Linux 2014.02 running Tomcat 7 Java 7 | 2013.09 | Java 1.7.0.51 | Tomcat 7.0.47 | Apache 2.2.26 | 
-| 32bit Amazon Linux 2014.02 running Tomcat 7 Java 6 | 2013.09 | Java 1.6.0\_24 | Tomcat 7.0.47 | Apache 2.2.26 | 
-| 64bit Amazon Linux 2014.02 running Tomcat 7 Java 6 | 2013.09 | Java 1.6.0\_24 | Tomcat 7.0.47 | Apache 2.2.26 | 
-| 32bit Amazon Linux 2013.09 running Tomcat 7 Java 7 | 2013.09 | Java 1.7.0\_25 | Tomcat 7.0.47 | Apache 2.2.26 | 
-| 64bit Amazon Linux 2013.09 running Tomcat 7 Java 7 | 2013.09 | Java 1.7.0\_25 | Tomcat 7.0.47 | Apache 2.2.26 | 
-| 32bit Amazon Linux 2013.09 running Tomcat 7 Java 6 | 2013.09 | Java 1.6.0\_62 | Tomcat 7.0.47 | Apache 2.2.26 | 
-| 64bit Amazon Linux 2013.09 running Tomcat 7 Java 6 | 2013.09 | Java 1.6.0\_62 | Tomcat 7.0.47 | Apache 2.2.26 | 
-| 32bit Amazon Linux running Tomcat 6 | 2012.09 | Java 1.6.0\_24 | Tomcat 6.0.35 | Apache 2.2.22 | 
-| 64bit Amazon Linux running Tomcat 6 | 2012.09 | Java 1.6.0\_24 | Tomcat 6.0.35 | Apache 2.2.22 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Java Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Application Server</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>32bit Amazon Linux 2014.02 running Tomcat 7 Java 7</td><td>2013.09</td><td>Java 1.7.0.51</td><td>Tomcat 7.0.47</td><td>Apache 2.2.26</td></tr>
+  <tr><td>64bit Amazon Linux 2014.02 running Tomcat 7 Java 7</td><td>2013.09</td><td>Java 1.7.0.51</td><td>Tomcat 7.0.47</td><td>Apache 2.2.26</td></tr>
+  <tr><td>32bit Amazon Linux 2014.02 running Tomcat 7 Java 6</td><td>2013.09</td><td>Java 1.6.0_24</td><td>Tomcat 7.0.47</td><td>Apache 2.2.26</td></tr>
+  <tr><td>64bit Amazon Linux 2014.02 running Tomcat 7 Java 6</td><td>2013.09</td><td>Java 1.6.0_24</td><td>Tomcat 7.0.47</td><td>Apache 2.2.26</td></tr>
+  <tr><td>32bit Amazon Linux 2013.09 running Tomcat 7 Java 7</td><td>2013.09</td><td>Java 1.7.0_25</td><td>Tomcat 7.0.47</td><td>Apache 2.2.26</td></tr>
+  <tr><td>64bit Amazon Linux 2013.09 running Tomcat 7 Java 7</td><td>2013.09</td><td>Java 1.7.0_25</td><td>Tomcat 7.0.47</td><td>Apache 2.2.26</td></tr>
+  <tr><td>32bit Amazon Linux 2013.09 running Tomcat 7 Java 6</td><td>2013.09</td><td>Java 1.6.0_62</td><td>Tomcat 7.0.47</td><td>Apache 2.2.26</td></tr>
+  <tr><td>64bit Amazon Linux 2013.09 running Tomcat 7 Java 6</td><td>2013.09</td><td>Java 1.6.0_62</td><td>Tomcat 7.0.47</td><td>Apache 2.2.26</td></tr>
+  <tr><td>32bit Amazon Linux running Tomcat 6</td><td>2012.09</td><td>Java 1.6.0_24</td><td>Tomcat 6.0.35</td><td>Apache 2.2.22</td></tr>
+  <tr><td>64bit Amazon Linux running Tomcat 6</td><td>2012.09</td><td>Java 1.6.0_24</td><td>Tomcat 6.0.35</td><td>Apache 2.2.22</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for Tomcat were current between November 7, 2013 and March 17, 2014:
 
 
 
-|  **Java Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Application Server** | **Web Server** | 
-| --- |--- |--- |--- |--- |
-| 32bit Amazon Linux 2013.09 running Tomcat 7 Java 7 | 2013.09 | Java 1.7.0\_25 | Tomcat 7.0.47 | Apache 2.2.26 | 
-| 64bit Amazon Linux 2013.09 running Tomcat 7 Java 7 | 2013.09 | Java 1.7.0\_25 | Tomcat 7.0.47 | Apache 2.2.26 | 
-| 32bit Amazon Linux 2013.09 running Tomcat 7 Java 6 | 2013.09 | Java 1.6.0\_62 | Tomcat 7.0.47 | Apache 2.2.26 | 
-| 64bit Amazon Linux 2013.09 running Tomcat 7 Java 6 | 2013.09 | Java 1.6.0\_62 | Tomcat 7.0.47 | Apache 2.2.26 | 
-| 32bit Amazon Linux running Tomcat 6 | 2012.09 | Java 1.6.0\_24 | Tomcat 6.0.35 | Apache 2.2.22 | 
-| 64bit Amazon Linux running Tomcat 6 | 2012.09 | Java 1.6.0\_24 | Tomcat 6.0.35 | Apache 2.2.22 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Java Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Application Server</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>32bit Amazon Linux 2013.09 running Tomcat 7 Java 7</td><td>2013.09</td><td>Java 1.7.0_25</td><td>Tomcat 7.0.47</td><td>Apache 2.2.26</td></tr>
+  <tr><td>64bit Amazon Linux 2013.09 running Tomcat 7 Java 7</td><td>2013.09</td><td>Java 1.7.0_25</td><td>Tomcat 7.0.47</td><td>Apache 2.2.26</td></tr>
+  <tr><td>32bit Amazon Linux 2013.09 running Tomcat 7 Java 6</td><td>2013.09</td><td>Java 1.6.0_62</td><td>Tomcat 7.0.47</td><td>Apache 2.2.26</td></tr>
+  <tr><td>64bit Amazon Linux 2013.09 running Tomcat 7 Java 6</td><td>2013.09</td><td>Java 1.6.0_62</td><td>Tomcat 7.0.47</td><td>Apache 2.2.26</td></tr>
+  <tr><td>32bit Amazon Linux running Tomcat 6</td><td>2012.09</td><td>Java 1.6.0_24</td><td>Tomcat 6.0.35</td><td>Apache 2.2.22</td></tr>
+  <tr><td>64bit Amazon Linux running Tomcat 6</td><td>2012.09</td><td>Java 1.6.0_24</td><td>Tomcat 6.0.35</td><td>Apache 2.2.22</td></tr>
+</tbody>
+</table>
+
 
 The following Elastic Beanstalk platform versions for Tomcat were current prior to November 6, 2013:
 
 
 
-|  **Java Configurations**  | 
-| --- |
-| **Name** | **AMI** | **Language** | **Application Server** | **Web Server** | 
-| --- |--- |--- |--- |--- |
-| 32bit Amazon Linux running Tomcat 7 | 2012.09 | Java 1.6.0\_24 | Tomcat 7.0.27 | Apache 2.2.22 | 
-| 64bit Amazon Linux running Tomcat 7 | 2012.09 | Java 1.6.0\_24 | Tomcat 7.0.27 | Apache 2.2.22 | 
+<table>
+<thead>
+  <tr><th colspan="5"><b>Java Configurations</b></th></tr>
+</thead>
+<tbody>
+  <tr><th><b>Name</b></th><th><b>AMI</b></th><th><b>Language</b></th><th><b>Application Server</b></th><th><b>Web Server</b></th></tr>
+  <tr><td>32bit Amazon Linux running Tomcat 7</td><td>2012.09</td><td>Java 1.6.0_24</td><td>Tomcat 7.0.27</td><td>Apache 2.2.22</td></tr>
+  <tr><td>64bit Amazon Linux running Tomcat 7</td><td>2012.09</td><td>Java 1.6.0_24</td><td>Tomcat 7.0.27</td><td>Apache 2.2.22</td></tr>
+</tbody>
+</table>
