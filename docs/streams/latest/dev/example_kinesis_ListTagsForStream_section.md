@@ -99,6 +99,52 @@ For more information, see [Tagging Your Streams](https://docs.aws.amazon.com/str
 +  For API details, see [ListTagsForStream](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/kinesis/list-tags-for-stream.html) in *AWS CLI Command Reference*. 
 
 ------
+#### [ Java ]
+
+**SDK for Java 2.x**  
+ There's more on GitHub. Find the complete example and learn how to set up and run in the [AWS Code Examples Repository](https://github.com/awsdocs/aws-doc-sdk-examples/tree/main/javav2/example_code/kinesis#code-examples). 
+
+```java
+    /**
+     * Lists all tags on a stream. ListTagsForStream has no paginator, so this
+     * method requests the next page while {@code hasMoreTags} is true.
+     *
+     * @param streamName the name of the stream
+     * @return a {@link CompletableFuture} that contains the list of {@link Tag} objects
+     */
+    public CompletableFuture<List<Tag>> listTagsForStreamAsync(String streamName) {
+        return listTagsPage(streamName, null, new ArrayList<>());
+    }
+
+    private CompletableFuture<List<Tag>> listTagsPage(String streamName, String exclusiveStartTagKey,
+                                                      List<Tag> tags) {
+        ListTagsForStreamRequest request = ListTagsForStreamRequest.builder()
+            .streamName(streamName)
+            .exclusiveStartTagKey(exclusiveStartTagKey)
+            .build();
+
+        return getAsyncClient().listTagsForStream(request)
+            .exceptionally(exception -> {
+                Throwable cause = unwrap(exception);
+                if (cause instanceof ResourceNotFoundException) {
+                    throw new CompletionException(
+                        "Stream '" + streamName + "' was not found when listing tags.", cause);
+                }
+                throw new CompletionException("Failed to list tags: " + cause.getMessage(), cause);
+            })
+            .thenCompose(response -> {
+                tags.addAll(response.tags());
+                if (Boolean.TRUE.equals(response.hasMoreTags()) && !response.tags().isEmpty()) {
+                    String lastKey = response.tags().get(response.tags().size() - 1).key();
+                    return listTagsPage(streamName, lastKey, tags);
+                }
+                return CompletableFuture.completedFuture(tags);
+            });
+    }
+```
++  For API details, see [ListTagsForStream](https://docs.aws.amazon.com/goto/SdkForJavaV2/kinesis-2013-12-02/ListTagsForStream) in *AWS SDK for Java 2.x API Reference*. 
+
+------
 #### [ Python ]
 
 **SDK for Python (Boto3)**  

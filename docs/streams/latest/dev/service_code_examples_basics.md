@@ -5,7 +5,7 @@
 The following code examples show how to use the basics of Amazon Kinesis with AWS SDKs. 
 
 **Contents**
-+ [Hello](example_kinesis_Hello_section.md)
++ [Hello Kinesis](example_kinesis_Hello_section.md)
 + [Learn the basics](example_kinesis_Scenario_GettingStarted_section.md)
 + [Actions](service_code_examples_actions.md)
   + [`AddTagsToStream`](example_kinesis_AddTagsToStream_section.md)

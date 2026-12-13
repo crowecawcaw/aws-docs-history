@@ -41,7 +41,7 @@ The following section describes limits for the KDS control plane APIs. KDS contr
 | API | API call limit | Per Account/Stream  | Description | 
 | --- | --- | --- | --- | 
 | AddTagsToStream | 5 transactions per second (TPS) | Per Account | 50 tags per data stream | 
-| CreateStream | 5 TPS | Per Account | There is no upper quota on the number of streams you can have in an account. You receive a `LimitExceededException` when making a `CreateStream` request when you try to do one of the following: + Have more than five streams in the `CREATING` state at any point in time.<br />+ Create more shards than are authorized for your account. | 
+| CreateStream | 5 TPS | Per Account | There is no upper quota on the number of streams you can have in an account. You receive a `LimitExceededException` when making a `CreateStream` request when you try to do one of the following: <br />+ Have more than five streams in the `CREATING` state at any point in time.<br />+ Create more shards than are authorized for your account. | 
 | DecreaseStreamRetentionPeriod | 5 TPS | Per Stream | The minimum value of a data stream's retention period is 24 hours.  | 
 | DeleteResourcePolicy | 5 TPS | Per Account | If you require an increase of this limit, raise a [Support ticket](https://support.console.aws.amazon.com/support/home#/case/create?issueType=service-limit-increase). | 
 | DeleteStream | 5 TPS | Per Account |  | 

@@ -31,6 +31,43 @@ For more information, see [Developing Consumers Using the Kinesis Data Streams A
 +  For API details, see [GetShardIterator](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/kinesis/get-shard-iterator.html) in *AWS CLI Command Reference*. 
 
 ------
+#### [ Java ]
+
+**SDK for Java 2.x**  
+ There's more on GitHub. Find the complete example and learn how to set up and run in the [AWS Code Examples Repository](https://github.com/awsdocs/aws-doc-sdk-examples/tree/main/javav2/example_code/kinesis#code-examples). 
+
+```java
+    /**
+     * Gets a shard iterator for reading records from a shard.
+     *
+     * @param streamName        the name of the stream
+     * @param shardId           the ID of the shard
+     * @param shardIteratorType where in the shard to start reading
+     * @return a {@link CompletableFuture} that contains the shard iterator
+     */
+    public CompletableFuture<String> getShardIteratorAsync(String streamName, String shardId,
+                                                           ShardIteratorType shardIteratorType) {
+        GetShardIteratorRequest request = GetShardIteratorRequest.builder()
+            .streamName(streamName)
+            .shardId(shardId)
+            .shardIteratorType(shardIteratorType)
+            .build();
+
+        return getAsyncClient().getShardIterator(request)
+            .exceptionally(exception -> {
+                Throwable cause = unwrap(exception);
+                if (cause instanceof ResourceNotFoundException) {
+                    throw new CompletionException(
+                        "Stream or shard '" + shardId + "' was not found. Verify the shard ID.", cause);
+                }
+                throw new CompletionException("Failed to get shard iterator: " + cause.getMessage(), cause);
+            })
+            .thenApply(GetShardIteratorResponse::shardIterator);
+    }
+```
++  For API details, see [GetShardIterator](https://docs.aws.amazon.com/goto/SdkForJavaV2/kinesis-2013-12-02/GetShardIterator) in *AWS SDK for Java 2.x API Reference*. 
+
+------
 #### [ PowerShell ]
 
 **Tools for PowerShell V4**  

@@ -12,7 +12,7 @@ For a complete list of AWS SDK developer guides and code examples, see [Using th
 
 **Contents**
 + [Basics](service_code_examples_basics.md)
-  + [Hello](example_kinesis_Hello_section.md)
+  + [Hello Kinesis](example_kinesis_Hello_section.md)
   + [Learn the basics](example_kinesis_Scenario_GettingStarted_section.md)
   + [Actions](service_code_examples_actions.md)
     + [`AddTagsToStream`](example_kinesis_AddTagsToStream_section.md)

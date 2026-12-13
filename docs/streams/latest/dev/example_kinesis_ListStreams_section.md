@@ -70,6 +70,43 @@ For more information, see [Listing Streams](https://docs.aws.amazon.com/streams/
 +  For API details, see [ListStreams](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/kinesis/list-streams.html) in *AWS CLI Command Reference*. 
 
 ------
+#### [ Java ]
+
+**SDK for Java 2.x**  
+ There's more on GitHub. Find the complete example and learn how to set up and run in the [AWS Code Examples Repository](https://github.com/awsdocs/aws-doc-sdk-examples/tree/main/javav2/example_code/kinesis#code-examples). 
+
+```java
+    /**
+     * Lists all streams in the account and Region by using the async paginator.
+     *
+     * @return a {@link CompletableFuture} that contains the list of {@link StreamSummary} objects
+     */
+    public CompletableFuture<List<StreamSummary>> listStreamsAsync() {
+        ListStreamsRequest request = ListStreamsRequest.builder()
+            .limit(100)
+            .build();
+
+        // The subscriber callback runs on SDK threads, so collect into a thread-safe list.
+        List<StreamSummary> streams = Collections.synchronizedList(new ArrayList<>());
+        return getAsyncClient().listStreamsPaginator(request)
+            .streamSummaries()
+            .subscribe(streams::add)
+            .handle((ignored, exception) -> {
+                if (exception != null) {
+                    Throwable cause = unwrap(exception);
+                    if (cause instanceof LimitExceededException) {
+                        throw new CompletionException(
+                            "The request rate is too high. Wait briefly and then retry.", cause);
+                    }
+                    throw new CompletionException("Failed to list streams: " + cause.getMessage(), cause);
+                }
+                return streams;
+            });
+    }
+```
++  For API details, see [ListStreams](https://docs.aws.amazon.com/goto/SdkForJavaV2/kinesis-2013-12-02/ListStreams) in *AWS SDK for Java 2.x API Reference*. 
+
+------
 #### [ Python ]
 
 **SDK for Python (Boto3)**  

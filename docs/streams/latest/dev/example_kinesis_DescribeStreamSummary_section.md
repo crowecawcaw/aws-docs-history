@@ -43,6 +43,38 @@ For more information, see [Creating and Managing Streams](https://docs.aws.amazo
 +  For API details, see [DescribeStreamSummary](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/kinesis/describe-stream-summary.html) in *AWS CLI Command Reference*. 
 
 ------
+#### [ Java ]
+
+**SDK for Java 2.x**  
+ There's more on GitHub. Find the complete example and learn how to set up and run in the [AWS Code Examples Repository](https://github.com/awsdocs/aws-doc-sdk-examples/tree/main/javav2/example_code/kinesis#code-examples). 
+
+```java
+    /**
+     * Gets a summary description of a stream without listing its shards.
+     *
+     * @param streamName the name of the stream to describe
+     * @return a {@link CompletableFuture} that contains the {@link StreamDescriptionSummary}
+     */
+    public CompletableFuture<StreamDescriptionSummary> describeStreamSummaryAsync(String streamName) {
+        DescribeStreamSummaryRequest request = DescribeStreamSummaryRequest.builder()
+            .streamName(streamName)
+            .build();
+
+        return getAsyncClient().describeStreamSummary(request)
+            .exceptionally(exception -> {
+                Throwable cause = unwrap(exception);
+                if (cause instanceof ResourceNotFoundException) {
+                    throw new CompletionException(
+                        "Stream '" + streamName + "' was not found. Check the stream name.", cause);
+                }
+                throw new CompletionException("Failed to describe stream: " + cause.getMessage(), cause);
+            })
+            .thenApply(DescribeStreamSummaryResponse::streamDescriptionSummary);
+    }
+```
++  For API details, see [DescribeStreamSummary](https://docs.aws.amazon.com/goto/SdkForJavaV2/kinesis-2013-12-02/DescribeStreamSummary) in *AWS SDK for Java 2.x API Reference*. 
+
+------
 #### [ Python ]
 
 **SDK for Python (Boto3)**  

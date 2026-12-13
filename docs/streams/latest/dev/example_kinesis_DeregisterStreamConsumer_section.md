@@ -90,6 +90,37 @@ For more information, see [Developing Consumers with Enhanced Fan-Out Using the 
 +  For API details, see [DeregisterStreamConsumer](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/kinesis/deregister-stream-consumer.html) in *AWS CLI Command Reference*. 
 
 ------
+#### [ Java ]
+
+**SDK for Java 2.x**  
+ There's more on GitHub. Find the complete example and learn how to set up and run in the [AWS Code Examples Repository](https://github.com/awsdocs/aws-doc-sdk-examples/tree/main/javav2/example_code/kinesis#code-examples). 
+
+```java
+    /**
+     * Deregisters an enhanced fan-out consumer from a stream.
+     *
+     * @param consumerArn the ARN of the consumer
+     * @return a {@link CompletableFuture} that contains the {@link DeregisterStreamConsumerResponse}
+     */
+    public CompletableFuture<DeregisterStreamConsumerResponse> deregisterStreamConsumerAsync(String consumerArn) {
+        DeregisterStreamConsumerRequest request = DeregisterStreamConsumerRequest.builder()
+            .consumerARN(consumerArn)
+            .build();
+
+        return getAsyncClient().deregisterStreamConsumer(request)
+            .exceptionally(exception -> {
+                Throwable cause = unwrap(exception);
+                if (cause instanceof ResourceNotFoundException) {
+                    throw new CompletionException(
+                        "The consumer was already deregistered or does not exist.", cause);
+                }
+                throw new CompletionException("Failed to deregister consumer: " + cause.getMessage(), cause);
+            });
+    }
+```
++  For API details, see [DeregisterStreamConsumer](https://docs.aws.amazon.com/goto/SdkForJavaV2/kinesis-2013-12-02/DeregisterStreamConsumer) in *AWS SDK for Java 2.x API Reference*. 
+
+------
 #### [ Python ]
 
 **SDK for Python (Boto3)**  

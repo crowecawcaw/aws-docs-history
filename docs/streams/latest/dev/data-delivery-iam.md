@@ -227,10 +227,6 @@
             "Effect": "Allow",
             "Action": [
                 "s3:PutObject",
-                "s3:CreateMultipartUpload",
-                "s3:UploadPart",
-                "s3:CompleteMultipartUpload",
-                "s3:ListMultipartUploads",
                 "s3:ListMultipartUploadParts"
             ],
             "Resource": [

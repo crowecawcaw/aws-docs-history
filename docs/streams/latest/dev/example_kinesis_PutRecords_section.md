@@ -42,6 +42,50 @@ For more information, see [Developing Producers Using the Amazon Kinesis Data St
 +  For API details, see [PutRecords](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/kinesis/put-records.html) in *AWS CLI Command Reference*. 
 
 ------
+#### [ Java ]
+
+**SDK for Java 2.x**  
+ There's more on GitHub. Find the complete example and learn how to set up and run in the [AWS Code Examples Repository](https://github.com/awsdocs/aws-doc-sdk-examples/tree/main/javav2/example_code/kinesis#code-examples). 
+
+```java
+    /**
+     * Writes a batch of records to a stream in a single call.
+     * <p>
+     * A response can complete normally even when some records failed. Check
+     * {@link PutRecordsResponse#failedRecordCount()} and resend the failed records.
+     * </p>
+     *
+     * @param streamName the name of the stream
+     * @param records    the records to write
+     * @return a {@link CompletableFuture} that contains the {@link PutRecordsResponse}
+     */
+    public CompletableFuture<PutRecordsResponse> putRecordsAsync(String streamName,
+                                                                 List<PutRecordsRequestEntry> records) {
+        PutRecordsRequest request = PutRecordsRequest.builder()
+            .streamName(streamName)
+            .records(records)
+            .build();
+
+        return getAsyncClient().putRecords(request)
+            .exceptionally(exception -> {
+                Throwable cause = unwrap(exception);
+                if (cause instanceof InvalidArgumentException) {
+                    throw new CompletionException(
+                        "A parameter is invalid. Each record must be 1 MiB or less, "
+                            + "and each request 5 MiB or less.", cause);
+                }
+                if (cause instanceof ProvisionedThroughputExceededException) {
+                    throw new CompletionException(
+                        "The write rate exceeds the stream's shard capacity. "
+                            + "Back off and retry, or add shards.", cause);
+                }
+                throw new CompletionException("Failed to put records: " + cause.getMessage(), cause);
+            });
+    }
+```
++  For API details, see [PutRecords](https://docs.aws.amazon.com/goto/SdkForJavaV2/kinesis-2013-12-02/PutRecords) in *AWS SDK for Java 2.x API Reference*. 
+
+------
 #### [ JavaScript ]
 
 **SDK for JavaScript (v3)**  

@@ -24,6 +24,40 @@ For more information, see [Tagging Your Streams](https://docs.aws.amazon.com/str
 +  For API details, see [RemoveTagsFromStream](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/kinesis/remove-tags-from-stream.html) in *AWS CLI Command Reference*. 
 
 ------
+#### [ Java ]
+
+**SDK for Java 2.x**  
+ There's more on GitHub. Find the complete example and learn how to set up and run in the [AWS Code Examples Repository](https://github.com/awsdocs/aws-doc-sdk-examples/tree/main/javav2/example_code/kinesis#code-examples). 
+
+```java
+    /**
+     * Removes tags from a stream.
+     *
+     * @param streamName the name of the stream
+     * @param tagKeys    the keys of the tags to remove
+     * @return a {@link CompletableFuture} that contains the {@link RemoveTagsFromStreamResponse}
+     */
+    public CompletableFuture<RemoveTagsFromStreamResponse> removeTagsFromStreamAsync(String streamName,
+                                                                                     List<String> tagKeys) {
+        RemoveTagsFromStreamRequest request = RemoveTagsFromStreamRequest.builder()
+            .streamName(streamName)
+            .tagKeys(tagKeys)
+            .build();
+
+        return getAsyncClient().removeTagsFromStream(request)
+            .exceptionally(exception -> {
+                Throwable cause = unwrap(exception);
+                if (cause instanceof ResourceNotFoundException) {
+                    throw new CompletionException(
+                        "Stream '" + streamName + "' does not exist for tag removal.", cause);
+                }
+                throw new CompletionException("Failed to remove tags: " + cause.getMessage(), cause);
+            });
+    }
+```
++  For API details, see [RemoveTagsFromStream](https://docs.aws.amazon.com/goto/SdkForJavaV2/kinesis-2013-12-02/RemoveTagsFromStream) in *AWS SDK for Java 2.x API Reference*. 
+
+------
 #### [ Python ]
 
 **SDK for Python (Boto3)**  
