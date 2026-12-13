@@ -44,46 +44,45 @@ After Agentless Collector completes data collection from your environment, you c
 The following table provides a quick comparison of the data collection methods that Application Discovery Service supports.
 
 
-|  | Agentless Collector | Discovery Agent | Migration Hub template | RVTools export | 
-| --- |--- |--- |--- |--- |
-| **Supported server types** | 
-| --- |
-| VMware virtual machine | Yes | Yes | Yes | Yes | 
-| Physical server | No | Yes | Yes | Yes | 
-| **Deployment** | 
-| --- |
-| Per server | No | Yes | N/A | No | 
-| Per vCenter | Yes | No | N/A | Yes | 
-| Per data center on the same network | No | No | N/A | No | 
-| **Collected data** | 
-| --- |
-| Server profile (static configuration) data | Yes | Yes | Yes | Yes | 
-| Server utilization metrics from Hypervisor (CPU, RAM, etc.) | Yes | Yes | Yes | No | 
-| Server utilization metrics from server (CPU, RAM, etc.) | Yes | Yes | Yes | No | 
-| Server network connections (TCP only) | Yes | Yes | No | No | 
-| Running processes | No | Yes | No | No | 
-| Collection interval | -60 minutes | -15 seconds | Single snapshot | Single snapshot | 
-| **Server data use cases** | 
-| --- |
-| View server data in Migration Hub | Yes | Yes | Profile only | No | 
-| Generate Amazon EC2 recommendation based on server profile | Yes | Yes | Yes | Yes | 
-| Generate Amazon EC2 recommendation based on utilization data | Yes | Yes | Yes | No | 
-| Export of latest utilization snapshot data | Yes | Yes | Yes | No | 
-| Export of time series utilization data | No | Yes | No | No | 
-| **Network data use cases** | 
-| --- |
-| Visualization in Migration Hub | Yes | Yes | No | No | 
-| Export to Amazon Athena for further exploration | No | Yes | No | No | 
-| Export to CSV file | No | Yes | No | No | 
-| **Database use cases** | 
-| --- |
-| Database server profile (static configuration) data | Yes | No | No | No | 
-| Supported database engines | Oracle, SQL Server, MySQL, PostgreSQL | None | None | None | 
-| Database schema complexity and duplicates | Yes | No | No | No | 
-| Database schema objects | Yes | No | No | No | 
-| **Platform support** | 
-| --- |
-| Supported operating systems | Any OS running in VMware center v5.5 or newer versions | Any Linux or Windows server | Any Linux or Windows server | Any Linux server, Windows server, or VMware v5.5 or newer versions | 
+<table>
+<thead>
+  <tr><th></th><th>Agentless Collector</th><th>Discovery Agent</th><th>Migration Hub template</th><th>RVTools export</th></tr>
+</thead>
+<tbody>
+  <tr><th colspan="5"><b>Supported server types</b></th></tr>
+  <tr><td>VMware virtual machine</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>Physical server</td><td>No</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+  <tr><th colspan="5"><b>Deployment</b></th></tr>
+  <tr><td>Per server</td><td>No</td><td>Yes</td><td>N/A</td><td>No</td></tr>
+  <tr><td>Per vCenter</td><td>Yes</td><td>No</td><td>N/A</td><td>Yes</td></tr>
+  <tr><td>Per data center on the same network</td><td>No</td><td>No</td><td>N/A</td><td>No</td></tr>
+  <tr><th colspan="5"><b>Collected data</b></th></tr>
+  <tr><td>Server profile (static configuration) data</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>Server utilization metrics from Hypervisor (CPU, RAM, etc.)</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+  <tr><td>Server utilization metrics from server (CPU, RAM, etc.)</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+  <tr><td>Server network connections (TCP only)</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>Running processes</td><td>No</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>Collection interval</td><td>-60 minutes</td><td>-15 seconds</td><td>Single snapshot</td><td>Single snapshot</td></tr>
+  <tr><th colspan="5"><b>Server data use cases</b></th></tr>
+  <tr><td>View server data in Migration Hub</td><td>Yes</td><td>Yes</td><td>Profile only</td><td>No</td></tr>
+  <tr><td>Generate Amazon EC2 recommendation based on server profile</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>Generate Amazon EC2 recommendation based on utilization data</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+  <tr><td>Export of latest utilization snapshot data</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+  <tr><td>Export of time series utilization data</td><td>No</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><th colspan="5"><b>Network data use cases</b></th></tr>
+  <tr><td>Visualization in Migration Hub</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>Export to Amazon Athena for further exploration</td><td>No</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>Export to CSV file</td><td>No</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><th colspan="5"><b>Database use cases</b></th></tr>
+  <tr><td>Database server profile (static configuration) data</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
+  <tr><td>Supported database engines</td><td>Oracle, SQL Server, MySQL, PostgreSQL</td><td>None</td><td>None</td><td>None</td></tr>
+  <tr><td>Database schema complexity and duplicates</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
+  <tr><td>Database schema objects</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
+  <tr><th colspan="5"><b>Platform support</b></th></tr>
+  <tr><td>Supported operating systems</td><td>Any OS running in VMware center v5.5 or newer versions</td><td>Any Linux or Windows server</td><td>Any Linux or Windows server</td><td>Any Linux server, Windows server, or VMware v5.5 or newer versions</td></tr>
+</tbody>
+</table>
+
 
 ## Assumptions
 <a name="assumptions"></a>

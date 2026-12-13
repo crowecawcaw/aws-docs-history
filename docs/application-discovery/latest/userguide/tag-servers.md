@@ -6,7 +6,9 @@ AWS Application Discovery Service is no longer open to new customers. Alternativ
 
 To assist migration planning and help stay organized, you can create multiple tags for each server. *Tags* are user-defined key-value pairs that can store any custom data or metadata about servers. You can tag an individual server or multiple servers in a single operation. AWS Application Discovery Service (Application Discovery Service) tags are similar to AWS tags, but the two types of tag cannot be used interchangeably. 
 
-You can add or remove multiple tags for one or more servers from the main **Servers** page. On a server's detail page, you can add or remove one or more tags for the selected server. You can do any type of tagging task involving multiple servers or tags in a single operation. You can also remove tags.<a name="add-tags"></a>
+You can add or remove multiple tags for one or more servers from the main **Servers** page. On a server's detail page, you can add or remove one or more tags for the selected server. You can do any type of tagging task involving multiple servers or tags in a single operation. You can also remove tags.
+
+<a name="add-tags"></a>
 
 **To add tags to one or more servers**
 
@@ -22,7 +24,9 @@ You can add or remove multiple tags for one or more servers from the main **Serv
 
    Add more tags by choosing **Add new tag** and adding more information.
 
-1. Choose **Save**.<a name="remove-tags"></a>
+1. Choose **Save**.
+
+<a name="remove-tags"></a>
 
 **To remove tags from one or more servers**
 

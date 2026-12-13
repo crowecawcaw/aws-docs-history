@@ -4,7 +4,9 @@ AWS Application Discovery Service is no longer open to new customers. Alternativ
 
 # Using AWS Migration Hub to export server data
 
-This topic explains how to export server data by using the AWS Management Console, the AWS Command Line Interface, or the API.<a name="export-data-for-all-servers"></a>
+This topic explains how to export server data by using the AWS Management Console, the AWS Command Line Interface, or the API.
+
+<a name="export-data-for-all-servers"></a>
 
 **To use the AWS Management Console to export server data for all servers**
 
@@ -32,6 +34,8 @@ This topic explains how to export server data by using the AWS Management Consol
   <tr><td>{account_id}_VMwareInfo.csv</td><td>Details of each VMware configuration, including moRef, vmName, and vCenter.</td></tr>
 </tbody>
 </table>
+
+
 <a name="export-agent-data-for-one-server"></a>
 
 **To use the AWS Management Console to export agent data for a specific server**
@@ -60,6 +64,8 @@ This topic explains how to export server data by using the AWS Management Consol
   <tr><td>{account_id}_systemPerformance.csv</td><td>Details of the CPU, memory and storage configuration &amp; performance for the server.</td></tr>
 </tbody>
 </table>
+
+
 <a name="cli-api-export"></a>
 
 **To use the AWS Command Line Interface or the API to export server data**

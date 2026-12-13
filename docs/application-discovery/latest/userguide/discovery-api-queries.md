@@ -171,7 +171,7 @@ The following tables, organized by asset type, list the supported filters for th
 | server.osVersion |  +  EQUALS <br />+  NOT\_EQUALS <br />+  EQ <br />+  NE <br />+  CONTAINS <br />+  NOT\_CONTAINS   |  +  String   | +  ASC <br />+  DESC <br /> | 
 | server.agentId |  +  EQUALS <br />+  NOT\_EQUALS <br />+  EQ <br />+  NE   |  +  String   | None | 
 | server.connectorId |  +  EQUALS <br />+  NOT\_EQUALS <br />+  EQ <br />+  NE   |  +  String   | None | 
-| server.type |  +  EQUALS <br />+  NOT\_EQUALS <br />+  EQ <br />+  NE   | String with one of the following values:+  EC2 <br />+  OTHER <br />+  VMWARE\_VM <br />+  VMWARE\_HOST <br />+  VMWARE\_VM\_TEMPLATE  | None | 
+| server.type |  +  EQUALS <br />+  NOT\_EQUALS <br />+  EQ <br />+  NE   | String with one of the following values:<br />+  EC2 <br />+  OTHER <br />+  VMWARE\_VM <br />+  VMWARE\_HOST <br />+  VMWARE\_VM\_TEMPLATE  | None | 
 | server.vmWareInfo.morefId |  +  EQUALS <br />+  NOT\_EQUALS <br />+  EQ <br />+  NE <br />+  CONTAINS <br />+  NOT\_CONTAINS   |  +  String   | None | 
 | server.vmWareInfo.vcenterId |  +  EQUALS <br />+  NOT\_EQUALS <br />+  EQ <br />+  NE <br />+  CONTAINS <br />+  NOT\_CONTAINS   |  +  String   | None | 
 | server.vmWareInfo.hostId |  +  EQUALS <br />+  NOT\_EQUALS <br />+  EQ <br />+  NE <br />+  CONTAINS <br />+  NOT\_CONTAINS   |  +  String   | None | 
