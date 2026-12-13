@@ -7,7 +7,7 @@ Using AWS Private Certificate Authority, you can create an entirely AWS hosted h
 **Note**  
 The OCSP implementation in AWS Private CA does not support OCSP request extensions. If you submit an OCSP batch query containing multiple certificates, the AWS OCSP responder processes only the first certificate in the queue and drops the others. A revocation might take up to an hour to appear in OCSP responses.
 
-You can access AWS Private CA using the AWS Management Console, the AWS CLI, and the AWS Private CA API. The following topics show you how to use the console and the CLI. To learn more about the API, see the [AWS Private Certificate Authority API Reference](https://docs.aws.amazon.com/privateca/latest/APIReference/). For Java examples that show you how to use the API, see [Use AWS Private CA with the AWS SDK for Java](PcaApiIntro.md). 
+You can access AWS Private CA using the AWS Management Console, the AWS CLI, and the AWS Private CA API. The following topics show you how to use the console and the CLI. To learn more about the API, see the [AWS Private Certificate Authority API Reference](https://docs.aws.amazon.com/privateca/latest/APIReference/). For Java examples that show you how to use the API, see [Use AWS Private CA with the AWS SDK for Java 2.x](PcaApiIntro.md). 
 
 After you create an active private CA and configured access to it, you can issue and retrieve certificates, as described in [Issue and manage certificates in AWS Private CA](PcaUsing.md).
 

@@ -6,12 +6,16 @@ This Java example creates a root certificate authority (CA) in the service-affil
 
 Run the example as `WorkloadIdentityCAActivation {{common-name}}`, where {{common-name}} is the common name of the CA certificate subject. The example prints the CA Amazon Resource Name (ARN), the CA ID, and the multi-Region type (`PRIMARY`). The CA ID is the value that you give to the workload identity provider's outbound signer in IAM.
 
+To issue the certificate, the example calls a helper class that returns the certificate in the response and retries errors. To compile the example, add that class to your project. For more information about the class, see [IssueCertificate with retries](JavaApi-IssueCertificateWithRetry.md).
+
 **Important**  
 This example creates a private CA. Your account is charged a monthly price for each private CA starting from the time that you create it. You are billed for the CA in every status except `DELETED` and `FAILED`.  
 For the latest AWS Private CA pricing information, see [AWS Private Certificate Authority Pricing](https://aws.amazon.com/private-ca/pricing/). You can also use the [AWS pricing calculator](https://calculator.aws/#/createCalculator/certificateManager) to estimate costs. 
 
 ```java
 package com.amazonaws.samples.workloadidentity;
+
+import com.amazonaws.samples.IssueCertificateWithRetry;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -27,7 +31,6 @@ import software.amazon.awssdk.services.acmpca.model.CertificateAuthorityUsageMod
 import software.amazon.awssdk.services.acmpca.model.CreateCertificateAuthorityRequest;
 import software.amazon.awssdk.services.acmpca.model.DescribeCertificateAuthorityRequest;
 import software.amazon.awssdk.services.acmpca.model.GetCertificateAuthorityCsrRequest;
-import software.amazon.awssdk.services.acmpca.model.GetCertificateRequest;
 import software.amazon.awssdk.services.acmpca.model.ImportCertificateAuthorityCertificateRequest;
 import software.amazon.awssdk.services.acmpca.model.IssueCertificateRequest;
 import software.amazon.awssdk.services.acmpca.model.KeyAlgorithm;
@@ -94,14 +97,11 @@ public class WorkloadIdentityCAActivation {
                     .templateArn("arn:aws:acm-pca:::template/RootCACertificate/V1")
                     .validity(Validity.builder().value(10L).type(ValidityPeriodType.YEARS).build())
                     .build();
-            String certificateArn = client.issueCertificate(issueRequest).certificateArn();
 
-            GetCertificateRequest getRequest = GetCertificateRequest.builder()
-                    .certificateAuthorityArn(caArn)
-                    .certificateArn(certificateArn)
-                    .build();
-            client.waiter().waitUntilCertificateIssued(getRequest);
-            String caCertificate = client.getCertificate(getRequest).certificate();
+            // Issue the certificate. The IssueCertificateWithRetry sample sets ReturnValues to
+            // CERTIFICATE, so the response contains the certificate and you don't need to call
+            // GetCertificate. It also sets the idempotency token and retries the request.
+            String caCertificate = IssueCertificateWithRetry.issueCertificate(client, issueRequest).certificate();
 
             // Install the CA certificate. The CA status changes to ACTIVE. A service-affiliated CA
             // accepts this import exactly once, so keep the CA certificate validity long enough
@@ -127,6 +127,7 @@ public class WorkloadIdentityCAActivation {
         } catch (AcmPcaException e) {
             // Print the error message from AWS Private CA, such as why it rejected the request.
             System.err.println(e.awsErrorDetails().errorMessage());
+            System.err.println("Request ID: " + e.requestId());
             System.exit(1);
         }
     }

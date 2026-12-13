@@ -9,82 +9,53 @@ This operation adds one or more tags to your private CA. Tags are labels that yo
 ```java
 package com.amazonaws.samples;
 
-import com.amazonaws.auth.AWSCredentials;
-import com.amazonaws.auth.profile.ProfileCredentialsProvider;
-import com.amazonaws.client.builder.AwsClientBuilder;
-import com.amazonaws.client.builder.AwsClientBuilder.EndpointConfiguration;
-import com.amazonaws.auth.AWSStaticCredentialsProvider;
+import software.amazon.awssdk.services.acmpca.AcmPcaClient;
 
-import com.amazonaws.services.acmpca.AWSACMPCA;
-import com.amazonaws.services.acmpca.AWSACMPCAClientBuilder;
-
-import com.amazonaws.services.acmpca.model.TagCertificateAuthorityRequest;
-import com.amazonaws.services.acmpca.model.Tag;
+import software.amazon.awssdk.services.acmpca.model.AcmPcaException;
+import software.amazon.awssdk.services.acmpca.model.TagCertificateAuthorityRequest;
+import software.amazon.awssdk.services.acmpca.model.Tag;
 
 import java.util.ArrayList;
-
-import com.amazonaws.AmazonClientException;
-import com.amazonaws.services.acmpca.model.ResourceNotFoundException;
-import com.amazonaws.services.acmpca.model.InvalidArnException;
-import com.amazonaws.services.acmpca.model.InvalidTagException;
-import com.amazonaws.services.acmpca.model.TooManyTagsException;
 
 public class TagCertificateAuthorities {
 
    public static void main(String[] args) throws Exception {
 
-      // Retrieve your credentials from the C:\Users\name\.aws\credentials file
-      // in Windows or the .aws/credentials file in Linux.
-      AWSCredentials credentials = null;
-      try {
-          credentials = new ProfileCredentialsProvider("default").getCredentials();
-      } catch (Exception e) {
-          throw new AmazonClientException("Cannot load your credentials from disk", e);
-      }
+      // Create a client that you can use to make requests. The client uses the default
+      // credential provider chain and the default Region provider chain.
+      try (AcmPcaClient client = AcmPcaClient.builder().build()) {
 
-      // Define the endpoint for your sample.
-      String endpointRegion = "{{region}}";  // Substitute your region here, e.g. "us-west-2"
-      String endpointProtocol = "https://acm-pca." + endpointRegion + ".amazonaws.com/";
-      EndpointConfiguration endpoint =
-          new AwsClientBuilder.EndpointConfiguration(endpointProtocol, endpointRegion);
+         // Create a tag - method 1
+         Tag.Builder tagBuilder = Tag.builder();
+         tagBuilder.key("{{Administrator}}");
+         tagBuilder.value("{{Mary Major}}");
+         Tag tag1 = tagBuilder.build();
 
-      // Create a client that you can use to make requests.
-      AWSACMPCA client = AWSACMPCAClientBuilder.standard()
-          .withEndpointConfiguration(endpoint)
-          .withCredentials(new AWSStaticCredentialsProvider(credentials))
-          .build();
+         // Create a tag - method 2
+         Tag tag2 = Tag.builder()
+             .key("{{Purpose}}")
+             .value("{{WebServices}}")
+             .build();
 
-      // Create a tag - method 1
-      Tag tag1 = new Tag();
-      tag1.withKey("{{Administrator}}");
-      tag1.withValue("{{Bob}}");
+         // Add the tags to a collection.
+         ArrayList<Tag> tags = new ArrayList<Tag>();
+         tags.add(tag1);
+         tags.add(tag2);
 
-      // Create a tag - method 2
-      Tag tag2 = new Tag()
-          .withKey("{{Purpose}}")
-          .withValue("{{WebServices}}");
+         // Create a request object and specify the certificate authority ARN.
+         TagCertificateAuthorityRequest req = TagCertificateAuthorityRequest.builder()
+             .certificateAuthorityArn("arn:{{aws}}:acm-pca:{{us-east-1}}:{{111122223333}}:certificate-authority/{{11223344-1234-1122-2233-112233445566}}")
+             .tags(tags)
+             .build();
 
-      // Add the tags to a collection.
-      ArrayList<Tag> tags = new ArrayList<Tag>();
-      tags.add(tag1);
-      tags.add(tag2);
-
-      // Create a request object and specify the certificate authority ARN.
-      TagCertificateAuthorityRequest req = new TagCertificateAuthorityRequest();
-      req.setCertificateAuthorityArn("arn:{{aws}}:acm-pca:{{us-east-1}}:{{111122223333}}:certificate-authority/{{11223344-1234-1122-2233-112233445566}}");
-      req.setTags(tags);
-
-      // Add a tag
-      try {
-          client.tagCertificateAuthority(req);
-      } catch (InvalidArnException ex) {
-          throw ex;
-      } catch (ResourceNotFoundException ex) {
-          throw ex;
-      } catch (InvalidTagException ex) {
-          throw ex;
-      } catch (TooManyTagsException ex) {
-          throw ex;
+         // Add a tag
+         client.tagCertificateAuthority(req);
+      } catch (AcmPcaException e) {
+         // Display the error message and the request ID. Include the request ID
+         // when you contact AWS Support.
+         System.err.println(e.awsErrorDetails().errorMessage());
+         System.err.println("Request ID: " + e.requestId());
+         throw e;
       }
    }
 }

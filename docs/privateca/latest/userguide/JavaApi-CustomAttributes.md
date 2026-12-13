@@ -24,6 +24,8 @@ You cannot use `StandardAttributes` in conjunction with `CustomAttributes`. Howe
 | Surname | 2.5.4.4 | 
 | Title | 2.5.4.12 | 
 
+To issue a certificate, the examples on this page call a helper class that returns the certificate in the response and retries errors. To compile those examples, add that class to your project. For more information about the class, see [IssueCertificate with retries](JavaApi-IssueCertificateWithRetry.md).
+
 **Topics**
 + [Create CA with CustomAttribute](#CA_CustomAttribute)
 + [Issue a certificate with CustomAttribute](#Certificate_CustomAttribute)
@@ -34,145 +36,121 @@ You cannot use `StandardAttributes` in conjunction with `CustomAttributes`. Howe
 ```java
 package com.amazonaws.samples;
 
-import com.amazonaws.auth.AWSCredentials;
-import com.amazonaws.auth.profile.ProfileCredentialsProvider;
-import com.amazonaws.client.builder.AwsClientBuilder;
-import com.amazonaws.client.builder.AwsClientBuilder.EndpointConfiguration;
-import com.amazonaws.auth.AWSStaticCredentialsProvider;
+import software.amazon.awssdk.services.acmpca.AcmPcaClient;
 
-
-import com.amazonaws.services.acmpca.AWSACMPCA;
-import com.amazonaws.services.acmpca.AWSACMPCAClientBuilder;
-
-import com.amazonaws.services.acmpca.model.ASN1Subject;
-import com.amazonaws.services.acmpca.model.CertificateAuthorityConfiguration;
-import com.amazonaws.services.acmpca.model.CertificateAuthorityType;
-import com.amazonaws.services.acmpca.model.CreateCertificateAuthorityResult;
-import com.amazonaws.services.acmpca.model.CreateCertificateAuthorityRequest;
-import com.amazonaws.services.acmpca.model.CrlConfiguration;
-import com.amazonaws.services.acmpca.model.CustomAttribute;
-import com.amazonaws.services.acmpca.model.KeyAlgorithm;
-import com.amazonaws.services.acmpca.model.SigningAlgorithm;
-import com.amazonaws.services.acmpca.model.Tag;
+import software.amazon.awssdk.services.acmpca.model.ASN1Subject;
+import software.amazon.awssdk.services.acmpca.model.AcmPcaException;
+import software.amazon.awssdk.services.acmpca.model.CertificateAuthorityConfiguration;
+import software.amazon.awssdk.services.acmpca.model.CertificateAuthorityType;
+import software.amazon.awssdk.services.acmpca.model.CreateCertificateAuthorityResponse;
+import software.amazon.awssdk.services.acmpca.model.CreateCertificateAuthorityRequest;
+import software.amazon.awssdk.services.acmpca.model.CrlConfiguration;
+import software.amazon.awssdk.services.acmpca.model.CustomAttribute;
+import software.amazon.awssdk.services.acmpca.model.KeyAlgorithm;
+import software.amazon.awssdk.services.acmpca.model.RevocationConfiguration;
+import software.amazon.awssdk.services.acmpca.model.SigningAlgorithm;
+import software.amazon.awssdk.services.acmpca.model.Tag;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-
-import com.amazonaws.AmazonClientException;
-import com.amazonaws.services.acmpca.model.LimitExceededException;
-import com.amazonaws.services.acmpca.model.InvalidArgsException;
-import com.amazonaws.services.acmpca.model.InvalidPolicyException;
-import com.amazonaws.services.acmpca.model.RevocationConfiguration;
 
 
 public class CreateCertificateAuthorityWithCustomAttributes {
 
     public static void main(String[] args) throws Exception {
 
-        // Retrieve your credentials from the C:\Users\name\.aws\credentials file
-        // in Windows or the .aws/credentials file in Linux.
-        AWSCredentials credentials = null;
-        try {
-            credentials = new ProfileCredentialsProvider("default").getCredentials();
-        } catch (Exception e) {
-            throw new AmazonClientException(
-                   "Cannot load the credentials from the credential profiles file. " +
-                   "Please make sure that your credentials file is at the correct " +
-                   "location (C:\\Users\\joneps\\.aws\\credentials), and is in valid format.",
-                   e);
+        // Create a client that you can use to make requests. The client uses the default
+        // credential provider chain and the default Region provider chain.
+        try (AcmPcaClient client = AcmPcaClient.builder().build()) {
+
+            // Define custom attributes
+            List<CustomAttribute> customAttributes = Arrays.asList(
+                CustomAttribute.builder()
+                    .objectIdentifier("2.5.4.6") // Country
+                    .value("US")
+                    .build(),
+                CustomAttribute.builder()
+                    .objectIdentifier("2.5.4.3") // CommonName
+                    .value("CommonName")
+                    .build(),
+                CustomAttribute.builder()
+                    .objectIdentifier("1.3.6.1.4.1") // CustomOID
+                    .value("ABCDEFG")
+                    .build(),
+                CustomAttribute.builder()
+                    .objectIdentifier("1.3.6.1.4.1") // CustomOID
+                    .value("BCDEFGH")
+                    .build()
+            );
+
+            // Define a CA subject.
+            ASN1Subject subject = ASN1Subject.builder()
+                .customAttributes(customAttributes)
+                .build();
+
+            // Define the CA configuration.
+            CertificateAuthorityConfiguration configCA = CertificateAuthorityConfiguration.builder()
+                .keyAlgorithm(KeyAlgorithm.RSA_2048)
+                .signingAlgorithm(SigningAlgorithm.SHA256_WITHRSA)
+                .subject(subject)
+                .build();
+
+            // Define a certificate revocation list configuration.
+            CrlConfiguration crlConfigure = CrlConfiguration.builder()
+                .enabled(true)
+                .expirationInDays(365)
+                .customCname(null)
+                .s3BucketName("amzn-s3-demo-bucket")
+                .build();
+
+            RevocationConfiguration revokeConfig = RevocationConfiguration.builder()
+                .crlConfiguration(crlConfigure)
+                .build();
+
+            // Define a certificate authority type: ROOT or SUBORDINATE
+            CertificateAuthorityType caType = CertificateAuthorityType.SUBORDINATE;
+
+            // Create a tag - method 1
+            Tag.Builder tagBuilder = Tag.builder();
+            tagBuilder.key("PrivateCA");
+            tagBuilder.value("Sample");
+            Tag tag1 = tagBuilder.build();
+
+            // Create a tag - method 2
+            Tag tag2 = Tag.builder()
+                .key("Purpose")
+                .value("WebServices")
+                .build();
+
+            // Add the tags to a collection.
+            ArrayList<Tag> tags = new ArrayList<Tag>();
+            tags.add(tag1);
+            tags.add(tag2);
+
+            // Create the request object.
+            CreateCertificateAuthorityRequest req = CreateCertificateAuthorityRequest.builder()
+                .certificateAuthorityConfiguration(configCA)
+                .revocationConfiguration(revokeConfig)
+                .idempotencyToken("123987")
+                .certificateAuthorityType(caType)
+                .tags(tags)
+                .build();
+
+
+            // Create the private CA.
+            CreateCertificateAuthorityResponse result = client.createCertificateAuthority(req);
+
+            // Retrieve the ARN of the private CA.
+            String arn = result.certificateAuthorityArn();
+            System.out.println(arn);
+        } catch (AcmPcaException e) {
+            // Display the error message and the request ID. Include the request ID
+            // when you contact AWS Support.
+            System.err.println(e.awsErrorDetails().errorMessage());
+            System.err.println("Request ID: " + e.requestId());
+            throw e;
         }
-       
-        // Define the endpoint for your sample.
-        String endpointRegion = "us-west-2";  // Substitute your region here, e.g. "us-west-2"
-        String endpointProtocol = "https://acm-pca." + endpointRegion + ".amazonaws.com/";
-        EndpointConfiguration endpoint =
-            new AwsClientBuilder.EndpointConfiguration(endpointProtocol, endpointRegion);
-       
-        // Create a client that you can use to make requests.
-        AWSACMPCA client = AWSACMPCAClientBuilder.standard()
-            .withEndpointConfiguration(endpoint)
-            .withCredentials(new AWSStaticCredentialsProvider(credentials))
-            .build();
-    
-        // Define custom attributes
-        List<CustomAttribute> customAttributes = Arrays.asList(
-            new CustomAttribute()
-                .withObjectIdentifier("2.5.4.6") // Country
-                .withValue("US"),
-            new CustomAttribute()
-                .withObjectIdentifier("2.5.4.3") // CommonName
-                .withValue("CommonName"),
-            new CustomAttribute()
-                .withObjectIdentifier("1.3.6.1.4.1") // CustomOID
-                .withValue("ABCDEFG"),
-            new CustomAttribute()
-                .withObjectIdentifier("1.3.6.1.4.1") // CustomOID
-                .withValue("BCDEFGH")
-        );
-
-        // Define a CA subject.
-        ASN1Subject subject = new ASN1Subject();
-        subject.setCustomAttributes(customAttributes);
-
-        // Define the CA configuration.
-        CertificateAuthorityConfiguration configCA = new CertificateAuthorityConfiguration();
-        configCA.withKeyAlgorithm(KeyAlgorithm.RSA_2048);
-        configCA.withSigningAlgorithm(SigningAlgorithm.SHA256WITHRSA);
-        configCA.withSubject(subject);
-
-        // Define a certificate revocation list configuration.
-        CrlConfiguration crlConfigure = new CrlConfiguration();
-        crlConfigure.withEnabled(true);
-        crlConfigure.withExpirationInDays(365);
-        crlConfigure.withCustomCname(null);
-        crlConfigure.withS3BucketName("your-bucket-name");
-
-        RevocationConfiguration revokeConfig = new RevocationConfiguration();
-        revokeConfig.setCrlConfiguration(crlConfigure);
-      
-        // Define a certificate authority type: ROOT or SUBORDINATE
-        CertificateAuthorityType caType = CertificateAuthorityType.SUBORDINATE;
-      
-        // Create a tag - method 1
-        Tag tag1 = new Tag();
-        tag1.withKey("PrivateCA");
-        tag1.withValue("Sample");
-      
-        // Create a tag - method 2
-        Tag tag2 = new Tag()
-            .withKey("Purpose")
-            .withValue("WebServices");
-      
-        // Add the tags to a collection.
-        ArrayList<Tag> tags = new ArrayList<Tag>();
-        tags.add(tag1);
-        tags.add(tag2);
-      
-        // Create the request object.
-        CreateCertificateAuthorityRequest req = new CreateCertificateAuthorityRequest();
-        req.withCertificateAuthorityConfiguration(configCA);
-        req.withRevocationConfiguration(revokeConfig);
-        req.withIdempotencyToken("1234");
-        req.withCertificateAuthorityType(caType);
-        req.withTags(tags);
-      
-
-        // Create the private CA.
-        CreateCertificateAuthorityResult result = null;
-        try {
-            result = client.createCertificateAuthority(req);
-        } catch (InvalidArgsException ex) {
-            throw ex;
-        } catch (InvalidPolicyException ex) {
-            throw ex;
-        } catch (LimitExceededException ex) {
-            throw ex;
-        }
-
-        // Retrieve the ARN of the private CA.
-        String arn = result.getCertificateAuthorityArn();
-        System.out.println(arn);
     }
 }
 ```
@@ -183,146 +161,108 @@ public class CreateCertificateAuthorityWithCustomAttributes {
 ```java
 package com.amazonaws.samples;
 
-import com.amazonaws.auth.AWSCredentials;
-import com.amazonaws.auth.profile.ProfileCredentialsProvider;
-import com.amazonaws.client.builder.AwsClientBuilder;
-import com.amazonaws.client.builder.AwsClientBuilder.EndpointConfiguration;
-import com.amazonaws.auth.AWSStaticCredentialsProvider;
+import software.amazon.awssdk.core.SdkBytes;
 
-import java.nio.ByteBuffer;
-import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
-import java.util.Base64;
 import java.util.List;
-import java.util.Objects;
 
-import com.amazonaws.services.acmpca.AWSACMPCA;
-import com.amazonaws.services.acmpca.AWSACMPCAClientBuilder;
-import com.amazonaws.services.acmpca.model.ASN1Subject;
-import com.amazonaws.services.acmpca.model.ApiPassthrough;
-import com.amazonaws.services.acmpca.model.CustomAttribute;
-import com.amazonaws.services.acmpca.model.Extensions;
-import com.amazonaws.services.acmpca.model.IssueCertificateRequest;
-import com.amazonaws.services.acmpca.model.IssueCertificateResult;
-import com.amazonaws.services.acmpca.model.SigningAlgorithm;
-import com.amazonaws.services.acmpca.model.Validity;
-
-import com.amazonaws.AmazonClientException;
-import com.amazonaws.services.acmpca.model.LimitExceededException;
-import com.amazonaws.services.acmpca.model.ResourceNotFoundException;
-import com.amazonaws.services.acmpca.model.InvalidStateException;
-import com.amazonaws.services.acmpca.model.InvalidArnException;
-import com.amazonaws.services.acmpca.model.InvalidArgsException;
-import com.amazonaws.services.acmpca.model.MalformedCSRException;
+import software.amazon.awssdk.services.acmpca.AcmPcaClient;
+import software.amazon.awssdk.services.acmpca.model.ASN1Subject;
+import software.amazon.awssdk.services.acmpca.model.AcmPcaException;
+import software.amazon.awssdk.services.acmpca.model.ApiPassthrough;
+import software.amazon.awssdk.services.acmpca.model.CustomAttribute;
+import software.amazon.awssdk.services.acmpca.model.IssueCertificateRequest;
+import software.amazon.awssdk.services.acmpca.model.IssueCertificateResponse;
+import software.amazon.awssdk.services.acmpca.model.SigningAlgorithm;
+import software.amazon.awssdk.services.acmpca.model.Validity;
+import software.amazon.awssdk.services.acmpca.model.ValidityPeriodType;
 
 public class IssueCertificateWithCustomAttributes {
-   private static ByteBuffer stringToByteBuffer(final String string) {
-      if (Objects.isNull(string)) {
-          return null;
-      }
-      byte[] bytes = string.getBytes(StandardCharsets.UTF_8);
-      return ByteBuffer.wrap(bytes);
-   }
 
    public static void main(String[] args) throws Exception {
 
-      // Retrieve your credentials from the C:\Users\name\.aws\credentials file
-      // in Windows or the .aws/credentials file in Linux.
-      AWSCredentials credentials = null;
-      try {
-          credentials = new ProfileCredentialsProvider("default").getCredentials();
-      } catch (Exception e) {
-          throw new AmazonClientException("Cannot load your credentials from disk", e);
+      // Create a client that you can use to make requests. The client uses the default
+      // credential provider chain and the default Region provider chain.
+      try (AcmPcaClient client = AcmPcaClient.builder().build()) {
+
+         // Specify the certificate signing request (CSR) for the certificate to be signed and issued.
+         String strCSR =
+         "-----BEGIN CERTIFICATE REQUEST-----\n" +
+         "base64-encoded CSR\n" +
+         "-----END CERTIFICATE REQUEST-----\n";
+
+         // Set the validity period for the certificate to be issued.
+         Validity validity = Validity.builder()
+             .value(100L)
+             .type(ValidityPeriodType.DAYS)
+             .build();
+
+         // Define custom attributes
+         List<CustomAttribute> customAttributes = Arrays.asList(
+            CustomAttribute.builder()
+                  .objectIdentifier("2.5.4.6") // Country
+                  .value("US")
+                  .build(),
+            CustomAttribute.builder()
+                  .objectIdentifier("2.5.4.3") // CommonName
+                  .value("CommonName")
+                  .build(),
+            CustomAttribute.builder()
+                  .objectIdentifier("1.3.6.1.4.1") // CustomOID
+                  .value("ABCDEFG")
+                  .build(),
+            CustomAttribute.builder()
+                  .objectIdentifier("1.3.6.1.4.1") // CustomOID
+                  .value("BCDEFGH")
+                  .build()
+         );
+
+         // Define certificate subject.
+         ASN1Subject subject = ASN1Subject.builder()
+             .customAttributes(customAttributes)
+             .build();
+
+         // Add subject to api-passthrough
+         ApiPassthrough apiPassthrough = ApiPassthrough.builder()
+             .subject(subject)
+             .build();
+
+         // Create a certificate request:
+         IssueCertificateRequest req = IssueCertificateRequest.builder()
+             // Set the CA ARN.
+             .certificateAuthorityArn("arn:aws:acm-pca:region:account:" +
+               "certificate-authority/12345678-1234-1234-1234-123456789012")
+             .csr(SdkBytes.fromUtf8String(strCSR))
+             // Specify the template for the issued certificate.
+             .templateArn("arn:aws:acm-pca:::template/EndEntityCertificate_APIPassthrough/V1")
+             // Set the signing algorithm.
+             .signingAlgorithm(SigningAlgorithm.SHA256_WITHRSA)
+             .validity(validity)
+             .apiPassthrough(apiPassthrough)
+             .build();
+
+         // Issue the certificate. The IssueCertificateWithRetry sample sets ReturnValues to
+         // CERTIFICATE, so the response contains the certificate and you don't need to call
+         // GetCertificate. It also sets the idempotency token and retries the request.
+         IssueCertificateResponse result = IssueCertificateWithRetry.issueCertificate(client, req);
+
+         // Retrieve and display the certificate ARN.
+         String arn = result.certificateArn();
+         System.out.println(arn);
+
+         // Retrieve and display the certificate and the certificate chain.
+         String certificate = result.certificate();
+         System.out.println(certificate);
+
+         String certificateChain = result.certificateChain();
+         System.out.println(certificateChain);
+      } catch (AcmPcaException e) {
+         // Display the error message and the request ID. Include the request ID
+         // when you contact AWS Support.
+         System.err.println(e.awsErrorDetails().errorMessage());
+         System.err.println("Request ID: " + e.requestId());
+         throw e;
       }
-
-      // Define the endpoint for your sample.
-      String endpointRegion = "us-west-2";  // Substitute your region here, e.g. "us-west-2"
-      String endpointProtocol = "https://acm-pca." + endpointRegion + ".amazonaws.com/";
-      EndpointConfiguration endpoint =
-          new AwsClientBuilder.EndpointConfiguration(endpointProtocol, endpointRegion);
-
-      // Create a client that you can use to make requests.
-      AWSACMPCA client = AWSACMPCAClientBuilder.standard()
-          .withEndpointConfiguration(endpoint)
-          .withCredentials(new AWSStaticCredentialsProvider(credentials))
-          .build();
-
-      // Create a certificate request:
-      IssueCertificateRequest req = new IssueCertificateRequest();
-
-      // Set the CA ARN.
-      req.withCertificateAuthorityArn("arn:aws:acm-pca:region:account:" +
-         "certificate-authority/12345678-1234-1234-1234-123456789012");
-
-      // Specify the certificate signing request (CSR) for the certificate to be signed and issued.
-      String strCSR =
-      "-----BEGIN CERTIFICATE REQUEST-----\n" +
-      "base64-encoded CSR\n" +
-      "-----END CERTIFICATE REQUEST-----\n";
-      ByteBuffer csrByteBuffer = stringToByteBuffer(strCSR);
-      req.setCsr(csrByteBuffer);
-
-      // Specify the template for the issued certificate.
-      req.withTemplateArn("arn:aws:acm-pca:::template/EndEntityCertificate_APIPassthrough/V1");
-
-      // Set the signing algorithm.
-      req.withSigningAlgorithm(SigningAlgorithm.SHA256WITHRSA);
-
-      // Set the validity period for the certificate to be issued.
-      Validity validity = new Validity();
-      validity.withValue(100L);
-      validity.withType("DAYS");
-      req.withValidity(validity);
-
-      // Set the idempotency token.
-      req.setIdempotencyToken("1234");
-
-      // Define custom attributes
-      List<CustomAttribute> customAttributes = Arrays.asList(
-         new CustomAttribute()
-               .withObjectIdentifier("2.5.4.6") // Country
-               .withValue("US"),
-         new CustomAttribute()
-               .withObjectIdentifier("2.5.4.3") // CommonName
-               .withValue("CommonName"),
-         new CustomAttribute()
-               .withObjectIdentifier("1.3.6.1.4.1") // CustomOID
-               .withValue("ABCDEFG"),
-         new CustomAttribute()
-               .withObjectIdentifier("1.3.6.1.4.1") // CustomOID
-               .withValue("BCDEFGH")
-      );
-
-      // Define certificate subject.
-      ASN1Subject subject = new ASN1Subject();
-      subject.setCustomAttributes(customAttributes);
-
-      // Add subject to api-passthrough
-      ApiPassthrough apiPassthrough = new ApiPassthrough();
-      apiPassthrough.setSubject(subject);
-      req.setApiPassthrough(apiPassthrough);
-
-      // Issue the certificate.
-      IssueCertificateResult result = null;
-      try {
-         result = client.issueCertificate(req);
-      } catch (LimitExceededException ex) {
-         throw ex;
-      } catch (ResourceNotFoundException ex) {
-         throw ex;
-      } catch (InvalidStateException ex) {
-         throw ex;
-      } catch (InvalidArnException ex) {
-         throw ex;
-      } catch (InvalidArgsException ex) {
-         throw ex;
-      } catch (MalformedCSRException ex) {
-         throw ex;
-      }
-
-      // Retrieve and display the certificate ARN.
-      String arn = result.getCertificateArn();
-      System.out.println(arn);
    }
 }
 ```

@@ -2,7 +2,7 @@
 
 # AWS Private CA API examples
 
-The following code examples show how to use select AWS Private CA API actions and data types with the AWS SDK for Java.
+The following code examples show how to use select AWS Private CA API actions and data types with the AWS SDK for Java 2.x.
 
 **Topics**
 + [Create and activate a root CA programmatically](JavaApi-ActivateRootCA.md)
@@ -22,6 +22,8 @@ The following code examples show how to use select AWS Private CA API actions an
 + [GetPolicy](JavaApi-GetPolicy.md)
 + [ImportCertificateAuthorityCertificate](JavaApi-ImportCertificateAuthorityCertificate.md)
 + [IssueCertificate](JavaApi-IssueCertificate.md)
++ [IssueCertificate with the certificate in the response](JavaApi-IssueCertificateReturnCertificate.md)
++ [IssueCertificate with retries](JavaApi-IssueCertificateWithRetry.md)
 + [ListCertificateAuthorities](JavaApi-ListCertificateAuthorities.md)
 + [ListPermissions](JavaApi-ListPermissions.md)
 + [ListTags](JavaApi-ListTags.md)

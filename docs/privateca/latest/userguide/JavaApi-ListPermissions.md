@@ -9,70 +9,37 @@ This operation lists the permissions, if any, that your private CA has assigned.
 ```java
 package com.amazonaws.samples;
 
-import com.amazonaws.auth.AWSCredentials;
-import com.amazonaws.auth.profile.ProfileCredentialsProvider;
-import com.amazonaws.client.builder.AwsClientBuilder;
-import com.amazonaws.client.builder.AwsClientBuilder.EndpointConfiguration;
-import com.amazonaws.auth.AWSStaticCredentialsProvider;
+import software.amazon.awssdk.services.acmpca.AcmPcaClient;
 
-import com.amazonaws.services.acmpca.AWSACMPCA;
-import com.amazonaws.services.acmpca.AWSACMPCAClientBuilder;
-
-import com.amazonaws.services.acmpca.model.ListPermissionsRequest;
-import com.amazonaws.services.acmpca.model.ListPermissionsResult;
-
-import com.amazonaws.AmazonClientException;
-import com.amazonaws.services.acmpca.model.InvalidArnException;
-import com.amazonaws.services.acmpca.model.InvalidNextTokenException;
-import com.amazonaws.services.acmpca.model.InvalidStateException;
-import com.amazonaws.services.acmpca.model.ResourceNotFoundException;
-import com.amazonaws.services.acmpca.model.RequestFailedException;
+import software.amazon.awssdk.services.acmpca.model.AcmPcaException;
+import software.amazon.awssdk.services.acmpca.model.ListPermissionsRequest;
+import software.amazon.awssdk.services.acmpca.model.ListPermissionsResponse;
 
 public class ListPermissions {
 
    public static void main(String[] args) throws Exception {
 
-      // Retrieve your credentials from the C:\Users\name\.aws\credentials file
-      // in Windows or the .aws/credentials file in Linux.
-      AWSCredentials credentials = null;
-      try {
-          credentials = new ProfileCredentialsProvider("default").getCredentials();
-      } catch (Exception e) {
-          throw new AmazonClientException("Cannot load your credentials from disk", e);
+      // Create a client that you can use to make requests. The client uses the default
+      // credential provider chain and the default Region provider chain.
+      try (AcmPcaClient client = AcmPcaClient.builder().build()) {
+
+         // Create a request object and set the CA ARN.
+         ListPermissionsRequest req = ListPermissionsRequest.builder()
+            .certificateAuthorityArn("arn:{{aws}}:acm-pca:{{us-east-1}}:{{111122223333}}:certificate-authority/{{11223344-1234-1122-2233-112233445566}}")
+            .build();
+
+         // List the permissions.
+         ListPermissionsResponse result = client.listPermissions(req);
+
+         // Retrieve and display the permissions.
+         System.out.println(result);
+      } catch (AcmPcaException e) {
+         // Display the error message and the request ID. Include the request ID
+         // when you contact AWS Support.
+         System.err.println(e.awsErrorDetails().errorMessage());
+         System.err.println("Request ID: " + e.requestId());
+         throw e;
       }
-
-      // Define the endpoint for your sample.
-      String endpointRegion = "{{region}}";  // Substitute your region here, e.g. "us-west-2"
-      String endpointProtocol = "https://acm-pca." + endpointRegion + ".amazonaws.com/";
-      EndpointConfiguration endpoint =
-          new AwsClientBuilder.EndpointConfiguration(endpointProtocol, endpointRegion);
-
-      // Create a client that you can use to make requests.
-      AWSACMPCA client = AWSACMPCAClientBuilder.standard()
-         .withEndpointConfiguration(endpoint)
-         .withCredentials(new AWSStaticCredentialsProvider(credentials))
-         .build();
-
-      // Create a request object and set the CA ARN.
-      ListPermissionsRequest req = new ListPermissionsRequest();
-      req.withCertificateAuthorityArn("arn:{{aws}}:acm-pca:{{us-east-1}}:{{111122223333}}:certificate-authority/{{11223344-1234-1122-2233-112233445566}}");
-
-      // List the tags.
-      ListPermissionsResult result = null;
-      try {
-         result = client.listPermissions(req);
-      } catch (InvalidArnException ex) {
-         throw ex;
-      } catch (InvalidStateException ex) {
-         throw ex;
-      } catch(RequestFailedException ex) {
-         throw ex;
-      } catch (ResourceNotFoundException ex) {
-         throw ex;
-      }
-
-      // Retrieve and display the permissions.
-      System.out.println(result);
    }
 }
 ```
@@ -80,15 +47,5 @@ public class ListPermissions {
 If the designated private CA has assigned permissions to a service principal, your output should be similar to the following:
 
 ```
-[{
-       Arn: arn:aws:acm-pca:{{region}}:{{account}}:permission/{{12345678-1234-1234-1234-123456789012}},
-       CreatedAt: WedFeb0317: 05: 39PST2019,
-       Prinicpal: acm.amazonaws.com,
-       Permissions: {
-            ISSUE_CERTIFICATE,
-            GET_CERTIFICATE,
-            DELETE,CERTIFICATE
-       },
-       SourceAccount: {{account}}
-}]
+ListPermissionsResponse(Permissions=[Permission(CertificateAuthorityArn=arn:{{aws}}:acm-pca:{{us-east-1}}:{{111122223333}}:certificate-authority/{{11223344-1234-1122-2233-112233445566}}, CreatedAt=2026-12-09T18:00:50.270Z, Principal=acm.amazonaws.com, SourceAccount={{111122223333}}, Actions=[GetCertificate, IssueCertificate, ListPermissions], Policy={"Version":"2012-10-17","Statement":[{"Sid":"1","Effect":"Allow","Principal":{"Service":"acm.amazonaws.com"},"Action":["acm-pca:GetCertificate","acm-pca:IssueCertificate","acm-pca:ListPermissions"],"Resource":"arn:{{aws}}:acm-pca:{{us-east-1}}:{{111122223333}}:certificate-authority/{{11223344-1234-1122-2233-112233445566}}","Condition":{"StringEquals":{"aws:SourceAccount":"{{111122223333}}"}}}]})])
 ```

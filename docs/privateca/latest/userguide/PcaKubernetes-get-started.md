@@ -354,27 +354,17 @@ aws eks describe-addon \
         -subj "/CN=aws-privateca-issuer"
       ```
 
-   1. Issue the client certificate from AWS Private CA:
+   1. Issue the client certificate from AWS Private CA and store it locally:
 
       ```bash
-      CERT_ARN=$(aws acm-pca issue-certificate \
+      aws acm-pca issue-certificate \
         --signing-algorithm SHA256WITHRSA \
         --csr fileb://client.csr \
         --validity Value=1,Type=DAYS \
         --certificate-authority-arn "$CA_ARN" \
         --region "$REGION" \
-        --query 'CertificateArn' \
-        --output text)
-      ```
-
-   1. Store the client certificate locally:
-
-      ```bash
-      aws acm-pca get-certificate \
-        --certificate-authority-arn $CA_ARN \
-        --certificate-arn $CERT_ARN \
-        --region $REGION \
-        --query 'Certificate' 
+        --return-values CERTIFICATE \
+        --query 'Certificate' \
         --output text > pca-issuer-client-cert.pem
       ```
 

@@ -9,97 +9,54 @@ The operation lists information about a specific audit report that you created b
 ```java
 package com.amazonaws.samples;
 
-import java.util.Date;
+import java.time.Instant;
 
-import com.amazonaws.auth.AWSCredentials;
-import com.amazonaws.auth.profile.ProfileCredentialsProvider;
-import com.amazonaws.client.builder.AwsClientBuilder;
-import com.amazonaws.client.builder.AwsClientBuilder.EndpointConfiguration;
-import com.amazonaws.auth.AWSStaticCredentialsProvider;
+import software.amazon.awssdk.services.acmpca.AcmPcaClient;
 
-import com.amazonaws.services.acmpca.AWSACMPCA;
-import com.amazonaws.services.acmpca.AWSACMPCAClientBuilder;
-
-import com.amazonaws.services.acmpca.model.DescribeCertificateAuthorityAuditReportRequest;
-import com.amazonaws.services.acmpca.model.DescribeCertificateAuthorityAuditReportResult;
-
-import com.amazonaws.AmazonClientException;
-import com.amazonaws.services.acmpca.model.InvalidArgsException;
-import com.amazonaws.services.acmpca.model.ResourceNotFoundException;
-import com.amazonaws.services.acmpca.model.AWSACMPCAException;
-
-import com.amazonaws.waiters.Waiter;
-import com.amazonaws.waiters.WaiterParameters;
-import com.amazonaws.waiters.WaiterTimedOutException;
-import com.amazonaws.waiters.WaiterUnrecoverableException;
+import software.amazon.awssdk.services.acmpca.model.AcmPcaException;
+import software.amazon.awssdk.services.acmpca.model.DescribeCertificateAuthorityAuditReportRequest;
+import software.amazon.awssdk.services.acmpca.model.DescribeCertificateAuthorityAuditReportResponse;
 
 public class DescribeCertificateAuthorityAuditReport {
 
    public static void main(String[] args) throws Exception {
 
-      // Retrieve your credentials from the C:\Users\name\.aws\credentials file
-      // in Windows or the .aws/credentials file in Linux.
-      AWSCredentials credentials = null;
-      try {
-         credentials = new ProfileCredentialsProvider("default").getCredentials();
-      } catch (Exception e) {
-         throw new AmazonClientException("Cannot load your credentials from file.", e);
+      // Create a client that you can use to make requests. The client uses the default
+      // credential provider chain and the default Region provider chain.
+      try (AcmPcaClient client = AcmPcaClient.builder().build()) {
+
+         // Create a request object.
+         DescribeCertificateAuthorityAuditReportRequest req =
+               DescribeCertificateAuthorityAuditReportRequest.builder()
+                  // Set the certificate authority ARN.
+                  .certificateAuthorityArn("arn:{{aws}}:acm-pca:{{us-east-1}}:{{111122223333}}:certificate-authority/{{11223344-1234-1122-2233-112233445566}}")
+                  // Set the audit report ID.
+                  .auditReportId("{{a1b2c3d4-5678-90ab-cdef-EXAMPLE11111}}")
+                  .build();
+
+         // Wait until the audit report is created. If the waiter fails or times out,
+         // it throws an SdkClientException.
+         client.waiter().waitUntilAuditReportCreated(req);
+
+         // Create a result object.
+         DescribeCertificateAuthorityAuditReportResponse result = client.describeCertificateAuthorityAuditReport(req);
+
+         String status = result.auditReportStatusAsString();
+         String S3Bucket = result.s3BucketName();
+         String S3Key = result.s3Key();
+         Instant createdAt = result.createdAt();
+
+         System.out.println(status);
+         System.out.println(S3Bucket);
+         System.out.println(S3Key);
+         System.out.println(createdAt);
+      } catch (AcmPcaException e) {
+         // Display the error message and the request ID. Include the request ID
+         // when you contact AWS Support.
+         System.err.println(e.awsErrorDetails().errorMessage());
+         System.err.println("Request ID: " + e.requestId());
+         throw e;
       }
-
-      // Define the endpoint for your sample.
-      String endpointRegion = "{{region}}";  // Substitute your region here, e.g. "us-west-2"
-      String endpointProtocol = "https://acm-pca." + endpointRegion + ".amazonaws.com/";
-      EndpointConfiguration endpoint =
-            new AwsClientBuilder.EndpointConfiguration(endpointProtocol, endpointRegion);
-
-      // Create a client that you can use to make requests.
-      AWSACMPCA client = AWSACMPCAClientBuilder.standard()
-         .withEndpointConfiguration(endpoint)
-         .withCredentials(new AWSStaticCredentialsProvider(credentials))
-         .build();
-
-      // Create a request object.
-      DescribeCertificateAuthorityAuditReportRequest req =
-            new DescribeCertificateAuthorityAuditReportRequest();
-
-      // Set the certificate authority ARN.
-      req.withCertificateAuthorityArn("arn:{{aws}}:acm-pca:{{us-east-1}}:{{111122223333}}:certificate-authority/{{11223344-1234-1122-2233-112233445566}}");
-
-      // Set the audit report ID.
-      req.withAuditReportId("{{11111111-2222-3333-4444-555555555555}}");
-      
-      // Create waiter to wait on successful creation of the audit report file.
-      Waiter<DescribeCertificateAuthorityAuditReportRequest> waiter = client.waiters().auditReportCreated();
-      try {
-         waiter.run(new WaiterParameters<>(req));
-      } catch (WaiterUnrecoverableException e) {
-          //Explicit short circuit when the recourse transitions into
-          //an undesired state.
-      } catch (WaiterTimedOutException e) {
-          //Failed to transition into desired state even after polling.
-      } catch (AWSACMPCAException e) {
-          //Unexpected service exception.
-      }
-
-      // Create a result object.
-      DescribeCertificateAuthorityAuditReportResult result = null;
-      try {
-         result = client.describeCertificateAuthorityAuditReport(req);
-      } catch (ResourceNotFoundException ex) {
-         throw ex;
-      } catch (InvalidArgsException ex) {
-         throw ex;
-      }
-
-      String status = result.getAuditReportStatus();
-      String S3Bucket = result.getS3BucketName();
-      String S3Key = result.getS3Key();
-      Date createdAt = result.getCreatedAt();
-
-      System.out.println(status);
-      System.out.println(S3Bucket);
-      System.out.println(S3Key);
-      System.out.println(createdAt);
    }
 }
 ```
@@ -110,5 +67,5 @@ Your output should be similar to the following:
 SUCCESS
 {{your-audit-report-bucket-name}}
 audit-report/{{a4119411-8153-498a-a607-2cb77b858043}}/{{25211c3d-f2fe-479f-b437-fe2b3612bc45}}.json
-Tue Jan 16 13:07:58 PST 2018
+2026-12-09T18:03:24.077Z
 ```

@@ -85,26 +85,77 @@ Certificate Request:
          0b:53:e5:22
 ```
 
-The following command creates a certificate. Because no template is specified, a base end-entity certificate is issued by default.
+The following command creates a certificate. Because no template is specified, a base end-entity certificate is issued by default. The `--return-values CERTIFICATE` option returns the issued certificate in the response. Replace the placeholder values with your own values.
 
 ```bash
 $ aws acm-pca issue-certificate \
       --certificate-authority-arn arn:{{aws}}:acm-pca:{{us-east-1}}:{{111122223333}}:certificate-authority/{{11223344-1234-1122-2233-112233445566}} \
       --csr fileb://{{csr.pem}} \
       --signing-algorithm "{{SHA256WITHRSA}}" \
-      --validity Value={{365}},Type="{{DAYS}}"
+      --validity Value={{365}},Type="{{DAYS}}" \
+      --idempotency-token {{01234567}} \
+      --return-values CERTIFICATE
 ```
 
-The ARN of the issued certificate is returned:
+The command uses the following placeholder values:
+
+{{csr.pem}}  
+The file that contains your CSR.
+
+{{SHA256WITHRSA}}  
+The signing algorithm.
+
+{{365}} and {{DAYS}}  
+The validity period of the certificate.
+
+{{01234567}}  
+The idempotency token for the request.
+
+The response contains the certificate ARN, the issued certificate, and the certificate chain up to the root CA certificate. The `Certificate` and `CertificateChain` values are in base64-encoded PEM format.
 
 ```bash
 {
-   "CertificateArn":"arn:aws:acm-pca:{{region}}:{{account}}:certificate-authority/{{CA_ID}}/certificate/{{certificate_ID}}"
+   "CertificateArn":"arn:aws:acm-pca:{{region}}:{{account}}:certificate-authority/{{CA_ID}}/certificate/{{certificate_ID}}",
+   "Certificate":"-----BEGIN CERTIFICATE-----\n{{...base64-encoded certificate...}}\n-----END CERTIFICATE-----",
+   "CertificateChain":"-----BEGIN CERTIFICATE-----\n{{...base64-encoded certificate...}}\n-----END CERTIFICATE-----"
 }
 ```
 
 **Note**  
-AWS Private CA immediately returns an ARN with a serial number when it receives the **issue-certificate** command. However, certificate processing happens asynchronously and can still fail. If this happens, a **get-certificate** command using the new ARN will also fail.
+`IssueCertificate` signs the certificate during the call. By default, it returns the certificate ARN even if signing failed. To check whether signing succeeded, call `GetCertificate`. With `ReturnValues` set to `CERTIFICATE`, it returns the certificate and chain, or an error if signing failed.
+
+The `ReturnValues` parameter (`--return-values` in the AWS CLI) sets the return mode. The following table compares the two modes.
+
+
+**Choosing a return mode**  
+
+| Behavior | Default (`ARN`) | `ReturnValues=CERTIFICATE` | 
+| --- | --- | --- | 
+| Returns | The certificate ARN. To retrieve the certificate, call `GetCertificate`. For more information about retrieving a certificate, see [Retrieve a private certificate](PcaGetCert.md). | The certificate ARN, the certificate, and the certificate chain. If the response contains only the ARN, see [CERTIFICATE mode returned no certificate](troubleshoot-certificate-mode-no-certificate.md). | 
+| Permission | `acm-pca:IssueCertificate` on the CA. To retrieve the certificate, `acm-pca:GetCertificate`. | `acm-pca:IssueCertificate` and `acm-pca:GetCertificate` on the CA. Without `acm-pca:GetCertificate`, the request is denied with `AccessDeniedException`. It doesn't fall back to returning the ARN. | 
+| Signing failure | `IssueCertificate` still returns the certificate ARN. `GetCertificate` then returns `RequestFailedException`. | `IssueCertificate` returns `RequestFailedException`. | 
+| Waiter | Before you call `GetCertificate`, use the `CertificateIssued` waiter (**aws acm-pca wait certificate-issued** in the AWS CLI). | Not needed. | 
+
+### Errors and retries
+<a name="IssueCertErrorsRetries"></a>
+
+Always set an idempotency token when you issue a certificate (`IdempotencyToken` in the API, `--idempotency-token` in the AWS CLI). Use one token for each certificate that you intend to issue, for example a UUID. If you repeat a request with the same token within 5 minutes, AWS Private CA returns the same certificate. After 5 minutes, or with a new token, AWS Private CA issues a new certificate. AWS SDKs don't generate the token for this operation.
+
+Handle the following errors:
+
+`RequestInProgressException`  
+Issuance is pending, or another request with the same idempotency token is still running. Retry the request with the same token, and wait longer before each attempt. AWS SDKs don't retry this error by default. If your SDK supports custom retry conditions, you can configure the client's retry strategy to retry this error. Otherwise, repeat the same request in your code.
+
+`RequestFailedException`  
+Signing failed. For 5 minutes, a request with the same token returns the same failure, so use a new token for a new attempt. What to do depends on the error message:  
++ If the message is `Certificate {{certificate-ARN}} is in a failed state.`, the failure is on the service side. Retry with a new token.
++ If the message says that the signing key of the CA is not yet available, wait a short time, and then retry with a new token.
++ If the message states any other specific reason, for example a name constraints violation, correct the CSR, the template, or the CA. Don't retry the request unchanged.
+The message text is not part of the API contract and can change.
+
+Failed certificates don't count against the certificate quota of the CA.
+
+A Java example sets the token, retries these errors, and falls back to `GetCertificate`. For more information about the example, see [IssueCertificate with retries](JavaApi-IssueCertificateWithRetry.md).
 
 ## Issue a certificate with a custom subject name using an APIPassthrough template
 <a name="custom-subject-1"></a>
@@ -154,33 +205,18 @@ The sample configuration file `api_passthrough_config.txt` contains the followin
 }
 ```
 
-Use the following command to issue the certificate:
+To issue the certificate and save it locally, use the following command. The `--return-values CERTIFICATE` option returns the certificate in the response.
 
 ```bash
 $ aws acm-pca issue-certificate \
-      --validity Type={{DAYS}},Value={{10}} 
+      --validity Type={{DAYS}},Value={{10}} \
       --signing-algorithm "{{SHA256WITHRSA}}" \
       --csr fileb://{{csr.pem}} \
       --api-passthrough file://{{api_passthrough_config.txt}} \
       --template-arn arn:aws:acm-pca:::template/BlankEndEntityCertificate_APIPassthrough/V1 \
-      --certificate-authority-arn arn:{{aws}}:acm-pca:{{us-east-1}}:{{111122223333}}:certificate-authority/{{11223344-1234-1122-2233-112233445566}}
-```
-
-The ARN of the issued certificate is returned:
-
-```json
-{
-   "CertificateArn":"arn:aws:acm-pca:{{region}}:{{account}}:certificate-authority/{{CA_ID}}/certificate/{{certificate_ID}}"
-}
-```
-
-Retrieve the certificate locally as follows:
-
-```bash
-$ aws acm-pca get-certificate \
       --certificate-authority-arn arn:{{aws}}:acm-pca:{{us-east-1}}:{{111122223333}}:certificate-authority/{{11223344-1234-1122-2233-112233445566}} \
-      --certificate-arn arn:aws:acm-pca:{{region}}:{{account}}:certificate-authority/{{CA_ID}}/certificate/{{certificate_ID}} | \
-      jq -r .'Certificate' > {{cert.pem}}
+      --return-values CERTIFICATE | \
+      jq -r '.Certificate' > {{cert.pem}}
 ```
 
 You can inspect the certificate's contents using OpenSSL:
@@ -213,33 +249,18 @@ The sample configuration file `api_passthrough_config.txt` contains the followin
 }
 ```
 
-The customized certificate is issued as follows:
+Issue the customized certificate and save it locally as follows:
 
 ```bash
 $ aws acm-pca issue-certificate \
-      --validity Type=DAYS,Value=10 
+      --validity Type=DAYS,Value=10 \
       --signing-algorithm "SHA256WITHRSA" \
       --csr fileb://{{csr.pem}} \
       --api-passthrough file://{{api_passthrough_config.txt}} \
       --template-arn arn:aws:acm-pca:::template/EndEntityCertificate_APIPassthrough/V1 \
-      --certificate-authority-arn arn:{{aws}}:acm-pca:{{us-east-1}}:{{111122223333}}:certificate-authority/{{11223344-1234-1122-2233-112233445566}}
-```
-
-The ARN of the issued certificate is returned:
-
-```json
-{
-   "CertificateArn":"arn:aws:acm-pca:{{region}}:{{account}}:certificate-authority/{{CA_ID}}/certificate/{{certificate_ID}}"
-}
-```
-
-Retrieve the certificate locally as follows:
-
-```bash
-$ aws acm-pca get-certificate \
       --certificate-authority-arn arn:{{aws}}:acm-pca:{{us-east-1}}:{{111122223333}}:certificate-authority/{{11223344-1234-1122-2233-112233445566}} \
-      --certificate-arn arn:aws:acm-pca:{{region}}:{{account}}:certificate-authority/{{CA_ID}}/certificate/{{certificate_ID}} | \
-      jq -r .'Certificate' > {{cert.pem}}
+      --return-values CERTIFICATE | \
+      jq -r '.Certificate' > {{cert.pem}}
 ```
 
 You can inspect the certificate's contents using OpenSSL:

@@ -9,93 +9,57 @@ The operation updates the status or configuration of a private certificate autho
 ```java
 package com.amazonaws.samples;
 
-import com.amazonaws.auth.AWSCredentials;
-import com.amazonaws.auth.profile.ProfileCredentialsProvider;
-import com.amazonaws.client.builder.AwsClientBuilder;
-import com.amazonaws.client.builder.AwsClientBuilder.EndpointConfiguration;
-import com.amazonaws.auth.AWSStaticCredentialsProvider;
+import software.amazon.awssdk.services.acmpca.AcmPcaClient;
 
-import com.amazonaws.services.acmpca.AWSACMPCA;
-import com.amazonaws.services.acmpca.AWSACMPCAClientBuilder;
+import software.amazon.awssdk.services.acmpca.model.AcmPcaException;
+import software.amazon.awssdk.services.acmpca.model.UpdateCertificateAuthorityRequest;
+import software.amazon.awssdk.services.acmpca.model.CertificateAuthorityStatus;
 
-import com.amazonaws.services.acmpca.model.UpdateCertificateAuthorityRequest;
-import com.amazonaws.services.acmpca.model.CertificateAuthorityStatus;
-
-import com.amazonaws.AmazonClientException;
-import com.amazonaws.services.acmpca.model.ConcurrentModificationException;
-import com.amazonaws.services.acmpca.model.ResourceNotFoundException;
-import com.amazonaws.services.acmpca.model.InvalidArgsException;
-import com.amazonaws.services.acmpca.model.InvalidArnException;
-import com.amazonaws.services.acmpca.model.InvalidStateException;
-import com.amazonaws.services.acmpca.model.InvalidPolicyException;
-import com.amazonaws.services.acmpca.model.CrlConfiguration;
-import com.amazonaws.services.acmpca.model.RevocationConfiguration;
+import software.amazon.awssdk.services.acmpca.model.CrlConfiguration;
+import software.amazon.awssdk.services.acmpca.model.RevocationConfiguration;
 
 public class UpdateCertificateAuthority {
 
    public static void main(String[] args) throws Exception {
 
-      // Retrieve your credentials from the C:\Users\name\.aws\credentials file
-      // in Windows or the .aws/credentials file in Linux.
-      AWSCredentials credentials = null;
-      try {
-          credentials = new ProfileCredentialsProvider("default").getCredentials();
-      } catch (Exception e) {
-          throw new AmazonClientException("Cannot load your credentials from file.", e);
-      }
+      // Create a client that you can use to make requests. The client uses the default
+      // credential provider chain and the default Region provider chain.
+      try (AcmPcaClient client = AcmPcaClient.builder().build()) {
 
-      // Define the endpoint for your sample.
-      String endpointRegion = "{{region}}";  // Substitute your region here, e.g. "us-west-2"
-      String endpointProtocol = "https://acm-pca." + endpointRegion + ".amazonaws.com/";
-      EndpointConfiguration endpoint =
-          new AwsClientBuilder.EndpointConfiguration(endpointProtocol, endpointRegion);
+         // Define the certificate revocation list configuration. If you do not want to
+         // update the CRL configuration, leave the CrlConfiguration structure alone and
+         // do not set it on your UpdateCertificateAuthorityRequest object.
+         CrlConfiguration crlConfigure = CrlConfiguration.builder()
+             .enabled(true)
+             .expirationInDays(365)
+             .customCname("{{your-custom-name}}")
+             .s3BucketName("{{amzn-s3-demo-bucket}}")
+             .build();
 
-      // Create a client that you can use to make requests.
-      AWSACMPCA client = AWSACMPCAClientBuilder.standard()
-          .withEndpointConfiguration(endpoint)
-          .withCredentials(new AWSStaticCredentialsProvider(credentials))
-          .build();
+         // Set the CRL configuration onto your UpdateCertificateAuthorityRequest object.
+         // If you do not want to change your CRL configuration, do not use the
+         // revocationConfiguration method.
+         RevocationConfiguration revokeConfig = RevocationConfiguration.builder()
+             .crlConfiguration(crlConfigure)
+             .build();
 
-      // Create the request object.
-      UpdateCertificateAuthorityRequest req = new UpdateCertificateAuthorityRequest();
+         // Create the request object.
+         UpdateCertificateAuthorityRequest req = UpdateCertificateAuthorityRequest.builder()
+             // Set the ARN of the private CA that you want to update.
+             .certificateAuthorityArn("arn:{{aws}}:acm-pca:{{us-east-1}}:{{111122223333}}:certificate-authority/{{11223344-1234-1122-2233-112233445566}}")
+             .revocationConfiguration(revokeConfig)
+             // Set the status.
+             .status(CertificateAuthorityStatus.ACTIVE)
+             .build();
 
-      // Set the ARN of the private CA that you want to update.
-      req.setCertificateAuthorityArn("arn:{{aws}}:acm-pca:{{us-east-1}}:{{111122223333}}:certificate-authority/{{11223344-1234-1122-2233-112233445566}}");
-
-      // Define the certificate revocation list configuration. If you do not want to
-      // update the CRL configuration, leave the CrlConfiguration structure alone and
-      // do not set it on your UpdateCertificateAuthorityRequest object.
-      CrlConfiguration crlConfigure = new CrlConfiguration();
-      crlConfigure.withEnabled(true);
-      crlConfigure.withExpirationInDays(365);
-      crlConfigure.withCustomCname("{{your-custom-name}}");
-      crlConfigure.withS3BucketName("{{your-bucket-name}}");
-
-      // Set the CRL configuration onto your UpdateCertificateAuthorityRequest object.
-      // If you do not want to change your CRL configuration, do not use the
-      // setCrlConfiguration method.
-      RevocationConfiguration revokeConfig = new RevocationConfiguration();
-      revokeConfig.setCrlConfiguration(crlConfigure);
-      req.setRevocationConfiguration(revokeConfig);
-
-      // Set the status.
-      req.withStatus(CertificateAuthorityStatus.<<ACTIVE>>);
-
-      // Create the result object.
-      try {
-          client.updateCertificateAuthority(req);
-      } catch (ConcurrentModificationException ex) {
-          throw ex;
-      } catch (ResourceNotFoundException ex) {
-          throw ex;
-      } catch (InvalidArgsException ex) {
-          throw ex;
-      } catch (InvalidArnException ex) {
-          throw ex;
-      } catch (InvalidStateException ex) {
-          throw ex;
-      } catch (InvalidPolicyException ex) {
-          throw ex;
+         // Update the CA.
+         client.updateCertificateAuthority(req);
+      } catch (AcmPcaException e) {
+         // Display the error message and the request ID. Include the request ID
+         // when you contact AWS Support.
+         System.err.println(e.awsErrorDetails().errorMessage());
+         System.err.println("Request ID: " + e.requestId());
+         throw e;
       }
    }
 }

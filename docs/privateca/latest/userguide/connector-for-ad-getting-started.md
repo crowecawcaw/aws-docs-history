@@ -46,7 +46,9 @@ $  aws ds enable-ca-enrollment-policy \
 
 When using AD Connector, use the following steps to create a GPO that points to the URI generated when you created a connector. This step is *required* to use Connector for AD from the console or the command-line.
 
-Configure GPOs.<a name="configure-gpo"></a>
+Configure GPOs.
+
+<a name="configure-gpo"></a>
 
 1. Open **Server Manager** on the DC
 

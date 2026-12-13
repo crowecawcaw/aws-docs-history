@@ -11,68 +11,35 @@ For a Java example that shows you how to use the [RestoreCertificateAuthority](h
 ```java
 package com.amazonaws.samples;
 
-import com.amazonaws.auth.AWSCredentials;
-import com.amazonaws.auth.profile.ProfileCredentialsProvider;
-import com.amazonaws.client.builder.AwsClientBuilder;
-import com.amazonaws.client.builder.AwsClientBuilder.EndpointConfiguration;
-import com.amazonaws.auth.AWSStaticCredentialsProvider;
+import software.amazon.awssdk.services.acmpca.AcmPcaClient;
 
-import com.amazonaws.services.acmpca.AWSACMPCA;
-import com.amazonaws.services.acmpca.AWSACMPCAClientBuilder;
-
-import com.amazonaws.services.acmpca.model.DeleteCertificateAuthorityRequest;
-
-import com.amazonaws.AmazonClientException;
-import com.amazonaws.services.acmpca.model.ResourceNotFoundException;
-import com.amazonaws.services.acmpca.model.InvalidArnException;
-import com.amazonaws.services.acmpca.model.InvalidStateException;
-import com.amazonaws.services.acmpca.model.RequestFailedException;
+import software.amazon.awssdk.services.acmpca.model.AcmPcaException;
+import software.amazon.awssdk.services.acmpca.model.DeleteCertificateAuthorityRequest;
 
 public class DeleteCertificateAuthority {
 
    public static void main(String[] args) throws Exception{
 
-      // Retrieve your credentials from the C:\Users\name\.aws\credentials file
-      // in Windows or the .aws/credentials file in Linux.
-      AWSCredentials credentials = null;
-      try {
-         credentials = new ProfileCredentialsProvider("default").getCredentials();
-      } catch (Exception e) {
-         throw new AmazonClientException("Cannot load your credentials from disk", e);
-      }
+      // Create a client that you can use to make requests. The client uses the default
+      // credential provider chain and the default Region provider chain.
+      try (AcmPcaClient client = AcmPcaClient.builder().build()) {
 
-      // Define the endpoint for your sample.
-      String endpointRegion = "{{region}}";  // Substitute your region here, e.g. "us-west-2"
-      String endpointProtocol = "https://acm-pca." + endpointRegion + ".amazonaws.com/";
-      EndpointConfiguration endpoint =
-            new AwsClientBuilder.EndpointConfiguration(endpointProtocol, endpointRegion);
+         // Create a request object and set the ARN of the private CA to delete.
+         DeleteCertificateAuthorityRequest req = DeleteCertificateAuthorityRequest.builder()
+            // Set the certificate authority ARN.
+            .certificateAuthorityArn("arn:{{aws}}:acm-pca:{{us-east-1}}:{{111122223333}}:certificate-authority/{{11223344-1234-1122-2233-112233445566}}")
+            // Set the recovery period.
+            .permanentDeletionTimeInDays(12)
+            .build();
 
-      // Create a client that you can use to make requests.
-      AWSACMPCA client = AWSACMPCAClientBuilder.standard()
-         .withEndpointConfiguration(endpoint)
-         .withCredentials(new AWSStaticCredentialsProvider(credentials))
-         .build();
-
-      // Create a requrest object and set the ARN of the private CA to delete.
-      DeleteCertificateAuthorityRequest req = new DeleteCertificateAuthorityRequest();
-
-      // Set the certificate authority ARN.
-      req.withCertificateAuthorityArn("arn:{{aws}}:acm-pca:{{us-east-1}}:{{111122223333}}:certificate-authority/{{11223344-1234-1122-2233-112233445566}}");
-            
-      // Set the recovery period.
-      req.withPermanentDeletionTimeInDays(12);            
-
-      // Delete the CA.
-      try {
+         // Delete the CA.
          client.deleteCertificateAuthority(req);
-      } catch (ResourceNotFoundException ex) {
-         throw ex;
-      } catch (InvalidArnException ex) {
-         throw ex;
-      } catch (InvalidStateException ex) {
-         throw ex;
-      } catch (RequestFailedException ex) {
-         throw ex;
+      } catch (AcmPcaException e) {
+         // Display the error message and the request ID. Include the request ID
+         // when you contact AWS Support.
+         System.err.println(e.awsErrorDetails().errorMessage());
+         System.err.println("Request ID: " + e.requestId());
+         throw e;
       }
    }
 }

@@ -44,7 +44,7 @@ You can use the ACM console or the AWS CLI to view detailed metadata about a pri
    + **Signing algorithm** – The algorithm that the CA uses to sign its own Certificate Signing Request, CRLs, and OCSP responses (Not to be confused with the `SigningAlgorithm` parameter used in the IssueCertificate API.) Possible values are **ML-DSA-44**, **ML-DSA-65**, **ML-DSA-87**, **SHA256 RSA**, **SHA384 RSA**, and **SHA512 RSA**, **SHA256 ECDSA**, **SHA384 ECDSA**, **SHA512 ECDSA**
    + **Key storage security standard** – Level of Federal Information Processing Standards (FIPS) conformance. You can choose from these values: **FIPS 140-2 level 2 or higher**, **FIPS 140-2 level 3 or higher**, and **CCPC Level 1 or higher**. This parameter varies by AWS Region.
 **Note**  
-Starting January 26, 2023, AWS Private CA protects all CA private keys in non-China regions using hardware security modules (HSMs) that comply with FIPS PUB 140-2 Level 3.
+AWS Private CA protects all CA private keys in non-China Regions using hardware security modules (HSMs) that comply with FIPS PUB 140-3 Level 3. The value **FIPS 140-2 level 3 or higher** keeps its earlier name, and an HSM that complies with FIPS PUB 140-3 Level 3 meets this standard. For more information, see [Storage and security compliance of AWS Private CA private keys](data-protection.md#private-keys).
 
 **To view and modify CA details using the AWS CLI**
 

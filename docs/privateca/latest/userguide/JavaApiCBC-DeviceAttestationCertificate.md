@@ -7,44 +7,34 @@ This Java sample shows how to use the [BlankEndEntityCertificate\_CriticalBasicC
 The example calls the following AWS Private CA API action:
 + [IssueCertificate](https://docs.aws.amazon.com/privateca/latest/APIReference/API_IssueCertificate.html)
 
+To issue the certificate, the example calls a helper class that returns the certificate in the response and retries errors. To compile the example, add that class to your project. For more information about the class, see [IssueCertificate with retries](JavaApi-IssueCertificateWithRetry.md).
+
 If you encounter problems, see [Troubleshoot AWS Private CA Matter-compliant certificate errors](TroubleshootPcaMatter.md) in the Troubleshooting section.
 
 ```java
 package com.amazonaws.samples.matter;
 
-import com.amazonaws.auth.AWSCredentials;
-import com.amazonaws.auth.profile.ProfileCredentialsProvider;
-import com.amazonaws.client.builder.AwsClientBuilder;
-import com.amazonaws.client.builder.AwsClientBuilder.EndpointConfiguration;
-import com.amazonaws.auth.AWSStaticCredentialsProvider;
+import com.amazonaws.samples.IssueCertificateWithRetry;
 
-import java.nio.ByteBuffer;
-import java.nio.charset.StandardCharsets;
+import software.amazon.awssdk.core.SdkBytes;
+
 import java.util.Arrays;
 import java.util.Base64;
 import java.util.List;
-import java.util.Objects;
 
-import com.amazonaws.services.acmpca.AWSACMPCA;
-import com.amazonaws.services.acmpca.AWSACMPCAClientBuilder;
+import software.amazon.awssdk.services.acmpca.AcmPcaClient;
 
-import com.amazonaws.services.acmpca.model.ASN1Subject;
-import com.amazonaws.services.acmpca.model.ApiPassthrough;
-import com.amazonaws.services.acmpca.model.CustomAttribute;
-import com.amazonaws.services.acmpca.model.CustomExtension;
-import com.amazonaws.services.acmpca.model.Extensions;
-import com.amazonaws.services.acmpca.model.IssueCertificateRequest;
-import com.amazonaws.services.acmpca.model.IssueCertificateResult;
-import com.amazonaws.services.acmpca.model.SigningAlgorithm;
-import com.amazonaws.services.acmpca.model.Validity;
-
-import com.amazonaws.AmazonClientException;
-import com.amazonaws.services.acmpca.model.LimitExceededException;
-import com.amazonaws.services.acmpca.model.ResourceNotFoundException;
-import com.amazonaws.services.acmpca.model.InvalidStateException;
-import com.amazonaws.services.acmpca.model.InvalidArnException;
-import com.amazonaws.services.acmpca.model.InvalidArgsException;
-import com.amazonaws.services.acmpca.model.MalformedCSRException;
+import software.amazon.awssdk.services.acmpca.model.ASN1Subject;
+import software.amazon.awssdk.services.acmpca.model.AcmPcaException;
+import software.amazon.awssdk.services.acmpca.model.ApiPassthrough;
+import software.amazon.awssdk.services.acmpca.model.CustomAttribute;
+import software.amazon.awssdk.services.acmpca.model.CustomExtension;
+import software.amazon.awssdk.services.acmpca.model.Extensions;
+import software.amazon.awssdk.services.acmpca.model.IssueCertificateRequest;
+import software.amazon.awssdk.services.acmpca.model.IssueCertificateResponse;
+import software.amazon.awssdk.services.acmpca.model.SigningAlgorithm;
+import software.amazon.awssdk.services.acmpca.model.Validity;
+import software.amazon.awssdk.services.acmpca.model.ValidityPeriodType;
 
 import org.bouncycastle.asn1.x509.KeyUsage;
 import org.bouncycastle.jce.X509KeyUsage;
@@ -52,14 +42,6 @@ import org.bouncycastle.jce.X509KeyUsage;
 import lombok.SneakyThrows;
 
 public class IssueDeviceAttestationCertificate {
-   public static ByteBuffer stringToByteBuffer(final String string) {
-      if (Objects.isNull(string)) {
-          return null;
-      }
-      byte[] bytes = string.getBytes(StandardCharsets.UTF_8);
-      return ByteBuffer.wrap(bytes);
-   }
-
    @SneakyThrows
    private static String generateKeyUsageValue() {
       KeyUsage keyUsage = new KeyUsage(X509KeyUsage.digitalSignature);
@@ -69,111 +51,98 @@ public class IssueDeviceAttestationCertificate {
 
    public static void main(String[] args) throws Exception {
 
-      // Retrieve your credentials from the C:\Users\name\.aws\credentials file
-      // in Windows or the .aws/credentials file in Linux.
-      AWSCredentials credentials = null;
-      try {
-          credentials = new ProfileCredentialsProvider("default").getCredentials();
-      } catch (Exception e) {
-          throw new AmazonClientException("Cannot load your credentials from disk", e);
+      // Create a client that you can use to make requests. The client uses the default
+      // credential provider chain and the default Region provider chain.
+      try (AcmPcaClient client = AcmPcaClient.builder().build()) {
+
+         // Specify the certificate signing request (CSR) for the certificate to be signed and issued.
+         String strCSR =
+         "-----BEGIN CERTIFICATE REQUEST-----\n" +
+         "base64-encoded certificate\n" +
+         "-----END CERTIFICATE REQUEST-----\n";
+
+         // Set the validity period for the certificate to be issued.
+         Validity validity = Validity.builder()
+             .value(10L)
+             .type(ValidityPeriodType.DAYS)
+             .build();
+
+         // Define custom attributes
+         List<CustomAttribute> customAttributes = Arrays.asList(
+            CustomAttribute.builder()
+               .objectIdentifier("2.5.4.3")
+               .value("Matter Test DAC 0001")
+               .build(),
+            CustomAttribute.builder()
+               .objectIdentifier("1.3.6.1.4.1.37244.2.1")
+               .value("FFF1")
+               .build(),
+            CustomAttribute.builder()
+               .objectIdentifier("1.3.6.1.4.1.37244.2.2")
+               .value("8000")
+               .build()
+         );
+
+         // Define a cert subject.
+         ASN1Subject subject = ASN1Subject.builder()
+             .customAttributes(customAttributes)
+             .build();
+
+         // Generate Base64 encoded extension value for KeyUsage
+         String base64EncodedKUValue = generateKeyUsageValue();
+
+         // Generate custom extension
+         CustomExtension customKeyUsageExtension = CustomExtension.builder()
+             // KeyUsage Extension OID.
+             .objectIdentifier("2.5.29.15")
+             .value(base64EncodedKUValue)
+             .critical(true)
+             .build();
+
+         Extensions extensions = Extensions.builder()
+             .customExtensions(Arrays.asList(customKeyUsageExtension))
+             .build();
+
+         ApiPassthrough apiPassthrough = ApiPassthrough.builder()
+             .subject(subject)
+             .extensions(extensions)
+             .build();
+
+         // Create a certificate request:
+         IssueCertificateRequest req = IssueCertificateRequest.builder()
+             // Set the CA ARN.
+             .certificateAuthorityArn("arn:{{aws}}:acm-pca:{{us-east-1}}:{{111122223333}}:certificate-authority/{{11223344-1234-1122-2233-112233445566}}")
+             .csr(SdkBytes.fromUtf8String(strCSR))
+             // Specify the template for the issued certificate.
+             .templateArn("arn:aws:acm-pca:::template/BlankEndEntityCertificate_CriticalBasicConstraints_APIPassthrough/V1")
+             // Set the signing algorithm.
+             .signingAlgorithm(SigningAlgorithm.SHA256_WITHECDSA)
+             .validity(validity)
+             .apiPassthrough(apiPassthrough)
+             .build();
+
+         // Issue the certificate. The IssueCertificateWithRetry sample sets ReturnValues to
+         // CERTIFICATE, so the response contains the certificate and you don't need to call
+         // GetCertificate. It also sets the idempotency token and retries the request.
+         IssueCertificateResponse result = IssueCertificateWithRetry.issueCertificate(client, req);
+
+         // Retrieve and display the certificate ARN.
+         String arn = result.certificateArn();
+         System.out.println(arn);
+
+         // Retrieve and display the certificate and the certificate chain.
+         String certificate = result.certificate();
+         System.out.println(certificate);
+
+         String certificateChain = result.certificateChain();
+         System.out.println(certificateChain);
+      } catch (AcmPcaException e) {
+         // Display the error message and the request ID. Include the request ID
+         // when you contact AWS Support.
+         System.err.println(e.awsErrorDetails().errorMessage());
+         System.err.println("Request ID: " + e.requestId());
+         throw e;
       }
-
-      // Define the endpoint for your sample.
-      String endpointRegion = "region";  // Substitute your region here, e.g. "ap-southeast-2"
-      String endpointProtocol = "https://acm-pca." + endpointRegion + ".amazonaws.com/";
-      EndpointConfiguration endpoint =
-          new AwsClientBuilder.EndpointConfiguration(endpointProtocol, endpointRegion);
-
-      // Create a client that you can use to make requests.
-      AWSACMPCA client = AWSACMPCAClientBuilder.standard()
-          .withEndpointConfiguration(endpoint)
-          .withCredentials(new AWSStaticCredentialsProvider(credentials))
-          .build();
-
-      // Create a certificate request:
-      IssueCertificateRequest req = new IssueCertificateRequest();
-
-      // Set the CA ARN.
-      req.withCertificateAuthorityArn("arn:aws:acm-pca:region:123456789012:certificate-authority/12345678-1234-1234-1234-123456789012");
-
-      // Specify the certificate signing request (CSR) for the certificate to be signed and issued.
-      String strCSR =
-      "-----BEGIN CERTIFICATE REQUEST-----\n" +
-      "base64-encoded certificate\n" +
-      "-----END CERTIFICATE REQUEST-----\n";
-      ByteBuffer csrByteBuffer = stringToByteBuffer(strCSR);
-      req.setCsr(csrByteBuffer);
-
-      // Specify the template for the issued certificate.
-      req.withTemplateArn("arn:aws:acm-pca:::template/BlankEndEntityCertificate_CriticalBasicConstraints_APIPassthrough/V1");
-
-      // Set the signing algorithm.
-      req.withSigningAlgorithm(SigningAlgorithm.SHA256WITHECDSA);
-
-      // Set the validity period for the certificate to be issued.
-      Validity validity = new Validity();
-      validity.withValue(10L);
-      validity.withType("DAYS");
-      req.withValidity(validity);
-
-      // Set the idempotency token.
-      req.setIdempotencyToken("1234");
-
-      // Define custom attributes
-      List<CustomAttribute> customAttributes = Arrays.asList(
-         new CustomAttribute()
-            .withObjectIdentifier("2.5.4.3")
-            .withValue("Matter Test DAC 0001"),
-         new CustomAttribute()
-            .withObjectIdentifier("1.3.6.1.4.1.37244.2.1")
-            .withValue("FFF1"),
-         new CustomAttribute()
-            .withObjectIdentifier("1.3.6.1.4.1.37244.2.2")
-            .withValue("8000")
-      );
-
-      // Define a cert subject.
-      ASN1Subject subject = new ASN1Subject();
-      subject.setCustomAttributes(customAttributes);
-
-      ApiPassthrough apiPassthrough = new ApiPassthrough();
-      apiPassthrough.setSubject(subject);
-
-      // Generate Base64 encoded extension value for ExtendedKeyUsage
-      String base64EncodedKUValue = generateKeyUsageValue();
-
-      // Generate custom extension
-      CustomExtension customKeyUsageExtension = new CustomExtension();
-      customKeyUsageExtension.setObjectIdentifier("2.5.29.15"); // KeyUsage Extension OID
-      customKeyUsageExtension.setValue(base64EncodedKUValue);
-      customKeyUsageExtension.setCritical(true);
-      
-      Extensions extensions = new Extensions();
-      extensions.setCustomExtensions(Arrays.asList(customKeyUsageExtension));
-      apiPassthrough.setExtensions(extensions);
-      req.setApiPassthrough(apiPassthrough);
-
-      // Issue the certificate.
-      IssueCertificateResult result = null;
-      try {
-         result = client.issueCertificate(req);
-      } catch (LimitExceededException ex) {
-         throw ex;
-      } catch (ResourceNotFoundException ex) {
-         throw ex;
-      } catch (InvalidStateException ex) {
-         throw ex;
-      } catch (InvalidArnException ex) {
-         throw ex;
-      } catch (InvalidArgsException ex) {
-         throw ex;
-      } catch (MalformedCSRException ex) {
-         throw ex;
-      }
-
-      // Retrieve and display the certificate ARN.
-      String arn = result.getCertificateArn();
-      System.out.println(arn);
    }
 }
 ```

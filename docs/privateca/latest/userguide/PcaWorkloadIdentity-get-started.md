@@ -107,7 +107,7 @@ $ aws acm-pca get-certificate-authority-csr \
     --output text > ca.csr
 ```
 
-For a root CA, the CA signs its own CSR. Choose a validity period for the CA certificate that covers the planned life of the CA. Use the [issue-certificate](https://docs.aws.amazon.com/cli/latest/reference/acm-pca/issue-certificate.html) command with the root CA certificate template.
+For a root CA, the CA signs its own CSR. Choose a validity period for the CA certificate that covers the planned life of the CA. Use the [issue-certificate](https://docs.aws.amazon.com/cli/latest/reference/acm-pca/issue-certificate.html) command with the root CA certificate template. The `--return-values CERTIFICATE` option returns the certificate in the response, which the command saves to `ca.pem`.
 
 ```
 $ aws acm-pca issue-certificate \
@@ -116,24 +116,9 @@ $ aws acm-pca issue-certificate \
     --csr fileb://ca.csr \
     --signing-algorithm SHA256WITHECDSA \
     --template-arn arn:aws:acm-pca:::template/RootCACertificate/V1 \
-    --validity Value=10,Type=YEARS
-```
-
-The command returns the ARN of the CA certificate.
-
-```json
-{
-    "CertificateArn": "arn:aws:acm-pca:us-east-1:{{123456789012}}:certificate-authority/{{a1b2c3d4-5678-90ab-cdef-EXAMPLE11111}}/certificate/{{6707447683a9b7f4055627ffd55cd4dc}}"
-}
-```
-
-Retrieve the certificate with the [get-certificate](https://docs.aws.amazon.com/cli/latest/reference/acm-pca/get-certificate.html) command and save it to a file.
-
-```
-$ aws acm-pca get-certificate \
-    --region us-east-1 \
-    --certificate-authority-arn arn:aws:acm-pca:us-east-1:{{123456789012}}:certificate-authority/{{a1b2c3d4-5678-90ab-cdef-EXAMPLE11111}} \
-    --certificate-arn arn:aws:acm-pca:us-east-1:{{123456789012}}:certificate-authority/{{a1b2c3d4-5678-90ab-cdef-EXAMPLE11111}}/certificate/{{6707447683a9b7f4055627ffd55cd4dc}} \
+    --validity Value=10,Type=YEARS \
+    --return-values CERTIFICATE \
+    --query Certificate \
     --output text > ca.pem
 ```
 

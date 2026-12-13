@@ -177,7 +177,7 @@ You can install a root CA certificate from the AWS Management Console or the AWS
             e9:75:4a:e4
    ```
 
-1. Using the CSR from the previous step as the argument for the `--csr` parameter, issue the root certificate.
+1. Using the CSR from the previous step as the argument for the `--csr` parameter, issue the root certificate and save it to a file. The `--return-values CERTIFICATE` option returns the certificate in the response.
 **Note**  
 The examples below use the prefix `fileb://` to load required input files, ensuring that AWS Private CA parses Base64-encoded data correctly. If you are using AWS CLI version older than 1.6.3, use `file://` instead.
 
@@ -187,16 +187,10 @@ The examples below use the prefix `fileb://` to load required input files, ensur
         --csr fileb://ca.csr \
         --signing-algorithm SHA256WITHRSA \
         --template-arn arn:aws:acm-pca:::template/RootCACertificate/V1 \
-        --validity Value=365,Type=DAYS
-   ```
-
-1. Retrieve the root certificate.
-
-   ```
-   $ aws acm-pca get-certificate \
-   	--certificate-authority-arn arn:{{aws}}:acm-pca:{{us-east-1}}:{{111122223333}}:certificate-authority/{{11223344-1234-1122-2233-112233445566}} \
-   	--certificate-arn arn:aws:acm-pca:{{region}}:{{account}}:certificate-authority/{{CA_ID}}/certificate/{{certificate_ID}} \
-   	--output text > cert.pem
+        --validity Value=365,Type=DAYS \
+        --return-values CERTIFICATE \
+        --query Certificate \
+        --output text > cert.pem
    ```
 
    The resulting file `cert.pem`, a PEM file encoded in base64 format, has the following appearance.
