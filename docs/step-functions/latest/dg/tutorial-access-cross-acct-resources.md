@@ -102,11 +102,11 @@ After you create the trust relationship, a user from the source account can use 
          "Effect": "Allow",
          "Action": "sts:AssumeRole",
          "Principal": {
-           "AWS": "arn:aws:iam::{{account-id}}:role/ExecutionRole"  // The source account's state machine execution role ARN
+           "AWS": "arn:aws:iam::{{account-id}}:role/ExecutionRole"
          },
-         "Condition": {  // Control which account and state machine can assume the target IAM role
+         "Condition": {
            "StringEquals": {
-             "sts:ExternalId": "arn:aws:states:{{region}}:{{account-id}}:stateMachine:testCrossAccount"   //// ARN of the state machine that will assume the role.
+             "sts:ExternalId": "arn:aws:states:{{region}}:{{account-id}}:stateMachine:testCrossAccount"
            }
          }
        }
@@ -134,7 +134,7 @@ Permissions in the IAM policies determine whether a specific request is allowed 
        {
          "Effect": "Allow",
          "Action": "lambda:InvokeFunction",
-         "Resource": "arn:aws:lambda:us-east-2:111122223333:function:{{Echo}}"  // The cross-account AWS resource being accessed
+         "Resource": "arn:aws:lambda:us-east-2:111122223333:function:{{Echo}}"
        }
      ]
    }
@@ -166,7 +166,7 @@ Step Functions doesn’t automatically generate the [AssumeRole](https://docs.aw
        {
          "Effect": "Allow",
          "Action": "sts:AssumeRole",
-         "Resource": "arn:aws:iam::111122223333:role/{{LambdaRole}}"  // The target role to be assumed
+         "Resource": "arn:aws:iam::111122223333:role/{{LambdaRole}}"
        }
      ]
    }

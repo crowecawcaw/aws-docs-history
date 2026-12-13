@@ -26,7 +26,7 @@ If no **Choices** evaluate to true when the workflow runs, and no **Default** is
 A `Choice` state must have a `Choices` field whose value is a non-empty array of Choice Rules, which contain the following fields when using JSONata:
 + **`Condition` field** – a JSONata expression that evaluates to true/false.
 + **`Next` field** – a value that must match a state name in the state machine.
-+ **`Assign` field** (Optional) – assigns variables when this specific choice rule matches. Each choice rule can have its own `Assign` block, allowing you to set different variables depending on which path is taken. You can also specify an `Assign` block at the state level, which applies regardless of which choice rule matches.
++ **`Assign` field** (Optional) – assigns variables when this specific choice rule matches. Each choice rule can have its own `Assign` block, allowing you to set different variables depending on which path is taken. You can also specify an `Assign` block at the state level. Step Functions evaluates it only when no Choice Rule matches and the state transitions to the `Default` state.
 
 The following example checks whether the numerical value is equal to `1`.
 

@@ -132,7 +132,9 @@ For more information about the execution data displayed for Express Workflow exe
 | WaitStateExited | Logged | Not logged | Not logged | Not logged | 
 
 ## Troubleshooting logging to CloudWatch Logs
-<a name="cloudwatch-log-troubleshooting"></a><a name="troubleshooting-logging-to-cloudwatch"></a>
+<a name="cloudwatch-log-troubleshooting"></a>
+
+<a name="troubleshooting-logging-to-cloudwatch"></a>
 
 If your state machine cannot send logs to CloudWatch Logs or you receive the error: "`AccessDeniedException : The state machine IAM Role is not authorized to access the Log Destination`", try the following steps:
 

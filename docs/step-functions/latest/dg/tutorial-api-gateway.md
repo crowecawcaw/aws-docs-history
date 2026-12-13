@@ -12,7 +12,9 @@ Although Amazon API Gateway can start a Step Functions execution by calling `Sta
 ## Step 1: Create an IAM Role for API Gateway
 <a name="api-gateway-step-1"></a>
 
-Before you create your API Gateway API, you need to give API Gateway permission to call Step Functions API actions.<a name="api-gateway-procedure-create-iam-role"></a>
+Before you create your API Gateway API, you need to give API Gateway permission to call Step Functions API actions.
+
+<a name="api-gateway-procedure-create-iam-role"></a>
 
 **To set up permissions for API Gateway**
 
@@ -38,7 +40,9 @@ Before you create your API Gateway API, you need to give API Gateway permission 
 
    ```
    arn:aws:iam::123456789012:role/APIGatewayToStepFunctions
-   ```<a name="api-gateway-attach-policy-to-role"></a>
+   ```
+
+<a name="api-gateway-attach-policy-to-role"></a>
 
 **To attach a policy to the IAM role**
 
@@ -61,13 +65,17 @@ After you create your IAM role, you can create your custom API Gateway API.
 
 1. On the **Create REST API** page, select **New API**, and then enter {{**StartExecutionAPI**}} for the **API name**.
 
-1. Keep **API endpoint type** as **Regional**, and then choose **Create API**.<a name="api-gateway-create-resource"></a>
+1. Keep **API endpoint type** as **Regional**, and then choose **Create API**.
+
+<a name="api-gateway-create-resource"></a>
 
 **To create a resource**
 
 1. On the **Resources** page of {{**StartExecutionAPI**}}, choose **Create resource**.
 
-1. On the **Create resource** page, enter **execution** for **Resource name**, and then choose **Create resource**.<a name="api-gateway-create-method"></a>
+1. On the **Create resource** page, enter **execution** for **Resource name**, and then choose **Create resource**.
+
+<a name="api-gateway-create-method"></a>
 
 **To create a POST method**
 
@@ -104,7 +112,9 @@ The visual mapping between API Gateway and Step Functions is displayed on the **
 ## Step 3: Test and Deploy the API Gateway API
 <a name="api-gateway-step-3"></a>
 
-Once you have created the API, test and deploy it. <a name="api-gateway-test-api"></a>
+Once you have created the API, test and deploy it. 
+
+<a name="api-gateway-test-api"></a>
 
 **To test the communication between API Gateway and Step Functions**
 

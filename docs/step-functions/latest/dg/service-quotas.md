@@ -82,12 +82,17 @@ Step Functions state transitions are throttled using a token bucket scheme to ma
 Throttling on the `StateTransition` service metric is reported as `ExecutionThrottled` in Amazon CloudWatch. For more information, see the [`ExecutionThrottled` CloudWatch metric](procedure-cw-metrics.md#cloudwatch-step-functions-execution-metrics).
 
 
-| ** ** | **Standard** | **Express** | 
-| --- |--- |--- |
-| Service metric | Bucket size | Refill rate per second  | Bucket size | Refill rate per second  | 
-| --- |--- |--- |--- |--- |
-| `StateTransition` — * US East (N. Virginia), US West (Oregon), and Europe (Ireland)* | 5,000 | 5,000 | Unlimited | Unlimited | 
-| `StateTransition` — *All other regions* | 800 | 800 | Unlimited | Unlimited | 
+<table>
+<thead>
+  <tr><th><b> </b></th><th colspan="2"><b>Standard</b></th><th colspan="2"><b>Express</b></th></tr>
+  <tr><th>Service metric</th><th>Bucket size</th><th>Refill rate per second </th><th>Bucket size</th><th>Refill rate per second </th></tr>
+</thead>
+<tbody>
+  <tr><td><code>StateTransition</code> — <i> US East (N. Virginia), US West (Oregon), and Europe (Ireland)</i></td><td>5,000</td><td>5,000</td><td>Unlimited</td><td>Unlimited</td></tr>
+  <tr><td><code>StateTransition</code> — <i>All other regions</i></td><td>800</td><td>800</td><td>Unlimited</td><td>Unlimited</td></tr>
+</tbody>
+</table>
+
 
 ## Quotas related to API action throttling
 <a name="service-limits-api-action-throttling-general"></a>
@@ -99,12 +104,17 @@ Throttling quotas are per account, per AWS Region.
 AWS Step Functions may increase both the bucket size and refill rate at any time.
 
 
-| ** ** | **Standard** | **Express** | 
-| --- |--- |--- |
-| API name | Bucket size | Refill rate per second | Bucket size | Refill rate per second | 
-| --- |--- |--- |--- |--- |
-| StartExecution — US East (N. Virginia), US West (Oregon), and Europe (Ireland) | 1,300 | 300 | 6,000 | 6,000 | 
-| StartExecution — All other regions | 800 | 150 | 6,000 | 6,000 | 
+<table>
+<thead>
+  <tr><th><b> </b></th><th colspan="2"><b>Standard</b></th><th colspan="2"><b>Express</b></th></tr>
+  <tr><th>API name</th><th>Bucket size</th><th>Refill rate per second</th><th>Bucket size</th><th>Refill rate per second</th></tr>
+</thead>
+<tbody>
+  <tr><td><code>StartExecution</code> — <i>US East (N. Virginia), US West (Oregon), and Europe (Ireland)</i></td><td>1,300</td><td>300</td><td>6,000</td><td>6,000</td></tr>
+  <tr><td><code>StartExecution</code> — <i>All other regions</i></td><td>800</td><td>150</td><td>6,000</td><td>6,000</td></tr>
+</tbody>
+</table>
+
 
 ### Other quotas
 <a name="service-limits-large-regions"></a>
@@ -112,46 +122,51 @@ AWS Step Functions may increase both the bucket size and refill rate at any time
 The following are soft quotas and can be increased.
 
 
-| ** ** | **US East (N. Virginia), US West (Oregon), and Europe (Ireland)** | **All other regions** | 
-| --- |--- |--- |
-| API name | Bucket size | Refill rate per second | Bucket size | Refill rate per second | 
-| --- |--- |--- |--- |--- |
-| CreateActivity | 100 | 1 | 100 | 1 | 
-| CreateStateMachine | 100 | 1 | 100 | 1 | 
-| CreateStateMachineAlias | 100 | 1 | 100 | 1 | 
-| DeleteActivity | 100 | 1 | 100 | 1 | 
-| DeleteStateMachine | 100 | 1 | 100 | 1 | 
-| DeleteStateMachineAlias | 100 | 1 | 100 | 1 | 
-| DeleteStateMachineVersion | 100 | 1 | 100 | 1 | 
-| DescribeActivity | 200 | 1 | 200 | 1 | 
-| DescribeExecution | 300 | 15 | 250 | 10 | 
-| DescribeMapRun | 200 | 1 | 200 | 1 | 
-| DescribeStateMachine | 200 | 20 | 200 | 20 | 
-| DescribeStateMachineAlias | 200 | 1 | 200 | 1 | 
-| DescribeStateMachineForExecution | 200 | 1 | 200 | 1 | 
-| GetActivityTask | 3,000 | 500 | 1,500 | 300 | 
-| GetExecutionHistory | 400 | 20 | 400 | 20 | 
-| ListActivities | 100 | 10 | 100 | 5 | 
-| ListExecutions | 200 | 5 | 100 | 2 | 
-| ListMapRuns | 100 | 1 | 100 | 1 | 
-| ListStateMachineAliases | 100 | 1 | 100 | 1 | 
-| ListStateMachines | 100 | 5 | 100 | 5 | 
-| ListStateMachineVersions | 100 | 1 | 100 | 1 | 
-| ListTagsForResource | 100 | 1 | 100 | 1 | 
-| PublishStateMachineVersion | 100 | 1 | 100 | 1 | 
-| RedriveExecution | 1,300 | 300 | 800 | 150 | 
-| SendTaskFailure | 3,000 | 500 | 1,500 | 300 | 
-| SendTaskHeartbeat | 3,000 | 500 | 1,500 | 300 | 
-| SendTaskSuccess | 3,000 | 500 | 1,500 | 300 | 
-| StartSyncExecution | Synchronous Express execution API calls don't contribute to existing account capacity limits. Step Functions provides capacity on demand and automatically scales with sustained workload. Surges in workload may be throttled until capacity is available.<br />If you experience throttling, try again after some time. For information about Synchronous Express workflows, see [Synchronous and Asynchronous Express Workflows in Step Functions](choosing-workflow-type.md#concepts-express-synchronous). | 
-| StopExecution | 1,000 | 200 | 500 | 25 | 
-| TagResource | 200 | 1 | 200 | 1 | 
-| TestState | 50 | 10 | 50 | 10 | 
-| UntagResource | 200 | 1 | 200 | 1 | 
-| UpdateMapRun | 100 | 1 | 100 | 1 | 
-| UpdateStateMachine | 100 | 1 | 100 | 1 | 
-| UpdateStateMachineAlias | 100 | 1 | 100 | 1 | 
-| ValidateStateMachineDefinition | 100 | 1 | 100 | 1 | 
+<table>
+<thead>
+  <tr><th><b> </b></th><th colspan="2"><b>US East (N. Virginia), US West (Oregon), and Europe (Ireland)</b></th><th colspan="2"><b>All other regions</b></th></tr>
+  <tr><th>API name</th><th>Bucket size</th><th>Refill rate per second</th><th>Bucket size</th><th>Refill rate per second</th></tr>
+</thead>
+<tbody>
+  <tr><td><code>CreateActivity</code></td><td>100</td><td>1</td><td>100</td><td>1</td></tr>
+  <tr><td><code>CreateStateMachine</code></td><td>100</td><td>1</td><td>100</td><td>1</td></tr>
+  <tr><td><code>CreateStateMachineAlias</code></td><td>100</td><td>1</td><td>100</td><td>1</td></tr>
+  <tr><td><code>DeleteActivity</code></td><td>100</td><td>1</td><td>100</td><td>1</td></tr>
+  <tr><td><code>DeleteStateMachine</code></td><td>100</td><td>1</td><td>100</td><td>1</td></tr>
+  <tr><td><code>DeleteStateMachineAlias</code></td><td>100</td><td>1</td><td>100</td><td>1</td></tr>
+  <tr><td><code>DeleteStateMachineVersion</code></td><td>100</td><td>1</td><td>100</td><td>1</td></tr>
+  <tr><td><code>DescribeActivity</code></td><td>200</td><td>1</td><td>200</td><td>1</td></tr>
+  <tr><td><code>DescribeExecution</code></td><td>300</td><td>15</td><td>250</td><td>10</td></tr>
+  <tr><td><code>DescribeMapRun</code></td><td>200</td><td>1</td><td>200</td><td>1</td></tr>
+  <tr><td><code>DescribeStateMachine</code></td><td>200</td><td>20</td><td>200</td><td>20</td></tr>
+  <tr><td><code>DescribeStateMachineAlias</code></td><td>200</td><td>1</td><td>200</td><td>1</td></tr>
+  <tr><td><code>DescribeStateMachineForExecution</code></td><td>200</td><td>1</td><td>200</td><td>1</td></tr>
+  <tr><td><code>GetActivityTask</code></td><td>3,000</td><td>500</td><td>1,500</td><td>300</td></tr>
+  <tr><td><code>GetExecutionHistory</code></td><td>400</td><td>20</td><td>400</td><td>20</td></tr>
+  <tr><td><code>ListActivities</code></td><td>100</td><td>10</td><td>100</td><td>5</td></tr>
+  <tr><td><code>ListExecutions</code></td><td>200</td><td>5</td><td>100</td><td>2</td></tr>
+  <tr><td><code>ListMapRuns</code></td><td>100</td><td>1</td><td>100</td><td>1</td></tr>
+  <tr><td><code>ListStateMachineAliases</code></td><td>100</td><td>1</td><td>100</td><td>1</td></tr>
+  <tr><td><code>ListStateMachines</code></td><td>100</td><td>5</td><td>100</td><td>5</td></tr>
+  <tr><td><code>ListStateMachineVersions</code></td><td>100</td><td>1</td><td>100</td><td>1</td></tr>
+  <tr><td><code>ListTagsForResource</code></td><td>100</td><td>1</td><td>100</td><td>1</td></tr>
+  <tr><td><code>PublishStateMachineVersion</code></td><td>100</td><td>1</td><td>100</td><td>1</td></tr>
+  <tr><td><code>RedriveExecution</code></td><td>1,300</td><td>300</td><td>800</td><td>150</td></tr>
+  <tr><td><code>SendTaskFailure</code></td><td>3,000</td><td>500</td><td>1,500</td><td>300</td></tr>
+  <tr><td><code>SendTaskHeartbeat</code></td><td>3,000</td><td>500</td><td>1,500</td><td>300</td></tr>
+  <tr><td><code>SendTaskSuccess</code></td><td>3,000</td><td>500</td><td>1,500</td><td>300</td></tr>
+  <tr><td>StartSyncExecution</td><td colspan="4">Synchronous Express execution API calls don't contribute to existing account capacity limits. Step Functions provides capacity on demand and automatically scales with sustained workload. Surges in workload may be throttled until capacity is available.<br />If you experience throttling, try again after some time. For information about Synchronous Express workflows, see <a href="choosing-workflow-type.md#concepts-express-synchronous">Synchronous and Asynchronous Express Workflows in Step Functions</a>.</td></tr>
+  <tr><td><code>StopExecution</code></td><td>1,000</td><td>200</td><td>500</td><td>25</td></tr>
+  <tr><td><code>TagResource</code></td><td>200</td><td>1</td><td>200</td><td>1</td></tr>
+  <tr><td><code>TestState</code></td><td>50</td><td>10</td><td>50</td><td>10</td></tr>
+  <tr><td><code>UntagResource</code></td><td>200</td><td>1</td><td>200</td><td>1</td></tr>
+  <tr><td><code>UpdateMapRun</code></td><td>100</td><td>1</td><td>100</td><td>1</td></tr>
+  <tr><td><code>UpdateStateMachine</code></td><td>100</td><td>1</td><td>100</td><td>1</td></tr>
+  <tr><td><code>UpdateStateMachineAlias</code></td><td>100</td><td>1</td><td>100</td><td>1</td></tr>
+  <tr><td><code>ValidateStateMachineDefinition</code></td><td>100</td><td>1</td><td>100</td><td>1</td></tr>
+</tbody>
+</table>
+
 
 ## Quotas related to state machine executions
 <a name="service-limits-state-machine-executions"></a>

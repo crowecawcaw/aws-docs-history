@@ -156,7 +156,9 @@ For more information, see the following:
 + [Start a new AWS Step Functions state machine from a running execution](connect-stepfunctions.md)
 
 ------
-#### [ Synchronous ]<a name="sync-async-iam-policies"></a>
+#### [ Synchronous ]
+
+<a name="sync-async-iam-policies"></a>
 
 ****  
 

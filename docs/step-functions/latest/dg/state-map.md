@@ -37,20 +37,20 @@ Use the `Map` state in Distributed mode when you need to orchestrate large-scale
 The following table highlights the differences between the Inline and Distributed modes.
 
 
-| Inline mode | Distributed mode | 
-| --- |--- |
-| **Supported data sources** | 
-| --- |
-| Accepts a JSON array passed from a previous step in the workflow as input. | Accepts the following data sources as input:+  JSON array passed from a previous step in the workflow <br />+  JSON file in an Amazon S3 bucket that contains an array <br />+  CSV file in an Amazon S3 bucket <br />+  Amazon S3 object list <br />+  Amazon S3 inventory  | 
-| **Map iterations** | 
-| --- |
-| In this mode, each iteration of the `Map` state runs in the context of the workflow that contains the `Map` state. Step Functions adds the execution history of these iterations to the parent workflow's execution history. | In this mode, the `Map` state runs each iteration as a child workflow execution, which enables high concurrency of up to 10,000 parallel child workflow executions. Each child workflow execution has its own, separate execution history from that of the parent workflow. | 
-| **Maximum concurrency for parallel iterations** | 
-| --- |
-| Lets you run up to 40 iterations as concurrently as possible. | Lets you run up to 10,000 parallel child workflow executions to process millions of data items at one time. | 
-| **Input payload and event history sizes** | 
-| --- |
-| Enforces a limit of 256 KiB on the input payload size and 25,000 entries in the execution event history. | Lets you overcome the payload size limitation because the `Map` state can read input directly from Amazon S3 data sources.<br />In this mode, you can also overcome execution history limitations because the child workflow executions started by the `Map` state maintain their own, separate execution histories from the parent workflow's execution history.  | 
-| **Monitoring and observability** | 
-| --- |
-| You can review the workflow's execution history from the console or by invoking the `[GetExecutionHistory](https://docs.aws.amazon.com/step-functions/latest/apireference/API_GetExecutionHistory.html)` API action.<br />You can also view the execution history through CloudWatch and X-Ray. | When you run a `Map` state in Distributed mode, Step Functions creates a Map Run resource. A Map Run refers to a set of child workflow executions that a *Distributed Map state* starts. You can view a Map Run in the Step Functions console. You can also invoke the `[DescribeMapRun](https://docs.aws.amazon.com/step-functions/latest/apireference/API_DescribeMapRun.html)` API action. A Map Run also emits metrics to CloudWatch.<br />For more information, see [Viewing a Distributed Map Run execution in Step Functions](concepts-examine-map-run.md). | 
+<table>
+<thead>
+  <tr><th>Inline mode</th><th>Distributed mode</th></tr>
+</thead>
+<tbody>
+  <tr><th colspan="2"><b>Supported data sources</b></th></tr>
+  <tr><td>Accepts a JSON array passed from a previous step in the workflow as input.</td><td>Accepts the following data sources as input:<ul><li> JSON array passed from a previous step in the workflow </li><li> JSON file in an Amazon S3 bucket that contains an array </li><li> CSV file in an Amazon S3 bucket </li><li> Amazon S3 object list </li><li> Amazon S3 inventory </li></ul></td></tr>
+  <tr><th colspan="2"><b>Map iterations</b></th></tr>
+  <tr><td>In this mode, each iteration of the <code>Map</code> state runs in the context of the workflow that contains the <code>Map</code> state. Step Functions adds the execution history of these iterations to the parent workflow's execution history.</td><td>In this mode, the <code>Map</code> state runs each iteration as a child workflow execution, which enables high concurrency of up to 10,000 parallel child workflow executions. Each child workflow execution has its own, separate execution history from that of the parent workflow.</td></tr>
+  <tr><th colspan="2"><b>Maximum concurrency for parallel iterations</b></th></tr>
+  <tr><td>Lets you run up to 40 iterations as concurrently as possible.</td><td>Lets you run up to 10,000 parallel child workflow executions to process millions of data items at one time.</td></tr>
+  <tr><th colspan="2"><b>Input payload and event history sizes</b></th></tr>
+  <tr><td>Enforces a limit of 256 KiB on the input payload size and 25,000 entries in the execution event history.</td><td>Lets you overcome the payload size limitation because the <code>Map</code> state can read input directly from Amazon S3 data sources.<br />In this mode, you can also overcome execution history limitations because the child workflow executions started by the <code>Map</code> state maintain their own, separate execution histories from the parent workflow's execution history. </td></tr>
+  <tr><th colspan="2"><b>Monitoring and observability</b></th></tr>
+  <tr><td>You can review the workflow's execution history from the console or by invoking the <code>GetExecutionHistory</code> API action.<br />You can also view the execution history through CloudWatch and X-Ray.</td><td>When you run a <code>Map</code> state in Distributed mode, Step Functions creates a Map Run resource. A Map Run refers to a set of child workflow executions that a <i>Distributed Map state</i> starts. You can view a Map Run in the Step Functions console. You can also invoke the <code>DescribeMapRun</code> API action. A Map Run also emits metrics to CloudWatch.<br />For more information, see <a href="concepts-examine-map-run.md">Viewing a Distributed Map Run execution in Step Functions</a>.</td></tr>
+</tbody>
+</table>
