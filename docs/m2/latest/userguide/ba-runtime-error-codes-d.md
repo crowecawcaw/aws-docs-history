@@ -21,3 +21,4 @@ Datasimplifier error codes, prefixed with `BA-D`
 | BA-D2005 | Fatal | Substring target out of range for a varying-length field: positions %d to %d requested, current length %d (RPG status 00100, value out of range for string operation). Set the field's length (%LEN) before writing a substring past its current length, or guard the write with a MONITOR / ON-ERROR block. |  | 
 | BA-D3001 | Fatal | Unexpected value for GS21 print mode function: %s. Verify the GS21 print-mode function value is one the runtime supports. |  | 
 | BA-D3002 | Fatal | Unexpected value for GS21 print mode: %s. Verify the GS21 print-mode value is one the runtime supports. |  | 
+| BA-D3003 | Warn | Could not decode the following bytes to a %s: [%s] |  | 

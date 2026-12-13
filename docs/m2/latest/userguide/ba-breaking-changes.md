@@ -18,9 +18,135 @@ The following environments are used:
 A significant amount of changes concern internal usages of classes, in the AWS Transform for mainframe runtime. They should have no impact on existing customer code.
 
 **Topics**
++ [Release 5.348.0 - Breaking changes from 5.323.0](#ba-breaking-changes-5.348.0)
 + [Release 5.323.0 - Breaking changes from 5.274.0](#ba-breaking-changes-5.323.0)
 + [Release 5.274.0 - Breaking changes from 5.194.0](#ba-breaking-changes-5.274.0)
 + [Release 5.125.0 - Breaking changes from 5.75.0](#ba-breaking-changes-5.125.0)
+
+## Release 5.348.0 - Breaking changes from 5.323.0
+<a name="ba-breaking-changes-5.348.0"></a>
+
+### Runtime API signature changes
+<a name="ba-breaking-changes-5.348.0-generated-code-signatures"></a>
+
+To keep your custom code compiling, update calls to the following public runtime signatures. This release keeps no overload with the old signature, and the runtime and the generated code already use the new signatures:
++ **`AimController.write(...)` — return type changed (z/OS)**
+  + File: `velocity-framework/gapwalk-gs21-database-support/src/main/java/com/netfective/bluage/gapwalk/gs21/aim/support/AimController.java`
+  + Why it matters: Both `write` overloads now return `boolean` instead of `void`. The result is `false` when the WRITE fails. If your code ignores the result, it still compiles. You must still recompile it, because a class compiled against the old signature fails at run time with `NoSuchMethodError`.
+
+  Before
+
+  ```java
+  public void write(AimDspMessage dspMessage)
+  public void write(AimDspMessage dspMessage, Supplier<byte[]> savedAreaSupplier)
+  ```
+
+  After
+
+  ```java
+  public boolean write(AimDspMessage dspMessage)
+  public boolean write(AimDspMessage dspMessage, Supplier<byte[]> savedAreaSupplier)
+  ```
++ **`JobQueueController.attemptToInterruptJob(...)` — parameter type changed**
+  + File: `velocity-framework/GapWalk-Application/src/main/java/com/netfective/bluage/gapwalk/application/web/jobqueue/JobQueueController.java`
+  + Why it matters: The execution identifier is now a `Long`. `Integer` and `Long` don't convert to each other, so Java callers that pass an `Integer` no longer compile. HTTP clients of the REST endpoint are not affected.
+
+  Before
+
+  ```java
+  public ResponseEntity<?> attemptToInterruptJob(@PathVariable("executionId") @Min(1) final Integer executionId)
+  ```
+
+  After
+
+  ```java
+  public ResponseEntity<?> attemptToInterruptJob(@PathVariable("executionId") @Min(1) final Long executionId)
+  ```
++ **`Configuration` constructors — parameter added**
+  + File: `velocity-framework/GapWalk-DataSimplifier/src/main/java/com/netfective/bluage/gapwalk/datasimplifier/configuration/Configuration.java`
+  + Why it matters: Both public constructors take a new `boolean warningOnInvalidNumericData` between `optionalFile` and `dispSign`, which supports the `dataSimplifier.warningOnInvalidNumericData` property. This release keeps no overload with the old signature. The second constructor also takes `InstallationDateFormat installationDateFormat`, and changes in the same way. Code that builds a `Configuration` directly must pass the new argument.
+
+  Before
+
+  ```java
+  public Configuration(..., boolean isBoundOpt, String outDD, boolean optionalFile,
+      DispSign dispSign, Integer codePage, Numproc numproc, boolean adv)
+  ```
+
+  After
+
+  ```java
+  public Configuration(..., boolean isBoundOpt, String outDD, boolean optionalFile,
+      boolean warningOnInvalidNumericData, DispSign dispSign, Integer codePage, Numproc numproc, boolean adv)
+  ```
++ **`AbstractDataAccess.buildDataAccess(...)` — parameter added (AS400)**
+  + File: `velocity-framework/gapwalk-runtime-blu4iv-support/src/main/java/com/netfective/bluage/gapwalk/rt/blu4iv/dao/AbstractDataAccess.java`
+  + Why it matters: The method takes a trailing `int equalNKeys`, which supports `withEqualNKeys`. This release keeps no overload with the old signature.
+
+  Before
+
+  ```java
+  public void buildDataAccess(EOperation op, Map<String, Object> params, List<KeyMetadata> keyMetadatas,
+      Map<String, List<Long>> pendingDeletedRecordsId, EOpenMode openMode, String extFile, String extMember,
+      boolean includeNull, DatabaseSupport databaseSupport)
+  ```
+
+  After
+
+  ```java
+  public void buildDataAccess(EOperation op, Map<String, Object> params, List<KeyMetadata> keyMetadatas,
+      Map<String, List<Long>> pendingDeletedRecordsId, EOpenMode openMode, String extFile, String extMember,
+      boolean includeNull, DatabaseSupport databaseSupport, int equalNKeys)
+  ```
++ **`DataCondition.buildWhereConditionRowComparison(...)` — parameter added (AS400)**
+  + File: `velocity-framework/gapwalk-runtime-blu4iv-support/src/main/java/com/netfective/bluage/gapwalk/rt/blu4iv/dao/DataCondition.java`
+  + Why it matters: The protected abstract method takes a new `int keyOffset` parameter. Subclasses of `DataCondition` outside the runtime no longer compile until they implement the new signature. `JDBCDataCondition` and `JPADataCondition` already do.
+
+  Before
+
+  ```java
+  protected abstract String buildWhereConditionRowComparison(int size, boolean queryWithAlias, Boolean isFirstCollection);
+  ```
+
+  After
+
+  ```java
+  protected abstract String buildWhereConditionRowComparison(int size, int keyOffset, boolean queryWithAlias, Boolean isFirstCollection);
+  ```
+
+### Removed public members
+<a name="ba-breaking-changes-5.348.0-removed-members"></a>
+
+This release removes the following public methods, with no replacement:
++ `com.netfective.bluage.gapwalk.terminal.PsamFieldBean#getIsControlNull()` and `#setIsControlNull(Boolean isControlNull)` (z/OS). The `isControlNull` property also disappears from the serialization of `PsamFieldBean`.
+
+### New abstract members in public interfaces and abstract classes
+<a name="ba-breaking-changes-5.348.0-interface-additions"></a>
+
+If your class implements or extends one of these types directly, you must implement the new member. This release adapts all known implementations in the runtime.
++ Interface `com.netfective.bluage.gapwalk.bluesam.Bluesam` (z/OS): added `ResultStatus deleteAlternateIndex(String dataSetName, Key alternateKey);`. The new `renameAlternateIndex(String, Key, String)` is a `default` method and doesn't require an implementation.
++ Interface `com.netfective.bluage.gapwalk.rt.jics.context.JicsContext` (z/OS): added `Iterator<String> getFileCurrentIterator();` and `void setFileCurrentIterator(Iterator<String> currentIterator);`. Classes that extend `JicsRuntimeContext` are not affected.
++ Interface `com.netfective.bluage.gapwalk.jics.repositories.jpa.FileRepository` (z/OS): added `List<String> findActiveFileNames();`
++ Abstract class `com.netfective.bluage.gapwalk.rt.jobqueue.JobQueueManager`: added `public abstract long purgeJobHistory(int olderThanDays, String statuses, boolean dryRun);`
++ Interface `com.netfective.bluage.gapwalk.rt.blu4iv.EntityDao` (AS400): added `EntityDao<T> withEqualNKeys(int n);`
++ Interface `com.netfective.bluage.gapwalk.rt.blu4iv.context.Blu4ivContext` (AS400): added `In1P getIn1P();` and `void setIn1P(RangeReference reference);`. Classes that extend `Blu4ivRuntimeContext` are not affected.
+
+### Configuration-property changes
+<a name="ba-breaking-changes-5.348.0-configuration-properties"></a>
+
+This release doesn't rename or remove any configuration property. The following changes alter the behavior of an existing application without any configuration change.
++ **GS21 NDB retrievals take no row lock by default (z/OS)**
+  + Impact: Runtime · Behavior change (GS21 NDB).
+  + Change: `GET` and `FIND` retrievals no longer lock the rows they read. A `MODIFY` on a row that another transaction changed since it was read is reconciled column by column. Previously, retrievals locked the rows.
+  + Action: To lock the rows read by a program, set `gs21.ndb.pessimisticLocking` (`FOR UPDATE`) or `gs21.ndb.sharedLocking` (`FOR SHARE`) for the main program and the tables or record ids that need it. Both keys are new in this release.
++ **`bluesam.redis.pageSizeInBytes` (default `1048576`, previously `26214400`)**
+  + Impact: Runtime · Behavior change (Blusam Redis cache).
+  + Change: The default page size of the Redis bulk write operations goes from 25 MiB to 1 MiB, so a page fits in a buffer that Netty pools and a stalled Redisson I/O thread is less likely.
+  + Action: To keep the 5.323.0 behavior, set `bluesam.redis.pageSizeInBytes: 26214400`. Use the same value on every node that shares the Redis instance.
++ **`pkzip.enabled` and `pkunzip.enabled` (default `true`) (z/OS)**
+  + Impact: Runtime · Behavior change (programs named PKZIP or PKUNZIP).
+  + Change: The runtime registers its own PKZIP and PKUNZIP utilities. A program of your application that has the same name may no longer be the one that runs.
+  + Action: To keep your own program, set `pkzip.enabled: false` or `pkunzip.enabled: false`. You can also change the names the runtime registers with `pkzip.identifiers` and `pkunzip.identifiers`.
 
 ## Release 5.323.0 - Breaking changes from 5.274.0
 <a name="ba-breaking-changes-5.323.0"></a>

@@ -83,7 +83,7 @@ Redis error codes, prefixed with `BA-R`.
 | BA-R1200 | Error | Failed to initialize \*\*\*\*\*\*\* Redis cache. Verify Redis connection and configuration parameters. |  | 
 | BA-R1201 | Error | Failed to close Redis connection. Check Redis connection state and verify that a connection was previously established. This error may occur if attempting to close a non-existent connection. |  | 
 | BA-R1202 | Warn | Bluesam legacy key index skipped: %s Clears of datasets without tracked ids keep the full keyspace clear. Check the Redis connection; the index is retried at the next startup. |  | 
-| BA-R1203 | Warn | Bluesam legacy key index not used: Redis maxmemory-policy is '%s' An allkeys-\* policy can evict an id set while its keys remain, so clears of datasets without tracked ids keep the full keyspace clear. Use a volatile-\* or noeviction policy to enable scan-free clears for them. |  | 
+| BA-R1203 | Warn | Bluesam legacy key index not used: Redis maxmemory-policy is '%s'. An allkeys-\* policy can evict an id set while its keys remain, so the first clear of each dataset, and the next one after its id set is evicted, scan the whole keyspace. Use a volatile-\* or noeviction policy to make those clears scan-free too. |  | 
 
 ### Cache Operations
 <a name="cache-operations"></a>
@@ -137,12 +137,16 @@ Redis error codes, prefixed with `BA-R`.
 | BA-R1712 | Error | Failed to store multiple records in cache. Verify Redis connection and batch operation settings. |  | 
 | BA-R1720 | Error | Batch operation failed during paginated write. Check pageSizeInBytes and connectTimeout properties. |  | 
 | BA-R1721 | Error | Failed to execute bulk operation. Verify Redis cluster status and connection settings. |  | 
+| BA-R1722 | Warn | Bulk write of %d records to cache %s failed, sending them again in %d ms (retry %d of %d): %s. A Redis client I/O thread may be stalled (BA-R0091): the retry runs once its connections are closed. Check the Redis connection if the retries fail too. |  | 
+| BA-R1723 | Warn | No asynchronous bulk write completed within %d ms while %d writes were in flight: this write is sent without waiting further, and so are the next commit writes until a slot is free. Redis is not keeping up with the bulk writes, or a Redis client I/O thread is stalled (BA-R0091). Check the Redis node load and the JVM host memory. |  | 
+| BA-R1724 | Warn | Records read from persistence not cached: %d records of cache %s, they are read from persistence again on their next miss: %s. Check the Redis connection. If a Redis client I/O thread was reported as stalled (BA-R0091), look for the blocking call in its stack. |  | 
 | BA-R1730 | Error | Failed to delete record from cache. Check record exists and Redis connection. |  | 
 | BA-R1731 | Error | Batch delete operation partially failed. Verify Redis cluster status and record existence. |  | 
 | BA-R1732 | Error | Failed to clear cache. Check Redis connection and cache name. |  | 
 | BA-R1733 | Error | Failed to clear cache %s due to resource limits: %s. Set bluesam.redis.clearStrategy=REDISSON in application configuration to resolve this issue. |  | 
 | BA-R1734 | Warn | Scoped clear of cache %s failed, falling back to a full clear: %s. Check the Redis connection. |  | 
 | BA-R1735 | Warn | Failed to evict the tracked ids of deleted cache %s: %s. The next clear of a dataset with this name does a full clear. Check the Redis connection. |  | 
+| BA-R1736 | Warn | Clear of cache %s failed on a transient Redis error, retrying in %d ms (retry %d of %d): %s. A Redis client I/O thread may be stalled (BA-R0091): the retry runs once its connections are closed. Check the Redis connection if the retries fail too. |  | 
 
 ### Cache Index Operations
 <a name="cache-index-operations"></a>
@@ -263,6 +267,9 @@ Redis error codes, prefixed with `BA-R`.
 | BA-R4220 | Error | Failed to retrieve dataset. Check dataset identifier and Redis connection. |  | 
 | BA-R4221 | Error | Failed to retrieve all datasets. Verify Redis connection and retry operation. |  | 
 | BA-R4300 | Error | Failed to remove dataset. Check Redis connection and dataset existence. |  | 
+| BA-R4400 | Error | Failed to store the DCB attributes of deleted dataset %s. Check Redis connection. A later job recreating this dataset without a DCB will not inherit its record format. |  | 
+| BA-R4420 | Error | Failed to retrieve the DCB attributes of deleted dataset %s. Check Redis connection. The DD recreating this dataset without a DCB is allocated without inherited record format. |  | 
+| BA-R4430 | Error | Failed to remove the DCB attributes of deleted dataset %s. Check Redis connection. The stale attributes are ignored while a dataset of that name exists. |  | 
 
 ## Session & Session Tracker Error Codes
 <a name="session-errors"></a>

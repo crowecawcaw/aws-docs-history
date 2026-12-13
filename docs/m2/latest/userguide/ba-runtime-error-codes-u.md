@@ -30,6 +30,7 @@ Utility pgm error codes, prefixed with `BA-U`.
 | BA-U2016 | Error | TRAILER1 Convert format could not be parsed. Ensure the TO= format specification is valid. |  | 
 | BA-U2017 | Error | Unhandled TRAILER1 Convert format type. Review the TO= format specification or contact support if it should be supported. |  | 
 | BA-U2018 | Error | Unsupported formatter for TRAILER1 TOTAL. Review the TRAILER1 TOTAL format specification or contact support for implementation assistance. |  | 
+| BA-U2019 | Error | MERGE input %d is out of sequence at record %d. Sort every MERGE input on the MERGE control fields, or disable sort.streamingMerge. |  | 
 | BA-U3001 | Error | An error occurred while parsing SYSIN for INZUTILB programs. Verify SYSIN syntax and contact support if it should be supported. |  | 
 | BA-U3002 | Error | Unable to detect database type. Defaulting to PostgreSQL. Verify database connection, driver configuration and ensure that the correct JDBC driver is loaded. |  | 
 | BA-U3003 | Error | INZUTILB Unload operation failed. Review SYSIN commands syntax for INZUTILB utility, verify database connectivity. |  | 
@@ -53,6 +54,7 @@ Utility pgm error codes, prefixed with `BA-U`.
 | BA-U3022 | Error | Missing record size for %s when running %s program. Set the record size in the file configuration (LRECL in the DD statement), or declare the record length of the dataset in the catalog, or enable the 'unload.computeRecordSizeIfNull' property to compute it from the first unloaded record. |  | 
 | BA-U4001 | Error | IDCAMS parsing error. The SYSIN content contains invalid syntax or unsupported commands. Review the SYSIN content for syntax errors or typos. Check the error message for details about what failed to parse. |  | 
 | BA-U4020 | Error | IDCAMS: File or dataset '%s' does not exist. Verify that the file or dataset exists and is accessible. Check the file path or dataset name for typos. |  | 
+| BA-U4021 | Error | IDCAMS: DD '%s' is not defined in the step, or cannot be read as IDCAMS input. Define the DD in the step as a file, GDG or concatenation. A calling program may name it in entry 5 of its alternate DDNAME list: check that entry for typos. |  | 
 | BA-U5001 | Error | Invalid POSITION option when calling DSNUTILB LOAD utility. Use a valid POSITION option. |  | 
 | BA-U5002 | Error | Invalid NULLIF option when calling DSNUTILB LOAD utility. Check that the specified NULLIF option is valid and contact support if it should be supported. |  | 
 | BA-U5003 | Error | Invalid column definition when calling DSNUTILB LOAD utility. Check the syntax and contact support if it should be supported. |  | 
@@ -72,6 +74,7 @@ Utility pgm error codes, prefixed with `BA-U`.
 | BA-U6001 | Error | ICETOOLS COUNT FROM BluesamFileConfiguration failed: %s. check BluesamFileConfiguration |  | 
 | BA-U6002 | Error | ICETOOLS COUNT Output DD not found: %s. check output DD |  | 
 | BA-U6003 | Error | ICETOOLS COUNT Failed to write to dataset: %s. check the dataset writer |  | 
+| BA-U6004 | Error | ICETOOL TOOLIN holds no operator statement. Add an operator statement to TOOLIN; blank statements are ignored. |  | 
 | BA-U7001 | Error | Unsupported memory allocation routine: %s. This memory routine is not currently supported |  | 
 | BA-U7002 | Error | %s requires exactly three arguments. Provide pointer, memory size, and flag arguments |  | 
 | BA-U7003 | Error | %s requires one argument. Provide pointer argument |  | 
@@ -89,3 +92,12 @@ Utility pgm error codes, prefixed with `BA-U`.
 | BA-U8001 | Error | CBL\_TOUPPER/CBL\_TOLOWER: Unexpected error. Review the input parameters passed to the utility program. |  | 
 | BA-U8002 | Error | CBL\_TOUPPER/CBL\_TOLOWER: The input string is null. Ensure a non-null string is passed as the first argument. |  | 
 | BA-U8003 | Fatal | CBL\_TOUPPER/CBL\_TOLOWER: Invalid program name. Ensure the program name is either CBL\_TOUPPER or CBL\_TOLOWER. |  | 
+| BA-U8004 | Error | CBL\_ABORT\_RUN\_UNIT: Invalid ret-value argument: %s. Ensure ret-value is a PIC X(4) COMP-5 item passed BY VALUE. |  | 
+| BA-U8101 | Warn | CBL\_GET\_PROGRAM\_INFO: no return buffer to hold the program name. Pass a return-buf-len greater than zero. |  | 
+| BA-U8102 | Error | CBL\_GET\_PROGRAM\_INFO: function %s is not implemented. Use one of the functions 0 to 7. |  | 
+| BA-U8103 | Warn | CBL\_GET\_PROGRAM\_INFO: the handle points to an invalid address. Use the handle returned by function 0 or 1. |  | 
+| BA-U8104 | Warn | CBL\_GET\_PROGRAM\_INFO: invalid parameters. Check the function code, the handle and the program name. |  | 
+| BA-U8105 | Warn | CBL\_GET\_PROGRAM\_INFO: program not found. Check the program name and the call stack. |  | 
+| BA-U8106 | Warn | CBL\_GET\_PROGRAM\_INFO: the call stack has no further program. Stop the iteration when RETURN-CODE is 500. |  | 
+| BA-U8107 | Warn | CBL\_GET\_PROGRAM\_INFO: the return buffer is too small for the program name. Pass a buffer at least return-buf-len bytes long. |  | 
+| BA-U8108 | Warn | CBL\_GET\_PROGRAM\_INFO: no entry point search is active on this handle. Call function 4 before functions 5 and 6. |  | 

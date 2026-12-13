@@ -13,6 +13,156 @@ For each release, AWS Transform for mainframe Runtime has been validated on spec
 **Note**  
 For release notes predating this document, contact AWS Transform for mainframe delivery services. For information about the latest AWS Transform for mainframe refactor features, see [AWS Transform for mainframe refactor releases](https://bluinsights.aws/releases).
 
+## Release notes 5.348.0
+<a name="ba-release-notes-5.348.0"></a>
+
+This version of the AWS Transform for mainframe Runtime has been tested with the following stack:
+
+
+<table>
+<tbody>
+  <tr><td><b>Component</b></td><td><b>Version tested</b></td></tr>
+  <tr><td>Java</td><td>Java 21</td></tr>
+  <tr><td rowspan="3">Presentation layer</td><td>Node.js 26.13.1</td></tr>
+  <tr><td>Npm 11.20.0</td></tr>
+  <tr><td>Angular 22</td></tr>
+  <tr><td rowspan="4">Service layer</td><td>Spring Boot 4.1.1</td></tr>
+  <tr><td>Spring Core 7.0.9</td></tr>
+  <tr><td>Spring Session 4.1.1</td></tr>
+  <tr><td>Spring Statemachine 4.0.2</td></tr>
+  <tr><td rowspan="2">Persistence layer</td><td>PostgreSQL engine 15.10</td></tr>
+  <tr><td>Oracle 21c</td></tr>
+  <tr><td>Report</td><td>Jasper 7</td></tr>
+  <tr><td>Application server</td><td>Apache Tomcat 11.0.26</td></tr>
+  <tr><td>Build tool</td><td>Apache Maven 3.9.11</td></tr>
+</tbody>
+</table>
+
+
+## AWS Transform for mainframe Runtime
+<a name="ba-release-notes-5.348.0-runtime"></a>
+
+### zOS
+<a name="runtime-zos-5.348.0"></a>
+
+**Improvements**
++ Cobol
+  + Added support for the SECONDS-PAST-MIDNIGHT intrinsic function
+  + Added the CUSTOM939 charset, a CUSTOM930 variant with the Latin-Kanji dollar placement
+  + Added property `dataSimplifier.warningOnInvalidNumericData` (disabled by default) to log a warning instead of failing on invalid zoned numeric data, as with NUMCHECK(ZON,MSG)
+  + Added support for FUNCTION NUMVAL-F
+  + Improved INSPECT REPLACING to extend all single-byte figurative constants, not only spaces
+  + Improved INITIALIZE of PIC G items to set DBCS spaces
+  + Improved INSPECT on PIC G items to count, search and replace by double-byte character
+  + Improved STRING into a PIC X receiver under double-byte encodings to keep SO/SI bytes and count pointer bytes as on z/OS
+  + Added support for SUPPRESS WHEN ZERO / SPACE / LOW-VALUE / HIGH-VALUE in JSON GENERATE
+  + Added opt-in faster CALL, group INITIALIZE and field offset paths with `gapwalk.optimizedPaths` (disabled by default)
++ CICS
+  + Added support for INQUIRE FILE browse mode (START / NEXT / END)
+  + Added support for DFHVALUE in SET TERMINAL, INQUIRE TCLASS, INQUIRE MQCONN and QUERY SECURITY LOGMESSAGE
+  + Improved START AFTER with TERMID and long literal INTERVAL values to apply the requested delay
+  + Added support for the AT HOURS, MINUTES, and SECONDS options of EXEC CICS START without TERMID
+  + Improved the QUEUE option of EXEC CICS START and RETRIEVE to pass the TS queue name to the started transaction
+  + Added support for DATALENGTH and RETCODE on LINK, and LINK now writes only RESP and RESP2 in RETCODE
+  + Added support for SHUTSTATUS in INQUIRE SYSTEM
+  + Improved LINK to pass an abend of the linked program to the HANDLE ABEND exit of the linking program
+  + Improved ASSIGN ABPROGRAM in an active HANDLE ABEND exit to return the failing program
++ Blusam
+  + Added opt-in pending index page tracking (`bluesam.redis.pendingIndexTrackingEnabled`, disabled by default). On data set close, the index commit then reads only the pages with pending updates instead of checking every cached page. All nodes sharing a Redis instance must use the same value, and changing it requires restarting every node, not a rolling restart.
+  + Added the property `bluesam.slowIndexCommitMillis` (default 1000, 0 disables it) to set the threshold of the slow index commit warning `BA-B2016`.
+  + Improved data set close so it no longer fails with a NullPointerException (B2003) when an index page marked as updated has expired from the Redis cache. The close now succeeds and logs `BA-B2018` with the page id. Alert on this code.
+  + Added opt-in listing of cached Redis index pages with a single KEYS per index table on data set close (`bluesam.listCachedIndexesWithKeys`, disabled by default). It is meant for Redis instances with few keys. If KEYS is denied or times out, the close falls back to the default lookup.
+  + Improved `bluesam.removeIndexesOnClose` so it keeps cached index pages that another session updated while the data set was closing.
+  + Improved Redis scoped clear (`bluesam.redis.scopedClearEnabled`) under an allkeys-\* eviction policy. Only the first clear of each data set scans the keyspace; later IDCAMS DELETE, REPRO REUSE and DEFINE after DELETE are scoped to the data set.
+  + Improved Redis scoped clear to delete keys immediately, so a deleted data set's records can no longer be read for up to 1 ms after the delete.
+  + Improved large data set close so it no longer drops an index update made by another session with the same data set open.
+  + Improved Blusam Redis resilience to a stalled Redisson I/O thread. Cache clears and commit writes are retried on transient errors, so a clear no longer fails its step and a bulk write no longer silently leaves stale values in the cache. New log codes: `BA-R1721` to `BA-R1724` and `BA-R1736`.
+  + Improved Blusam Redis native memory use (for example during warm-up), with `bluesam.redis.pageSizeInBytes` now defaulting to 1 MiB instead of 25 MiB.
+  + Improved metadata warm-up with `bluesam.metadataWarmUpAsync` and `bluesam.warmUpMetadataCacheLimit` set: tables now load in the order of `bluesam.metadataWarmUpFileList` instead of smallest first, so the data sets listed first stay warm.
+  + Added the property `bluesam.pgsql.copyLoaderPipeSize` (default 0, which keeps the 1 KB JDK default; capped at 8 MB) to size the pipe buffer of the Large KSDS/ESDS copy loaders. A 64 KB buffer about doubled load throughput in our tests.
+  + Added the `numberOfChunksRdw` argument (default 1) to BluesamLargeKSDSFileLoader to load variable-length (RDW) files in parallel chunks. The connection pool must allow numberOfChunksRdw × (1 \+ number of keys) connections.
+  + Added opt-in faster unique-key index build for Large KSDS loads (`bluesam.fastIndexBuild`, disabled by default) when the input file is in key order. If it isn't, the loader falls back to the sorting build. Index pages are about 11% larger.
++ MQ
+  + Improved MQ JMS connection handling to stop leaking queue manager connections on pooled threads
++ SQL
+  + Added support for WITH TIME ZONE after a SQL type, for example in a CAST to TIMESTAMP WITH TIME ZONE
+  + Added support for FOREIGN KEY constraints without a referential action, and for GRANT USAGE ON SEQUENCE, in DDL scripts
+  + Added support for the WITH TIMEZONE / WITHOUT TIMEZONE spelling, sent to the database as TIME ZONE
+  + Added support for TRUNCATE TABLE [IMMEDIATE], run as a PostgreSQL TRUNCATE TABLE
+  + Improved WITH HOLD cursors to keep their position at COMMIT after a DELETE WHERE CURRENT OF
++ JCL - DSNUTILB
+  + Improved DSNUTILB LOAD to accept a column definition without data type
++ JCL - INFUTILB
+  + Improved INZUTILB to unload SMALLINT columns as 2-byte binary.
+  + Improved INFUTILB to read OUTDDN(SYSREC)
++ JCL - IDCAMS
+  + Added support for DEFINE ALIAS and LISTCAT ENTRIES listings
+  + Improved dynamic IDCAMS calls to read and write the alternate input and print DDs
+  + Improved DELETE of an alternate index or a path, and DEFINE ALTERNATEINDEX with MODEL
+  + Added support for DEFINE ALTERNATEINDEX, BLDINDEX and DEFINE PATH on Blusam KSDS data sets
+  + Added support for ALTER NEWNAME of an alternate index or a PATH on Blusam KSDS data sets
+  + Improved ALTER NEWNAME on Blusam data sets to clear the Redis cache of both names and refuse a rename in use
++ JCL - DFSORT
+  + Added opt-in streaming of ordered MERGE inputs with `sort.streamingMerge` (disabled by default)
+  + Improved the E15 exit to run on variable-length (RDW) SORTIN input
++ JCL - Misc
+  + Added support for the PKZIP and PKUNZIP utilities, enabled by default and configurable with `pkzip.enabled` / `pkunzip.enabled` and `pkzip.identifiers` / `pkunzip.identifiers`
+  + Improved DCB inheritance for a deleted and recreated data set on job restart and across jobs
+  + Added support for EXEC DLIBATCH, DBBBATCH and IMSBATCH when the IMS batch procedure is not in the codebase
+  + Improved migrated control cards stored as fixed-length records to be read as 80-byte cards, with `card.recordLength`
+  + Improved GDG members of a concatenated DD, such as SYSIN, and record counts across concatenated members
+  + Improved concatenation of whole GDGs to avoid intermittent NoSuchFileException errors when jobs run concurrently
+  + Improved a DD naming a GDG base without a generation to read the whole GDG, with DISP=(OLD,DELETE) deleting all generations
+
+### AS400
+<a name="runtime-as400-5.348.0"></a>
+
+**Improvements**
++ RPG
+  + Improved INDDS to be the file's own indicator area instead of an alias of \*IN
++ CL
+  + Added property `clcommand.sbmjob.inheritSwitches` (disabled by default) to pass the 8 job switches to a job submitted with SBMJOB
+  + Improved SBMJOB run through QCMDEXC to pass a quoted PARM as a single parameter
+  + Improved Java programs submitted as jobs to receive the submitted job switches
++ Database access
+  + Improved CHAIN with lock to re-read the record once its lock is acquired, avoiding lost updates
+  + Added withEqualNKeys to limit SETLL, READE, SETGT and CHAIN to records with equal leading keys
+  + Improved writes not under commitment control to release the record lock as soon as the write completes
++ Report
+  + Added millisecond and microsecond support in `report.output.time.format` to avoid overwritten reports
++ Job
+  + Added a job history purge API with a dry-run count
++ Data queue
+  + Improved timed waits on SQS data queues to expire correctly when an entry cannot be decoded
+
+## AWS Transform for mainframe Transformation Engines
+<a name="ba-release-notes-5.348.0-transformation"></a>
+
+### zOS
+<a name="transformation-zos-5.348.0"></a>
+
+**Improvements**
++ COBOL
+  + Added support for the NAMESPACE IS and NAMESPACE-PREFIX IS phrases of XML GENERATE
++ CICS
+  + Added support for the ASRAPSW, ASRAREGS, ASRAINTRPT, ASRAKEY, ASRASPC and ASRASTG options of ASSIGN
++ PL/I
+  + Improved support for SELECT INTO a SQL TYPE IS XML AS CLOB structure member
+  + Added support for XMLSCRUB, XMLSCRUB16 and XMLCLEAN, and a clear error for PLISAXD with an OSR
+
+### AS400
+<a name="transformation-as400-5.348.0"></a>
+
+**Improvements**
++ RPG
+  + Added support for %LOOKUPNE, %TLOOKUPNE and INZ(\*EXTDFT)
+
+### AWS Transform for mainframe Transformation Engine & Runtime for GS21
+<a name="ba-release-notes-5.348.0-transformation-gs21"></a>
+
+**Improvements**
++ Improved GS21 NDB to take no read locks by default, with `gs21.ndb.pessimisticLocking` and `gs21.ndb.sharedLocking` to opt in
+
 ## Release notes 5.323.0
 <a name="ba-release-notes-5.323.0"></a>
 
@@ -27,22 +177,25 @@ This release of AWS Transform for mainframe Runtime and Transformation Engines f
 This version of the AWS Transform for mainframe Runtime has been tested with the following stack:
 
 
-|  |  | 
-| --- |--- |
-| Component | Version tested | 
-| Java | Java 21 | 
-| Presentation layer | Node.js 24.17.0 | 
-| Npm 11.13.0 | 
-| Angular 22 | 
-| Service layer | Spring Boot 4.1.1 | 
-| Spring Core 7.0.9 | 
-| Spring Session 4.1.1 | 
-| Spring Statemachine 4.0.2 | 
-| Persistence layer | PostgreSQL engine 15.10 | 
-| Oracle 21c | 
-| Report | Jasper 7 | 
-| Application server | Apache Tomcat 11.0.26 | 
-| Build tool | Apache Maven 3.9.11 | 
+<table>
+<tbody>
+  <tr><td><b>Component</b></td><td><b>Version tested</b></td></tr>
+  <tr><td>Java</td><td>Java 21</td></tr>
+  <tr><td rowspan="3">Presentation layer</td><td>Node.js 24.17.0</td></tr>
+  <tr><td>Npm 11.13.0</td></tr>
+  <tr><td>Angular 22</td></tr>
+  <tr><td rowspan="4">Service layer</td><td>Spring Boot 4.1.1</td></tr>
+  <tr><td>Spring Core 7.0.9</td></tr>
+  <tr><td>Spring Session 4.1.1</td></tr>
+  <tr><td>Spring Statemachine 4.0.2</td></tr>
+  <tr><td rowspan="2">Persistence layer</td><td>PostgreSQL engine 15.10</td></tr>
+  <tr><td>Oracle 21c</td></tr>
+  <tr><td>Report</td><td>Jasper 7</td></tr>
+  <tr><td>Application server</td><td>Apache Tomcat 11.0.26</td></tr>
+  <tr><td>Build tool</td><td>Apache Maven 3.9.11</td></tr>
+</tbody>
+</table>
+
 
 ## AWS Transform for mainframe Runtime
 <a name="ba-release-notes-5.323.0-runtime"></a>
@@ -230,21 +383,24 @@ This release of AWS Transform for mainframe Runtime and Transformation Engines f
 This version of the AWS Transform for mainframe Runtime has been tested with the following stack:
 
 
-|  |  | 
-| --- |--- |
-| Component | Version tested | 
-| Java | Java 21 | 
-| Presentation layer | Node JS 24.11.1 | 
-| Npm 11.6.2 | 
-| Angular 21 | 
-| Service layer | Spring Boot 4.0.6 | 
-| Spring Core 7.0.6 | 
-| Spring Session 3.5.2 | 
-| Spring statemachine 4.0.0 | 
-| Persistence layer | PostgreSQL engine 15.10 | 
-| Oracle 21c | 
-| Report | Jasper 7 | 
-| Application server | Apache Tomcat 11.0.15 | 
+<table>
+<tbody>
+  <tr><td><b>Component</b></td><td><b>Version tested</b></td></tr>
+  <tr><td>Java</td><td>Java 21</td></tr>
+  <tr><td rowspan="3">Presentation layer</td><td>Node JS 24.11.1</td></tr>
+  <tr><td>Npm 11.6.2</td></tr>
+  <tr><td>Angular 21</td></tr>
+  <tr><td rowspan="4">Service layer</td><td>Spring Boot 4.0.6</td></tr>
+  <tr><td>Spring Core 7.0.6</td></tr>
+  <tr><td>Spring Session 3.5.2</td></tr>
+  <tr><td>Spring statemachine 4.0.0</td></tr>
+  <tr><td rowspan="2">Persistence layer</td><td>PostgreSQL engine 15.10</td></tr>
+  <tr><td>Oracle 21c</td></tr>
+  <tr><td>Report</td><td>Jasper 7</td></tr>
+  <tr><td>Application server</td><td>Apache Tomcat 11.0.15</td></tr>
+</tbody>
+</table>
+
 
 ## AWS Transform for mainframe Runtime
 <a name="ba-release-notes-5.274.0-runtime"></a>
@@ -386,21 +542,24 @@ This release of AWS Transform for mainframe Runtime and Transformation Engines d
 This version of the AWS Transform for mainframe Runtime has been tested with the following stack:
 
 
-|  |  | 
-| --- |--- |
-| Component | Version tested | 
-| Java | Java 21 | 
-| Presentation layer | Node JS 24.11.1 | 
-| Npm 11.6.2 | 
-| Angular 21 | 
-| Service layer | Spring Boot 4.0.6 | 
-| Spring Core 7.0.6 | 
-| Spring Session 3.5.2 | 
-| Spring statemachine 4.0.0 | 
-| Persistence layer | PostgreSQL engine 15.10 | 
-| Oracle 21c | 
-| Report | Jasper 7 | 
-| Application server | Apache Tomcat 11.0.15 | 
+<table>
+<tbody>
+  <tr><td><b>Component</b></td><td><b>Version tested</b></td></tr>
+  <tr><td>Java</td><td>Java 21</td></tr>
+  <tr><td rowspan="3">Presentation layer</td><td>Node JS 24.11.1</td></tr>
+  <tr><td>Npm 11.6.2</td></tr>
+  <tr><td>Angular 21</td></tr>
+  <tr><td rowspan="4">Service layer</td><td>Spring Boot 4.0.6</td></tr>
+  <tr><td>Spring Core 7.0.6</td></tr>
+  <tr><td>Spring Session 3.5.2</td></tr>
+  <tr><td>Spring statemachine 4.0.0</td></tr>
+  <tr><td rowspan="2">Persistence layer</td><td>PostgreSQL engine 15.10</td></tr>
+  <tr><td>Oracle 21c</td></tr>
+  <tr><td>Report</td><td>Jasper 7</td></tr>
+  <tr><td>Application server</td><td>Apache Tomcat 11.0.15</td></tr>
+</tbody>
+</table>
+
 
 ## AWS Transform for mainframe Runtime
 <a name="ba-release-notes-5.194.0-runtime"></a>
@@ -562,21 +721,24 @@ This release of AWS Transform for mainframe Runtime and Transformation Engines i
 This version of the AWS Transform for mainframe Runtime has been tested with the following stack:
 
 
-|  |  | 
-| --- |--- |
-| Component | Version tested | 
-| Java | Java 21 | 
-| Presentation layer | Node JS 24.11.1 | 
-| Npm 11.6.2 | 
-| Angular 21 | 
-| Service layer | Spring Boot 4.0.4 | 
-| Spring Core 7.0.6 | 
-| Spring Session 3.5.2 | 
-| Spring statemachine 4.0.0 | 
-| Persistence layer | PostgreSQL engine 15.10 | 
-| Oracle 21c | 
-| Report | Jasper 7 | 
-| Application server | Apache Tomcat 11.0.15 | 
+<table>
+<tbody>
+  <tr><td><b>Component</b></td><td><b>Version tested</b></td></tr>
+  <tr><td>Java</td><td>Java 21</td></tr>
+  <tr><td rowspan="3">Presentation layer</td><td>Node JS 24.11.1</td></tr>
+  <tr><td>Npm 11.6.2</td></tr>
+  <tr><td>Angular 21</td></tr>
+  <tr><td rowspan="4">Service layer</td><td>Spring Boot 4.0.4</td></tr>
+  <tr><td>Spring Core 7.0.6</td></tr>
+  <tr><td>Spring Session 3.5.2</td></tr>
+  <tr><td>Spring statemachine 4.0.0</td></tr>
+  <tr><td rowspan="2">Persistence layer</td><td>PostgreSQL engine 15.10</td></tr>
+  <tr><td>Oracle 21c</td></tr>
+  <tr><td>Report</td><td>Jasper 7</td></tr>
+  <tr><td>Application server</td><td>Apache Tomcat 11.0.15</td></tr>
+</tbody>
+</table>
+
 
 ## AWS Transform for mainframe Runtime
 <a name="ba-release-notes-5.125.0-runtime"></a>
@@ -787,21 +949,24 @@ This release of AWS Transform for mainframe Runtime and Transformation Engines i
 This version of the AWS Transform for mainframe Runtime has been tested with the following stack:
 
 
-|  |  | 
-| --- |--- |
-| Component | Version tested | 
-| Java | Java 21 | 
-| Presentation layer | Node JS 22.17.1 | 
-| Npm 10.9.0 | 
-| Angular 20 | 
-| Service layer | Spring Boot 3.5.7 | 
-| Spring Core 6.2.12 | 
-| Spring Session 3.5.2 | 
-| Spring statemachine 4.0.0 | 
-| Persistence layer | PostgreSQL engine 15.10 | 
-| Oracle 21c | 
-| Report | Jasper 7 | 
-| Application server | Apache Tomcat 10.1.40 | 
+<table>
+<tbody>
+  <tr><td><b>Component</b></td><td><b>Version tested</b></td></tr>
+  <tr><td>Java</td><td>Java 21</td></tr>
+  <tr><td rowspan="3">Presentation layer</td><td>Node JS 22.17.1</td></tr>
+  <tr><td>Npm 10.9.0</td></tr>
+  <tr><td>Angular 20</td></tr>
+  <tr><td rowspan="4">Service layer</td><td>Spring Boot 3.5.7</td></tr>
+  <tr><td>Spring Core 6.2.12</td></tr>
+  <tr><td>Spring Session 3.5.2</td></tr>
+  <tr><td>Spring statemachine 4.0.0</td></tr>
+  <tr><td rowspan="2">Persistence layer</td><td>PostgreSQL engine 15.10</td></tr>
+  <tr><td>Oracle 21c</td></tr>
+  <tr><td>Report</td><td>Jasper 7</td></tr>
+  <tr><td>Application server</td><td>Apache Tomcat 10.1.40</td></tr>
+</tbody>
+</table>
+
 
 ## AWS Transform for mainframe Runtime
 <a name="ba-release-notes-5.75.0-runtime"></a>
@@ -1121,21 +1286,24 @@ For more information about the changes included in this release, see the followi
 This version of the AWS Transform for mainframe Runtime has been tested with the following stack:
 
 
-|  |  | 
-| --- |--- |
-| Component | Version tested | 
-| Java | Java 21 | 
-| Presentation layer | Node JS 22.17.1 | 
-| Npm 10.9.0 | 
-| Angular 20 | 
-| Service layer | Spring Boot 3.5.7 | 
-| Spring Core 6.2.12 | 
-| Spring Session 3.5.2 | 
-| Spring statemachine 4.0.0 | 
-| Persistence layer | PostgreSQL engine 15.10 | 
-| Oracle 21c | 
-| Report | Jasper 6 | 
-| Application server | Apache Tomcat 10.1.40 | 
+<table>
+<tbody>
+  <tr><td><b>Component</b></td><td><b>Version tested</b></td></tr>
+  <tr><td>Java</td><td>Java 21</td></tr>
+  <tr><td rowspan="3">Presentation layer</td><td>Node JS 22.17.1</td></tr>
+  <tr><td>Npm 10.9.0</td></tr>
+  <tr><td>Angular 20</td></tr>
+  <tr><td rowspan="4">Service layer</td><td>Spring Boot 3.5.7</td></tr>
+  <tr><td>Spring Core 6.2.12</td></tr>
+  <tr><td>Spring Session 3.5.2</td></tr>
+  <tr><td>Spring statemachine 4.0.0</td></tr>
+  <tr><td rowspan="2">Persistence layer</td><td>PostgreSQL engine 15.10</td></tr>
+  <tr><td>Oracle 21c</td></tr>
+  <tr><td>Report</td><td>Jasper 6</td></tr>
+  <tr><td>Application server</td><td>Apache Tomcat 10.1.40</td></tr>
+</tbody>
+</table>
+
 
 ## AWS Transform for mainframe Runtime
 <a name="ba-release-notes-5.1.0-runtime"></a>
@@ -1390,20 +1558,23 @@ This release of AWS Transform for mainframe Runtime and Transformation Engines i
 This version of the AWS Transform for mainframe Runtime has been tested with the following stack:
 
 
-|  |  | 
-| --- |--- |
-| Component | Version tested | 
-| Java | Java 17 | 
-| Presentation layer | Node JS 22.17.1 | 
-| Npm 10.9.0 | 
-| Angular 20 | 
-| Service layer | Spring Boot 3.4.6 | 
-| Spring Core 6.2.2 | 
-| Spring Session 3.4.1 | 
-| Spring statemachine 4.0.0 | 
-| Persistence layer | PostgreSQL engine 15.10 | 
-| Oracle 21c | 
-| Application server | Apache Tomcat 10.1.40 | 
+<table>
+<tbody>
+  <tr><td><b>Component</b></td><td><b>Version tested</b></td></tr>
+  <tr><td>Java</td><td>Java 17</td></tr>
+  <tr><td rowspan="3">Presentation layer</td><td>Node JS 22.17.1</td></tr>
+  <tr><td>Npm 10.9.0</td></tr>
+  <tr><td>Angular 20</td></tr>
+  <tr><td rowspan="4">Service layer</td><td>Spring Boot 3.4.6</td></tr>
+  <tr><td>Spring Core 6.2.2</td></tr>
+  <tr><td>Spring Session 3.4.1</td></tr>
+  <tr><td>Spring statemachine 4.0.0</td></tr>
+  <tr><td rowspan="2">Persistence layer</td><td>PostgreSQL engine 15.10</td></tr>
+  <tr><td>Oracle 21c</td></tr>
+  <tr><td>Application server</td><td>Apache Tomcat 10.1.40</td></tr>
+</tbody>
+</table>
+
 
 ## AWS Transform for mainframe Runtime
 <a name="ba-release-notes-4.10.0-runtime"></a>
@@ -1581,20 +1752,23 @@ This release of AWS Transform for mainframe Runtime and Transformation Engines i
 We tested this version of the AWS Transform for mainframe Runtime with the following stack.
 
 
-|  |  | 
-| --- |--- |
-| Component | Version tested | 
-| Java | Java 17 | 
-| Presentation layer | Node JS 22.11.0 | 
-| Npm 10.9.0 | 
-| Angular 19.1.3 | 
-| Service layer | Spring Boot 3.4.6 | 
-| Spring Core 6.2.2 | 
-| Spring Session 3.4.1 | 
-| Spring statemachine 4.0.0 | 
-| Persistence layer | PostgreSQL engine 15.10 | 
-| Oracle 21c | 
-| Application server | Apache Tomcat 10.1.40 | 
+<table>
+<tbody>
+  <tr><td><b>Component</b></td><td><b>Version tested</b></td></tr>
+  <tr><td>Java</td><td>Java 17</td></tr>
+  <tr><td rowspan="3">Presentation layer</td><td>Node JS 22.11.0</td></tr>
+  <tr><td>Npm 10.9.0</td></tr>
+  <tr><td>Angular 19.1.3</td></tr>
+  <tr><td rowspan="4">Service layer</td><td>Spring Boot 3.4.6</td></tr>
+  <tr><td>Spring Core 6.2.2</td></tr>
+  <tr><td>Spring Session 3.4.1</td></tr>
+  <tr><td>Spring statemachine 4.0.0</td></tr>
+  <tr><td rowspan="2">Persistence layer</td><td>PostgreSQL engine 15.10</td></tr>
+  <tr><td>Oracle 21c</td></tr>
+  <tr><td>Application server</td><td>Apache Tomcat 10.1.40</td></tr>
+</tbody>
+</table>
+
 
 ## Runtime release 4.9.0
 <a name="ba-release-notes-4.9.0-runtime"></a>
@@ -1793,20 +1967,23 @@ This release of AWS Transform for mainframe Runtime and Transformation Engines i
 We tested this version of the AWS Transform for mainframe Runtime with the following stack. 
 
 
-|  |  | 
-| --- |--- |
-| Component | Version tested | 
-| Java | Java 17 | 
-| Presentation layer | Node JS 22.11.0 | 
-| Npm 10.9.0 | 
-| Angular 19.1.3 | 
-| Service layer | Spring Boot 3.4.2 | 
-| Spring Core 6.2.2 | 
-| Spring Session 3.4.1 | 
-| Spring statemachine 4.0.0 | 
-| Persistence layer | PostgreSQL engine 15.10 | 
-| Oracle 21c | 
-| Application server | Apache Tomcat 10.1.17 | 
+<table>
+<tbody>
+  <tr><td><b>Component</b></td><td><b>Version tested</b></td></tr>
+  <tr><td>Java</td><td>Java 17</td></tr>
+  <tr><td rowspan="3">Presentation layer</td><td>Node JS 22.11.0</td></tr>
+  <tr><td>Npm 10.9.0</td></tr>
+  <tr><td>Angular 19.1.3</td></tr>
+  <tr><td rowspan="4">Service layer</td><td>Spring Boot 3.4.2</td></tr>
+  <tr><td>Spring Core 6.2.2</td></tr>
+  <tr><td>Spring Session 3.4.1</td></tr>
+  <tr><td>Spring statemachine 4.0.0</td></tr>
+  <tr><td rowspan="2">Persistence layer</td><td>PostgreSQL engine 15.10</td></tr>
+  <tr><td>Oracle 21c</td></tr>
+  <tr><td>Application server</td><td>Apache Tomcat 10.1.17</td></tr>
+</tbody>
+</table>
+
 
 ## Runtime release 4.8.0
 <a name="ba-release-notes-4.8.0-runtime"></a>
@@ -1947,20 +2124,23 @@ This release of AWS Transform for mainframe Runtime and Transformation Engines i
 We've tested this version of the AWS Transform for mainframe Runtime with the following stack. Other versions might also be compatible.
 
 
-|  |  | 
-| --- |--- |
-| Component | Version tested | 
-| Java | Java 17 | 
-| Presentation layer | Node JS 22.11.0 | 
-| Npm 10.9.0 | 
-| Angular 19.1.3 | 
-| Service layer | Spring Boot 3.4.2 | 
-| Spring Core 6.2.2 | 
-| Spring Session 3.4.1 | 
-| Persistence layer | Spring statemachine 4.0.0 | 
-| PostgreSQL engine 14 | 
-| Oracle 21c | 
-| Application server | Apache Tomcat 10.1.17 | 
+<table>
+<tbody>
+  <tr><td><b>Component</b></td><td><b>Version tested</b></td></tr>
+  <tr><td>Java</td><td>Java 17</td></tr>
+  <tr><td rowspan="3">Presentation layer</td><td>Node JS 22.11.0</td></tr>
+  <tr><td>Npm 10.9.0</td></tr>
+  <tr><td>Angular 19.1.3</td></tr>
+  <tr><td rowspan="3">Service layer</td><td>Spring Boot 3.4.2</td></tr>
+  <tr><td>Spring Core 6.2.2</td></tr>
+  <tr><td>Spring Session 3.4.1</td></tr>
+  <tr><td rowspan="2">Persistence layer</td><td>Spring statemachine 4.0.0</td></tr>
+  <tr><td>PostgreSQL engine 14</td></tr>
+  <tr><td>Oracle 21c</td></tr>
+  <tr><td>Application server</td><td>Apache Tomcat 10.1.17</td></tr>
+</tbody>
+</table>
+
 
 ## Runtime release 4.7.0
 <a name="ba-release-notes-4.7.0-runtime"></a>
@@ -2128,19 +2308,22 @@ Release date: January 24, 2025
 We've tested this version of the AWS Transform for mainframe Runtime with the following stack. Other versions might also be compatible.
 
 
-|  |  | 
-| --- |--- |
-| Component | Version tested | 
-| Java | Java 17 | 
-| Presentation layer | Node JS 22.11.0 | 
-| Npm 10.9.0 | 
-| Angular 18 | 
-| Service layer | Spring Boot 3.3.5 | 
-| Spring Core 6.1.14 | 
-| Spring statemachine 4.0.0 | 
-| Persistence layer | PostgreSQL engine 14 | 
-| Oracle 21c | 
-| Application server | Apache Tomcat 10.1.17 | 
+<table>
+<tbody>
+  <tr><td><b>Component</b></td><td><b>Version tested</b></td></tr>
+  <tr><td>Java</td><td>Java 17</td></tr>
+  <tr><td rowspan="3">Presentation layer</td><td>Node JS 22.11.0</td></tr>
+  <tr><td>Npm 10.9.0</td></tr>
+  <tr><td>Angular 18</td></tr>
+  <tr><td rowspan="3">Service layer</td><td>Spring Boot 3.3.5</td></tr>
+  <tr><td>Spring Core 6.1.14</td></tr>
+  <tr><td>Spring statemachine 4.0.0</td></tr>
+  <tr><td rowspan="2">Persistence layer</td><td>PostgreSQL engine 14</td></tr>
+  <tr><td>Oracle 21c</td></tr>
+  <tr><td>Application server</td><td>Apache Tomcat 10.1.17</td></tr>
+</tbody>
+</table>
+
 
 ## Runtime release 4.6.0
 <a name="ba-release-notes-4.6.0-runtime"></a>
@@ -2293,19 +2476,22 @@ This release of AWS Transform for mainframe Runtime and AWS Transform for mainfr
 We've tested this version of the AWS Transform for mainframe Runtime with the following stack. Other versions might also be compatible.
 
 
-|  |  | 
-| --- |--- |
-| Component | Version tested | 
-| Java | Java 17 | 
-| Presentation layer | Node JS 22.11.0 | 
-| Npm 10.9.0 | 
-| Angular 18 | 
-| Service layer | Spring Boot 3.3.5 | 
-| Spring Core 6.1.14 | 
-| Spring statemachine 4.0.0 | 
-| Persistence layer | PostgreSQL engine 14 | 
-| Oracle 21c | 
-| Application server | Apache Tomcat 10.1.17 | 
+<table>
+<tbody>
+  <tr><td><b>Component</b></td><td><b>Version tested</b></td></tr>
+  <tr><td>Java</td><td>Java 17</td></tr>
+  <tr><td rowspan="3">Presentation layer</td><td>Node JS 22.11.0</td></tr>
+  <tr><td>Npm 10.9.0</td></tr>
+  <tr><td>Angular 18</td></tr>
+  <tr><td rowspan="3">Service layer</td><td>Spring Boot 3.3.5</td></tr>
+  <tr><td>Spring Core 6.1.14</td></tr>
+  <tr><td>Spring statemachine 4.0.0</td></tr>
+  <tr><td rowspan="2">Persistence layer</td><td>PostgreSQL engine 14</td></tr>
+  <tr><td>Oracle 21c</td></tr>
+  <tr><td>Application server</td><td>Apache Tomcat 10.1.17</td></tr>
+</tbody>
+</table>
+
 
 ## Runtime release 4.5.0
 <a name="ba-release-notes-4.5.0-runtime"></a>
@@ -2479,19 +2665,22 @@ This release of AWS Transform for mainframe Runtime and Transformation Engines f
 We tested this version of the AWS Transform for mainframe Runtime with the following stack. Other component versions might also be compatible.
 
 
-|  |  | 
-| --- |--- |
-| Component | Version tested | 
-| Java | Java 17 | 
-| Presentation layer | Node JS 18.18 | 
-| Npm 9.8 | 
-| Angular 17 | 
-| Service layer | Spring Boot 3.3.5 | 
-| Spring Core 6.1.14 | 
-| Spring statemachine 4.0.0 | 
-| Persistence layer | PostgreSQL engine 14 | 
-| Oracle 21c | 
-| Application server | Apache Tomcat 10.1.17 | 
+<table>
+<tbody>
+  <tr><td><b>Component</b></td><td><b>Version tested</b></td></tr>
+  <tr><td>Java</td><td>Java 17</td></tr>
+  <tr><td rowspan="3">Presentation layer</td><td>Node JS 18.18</td></tr>
+  <tr><td>Npm 9.8</td></tr>
+  <tr><td>Angular 17</td></tr>
+  <tr><td rowspan="3">Service layer</td><td>Spring Boot 3.3.5</td></tr>
+  <tr><td>Spring Core 6.1.14</td></tr>
+  <tr><td>Spring statemachine 4.0.0</td></tr>
+  <tr><td rowspan="2">Persistence layer</td><td>PostgreSQL engine 14</td></tr>
+  <tr><td>Oracle 21c</td></tr>
+  <tr><td>Application server</td><td>Apache Tomcat 10.1.17</td></tr>
+</tbody>
+</table>
+
 
 For more information about the changes included in this release, see the following sections.
 
@@ -2695,19 +2884,22 @@ This release of AWS Transform for mainframe Runtime and Modernization Tools focu
 We tested this version of the AWS Transform for mainframe Runtime with the following stack. Other component versions might also be compatible.
 
 
-|  |  | 
-| --- |--- |
-| Component | Version tested | 
-| Java | Java 17 | 
-| Presentation layer | Node JS 18.18 | 
-| Npm 9.8 | 
-| Angular 17 | 
-| Service layer | Spring Boot 3.2.5 | 
-| Spring Core 6.1.5 | 
-| Spring statemachine 4.0.0 | 
-| Persistence layer | PostgreSQL engine 14 | 
-| Oracle 21c | 
-| Application server | Apache Tomcat 10.1.17 | 
+<table>
+<tbody>
+  <tr><td><b>Component</b></td><td><b>Version tested</b></td></tr>
+  <tr><td>Java</td><td>Java 17</td></tr>
+  <tr><td rowspan="3">Presentation layer</td><td>Node JS 18.18</td></tr>
+  <tr><td>Npm 9.8</td></tr>
+  <tr><td>Angular 17</td></tr>
+  <tr><td rowspan="3">Service layer</td><td>Spring Boot 3.2.5</td></tr>
+  <tr><td>Spring Core 6.1.5</td></tr>
+  <tr><td>Spring statemachine 4.0.0</td></tr>
+  <tr><td rowspan="2">Persistence layer</td><td>PostgreSQL engine 14</td></tr>
+  <tr><td>Oracle 21c</td></tr>
+  <tr><td>Application server</td><td>Apache Tomcat 10.1.17</td></tr>
+</tbody>
+</table>
+
 
 For more information about the changes included in this release, see the following sections.
 
@@ -2905,19 +3097,22 @@ This release of AWS Transform for mainframe Runtime and Modernization Tools is f
 We tested this version of the AWS Transform for mainframe Runtime with the following stack. Other component versions might also be compatible.
 
 
-|  |  | 
-| --- |--- |
-| Component | Version tested | 
-| Java | Java 17 | 
-| Presentation layer | Node JS 18.18 | 
-| Npm 9.8 | 
-| Angular 17 | 
-| Service layer | Spring Boot 3.2.4 | 
-| Spring Core 6.1.5 | 
-| Spring statemachine 4.0.0 | 
-| Persistence layer | PostgreSQL engine 14 | 
-| Oracle 21c | 
-| Application server | Apache Tomcat 10.1.17 | 
+<table>
+<tbody>
+  <tr><td><b>Component</b></td><td><b>Version tested</b></td></tr>
+  <tr><td>Java</td><td>Java 17</td></tr>
+  <tr><td rowspan="3">Presentation layer</td><td>Node JS 18.18</td></tr>
+  <tr><td>Npm 9.8</td></tr>
+  <tr><td>Angular 17</td></tr>
+  <tr><td rowspan="3">Service layer</td><td>Spring Boot 3.2.4</td></tr>
+  <tr><td>Spring Core 6.1.5</td></tr>
+  <tr><td>Spring statemachine 4.0.0</td></tr>
+  <tr><td rowspan="2">Persistence layer</td><td>PostgreSQL engine 14</td></tr>
+  <tr><td>Oracle 21c</td></tr>
+  <tr><td>Application server</td><td>Apache Tomcat 10.1.17</td></tr>
+</tbody>
+</table>
+
 
 For more information about the changes included in this release, see the following sections.
 
@@ -3085,19 +3280,22 @@ This release of AWS Transform for mainframe Runtime and Modernization Tools is f
 This version of the AWS Transform for mainframe runtime has been tested with the following stack. Other versions might also be compatible.
 
 
-|  |  | 
-| --- |--- |
-| Component | Version tested | 
-| Java | Java 17 | 
-| Presentation layer | Node JS 18.18 | 
-| Npm 9.8 | 
-| Angular 16.1 | 
-| Service layer | Spring Boot 3.2.5 | 
-| Spring Core 6.1.5 | 
-| Spring statemachine 4.0.0 | 
-| Persistence layer | PostgreSQL engine 14 | 
-| Oracle 21c | 
-| Application server | Apache Tomcat 10.1.17 | 
+<table>
+<tbody>
+  <tr><td><b>Component</b></td><td><b>Version tested</b></td></tr>
+  <tr><td>Java</td><td>Java 17</td></tr>
+  <tr><td rowspan="3">Presentation layer</td><td>Node JS 18.18</td></tr>
+  <tr><td>Npm 9.8</td></tr>
+  <tr><td>Angular 16.1</td></tr>
+  <tr><td rowspan="3">Service layer</td><td>Spring Boot 3.2.5</td></tr>
+  <tr><td>Spring Core 6.1.5</td></tr>
+  <tr><td>Spring statemachine 4.0.0</td></tr>
+  <tr><td rowspan="2">Persistence layer</td><td>PostgreSQL engine 14</td></tr>
+  <tr><td>Oracle 21c</td></tr>
+  <tr><td>Application server</td><td>Apache Tomcat 10.1.17</td></tr>
+</tbody>
+</table>
+
 
 For more information about the changes included in this release, see the following sections.
 
