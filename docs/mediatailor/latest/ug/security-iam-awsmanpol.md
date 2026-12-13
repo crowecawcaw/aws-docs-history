@@ -38,5 +38,5 @@ View details about updates to AWS managed policies for MediaTailor since this se
 
 | Change | Description | Date | 
 | --- | --- | --- | 
-|  MediaTailor added new managed policies | MediaTailor added the following managed policies:+  [AWSElementalMediaTailorReadOnly](#security-iam-awsmanpol-AWSElementalMediaTailorReadOnly)  <br />+  [AWSElementalMediaTailorFullAccess](#security-iam-awsmanpol-AWSElementalMediaTailorFullAccess)   | November 24, 2021 | 
+|  MediaTailor added new managed policies | MediaTailor added the following managed policies:<br />+  [AWSElementalMediaTailorReadOnly](#security-iam-awsmanpol-AWSElementalMediaTailorReadOnly)  <br />+  [AWSElementalMediaTailorFullAccess](#security-iam-awsmanpol-AWSElementalMediaTailorFullAccess)   | November 24, 2021 | 
 | MediaTailor started tracking changes | MediaTailor started tracking changes for its AWS managed policies. | November 24, 2021 | 

@@ -9,7 +9,7 @@ If you encounter playback errors or similar difficulties when working with AWS E
 + [Troubleshooting playback from MediaTailor](playback-errors.md)
 + [Beacon deduplication](#troubleshooting-beacon-deduplication)
 + [Parameter troubleshooting](#parameter-troubleshooting-reference)
-+ [MediaTailor ad skipping troubleshooting guide](troubleshooting-ad-skipping-overview.md)
++ [Why MediaTailor skips ads during playback](troubleshooting-ad-skipping-overview.md)
 
 ## Beacon deduplication
 <a name="troubleshooting-beacon-deduplication"></a>

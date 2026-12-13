@@ -2,7 +2,9 @@
 
 # Create a channel using the MediaTailor console
 
- The following procedure describes how to create a channel using the MediaTailor console. <a name="create-channel-procedure"></a>
+ The following procedure describes how to create a channel using the MediaTailor console. 
+
+<a name="create-channel-procedure"></a>
 
 **To create a channel**
 

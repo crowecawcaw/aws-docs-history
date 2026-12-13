@@ -2,7 +2,9 @@
 
 # Creating a program within a channel schedule using the MediaTailor console
 
- The following procedure describes how to create a program within your channel's schedule using the MediaTailor console. It also describes how to configure ad breaks, which are optional. For information about how to create programs using the MediaTailor API, see [CreateProgram](https://docs.aws.amazon.com/mediatailor/latest/apireference/API_CreateProgram.html) in the *AWS Elemental MediaTailor API Reference*. <a name="add-programs-procedure"></a>
+ The following procedure describes how to create a program within your channel's schedule using the MediaTailor console. It also describes how to configure ad breaks, which are optional. For information about how to create programs using the MediaTailor API, see [CreateProgram](https://docs.aws.amazon.com/mediatailor/latest/apireference/API_CreateProgram.html) in the *AWS Elemental MediaTailor API Reference*. 
+
+<a name="add-programs-procedure"></a>
 
 **To add a program**
 
@@ -111,7 +113,9 @@ If there are gaps between programs in the schedule, MediaTailor plays [filler sl
 
    If you'd like to add ad breaks to your program, continue to the next step. Ad breaks are only configurable for programs that use VOD sources. For live sources, ad breaks in DASH manifests and ad breaks in HLS manifests that use the `EXT-X-DATERANGE` tag are passed through automatically.
 
-1. Select **Add ad break**. Under **Ad breaks**, configure the settings for the ad break:<a name="channel-assembly-programs-ad-breaks"></a>
+1. Select **Add ad break**. Under **Ad breaks**, configure the settings for the ad break:
+
+   <a name="channel-assembly-programs-ad-breaks"></a>
    + **Slate source location name**: Choose **Select an existing source location** and choose the source location where your slate is stored that you created earlier in this tutorial.
    + **VOD source name**: Choose **Select an existing VOD source** and choose the VOD source you're using for slate that you added earlier in this tutorial. The duration of the slate determines the duration of the ad break.
    + For **Offset in milliseconds**: This value determines the ad break start time in milliseconds, as an offset relative to the beginning of the program. Enter any value that's less than the duration of the VOD source, and that aligns with a segment boundary on all tracks within the program's VOD source (all audio, video and closed caption tracks), otherwise the ad break will be skipped. For example, if you enter **0**, this creates a pre-roll ad break that plays before the program begins.

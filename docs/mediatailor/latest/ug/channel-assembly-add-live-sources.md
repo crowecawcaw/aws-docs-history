@@ -5,7 +5,9 @@
 The following procedure explains how to use the MediaTailor console to add live sources to your source location and set up package configurations. For information about how to add live sources using the MediaTailor API, see [CreateLiveSource](https://docs.aws.amazon.com/mediatailor/latest/apireference/API_CreateLiveSource.html) in the *AWS Elemental MediaTailor API Reference*.
 
 **Important**  
-Before you add your live sources, make sure that within a package configuration, each source has the same number of child streams.<a name="add-live-sources-procedure"></a>
+Before you add your live sources, make sure that within a package configuration, each source has the same number of child streams.
+
+<a name="add-live-sources-procedure"></a>
 
 **To add live sources to your source locations**
 

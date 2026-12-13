@@ -2,7 +2,9 @@
 
 # Delete a channel using the MediaTailor console
 
- To delete your channel, complete the following procedure. <a name="delete-channel"></a>
+ To delete your channel, complete the following procedure. 
+
+<a name="delete-channel"></a>
 
 **To delete your channel**
 

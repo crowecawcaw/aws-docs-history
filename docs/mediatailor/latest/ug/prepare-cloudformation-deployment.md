@@ -5,7 +5,7 @@
 AWS Elemental MediaTailor deployment with AWS CloudFormation requires specific prerequisites and preparation steps. Before you begin working with CloudFormation to integrate MediaTailor and Amazon CloudFront, make sure you have the following.
 + An AWS account with permissions to create MediaTailor, CloudFront, and CloudFormation resources
 + A content origin where your video content is hosted (such as AWS Elemental MediaPackage, Amazon S3, or another origin server)
-+ An ad decision server (ADS) that can respond to VAST requests
++ An ad decision server (ADS) that can respond to VAST requests.
 
 Before deploying the CloudFormation template, gather these required parameters:
 
@@ -13,7 +13,7 @@ Before deploying the CloudFormation template, gather these required parameters:
 URL of the VAST ad server for dynamic ad insertion. A static VAST endpoint is provided for testing.
 
 `ContentOriginDomainName`  
-Domain name of your content origin without protocol (e.g., {{mediapackage-domain.mediapackagev2.us-west-2.amazonaws.com}}, {{mybucket.s3.amazonaws.com}}, or {{custom-origin.example.com}}). Do not include http:// or https:// prefixes or any paths.
+Domain name of your content origin without protocol (for example, {{mediapackage-domain.mediapackagev2.us-west-2.amazonaws.com}}, {{mybucket.s3.amazonaws.com}}, or {{custom-origin.example.com}}). Do not include http:// or https:// prefixes or any paths.
 
 `ContentOriginType`  
 The type of content origin:  
@@ -46,7 +46,7 @@ The template creates an MediaTailor playback configuration with the following se
 
 The CloudFront distribution delivers your content to viewers worldwide with low latency. It handles different types of requests (manifests, content segments, ad segments) and routes them to the appropriate origins.
 
-For broadcast professionals new to CDNs, here are some key terms:
+If you're new to CDNs, here are some key terms:
 
 Origin  
 A server where your original content is stored (like MediaPackage or Amazon S3)
@@ -67,9 +67,11 @@ The template creates a CloudFront distribution with the following components:
   + Behavior for MediaTailor ad segments (/tm/\*)
   + Behavior for MediaTailor interstitial media (/v1/i-media/\*)
   + Behavior for personalized manifests (/v1/\*)
-  + Behavior for segment redirect requests (/segment/\*)
 + Optimized cache policies for each behavior:
   + `CachingOptimized` for cacheable content
   + `CachingDisabled` for personalized manifests
 + Origin request policies to ensure proper header forwarding
 + Response header policies for CORS support
+
+**Note**  
+The default behavior for your content origin doesn't use an origin request policy. When you attach the CORS response headers policy, CloudFront adds `Access-Control-Allow-Origin: *` at the edge if your origin doesn't return that header. For this reason, the template doesn't forward the `Origin` header to your content origin or include it in the cache key. If your origin returns its own CORS headers, CloudFront passes them through unchanged.

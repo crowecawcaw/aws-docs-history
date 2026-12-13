@@ -69,4 +69,4 @@ The following table summarizes how server-side tracking differs between stitched
 | DASH support | Supported | Not yet supported | 
 
 **Note**  
-For live SGAI sessions, you can enable manifest-based ad prefetching using `aws.guidedPrefetchMode=MANIFEST`. This is separate from the schedule-based prefetch API used with stitched (SSAI) sessions. For details, see [Guided prefetch with manifest heartbeating](sgai-guided-prefetch.md).
+For live SGAI sessions, you can enable manifest-based ad prefetching using `aws.guidedPrefetchMode=MANIFEST`. Guided prefetch uses the same prefetch schedules as stitched (SSAI) sessions. Only the trigger and the way players receive the ads differ. For details, see [Guided prefetch with manifest heartbeating](sgai-guided-prefetch.md).

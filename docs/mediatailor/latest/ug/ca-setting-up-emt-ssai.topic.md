@@ -11,14 +11,18 @@ Before you begin, make sure that you meet the following requirements:
 + Prepare your HLS and DASH streams for MediaTailor ad insertion. 
   + If you haven't prepared content streams already, see [Step 2: Prepare a stream](getting-started-ad-insertion.md#getting-started-prep-stream) in the *Getting started with MediaTailor ad insertion* topic.
 + Have an ad decision server (ADS).
-+ Configure **Ad break** settings in the program. For more information, see the [Configuring ad breaks for your program](channel-assembly-adding-programs.md#channel-assembly-programs-ad-breaks) procedure.<a name="considerations"></a>
++ Configure **Ad break** settings in the program. For more information, see the [Configuring ad breaks for your program](channel-assembly-adding-programs.md#channel-assembly-programs-ad-breaks) procedure.
+
+<a name="considerations"></a>
 
 As a best practice, consider using a content delivery network (CDN) in between channel assembly and MediaTailor ad insertion. The MediaTailor ad insertion service can generate additional origin requests. Therefore, it's a best practice to configure your CDN to proxy the manifests from channel assembly, then use the CDN prefixed URLs at the content source URL.
 
 ## Configure MediaTailor for ad insertion
 <a name="name"></a>
 
-The following shows how to configure MediaTailor console settings so that you can insert personalized ads into your channel's stream.<a name="ca-integrating-ssai-procedure"></a>
+The following shows how to configure MediaTailor console settings so that you can insert personalized ads into your channel's stream.
+
+<a name="ca-integrating-ssai-procedure"></a>
 
 **To configure MediaTailor for ad insertion**
 

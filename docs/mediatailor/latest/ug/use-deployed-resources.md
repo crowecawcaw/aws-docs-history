@@ -7,13 +7,13 @@ AWS Elemental MediaTailor resources deployed by the AWS CloudFormation stack pro
 After successful deployment, the CloudFormation stack provides several important outputs that you'll use to access your content with ad insertion:
 
 `CloudFrontDomainName`  
-The domain name of your CloudFront distribution (e.g., {{d1234abcdef.CloudFront.net}})
+The domain name of your CloudFront distribution (for example, {{d1234abcdef.CloudFront.net}})
 
 `HlsManifestUrl`  
-Base URL for HLS manifests with ad insertion (e.g., https://{{d1234abcdef.CloudFront.net}}/v1/master/{{12345}}/{{my-playback-config}}/)
+Base URL for HLS manifests with ad insertion (for example, https://{{d1234abcdef.CloudFront.net}}/v1/master/{{12345}}/{{my-playback-config}}/)
 
 `DashManifestUrl`  
-Base URL for DASH manifests with ad insertion (e.g., https://{{d1234abcdef.CloudFront.net}}/v1/dash/{{12345}}/{{my-playback-config}}/)
+Base URL for DASH manifests with ad insertion (for example, https://{{d1234abcdef.CloudFront.net}}/v1/dash/{{12345}}/{{my-playback-config}}/)
 
 `MediaTailorPlaybackConfigName`  
 Name of the created MediaTailor playback configuration (such as {{my-stack-PlaybackConfig}})
@@ -21,7 +21,7 @@ Name of the created MediaTailor playback configuration (such as {{my-stack-Playb
 ## Construct playback URLs
 <a name="construct-playback-urls"></a>
 
-To create the complete playback URL for your content with ads, you'll need to combine the base URL from the CloudFormation outputs with your specific manifest path. This is a critical step for broadcast professionals to understand, as it connects your existing content with the ad insertion system.
+To create the complete playback URL for your content with ads, you'll need to combine the base URL from the CloudFormation outputs with your specific manifest path. This is a critical step for you to understand, as it connects your existing content with the ad insertion system.
 
 1. Start with the appropriate manifest URL from the outputs:
 
@@ -51,7 +51,7 @@ For more information about MediaTailor URL structure, see [Set up CDN integratio
 ## Configure a video player
 <a name="configure-video-player"></a>
 
-After you have your playback URL, you need to configure a video player to use it. For broadcast professionals, this is similar to configuring a player for any HLS or DASH stream, but now the stream will include personalized ads. Here's a simple example using the popular HLS.js player:
+After you have your playback URL, you need to configure a video player to use it. This is similar to configuring a player for any HLS or DASH stream, but now the stream will include personalized ads. Here's a simple example using the popular HLS.js player:
 
 ```html
 <!DOCTYPE html>

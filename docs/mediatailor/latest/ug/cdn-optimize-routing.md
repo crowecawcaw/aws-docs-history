@@ -7,4 +7,4 @@ Implement these routing optimizations for all AWS Elemental MediaTailor CDN inte
 + Configure origin request policies to control header forwarding
 + Set up proper error handling and failover mechanisms
 + Implement origin shields if available in your CDN to reduce origin load
-+ Implement request collapsing at the CDN level to efficiently handle concurrent requests
++ Implement request collapsing at the CDN level to handle concurrent requests efficiently

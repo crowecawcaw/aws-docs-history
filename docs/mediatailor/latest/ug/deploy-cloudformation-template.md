@@ -17,8 +17,8 @@ To deploy the CloudFormation template and set up your automated ad insertion wor
 1. Under **Specify template**, choose **Upload a template file** and upload the template.
 
 1. Enter a stack name and provide values for the required parameters:
-   + **AdServerUrl**: URL of your VAST ad server (e.g., https://{{your-ad-server.com}}/vast)
-   + **ContentOriginDomainName**: Domain name of your content origin without protocol (e.g., {{mediapackage-domain.mediapackagev2.us-west-2.amazonaws.com}})
+   + **AdServerUrl**: URL of your VAST ad server (for example, https://{{your-ad-server.com}}/vast)
+   + **ContentOriginDomainName**: Domain name of your content origin without protocol (for example, {{mediapackage-domain.mediapackagev2.us-west-2.amazonaws.com}})
    + **ContentOriginType**: Select the type of content origin:
      + *mediapackagev2*: For AWS Elemental MediaPackage origins
      + *s3*: For Amazon S3 bucket origins

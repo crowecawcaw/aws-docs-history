@@ -63,7 +63,7 @@ MediaTailor auto-populates `session.accept_language` from the `Accept-Language` 
 
 **CDN and proxy requirements**  
 If you use a CDN or proxy in front of the manifest endpoint, configure it to forward the `Accept-Language` header. This ensures the player's language preference reaches MediaTailor.  
-The CloudFront managed policy `Managed-Elemental-MediaTailor-PersonalizedManifests` does not forward this header. Use a policy that does (such as `AllViewer`) or add the header to a custom origin request policy allowlist.
+The CloudFront managed policy `Managed-Elemental-MediaTailor-PersonalizedManifests` does not forward this header. Use a policy that does (such as `AllViewerExceptHostHeader`) or add the header to a custom origin request policy allowlist.
 
 ## Sending a POST request with a JSON body
 <a name="ads-request-configuration-post-example"></a>

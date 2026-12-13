@@ -13,4 +13,4 @@ When enabled, MediaTailor appends a session identifier (`?aws.sessionId=<id>`) a
 + Guided prefetch mode is only valid for SGAI sessions. Using it with stitched sessions returns an error.
 + DASH does not yet support guided prefetch mode.
 + Guided prefetch is independent of reporting mode — beacons fire at playback time, not at prefetch time.
-+ **Do not cache i-media manifests in your CDN when using guided prefetch.** The prefetch mechanism depends on the player's manifest refresh requests reaching MediaTailor directly. If your CDN caches `/v1/i-media` responses, MediaTailor does not receive the heartbeat requests and cannot trigger prefetching.
++ **Do not cache i-media manifests in your CDN when using guided prefetch in MANIFEST mode.** The prefetch mechanism depends on the player's manifest refresh requests reaching MediaTailor directly. If your CDN caches `/v1/i-media` responses, MediaTailor does not receive the heartbeat requests and cannot trigger prefetching.

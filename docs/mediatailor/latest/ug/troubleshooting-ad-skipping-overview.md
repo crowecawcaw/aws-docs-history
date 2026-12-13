@@ -1,41 +1,19 @@
 
 
-# MediaTailor ad skipping troubleshooting guide
+# Why MediaTailor skips ads during playback
 
-Ad skipping is one of the most common issues that MediaTailor customers report. This guide helps you identify ad skipping issues and provides step-by-step troubleshooting procedures.
+During an ad break, AWS Elemental MediaTailor fills one or more ad avails with ads from your ad decision server (ADS). MediaTailor might not insert every ad that the ADS returns. For each ad it skips, MediaTailor records a skipped ad reason. The reason tells you why the ad was not inserted. It also tells you whether the behavior is expected or something you need to fix.
 
-## Symptoms and impact
-<a name="ad-skipping-symptoms"></a>
+Some skipped ad reasons are normal and resolve on their own. For example, the first time MediaTailor sees a new ad creative, it skips the ad while it transcodes the creative to match your content. It inserts the ad on a later request. Other reasons point to a content, configuration, or ADS problem. Those prevent insertion until you fix them.
 
-When ad skipping occurs, you might observe the following symptoms:
-+ Ads don't appear during expected ad breaks
-+ Ad breaks show content instead of advertisements
-+ Inconsistent ad playback across different viewing sessions
-+ CloudWatch logs showing `AdSkipped` events with various skip reasons
-
-Ad skipping directly impacts revenue and can create poor viewer experiences. Address these issues promptly to maintain optimal performance.
-
-## Identifying skip reasons
-<a name="identifying-skip-reasons"></a>
-
-Use CloudWatch Logs Insights to query the `MediaTailor/AdDecisionServerInteractions` log group for skipped ads:
-
-```
-fields @timestamp, avail.availId, skippedAds.0.skippedReason, skippedAds.0.creativeUniqueId
-| filter eventType = "FILLED_AVAIL" and ispresent(skippedAds.0.skippedReason)
-| sort @timestamp desc
-```
-
-This query returns the most recent ad skip events with their specific reasons to help you identify patterns.
+**Note**  
+MediaTailor records a skipped ad reason per session and per ad. A healthy configuration can still show a high count of a normal reason, such as `NEW_CREATIVE`, when many viewers request the same new creative at once. The count reflects how many viewers were watching. It does not mean there is a problem. Check whether the rate is steady or rising. A steady rate is usually expected. A rising rate is worth investigating.
 
 **Topics**
-+ [Symptoms](#ad-skipping-symptoms)
-+ [Skip reasons](#identifying-skip-reasons)
-+ [NEW\_CREATIVE skipping](troubleshooting-new-creative-skipping.md)
-+ [ADS timeout skipping](troubleshooting-ads-timeout-skipping.md)
-+ [VAST parsing skipping](troubleshooting-vast-parsing-skipping.md)
-+ [Duration mismatch skipping](troubleshooting-duration-mismatch-skipping.md)
-+ [Session variable skipping](troubleshooting-session-variables-skipping.md)
-+ [Monitoring ad skipping](monitoring-ad-skipping-issues.md)
-+ [Prevention best practices](preventing-ad-skipping-best-practices.md)
-+ [Reference materials](ad-skipping-reference-materials.md)
++ [Where to find the skip reason](ad-skipping-where-to-find.md)
++ [Skip reasons at a glance](ad-skipping-reasons-table.md)
++ [Transcoding](ad-skipping-transcoding.md)
++ [Variant matching](ad-skipping-variant-matching.md)
++ [Ad break fit](ad-skipping-ad-break-fit.md)
++ [Preventing ad skipping](ad-skipping-preventing.md)
++ [Before opening a support case](ad-skipping-support-case.md)

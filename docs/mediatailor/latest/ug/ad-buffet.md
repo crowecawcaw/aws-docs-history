@@ -494,7 +494,7 @@ The following new skipped ad reason is available when ad buffet is enabled.
 | --- | --- | 
 | STANDALONE\_AD\_NOT\_NEEDED | A standalone ad was eligible but not needed because all sequenced ads were successfully inserted. No error beacon is fired. | 
 
-For standalone ads that are not eligible for insertion (for example, VPAID or transcode not ready), the actual failure reason is emitted (for example, `TRANSCODE_IN_PROGRESS` or `VPAID_AD`) as `SkippedReason`.
+For standalone ads that are not eligible for insertion because the transcode is not ready, the actual failure reason (for example, `TRANSCODE_IN_PROGRESS`) is emitted as `SkippedReason`. Dropped VPAID ads are not reported as a skipped reason.
 
 ### Error beaconing
 <a name="ad-buffet-error-beaconing"></a>

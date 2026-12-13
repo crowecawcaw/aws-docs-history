@@ -24,4 +24,4 @@ Ensure your ad insertion capacity meets viewer demand by taking these specific a
 
 1. If you expect more than 500,000 concurrent viewers, then contact [AWS Support](https://aws.amazon.com/premiumsupport/) at least 2 weeks before your event. This allows AWS to ensure sufficient capacity for your ad personalization needs.
 
-For more information about implementing capacity planning in your workflow, see [Using prefetch scheduling](https://docs.aws.amazon.com/mediatailor/latest/ug/prefetch.html) to optimize ad delivery for high-traffic events.
+For more information about implementing capacity planning in your workflow, see [Prefetching ads](prefetching-ads.md) to optimize ad delivery for high-traffic events.

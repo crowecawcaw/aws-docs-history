@@ -16,27 +16,62 @@ This section describes integrations between MediaTailor and various client-side 
 
 The Interactive Advertising Bureau (IAB) Open Measurement SDK (OM SDK) facilitates third-party viewability and verification measurement for ads served to web-video and native-app environments.
 
-For older VAST version 3 documents, verification code should be loaded with the Extension node, with extension type `AdVerifications`. The root of the extension node is an `AdVerifications` node with the same schema as the VAST 4.1 element.
+MediaTailor reads Open Measurement verification code from the `AdVerifications` element of the VAST response. MediaTailor supports the element in the following locations:
++ **VAST 4.1 and later**—`AdVerifications` is a child of the `InLine` or `Wrapper` element.
++ **VAST 3 and earlier**—the ad server places verification code in an `Extension` node with extension type `AdVerifications`. The root of the extension node is an `AdVerifications` node with the same schema as the VAST 4.1 element.
+
+If the ad is returned through one or more VAST wrapper (redirect) responses, MediaTailor includes the verifications from each `Wrapper`. It also includes the verifications from the final `InLine` ad. If a response contains `AdVerifications` in both locations, MediaTailor includes the verifications from both.
 
 To facilitate easier adoption of the OM SDK, MediaTailor has partnered with Datazoom to provide free player SDKs that are configured and verified for Open Measurement. For more information, see [Datazoom free player SDKs](#ad-reporting-client-side-ad-tracking-integrations-dz).
 
-**Note**  
-MediaTailor currently supports VAST version 3 only.
+The following example shows an `AdVerifications` element as a child of the `InLine` element in VAST 4.1 and later.
 
-**Example : Verification node in VAST 3, prior to Version 4.1**  
+**Example Verification node in VAST 4.1 and later**  
 
+```xml
+<VAST version="4.1">
+    <Ad id="1234567">
+        <InLine>
+            ...
+            <AdVerifications>
+                <Verification vendor="example.com-omid">
+                    <JavaScriptResource apiFramework="omid" browserOptional="true">
+                        <![CDATA[https://verification.example.com/omid_verification.js]]>
+                    </JavaScriptResource>
+                    <TrackingEvents>
+                        <Tracking event="verificationNotExecuted">
+                            <![CDATA[https://verification.example.com/trackingurl]]>
+                        </Tracking>
+                    </TrackingEvents>
+                    <VerificationParameters>
+                        <![CDATA[verification params key/value pairs]]>
+                    </VerificationParameters>
+                </Verification>
+            </AdVerifications>
+            <Creatives>
+                ...
+            </Creatives>
+        </InLine>
+    </Ad>
+</VAST>
 ```
+
+The following example shows an `AdVerifications` extension node in VAST 3 and earlier.
+
+**Example Verification node in VAST 3 and earlier**  
+
+```xml
 ...
 <Extensions>
     <Extension type="AdVerifications">
         <AdVerifications>
-            <Verification vendor="company.com-omid">
+            <Verification vendor="example.com-omid">
                 <JavaScriptResource apiFramework="omid" browserOptional="true">
-                    <![CDATA[https://verification.com/omid_verification.js]]>
+                    <![CDATA[https://verification.example.com/omid_verification.js]]>
                 </JavaScriptResource>
                 <TrackingEvents>
                     <Tracking event="verificationNotExecuted">
-                        <![CDATA[https://verification.com/trackingurl]]>
+                        <![CDATA[https://verification.example.com/trackingurl]]>
                     </Tracking>
                 </TrackingEvents>
                 <VerificationParameters>
@@ -48,11 +83,11 @@ MediaTailor currently supports VAST version 3 only.
 </Extensions>
 ```
 
-MediaTailor extracts the `AdVerifications` data from the `<Extensions>` node and places it into the `adVerifications` array in the client-side tracking response.
+MediaTailor places the `Verification` data from either location into the `adVerifications` array in the client-side tracking response. For a VAST 3 extension node, the raw extension also appears in the `extensions` array, as shown in the following example.
 
-**Example : adVerifications array in client-side tracking response**  
+**Example adVerifications array in the client-side tracking response**  
 
-```
+```json
 {
   "avails": [
     {
@@ -72,16 +107,16 @@ MediaTailor extracts the `AdVerifications` data from the `<Extensions>` node and
                 {
                   "apiFramework": "omid",
                   "browserOptional": "true",
-                  "uri": "https://verification.com/omid_verification.js"
+                  "uri": "https://verification.example.com/omid_verification.js"
                 }
               ],
               "trackingEvents": [
                 {
                   "event": "verificationNotExecuted",
-                  "uri": "https://verification.com/trackingurl"
+                  "uri": "https://verification.example.com/trackingurl"
                 }
               ],
-              "vendor": "company.com-omid",
+              "vendor": "example.com-omid",
               "verificationParameters": "verification params key value pairs"
             }
           ],
@@ -92,7 +127,7 @@ MediaTailor extracts the `AdVerifications` data from the `<Extensions>` node and
           "durationInSeconds": 14.982,
           "extensions": [
             {
-              "content": "<AdVerifications>\n\t\t\t\t\t\t<Verification vendor=\"{{company.com-omid}}\">\n\t\t\t\t\t\t\t<JavaScriptResource apiFramework=\"{{omid}}\" browserOptional=\"true\"><![CDATA[{{https://verification.com/omid_verification.js}};]]></JavaScriptResource>\n\t\t\t\t\t\t\t<TrackingEvents>\n\t\t\t\t\t\t\t\t<Tracking event=\"verificationNotExecuted\"><![CDATA[{{;https://verification.com/trackingurl}};]]></Tracking>\n\t\t\t\t\t\t\t</TrackingEvents>\n\t\t\t\t\t\t\t<VerificationParameters><![CDATA[{{verification params key/value pairs}};]]></VerificationParameters>\n\t\t\t\t\t\t</Verification>\n\t\t\t\t\t</AdVerifications>",
+              "content": "<AdVerifications>\n\t\t\t\t\t\t<Verification vendor=\"{{example.com-omid}}\">\n\t\t\t\t\t\t\t<JavaScriptResource apiFramework=\"{{omid}}\" browserOptional=\"true\"><![CDATA[{{https://verification.example.com/omid_verification.js}}]]></JavaScriptResource>\n\t\t\t\t\t\t\t<TrackingEvents>\n\t\t\t\t\t\t\t\t<Tracking event=\"verificationNotExecuted\"><![CDATA[{{https://verification.example.com/trackingurl}}]]></Tracking>\n\t\t\t\t\t\t\t</TrackingEvents>\n\t\t\t\t\t\t\t<VerificationParameters><![CDATA[{{verification params key/value pairs}}]]></VerificationParameters>\n\t\t\t\t\t\t</Verification>\n\t\t\t\t\t</AdVerifications>",
               "type": "AdVerifications"
             }
           ],

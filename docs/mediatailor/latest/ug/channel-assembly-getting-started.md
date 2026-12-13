@@ -42,7 +42,9 @@ A source location represents the origin server where your content is stored. It 
 
  MediaTailor fetches the content manifests from your source location, and uses them to assemble a live sliding manifest window that references the underlying content segments. 
 
-To create a source location, perform the following procedure.<a name="ca-getting-started-create-source-location-procedure"></a>
+To create a source location, perform the following procedure.
+
+<a name="ca-getting-started-create-source-location-procedure"></a>
 
 **To create a source location**
 
@@ -65,7 +67,9 @@ To create a source location, perform the following procedure.<a name="ca-getting
 
  You must create at least one *package configuration* for your VOD source. Each package configuration contains the packaged format and manifest settings for your VOD sources. You then add your package configurations to your channel to create outputs.
 
-You can use multiple package configurations to create different channel outputs. For example, if your VOD source is packaged as both HLS and DASH, you can create two package configurations for each format. You can then use the package configuration's source groups to create two channel outputs: one for HLS, one for DASH.<a name="ca-getting-started-add-sources-procedure"></a>
+You can use multiple package configurations to create different channel outputs. For example, if your VOD source is packaged as both HLS and DASH, you can create two package configurations for each format. You can then use the package configuration's source groups to create two channel outputs: one for HLS, one for DASH.
+
+<a name="ca-getting-started-add-sources-procedure"></a>
 
 **To add VOD sources and create package configurations**
 
@@ -95,7 +99,9 @@ Your source's package configurations must all have the same duration, as determi
 
  A channel assembles your sources into a live linear stream. Each channel contains one or more outputs that correspond to your VOD source's package configurations.
 
- First you create a channel, then you add your VOD sources to the channel's schedule by creating programs. <a name="ca-gsg-create-channel-procedure"></a>
+ First you create a channel, then you add your VOD sources to the channel's schedule by creating programs. 
+
+<a name="ca-gsg-create-channel-procedure"></a>
 
 **To create a channel**
 
@@ -138,7 +144,9 @@ Channels are created in a stopped state. Your channel won't be active until you 
 
  Now that you have a channel, you'll add *programs* to the channel's schedule. Each program contains a VOD source from a source location in your account. The channel schedule determines the order that your programs will play in the channel's stream.
 
- Each program can have one or more ad breaks. You insert an ad break, by specifying a VOD source to use as an ad slate. The duration of the ad break is determined by the duration of the slate. You can optionally use a server-side ad insertion server, such as MediaTailor ad insertion, to personalize your ad breaks. <a name="ca-getting-started-add-programs"></a>
+ Each program can have one or more ad breaks. You insert an ad break, by specifying a VOD source to use as an ad slate. The duration of the ad break is determined by the duration of the slate. You can optionally use a server-side ad insertion server, such as MediaTailor ad insertion, to personalize your ad breaks. 
+
+<a name="ca-getting-started-add-programs"></a>
 
 **To add programs to your channel's schedule**
 
@@ -178,7 +186,9 @@ Channels are created in a stopped state. Your channel won't be active until you 
 
  Before you proceed, you must meet the following requirements: 
 + You must have an ad decision server (ADS).
-+ You must have configured **Ad break** settings in the [Adding a program to a channel's schedule](channel-assembly-programs.md) procedure.<a name="ca-getting-started-ssai-procedure"></a>
++ You must have configured **Ad break** settings in the [Adding a program to a channel's schedule](channel-assembly-programs.md) procedure.
+
+<a name="ca-getting-started-ssai-procedure"></a>
 
 **To add personalized ads to your channel's stream using MediaTailor**
 
@@ -200,7 +210,9 @@ Channels are created in a stopped state. Your channel won't be active until you 
 ## Step 6: Start your channel
 <a name="ca-getting-started-start-channel"></a>
 
- You now have a channel. But before you can access the channel's stream, you need to start your channel. If you try to access a channel before it is active, MediaTailor returns an HTTP `4xx` error code. <a name="ca-getting-started-create-program-list"></a>
+ You now have a channel. But before you can access the channel's stream, you need to start your channel. If you try to access a channel before it is active, MediaTailor returns an HTTP `4xx` error code. 
+
+<a name="ca-getting-started-create-program-list"></a>
 
 **Start your channel**
 
@@ -222,7 +234,9 @@ Channels are created in a stopped state. Your channel won't be active until you 
 
  After you've finished with the channel that you created for this tutorial, you should clean up by deleting the channel.
 
- You'll stop incurring charges for that channel as soon as the channel status changes to stopped. To keep your channel for later, but not incur charges, you can stop the channel now and then start it again later. <a name="ca-getting-started-delete-channel"></a>
+ You'll stop incurring charges for that channel as soon as the channel status changes to stopped. To keep your channel for later, but not incur charges, you can stop the channel now and then start it again later. 
+
+<a name="ca-getting-started-delete-channel"></a>
 
 **To delete your channel**
 

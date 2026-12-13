@@ -9,7 +9,9 @@ Before you add your VOD sources, make sure that they meet these requirements:
 Source variants must all have the same length, as determined by the source manifest. 
 Within a package configuration, each source must have the same number of child streams. 
 Because of these requirements, we don't support per title or automated ABR, because these encoding methods can produce varying manifest lengths and child streams.   
-We recommend that you use an encoding template that includes a minimum segment length to ensure that your encoded sources meet these requirements.<a name="add-vod-sources-procedure"></a>
+We recommend that you use an encoding template that includes a minimum segment length to ensure that your encoded sources meet these requirements.
+
+<a name="add-vod-sources-procedure"></a>
 
 **To add VOD sources to your source locations**
 

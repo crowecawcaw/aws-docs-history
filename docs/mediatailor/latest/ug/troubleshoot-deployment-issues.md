@@ -2,7 +2,7 @@
 
 # Troubleshoot common CloudFormation deployment issues for CDN and MediaTailor integrations
 
-AWS Elemental MediaTailor deployment issues can occur even with automation during deployment or playback. As a broadcast professional, understanding how to troubleshoot these issues will help you maintain a reliable streaming service with ad insertion.
+AWS Elemental MediaTailor deployment issues can occur even with automation during deployment or playback. Understanding how to troubleshoot these issues will help you maintain a reliable streaming service with ad insertion.
 
 If you encounter issues with your CloudFormation deployment or the resulting MediaTailor and CloudFront integration, refer to these common problems and solutions:
 
@@ -40,7 +40,7 @@ Playback errors or buffering
 + Incorrect origin domain configuration
 **Solution:** Verify that your cache behaviors have the correct path patterns to route requests to the appropriate origins. Check CloudFront logs to see which origin is handling the requests and confirm it's the expected one.
 
-For broadcast professionals, these additional troubleshooting tips may help:
+These additional troubleshooting tips may help you:
 + Use the Amazon CloudWatch Logs Insights to search for specific error patterns in MediaTailor logs
 + Test with a simple VAST ad server first (like the default one provided in the template) before using your production ad server
 + Verify your content's ad markers using the MediaTailor manifest inspector tool in the console

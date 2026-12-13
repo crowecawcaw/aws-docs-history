@@ -2,15 +2,17 @@
 
 # Set up third-party CDNs for MediaTailor ad delivery
 
-Third-party CDNs like Akamai and Fastly can significantly improve the performance and scalability of your AWS Elemental MediaTailor ad delivery while reducing bandwidth costs. However, CDN configuration for personalized advertising requires specific settings that differ from standard video delivery.
+Third-party content delivery networks (CDNs) like Akamai and Fastly can significantly improve the performance and scalability of your AWS Elemental MediaTailor (MediaTailor) ad delivery while reducing bandwidth costs. However, CDN configuration for personalized advertising requires specific settings that differ from standard video delivery.
 
 For information about passing query parameters through third-party CDNs, see [MediaTailor manifest query parameters](manifest-query-parameters.md). For advanced routing configurations using dynamic variables, see [MediaTailor dynamic ad variables for ADS requests](variables.md).
 
-This guide walks you through the complete process of setting up your third-party CDN to work optimally with MediaTailor. You'll learn how to configure two essential behaviors:
-+ **Manifest bypass:** Ensures each viewer receives personalized ad insertions by preventing manifest caching
-+ **Segment caching:** Maximizes performance and reduces costs by efficiently caching video content
+This guide walks you through the complete process of setting up your third-party CDN to work optimally with MediaTailor. You'll learn how to configure four path-based behaviors:
++ **Ad segments (`/tm/*`)** – Cached, because they are identical for all viewers
++ **SGAI media playlists (`/v1/i-media/*`)** – Cached with a short TTL, because they are shared across viewers. This applies unless you use guided prefetch in MANIFEST mode. For more information about guided prefetch and caching, see [Guided prefetch and CDN caching](cdn-optimize-caching.md#sgai-guided-prefetch-caching).
++ **Manifests, sessions, and tracking (`/v1/session/*`, `/v1/master/*`, and the other `/v1` paths listed later)** – Not cached, so each viewer receives personalized ad insertions
++ **Default content origin (`/*`)** – Cached, honoring the origin cache control
 
-The configuration process typically takes 30-60 minutes and includes provider selection, setup, verification, and optimization. Once complete, you'll have a CDN configuration that delivers personalized ads efficiently while maintaining optimal viewer experience.
+Once complete, you'll have a CDN configuration that delivers personalized ads efficiently while maintaining optimal viewer experience.
 
 **Note**  
 This guide focuses on Akamai and Fastly configurations. For CloudFront setup instructions, see [CloudFront integration](cloudfront-specific-recommendations.md).
@@ -45,9 +47,11 @@ For CDN optimization guidance, see [Performance optimization guide for CDN and M
 
 CDN caching configuration is critical for MediaTailor ad delivery because it determines how your content reaches viewers. Proper configuration ensures that manifests remain personalized for each viewer while segments are efficiently cached to reduce origin load and improve performance.
 
-This configuration typically takes 15-30 minutes per CDN provider and requires two distinct behaviors:
-+ **Manifest handling:** Prevents caching to ensure each viewer receives personalized ad insertions
-+ **Segment caching:** Maximizes cache efficiency for video content to improve delivery performance
+This configuration typically takes 15–30 minutes per CDN provider. Route requests by path:
++ **Ad segments (`/tm/*`)** – Cached, because they are identical for all viewers
++ **SGAI media playlists (`/v1/i-media/*`)** – Cached with a short TTL, because they are shared across viewers. This applies unless you use guided prefetch in MANIFEST mode. For more information about guided prefetch and caching, see [Guided prefetch and CDN caching](cdn-optimize-caching.md#sgai-guided-prefetch-caching).
++ **Manifests, sessions, and tracking (`/v1/session/*`, `/v1/master/*`, and the other `/v1` paths listed later)** – Not cached, so each viewer receives personalized ad insertions
++ **Default content origin (`/*`)** – Cached, honoring the origin cache control
 
 Follow these steps to configure your CDN's caching rules for optimal ad delivery.
 
@@ -56,41 +60,56 @@ Choose your CDN provider from the following tabs for specific instructions:
 ------
 #### [ Akamai ]
 
-Configure these two behaviors in your Akamai property:
-+ Manifest handling to prevent caching
-+ Segment caching for optimal performance
+Configure these behaviors in your Akamai property. Each behavior matches its own path pattern, so you can create them in any order. The default behavior handles all other requests.
 
-**Configure manifest delivery**  
-Configure your Akamai CDN to avoid caching manifests so that each viewer receives personalized ads.
+**Important**  
+Use path-based rules for MediaTailor requests, not file-extension rules (for example, `*.m3u8`, `*.mpd`, `*.mp4`, `*.m4s`, `*.ts`, or `*.vtt`). A `*.mp4` rule catches `/v1/dashsegment` redirects, and `/v1/session`, `/v1/tracking`, and `/v1/segment` have no file extension.
 
-Manifest files contain the personalized ad insertion points that MediaTailor generates for each viewer. Caching these files would result in all viewers seeing identical ads, defeating the purpose of personalized advertising.
+**Configure ad segment delivery**  
+Route `/tm/*` requests to `segments.mediatailor.{{region}}.amazonaws.com` and cache them, because ad segments are identical for all viewers. Configure this behavior as follows:
 
-Follow these steps for manifest requests (files ending in .m3u8, .mpd, or .smil):
+1. Create a behavior that matches the `/tm/*` path.
 
-1. Create a behavior to match manifest file extensions (.m3u8, .mpd, .smil)
+1. Set **Honor Origin Cache Control** to **Yes**, with a default time-to-live (TTL) of 86400 seconds (24 hours) for when origin headers are missing.
 
-1. Set **Caching Option** to **No Store**
+1. Set the cache key to the URL path only.
 
-1. Configure cache keys to include all query parameters
+1. Add the `Access-Control-Allow-Origin` header at your CDN if it can do so. Otherwise, forward the `Origin` header and include it in the cache key.
 
-1. Enable **Forward Host Header** for proper origin routing
+**Configure SGAI media playlist delivery**  
+Route `/v1/i-media/*` requests to your MediaTailor playback endpoint. These server-guided ad insertion (SGAI) media playlists are shared across viewers, so you can cache them. This applies unless you use guided prefetch in MANIFEST mode (`aws.guidedPrefetchMode=MANIFEST`). In that mode, i-media playlists are per session and must not be cached. For more information, see [Guided prefetch and CDN caching](cdn-optimize-caching.md#sgai-guided-prefetch-caching). Configure this behavior as follows:
 
-1. Configure header forwarding for all headers. For minimum requirements, see [Required headers for MediaTailor CDN integration](cdn-configuration.md#cdn-required-headers).
+1. Create a behavior that matches the `/v1/i-media/*` path.
 
-**Configure segment delivery**  
-Configure your Akamai CDN to cache video segments to maximize CDN efficiency and reduce origin load.
+1. Set the cache key to the URL path and all query parameters, including the LL-HLS delivery directives.
 
-Video segments are the actual content files that can be safely cached because they don't contain personalized information. Proper segment caching reduces bandwidth costs and improves playback performance for viewers.
+1. Honor the origin `Cache-Control` header. MediaTailor sends a short `Cache-Control` value on these playlists, at least 1 second. It sends a longer value, up to 30 seconds, on LL-HLS blocking playlist responses.
 
-Follow these steps for segment requests (files ending in .ts, .mp4, .m4s, and so on): 
+1. If you want to cache longer than the MediaTailor default, set a fixed TTL by content type. For live, use half the segment length (half the part length for LL-HLS). For VOD, use 5 to 15 minutes.
 
-1. Create a behavior to match segment file extensions (.ts, .mp4, .m4s)
+**Configure manifest and session delivery**  
+Route requests for these paths to your MediaTailor playback endpoint without caching, so that each viewer receives personalized ad insertions: `/v1/session/*`, `/v1/master/*`, `/v1/manifest/*`, `/v1/dash/*`, `/v1/tracking/*`, `/v1/segment/*`, and `/v1/dashsegment/*`. These paths cover session initialization, multivariant and media manifests, tracking, and ad segment redirects.
 
-1. Set **Honor Origin Cache Control** to **Yes**
+Manifest files contain the personalized ad insertion points that MediaTailor generates for each viewer. Caching these files would result in all viewers seeing identical ads, defeating the purpose of personalized advertising. Configure this behavior as follows:
 
-1. Configure default time-to-live (TTL) settings for when origin headers are missing:
-   + Default TTL: 86400 seconds (24 hours)
-   + Maximum TTL: 604800 seconds (7 days)
+1. Create a behavior for each of the preceding paths, with the settings in the following steps.
+
+1. Set **Caching Option** to **No Store**.
+
+1. Forward all query parameters and the viewer headers `User-Agent` and `X-Forwarded-For`.
+
+1. Allow the `POST` method, which `/v1/session` requires.
+
+1. Don't forward the viewer `Host` header to MediaTailor; send the playback endpoint hostname as `Host`.
+
+Route `/v1/webvtt/*` requests to the same playback endpoint. MediaTailor serves a fixed placeholder subtitle file there for HLS ad breaks. You can cache it for 1 hour, or serve it with the same behavior as the preceding paths. By default, players request `/v1/interstitials/*` directly from MediaTailor, so you don't need a behavior for it.
+
+**Configure default content delivery**  
+Route all other requests to your content origin. Content segments are identical for all viewers and can be cached. Configure this behavior as follows:
+
+1. Set the default behavior to point to your content origin.
+
+1. Set **Honor Origin Cache Control** to **Yes**, with a default time-to-live (TTL) of 86400 seconds (24 hours).
 
 **Note**  
 After configuring these behaviors, activate your property changes in Akamai Control Center.  
@@ -99,37 +118,56 @@ The changes take effect after activation.
 ------
 #### [ Fastly ]
 
-Create these two configurations in your Fastly service:
-+ Manifest handling to prevent caching
-+ Segment caching for optimal performance
+Create these cache behaviors in your Fastly service. Each behavior matches its own path pattern, so you can create them in any order. The default behavior handles all other requests.
 
-**Configure manifest delivery**  
-Configure your Fastly CDN to bypass caching for manifest files so that each viewer receives personalized ad content.
+**Important**  
+Use path-based rules for MediaTailor requests, not file-extension rules (for example, `*.m3u8`, `*.mpd`, `*.mp4`, `*.m4s`, `*.ts`, or `*.vtt`). A `*.mp4` rule catches `/v1/dashsegment` redirects, and `/v1/session`, `/v1/tracking`, and `/v1/segment` have no file extension.
 
-Manifest files must reach MediaTailor for each request to ensure proper ad personalization. Bypassing the cache for these files ensures that each viewer's unique targeting parameters are processed correctly.
+**Configure ad segment delivery**  
+Route `/tm/*` requests to `segments.mediatailor.{{region}}.amazonaws.com` and cache them, because ad segments are identical for all viewers. Configure this behavior as follows:
 
-Follow these steps for manifest requests:
+1. Create a request condition that matches the `/tm/*` path.
 
-1. Create a request condition to identify manifest paths
+1. Set **Cache Settings** to **Honor origin cache headers**, with a default time-to-live (TTL) of 86400 seconds (24 hours) for when origin headers are missing.
 
-1. Set cache condition to **Do not cache** for these requests
+1. Set the cache key to the URL path only.
 
-1. Configure **Forward** settings to include all query parameters
+1. Add the `Access-Control-Allow-Origin` header at your CDN if it can do so. Otherwise, forward the `Origin` header and include it in the cache key.
 
-1. Add `User-Agent` to your header forwarding configuration
+**Configure SGAI media playlist delivery**  
+Route `/v1/i-media/*` requests to your MediaTailor playback endpoint. These server-guided ad insertion (SGAI) media playlists are shared across viewers, so you can cache them. This applies unless you use guided prefetch in MANIFEST mode (`aws.guidedPrefetchMode=MANIFEST`). In that mode, i-media playlists are per session and must not be cached. For more information, see [Guided prefetch and CDN caching](cdn-optimize-caching.md#sgai-guided-prefetch-caching). Configure this behavior as follows:
 
-**Configure segment delivery**  
-Configure your Fastly CDN to cache video segments to improve delivery performance and reduce origin traffic.
+1. Create a request condition that matches the `/v1/i-media/*` path.
 
-Segment caching is essential for cost-effective delivery and optimal viewer experience. These files are identical for all viewers and benefit significantly from CDN caching.
+1. Set the cache key to the URL path and all query parameters, including the LL-HLS delivery directives.
 
-Follow these steps for segment requests:
+1. Honor the origin `Cache-Control` header. MediaTailor sends a short `Cache-Control` value on these playlists, at least 1 second. It sends a longer value, up to 30 seconds, on LL-HLS blocking playlist responses.
 
-1. Create a request condition to identify segment paths
+1. If you want to cache longer than the MediaTailor default, set a fixed TTL by content type. For live, use half the segment length (half the part length for LL-HLS). For VOD, use 5 to 15 minutes.
 
-1. Set **Cache Settings** to **Honor origin cache headers**
+**Configure manifest and session delivery**  
+Route requests for these paths to your MediaTailor playback endpoint without caching, so that each viewer receives personalized ad content: `/v1/session/*`, `/v1/master/*`, `/v1/manifest/*`, `/v1/dash/*`, `/v1/tracking/*`, `/v1/segment/*`, and `/v1/dashsegment/*`. These paths cover session initialization, multivariant and media manifests, tracking, and ad segment redirects.
 
-1. Configure default time-to-live (TTL) to 86400 seconds (24 hours) for when origin headers are missing
+Manifest files must reach MediaTailor for each request to ensure proper ad personalization. Bypassing the cache for these files ensures that each viewer's unique targeting parameters are processed correctly. Configure this behavior as follows:
+
+1. Create a request condition for each of the preceding paths, with the settings in the following steps.
+
+1. Set **Cache Settings** to **Do not cache** for these requests.
+
+1. Forward all query parameters and the viewer headers `User-Agent` and `X-Forwarded-For`.
+
+1. Allow the `POST` method, which `/v1/session` requires.
+
+1. Don't forward the viewer `Host` header to MediaTailor; send the playback endpoint hostname as `Host`.
+
+Route `/v1/webvtt/*` requests to the same playback endpoint. MediaTailor serves a fixed placeholder subtitle file there for HLS ad breaks. You can cache it for 1 hour, or serve it with the same behavior as the preceding paths. By default, players request `/v1/interstitials/*` directly from MediaTailor, so you don't need a behavior for it.
+
+**Configure default content delivery**  
+Route all other requests to your content origin. Content segments are identical for all viewers and can be cached. Configure this behavior as follows:
+
+1. Set the default behavior to point to your content origin.
+
+1. Set **Cache Settings** to **Honor origin cache headers**, with a default time-to-live (TTL) of 86400 seconds (24 hours).
 
 **Note**  
 After making these changes, activate a new version of your Fastly service.  

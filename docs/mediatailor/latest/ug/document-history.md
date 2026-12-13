@@ -6,6 +6,8 @@ The following table describes important changes to this documentation.
 
 | Change | Description | Date | 
 | --- |--- |--- |
+| [Skipped ad reason metrics](monitoring-cloudwatch-metrics.md) | Added the `SkippedReason.StandaloneAdNotNeeded` and `SkippedReason.YieldOptimizationDuplicateCreative` metrics. | November 24, 2026 | 
+| [Reorganized ad skipping troubleshooting](troubleshooting-ad-skipping-overview.md) | Reorganized the ad skipping troubleshooting topics into sub-pages for finding the skip reason, the skip reasons reference, transcoding, variant matching, ad break fit, prevention, and support cases. Corrected the skip reasons reference, the CloudWatch Logs Insights queries, and the list of skipped ad reason metrics. | November 24, 2026 | 
 | [Dynamic avail sizing metrics](monitoring-cloudwatch-metrics.md) | Added CloudWatch metrics for dynamic avail sizing. | November 19, 2026 | 
 | [Dynamic avail sizing documentation](dynamic-avail-sizing.md) | Added a topic that describes dynamic avail sizing for live HLS workflows. | November 19, 2026 | 
 | [New `BEACON_RECEIVED` event](ads-log-format.md) | Added the `BEACON_RECEIVED` event, which MediaTailor emits when the playback device reports an ad tracking event back to the service. | October 23, 2026 | 
@@ -22,7 +24,6 @@ The following table describes important changes to this documentation.
 | [Automatic server-side authentication with Google's ad platforms](gam-integration.md) | Updated the chapter to reflect that MediaTailor now automatically authenticates server-to-server connections with Google Ad Manager (GAM), Google Campaign Manager (GCM), and Google Display & Video 360 (DV360). No customer action or support ticket is required. Updated the server-side section to describe the URI-based rules MediaTailor applies and removed the manual support ticket procedure. | April 15, 2026 | 
 | [Added TPS traffic shaping](tps-traffic-shaping.md) | Updated sections to include information about limiting requests to the ADS based on TPS. | October 2, 2025 | 
 | [Added `prefetchScheduleName`](ads-log-format.md) | Added information about `prefetchScheduleName` in the ADS logs. | September 24, 2025 | 
-| [Restructured ad skipping troubleshooting guide](troubleshooting-ad-skipping-overview.md) | Restructured troubleshooting guide to focus each section on one specific job to be done. | August 26, 2025 | 
 | [Added query parameter handling documentation](manifest-query-parameters.md) | Added section explaining how MediaTailor handles query parameters for origin-specific functionality like time-shifted viewing with MediaPackage. | August 26, 2025 | 
 | [SGAI VOD configuration guide](sgai-vod-configuration.md) | Added configuration guidance for server-guided ad insertion with video-on-demand content. | August 7, 2025 | 
 | [Integrated parameter troubleshooting guidance](variables.md) | Added comprehensive troubleshooting section covering character restriction errors, length limitation issues, configuration alias problems, parameter processing flow debugging, and security best practices. | August 4, 2025 | 

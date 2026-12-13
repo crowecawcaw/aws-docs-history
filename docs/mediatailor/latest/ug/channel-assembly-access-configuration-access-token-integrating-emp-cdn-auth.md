@@ -4,7 +4,9 @@
 
 If you use AWS Elemental MediaPackage as your source location origin, MediaTailor can integrate with MediaPackage endpoints that use CDN authorization.
 
-To integrate with a MediaPackage endpoint that uses CDN authorization, use the following procedure.<a name="channel-assembly-access-configuration-access-token-integrating-emp-cdn-auth-procedure"></a>
+To integrate with a MediaPackage endpoint that uses CDN authorization, use the following procedure.
+
+<a name="channel-assembly-access-configuration-access-token-integrating-emp-cdn-auth-procedure"></a>
 
 **To integrate with MediaPackage**
 

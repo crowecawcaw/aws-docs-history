@@ -75,18 +75,19 @@ The following table provides detailed behaviors for specific scenarios across bo
 | ADS timeout | Slate inserted | No slates inserted | Slate inserted | 
 | Ad isn't available (Vast 404) | Slate inserted | No slates inserted | Slate inserted | 
 | Duration of ads is longer than ad break | Ads inserted | No ads inserted | Ads inserted | 
-| Fill in time that's not fully used by an ad replacement | Slate inserted | If personalization threshold greater than unfilled time: No ads/slates inserted, else: Ads and slates inserted | Slate inserted | 
+| Fill in time that's not fully used by an ad replacement | Slate inserted | If unfilled time greater than personalization threshold: No ads or slate inserted (underlying content plays). Otherwise: Ads and slate inserted | Slate inserted | 
 | Preroll with empty VAST | Slate inserted, no preroll inserted | No slates inserted, no preroll inserted | Slate inserted, no preroll inserted | 
 | Preroll with ADS timeout | Slate inserted, no preroll inserted | No slates inserted, no preroll inserted | Slate inserted, no preroll inserted | 
 | Preroll when ad isn't available (Vast 404) | Slate inserted, no preroll inserted | No slates inserted, no preroll inserted | Slate inserted, no preroll inserted | 
 | Bumpers with empty VAST | Slate inserted, bumper inserted | No slates inserted, no bumpers inserted | Slate inserted, bumper inserted | 
 | Bumpers with ADS timeout | Slate inserted, bumper inserted | No slates inserted, no bumpers inserted | Slate inserted, bumper inserted | 
 | Bumpers when ad isn't available (Vast 404) | Slate inserted, bumper inserted | No slates inserted, no bumpers inserted | Slate inserted, bumper inserted | 
-| Bumpers to fill in time that's not fully used by ad replacement | Slate inserted, bumper inserted, ad inserted | If personalization threshold greater than unfilled time: No bumpers/ads/slates inserted, else: No bumpers/ads/slates inserted | Slate inserted, bumper inserted, ad inserted | 
+| Bumpers to fill in time that's not fully used by ad replacement | Slate inserted, bumper inserted, ad inserted | If unfilled time is greater than the personalization threshold: no bumpers, ads, or slate inserted. Otherwise: ads, slate, and bumpers inserted | Slate inserted, bumper inserted, ad inserted | 
 
 **Important considerations**  
 Remember the following when you're working with slate and personalization threshold.
-+ This behavior is consistent across both HLS and DASH protocols
++ This behavior is consistent across both HLS and DASH protocols, except for how start bumpers count toward the personalization threshold.
++ When MediaTailor compares unfilled time to the personalization threshold, DASH counts the start bumper as filled time and HLS doesn't count bumpers. If you configure a start bumper, a break can stay personalized for DASH but be abandoned for HLS.
 + The personalization threshold feature only applies when slate is configured
 + When slate is configured and personalization threshold is not configured, slate will play for either the full origin avail duration or whatever time remains after filling in the ads
 + For VPAID ads, MediaTailor inserts slate for the duration of the VPAID ad to hold space for ads that the video player will insert

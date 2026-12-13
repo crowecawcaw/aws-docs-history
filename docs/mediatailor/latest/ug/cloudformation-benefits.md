@@ -2,7 +2,7 @@
 
 # Why use CloudFormation for MediaTailor and CDN integration
 
-AWS Elemental MediaTailor automation with AWS CloudFormation provides significant advantages for broadcast professionals managing streaming workflows. Manually configuring MediaTailor with a content delivery network (CDN) can be time-consuming and error-prone. Using CloudFormation automation offers the following advantages.
+AWS Elemental MediaTailor automation with AWS CloudFormation provides significant advantages when you manage streaming workflows. Manually configuring MediaTailor with a content delivery network (CDN) can be time-consuming and error-prone. Using CloudFormation automation offers the following advantages.
 + **Consistency**: Ensures the same configuration is deployed every time, reducing human error.
 + **Version control**: Store your infrastructure as code in a version control system for tracking changes.
 + **Rapid deployment**: Deploy complex configurations in minutes instead of hours of manual configuration.
@@ -15,9 +15,9 @@ Here's how the automated workflow compares to manual configuration:
 | Manual setup (multiple steps) | Automated setup (single template) | 
 | --- | --- | 
 | Create MediaTailor playback configuration | Deploy one CloudFormation template with parameters | 
-| Create CloudFront distribution | 
-| Configure cache behaviors | 
-| Set up security configurations | 
+| Create CloudFront distribution |  | 
+| Configure cache behaviors |  | 
+| Set up security configurations |  | 
 
 The automated workflow for setting up MediaTailor with CloudFront follows these steps:
 
