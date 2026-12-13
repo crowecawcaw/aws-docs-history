@@ -4,7 +4,7 @@
 
 The following table lists all CVEs that don't impact EMR clusters that run on recommended configurations of Amazon EMR 7.7.0. Amazon EMR is dependent on upstream open-source for availability of fixes and will provide the latest stable version as part of the Core Engine components within 90 days of Amazon EMR verifying the fixes.
 
-This table was updated on October 9, 2026.
+This table was updated on December 7, 2026.
 
 
 | CVE ID | Severity | CVE details URL | 
@@ -199,14 +199,11 @@ This table was updated on October 9, 2026.
 | CVE-2023-50868 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2023-50868](https://nvd.nist.gov/vuln/detail/CVE-2023-50868) | 
 | CVE-2024-23454 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2024-23454](https://nvd.nist.gov/vuln/detail/CVE-2024-23454) | 
 | CVE-2024-23944 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2024-23944](https://nvd.nist.gov/vuln/detail/CVE-2024-23944) | 
-| CVE-2024-23945 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2024-23945](https://nvd.nist.gov/vuln/detail/CVE-2024-23945) | 
-| CVE-2024-23953 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2024-23953](https://nvd.nist.gov/vuln/detail/CVE-2024-23953) | 
 | CVE-2024-25638 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2024-25638](https://nvd.nist.gov/vuln/detail/CVE-2024-25638) | 
 | CVE-2024-27137 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2024-27137](https://nvd.nist.gov/vuln/detail/CVE-2024-27137) | 
 | CVE-2024-29025 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2024-29025](https://nvd.nist.gov/vuln/detail/CVE-2024-29025) | 
 | CVE-2024-29131 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2024-29131](https://nvd.nist.gov/vuln/detail/CVE-2024-29131) | 
 | CVE-2024-29133 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2024-29133](https://nvd.nist.gov/vuln/detail/CVE-2024-29133) | 
-| CVE-2024-29869 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2024-29869](https://nvd.nist.gov/vuln/detail/CVE-2024-29869) | 
 | CVE-2024-31141 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2024-31141](https://nvd.nist.gov/vuln/detail/CVE-2024-31141) | 
 | CVE-2024-36114 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2024-36114](https://nvd.nist.gov/vuln/detail/CVE-2024-36114) | 
 | CVE-2024-38808 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2024-38808](https://nvd.nist.gov/vuln/detail/CVE-2024-38808) | 

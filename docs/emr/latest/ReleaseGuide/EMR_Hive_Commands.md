@@ -105,7 +105,9 @@ Hive commands `DROP TABLE` and `CREATE TABLE` only act on the local tables in Hi
   8. INSERT OVERWRITE DIRECTORY '{{hdfs:///directoryName}}' SELECT * FROM {{hiveTableName}};
   ```
 
-   You can also export data to HDFS using formatting and compression as shown above for the export to Amazon S3. To do so, simply replace the Amazon S3 directory in the examples above with an HDFS directory. <a name="EMR_Hive_non-printable-utf8"></a>
+   You can also export data to HDFS using formatting and compression as shown above for the export to Amazon S3. To do so, simply replace the Amazon S3 directory in the examples above with an HDFS directory. 
+
+<a name="EMR_Hive_non-printable-utf8"></a>
 
 **To read non-printable UTF-8 character data in Hive**
 + You can read and write non-printable UTF-8 character data with Hive by using the `STORED AS SEQUENCEFILE` clause when you create the table. A SequenceFile is Hadoop binary file format; you need to use Hadoop to read this file. The following example shows how to export data from DynamoDB into Amazon S3. You can use this functionality to handle non-printable UTF-8 encoded characters. 

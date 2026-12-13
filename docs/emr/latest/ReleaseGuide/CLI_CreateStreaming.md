@@ -36,21 +36,37 @@ This example describes how to use the Amazon EMR console to submit a streaming s
 ## AWS CLI
 <a name="emr-dev-create-stream-cli"></a>
 
-These examples demonstrate how to use the AWS CLI to create a cluster and submit a Streaming step. 
+This example demonstrates how to use the AWS CLI to create a cluster and submit a streaming step. 
+
+Specify the Amazon S3 URIs in `-files` as one comma-separated value. Use the corresponding local script filenames for `-mapper` and `-reducer`.
 
 **To create a cluster and submit a streaming step using the AWS CLI**
-+ To create a cluster and submit a streaming step using the AWS CLI, type the following command and replace {{myKey}} with the name of your EC2 key pair. Note that your argument for `--files` should be the Amazon S3 path to your script's location, and the arguments for `-mapper` and `-reducer` should be the names of the respective script files.
++ Replace the following placeholders with your own values:
+  + `{{myKey}}`: The name of your EC2 key pair.
+  + `{{amzn-s3-demo-bucket}}`: Your Amazon S3 bucket name.
+  + `{{my_mapper.py}}` and `{{my_reducer.py}}`: The names of your mapper and reducer script files.
+  + `{{my_input}}` and `{{my_output}}`: Your input and output paths in the bucket.
 
-  ```
-  aws emr create-cluster --name "{{Test cluster}}" --release-label {{emr-7.14.0}} --applications Name={{Hue}} Name={{Hive}} Name={{Pig}} --use-default-roles \
-  --ec2-attributes KeyName={{myKey}} --instance-type {{m5.xlarge}} --instance-count {{3}} \
-  --steps Type={{STREAMING}},Name={{"Streaming Program"}},ActionOnFailure={{CONTINUE}},Args=[--files,{{pathtoscripts}},-mapper,{{mapperscript}},-reducer,{{reducerscript}},{{aggregate}},-input,{{pathtoinputdata}},-output,{{pathtooutputbucket}}]
+  Run the following AWS CLI command to create a cluster and submit a streaming step.
+
+  ```bash
+  aws emr create-cluster \
+    --name "{{Test cluster}}" \
+    --release-label {{emr-7.14.0}} \
+    --applications Name={{Hue}} Name={{Hive}} Name={{Pig}} \
+    --use-default-roles \
+    --ec2-attributes KeyName={{myKey}} \
+    --instance-type {{m5.xlarge}} \
+    --instance-count {{3}} \
+    --steps 'Type=STREAMING,Name="{{Streaming Program}}",ActionOnFailure=CONTINUE,Args=["-files","s3://{{amzn-s3-demo-bucket}}/{{my_mapper.py}},s3://{{amzn-s3-demo-bucket}}/{{my_reducer.py}}","-mapper","{{my_mapper.py}}","-reducer","{{my_reducer.py}}","-input","s3://{{amzn-s3-demo-bucket}}/{{my_input}}","-output","s3://{{amzn-s3-demo-bucket}}/{{my_output}}"]'
   ```
 **Note**  
 Linux line continuation characters (\\) are included for readability. They can be removed or used in Linux commands. For Windows, remove them or replace with a caret (^).
-
-  When you specify the instance count without using the `--instance-groups` parameter, a single master node is launched, and the remaining instances are launched as core nodes. All nodes use the instance type specified in the command.
 **Note**  
 If you have not previously created the default Amazon EMR service role and EC2 instance profile, type aws `emr create-default-roles` to create them before typing the `create-cluster` subcommand.
 
   For more information on using Amazon EMR commands in the AWS CLI, see [https://docs.aws.amazon.com/cli/latest/reference/emr](https://docs.aws.amazon.com/cli/latest/reference/emr).
+
+To use Hadoop's aggregate reducer, specify `aggregate` as the value of `-reducer` instead of a script filename.
+
+When you specify the instance count without the `--instance-groups` parameter, Amazon EMR launches one primary node and the remaining instances as core nodes. All nodes use the instance type that you specify in the command.

@@ -7,12 +7,16 @@ With Amazon EMR release 6.2.0 and later, you can use the [cuDF Plugin for Apache
 The following sections guide you through configuring your EMR cluster to use the cuDF plugin.
 
 ## Choose instance types
-<a name="emr-spark-cudf-instancetypes"></a><a name="emr-spark-rapids-instancetypes"></a>
+<a name="emr-spark-cudf-instancetypes"></a>
+
+<a name="emr-spark-rapids-instancetypes"></a>
 
 To use the NVIDIA cuDF plugin for Spark, the core and task instance groups must use EC2 GPU instance types that meet the [hardware requirements](https://docs.nvidia.com/cudf-spark/latest/faq.html#what-hardware-is-supported) of the cuDF plugin. To view a complete list of Amazon EMR supported GPU instance types, please see [Supported instance types](https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-supported-instance-types.html) in the *Amazon EMR Management Guide*. Instance type for the primary instance group can be either GPU or non-GPU types, but ARM instance types aren't supported.
 
 ## Set up application configurations for your cluster
-<a name="emr-spark-cudf-appconfig"></a><a name="emr-spark-rapids-appconfig"></a>
+<a name="emr-spark-cudf-appconfig"></a>
+
+<a name="emr-spark-rapids-appconfig"></a>
 
 **1. Enable Amazon EMR to install the plugins on your new cluster**
 
@@ -319,7 +323,9 @@ Use the following sample files as templates to build your own configurations.
 Amazon EMR releases 7.11.0 and later do not need the `spark.rapids.sql.concurrentGpuTasks` configuration, so the Amazon EMR 7.x example omits it. If you use an Amazon EMR release earlier than 7.11.0, add `"spark.rapids.sql.concurrentGpuTasks":"1"` to your `spark-defaults` configuration.
 
 ## Add a bootstrap action for your cluster
-<a name="emr-spark-cudf-bootstrap"></a><a name="emr-spark-rapids-bootstrap"></a>
+<a name="emr-spark-cudf-bootstrap"></a>
+
+<a name="emr-spark-rapids-bootstrap"></a>
 
 For more information on how to supply bootstrap action scripts when you create your cluster, see [Bootstrap action basics](https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-plan-bootstrap.html#bootstrapUses) in the *Amazon EMR Management Guide*.
 
@@ -359,7 +365,9 @@ sudo chmod a+rwx -R /sys/fs/cgroup/devices
 ------
 
 ## Launch your cluster
-<a name="emr-spark-cudf-launchcluster"></a><a name="emr-spark-rapids-launchcluster"></a>
+<a name="emr-spark-cudf-launchcluster"></a>
+
+<a name="emr-spark-rapids-launchcluster"></a>
 
 The last step is to launch your cluster with the configurations from the previous steps. The following AWS CLI command launches a cluster that uses the cuDF plugin:
 

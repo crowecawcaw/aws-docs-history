@@ -2,7 +2,9 @@
 
 # Creating a cluster with Tez
 
-To install Tez, choose Apache Tez as an application when you create your cluster.<a name="emr-tez-create"></a>
+To install Tez, choose Apache Tez as an application when you create your cluster.
+
+<a name="emr-tez-create"></a>
 
 **To create a cluster with Tez installed using the console**
 

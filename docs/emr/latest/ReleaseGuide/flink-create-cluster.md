@@ -2,7 +2,9 @@
 
 # Creating a cluster with Flink
 
-You can launch a cluster with the AWS Management Console, AWS CLI, or an AWS SDK.<a name="emr-flink-create-console"></a>
+You can launch a cluster with the AWS Management Console, AWS CLI, or an AWS SDK.
+
+<a name="emr-flink-create-console"></a>
 
 **To launch a cluster with Flink installed from the console**
 

@@ -22,7 +22,9 @@ The following snippet shows the configuration classification and property to use
                     }
                 }
              ]
-```<a name="EMR_Interactive_Hive_session"></a>
+```
+
+<a name="EMR_Interactive_Hive_session"></a>
 
 **To run Hive commands interactively**
 
@@ -78,7 +80,9 @@ In the Hive output, the completion percentage is updated when one or more mapper
 + [Web interfaces hosted on the master node](https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-web-interfaces.html)
 + [View the Hadoop web interfaces](https://docs.aws.amazon.com/emr/latest/ManagementGuide/UsingtheHadoopUserInterface.html)
 
-For more information about sample HiveQL statements to perform tasks such as exporting or importing data from DynamoDB and joining tables, see [Hive command examples for exporting, importing, and querying data in DynamoDB](EMR_Hive_Commands.md).<a name="EMR_Hive_Cancel"></a>
+For more information about sample HiveQL statements to perform tasks such as exporting or importing data from DynamoDB and joining tables, see [Hive command examples for exporting, importing, and querying data in DynamoDB](EMR_Hive_Commands.md).
+
+<a name="EMR_Hive_Cancel"></a>
 
 **To cancel a Hive request**
 
