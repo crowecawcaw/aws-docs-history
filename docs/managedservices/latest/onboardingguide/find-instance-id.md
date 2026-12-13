@@ -4,7 +4,9 @@ End of support notice: On June 30, 2027, AWS will end support for AMS Advanced. 
 
 # Finding an instance ID or IP address
 
-You need an instance IP address to log into the instance.<a name="find-instance-procedure"></a>
+You need an instance IP address to log into the instance.
+
+<a name="find-instance-procedure"></a>
 + To request access to an instance, to log in to an instance, or to create an AMI, you must have the instance ID. For an EC2 instance (either a standalone instance or a part of a stack), or a database instance, you can find the ID in a few different ways:
   + The AMS Console for an instance in an ASG stack: Look on the RFC detail page for the RFC that created the stack. In the Execution Output section, you will find the stack ID for the ASG stack and you can then go to the EC2 Console **Auto Scaling Groups** page and search for that stack ID and find instances for it. When you find the instance, select it and an area opens at the bottom of the page with details, including the IP address.
   + The AMS Console for a standalone EC2 or database (DB) instance: Look on the RFC detail page for the RFC that created the EC2 stack or DB instance. In the Execution Output section, you will find the Instance ID and IP address.

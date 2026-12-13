@@ -7,7 +7,9 @@ End of support notice: On June 30, 2027, AWS will end support for AMS Advanced. 
 Use Windows Remote Desktop Connection client to connect to a Windows instance from your Windows computer.
 
 ------
-#### [ MALZ ]<a name="win-to-win-malz-procedure"></a>
+#### [ MALZ ]
+
+<a name="win-to-win-malz-procedure"></a>
 
 For more information about the friendly bastion names, see [DNS friendly bastion names](og-validate-service.md#dns-bastions).
 
@@ -23,7 +25,9 @@ For more information about the friendly bastion names, see [DNS friendly bastion
 ![Remote Desktop Connection dialog with Computer field showing 10.0.0.100 and Connect button.](https://docs.aws.amazon.com/managedservices/latest/onboardingguide/images/ConnectToWindowsStackInstanceSmall.png)
 
 ------
-#### [ SALZ ]<a name="win-to-win-salz-procedure"></a>
+#### [ SALZ ]
+
+<a name="win-to-win-salz-procedure"></a>
 
 For more information about the friendly bastion names, see [DNS friendly bastion names](og-validate-service.md#dns-bastions).
 

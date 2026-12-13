@@ -7,7 +7,9 @@ End of support notice: On June 30, 2027, AWS will end support for AMS Advanced. 
 To RDP to an SSH bastion from a Windows environment, follow these steps.
 
 ------
-#### [ MALZ ]<a name="win-to-lin-malz-procedure"></a>
+#### [ MALZ ]
+
+<a name="win-to-lin-malz-procedure"></a>
 
 Before you begin:
 + Request access to the instance that you want to connect to; for information, see [Access requests](https://docs.aws.amazon.com/managedservices/latest/ctref/ex-access-request.html).
@@ -41,7 +43,9 @@ Use the native Windows [ OpenSSH client](https://docs.microsoft.com/en-us/window
    ```
 
 ------
-#### [ SALZ ]<a name="win-to-lin-salz-procedure"></a>
+#### [ SALZ ]
+
+<a name="win-to-lin-salz-procedure"></a>
 
 Before you begin:
 + Request access to the instance that you want to connect to; for information, see [Access requests](https://docs.aws.amazon.com/managedservices/latest/ctref/ex-access-request.html).

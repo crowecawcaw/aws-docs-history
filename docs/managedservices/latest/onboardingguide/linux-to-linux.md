@@ -7,7 +7,9 @@ End of support notice: On June 30, 2027, AWS will end support for AMS Advanced. 
 Use SSH to connect to the SSH bastion and then to the Linux instance.
 
 ------
-#### [ MALZ ]<a name="lin-to-lin-malz-procedure"></a>
+#### [ MALZ ]
+
+<a name="lin-to-lin-malz-procedure"></a>
 
 For more information about the friendly bastion names, see [DNS bastions](https://docs.aws.amazon.com/managedservices/latest/userguide/dns-bastions.html).
 
@@ -41,7 +43,9 @@ In order to connect to the Linux instance, you must first connect to an SSH bast
    ```
 
 ------
-#### [ SALZ ]<a name="lin-to-lin-salz-procedure"></a>
+#### [ SALZ ]
+
+<a name="lin-to-lin-salz-procedure"></a>
 
 For more information about the friendly bastion names, see [DNS bastions](https://docs.aws.amazon.com/managedservices/latest/userguide/dns-bastions.html).
 
