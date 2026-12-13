@@ -16,7 +16,9 @@ We recommend that AWS Partners update opportunities with AWS Sales visibility wi
 
 1. Choose **Save**.
 
-Include a specific action with a deliverable, a named owner, and a concrete date, and refresh it each time the deal moves. The next step is used to calculate your Opportunity Quality score.<a name="update-opportunity-stage"></a>
+Include a specific action with a deliverable, a named owner, and a concrete date, and refresh it each time the deal moves. The next step is used to calculate your Opportunity Quality score.
+
+<a name="update-opportunity-stage"></a>
 
 **To update opportunity stage**
 
