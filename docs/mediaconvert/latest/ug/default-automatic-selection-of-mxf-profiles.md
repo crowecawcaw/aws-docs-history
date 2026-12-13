@@ -22,7 +22,7 @@ For your output resolution and frame rate, you can specify an allowed value expl
 
 | Setting | Allowed values for D10 profile | 
 | --- | --- | 
-| Combination of:<br />**Resolution** (wxh), **Frame rate**, **Interlace mode** | Allowed combinations:+  720x512, 29.97, interlaced <br />+  720x486, 29.97, interlaced <br />+  720x486, 29.97, interlaced <br />+  720x608, 25, interlaced <br />+  720x576, 25, interlaced  | 
+| Combination of:<br />**Resolution** (wxh), **Frame rate**, **Interlace mode** | Allowed combinations:<br />+  720x512, 29.97, interlaced <br />+  720x486, 29.97, interlaced <br />+  720x486, 29.97, interlaced <br />+  720x608, 25, interlaced <br />+  720x576, 25, interlaced  | 
 | **GOP size** | 1 frame | 
 | **Profile**, for your video codec | 4:2:2 | 
 | **Syntax**<br />This setting is visible on the MediaConvert console when you choose MXF for your container, MPEG-2 for your video codec, and 4:2:2 for your codec profile. | D10 | 
