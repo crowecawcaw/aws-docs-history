@@ -13,5 +13,6 @@ For more information about AWS DevOps Agent, see the [AWS DevOps Agent User Guid
 **Topics**
 + [Prerequisites](next-gen-devops-agent-prerequisites.md)
 + [Add DevOps Agent permissions to the invoker role](next-gen-devops-agent-invoker-role.md)
++ [Use an Agent Space in a different AWS account](next-gen-devops-agent-cross-account.md)
 + [Connect a service to the Agent Space](next-gen-devops-agent-connect.md)
 + [Investigate findings and test runs](next-gen-devops-agent-results.md)

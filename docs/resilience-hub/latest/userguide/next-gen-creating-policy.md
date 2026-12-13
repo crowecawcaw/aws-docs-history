@@ -23,7 +23,7 @@ You can create resilience policies from the the next generation of Resilience Hu
 
 ```
 aws resiliencehubv2 create-policy \
-  --name "Critical Service Policy" \
+  --name "critical-service" \
   --multi-region '{"rtoInMinutes": 15, "rpoInMinutes": 5, "disasterRecoveryApproach": "WARM_STANDBY"}' \
   --availability-slo '{"target": 99.99}'
 ```

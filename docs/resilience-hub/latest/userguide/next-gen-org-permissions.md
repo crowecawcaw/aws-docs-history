@@ -33,6 +33,8 @@ The following table summarizes what the DA can and cannot do:
 | Create org-level policies | Yes | 
 | Delete member account services | No | 
 | Start assessments on member services | Yes | 
+| Require a scoring configuration for every account (organization standard) | Yes | 
+| View the resilience score and score events of member services | Yes | 
 | Modify member account resources | No | 
 
 Destructive operations on member resources are not supported through DA cross-account access. The DA manages org-level systems and policies and views member data.

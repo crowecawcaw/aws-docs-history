@@ -9,7 +9,9 @@ To view the list of active AWS FIS experiments from the dashboard, choose **Dash
 In the **Implemented experiments** table, you can identify the AWS FIS experiments using the following information:
 + **Experiment ID** – Identifier of the AWS FIS experiment.
 + **Action** – Indicates the AWS FIS action associated with the AWS FIS experiment. Additionally, if there are more than one action, it highlights the number of AWS FIS actions associated with the AWS FIS experiment. You can identify the details by hovering over them or by navigating to them.
-+ **Experiment template ID** – Identifier of the AWS FIS experiment template that was used to create the AWS FIS experiment.<a name="view-active-fis-experiments"></a>
++ **Experiment template ID** – Identifier of the AWS FIS experiment template that was used to create the AWS FIS experiment.
+
+<a name="view-active-fis-experiments"></a>
 
 **To view the list of implemented AWS FIS experiments from applications**
 
@@ -24,7 +26,9 @@ In the **Implemented experiments** table, you can identify the AWS FIS experimen
    In the **Implemented experiments** table, you can identify the AWS FIS experiments implemented in your application using the following information:
    + **Experiment ID** – Identifier of the AWS FIS experiment.
    + **Action** – Indicates the AWS FIS action associated with the AWS FIS experiment. Additionally, if there are more than one action, it highlights the number of AWS FIS actions associated with the AWS FIS experiment. You can identify the details by hovering over them or by navigating to them.
-   + **Experiment template ID** – Identifier of the AWS FIS experiment template that was used to create the AWS FIS experiment.<a name="view-recommended-fis-experiments"></a>
+   + **Experiment template ID** – Identifier of the AWS FIS experiment template that was used to create the AWS FIS experiment.
+
+<a name="view-recommended-fis-experiments"></a>
 
 **To view the recommended AWS FIS experiments from assessments**
 

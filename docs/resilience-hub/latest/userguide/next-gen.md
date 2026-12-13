@@ -11,6 +11,7 @@ Next generation Resilience Hub is a resilience management service that uses GenA
 + [Systems, user journeys, and services](next-gen-application-modeling.md)
 + [Resilience policies](next-gen-resilience-policies.md)
 + [Assessment](next-gen-assessment.md)
++ [Resilience score](next-gen-resilience-score.md)
 + [Resilience testing](next-gen-resilience-testing.md)
 + [Dashboard and reporting](next-gen-dashboard-reporting.md)
 + [Working with AWS DevOps Agent in the next generation of Resilience Hub](next-gen-devops-agent-integration.md)

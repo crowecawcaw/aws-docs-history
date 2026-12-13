@@ -12,7 +12,7 @@ Enable cross-account sharing when you create the policy:
 
 ```
 aws resiliencehubv2 create-policy \
-  --name "Tier 1 DR Policy" \
+  --name "tier-1-dr" \
   --multi-region '{"rtoInMinutes": 15, "rpoInMinutes": 5, "disasterRecoveryApproach": "WARM_STANDBY"}' \
   --sharing-enabled
 ```
@@ -25,7 +25,7 @@ aws resiliencehubv2 update-policy \
   --sharing-enabled
 ```
 
-Member accounts see shared policies alongside the policies they own. Each policy reports whether the account owns it or received it through organization sharing, so service owners can tell the two apart.
+Member accounts see shared policies alongside the policies they own. You can use the account ID in a policy's `policyArn` to identify the account that owns it. A shared policy carries the account ID of the delegated administrator or management account that created it. A policy the member account created carries its own account ID.
 
 **Stopping sharing**
 

@@ -2,7 +2,9 @@
 
 # Initiating, creating, and running AWS FIS experiments
 
-AWS Resilience Hub simplifies AWS FIS experiments by integrating with AWS FIS experiments. It provides tailored recommendations and allows initiating AWS FIS experiments with pre-populated templates mapped to your Application Components (AppComponents), enabling efficient resilience testing.<a name="arh-initiate-fis-experiment"></a>
+AWS Resilience Hub simplifies AWS FIS experiments by integrating with AWS FIS experiments. It provides tailored recommendations and allows initiating AWS FIS experiments with pre-populated templates mapped to your Application Components (AppComponents), enabling efficient resilience testing.
+
+<a name="arh-initiate-fis-experiment"></a>
 
 **To initiate an AWS FIS experiment from Operational recommendations**
 

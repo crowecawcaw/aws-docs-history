@@ -40,7 +40,7 @@ The following table describes the fields in the response.
 | overview | String | A short narrative summary of the most significant patterns across your dependencies. Empty while status is IN\_PROGRESS or FAILED. | 
 | insights | List | A list of individual insights, each with a category and a description. Empty while status is IN\_PROGRESS or FAILED. | 
 | createdAt | Timestamp | The time Dependency insights generated the summary. The API returns this field only when status is COMPLETED. | 
-| errorCode | String | The reason insights generation failed. The API returns this field only when status is `FAILED`. Valid values:+  `INSUFFICIENT_DATA` – There isn't enough dependency data to generate insights. <br />+  `LLM_GENERATION_FAILED` – Dependency insights couldn't generate the summary. <br />+  `INTERNAL_ERROR` – An internal error occurred.  | 
+| errorCode | String | The reason insights generation failed. The API returns this field only when status is `FAILED`. Valid values:<br />+  `INSUFFICIENT_DATA` – There isn't enough dependency data to generate insights. <br />+  `LLM_GENERATION_FAILED` – Dependency insights couldn't generate the summary. <br />+  `INTERNAL_ERROR` – An internal error occurred.  | 
 | errorMessage | String | A description of why insights generation failed. The API returns this field only when status is FAILED. | 
 
 Each insight is assigned one of the following categories.

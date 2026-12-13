@@ -74,3 +74,6 @@ aws resiliencehubv2 create-service \
 ```
 
 You can configure up to 5 cross-account role ARNs per service.
+
+**Note**  
+If you connect the service to an AWS DevOps Agent Agent Space in a different account, the Agent Space account also needs a cross-account role. For details, see [Use an Agent Space in a different AWS account](next-gen-devops-agent-cross-account.md).

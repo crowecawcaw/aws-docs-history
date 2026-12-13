@@ -22,4 +22,4 @@ The assessment engine uses specialized AI agents that apply AWS Well-Architected
 
 The failure mode assessment does not consume all available resources. Instead it evaluates a subset of resources known as assessed resources.
 
-**Assessed resource:** A top-level infrastructure or service component that is directly evaluated during a resilience assessment. A resource is assessed if its configuration has a meaningful impact on availability, recoverability, or fault tolerance of the service. Resources outside of this scope will not have any impact on assessment and will not be surfaced in list-resources.
+**Assessed resource:** A top-level infrastructure or service component that is directly evaluated during a resilience assessment. A resource is assessed if its configuration has a meaningful impact on availability, recoverability, or fault tolerance of the service. Resources outside of this scope have no impact on the assessment, and `list-resources` doesn't return them by default. For how to list them, see [View discovered resources](next-gen-view-resources.md).

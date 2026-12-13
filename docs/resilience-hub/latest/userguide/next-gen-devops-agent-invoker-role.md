@@ -6,6 +6,9 @@ Resilience Hub connects to your Agent Space by assuming your existing invoker ro
 
 If the invoker role is missing these permissions, the connection fails with an access denied error, and the service's DevOps Agent status becomes `FAILED` with a reason that tells you to update the role. This is the most common cause of a failed connection.
 
+**Note**  
+This section applies when the Agent Space is in the same AWS account as your service's invoker role. If the Agent Space is in a different account, see [Use an Agent Space in a different AWS account](next-gen-devops-agent-cross-account.md).
+
 **Permissions policy**
 
 Attach the following least-privilege policy to the invoker role. These eight actions are the complete set that Resilience Hub calls on your behalf – validating connectivity and starting, polling, and canceling investigations. None of them can mutate your Agent Space, or your resources.

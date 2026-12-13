@@ -13,7 +13,7 @@ After dependency discovery is enabled, you can view a table of discovered depend
 | Criticality | Hard or soft – user-assigned classification | 
 | Query frequency | Visualization of query volume over time | 
 | First seen | When the dependency was first discovered | 
-| Last seen | Most recent query to this dependency | 
+| Last seen | When the next generation of Resilience Hub most recently detected the dependency. Query frequency for the most recent 8 hours may still be updating. | 
 
 **Dependency timeline**
 

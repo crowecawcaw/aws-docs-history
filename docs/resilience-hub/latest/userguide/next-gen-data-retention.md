@@ -12,3 +12,4 @@ The following table shows retention periods for data stored by Next generation R
 | Discovered resources | 1 year TTL | 
 | Topology snapshots | 2 years | 
 | Dependency data | Duration of enablement \+ 30-day lookback | 
+| Resilience score events | 2 years | 

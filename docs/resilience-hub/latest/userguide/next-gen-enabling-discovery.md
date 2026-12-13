@@ -22,6 +22,6 @@ After you enable dependency discovery, Next generation Resilience Hub performs t
 
 1. Identifies, deduplicates, and attributes dependencies to your service.
 
-1. Continues monitoring hourly to detect new dependencies and update existing ones.
+1. Continues monitoring to detect new dependencies and update existing ones. After the discovery status is `ENABLED`, query data appears within 8 hours of the query. For the status fields, see [Monitoring discovery status](next-gen-discovery-status.md).
 
 1. Displays results for your service in the console under the "Assessments" tab.

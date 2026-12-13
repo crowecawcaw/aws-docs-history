@@ -9,5 +9,6 @@ If dependency discovery is not returning expected results, review the following 
 + **Unexpected cross-region dependencies** – Cross-region dependencies are flagged automatically in the console. Common causes include hardcoded regional endpoints in application code, AWS SDK clients configured for a specific region, and third-party services routing to non-local endpoints.
 + **Dependencies appearing for the wrong service** – This typically occurs with shared VPCs or Amazon EKS clusters. Verify that compute resource attribution is correctly mapping resources to services.
 + **Fewer dependencies on a service that shares a VPC with Lambda functions** – In the Regions listed in [Coverage and known limitations](next-gen-discovery-limitations.md), dependency discovery attributes the queries of supported Lambda functions connected to a VPC to the function. Those queries appear only on services that include the function, not on other services that include the same VPC.
++ **The **Query frequency** column shows no recent queries** – Query data appears within 8 hours of the query. See [Query frequency shows no recent queries](next-gen-troubleshoot-recent-query-data.md).
 
 For additional troubleshooting guidance, see [Troubleshooting Next generation Resilience Hub](next-gen-troubleshooting.md).

@@ -21,6 +21,8 @@ The timeline records the following events.
 
 A service stops using a policy for one of three reasons. The service owner applied a different policy, the policy owner turned off cross-account sharing, or the policy owner deleted the policy.
 
+Each event identifies who made the change. When a person or application made the change, the event's actor has type `USER`. The actor includes the AWS Identity and Access Management (IAM) principal that made the request (`principalId`) and its AWS account (`accountId`). When the next generation of Resilience Hub made the change, the actor has type `SYSTEM`.
+
 You can filter the timeline by time range and by event type. Only the account that owns the policy can read its timeline. A member account that uses a shared policy cannot read it.
 
 The last two events report a point-in-time count. Next generation Resilience Hub captures the number of services at the moment of the change, so the count does not update afterward.
