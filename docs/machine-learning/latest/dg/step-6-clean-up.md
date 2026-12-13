@@ -4,7 +4,9 @@ We are no longer updating the Amazon Machine Learning service or accepting new u
 
 # Step 6: Clean Up
 
-To avoid accruing additional Amazon Simple Storage Service (Amazon S3) charges, delete the data stored in Amazon S3. You are not charged for other unused Amazon ML resources, but we recommend that you delete them to keep your workspace clean.<a name="delete-input-data"></a>
+To avoid accruing additional Amazon Simple Storage Service (Amazon S3) charges, delete the data stored in Amazon S3. You are not charged for other unused Amazon ML resources, but we recommend that you delete them to keep your workspace clean.
+
+<a name="delete-input-data"></a>
 
 **To delete the input data stored in Amazon S3**
 
@@ -18,7 +20,9 @@ To avoid accruing additional Amazon Simple Storage Service (Amazon S3) charges, 
 
 1.  When prompted for confirmation, choose **OK**. 
 
-Although you aren't charged for keeping the record of the batch prediction that Amazon ML ran or the datasources, model, and evaluation that you created during the tutorial, we recommend that you delete them to prevent cluttering your workspace. <a name="delete-predictions"></a>
+Although you aren't charged for keeping the record of the batch prediction that Amazon ML ran or the datasources, model, and evaluation that you created during the tutorial, we recommend that you delete them to prevent cluttering your workspace. 
+
+<a name="delete-predictions"></a>
 
 **To delete the batch predictions**
 
@@ -28,7 +32,9 @@ Although you aren't charged for keeping the record of the batch prediction that 
 
 1.  Choose **Actions**, and then choose **Delete**. 
 
-1.  When prompted for confirmation, choose **OK**. <a name="delete-ml-resources"></a>
+1.  When prompted for confirmation, choose **OK**. 
+
+<a name="delete-ml-resources"></a>
 
 **To delete the Amazon ML resources**
 

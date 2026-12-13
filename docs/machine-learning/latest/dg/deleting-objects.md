@@ -15,7 +15,9 @@ When you delete Amazon ML objects, the effect is immediate, permanent, and irrev
 ## Deleting Objects (Console)
 <a name="console-delete"></a>
 
-You can use the Amazon ML console to delete objects, including models. The procedure that you use to delete a model depends on whether you're using the model to generate real-time predictions or not. To delete a model used to generate real-time predictions, first delete the real-time endpoint.<a name="delete-object"></a>
+You can use the Amazon ML console to delete objects, including models. The procedure that you use to delete a model depends on whether you're using the model to generate real-time predictions or not. To delete a model used to generate real-time predictions, first delete the real-time endpoint.
+
+<a name="delete-object"></a>
 
 **To delete Amazon ML objects (console)**
 
@@ -25,7 +27,9 @@ You can use the Amazon ML console to delete objects, including models. The proce
 
 1. For **Actions**, choose **Delete**.
 
-1. In the dialog box, choose **Delete** to delete the model.<a name="delete-realtime-object"></a>
+1. In the dialog box, choose **Delete** to delete the model.
+
+<a name="delete-realtime-object"></a>
 
 **To delete an Amazon ML model with a real-time endpoint (console)**
 
