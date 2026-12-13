@@ -8,7 +8,8 @@
  Before you export files, be aware of the following things:   
  Files may contain sensitive information written by your application, including credentials information. 
  File sizes may be large depending on your application size, which impacts your Amazon S3 storage cost. 
- If you select an Amazon S3 bucket in an AWS Region that differs from the Region of the stream group, then the exported stream session files will move across regions. 
+ The total uncompressed size of the files collected for export can't exceed 5 GB. If it does, the export fails with the status reason `ExportStreamSessionFiles failed because the total uncompressed session file size exceeds the 5 GB single-export limit.` To stay under the limit, reduce the number or size of files that your application creates or modifies during the session. 
+ The Amazon S3 bucket must be in the AWS Region where you created the stream group. For stream sessions in remote locations, the exported stream session files move across Regions. 
 
 ## How it works
 <a name="stream-sessions-export-files-overview"></a>
