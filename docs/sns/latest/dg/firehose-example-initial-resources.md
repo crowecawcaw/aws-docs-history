@@ -10,7 +10,9 @@ This topic describes how to create the resources needed for the [message archivi
 
 **To create the initial resources**
 
-1. Create the Amazon S3 bucket:<a name="firehose-use-case-create-bucket"></a>
+1. Create the Amazon S3 bucket:
+
+   <a name="firehose-use-case-create-bucket"></a>
 
    1. Open the [Amazon S3 console](https://console.aws.amazon.com/s3/home).
 
