@@ -17,10 +17,15 @@ This topic covers errors that you might encounter during or after installing the
 + [DRS-INST-025: Permission denied when loading kernel driver](#error-selinux-secure-boot)
 + [DRS-INST-027: Driver update environment file could not be prepared](#error-driver-update-env-prepare)
 + [DRS-INST-028: Could not remove files left by an earlier installation](#error-legacy-files-cleanup)
++ [DRS-INST-030: Kernel accepts only signed drivers](#error-kernel-signed-drivers-only)
 + [DRS-INST-914: Invalid driver state location](#error-driver-state-location)
 + [DRS-INST-915: Invalid disk path format](#error-disk-path-format)
 + [DRS-INST-916: Multipath disk detection failure](#error-multipath)
 + [DRS-INST-917: PowerPath multipath detected](#error-powerpath)
++ [DRS-INST-919: Prebuilt driver download failed](#error-precompiled-driver-download)
++ [DRS-INST-920: Prebuilt driver verification failed](#error-precompiled-driver-hash)
++ [DRS-INST-921: Prebuilt driver does not match the kernel](#error-precompiled-driver-mismatch)
++ [DRS-INST-922: Prebuilt driver failed to load](#error-precompiled-driver-load)
 + [Environment errors](#linux-environment-errors)
 
 ## DRS-INST-002: Kernel headers link is broken
@@ -337,7 +342,7 @@ Correct any reported syntax errors, then run the installer again. Your existing 
 
 **Error message:** `Error code: DRS-INST-025 - Permission denied when loading kernel driver`
 
-**Cause:** SELinux, Secure Boot, or endpoint protection software is blocking kernel module insertion.
+**Cause:** SELinux or endpoint protection software is blocking kernel module insertion. Earlier installer versions also report this error when Secure Boot blocks the driver.
 
 **Resolution:** Identify which mechanism is blocking the module and apply the corresponding fix.
 
@@ -354,13 +359,7 @@ $ restorecon /lib/modules/*/extra/aws-replication-driver.ko
 ```
 
 **Secure Boot**  
-Check Secure Boot status:  
-
-```bash
-$ mokutil --sb-state
-```
-If Secure Boot is enabled, you must disable it to use the agent.  
-Consult your security team before disabling Secure Boot.
+When the kernel accepts only signed drivers (Secure Boot, `module.sig_enforce`, or kernel lockdown), the installer now reports DRS-INST-030 instead of this error. In that case, follow the steps in [DRS-INST-030: Kernel accepts only signed drivers](#error-kernel-signed-drivers-only).
 
 **Antivirus or endpoint protection**  
 Check your endpoint protection software and add AWS Elastic Disaster Recovery components to the allow list.
@@ -435,6 +434,40 @@ The installer prints the following text before the error code:
 
 1. Run the agent installer again.
 
+## DRS-INST-030: Kernel accepts only signed drivers
+<a name="error-kernel-signed-drivers-only"></a>
+
+**Error message:** `Error code: DRS-INST-030 - Kernel accepts only signed drivers`
+
+**Cause:** On a Linux source server, the kernel loads only signed kernel modules. One of the following applies: Secure Boot is turned on in the server's firmware or hypervisor settings; the kernel command line sets `module.sig_enforce` or `lockdown`; or the kernel was built to require signed drivers. The AWS Replication Agent driver is not signed, so this server's kernel cannot load it. The installer does not build the driver on the server in this case, because the kernel would refuse that driver too.
+
+**Resolution:** Find out why the kernel accepts only signed drivers, then change it if you can:
+
+1. Check whether Secure Boot is turned on, and which settings the kernel command line contains:
+
+   ```bash
+   $ mokutil --sb-state
+   $ cat /proc/cmdline
+   ```
+
+   To see whether the kernel logged a reason for refusing the driver, run the following command:
+
+   ```bash
+   $ sudo dmesg | tail
+   ```
+
+1. If Secure Boot is turned on, read the following note first.
+**Important**  
+Consult your security team before you turn off Secure Boot.
+
+   Then turn off Secure Boot in the server's firmware or hypervisor settings.
+
+1. If `/proc/cmdline` shows a `module.sig_enforce` or a `lockdown` setting, remove it from the kernel boot parameters in your boot loader configuration, then restart the server.
+
+1. If Secure Boot is off and `/proc/cmdline` shows neither setting, the kernel requires signed drivers. Contact AWS Support.
+
+1. If you changed a setting, run the AWS Replication Agent installer again.
+
 ## DRS-INST-914: Invalid driver state location
 <a name="error-driver-state-location"></a>
 
@@ -493,6 +526,48 @@ The `--force-volumes` option disables automatic disk detection. Manually verify 
 **Cause:** PowerPath block-level I/O management conflicts with the AWS Elastic Disaster Recovery replication driver. The installation continues without interruption.
 
 **Resolution:** Contact AWS Support for guidance on installing the agent on PowerPath-configured servers. Use the `--force-volumes` option as a potential workaround.
+
+## DRS-INST-919: Prebuilt driver download failed
+<a name="error-precompiled-driver-download"></a>
+
+**Error message:** `Error code: DRS-INST-919 - Prebuilt driver download failed`
+
+**Cause:** This message is a warning. The installer could not download the prebuilt replication driver or its tools for the kernel that the message names, so it built the driver on the server instead. The installation continues.
+
+**Resolution:** No action is required if the installation completed. If the driver build that follows also fails, see the error that the installer reports for it. To use the prebuilt driver next time, confirm that the source server can reach the Amazon S3 endpoints in your Region over TCP port 443, as described in [Common requirements](agent-install-prerequisites.md#prereq-common), then run the installer again.
+
+## DRS-INST-920: Prebuilt driver verification failed
+<a name="error-precompiled-driver-hash"></a>
+
+**Error message:** `Error code: DRS-INST-920 - Prebuilt driver verification failed`
+
+**Cause:** This message is a warning. The prebuilt replication driver or its tools that the installer downloaded for the kernel that the message names failed verification, so the installer did not use them and built the driver on the server instead. The installation continues.
+
+**Resolution:** No action is required if the installation completed. If the driver build that follows also fails, see the error that the installer reports for it. To use the prebuilt driver, run the installer again. If this warning repeats, contact AWS Support.
+
+## DRS-INST-921: Prebuilt driver does not match the kernel
+<a name="error-precompiled-driver-mismatch"></a>
+
+**Error message:** `Error code: DRS-INST-921 - Prebuilt driver does not match the kernel`
+
+**Cause:** This message is a warning. The prebuilt replication driver that the installer downloaded does not match the kernel that the message names, or the agent version that you are installing. The installer did not use it and built the driver on the server instead. The installation continues.
+
+**Resolution:** No action is required if the installation completed. If the driver build that follows also fails, see the error that the installer reports for it. If this warning repeats, contact AWS Support.
+
+## DRS-INST-922: Prebuilt driver failed to load
+<a name="error-precompiled-driver-load"></a>
+
+**Error message:** `Error code: DRS-INST-922 - Prebuilt driver failed to load`
+
+**Cause:** This message is a warning. The installer downloaded and verified the prebuilt replication driver, but the driver or its tools could not be installed or loaded on this server. The installer built the driver on the server instead. The installation continues.
+
+**Resolution:** No action is required if the installation completed. If the driver build that follows also fails, see the error that the installer reports for it. To see why the kernel did not load the prebuilt driver, run the following command:
+
+```bash
+$ sudo dmesg | tail
+```
+
+If this warning repeats, contact AWS Support.
 
 ## Environment errors
 <a name="linux-environment-errors"></a>

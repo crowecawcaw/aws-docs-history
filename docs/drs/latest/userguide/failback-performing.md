@@ -21,7 +21,9 @@ Before starting failback replication, ensure you have completed the following:
 Once failback replication is underway, you can track its progress in the AWS Elastic Disaster Recovery Console on the **Recovery instances** page. [Learn more about the Recovery instances page](recovery-instances.md#managing-recovery-instances).
 
 ### Failback prerequisites
-<a name="failback-performing-prerequisites"></a><a name="failback-performing-prerequesites"></a>
+<a name="failback-performing-prerequisites"></a>
+
+<a name="failback-performing-prerequesites"></a>
 
 Prior to performing a failback, ensure that you meet all [replication network requirements](preparing-environments.md) and these failback-specific requirements: 
 

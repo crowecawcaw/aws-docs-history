@@ -49,7 +49,7 @@ The process exits after 60 seconds, and the service manager restarts it. Replica
 
 1. On Linux, install kernel headers that match the running kernel, and then reinstall the agent to rebuild the driver. See [DRS-INST-002: Kernel headers link is broken](agent-install-linux-errors.md#error-kernel-headers-mismatch).
 
-1. On Linux, resolve Secure Boot, SELinux, or endpoint protection settings that block the driver. See [DRS-INST-025: Permission denied when loading kernel driver](agent-install-linux-errors.md#error-selinux-secure-boot).
+1. On Linux, resolve SELinux or endpoint protection settings that block the driver. See [DRS-INST-025: Permission denied when loading kernel driver](agent-install-linux-errors.md#error-selinux-secure-boot). For Secure Boot and other settings that make the kernel accept only signed drivers, see [DRS-INST-030: Kernel accepts only signed drivers](agent-install-linux-errors.md#error-kernel-signed-drivers-only).
 
 1. On Windows, check the driver service with `sc query AwsReplicationDriver`, confirm that endpoint protection software is not blocking the driver, and then restart the agent.
 
