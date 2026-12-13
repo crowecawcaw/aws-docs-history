@@ -12,7 +12,7 @@ These are the input types that MediaPackage supports for live content.
 
 | MediaPackage input type | Use case | 
 | --- | --- | 
-| HLS | Push an HLS stream from an external source or encoder (such as AWS Elemental MediaLive) using the HTTPS protocol.Additional requirements:+  Inputs must be over WebDAV and with digest authentication. <br />+  Media segments must not be encrypted. <br />+  Streams can contain either muxed video and audio tracks, or unmuxed tracks.  <br />+  The input must contain at least one video track. MediaPackage doesn't support inputs that contain no video track.  | 
+| HLS | Push an HLS stream from an external source or encoder (such as AWS Elemental MediaLive) using the HTTPS protocol.Additional requirements:<br />+  Inputs must be over WebDAV and with digest authentication. <br />+  Media segments must not be encrypted. <br />+  Streams can contain either muxed video and audio tracks, or unmuxed tracks.  <br />+  The input must contain at least one video track. MediaPackage doesn't support inputs that contain no video track.  | 
 
 ## Supported input codecs
 <a name="suported-inputs-codecs-live"></a>

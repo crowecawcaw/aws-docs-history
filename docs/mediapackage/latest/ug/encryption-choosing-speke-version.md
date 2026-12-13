@@ -14,27 +14,32 @@ The following tables list the different protocols and digital rights management 
 Irdeto Content Protection is not supported in combination with SPEKE Version 1.0.
 
 
-|  |  |  |  |  | 
-| --- |--- |--- |--- |--- |
-| SPEKE Version 1.0 – Support matrix for protocol and DRM system | Microsoft PlayReady | Google Widevine | Apple FairPlay | AES-128 | 
-| Live | 
-| Apple HLS | Not supported | Not supported | √<br />Has key rotation | √<br /> Has key rotation | 
-| CMAF Apple HLS | Not supported | √<br />Has key rotation<br />Supports only cbcs encryption | √<br />Has key rotation<br />Supports only cbcs encryption | Not supported | 
-| DASH | √<br /> Has key rotation | √<br />Has key rotation | Not supported | Not supported | 
-| Microsoft Smooth | √ | Not supported | Not supported | Not supported | 
-| VOD | 
-| Apple HLS | Not supported | Not supported | √ | √ | 
-| CMAF Apple HLS | Not supported | √<br />Supports only cbcs encryption | √<br />Supports only cbcs encryption | Not supported | 
-| DASH | √ | √ | Not supported | Not supported | 
-| Microsoft Smooth | √ | Not supported | Not supported | Not supported | 
+<table>
+<tbody>
+  <tr><td><b>SPEKE Version 1.0 – Support matrix for protocol and DRM system</b></td><td><b>Microsoft PlayReady</b></td><td><b>Google Widevine</b></td><td><b>Apple FairPlay</b></td><td><b>AES-128</b></td></tr>
+  <tr><td colspan="5"><b>Live</b></td></tr>
+  <tr><td><b>Apple HLS</b></td><td>Not supported</td><td>Not supported</td><td>√<br />Has key rotation</td><td>√<br /> Has key rotation</td></tr>
+  <tr><td><b>CMAF Apple HLS</b></td><td>Not supported</td><td>√<br />Has key rotation<br />Supports only cbcs encryption</td><td>√<br />Has key rotation<br />Supports only cbcs encryption</td><td>Not supported</td></tr>
+  <tr><td><b>DASH</b></td><td>√<br /> Has key rotation</td><td>√<br />Has key rotation</td><td>Not supported</td><td>Not supported</td></tr>
+  <tr><td><b>Microsoft Smooth</b></td><td>√</td><td>Not supported</td><td>Not supported</td><td>Not supported</td></tr>
+  <tr><td colspan="5"><b>VOD</b></td></tr>
+  <tr><td><b>Apple HLS</b></td><td>Not supported</td><td>Not supported</td><td>√</td><td>√</td></tr>
+  <tr><td><b>CMAF Apple HLS</b></td><td>Not supported</td><td>√<br />Supports only cbcs encryption</td><td>√<br />Supports only cbcs encryption</td><td>Not supported</td></tr>
+  <tr><td><b>DASH</b></td><td>√</td><td>√</td><td>Not supported</td><td>Not supported</td></tr>
+  <tr><td><b>Microsoft Smooth</b></td><td>√</td><td>Not supported</td><td>Not supported</td><td>Not supported</td></tr>
+</tbody>
+</table>
 
 
-|  |  |  |  |  | 
-| --- |--- |--- |--- |--- |
-| SPEKE Version 2.0 – Support matrix for protocol and DRM system | Microsoft PlayReady | Google Widevine | Apple FairPlay | Irdeto Content Protection | 
-| Live | 
-| CMAF Apple HLS | √<br />Supports cbcs and cenc encryption | √<br />Supports cbcs and cenc encryption | √<br />Supports cbcs encryption | Not supported | 
-| DASH | √ | √ | Not supported | √ | 
-| VOD | 
-| CMAF Apple HLS | √<br />Supports only cbcs encryption | √<br />Supports only cbcs encryption | √<br />Supports only cbcs encryption | Not supported | 
-| DASH | √ | √ | Not supported | √ | 
+
+<table>
+<tbody>
+  <tr><td><b>SPEKE Version 2.0 – Support matrix for protocol and DRM system</b></td><td><b>Microsoft PlayReady</b></td><td><b>Google Widevine</b></td><td><b>Apple FairPlay</b></td><td><b>Irdeto Content Protection</b></td></tr>
+  <tr><td colspan="5"><b>Live</b></td></tr>
+  <tr><td><b>CMAF Apple HLS</b></td><td>√<br />Supports cbcs and cenc encryption</td><td>√<br />Supports cbcs and cenc encryption</td><td>√<br />Supports cbcs encryption</td><td>Not supported</td></tr>
+  <tr><td><b>DASH</b></td><td>√</td><td>√</td><td>Not supported</td><td>√</td></tr>
+  <tr><td colspan="5"><b>VOD</b></td></tr>
+  <tr><td><b>CMAF Apple HLS</b></td><td>√<br />Supports only cbcs encryption</td><td>√<br />Supports only cbcs encryption</td><td>√<br />Supports only cbcs encryption</td><td>Not supported</td></tr>
+  <tr><td><b>DASH</b></td><td>√</td><td>√</td><td>Not supported</td><td>√</td></tr>
+</tbody>
+</table>

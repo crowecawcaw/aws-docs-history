@@ -12,8 +12,8 @@ These are the input types that MediaPackage supports for VOD content.
 
 | MediaPackage input type | Use case | 
 | --- | --- | 
-| HLS | Pull an HLS stream set from an Amazon S3 bucket, with or without a secure connection.Additional requirements:+  Media segments must not be encrypted. <br />+  Streams can contain either muxed video and audio tracks, or unmuxed tracks.  <br />+  The input must contain at least one video track. MediaPackage doesn't support inputs that contain no video track.  | 
-| SMIL | Pull an MP4 stream set referenced by a .smil manifest from an Amazon S3 bucket, with or without a secure connection. For information about the .smil manifest, see [Requirements for .smil manifests](supported-inputs-vod-smil.md).Additional requirements:+  MP4 container must not be fragmented. <br />+  Media segments must not be encrypted. <br />+  Streams can contain either muxed video and audio tracks, or only video tracks. <br />+  Streams must have an equal time base.  | 
+| HLS | Pull an HLS stream set from an Amazon S3 bucket, with or without a secure connection.Additional requirements:<br />+  Media segments must not be encrypted. <br />+  Streams can contain either muxed video and audio tracks, or unmuxed tracks.  <br />+  The input must contain at least one video track. MediaPackage doesn't support inputs that contain no video track.  | 
+| SMIL | Pull an MP4 stream set referenced by a .smil manifest from an Amazon S3 bucket, with or without a secure connection. For information about the .smil manifest, see [Requirements for .smil manifests](supported-inputs-vod-smil.md).Additional requirements:<br />+  MP4 container must not be fragmented. <br />+  Media segments must not be encrypted. <br />+  Streams can contain either muxed video and audio tracks, or only video tracks. <br />+  Streams must have an equal time base.  | 
 
 ## Supported input codecs
 <a name="suported-inputs-codecs-vod"></a>

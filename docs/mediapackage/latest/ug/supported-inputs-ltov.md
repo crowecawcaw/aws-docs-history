@@ -12,7 +12,7 @@ These are the input types that MediaPackage supports for live-to-VOD assets.
 
 | MediaPackage input type | Use case | 
 | --- | --- | 
-| HLS | Extract a portion of a live HLS or DASH endpoint in MediaPackage and save it as a live-to-VOD asset.<br />Additional requirements:+  The endpoint must have a defined startover window, which determines the maximum length of the live-to-VOD asset that can be harvested. <br />+  Streams can contain either muxed video and audio tracks, or unmuxed tracks.  <br />+  The input must contain at least one video track. MediaPackage doesn't support inputs that contain no video track.  | 
+| HLS | Extract a portion of a live HLS or DASH endpoint in MediaPackage and save it as a live-to-VOD asset.<br />Additional requirements:<br />+  The endpoint must have a defined startover window, which determines the maximum length of the live-to-VOD asset that can be harvested. <br />+  Streams can contain either muxed video and audio tracks, or unmuxed tracks.  <br />+  The input must contain at least one video track. MediaPackage doesn't support inputs that contain no video track.  | 
 
 ## Supported input codecs
 <a name="supported-inputs-codecs-ltov"></a>
