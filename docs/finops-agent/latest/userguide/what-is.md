@@ -12,7 +12,7 @@ AWS Ops Agent for FinOps (formerly AWS FinOps Agent) brings FinOps expertise to 
 You can use AWS Ops Agent for FinOps in two ways. Use its own console and web application to create an agent space, chat with the agent, run automations and recurring reports, and connect Jira and Slack. Or, if your team uses AWS Ops Agent, add the FinOps specialist to an Agent Space in AWS Ops Agent and ask cost questions in AWS Ops Agent chat; the connected FinOps agent space answers them. For more information, see [Adding the FinOps specialist to AWS Ops Agent](connecting-to-ops-agent.md).
 
 AWS Ops Agent for FinOps provides:
-+ **Event-triggered cost anomaly investigation.** Configure the agent to listen for AWS Cost Anomaly Detection events and produce a consolidated investigation report, delivered to Jira or Slack.
++ **Event-triggered investigation.** Configure the agent to listen for AWS Cost Anomaly Detection events or AWS Budgets alert thresholds and produce a consolidated investigation report, delivered to Jira or Slack.
 + **Cost inquiry in natural language.** Ask cost questions about your workloads and get answers using your cost and usage data.
 + **Recurring cost reporting.** Schedule recurring cost reports (for example, daily, weekly, or monthly) rendered in a downloadable, presentation-ready format in HTML, PDF, or PPT.
 + **Optimization opportunities in one place.** Pull recommendations from AWS Cost Optimization Hub and AWS Compute Optimizer, and summarize them into a Jira ticket so the engineering team can pick up the work in the tool they already use.

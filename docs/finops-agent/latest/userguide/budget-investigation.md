@@ -24,6 +24,20 @@ Name the budget, or paste the alert. If you don't name a budget, the agent check
 
 The result states the budget, its limit and spend, the alert type (actual or forecasted), and the period analyzed. It then ranks what changed and says whether the changes share a cause. The result reports findings only; it doesn't recommend changes.
 
+For an AI budget that tracks spend per user or role, the result shows how many users have spend, how many reached their limit, and which users spent the most.
+
 Reserved Instance and Savings Plans utilization or coverage budgets, AWS spend limits, and budgets on a billing group or custom billing view aren't supported. Usage budgets are reported in usage units.
 
 This workflow doesn't change budgets, limits, alerts, or budget actions. To list budgets and compare them with their limits, see [Reviewing budgets](budget-review.md). For a cost change that doesn't involve a budget, see [Explaining cost changes](cost-change-attribution.md).
+
+## Investigate budget alerts automatically
+<a name="budget-investigation-automated"></a>
+
+You can set up an event-based [automation](task-management.md#task-management-event-based) that investigates each budget alert when it arrives. When an alert threshold is reached, AWS Budgets sends a `Budget Threshold Reached` event from `aws.budgets` to the default event bus in your account in US East (N. Virginia). Budgets sends an event each time an alert threshold is crossed, and again in each new budget period if spend is still over it.
+
+**Note**  
+An organization-wide agent, in the delegated administrator or management account, investigates budgets owned by the management account. An account-scoped agent investigates budgets owned by the account it runs in. To investigate a budget owned by a member account automatically, use an account-scoped agent in that account.
+
+To set one up in the AWS Ops Agent for FinOps web app, create a task, choose **Run when an event occurs**, and under **Event trigger** choose **Budget Threshold**. In the instructions, describe what you want, for example: "Investigate why the budget in this alert went over or alerted, and post the summary to {{<slack-channel>}}." You can't create budget alert automations in chat yet.
+
+Each alert starts its own task. These tasks count toward the same event-driven usage limit as cost anomaly automations. When the limit is reached, new tasks are canceled until the limit resets.

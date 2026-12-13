@@ -25,9 +25,9 @@ To view all automations, open the **Automations** workspace from the side naviga
 ## Event-based tasks
 <a name="task-management-event-based"></a>
 
-Event-based tasks trigger automated responses when conditions are met. During preview, the agent supports cost anomaly detection events from [AWS Cost Anomaly Detection](https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html). When an anomaly is detected on a monitor that matches the event-based task, the agent runs the prompt you specified.
+Event-based tasks trigger automated responses when conditions are met. During preview, the agent supports cost anomaly detection events from [AWS Cost Anomaly Detection](https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html) and budget threshold events from AWS Budgets. When an anomaly is detected on a monitor that matches the event-based task, or a budget alert threshold is reached, the agent runs the prompt you specified. For budget alerts, see [Investigate budget alerts automatically](budget-investigation.md#budget-investigation-automated).
 
-You configure event-based tasks by describing the trigger condition and desired response in conversation. For example: *“When a cost anomaly is detected on my production monitor, investigate the root cause and post the summary to my finance Slack channel.”* The agent registers an event-based automation that runs the prompt each time a matching event arrives.
+You configure cost anomaly event-based tasks by describing the trigger condition and desired response in conversation. For example: *“When a cost anomaly is detected on my production monitor, investigate the root cause and post the summary to my finance Slack channel.”* The agent registers an event-based automation that runs the prompt each time a matching event arrives.
 
 Behind the scenes, the agent provisions an AWS EventBridge managed rule to receive the events. For details on the underlying IAM permissions, see [`FinOpsAgentAgentPolicy`](setting-up.md#setting-up-agent-policy). For the end-to-end walkthrough, see [Event-triggered cost anomaly investigation](automated-anomaly-response.md).
 
