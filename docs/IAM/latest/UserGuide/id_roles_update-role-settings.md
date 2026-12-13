@@ -52,7 +52,9 @@ To change the description of the role, modify the description text.
 To specify the maximum session duration setting for roles that are assumed using the console, the AWS CLI, or AWS API, modify the maximum session duration setting value. This setting can have a value from 1 hour to 12 hours. If you do not specify a value, the default maximum of 1 hour is applied. This setting does not limit sessions assumed by AWS services.
 
 ### Updating the maximum role session duration (console)
-<a name="id_roles_update-session-duration-console"></a><a name="id_roles_modify_max-session"></a>
+<a name="id_roles_update-session-duration-console"></a>
+
+<a name="id_roles_modify_max-session"></a>
 
 **To change the maximum session duration setting for roles that are assumed using the console, AWS CLI, or AWS API (console)**
 

@@ -51,7 +51,9 @@ IAM checks each policy that applies to the context of your request. IAM policy e
 + The existence of an AWS Organizations service control policy (SCP) or resource control policy (RCP), IAM permissions boundary, or a session policy overrides the allow. If one or more of these policy types exists, they must all allow the request. Otherwise, it's implicitly denied. For more information on SCPs and RCPs, see [Authorization policies in AWS Organizations](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_authorization_policies.html) in the *AWS Organizations User Guide*.
 + An explicit deny in any policy overrides any allows in any policy.
 
-To learn more, see [Policy evaluation logic](reference_policies_evaluation-logic.md). <a name="intro-structure-actions"></a>
+To learn more, see [Policy evaluation logic](reference_policies_evaluation-logic.md). 
+
+<a name="intro-structure-actions"></a>
 
 After IAM authenticates and authorizes the principal, IAM approves the actions or operations in their request by evaluating the permission policy that applies to the principal. Each AWS service defines the actions (operations) they support, and include things that you can do to a resource, such as viewing, creating, editing, and deleting that resource. The permission policy that applies to the principal must include the necessary actions to perform an operation. To learn more about how IAM evaluates permission policies, see [Policy evaluation logic](reference_policies_evaluation-logic.md).
 

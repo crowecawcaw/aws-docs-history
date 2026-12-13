@@ -41,6 +41,8 @@ Role manager may be enabled or disabled on the **Account settings** page in the 
 
 Roles created by role manager are not deleted when you disable role manager.
 
+When you disable role manager, AWS provides your account with a no-cost unused access analyzer in IAM Access Analyzer for 120 days, once per account. For more information, see [No-cost unused access analyzer](id_roles_create_role-manager_least-privilege.md#id_roles_create_role-manager_least-privilege_no-cost).
+
 ### To enable or disable role manager (AWS CLI)
 <a name="id_roles_create_role-manager_enable-disable_cli"></a>
 

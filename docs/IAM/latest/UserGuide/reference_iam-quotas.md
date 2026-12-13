@@ -117,8 +117,8 @@ The following are the maximum character counts and size limits for IAM and AWS S
 | Description | Limit | 
 | --- | --- | 
 | Alias for an AWS account ID | 3–63 characters | 
-| For [inline policies](access_policies_managed-vs-inline.md) | You can add as many inline policies as you want to an IAM user, role, or group. But the total aggregate policy size (the sum size of all inline policies) per entity can't exceed the following limits: +  User policy size can't exceed 2,048 characters. <br />+  Role policy size can't exceed 10,240 characters. <br />+  Group policy size can't exceed 5,120 characters.   IAM doesn't count white space when calculating the size of a policy against these limits.  | 
-| For customer [managed policies](access_policies_managed-vs-inline.md) |  +   The size of each managed policy can't exceed 6,144 characters.    IAM doesn't count white space when calculating the size of a policy against this limit.   | 
+| For [inline policies](access_policies_managed-vs-inline.md) | You can add as many inline policies as you want to an IAM user, role, or group. But the total aggregate policy size (the sum size of all inline policies) per entity can't exceed the following limits: <br />+  User policy size can't exceed 2,048 characters. <br />+  Role policy size can't exceed 10,240 characters. <br />+  Group policy size can't exceed 5,120 characters. <br />  IAM doesn't count white space when calculating the size of a policy against these limits.  | 
+| For customer [managed policies](access_policies_managed-vs-inline.md) |  +   The size of each managed policy can't exceed 6,144 characters.  <br />  IAM doesn't count white space when calculating the size of a policy against this limit.   | 
 | Group name | 128 characters | 
 | Instance profile name | 128 characters | 
 | Password for a login profile | 1–128 characters | 
@@ -132,5 +132,5 @@ The following are the maximum character counts and size limits for IAM and AWS S
 | SAML authentication response base64 encoded | 100,000 charactersThis character limit applies to [`assume-role-with-saml`](https://docs.aws.amazon.com/cli/latest/reference/sts/assume-role-with-saml.html) CLI or [`AssumeRoleWithSAML`](https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithSAML.html) API operation. | 
 | Tag key | 128 charactersThis character limit applies to tags on IAM resources and [session tags](id_session-tags.md). | 
 | Tag value | 256 charactersThis character limit applies to tags on IAM resources and [session tags](id_session-tags.md).<br />Tag values can be empty which means tag values can have a length of 0 characters. | 
-| Unique IDs created by IAM | 128 characters. For example:+  User IDs that begin with `AIDA` <br />+  Group IDs that begin with `AGPA` <br />+  Role IDs that begin with `AROA` <br />+  Managed policy IDs that begin with `ANPA` <br />+  Server certificate IDs that begin with `ASCA`  This isn't intended to be an exhaustive list, nor is it a guarantee that IDs of a certain type begin only with the specified letter combination.  | 
+| Unique IDs created by IAM | 128 characters. For example:<br />+  User IDs that begin with `AIDA` <br />+  Group IDs that begin with `AGPA` <br />+  Role IDs that begin with `AROA` <br />+  Managed policy IDs that begin with `ANPA` <br />+  Server certificate IDs that begin with `ASCA` <br /> This isn't intended to be an exhaustive list, nor is it a guarantee that IDs of a certain type begin only with the specified letter combination.  | 
 | User name | 64 characters | 

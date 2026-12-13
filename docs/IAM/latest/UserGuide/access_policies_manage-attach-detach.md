@@ -45,7 +45,9 @@ Before you change the permissions for an identity (user, user group, or role), y
 ## Adding IAM identity permissions (console)
 <a name="add-policies-console"></a>
 
-You can use the AWS Management Console to add permissions to an identity (user, user group, or role). To do this, attach managed policies that control permissions, or specify a policy that serves as a [permissions boundary](access_policies_boundaries.md). You can also embed an inline policy.<a name="access_policies_manage-attach-detach-console"></a>
+You can use the AWS Management Console to add permissions to an identity (user, user group, or role). To do this, attach managed policies that control permissions, or specify a policy that serves as a [permissions boundary](access_policies_boundaries.md). You can also embed an inline policy.
+
+<a name="access_policies_manage-attach-detach-console"></a>
 
 **To use a managed policy as a permissions policy for an identity (console)**
 
@@ -57,7 +59,9 @@ You can use the AWS Management Console to add permissions to an identity (user, 
 
 1. Choose **Actions**, and then choose **Attach**.
 
-1. Select one or more identities to attach the policy to. You can use the search box to filter the list of principal entities. After selecting the identities, choose **Attach policy**.<a name="set-managed-policy-boundary-console"></a>
+1. Select one or more identities to attach the policy to. You can use the search box to filter the list of principal entities. After selecting the identities, choose **Attach policy**.
+
+<a name="set-managed-policy-boundary-console"></a>
 
 **To use a managed policy to set a permissions boundary (console)**
 
@@ -69,7 +73,9 @@ You can use the AWS Management Console to add permissions to an identity (user, 
 
 1. On the policy details page, choose the **Entities attached** tab, and then, if necessary, open the **Attached as a permissions boundaries** section and choose **Set this policy as a permissions boundary**.
 
-1. Select one or more users or roles on which to use the policy for a permissions boundary. You can use the search box to filter the list of principal entities. After selecting the principals, choose **Set permissions boundary**.<a name="embed-inline-policy-console"></a>
+1. Select one or more users or roles on which to use the policy for a permissions boundary. You can use the search box to filter the list of principal entities. After selecting the principals, choose **Set permissions boundary**.
+
+<a name="embed-inline-policy-console"></a>
 
 **To embed an inline policy for a user or role (console)**
 
@@ -108,7 +114,9 @@ You cannot embed an inline policy in a *[service-linked role](id_roles.md#iam-te
    + Choose the **Visual** option to create the policy. For more information, see [Creating policies with the visual editor](access_policies_create-console.md#access_policies_create-visual-editor).
    + Choose the **JSON** option to create the policy. For more information, see [Creating policies using the JSON editor](access_policies_create-console.md#access_policies_create-json-editor).
 
-1. When you are satisfied with the policy, choose **Create policy**.<a name="replace-managed-policy-boundary-console"></a>
+1. When you are satisfied with the policy, choose **Create policy**.
+
+<a name="replace-managed-policy-boundary-console"></a>
 
 **To change the permissions boundary for one or more entities (console)**
 
@@ -125,7 +133,9 @@ You cannot embed an inline policy in a *[service-linked role](id_roles.md#iam-te
 ## Removing IAM identity permissions (console)
 <a name="remove-policies-console"></a>
 
-You can use the AWS Management Console to remove permissions from an identity (user, user group, or role). To do this, detach managed policies that control permissions, or remove a policy that serves as a [permissions boundary](access_policies_boundaries.md). You can also delete an inline policy.<a name="detach-managed-policy-console"></a>
+You can use the AWS Management Console to remove permissions from an identity (user, user group, or role). To do this, detach managed policies that control permissions, or remove a policy that serves as a [permissions boundary](access_policies_boundaries.md). You can also delete an inline policy.
+
+<a name="detach-managed-policy-console"></a>
 
 **To detach a managed policy used as a permissions policy (console)**
 
@@ -137,7 +147,9 @@ You can use the AWS Management Console to remove permissions from an identity (u
 
 1. Choose **Actions**, and then choose **Detach**.
 
-1. Select the identities to detach the policy from. You can use the search box to filter the list of identities. After selecting the identities, choose **Detach policy**.<a name="remove-managed-policy-boundary-console"></a>
+1. Select the identities to detach the policy from. You can use the search box to filter the list of identities. After selecting the identities, choose **Detach policy**.
+
+<a name="remove-managed-policy-boundary-console"></a>
 
 **To remove a permissions boundary (console)**
 
@@ -149,7 +161,9 @@ You can use the AWS Management Console to remove permissions from an identity (u
 
 1. On the policy summary page, choose the **Entities attached** tab, and then, if necessary, open the **Attached as a permissions boundary** section and choose the entities to remove the permissions boundary from. Then choose **Remove boundary**.
 
-1. Confirm that you want to remove the boundary and choose **Remove boundary**.<a name="delete-inline-policy-console"></a>
+1. Confirm that you want to remove the boundary and choose **Remove boundary**.
+
+<a name="delete-inline-policy-console"></a>
 
 **To delete an inline policy (console)**
 

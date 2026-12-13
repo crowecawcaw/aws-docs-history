@@ -9,7 +9,7 @@
 
  When AWS denies a request for a supported API, the access denied error response usually includes an authorization ID. This ID references the authorization evaluation for that denied request. To retrieve the details of the evaluation and identify what caused the denial, make a request to the `GetRequestAuthorizationDetails` API and provide the authorization ID, or open the link in the error message. This lets you identify the cause of a denied request in a single call, rather than resolving denials one at a time. 
 
- To inspect the policy document that AWS evaluated at the time of the denial, call `GetRequestAuthorizationPolicy` with the same authorization ID and a [policy identifier](#access-troubleshooter-policy-uri) returned by `GetRequestAuthorizationDetails`. 
+ To inspect the policy document that AWS evaluated at the time of the denial, call `GetRequestAuthorizationPolicy` with the same authorization ID and a [policy identifier](#access-troubleshooter-policy-uri) returned by `GetRequestAuthorizationDetails`. The returned document can differ from the policy you created. For more information about how the returned policy relates to your policy, see [How the returned policy relates to your policy](#access-troubleshooter-optimized-policy). 
 
  The following example shows an access denied error message that includes a link to Access Troubleshooter in the [AWS Management Console](https://console.aws.amazon.com/) and an authorization ID: 
 
@@ -104,6 +104,16 @@ aws iam-toolbox get-request-authorization-policy \
 
  If the operation returns `ResourceNotFoundException`, verify that the policy URI is from the `policies` list for that authorization ID. For the other causes, see [Resolve a not-found response](#access-troubleshooter-not-found). 
 
+#### How the returned policy relates to your policy
+<a name="access-troubleshooter-optimized-policy"></a>
+
+ To keep authorization performant, AWS can reduce a policy to the parts that are necessary for the service of the request before it evaluates the policy. The result is an optimized policy. The original policy is unmodified, and this optimization doesn't change the result of the evaluation. `GetRequestAuthorizationPolicy` returns the policy in the form that AWS evaluated, so the document can be smaller than the policy that you created: 
++ Statements that apply only to other services might be missing.
++ In the statements that remain, the `Action` element might list only some of the original actions.
++  If no statement is necessary for the request, a single placeholder statement that allows nothing might replace the entire policy. 
+
+ A placeholder statement doesn't mean that your policy is empty. Don't conclude from an optimized document that a statement is missing from your policy, and don't use the returned document as the new version of the policy. To see the complete policy, use its source or its current version. 
+
 ## How checks work
 <a name="access-troubleshooter-policy-checks"></a>
 
@@ -121,7 +131,7 @@ aws iam-toolbox get-request-authorization-policy \
 + **Explicit deny** – A policy in the check explicitly denied the action.
 + **No impact** – The check neither allowed nor denied the action. None of its deny statements matched, and it didn't need to allow the action because access was granted elsewhere.
 
- An explicit deny can hide a missing allow in the same check. When you remove or narrow the matching `Deny`, use `matchedPolicies` to look for a matching `Allow`, and review the relevant policy types if none appears. If the check requires an allow, make sure that an applicable policy allows the action. Otherwise, the request will still be implicitly denied. 
+ An explicit deny can hide a missing allow in the same check. After you remove or narrow the matching `Deny`, use `matchedPolicies` to look for a matching `Allow`, and review the relevant policy types if none appears. If the check requires an allow, make sure that an applicable policy allows the action. Otherwise, the request will still be implicitly denied. 
 
  In the response, checks are returned in this order: resource control policies (RCPs) from the root to the account, SCPs from the root to the account, VPC endpoint, resource, principal, permissions boundary, and session. 
 

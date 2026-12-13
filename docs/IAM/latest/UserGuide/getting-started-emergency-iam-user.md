@@ -33,7 +33,9 @@ To perform the following steps, you must have at least the following IAM permiss
 `iam:ListUsers`
 
 ------
-#### [ Console ]<a name="gs-proc-iam-user-user"></a>
+#### [ Console ]
+
+<a name="gs-proc-iam-user-user"></a>
 
 1. Follow the sign-in procedure appropriate to your user type as described in the topic [How to sign in to AWS](https://docs.aws.amazon.com/signin/latest/userguide/how-to-sign-in.html) in the *AWS Sign-In User Guide*.
 

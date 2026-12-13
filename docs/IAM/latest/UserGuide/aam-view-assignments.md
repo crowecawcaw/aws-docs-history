@@ -1,6 +1,7 @@
 
 
 # View or search account assignments
+
 <a name="aam-view-account-access"></a>
 
 You can view account assignments in several ways.

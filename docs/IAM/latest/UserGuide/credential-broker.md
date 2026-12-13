@@ -36,6 +36,21 @@ Credential Broker encrypts cached credentials at rest with an AWS owned key by d
 **Retrieve credentials at run time.**  
 Your agent retrieves credentials when it needs them, instead of keeping them in its code, configuration, or environment variables.
 
+**Topics**
++ [How AWS IAM Credential Broker works](#credential-broker-how-it-works)
++ [Credential Broker resources](#credential-broker-resources)
++ [What type of credential do you need?](#credential-broker-choose-credential)
++ [Related resources](#credential-broker-related)
++ [AWS IAM Credential Broker concepts and terminology](credential-broker-concepts.md)
++ [Getting started: Set up your first credential provider](credential-broker-setup.md)
++ [Obtain a token for your application with the client credentials grant](credential-broker-m2m.md)
++ [Use an API key with Credential Broker](credential-broker-api-keys.md)
++ [Obtain a token on behalf of a user with the authorization code grant](credential-broker-3lo.md)
++ [Obtain a token with the token exchange grant](credential-broker-obo.md)
++ [Understand session binding](credential-broker-session-binding.md)
++ [Control access to AWS IAM Credential Broker](credential-broker-permissions.md)
++ [Security in Credential Broker](credential-broker-security.md)
+
 ## How AWS IAM Credential Broker works
 <a name="credential-broker-how-it-works"></a>
 

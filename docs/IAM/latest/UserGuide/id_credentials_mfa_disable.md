@@ -15,7 +15,9 @@ If you use the API or AWS CLI to delete a user from your AWS account, you must d
 + [Deactivating MFA devices (AWS API)](#deactivate-mfa-api)
 
 ## Deactivating MFA devices (console)
-<a name="deactive-mfa-console"></a><a name="deactivate-mfa-for-user"></a>
+<a name="deactive-mfa-console"></a>
+
+<a name="deactivate-mfa-for-user"></a>
 
 **To deactivate an MFA device for another IAM user (console)**
 
@@ -29,7 +31,9 @@ If you use the API or AWS CLI to delete a user from your AWS account, you must d
 
 1. Under **​Multi-factor authentication (MFA)**, choose the radio button next to the MFA device, choose **Remove**, and then choose **Remove**.
 
-   The device is removed from AWS. It cannot be used to sign in or authenticate requests until it is reactivated and associated with an AWS user or AWS account root user.<a name="deactivate-mfa-for-root"></a>
+   The device is removed from AWS. It cannot be used to sign in or authenticate requests until it is reactivated and associated with an AWS user or AWS account root user.
+
+<a name="deactivate-mfa-for-root"></a>
 
 **To deactivate the MFA device for your AWS account root user (console)**
 

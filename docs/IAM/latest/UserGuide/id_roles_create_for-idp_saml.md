@@ -10,7 +10,9 @@ To improve federation resiliency, we recommend that you configure your IdP and A
 ## Prerequisites for creating a role for SAML
 <a name="idp_saml_Prerequisites"></a>
 
-Before you can create a role for SAML 2.0 federation, you must first complete the following prerequisite steps.<a name="saml-prereqs"></a>
+Before you can create a role for SAML 2.0 federation, you must first complete the following prerequisite steps.
+
+<a name="saml-prereqs"></a>
 
 **To prepare to create a role for SAML 2.0 federation**
 

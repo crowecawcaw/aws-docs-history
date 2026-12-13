@@ -7,7 +7,9 @@ You can use OpenID Connect (OIDC) federated identity providers instead of creati
 ## Prerequisites for creating a role for OIDC
 <a name="idp_oidc_Prerequisites"></a>
 
-Before you can create a role for OIDC federation, you must first complete the following prerequisite steps.<a name="oidc-prereqs"></a>
+Before you can create a role for OIDC federation, you must first complete the following prerequisite steps.
+
+<a name="oidc-prereqs"></a>
 
 **To prepare to create a role for OIDC federation**
 

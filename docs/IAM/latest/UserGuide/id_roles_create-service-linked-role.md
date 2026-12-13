@@ -150,7 +150,9 @@ Service-linked roles count toward your [IAM roles in an AWS account](https://doc
 ### Creating a service-linked role (console)
 <a name="create-service-linked-role-iam-console"></a>
 
-Before you create a service-linked role in IAM, find out whether the linked service automatically creates service-linked roles, In addition, learn whether you can create the role from the service's console, API, or CLI.<a name="create-service-linked-role-iam-console"></a>
+Before you create a service-linked role in IAM, find out whether the linked service automatically creates service-linked roles, In addition, learn whether you can create the role from the service's console, API, or CLI.
+
+<a name="create-service-linked-role-iam-console"></a>
 
 **To create a service-linked role (console)**
 
