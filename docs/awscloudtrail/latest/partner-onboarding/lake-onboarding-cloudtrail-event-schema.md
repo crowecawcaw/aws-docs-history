@@ -6,7 +6,9 @@ AWS CloudTrail Lake will no longer be open to new customers starting May 31, 202
 
 The tables in this section describe the required and optional schema elements that match those in CloudTrail event records. The contents of `eventData` are provided by customer events; other fields are provided by CloudTrail after customer events are ingested.
 + [Fields that are provided by CloudTrail after ingestion](#fields-cloudtrail)
-+ [Fields that are provided by your events](#fields-event)<a name="fields-cloudtrail"></a>
++ [Fields that are provided by your events](#fields-event)
+
+<a name="fields-cloudtrail"></a>
 
 The following fields are provided by CloudTrail after ingestion:
 
@@ -27,7 +29,9 @@ The following fields are provided by CloudTrail after ingestion:
 |  +  originalEventID   | string | Optional | The original event ID. This is only provided if the reason is `UPDATED_DATA`. | 
 | metadata | - | Required | Information about the channel that the event used. | 
 |  +  ingestionTime   | string | Required | The timestamp when the event was processed, in `yyyy-MM-DDTHH:mm:ss` format, in Universal Coordinated Time (UTC). | 
-|  +  channelARN   | string | Required | The ARN of the channel that the event used. | <a name="fields-event"></a>
+|  +  channelARN   | string | Required | The ARN of the channel that the event used. | 
+
+<a name="fields-event"></a>
 
 The following fields are provided by customer events:
 
