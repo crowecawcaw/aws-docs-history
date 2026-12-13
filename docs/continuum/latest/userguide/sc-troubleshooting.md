@@ -84,11 +84,7 @@ To fix this, remove that setting, and set `HTTPS_PROXY` (and `NO_PROXY`) instead
 
 A request returns a `ThrottlingException` error. This means that your requests exceeded the request rate quota for the operation in the AWS Region. The Continuum for software supply chain CLI retries a throttled decision request up to five times, so the install can pause. If it's still throttled, the CLI fails open, and the package installs as unverified (exit code `3`), unless `CSCF_FAIL_CLOSED` is set.
 
-To fix this, slow the rate of requests and retry with backoff. During the preview, the following request rate quotas apply to Continuum for software supply chain in each Region:
-+ Decision operations: 600 requests per second for each account and each operation.
-+ Policy and policy exception operations: 10 requests per second, with a burst of 10. This is one quota for each account, shared by every call to the `continuum` endpoint.
-
-You can't increase these quotas during the preview. For more information about quotas, see [AWS Continuum quotas](quotas.md).
+To fix this, slow the rate of requests and retry with backoff. For the request rate quotas that apply to Continuum for software supply chain in each Region, see [AWS Continuum quotas](quotas.md).
 
 ## Requests that fail
 <a name="sc-troubleshooting-requests"></a>
@@ -102,12 +98,16 @@ A create request returns a `ValidationException` error because it would pass a q
 
 To fix this, free a slot before you create the resource. Delete the existing policy to create a different one. For the exception quota, delete an active exception or wait for one to expire, because expired exceptions don't count toward the quota. You can't increase these quotas during the preview. For the values, see [AWS Continuum quotas](quotas.md). For policy quotas, see [Quotas](sc-policies.md#sc-policies-limits). For exception quotas, see [Quotas](sc-policy-exceptions.md#sc-policy-exceptions-limits).
 
+In the console, if you already have a custom policy, the **Custom policy** card shows **View policy** instead of **Create custom policy**. To create a different policy, delete the existing one first. For the steps, see [Deleting a policy using the console](sc-policies.md#sc-policies-deleting-console).
+
 ### A policy update is rejected
 <a name="sc-troubleshooting-policy-update"></a>
 
 An `UpdateSupplyChainPolicy` request is rejected. An update changes the existing policy in place. It is rejected when you try to change the policy name, remove an existing rule, or change a rule that has an active policy exception.
 
 To fix this, keep the policy name the same, and include every existing rule ID in the request. To change a rule that has an active exception, wait for the exception to expire or delete it first. For what an update can and can't change, see [What you can change](sc-policies.md#sc-policies-updating-changes).
+
+In the console, you can't edit or remove a rule that has an active exception until you delete the exception. For the steps, see [Updating a policy using the console](sc-policies.md#sc-policies-updating-console).
 
 ### A create returns a ConflictException for a reused token
 <a name="sc-troubleshooting-client-token"></a>

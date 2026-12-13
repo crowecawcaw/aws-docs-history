@@ -39,6 +39,20 @@ PROMPT> aws continuum create-package-decision \
 }
 ```
 
+The following example requests the same decision with the AWS SDK for Python (Boto3), version 1.44.17 or later. Replace {{region}} with an AWS Region where Continuum for software supply chain is available. The SDK fills in the idempotency token, and the response has the same fields as the AWS CLI output:
+
+```python
+import boto3
+from botocore.exceptions import ClientError
+
+client = boto3.client("continuum", region_name="{{region}}")
+try:
+    response = client.create_package_decision(purl="pkg:npm/lodash@4.17.21")
+    print(response["enforcementAction"])
+except ClientError as error:
+    print(error.response["Error"]["Code"], error.response["Error"]["Message"])
+```
+
 **Note**  
 If you receive errors when you run AWS CLI commands, see [Troubleshooting errors for the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-troubleshooting.html) in the *AWS CLI User Guide*. Also, make sure that you're using the most recent AWS CLI version.
 
@@ -53,6 +67,25 @@ The AWS CLI and the generated AWS SDKs fill in the idempotency token for each `c
 <a name="sc-decisions-view"></a>
 
 You read a single decision with `get-package-decision` and list the decisions in your account with `list-package-decisions`.
+
+### Viewing decisions using the console
+<a name="sc-decisions-view-console"></a>
+
+**To view decisions using the console**
+
+1. Open the AWS Continuum console at [https://console.aws.amazon.com/continuum/](https://console.aws.amazon.com/continuum/).
+
+1. In the navigation pane, expand **Software supply chain**, and then choose **Overview**.
+
+1. The **Overview** page opens on the **Rules** tab. Choose the **Decisions** tab.
+
+   The tab lists the decisions from the last 7 days by default. The columns are **Date**, **Package**, **Outcome**, and **Reason**. The outcome is **Allowed**, **Audit (would block)**, **Allowed by exception**, or **Blocked**. The reason is, for example, **Matched your custom policy** or **Known malicious package**.
+
+1. In the **Package** column, choose a package.
+
+   The decision page explains the outcome under a heading that depends on it: **Why the install was blocked**, **Why the install would be blocked** for an audit decision, or **Why the install was allowed**. For a blocked decision, it shows the policy, the rule, the mode, and the conditions that matched. The page also shows **Previous decisions for this package**, **Vulnerabilities**, and **Details**.
+
+To create a policy exception from a **Blocked** or **Audit** decision, choose **Create exception** on the decision. For instructions on creating an exception, see [Creating an exception using the console](sc-policy-exceptions.md#sc-policy-exceptions-creating-console). For more information about how long Continuum for software supply chain keeps decisions, see [Retention](#sc-decisions-view-retention).
 
 ### Get a decision
 <a name="sc-decisions-view-get"></a>

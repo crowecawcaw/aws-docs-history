@@ -13,7 +13,7 @@ To start using AWS Continuum for penetration testing, you create an environment.
 Before you begin, make sure that you have the following:
 + Permissions to create AWS Identity and Access Management (IAM) roles in your AWS account
 + A domain that you own, where you can add a DNS record or host a file
-+ (White box tests) Source code or documents for your application. For code in GitHub or GitLab, create an integration for the source provider. You manage integrations in the navigation pane under **Shared resources**, **Integrations**. To create one, see [GitHub](integrations.md#integrations-github) or [GitLab](integrations.md#integrations-gitlab). For source archives, build artifacts, or application documents, use an Amazon S3 bucket.
++ (White box tests) Source code or documents for your application. For code in GitHub, GitLab, or Azure DevOps, create an integration for the source provider. You manage integrations in the navigation pane under **Shared resources**, **Integrations**. For instructions on creating one, see [GitHub](integrations.md#integrations-github), [GitLab](integrations.md#integrations-gitlab), or [Azure DevOps](integrations.md#integrations-azure-devops). For source archives, build artifacts, or application documents, use an Amazon S3 bucket.
 + (Optional) The virtual private cloud (VPC), subnets, and security groups that host your application, if the application isn't reachable from the internet
 
 ## Creating an environment
@@ -77,7 +77,7 @@ The environment appears on the **Overview** page.
 <a name="pt-getting-started-source"></a>
 
 The **Source code and documentation** page appears only for white-box tests. It lets you add the source code and documents that the agent can use while testing. White-box tests need source code or documents. The page has the following parts:
-+ **Connected integrations** – The GitHub and GitLab integrations that this environment has access to. Use **Settings** and **Add** to manage them. To create an integration, see [Integrations](integrations.md).
++ **Connected integrations** – The GitHub, GitLab, and Azure DevOps integrations that this environment has access to. Use **Settings** and **Add** to manage them. To create an integration, see [Integrations](integrations.md).
 + A section for each connected integration – The repositories of the integration that the environment uses.
 + **S3 buckets** – Buckets that hold source archives, build artifacts, or application documents.
 
@@ -105,7 +105,7 @@ Choose Amazon S3 buckets if you plan to provide source archives, build artifacts
 Make sure that the service role has permissions to read the bucket. For the policy, see [Permissions policies](pt-security-iam.md#pt-security-iam-service-role-permissions).
 
 **Note**  
-You can also add GitHub or GitLab repositories, or upload files when you create a penetration test. The information that you provide helps AWS Continuum ensure thorough coverage, reduce false positives, and deliver actionable results. Amazon S3 integrations aren't used for penetration testing; add the bucket here instead.
+You can also add GitHub, GitLab, or Azure DevOps repositories, or upload files when you create a penetration test. The information that you provide helps AWS Continuum ensure thorough coverage, reduce false positives, and deliver actionable results. Amazon S3 integrations aren't used for penetration testing; add the bucket here instead.
 
 ## Additional configuration settings
 <a name="pt-getting-started-resources"></a>

@@ -9,6 +9,9 @@ You can tag the customer managed policy and the policy exceptions that you creat
 
 Tags help you organize your resources and control access to them. To restrict access to policies and exceptions by tag with attribute-based access control (ABAC), see [Restrict supply chain access by tag](security_iam_id-based-policy-examples.md#security_iam_id-based-policy-examples-sc-tags). To create the resources that you tag, see [Managing supply chain policies](sc-policies.md) and [Managing policy exceptions](sc-policy-exceptions.md).
 
+**Note**  
+The console has no tag controls in the preview. To add, list, or remove tags, use the AWS CLI or the API.
+
 ## Tagging at create time
 <a name="sc-tagging-create"></a>
 

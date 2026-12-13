@@ -89,6 +89,8 @@ AWS Continuum supports resource-based policies for collectors. A collector resou
 
 You manage a collector resource policy with `GetResourcePolicy` and `PutResourcePolicy`. For instructions on setting up a resource policy and an example policy, see [Authorizing an environment to use collector data](cv-adding-context.md#cv-adding-context-cross-account).
 
+Collectors are the only resource type that supports a resource policy. Policies, policy exceptions, and decisions in Continuum for software supply chain don't use resource-based policies.
+
 ## Policy resources for AWS Continuum
 <a name="security_iam_service-with-iam-id-based-policies-resources"></a>
 

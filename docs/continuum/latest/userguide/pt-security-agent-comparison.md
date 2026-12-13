@@ -26,7 +26,7 @@ The following table compares integrations in Continuum for penetration testing a
 
 | Feature | Continuum for penetration testing | AWS Security Agent | 
 | --- | --- | --- | 
-| Integrations | GitHub and GitLab (GitLab.com and self-managed) | GitHub, GitHub Enterprise, GitLab, GitLab Self-Managed, Bitbucket Cloud, Bitbucket Data Center, Azure DevOps, Confluence, and Jira | 
+| Integrations | GitHub, GitLab (GitLab.com and self-managed), and Azure DevOps | GitHub, GitHub Enterprise, GitLab, GitLab Self-Managed, Bitbucket Cloud, Bitbucket Data Center, Azure DevOps, Confluence, and Jira | 
 | GitLab integration scope | One group or project for each integration. You can use a personal, group, or project access token. | All projects that a personal account can access, or one group | 
 | Private connections to self-hosted source providers | Not available | Available | 
 

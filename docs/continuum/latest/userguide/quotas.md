@@ -30,6 +30,11 @@ Quotas limit capacity, not spending. A quota increase doesn't change your rate. 
 **Note**  
 If an existing environment contains more than 10 repositories, you can view the environment and update settings that do not change its repository selection. To change its repository selection or start a new scan, reduce the selection to your account's current repository quota or fewer.
 
-During the preview, the following request rate quotas apply to Continuum for software supply chain in each Region:
-+ Decision operations: 600 requests per second for each account and each operation.
-+ Policy and policy exception operations: 10 requests per second, with a burst of 10. This is one quota for each account. Every call to the `continuum` endpoint counts toward it, including calls for policies, policy exceptions, tags, and AWS Continuum for code vulnerabilities.
+During the preview, request rate quotas apply to Continuum for software supply chain in each Region. You can't increase these quotas during the preview.
+
+The package decision operations have these quotas for each account:
++ `CreatePackageDecision`: 600 requests per second.
++ `ListPackageDecisions`: 200 requests per second.
++ `GetPackageDecision`, `ListDecisionEvidence`, and `GetVulnerability`: 10 requests per second for each operation.
+
+The policy and policy exception operations have one quota for each account: 10 requests per second, with a burst of 10. Every call to the `continuum` endpoint counts toward it, including calls for policies, policy exceptions, tags, and AWS Continuum for code vulnerabilities.

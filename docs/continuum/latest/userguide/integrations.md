@@ -11,12 +11,13 @@ The following table shows which capabilities use each integration.
 | --- | --- | --- | 
 | GitHub | Yes | Yes | 
 | GitLab | Yes | Yes | 
+| Azure DevOps | No | Yes | 
 | Amazon S3 | Yes | No\* | 
 
 \*You can still provide source code from Amazon S3 in a penetration test. For more information, see [Amazon S3 buckets](pt-getting-started.md#pt-getting-started-source-s3).
 
 **Important**  
-Amazon S3 integrations apply only to code vulnerabilities. Penetration testing uses GitHub and GitLab integrations only.
+Amazon S3 integrations apply only to code vulnerabilities, and Azure DevOps integrations apply only to penetration testing.
 
 ## AWS Continuum IP addresses
 <a name="integrations-ip-addresses"></a>
@@ -173,6 +174,76 @@ The integration reads only that project.
 1. For **Projects**, enter only the project's path, such as `group/project`. The project must be in the integration's group or one of its subgroups.
 
 In the API, a project integration is a `CreateIntegration` request whose `gitlab` configuration sets `targetType` to `PROJECT` and `targetPath` to the project's full path. In `CreateEnvironment`, each entry in `repositorySources` selects one project. Its `repository` value is the project's full path.
+
+## Azure DevOps
+<a name="integrations-azure-devops"></a>
+
+To use code hosted in Azure DevOps, create an Azure DevOps integration. An Azure DevOps integration connects AWS Continuum to one Azure DevOps organization. Azure DevOps integrations are available only for penetration testing. AWS Continuum supports Git repositories in Azure DevOps. It doesn't support Team Foundation Version Control (TFVC) repositories.
+
+AWS Continuum authenticates to Azure DevOps as a Microsoft Entra service principal. When you create the integration, you grant admin consent to the *AWS Continuum for Azure DevOps* application in your Microsoft Entra tenant. Then you add its service principal to your Azure DevOps organization and to each project whose repositories you want AWS Continuum to use.
+
+Before you begin, make sure that you have the following:
++ An Azure DevOps organization that is connected to Microsoft Entra ID
++ A Microsoft Entra work or school account that can grant admin consent in that tenant, or a Microsoft Entra administrator who can approve the consent request
++ **Project Administrator** or **Project Collection Administrator** permission in Azure DevOps, to add the service principal
+
+**To configure an Azure DevOps integration**
+
+1. Open the AWS Continuum console at [https://console.aws.amazon.com/continuum/](https://console.aws.amazon.com/continuum/).
+
+1. In the navigation pane, under **Shared resources**, choose **Integrations**.
+
+1. Choose **Add integration**.
+
+1. For **Source provider**, select **Azure DevOps**.
+
+1. For **Name**, enter an integration name.
+
+1. For **Organization name**, enter the name of your Azure DevOps organization.
+
+1. Choose **Authorize with Azure DevOps and create**, and then sign in to Microsoft to grant admin consent and verify your identity. For instructions on resolving authorization failures, see [Troubleshooting Azure DevOps integrations](#integrations-azure-devops-troubleshooting).
+
+The console shows that the integration is connected and opens **Finish setting up Azure DevOps**. Next, add the service principal to your organization.
+
+### Adding the service principal to your organization
+<a name="integrations-azure-devops-service-principal"></a>
+
+You add the service principal to an organization only once. To use repositories in more projects later, add the same service principal to those projects.
+
+**To add the service principal**
+
+1. In Azure DevOps, go to **Organization settings**, choose **Users**, and then choose **Add users**.
+
+1. In **Users**, search for **AWS Continuum for Azure DevOps**, and select it.
+
+1. Set **Access level** to **Basic**, add it to each project whose repositories you want AWS Continuum to use, and then choose **Add**.
+
+You can then choose the repositories in those projects when you add code sources to an environment.
+
+### Troubleshooting Azure DevOps integrations
+<a name="integrations-azure-devops-troubleshooting"></a>
+
+If you can't create or use an Azure DevOps integration, check for the following issues.
+
+You can't sign in with a personal account  
+Admin consent requires a Microsoft Entra work or school account. Sign in with an account in the tenant that your Azure DevOps organization is connected to, and then create the integration again.
+
+Authorization fails with `AADSTS650052`  
+Your Microsoft Entra tenant doesn't have a service principal for Azure DevOps yet. This happens in tenants that have never used Azure DevOps. Sign in to the [Azure DevOps website](https://dev.azure.com) once with an account in the tenant, and then create the integration again.
+
+The application doesn't appear when you add users  
+Your Microsoft Entra policies might require an administrator to approve the application. Ask a Microsoft Entra administrator to approve the consent request, and then create the integration and add the service principal again.
+
+The organization is already integrated  
+Each Azure DevOps organization can have only one integration in an account. Use the existing integration, or delete it before you create a new one.
+
+### Removing an Azure DevOps integration
+<a name="integrations-azure-devops-remove"></a>
+
+After you delete the integration in the console, you can also remove **AWS Continuum for Azure DevOps** from your Azure DevOps organization in **Organization settings**, **Users**. To revoke admin consent, delete the **AWS Continuum for Azure DevOps** enterprise application from your Microsoft Entra tenant.
+
+**Important**  
+The enterprise application is shared by every Azure DevOps organization in your tenant that is connected to AWS Continuum or to AWS Security Agent. Delete it only if no other organization in the tenant uses it.
 
 ## Amazon S3
 <a name="integrations-s3"></a>
@@ -383,4 +454,4 @@ Amazon S3 integrations don't support customer managed keys.
 
 After you create an integration, select it when you create an environment:
 + For code vulnerabilities, see [Creating an environment](cv-getting-started.md#cv-getting-started-s3-environment).
-+ For penetration testing, see [Creating an environment](pt-getting-started.md#pt-getting-started-environment). Use a GitHub or GitLab integration.
++ For penetration testing, see [Creating an environment](pt-getting-started.md#pt-getting-started-environment). Use a GitHub, GitLab, or Azure DevOps integration.

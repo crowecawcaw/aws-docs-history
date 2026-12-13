@@ -22,7 +22,7 @@ You configure code remediation when you create or modify a penetration test. If 
 
 1. Open the penetration test for editing, and go to the **Additional configuration** page.
 
-1. For **Code remediation**, enable or disable code remediation.
+1. First, enable **Code remediation** for each source repository in the **Environment**. Then, under **Additional configuration**, use **Code remediation override** for the penetration test. The override requires a selected remediation-enabled repository or an Amazon S3 source archive.
 
 1. Save the penetration test.
 
@@ -33,7 +33,7 @@ AWS Continuum opens pull requests in the source repositories of the penetration 
 
 **To select repositories**
 
-1. On the **Penetration test details** page, in **Source code and documents**, choose your source code provider, for example your GitHub repositories.
+1. Connect the source provider to the **Environment** first. Then edit the penetration test. In **Source code and documents**, choose **Select from existing resources** and select the repositories.
 
 1. Select the repositories that you want to use for code remediation.
 
@@ -51,10 +51,10 @@ Run the penetration test to detect findings. For more information, see [Starting
 
 1. Open the finding.
 
-1. If you enabled automatic code remediation, a code remediation starts once AWS Continuum confirms the finding. To start a code remediation manually, choose **Remediate code**.
+1. If you enabled automatic code remediation, a code remediation starts once AWS Continuum confirms the finding. To open manual remediation for a finding, choose **Create remediation**.
 
 1. In the **Code Remediation** section of the finding, view the status of the code remediation and the links to the pull requests or merge requests.
 
 The status of a code remediation is **In progress**, **Completed**, or **Failed**. When a code remediation fails, the section shows the reason.
 
-After you merge a fix, revalidate the finding to confirm that the vulnerability is resolved. To revalidate, see [Revalidating penetration test findings](pt-revalidating-findings.md).
+After the fix is live in the tested environment, revalidate the finding to check it again. To revalidate, see [Revalidating penetration test findings](pt-revalidating-findings.md).

@@ -32,11 +32,40 @@ Before you create an exception on the baseline, read the warning in [Exception f
 ## Creating an exception
 <a name="sc-policy-exceptions-creating"></a>
 
-To create an exception, use the `create-supply-chain-policy-exception` command, which calls the `CreateSupplyChainPolicyException` operation. Save the six required fields of the exception in a JSON file, and pass the file with the `--exception` option. The examples that follow show the file and the command. If a create would raise the number of active exceptions on a rule above the per-rule quota, the command returns a `ValidationException`. For the quota, see [Quotas](#sc-policy-exceptions-limits).
+You can create an exception in the console or with the AWS CLI. For the console steps, see [Creating an exception using the console](#sc-policy-exceptions-creating-console). To create an exception with the AWS CLI, use the `create-supply-chain-policy-exception` command, which calls the `CreateSupplyChainPolicyException` operation. Save the six required fields of the exception in a JSON file, and pass the file with the `--exception` option. The AWS CLI examples that follow show the file and the command. If a create would raise the number of active exceptions on a rule above the per-rule quota, the command returns a `ValidationException`. For the quota, see [Quotas](#sc-policy-exceptions-limits).
 
 As when you create a policy, if the AWS CLI retries the command, the retry returns the exception that the first attempt created. For more information, see [Creating a policy](sc-policies.md#sc-policies-creating).
 
 You can pass the `--tags` option, as in `--tags {{key1}}={{value1}},{{key2}}={{value2}}`, to tag the exception as you create it. For the permissions that control access to Continuum for software supply chain, see [Identity and access management for AWS Continuum](security-iam.md). For tagging, see [Tagging software supply chain resources](sc-tagging.md).
+
+### Creating an exception using the console
+<a name="sc-policy-exceptions-creating-console"></a>
+
+**To create an exception using the console**
+
+1. Open the AWS Continuum console at [https://console.aws.amazon.com/continuum/](https://console.aws.amazon.com/continuum/).
+
+1. In the navigation pane, expand **Software supply chain**, and then choose **Overview**.
+
+1. Choose the **Exceptions** tab, and then choose **Create exception**.
+
+   You can also start from the **Rules** tab, from a policy page, or from a **Blocked** or **Audit** decision.
+
+1. On the **Create exception** page, under **Details**, for **Exception name**, enter a name. For **Policy**, choose the policy. The default is your custom policy, or the **AWS baseline** if you have no custom policy. For **Rules to skip**, choose the rules.
+
+   The exception name and the policy stay fixed after you create the exception.
+
+1. Under **Package**, select the **Ecosystem**, enter the **Package name**, and select the **Versions**. The default for **Versions** is **All versions**.
+
+1. Under **Justification and expiration**, optionally enter a **Ticket ID**. Enter a **Justification**. For **Expires (UTC)**, choose a date up to 365 days from now. There's no default date. The exception ends at 00:00 UTC on that date.
+
+1. Choose **Create exception**.
+
+   The console returns to the page that you started from and displays **Exception created**.
+
+Every field except **Ticket ID** is required. For the number of active exceptions that a rule can have, see [Quotas](#sc-policy-exceptions-limits).
+
+To create an exception for the malicious-package baseline, choose **AWS baseline** for **Policy**. The form warns that the exception lets a known malicious package install. For the risk, see [Exceptions on the malicious-package baseline](#sc-policy-exceptions-before-baseline). You can also start from a decision: on the **Decisions** tab, open a **Blocked** decision whose reason is **Known malicious package**, and then choose **Create exception**. The form is prefilled, so you enter the **Exception name**, the **Justification**, and **Expires (UTC)**.
 
 ### Exception for a customer rule
 <a name="sc-policy-exceptions-creating-customer"></a>
@@ -171,6 +200,21 @@ PROMPT> aws continuum list-supply-chain-policy-exceptions --region {{region}}
 }
 ```
 
+### Viewing exceptions using the console
+<a name="sc-policy-exceptions-viewing-console"></a>
+
+**To view an exception using the console**
+
+1. Open the AWS Continuum console at [https://console.aws.amazon.com/continuum/](https://console.aws.amazon.com/continuum/).
+
+1. In the navigation pane, expand **Software supply chain**, and then choose **Overview**.
+
+1. Choose the **Exceptions** tab, and then choose the name of the exception.
+
+   The exception page shows **Details** and **Justification**.
+
+The console shows the status of an exception as **Active**, **Expires soon**, or **Expired**. An active exception with less than 7 days left shows **Expires soon**.
+
 ### Status and expiry
 <a name="sc-policy-exceptions-viewing-status"></a>
 
@@ -223,6 +267,27 @@ PROMPT> aws continuum update-supply-chain-policy-exception \
 }
 ```
 
+### Updating an exception using the console
+<a name="sc-policy-exceptions-updating-console"></a>
+
+**To update an exception using the console**
+
+1. Open the AWS Continuum console at [https://console.aws.amazon.com/continuum/](https://console.aws.amazon.com/continuum/).
+
+1. In the navigation pane, expand **Software supply chain**, and then choose **Overview**.
+
+1. Choose the **Exceptions** tab, and then choose the name of the exception.
+
+1. Choose **Edit exception**.
+
+1. Change **Rules to skip**, **Package**, **Versions**, **Ticket ID**, **Justification**, or **Expires (UTC)**. The **Exception name** and **Policy** are read-only.
+
+1. Choose **Save changes**.
+
+   The console displays **Exception saved**.
+
+You can edit only an active exception. To change an expired exception, create a new one.
+
 ### What you can change
 <a name="sc-policy-exceptions-updating-changes"></a>
 
@@ -250,6 +315,23 @@ PROMPT> aws continuum delete-supply-chain-policy-exception \
 After you delete an exception, later package decisions no longer consider it. Deleting an exception also frees its slot for each rule it covers under the per-rule quota. Expired exceptions don't count toward that quota.
 
 Deleting an exception ID that doesn't exist succeeds. If the exception changes while the delete is in progress, the command returns a `ConflictException`.
+
+### Deleting an exception using the console
+<a name="sc-policy-exceptions-deleting-console"></a>
+
+**To delete an exception using the console**
+
+1. Open the AWS Continuum console at [https://console.aws.amazon.com/continuum/](https://console.aws.amazon.com/continuum/).
+
+1. In the navigation pane, expand **Software supply chain**, and then choose **Overview**.
+
+1. Choose the **Exceptions** tab, and then choose the name of the exception.
+
+1. Choose **Delete exception**.
+
+1. In the confirmation prompt, choose **Delete**. You don't need to enter any text.
+
+   The console displays **Exception deleted**.
 
 ## Quotas
 <a name="sc-policy-exceptions-limits"></a>

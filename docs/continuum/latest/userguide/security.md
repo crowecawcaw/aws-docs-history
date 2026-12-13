@@ -16,5 +16,6 @@ This documentation helps you understand how to apply the shared responsibility m
 + [Security for GitLab integrations in AWS Continuum](gitlab-integration-security.md)
 + [Security of the Continuum for software supply chain CLI](sc-cli-security.md)
 + [Logging AWS Continuum API calls using AWS CloudTrail](logging-using-cloudtrail.md)
++ [Access AWS Continuum using an interface endpoint (AWS PrivateLink)](vpc-interface-endpoints.md)
 + [Compliance validation for AWS Continuum](compliance-validation.md)
 + [Resilience in AWS Continuum](disaster-recovery-resiliency.md)

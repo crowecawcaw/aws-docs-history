@@ -55,7 +55,7 @@ Under **Penetration testing scope**, you choose the following settings:
 + **Application category** – Choose **Web application** for a full test of web and API risks. Choose **Generative AI application** for a focused test of large language model (LLM) risks.
 + **Target URLs** – Enter each URL to test. Each URL must be under a verified domain. If your application uses a non-standard port, include it, such as `https://example.com:8443`.
 
-For a white-box test, you also choose the source repositories, source archives, and supporting documents in **Source code and documents**. To use repositories from a source provider, create a GitHub or GitLab integration first. For instructions, see [GitHub](integrations.md#integrations-github) and [GitLab](integrations.md#integrations-gitlab).
+For a white-box test, you also choose the source repositories, source archives, and supporting documents in **Source code and documents**. To use repositories from a source provider, create a GitHub, GitLab, or Azure DevOps integration first. For more information about integrations, see [Integrations](integrations.md).
 
 ## VPC resources
 <a name="pt-creating-test-vpc"></a>

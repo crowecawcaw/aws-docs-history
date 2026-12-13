@@ -31,7 +31,7 @@ In all other cases, it allows the package. It stores each decision with the evid
 
 Protection applies only to the package installs that you connect to Continuum for software supply chain. The Continuum for software supply chain CLI checks the commands that you run through it. It is not a sandbox, and it does not check installs that run another way. Protection does not apply to a package install that Continuum for software supply chain does not see.
 
-You connect Continuum for software supply chain through the AWS Continuum console, the AWS SDKs and the AWS Command Line Interface (AWS CLI), and the Continuum for software supply chain CLI. There is no separate step to turn on Continuum for software supply chain.
+You connect Continuum for software supply chain through the AWS Continuum console, the AWS SDKs and the AWS Command Line Interface (AWS CLI), and the Continuum for software supply chain CLI. There is no separate step to turn on Continuum for software supply chain. The AWS CLI commands start with `aws continuum`, such as `aws continuum create-package-decision`, and the AWS SDKs have a matching operation for each command, such as `CreatePackageDecision`. For an example, see [Request and response](sc-decisions.md#sc-decisions-request-response). For the console steps, see [Getting started with Continuum for software supply chain](sc-getting-started.md).
 
 Continuum for software supply chain checks packages in a set of supported ecosystems. For the list, see [Supported ecosystems](sc-concepts.md#sc-concepts-package-identity-ecosystems).
 
