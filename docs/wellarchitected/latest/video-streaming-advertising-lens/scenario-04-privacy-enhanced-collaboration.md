@@ -15,7 +15,9 @@
 +  GDPR, CCPA, and consent framework compliance must be maintained throughout the collaboration lifecycle. 
 
 ## Reference architecture
-<a name="s04-reference-architecture"></a><a name="scenario-04-fig1"></a>
+<a name="s04-reference-architecture"></a>
+
+<a name="scenario-04-fig1"></a>
 
 ![Privacy-enhanced collaboration architecture on AWS showing publisher and advertiser data connecting through AWS Clean Rooms for privacy-preserved analysis, with Nitro Enclaves for computations requiring cryptographic isolation and AWS Entity Resolution for cross-platform identity resolution](https://docs.aws.amazon.com/wellarchitected/latest/video-streaming-advertising-lens/images/scenario-04a-cdp-datalake-cleanrooms.jpg)
 

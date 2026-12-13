@@ -14,7 +14,9 @@
 +  The environment will be linear plus digital for a decade or longer, so converged procedures must span both domains indefinitely, not as a transition state. 
 
 ## Reference architecture
-<a name="s13-reference-architecture"></a><a name="scenario-13-fig1"></a>
+<a name="s13-reference-architecture"></a>
+
+<a name="scenario-13-fig1"></a>
 
 ![Unified AdSales for converged television architecture on AWS showing the data convergence layer, unified campaign management system, cross-platform measurement infrastructure, and single-pane-of-glass observability across linear and digital advertising operations](https://docs.aws.amazon.com/wellarchitected/latest/video-streaming-advertising-lens/images/scenario-13-unified-adsales-converged-tv.jpg)
 

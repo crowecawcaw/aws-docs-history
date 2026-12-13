@@ -14,7 +14,9 @@
 +  Customers lack implementation guidance for leveraging RTB Fabric to optimize network costs, improve bid efficiency, and increase bid response rates. 
 
 ## Reference architecture
-<a name="s06-reference-architecture"></a><a name="scenario-06-fig1"></a>
+<a name="s06-reference-architecture"></a>
+
+<a name="scenario-06-fig1"></a>
 
 ![AWS RTB Fabric architecture showing SSP (Requester) and DSP (Responder) gateways deployed across multiple Availability Zones with Managed Endpoints routing directly to bidder pods, built-in traffic management modules, and the CloudWatch monitoring integration](https://docs.aws.amazon.com/wellarchitected/latest/video-streaming-advertising-lens/images/scenario-06-rtb-fabric.jpg)
 

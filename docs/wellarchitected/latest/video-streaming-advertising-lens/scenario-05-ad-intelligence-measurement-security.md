@@ -14,11 +14,15 @@
 +  Three main categories of digital advertising fraud: placement fraud (ad stacking, domain spoofing), traffic fraud (bot traffic, click injection), and action fraud (fake conversions). 
 
 ## Reference architecture
-<a name="s05-reference-architecture"></a><a name="scenario-05-fig1"></a>
+<a name="s05-reference-architecture"></a>
+
+<a name="scenario-05-fig1"></a>
 
 ![Contextual intelligence advertising using GenAI on AWS, part 1, showing pre-ingest content classification with Bedrock Data Automation and cached IAB taxonomy signals available at auction time](https://docs.aws.amazon.com/wellarchitected/latest/video-streaming-advertising-lens/images/scenario-05a-contextual-intelligence-1.jpg)
 
 *Contextual intelligence advertising using GenAI on AWS, part 1*
+
+
 <a name="scenario-05-fig2"></a>
 
 ![Contextual intelligence advertising using GenAI on AWS, part 2, showing the auction-time retrieval path, non-intrusive ad rendering, and attribution feedback loop](https://docs.aws.amazon.com/wellarchitected/latest/video-streaming-advertising-lens/images/scenario-05b-contextual-intelligence-2.jpg)
@@ -46,7 +50,9 @@
 <a name="s05-configuration-notes"></a>
 
 ### Creative validation
-<a name="creative-validation"></a><a name="scenario-05-fig3"></a>
+<a name="creative-validation"></a>
+
+<a name="scenario-05-fig3"></a>
 
 ![Ad creatives generation and quality-control workflow on AWS using Amazon Bedrock for generation, a validation pipeline for brand-safety and policy checks, and quarantine routing for flagged creatives](https://docs.aws.amazon.com/wellarchitected/latest/video-streaming-advertising-lens/images/scenario-05a-ad-creatives-generation-qc.jpg)
 

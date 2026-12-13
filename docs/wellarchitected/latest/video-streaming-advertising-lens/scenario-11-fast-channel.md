@@ -14,7 +14,9 @@
 +  Content licensing workflows require tracking which assets are scheduled, when they play, and for how long. 
 
 ## Reference architecture
-<a name="s11-reference-architecture"></a><a name="scenario-11-fig1"></a>
+<a name="s11-reference-architecture"></a>
+
+<a name="scenario-11-fig1"></a>
 
 ![FAST Channel VOD workflow architecture on AWS showing the content pipeline from mezzanine asset ingest through transcoding, packaging, linear channel assembly with dynamic ad insertion, and CDN delivery to viewers](https://docs.aws.amazon.com/wellarchitected/latest/video-streaming-advertising-lens/images/scenario-11-fast-channel-vod.jpg)
 

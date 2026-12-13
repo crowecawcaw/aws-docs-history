@@ -15,7 +15,9 @@
 +  Maintaining operational efficiency with managed services as engineering team sizes may not keep up with data growth. 
 
 ## Reference architecture
-<a name="s02-reference-architecture"></a><a name="scenario-02-fig1"></a>
+<a name="s02-reference-architecture"></a>
+
+<a name="scenario-02-fig1"></a>
 
 ![Analytics logical architecture showing ingestion, data processing, lakehouse storage, data warehouse, and reporting layers for an advertising analytics platform](https://docs.aws.amazon.com/wellarchitected/latest/video-streaming-advertising-lens/images/scenario-02a-analytics-logical-architecture.jpg)
 
@@ -38,7 +40,9 @@
 
 1.  **Attribution and event-level store (Amazon DynamoDB)**: Near-real-time store for event-level data requiring fast lookups. Used for active campaign frequency capping and in-flight pacing. DynamoDB TTL expires bid event records after 30 days. 
 
-1.  **AWS Key Management Service (AWS KMS)**: Encrypts data at rest in Kinesis, S3, DynamoDB, and Redshift. Maintains encryption key audit trails for compliance. <a name="scenario-02-fig2"></a>
+1.  **AWS Key Management Service (AWS KMS)**: Encrypts data at rest in Kinesis, S3, DynamoDB, and Redshift. Maintains encryption key audit trails for compliance. 
+
+<a name="scenario-02-fig2"></a>
 
 ![Advertising data pipeline architecture on AWS showing the flow from data ingestion through processing, lakehouse storage, and analytics consumption layers](https://docs.aws.amazon.com/wellarchitected/latest/video-streaming-advertising-lens/images/scenario-02b-data-pipeline-architecture.jpg)
 

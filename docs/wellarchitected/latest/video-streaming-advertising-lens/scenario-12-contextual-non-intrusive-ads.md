@@ -14,7 +14,9 @@
 +  IAB SIMID standard provides the secure interactive container for overlay creatives, helping to avoid proprietary lock-in. 
 
 ## Reference architecture
-<a name="s12-reference-architecture"></a><a name="scenario-12-fig1"></a>
+<a name="s12-reference-architecture"></a>
+
+<a name="scenario-12-fig1"></a>
 
 ![Contextual advertising with non-intrusive ads architecture on AWS showing the asynchronous content classification pipeline, auction-time signal retrieval, non-intrusive ad rendering using IAB SIMID, and shoppable ad matching pipeline](https://docs.aws.amazon.com/wellarchitected/latest/video-streaming-advertising-lens/images/scenario-12-contextual-non-intrusive-ads.jpg)
 

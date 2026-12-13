@@ -14,7 +14,9 @@
 +  Measurement beacons from client side provide actual ad renders rather than server-side estimates. 
 
 ## Reference architecture
-<a name="s10-reference-architecture"></a><a name="scenario-10-fig1"></a>
+<a name="s10-reference-architecture"></a>
+
+<a name="scenario-10-fig1"></a>
 
 ![SGAI and SSAI parallel deployment architecture on AWS showing the shared MediaLive/MediaPackage origin, CloudFront CDN layer, and the divergent paths for SGAI players (cacheable manifests + client-side personalization) and SSAI players (personalized manifests + server-side stitching)](https://docs.aws.amazon.com/wellarchitected/latest/video-streaming-advertising-lens/images/scenario-10-sgai-implementation.jpg)
 

@@ -15,7 +15,9 @@
 +  DSP and SSP traffic patterns are local within regional boundaries because of latency concerns. 
 
 ## Reference architecture
-<a name="s03-reference-architecture"></a><a name="scenario-03-fig1"></a>
+<a name="s03-reference-architecture"></a>
+
+<a name="scenario-03-fig1"></a>
 
 ![Ad insertion live media workflow on AWS showing multi-region live stream origination, ad decision servicing, and ad insertion for continuous live advertising](https://docs.aws.amazon.com/wellarchitected/latest/video-streaming-advertising-lens/images/scenario-03a-ad-insertion-live-media.jpg)
 
@@ -40,11 +42,15 @@
 <a name="s03-configuration-notes"></a>
 
 ### Geographic routing
-<a name="geographic-routing"></a><a name="scenario-03-fig2"></a>
+<a name="geographic-routing"></a>
+
+<a name="scenario-03-fig2"></a>
 
 ![Intake traffic distribution across continents using Route 53 geolocation routing, directing publisher ad request traffic from EU, Americas, and APAC origins to the nearest regional ad serving workloads](https://docs.aws.amazon.com/wellarchitected/latest/video-streaming-advertising-lens/images/scenario-03b-ads-traffic-distribution-1.jpg)
 
 *Intake traffic distribution across continents*
+
+
 <a name="scenario-03-fig3"></a>
 
 ![Intra-continent traffic distribution with Route 53 weighted routing between regional endpoints, including health-check-driven failover between us-east and us-west](https://docs.aws.amazon.com/wellarchitected/latest/video-streaming-advertising-lens/images/scenario-03b-ads-traffic-distribution-2.jpg)
@@ -55,7 +61,9 @@
  Configure Amazon Route 53 with continent-based geolocation routing as the first-level policy. Within each continent, use latency-based routing to select the lowest-latency regional endpoint. Add health checks on regional ALBs so that failover activates automatically when a region is degraded. Test routing behavior by simulating requests from each geographic origin before go-live. 
 
 ### Data residency enforcement
-<a name="data-residency-enforcement"></a><a name="scenario-03-fig4"></a>
+<a name="data-residency-enforcement"></a>
+
+<a name="scenario-03-fig4"></a>
 
 ![Regional ad serving workload interacting with multiple DSPs at a Regional level on AWS, keeping bidding traffic local to the Region to meet latency budgets and residency constraints](https://docs.aws.amazon.com/wellarchitected/latest/video-streaming-advertising-lens/images/scenario-03c-regional-ad-serving.jpg)
 

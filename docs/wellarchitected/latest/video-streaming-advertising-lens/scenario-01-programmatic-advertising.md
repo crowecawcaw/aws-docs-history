@@ -15,7 +15,9 @@
 +  Rapid changes in traffic volumes and associated fluctuations in compute and network infrastructure. 
 
 ## Reference architecture
-<a name="s01-reference-architecture"></a><a name="scenario-01-fig1"></a>
+<a name="s01-reference-architecture"></a>
+
+<a name="scenario-01-fig1"></a>
 
 ![Ad serving architecture on AWS showing the publisher ad request path through SSP, ad exchange, and supporting data stores connected through AWS RTB Fabric, with Kinesis for event capture, ElastiCache for user profiles, and DynamoDB for campaign data](https://docs.aws.amazon.com/wellarchitected/latest/video-streaming-advertising-lens/images/scenario-01a-ad-serving.jpg)
 
@@ -46,7 +48,9 @@
 <a name="s01-configuration-notes"></a>
 
 ### Bid path latency
-<a name="bid-path-latency"></a><a name="scenario-01-fig2"></a>
+<a name="bid-path-latency"></a>
+
+<a name="scenario-01-fig2"></a>
 
 ![Realtime bidder architecture on AWS showing the DSP bid evaluation tier on Compute Optimized EC2 or EKS with Karpenter, colocated ElastiCache for sub-millisecond reads, and AWS RTB Fabric Managed Endpoints routing bid traffic directly to bidder pod IPs](https://docs.aws.amazon.com/wellarchitected/latest/video-streaming-advertising-lens/images/scenario-01b-realtime-bidder.jpg)
 
@@ -63,7 +67,9 @@
  Use Aerospike on Storage Optimized instances (I4i) for the highest-throughput, lowest-latency profile access. Configure Aerospike's Availability Zone affinity feature so client applications access nodes in the same Availability Zone, avoiding cross-AZ transfer charges on high-frequency read paths. Apply DynamoDB TTL to expire profiles beyond the 30-day hot window. 
 
 ### Traffic filtering
-<a name="traffic-filtering"></a><a name="scenario-01-fig3"></a>
+<a name="traffic-filtering"></a>
+
+<a name="scenario-01-fig3"></a>
 
 ![AdTech private network on AWS showing the AWS RTB Fabric connecting SSP and DSP partners over a purpose-built private network with OpenRTB Filter and Rate Limiter modules replacing public internet routing and NAT Gateway charges](https://docs.aws.amazon.com/wellarchitected/latest/video-streaming-advertising-lens/images/scenario-01c-adtech-private-network.jpg)
 

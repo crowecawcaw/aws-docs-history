@@ -14,7 +14,9 @@
 +  Publisher needs full ownership of auction logic, bidder configuration, and transaction data, with no opaque third-party control. 
 
 ## Reference architecture
-<a name="s09-reference-architecture"></a><a name="scenario-09-fig1"></a>
+<a name="s09-reference-architecture"></a>
+
+<a name="scenario-09-fig1"></a>
 
 ![Prebid Server implementation on AWS, part 1, showing the auction orchestration layer on EKS with Karpenter, per-adapter isolation, and bid response caching](https://docs.aws.amazon.com/wellarchitected/latest/video-streaming-advertising-lens/images/scenario-09-prebid-server-1.jpg)
 
@@ -37,7 +39,9 @@
 
 1.  **Amazon DynamoDB (floor prices)**: Stores per-SSP floor price signals updated every 5 minutes from Flink aggregations. Prebid Server reads floor prices from DynamoDB (or ElastiCache as a faster caching layer) to apply dynamic floor pricing based on real-time yield data. 
 
-1.  **Amazon S3 \+ Amazon Athena**: Long-term storage for bid event analytics in Parquet format. Athena provides ad-hoc analysis for adapter performance evaluation, yield optimization, and identity-signal effectiveness measurement. <a name="scenario-09-fig2"></a>
+1.  **Amazon S3 \+ Amazon Athena**: Long-term storage for bid event analytics in Parquet format. Athena provides ad-hoc analysis for adapter performance evaluation, yield optimization, and identity-signal effectiveness measurement. 
+
+<a name="scenario-09-fig2"></a>
 
 ![Prebid Server implementation on AWS, part 2, showing the yield analytics streaming path from bid events through Kinesis and Flink to DynamoDB floor prices and S3 historical storage](https://docs.aws.amazon.com/wellarchitected/latest/video-streaming-advertising-lens/images/scenario-09-prebid-server-2.jpg)
 
@@ -48,7 +52,9 @@
 <a name="s09-configuration-notes"></a>
 
 ### Adapter management
-<a name="adapter-management"></a><a name="scenario-09-fig3"></a>
+<a name="adapter-management"></a>
+
+<a name="scenario-09-fig3"></a>
 
 ![Prebid Server implementation on AWS, part 3, showing per-adapter circuit breakers, bounded HTTP connection pools, and per-adapter CloudWatch dashboards for timeout and eCPM monitoring](https://docs.aws.amazon.com/wellarchitected/latest/video-streaming-advertising-lens/images/scenario-09-prebid-server-3.jpg)
 

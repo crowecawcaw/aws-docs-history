@@ -14,7 +14,9 @@
 +  Both ECS/EKS container deployments and Amazon Bedrock AgentCore as a managed alternative are supported. 
 
 ## Reference architecture
-<a name="s08-reference-architecture"></a><a name="scenario-08-fig1"></a>
+<a name="s08-reference-architecture"></a>
+
+<a name="scenario-08-fig1"></a>
 
 ![ARTF agent deployment architecture on AWS showing the layered architecture within the host provider's VPC, with the auction engine, agent orchestration, ARTF agent fleet, data/ML layer, observability, and security layers, plus Amazon Bedrock AgentCore as a managed alternative](https://docs.aws.amazon.com/wellarchitected/latest/video-streaming-advertising-lens/images/scenario-08-artf-agent-deployment.jpg)
 

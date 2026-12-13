@@ -14,11 +14,15 @@
 +  Delayed adoption of Agentic AI capabilities reduces competitive advantage for publishers, advertisers, and agencies. 
 
 ## Reference architecture
-<a name="s07-reference-architecture"></a><a name="scenario-07-fig1"></a>
+<a name="s07-reference-architecture"></a>
+
+<a name="scenario-07-fig1"></a>
 
 ![Ad Context Protocol (AdCP) product roadmap showing the sequence of specialized advertising agents and capabilities](https://docs.aws.amazon.com/wellarchitected/latest/video-streaming-advertising-lens/images/scenario-07a-adcp-product-roadmap.jpg)
 
 *Ad Context Protocol (AdCP) product roadmap*
+
+
 <a name="scenario-07-fig2"></a>
 
 ![Ad Context Protocol (AdCP) advertising agent architecture on AWS, part 1, showing the business principals, media orchestration platform with specialized agents, and execution layer](https://docs.aws.amazon.com/wellarchitected/latest/video-streaming-advertising-lens/images/scenario-07b-advertising-agents-1.jpg)
@@ -48,7 +52,9 @@
 <a name="s07-configuration-notes"></a>
 
 ### Agent infrastructure
-<a name="agent-infrastructure"></a><a name="scenario-07-fig3"></a>
+<a name="agent-infrastructure"></a>
+
+<a name="scenario-07-fig3"></a>
 
 ![Ad Context Protocol (AdCP) advertising agent architecture on AWS, part 2, showing agent deployment infrastructure, governance agents, and human-in-the-loop oversight points](https://docs.aws.amazon.com/wellarchitected/latest/video-streaming-advertising-lens/images/scenario-07b-advertising-agents-2.jpg)
 
