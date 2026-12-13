@@ -5,7 +5,9 @@
 This procedure explains how to create SFTP connectors by using the AWS Transfer Family console or AWS CLI.
 
 ------
-#### [ Console ]<a name="create-sftp-connector"></a>
+#### [ Console ]
+
+<a name="create-sftp-connector"></a>
 
 **To create an SFTP connector**
 

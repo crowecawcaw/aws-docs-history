@@ -154,7 +154,9 @@ For instructions on how to generate an SSH key pair, see [Generate SSH keys for 
 + [View or edit user details](#view-user-details)
 + [Delete a user](#delete-user)
 + [Add SSH public key](#add-user-ssh-key)
-+ [Delete SSH public key](#delete-user-ssh-key)<a name="list-users"></a>
++ [Delete SSH public key](#delete-user-ssh-key)
+
+<a name="list-users"></a>
 
 **To find a list of your users**
 
@@ -164,7 +166,9 @@ For instructions on how to generate an SSH key pair, see [Generate SSH keys for 
 
 1. Choose the identifier in the **Server ID** column to see the **Server details** page.
 
-1. Under **Users**, view a list of users.<a name="view-user-details"></a>
+1. Under **Users**, view a list of users.
+
+<a name="view-user-details"></a>
 
 **To view or edit user details**
 
@@ -202,7 +206,9 @@ We recommend that you choose a directory path that contains the user name of the
 **Note**  
 When assigning the user a home directory and restricting the user to that home directory, this should be sufficient enough to lock down the user's access to the designated folder. Use a session policy when you need to apply further controls.
 
-1. Choose **Save** to save your changes.<a name="delete-user"></a>
+1. Choose **Save** to save your changes.
+
+<a name="delete-user"></a>
 
 **To delete a user**
 
@@ -218,7 +224,9 @@ When assigning the user a home directory and restricting the user to that home d
 
 1. In the confirmation dialog box that appears, enter the word **delete**, and then choose **Delete** to confirm that you want to delete the user.
 
- The user is deleted from the **users** list.<a name="add-user-ssh-key"></a>
+ The user is deleted from the **users** list.
+
+<a name="add-user-ssh-key"></a>
 
 **To add an SSH public key for a user**
 
@@ -238,7 +246,9 @@ SSH keys are used only by servers that are enabled for Secure Shell (SSH) File T
 
    Your key is validated by the service before you can add your new user. The format of the SSH key is `ssh-rsa {{string}}`. To generate an SSH key pair, see [Generate SSH keys for service-managed users](sshkeygen.md).
 
-1. Choose **Add key**.<a name="delete-user-ssh-key"></a>
+1. Choose **Add key**.
+
+<a name="delete-user-ssh-key"></a>
 
 **To delete an SSH public key for a user**
 

@@ -54,7 +54,9 @@ VPC connectivity for SFTP connectors is available in AWS Regions where Amazon VP
 After completing the prerequisites, you can create an SFTP connector with VPC connectivity using the AWS CLI, AWS Management Console, or AWS SDKs.
 
 ------
-#### [ Console ]<a name="create-vpc-sftp-connector"></a>
+#### [ Console ]
+
+<a name="create-vpc-sftp-connector"></a>
 
 **To create a VPC\_LATTICE-enabled SFTP connector**
 

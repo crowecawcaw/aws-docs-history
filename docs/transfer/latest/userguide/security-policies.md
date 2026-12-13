@@ -64,67 +64,67 @@ The TransferSecurityPolicy-Restricted-2020-06 and TransferSecurityPolicy-2020-06
 <sup>\*</sup>In the following table, the `chacha20-poly1305@openssh.com` cipher is included in the non-restricted policy only, 
 
 
-| Security policy | [TransferSecurityPolicy-2025-03](#security-policy-transfer-2025-03) | [TransferSecurityPolicy-FIPS-2025-03](#security-policy-transfer-2025-03-fips) | [TransferSecurityPolicy-SshAuditCompliant-2025-02](#security-policy-transferSecurityPolicy-SshAuditCompliant-2025-02) | [TransferSecurityPolicy-AS2Restricted-2025-07](#security-policy-transfer-as2restricted-2025-07) | [TransferSecurityPolicy-2024-01](#security-policy-transfer-2024-01) |  **[TransferSecurityPolicy-FIPS-2024-01/TransferSecurityPolicy-FIPS-2024-05](#security-policy-transfer-fips-2024-01)**  | [TransferSecurityPolicy-2023-05](#security-policy-transfer-2023-05) | [TransferSecurityPolicy-FIPS-2023-05](#security-policy-transfer-fips-2023-05) | [TransferSecurityPolicy-2022-03](#security-policy-transfer-2022-03) |  **[TransferSecurityPolicy-2020-06 and TransferSecurityPolicy-Restricted-2020-06](#security-policy-transfer-2020-06)**  | [TransferSecurityPolicy-FIPS-2020-06](#security-policy-transfer-fips-2020-06) |  **[TransferSecurityPolicy-2018-11 and TransferSecurityPolicy-Restricted-2018-11](#security-policy-transfer-2018-11)**  | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |--- |--- |--- |--- |
-|  **SshCiphers**  | 
-| --- |
-| aes128-ctr | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ |  |  |  | ♦ | ♦ | ♦ | 
-| aes128-gcm@openssh.com | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | 
-| aes192-ctr | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | 
-| aes256-ctr | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | 
-| aes256-gcm@openssh.com | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | 
-| chacha20-poly1305@openssh.com |  |  |  |  |  |  |  |  |  | ♦<sup>\*</sup> |  | ♦<sup>\*</sup> | 
-|  **SshKexs**  | 
-| --- |
-| mlkem768x25519-sha256 | ♦ | ♦ |  | ♦ |  |  |  |  |  |  |  |  | 
-| mlkem768nistp256-sha256 | ♦ | ♦ |  | ♦ |  |  |  |  |  |  |  |  | 
-| mlkem1024nistp384-sha384 | ♦ | ♦ |  | ♦ |  |  |  |  |  |  |  |  | 
-| curve25519-sha256 | ♦ |  | ♦ | ♦ | ♦ |  | ♦ |  | ♦ |  |  | ♦ | 
-| curve25519-sha256@libssh.org | ♦ |  | ♦ | ♦ | ♦ |  | ♦ |  | ♦ |  |  | ♦ | 
-| diffie-hellman-group14-sha1 |  |  |  |  |  |  |  |  |  |  |  | ♦ | 
-| diffie-hellman-group14-sha256 |  |  |  |  |  |  |  |  |  | ♦ | ♦ | ♦ | 
-| diffie-hellman-group16-sha512 | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | 
-| diffie-hellman-group18-sha512 | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | 
-| diffie-hellman-group-exchange-sha256 | ♦ | ♦ | ♦ | ♦ | ♦ |  | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | 
-| ecdh-sha2-nistp256 | ♦ | ♦ |  | ♦ | ♦ | ♦ |  |  |  | ♦ | ♦ | ♦ | 
-| ecdh-sha2-nistp384 | ♦ | ♦ |  | ♦ | ♦ | ♦ |  |  |  | ♦ | ♦ | ♦ | 
-| ecdh-sha2-nistp521 | ♦ | ♦ |  | ♦ | ♦ | ♦ |  |  |  | ♦ | ♦ | ♦ | 
-|  **SshMacs**  | 
-| --- |
-| hmac-sha1 |  |  |  |  |  |  |  |  |  |  |  | ♦ | 
-| hmac-sha1-etm@openssh.com |  |  |  |  |  |  |  |  |  |  |  | ♦ | 
-| hmac-sha2-256 |  |  |  |  |  |  |  |  | ♦ | ♦ | ♦ | ♦ | 
-| hmac-sha2-256-etm@openssh.com | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | 
-| hmac-sha2-512 |  |  |  |  |  |  |  |  | ♦ | ♦ | ♦ | ♦ | 
-| hmac-sha2-512-etm@openssh.com | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | 
-| umac-128-etm@openssh.com |  |  |  |  |  |  |  |  |  | ♦ |  | ♦ | 
-| umac-128@openssh.com |  |  |  |  |  |  |  |  |  | ♦ |  | ♦ | 
-| umac-64-etm@openssh.com |  |  |  |  |  |  |  |  |  |  |  | ♦ | 
-| umac-64@openssh.com |  |  |  |  |  |  |  |  |  |  |  | ♦ | 
-|  **ContentEncryptionCiphers**  | 
-| --- |
-| aes256-cbc | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | 
-| aes192-cbc | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | 
-| aes128-cbc | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | 
-| 3des-cbc | ♦ | ♦ | ♦ |  | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | 
-|  **HashAlgorithms**  | 
-| --- |
-| sha256 | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | 
-| sha384 | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | 
-| sha512 | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | 
-| sha1 | ♦ | ♦ | ♦ |  | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | 
-|  **TlsCiphers**  | 
-| --- |
-| TLS\_ECDHE\_ECDSA\_WITH\_AES\_128\_CBC\_SHA256 | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | 
-| TLS\_ECDHE\_ECDSA\_WITH\_AES\_128\_GCM\_SHA256 | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | 
-| TLS\_ECDHE\_ECDSA\_WITH\_AES\_256\_CBC\_SHA384 | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | 
-| TLS\_ECDHE\_ECDSA\_WITH\_AES\_256\_GCM\_SHA384 | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | 
-| TLS\_ECDHE\_RSA\_WITH\_AES\_128\_CBC\_SHA256 | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | 
-| TLS\_ECDHE\_RSA\_WITH\_AES\_128\_GCM\_SHA256 | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | 
-| TLS\_ECDHE\_RSA\_WITH\_AES\_256\_CBC\_SHA384 | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | 
-| TLS\_ECDHE\_RSA\_WITH\_AES\_256\_GCM\_SHA384 | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | ♦ | 
-| TLS\_RSA\_WITH\_AES\_128\_CBC\_SHA256 |  |  |  |  |  |  |  |  |  |  |  | ♦ | 
-| TLS\_RSA\_WITH\_AES\_256\_CBC\_SHA256 |  |  |  |  |  |  |  |  |  |  |  | ♦ | 
+<table>
+<thead>
+  <tr><th>Security policy</th><th><a href="#security-policy-transfer-2025-03">TransferSecurityPolicy-2025-03</a></th><th><a href="#security-policy-transfer-2025-03-fips">TransferSecurityPolicy-FIPS-2025-03</a></th><th><a href="#security-policy-transferSecurityPolicy-SshAuditCompliant-2025-02">TransferSecurityPolicy-SshAuditCompliant-2025-02</a></th><th><a href="#security-policy-transfer-as2restricted-2025-07">TransferSecurityPolicy-AS2Restricted-2025-07</a></th><th><a href="#security-policy-transfer-2024-01">TransferSecurityPolicy-2024-01</a></th><th><b><a href="#security-policy-transfer-fips-2024-01">TransferSecurityPolicy-FIPS-2024-01/TransferSecurityPolicy-FIPS-2024-05</a></b></th><th><a href="#security-policy-transfer-2023-05">TransferSecurityPolicy-2023-05</a></th><th><a href="#security-policy-transfer-fips-2023-05">TransferSecurityPolicy-FIPS-2023-05</a></th><th><a href="#security-policy-transfer-2022-03">TransferSecurityPolicy-2022-03</a></th><th><b><a href="#security-policy-transfer-2020-06">TransferSecurityPolicy-2020-06 and TransferSecurityPolicy-Restricted-2020-06</a></b></th><th><a href="#security-policy-transfer-fips-2020-06">TransferSecurityPolicy-FIPS-2020-06</a></th><th><b><a href="#security-policy-transfer-2018-11">TransferSecurityPolicy-2018-11 and TransferSecurityPolicy-Restricted-2018-11</a></b></th></tr>
+</thead>
+<tbody>
+  <tr><th colspan="13"><b>SshCiphers</b></th></tr>
+  <tr><td>aes128-ctr</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td></td><td></td><td></td><td>♦</td><td>♦</td><td>♦</td></tr>
+  <tr><td>aes128-gcm@openssh.com</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td></tr>
+  <tr><td>aes192-ctr</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td></tr>
+  <tr><td>aes256-ctr</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td></tr>
+  <tr><td>aes256-gcm@openssh.com</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td></tr>
+  <tr><td>chacha20-poly1305@openssh.com</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>♦<sup>*</sup></td><td></td><td>♦<sup>*</sup></td></tr>
+  <tr><th colspan="13"><b>SshKexs</b></th></tr>
+  <tr><td>mlkem768x25519-sha256</td><td>♦</td><td>♦</td><td></td><td>♦</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td>mlkem768nistp256-sha256</td><td>♦</td><td>♦</td><td></td><td>♦</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td>mlkem1024nistp384-sha384</td><td>♦</td><td>♦</td><td></td><td>♦</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td>curve25519-sha256</td><td>♦</td><td></td><td>♦</td><td>♦</td><td>♦</td><td></td><td>♦</td><td></td><td>♦</td><td></td><td></td><td>♦</td></tr>
+  <tr><td>curve25519-sha256@libssh.org</td><td>♦</td><td></td><td>♦</td><td>♦</td><td>♦</td><td></td><td>♦</td><td></td><td>♦</td><td></td><td></td><td>♦</td></tr>
+  <tr><td>diffie-hellman-group14-sha1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>♦</td></tr>
+  <tr><td>diffie-hellman-group14-sha256</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>♦</td><td>♦</td><td>♦</td></tr>
+  <tr><td>diffie-hellman-group16-sha512</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td></tr>
+  <tr><td>diffie-hellman-group18-sha512</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td></tr>
+  <tr><td>diffie-hellman-group-exchange-sha256</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td></td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td></tr>
+  <tr><td>ecdh-sha2-nistp256</td><td>♦</td><td>♦</td><td></td><td>♦</td><td>♦</td><td>♦</td><td></td><td></td><td></td><td>♦</td><td>♦</td><td>♦</td></tr>
+  <tr><td>ecdh-sha2-nistp384</td><td>♦</td><td>♦</td><td></td><td>♦</td><td>♦</td><td>♦</td><td></td><td></td><td></td><td>♦</td><td>♦</td><td>♦</td></tr>
+  <tr><td>ecdh-sha2-nistp521</td><td>♦</td><td>♦</td><td></td><td>♦</td><td>♦</td><td>♦</td><td></td><td></td><td></td><td>♦</td><td>♦</td><td>♦</td></tr>
+  <tr><th colspan="13"><b>SshMacs</b></th></tr>
+  <tr><td>hmac-sha1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>♦</td></tr>
+  <tr><td>hmac-sha1-etm@openssh.com</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>♦</td></tr>
+  <tr><td>hmac-sha2-256</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>♦</td><td>♦</td><td>♦</td><td>♦</td></tr>
+  <tr><td>hmac-sha2-256-etm@openssh.com</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td></tr>
+  <tr><td>hmac-sha2-512</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>♦</td><td>♦</td><td>♦</td><td>♦</td></tr>
+  <tr><td>hmac-sha2-512-etm@openssh.com</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td></tr>
+  <tr><td>umac-128-etm@openssh.com</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>♦</td><td></td><td>♦</td></tr>
+  <tr><td>umac-128@openssh.com</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>♦</td><td></td><td>♦</td></tr>
+  <tr><td>umac-64-etm@openssh.com</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>♦</td></tr>
+  <tr><td>umac-64@openssh.com</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>♦</td></tr>
+  <tr><th colspan="13"><b>ContentEncryptionCiphers</b></th></tr>
+  <tr><td>aes256-cbc</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td></tr>
+  <tr><td>aes192-cbc</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td></tr>
+  <tr><td>aes128-cbc</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td></tr>
+  <tr><td>3des-cbc</td><td>♦</td><td>♦</td><td>♦</td><td></td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td></tr>
+  <tr><th colspan="13"><b>HashAlgorithms</b></th></tr>
+  <tr><td>sha256</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td></tr>
+  <tr><td>sha384</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td></tr>
+  <tr><td>sha512</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td></tr>
+  <tr><td>sha1</td><td>♦</td><td>♦</td><td>♦</td><td></td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td></tr>
+  <tr><th colspan="13"><b>TlsCiphers</b></th></tr>
+  <tr><td>TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td></tr>
+  <tr><td>TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td></tr>
+  <tr><td>TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td></tr>
+  <tr><td>TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td></tr>
+  <tr><td>TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td></tr>
+  <tr><td>TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td></tr>
+  <tr><td>TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td></tr>
+  <tr><td>TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td><td>♦</td></tr>
+  <tr><td>TLS_RSA_WITH_AES_128_CBC_SHA256</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>♦</td></tr>
+  <tr><td>TLS_RSA_WITH_AES_256_CBC_SHA256</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>♦</td></tr>
+</tbody>
+</table>
+
 
 ## Security policy details
 <a name="security-policy-details"></a>

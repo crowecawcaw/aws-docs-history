@@ -36,7 +36,9 @@ To set access, you create an identity-based AWS Identity and Access Management (
 
 1. Establish a trust relationship between AWS Transfer Family and the IAM role. This is described in [To establish a trust relationship](#establish-trust-transfer).
 
-The following procedures describe how to create an IAM policy and role. <a name="iam-policy-procedure"></a>
+The following procedures describe how to create an IAM policy and role. 
+
+<a name="iam-policy-procedure"></a>
 
 **To create an IAM policy for AWS Transfer Family**
 
@@ -52,7 +54,9 @@ The following procedures describe how to create an IAM policy and role. <a name=
 
 1. Choose **Review policy** and provide a name and description for your policy, and then choose **Create policy**.
 
-Next, you create an IAM role and attach the new IAM policy to it.<a name="iam-role-procedure"></a>
+Next, you create an IAM role and attach the new IAM policy to it.
+
+<a name="iam-role-procedure"></a>
 
 **To create an IAM role for AWS Transfer Family**
 
@@ -68,7 +72,9 @@ Next, you create an IAM role and attach the new IAM policy to it.<a name="iam-ro
 
 1. On the **Review** page, enter a name and description for your new role, and then choose **Create role**.
 
-Next, you establish a trust relationship between AWS Transfer Family and AWS.<a name="establish-trust-transfer"></a>
+Next, you establish a trust relationship between AWS Transfer Family and AWS.
+
+<a name="establish-trust-transfer"></a>
 
 **To establish a trust relationship**
 **Note**  

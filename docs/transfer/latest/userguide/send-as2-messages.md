@@ -92,7 +92,9 @@ The table below provides the differences in capabilities when you use an NLB ver
 ------
 #### [ Configure NLB ]
 
-This procedure describes how to set up an internet-facing Network Load Balancer (NLB) in your VPC.<a name="create-nlb-AS2"></a>
+This procedure describes how to set up an internet-facing Network Load Balancer (NLB) in your VPC.
+
+<a name="create-nlb-AS2"></a>
 
 **To create a Network Load Balancer and define the VPC endpoint of the server as the load balancer's target**
 
@@ -130,7 +132,9 @@ This procedure describes how to set up an internet-facing Network Load Balancer 
 ------
 #### [ Configure ALB ]
 
-This procedure describes how to set up an Application Load Balancer (ALB) in your VPC.<a name="create-alb-AS2"></a>
+This procedure describes how to set up an Application Load Balancer (ALB) in your VPC.
+
+<a name="create-alb-AS2"></a>
 
 **To create an Application Load Balancer and define the VPC endpoint of the server as the load balancer's target**
 
@@ -162,7 +166,9 @@ This procedure describes how to set up an Application Load Balancer (ALB) in you
 
 ------
 
-After you set up the load balancer, clients communicate with the load balancer over the custom port listener. Then, the load balancer communicates with the server over port 5080.<a name="create-target-group"></a>
+After you set up the load balancer, clients communicate with the load balancer over the custom port listener. Then, the load balancer communicates with the server over port 5080.
+
+<a name="create-target-group"></a>
 
 **To create a target group**
 

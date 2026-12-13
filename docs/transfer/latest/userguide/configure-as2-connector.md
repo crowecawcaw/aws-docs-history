@@ -131,7 +131,9 @@ To use an existing secret, choose **Choose an existing secret**, and then choose
 The following procedure describes how to create an appropriate secret for use with your AS2 connector.
 
 **Note**  
-Basic authentication is available only if you're using HTTPS.<a name="as2-auth-secret-key"></a>
+Basic authentication is available only if you're using HTTPS.
+
+<a name="as2-auth-secret-key"></a>
 
 **To store user credentials in Secrets Manager for AS2 Basic authentication**
 

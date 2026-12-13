@@ -31,39 +31,40 @@ For authentication, SFTP connectors support the following key types:
 The following table shows the specific cryptographic algorithms supported by each SFTP connector security policy.
 
 
-| Security policy | TransferSFTPConnectorSecurityPolicy-FIPS-2024-10 | TransferSFTPConnectorSecurityPolicy-2024-03 | TransferSFTPConnectorSecurityPolicy-2023-07  | 
-| --- |--- |--- |--- |
-|  **Ciphers**  | 
-| --- |
-| aes128-ctr |  |  | ♦ | 
-| aes128-gcm@openssh.com | ♦ | ♦ | ♦ | 
-| aes192-ctr |  | ♦ | ♦ | 
-| aes256-ctr |  | ♦ | ♦ | 
-| aes256-gcm@openssh.com | ♦ | ♦ | ♦ | 
-|  **Kexs**  | 
-| --- |
-| curve25519-sha256 |  | ♦ | ♦ | 
-| curve25519-sha256@libssh.org |  | ♦ | ♦ | 
-| diffie-hellman-group14-sha1 |  |  | ♦ | 
-| diffie-hellman-group16-sha512 |  | ♦ | ♦ | 
-| diffie-hellman-group18-sha512 |  | ♦ | ♦ | 
-| diffie-hellman-group-exchange-sha256 |  | ♦ | ♦ | 
-| ecdh-sha2-nistp256 | ♦  |  |  | 
-| ecdh-sha2-nistp384 | ♦  |  |  | 
-| ecdh-sha2-nistp521 | ♦  |  |  | 
-|  **Macs**  | 
-| --- |
-| hmac-sha2-512-etm@openssh.com |  | ♦ | ♦ | 
-| hmac-sha2-256-etm@openssh.com |  | ♦ | ♦ | 
-| hmac-sha2-512 | ♦ | ♦ | ♦ | 
-| hmac-sha2-256 | ♦ | ♦ | ♦ | 
-| hmac-sha1 |  |  | ♦ | 
-| hmac-sha1-96 |  |  | ♦ | 
-|  **Host Key Algorithms**  | 
-| --- |
-| rsa-sha2-256 | ♦ | ♦ | ♦ | 
-| rsa-sha2-512 | ♦ | ♦ | ♦ | 
-| ecdsa-sha2-nistp256 | ♦ | ♦ | ♦ | 
-| ecdsa-sha2-nistp384 |  | ♦  | ♦ | 
-| ecdsa-sha2-nistp521 |  | ♦  | ♦ | 
-| ssh-rsa |  |   | ♦ | 
+<table>
+<thead>
+  <tr><th>Security policy</th><th>TransferSFTPConnectorSecurityPolicy-FIPS-2024-10</th><th>TransferSFTPConnectorSecurityPolicy-2024-03</th><th>TransferSFTPConnectorSecurityPolicy-2023-07 </th></tr>
+</thead>
+<tbody>
+  <tr><th colspan="4"><b>Ciphers</b></th></tr>
+  <tr><td>aes128-ctr</td><td></td><td></td><td>♦</td></tr>
+  <tr><td>aes128-gcm@openssh.com</td><td>♦</td><td>♦</td><td>♦</td></tr>
+  <tr><td>aes192-ctr</td><td></td><td>♦</td><td>♦</td></tr>
+  <tr><td>aes256-ctr</td><td></td><td>♦</td><td>♦</td></tr>
+  <tr><td>aes256-gcm@openssh.com</td><td>♦</td><td>♦</td><td>♦</td></tr>
+  <tr><th colspan="4"><b>Kexs</b></th></tr>
+  <tr><td>curve25519-sha256</td><td></td><td>♦</td><td>♦</td></tr>
+  <tr><td>curve25519-sha256@libssh.org</td><td></td><td>♦</td><td>♦</td></tr>
+  <tr><td>diffie-hellman-group14-sha1</td><td></td><td></td><td>♦</td></tr>
+  <tr><td>diffie-hellman-group16-sha512</td><td></td><td>♦</td><td>♦</td></tr>
+  <tr><td>diffie-hellman-group18-sha512</td><td></td><td>♦</td><td>♦</td></tr>
+  <tr><td>diffie-hellman-group-exchange-sha256</td><td></td><td>♦</td><td>♦</td></tr>
+  <tr><td>ecdh-sha2-nistp256</td><td>♦ </td><td></td><td></td></tr>
+  <tr><td>ecdh-sha2-nistp384</td><td>♦ </td><td></td><td></td></tr>
+  <tr><td>ecdh-sha2-nistp521</td><td>♦ </td><td></td><td></td></tr>
+  <tr><th colspan="4"><b>Macs</b></th></tr>
+  <tr><td>hmac-sha2-512-etm@openssh.com</td><td></td><td>♦</td><td>♦</td></tr>
+  <tr><td>hmac-sha2-256-etm@openssh.com</td><td></td><td>♦</td><td>♦</td></tr>
+  <tr><td>hmac-sha2-512</td><td>♦</td><td>♦</td><td>♦</td></tr>
+  <tr><td>hmac-sha2-256</td><td>♦</td><td>♦</td><td>♦</td></tr>
+  <tr><td>hmac-sha1</td><td></td><td></td><td>♦</td></tr>
+  <tr><td>hmac-sha1-96</td><td></td><td></td><td>♦</td></tr>
+  <tr><th colspan="4"><b>Host Key Algorithms</b></th></tr>
+  <tr><td>rsa-sha2-256</td><td>♦</td><td>♦</td><td>♦</td></tr>
+  <tr><td>rsa-sha2-512</td><td>♦</td><td>♦</td><td>♦</td></tr>
+  <tr><td>ecdsa-sha2-nistp256</td><td>♦</td><td>♦</td><td>♦</td></tr>
+  <tr><td>ecdsa-sha2-nistp384</td><td></td><td>♦ </td><td>♦</td></tr>
+  <tr><td>ecdsa-sha2-nistp521</td><td></td><td>♦ </td><td>♦</td></tr>
+  <tr><td>ssh-rsa</td><td></td><td> </td><td>♦</td></tr>
+</tbody>
+</table>
