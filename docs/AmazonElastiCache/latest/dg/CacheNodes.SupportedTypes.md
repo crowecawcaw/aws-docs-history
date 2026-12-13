@@ -409,7 +409,12 @@ In addition, be aware of these details:
 ## Previous Generation
 <a name="CacheNodes.PreviousGen"></a>
 
-Previous generation node types are no longer available for new cluster creation. Existing clusters using these node types continue to function, but we recommend upgrading to current generation node types for better performance and cost efficiency.
+Previous generation node types are no longer available for new cluster creation. For existing clusters that use previous generation node types, the following applies:
++ You can add nodes to Memcached clusters.
++ You can add replicas to Valkey or Redis OSS clusters.
++ You can't add shards to Valkey or Redis OSS (cluster mode enabled) clusters.
+
+We recommend upgrading to current generation node types for better performance and cost efficiency.
 
 
 | Instance type | Baseline bandwidth (Gbps) | Burst bandwidth (Gbps) | Memory (GiB) | 

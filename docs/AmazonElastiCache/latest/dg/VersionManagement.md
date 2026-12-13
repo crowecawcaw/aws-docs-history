@@ -4,14 +4,14 @@
 
 Manage how you would like to update your ElastiCache caches and node-based clusters updated for the Valkey, Memcached, and Redis OSS engines.
 
-## Version management for ElastiCache Serverless Cache
+## Version management for ElastiCache Serverless caches
 <a name="VersionManagement-serverless"></a>
 
-Manage if and when the ElastiCache Serverless cache is upgraded and perform version upgrades on your own terms and timelines.
+ElastiCache Serverless manages minor and patch upgrades for you, and you choose when to upgrade to a new major version.
 
-ElastiCache Serverless automatically applies the latest minor and patch software version to your cache, without any impact or downtime to your application. No action is required on your end. 
+ElastiCache Serverless automatically applies the latest minor and patch software version to your cache. These upgrades are applied without downtime and are designed to preserve the data in your cache. You don't need to take any action.
 
-When a new major version is available, ElastiCache Serverless will send you a notification in the console and an event in EventBridge. You can choose to upgrade your cache to the latest major version by modifying your cache using the Console, CLI, or API and selecting the latest engine version. Similar to minor and patch upgrades, major version upgrades are performed without downtime to your application.
+When a new major version is available, you receive a notification in the console and an event in Amazon EventBridge. To upgrade your cache to the latest major version, modify your cache using the console, AWS CLI, or API, and select the latest engine version. Like minor and patch upgrades, major version upgrades are applied without downtime and are designed to preserve the data in your cache.
 
 ## Version management for node-based ElastiCache clusters
 <a name="VersionManagement-clusters"></a>

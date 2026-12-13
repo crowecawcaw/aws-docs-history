@@ -46,42 +46,47 @@ On the surface, the engines look similar. Each of them is an in-memory key-value
 
 **Comparison summary of Memcached, Valkey or Redis OSS (cluster mode disabled), and Valkey or Redis OSS (cluster mode enabled)**  
 
-|  |  Memcached  |  Valkey or Redis OSS (cluster mode disabled)  |  Valkey or Redis OSS (cluster mode enabled)  | 
-| --- |--- |--- |--- |
-| Engine versions\+ | 1.4.5 and later | 4.0.10 and later | 4.0.10 and later | 
-| Data types | Simple  | 2.8.x - Complex \* | 3.2.x and later - Complex  | 
-| Complex  | 
-| Data partitioning | Yes | No | Yes | 
-| Cluster is modifiable | Yes | Yes | Yes - Limited | 
-| Online resharding | No | No | Yes | 
-| Encryption | in-transit 1.6.12 and later | 4.0.10 and later | 4.0.10 and later | 
-| Data tiering | No | 6.2 and later | 6.2 and later | 
-| Memory efficiencies | No | Valkey 8.0 and later | Valkey 8.0 and later | 
-| Bloom filters | No | Valkey 8.1 and later | Valkey 8.1 and later | 
-| Vector search | No | Valkey 8.2 and later | Valkey 8.2 and later | 
-| Full-text search | No | Valkey 9.0 and later | Valkey 9.0 and later | 
-| Hybrid search (text \+ vector) | No | Valkey 9.0 and later | Valkey 9.0 and later | 
-| Aggregation pipelines | No | Valkey 9.0 and later | Valkey 9.0 and later | 
-| Hash field expiration | No | Valkey 9.0 and later | Valkey 9.0 and later | 
-| Numbered databases in cluster mode | No | N/A | Valkey 9.0 and later | 
-| Durability | No | No | Valkey 9.0 and later (sync/async) | 
-| Large objects (distributed KV caching) | No | No | Valkey 9.1 and later (cache.i8ge.48xlarge only) | 
-| Compliance certifications | 
-| --- |
-| Compliance Certification     FedRAMP<br />    HIPAA<br />    PCI DSS |   Yes - 1.6.12 and later<br />Yes - 1.6.12 and later<br />Yes |   4.0.10 and later<br />4.0.10 and later<br />4.0.10 and later |   4.0.10 and later<br />4.0.10 and later<br />4.0.10 and later | 
-| Multi-threaded | Yes | No | No | 
-| Node type upgrade | Yes (engine version 1.5\+) | Yes | Yes | 
-| Engine upgrading | Yes | Yes | Yes | 
-| High availability (replication) | No | Yes | Yes | 
-| Automatic failover | No | Optional | Required | 
-| Pub/Sub capabilities | No | Yes | Yes | 
-| Sorted sets | No | Yes | Yes | 
-| Backup and restore | For serverless caches only, not applicable to node-based clusters | Yes | Yes | 
-| Geospatial indexing | No | 4.0.10 and later | Yes | 
-| Notes: | 
-|  string, objects (like databases) | 
-| \* string, sets, sorted sets, lists, hashes, bitmaps, hyperloglog | 
-|  string, sets, sorted sets, lists, hashes, bitmaps, hyperloglog, geospatial indexes | 
-| \+ Excludes versions which are deprecated, have reached or soon to reach end of life. | 
+<table>
+<thead>
+  <tr><th></th><th> Memcached </th><th> Valkey or Redis OSS (cluster mode disabled) </th><th> Valkey or Redis OSS (cluster mode enabled) </th></tr>
+</thead>
+<tbody>
+  <tr><td>Engine versions+</td><td>1.4.5 and later</td><td>4.0.10 and later</td><td>4.0.10 and later</td></tr>
+  <tr><td rowspan="2">Data types</td><td rowspan="2">Simple </td><td>2.8.x - Complex *</td><td rowspan="2">3.2.x and later - Complex </td></tr>
+  <tr><td>Complex </td></tr>
+  <tr><td>Data partitioning</td><td>Yes</td><td>No</td><td>Yes</td></tr>
+  <tr><td>Cluster is modifiable</td><td>Yes</td><td>Yes</td><td>Yes - Limited</td></tr>
+  <tr><td>Online resharding</td><td>No</td><td>No</td><td>Yes</td></tr>
+  <tr><td>Encryption</td><td>in-transit 1.6.12 and later</td><td>4.0.10 and later</td><td>4.0.10 and later</td></tr>
+  <tr><td>Data tiering</td><td>No</td><td>6.2 and later</td><td>6.2 and later</td></tr>
+  <tr><td>Memory efficiencies</td><td>No</td><td>Valkey 8.0 and later</td><td>Valkey 8.0 and later</td></tr>
+  <tr><td>Bloom filters</td><td>No</td><td>Valkey 8.1 and later</td><td>Valkey 8.1 and later</td></tr>
+  <tr><td>Vector search</td><td>No</td><td>Valkey 8.2 and later</td><td>Valkey 8.2 and later</td></tr>
+  <tr><td>Full-text search</td><td>No</td><td>Valkey 9.0 and later</td><td>Valkey 9.0 and later</td></tr>
+  <tr><td>Hybrid search (text + vector)</td><td>No</td><td>Valkey 9.0 and later</td><td>Valkey 9.0 and later</td></tr>
+  <tr><td>Aggregation pipelines</td><td>No</td><td>Valkey 9.0 and later</td><td>Valkey 9.0 and later</td></tr>
+  <tr><td>Hash field expiration</td><td>No</td><td>Valkey 9.0 and later</td><td>Valkey 9.0 and later</td></tr>
+  <tr><td>Numbered databases in cluster mode</td><td>No</td><td>N/A</td><td>Valkey 9.0 and later</td></tr>
+  <tr><td>Durability</td><td>No</td><td>No</td><td>Valkey 9.0 and later (sync/async)</td></tr>
+  <tr><td>Large objects (distributed KV caching)</td><td>No</td><td>No</td><td>Valkey 9.1 and later (<code>cache.i8ge.48xlarge</code> only)</td></tr>
+  <tr><th colspan="4">Compliance certifications</th></tr>
+  <tr><td>Compliance Certification     FedRAMP<br />    HIPAA<br />    PCI DSS</td><td>  Yes - 1.6.12 and later<br />Yes - 1.6.12 and later<br />Yes</td><td>  4.0.10 and later<br />4.0.10 and later<br />4.0.10 and later</td><td>  4.0.10 and later<br />4.0.10 and later<br />4.0.10 and later</td></tr>
+  <tr><td>Multi-threaded</td><td>Yes</td><td>No</td><td>No</td></tr>
+  <tr><td>Node type upgrade</td><td>Yes (engine version 1.5+)</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>Engine upgrading</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>High availability (replication)</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>Automatic failover</td><td>No</td><td>Optional</td><td>Required</td></tr>
+  <tr><td>Pub/Sub capabilities</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>Sorted sets</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>Backup and restore</td><td>For serverless caches only, not applicable to node-based clusters</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>Geospatial indexing</td><td>No</td><td>4.0.10 and later</td><td>Yes</td></tr>
+  <tr><td colspan="4"><b>Notes:</b></td></tr>
+  <tr><td colspan="4"> string, objects (like databases)</td></tr>
+  <tr><td colspan="4">* string, sets, sorted sets, lists, hashes, bitmaps, hyperloglog</td></tr>
+  <tr><td colspan="4"> string, sets, sorted sets, lists, hashes, bitmaps, hyperloglog, geospatial indexes</td></tr>
+  <tr><td colspan="4">+ Excludes versions which are deprecated, have reached or soon to reach end of life.</td></tr>
+</tbody>
+</table>
+
 
 After you choose the engine for your cluster, we recommend that you use the most recent version of that engine. For more information, see [Supported node types](CacheNodes.SupportedTypes.md).

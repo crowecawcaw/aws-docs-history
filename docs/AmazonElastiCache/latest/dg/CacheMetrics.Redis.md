@@ -115,6 +115,10 @@ For complete documentation of the **info** command, see [http://valkey.io/comman
   - **Description:** The total number of expired IAM-authenticated Valkey or Redis OSS connections. You can find more information about [Authenticating with IAM in ElastiCache](auth-iam.md) in the user guide.
   - **Unit:** Count
 
+- **`IamAuthenticationLimitUtilization`**
+  - **Description:** Percentage of the node's AWS Identity and Access Management (IAM) authentication limit in use. At 100%, the node rejects new IAM-authenticated Valkey or Redis OSS AUTH or HELLO requests. IamAuthenticationThrottling counts these requests. The value rises when many connections authenticate at once, for example, when you restart or reconnect many clients together. To reduce it, reuse connections, reconnect with exponential backoff and jitter, and distribute connections across more nodes. The limit applies to each node. We recommend using the Maximum statistic and setting an alarm on this metric. You can find more information about [Authenticating with IAM in ElastiCache](auth-iam.md) in the user guide.
+  - **Unit:** Percent
+
 - **`IamAuthenticationThrottling`**
   - **Description:** The total number of throttled IAM-authenticated Valkey or Redis OSS AUTH or HELLO requests. You can find more information about [Authenticating with IAM in ElastiCache](auth-iam.md) in the user guide. 
   - **Unit:** Count

@@ -2,13 +2,13 @@
 
 # Changing durability on an existing cluster
 
-You can switch an existing ElastiCache for Valkey cluster between the `sync`, `async`, and `disabled` durability modes without recreating it. ElastiCache applies the change to the live cluster while it continues to serve traffic. For information about tracking the change, see [Monitor the durability change](#Durability.ChangingDurability.Monitor).
+You can switch an existing ElastiCache for Valkey cluster between the `sync`, `async`, and `disabled` durability modes without recreating it. ElastiCache applies the change to the live cluster while it continues to serve traffic. For information about tracking the change, see [Monitoring the durability change](#Durability.ChangingDurability.Monitor).
 
 You can change the durability mode by using the AWS Management Console, the AWS CLI, or an AWS SDK. The following sections describe the console and AWS CLI methods. In the AWS CLI, you use `ModifyReplicationGroup` with the `--durability` parameter. In the ElastiCache API, the corresponding request member is `Durability`.
 
 Before you change durability on an existing cluster, make sure that your cluster meets the following requirements:
 + The cluster runs Valkey 9.0 or later.
-+ Multi-AZ is enabled with at least one replica per shard.
++ The cluster has Multi-AZ enabled with at least one replica for each shard.
 + The cluster has encryption in transit (TLS) enabled.
 + The cluster uses Cluster Mode Enabled (CME).
 + The cluster is not an ElastiCache Serverless cache.
@@ -34,59 +34,59 @@ You can change the durability mode for an existing cluster from the ElastiCache 
 
 To change the durability mode, set the `--durability` parameter to `sync`, `async`, or `disabled`. Use `sync` when your application cannot tolerate any data loss. Use `async` when your application prioritizes write performance. With `async`, you can lose up to 10 seconds of acknowledged writes during a failure. If your application cannot tolerate that loss, use `sync` instead.
 
-### Set the sync or async mode
+### Setting the sync or async mode
 <a name="Durability.ChangingDurability.SyncAsync"></a>
 
 The following AWS CLI command sets synchronous writes:
 
 ```bash
 aws elasticache modify-replication-group \
-  --replication-group-id my-valkey-cluster \
+  --replication-group-id {{my-valkey-cluster}} \
   --durability sync \
-  --region us-east-1
+  --region {{us-east-1}}
 ```
 
 To use asynchronous writes, set `--durability` to `async`.
 
 When a cluster changes from `disabled` to `sync` or `async`, ElastiCache automatically enables encryption at rest, including snapshots and data in the Multi-AZ transactional log. If the cluster already uses a customer managed AWS KMS key, ElastiCache retains that key. If the cluster was not previously encrypted, you don't need to specify a KMS key in this request. Changing the durability mode to `disabled` later does not disable encryption at rest.
 
-### Set the disabled mode
+### Setting the disabled mode
 <a name="Durability.ChangingDurability.Disabled"></a>
 
 If your workload no longer requires Multi-AZ transactional-log protection, you can set durability to `disabled`.
 
 **Data-loss risk when you set the disabled mode**  
-Setting durability to `disabled` removes the Multi-AZ transactional-log durability guarantee. It increases the risk of losing acknowledged writes during a failure. Make sure you understand this recovery and data-loss tradeoff before you proceed.
+Setting durability to `disabled` removes the Multi-AZ transactional-log durability guarantee. It increases the risk of losing acknowledged writes during a failure. Make sure you understand this recovery and data-loss trade-off before you proceed.
 
 The following AWS CLI command sets the disabled mode:
 
 ```bash
 aws elasticache modify-replication-group \
-  --replication-group-id my-durable-cluster \
+  --replication-group-id {{my-durable-cluster}} \
   --durability disabled \
-  --region us-east-1
+  --region {{us-east-1}}
 ```
 
-## Monitor the durability change
+## Monitoring the durability change
 <a name="Durability.ChangingDurability.Monitor"></a>
 
 The following AWS CLI command checks the status of a durability change:
 
 ```bash
 aws elasticache describe-replication-groups \
-  --replication-group-id my-durable-cluster \
+  --replication-group-id {{my-durable-cluster}} \
   --query "ReplicationGroups[0].{Id:ReplicationGroupId,Status:Status,Durability:Durability,EffectiveDurability:EffectiveDurability}" \
-  --region us-east-1
+  --region {{us-east-1}}
 ```
 
 To block until the change finishes, use the `replication-group-available` waiter. The waiter polls until the cluster `Status` is `available`, which means the modification finished running.
 
 ```bash
 aws elasticache wait replication-group-available \
-  --replication-group-id my-durable-cluster \
-  --region us-east-1
+  --replication-group-id {{my-durable-cluster}} \
+  --region {{us-east-1}}
 ```
 
-A status of `available` does not by itself confirm that the change succeeded, because a failed change can roll back. After the cluster is available, confirm that `EffectiveDurability` matches the durability mode you requested. If it does not match, the change might have rolled back; check the cluster's ElastiCache events for the reason. A requested `Durability` value of `default` can legitimately resolve to a different `EffectiveDurability` value.
+A status of `available` does not by itself confirm that the change succeeded, because a failed change can roll back. After the cluster is available, confirm that `EffectiveDurability` matches the durability mode you requested. If it does not match, the change might have rolled back. Check the cluster's ElastiCache events for the reason. A requested `Durability` value of `default` can legitimately resolve to a different `EffectiveDurability` value.
 
 For information about the CloudWatch metrics available for durable clusters, including `DurabilityLag` and `DurabilityBufferExceededErrorCount`, see [Monitoring](Durability.Monitoring.md).

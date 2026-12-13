@@ -214,6 +214,8 @@ Your target can hold more keys than your source, because after cutover your appl
 
 1. Remove the inbound rule on your source security group.
 
+1. Remove the outbound rule on your target cache's security group, if you added one for the migration.
+
 1. Remove any test client you started.
 
 1. Remove the secret and the customer managed key if nothing else uses them.

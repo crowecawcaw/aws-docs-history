@@ -17,7 +17,9 @@ If you want to add a node to a single-node Valkey or Redis OSS (cluster mode dis
 + [To add replication to a Valkey or Redis OSS cluster with no shards](#AddReplication.CON)
 + [To add nodes to an ElastiCache cluster (console)](#AddNode.CON)
 
-The following procedure adds replication to a single-node Valkey or Redis OSS that does not have replication enabled. When you add replication, the existing node becomes the primary node in the replication-enabled cluster. After replication is added, you can add up to 5 replica nodes to the cluster.<a name="AddReplication.CON"></a>
+The following procedure adds replication to a single-node Valkey or Redis OSS that does not have replication enabled. When you add replication, the existing node becomes the primary node in the replication-enabled cluster. After replication is added, you can add up to 5 replica nodes to the cluster.
+
+<a name="AddReplication.CON"></a>
 
 **To add replication to a Valkey or Redis OSS cluster with no shards**
 
@@ -41,7 +43,9 @@ The following procedure adds replication to a single-node Valkey or Redis OSS th
 
 1. Choose **Add**.
 
-   As soon as the cluster's status returns to *available* you can continue at the next procedure and add replicas to the cluster.<a name="AddNode.CON"></a>
+   As soon as the cluster's status returns to *available* you can continue at the next procedure and add replicas to the cluster.
+
+<a name="AddNode.CON"></a>
 
 **To add nodes to an ElastiCache cluster (console)**
 

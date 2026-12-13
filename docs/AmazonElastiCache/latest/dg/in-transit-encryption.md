@@ -10,6 +10,7 @@ All serverless caches have in-transit encryption enabled. For node-based cluster
 
 **Topics**
 + [In-transit encryption overview](#in-transit-encryption-overview)
++ [Certificate management](#in-transit-encryption-certificate-management)
 + [In-transit encryption conditions (Valkey and Redis OSS)](#in-transit-encryption-constraints)
 + [In-transit encryption conditions (Memcached)](#in-transit-encryption-constraints)
 + [In-transit encryption best practices](#in-transit-encryption-best-practices)
@@ -37,8 +38,16 @@ ElastiCache in-transit encryption implements the following features:
 **Note**  
 ElastiCache does not support mTLS (mutual TLS).
 
+**Post-quantum key exchange**  
+ElastiCache does not support hybrid post-quantum key exchange, such as `X25519MLKEM768`, for TLS connections to your caches.
+
 **Certificate Transparency logging**  
 ElastiCache provisions a TLS certificate that includes the cluster name for the endpoint of each cluster that has in-transit encryption enabled. AWS Certificate Manager records publicly trusted TLS certificates in public, append-only Certificate Transparency logs. As a result, the name of a cluster with in-transit encryption enabled appears in public Certificate Transparency logs. Don't include confidential or sensitive information in cluster names. For more information about Certificate Transparency logging, see [Certificate Transparency logging](https://docs.aws.amazon.com/acm/latest/userguide/acm-concepts.html#concept-transparency) in the *AWS Certificate Manager User Guide*.
+
+## Certificate management
+<a name="in-transit-encryption-certificate-management"></a>
+
+ElastiCache uses [AWS Certificate Manager (ACM)](https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html) to manage TLS certificates for serverless caches and node-based clusters. ACM sets the validity period for a certificate when it is created. ElastiCache automatically updates certificates before they expire, which might temporarily disrupt replication and require clients to reconnect.
 
 ## In-transit encryption conditions (Valkey and Redis OSS)
 <a name="in-transit-encryption-constraints"></a>

@@ -55,7 +55,7 @@ Cache policy overrides control what the client caches and for how long.
 | `cached_tables` | All tables | The DynamoDB tables to cache. Empty or absent means all tables. | 
 | `item_negative_ttl` | 60 | How long negative item cache entries (a cached "item does not exist" result) live, in seconds. | 
 | `item_ttl` | 300 | How long item cache entries live, in seconds. | 
-| `item_write_behavior` | UPDATE\_CACHED | How write requests affect cached entries.+ `INVALIDATE_ONLY`: Invalidates (deletes) cached item projections instead of updating them.<br />+ `UPDATE_CACHED`: Updates any cached item projections.<br />+ `UPDATE_CACHED_AND_STORE_FULL_ITEM`: Caches the complete item and updates any cached item projections. | 
+| `item_write_behavior` | UPDATE\_CACHED | How write requests affect cached entries.<br />+ `INVALIDATE_ONLY`: Invalidates (deletes) cached item projections instead of updating them.<br />+ `UPDATE_CACHED`: Updates any cached item projections.<br />+ `UPDATE_CACHED_AND_STORE_FULL_ITEM`: Caches the complete item and updates any cached item projections. | 
 | `query_ttl` | 300 | How long query cache entries live, in seconds. | 
 | `scan_ttl` | 300 | How long scan cache entries live, in seconds. | 
 | `table_overrides` | None | Cache policy overrides for specific tables. Per-table settings override global cache policy settings. | 

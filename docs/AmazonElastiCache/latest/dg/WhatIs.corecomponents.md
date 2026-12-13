@@ -7,7 +7,7 @@ Here you can find an overview of the major components of an ElastiCache deployme
 ## Cache and caching engines
 <a name="WhatIs.corecomponents.cache"></a>
 
-A cache is an in-memory data store that you can use to store cached data. Typically, your application will cache frequently accessed data in a cache to optimize response times. ElastiCache offers two deployment options: serverless caches and node-based clusters. See [Choosing between deployment options](WhatIs.deployment.md). 
+A cache is an in-memory data store that you can use to store cached data. Typically, your application will cache frequently accessed data in a cache to optimize response times. ElastiCache offers two deployment options: serverless caches and node-based clusters. See [Choosing between ElastiCache serverless and node-based clusters](WhatIs.deployment.md). 
 
 **Note**  
 Amazon ElastiCache works with the Valkey, Memcached, and Redis OSS engines. If you're unsure which engine you want to use, see [Comparing node-based Valkey, Memcached, and Redis OSS clusters](SelectEngine.md) in this guide.
@@ -78,7 +78,7 @@ You can deploy ElastiCache in two deployment options. When deploying ElastiCache
 
 **Data storage**
 
-You pay for data stored in ElastiCache Serverless billed in gigabyte-hours (GB-hrs). ElastiCache Serverless continuously monitors the data stored in your cache, sampling multiple times per minute, and calculates an hourly average to determine the cache’s data storage usage in GB-hrs. Each ElastiCache Serverless cache is metered for a minimum of 1 GB of data stored.
+You pay for data stored in ElastiCache Serverless billed in gigabyte-hours (GB-hrs). ElastiCache Serverless continuously monitors the data stored in your cache, sampling multiple times per minute, and calculates an hourly average to determine the cache's data storage usage in GB-hrs. Each ElastiCache Serverless cache is metered for a minimum of 100 MB of data stored for Valkey, and 1 GB for Redis OSS and Memcached.
 
 **ElastiCache Processing Units (ECPUs)**
 
