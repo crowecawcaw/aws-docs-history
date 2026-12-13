@@ -253,7 +253,9 @@ The first time the role is used to run workflow actions, use the wildcard in the
 
    1. At the top, copy the **ARN** value.
 
-   You have now created the build role with the appropriate permissions, and obtained its ARN.<a name="deploy-tut-lambda-cfn-roles-stack"></a>
+   You have now created the build role with the appropriate permissions, and obtained its ARN.
+
+<a name="deploy-tut-lambda-cfn-roles-stack"></a>
 
 **To create a stack role**
 

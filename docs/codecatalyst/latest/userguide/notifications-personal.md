@@ -4,7 +4,9 @@ Amazon CodeCatalyst is no longer open to new customers. Existing customers can c
 
 # Configuring email notifications
 
-You can choose to have email notifications sent to you about events in any project where you are a member. These emails will be sent to the email address configured in your AWS Builder ID. By default, you will receive emails about all project events for which emails can be sent.<a name="notifications-personal-email"></a>
+You can choose to have email notifications sent to you about events in any project where you are a member. These emails will be sent to the email address configured in your AWS Builder ID. By default, you will receive emails about all project events for which emails can be sent.
+
+<a name="notifications-personal-email"></a>
 
 **To configure email notifications for project events**
 

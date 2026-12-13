@@ -7,7 +7,9 @@ Amazon CodeCatalyst is no longer open to new customers. Existing customers can c
 Use the following procedure to edit a repository devfile for a Dev Environment.
 
 ## Editing a repository devfile for a Dev Environment in CodeCatalyst
-<a name="devenvironment-devfile-procedure"></a><a name="devenvironment-devfile-steps"></a>
+<a name="devenvironment-devfile-procedure"></a>
+
+<a name="devenvironment-devfile-steps"></a>
 
 **To edit the repository devfile**
 

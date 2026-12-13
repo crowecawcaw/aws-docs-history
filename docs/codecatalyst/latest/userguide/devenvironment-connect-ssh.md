@@ -14,7 +14,9 @@ If you want to continue using SSH for an extended time after closing the IDE tab
   + Windows 10 or newer and OpenSSH enabled
   + macOS and Bash version 3 or higher
   + Linux with `yum`, `dpkg` or `rpm` package managers and Bash version 3 or higher
-+ You also need AWS CLI version 2.9.4 or higher.<a name="devenvironment-connect-ssh-steps"></a>
++ You also need AWS CLI version 2.9.4 or higher.
+
+<a name="devenvironment-connect-ssh-steps"></a>
 
 **To connect to a Dev Environment using SSH**
 

@@ -9,7 +9,9 @@ The `/projects` directory of a Dev Environment stores the files that are pulled 
 A Dev Environment will automatically stop if it is idle for the amount of time that was selected in the **Timeout** fields during Dev Environment creation. You must close the AWS Cloud9 browser tab for the Dev Environment to be idle.
 
 **Note**  
-The Dev Environment is still available and running even if you delete the branch with which you created the Dev Environment. If you want to resume working in a Dev Environment for which you deleted the branch, create a new branch and push your changes to it.<a name="source-resume-summary-steps"></a>
+The Dev Environment is still available and running even if you delete the branch with which you created the Dev Environment. If you want to resume working in a Dev Environment for which you deleted the branch, create a new branch and push your changes to it.
+
+<a name="source-resume-summary-steps"></a>
 
 **To resume a Dev Environment from the overview page**
 
@@ -19,7 +21,9 @@ The Dev Environment is still available and running even if you delete the branch
 
 1. Choose **Resume in (IDE)**.
    + For JetBrains IDEs, choose JetBrains Gateway-EAP when prompted to **Choose an application to open the JetBrains-gateway link**. Choose **Open Link** to confirm when prompted.
-   + For the VS Code IDE, choose VS Code when prompted to **Choose an application to open the VS Code link**. Choose **Open Link** to confirm.<a name="source-resume-source-steps"></a>
+   + For the VS Code IDE, choose VS Code when prompted to **Choose an application to open the VS Code link**. Choose **Open Link** to confirm.
+
+<a name="source-resume-source-steps"></a>
 
 **To resume a Dev Environment from the source repository**
 
@@ -37,7 +41,9 @@ The Dev Environment is still available and running even if you delete the branch
 
 1. Choose **Resume Dev Environment**.
    + For JetBrains IDEs, choose **Open Link** to confirm when prompted to **Allow this site to open the JetBrains-gateway link with JetBrains Gateway?**.
-   + For the VS Code IDE, choose **Open Link** to confirm when prompted to **Allow this site to open the VS Code link with Visual Studio Code?**.<a name="devenvironment-resume-steps"></a>
+   + For the VS Code IDE, choose **Open Link** to confirm when prompted to **Allow this site to open the VS Code link with Visual Studio Code?**.
+
+<a name="devenvironment-resume-steps"></a>
 
 **To resume a Dev Environment from the Dev Environments page**
 

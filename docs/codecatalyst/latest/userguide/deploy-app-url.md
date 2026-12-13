@@ -25,7 +25,9 @@ For detailed steps, see one of the following procedures:
 + [To display the app URL in all other actions](#deploy-app-url-other)
 
 When you've finished configuring the URL, verify that it appears as expected by following these instructions:
-+ [To verify that the application URL was added](#deploy-app-url-verify)<a name="deploy-app-url-cdk"></a>
++ [To verify that the application URL was added](#deploy-app-url-verify)
+
+<a name="deploy-app-url-cdk"></a>
 
 **To display the app URL in the "AWS CDK deploy" action**
 
@@ -61,7 +63,9 @@ When you've finished configuring the URL, verify that it appears as expected by 
 
 1. Save and commit your code.
 
-1. Proceed to [To verify that the application URL was added](#deploy-app-url-verify).<a name="deploy-app-url-cfn"></a>
+1. Proceed to [To verify that the application URL was added](#deploy-app-url-verify).
+
+<a name="deploy-app-url-cfn"></a>
 
 **To display the app URL in the "Deploy CloudFormation stack" action**
 
@@ -87,7 +91,9 @@ When you've finished configuring the URL, verify that it appears as expected by 
 
 1. Save and commit your code.
 
-1. Proceed to [To verify that the application URL was added](#deploy-app-url-verify).<a name="deploy-app-url-other"></a>
+1. Proceed to [To verify that the application URL was added](#deploy-app-url-verify).
+
+<a name="deploy-app-url-other"></a>
 
 **To display the app URL in all other actions**
 
@@ -139,7 +145,9 @@ If you're using another action to deploy your application, such as the build act
 
 1. Choose **Commit**, enter a commit message, and choose **Commit** again.
 
-1. Proceed to [To verify that the application URL was added](#deploy-app-url-verify).<a name="deploy-app-url-verify"></a>
+1. Proceed to [To verify that the application URL was added](#deploy-app-url-verify).
+
+<a name="deploy-app-url-verify"></a>
 
 **To verify that the application URL was added**
 + Start a workflow run, if it hasn't started automatically. The new run should have the app URL displayed as a clickable link in its workflow diagram. For more information about starting runs, see [Starting a workflow run manually](workflows-manually-start.md). 

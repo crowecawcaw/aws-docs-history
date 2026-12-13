@@ -102,7 +102,9 @@ You can also find your user profile by going to the members page for a project o
 ### Viewing PATs (CLI)
 <a name="ipa-tokens-keys-view-cli"></a>
 
-You can use the CLI to view PATs associated with your user identity in CodeCatalyst.<a name="ipa-view-pat-cli"></a>
+You can use the CLI to view PATs associated with your user identity in CodeCatalyst.
+
+<a name="ipa-view-pat-cli"></a>
 
 **To view your personal access tokens (AWS CLI)**
 + At the terminal or command line, run the **list-access-tokens** command as follows.

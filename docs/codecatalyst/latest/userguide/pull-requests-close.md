@@ -9,7 +9,9 @@ You can mark a pull request as **Closed**. This does not merge the pull request,
 Closing a pull request will automatically send an email to the creator of the pull request as well as any required or optional reviewers. It will not automatically change the status of any issues linked to the pull request.
 
 **Note**  
-You cannot re-open a pull request after it has been closed.<a name="pull-requests-close-pull-request"></a>
+You cannot re-open a pull request after it has been closed.
+
+<a name="pull-requests-close-pull-request"></a>
 
 **To close a pull request**
 

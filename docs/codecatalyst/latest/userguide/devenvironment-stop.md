@@ -12,7 +12,9 @@ A Dev Environment will not timeout if any instances, including web browsers, rem
 A Dev Environment will automatically stop if it is idle for the amount of time that was selected in the **Timeout** fields during Dev Environment creation. You can stop the Dev Environment before it goes idle. If you chose **No timeout** when you created your Dev Environment, the Dev Environment will not stop automatically. Instead, it will run continuously.
 
 **Warning**  
-If you stop a Dev Environment that's associated with a deleted VPC connection, it can't be resumed.<a name="devenvironment-stop-steps"></a>
+If you stop a Dev Environment that's associated with a deleted VPC connection, it can't be resumed.
+
+<a name="devenvironment-stop-steps"></a>
 
 **To stop a Dev Environment from the Dev Environments page**
 

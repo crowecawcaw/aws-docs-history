@@ -14,7 +14,9 @@ Use the following procedure to create a workflow in CodeCatalyst. The workflow w
 For more information about workflows, see [Build, test, and deploy with workflows](workflow.md).
 
 ------
-#### [ Visual ]<a name="workflows-create"></a>
+#### [ Visual ]
+
+<a name="workflows-create"></a>
 
 **To create a workflow using the visual editor**
 

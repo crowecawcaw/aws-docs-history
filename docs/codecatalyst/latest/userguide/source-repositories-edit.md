@@ -8,7 +8,9 @@ You can manage the settings for your repository, including editing the descripti
 
 **Note**  
 You can't edit the name of a source repository.  
-You can't edit the name, description, or other information for a linked repository in CodeCatalyst. To modify information about a linked repository, you must edit it in the provider that hosts the linked repository. For more information, see the documentation for the service that hosts the linked repository.<a name="source-repositories-edit-details"></a>
+You can't edit the name, description, or other information for a linked repository in CodeCatalyst. To modify information about a linked repository, you must edit it in the provider that hosts the linked repository. For more information, see the documentation for the service that hosts the linked repository.
+
+<a name="source-repositories-edit-details"></a>
 
 **To edit the settings of a repository**
 

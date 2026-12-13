@@ -9,7 +9,9 @@ You can clone an existing Git repository to an empty source repository in Amazon
 The following procedures use basic Git commands to accomplish this task. There are many ways to accomplish tasks in Git, including cloning. For more information, see the [Git documentation.](https://git-scm.com/docs/git-clone)
 
 **Important**  
-You must create an empty repository in CodeCatalyst before you can clone content to it. You must also have a personal access token. For more information, see [To create an empty source repository](source-repositories-create.md#source-repositories-create-empty) and [Create a personal access token](source-setting-up.md#source-setting-up-pat).<a name="source-repositories-clone-exisitng-git-mirror"></a>
+You must create an empty repository in CodeCatalyst before you can clone content to it. You must also have a personal access token. For more information, see [To create an empty source repository](source-repositories-create.md#source-repositories-create-empty) and [Create a personal access token](source-setting-up.md#source-setting-up-pat).
+
+<a name="source-repositories-clone-exisitng-git-mirror"></a>
 
 **To use `git clone --mirror` to clone an existing Git repository into CodeCatalyst**
 
@@ -39,7 +41,9 @@ You must create an empty repository in CodeCatalyst before you can clone content
 
    ```
    git push https://{{LiJuan}}@git.us-west-2.codecatalyst.aws/v1/{{ExampleCorp}}/{{MyExampleProject}}/{{MyExampleRepo}} --all
-   ```<a name="source-repositories-clone-local-repo"></a>
+   ```
+
+<a name="source-repositories-clone-local-repo"></a>
 
 **To add a remote and push a local repo into CodeCatalyst**
 

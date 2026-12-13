@@ -50,7 +50,9 @@ You cannot add a reviewer as both a required reviewer and an optional reviewer. 
 
 1. When you are satisfied that the pull request contains the code and changes you want reviewed, choose **Create**.
 **Note**  
-After you create the pull request, you can add comments. Comments can be added to the pull request or to individual lines in files as well as to the overall pull request. You can add links to resources, such as files, by using the @ sign followed by the name of the file. <a name="pull-requests-create-from-branch"></a>
+After you create the pull request, you can add comments. Comments can be added to the pull request or to individual lines in files as well as to the overall pull request. You can add links to resources, such as files, by using the @ sign followed by the name of the file. 
+
+<a name="pull-requests-create-from-branch"></a>
 
 **To create a pull request from a branch**
 

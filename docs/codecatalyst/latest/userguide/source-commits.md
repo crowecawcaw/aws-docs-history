@@ -24,7 +24,9 @@ You can view the history of changes made to a branch by reviewing the branch's c
 **Tip**  
 You can also view the history of commits that made changes to a specific file. For more information see [Viewing a file](source-files-view-history.md).
 
-You can also view commits by using your Git client. For more information, see your Git documentation.<a name="source-commits-view-console"></a>
+You can also view commits by using your Git client. For more information, see your Git documentation.
+
+<a name="source-commits-view-console"></a>
 
 **To view commits (console)**
 
@@ -47,7 +49,9 @@ If a commit has more than one parent, you can choose which parent commit to view
 ## Changing how commits are displayed (CodeCatalyst console)
 <a name="source-commits-settings"></a>
 
-You can change what information is displayed in the **Commits** view. You can choose to hide or display columns such as author and commit ID.<a name="source-commits-settings-console"></a>
+You can change what information is displayed in the **Commits** view. You can choose to hide or display columns such as author and commit ID.
+
+<a name="source-commits-settings-console"></a>
 
 **To change how commits are displayed (console)**
 

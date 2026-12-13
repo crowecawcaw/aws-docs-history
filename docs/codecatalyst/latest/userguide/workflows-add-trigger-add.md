@@ -9,7 +9,9 @@ Use the following instructions to add a push, pull, or schedule trigger to your 
 For more information about triggers, see [Starting a workflow run automatically using triggers](workflows-add-trigger.md).
 
 ------
-#### [ Visual ]<a name="workflows-add-trigger-add-console"></a>
+#### [ Visual ]
+
+<a name="workflows-add-trigger-add-console"></a>
 
 **To add a trigger (visual editor)**
 

@@ -13,7 +13,9 @@ When you create approval rules, you should consider how that rule will be met by
 **Note**  
 You must have the Project administrator role to create and manage approval rules in CodeCatalyst projects. You cannot create approval rules for linked repositories.
 
- You cannot delete approval rules, but you can update them to require zero approvals, which effectively removes the rule.<a name="view-edit-approval-rules"></a>
+ You cannot delete approval rules, but you can update them to require zero approvals, which effectively removes the rule.
+
+<a name="view-edit-approval-rules"></a>
 
 **To view and edit approval rules for destination branches for pull requests**
 

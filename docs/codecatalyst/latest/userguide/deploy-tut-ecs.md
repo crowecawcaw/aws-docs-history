@@ -194,7 +194,9 @@ In this section, you manually deploy a placeholder application into Amazon ECS. 
 
 For more information about Amazon ECS, see the *Amazon Elastic Container Service Developer Guide*.
 
-Complete the following series of procedures to deploy the placeholder application.<a name="deploy-tut-ecs-create-task-execution-role"></a>
+Complete the following series of procedures to deploy the placeholder application.
+
+<a name="deploy-tut-ecs-create-task-execution-role"></a>
 
 **To create the task execution role**
 

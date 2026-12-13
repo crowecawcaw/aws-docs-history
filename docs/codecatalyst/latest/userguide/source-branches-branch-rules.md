@@ -34,7 +34,9 @@ The following table lists the actions and the default settings for roles allowed
  You cannot delete branch rules, but you can update them to allow actions from all the roles that would be allowed to perform this action on a branch, which effectively removes the rule.
 
 **Note**  
-You must have the Project administrator role to configure branch rules for source repositories in CodeCatalyst projects. This does not apply to linked repositories. Linked repositories do not support the branch rules in CodeCatalyst.<a name="view-edit-branch-rules"></a>
+You must have the Project administrator role to configure branch rules for source repositories in CodeCatalyst projects. This does not apply to linked repositories. Linked repositories do not support the branch rules in CodeCatalyst.
+
+<a name="view-edit-branch-rules"></a>
 
 **To view and edit branch rules for a repository**
 

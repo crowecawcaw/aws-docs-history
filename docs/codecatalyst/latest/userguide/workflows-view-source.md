@@ -15,7 +15,9 @@ To view the source code of a [GitHub Action](workflows-actions.md#workflows-acti
 You cannot view the source code of the following CodeCatalyst actions: [build](build-workflow-actions.md), [test](test-workflow-actions.md), [GitHub Actions](integrations-github-action-add.md).
 
 **Note**  
-AWS does not support or guarantee the action code of GitHub Actions or third-party actions.<a name="workflows-to-view-source-cc"></a>
+AWS does not support or guarantee the action code of GitHub Actions or third-party actions.
+
+<a name="workflows-to-view-source-cc"></a>
 
 **To view an action's source code**
 

@@ -4,7 +4,9 @@ Amazon CodeCatalyst is no longer open to new customers. Existing customers can c
 
 # Viewing branches and details
 
-You can view information about remote branches in Amazon CodeCatalyst, including specifics of the files, folders, and most recent commit for a specific branch, in the Amazon CodeCatalyst console. You can also use Git commands and your local operating system to view this information for remote and local branches.<a name="source-branches-view-console"></a>
+You can view information about remote branches in Amazon CodeCatalyst, including specifics of the files, folders, and most recent commit for a specific branch, in the Amazon CodeCatalyst console. You can also use Git commands and your local operating system to view this information for remote and local branches.
+
+<a name="source-branches-view-console"></a>
 
 **To view branches (console)**
 

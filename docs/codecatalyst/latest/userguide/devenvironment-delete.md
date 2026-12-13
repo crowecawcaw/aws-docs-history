@@ -9,7 +9,9 @@ When you have finished working on the content that is stored in your Dev Environ
 After you delete your Dev Environment, it may take a few minutes for the storage quota to be updated. If you've reached the storage quota, you will be unable to create a new Dev Environment during this time.
 
 **Important**  
-Deleting a Dev Environment cannot be undone. After you delete a Dev Environment, you are no longer able to recover it.<a name="devenvironment-delete-steps"></a>
+Deleting a Dev Environment cannot be undone. After you delete a Dev Environment, you are no longer able to recover it.
+
+<a name="devenvironment-delete-steps"></a>
 
 **To delete a Dev Environment**
 

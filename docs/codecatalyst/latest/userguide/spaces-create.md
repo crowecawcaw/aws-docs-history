@@ -14,7 +14,9 @@ The information in this guide is provided for creating spaces in CodeCatalyst th
 To create additional spaces that support AWS Builder ID users, you must be assigned the Space administrator role.
 
 **Note**  
-When you create an additional space, you are not prompted to create a project. To learn how to create projects in a space, see [Creating a project](projects-create.md). <a name="space-create-additional"></a>
+When you create an additional space, you are not prompted to create a project. To learn how to create projects in a space, see [Creating a project](projects-create.md). 
+
+<a name="space-create-additional"></a>
 
 **To create another space**
 

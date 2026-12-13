@@ -30,7 +30,9 @@ If you want to clone an existing Git repository into a CodeCatalyst source repos
 
 1. Choose **Create**.
 **Note**  
-CodeCatalyst adds a `README.md` file to your repository when you create it. CodeCatalyst also creates an initial commit for the repository in a default branch named **main**. You can edit or delete the README.md file, but you can't  delete the default branch.<a name="source-repositories-create-empty"></a>
+CodeCatalyst adds a `README.md` file to your repository when you create it. CodeCatalyst also creates an initial commit for the repository in a default branch named **main**. You can edit or delete the README.md file, but you can't  delete the default branch.
+
+<a name="source-repositories-create-empty"></a>
 
 **To create an empty source repository**
 

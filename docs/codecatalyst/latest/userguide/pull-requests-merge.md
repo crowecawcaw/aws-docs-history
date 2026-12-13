@@ -17,7 +17,9 @@ If you have the Project administrator role, you can also choose to merge a pull 
 You can merge a pull request in the CodeCatalyst console if there are no merge conflicts between the source and destination branches and if all required reviewers have approved the pull request. If there are conflicts, or if the merge can't be completed, the merge button is inactive, and a **Not mergeable** label is displayed. In that case, you must obtain approval from any required approvers, resolve conflicts locally if necessary, and push those changes before you can merge. Merging a pull request will automatically send an email to the creator of the pull request as well as any required or optional reviewers. It will not automatically close or change the status of any issues linked to the pull request.
 
 **Tip**  
-You can configure what pull request events you that will receive emails about as part of your profile. For more information, see [Sending Slack and email notifications from CodeCatalyst](notifications-manage.md).<a name="pull-requests-merge-console"></a>
+You can configure what pull request events you that will receive emails about as part of your profile. For more information, see [Sending Slack and email notifications from CodeCatalyst](notifications-manage.md).
+
+<a name="pull-requests-merge-console"></a>
 
 **To merge a pull request**
 
@@ -32,7 +34,9 @@ If the **Merge** button is inactive, or you see the **Not mergeable** label, eit
 ## Override merge requirements
 <a name="pull-requests-merge-override"></a>
 
-If you have the **Project administrator** role, you can choose to merge a pull request that has not yet met all the requirements for required approvals and approval rules. This is referred to as overriding the requirements for a pull request. You might choose to do this if a required reviewer is unavailable, or if an urgent need arises to merge a specific pull request into a branch that has approval rules that cannot be met quickly. <a name="pull-requests-merge-console"></a>
+If you have the **Project administrator** role, you can choose to merge a pull request that has not yet met all the requirements for required approvals and approval rules. This is referred to as overriding the requirements for a pull request. You might choose to do this if a required reviewer is unavailable, or if an urgent need arises to merge a specific pull request into a branch that has approval rules that cannot be met quickly. 
+
+<a name="pull-requests-merge-console"></a>
 
 **To merge a pull request**
 

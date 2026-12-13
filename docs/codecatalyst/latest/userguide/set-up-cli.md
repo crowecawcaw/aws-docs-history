@@ -4,7 +4,9 @@ Amazon CodeCatalyst is no longer open to new customers. Existing customers can c
 
 # Setting up to use the AWS CLI with CodeCatalyst
 
-The Amazon CodeCatalyst console is where you'll work on most of your daily tasks. However, you might want to set up and configure the AWS CLI when you're working with Dev Environments, personal access tokens, or logs of events in CodeCatalyst. You must install the AWS CLI and configure a profile before you can use it with CodeCatalyst.<a name="how-to-set-up-cli"></a>
+The Amazon CodeCatalyst console is where you'll work on most of your daily tasks. However, you might want to set up and configure the AWS CLI when you're working with Dev Environments, personal access tokens, or logs of events in CodeCatalyst. You must install the AWS CLI and configure a profile before you can use it with CodeCatalyst.
+
+<a name="how-to-set-up-cli"></a>
 
 # To set up the AWS CLI for CodeCatalyst
 <a name="how-to-set-up-cli"></a>

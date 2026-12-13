@@ -51,7 +51,9 @@ If you want to create the file in a sub-folder or subdirectory of the root of th
 You can also add files to a source repository by cloning it to your local computer and using a Git client or connected integrated development environment (IDE) to push your files and changes. 
 
 **Note**  
-If you want to add a Git submodule, you must use a Git client or a Dev Environment and run the **git submodule add** command. You cannot add or view Git submodules in the CodeCatalyst console or view the differences in Git submodules in pull requests. For more information about Git submodules, see the [Git documentation](https://git-scm.com/book/en/v2/Git-Tools-Submodules).<a name="source-files-add-git"></a>
+If you want to add a Git submodule, you must use a Git client or a Dev Environment and run the **git submodule add** command. You cannot add or view Git submodules in the CodeCatalyst console or view the differences in Git submodules in pull requests. For more information about Git submodules, see the [Git documentation](https://git-scm.com/book/en/v2/Git-Tools-Submodules).
+
+<a name="source-files-add-git"></a>
 
 **To add a file using a Git client or connected integrated development environment (IDE)**
 

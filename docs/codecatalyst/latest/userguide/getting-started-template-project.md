@@ -334,7 +334,9 @@ After you create the pull request, you can add comments. Comments can be added t
 
 When you create the pull request, the **OnPullRequest** workflow starts using the source files in the `test` branch. While your reviewers are approving your code change, you can observe the results by choosing the workflow and viewing the test output.
 
-After you've had the change reviewed, you can merge the code. Merging the code to the default branch will automatically start the workflow that will build and deploy your changes.<a name="getting-started-template-project-pull-requests-merge-console"></a>
+After you've had the change reviewed, you can merge the code. Merging the code to the default branch will automatically start the workflow that will build and deploy your changes.
+
+<a name="getting-started-template-project-pull-requests-merge-console"></a>
 
 **To merge a pull request from the CodeCatalyst console**
 
@@ -346,7 +348,9 @@ After you've had the change reviewed, you can merge the code. Merging the code t
 **Note**  
 If the **Merge** button is not active, or you see the **Not mergeable** label, either one or more required reviewers have not yet approved the pull request, or the pull request cannot be merged in the CodeCatalyst console. A reviewer who has not approved a pull request is indicated by a clock icon in **Overview** in the **Pull request details** area. If all required reviewers have approved the pull request but the **Merge** button is still not active, you might have a merge conflict. You can resolve merge conflicts for the destination branch in the CodeCatalyst console and then merge the pull request, or you can resolve conflicts and merge locally, and then push the commit that contains the merge to CodeCatalyst. For more information, see [Merging a pull request (Git)](pull-requests-merge.md#pull-requests-merge-git) and your Git documentation.
 
-Once you've merged the changes from the `test` branch into the **main** branch, the change automatically starts the **ApplicationDeploymentPipeline** workflow that builds and deploys your change. <a name="getting-started-template-project-pull-requests-merge-view-success"></a>
+Once you've merged the changes from the `test` branch into the **main** branch, the change automatically starts the **ApplicationDeploymentPipeline** workflow that builds and deploys your change. 
+
+<a name="getting-started-template-project-pull-requests-merge-view-success"></a>
 
 **To see the merged commit run through the ApplicationDeploymentPipeline workflow**
 

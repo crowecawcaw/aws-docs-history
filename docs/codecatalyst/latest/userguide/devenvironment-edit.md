@@ -4,7 +4,9 @@ Amazon CodeCatalyst is no longer open to new customers. Existing customers can c
 
 # Editing a Dev Environment
 
-While your IDE is running, you can edit the Dev Environment. If you edit your compute or inactivity timeout, your Dev Environment will restart after you've saved your changes.<a name="devenvironment-edit-steps"></a>
+While your IDE is running, you can edit the Dev Environment. If you edit your compute or inactivity timeout, your Dev Environment will restart after you've saved your changes.
+
+<a name="devenvironment-edit-steps"></a>
 
 **To edit a Dev Environment**
 

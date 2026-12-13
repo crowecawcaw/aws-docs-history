@@ -62,7 +62,9 @@ For more information, see [Specifying universal devfile images for a Dev Environ
 ## My devfile is not compatible with the tooling provided in the latest image
 <a name="troubleshooting-devenvironments-devfile-version"></a>
 
-In your Dev Environment, `devfile` or `devfile postStart` may fail if the `latest` tooling does not have the tooling required for a specific project. To fix the problem, do the following:<a name="devenvironment-devfile-version"></a>
+In your Dev Environment, `devfile` or `devfile postStart` may fail if the `latest` tooling does not have the tooling required for a specific project. To fix the problem, do the following:
+
+<a name="devenvironment-devfile-version"></a>
 
 1. Navigate to your devfile.
 
